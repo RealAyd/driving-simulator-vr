@@ -41,7 +41,7 @@ import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {SHOW_ME,TELL_ME,pick,tellMeChoices,type ShowMeQuestion,type TellMeQuestion} from '../test/vehicleChecks';
 import {CAR_CONTROLS,CarControls,type CarControlId} from '../vehicle/carControls';
 import {CarControlsPanel,askTellMe,hideQuestion} from '../ui/carControlsPanel';
-import {DRIVE_TOUR,DECISION_TOUR,HOME_TOUR,PLACE_TOUR,Tutorial} from '../ui/tutorial';
+import {DRIVE_TOUR,DECISION_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
 import {nextTip,type ControllerNames,type TipInput} from '../ui/controlTips';
 import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
 import {Instructor} from '../lessons/instructor';
@@ -1004,6 +1004,7 @@ export async function boot():Promise<void>{
       clearHeldButtons();
       head.hold(null);
       clock.pause();
+      clearDecisionPanel();
       const result=runtime!.finish(outcome);
       const decided=decision?.result?decisionReport(decision.result):null;
       if(decided){
@@ -1034,7 +1035,7 @@ export async function boot():Promise<void>{
       }
       renderResults(result,id=>events.events.find(e=>e.id===id)?.time,saved,store.kind,saveFailed,result.mockTest&&!decided?sheetExtras(result):null);
       if(decided){
-        byId('results-title').textContent=decided.practice?`Practice: ${decided.challenges[0]?.title??''}`:`Decision mock test: ${decided.passed?'PASS':'FAIL'}`;
+        byId('results-title').textContent=decided.practice?`Practice: ${decided.challenges[0]?.title??''}`:`Scenarios: ${decided.passed?'PASS':'FAIL'}`;
         byId('results-summary').textContent=`${decided.minor} minor · ${decided.serious} serious · ${decided.dangerous} dangerous`;
         renderDecisionResults(byId('results-sheet'),decided,practiseDecision);
       }
@@ -1866,18 +1867,20 @@ export async function boot():Promise<void>{
     'moving-off':{scenario:'moving-off-safely',intro:'moving-off-intro'}
   };
   let chosen:{scenario:string;intro?:string}|null=null;
-  // Home screen: three cards, Free Drive, Guided Practice (lessons and drills) and Mock Tests; each opens the places
+  // Home screen: Scenarios (the app's, on their own screen), then Mock Tests, Guided Practice (lessons and drills) and Free Drive; each of those three opens the places
   // to drive it (any test centre or postcode), with the level.
   let driveMode:'test'|'free'|'lesson'='free';
   const PLACE_TITLE={free:'Free Drive',lesson:'Guided Practice',test:'Mock Tests'} as const;
-  const showHome=(mode:typeof driveMode|null)=>{
+  /** `scenarios`: the Scenarios card's own screen (the decision routes, driven as a mock test is paid for). */
+  const showHome=(mode:typeof driveMode|null,scenarios=false)=>{
     if(mode)driveMode=mode;
     byId('home-main').hidden=mode!==null;byId('place-list').hidden=mode===null;
-    byId('place-title').textContent=mode?PLACE_TITLE[mode]:'';
+    byId('place-title').textContent=scenarios?'Scenarios':mode?PLACE_TITLE[mode]:'';
+    byId('place-list').classList.toggle('scenarios',scenarios);byId('place-drive').hidden=scenarios;
     byId('drills').hidden=mode!=='lesson';
-    byId('decision-tests').hidden=mode!=='test';
+    byId('decision-tests').hidden=!scenarios;
     byId('exercise-list').scrollIntoView({block:'start'});
-    if(mode)setTimeout(()=>{if(!byId('place-list').hidden)tutorial.startOnce('place',PLACE_TOUR)},300);
+    if(mode)setTimeout(()=>{if(byId('place-list').hidden)return;if(byId('place-drive').hidden)tutorial.startOnce('scenarios',SCENARIOS_TOUR);else tutorial.startOnce('place',PLACE_TOUR)},300);
   };
   // ?scene=<id>: a scene built in advance (public/scenes/) opens once a mode is chosen, in that mode (the wide
   // Brentwood area, before it replaces the centre's own).
@@ -1887,6 +1890,7 @@ export async function boot():Promise<void>{
     if(sceneAsked&&/^[a-z0-9-]+$/.test(sceneAsked))void openArea({label:'',lat:0,lon:0,scene:sceneAsked,testCentre:true});
   });
   byId('place-back').addEventListener('click',()=>showHome(null));
+  document.querySelector<HTMLButtonElement>('[data-scenarios]')!.addEventListener('click',()=>showHome('test',true));
   // The menu: everything else on the home screen (tutorial, words, help, theme, text size, full screen, about).
   const menu=byId('home-menu'),menuToggle=byId('menu-toggle');
   const openMenu=(open:boolean)=>{menu.hidden=!open;menuToggle.setAttribute('aria-expanded',String(open))};
@@ -1961,7 +1965,7 @@ export async function boot():Promise<void>{
     byId('exercise-detail').hidden=!chosen;
     const lessons=!!chosen&&!!entry?.lesson&&chosen.scenario===entry.lesson;
     lessonList.hidden=!lessons;lessonBack.hidden=true;byId('exercise-briefing').hidden=false;
-    startButton.disabled=false;startButton.textContent='Start practice';
+    startButton.disabled=false;startButton.textContent='Start practice';byId('exercise-back').textContent='← All exercises';
     if(!chosen)return;
     const scenario=scenarios.get(chosen.scenario)!;
     byId('exercise-title').textContent=scenario.title;
@@ -2111,6 +2115,8 @@ export async function boot():Promise<void>{
   const start=(scenarioId:string,options:{familiarisation?:boolean}={})=>{
     if(session.state!=='ready')return;
     runtime?.dispose();
+    // (Nothing left over from a decision test left mid-decision: its panel and its picture.)
+    clearDecisionPanel();
     const scenario=scenarios.get(scenarioId)!;
     useLocation(scenario.locationId);
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
@@ -2392,6 +2398,8 @@ export async function boot():Promise<void>{
     aimCamera(frame.yaw,frame.pitch,frame.shift);
   };
   let lookTimer=0;
+  /** The decision panel put away, with its picture and the look it was holding. */
+  const clearDecisionPanel=()=>{clearTimeout(lookTimer);decisionFrame=null;decisionPanel.hide()};
   /** An observation pressed while paused: the camera turns to what it sees (or the mirror view), then back. */
   const decisionLook=(action:string)=>{
     const look=ACTION_LOOK[action];
@@ -2409,7 +2417,8 @@ export async function boot():Promise<void>{
   };
   const decisionPanel=new DecisionPanel({
     look:decisionLook,
-    submit:sequence=>decision!.runner.submit(sequence),
+    replay:instruction=>examinerVoice.say(instruction,true),
+    submit:sequence=>decision?decision.runner.submit(sequence):null,
     continue:()=>decision?.runner.continue()
   });
   const decisionScene:RunnerScene={
@@ -2506,7 +2515,8 @@ export async function boot():Promise<void>{
     // (No label: the scene's own name, which the pack is checked against.)
     const id=await openArea({label:'',lat:0,lon:0,scene:route.scene,testCentre:true,
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
-    if(id){decisionAsked=route;decisionLocation=id}
+    // (The start button as the Driving Practice app words it.)
+    if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{
     const route=DECISION_ROUTES.find(r=>r.id===b.dataset['decisionRoute']);

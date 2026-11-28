@@ -52,7 +52,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'morden-london-1',
   title:'Morden route 1',
   scene:'morden-route-1',
-  briefing:'Morden route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Morden route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-765,z:154.6,headingDeg:303},
   // The test centre's service road, Tudor Drive, Sutton Common Road, Forest Road, Love Lane, Glastonbury Road, Reigate
   // Avenue, Sutton Common Road, Woodstock Avenue, Elm Road West, Epsom Road and back into the service road.

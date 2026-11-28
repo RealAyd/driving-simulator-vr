@@ -51,7 +51,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
   id:'sheffield-middlewood-road-1',
   title:'Sheffield (Middlewood Road) route 1',
   scene:'sheffield-middlewood-road-route-1',
-  briefing:'Sheffield (Middlewood Road) route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nBased on the roads round this test centre. Your test route may differ. Built from OpenStreetMap data; the app\'s assessment, not a DVSA result.',
+  briefing:'Sheffield (Middlewood Road) route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nBased on the roads round this test centre. Your test route may differ. Built from OpenStreetMap data; the app\'s assessment, not a DVSA result.',
   start:{x:-71.8,z:-616.6,headingDeg:144.8},
   // The test centre's car park, Winn Gardens, Middlewood Road, Langsett Avenue, Worrall Road, Wadsley Lane (pulling up
   // and moving off), Dixon Road, Middlewood Road over the crossing and through the Leppings Lane and Catch Bar Lane

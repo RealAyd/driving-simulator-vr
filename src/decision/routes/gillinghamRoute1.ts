@@ -50,7 +50,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'gillingham-1',
   title:'Gillingham route 1',
   scene:'gillingham-route-1',
-  briefing:'Gillingham route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Gillingham route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:354.62,z:823.13,headingDeg:278.66},
   // The test centre's way out, Courteney Road, the Tesco roundabout, the Bowaters roundabout, Sovereign Boulevard, the
   // Will Adams Roundabout, Ito Way, the Cornwallis Roundabout, Beechings Way, Featherby Road, Sovereign Boulevard, the

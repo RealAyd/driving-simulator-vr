@@ -51,7 +51,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'upton-1',
   title:'Upton: the Greasby Road roundabout and Leeswood Road',
   scene:'upton-route-1',
-  briefing:'Upton, the Greasby Road roundabout and Leeswood Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Upton, the Greasby Road roundabout and Leeswood Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-161,z:264.6,headingDeg:94},
   // Arrowe Park Road, the Upton roundabout, the Upton Bypass, the Greasby Road roundabout, Old Greasby Road, Arrowe
   // Park Road south, the Upton roundabout again, Upton Road, Houghton Road, Leeswood Road, and back into the test

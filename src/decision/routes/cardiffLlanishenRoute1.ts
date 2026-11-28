@@ -53,7 +53,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   id:'cardiff-llanishen-1',
   title:'Cardiff (Llanishen): Caerphilly Road and Heath',
   scene:'cardiff-llanishen-route-1',
-  briefing:'Cardiff (Llanishen), Caerphilly Road and Heath: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Cardiff (Llanishen), Caerphilly Road and Heath: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:229.09,z:-362.78,headingDeg:356.87},
   // Lambourne Crescent, Parc Tŷ Glas, Tŷ Glas Avenue, Tŷ Glas Road, the Morrisons roundabout, Caerphilly Road, the
   // Birchgrove lights, Heathwood Road, Cefn Carnau Road, St Isan Road, Heathway, Maes-y-coed Road, Caerphilly Road, the

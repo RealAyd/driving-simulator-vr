@@ -55,7 +55,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'grantham-somerby-1',
   title:'Grantham (Somerby) route 1',
   scene:'grantham-somerby-route-1',
-  briefing:'Grantham (Somerby) route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Grantham (Somerby) route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:55.1,z:840,headingDeg:178},
   // The airfield site's road and way out, Somerby Hill, Bridge End Road, Harrowby Road, Beacon Lane, New Beacon Road, the
   // mini-roundabout, Uplands Drive, Tennyson Avenue, Shelley Avenue, Harrowby Lane, back by New Beacon Road, Beacon Lane

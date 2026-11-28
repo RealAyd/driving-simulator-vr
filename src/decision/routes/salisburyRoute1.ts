@@ -48,7 +48,7 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'salisbury-1',
   title:'Salisbury route 1',
   scene:'salisbury-route-1',
-  briefing:'Salisbury route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Salisbury route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-270.7,z:598.6,headingDeg:115},
   // Rougemont Close, Manor Road, Fairview Road, Kelsey Road, Bourne Avenue, St Mark's Roundabout, St Mark's Avenue,
   // Bishopdown Road, Denison Rise (pulling up and moving off), Barrington Road, London Road, St Mark's Roundabout,

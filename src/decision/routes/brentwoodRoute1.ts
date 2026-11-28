@@ -39,7 +39,7 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'brentwood-1',
   title:'Brentwood route 1',
   scene:'brentwood-routes',
-  briefing:'Brentwood route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Brentwood route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:493.9,z:12.1,headingDeg:98},
   // Warley Hill, Kings Road past the station, the High Street lights (right), Wilson's Corner, Ingrave Road, Queen's
   // Road, Rose Valley, King Edward Road, Kings Road and back down Warley Hill into the test centre.

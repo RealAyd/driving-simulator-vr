@@ -52,7 +52,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'birmingham-south-yardley-1',
   title:'South Yardley: Gilbertstone Avenue and Barn Lane',
   scene:'birmingham-south-yardley-route-1',
-  briefing:'South Yardley, Gilbertstone Avenue and Barn Lane: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'South Yardley, Gilbertstone Avenue and Barn Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-348.83,z:-194.01,headingDeg:97.95},
   // The test centre's way out, Clay Lane, the Gilbertstone Avenue mini-roundabout, Gilbertstone Avenue (kept on it to
   // the lights, not by Gotham Road), Coventry Road, Clay Lane back south past the test centre, the Woodcock Lane North

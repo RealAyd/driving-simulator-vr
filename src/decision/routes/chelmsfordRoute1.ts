@@ -51,7 +51,7 @@ export const CHELMSFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chelmsford-1',
   title:'Chelmsford route 1',
   scene:'chelmsford-route-1',
-  briefing:'Chelmsford route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chelmsford route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-504.6,z:23.1,headingDeg:14.5},
   // Cromar Way, Waterhouse Lane, Westway, the Britvic Roundabout, London Road, the Miami Roundabout, Moulsham Street,
   // St John's Road, Mildmay Road, Hamlet Road (pulling up and moving off), Moulsham Street, Southborough Road, New London Road, Writtle Road,

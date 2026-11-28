@@ -52,7 +52,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'hendon-london-1',
   title:'Hendon route 1',
   scene:'hendon-london-route-1',
-  briefing:'Hendon route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Hendon route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-532.4,z:-461.4,headingDeg:181.8},
   // Aviation Drive, Caversham Road, Aerodrome Road, Greyhound Hill, Church End, The Burroughs, Watford Way, Aerodrome
   // Road, the Grahame Park Way roundabout, Grahame Park Way, Heritage Avenue, Boulevard Drive and back up Aviation Drive.

@@ -50,7 +50,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'chelmsford-2',
   title:'Chelmsford route 2',
   scene:'chelmsford-route-2',
-  briefing:'Chelmsford route 2: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chelmsford route 2: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:150.4,z:1136.3,headingDeg:14.5},
   // Cromar Way, Waterhouse Lane, Rainsford Lane, Primrose Hill, Rainsford Road, Roxwell Road, Chignal Road, Melbourne
   // Avenue, North Avenue, Kings Road, Park Avenue, Rainsford Road, Rainsford Lane, Waterhouse Lane and back along

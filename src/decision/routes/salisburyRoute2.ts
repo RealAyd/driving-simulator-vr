@@ -47,7 +47,7 @@ export const SALISBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'salisbury-2',
   title:'Salisbury route 2',
   scene:'salisbury-route-2',
-  briefing:'Salisbury route 2: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Salisbury route 2: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:179.1,z:-181.6,headingDeg:115},
   // Rougemont Close, Manor Road, Kelsey Road (pulling up and moving off), Rampart Road, Milford Street, New Canal, High
   // Street, Silver Street, Minster Street, Castle Street, Castle Roundabout, Churchill Way North, St Mark's Roundabout,

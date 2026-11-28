@@ -41,7 +41,7 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'brentwood-2',
   title:'Brentwood route 2',
   scene:'brentwood-routes',
-  briefing:'Brentwood route 2: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Brentwood route 2: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:493.9,z:12.1,headingDeg:98},
   // Warley Hill, Crescent Road, Kavanaghs Road, London Road west, Mascalls Lane, the Eagle Way crossroads and back up
   // Warley Hill into the test centre.

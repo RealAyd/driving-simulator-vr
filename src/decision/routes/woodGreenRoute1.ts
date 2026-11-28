@@ -52,7 +52,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'wood-green-london-1',
   title:'Wood Green: Lordship Lane and Tower Gardens',
   scene:'wood-green-london-route-1',
-  briefing:'Wood Green, Lordship Lane and Tower Gardens: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Wood Green, Lordship Lane and Tower Gardens: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-741.6,z:24.5,headingDeg:65},
   // The test centre's car park and way in, Lordship Lane east, Awlfield Avenue, Risley Avenue, Kevelioc Road, Lordship
   // Lane west and back into the test centre. (The last two points are off the way in and the car park aisle, on the side
