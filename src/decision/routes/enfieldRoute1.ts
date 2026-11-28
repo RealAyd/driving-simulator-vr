@@ -55,7 +55,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'enfield-innova-1',
   title:'Enfield: Ordnance Road and Hertford Road',
   scene:'enfield-innova-route-1',
-  briefing:'Enfield, Ordnance Road and Hertford Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Enfield, Ordnance Road and Hertford Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:689.7,z:-269,headingDeg:277},
   // The test centre's way in, Solar Way, Innova Way, Mollison Avenue, Ordnance Road, Hertford Road, Totteridge Road,
   // Mandeville Road, Hertford Road, Mollison Avenue, the Mollison Avenue roundabout, Solar Way and back into the centre.

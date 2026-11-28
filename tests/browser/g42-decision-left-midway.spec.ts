@@ -7,10 +7,10 @@ test('G42: a decision test left mid-decision, then a normal mock test: no decisi
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width:844,height:390});
-  await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive'])localStorage.setItem(k,'1')}catch{}});
+  await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios'])localStorage.setItem(k,'1')}catch{}});
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
-  await page.click('[data-challenges]');
+  await page.click('[data-scenarios]');
   await page.click('[data-decision-route="brentwood-1"]');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
   await page.click('#start-practice');

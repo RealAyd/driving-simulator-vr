@@ -50,7 +50,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   id:'loughborough-1',
   title:'Loughborough route 1',
   scene:'loughborough-route-1',
-  briefing:'Loughborough route 1: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Loughborough route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:427.9,z:-1187.9,headingDeg:184},
   // The test centre's car park, Gordon Road, Station Boulevard, Nottingham Road, Queen's Road, Leicester Road,
   // Southfield Road, Park Road, Epinal Way, Forest Road, Woodgate, Leicester Road, King Street, Queen's Road, Nottingham

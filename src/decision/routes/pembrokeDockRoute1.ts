@@ -53,7 +53,7 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   id:'pembroke-dock-1',
   title:'Pembroke Dock: Bush Street and London Road',
   scene:'pembroke-dock-route-1',
-  briefing:'Pembroke Dock, Bush Street and London Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Pembroke Dock, Bush Street and London Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-924.14,z:-180.73,headingDeg:194.12},
   // Admiralty Way, Melville Terrace, Melville Street, Market Street, Market Place, Albion Square, Albion Road, Bush Street,
   // Ferry Lane, London Road (the Waterloo roundabout), the Pier Road roundabout, Water Street, Dimond Street, Queen

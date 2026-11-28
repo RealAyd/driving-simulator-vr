@@ -11,6 +11,8 @@ const LEVEL:Record<string,string>={minor:'Minor',serious:'Serious',dangerous:'Da
 export interface DecisionPanelHooks{
   /** An observation button was pressed: show what it sees (the camera turns there for a moment). */
   look(action:string):void;
+  /** The examiner's instruction said again. */
+  replay(instruction:string):void;
   /** Marks the order chosen; null: no decision test is running any more (the panel is left over), nothing marked. */
   submit(sequence:readonly string[]):StageVerdict|null;
   continue():void;
@@ -34,6 +36,7 @@ export class DecisionPanel{
     byId('decision-yes').addEventListener('click',()=>this.submit());
     byId('decision-continue').addEventListener('click',()=>{this.hide();this.hooks.continue()});
     // Hidden to see the whole road while paused; the tab on the left brings it back.
+    byId('decision-replay').addEventListener('click',()=>{if(this.at)this.hooks.replay(this.at.challenge.instruction)});
     byId('decision-minimise').addEventListener('click',()=>this.minimise(true));
     byId('decision-expand').addEventListener('click',()=>this.minimise(false));
   }
@@ -49,8 +52,8 @@ export class DecisionPanel{
 
   show(at:PausedAt,practice:boolean):void{
     this.at=at;this.practice=practice;this.sequence=[];
-    byId('decision-step').textContent=practice?'Practice':`Challenge ${at.index+1} of ${at.of}`;
-    byId('decision-instruction').textContent=at.challenge.instruction;
+    byId('decision-step').textContent=practice?'Practice':`Scenario ${at.index+1} of ${at.of}`;
+    byId('decision-instruction').textContent=`“${at.challenge.instruction}”`;
     byId('decision-state').textContent=at.place.state;
     byId('decision-confirm').hidden=true;byId('decision-after').hidden=true;byId('decision-choose').hidden=false;
     const buttons=byId('decision-buttons');

@@ -52,7 +52,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'isleworth-fleming-way-1',
   title:'Isleworth: Twickenham Road and Whitton Dene',
   scene:'isleworth-fleming-way-route-1',
-  briefing:'Isleworth, Twickenham Road and Whitton Dene: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Isleworth, Twickenham Road and Whitton Dene: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:241.81,z:-436.47,headingDeg:352.06},
   // Fleming Way, Worton Road, Twickenham Road, Mogden Lane, the Mogden Lane roundabout, Whitton Dene, Hall Road, Eaton
   // Road, Ellerdine Road, Tudor Road, Heath Road, Worton Road and back into Fleming Way.

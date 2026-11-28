@@ -50,7 +50,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'kettering-1',
   title:'Kettering: Pytchley Road and Patrick Road',
   scene:'kettering-route-1',
-  briefing:'Kettering, Pytchley Road and Patrick Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Kettering, Pytchley Road and Patrick Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:3.5,z:31,headingDeg:340},
   // The test centre's way out, Orion Way, the Orion Way roundabout, the Pytchley Road roundabout, Pytchley Road north,
   // Patrick Road, Northumberland Road, Sussex Road, Patrick Road, Pytchley Road south, the roundabout again, and Orion

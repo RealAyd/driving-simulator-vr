@@ -54,7 +54,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'tottenham-1',
   title:'Tottenham: the A10 and Wilbury Way',
   scene:'tottenham-route-1',
-  briefing:'Tottenham, the A10 and Wilbury Way: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Tottenham, the A10 and Wilbury Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:332.93,z:450.92,headingDeg:179.37},
   // Selby Road, Oak Avenue, Weir Hall Road, White Hart Lane, the A10 north, Wilbury Way, Weir Hall Road, Weir Hall
   // Avenue, the A10 south, White Hart Lane, and back up Selby Road.

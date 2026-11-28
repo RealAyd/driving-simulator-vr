@@ -50,7 +50,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   id:'chesterfield-1',
   title:'Chesterfield: Highfield Lane and Tapton View Road',
   scene:'chesterfield-route-1',
-  briefing:'Chesterfield, Highfield Lane and Tapton View Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Chesterfield, Highfield Lane and Tapton View Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:405,z:456.4,headingDeg:86},
   // Approach Road, Sheffield Road, the Sheffield Road roundabout, Peveril Road, Highfield Lane, Newbold Road, Tapton View
   // Road, Sheffield Road and back into Approach Road.

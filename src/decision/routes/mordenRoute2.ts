@@ -47,7 +47,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'morden-london-2',
   title:'Morden route 2',
   scene:'morden-route-2',
-  briefing:'Morden route 2: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Morden route 2: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:464.95,z:527.2,headingDeg:233},
   // The test centre's service road, Tudor Drive, the Beverley roundabout, Grand Drive, Cannon Hill Lane, Churston Drive,
   // Hillcross Avenue, the Beverley roundabout and back down Tudor Drive to the test centre's way out.

@@ -44,7 +44,7 @@ export function renderDecisionResults(target:HTMLElement,report:DecisionReport,p
       item.append(el('p',d.explain,'decision-right'));
       card.append(item);
     }
-    const again=el('button',report.practice?'Practise it again':'Practise this challenge','decision-practise');
+    const again=el('button',report.practice?'Practise it again':'Practise this scenario','decision-practise');
     again.type='button';
     again.addEventListener('click',()=>practise(c.index));
     card.append(again);

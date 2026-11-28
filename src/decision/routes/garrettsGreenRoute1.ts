@@ -54,7 +54,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   id:'birmingham-garretts-green-1',
   title:'Garretts Green: Meadway and The Radleys',
   scene:'birmingham-garretts-green-route-1',
-  briefing:'Garretts Green, Meadway and The Radleys: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Garretts Green, Meadway and The Radleys: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:251.32,z:-53.87,headingDeg:219.34},
   // The test centre's way out, Granby Avenue, Garretts Green Lane, the Meadway roundabout, Meadway, Mackadown Lane (under
   // the low bridge), The Radleys, the Church Road roundabout, Sheldon Heath Road, Kenmure Road, Admington Road,
