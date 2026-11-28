@@ -2478,7 +2478,7 @@ export async function boot():Promise<void>{
     setBehind(true);
     aimCamera(0,null);
   };
-  /** Skip ahead: behind a short fade the car is put before the next challenge (or the end), and traffic brought in round it. */
+  /** Skip ahead: behind a short fade the car is put before the next scenario (or the end), and traffic brought in round it. */
   const skipButton=byId<HTMLButtonElement>('skip-ahead'),skipFade=byId('skip-fade');
   let skipping=false;
   const skipAhead=()=>{

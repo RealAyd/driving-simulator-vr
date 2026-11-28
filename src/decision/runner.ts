@@ -125,7 +125,7 @@ const SKIP_MIN=80,SKIP_LEAD=30,SKIP_END=70;
  * the car is this far along. */
 const START_JOIN=22,START_RADIUS=24,START_CLEAR=45;
 /** Said between challenges more than ANNOUNCE_AFTER metres apart, and on the way back at the end. */
-export const TO_NEXT='Driving to the next challenge.',BACK_TO_CENTRE='Driving back to the test centre.';
+export const TO_NEXT='Driving to the next scenario.',BACK_TO_CENTRE='Driving back to the test centre.';
 const ANNOUNCE_AFTER=150;
 /** Stopped at red lights with no one crossing, they change after this long (seconds). */
 const RED_AT_LINE=2.5;
