@@ -1033,7 +1033,7 @@ export async function boot():Promise<void>{
       }
       renderResults(result,id=>events.events.find(e=>e.id===id)?.time,saved,store.kind,saveFailed,result.mockTest&&!decided?sheetExtras(result):null);
       if(decided){
-        byId('results-title').textContent=decided.practice?`Practice: ${decided.challenges[0]?.title??''}`:`Decision mock test: ${decided.passed?'PASS':'FAIL'}`;
+        byId('results-title').textContent=decided.practice?`Practice: ${decided.challenges[0]?.title??''}`:`Challenges: ${decided.passed?'PASS':'FAIL'}`;
         byId('results-summary').textContent=`${decided.minor} minor · ${decided.serious} serious · ${decided.dangerous} dangerous`;
         renderDecisionResults(byId('results-sheet'),decided,practiseDecision);
       }
@@ -1865,18 +1865,20 @@ export async function boot():Promise<void>{
     'moving-off':{scenario:'moving-off-safely',intro:'moving-off-intro'}
   };
   let chosen:{scenario:string;intro?:string}|null=null;
-  // Home screen: three cards, Free Drive, Guided Practice (lessons and drills) and Mock Tests; each opens the places
+  // Home screen: Challenges (the app's, on their own screen), then Mock Tests, Guided Practice (lessons and drills) and Free Drive; each of those three opens the places
   // to drive it (any test centre or postcode), with the level.
   let driveMode:'test'|'free'|'lesson'='free';
   const PLACE_TITLE={free:'Free Drive',lesson:'Guided Practice',test:'Mock Tests'} as const;
-  const showHome=(mode:typeof driveMode|null)=>{
+  /** `challenges`: the Challenges card's own screen (the decision routes, driven as a mock test is paid for). */
+  const showHome=(mode:typeof driveMode|null,challenges=false)=>{
     if(mode)driveMode=mode;
     byId('home-main').hidden=mode!==null;byId('place-list').hidden=mode===null;
-    byId('place-title').textContent=mode?PLACE_TITLE[mode]:'';
+    byId('place-title').textContent=challenges?'Challenges':mode?PLACE_TITLE[mode]:'';
+    byId('place-list').classList.toggle('challenges',challenges);byId('place-drive').hidden=challenges;
     byId('drills').hidden=mode!=='lesson';
-    byId('decision-tests').hidden=mode!=='test';
+    byId('decision-tests').hidden=!challenges;
     byId('exercise-list').scrollIntoView({block:'start'});
-    if(mode)setTimeout(()=>{if(!byId('place-list').hidden)tutorial.startOnce('place',PLACE_TOUR)},300);
+    if(mode&&!challenges)setTimeout(()=>{if(!byId('place-list').hidden&&!byId('place-drive').hidden)tutorial.startOnce('place',PLACE_TOUR)},300);
   };
   // ?scene=<id>: a scene built in advance (public/scenes/) opens once a mode is chosen, in that mode (the wide
   // Brentwood area, before it replaces the centre's own).
@@ -1886,6 +1888,7 @@ export async function boot():Promise<void>{
     if(sceneAsked&&/^[a-z0-9-]+$/.test(sceneAsked))void openArea({label:'',lat:0,lon:0,scene:sceneAsked,testCentre:true});
   });
   byId('place-back').addEventListener('click',()=>showHome(null));
+  document.querySelector<HTMLButtonElement>('[data-challenges]')!.addEventListener('click',()=>showHome('test',true));
   // The menu: everything else on the home screen (tutorial, words, help, theme, text size, full screen, about).
   const menu=byId('home-menu'),menuToggle=byId('menu-toggle');
   const openMenu=(open:boolean)=>{menu.hidden=!open;menuToggle.setAttribute('aria-expanded',String(open))};

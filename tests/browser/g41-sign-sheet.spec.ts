@@ -9,7 +9,7 @@ test('G41: a route with many signs draws them on a sheet a phone can show',async
   await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive'])localStorage.setItem(k,'1')}catch{}});
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
-  await page.click('[data-drive-mode=test]');
+  await page.click('[data-challenges]');
   await page.click('[data-decision-route="tottenham-1"]');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
   const s=await page.evaluate(()=>(window as any).__drivingPractice.signage()) as {sheet:{width:number;height:number;scale:number};panels:unknown[]};

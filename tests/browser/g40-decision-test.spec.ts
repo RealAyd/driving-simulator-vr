@@ -11,7 +11,13 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive'])localStorage.setItem(k,'1')}catch{}});
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  // (Their own card and screen: not among the mock tests.)
   await page.click('[data-drive-mode=test]');
+  await expect(page.locator('#decision-tests')).toBeHidden();
+  await page.click('#place-back');
+  await page.click('[data-challenges]');
+  await expect(page.locator('#place-title')).toHaveText('Challenges');
+  await expect(page.locator('#place-drive')).toBeHidden();
   await page.click('[data-decision-route="brentwood-1"]');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
   await page.click('#start-practice');
@@ -65,7 +71,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   else await expect(page.locator('#skip-ahead')).toBeHidden();
   console.log(`G40 ${skip?'with skips':'no skips'}: ${Math.round(await page.evaluate(()=>(window as any).__drivingPractice.simTime()))} s driven, skips ${await page.evaluate(()=>(window as any).skips??0)}`);
   await expect(page.locator('#screen-results')).toBeVisible({timeout:60_000});
-  await expect(page.locator('#results-title')).toHaveText('Decision mock test: FAIL');
+  await expect(page.locator('#results-title')).toHaveText('Challenges: FAIL');
   await expect(page.locator('#results-summary')).toHaveText('1 minor · 0 serious · 1 dangerous');
   // The signal before the mirrors stays marked although the mirrors came after.
   await expect(page.locator('.decision-faults')).toContainText(['Pulled out in front of the silver car','Signalled before the mirrors']);

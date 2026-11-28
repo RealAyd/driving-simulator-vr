@@ -10,7 +10,7 @@ test('G42: a decision test left mid-decision, then a normal mock test: no decisi
   await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive'])localStorage.setItem(k,'1')}catch{}});
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
-  await page.click('[data-drive-mode=test]');
+  await page.click('[data-challenges]');
   await page.click('[data-decision-route="brentwood-1"]');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
   await page.click('#start-practice');
@@ -20,6 +20,8 @@ test('G42: a decision test left mid-decision, then a normal mock test: no decisi
   await expect(page.locator('#screen-results')).toBeVisible();
   await expect(page.locator('#decision-panel')).toBeHidden();
   await page.click('#menu-button');
+  await page.click('#place-back');
+  await page.click('[data-drive-mode=test]');
   await page.click('[data-exercise=goodmayes]');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
   await page.click('#start-practice');
