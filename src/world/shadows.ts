@@ -9,17 +9,36 @@ import type {QualityProfile} from '../engine/quality';
  * smaller map; `?shadows=0` turns shadows off (to compare cost).
  */
 const HALF=38;
+/** How often the shadow map is redrawn (frames): every second frame, half the cost. */
+const EVERY=2;
+
+/**
+ * Where the sun's shadow camera sits to centre the map on (x, z): moved only by whole shadow-map pixels across the
+ * sun's view, so a shadow edge stays on the same pixels as the car moves instead of crawling along them.
+ */
+export function sunPosition(x:number,z:number,dir:{x:number;y:number;z:number},texel:number):{x:number;y:number;z:number}{
+  const dl=Math.hypot(dir.x,dir.y,dir.z)||1,d={x:dir.x/dl,y:dir.y/dl,z:dir.z/dl};
+  // The sun's view: across (right), up, and along its direction (straight overhead: any across will do).
+  const rl=Math.hypot(d.z,d.x),r=rl>1e-6?{x:d.z/rl,y:0,z:-d.x/rl}:{x:1,y:0,z:0};
+  const u={x:d.y*r.z-d.z*r.y,y:d.z*r.x-d.x*r.z,z:d.x*r.y-d.y*r.x};
+  const dot=(a:{x:number;y:number;z:number})=>a.x*x+a.z*z;
+  const a=Math.round(dot(r)/texel)*texel,b=Math.round(dot(u)/texel)*texel,t=dot(d)-130;
+  return {x:r.x*a+u.x*b+d.x*t,y:r.y*a+u.y*b+d.y*t,z:r.z*a+u.z*b+d.z*t};
+}
 /** Never cast: flat ground surfaces and pads, markings, signs, sky, mirror glass (they would add draw calls for no visible shadow). */
 const NO_CAST=/^(sky-dome|verge|streetscape-detail|town-area|signage|merged-(tarmac|pavement|kerb|road-white|grass)|carriageway-|pavement-|kerb-|marking-|mirror-|.*-giveway-|.*-stripe-|.*-zigzag-|.*-stud-|.*-stop-|rb\d-(surface|disc)|exercise-guide)/;
 
 export class SunShadows{
   private readonly generator:ShadowGenerator;
   private sweep=0;
+  private frame=0;
+  private readonly texel:number;
   /** Parts that cast but never receive (the cockpit would otherwise sit in its own roof's shadow). */
   private readonly castOnly:TransformNode[]=[];
 
   constructor(private readonly scene:Scene,private readonly sun:DirectionalLight,quality:QualityProfile){
     const size=quality.id==='phone'?1024:2048;
+    this.texel=2*HALF/size;
     sun.autoUpdateExtends=false;
     sun.orthoLeft=-HALF;sun.orthoRight=HALF;sun.orthoTop=HALF;sun.orthoBottom=-HALF;
     sun.shadowMinZ=1;sun.shadowMaxZ=260;
@@ -31,15 +50,20 @@ export class SunShadows{
     // Shade keeps some of the sun's light too: soft daylight shadows, not black ones.
     this.generator.setDarkness(.3);
     const map=this.generator.getShadowMap()!;
-    // Every second frame: half the cost; at 30 mph a shadow lags under 0.2 m.
-    map.refreshRate=2;
+    // Redrawn when the sun is moved (`follow`, every second frame): half the cost. The sun moves only then, so the
+    // map and the sun's position always agree: moved between redraws, the shadows jumped back and forth each frame
+    // (plain to see at a phone's 10 to 15 frames a second).
+    map.refreshRate=0;
     map.renderListPredicate=(mesh:AbstractMesh)=>mesh.isEnabled()&&mesh.isVisible&&!NO_CAST.test(mesh.name);
   }
 
   /** Once a frame: centre the shadow map on the car; now and then, let new meshes receive shadows. */
   follow(x:number,z:number,dt:number):void{
-    const d=this.sun.direction;
-    this.sun.position.set(x-d.x*130,-d.y*130,z-d.z*130);
+    if(this.frame++%EVERY===0){
+      const p=sunPosition(x,z,this.sun.direction,this.texel);
+      this.sun.position.set(p.x,p.y,p.z);
+      this.generator.getShadowMap()!.resetRefreshCounter();
+    }
     if((this.sweep-=dt)>0)return;
     this.sweep=1;
     for(const m of this.scene.meshes)

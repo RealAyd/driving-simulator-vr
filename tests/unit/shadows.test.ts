@@ -1,0 +1,38 @@
+import {describe,expect,it} from 'vitest';
+import {sunPosition} from '../../src/world/shadows';
+
+const sun={x:-.4,y:-1,z:-.35};
+const unit=(()=>{const l=Math.hypot(sun.x,sun.y,sun.z);return {x:sun.x/l,y:sun.y/l,z:sun.z/l}})();
+const across={x:unit.z/Math.hypot(unit.x,unit.z),y:0,z:-unit.x/Math.hypot(unit.x,unit.z)};
+const up={x:unit.y*across.z-unit.z*across.y,y:unit.z*across.x-unit.x*across.z,z:unit.x*across.y-unit.y*across.x};
+const dot=(a:{x:number;y:number;z:number},b:{x:number;y:number;z:number})=>a.x*b.x+a.y*b.y+a.z*b.z;
+const TEXEL=76/1024;
+
+describe('the sun\'s shadow camera follows the car',()=>{
+  it('130 m back along the sun\'s direction from the car, as before (with pixels too small to matter)',()=>{
+    for(const [x,z] of [[0,0],[12.3,-40.7],[-310,95]]){
+      const p=sunPosition(x!,z!,sun,1e-9);
+      expect(p.x).toBeCloseTo(x!-unit.x*130,5);expect(p.y).toBeCloseTo(-unit.y*130,5);expect(p.z).toBeCloseTo(z!-unit.z*130,5);
+    }
+  });
+  it('moves only by whole shadow-map pixels across the sun\'s view, so shadow edges do not crawl',()=>{
+    for(let i=0;i<200;i++){
+      const p=sunPosition(i*.137-9,i*-.071+4,sun,TEXEL);
+      for(const axis of [across,up]){const k=dot(p,axis)/TEXEL;expect(Math.abs(k-Math.round(k))).toBeLessThan(1e-6)}
+    }
+  });
+  it('stays put for movements under half a pixel, and the map stays centred within one pixel of the car',()=>{
+    const a=sunPosition(5,5,sun,TEXEL),b=sunPosition(5+TEXEL*.2,5,sun,TEXEL);
+    // (Along the sun's own direction it may slide: that moves nothing on the map.)
+    for(const axis of [across,up])expect(dot(b,axis)).toBeCloseTo(dot(a,axis),9);
+    for(const [x,z] of [[3.21,-7.7],[100.05,42.9]]){
+      const p=sunPosition(x!,z!,sun,TEXEL),c={x:x!,y:0,z:z!};
+      for(const axis of [across,up])expect(Math.abs(dot(p,axis)-dot(c,axis))).toBeLessThanOrEqual(TEXEL/2+1e-9);
+    }
+  });
+  it('a sun straight overhead still gives a position',()=>{
+    const p=sunPosition(2,3,{x:0,y:-1,z:0},TEXEL);
+    expect(Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.z)).toBe(true);
+    expect(p.y).toBeCloseTo(130,5);
+  });
+});
