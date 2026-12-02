@@ -17,9 +17,10 @@ export const HOME_TOUR:readonly TourStep[]=[
   {target:'[data-drive-mode=free]',title:'Free Drive',text:'Drive anywhere at your own pace: any test centre or postcode. Nothing is marked.'},
   {target:'[data-drive-mode=lesson]',title:'Guided Practice',text:'Lessons with an instructor, one topic at a time, and short scored drills.'},
   {target:'[data-drive-mode=test]',title:'Mock Tests',text:'An examiner gives directions and marks you as on the real test.'},
+  {target:'.devices',title:'Phone, computer or VR headset',text:'On a phone: quick drills anywhere, on screen. On a computer: a bigger view. In a VR headset: the full experience, turning your head to check mirrors and look over your shoulder.'},
   {target:'#view-passes',title:'Passes',text:'After the free try, a pass keeps you driving.'},
   {target:'#account-chip',title:'Your account',text:'Sign in to keep your progress and your drives on any device.'},
-  {target:'#menu-toggle',title:'Menu',text:'Tutorial, words explained, help, light or dark, text size, full screen and keyboard controls.'}
+  {target:'#menu-toggle',title:'Menu',text:'Tutorial, words explained, ways to use it, help, light or dark, text size, full screen and keyboard controls.'}
 ];
 
 /** The places screen (after a card on the home screen): level, where to drive, and the drills. */

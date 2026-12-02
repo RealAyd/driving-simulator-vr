@@ -2069,6 +2069,8 @@ export async function boot():Promise<void>{
   session.onChange(()=>setTimeout(checkRotate,0));
   // Words explained, and text size.
   for(const id of ['words-home','words-briefing','words-results'])byId(id).addEventListener('click',()=>openGlossary());
+  // What each device gives you (also on the paywall, and in the home tour at first launch).
+  byId('ways-home').addEventListener('click',()=>byId<HTMLDialogElement>('ways-dialog').showModal());
   let textSize=loadTextSize();
   const showTextSize=()=>{applyTextSize(textSize);byId('text-size').setAttribute('aria-label',`Text size: ${textSize}. Tap to change`)};
   byId('text-size').addEventListener('click',()=>{textSize=textSize==='normal'?'large':textSize==='large'?'larger':'normal';showTextSize()});

@@ -277,6 +277,13 @@ html[data-theme="light"] .board-join button{color:#fff}
 .pack-list .price{flex:none;display:grid;justify-items:end;line-height:1.1}.pack-list .price b{font-size:22px;font-weight:800}.pack-list .price small{color:var(--soft);font-size:13px;font-weight:600}
 .pack-list button[data-pack=starter]{border-color:var(--accent);background:var(--accent-soft)}
 #screen-account[data-mode=paywall] .not-paywall{display:none}
+#screen-account:not([data-mode=paywall]) .only-paywall{display:none}
+.ways{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.ways li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start;text-align:left}
+.ways li span{grid-row:span 2;font-size:22px;line-height:1.2}.ways li b{font-size:15px}.ways li small{color:var(--soft);font-size:14px}
+.ways-dialog{width:min(92vw,460px);border:1px solid var(--line);border-radius:22px;padding:20px 22px;background:var(--surface-solid,#0d1321);color:var(--ink)}
+.ways-dialog::backdrop{background:rgba(0,0,0,.6)}.ways-dialog h2{margin:0 0 6px}.ways-dialog form{margin-top:14px;display:grid}
+html[data-theme="light"] .ways-dialog{background:#fff}
 .admin-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;border:1px solid var(--accent);border-radius:14px;padding:12px;margin:12px 0}
 .admin-tools label{display:grid;gap:4px;font-size:12.5px;font-weight:650;color:var(--soft)}
 .admin-hub{grid-column:1/-1;display:block;text-align:center;padding:11px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
@@ -706,7 +713,7 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
           <h1>Driving Practice</h1>
         </div>
         <div class="head-actions"><button id="account-chip" type="button" class="account-chip" hidden>Sign in</button><button id="menu-toggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="home-menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
-        <div id="home-menu" class="home-menu" hidden><button id="tutorial-home" type="button" class="tutorial-button">Tutorial</button><button id="words-home" type="button" class="tutorial-button">Words explained</button><a id="help-home" class="tutorial-button help-button" href="support.html" aria-label="Help and support"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Help</span></a><button id="theme-toggle" type="button" class="tutorial-button theme-toggle" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dark</span></button><button id="text-size" type="button" class="tutorial-button" aria-label="Text size: normal. Tap for larger text">A<span class="a2">A</span></button><button id="home-fullscreen" type="button" class="fs-button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+        <div id="home-menu" class="home-menu" hidden><button id="tutorial-home" type="button" class="tutorial-button">Tutorial</button><button id="words-home" type="button" class="tutorial-button">Words explained</button><button id="ways-home" type="button" class="tutorial-button">Ways to use it</button><a id="help-home" class="tutorial-button help-button" href="support.html" aria-label="Help and support"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Help</span></a><button id="theme-toggle" type="button" class="tutorial-button theme-toggle" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dark</span></button><button id="text-size" type="button" class="tutorial-button" aria-label="Text size: normal. Tap for larger text">A<span class="a2">A</span></button><button id="home-fullscreen" type="button" class="fs-button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
         <details class="more keys-box"><summary>Keyboard controls</summary><div class="more-body"><div class="keys">
           <span><kbd>W</kbd> <kbd>↑</kbd></span><span>Go</span>
           <span><kbd>S</kbd> <kbd>↓</kbd> <kbd>Space</kbd></span><span>Brake</span>
@@ -947,6 +954,11 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
         <label>Shadows <select data-sim-option="shadows"><option value="">Auto</option><option value="1">On</option><option value="0">Off</option></select></label>
       </div>
       <p id="account-note" class="unit" role="status"></p>
+      <div id="ways-paywall" class="only-paywall"><ul class="ways">
+        <li><span aria-hidden="true">📱</span><b>Phone</b><small>Quick drills anywhere, on screen.</small></li>
+        <li><span aria-hidden="true">💻</span><b>Computer</b><small>A bigger view.</small></li>
+        <li><span aria-hidden="true">🥽</span><b>VR headset</b><small>The full experience. Turn your head to check mirrors and look over your shoulder.</small></li>
+      </ul></div>
       <div id="pack-list" class="pack-list"></div>
       <div class="invite-box">
         <b>Invite a friend: you both get 2 free drives</b>
@@ -1072,6 +1084,13 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
   </div>
 </section>
 
+<dialog id="ways-dialog" class="ways-dialog" aria-labelledby="ways-title"><h2 id="ways-title">Three ways to use it</h2>
+      <ul class="ways">
+        <li><span aria-hidden="true">📱</span><b>Phone</b><small>Quick drills anywhere, on screen.</small></li>
+        <li><span aria-hidden="true">💻</span><b>Computer</b><small>A bigger view.</small></li>
+        <li><span aria-hidden="true">🥽</span><b>VR headset</b><small>The full experience. Turn your head to check mirrors and look over your shoulder.</small></li>
+      </ul>
+  <form method="dialog"><button class="primary" type="submit">Close</button></form></dialog>
 <section id="starting-up" hidden role="alert">
   <div class="card"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Driving Practice</b></div>
     <h1 id="starting-title">The simulator is starting up</h1><p id="starting-text">Try again in a moment.</p>
