@@ -83,6 +83,7 @@ import {openAttemptStore} from '../storage/attempts';
 import {Hud} from '../ui/hud';
 import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
+import {inApp} from './inApp';
 import {lessonsDone,markLessonDone} from '../lessons/progress';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
 import type {SimModule} from '../contracts';
@@ -255,6 +256,8 @@ export async function boot():Promise<void>{
   });
   byId('tutorial-home').addEventListener('click',()=>tutorial.start(byId('place-list').hidden?HOME_TOUR:PLACE_TOUR));
   byId('hud-tutorial').addEventListener('click',()=>driveTour(false));
+  // Inside the Practical app: nothing sold, no VR offered (the page is marked for its styles).
+  inApp();
   hud.showOnly('loading');
   // The earlier set (the good-looking cars); ?cars=mixed: with the new Peugeot 208 and pickup; ?cars=new: the new pack; ?cars=kenney: the Kenney Car Kit; ?cars=pack20: the 20-vehicle pack. Before any street is laid out.
   {const cars=new URLSearchParams(location.search).get('cars');useVehicleSet(cars==='mixed'?'mixed':cars==='new'?'new':cars==='kenney'?'kenney':cars==='pack20'?'pack20':'current')}
@@ -2071,6 +2074,16 @@ export async function boot():Promise<void>{
   for(const id of ['words-home','words-briefing','words-results'])byId(id).addEventListener('click',()=>openGlossary());
   // What each device gives you (also on the paywall, and in the home tour at first launch).
   byId('ways-home').addEventListener('click',()=>byId<HTMLDialogElement>('ways-dialog').showModal());
+  const headsetGuide=()=>{byId<HTMLDialogElement>('ways-dialog').close();byId<HTMLDialogElement>('headset-dialog').showModal()};
+  byId('ways-guide').addEventListener('click',headsetGuide);
+  // On a phone, every third set of results offers the headset (never in the headset itself): a gentle prompt, not a nag.
+  byId('vr-prompt').addEventListener('click',headsetGuide);
+  session.onChange(state=>{
+    if(state!=='finished')return;
+    let n=0;
+    try{n=Number(localStorage.getItem('dp.results.count')??0)+1;localStorage.setItem('dp.results.count',String(n))}catch{/* no prompt without storage */}
+    byId('vr-prompt').hidden=!(n>0&&n%3===0&&matchMedia('(pointer: coarse)').matches&&!document.body.classList.contains('viewer'));
+  });
   let textSize=loadTextSize();
   const showTextSize=()=>{applyTextSize(textSize);byId('text-size').setAttribute('aria-label',`Text size: ${textSize}. Tap to change`)};
   byId('text-size').addEventListener('click',()=>{textSize=textSize==='normal'?'large':textSize==='large'?'larger':'normal';showTextSize()});

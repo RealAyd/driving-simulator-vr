@@ -10,8 +10,13 @@ test('G44: the menu and the paywall say what a phone, a computer and a VR headse
   const rows=page.locator('#ways-dialog .ways li b');
   await expect(rows).toHaveText(['Phone','Computer','VR headset']);
   await expect(page.locator('#ways-dialog')).toContainText('Turn your head to check mirrors');
-  await page.click('#ways-dialog button');
+  // The headset guide: the steps for a phone headset, from there.
+  await page.click('#ways-guide');
   await expect(page.locator('#ways-dialog')).toBeHidden();
+  await expect(page.locator('#headset-dialog .guide-steps li')).toHaveCount(4);
+  await expect(page.locator('#headset-dialog')).toContainText('Sit in the car');
+  await page.click('#headset-dialog button');
+  await expect(page.locator('#headset-dialog')).toBeHidden();
   // On the account screen it is there for the paywall only.
   await page.evaluate(()=>{const s=document.getElementById('screen-account')!;s.hidden=false;s.dataset['mode']='paywall';document.getElementById('account-main')!.hidden=false});
   await expect(page.locator('#ways-paywall .ways li b')).toHaveText(['Phone','Computer','VR headset']);

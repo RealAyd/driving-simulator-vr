@@ -98,6 +98,7 @@ const loadScript=(src:string)=>new Promise<void>((ok,fail)=>{
 const PAID_HOSTS=new Set(['vr.drivingpractice.live','staging.drivingpractice.live']);
 
 import {lessonsDone,mergeLessonsDone} from '../lessons/progress';
+import {inApp} from '../app/inApp';
 import {renderProfile,type Profile} from './profileView';
 import {renderBoard,ordinal,type Board} from './boardView';
 
@@ -312,7 +313,8 @@ export class Access{
   /** The offer on sale now for the home screen's banner (the Black Friday pass while it is sold), or null. */
   offer():{price:string}|null{
     // (Not for someone whose pass is running, or whose Practical Premium is confirmed: nothing to buy.)
-    if(this.unlimitedNow)return null;
+    // (Inside the Practical app nothing is sold: no offer, no price.)
+    if(this.unlimitedNow||inApp())return null;
     const p=this.gate?this.config?.packs?.find(x=>x.id==='black-friday-week'&&(x.onSale||x.preview)):undefined;
     return p?{price:p.price}:null;
   }
@@ -393,7 +395,7 @@ export class Access{
     screen.dataset['mode']=mode;
     byId('account-title').textContent=mode==='save'&&!this.config?.signInFirst?'Sign up to save your progress':'Sign in';
     byId('code-send').textContent=mode==='save'?'Continue driving':'Sign in';
-    byId('account-main-title').textContent=mode==='paywall'?'Keep driving':'Your drives';
+    byId('account-main-title').textContent=mode==='paywall'?(inApp()?'Included in Premium':'Keep driving'):'Your drives';
     screen.hidden=false;
     byId('account-reason').textContent=reason??'';byId('account-reason').hidden=!reason;
     byId('account-note').textContent=this.me.signedIn&&reason?reason:'';
@@ -557,14 +559,15 @@ export class Access{
       const n=Math.max(0,me.balance);
       const li=document.createElement('li');
       const b=document.createElement('b');b.textContent=`${n} session${n===1?'':'s'}`;
-      const span=document.createElement('span');span.textContent=n>0?until?'kept for after your pass':premium?'kept for when Premium ends':'for any lesson, mock test or free drive':'or choose a pass below';
+      const span=document.createElement('span');span.textContent=n>0?until?'kept for after your pass':premium?'kept for when Premium ends':'for any lesson, mock test or free drive':inApp()?'':'or choose a pass below';
       li.append(b,span);rows.push(li);
     }
     byId('account-breakdown').replaceChildren(...rows);
     byId('account-breakdown').hidden=!rows.length;
     // A pass running, or Practical Premium confirmed: nothing to buy while it lasts.
     byId('pack-list').hidden=!!until||premium;
-    const packs=(this.config?.packs??[]).filter(p=>!(p.starter&&me.starterBought)&&(p.onSale||p.preview));
+    // (Inside the Practical app the passes are never drawn: no prices, nothing to buy.)
+    const packs=inApp()?[]:(this.config?.packs??[]).filter(p=>!(p.starter&&me.starterBought)&&(p.onSale||p.preview));
     byId('pack-list').replaceChildren(...packs.map(p=>{
       const b=document.createElement('button');b.type='button';b.dataset['pack']=p.id;
       const el=(tag:string,cls:string,text:string)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
@@ -595,6 +598,7 @@ export class Access{
   }
 
   private async buy(p:Pack){
+    if(inApp())return;
     if(!this.me.signedIn)return;
     if(p.preview){
       // Staging: said on the pass that was tapped, where it is seen.

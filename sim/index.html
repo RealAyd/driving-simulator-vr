@@ -278,12 +278,17 @@ html[data-theme="light"] .board-join button{color:#fff}
 .pack-list button[data-pack=starter]{border-color:var(--accent);background:var(--accent-soft)}
 #screen-account[data-mode=paywall] .not-paywall{display:none}
 #screen-account:not([data-mode=paywall]) .only-paywall{display:none}
+/* Inside the Practical app: nothing sold or priced, no link or sign-in to Practical, no VR offered. */
+html.in-app :is(#view-passes,#offer-banner,#pack-list,#practical-box,.other-app,#xr-button,#viewer-details,#vr-prompt,#ways-home,#ways-paywall,.invite-box,.legal-links a[href$="refunds.html"]){display:none!important}
+html:not(.in-app) .inapp-only{display:none}
 .ways{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 .ways li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start;text-align:left}
 .ways li span{grid-row:span 2;font-size:22px;line-height:1.2}.ways li b{font-size:15px}.ways li small{color:var(--soft);font-size:14px}
 .ways-dialog{width:min(92vw,460px);border:1px solid var(--line);border-radius:22px;padding:20px 22px;background:var(--surface-solid,#0d1321);color:var(--ink)}
 .ways-dialog::backdrop{background:rgba(0,0,0,.6)}.ways-dialog h2{margin:0 0 6px}.ways-dialog form{margin-top:14px;display:grid}
 html[data-theme="light"] .ways-dialog{background:#fff}
+.ways-actions{grid-template-columns:1fr 1fr;gap:10px}.ways-dialog h3{margin:12px 0 4px;font-size:15px}.ways-dialog p{color:var(--soft);margin:0}.guide-steps{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--soft)}.guide-steps b,.ways-dialog p b{color:var(--ink)}
+.ways-dialog{max-height:90dvh;overflow:auto}
 .admin-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;border:1px solid var(--accent);border-radius:14px;padding:12px;margin:12px 0}
 .admin-tools label{display:grid;gap:4px;font-size:12.5px;font-weight:650;color:var(--soft)}
 .admin-hub{grid-column:1/-1;display:block;text-align:center;padding:11px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
@@ -954,6 +959,7 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
         <label>Shadows <select data-sim-option="shadows"><option value="">Auto</option><option value="1">On</option><option value="0">Off</option></select></label>
       </div>
       <p id="account-note" class="unit" role="status"></p>
+      <p id="inapp-premium" class="only-paywall inapp-only">Get Premium in the Driving Practice app.</p>
       <div id="ways-paywall" class="only-paywall"><ul class="ways">
         <li><span aria-hidden="true">📱</span><b>Phone</b><small>Quick drills anywhere, on screen.</small></li>
         <li><span aria-hidden="true">💻</span><b>Computer</b><small>A bigger view.</small></li>
@@ -1065,6 +1071,7 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
     <ul id="results-notes" class="notes"></ul>
     <p id="results-meta" class="unit"></p>
     <button id="words-results" type="button" class="link">What do these words mean?</button>
+    <button id="vr-prompt" type="button" class="link" hidden>Have a headset? Try this drive in VR.</button>
     <button id="next-button" class="primary" type="button" hidden></button>
     <button id="retry-button" class="primary" type="button">Try again</button>
     <button id="menu-button" type="button" class="wide">Back to exercises</button>
@@ -1090,6 +1097,17 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
         <li><span aria-hidden="true">💻</span><b>Computer</b><small>A bigger view.</small></li>
         <li><span aria-hidden="true">🥽</span><b>VR headset</b><small>The full experience. Turn your head to check mirrors and look over your shoulder.</small></li>
       </ul>
+  <form method="dialog" class="ways-actions"><button id="ways-guide" type="button">Use a headset</button><button class="primary" type="submit">Close</button></form></dialog>
+<dialog id="headset-dialog" class="ways-dialog" aria-labelledby="headset-title"><h2 id="headset-title">Get the most from the simulator</h2>
+  <h3>Phone headset</h3>
+  <ol class="guide-steps">
+    <li>On an iPhone, add Driving Practice to your Home Screen first (Safari: Share › Add to Home Screen) and open it from there.</li>
+    <li>Choose a drive. Under the Start button, open <b>Phone headset</b>.</li>
+    <li>Tap <b>Sit in the car</b>, then put the phone in the headset. Turn your head to look around.</li>
+    <li>To drive, pair a game controller with your phone, tap <b>Controller…</b> to set it up, then <b>Drive with a controller</b>.</li>
+  </ol>
+  <h3>Which headsets work</h3>
+  <p>Headsets that hold a phone. A stand-alone headset with its own browser shows a <b>VR headset</b> button on the home screen; that is still being tested.</p>
   <form method="dialog"><button class="primary" type="submit">Close</button></form></dialog>
 <section id="starting-up" hidden role="alert">
   <div class="card"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Driving Practice</b></div>
