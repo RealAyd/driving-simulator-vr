@@ -261,8 +261,14 @@ export async function boot():Promise<void>{
   // A page from before an update: reload for the current version (not during a drive).
   reloadWhenStale(()=>session.state==='running');
   // Every failure is shown on screen rather than leaving a blank canvas.
-  window.addEventListener('error',event=>session.fail(event.message||'Unexpected error'));
-  window.addEventListener('unhandledrejection',event=>session.fail(String((event.reason as Error)?.message??event.reason)));
+  // An unexpected error: the learner is asked to reload; what it was goes to the console (and the page, for tests), never the screen.
+  const unexpected=(detail:string)=>{
+    console.error('Unexpected error:',detail);
+    byId('error-message').dataset['detail']=detail;
+    session.fail('Reload to try again.');
+  };
+  window.addEventListener('error',event=>unexpected(event.message||'Unexpected error'));
+  window.addEventListener('unhandledrejection',event=>unexpected(String((event.reason as Error)?.message??event.reason)));
   byId('error-reload').addEventListener('click',()=>location.reload());
 
   const canvas=byId<HTMLCanvasElement>('sim-canvas');

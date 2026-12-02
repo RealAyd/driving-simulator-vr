@@ -75,7 +75,7 @@ html[data-theme="light"] .screen .briefing-box h2{color:#b45309}
 html[data-theme="light"] .screen .briefing-box p{color:#1e293b!important}
 html[data-theme="light"] .screen .warn,html[data-theme="light"] .screen .notes li.improve,html[data-theme="light"] .screen .tilt-state .bad{color:#b45309!important}
 html[data-theme="light"] .screen .tilt-state .ok,html[data-theme="light"] #results-title.verdict-pass{color:#15803d}
-html[data-theme="light"] #results-title.verdict-fail,html[data-theme="light"] .screen #error-message{color:#b91c1c}
+html[data-theme="light"] #results-title.verdict-fail{color:#b91c1c}
 html[data-theme="light"] .screen .controller-table .live.on,html[data-theme="light"] .screen .controller-table .tested{color:#15803d}
 html[data-theme="light"] .screen .saved-box.ok{color:#166534;background:rgba(22,163,74,.08);border-color:#16a34a}
 html[data-theme="light"] .theme-toggle .moon,.theme-toggle .sun{display:none}
@@ -518,7 +518,11 @@ a.tutorial-button{display:inline-flex;align-items:center;gap:6px;text-decoration
 a.wide-link{display:block;box-sizing:border-box;width:100%;margin-top:8px;text-align:center;text-decoration:none;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 16px}
 a.wide-link svg{vertical-align:-3px;margin-right:6px}
 .tutorial-button{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--ink);font-weight:600}
-#error-message{white-space:pre-wrap;color:#fecaca;font:13px ui-monospace,monospace}
+#starting-up{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:calc(var(--st) + 6px) var(--sr) calc(var(--sb) + 6px) var(--sl);background:var(--bg,#0b1220)}
+#starting-up[hidden]{display:none}
+#starting-up .card{text-align:center}#starting-up .brand{justify-content:center;margin-bottom:14px;font-size:17px}
+.starting-checking{min-height:1.5em;font-size:13px}.starting-links{display:flex;justify-content:center;gap:18px;font-size:14px}.starting-links a{color:var(--soft);cursor:pointer}
+#error-message{color:var(--ink-soft,#cbd5e1)}
 
 /* ---- Results ---- */
 .results-card{max-height:calc(100vh - 32px);overflow-y:auto}
@@ -1068,6 +1072,13 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
   </div>
 </section>
 
+<section id="starting-up" hidden role="alert">
+  <div class="card"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Driving Practice</b></div>
+    <h1 id="starting-title">The simulator is starting up</h1><p id="starting-text">Try again in a moment.</p>
+    <button id="starting-retry" class="primary" type="button">Retry</button>
+    <p id="starting-checking" class="starting-checking" aria-live="polite"></p>
+    <p class="starting-links"><a href="support.html" target="_blank" rel="noopener">Contact support</a><a id="starting-back" hidden>Back to Driving Practice</a></p></div>
+</section>
 <section id="screen-error" class="screen" hidden role="alert">
   <div class="card"><h1>Something went wrong</h1><p id="error-message"></p>
     <button id="error-reload" class="primary" type="button">Reload</button></div>

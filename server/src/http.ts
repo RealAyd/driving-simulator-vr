@@ -321,6 +321,14 @@ export function handler(service:Service,outbox:OutboxMailer|null){
         if(method==='GET'&&path==='/api/admin/notifications/failed')return send(res,200,await support.failedNotifications());
         const retry=/^\/api\/admin\/notifications\/([\w-]{8,64})\/retry$/.exec(path);
         if(retry&&method==='POST')return send(res,await support.retry(retry[1]!)?200:404,{});
+        // Outage credit: who lost pass time in an outage (a preview), and, with apply, giving it back.
+        if(method==='POST'&&path==='/api/admin/outage-credit'){
+          const b=await json(req);
+          const r=await admin.outageCredit(by,{from:b['from'],to:b['to'],apply:b['apply']});
+          if('error' in r)return send(res,400,r);
+          if(r.applied)console.log(`Admin outage credit: ${r.accounts.length} passes, ${r.minutes} minutes`);
+          return send(res,200,r);
+        }
         if(method==='GET'&&path==='/api/admin/customers')return send(res,200,await admin.customers(url.searchParams.get('q')??''));
         const gift=/^\/api\/admin\/customers\/([\w-]{8,64})\/unlimited$/.exec(path);
         if(gift&&method==='POST'){

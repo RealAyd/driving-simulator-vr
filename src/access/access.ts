@@ -42,6 +42,27 @@ const store={
   set:(k:string,v:string|null)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{/* kept for this visit only */}}
 };
 const REF_KEY='dp.referral.v1',BUY_KEY='dp.buying.v1';
+/** While the accounts service is starting, it is asked again this often. */
+const RETRY_MS=4000;
+/** After this long it is no longer called "starting up". */
+const TROUBLE_MS=60_000;
+/**
+ * The way back for someone who came from the Practical app (?from=practical, remembered for the visit): to the address
+ * it gave (?back=, only on drivingpractice.live), or else the page before this one. Null for everyone else.
+ */
+function practicalBack():(()=>void)|null{
+  const q=new URLSearchParams(location.search);
+  let from:string|null=null,back:string|null=null;
+  try{
+    if(q.get('from')==='practical'){sessionStorage.setItem('dp.from','practical');if(q.get('back'))sessionStorage.setItem('dp.back',q.get('back')!)}
+    from=sessionStorage.getItem('dp.from');back=sessionStorage.getItem('dp.back');
+  }catch{from=q.get('from');back=q.get('back')}
+  if(from!=='practical')return null;
+  let to:URL|null=null;
+  try{to=back?new URL(back):null}catch{/* not an address */}
+  const safe=to&&to.protocol==='https:'&&/(^|\.)drivingpractice\.live$/.test(to.hostname)?to.href:null;
+  return ()=>{if(safe)location.href=safe;else history.back()};
+}
 /** What a drive is, from its scenario (as the server decides it). */
 const modeOf=(scenario:string):Pot=>scenario.endsWith('-mock-test')?'test':scenario.endsWith('-lesson')?'lesson':'free';
 const POT_NAME:Record<Pot,string>={lesson:'lesson',test:'mock test',free:'free drive'};
@@ -114,8 +135,7 @@ export class Access{
     const linking=params.get('practical')==='done'?{state:params.get('state')??'',code:params.get('code')??''}:null;
     if(ref||signin||checkout||linking){for(const k of ['ref','signin','checkout','practical','state','code'])params.delete(k);history.replaceState(null,'',`${location.pathname}${params.size?`?${params}`:''}${location.hash}`)}
     this.wire();
-    const cfg=await api<Config>('config');
-    this.config=cfg.data;
+    this.config=await this.untilReady();
     await this.refresh();
     byId('account-chip').hidden=false;
     if(signin==='expired'||signin==='failed')this.open(signin==='expired'?'That sign-in link has expired or was used already: ask for a new code.':'Sign-in did not finish. Please try again.');
@@ -123,6 +143,39 @@ export class Access{
     if(checkout)void this.awaitPayment();
     if(linking)void this.finishLink(linking.state,linking.code);
     else void this.loadPractical();
+  }
+
+  /**
+   * Waits for the accounts service: its config and the account must both be answered properly. Until then the
+   * "starting up" screen covers the app, asking again every few seconds and whenever Retry is pressed; it is never
+   * left to fail on a half-read config.
+   */
+  private async untilReady():Promise<Config>{
+    const screen=byId('starting-up'),retry=byId<HTMLButtonElement>('starting-retry'),checking=byId('starting-checking');
+    let shownAt=0;
+    for(;;){
+      checking.textContent=shownAt?'Checking again…':'';
+      const [cfg,me]=await Promise.all([api<Config>('config'),api<Me>('me')]);
+      if(cfg.status===200&&cfg.data&&Array.isArray(cfg.data.packs)&&me.status===200&&me.data){screen.hidden=true;return cfg.data}
+      if(!shownAt){
+        shownAt=Date.now();
+        byId('starting-title').textContent='The simulator is starting up';
+        byId('starting-text').textContent='Try again in a moment.';
+        const back=practicalBack(),link=byId<HTMLAnchorElement>('starting-back');
+        link.hidden=!back;
+        if(back)link.onclick=back;
+      }else if(Date.now()-shownAt>=TROUBLE_MS){
+        // Not a start-up any more: said plainly, with what the learner most wants to know.
+        byId('starting-title').textContent='We are having trouble right now';
+        byId('starting-text').textContent='Your account and passes are safe. Please try again later.';
+      }
+      screen.hidden=false;retry.disabled=false;checking.textContent='';
+      await new Promise<void>(next=>{
+        const timer=setTimeout(go,RETRY_MS);
+        function go(){clearTimeout(timer);retry.onclick=null;retry.disabled=true;next()}
+        retry.onclick=go;
+      });
+    }
   }
 
   // ---- Practical Premium (Release 2: only where the server has it on) ----
@@ -260,7 +313,7 @@ export class Access{
   offer():{price:string}|null{
     // (Not for someone whose pass is running, or whose Practical Premium is confirmed: nothing to buy.)
     if(this.unlimitedNow)return null;
-    const p=this.gate?this.config?.packs.find(x=>x.id==='black-friday-week'&&(x.onSale||x.preview)):undefined;
+    const p=this.gate?this.config?.packs?.find(x=>x.id==='black-friday-week'&&(x.onSale||x.preview)):undefined;
     return p?{price:p.price}:null;
   }
 
@@ -313,6 +366,8 @@ export class Access{
     if(r.status===403&&r.data?.error==='premium-first'){await this.loadPractical();this.open('This drive opens first to Practical Premium learners.');return false}
     if(r.status===401){await this.refresh();return stop()}
     if(r.status===402){await this.refresh();return stop()}
+    // The accounts service is starting (its database is not answering): the starting-up screen, until it is back.
+    if(r.status===503){await this.untilReady();await this.refresh();return false}
     // (Too many new free tries from this connection today: the try itself was not used.)
     if(r.status===429)return stop('Too many free tries from this connection today. Sign up to keep driving.');
     this.open('Driving Practice could not be reached. Check your connection and try again.');

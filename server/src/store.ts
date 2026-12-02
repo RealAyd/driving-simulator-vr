@@ -147,6 +147,8 @@ export type AccountQuery={id:string}|{email:string}|{emailKey:string}|{googleSub
 export interface Store{
   /** Support tickets, their messages and screenshots, and the notification outbox. */
   readonly support:SupportStore;
+  /** Resolves if the database answers now. */
+  ping():Promise<void>;
   findAccount(q:AccountQuery):Promise<Account|null>;
   /** Fails (null) if the email is already used. */
   createAccount(a:Omit<Account,'id'|'balance'|'createdAt'>):Promise<Account|null>;
@@ -208,6 +210,7 @@ export interface Store{
 
 export class MemoryStore implements Store{
   readonly support=new MemorySupportStore();
+  async ping(){}
   private accounts=new Map<string,Account>();
   private entries:LedgerEntry[]=[];
   private drives=new Map<string,Drive>();

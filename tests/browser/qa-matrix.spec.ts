@@ -120,7 +120,7 @@ for(const p of PROFILES.filter(p=>!only||only.includes(p.id)))test(`QA: ${p.id}`
   report.meshes={count:mesh.meshes,vertices:mesh.groups.reduce((n:number,g:any)=>n+g.vertices,0),cells:Object.fromEntries(Object.entries(mesh.cells).map(([k,v])=>[k,(v as string[]).length])),builds:mesh.builds};
   report.contextLost=await page.evaluate(()=>!!(window as any).__lost);
   report.sessionAfterDrive=await read(page,'session()');
-  report.failure=await page.locator('#error-message').textContent({timeout:1000}).catch(()=>null);
+  report.failure=await page.locator('#error-message').getAttribute('data-detail',{timeout:1000}).catch(()=>null);
 
   // Hard times: the connection drops for ten seconds, then the 3D context is lost and restored (low-memory phones
   // when switching apps). The drive should carry on: the simulation still advancing, no new errors.

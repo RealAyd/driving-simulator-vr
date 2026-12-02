@@ -134,5 +134,8 @@ test('G0: errors are shown on screen, not as a blank canvas',async({page})=>{
   await expect(page.locator('#screen-start')).toBeVisible({timeout:30_000});
   await page.evaluate(()=>setTimeout(()=>{throw new Error('Injected failure for test')}));
   await expect(page.locator('#screen-error')).toBeVisible();
-  await expect(page.locator('#error-message')).toContainText('Injected failure for test');
+  // (The learner is asked to reload; what went wrong is kept for diagnosis, not shown.)
+  await expect(page.locator('#error-message')).toHaveText('Reload to try again.');
+  await expect(page.locator('#error-message')).toHaveAttribute('data-detail',/Injected failure for test/);
+  await expect(page.locator('#error-reload')).toBeVisible();
 });
