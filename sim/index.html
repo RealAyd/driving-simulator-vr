@@ -667,6 +667,8 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 /* Next up: one obvious thing to do, at the top of Home. */
 .next-up{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:14px;padding:14px 16px!important;border-radius:16px;border:none!important;background:var(--accent)!important;color:var(--accent-ink)!important;text-align:left}
 .next-up-txt{display:grid;gap:2px;min-width:0}.next-up-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}.next-up-txt b{font-size:16px}
+.next-up.weak{background:#f59e0b!important;color:#1a1200!important}
+.results-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.results-chips:empty{display:none}.results-chips .chip{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.18);font-size:13px;font-weight:700}
 .next-up-go{flex:none;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:700}
 .home-menu>button,.home-menu>a,.home-menu>details>summary{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px!important;justify-content:flex-start;text-align:left;
   background:none!important;border:none!important;border-radius:10px;color:var(--ink)!important;font-size:15px!important;font-weight:600;text-decoration:none;box-shadow:none!important}
@@ -828,7 +830,7 @@ start();
         
       </div>
       <div id="home-main" class="home-main">
-        <button id="next-up" type="button" class="next-up" hidden><span class="next-up-txt"><small>Next up</small><b id="next-up-title"></b></span><span class="next-up-go">Start</span></button>
+        <button id="next-up" type="button" class="next-up" hidden><span class="next-up-txt"><small id="next-up-label">Next up</small><b id="next-up-title"></b></span><span class="next-up-go">Start</span></button>
         <img class="home-shot" src="assets/home/drive-640.webp" srcset="assets/home/drive-640.webp 640w, assets/home/drive-1280.webp 1280w" sizes="(max-width:700px) 92vw, 920px" width="1280" height="533" alt="Driving Practice: the driver's view, with mirrors, view buttons, signals, Brake and Go" decoding="async">
         <h2 class="home-tagline"><span>Learn Faster</span> <span>Pass First Time</span></h2>
         <p class="home-sub">Practise 🇬🇧 UK Driving Test on any device including VR Headsets</p>
@@ -1204,6 +1206,7 @@ start();
   <div class="card results-card">
     <h1 id="results-title">Results</h1>
     <p id="results-summary"></p>
+    <p id="results-chips" class="results-chips"></p>
     <div id="results-sheet" class="results-sheet" hidden></div>
     <ul id="results-findings" class="findings"></ul>
     <ul id="results-notes" class="notes"></ul>

@@ -137,6 +137,13 @@ test('G2: a fast attempt is flagged, findings cite real events, and Try again re
   await expect(page.locator('#results-findings li')).toHaveCount(result.findings.length);
   await page.screenshot({path:testInfo.outputPath('g2-03-results-fast.png')});
 
+  // Faults: the card counts them, the streak starts again, Try again is the one way on, and each fault is kept with its place.
+  await expect(page.locator('#results-chips')).toContainText('0 of 3 clean in a row');
+  await expect(page.locator('#retry-button')).toHaveClass(/primary/);
+  const kept=JSON.parse(await page.evaluate(()=>localStorage.getItem('dp-faults')??'[]'));
+  expect(kept.length).toBeGreaterThan(0);
+  expect(Number.isFinite(kept[0].x)&&Number.isFinite(kept[0].z)).toBe(true);
+
   // Saved on this device; Try again starts a clean attempt.
   expect(await read(page,'storage')).toBe('indexeddb');
   await expect(page.locator('#results-meta')).toContainText('Saved on this device');

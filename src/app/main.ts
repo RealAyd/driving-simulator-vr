@@ -86,6 +86,7 @@ import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
 import {drillsDone,lessonsDone,markDrillDone,markLessonDone} from '../lessons/progress';
+import {cleanRuns,recordRun,streakLabel,weakSpot} from '../lessons/coaching';
 import {routeCentre} from '../decision/routeCentres';
 import {CHAPTERS,chapterProgress,nextToLearn,progressLabel,type Chapter,type ChapterItem} from '../lessons/chapters';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
@@ -1019,6 +1020,8 @@ export async function boot():Promise<void>{
   // ---- Lifecycle ----
   let stoppedEarlyFor=0;
   let lastResult:AttemptResult|null=null;
+  /** Where the result card's Next goes when the scenario names no next one: the next thing to learn. */
+  let resultsNext:ChapterItem|null=null;
   /** Diagnostics: a timing variation to use instead of a random one (tests). */
   let forcedVariant:string|null=null;
   const clearHeldButtons=()=>{for(const b of document.querySelectorAll('[data-hold].held'))b.classList.remove('held')};
@@ -1078,7 +1081,14 @@ export async function boot():Promise<void>{
       }
       // A lesson driven to its end counts as done (the home screen then offers the next one).
       // A drill driven to its end counts as done (the Learn tab ticks it).
-      if(outcome==='completed'){const drill=Object.entries(EXERCISES).find(([k,e])=>k!=='goodmayes'&&e.scenario===result.scenarioId);if(drill)markDrillDone(drill[0])}
+      // Its clean runs in a row, and its faults kept with where they happened (Home offers the weakest spot again).
+      const drillKey=Object.entries(EXERCISES).find(([k,e])=>k!=='goodmayes'&&e.scenario===result.scenarioId)?.[0];
+      let streak:number|null=null;
+      if(outcome==='completed'&&drillKey&&!decided){
+        markDrillDone(drillKey);
+        const at=(t:number)=>driveTrack.reduce((b,p)=>Math.abs(p.t-t)<Math.abs(b.t-t)?p:b,driveTrack[0]??{t,x:vehicle.state.position.x,z:vehicle.state.position.z});
+        streak=recordRun(drillKey,result.findings.filter(f=>f.severity!=='advice').map(f=>{const p=at(f.time);return {ruleId:f.ruleId,explanation:f.explanation,x:p.x,z:p.z}}));
+      }
       if(result.lesson&&outcome==='completed'){const l=LESSONS.find(x=>x.number===result.lesson!.number);if(l){markLessonDone(l.id);void paidAccess.syncProgress()}}
       lastResult=result;
       session.to('finished');
@@ -1106,10 +1116,24 @@ export async function boot():Promise<void>{
         byId('results-summary').textContent=`${decided.minor} minor · ${decided.serious} serious · ${decided.dangerous} dangerous`;
         renderDecisionResults(byId('results-sheet'),decided,practiseDecision);
       }
+      // One way on: Next when it went cleanly (the scenario's next, or else the next thing to learn), otherwise Try again.
+      const faultCount=result.findings.filter(f=>f.severity!=='advice').length;
+      const clean=outcome==='completed'&&faultCount===0&&!(result.mockTest&&!result.mockTest.passed);
+      const chips=[faultCount?`${faultCount} fault${faultCount===1?'':'s'}`:'No faults',...(streak!==null?[streakLabel(streak)]:[])];
+      byId('results-chips').replaceChildren(...chips.map(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;return c}));
+      byId('results-chips').hidden=!!decided||parkedOnly();
       const next=runtime!.scenario.next;
+      const learn=!next&&outcome==='completed'&&(drillKey||result.lesson)?nextToLearn(isDone):null;
+      resultsNext=learn?.item??null;
       const nextButton=byId<HTMLButtonElement>('next-button');
-      nextButton.hidden=!next;
-      nextButton.textContent=next?.label??'';
+      nextButton.hidden=!next&&!learn;
+      nextButton.textContent=next?.label??(learn?`Next: ${itemTitle(learn.item).title}`:'');
+      const advance=!nextButton.hidden&&clean;
+      nextButton.classList.toggle('primary',advance);nextButton.classList.toggle('wide',!advance);
+      const retry=byId('retry-button');retry.classList.toggle('primary',!advance);retry.classList.toggle('wide',advance);
+      // The one primary button comes first.
+      (advance?nextButton:retry).after(advance?retry:nextButton);
+      showNextUp();
     };
   };
 
@@ -2217,13 +2241,21 @@ export async function boot():Promise<void>{
   }
   byId('learn-next').addEventListener('click',()=>{const n=nextToLearn(isDone);if(n)openItem(n.item,'Learn')});
   // Next up (Home): the next lesson or drill not done, then a mock test; one Start.
+  // The weakest spot first: the drill where the most kept fault happened, until it is driven clean CLEAN_GOAL times in a row.
+  const weakDrill=()=>{
+    const w=weakSpot();
+    const item=w&&CHAPTERS.flatMap(c=>c.items).find(i=>i.kind==='drill'&&i.exercise===w.exercise);
+    return item?{item,runs:cleanRuns(w.exercise)}:null;
+  };
   function showNextUp(){
-    const next=nextToLearn(isDone);
+    const weak=weakDrill(),next=weak??nextToLearn(isDone);
     byId('next-up').hidden=false;
+    byId('next-up').classList.toggle('weak',!!weak);
+    byId('next-up-label').textContent=weak?`Work on · ${streakLabel(weak.runs)}`:'Next up';
     byId('next-up-title').textContent=next?itemTitle(next.item).title:'A mock test at Goodmayes';
   }
   byId('next-up').addEventListener('click',()=>{
-    const next=nextToLearn(isDone);
+    const next=weakDrill()??nextToLearn(isDone);
     for(const id of ['drive-pane','me-pane','learn-pane','chapter-pane'])byId(id).hidden=true;
     markTab(next?'learn':'drive');
     if(next){openItem(next.item,'Home');return}
@@ -2537,7 +2569,8 @@ export async function boot():Promise<void>{
   byId('menu-button').addEventListener('click',backToMenu);
   byId('next-button').addEventListener('click',()=>{
     const next=runtime?.scenario.next;
-    if(!next||session.state!=='finished')return;
+    if(session.state!=='finished')return;
+    if(!next){if(resultsNext){session.to('ready');openItem(resultsNext,'Learn')}return}
     session.to('ready');
     const key=Object.keys(EXERCISES).find(k=>EXERCISES[k]!.scenario===next.scenarioId);
     showExercise(key??null);

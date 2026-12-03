@@ -43,3 +43,25 @@ test('G47: Learn: chapters with progress, a chapter page with Next, back to wher
   await expect(page.locator('#home-main')).toBeVisible();
   await expect(page.locator('[data-tab=home]')).toHaveAttribute('aria-pressed','true');
 });
+
+test('G47: Next up offers the weakest spot (the drill where the most kept fault happened) until it is driven clean 3 times in a row',async({page})=>{
+  await page.goto('./');
+  await page.evaluate(()=>{
+    localStorage.setItem('dp-faults',JSON.stringify([
+      {exercise:'zebra',ruleId:'approach.speed',explanation:'Too fast',x:1,z:2,at:2},
+      {exercise:'zebra',ruleId:'approach.speed',explanation:'Too fast',x:1,z:2,at:1},
+      {exercise:'brentwood',ruleId:'signal',explanation:'No signal',x:3,z:4,at:3}]));
+    localStorage.setItem('dp-clean-runs',JSON.stringify({zebra:1}));
+  });
+  await page.reload();
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await expect(page.locator('#next-up-label')).toHaveText('Work on · 1 of 3 clean in a row');
+  await expect(page.locator('#next-up-title')).toHaveText('Zebra crossing');
+  await page.click('#next-up');
+  await expect(page.locator('#exercise-title')).toHaveText('Zebra crossing');
+  // Mastered (3 clean in a row): back to the next thing to learn.
+  await page.evaluate(()=>{localStorage.setItem('dp-clean-runs',JSON.stringify({zebra:3,brentwood:3}))});
+  await page.reload();
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await expect(page.locator('#next-up-label')).toHaveText('Next up');
+});
