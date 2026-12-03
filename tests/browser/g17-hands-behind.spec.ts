@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {pick,openSettings} from './home';
 
 // The driver's hands on the wheel (they follow the steering), and the behind-the-car view.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -14,6 +14,7 @@ test('G17: the hands follow the steering; the behind-the-car view is practice on
   await pick(page,'moving-off');
   // The on-screen wheel is gone: assisted, tilt or the Steer buttons.
   await expect(page.locator('input[name=steering][value=wheel]')).toHaveCount(0);
+  await openSettings(page);
   await page.click('input[name=steering][value=buttons]');
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');

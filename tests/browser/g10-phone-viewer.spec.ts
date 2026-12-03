@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {pick,openSettings} from './home';
 
 // Phone viewer (cardboard-style headset) at the iPhone 14 Pro Max landscape size, touch.
 // The motion sensor and the game controller are simulated: real-device behaviour is untested here.
@@ -58,6 +58,7 @@ async function openExercise(page:Page){
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'moving-off');
   // The headset options are folded under "Phone headset" on the exercise screen.
+  await openSettings(page);
   await page.click('#viewer-details > summary');
 }
 
@@ -329,6 +330,7 @@ test('G10: calibration: eye spacing from 63 mm, adjustments saved per viewer, re
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   expect((await read(page,'viewer()')).settings.ipdMm).toBe(64);
   await pick(page,'moving-off');
+  await openSettings(page);
   await page.click('#viewer-details > summary');
   await page.selectOption('#viewer-slot','Viewer 2');
   expect((await read(page,'viewer()')).settings.ipdMm).toBe(63);
@@ -356,6 +358,7 @@ test('G10: mock test in the headset: the tell me question and its answers are sh
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'goodmayes','test');
   await expect(page.locator('#busy')).toBeHidden({timeout:300_000});
+  await openSettings(page);
   await page.click('#viewer-details > summary');
   await checkController(page,true);
   await page.click('#viewer-drive');
@@ -466,6 +469,7 @@ test('G10: a controller checked before: Done is ready straight away; on the scre
   await pick(page,'goodmayes','lesson');
   await unplug(page,true);
   await expect(page.locator('#pad-screen-status')).toContainText('it drives on the screen too');
+  await openSettings(page);
   await page.click('#viewer-details > summary');
   await expect(page.locator('#viewer-drive')).toBeDisabled();
   await expect(page.locator('#viewer-drive-status')).toContainText('Choose a lesson first');

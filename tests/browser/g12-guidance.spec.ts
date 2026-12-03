@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {pick,openSettings} from './home';
 
 // Route guidance (the pull-out path painted on the road) is optional: off for an independent attempt.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -23,6 +23,7 @@ test('G12: route guidance is off by default, can be switched on from the exercis
   await expect(page.locator('#screen-results')).toBeVisible();
   await page.click('#menu-button');
   await pick(page,'moving-off');
+  await openSettings(page);
   await page.check('#guide-toggle');
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()')).toBe('running');

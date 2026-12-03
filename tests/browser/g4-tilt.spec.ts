@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {pick,openSettings} from './home';
 
 // Phone-sized landscape viewport with touch, like an iPhone 14 Pro Max.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
@@ -32,6 +32,7 @@ test('G4: tilt on the exercise screen: enable, live status, calibrate, then the 
   await expect(page.locator('input[name=steering][value=tilt]')).toBeEnabled();
 
   // Choosing tilt shows the panel without asking for anything yet.
+  await openSettings(page);
   await page.locator('input[name=steering][value=tilt]').check();
   await expect(page.locator('#tilt-options')).toBeVisible();
   await expect(page.locator('#tilt-permission')).toHaveText('not asked yet');
@@ -91,6 +92,7 @@ test('G4: if motion access is refused, Tilt is disabled with a short reason and 
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'zebra');
+  await openSettings(page);
   await page.locator('input[name=steering][value=tilt]').check();
   await page.click('#tilt-enable');
   await expect(page.locator('input[name=steering][value=tilt]')).toBeDisabled();
@@ -117,6 +119,7 @@ test('G4: with no sensor readings, tilt says so, cannot be calibrated, and the S
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'moving-off');
+  await openSettings(page);
   await page.locator('input[name=steering][value=tilt]').check();
   await page.click('#tilt-enable');
   await expect(page.locator('#tilt-permission')).toHaveText('granted');

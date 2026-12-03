@@ -2002,6 +2002,8 @@ export async function boot():Promise<void>{
       el.textContent=part;
       return el;
     }));
+    // (More: only where there is more than the first paragraph.)
+    if(target.id==='exercise-briefing'){target.classList.remove('open');byId('briefing-more').hidden=target.children.length<=2}
   };
   /** Shows the scene of an exercise behind its settings, with the car at its start. */
   /** Whether to paint the exercise's route guidance on the road (exercise screen option; off by default). */
@@ -2053,7 +2055,9 @@ export async function boot():Promise<void>{
     b.append(n,t);b.addEventListener('click',()=>showLesson(l));
     return b;
   }));
+  let shownKey:string|null=null;
   const showExercise=(key:string|null)=>{
+    shownKey=key;
     const entry=key?EXERCISES[key]!:null;
     chosen=entry&&driveMode==='test'&&entry.test?{scenario:entry.test}:entry&&driveMode==='lesson'&&entry.lesson?{scenario:entry.lesson}:entry;
     byId('exercise-list').hidden=!!chosen;
@@ -2061,6 +2065,16 @@ export async function boot():Promise<void>{
     const lessons=!!chosen&&!!entry?.lesson&&chosen.scenario===entry.lesson;
     lessonList.hidden=!lessons;lessonBack.hidden=true;byId('exercise-briefing').hidden=false;
     startButton.disabled=false;startButton.textContent='Start practice';byId('exercise-back').textContent='← All exercises';
+    // Ready to start: a sheet over the scene. What to drive here, where a place has more than one (lesson, free, test).
+    byId('screen-start').classList.toggle('sheet',!!chosen);
+    byId('exercise-briefing').classList.remove('open');
+    const runs=entry?(['lesson','free','test'] as const).filter(m=>m==='free'||!!entry[m]):[];
+    byId('run-modes').hidden=runs.length<2;
+    byId('briefing-more').addEventListener('click',()=>byId('exercise-briefing').classList.add('open'));
+  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-run]')){
+      b.hidden=!runs.includes(b.dataset['run'] as typeof runs[number]);
+      b.setAttribute('aria-pressed',String(b.dataset['run']===driveMode));
+    }
     if(!chosen)return;
     const scenario=scenarios.get(chosen.scenario)!;
     byId('exercise-title').textContent=scenario.title;
@@ -2080,6 +2094,13 @@ export async function boot():Promise<void>{
   };
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-exercise]'))
     button.addEventListener('click',()=>showExercise(button.dataset.exercise!));
+  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-run]'))b.addEventListener('click',()=>{
+    if(!shownKey)return;
+    const back=byId('exercise-back').textContent;
+    driveMode=b.dataset['run'] as typeof driveMode;
+    showExercise(shownKey);
+    byId('exercise-back').textContent=back;
+  });
   // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
   const CENTRE_KEY='dp-centre';
   const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'?v:null}catch{return null}};

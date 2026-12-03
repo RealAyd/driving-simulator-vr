@@ -646,6 +646,24 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 .centre-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:14px 16px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent)}
 .centre-txt{display:grid;gap:2px;min-width:0}.centre-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}.centre-txt b{font-size:18px}.centre-txt span{font-size:13px;color:var(--faint)}
 #drive-picker .search-row{margin:10px 0}
+/* Ready to start: a sheet over the live scene (the car at its start behind it), not a page. */
+#screen-start.sheet{place-items:end center;background:linear-gradient(180deg,transparent 0%,transparent 35%,rgba(4,8,18,.55) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
+#screen-start.sheet .card{max-height:min(64vh,640px);overflow-y:auto;border-radius:22px 22px 0 0;margin-bottom:calc(-6px - var(--sb));padding-bottom:calc(16px + var(--sb))}
+#screen-start.sheet .detail{display:flex;flex-direction:column;gap:10px}
+#screen-start.sheet .detail-main,#screen-start.sheet .detail-side{display:contents}
+#screen-start.sheet #exercise-back{order:1;align-self:flex-start}#screen-start.sheet #exercise-title{order:2;margin:0!important}
+#screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
+#screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
+#screen-start.sheet #intro-option{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet #words-briefing{order:9;align-self:flex-start}
+#screen-start.sheet #drive-settings{order:10}
+#screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}#screen-start.sheet #briefing-more{order:8;align-self:flex-start;margin-top:-4px}
+#screen-start:not(.sheet) #briefing-more,#exercise-briefing.open+#briefing-more{display:none}
+@media (orientation:landscape) and (max-height:560px){
+  #screen-start.sheet{place-items:stretch end}
+  #screen-start.sheet .card{width:min(420px,52vw);max-height:none;height:100%;border-radius:22px;margin:0}
+}
+.run-modes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.drive-settings>summary{font-weight:600}
 /* Next up: one obvious thing to do, at the top of Home. */
 .next-up{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:14px;padding:14px 16px!important;border-radius:16px;border:none!important;background:var(--accent)!important;color:var(--accent-ink)!important;text-align:left}
 .next-up-txt{display:grid;gap:2px;min-width:0}.next-up-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}.next-up-txt b{font-size:16px}
@@ -975,9 +993,17 @@ start();
           <div id="lesson-list" class="lesson-list" role="list" hidden></div>
           <button id="lesson-back" type="button" class="link" hidden>← All lessons</button>
           <div id="exercise-briefing" class="briefing-box"></div>
-          <button id="words-briefing" type="button" class="link">What do these words mean?</button>
+          <button id="briefing-more" type="button" class="link">More</button><button id="words-briefing" type="button" class="link">What do these words mean?</button>
         </div>
         <div class="detail-side">
+      <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
+          <button id="start-practice" class="primary" type="button">Start practice</button>
+          <p id="session-note" class="unit session-note" hidden></p>
+          <p id="pad-screen-status" class="unit" role="status" hidden></p>
+      <div id="intro-option" class="intro-option" hidden>
+        <button id="start-intro" type="button" class="wide">Try the views, parked</button>
+      </div>
+          <details id="drive-settings" class="more drive-settings"><summary>Settings</summary><div class="more-body">
       <fieldset id="steering-mode" class="steering">
         <legend>Steering</legend>
         <div class="opts"><label class="opt"><input type="radio" name="steering" value="assist"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 21 10 3M17 21 14 3M12 6v2M12 11v2M12 16v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span><b>Assisted</b></span></label><label class="opt"><input type="radio" name="steering" value="tilt"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5" transform="rotate(-12 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><b>Tilt the phone</b></span></label><label class="opt"><input type="radio" name="steering" value="buttons"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Buttons or keys</b></span></label></div>
@@ -1005,12 +1031,6 @@ start();
         <div class="opts"><label class="opt"><input type="radio" name="conditions" value="day"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Day</b></span></label><label class="opt"><input type="radio" name="conditions" value="night"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Night</b></span></label><label class="opt"><input type="radio" name="conditions" value="rain"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 17-1 3M13 17l-1 3M17 17l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Rain</b></span></label><label class="opt"><input type="radio" name="conditions" value="night-rain"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 3.5A5 5 0 0 0 19.5 9 5 5 0 0 1 13 5a5 5 0 0 1 3-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 15a3.5 3.5 0 0 1 .5-7 4.5 4.5 0 0 1 8.5 1.5A3 3 0 0 1 14 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7 18-1 3M11 18l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Night and rain</b></span></label></div>
       </fieldset>
       <label id="guide-option" class="guide-option" hidden><span>Show the pull-out path</span><input type="checkbox" id="guide-toggle"></label>
-          <button id="start-practice" class="primary" type="button">Start practice</button>
-          <p id="session-note" class="unit session-note" hidden></p>
-          <p id="pad-screen-status" class="unit" role="status" hidden></p>
-      <div id="intro-option" class="intro-option" hidden>
-        <button id="start-intro" type="button" class="wide">Try the views, parked</button>
-      </div>
           <details id="viewer-details" class="more"><summary>Phone headset</summary><div class="more-body">
       <fieldset id="viewer-mode" class="steering viewer-panel">
         <p id="viewer-install" class="unit warn" hidden><b>Open Driving Practice from your Home Screen for the headset</b> (in Safari: Share › Add to Home Screen). In the browser its address bar shortens the screen, so the two pictures do not sit under the lenses.</p>
@@ -1023,6 +1043,7 @@ start();
         <div class="viewer-row"><label>Lit screen, long side <input id="viewer-screen-width" type="number" min="90" max="200" step="0.5" inputmode="decimal" style="width:5.5em"> mm</label> <button id="viewer-screen-estimate" type="button">Estimate</button></div>
         <p id="viewer-status" class="unit" role="status"></p>
       </fieldset>
+          </div></details>
           </div></details>
         </div>
       </div>

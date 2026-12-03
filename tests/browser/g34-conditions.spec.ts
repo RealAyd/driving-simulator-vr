@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test';
-import {pick} from './home';
+import {pick,openSettings} from './home';
 
 // Driving conditions: Day, Night, Rain or Night and rain, chosen with the drive's settings and remembered on the
 // device; at night the lamps light the road and the car's headlights the way ahead; in rain, streaks and a grey sky.
@@ -15,6 +15,7 @@ test('G34: conditions: night and rain chosen with the settings, applied to the d
   await pick(page,'goodmayes','free');
   await expect(page.locator('#busy')).toBeHidden({timeout:120_000});
   await expect(page.locator('input[name=conditions][value=day]')).toBeChecked();
+  await openSettings(page);
   await page.locator('label.opt',{has:page.locator('input[name=conditions][value=night-rain]')}).click();
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');

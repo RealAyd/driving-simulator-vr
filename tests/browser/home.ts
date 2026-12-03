@@ -23,3 +23,8 @@ export async function openMenu(page:Page):Promise<void>{
   if(!(await page.locator('#home-menu').isVisible()))await page.click('[data-tab=me]');
   await expect(page.locator('#home-menu')).toBeVisible();
 }
+
+/** Opens Settings on the sheet before a drive (steering, conditions, the phone headset), if it is folded. */
+export async function openSettings(page:Page):Promise<void>{
+  if(!(await page.locator('#drive-settings').evaluate(d=>(d as HTMLDetailsElement).open)))await page.click('#drive-settings > summary');
+}
