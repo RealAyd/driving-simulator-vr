@@ -1,15 +1,15 @@
 import {expect,test,type Page} from '@playwright/test';
 import {pick} from './home';
 
-// Look around (src/cockpit/lookAround.ts): one press turns the head through the checks for moving off (interior
-// mirror, right mirror, right blind spot), each counted as that observation, and holds on the cyclist coming up
+// 360° observation (src/cockpit/lookAround.ts): one press turns the head through the checks for moving off (interior
+// mirror, right blind spot, right mirror last), each counted as that observation, and holds on the cyclist coming up
 // behind, saying where they are. Nothing is locked: the car can be driven without it.
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
 test.setTimeout(600_000);
 
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 
-test('G46: Look around sweeps the moving-off checks and holds on the cyclist behind',async({page})=>{
+test('G46: 360° observation sweeps the moving-off checks and holds on the cyclist behind',async({page})=>{
   await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive'])localStorage.setItem(k,'1')}catch{}});
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
@@ -33,7 +33,7 @@ test('G46: Look around sweeps the moving-off checks and holds on the cyclist beh
   await expect(page.locator('#hud-view-label')).toHaveText('View: Forward');
   const events=await read(page,'events()') as Array<{type:string;payload:any}>;
   const sweep=events.find(e=>e.type==='view.sweep')!;
-  expect(sweep.payload.views).toEqual(['interior','right-door','right-shoulder']);
+  expect(sweep.payload.views).toEqual(['interior','right-shoulder','right-door']);
   // Each view counted as that observation.
   const dwelt=events.filter(e=>e.type==='observation.dwell').map(e=>e.payload.target);
   for(const v of sweep.payload.views)expect(dwelt).toContain(v);

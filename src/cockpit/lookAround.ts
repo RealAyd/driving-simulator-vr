@@ -2,7 +2,7 @@ import type {Pose} from '../contracts';
 import type {ViewTarget} from '../input/keyboard';
 
 /**
- * Look around: one press turns the driver's head through the checks that belong to the moment, and holds on anything
+ * 360° observation: one press turns the driver's head through the checks that belong to the moment, and holds on anything
  * that is there (docs/DRILL-INTERACTION.md). Each view is held as its own view button would hold it, so it counts as
  * that observation; nothing is ever locked until it is pressed. Pure: no scene, no DOM, no clock.
  */
@@ -11,18 +11,25 @@ export interface SweepMoment{
   speed:number;
   reversing:boolean;
   indicator:'off'|'left'|'right'|'hazard';
+  /** The way the examiner last said to turn, if a turn is coming (the mirrors come before the signal, so the
+   * indicator is often still off when the learner looks). */
+  turn?:'left'|'right'|null;
 }
 
 /** Slower than this the car is taken as standing (m/s). */
 const STANDING=.3;
 
-/** The checks for the moment, in the order the head turns through them. */
+/**
+ * The checks for the moment, in the order the head turns through them. Every one but reversing ends on the door
+ * mirror on the side the car is going (the owner's rule): the last look is the one that matters for the turn.
+ */
 export function sweepFor(m:SweepMoment):ViewTarget[]{
-  // Reversing: all round, ending over the shoulder the car is turning towards least often checked (the right).
+  // Reversing: all round, ending over the right shoulder.
   if(m.reversing)return ['left-shoulder','left-door','interior','right-door','right-shoulder'];
-  const side=m.indicator==='left'?'left':'right';
-  // About to move off: the mirrors, then the blind spot on the side the car moves out to.
-  if(m.speed<STANDING)return ['interior',`${side}-door`,`${side}-shoulder`];
+  // The side: the signal given, else the turn coming, else the right (moving off, or out round something).
+  const side=m.indicator==='left'||m.indicator==='right'?m.indicator:m.turn??'right';
+  // Standing (moving off, or waiting to turn): the interior mirror, the blind spot, then that side's mirror.
+  if(m.speed<STANDING)return ['interior',`${side}-shoulder`,`${side}-door`];
   // On the move (before a signal or a change of speed or direction): interior, then that side's mirror.
   return ['interior',`${side}-door`];
 }

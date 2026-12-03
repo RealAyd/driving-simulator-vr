@@ -675,7 +675,9 @@ export async function boot():Promise<void>{
     else holdView(view,'touch');
   };
   input.onView=view=>{if(view)endSweep(false);return view?holdView(view,'key'):heldBy==='key'&&holdView(null,'key')};
-  // ---- Look around: one press turns the head through the moment's checks, holding on anyone there ----
+  /** A direction this recent (seconds) is the turn coming. */
+  const TURN_FRESH=30;
+  // ---- 360° observation: one press turns the head through the moment's checks, holding on anyone there ----
   let sweepTimer=0,sweeping=false;
   const lookButton=byId<HTMLButtonElement>('look-around');
   const endSweep=(forward:boolean)=>{
@@ -698,7 +700,10 @@ export async function boot():Promise<void>{
     if(sweeping){endSweep(true);return}
     if(behind)setBehind(false);
     // (What each view shows is read as the head gets there: the road moves on during the sweep.)
-    const views=sweepFor({speed:Math.abs(vehicle.state.speed),reversing:input.reverse,indicator:vehicle.indicators.state});
+    // (The turn coming: the examiner's last direction, said in the last half minute.)
+    const said=[...events.events].reverse().find(e=>e.type==='examiner.direction'&&clock.time-e.time<TURN_FRESH);
+    const turn=said?.payload['turn']==='left'||said?.payload['turn']==='right'?said.payload['turn'] as 'left'|'right':null;
+    const views=sweepFor({speed:Math.abs(vehicle.state.speed),reversing:input.reverse,indicator:vehicle.indicators.state,turn});
     const seen:string[]=[];
     sweeping=true;lookButton.classList.add('selected');lookButton.setAttribute('aria-pressed','true');
     const step=(i:number)=>{
