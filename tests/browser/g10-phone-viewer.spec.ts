@@ -32,6 +32,8 @@ async function wearPhone(page:Page,screenAngle:90|270=90){
       const alpha=h.compass-h.yaw+h.drift*(performance.now()-h.t0)/1000;
       const reading=angle===90?{alpha,beta:0,gamma:-90-h.pitch}:{alpha,beta:0,gamma:90+h.pitch};
       window.dispatchEvent(Object.assign(new Event('deviceorientation'),reading));
+      // (When each reading was sent: the rate shown is checked against what was actually sent.)
+      const now=performance.now();(h.sent??=[]).push(now);while(h.sent[0]<now-2000)h.sent.shift();
     },30);
     w.__pad={id:'Test controller (odd layout)',connected:false,mapping:'',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
     Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[w.__pad.connected?w.__pad:null]});
@@ -317,8 +319,11 @@ test('G10: calibration: eye spacing from 63 mm, adjustments saved per viewer, re
   await look(page,0,0);
   await page.evaluate(()=>{const h=(window as any).__head;h.t0=performance.now();h.drift=.5});
   await page.waitForTimeout(400);
-  const before=await read(page,'viewer()');
-  expect(before.rate).toBeGreaterThan(15);              // readings per second (an input to lag; true lag needs the device)
+  // Readings per second (an input to lag; true lag needs the device): what was received in the last second, which is
+  // what was sent (the sensor here sends every 30 ms, fewer when this test browser's frames hold up the timer).
+  const [before,sent]=await page.evaluate(()=>{const w=window as any,now=performance.now();return [w.__drivingPractice.viewer(),w.__head.sent.filter((t:number)=>now-t<=1000).length]});
+  expect(before.rate).toBeGreaterThan(0);
+  expect(Math.abs(before.rate-sent)).toBeLessThanOrEqual(1);
   expect(before.readingAge).toBeLessThan(200);
   await page.waitForTimeout(4000);
   const drift=(await read(page,'viewer()')).driftDegPerMinute;
@@ -381,7 +386,8 @@ test('G10: mock test in the headset: the tell me question and its answers are sh
   await look(page,g.yaw,g.pitch);
   await expect.poll(async()=>(await read(page,'viewer().items')).join(),{timeout:20_000}).not.toContain('tell');
   await expect(page.locator('#hud-question')).toBeHidden();
-  expect((await read(page,'examiner()')).phase).toBe('briefing');
+  // The answer is in and the drive starts: the examiner's briefing (0.3 s of drive time), then driving.
+  expect(['briefing','driving']).toContain((await read(page,'examiner()')).phase);
 });
 
 test('G10: steering in the headset: chosen on the controller screen or with Signal left/right before the start and while paused; the stick steers, also from behind the car (Change view); settings say they are saved',async({page})=>{
@@ -424,11 +430,15 @@ test('G10: steering in the headset: chosen on the controller screen or with Sign
     await expect.poll(async()=>(await read(page,'lastControls()')).throttle,{timeout:2000}).toBeGreaterThan(0);
   }).toPass({timeout:20_000});
   await expect.poll(async()=>(await read(page,'vehicle()')).speed,{timeout:20_000}).toBeGreaterThan(2);
+  // Stopped before the stick is pushed hard either way (at speed, on slow frames, that steered into a parked car).
+  await pad(page,LAYOUT.accelerate,false);
+  await pad(page,LAYOUT.brake,true);
+  await expect.poll(async()=>(await read(page,'vehicle()')).speed,{timeout:20_000}).toBeLessThan(.05);
+  await pad(page,LAYOUT.brake,false);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=.9});
   await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBeGreaterThan(.6);
   await page.evaluate(()=>{(window as any).__pad.axes[0]=0});
   await expect.poll(async()=>(await read(page,'lastControls()')).steer).toBe(0);
-  await pad(page,LAYOUT.accelerate,false);
   // Change view (set to button 5 on this controller): behind the car and back; the stick still steers from there.
   await tap(page,5,async()=>(await read(page,'behind()')).on);
   expect((await read(page,'behind()')).carModel).toBe(true);
