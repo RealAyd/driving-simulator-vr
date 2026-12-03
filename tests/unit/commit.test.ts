@@ -25,6 +25,8 @@ describe('the lane and signal before a junction',()=>{
     expect(rightAnswer({kind:'junction',direction:'right',lanes:1})).toEqual({lane:null,signal:'right'});
     expect(commitQuestion({kind:'roundabout',direction:'ahead',lanes:1})).toBe('What do you signal on the way in?');
     expect(commitQuestion({kind:'roundabout',direction:'ahead',lanes:2})).toBe('Which lane, and what do you signal on the way in?');
+    expect(commitQuestion({kind:'junction',direction:'right',lanes:1})).toBe('What do you signal?');
+    expect(commitQuestion({kind:'junction',direction:'right',lanes:2})).toBe('Which lane, and what do you signal?');
   });
   it('marks a wrong lane minor, a missing or needless signal minor, the wrong way serious',()=>{
     const ahead={kind:'roundabout' as const,direction:'ahead' as const,lanes:2};

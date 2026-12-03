@@ -49,8 +49,10 @@ export function rightAnswer(c:Commit):CommitAnswer{
 }
 
 /** The question, after the examiner's direction. */
-export const commitQuestion=(c:Commit)=>
-  c.lanes<2?'What do you signal on the way in?':'Which lane, and what do you signal on the way in?';
+export const commitQuestion=(c:Commit)=>{
+  const signal=c.kind==='roundabout'?'what do you signal on the way in?':'what do you signal?';
+  return c.lanes<2?signal[0]!.toUpperCase()+signal.slice(1):`Which lane, and ${signal}`;
+};
 
 const SIDE={left:'Left',right:'Right'} as const;
 
