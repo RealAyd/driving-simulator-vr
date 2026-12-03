@@ -10,7 +10,7 @@ type Pack={id:string;label:string;price:string;description:string;sessions:numbe
   preview?:boolean;
   deal?:string;sticker?:string;
   unlimited?:{days?:number;monthly?:boolean};saleEnds?:string};
-type Config={gate:boolean;googleClientId:string|null;appleServicesId:string|null;appleRedirect:string;packs:Pack[];devCheckout:boolean;signInFirst?:boolean;
+type Config={gate:boolean;googleClientId:string|null;mapsKey?:string|null;appleServicesId:string|null;appleRedirect:string;packs:Pack[];devCheckout:boolean;signInFirst?:boolean;
   /** Practical Premium (Release 2), only where it is on: the scenarios open first to it. */
   practicalPremium?:{premiumFirst:string[]}};
 /** The learner's Practical link and what Practical says now ('unconfirmed': it could not be asked). */
@@ -183,6 +183,8 @@ export class Access{
 
   /** Whether Practical Premium is on here. */
   get premiumOn():boolean{return !!this.config?.practicalPremium}
+  /** The Google Maps browser key for the 3D place preview, where the service has one. */
+  get mapsKey():string|null{return this.config?.mapsKey??null}
   /** Whether a scenario opens first to Practical Premium learners. */
   premiumFirst(scenario:string):boolean{return !!this.config?.practicalPremium?.premiumFirst.includes(scenario)}
 

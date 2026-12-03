@@ -155,6 +155,14 @@ body.phone .keys-box{display:none}
 .howto{margin:12px 0;padding-left:20px;display:grid;gap:8px;color:var(--ink);font-size:14px}
 .howto svg{vertical-align:-3px;color:var(--accent)}
 #screen-fullscreen{z-index:30}
+/* "See the place": Google's 3D tiles from above, with Google's logo and the data credits (their terms). */
+#place-view{position:fixed;inset:0;z-index:40;background:#b8d1ed}
+#place-view canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#place-view-close{position:absolute;top:calc(var(--st,0px) + 10px);right:calc(var(--sr,0px) + 10px)}
+#place-view-status{position:absolute;left:50%;top:calc(var(--st,0px) + 14px);transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:10px;background:var(--panel);font-size:14px}
+#place-view-status:empty{display:none}
+#place-view .tiles-credit{position:absolute;left:calc(var(--sl,0px) + 8px);bottom:calc(var(--sb,0px) + 4px);display:flex;align-items:center;gap:6px;font-size:10px;color:#f1f5f9;text-shadow:0 0 3px #000;pointer-events:none;max-width:calc(100vw - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#place-view .tiles-credit img{display:block;font:bold 11px sans-serif;color:#fff}
 
 /* ---- Exercise: briefing on the left, settings and Start on the right ---- */
 .detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
@@ -655,7 +663,7 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 #screen-start.sheet #exercise-back{order:1;align-self:flex-start}#screen-start.sheet #exercise-title{order:2;margin:0!important}
 #screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
 #screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
-#screen-start.sheet #intro-option{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet #words-briefing{order:9;align-self:flex-start}
+#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet #words-briefing{order:9;align-self:flex-start}
 #screen-start.sheet #drive-settings{order:10}
 #screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}#screen-start.sheet #briefing-more{order:8;align-self:flex-start;margin-top:-4px}
 #screen-start:not(.sheet) #briefing-more,#exercise-briefing.open+#briefing-more{display:none}
@@ -1007,6 +1015,7 @@ start();
       <div id="intro-option" class="intro-option" hidden>
         <button id="start-intro" type="button" class="wide">Try the views, parked</button>
       </div>
+          <button id="see-place" type="button" class="wide" hidden>See the place</button>
           <details id="drive-settings" class="more drive-settings"><summary>Settings</summary><div class="more-body">
       <fieldset id="steering-mode" class="steering">
         <legend>Steering</legend>
@@ -1222,6 +1231,12 @@ start();
   </div>
 </section>
 
+<div id="place-view" hidden>
+  <canvas id="place-view-canvas" aria-label="3D view of the place"></canvas>
+  <p id="place-view-status" role="status"></p>
+  <button id="place-view-close" type="button">Close</button>
+  <div class="tiles-credit"><img data-src="https://maps.gstatic.com/mapfiles/api-3/images/google_white5_hdpi.png" alt="Google" height="12"><span id="place-view-credit"></span></div>
+</div>
 <section id="screen-fullscreen" class="screen" hidden aria-labelledby="fullscreen-title">
   <div class="card">
     <h1 id="fullscreen-title">Add to Home Screen for full screen</h1>

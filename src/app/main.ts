@@ -54,6 +54,7 @@ import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.j
 import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
+import {placeToGeo,type Geo} from '../preview/geo';
 import {setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
 import {showRecentToast} from '../access/recent';
 import {fullScreenNow,installed,portraitTouch,preferLandscape,setUpFullscreen} from '../ui/fullscreen';
@@ -2133,6 +2134,8 @@ export async function boot():Promise<void>{
     return b;
   }));
   let shownKey:string|null=null;
+  /** Where each built place is on the Earth, for See the place. */
+  const placeGeo=new Map<string,Geo>();
   const showExercise=(key:string|null)=>{
     shownKey=key;
     const entry=key?EXERCISES[key]!:null;
@@ -2167,8 +2170,31 @@ export async function boot():Promise<void>{
     byId('guide-option').hidden=!scenario.guide;
     showGuide=guideToggle.checked=false;
     byId('intro-option').hidden=!chosen.intro;
+    byId('see-place').hidden=!paidAccess.mapsKey||!placeGeo.has(scenario.locationId);
     void preview(scenario);
   };
+  // "See the place": the real place from above in Google's 3D tiles (src/preview/), where the place's position on the
+  // Earth is known and the server has a map key. Loaded only when opened.
+  let placeView:import('../preview/placePreview').PlacePreview|null=null;
+  byId('see-place').addEventListener('click',async()=>{
+    const at=chosen&&placeGeo.get(scenarios.get(chosen.scenario)!.locationId),key=paidAccess.mapsKey;
+    if(!at||!key)return;
+    const view=byId('place-view');
+    view.hidden=false;
+    for(const img of view.querySelectorAll<HTMLImageElement>('img[data-src]'))if(!img.getAttribute('src'))img.src=img.dataset['src']!;
+    const status=byId('place-view-status');
+    status.textContent='Loading the 3D view…';
+    try{
+      const {PlacePreview}=await import('../preview/placePreview');
+      if(view.hidden)return;
+      placeView??=new PlacePreview(key,{canvas:byId<HTMLCanvasElement>('place-view-canvas'),status,credit:byId('place-view-credit')});
+      placeView.show(at);
+    }catch(error){
+      status.textContent='The 3D view could not open.';
+      console.warn('[Driving Practice] place view',error instanceof Error?error.message:error);
+    }
+  });
+  byId('place-view-close').addEventListener('click',()=>{placeView?.close();byId('place-view').hidden=true});
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-exercise]'))
     button.addEventListener('click',()=>showExercise(button.dataset.exercise!));
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-run]'))b.addEventListener('click',()=>{
@@ -2449,6 +2475,9 @@ export async function boot():Promise<void>{
         return b;
       });
       const {location:l}=built;
+      // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
+      const begin=request.stage?.start?.position;
+      if(built.origin)placeGeo.set(l.id,begin?placeToGeo(built.origin,begin.x,begin.z):built.origin);
       events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
       areaStatus.textContent='';
       showExercise(l.id);

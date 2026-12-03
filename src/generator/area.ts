@@ -33,7 +33,9 @@ export interface AreaRequest{
     /** Vehicles the drive parks (an obstruction to pass), added to the location's blocks. */
     blocks?:readonly Block[]};
 }
-export interface BuiltArea{location:Location;scenario:Scenario;mockTest:Scenario;lesson:Scenario;summary:string}
+export interface BuiltArea{location:Location;scenario:Scenario;mockTest:Scenario;lesson:Scenario;summary:string;
+  /** Where the place's scene origin is on the Earth (null: not known, as for a scene without one). */
+  origin:{lat:number;lon:number}|null}
 
 const OSM_API='https://api.openstreetmap.org/api/0.6/map';
 /** A staged drive's time limit (seconds): a decision test route runs to five kilometres, with the stops on it. */
@@ -44,7 +46,7 @@ const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$
  * A test centre's streets built in advance (tools/centres/build_all.mjs), served gzipped beside the app: one small
  * download and no building on the phone. Areas not built in advance (postcodes, places) are built from the OSM API.
  */
-export interface CentrePack{version:1;centre:string;half:number;date:string;summary:string;location:unknown}
+export interface CentrePack{version:1;centre:string;half:number;date:string;summary:string;location:unknown;origin?:{lat:number;lon:number}}
 /** The file a test centre's pack is served as (under centres/). */
 export const centreFile=(centre:string)=>`${slug(centre)}.json.gz`;
 
@@ -145,7 +147,8 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
     end:{timeLimitSeconds:900}
   });
   progress('Streets built',100);
-  return {location,scenario,mockTest,lesson,summary};
+  const origin=pack?.origin??(request.lat||request.lon?{lat:request.lat,lon:request.lon}:null);
+  return {location,scenario,mockTest,lesson,summary,origin};
 }
 
 /** A UK postcode (full), e.g. "IG3 9QJ". */
