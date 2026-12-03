@@ -341,7 +341,8 @@ export async function boot():Promise<void>{
     if(place.id===id)return;
     yield [3,'Clearing away the last place'];
     scenery=[];
-    shadows?.dispose();
+    // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
+    shadows?.dispose();shadows=null;
     world.dispose();
     place=locations.get(id)!;
     settleStart(place);

@@ -505,6 +505,17 @@ body.stationary [data-hold="throttle"],body.stationary .gear{opacity:.4}
 #hud-question-feedback{font-size:12.5px;color:var(--soft)}
 #hud-question-feedback.ok{color:#4ade80}
 #hud-question-go{width:auto!important;margin:0!important;padding:9px 18px!important;font-size:14px!important;flex:none}
+.load-card{display:grid;gap:18px;text-align:center}
+.load-head{display:flex;align-items:center;justify-content:center;gap:14px}.load-head h1{margin:0}
+.tips{display:grid;gap:6px;justify-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);width:100%;box-sizing:border-box}
+.tips b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tips p{margin:0;font-size:16px;font-weight:600;line-height:1.4;min-height:4.2em;display:grid;place-items:center;opacity:0}
+.tips p.in{animation:tip-in .5s ease forwards}
+@keyframes tip-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tips p.in{animation:none;opacity:1}}
+.tip-dots{display:flex;gap:6px}.tip-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22)}.tip-dots i.on{background:var(--accent)}
+html[data-theme="light"] .tips{background:rgba(15,23,42,.04)}html[data-theme="light"] .tip-dots i{background:rgba(15,23,42,.2)}html[data-theme="light"] .tip-dots i.on{background:var(--accent)}
+.busy-card .tips{margin-top:6px}.busy-card .tips p{font-size:14px;font-weight:600}
 /* Loading: a spinner (a compositor animation, so it keeps turning while the page is busy building). */
 .busy{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(3,7,18,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .busy-card{display:grid;justify-items:center;gap:10px;padding:22px 28px;border-radius:18px;background:#0f172a;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 40px rgba(0,0,0,.45);max-width:min(420px,calc(100vw - 32px));text-align:center}
@@ -717,8 +728,42 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
 <canvas id="sim-canvas" tabindex="0" aria-label="Driving simulator view"></canvas>
 
 <!-- Building a place or starting a drive takes a few seconds: shown over everything meanwhile. -->
-<div id="busy" class="busy" role="status" aria-live="polite" hidden><div class="busy-card"><span class="spinner" aria-hidden="true"></span><p id="busy-text">Loading…</p><b id="busy-pct">1%</b><div class="busy-track" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><span id="busy-bar"></span></div><small id="busy-step"></small></div></div>
-<section id="screen-loading" class="screen" role="status"><div class="card"><h1>Loading…</h1></div></section>
+<div id="busy" class="busy" role="status" aria-live="polite" hidden><div class="busy-card"><span class="spinner" aria-hidden="true"></span><p id="busy-text">Loading…</p><b id="busy-pct">1%</b><div class="busy-track" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><span id="busy-bar"></span></div><small id="busy-step"></small><div class="tips" data-tips><b>On the driving test</b><p data-tip></p><div class="tip-dots" data-tip-dots aria-hidden="true"></div></div></div></div>
+<section id="screen-loading" class="screen" role="status"><div class="card load-card">
+  <div class="load-head"><span class="spinner" aria-hidden="true"></span><h1>Loading…</h1></div>
+  <div class="tips" data-tips><b>On the driving test</b><p data-tip></p><div class="tip-dots" data-tip-dots aria-hidden="true"></div></div>
+</div></section>
+<script>
+/* Driving test facts and tips, shown while the app loads and while a drive is built: here, not in the app's code, so
+   they turn from the first moment the page is open. */
+(function(){
+var TIPS=[
+ 'The test lasts about 40 minutes, with about 20 minutes of independent driving.',
+ 'You pass with up to 15 driving faults. One serious or dangerous fault is a fail.',
+ 'Most tests follow a sat nav for the independent driving. The rest follow road signs.',
+ 'Taking a wrong turn is not a fault. Carrying it out safely is what counts.',
+ 'You will be asked to do one of three: park in a bay, parallel park, or pull up on the right and reverse.',
+ 'About one test in three includes an emergency stop.',
+ 'It starts with an eyesight check: reading a number plate from 20 metres.',
+ 'One "tell me" question comes before you drive, and one "show me" question while you are driving.',
+ 'Mirrors first, then signal, then move: in that order, every time.',
+ 'Check your blind spot over your shoulder before you move off.',
+ 'At a zebra crossing, slow down early and give way to anyone waiting to cross.',
+ 'Junction observation is among the most common reasons for failing. Look properly before you emerge.',
+ 'Waiting for a safe gap is not a fault. Missing a clear one, again and again, is.',
+ 'Keep at least two seconds behind the vehicle in front, and four in the rain.'
+];
+var at=Math.floor(Math.random()*TIPS.length),boxes=[];
+function show(){for(var i=0;i<boxes.length;i++){var b=boxes[i];b.text.textContent=TIPS[at];b.text.classList.remove('in');void b.text.offsetWidth;b.text.classList.add('in');
+  for(var k=0;k<b.dots.children.length;k++)b.dots.children[k].className=k===at%5?'on':''}}
+function start(){var all=document.querySelectorAll('[data-tips]');
+  for(var i=0;i<all.length;i++){var dots=all[i].querySelector('[data-tip-dots]');for(var k=0;k<5;k++)dots.appendChild(document.createElement('i'));
+    boxes.push({text:all[i].querySelector('[data-tip]'),dots:dots})}
+  show();setInterval(function(){at=(at+1)%TIPS.length;show()},6000)}
+/* (Now: both boxes are above this script. Waiting for the page to finish would wait for the app itself.) */
+start();
+})();
+</script>
 
 <section id="screen-start" class="screen" hidden>
   <div class="card wide">

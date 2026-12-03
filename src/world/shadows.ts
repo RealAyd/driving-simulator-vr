@@ -62,7 +62,8 @@ export class SunShadows{
     if(this.frame++%EVERY===0){
       const p=sunPosition(x,z,this.sun.direction,this.texel);
       this.sun.position.set(p.x,p.y,p.z);
-      this.generator.getShadowMap()!.resetRefreshCounter();
+      // (No map once the sun is gone, the place being rebuilt: nothing to redraw.)
+      this.generator.getShadowMap()?.resetRefreshCounter();
     }
     if((this.sweep-=dt)>0)return;
     this.sweep=1;
@@ -83,7 +84,7 @@ export class SunShadows{
   }
 
   /** Diagnostics: shadow casters drawn into the map last frame, and the map size. */
-  get stats(){const m=this.generator.getShadowMap()!;return {mapSize:m.getSize().width,casters:m.renderList?.length??0}}
+  get stats(){const m=this.generator.getShadowMap();return {mapSize:m?.getSize().width??0,casters:m?.renderList?.length??0}}
 
   dispose():void{this.generator.dispose()}
 }
