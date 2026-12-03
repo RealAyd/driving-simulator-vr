@@ -619,6 +619,21 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 .home-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:5;display:grid;gap:8px;width:min(300px,calc(100vw - 48px));padding:12px;border-radius:16px;
   background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .home-menu{gap:2px;padding:8px}
+/* Me tab: the settings list as a page, not a dropdown. */
+.home-menu.me-list{position:static;width:100%;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--line);background:var(--surface-2);margin-top:12px}
+.tab-pane{margin-top:14px;padding-bottom:8px}
+.me-row{display:grid;gap:2px;width:100%;text-align:left;padding:14px 16px!important;border-radius:16px;background:var(--accent-soft)!important;border:1px solid var(--accent)!important;color:var(--ink)!important}
+.me-row b{font-size:17px}.me-row span{font-size:14px;color:var(--faint)}
+.me-account{display:grid;gap:8px}
+/* Tab bar: always at the foot of the home screen, as an app's. */
+.tab-bar{position:sticky;bottom:calc(-20px - var(--sb));z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:16px -22px -20px;padding:6px 10px calc(6px + var(--sb));
+  background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 22px 22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tab-bar button{display:grid;justify-items:center;gap:2px;padding:6px 0!important;min-height:52px;background:none!important;border:none!important;box-shadow:none!important;color:var(--faint)!important;font-size:12px!important;font-weight:600;border-radius:12px}
+.tab-bar button[aria-pressed=true]{color:var(--accent)!important;background:var(--accent-soft)!important}
+/* Next up: one obvious thing to do, at the top of Home. */
+.next-up{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:14px;padding:14px 16px!important;border-radius:16px;border:none!important;background:var(--accent)!important;color:var(--accent-ink)!important;text-align:left}
+.next-up-txt{display:grid;gap:2px;min-width:0}.next-up-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}.next-up-txt b{font-size:16px}
+.next-up-go{flex:none;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.22);font-weight:700}
 .home-menu>button,.home-menu>a,.home-menu>details>summary{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px!important;justify-content:flex-start;text-align:left;
   background:none!important;border:none!important;border-radius:10px;color:var(--ink)!important;font-size:15px!important;font-weight:600;text-decoration:none;box-shadow:none!important}
 .home-menu>button:hover,.home-menu>a:hover,.home-menu>details>summary:hover{background:var(--surface-2)!important}
@@ -775,24 +790,11 @@ start();
           <span class="brand-mark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
           <h1>Driving Practice</h1>
         </div>
-        <div class="head-actions"><button id="account-chip" type="button" class="account-chip" hidden>Sign in</button><button id="menu-toggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="home-menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
-        <div id="home-menu" class="home-menu" hidden><button id="tutorial-home" type="button" class="tutorial-button">Tutorial</button><button id="words-home" type="button" class="tutorial-button">Words explained</button><button id="ways-home" type="button" class="tutorial-button">Ways to use it</button><a id="help-home" class="tutorial-button help-button" href="support.html" aria-label="Help and support"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Help</span></a><button id="theme-toggle" type="button" class="tutorial-button theme-toggle" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dark</span></button><button id="text-size" type="button" class="tutorial-button" aria-label="Text size: normal. Tap for larger text">A<span class="a2">A</span></button><button id="home-fullscreen" type="button" class="fs-button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
-        <details class="more keys-box"><summary>Keyboard controls</summary><div class="more-body"><div class="keys">
-          <span><kbd>W</kbd> <kbd>↑</kbd></span><span>Go</span>
-          <span><kbd>S</kbd> <kbd>↓</kbd> <kbd>Space</kbd></span><span>Brake</span>
-          <span><kbd>X</kbd></span><span>Drive / reverse</span>
-          <span><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd></span><span>Steer</span>
-          <span><kbd>[</kbd> <kbd>]</kbd></span><span>Signal left / right</span>
-          <span>Drag</span><span>Look around (mouse or swipe)</span>
-          <span><kbd>Q</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>E</kbd></span><span>Hold to look: shoulders and mirrors</span>
-          <span><kbd>C</kbd></span><span>Forward view</span>
-          <span><kbd>P</kbd> <kbd>Esc</kbd></span><span>Pause</span>
-        </div></div></details>
-        <button id="xr-button" type="button" hidden>VR headset</button>
-        <button id="about-open" type="button">About</button>
-        </div>
+        <div class="head-actions"><button id="account-chip" type="button" class="account-chip" hidden>Sign in</button></div>
+        
       </div>
       <div id="home-main" class="home-main">
+        <button id="next-up" type="button" class="next-up" hidden><span class="next-up-txt"><small>Next up</small><b id="next-up-title"></b></span><span class="next-up-go">Start</span></button>
         <img class="home-shot" src="assets/home/drive-640.webp" srcset="assets/home/drive-640.webp 640w, assets/home/drive-1280.webp 1280w" sizes="(max-width:700px) 92vw, 920px" width="1280" height="533" alt="Driving Practice: the driver's view, with mirrors, view buttons, signals, Brake and Go" decoding="async">
         <h2 class="home-tagline"><span>Learn Faster</span> <span>Pass First Time</span></h2>
         <p class="home-sub">Practise 🇬🇧 UK Driving Test on any device including VR Headsets</p>
@@ -837,6 +839,25 @@ start();
             <img class="dev-headset" src="assets/home/vr-headset.webp" width="540" height="300" alt="" decoding="async" loading="lazy">
           </div>
         </section>
+      </div>
+      <div id="drive-pane" class="tab-pane" hidden><h1 class="place-title">Drive</h1><div id="drive-cards" class="mode-cards"></div></div>
+      <div id="me-pane" class="tab-pane" hidden><h1 class="place-title">Me</h1>
+        <div class="me-account"><button id="me-account" type="button" class="me-row"><b id="me-account-title">Sign in</b><span id="me-account-sub"></span></button></div>
+        <div id="home-menu" class="home-menu me-list"><button id="tutorial-home" type="button" class="tutorial-button">Tutorial</button><button id="words-home" type="button" class="tutorial-button">Words explained</button><button id="ways-home" type="button" class="tutorial-button">Ways to use it</button><a id="help-home" class="tutorial-button help-button" href="support.html" aria-label="Help and support"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Help</span></a><button id="theme-toggle" type="button" class="tutorial-button theme-toggle" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dark</span></button><button id="text-size" type="button" class="tutorial-button" aria-label="Text size: normal. Tap for larger text">A<span class="a2">A</span></button><button id="home-fullscreen" type="button" class="fs-button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+        <details class="more keys-box"><summary>Keyboard controls</summary><div class="more-body"><div class="keys">
+          <span><kbd>W</kbd> <kbd>↑</kbd></span><span>Go</span>
+          <span><kbd>S</kbd> <kbd>↓</kbd> <kbd>Space</kbd></span><span>Brake</span>
+          <span><kbd>X</kbd></span><span>Drive / reverse</span>
+          <span><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd></span><span>Steer</span>
+          <span><kbd>[</kbd> <kbd>]</kbd></span><span>Signal left / right</span>
+          <span>Drag</span><span>Look around (mouse or swipe)</span>
+          <span><kbd>Q</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>E</kbd></span><span>Hold to look: shoulders and mirrors</span>
+          <span><kbd>C</kbd></span><span>Forward view</span>
+          <span><kbd>P</kbd> <kbd>Esc</kbd></span><span>Pause</span>
+        </div></div></details>
+        <button id="xr-button" type="button" hidden>VR headset</button>
+        <button id="about-open" type="button">About</button>
+        </div>
       </div>
       <div id="place-list" hidden>
         <button id="place-back" type="button" class="link">← Back</button>
@@ -907,6 +928,7 @@ start();
       </div>
       </div>
       </div>
+          <nav id="tab-bar" class="tab-bar" aria-label="Sections"><button type="button" data-tab="home" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.2v-5.2H9.2V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Home</span></button><button type="button" data-tab="learn" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2C9.5 18.4 7 18 4 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Learn</span></button><button type="button" data-tab="drive" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Drive</span></button><button type="button" data-tab="me" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.8 20c.8-3.8 3.6-6 7.2-6s6.4 2.2 7.2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Me</span></button></nav>
     </div>
     <div id="exercise-detail" hidden>
       <div class="detail">

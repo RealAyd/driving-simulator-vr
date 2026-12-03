@@ -1954,13 +1954,41 @@ export async function boot():Promise<void>{
   });
   byId('place-back').addEventListener('click',()=>showHome(null));
   document.querySelector<HTMLButtonElement>('[data-scenarios]')!.addEventListener('click',()=>showHome('test',true));
-  // The menu: everything else on the home screen (tutorial, words, help, theme, text size, full screen, about).
-  const menu=byId('home-menu'),menuToggle=byId('menu-toggle');
-  const openMenu=(open:boolean)=>{menu.hidden=!open;menuToggle.setAttribute('aria-expanded',String(open))};
-  menuToggle.addEventListener('click',e=>{e.stopPropagation();openMenu(!!menu.hidden)});
-  document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target as Node))openMenu(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){openMenu(false);menuToggle.focus()}});
-  for(const item of menu.querySelectorAll<HTMLElement>(':scope>button,:scope>a'))if(item.id!=='text-size'&&item.id!=='theme-toggle')item.addEventListener('click',()=>openMenu(false));
+  // The tab bar: Home (the owner's home screen with Next up), Learn (the lessons and drills), Drive (Scenarios, mock
+  // tests and free drives) and Me (the account, passes and settings). The cards on Home open the same places.
+  type Tab='home'|'learn'|'drive'|'me';
+  const menu=byId('home-menu');
+  const markTab=(t:Tab)=>{for(const b of document.querySelectorAll<HTMLButtonElement>('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset['tab']===t))};
+  const showTab=(t:Tab)=>{
+    byId('drive-pane').hidden=t!=='drive';byId('me-pane').hidden=t!=='me';
+    // (A tab is a place of its own: no Back. A card opened from Home has one.)
+    byId('place-back').hidden=t==='learn';
+    if(t==='learn')showHome('lesson');
+    else{showHome(null);byId('home-main').hidden=t!=='home'}
+    if(t==='me'){
+      const chip=byId('account-chip'),signedIn=chip.textContent!=='Sign in';
+      byId('me-account-title').textContent=signedIn?'Your account':'Sign in';
+      byId('me-account-sub').textContent=signedIn?chip.textContent??'':'Keep your progress on any device';
+    }
+    if(t==='home')showNextUp();
+    markTab(t);
+    byId('exercise-list').scrollIntoView({block:'start'});
+  };
+  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-tab]'))b.addEventListener('click',()=>showTab(b.dataset['tab'] as Tab));
+  byId('me-account').addEventListener('click',()=>byId('account-chip').click());
+  // Drive: the drive cards from Home (each opens its places, as from Home).
+  byId('drive-cards').replaceChildren(...[...document.querySelectorAll<HTMLButtonElement>('#home-main .mode-card:not([data-drive-mode=lesson])')].map(card=>{
+    const copy=card.cloneNode(true) as HTMLButtonElement;
+    for(const a of ['data-drive-mode','data-scenarios'])copy.removeAttribute(a);
+    copy.querySelectorAll('[data-try]').forEach(t=>t.remove());
+    copy.addEventListener('click',()=>card.click());
+    return copy;
+  }));
+  // A card opened from Home or Drive marks the tab it belongs to.
+  for(const b of document.querySelectorAll<HTMLButtonElement>('#home-main [data-drive-mode],#home-main [data-scenarios]'))
+    b.addEventListener('click',()=>{byId('drive-pane').hidden=true;byId('place-back').hidden=false;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
+  byId('place-back').addEventListener('click',()=>markTab('home'));
+  for(const item of menu.querySelectorAll<HTMLElement>(':scope>button'))if(item.id==='tutorial-home')item.addEventListener('click',()=>showTab('home'),{capture:true});
   /** Briefing text: paragraphs split on blank lines; a short first line is its heading. */
   const renderBriefing=(target:HTMLElement,text:string)=>{
     const parts=text.split(/\n\n+/);
@@ -2048,6 +2076,20 @@ export async function boot():Promise<void>{
   };
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-exercise]'))
     button.addEventListener('click',()=>showExercise(button.dataset.exercise!));
+  // Next up (Home): the next lesson not done, then a mock test; one Start.
+  function showNextUp(){
+    const done=lessonsDone(),next=LESSONS.find(l=>!done.includes(l.id));
+    byId('next-up').hidden=false;
+    byId('next-up-title').textContent=next?`Lesson ${next.number}: ${next.title}`:'A mock test at Goodmayes';
+  }
+  byId('next-up').addEventListener('click',()=>{
+    const done=lessonsDone(),next=LESSONS.find(l=>!done.includes(l.id));
+    byId('drive-pane').hidden=byId('me-pane').hidden=true;
+    byId('place-back').hidden=false;showHome(next?'lesson':'test');markTab(next?'learn':'drive');
+    showExercise('goodmayes');
+    if(next)showLesson(next);
+  });
+  showNextUp();
 
   // ---- Home: the free try (where drives are paid) and the passes ----
   const showOffer=()=>{

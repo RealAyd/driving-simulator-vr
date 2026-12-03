@@ -13,7 +13,7 @@ test('G25: home: three cards, the menu, guided practice with lessons and drills,
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await expect(page.locator('.home-tagline')).toHaveText('Learn Faster Pass First Time');
-  await expect(page.locator('.mode-card b')).toHaveText(['Scenarios','Mock Tests','Guided Practice','Free Drive']);
+  await expect(page.locator('#home-main .mode-card b')).toHaveText(['Scenarios','Mock Tests','Guided Practice','Free Drive']);
   // (A preview copy is not paid: no free-try badge and no passes.)
   await expect(page.locator('#free-badge')).toBeHidden();
   await expect(page.locator('#view-passes')).toBeHidden();
@@ -28,12 +28,11 @@ test('G25: home: three cards, the menu, guided practice with lessons and drills,
   await expect(page.locator('[data-exercise=goodmayes]')).toBeVisible();
   await expect(page.locator('#drills')).toBeHidden();
   await page.click('#place-back');
-  await expect(page.locator('.mode-cards')).toBeVisible();
+  await expect(page.locator('#home-main .mode-cards')).toBeVisible();
 
-  // The menu: words explained, and larger text (remembered).
+  // The Me tab: words explained, and larger text (remembered).
   await openMenu(page);
   await page.click('#words-home');
-  await expect(page.locator('#home-menu')).toBeHidden();
   await expect(page.locator('#glossary')).toBeVisible();
   await expect(page.locator('#glossary dt',{hasText:'Blind spot'})).toBeVisible();
   await page.screenshot({path:testInfo.outputPath('g25-words.png')});
@@ -45,7 +44,7 @@ test('G25: home: three cards, the menu, guided practice with lessons and drills,
   await page.screenshot({path:testInfo.outputPath('g25-large.png')});
   await page.click('#text-size');await page.click('#text-size');
   await expect(page.locator('html')).toHaveAttribute('data-text','normal');
-  await page.keyboard.press('Escape');
+  await page.click('[data-tab=home]');
   await expect(page.locator('#home-menu')).toBeHidden();
 
   // Guided Practice: the drills, and the lessons at Goodmayes; lesson 1 on the easy level with assisted steering.

@@ -5,7 +5,7 @@ import {expect,test} from '@playwright/test';
 test('G44: the menu and the paywall say what a phone, a computer and a VR headset each give',async({page})=>{
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
-  await page.click('#menu-toggle');
+  await page.click('[data-tab=me]');
   await page.click('#ways-home');
   const rows=page.locator('#ways-dialog .ways li b');
   await expect(rows).toHaveText(['Phone','Computer','VR headset']);
