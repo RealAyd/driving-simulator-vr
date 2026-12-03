@@ -67,6 +67,7 @@ import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
 import {ALL_MIRRORS,Mirror} from '../cockpit/mirror';
+import {sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead} from '../cockpit/seat';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
@@ -662,12 +663,54 @@ export async function boot():Promise<void>{
   };
   const selectView=(view:ViewTarget|'forward')=>{
     if(session.state!=='running')return;
+    endSweep(false);
     // A view button is a driver's view: back to the driver's seat first.
     if(behind){setBehind(false);if(view==='forward')return}
     if(view==='forward'||heldView===view)forwardView();
     else holdView(view,'touch');
   };
-  input.onView=view=>view?holdView(view,'key'):heldBy==='key'&&holdView(null,'key');
+  input.onView=view=>{if(view)endSweep(false);return view?holdView(view,'key'):heldBy==='key'&&holdView(null,'key')};
+  // ---- Look around: one press turns the head through the moment's checks, holding on anyone there ----
+  let sweepTimer=0,sweeping=false;
+  const lookButton=byId<HTMLButtonElement>('look-around');
+  const endSweep=(forward:boolean)=>{
+    clearTimeout(sweepTimer);
+    if(!sweeping)return;
+    sweeping=false;lookButton.classList.remove('selected');lookButton.setAttribute('aria-pressed','false');
+    if(forward&&session.state==='running')forwardView();
+  };
+  /** Everyone on the road near the car (scripted road users, the car following, background traffic). */
+  const sweepUsers=():SweepUser[]=>{
+    const r=runtime;if(!r)return [];
+    return [
+      ...r.passers.filter(p=>p.present).map(p=>({id:p.id,name:p.def.name??p.id,kind:p.def.body,pose:p.pose,speed:p.speed})),
+      ...(r.follower?[{id:r.follower.id,name:'car',kind:'car' as const,pose:r.follower.pose,speed:0}]:[]),
+      ...(r.traffic?.cars.filter(c=>c.visible).map(c=>({id:c.id,name:'car',kind:'car' as const,pose:c.pose,speed:c.speed}))??[])
+    ];
+  };
+  const lookAround=()=>{
+    if(session.state!=='running'||decision)return;
+    if(sweeping){endSweep(true);return}
+    if(behind)setBehind(false);
+    // (What each view shows is read as the head gets there: the road moves on during the sweep.)
+    const views=sweepFor({speed:Math.abs(vehicle.state.speed),reversing:input.reverse,indicator:vehicle.indicators.state});
+    const seen:string[]=[];
+    sweeping=true;lookButton.classList.add('selected');lookButton.setAttribute('aria-pressed','true');
+    const step=(i:number)=>{
+      const view=views[i];
+      if(!view||session.state!=='running'){
+        events.emit('view.sweep',{views:views.slice(0,i),seen});
+        endSweep(true);return;
+      }
+      const st=sweepPlan([view],vehicle.pose,sweepUsers())[0]!;
+      holdView(view,'touch');
+      // (Who is there, said while the head holds on them.)
+      if(st.sees){seen.push(st.sees.id);byId('hud-view-label').textContent=st.line!}
+      sweepTimer=window.setTimeout(()=>step(i+1),st.seconds*1000);
+    };
+    step(0);
+  };
+  lookButton.addEventListener('pointerdown',event=>{event.preventDefault();lookAround()});
   const observationSource=():ObservationSource=>
     xr.active||viewer.active?'head direction':heldBy==='touch'?'touch view button':heldBy==='key'?'keyboard view key'
     :quality.id==='phone'?'swipe-controlled view':'mouse-controlled view';

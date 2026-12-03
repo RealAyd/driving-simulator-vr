@@ -36,6 +36,7 @@ export type SimEventType=
   |'assessment.finding'
   |'assist.changed'
   |'view.selected'
+  |'view.sweep'
   /** A road user braked or stopped because the learner's car was in its path. */
   |'actor.avoiding'
   /** A road user drew level with and passed the learner's car. */

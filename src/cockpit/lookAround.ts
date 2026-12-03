@@ -1,0 +1,79 @@
+import type {Pose} from '../contracts';
+import type {ViewTarget} from '../input/keyboard';
+
+/**
+ * Look around: one press turns the driver's head through the checks that belong to the moment, and holds on anything
+ * that is there (docs/DRILL-INTERACTION.md). Each view is held as its own view button would hold it, so it counts as
+ * that observation; nothing is ever locked until it is pressed. Pure: no scene, no DOM, no clock.
+ */
+export interface SweepMoment{
+  /** Metres a second. */
+  speed:number;
+  reversing:boolean;
+  indicator:'off'|'left'|'right'|'hazard';
+}
+
+/** Slower than this the car is taken as standing (m/s). */
+const STANDING=.3;
+
+/** The checks for the moment, in the order the head turns through them. */
+export function sweepFor(m:SweepMoment):ViewTarget[]{
+  // Reversing: all round, ending over the shoulder the car is turning towards least often checked (the right).
+  if(m.reversing)return ['left-shoulder','left-door','interior','right-door','right-shoulder'];
+  const side=m.indicator==='left'?'left':'right';
+  // About to move off: the mirrors, then the blind spot on the side the car moves out to.
+  if(m.speed<STANDING)return ['interior',`${side}-door`,`${side}-shoulder`];
+  // On the move (before a signal or a change of speed or direction): interior, then that side's mirror.
+  return ['interior',`${side}-door`];
+}
+
+export interface SweepUser{id:string;name:string;kind:'car'|'cyclist'|'pedestrian'|'van'|'bus';pose:Pose;speed:number}
+
+/** Where another road user is from the driver's seat (metres ahead and to the right). */
+function relative(learner:Pose,other:Pose):{ahead:number;right:number}{
+  const dx=other.position.x-learner.position.x,dz=other.position.z-learner.position.z;
+  const fx=Math.sin(learner.heading),fz=-Math.cos(learner.heading);
+  return {ahead:dx*fx+dz*fz,right:dx*-fz+dz*fx};
+}
+
+/** What each view shows: a box behind or beside the car (metres; `right` mirrored for the left-hand views). */
+const ZONE:Record<'interior'|'door'|'shoulder',{ahead:[number,number];right:[number,number]}>={
+  interior:{ahead:[-60,-2.5],right:[-3,3]},
+  door:{ahead:[-40,-4],right:[.6,6]},
+  shoulder:{ahead:[-7,1.5],right:[.8,5]}
+};
+
+/** Whether a road user is in what a view shows. */
+export function inView(view:ViewTarget,learner:Pose,user:Pose):boolean{
+  const r=relative(learner,user);
+  const z=view==='interior'?ZONE.interior:view.endsWith('door')?ZONE.door:ZONE.shoulder;
+  const right=view.startsWith('left')?-r.right:r.right;
+  return r.ahead>=z.ahead[0]&&r.ahead<=z.ahead[1]&&right>=z.right[0]&&right<=z.right[1];
+}
+
+export interface SweepStep{view:ViewTarget;seconds:number;
+  /** The nearest road user that view shows (the head holds on it), or null. */
+  sees:SweepUser|null;
+  /** Said while the view is held, when someone is there. */
+  line:string|null}
+
+/** A glance at an empty view, and a look held on someone there (seconds). */
+export const GLANCE=.7,HELD=1.8;
+
+const WHERE:Record<ViewTarget,string>={
+  interior:'behind you','left-door':'in your left mirror','right-door':'in your right mirror',
+  'left-shoulder':'in your left blind spot','right-shoulder':'in your right blind spot'
+};
+const NOUN:Record<SweepUser['kind'],string>={car:'A car',van:'A van',bus:'A bus',cyclist:'A cyclist',pedestrian:'Someone on foot'};
+
+/** What a look shows, in words ("A cyclist in your right blind spot"). */
+export const seenLine=(view:ViewTarget,user:SweepUser)=>`${NOUN[user.kind]} ${WHERE[view]}`;
+
+/** The sweep with its timing: a glance at each view, held longer on the nearest road user it shows. */
+export function sweepPlan(views:readonly ViewTarget[],learner:Pose,users:readonly SweepUser[]):SweepStep[]{
+  const near=(u:SweepUser)=>Math.hypot(u.pose.position.x-learner.position.x,u.pose.position.z-learner.position.z);
+  return views.map(view=>{
+    const seen=users.filter(u=>inView(view,learner,u.pose)).sort((a,b)=>near(a)-near(b))[0]??null;
+    return {view,seconds:seen?HELD:GLANCE,sees:seen,line:seen?seenLine(view,seen):null};
+  });
+}

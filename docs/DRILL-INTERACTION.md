@@ -126,7 +126,8 @@ do next time, "1 of 3 clean", and one next step. "Practice run, not counted" wit
 
 1. The commit panel: Scenarios first (built: src/decision/commit.ts, asked before each junction's first decision,
    the lane row only where the map has two lanes on the approach), then drills and the mock test.
-2. Look around and the look-to-the-traffic view, with the Practice pause.
+2. Look around (built: src/cockpit/lookAround.ts, the sweep holds on whoever is there and says where), then the
+   look-to-the-traffic view at give-way lines and the Practice pause.
 3. Go or wait with the live gap tied to a vehicle; decision drive on phones.
 4. The result card and drill progress (Practice, Drive, Test; 3 clean in a row).
 5. The drill list and the Learn pages: the roundabout types first, then the manoeuvres.
