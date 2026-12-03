@@ -85,7 +85,8 @@ import {Hud} from '../ui/hud';
 import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
-import {lessonsDone,markLessonDone} from '../lessons/progress';
+import {drillsDone,lessonsDone,markDrillDone,markLessonDone} from '../lessons/progress';
+import {CHAPTERS,chapterProgress,nextToLearn,progressLabel,type Chapter,type ChapterItem} from '../lessons/chapters';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
 import type {SimModule} from '../contracts';
 import {SteeringAssist} from '../vehicle/steeringAssist';
@@ -1075,6 +1076,8 @@ export async function boot():Promise<void>{
         result.mockTest={passed:decided.passed,driving:decided.minor,serious:decided.serious,dangerous:decided.dangerous,finished:true};
       }
       // A lesson driven to its end counts as done (the home screen then offers the next one).
+      // A drill driven to its end counts as done (the Learn tab ticks it).
+      if(outcome==='completed'){const drill=Object.entries(EXERCISES).find(([k,e])=>k!=='goodmayes'&&e.scenario===result.scenarioId);if(drill)markDrillDone(drill[0])}
       if(result.lesson&&outcome==='completed'){const l=LESSONS.find(x=>x.number===result.lesson!.number);if(l){markLessonDone(l.id);void paidAccess.syncProgress()}}
       lastResult=result;
       session.to('finished');
@@ -1957,14 +1960,20 @@ export async function boot():Promise<void>{
   // The tab bar: Home (the owner's home screen with Next up), Learn (the lessons and drills), Drive (Scenarios, mock
   // tests and free drives) and Me (the account, passes and settings). The cards on Home open the same places.
   type Tab='home'|'learn'|'drive'|'me';
+  const CHAPTER_ICON:Record<string,string>={
+    'moving-off':'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 15v-3l2.2-4.5h11.6L20 12v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="15.5" r="1.9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="15.5" r="1.9" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    junctions:'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9 21V13H3M15 21V13h6M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    roundabouts:'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    'lights-crossings':'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="8" y="2.5" width="8" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/></svg>',
+    manoeuvres:'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 15V9h2.8a2 2 0 0 1 0 4H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'test-ready':'<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12.5 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
   const menu=byId('home-menu');
   const markTab=(t:Tab)=>{for(const b of document.querySelectorAll<HTMLButtonElement>('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset['tab']===t))};
   const showTab=(t:Tab)=>{
-    byId('drive-pane').hidden=t!=='drive';byId('me-pane').hidden=t!=='me';
-    // (A tab is a place of its own: no Back. A card opened from Home has one.)
-    byId('place-back').hidden=t==='learn';
-    if(t==='learn')showHome('lesson');
-    else{showHome(null);byId('home-main').hidden=t!=='home'}
+    byId('drive-pane').hidden=t!=='drive';byId('me-pane').hidden=t!=='me';byId('learn-pane').hidden=t!=='learn';byId('chapter-pane').hidden=true;
+    showHome(null);byId('home-main').hidden=t!=='home';
+    if(t==='learn')renderLearn();
     if(t==='me'){
       const chip=byId('account-chip'),signedIn=chip.textContent!=='Sign in';
       byId('me-account-title').textContent=signedIn?'Your account':'Sign in';
@@ -1986,7 +1995,7 @@ export async function boot():Promise<void>{
   }));
   // A card opened from Home or Drive marks the tab it belongs to.
   for(const b of document.querySelectorAll<HTMLButtonElement>('#home-main [data-drive-mode],#home-main [data-scenarios]'))
-    b.addEventListener('click',()=>{byId('drive-pane').hidden=true;byId('place-back').hidden=false;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
+    b.addEventListener('click',()=>{for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
   byId('place-back').addEventListener('click',()=>markTab('home'));
   for(const item of menu.querySelectorAll<HTMLElement>(':scope>button'))if(item.id==='tutorial-home')item.addEventListener('click',()=>showTab('home'),{capture:true});
   /** Briefing text: paragraphs split on blank lines; a short first line is its heading. */
@@ -2076,18 +2085,79 @@ export async function boot():Promise<void>{
   };
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-exercise]'))
     button.addEventListener('click',()=>showExercise(button.dataset.exercise!));
-  // Next up (Home): the next lesson not done, then a mock test; one Start.
+  // ---- Learn: chapters (src/lessons/chapters.ts), a chapter's lessons and drills, and the next one to do ----
+  const isDone=(i:ChapterItem)=>i.kind==='lesson'?lessonsDone().includes(i.id):drillsDone().includes(i.exercise);
+  const itemTitle=(i:ChapterItem)=>{
+    if(i.kind==='drill')return {title:i.title,sub:`Drill · ${i.summary}`};
+    const l=LESSONS.find(x=>x.id===i.id)!;
+    return {title:l.title,sub:`Lesson ${l.number} · ${l.summary}`};
+  };
+  /** Opens a lesson (at Goodmayes, its briefing) or a drill, ready to start; Back returns to where it was opened. */
+  const openItem=(i:ChapterItem,from:string)=>{
+    driveMode='lesson';
+    byId('home-main').hidden=true;byId('place-list').hidden=true;
+    if(i.kind==='drill')showExercise(i.exercise);
+    else{
+      showExercise('goodmayes');
+      const l=LESSONS.find(x=>x.id===i.id);
+      if(l)showLesson(l);
+      // (One lesson, opened from Learn: no list of the others.)
+      lessonBack.hidden=true;
+      byId('exercise-title').textContent=l?`Lesson ${l.number}`:'';
+    }
+    byId('exercise-back').textContent=`← ${from}`;
+  };
+  const row=(title:string,sub:string,lead:HTMLElement,done:boolean,go:()=>void)=>{
+    const b=document.createElement('button');b.type='button';b.className='learn-row';b.setAttribute('role','listitem');b.classList.toggle('done',done);
+    const t=document.createElement('span');t.className='t';
+    const tb=document.createElement('b');tb.textContent=title;const ts=document.createElement('span');ts.textContent=sub;t.append(tb,ts);
+    const arrow=document.createElement('span');arrow.className='go';arrow.textContent=done?'✓':'›';
+    b.append(lead,t,arrow);b.addEventListener('click',go);
+    return b;
+  };
+  const showChapter=(c:Chapter)=>{
+    byId('learn-pane').hidden=true;byId('chapter-pane').hidden=false;
+    const p=chapterProgress(c,isDone);
+    byId('chapter-pane').style.setProperty('--c',c.colour);
+    byId('chapter-hero').innerHTML=CHAPTER_ICON[c.id]??'';
+    byId('chapter-title').textContent=c.title;
+    byId('chapter-progress').textContent=`${progressLabel(p)} · ${c.summary}`;
+    byId('chapter-next').hidden=!p.next;
+    if(p.next)byId('chapter-next-title').textContent=itemTitle(p.next).title;
+    byId('chapter-next').onclick=()=>{if(p.next)openItem(p.next,c.title)};
+    byId('chapter-items').replaceChildren(...c.items.map((item,k)=>{
+      const n=document.createElement('span');n.className='n';n.textContent=String(k+1);
+      const {title,sub}=itemTitle(item);
+      return row(title,sub,n,isDone(item),()=>openItem(item,c.title));
+    }));
+    byId('exercise-list').scrollIntoView({block:'start'});
+  };
+  byId('chapter-back').addEventListener('click',()=>showTab('learn'));
+  function renderLearn(){
+    const next=nextToLearn(isDone);
+    byId('learn-next').hidden=!next;
+    if(next)byId('learn-next-title').textContent=itemTitle(next.item).title;
+    byId('chapter-list').replaceChildren(...CHAPTERS.map(c=>{
+      const tile=document.createElement('span');tile.className='tile';tile.innerHTML=CHAPTER_ICON[c.id]??'';
+      const p=chapterProgress(c,isDone);
+      const r=row(c.title,progressLabel(p),tile,p.done===p.total,()=>showChapter(c));
+      r.style.setProperty('--c',c.colour);
+      return r;
+    }));
+  }
+  byId('learn-next').addEventListener('click',()=>{const n=nextToLearn(isDone);if(n)openItem(n.item,'Learn')});
+  // Next up (Home): the next lesson or drill not done, then a mock test; one Start.
   function showNextUp(){
-    const done=lessonsDone(),next=LESSONS.find(l=>!done.includes(l.id));
+    const next=nextToLearn(isDone);
     byId('next-up').hidden=false;
-    byId('next-up-title').textContent=next?`Lesson ${next.number}: ${next.title}`:'A mock test at Goodmayes';
+    byId('next-up-title').textContent=next?itemTitle(next.item).title:'A mock test at Goodmayes';
   }
   byId('next-up').addEventListener('click',()=>{
-    const done=lessonsDone(),next=LESSONS.find(l=>!done.includes(l.id));
-    byId('drive-pane').hidden=byId('me-pane').hidden=true;
-    byId('place-back').hidden=false;showHome(next?'lesson':'test');markTab(next?'learn':'drive');
-    showExercise('goodmayes');
-    if(next)showLesson(next);
+    const next=nextToLearn(isDone);
+    for(const id of ['drive-pane','me-pane','learn-pane','chapter-pane'])byId(id).hidden=true;
+    markTab(next?'learn':'drive');
+    if(next){openItem(next.item,'Home');return}
+    showHome('test');showExercise('goodmayes');
   });
   showNextUp();
 
@@ -2184,7 +2254,11 @@ export async function boot():Promise<void>{
   const showTextSize=()=>{applyTextSize(textSize);byId('text-size').setAttribute('aria-label',`Text size: ${textSize}. Tap to change`)};
   byId('text-size').addEventListener('click',()=>{textSize=textSize==='normal'?'large':textSize==='large'?'larger':'normal';showTextSize()});
   showTextSize();
-  byId('exercise-back').addEventListener('click',()=>showExercise(null));
+  byId('exercise-back').addEventListener('click',()=>{
+    showExercise(null);
+    // (Opened from Home's Next up: back to Home.)
+    if(['home-main','place-list','learn-pane','chapter-pane','drive-pane','me-pane'].every(id=>byId(id).hidden))showTab('home');
+  });
 
   // ---- Full screen (or, on iPhone, how to add the app to the Home Screen) ----
   let pausedForHowTo=false;

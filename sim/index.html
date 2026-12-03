@@ -630,6 +630,17 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
   background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 22px 22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tab-bar button{display:grid;justify-items:center;gap:2px;padding:6px 0!important;min-height:52px;background:none!important;border:none!important;box-shadow:none!important;color:var(--faint)!important;font-size:12px!important;font-weight:600;border-radius:12px}
 .tab-bar button[aria-pressed=true]{color:var(--accent)!important;background:var(--accent-soft)!important}
+/* Learn: chapters, then a chapter's lessons, each with where the learner stands. */
+.learn-list{display:grid;gap:8px}
+.learn-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px!important;border-radius:16px;background:var(--surface-2)!important;border:1px solid var(--line)!important;color:var(--ink)!important;text-align:left}
+.learn-row .tile{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);font-weight:800;font-size:18px}
+.learn-row .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-3);font-weight:700;font-size:14px}
+.learn-row.done .n{background:var(--accent);color:var(--accent-ink)}
+.learn-row .t{display:grid;gap:2px;min-width:0;flex:1}.learn-row .t b{font-size:16px}.learn-row .t span{font-size:13px;color:var(--faint)}
+.learn-row .go{flex:none;color:var(--faint)}
+.chapter-hero{height:120px;border-radius:18px;margin:10px 0 4px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--surface-2)),var(--surface-2));display:grid;place-items:center;color:var(--c)}
+.chapter-hero svg{width:64px;height:64px}
+.chapter-progress{margin:0 0 12px;color:var(--faint);font-size:14px}
 /* Next up: one obvious thing to do, at the top of Home. */
 .next-up{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:14px;padding:14px 16px!important;border-radius:16px;border:none!important;background:var(--accent)!important;color:var(--accent-ink)!important;text-align:left}
 .next-up-txt{display:grid;gap:2px;min-width:0}.next-up-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}.next-up-txt b{font-size:16px}
@@ -840,6 +851,14 @@ start();
           </div>
         </section>
       </div>
+      <div id="learn-pane" class="tab-pane" hidden><h1 class="place-title">Learn</h1>
+        <button id="learn-next" type="button" class="next-up"><span class="next-up-txt"><small>Next</small><b id="learn-next-title"></b></span><span class="next-up-go">Start</span></button>
+        <h2 class="group">Chapters</h2><div id="chapter-list" class="learn-list" role="list"></div></div>
+      <div id="chapter-pane" class="tab-pane" hidden><button id="chapter-back" type="button" class="link">← Learn</button>
+        <div id="chapter-hero" class="chapter-hero"></div>
+        <h1 id="chapter-title" class="place-title"></h1><p id="chapter-progress" class="chapter-progress"></p>
+        <button id="chapter-next" type="button" class="next-up"><span class="next-up-txt"><small>Next</small><b id="chapter-next-title"></b></span><span class="next-up-go">Start</span></button>
+        <h2 class="group">All lessons</h2><div id="chapter-items" class="learn-list" role="list"></div></div>
       <div id="drive-pane" class="tab-pane" hidden><h1 class="place-title">Drive</h1><div id="drive-cards" class="mode-cards"></div></div>
       <div id="me-pane" class="tab-pane" hidden><h1 class="place-title">Me</h1>
         <div class="me-account"><button id="me-account" type="button" class="me-row"><b id="me-account-title">Sign in</b><span id="me-account-sub"></span></button></div>

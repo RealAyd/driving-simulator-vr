@@ -1,0 +1,51 @@
+import {LESSONS} from './syllabus';
+
+/**
+ * The Learn tab: the lessons and drills in chapters, in the order a learner takes them. A lesson is one of the
+ * instructor's lessons (syllabus.ts) at Goodmayes; a drill is a short scored exercise (main.ts EXERCISES).
+ */
+export type ChapterItem={kind:'lesson';id:string}|{kind:'drill';exercise:string;title:string;summary:string};
+export interface Chapter{id:string;title:string;summary:string;colour:string;items:readonly ChapterItem[]}
+
+const lesson=(id:string):ChapterItem=>{
+  if(!LESSONS.some(l=>l.id===id))throw new Error(`No lesson ${id}`);
+  return {kind:'lesson',id};
+};
+
+export const CHAPTERS:readonly Chapter[]=[
+  {id:'moving-off',title:'Moving off',summary:'Checks, moving off and pulling up',colour:'#60a5fa',items:[
+    lesson('moving-off-stopping'),
+    {kind:'drill',exercise:'moving-off',title:'Moving off safely',summary:'Mirrors, blind spot, signal, go'}]},
+  {id:'junctions',title:'Junctions',summary:'Turning, emerging, priority and signals',colour:'#f59e0b',items:[
+    lesson('left-turns'),lesson('right-turns'),lesson('emerging'),lesson('crossroads'),lesson('signals')]},
+  {id:'roundabouts',title:'Roundabouts',summary:'Give way, lanes and signals',colour:'#a78bfa',items:[
+    lesson('mini-roundabouts'),
+    {kind:'drill',exercise:'brentwood',title:'Brentwood mini-roundabouts',summary:'Real mini-roundabouts, with traffic'}]},
+  {id:'lights-crossings',title:'Lights and crossings',summary:'Traffic lights, zebras and people crossing',colour:'#34d399',items:[
+    lesson('traffic-lights'),lesson('crossings'),
+    {kind:'drill',exercise:'zebra',title:'Zebra crossing',summary:'Someone hidden by a van'},
+    {kind:'drill',exercise:'kings-road',title:'Kings Road zebra',summary:'A real zebra crossing in Brentwood'}]},
+  {id:'manoeuvres',title:'Manoeuvres',summary:'The emergency stop, pulling up on the right, parking',colour:'#f472b6',items:[
+    lesson('manoeuvres')]},
+  {id:'test-ready',title:'Test ready',summary:'Everything on one drive',colour:'#22d3ee',items:[
+    lesson('mixed')]}
+];
+
+const key=(i:ChapterItem)=>i.kind==='lesson'?`lesson:${i.id}`:`drill:${i.exercise}`;
+
+/** A chapter's progress: how many done, and the first not done (null when all are). */
+export function chapterProgress(c:Chapter,done:(i:ChapterItem)=>boolean):{done:number;total:number;next:ChapterItem|null}{
+  const left=c.items.filter(i=>!done(i));
+  return {done:c.items.length-left.length,total:c.items.length,next:left[0]??null};
+}
+
+/** The next thing to learn: the first not done, chapter by chapter; null when everything is. */
+export function nextToLearn(done:(i:ChapterItem)=>boolean):{chapter:Chapter;item:ChapterItem}|null{
+  for(const chapter of CHAPTERS){const item=chapter.items.find(i=>!done(i));if(item)return {chapter,item}}
+  return null;
+}
+
+/** "Not started", "2 of 5 done", "Done". */
+export const progressLabel=(p:{done:number;total:number})=>p.done===0?'Not started':p.done===p.total?'Done':`${p.done} of ${p.total} done`;
+
+export const itemKey=key;
