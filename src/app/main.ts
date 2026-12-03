@@ -2786,7 +2786,7 @@ export async function boot():Promise<void>{
         builds:scenery.map(s=>({...s.timing}))};
     },
     /** Diagnostics: background people (where each is at the current simulated time) and the figures drawn. */
-    people:()=>({drawn:people.ids(),animated:[...people.animatedIds],animatedModelsLoaded:!!animatedPeople,modelHeights:animatedPeople?[...animatedPeople.modelHeights]:[],animatedHeights:animatedPeople?.drawnHeights()??[],crowd:crowd.map(p=>({id:p.id,kind:p.kind,...personPose(p,clock.time)}))}),
+    people:()=>({drawn:people.ids(),animated:[...people.animatedIds],animatedModelsLoaded:!!animatedPeople,animatedAt:animatedPeople?.drawn()??[],modelHeights:animatedPeople?[...animatedPeople.modelHeights]:[],animatedHeights:animatedPeople?.drawnHeights()??[],crowd:crowd.map(p=>({id:p.id,kind:p.kind,...personPose(p,clock.time)}))}),
     /** The location label as shown. */
     place:()=>lastPlace,
     scenario:()=>runtime?.scenario.id??null,

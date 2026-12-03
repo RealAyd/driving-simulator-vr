@@ -17,14 +17,24 @@ export const PERSON_MODELS=[
   'assets/models/people/person-man-jacket.glb',
   'assets/models/people/person-man-zip-jacket.glb',
   'assets/models/people/person-woman-jacket.glb',
-  'assets/models/people/person-older-man-coat.glb'
+  'assets/models/people/person-older-man-coat.glb',
+  // Microsoft Rocketbox adults (MIT), from the Theory app: tools/assets/rocketbox-people.mjs.
+  'assets/models/people/rb-man-1.glb',
+  'assets/models/people/rb-man-2.glb',
+  'assets/models/people/rb-man-3.glb',
+  'assets/models/people/rb-man-suit.glb',
+  'assets/models/people/rb-man-work.glb',
+  'assets/models/people/rb-man-hivis.glb',
+  'assets/models/people/rb-woman-1.glb',
+  'assets/models/people/rb-woman-2.glb',
+  'assets/models/people/rb-woman-3.glb'
 ] as const;
 /** Used if a model's height cannot be measured (the four models stand 1.72 to 1.83 m). */
 const FALLBACK_HEIGHT=1.78;
 /** Walking speed the Walk clip was made for (one 1.1 s stride cycle): the clip advances with distance walked. */
 const CLIP_WALK_SPEED=1.3;
-/** Copies of each model (people drawn animated at once, at most this many per look). */
-const COPIES=3;
+/** People drawn animated at once, about (shared between the looks: at least one copy of each). */
+const ANIMATED_AT_ONCE=13;
 
 type Clip='Walk'|'Idle'|'LookLeft'|'LookRight';
 interface Slot{model:number;height:number;node:TransformNode;inner:TransformNode;clips:Map<string,AnimationGroup>;playing:AnimationGroup|null;owner:string|null}
@@ -53,9 +63,10 @@ export class AnimatedPeople{
   readonly modelHeights:number[]=[];
 
   private constructor(private readonly scene:Scene,containers:Array<AssetContainer|null>){
+    const copies=Math.max(1,Math.round(ANIMATED_AT_ONCE/Math.max(1,containers.filter(c=>c).length)));
     containers.forEach((c,model)=>{
       if(!c)return;
-      for(let k=0;k<COPIES;k++){
+      for(let k=0;k<copies;k++){
         const node=new TransformNode(`animated-person-${model}-${k}`,scene);
         const inner=new TransformNode(`animated-person-${model}-${k}-model`,scene);
         inner.parent=node;
@@ -132,6 +143,11 @@ export class AnimatedPeople{
       const {min,max}=s.node.getHierarchyBoundingVectors(true);
       return {id:s.owner!,height:max.y-min.y};
     });
+  }
+
+  /** Diagnostics: who is drawn animated, with which look, and where. */
+  drawn():Array<{id:string;model:string;x:number;z:number}>{
+    return this.slots.filter(s=>s.owner).map(s=>({id:s.owner!,model:PERSON_MODELS[s.model]!.split('/').pop()!,x:s.node.position.x,z:s.node.position.z}));
   }
 
   dispose():void{for(const s of this.slots)s.node.dispose(false,true)}
