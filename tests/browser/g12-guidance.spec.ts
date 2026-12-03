@@ -9,6 +9,7 @@ test('G12: route guidance is off by default, can be switched on from the exercis
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await pick(page,'moving-off');
+  await openSettings(page);
   await expect(page.locator('#guide-option')).toBeVisible();
   await expect(page.locator('#guide-toggle')).not.toBeChecked();
   await page.click('#start-practice');
