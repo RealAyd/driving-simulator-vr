@@ -2246,7 +2246,9 @@ export async function boot():Promise<void>{
   byId('start-practice').addEventListener('click',()=>{
     if(!chosen||startingPaid)return;
     startingPaid=true;
-    void startPaid(chosen.scenario).finally(()=>{startingPaid=false});
+    // (Answered at once: the session is taken on the server before anything else shows.)
+    startButton.classList.add('working');startButton.setAttribute('aria-busy','true');
+    void startPaid(chosen.scenario).finally(()=>{startingPaid=false;startButton.classList.remove('working');startButton.removeAttribute('aria-busy')});
   });
   byId('start-intro').addEventListener('click',()=>{if(chosen?.intro)void startShowing(chosen.intro)});
 
@@ -2829,6 +2831,7 @@ gap:decision.runner.judged(),gapShown,
     scenario:()=>runtime?.scenario.id??null,
     vehicle:()=>({...vehicle.state,indicator:vehicle.indicators.state,surface:vehicle.surfaceKind}),
     /** The examiner's and instructor's voice: what was said, how (recorded clips or the device's voice). */
+    voiceLog:()=>examinerVoice.log,
     voice:()=>({...examinerVoice.stats,voice:examinerVoice.voiceName,muted:examinerVoice.muted,audio:sound.context?.state??null}),
     head:()=>({yaw:head.yaw,pitch:head.pitch}),
     look:(yaw:number,pitch:number)=>{head.recentre();head.look(yaw,pitch)},

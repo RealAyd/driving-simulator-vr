@@ -505,6 +505,8 @@ body.stationary [data-hold="throttle"],body.stationary .gear{opacity:.4}
 #hud-question-feedback{font-size:12.5px;color:var(--soft)}
 #hud-question-feedback.ok{color:#4ade80}
 #hud-question-go{width:auto!important;margin:0!important;padding:9px 18px!important;font-size:14px!important;flex:none}
+#start-practice.working{position:relative;color:transparent!important;pointer-events:none}
+#start-practice.working::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
 .load-card{display:grid;gap:18px;text-align:center}
 .load-head{display:flex;align-items:center;justify-content:center;gap:14px}.load-head h1{margin:0}
 .tips{display:grid;gap:6px;justify-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);width:100%;box-sizing:border-box}

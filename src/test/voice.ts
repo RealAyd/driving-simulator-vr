@@ -7,6 +7,9 @@ import {phraseFile,sentences} from '../audio/phrases';
  * also shown on screen (the HUD task box), so a muted phone loses nothing. Browsers play sound only after a tap, so
  * `unlock` is called from the first taps (as for the other sounds).
  */
+/** Sentences made ready ahead of the one being spoken. */
+const AHEAD=4;
+
 export class ExaminerVoice{
   private unlocked=false;
   private voice:SpeechSynthesisVoice|null=null;
@@ -110,6 +113,8 @@ export class ExaminerVoice{
   /** Called with true while a sentence is being spoken, false after (the car's sound is turned down meanwhile). */
   onSpeaking:(speaking:boolean)=>void=()=>{};
 
+  /** Diagnostics: the last sentences asked for, and when (seconds). */
+  readonly log:Array<{at:number;text:string;queue:boolean;busy:boolean}>=[];
   /** What happened to the sentences given (diagnostics: the browser checks read them). */
   readonly stats={requested:0,clips:0,device:0,dropped:0,cut:0,longestWait:0};
   /** When each waiting sentence was given (seconds, performance clock). */
@@ -126,13 +131,14 @@ export class ExaminerVoice{
    * screen too). Queued words (`queue`, the instructor's) wait their turn.
    */
   say(text:string,queue=false):void{
+    this.log.push({at:+this.clock().toFixed(2),text,queue,busy:this.busy});if(this.log.length>60)this.log.shift();
     if(this.muted||!text||(!this.synth&&this.clips.size===0))return;
     // Sentence by sentence: each has its own clip, and some browsers cut off an utterance after about 15 seconds.
     const parts=sentences(text);
     this.stats.requested+=parts.length;
     // (The wait measured is before the first sentence of each: the rest follow it, as they should.)
     if(parts[0]&&!this.queuedAt.has(parts[0]))this.queuedAt.set(parts[0],this.clock());
-    if(queue){for(const p of parts)this.queued.add(p);this.waiting.push(...parts);if(!this.busy)void this.run();return}
+    if(queue){for(const p of parts)this.queued.add(p);this.waiting.push(...parts);this.prepare();if(!this.busy)void this.run();return}
     const keep=this.waiting.filter(w=>this.queued.has(w));
     // Directions still waiting are replaced by the new one (said no more).
     for(const w of this.waiting)if(!this.queued.has(w)){this.stats.dropped++;this.queuedAt.delete(w)}
@@ -145,6 +151,7 @@ export class ExaminerVoice{
       return;
     }
     this.waiting=[...parts,...keep];
+    this.prepare();
     if(!this.busy)void this.run();
   }
 
@@ -202,7 +209,10 @@ export class ExaminerVoice{
       if((ctx.state as string)!=='running')return false;
     }
     const path=this.base+phraseFile(sentence);
-    const buffer=await ctx.decodeAudioData((await this.fetchClip(path)).slice(0));
+    const buffer=await this.ready(ctx,path);
+    this.decoded.delete(path);
+    // (The sentences after this one are made ready while it plays: no gap for a download between them.)
+    this.prepare();
     if(g!==this.generation)return true;
     return new Promise<boolean>(resolve=>{
       const src=ctx.createBufferSource();
@@ -217,6 +227,29 @@ export class ExaminerVoice{
       this.source=src;
       src.start(0,from,to-from);
     });
+  }
+
+  /** Clips downloaded and decoded ahead of being played (by path; dropped once played). */
+  private readonly decoded=new Map<string,Promise<AudioBuffer>>();
+  private ready(ctx:AudioContext,path:string):Promise<AudioBuffer>{
+    let buffer=this.decoded.get(path);
+    if(!buffer){
+      buffer=this.fetchClip(path).then(bytes=>ctx.decodeAudioData(bytes.slice(0)));
+      this.decoded.set(path,buffer);
+      buffer.catch(()=>this.decoded.delete(path));
+    }
+    return buffer;
+  }
+  /**
+   * Makes the next sentences waiting ready to play (downloaded and decoded): a direction of three sentences was
+   * spoken with a pause before each while its clip came down the line, stopping and starting.
+   */
+  private prepare():void{
+    const ctx=this.audio();
+    if(!ctx||ctx.state!=='running')return;
+    for(const s of this.waiting.slice(0,AHEAD))if(this.clips.has(phraseFile(s)))void this.ready(ctx,this.base+phraseFile(s)).catch(()=>{});
+    // (Never more kept than a few sentences' worth.)
+    for(const path of [...this.decoded.keys()].slice(0,Math.max(0,this.decoded.size-2*AHEAD)))this.decoded.delete(path);
   }
 
   /** The voice's own volume, a little above the car's sound (made once per audio context). */
