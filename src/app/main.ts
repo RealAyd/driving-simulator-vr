@@ -2021,6 +2021,7 @@ export async function boot():Promise<void>{
     board:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     invite:'<circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19.5c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2M18 8v6M15 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     share:'<path d="M12 3v12M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    review:'<path d="m12 3 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     feedback:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 8 .9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 10.2l2.1-.3z" fill="currentColor"/>'
   };
   const meTile=(icon:string,colour:string)=>{
@@ -2028,6 +2029,9 @@ export async function boot():Promise<void>{
     t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ME_ICON[icon]}</svg>`;
     return t;
   };
+  /** Where learners review Driving Practice (the owner's store pages). */
+  const REVIEW={ios:'https://apps.apple.com/gb/app/driving-practice/id6785455287?action=write-review',
+    android:'https://play.google.com/store/apps/details?id=live.drivingpractice.app&showAllReviews=true'};
   let shareNote='';
   const shareApp=async()=>{
     const url=`${location.origin}${location.pathname}`;
@@ -2049,6 +2053,11 @@ export async function boot():Promise<void>{
     if(gate)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
     if(gate)add('invite','#34d399','Invite a friend','You both get 2 free drives',()=>paidAccess.invite(),'me-invite');
     add('share','#f472b6','Share Driving Practice',shareNote,()=>void shareApp(),'me-share');
+    // Leave a review: the store for this phone; on a computer, both.
+    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+    const open=(url:string)=>()=>window.open(url,'_blank','noopener');
+    if(ios||!android)add('review','#facc15',android||ios?'Leave a review':'Review on the App Store','',open(REVIEW.ios),'me-review-ios');
+    if(android||!ios)add('review','#facc15',android||ios?'Leave a review':'Review on Google Play','',open(REVIEW.android),'me-review-android');
     add('feedback','#fbbf24','Send feedback','',()=>window.open('support.html?category=suggestion','_blank','noopener'),'me-feedback');
     byId('me-rows').replaceChildren(...rows);
   }

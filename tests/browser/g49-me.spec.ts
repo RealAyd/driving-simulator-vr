@@ -21,7 +21,7 @@ test('G49: Me, signed in: the account, drives left, progress, history, leaderboa
   await expect(page.locator('#account-chip')).toBeVisible({timeout:30_000});
   await page.click('[data-tab=me]');
   await expect(page.locator('#me-account-sub')).toHaveText('learner@example.com');
-  await expect(page.locator('#me-rows .learn-row')).toHaveCount(7);
+  await expect(page.locator('#me-rows .learn-row')).toHaveCount(9);
   await expect(page.locator('#me-drives')).toContainText('4 drives left');
   await expect(page.locator('#me-progress')).toContainText('2 of 11 lessons');
   await expect(page.locator('#home-menu')).toBeVisible();
@@ -32,6 +32,12 @@ test('G49: Me, signed in: the account, drives left, progress, history, leaderboa
   await page.click('#me-history');
   await expect(page.locator('details:has(#account-history)')).toHaveAttribute('open','');
   await page.click('#account-close');
+  // Leave a review (a phone shows its own store; this test browser is neither, so both).
+  await expect(page.locator('#me-review-ios')).toContainText('Review on the App Store');
+  await expect(page.locator('#me-review-android')).toContainText('Review on Google Play');
+  const store=page.waitForEvent('popup');
+  await page.click('#me-review-ios');
+  expect((await store).url()).toContain('apps.apple.com/gb/app/driving-practice/id6785455287');
   // Send feedback: the support page, already on "Suggestion or improvement".
   const popup=page.waitForEvent('popup');
   await page.click('#me-feedback');
@@ -42,10 +48,21 @@ test('G49: Me without accounts (a preview copy): progress, share and feedback, n
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await page.click('[data-tab=me]');
-  await expect(page.locator('#me-rows .learn-row')).toHaveCount(3);
+  await expect(page.locator('#me-rows .learn-row')).toHaveCount(5);
   await expect(page.locator('#me-drives')).toHaveCount(0);
   await expect(page.locator('#me-invite')).toHaveCount(0);
   // Progress goes to Learn.
   await page.click('#me-progress');
   await expect(page.locator('[data-tab=learn]')).toHaveAttribute('aria-pressed','true');
+});
+
+test.describe('on an iPhone',()=>{
+  test.use({userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});
+  test('G49: Me on an iPhone: one Leave a review, to the App Store',async({page})=>{
+    await page.goto('./');
+    await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+    await page.click('[data-tab=me]');
+    await expect(page.locator('#me-review-ios')).toContainText('Leave a review');
+    await expect(page.locator('#me-review-android')).toHaveCount(0);
+  });
 });
