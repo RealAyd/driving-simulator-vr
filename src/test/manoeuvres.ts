@@ -1,4 +1,5 @@
 import type {Location,Road,Vec2} from '../contracts';
+import {judgeAngle,judgeKerbGap} from '../examiner/rules';
 import {pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {judgeMoveOff,judgeTurn,type Look} from '../assessment/routine';
 import {junctionPoints} from './pullUp';
@@ -304,7 +305,8 @@ export class Manoeuvre{
           this.notes.push(`Reversed ${back.toFixed(1)} m (about ${(back/CAR_LENGTH).toFixed(1)} car lengths).`);
           if(back<CAR_LENGTH)this.fault('reverse-right-control','minor',`Reverse / right – control: reversed only ${back.toFixed(1)} m (about two car lengths asked).`,'reverse about two car lengths');
           if(back>CAR_LENGTH*3.5)this.fault('reverse-right-control','minor',`Reverse / right – control: reversed ${back.toFixed(1)} m, much further than asked.`,'stop after about two car lengths');
-          if(this.worstKerb.min<-.1)this.fault('reverse-right-control','minor','Reverse / right – control: the wheels went over the kerb while reversing.','reverse slowly, keeping a little away from the kerb');
+          const kerb=judgeKerbGap(this.worstKerb.min<0?this.worstKerb.min:k.right);
+          if(kerb.severity)this.fault('reverse-right-control',kerb.severity,`Reverse / right – control: ${kerb.text}.`,kerb.text.includes('kerb (')?'finish about 30 cm from the kerb':'reverse slowly, keeping a little away from the kerb');
           else if(this.worstKerb.max>1.6)this.fault('reverse-right-control','minor','Reverse / right – control: the car drifted away from the kerb while reversing.','keep reasonably close to the kerb as you reverse');
           if(this.looksMissed)this.fault('reverse-right-observation','minor','Reverse / right – observation: not looking round while reversing.','keep looking all round while you reverse');
           this.input.say(RIGHT_DONE);this.moveOffFrom=now;this.input.setPath?.(null,null);this.go('rejoin');
@@ -359,7 +361,8 @@ export class Manoeuvre{
         this.input.say(PARK_ASK);
         const t=this.target,half=roadHalfWidth(t.road);
         // Assisted: alongside the parked car, then reversing in behind it on an S-curve to the kerb.
-        const beside=t.left-2.1,kerb=half-HALF_WIDTH-.3;
+        // (The path aims at the kerb line: following it, the car settles about 25 cm out, inside the 30 cm the examiner engine calls good.)
+        const beside=t.left-2.1,kerb=half-HALF_WIDTH;
         const here=k?k.along:t.along-t.dir*40;
         const fwd:Vec2[]=[];
         for(let s=here;(s-t.along)*t.dir<CAR_LENGTH*.3;s+=t.dir*2)fwd.push(at(t.road,s,t.dir,Math.min(beside,half/2)));
@@ -394,9 +397,10 @@ export class Manoeuvre{
           this.notes.push(`Parked ${gap.toFixed(1)} m behind the car, ${Math.max(0,k.left).toFixed(2)} m from the kerb, at ${(k.angle*57.3).toFixed(0)}° to it.`);
           if(gap<.3)this.fault('reverse-park-control','minor','Reverse park – control: too close to the parked car to drive out.','leave room in front of you to drive out');
           else if(gap>CAR_LENGTH*2.3)this.fault('reverse-park-control','minor',`Reverse park – control: ${gap.toFixed(1)} m behind the car (within about two car lengths asked).`,'finish within about two car lengths of the car in front');
-          if(this.worstKerb.min<-.1)this.fault('reverse-park-control','minor','Reverse park – control: the wheels went over the kerb.','come back slowly and steer away from the kerb in time');
-          else if(k.left>1)this.fault('reverse-park-control','minor',`Reverse park – control: finished ${k.left.toFixed(1)} m from the kerb (reasonably close asked: draft, within 1 m).`,'finish closer to the kerb');
-          if(k.angle>.21)this.fault('reverse-park-control','minor',`Reverse park – control: finished at ${(k.angle*57.3).toFixed(0)}° to the kerb, not parallel.`,'straighten up so the car is parallel to the kerb');
+          // (The examiner engine's tolerances: 30 cm from the kerb is good, up to 45 cm allowed; straight to within 12°.)
+          const kerb=judgeKerbGap(Math.min(this.worstKerb.min,k.left)<0?Math.min(this.worstKerb.min,k.left):k.left),angle=judgeAngle(k.angle*57.3);
+          if(kerb.severity)this.fault('reverse-park-control',kerb.severity,`Reverse park – control: ${kerb.text}.`,kerb.text.includes('kerb (')?'finish about 30 cm from the kerb':'come back slowly and steer away from the kerb in time');
+          if(angle.severity)this.fault('reverse-park-control',angle.severity,`Reverse park – control: finished ${angle.text}.`,'straighten up so the car is parallel to the kerb');
           if(this.looksMissed)this.fault('reverse-park-observation','minor','Reverse park – observation: not looking round while reversing.','keep looking all round while you reverse');
           this.input.say(PARK_DONE);this.moveOffFrom=now;this.input.setPath?.(null,null);this.go('after');
         }

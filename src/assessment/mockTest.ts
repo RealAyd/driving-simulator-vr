@@ -1,5 +1,6 @@
 import {INFO,IMPROVE,type AttemptResult,type Location,type Pose,type Seconds,type SimEvent,type SimModule,type Severity} from '../contracts';
 import {FindingLog} from './findingLog';
+import {verdict} from '../examiner/rules';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
 import {junctionMouths,type JunctionMouth} from '../world/junctionControls';
 import type {EventLog} from '../app/eventLog';
@@ -552,12 +553,11 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
   /** The result: pass or fail, with every fault. */
   finish(scenarioId:string,outcome:AttemptResult['outcome'],duration:Seconds):AttemptResult{
     const findings=this.log.sorted();
-    const driving=findings.filter(f=>f.severity==='minor').length;
-    const serious=findings.filter(f=>f.severity==='serious').length;
-    const dangerous=findings.filter(f=>f.severity==='dangerous').length;
+    // (The examiner engine's rule: more than 15 driving faults, or any serious or dangerous fault, fails.)
+    const {driving,serious,dangerous,passed:clear}=verdict(findings.map(f=>({heading:f.ruleId,severity:f.severity})));
     // The drive is over when the examiner ends it or the time is up; ended early, it is a fail only if a fault
     // had already decided it.
-    const failed=driving>15||serious>0||dangerous>0;
+    const failed=!clear;
     const finished=outcome==='completed'||outcome==='time-limit'||failed;
     const passed=finished&&!failed;
     const notes:string[]=[];

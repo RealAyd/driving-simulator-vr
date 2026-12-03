@@ -114,6 +114,9 @@ describe('manoeuvres',()=>{
     expect(m.done).toBe(true);
     expect(m.notes.join(' ')).toMatch(/Parked/);
     expect(m.faults.filter(f=>f.rule==='reverse-park-control').map(f=>f.text)).toEqual([]);
+    // (The demonstration finishes where a learner should: within 30 cm of the kerb.)
+    const cm=Number(/Parked [\d.]+ m behind the car, ([\d.]+) m from the kerb/.exec(m.notes.join(' '))![1])*100;
+    expect(cm).toBeLessThanOrEqual(30);
   });
 });
 

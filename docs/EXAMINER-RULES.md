@@ -1,7 +1,7 @@
 # Examiner engine: marking rules (draft for the owner)
 
-Status: **draft, not approved.** Nothing in section 5 or later of the brief is built on this until the owner has
-corrected it. Each rule says where it comes from:
+Status: **approved by the owner on 3 Dec 2026**, with the answers below. Built in src/examiner/ (rules.ts,
+progress.ts, debrief.ts). Each rule says where it comes from:
 
 - **DVSA**: how examiners mark, from the DL25 marking sheet and DVSA's published guidance.
 - **Ours**: a number or rule this simulator needs, because DVSA does not publish one. These are proposals to change.
@@ -116,10 +116,10 @@ corrections ("shuffles") as long as they are made safely and with fresh observat
 
 | Manoeuvre | Finished well (green) | Driving fault | Serious |
 |---|---|---|---|
-| Parallel park | Within 45 cm of the kerb and straight to within 12°, within 2 car lengths of the car ahead | 45 to 90 cm from the kerb, or 12° to 20° off straight, or touching the kerb | Over 90 cm out, mounting the kerb, or contact with the parked car |
+| Parallel park | Within 30 cm of the kerb (up to 45 cm allowed) and straight to within 12°, within 2 car lengths of the car ahead | 45 to 90 cm from the kerb, or over 12° off straight, or touching the kerb | Over 90 cm out, mounting the kerb, or contact with the parked car |
 | Reverse bay park | Inside the bay lines, straight to within 10° | A wheel on a line | Ending in another bay, or contact |
 | Forward bay park, and reversing out | As reverse bay park | As reverse bay park | As reverse bay park, or reversing out without looking round |
-| Pull up on the right and reverse 2 car lengths | Within 45 cm of the right-hand kerb after reversing | 45 to 90 cm out, or touching the kerb | Crossing in front of an oncoming vehicle; mounting the kerb |
+| Pull up on the right and reverse 2 car lengths | Within 30 cm of the right-hand kerb (up to 45 cm allowed) after reversing | 45 to 90 cm out, or touching the kerb | Crossing in front of an oncoming vehicle; mounting the kerb |
 | Emergency stop | Brakes on within 1.6 s of "Stop!" (today's rule), straight, no skid | Brakes on in 1.6 to 2.6 s | Over 2.6 s, or leaving the road |
 
 - **Looking round:** missing before reversing is a driving fault. Reversing on while someone comes near is serious.
@@ -152,7 +152,21 @@ After every run, in this order:
 3. **Faults by heading**, and time waited at give-way lines.
 4. **One next step:** "Next: two-lane roundabout" or "Retry: you hesitated at the line".
 
-## Questions for the owner
+## The owner's answers (3 Dec 2026)
+
+1. **Grades:** the driving fault, serious and dangerous columns stand as drafted.
+2. **Manoeuvre tolerances:** 30 cm from the kerb is good; up to 45 cm is allowed (not a fault).
+3. **The short mock:** the real rule. More than 15 driving faults, one serious or one dangerous fault is a fail. No
+   scaled limit.
+4. **A clean drill run:** zero faults of any grade.
+
+Not answered yet, so held as shown:
+
+- **The habit rule** (question 2): built but **off** (`HABIT_SERIOUS_AT` in src/examiner/rules.ts), because turning it
+  on turns some passes into fails.
+- **Gap times** (question 4) and **use of speed** (question 7): in use as drafted until the owner changes them.
+
+## Questions for the owner (as first asked)
 
 1. **Grades.** Are the driving fault, serious and dangerous columns in section 2 right? Mark any you would grade
    differently.
