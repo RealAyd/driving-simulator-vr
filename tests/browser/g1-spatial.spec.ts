@@ -70,21 +70,31 @@ test('G1: road sits under the car, kerb raises it, and braking from 30 mph stops
   const cam=await read(page,'camera()');
   expect(cam.position[1]-start.position.y).toBeCloseTo(1.2,2); // eye height above the road, not sea level
 
-  // Accelerate to about 30 mph, then brake fully and measure the stop.
+  // Accelerate to about 30 mph, then brake fully and measure the stop. Every frame is recorded in the page, so the
+  // stop is measured from the frame the brake came on (not from whenever the test happened to read the car).
   await page.keyboard.down('KeyW');
   await page.waitForFunction(()=>(window as any).__drivingPractice.vehicle().speed>=13.4,null,{timeout:90_000});
+  await page.evaluate(()=>{
+    const dp=(window as any).__drivingPractice,log:any[]=((window as any).__brakeLog=[]);
+    const tick=(t:number)=>{const c=dp.vehicle();log.push({t,speed:c.speed,x:c.position.x,z:c.position.z,brake:dp.lastControls()?.brake??0});if(c.speed>0||log.length<3)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  });
   await page.keyboard.up('KeyW');
-  const before=await read(page,'vehicle()');
   await page.keyboard.down('Space');
   await page.waitForFunction(()=>(window as any).__drivingPractice.vehicle().speed===0,null,{timeout:60_000});
   await page.keyboard.up('Space');
-  const after=await read(page,'vehicle()');
-  const distance=Math.hypot(after.position.x-before.position.x,after.position.z-before.position.z);
+  const log=await page.evaluate(()=>(window as any).__brakeLog) as {t:number;speed:number;x:number;z:number;brake:number}[];
+  const on=log.findIndex(f=>f.brake>0);
+  expect(on).toBeGreaterThan(0);
+  const before=log[on-1]!,stopped=log.at(-1)!;
+  const distance=Math.hypot(stopped.x-before.x,stopped.z-before.z);
   const v=before.speed;
   const predicted=v*v/(2*7.5);
-  test.info().annotations.push({type:'braking',description:`from ${v.toFixed(2)} m/s stopped in ${distance.toFixed(2)} m (v²/2a = ${predicted.toFixed(2)} m)`});
-  // Allow for up to two frames of input latency at the measured speed.
-  expect(Math.abs(distance-predicted)).toBeLessThan(1+v*2/60);
+  const frame=(log[on]!.t-before.t)/1000;
+  test.info().annotations.push({type:'braking',description:`from ${v.toFixed(2)} m/s stopped in ${distance.toFixed(2)} m (v²/2a = ${predicted.toFixed(2)} m; frame ${(frame*1000).toFixed(0)} ms)`});
+  // Allow for one frame of input latency at the measured frame time (a 60 Hz frame at the least).
+  expect(Math.abs(distance-predicted)).toBeLessThan(1+v*Math.max(frame,2/60));
+  const after=await read(page,'vehicle()');
   expect(Math.abs(after.position.x+1.6)).toBeLessThan(.05); // still in its lane
 
   // Steer gently left onto the pavement at walking pace and stop there (garden walls stand at the back of the
@@ -101,11 +111,16 @@ test('G1: road sits under the car, kerb raises it, and braking from 30 mph stops
     await page.waitForFunction(()=>(window as any).__drivingPractice.vehicle().speed===0,null,{timeout:40_000});
     await page.keyboard.up('Space');
   }
+  // Simulation time is stopped while the keys are decided, then runs in short steps (as G2's TestDriver): on a slow
+  // machine a poll can take a second of real time, and a steering key held through it turned the car into the wall.
   const until=Date.now()+150_000;
   for(;;){
+    await read(page,'freezeTime(false)');
+    await page.waitForTimeout(40);
+    await read(page,'freezeTime(true)');
     const v=await read(page,'vehicle()');
-    if(v.position.x< -3.5)break;
-    if(Date.now()>until)throw new Error(`did not reach the pavement: x=${v.position.x.toFixed(2)} heading=${v.heading.toFixed(2)} speed=${v.speed.toFixed(2)}`);
+    if(v.position.x< -3.5){await read(page,'freezeTime(false)');break}
+    if(Date.now()>until){await read(page,'freezeTime(false)');throw new Error(`did not reach the pavement: x=${v.position.x.toFixed(2)} heading=${v.heading.toFixed(2)} speed=${v.speed.toFixed(2)}`)}
     const heading=v.heading>Math.PI?v.heading-2*Math.PI:v.heading;
     await (heading>-.22?page.keyboard.down('KeyA'):page.keyboard.up('KeyA'));
     await (v.speed<1.5?page.keyboard.down('KeyW'):page.keyboard.up('KeyW'));

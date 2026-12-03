@@ -383,9 +383,9 @@ body:not(.steer-buttons) #steer-buttons{display:none}
 #view-buttons button{width:64px;font-size:11px;font-weight:600;background:transparent;border-color:transparent;color:#cbd5e1}
 #view-buttons button.selected{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 #view-buttons button[data-view="forward"]{width:62px}
-#hud #look-around{display:block;margin:4px auto 0;min-height:34px;padding:2px 18px;border-radius:999px;font-size:12px;font-weight:700}
+#hud #look-around{flex:none;min-height:34px;padding:2px 14px;border-radius:999px;font-size:12px;font-weight:700}
 #hud #look-around.selected{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-#signal-buttons button{flex:1;max-width:170px;font-weight:700;min-height:34px}
+#signal-buttons .signal{flex:1;max-width:170px;font-weight:700;min-height:34px}
 .signal .ind{color:#64748b;font-size:14px}
 .signal.armed{border-color:var(--amber)!important;background:rgba(245,158,11,.18)!important}
 .signal.armed .ind{color:#d97706}
@@ -1308,9 +1308,9 @@ start();
       <button type="button" data-view="right-door">Right<br>mirror</button>
       <button type="button" data-view="right-shoulder">Right<br>shoulder</button>
     </div>
-    <button id="look-around" type="button" aria-pressed="false">360° observation</button>
     <div id="signal-buttons">
       <button id="hud-ind-left" type="button" class="signal"><span id="ind-left" class="ind">◀</span> Signal left</button>
+      <button id="look-around" type="button" aria-pressed="false" aria-label="360° observation">360°</button>
       <button id="hud-ind-right" type="button" class="signal">Signal right <span id="ind-right" class="ind">▶</span></button>
     </div>
   </div>
