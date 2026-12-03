@@ -321,7 +321,21 @@ function panelCorners(p:SignPanel,offset=0):[V3,V3,V3,V3]{
   return [P(-W,-H),P(W,-H),P(W,H),P(-W,H)];
 }
 
-function drawPanel(g:Geometry,p:SignPanel,region:Region):void{
+/** The panel moved forward so it is fixed to the front of its posts: a post behind the face, never through it. */
+function inFrontOfPosts(p:SignPanel):SignPanel{
+  const r={x:p.normal.z,z:-p.normal.x};
+  let shift=0;
+  for(const q of p.posts){
+    const dx=q.x-p.x,dz=q.z-p.z,across=Math.abs(dx*r.x+dz*r.z),ahead=dx*p.normal.x+dz*p.normal.z;
+    // Only a post behind the face: not one beside it (a bus stop flag) or ending below it (a price board's legs).
+    if(across>p.width/2-q.radius||q.y+q.height<=p.y-p.height/2)continue;
+    shift=Math.max(shift,ahead+q.radius+.015);
+  }
+  return shift>0?{...p,x:p.x+p.normal.x*shift,z:p.z+p.normal.z*shift}:p;
+}
+
+function drawPanel(g:Geometry,panel:SignPanel,region:Region):void{
+  const p=inFrontOfPosts(panel);
   const n:V3=[p.normal.x,0,p.normal.z],back:V3=[-p.normal.x,0,-p.normal.z];
   const uv=(u:number,v:number):[number,number]=>[region.u0+(region.u1-region.u0)*u,region.v0+(region.v1-region.v0)*v];
   if(p.round||p.shape){
