@@ -2002,9 +2002,10 @@ export async function boot():Promise<void>{
     if(t==='learn')renderLearn();
     if(t==='drive')renderDrive();
     if(t==='me'){
-      const chip=byId('account-chip'),signedIn=chip.textContent!=='Sign in';
+      const signedIn=paidAccess.signedIn;
       byId('me-account-title').textContent=signedIn?'Your account':'Sign in';
-      byId('me-account-sub').textContent=signedIn?chip.textContent??'':'Keep your progress on any device';
+      byId('me-account-sub').textContent=signedIn?paidAccess.email:'Keep your progress on any device';
+      renderMe();
     }
     if(t==='home')showNextUp();
     markTab(t);
@@ -2012,6 +2013,45 @@ export async function boot():Promise<void>{
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-tab]'))b.addEventListener('click',()=>showTab(b.dataset['tab'] as Tab));
   byId('me-account').addEventListener('click',()=>byId('account-chip').click());
+  // ---- Me: drives, progress, history, leaderboard, invite, share and feedback, then the settings ----
+  const ME_ICON:Record<string,string>={
+    drives:'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 8v10" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>',
+    progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    history:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    board:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    invite:'<circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19.5c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2M18 8v6M15 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    share:'<path d="M12 3v12M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    feedback:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 8 .9 1.9 2.1.3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 10.2l2.1-.3z" fill="currentColor"/>'
+  };
+  const meTile=(icon:string,colour:string)=>{
+    const t=document.createElement('span');t.className='tile icon';t.style.setProperty('--c',colour);
+    t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ME_ICON[icon]}</svg>`;
+    return t;
+  };
+  let shareNote='';
+  const shareApp=async()=>{
+    const url=`${location.origin}${location.pathname}`;
+    try{
+      if(navigator.share){await navigator.share({title:'Driving Practice',url});return}
+      await navigator.clipboard.writeText(url);shareNote='Link copied';renderMe();
+    }catch{/* (Cancelled, or no clipboard: nothing to say.) */}
+  };
+  function renderMe(){
+    const gate=paidAccess.gate,signedIn=paidAccess.signedIn,drives=paidAccess.drivesLine();
+    const lessons=lessonsDone().length,drills=drillsDone().length;
+    const weak=weakSpot();
+    const rows:HTMLElement[]=[];
+    const add=(icon:string,colour:string,title:string,sub:string,go:()=>void,id:string)=>{const r=row(title,sub,meTile(icon,colour),false,go);r.id=id;rows.push(r)};
+    if(drives!==null)add('drives','#22d3ee','Your drives',drives,()=>paidAccess.viewPasses(),'me-drives');
+    add('progress','#60a5fa','Your progress',`${lessons} of ${LESSONS.length} lessons · ${drills} drill${drills===1?'':'s'}${weak?' · 1 to work on':''}`,
+      ()=>{if(gate&&signedIn)paidAccess.openAt('profile');else showTab('learn')},'me-progress');
+    if(gate&&signedIn)add('history','#a78bfa','History','',()=>paidAccess.openAt('history'),'me-history');
+    if(gate)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
+    if(gate)add('invite','#34d399','Invite a friend','You both get 2 free drives',()=>paidAccess.invite(),'me-invite');
+    add('share','#f472b6','Share Driving Practice',shareNote,()=>void shareApp(),'me-share');
+    add('feedback','#fbbf24','Send feedback','',()=>window.open('support.html?category=suggestion','_blank','noopener'),'me-feedback');
+    byId('me-rows').replaceChildren(...rows);
+  }
   // A card opened from Home or Drive marks the tab it belongs to.
   for(const b of document.querySelectorAll<HTMLButtonElement>('#home-main [data-drive-mode],#home-main [data-scenarios]'))
     b.addEventListener('click',()=>{for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});

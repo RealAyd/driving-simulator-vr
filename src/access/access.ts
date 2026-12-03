@@ -275,6 +275,26 @@ export class Access{
     if(this.mode==='save')this.open(undefined,this.pending||(!this.me.admin&&!unlimitedUntil(this.me)&&total(this.me)===0)?'paywall':'account');
   }
 
+  /** Signed in (the Me tab's rows that need an account show only then). */
+  get signedIn():boolean{return this.me.signedIn}
+  /** The signed-in account's email ('' when signed out). */
+  get email():string{return this.me.signedIn?this.me.email??'':''}
+  /** The Me tab's drives line: what can be started now, said plainly (null where drives are not counted). */
+  drivesLine():string|null{
+    if(!this.gate)return null;
+    if(!this.me.signedIn){const left=this.freeLeft();return left?`${left} free drive${left===1?'':'s'} left`:'Free drives used'}
+    if(this.unlimitedNow)return 'Unlimited';
+    const n=total(this.me);return `${n} drive${n===1?'':'s'} left`;
+  }
+  /** Opens the account screen at one of its sections (the Me tab's rows). */
+  openAt(section:'profile'|'history'):void{
+    if(!this.me.signedIn){this.open();return}
+    this.open();
+    const target=section==='history'?byId('account-history').closest('details')!:byId('profile');
+    if(target instanceof HTMLDetailsElement)target.open=true;
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+
   /** The free try still on this device, for someone not signed in (0 where nothing is gated). */
   freeLeft():number{
     if(!this.gate||this.me.signedIn)return 0;
