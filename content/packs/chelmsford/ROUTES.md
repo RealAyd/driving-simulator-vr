@@ -19,7 +19,7 @@ Road, Writtle Road, Westway, Waterhouse Lane, right into Cromar Way.
 |---|---|---|---|
 | 1 | Cromar Way lights, turn left | Red light; a pedestrian still crossing the end of Cromar Way as it turns green | Mirrors, signal left, stop; on green, give way until they are across; left mirror, go |
 | 2 | Writtle Road lights on Waterhouse Lane, ahead | Red as you approach | Interior mirror, slow down, stop; on green, look across the junction, go |
-| 3 | Britvic Roundabout, first exit | A white car coming round from the Widford arm | Mirrors, signal left; give way; look right again, go |
+| 3 | Britvic Roundabout, first exit | A orange car coming round from the Widford arm | Mirrors, signal left; give way; look right again, go |
 | 4 | Moulsham Street, right into St John's Road at the crossroads | A blue car coming down the one-way part of Moulsham Street | Mirrors, signal right, position; wait for it; look into St John's Road, go |
 | 5 | Pull up on Hamlet Road, past Lady Lane | | Choose well past Lady Lane, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | A cyclist coming up Hamlet Road behind, turning into Upper Roman Road | Mirror and blind spot, wait; again, go |
@@ -46,7 +46,7 @@ Rainsford Lane, Waterhouse Lane, left into Cromar Way.
 | 4 | Pull up on Melbourne Avenue, past Pines Road | A grey car behind | Choose past Pines Road, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The grey car coming past | Mirrors, wait; mirror and blind spot, go |
 | 6 | Melbourne Avenue zebra crossing by Salerno Way | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
-| 7 | North Avenue roundabout, turn right (second exit) | A white car coming up North Avenue and round from the right | Mirrors, signal right; give way; look right again, go |
+| 7 | North Avenue roundabout, turn right (second exit) | A orange car coming up North Avenue and round from the right | Mirrors, signal right; give way; look right again, go |
 | 8 | North Avenue, right on to Kings Road | A black car coming along Kings Road from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
 
 Found on the map: from Rainsford Lane, Rainsford Road westbound is reached by Primrose Hill (one-way), straight over

@@ -59,14 +59,14 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Featherby Road, past Chilham Road (no cars parked for 30 m behind and 70 m ahead).
   shifts:[{from:p(-89.5,-295.2),to:p(-91.8,-268.4),left:.35}],
   actors:[
-    {id:'courteney-van',name:'white van',colour:'#f5f5f4',speed:9,path:pts(COURTENEY_VAN)},
+    {id:'courteney-van',name:'blue van',colour:'#1e4a7a',speed:9,path:pts(COURTENEY_VAN)},
     {id:'courteney-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(COURTENEY_CAR)},
     // Waiting at the pedestrian lights on the left, then across the westbound carriageway in front of the car.
     {id:'sovereign-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.4,347.4],[172.9,338.9]])},
     {id:'ito-car',name:'black car',colour:'#1f2328',speed:10,path:pts(ITO_CAR)},
-    {id:'beechings-car',name:'silver car',colour:'#c3c7cf',speed:13,path:pts(BEECHINGS_CAR)},
+    {id:'beechings-car',name:'brown car',colour:'#6b4226',speed:13,path:pts(BEECHINGS_CAR)},
     // Behind the car along Featherby Road, to its pull-up, past it, and left into Elmfield.
-    {id:'featherby-van',name:'white van',colour:'#e5e7eb',speed:9,yields:true,path:pts(FEATHERBY_VAN)},
+    {id:'featherby-van',name:'blue van',colour:'#1e4a7a',speed:9,yields:true,path:pts(FEATHERBY_VAN)},
     {id:'sovereign-car',name:'red car',colour:'#b91c1c',speed:13,path:pts(SOVEREIGN_CAR)}
   ],
   challenges:[
@@ -79,7 +79,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(354.6,823.1),
       starts:[{actor:'courteney-van',at:p(354.6,823.1),delay:0},{actor:'courteney-car',at:p(354.6,823.1),delay:0}],
       endAt:p(329.3,798.8),
-      // The way out, Courteney Road to the right (north), where the white van comes from, and to the left.
+      // The way out, Courteney Road to the right (north), where the blue van comes from, and to the left.
       quiet:[{x:336,z:820,radius:14},{x:333,z:790,radius:24},{x:328,z:852,radius:26}],
       place:{
         line:{pause:{kind:'stop',at:p(337.5,820.6)},when:{actor:'courteney-van',at:p(332.2,798)},frame:{yaw:-70,pitch:32},
@@ -101,12 +101,12 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Signal right so the drivers on Courteney Road know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are turning right: a left signal misleads everyone on Courteney Road.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white van',
-              message:'The white van coming down Courteney Road from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue van',
+              message:'The blue van coming down Courteney Road from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'left',go:'left'},
-          explain:'Signal right and wait: the white van coming down Courteney Road from the right was close, in the lane you were crossing.'
+          explain:'Signal right and wait: the blue van coming down Courteney Road from the right was close, in the lane you were crossing.'
         },
         {
           id:'left',safe:'wait',go:'go',wait:'give-way',
@@ -116,7 +116,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
               message:'Look left as well: turning right, you join the far lane, and its traffic comes from the left.'}},
             {kind:'unsafe',id:'pulled-out-left',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The white van had passed, but the blue car coming up Courteney Road from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The blue van had passed, but the blue car coming up Courteney Road from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
@@ -346,7 +346,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(24.6,-867.7),
       starts:[{actor:'beechings-car',at:p(-18.3,-856.8),delay:0}],
       endAt:p(86.5,-781.3),
-      // The gap and Featherby Road's end, and Beechings Way's westbound carriageway to the east, where the silver car comes from.
+      // The gap and Featherby Road's end, and Beechings Way's westbound carriageway to the east, where the brown car comes from.
       quiet:[{x:101,z:-821,radius:14},{x:128,z:-806,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(62.6,-844.2)},frame:{yaw:0,pitch:20},state:'On Beechings Way, Featherby Road ahead on the right.'},
@@ -379,14 +379,14 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
           neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming silver car',
-              message:'The silver car coming along the other carriageway of Beechings Way was going ahead to the Cornwallis Roundabout, and it has priority over you crossing it. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming brown car',
+              message:'The brown car coming along the other carriageway of Beechings Way was going ahead to the Cornwallis Roundabout, and it has priority over you crossing it. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-left','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait in the gap: the silver car coming along the other carriageway was going ahead, and it has priority over you crossing it.'
+          explain:'Wait in the gap: the brown car coming along the other carriageway was going ahead, and it has priority over you crossing it.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -427,7 +427,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['mirror-interior','mirror-left','signal-left','signal-right','stop-at-junction','stop-past-junction'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:{level:'serious',heading:'Use of mirrors - signalling',title:'Signalled before checking behind',
-              message:'The white van was behind. Check the mirrors before you signal and slow down, so you know how much warning it needs.'}},
+              message:'The blue van was behind. Check the mirrors before you signal and slow down, so you know how much warning it needs.'}},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so the van behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
@@ -488,14 +488,14 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['mirror-interior','mirror-right','blind-spot-right'],any:true,fault:{level:'minor',heading:'Move off - safety',title:'Waited without looking',
               message:'Waiting was right, but check the mirrors first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-into-van',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off in front of the white van',
-              message:'The white van was just behind you, coming past. Let it go by before you move off. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'pulled-into-van',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off in front of the blue van',
+              message:'The blue van was just behind you, coming past. Let it go by before you move off. The examiner had to stop the car.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are moving off to the right, away from the kerb: a left signal misleads the van behind.'}}
           ],
           accepted:[['mirror-interior','mirror-right','give-way'],['mirror-interior','mirror-right','blind-spot-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Mirrors, then wait: the white van was coming past.'
+          explain:'Mirrors, then wait: the blue van was coming past.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -507,11 +507,11 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The white van had gone by, turning into Elmfield, and nothing else was coming: this was the time to move off.'}}
+              message:'The blue van had gone by, turning into Elmfield, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},
-          explain:'Right mirror and blind spot again, then move off: the white van had gone by.'
+          explain:'Right mirror and blind spot again, then move off: the blue van had gone by.'
         }
       ]
     },

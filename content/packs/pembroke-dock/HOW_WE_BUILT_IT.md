@@ -58,11 +58,11 @@ parked along Bush Street, so the pull-up is chosen for its side roads: the strai
 Peter's Road. Following the lessons of the last batch:
 
 - Each road user a pause waits for is set going from close in, as the car comes to its line (the black car at the Pier
-  Road roundabout, the silver car at the Dimond Street crossroads, the pedestrian at the lights), and the first decision
+  Road roundabout, the brown car at the Dimond Street crossroads, the pedestrian at the lights), and the first decision
   is taken at the line where a corner or the island hides the hazard until there.
 - Melville Terrace and Melville Street (cars parked) are kept quiet from the start until Market Street, and Dimond Street
   and Queen Street (cars parked on one side) from the crossroads to the end of Queen Street.
-- Each road user's path ends soon after its moment (the black car 70 m down Water Street, the silver car 70 m past the
+- Each road user's path ends soon after its moment (the black car 70 m down Water Street, the brown car 70 m past the
   crossroads, the white and red cars along Meyrick Owen Way).
 
 ## 5. Drive it headless
@@ -75,7 +75,7 @@ end. One thing found and fixed without a second drive:
 | Found | Fix |
 |---|---|
 | The car's left side touched the pavement turning left out of Melville Terrace into Melville Street (a tight corner) | Its line kept 1 m right through the corner (a `shift`; the line checked on the carriageway with the car's width) |
-| In traffic (pattern 4, and with Skip ahead), the white car for the Market Street challenge met a car turning out of Commercial Row where its path began, at the mouth of Commercial Row and Pembroke Street | Its path starts just past that junction, on Market Place (30 m short of its point) |
+| In traffic (pattern 4, and with Skip ahead), the orange car for the Market Street challenge met a car turning out of Commercial Row where its path began, at the mouth of Commercial Row and Pembroke Street | Its path starts just past that junction, on Market Place (30 m short of its point) |
 
 The drives with traffic (patterns 4 and 14) and with Skip ahead are the main session's to run.
 

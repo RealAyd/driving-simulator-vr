@@ -4,6 +4,7 @@ import {SteeringAssist} from '../vehicle/steeringAssist';
 import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
+import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
 /** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
@@ -72,7 +73,9 @@ export interface PausedAt{challenge:ChallengeDef;stage:Stage;place:StagePlace;in
 
 export interface StageRecord{challengeId:string;stageId:string;sequence:string[];verdict:StageVerdict;
   /** What was right there, where the stage has no explanation of its own (the lane and signal). */
-  explain?:string}
+  explain?:string
+  /** The road user the decision was about, and how far off it was. */
+  gap?:JudgedGap}
 export interface DecisionRunResult extends DecisionResult{
   route:DecisionRoute;
   /** The challenges driven, in order (one when practising). */
@@ -83,6 +86,8 @@ export interface DecisionRunResult extends DecisionResult{
 
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
+/** The car's way ahead a road user's is checked against for the gap (metres), and the longest gap shown (seconds). */
+const GAP_AHEAD=35,GAP_SHOWN=20;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
 /** The car's front is this far ahead of its middle (metres). */
@@ -784,13 +789,37 @@ export class DecisionRunner{
     // (The lane and signal committed to before the junction are marked on their own: never a stage's checks.)
     const history=new Map(this.records.filter(r=>r.challengeId===c.id&&r.stageId!==COMMIT_STAGE).map(r=>[r.stageId,r.sequence] as const));
     const verdict=assessStage(c,this.stage,sequence,history);
-    this.last={challengeId:c.id,stageId:this.stage,sequence:[...sequence],verdict};
+    const st=c.stages.find(x=>x.id===this.stage),gap=st&&sequence.some(x=>x===st.go||x===st.wait)?this.judged():null;
+    this.last={challengeId:c.id,stageId:this.stage,sequence:[...sequence],verdict,...gap?{gap}:{}};
     this.records.push(this.last);
     // The signal shown is the last one chosen (a wrong one stays on: it is what the other road users would see).
     const signal=[...sequence].reverse().map(a=>ACTION_SIGNAL[a]).find(Boolean);
     if(signal)this.scene.setSignal(signal);
     this.phase='submitted';
     return verdict;
+  }
+
+  /**
+   * The road user the decision in hand is about and how long until it reaches the car's way (the nearest in time of
+   * the challenge's own, on the move); null between decisions, once the car is let go, or with no one coming.
+   */
+  judged():JudgedGap|null{
+    const c=this.route.challenges[this.challenge];
+    if(!c||this.phase==='finished'||this.released||this.ending)return null;
+    const car=this.scene.car();
+    if(this.phase==='drive'&&car.speed>.5)return null;
+    const s=this.carS(),ahead=samples(this.path,s,s+GAP_AHEAD);
+    let best:JudgedGap|null=null;
+    for(const st of c.starts){
+      const def=this.route.actors.find(a=>a.id===st.actor),a=this.scene.actor(st.actor);
+      if(!def||!a||def.yields||!a.started||a.present===false)continue;
+      const m=metresToMeet(ahead,a.path,a.travelled);
+      // (Already at the car's way: in it, not coming to it.)
+      if(m===null||m<1)continue;
+      const seconds=gapSeconds(m,Math.max(a.speed??0,def.speed*.5));
+      if(Number.isFinite(seconds)&&seconds<=GAP_SHOWN&&(!best||seconds<best.seconds))best={id:def.id,name:def.name,seconds};
+    }
+    return best;
   }
 
   /** The lane and signal chosen before this challenge's junction: marked and kept with its decisions. */
@@ -801,6 +830,9 @@ export class DecisionRunner{
       verdict:{decision:'none',intervened:false,next:this.stage,faults:verdict.faults.map(f=>({...f,challengeId:c.id,stageId:COMMIT_STAGE,ruleId:`commit-${f.heading}`,at:null}))}});
     return verdict;
   }
+
+  /** The gap kept with the decision just marked. */
+  get lastGap():JudgedGap|null{return this.last?.gap??null}
 
   /** Plays on from the last decision. */
   continue():void{

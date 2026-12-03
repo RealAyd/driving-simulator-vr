@@ -62,14 +62,14 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // And kept off the kerb's corner turning right out of Woodgate on to Leicester Road, on the way back.
   shifts:[{from:p(107.3,863.4),to:p(108.9,883.4),left:.35},{from:p(209.2,-74.8),to:p(213.8,-80.8),left:.6}],
   actors:[
-    {id:'boulevard-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BOULEVARD_CAR)},
+    {id:'boulevard-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(BOULEVARD_CAR)},
     {id:'lights-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(LIGHTS_CAR)},
     // Crossing Station Boulevard at the lights, right to left in front of the car, still crossing as they turn green.
     {id:'station-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[752.3,-885.6],[758.1,-893.6]])},
     {id:'beacon-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(BEACON_CAR)},
     // Behind the car along Park Road, past it at the kerb, and right into Herrick Road.
     {id:'park-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(PARK_CYCLIST)},
-    {id:'park-rbt-car',name:'silver car',colour:'#c3c7cf',speed:8,path:pts(PARK_RBT_CAR)},
+    {id:'park-rbt-car',name:'brown car',colour:'#6b4226',speed:8,path:pts(PARK_RBT_CAR)},
     {id:'beacon-cyclist',name:'cyclist',colour:'#ca8a04',speed:6,kind:'cyclist',path:pts(BEACON_CYCLIST)},
     {id:'forest-car',name:'black car',colour:'#1f2328',speed:8,path:pts(FOREST_CAR)}
   ],
@@ -81,11 +81,11 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       where:'Gordon Road, right on to Station Boulevard',
       instruction:'When you\'re ready, drive out to the end of Gordon Road and turn right, please.',
       instructAt:p(427.9,-1187.9),
-      // (The white car near enough to be there as the car comes to the line; the blue car set going only once the car is
-      // stopping there, so it comes out of the lights after the white car has passed, not before.)
+      // (The orange car near enough to be there as the car comes to the line; the blue car set going only once the car is
+      // stopping there, so it comes out of the lights after the orange car has passed, not before.)
       starts:[{actor:'boulevard-car',at:p(427.9,-1187.9),delay:0},{actor:'lights-car',at:p(500.8,-1205.7),delay:0}],
       endAt:p(534.8,-1205.1),
-      // The end of Gordon Road, Station Boulevard to the right (the station), where the white car comes from, and to the
+      // The end of Gordon Road, Station Boulevard to the right (the station), where the orange car comes from, and to the
       // left (the Meadow Lane lights), where the blue car comes from.
       quiet:[{x:510,z:-1219,radius:22},{x:540,z:-1198,radius:30},{x:478,z:-1232,radius:28}],
       place:{
@@ -108,12 +108,12 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
               message:'Signal right so the drivers on Station Boulevard know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are turning right: a left signal misleads everyone on Station Boulevard.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Station Boulevard from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Station Boulevard from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'left',go:'left'},
-          explain:'Signal right and wait: the white car coming along Station Boulevard from the right was close, in the lane you were crossing.'
+          explain:'Signal right and wait: the orange car coming along Station Boulevard from the right was close, in the lane you were crossing.'
         },
         {
           id:'left',safe:'wait',go:'go',wait:'give-way',
@@ -123,7 +123,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
               message:'Look left as well: turning right, you join the far lane, and its traffic comes from the left, out of the Meadow Lane lights.'}},
             {kind:'unsafe',id:'pulled-out-left',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The white car had passed, but the blue car coming out of the Meadow Lane lights from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The orange car had passed, but the blue car coming out of the Meadow Lane lights from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
@@ -414,7 +414,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (Set going well before: it has 160 m to come along Epinal Way and round to the car's entry.)
       starts:[{actor:'park-rbt-car',at:p(122.1,1042.8),delay:0}],
       endAt:p(30.1,1191),
-      // The entry, and the circulating carriageway to the right, where the silver car comes round from Epinal Way.
+      // The entry, and the circulating carriageway to the right, where the brown car comes round from Epinal Way.
       quiet:[{x:78,z:1198,radius:22},{x:52,z:1190,radius:26},{x:62,z:1211,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(94.5,1166.2)},frame:{yaw:0,pitch:22},state:'Approaching the Park Road roundabout at 30 mph.'},
@@ -445,14 +445,14 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming round the roundabout from Epinal Way, on your right, was close and crossing your entry. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the silver car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the brown car',
+              message:'The brown car coming round the roundabout from Epinal Way, on your right, was close and crossing your entry. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the brown car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the brown car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the silver car coming round from the right was close.'
+          explain:'Give way: the brown car coming round from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -460,13 +460,13 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['look-left','mirror-right'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the silver car passed. Look right again just before you go.'}},
+              message:'Your last look right was before the brown car passed. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The silver car had gone out into Ling Road and nothing more was coming round: this was the time to go.'}}
+              message:'The brown car had gone out into Ling Road and nothing more was coming round: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the silver car had gone out into Ling Road.'
+          explain:'Look right again, then go: the brown car had gone out into Ling Road.'
         }
       ]
     },

@@ -60,11 +60,11 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Pytchley Road (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(433.9,-223.7),to:p(429.9,-197),left:.4}],
   actors:[
-    {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing on Pytchley Road, from the far (east) kerb across the car's lane, on the red.
     {id:'pytchley-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[414.9,-89.8],[405.1,-89.4],[405,-92.6]])},
-    {id:'oncoming-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'sussex-car',name:'green car',colour:'#15803d',speed:8,path:pts(SUSSEX_CAR)},
     {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
     // Behind the car down Pytchley Road, past it at the kerb, and on towards Pytchley Lane.
@@ -81,7 +81,7 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car moves off, so it comes round the bend as the car reaches the line.)
       starts:[{actor:'leave-car',at:p(3.5,31),delay:0}],
       endAt:p(45,16.7),
-      // The way out, Orion Way round the bend to the right, where the white car comes from, and to the left, where it goes.
+      // The way out, Orion Way round the bend to the right, where the orange car comes from, and to the left, where it goes.
       quiet:[{x:24,z:6,radius:16},{x:45,z:17,radius:16},{x:80,z:-14,radius:26},{x:12,z:-22,radius:18}],
       place:{
         line:{pause:{kind:'stop',at:p(17.1,5.9)},when:{actor:'leave-car',at:p(31.8,16.09)},frame:{yaw:-60,pitch:32},
@@ -100,12 +100,12 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right so the drivers on Orion Way know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming round the bend of Orion Way from the right was close, in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming round the bend of Orion Way from the right was close, in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal right and wait: the white car coming round the bend from the right was close, in the lane you cross.'
+          explain:'Signal right and wait: the orange car coming round the bend from the right was close, in the lane you cross.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -113,16 +113,16 @@ export const KETTERING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Orion Way was clear both ways: this was the time to go.'}}
+              message:'The orange car had gone by and Orion Way was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and Orion Way was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and Orion Way was clear.'
         }
       ]
     },

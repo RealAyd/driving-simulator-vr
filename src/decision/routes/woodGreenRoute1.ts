@@ -66,7 +66,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     // Along the footway from the bus stop just east of the way out, across its mouth in front of the car.
     {id:'exit-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-716.96,26.98],[-729.64,32.92]])},
-    {id:'exit-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(EXIT_CAR)},
+    {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
     // On the crossing on Lordship Lane, from the kerb on the car's left, across in front of it.
     {id:'boreham-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-152.2,65.4],[-154.4,70.2]])},
     // Behind the car along Lordship Lane, out round it at the kerb, and left into Kevelioc Road.
@@ -74,7 +74,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // (Paced to come up to the mini-roundabout as the car stops at the line, as a driver easing up to it would.)
     {id:'tgr-car',name:'red car',colour:'#b91c1c',speed:9,waits:true,path:pts(TGR_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
-    {id:'kevelioc-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(KEVELIOC_CAR)},
+    {id:'kevelioc-car',name:'grey car',colour:'#555b63',speed:9,path:pts(KEVELIOC_CAR)},
     {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
@@ -89,7 +89,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // car comes after.)
       starts:[{actor:'exit-pedestrian',at:p(-730.2,21.4),delay:0},{actor:'exit-car',at:p(-730.2,21.4),delay:0}],
       endAt:p(-699.6,21.7),
-      // The way out and the footway across it, Lordship Lane to the right, where the white car comes from, and to the left.
+      // The way out and the footway across it, Lordship Lane to the right, where the orange car comes from, and to the left.
       quiet:[{x:-722,z:30,radius:16},{x:-760,z:50,radius:30},{x:-795,z:67,radius:24},{x:-695,z:18,radius:22}],
       place:{
         line:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-pedestrian',at:p(-721.9,29.3)},panel:'right',frame:{yaw:40,pitch:32},
@@ -124,13 +124,13 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right as well: turning left, you join the near lane of Lordship Lane, and its traffic comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out-right',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The pedestrian had passed, but the white car coming along Lordship Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'pulled-out-right',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The pedestrian had passed, but the orange car coming along Lordship Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-right','give-way'],['look-left','look-right','give-way'],['look-right','look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait again: the footway was clear, but the white car coming along Lordship Lane from the right was close, in the lane you were joining.'
+          explain:'Wait again: the footway was clear, but the orange car coming along Lordship Lane from the right was close, in the lane you were joining.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -138,7 +138,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car came by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car came by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
               message:'Look left again too: someone else may be walking to or from the bus stop across the way out.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
@@ -146,7 +146,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had passed and the footway was clear.'
+          explain:'Look right and left again, then go: the orange car had passed and the footway was clear.'
         }
       ]
     },

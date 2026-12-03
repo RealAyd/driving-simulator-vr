@@ -19,7 +19,7 @@ Kelsey Road, right into Manor Road, left into Rougemont Close.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Rougemont Close, left on to Manor Road | A white car coming up Manor Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 1 | Rougemont Close, left on to Manor Road | A orange car coming up Manor Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | St Mark's Roundabout from Bourne Avenue, fourth exit (St Mark's Avenue) | A blue car coming round from London Road, past the entry | Mirrors, signal right; look right, give way; look right again, go |
 | 3 | Bishopdown Road, right at the mini-roundabout into Denison Rise | A yellow car coming out of Denison Rise, going round across the car's way | Mirrors, signal right; look right, give way; look right again, go |
 | 4 | Pull up on Denison Rise, past Linkway | | Choose past Linkway, mirrors, signal; handbrake, neutral, cancel signal |
@@ -47,7 +47,7 @@ Wain-a-long Road, right into Manor Road, Rougemont Close.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Rougemont Close, right on to Manor Road | A white car coming down Manor Road from the left, in the lane you join | Mirrors, signal right; look both ways, give way; look right and left, go |
+| 1 | Rougemont Close, right on to Manor Road | A orange car coming down Manor Road from the left, in the lane you join | Mirrors, signal right; look both ways, give way; look right and left, go |
 | 2 | Pull up on Kelsey Road, short of Elm Grove Road | | Choose clear of both junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | A grey car coming along Kelsey Road behind, to pass | Mirrors, wait; right mirror and blind spot, go |
 | 4 | Rampart Road at the Milford Street lights, right into Milford Street | Green; a blue car coming the other way up Rampart Road | Mirrors, signal right, position; wait in the junction; look into Milford Street, go |

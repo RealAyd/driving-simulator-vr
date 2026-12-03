@@ -64,7 +64,7 @@ metres, and each road user's path generated on the scene's roads, given room rou
 pulled up. Two things to know:
 
 - A planned road user's path runs only as far as the last junction it decides at: with every point on one road (the
-  white van on Hillcross Avenue), the planner turns off at random. That path is the road's own centreline, offset
+  blue van on Hillcross Avenue), the planner turns off at random. That path is the road's own centreline, offset
   into the left lane.
 - The pull-ups are where no car is parked on either kerb for 30 m behind and 40 m ahead (Forest Road has none;
   Churston Drive between Thurleston Avenue and Templecombe Way).

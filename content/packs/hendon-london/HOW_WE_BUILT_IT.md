@@ -68,7 +68,7 @@ As Morden: the car's way planned through points on the scene's roads (decisionPa
 crossings, junction discs, give way ends and parked cars along it by metres, and each road user's path generated on
 the scene's roads. Things to know:
 
-- The oncoming silver car on Grahame Park Way could not be planned on west past Heritage Avenue (the planner turned
+- The oncoming brown car on Grahame Park Way could not be planned on west past Heritage Avenue (the planner turned
   it in): past there its path is the road's own centreline, offset into the westbound lane.
 - The pull-up is where no car is parked within reach: The Burroughs past Egerton Gardens.
 - On the Watford Way approach to the Aerodrome Road lights the car's left-turn lane is 3.7 m from the mapped stop
@@ -84,13 +84,13 @@ without traffic, with 30 background road users (patterns 4 and 14), and with Ski
 | With traffic, the cyclist on The Burroughs ran into the back of the car still coming to pull up (held up by traffic) | The cyclist brakes for the car (`yields`) |
 | The blue car leaving the centre, turning right into Rowan Drive, was clipped by a bus coming the other way, and met a background car where its path ended | It turns left into Canberra Close instead, its path ending just inside |
 | With traffic, the car stood 45 to 90 s on Aerodrome Road west of Heritage Avenue behind a background car parked across the mouth of Lismore Boulevard's dead-end stub | The stub dropped (map fix) |
-| With traffic, a bus coming down The Burroughs swung wide on the bend into the white van coming up it (Church End) | The van comes along Church Road from the left instead, the way the bus goes |
-| (Skip ahead) a background cyclist crossed the white van's path at Church Road's junction east of Church End, where the van started | The van starts past that junction |
+| With traffic, a bus coming down The Burroughs swung wide on the bend into the blue van coming up it (Church End) | The van comes along Church Road from the left instead, the way the bus goes |
+| (Skip ahead) a background cyclist crossed the blue van's path at Church Road's junction east of Church End, where the van started | The van starts past that junction |
 | With traffic, a car on Watford Way's southbound carriageway went through the Aerodrome Road junction on the same green while the car turned left | That carriageway left out of the challenge's quiet circles: it is not the car's hazard |
 | With traffic, the car touched the bollard on the Heritage Avenue roundabout's splitter island (its line 0.9 m from it) | The line kept 0.4 m further left down Heritage Avenue |
 | The roundabout instruction was given 125 m out: traffic kept off the roundabout from 150 m before that | Said 45 m out, as Beverley at Morden |
 | With traffic, a car turning into Egerton Gardens crossed the cyclist coming up behind the pulled-up car | The mouth of Egerton Gardens kept clear of traffic while the pull-up and move-off are in hand |
-| The oncoming silver car (Heritage Avenue) reached its point with the car already stopped to wait | Set going earlier |
+| The oncoming brown car (Heritage Avenue) reached its point with the car already stopped to wait | Set going earlier |
 
 ## Still to do
 

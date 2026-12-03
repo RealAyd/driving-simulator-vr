@@ -69,12 +69,12 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-248.4,-57.1),to:p(-235.1,-53.1),left:-.4},
     {from:p(376.7,-31.3),to:p(371.7,-11.9),left:.6}],
   actors:[
-    {id:'exit-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(EXIT_CAR)},
+    {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     {id:'curfew-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(CURFEW_CAR)},
     // On the crossing on Heriot Road, from the kerb on the car's left, across in front of it.
     {id:'heriot-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[124.08,-289.2],[128.44,-281.1]])},
-    {id:'pound-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(POUND_CAR)},
+    {id:'pound-car',name:'grey car',colour:'#555b63',speed:9,path:pts(POUND_CAR)},
     // Behind the car down Free Prae Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'spur-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SPUR_CAR)}
@@ -89,7 +89,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-338,430.5),
       starts:[{actor:'exit-car',at:p(-338,430.5),delay:0}],
       endAt:p(-380.9,451.6),
-      // The way out's mouth, Hanworth Lane to the right (west), where the white car comes from, and to the east, where
+      // The way out's mouth, Hanworth Lane to the right (west), where the orange car comes from, and to the east, where
       // it goes.
       quiet:[{x:-356,z:459,radius:14},{x:-385,z:447,radius:20},{x:-415,z:432,radius:18},{x:-330,z:471,radius:18}],
       place:{
@@ -119,14 +119,14 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the near lane of Hanworth Lane, which you cross, comes from the right, off The Knoll.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Hanworth Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s lane.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Hanworth Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s lane.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Hanworth Lane from the right was close, in the lane you were crossing.'
+          explain:'Give way: the orange car coming along Hanworth Lane from the right was close, in the lane you were crossing.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -135,7 +135,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Turning right, you join the far lane: look left for traffic coming out of the business park before you go.'}},
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car passed. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car passed. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'Hanworth Lane was clear both ways: this was the time to go.'}}
           ],

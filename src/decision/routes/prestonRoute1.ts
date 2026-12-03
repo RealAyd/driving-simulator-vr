@@ -62,9 +62,9 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // (Wide round the tight corner into Larches Lane: the wheels clear its kerb.)
     {from:p(-662.4,-34),to:p(-649.4,-27.6),left:-.8}],
   actors:[
-    {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
     // On the crossing on Blackpool Road, from the central reserve across the car's lane, on the red.
     {id:'blackpool-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-300.3,-505.6],[-300.1,-498.6],[-303,-498.3]])},
@@ -82,7 +82,7 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car moves off, so it comes along Chain Caul Way as the car reaches the line.)
       starts:[{actor:'leave-car',at:p(-701.4,450),delay:0}],
       endAt:p(-680.3,379.6),
-      // The way out, Chain Caul Way to the right, where the white car comes from, and to the left, where it goes.
+      // The way out, Chain Caul Way to the right, where the orange car comes from, and to the left, where it goes.
       quiet:[{x:-723,z:415,radius:16},{x:-698,z:396,radius:20},{x:-662,z:373,radius:24},{x:-752,z:433,radius:22}],
       place:{
         line:{pause:{kind:'stop',at:p(-721.9,421.5)},when:{actor:'leave-car',at:p(-703.9,400.4)},frame:{yaw:-60,pitch:32},
@@ -101,12 +101,12 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right so the drivers on Chain Caul Way know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Chain Caul Way from the right was close, in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Chain Caul Way from the right was close, in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal right and wait: the white car coming from the right was close, in the lane you cross.'
+          explain:'Signal right and wait: the orange car coming from the right was close, in the lane you cross.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -114,16 +114,16 @@ export const PRESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Chain Caul Way was clear both ways: this was the time to go.'}}
+              message:'The orange car had gone by and Chain Caul Way was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and Chain Caul Way was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and Chain Caul Way was clear.'
         }
       ]
     },

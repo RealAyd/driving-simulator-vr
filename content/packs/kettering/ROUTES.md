@@ -31,7 +31,7 @@ Way roundabout and along Orion Way towards the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, right on to Orion Way | A white car coming round Orion Way's bend from the right | Look right, signal right, give way; look right and left, go |
+| 1 | Leaving the test centre, right on to Orion Way | A orange car coming round Orion Way's bend from the right | Look right, signal right, give way; look right and left, go |
 | 2 | Pytchley Road roundabout (A509), first exit on to Pytchley Road | A black car coming round from Kettering Road, from the right, on its way to Holdenby | Mirrors, signal left; look right, give way; look right again, go |
 | 3 | Pytchley Road, the signal crossing south of Pytchley Lane (traffic lights) | Red; a pedestrian crossing from the far side into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
 | 4 | Pytchley Road, right into Patrick Road | A grey car coming down Pytchley Road towards the car | Mirrors, signal right, position; wait in the road; look into Patrick Road, go |

@@ -89,14 +89,14 @@ function asDepicted(r:Run,route:DecisionRoute){
   const near=(key:string,actor:string)=>{const p=at(key),a=p.actors[actor]!;return Math.hypot(a.x-p.car.position.x,a.z-p.car.position.z)};
   if(route===MORDEN_ROUTE_1){
     // Still crossing Sutton Common Road, across the junction, as the lights turn green; the cyclist close behind as
-    // the car is to move off; the silver car coming through the lights as the car waits to turn in.
+    // the car is to move off; the brown car coming through the lights as the car waits to turn in.
     expect(near('leave-test-centre/green','crossing-pedestrian'),'pedestrian ahead').toBeLessThan(50);
     expect(near('forest-move-off/check','cyclist'),'cyclist behind').toBeLessThan(25);
-    expect(near('centre-right/approach','stonecot-car'),'silver car coming').toBeLessThan(90);
+    expect(near('centre-right/approach','stonecot-car'),'brown car coming').toBeLessThan(90);
   }else{
-    // The white car close as the car waits to pull out, then the blue car out of the lights; the grey car close
+    // The orange car close as the car waits to pull out, then the blue car out of the lights; the grey car close
     // behind as the car is to move off.
-    expect(near('leave-test-centre/line','tudor-car'),'white car').toBeLessThan(30);
+    expect(near('leave-test-centre/line','tudor-car'),'orange car').toBeLessThan(30);
     expect(near('leave-test-centre/left','lights-car'),'blue car').toBeLessThan(30);
     expect(near('churston-move-off/check','churston-car'),'grey car behind').toBeLessThan(25);
   }

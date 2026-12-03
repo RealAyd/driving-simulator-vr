@@ -23,13 +23,13 @@ eastbound, and back by the Bowaters roundabout and Courteney Road to the roundab
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, right on to Courteney Road | A white van coming down Courteney Road from the right; then a blue car coming up from the left | Look right, signal right, give way; look left, give way; look right and left, go |
+| 1 | Leaving the test centre, right on to Courteney Road | A blue van coming down Courteney Road from the right; then a blue car coming up from the left | Look right, signal right, give way; look left, give way; look right and left, go |
 | 2 | Bowaters roundabout, second exit on to Sovereign Boulevard (traffic lights) | Red light at the entry | Interior mirror, slow down, no signal, wait at the line; on green, look right round the roundabout, go |
 | 3 | Sovereign Boulevard pedestrian lights by Eastcourt Lane | Red; a pedestrian crossing from the left | Interior mirror, slow down, wait; on green, look both ways, go |
 | 4 | Will Adams Roundabout, right (third exit) on to Ito Way | A black car coming round from Ito Way, out to Will Adams Way | Mirrors, signal right, right-hand lane; look right, give way; look right again, go |
-| 5 | Beechings Way, right through the central reservation into Featherby Road | A silver car coming along the other carriageway | Mirrors, signal right, position; wait in the gap; look left along the carriageway and into Featherby Road, go |
-| 6 | Pull up on Featherby Road, past Chilham Road | A white van behind | Choose past Chilham Road, mirrors, signal; handbrake, neutral, cancel signal |
-| 7 | Move off | The white van coming past, turning into Elmfield | Mirrors, wait; mirror and blind spot, go |
+| 5 | Beechings Way, right through the central reservation into Featherby Road | A brown car coming along the other carriageway | Mirrors, signal right, position; wait in the gap; look left along the carriageway and into Featherby Road, go |
+| 6 | Pull up on Featherby Road, past Chilham Road | A blue van behind | Choose past Chilham Road, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The blue van coming past, turning into Elmfield | Mirrors, wait; mirror and blind spot, go |
 | 8 | Featherby Road, left on to Sovereign Boulevard (A2, 40 mph) | A red car coming along the dual carriageway from the right, through the Hotel Road pedestrian lights | Mirrors, signal left; look right, give way; look right again, go |
 
 The mix: traffic lights (2, 3), a large roundabout (2 and 4), emerging right (1) and left (8), a right turn across

@@ -70,13 +70,13 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(-57.5,166.6),to:p(-67.5,166.7),left:.7},{from:p(-95.1,172.4),to:p(-104.2,173.1),left:.5}],
   actors:[
     {id:'selby-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SELBY_CAR)},
-    {id:'whl-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WHL_EAST_CAR)},
+    {id:'whl-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WHL_EAST_CAR)},
     // On the crossing over the mouth of Wilbury Way, from the far kerb, late on the lights.
     {id:'wilbury-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-232.9,-187],[-231.1,-177.5]])},
     // Behind the car along Wilbury Way, past it at the kerb, and right into Plowman Close.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
-    {id:'a10-car',name:'grey car',colour:'#8a9099',speed:12,path:pts(A10_CAR)},
+    {id:'a10-car',name:'grey car',colour:'#555b63',speed:12,path:pts(A10_CAR)},
     // (Paced to come to the mini-roundabout as the car stops at the line, as a driver easing up to it would.)
     {id:'mini-car',name:'green car',colour:'#15803d',speed:9,waits:true,path:pts(MINI_CAR)}
   ],
@@ -162,7 +162,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'whl-car',at:p(79.2,655.1),delay:0}],
       endAt:p(36.1,677.1),
-      // The junction, White Hart Lane to the right, where the white car comes from, and to the left.
+      // The junction, White Hart Lane to the right, where the orange car comes from, and to the left.
       quiet:[{x:78,z:680,radius:22},{x:40,z:676,radius:30},{x:115,z:690,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(79.3,650.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Weir Hall Road at 20 mph.'},
@@ -191,14 +191,14 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the near lane of White Hart Lane, which you cross, comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along White Hart Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along White Hart Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along White Hart Lane from the right was close, in the lane you cross.'
+          explain:'Give way: the orange car coming along White Hart Lane from the right was close, in the lane you cross.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -206,15 +206,15 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and White Hart Lane was clear both ways: this was the time to go.'}}
+              message:'The orange car had gone by and White Hart Lane was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and White Hart Lane was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and White Hart Lane was clear.'
         }
       ]
     },

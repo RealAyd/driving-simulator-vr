@@ -32,7 +32,7 @@ roundabout into The Knoll, and back along Hanworth Lane into the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre: the way in's mouth, right on to Hanworth Lane | A white car turning off The Knoll along Hanworth Lane from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
+| 1 | Leaving the test centre: the way in's mouth, right on to Hanworth Lane | A orange car turning off The Knoll along Hanworth Lane from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
 | 2 | Bell Bridge Road at the Pyrcroft Road roundabout, right (third exit) | A black car coming round from Pyrcroft Road east, across the way in, off west | Mirrors, signal right; look right, give way; look right again, go |
 | 3 | Guildford Street at the Curfew Bell Road mini-roundabout, ahead | A red car coming down Guildford Street from the right, turning across into Curfew Bell Road | Interior mirror, no signal; look right, give way; look right again, go |
 | 4 | Heriot Road, the signal crossing past Beomonds Row | Lights red, a pedestrian crossing from the left | Interior mirror, slow down, wait at the line; on green check both ways, go |

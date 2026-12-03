@@ -58,7 +58,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Pulled in to the kerb on Tapton View Road (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(-98.6,136.3),to:p(-69,131.3),left:.4}],
   actors:[
-    {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing on Highfield Lane, from the far (north) kerb across the car's lane, on the red.
     {id:'highfield-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-260.4,-329.7],[-257.6,-321.9],[-260.4,-320.9]])},
@@ -66,7 +66,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     // Behind the car along Tapton View Road, past it at the kerb, and left into Highfield View Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(ONCOMING_CAR)}
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
     {
@@ -79,7 +79,7 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (Set going as the car comes to the line, so it is there as the car stops.)
       starts:[{actor:'leave-car',at:p(471.7,455.7),delay:0}],
       endAt:p(502,438.7),
-      // The way out, Sheffield Road to the right, where the white car comes from, and to the left.
+      // The way out, Sheffield Road to the right, where the orange car comes from, and to the left.
       quiet:[{x:495,z:461,radius:22},{x:480,z:510,radius:30},{x:505,z:425,radius:22}],
       place:{
         line:{pause:{kind:'stop',at:p(490.9,459.2)},when:{actor:'leave-car',at:p(488.3,487.3)},frame:{yaw:-70,pitch:32},
@@ -98,12 +98,12 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
               message:'Signal left so the drivers on Sheffield Road know what you are doing.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming up Sheffield Road from the right was a few seconds away in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming up Sheffield Road from the right was a few seconds away in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-left','give-way'],['signal-left','look-right','give-way'],['look-right','look-left','signal-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal left and wait: the white car coming up Sheffield Road from the right was close, in the lane you were joining.'
+          explain:'Signal left and wait: the orange car coming up Sheffield Road from the right was close, in the lane you were joining.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -111,16 +111,16 @@ export const CHESTERFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: someone may be overtaking towards you, or coming out of Old Sycamore Place.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Sheffield Road was clear: this was the time to go.'}}
+              message:'The orange car had gone by and Sheffield Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and Sheffield Road was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and Sheffield Road was clear.'
         }
       ]
     },

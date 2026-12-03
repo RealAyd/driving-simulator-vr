@@ -64,13 +64,13 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(-973.8,14.8),to:p(-971.3,30.4),left:-1},{from:p(255.9,198),to:p(295.4,204),left:.35}],
   actors:[
     {id:'whites-car',name:'red car',colour:'#b91c1c',speed:9,waits:true,path:pts(WHITES_CAR)},
-    {id:'market-car',name:'white car',colour:'#e5e7eb',speed:9,waits:true,path:pts(MARKET_CAR)},
+    {id:'market-car',name:'orange car',colour:'#cc5a14',speed:9,waits:true,path:pts(MARKET_CAR)},
     // Behind the car along Bush Street, past it at the kerb, and left into St John's Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the crossing at the mouth of Ferry Lane, from the left-hand kerb across the car's lane, late on the lights.
     {id:'ferry-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[773.4,-61.9],[783.6,-61.6]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
-    {id:'laws-car',name:'silver car',colour:'#a8adb4',speed:9,path:pts(LAWS_CAR)},
+    {id:'laws-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(LAWS_CAR)},
     {id:'commercial-car',name:'blue car',colour:'#2563eb',speed:9,waits:true,path:pts(COMMERCIAL_CAR)}
   ],
   challenges:[
@@ -156,7 +156,7 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // (Set going as the car turns into Market Street, so it is there whatever held the car up on the way.)
       starts:[{actor:'market-car',at:p(-739.5,83.3),delay:0}],
       endAt:p(-686.1,41.4),
-      // The junction, Market Place to the right, where the white car comes from, and Meyrick Owen Way to the left.
+      // The junction, Market Place to the right, where the orange car comes from, and Meyrick Owen Way to the left.
       quiet:[{x:-728,z:36,radius:20},{x:-690,z:42,radius:26},{x:-765,z:20,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-732.9,59.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Market Street at 20 mph.'},
@@ -185,29 +185,29 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the near lane, which you cross, comes from the right, along Market Place.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Market Place from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Market Place from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Market Place from the right was close.'
+          explain:'Give way: the orange car coming along Market Place from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too: turning right, you join the far lane, and its traffic comes from the left, along Meyrick Owen Way.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and the road was clear both ways: this was the time to go.'}}
+              message:'The orange car had gone by and the road was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and the road was clear both ways.'
+          explain:'Look right and left again, then go: the orange car had gone by and the road was clear both ways.'
         }
       ]
     },
@@ -505,13 +505,13 @@ export const PEMBROKE_DOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The silver car coming up Laws Street opposite, going straight over the crossroads, was a few seconds away, and it has priority over you turning right. The examiner had to stop the car.'}},
+              message:'The brown car coming up Laws Street opposite, going straight over the crossroads, was a few seconds away, and it has priority over you turning right. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the silver car coming up Laws Street opposite was going straight over, and it has priority over you turning right.'
+          explain:'Wait: the brown car coming up Laws Street opposite was going straight over, and it has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

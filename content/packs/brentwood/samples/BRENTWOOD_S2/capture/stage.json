@@ -158,7 +158,7 @@
     "kind": "passing-vehicle",
     "body": "car",
     "name": "grey car",
-    "colour": "#6b7280",
+    "colour": "#555b63",
     "speed": 6,
     "delaySeconds": 0,
     "repeat": false,

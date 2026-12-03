@@ -31,10 +31,10 @@ into Heathfield Way towards the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre: Heathfield Way, right at its end on to Gladstone Road | A white car coming down Gladstone Road from the right | Look right, signal right, give way; look right and left, go |
+| 1 | Leaving the test centre: Heathfield Way, right at its end on to Gladstone Road | A orange car coming down Gladstone Road from the right | Look right, signal right, give way; look right and left, go |
 | 2 | Mill Lane roundabout, first exit on to Mill Lane | A black car coming round from Mill Lane, from the right, on its way to Park Drive | Mirrors, signal left; look right, give way; look right again, go |
 | 3 | Mill Lane, the signal crossing by Glebeland Road (traffic lights) | Red; a pedestrian crossing from the far side into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
-| 4 | Harlestone Road roundabout, first exit on to Harlestone Road | A silver car coming round from Harlestone Road (north-west), from the right | Mirrors, signal left; look right, give way; look right again, go |
+| 4 | Harlestone Road roundabout, first exit on to Harlestone Road | A brown car coming round from Harlestone Road (north-west), from the right | Mirrors, signal left; look right, give way; look right again, go |
 | 5 | Warren Road, left at its end on to Dallington Road | A blue car coming up Dallington Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 6 | Pull up on Merthyr Road, between Aberdare Road and the Merthyr Road loop | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past, on along Merthyr Road | Mirror and blind spot, wait; again, go |

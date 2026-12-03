@@ -1,6 +1,7 @@
 import type {StageVerdict} from '../decision/assess';
 import {actionLabel} from '../decision/actions';
 import type {PausedAt} from '../decision/runner';
+import {gapLine,type JudgedGap} from '../decision/gap';
 import {commitQuestion,type Commit,type CommitAnswer,type CommitLane,type CommitSignal,type CommitVerdict} from '../decision/commit';
 
 const byId=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
@@ -16,6 +17,8 @@ export interface DecisionPanelHooks{
   replay(instruction:string):void;
   /** Marks the order chosen; null: no decision test is running any more (the panel is left over), nothing marked. */
   submit(sequence:readonly string[]):StageVerdict|null;
+  /** The road user the decision just marked was about, and how far off it was (null: no one coming). */
+  gap():JudgedGap|null;
   continue():void;
   /** The lane and signal for this challenge's junction, where it has one (asked before its first decision). */
   commitFor(at:PausedAt):Commit|null;
@@ -179,7 +182,8 @@ export class DecisionPanel{
         const b=document.createElement('b');b.textContent=`${LEVEL[f.level]}: ${f.title}. `;
         li.append(b,f.message);feedback.append(li);
       }
-      const right=document.createElement('li');right.className='right';right.textContent=this.at.stage.explain;feedback.append(right);
+      const gap=this.hooks.gap();
+      const right=document.createElement('li');right.className='right';right.textContent=[gap?gapLine(gap):'',this.at.stage.explain].filter(Boolean).join(' ');feedback.append(right);
     }else note.textContent=verdict.intervened?'The examiner took control and stopped the car.':'Recorded.';
     byId('decision-continue').focus();
   }

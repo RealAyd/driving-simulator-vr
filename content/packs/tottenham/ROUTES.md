@@ -27,7 +27,7 @@ lights on to White Hart Lane, left at the Creighton Road mini-roundabout, and up
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Leaving the test centre: Selby Road, right into Oak Avenue | A blue car coming up Selby Road towards the centre | Mirrors, signal right, position; wait; look into Oak Avenue, go |
-| 2 | Weir Hall Road, right on to White Hart Lane | A white car coming along White Hart Lane from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | Weir Hall Road, right on to White Hart Lane | A orange car coming along White Hart Lane from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 3 | The A10 at the Wilbury Way lights, right over the crossing into Wilbury Way | Green; a pedestrian still on the crossing over the mouth of Wilbury Way, in the car's lane | Mirrors, signal right; look into Wilbury Way, give way; look again, go |
 | 4 | Pull up on Wilbury Way, between Pentyre Avenue and Plowman Close | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past, on into Plowman Close | Mirror and blind spot, wait; again, go |

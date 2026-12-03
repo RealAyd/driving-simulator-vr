@@ -71,9 +71,9 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'birchgrove-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-257.8,838.6],[-268.3,838.6]])},
     // Behind the car along Heathwood Road, past it at the kerb, and left into Heathway.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'isan-car',name:'white car',colour:'#e5e7eb',speed:9,waits:true,path:pts(ISAN_CAR)},
+    {id:'isan-car',name:'orange car',colour:'#cc5a14',speed:9,waits:true,path:pts(ISAN_CAR)},
     {id:'heathway-car',name:'blue car',colour:'#2563eb',speed:9,waits:true,path:pts(HEATHWAY_CAR)},
-    {id:'tywern-car',name:'silver car',colour:'#a8adb4',speed:10,path:pts(TYWERN_CAR)}
+    {id:'tywern-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(TYWERN_CAR)}
   ],
   challenges:[
     {
@@ -399,7 +399,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       endAt:p(487,170.1),
       // (And St Isan Road, narrow with cars parked, kept quiet until the car is at the end of it.)
       quietUntil:p(148,354.3),
-      // The junction, St Isan Road to the right, where the white car comes from, and St Isan Road to the left, the way on.
+      // The junction, St Isan Road to the right, where the orange car comes from, and St Isan Road to the left, the way on.
       quiet:[{x:516,z:150,radius:22},{x:545,z:132,radius:30},{x:485,z:170,radius:24},{x:440,z:198,radius:40},{x:370,z:242,radius:40},
         {x:300,z:287,radius:40},{x:225,z:331,radius:40}],
       place:{
@@ -429,29 +429,29 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the lane you join comes from the right, along St Isan Road.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along St Isan Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along St Isan Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along St Isan Road from the right was close.'
+          explain:'Give way: the orange car coming along St Isan Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: something may be coming along St Isan Road or overtaking the parked cars towards you.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and St Isan Road was clear: this was the time to go.'}}
+              message:'The orange car had gone by and St Isan Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and St Isan Road was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and St Isan Road was clear.'
         }
       ]
     },
@@ -534,7 +534,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       starts:[{actor:'tywern-car',at:p(-309.8,-25.9),delay:0}],
       lights:p(-350.7,-22.3),lightsAll:true,
       endAt:p(-373.6,-40.7),
-      // The junction, Tŷ Wern Road opposite, where the silver car comes from, Maes-y-coed Road behind the car, and
+      // The junction, Tŷ Wern Road opposite, where the brown car comes from, Maes-y-coed Road behind the car, and
       // Caerphilly Road both ways.
       quiet:[{x:-370,z:-21,radius:28},{x:-410,z:-14,radius:30},{x:-335,z:-25,radius:20},{x:-374,z:-58,radius:22},{x:-364,z:12,radius:22}],
       place:{
@@ -569,13 +569,13 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The silver car coming out of Tŷ Wern Road opposite, going straight over on its green, was a few seconds away, and it has priority over you turning right. The examiner had to stop the car.'}},
+              message:'The brown car coming out of Tŷ Wern Road opposite, going straight over on its green, was a few seconds away, and it has priority over you turning right. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the silver car coming out of Tŷ Wern Road opposite was going straight over, and it has priority over you turning right.'
+          explain:'Wait: the brown car coming out of Tŷ Wern Road opposite was going straight over, and it has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

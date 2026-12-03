@@ -29,12 +29,12 @@ the mini-roundabout and up Admiralty Way.
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Leaving the test centre: Admiralty Way mini-roundabout, ahead into Melville Terrace | A red car coming along Whites Farm Way from the right, going straight over | Interior mirror, no signal; look right, give way; look right again, go |
-| 2 | Emerging right out of Market Street | A white car coming along Market Place from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | Emerging right out of Market Street | A orange car coming along Market Place from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 3 | Pull up on Bush Street, on the straight before St Peter's Road | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past, then left into St John's Road | Mirror and blind spot, wait; again, go |
 | 5 | Ferry Lane at the London Road lights, left over the crossing | Green; a pedestrian still on the crossing in front, in the car's lane | Mirrors, signal left; look along the crossing, give way; look again, go |
 | 6 | Pier Road roundabout, first exit into Water Street | A black car coming round from Pier Road, from the right, to Water Street | Mirrors, signal left; look right, give way; look right again, go |
-| 7 | Dimond Street crossroads, right turn into Dimond Street | A silver car coming up Laws Street opposite, going straight over | Mirrors, signal right, position; wait; look into Dimond Street, go |
+| 7 | Dimond Street crossroads, right turn into Dimond Street | A brown car coming up Laws Street opposite, going straight over | Mirrors, signal right, position; wait; look into Dimond Street, go |
 | 8 | Emerging left out of Queen Street on to Commercial Row | A blue car coming down Commercial Row from the right | Mirrors, signal left; look right, give way; look right and left, go |
 
 **The mix** (rule 4), all on this route: traffic lights (5), a large roundabout (6) and a mini-roundabout (1), emerging

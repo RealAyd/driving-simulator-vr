@@ -23,12 +23,12 @@ Heritage Avenue, Boulevard Drive and back up Aviation Drive.
 |---|---|---|---|
 | 1 | Leaving the test centre: Caversham Road, left on to Aerodrome Road | A blue car coming along Aerodrome Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Aerodrome Road at the Watford Way lights, ahead into Greyhound Hill | Red light | Interior mirror, slow down, no signal, wait at the line; on green, look along both carriageways, go |
-| 3 | Church End, right on to The Burroughs | A white van coming along Church Road from the left, going on down The Burroughs | Mirrors, signal right; look right and left, give way; look right, left and right, go |
+| 3 | Church End, right on to The Burroughs | A blue van coming along Church Road from the left, going on down The Burroughs | Mirrors, signal right; look right and left, give way; look right, left and right, go |
 | 4 | Pull up on The Burroughs, past Egerton Gardens | A cyclist behind | Choose past Egerton Gardens, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past, turning into Burroughs Gardens | Mirror and blind spot, wait; again, go |
 | 6 | Watford Way at the Aerodrome Road lights, left turn over the pedestrian crossing in Aerodrome Road's mouth | Green; a pedestrian on the crossing | Mirrors, signal left; give way to the pedestrian; left mirror, look, go |
 | 7 | Grahame Park Way roundabout from Aerodrome Road, third exit (right) | A black car coming round from Grahame Park Way | Mirrors, signal right; look right, give way; look right again, go |
-| 8 | Grahame Park Way, right into Heritage Avenue | A silver car coming the other way | Mirrors, signal right, position; wait for it; look into Heritage Avenue, go |
+| 8 | Grahame Park Way, right into Heritage Avenue | A brown car coming the other way | Mirrors, signal right, position; wait for it; look into Heritage Avenue, go |
 
 **The mix** (rule 4): lights (twice: ahead, and left with a pedestrian crossing), a large roundabout, emerging left
 and right, a right turn across oncoming traffic, a pedestrian crossing, and the pull-up and move-off pair. **No

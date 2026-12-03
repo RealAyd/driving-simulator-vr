@@ -22,12 +22,12 @@ Nottingham Road and Station Boulevard to Gordon Road.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre: end of Gordon Road, right on to Station Boulevard | A white car coming along Station Boulevard from the station, on the right; then a blue car out of the Meadow Lane lights, from the left | Look right, signal right, give way; look left, give way; look right and left, go |
+| 1 | Leaving the test centre: end of Gordon Road, right on to Station Boulevard | A orange car coming along Station Boulevard from the station, on the right; then a blue car out of the Meadow Lane lights, from the left | Look right, signal right, give way; look left, give way; look right and left, go |
 | 2 | The station lights, right into Nottingham Road | Red; a pedestrian still crossing Station Boulevard in front of the car as it turns green | Mirrors, signal right, slow down, stop; on green, give way until they are across; look into Nottingham Road, go |
 | 3 | Park Road mini-roundabout, left into Park Road | A red car coming up Beacon Road from the right, going round into Park Road | Mirrors, signal left; look right, give way; look right again, go |
 | 4 | Pull up on Park Road, past Charnwood Road | | Choose well past Charnwood Road, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | A cyclist coming along Park Road from behind, on to Herrick Road | Mirror and blind spot, wait; again, go |
-| 6 | Park Road roundabout, right (third exit) on to Epinal Way | A silver car coming round from Epinal Way, on the right, going to Ling Road | Mirrors, signal right, position; look right, give way; look right again, go |
+| 6 | Park Road roundabout, right (third exit) on to Epinal Way | A brown car coming round from Epinal Way, on the right, going to Ling Road | Mirrors, signal right, position; look right, give way; look right again, go |
 | 7 | Beacon Road roundabout, ahead (second exit) on Epinal Way, 40 mph | A cyclist coming round from Beacon Road, on the right | Interior mirror, no signal; look right, give way; look right again, go |
 | 8 | Forest Road roundabout, right (third exit) on to Forest Road | A black car coming round from Forest Road, on the right | Mirrors, signal right, position; look right, give way; look right again, go |
 

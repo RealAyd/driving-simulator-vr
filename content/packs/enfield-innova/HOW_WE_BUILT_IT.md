@@ -57,9 +57,9 @@ node tools/scenes/build_scene.mjs enfield-innova-route-1 "Enfield (Innova Busine
 
 As Isleworth: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
 roundabouts, give way ends and parked cars by metres along it, and each road user's path planned on the scene's roads
-(or, for the silver car on Solar Way, Solar Way's centreline offset into its lane, `tools/scenes/lane_path.py`). Each
+(or, for the brown car on Solar Way, Solar Way's centreline offset into its lane, `tools/scenes/lane_path.py`). Each
 road user a pause waits for is set going from close in, as the car comes to its stop or crossing, and its path ends
-soon after its moment. The white car at the Innova Way roundabout starts past a car parked on Innova Way.
+soon after its moment. The orange car at the Innova Way roundabout starts past a car parked on Innova Way.
 
 ## 5. Drive it headless
 
@@ -71,7 +71,7 @@ session. Tuning on the way:
 | Found | Fix |
 |---|---|
 | The test centre's way in did not meet Solar Way in the scene | Its first node moved to the edge of Solar Way (`osm-patches.json`) |
-| The white car's path along Innova Way passed a car parked at the kerb | Its path starts past the parked car |
+| The orange car's path along Innova Way passed a car parked at the kerb | Its path starts past the parked car |
 | The car touched the bollard on Solar Way's splitter island going into the Innova Way roundabout, and cut the corner on to the footway coming out into Innova Way | Its line kept 0.5 m left on the way in and 0.8 m right round the island (two `shifts`) |
 | In the main session's drives: the car on to the footway turning right at the Hertford Road lights (the planned line ran along the left kerb into Hertford Road) and at the Bullsmoor Lane lights (along the right kerb into Mollison Avenue) | The line moved right and 1.2 m left there (`shifts`; at the Hertford Road lights 1.4 m at first, then 1.0 m, the least that keeps 1 m to the kerb, after the wider line put the car in turning traffic's way); a drive without traffic then had both clear, and the Innova Way roundabout clear of the bollard and the footway |
 | In traffic (pattern 4), a car coming north on Mollison Avenue met the car as it turned right out of Innova Way across the northbound carriageway | The end of Innova Way and the northbound carriageway coming up to it kept quiet until the car is on its way south (`quietUntil` on the Innova Way roundabout) |

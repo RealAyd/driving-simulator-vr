@@ -55,11 +55,11 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514,-273],[521.6,-265.4],[518,-261.5]])},
     {id:'london-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(LONDON_CAR)},
     // Well behind the red car (it turns off, left, behind the car).
-    {id:'london-van',name:'white van',colour:'#f1f1ee',speed:10,yields:true,path:pts(LONDON_VAN)},
+    {id:'london-van',name:'blue van',colour:'#1e4a7a',speed:10,yields:true,path:pts(LONDON_VAN)},
     // Behind the car to its pull-up on London Road, and past it.
-    {id:'pullup-van',name:'grey van',colour:'#9aa0a6',speed:12.5,yields:true,path:pts(PULLUP_VAN)},
+    {id:'pullup-van',name:'grey van',colour:'#555b63',speed:12.5,yields:true,path:pts(PULLUP_VAN)},
     // Stopped just into Mascalls Lane, in the way of the car turning in; then on, and right into Mascalls Gardens.
-    {id:'brook-car',name:'silver car',colour:'#b8bcc2',speed:9,waits:true,path:pts(BROOK_CAR)},
+    {id:'brook-car',name:'brown car',colour:'#6b4226',speed:9,waits:true,path:pts(BROOK_CAR)},
     {id:'warley-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(WARLEY_CAR)},
     {id:'drive-car',name:'black car',colour:'#1f2328',speed:9,path:pts(DRIVE_CAR)},
     // Along the footway past the test centre's way in, from ahead.
@@ -358,13 +358,13 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-into-road',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking',
               message:'Look into Mascalls Lane first: that is what you are waiting for.'}},
             {kind:'unsafe',id:'no-space',action:'go',fault:{level:'serious',heading:'Junctions - observation',title:'Turned in with no space to finish the turn',
-              message:'Green means go only if there is space. The silver car stopped just inside Mascalls Lane left no room: you would have been stuck across the junction. The examiner had to stop the car.'}},
+              message:'Green means go only if there is space. The brown car stopped just inside Mascalls Lane left no room: you would have been stuck across the junction. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:{level:'serious',heading:'Use of horn',title:'Horn to hurry a driver',
-              message:'The horn is not for telling another driver to move: wait for the silver car to go.'}}
+              message:'The horn is not for telling another driver to move: wait for the brown car to go.'}}
           ],
           accepted:[['look-left','give-way'],['look-left','mirror-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line, even on green: the silver car stopped just inside Mascalls Lane left no space to complete the turn.'
+          explain:'Wait at the line, even on green: the brown car stopped just inside Mascalls Lane left no space to complete the turn.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -374,11 +374,11 @@ export const BRENTWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
               message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The silver car had moved on and the lights were green: this was the time to go.'}}
+              message:'The brown car had moved on and the lights were green: this was the time to go.'}}
           ],
           accepted:[['mirror-left','go'],['look-left','mirror-left','go']],
           next:{go:'done'},
-          explain:'Left mirror, then go: the lights were green and the silver car had moved on.'
+          explain:'Left mirror, then go: the lights were green and the brown car had moved on.'
         }
       ]
     },

@@ -62,7 +62,7 @@ import {MovingOffAssessor} from '../assessment/movingOff';
 import {CAR_MODELS,CarModel,PROP_ASSETS,PropLibrary,bakeParkedCars,loadCarModels,type ParkedCar} from '../assets/models';
 import {addLPlates} from '../cockpit/lPlates';
 import {learnerCarModel,roadUserCarModels,useVehicleSet,vehicleCredit} from '../assets/carSpecs';
-import {BUS_MODELS,PANEL_VAN,type CarModelId} from '../assets/carSpecs';
+import {BUS_MODELS,DEFAULT_PAINT,PANEL_VAN,VAN_PAINT,type CarModelId} from '../assets/carSpecs';
 import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
@@ -128,6 +128,7 @@ import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
+import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
 const LOOK_SENSITIVITY=.004;
@@ -370,6 +371,8 @@ export async function boot():Promise<void>{
   // Houses, gardens and street furniture (streetscape) and parked cars; collisions match what is drawn.
   let carModels=new Map<CarModelId,CarModel|null>();
   let sceneryStats={houses:0,parkedCars:0,colliders:0};
+  /** Diagnostics: the cars parked in the scene. */
+  let parkedList:Array<{model:string;colour:string;x:number;z:number}>=[];
   let signPlan:SignPlan={panels:[],shelters:[],canopies:[],colliders:[]};
   let signage:BuiltSignage|null=null;
   let crowd:Person[]=[];
@@ -398,10 +401,11 @@ export async function boot():Promise<void>{
     // (And the vehicles a decision route parks: passed as the kerb's own are.)
     kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
     const parked:ParkedCar[]=[
-      ...place.blocks.filter(b=>b.vehicleModel&&b.vehicleModel in CAR_MODELS).map(b=>({model:b.vehicleModel as CarModelId,colour:b.colour??'#c9ccd1',x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg)})),
+      ...place.blocks.filter(b=>b.vehicleModel&&b.vehicleModel in CAR_MODELS).map(b=>({model:b.vehicleModel as CarModelId,colour:b.colour??DEFAULT_PAINT,x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg)})),
       ...(layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
     ];
-    const vans=place.blocks.filter(b=>b.vehicleModel===PANEL_VAN.id).map(b=>({x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg),width:b.size.width,length:b.size.depth,height:b.size.height,colour:b.colour??'#e9e9e4'}));
+    parkedList=parked.map(c=>({model:c.model,colour:c.colour,x:c.x,z:c.z}));
+    const vans=place.blocks.filter(b=>b.vehicleModel===PANEL_VAN.id).map(b=>({x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg),width:b.size.width,length:b.size.depth,height:b.size.height,colour:b.colour??VAN_PAINT}));
     // Modelled trees replace the drawn ones (positions and trunk colliders unchanged).
     const modelTrees=!!layout&&!!streetModels?.has('tree');
     const large=!!world.roads,start=spawnOf(place).position;
@@ -2482,10 +2486,40 @@ export async function boot():Promise<void>{
       if(decisionFrame)showFrame(decisionFrame);else{forwardView();if(!behind)setBehind(true)}
     },1700);
   };
+  // The gap at a decision, on the road user it is about: the seconds until it reaches the car's way.
+  const gapLabelEl=document.getElementById('gap-label')!;
+  /** Kept this far in from the sides and the bottom, and below the buttons along the top (CSS pixels). */
+  const GAP_EDGE=48,GAP_TOP=96;
+  let gapShown:JudgedGap|null=null;
+  const showGap=()=>{
+    const g=decision&&runtime?.scenario.id===decision.scenarioId&&session.state==='running'&&!decisionPanel.asked?decision.runner.judged():null;
+    const p=g?runtime?.passers.find(x=>x.id===g.id):undefined;
+    gapShown=null;
+    if(!g||!p){gapLabelEl.hidden=true;return}
+    const at=p.pose.position,viewport=camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()),ratio=canvas.clientWidth/engine.getRenderWidth();
+    const v=Vector3.Project(new Vector3(at.x,groundAt(at.x,at.z)+(p.def.body==='car'?1.75:2.05),at.z),Matrix.IdentityReadOnly,scene.getTransformMatrix(),viewport);
+    const w=canvas.clientWidth,h=canvas.clientHeight,behindCamera=v.z<0||v.z>1;
+    let x=v.x*ratio,y=v.y*ratio-16;
+    const off=behindCamera||x<GAP_EDGE||x>w-GAP_EDGE||y<GAP_TOP||y>h-GAP_EDGE;
+    // (Out of view: pinned to the edge of the screen on that side, pointing the way to look.)
+    if(off){
+      // (Behind the camera the projection is mirrored through the middle of the screen.)
+      let dx=x-w/2,dy=y-h/2;
+      if(behindCamera){dx=-dx;dy=-dy}
+      const k=Math.min((w/2-GAP_EDGE)/Math.max(1,Math.abs(dx)),(h/2-GAP_TOP)/Math.max(1,Math.abs(dy)),behindCamera?Infinity:1);
+      x=w/2+dx*k;y=Math.max(GAP_TOP,Math.min(h-GAP_EDGE,h/2+dy*k));
+    }
+    gapShown=g;
+    gapLabelEl.textContent=off?`${x<w/2?'◂ ':''}${gapLabel(g.seconds)}${x<w/2?'':' ▸'}`:gapLabel(g.seconds);
+    gapLabelEl.classList.toggle('off',off);
+    gapLabelEl.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`;
+    gapLabelEl.hidden=false;
+  };
   const decisionPanel=new DecisionPanel({
     look:decisionLook,
     replay:instruction=>examinerVoice.say(instruction,true),
     submit:sequence=>decision?decision.runner.submit(sequence):null,
+    gap:()=>decision?.runner.lastGap??null,
     continue:()=>decision?.runner.continue(),
     commitFor:at=>{
       if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
@@ -2620,6 +2654,7 @@ export async function boot():Promise<void>{
       camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
       observation.source=observationSource();
       clock.advance(dt,step);
+      showGap();
       // Skip ahead: offered on a long way between a decision test's challenges.
       skipButton.hidden=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
@@ -2762,7 +2797,8 @@ export async function boot():Promise<void>{
     decision:()=>decision?{state:decision.runner.state,heldBy:decision.runner.heldBy,at:decision.runner.current?{challenge:decision.runner.current.challenge.id,stage:decision.runner.current.stage.id}:null,
       frozen:decision.frozen,practice:decision.practice,
       /** The lane and signal being asked (with the right answer), or null. */
-      commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,
+gap:decision.runner.judged(),gapShown,
+            commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
@@ -2843,6 +2879,7 @@ export async function boot():Promise<void>{
       accelArmed,brakeLatency:brakeAppliedAt>=brakeInputAt&&brakeInputAt>=0?brakeAppliedAt-brakeInputAt:null,activeCameras:scene.activeCameras?.map(c=>c.name)??[]}),
     /** The controls applied in the last simulation step. */
     lastControls:()=>({...lastControls}),
+    parkedAt:()=>parkedList,
     scenery:()=>({...sceneryStats,carModels:[...carModels].filter(([,m])=>m).map(([id])=>id)}),
     /** Diagnostics: start counting draw calls (average per frame over the last second, all render passes including mirrors). */
     countDrawCalls:async()=>{

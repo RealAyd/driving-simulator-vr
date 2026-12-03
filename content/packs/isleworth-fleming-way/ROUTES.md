@@ -24,14 +24,14 @@ Fleming Way.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, right on to Worton Road | A white car coming along Worton Road from the right; then a blue car from the left, out of the Ruskin Road mini-roundabout | Look right, signal right, give way; look left, give way; look right and left, go |
+| 1 | Leaving the test centre, right on to Worton Road | A orange car coming along Worton Road from the right; then a blue car from the left, out of the Ruskin Road mini-roundabout | Look right, signal right, give way; look left, give way; look right and left, go |
 | 2 | Worton Road at the Twickenham Road lights, turn right | Green; a grey car coming out of Van Gogh Close opposite, going ahead | Mirrors, signal right, position; wait in the junction; look into Twickenham Road, go |
 | 3 | Twickenham Road at the Mogden Lane lights, right over the crossing into Mogden Lane | Green; a pedestrian still on the crossing just round the corner, in the car's lane | Mirrors, signal right, position; look into Mogden Lane, give way; look again, go |
 | 4 | Mogden Lane roundabout, second exit (ahead) on to Whitton Dene | A black car coming round from Whitton Dene, from the right, on its way to Rugby Road | Interior mirror, no signal; look right, give way; look right again, go |
 | 5 | Pull up on Whitton Dene, on the straight past the bend | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The cyclist coming past, turning into Queensbridge Park | Mirror and blind spot, wait; again, go |
 | 7 | Hall Road mini-roundabout, right into Hall Road | A green car coming down Hall Road, from the right, turning right round the mini-roundabout | Mirrors, signal right; look right, give way; look right again, go |
-| 8 | Heath Road, left on to Worton Road | A white car coming up Hall Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 8 | Heath Road, left on to Worton Road | A orange car coming up Hall Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 
 **The mix** (rule 4), all on this route: traffic lights (2, 3), a large roundabout (4) and a mini-roundabout (7),
 emerging right (1) and left (8), a right turn across oncoming traffic (2), a pedestrian crossing (3, the signal

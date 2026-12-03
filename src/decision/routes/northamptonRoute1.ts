@@ -68,15 +68,15 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Off the roundabout on to Gladstone Road, kept off the kerb on the left.
     {from:p(414.6,-98),to:p(418,-105.1),left:-.8}],
   actors:[
-    {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GLADSTONE_CAR)},
+    {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GLADSTONE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
     // On the crossing on Mill Lane, from the far (north-west) kerb across the car's lane, on the red.
     {id:'mill-lane-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-86.2,-299.3],[-84.1,-294.2],[-83.1,-291.8],[-85.9,-290.6]])},
-    {id:'harlestone-car',name:'silver car',colour:'#c0c4c8',speed:9,path:pts(HARLESTONE_CAR)},
+    {id:'harlestone-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(HARLESTONE_CAR)},
     {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
     // Behind the car along Merthyr Road, past it at the kerb, and on towards the Merthyr Road loop.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'oncoming-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(GLADSTONE_CAR)}
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(GLADSTONE_CAR)}
   ],
   challenges:[
     {
@@ -89,7 +89,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car moves off, so it comes down Gladstone Road as the car reaches the line.)
       starts:[{actor:'leave-car',at:p(450.5,-212.8),delay:0}],
       endAt:p(341.3,-276.8),
-      // The end of Heathfield Way, Gladstone Road to the right (north), where the white car comes from, and to the left,
+      // The end of Heathfield Way, Gladstone Road to the right (north), where the orange car comes from, and to the left,
       // where it goes.
       quiet:[{x:359,z:-247,radius:16},{x:338,z:-285,radius:24},{x:376,z:-214,radius:18}],
       place:{
@@ -109,12 +109,12 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right so the drivers on Gladstone Road know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming down Gladstone Road from the right was close, in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming down Gladstone Road from the right was close, in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal right and wait: the white car coming down Gladstone Road from the right was close, in the lane you cross.'
+          explain:'Signal right and wait: the orange car coming down Gladstone Road from the right was close, in the lane you cross.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -122,16 +122,16 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Gladstone Road was clear both ways: this was the time to go.'}}
+              message:'The orange car had gone by and Gladstone Road was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and Gladstone Road was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and Gladstone Road was clear.'
         }
       ]
     },
@@ -285,7 +285,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (And Warren Road, narrow with cars parked along the car's side, kept clear until the next challenge takes it
       // over: a car coming out, or coming down it, meets the car head on with no room to pass.)
       quietUntil:p(-3.8,490.2),
-      // The entry, the roundabout's north side, where the silver car comes round from Harlestone Road, Harlestone Road
+      // The entry, the roundabout's north side, where the brown car comes round from Harlestone Road, Harlestone Road
       // into it from the north-west, and the exit on to Harlestone Road.
       quiet:[{x:-370,z:214,radius:12},{x:-388,z:213,radius:16},{x:-420,z:198,radius:22},{x:-362,z:248,radius:14},
         {x:-88,z:560,radius:18},{x:-58,z:534,radius:24},{x:-27,z:510,radius:24},{x:-4,z:490,radius:22}],
@@ -318,14 +318,14 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming round the roundabout from Harlestone Road, on your right, was close, crossing your way in. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the silver car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the brown car',
+              message:'The brown car coming round the roundabout from Harlestone Road, on your right, was close, crossing your way in. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the brown car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the brown car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the silver car coming round from Harlestone Road, on your right, was close.'
+          explain:'Give way: the brown car coming round from Harlestone Road, on your right, was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -333,13 +333,13 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the silver car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the brown car went by. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The silver car had gone off along Harlestone Road and nothing more was coming: this was the time to go.'}}
+              message:'The brown car had gone off along Harlestone Road and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the silver car had gone off along Harlestone Road.'
+          explain:'Look right again, then go: the brown car had gone off along Harlestone Road.'
         }
       ]
     },

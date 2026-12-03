@@ -53,4 +53,4 @@ for(const [look,build] of Object.entries(LOOKS)){
   write(out,model.json,model.bin);
   console.log(`${out}: Walk ${walk} bones, Idle ${idle} bones, ${(model.bin.length/1024).toFixed(0)} KB`);
 }
-copyFileSync(join(SRC,'LICENSE.txt'),join(OUT,'ROCKETBOX-LICENSE.txt'));
+copyFileSync(join(SRC,'LICENSE.txt'),new URL('../../content/assets/licences/ROCKETBOX-LICENSE.txt',import.meta.url).pathname);

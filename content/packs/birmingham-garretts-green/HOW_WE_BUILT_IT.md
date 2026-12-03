@@ -46,7 +46,7 @@ roundabouts, side roads and parked cars by metres along it, and each road user's
   the point is placed just off the way in, on the far side.
 - **Granby Avenue's car from the right** (south-east bound) is eased round the car parked 35 m short of the way out; the
   car from the left starts at the end of Granby Avenue, 50 m from the way out, so it is set going 3 s after the car
-  nears the line, to come after the white car.
+  nears the line, to come after the orange car.
 - **The cyclist** passing the car at the kerb on Mackadown Lane runs in its lane and out to 1.2 m right of the
   centreline round the car (pulled 0.5 m in), then back.
 

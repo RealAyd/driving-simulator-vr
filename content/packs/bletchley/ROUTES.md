@@ -33,7 +33,7 @@ Buckingham Road, left into Church Green Road and right into Wilton Avenue, past 
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, left on to Wilton Avenue | A silver car coming down Wilton Avenue from the right | Look right, signal left, give way; look right and left, go |
+| 1 | Leaving the test centre, left on to Wilton Avenue | A brown car coming down Wilton Avenue from the right | Look right, signal left, give way; look right and left, go |
 | 2 | Church Green Road at the Rickley Lane mini-roundabout, ahead into Rickley Lane | A red car coming down Rickley Lane, from the right, going round to Church Green Road west | Interior mirror, no signal; look right, give way; look right again, go |
 | 3 | Pull up on Whalley Drive | A cyclist behind | Choose the straight clear of the side road, mirrors, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past, on up Whalley Drive | Mirror and blind spot, wait; again, go |

@@ -46,7 +46,7 @@ node tools/scenes/build_scene.mjs tottenham-route-1 "Tottenham" 51.611233 -0.083
 ## 4. Plan the line, probe it, script the road users
 
 As Isleworth: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
-roundabouts and side roads by metres along it, and each road user's path planned on the scene's roads. The white car
+roundabouts and side roads by metres along it, and each road user's path planned on the scene's roads. The orange car
 on White Hart Lane is the road's centreline offset into its left lane (`tools/scenes/lane_path.py`). Each road user
 the pause waits for is set going from close in, as the car comes to its stop, and each path ends soon after its moment.
 Paths start clear of the cars parked on Weir Hall Road and Weir Hall Avenue. The pull-up is on Wilbury Way, which has

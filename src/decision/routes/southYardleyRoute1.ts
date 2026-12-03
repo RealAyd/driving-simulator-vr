@@ -66,12 +66,12 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
     // out on to Clay Lane, clear of the 20 mph sign's post at the kerb (the line swung out to it).
     {from:p(-341.61,-16.29),to:p(-338.06,-24.77),left:-1}],
   actors:[
-    {id:'clay-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CLAY_N_CAR)},
+    {id:'clay-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(CLAY_N_CAR)},
     // Across the mouth of Gilbertstone Avenue at the lights, from the kerb on the car's left, on the red.
     {id:'gilbertstone-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[294.1,-627.5],[301.2,-621.2]])},
     // Behind the car down Clay Lane, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'barn-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(BARN_CAR)},
+    {id:'barn-car',name:'grey car',colour:'#555b63',speed:9,path:pts(BARN_CAR)},
     // Along Richmond Road's far footway, across the mouth of Pierce Avenue as the car comes to turn into it.
     {id:'pierce-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[277.4,938.1],[282,924.9]])},
     {id:'lrn-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(LRN_CAR)},
@@ -88,7 +88,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(-348.83,-194.01),
       starts:[{actor:'clay-car',at:p(-348.83,-194.01),delay:0}],
       endAt:p(-331.4,-217.3),
-      // The way out, Clay Lane to the right, where the white car comes from, and to the left, towards the mini-roundabout.
+      // The way out, Clay Lane to the right, where the orange car comes from, and to the left, towards the mini-roundabout.
       quiet:[{x:-334,z:-193,radius:18},{x:-334,z:-140,radius:34},{x:-328,z:-240,radius:22}],
       place:{
         line:{pause:{kind:'stop',at:p(-338.3,-192.8)},when:{actor:'clay-car',at:p(-332.9,-157.4)},frame:{yaw:-70,pitch:32},
@@ -107,12 +107,12 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
               message:'Signal left so the drivers on Clay Lane know what you are doing.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming up Clay Lane from the right was a few seconds away, in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming up Clay Lane from the right was a few seconds away, in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-left','give-way'],['signal-left','look-right','give-way'],['look-right','look-left','signal-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal left and wait: the white car coming up Clay Lane from the right was close, in the lane you were joining.'
+          explain:'Signal left and wait: the orange car coming up Clay Lane from the right was close, in the lane you were joining.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -120,15 +120,15 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car came by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car came by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too: a driver coming down Clay Lane may be overtaking a parked car on your side.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had passed and Clay Lane was clear both ways: this was the time to go.'}}
+              message:'The orange car had passed and Clay Lane was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had passed and Clay Lane was clear.'
+          explain:'Look right and left again, then go: the orange car had passed and Clay Lane was clear.'
         }
       ]
     },

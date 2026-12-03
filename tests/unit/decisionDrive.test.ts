@@ -76,7 +76,7 @@ function asDepicted(r:Run,route:DecisionRoute){
     expect(near('london-road-move-off/check','pullup-van'),'van behind').toBeLessThan(20);
     // Stopped in Mascalls Lane, in the way, when the lights turn green.
     expect(at('brook-street-lights/green').actors['brook-car']!.started).toBe(false);
-    expect(near('brook-street-lights/green','brook-car'),'silver car in the way').toBeLessThan(30);
+    expect(near('brook-street-lights/green','brook-car'),'brown car in the way').toBeLessThan(30);
   }else if(route===CHELMSFORD_ROUTE_1){
     // Still on the crossing as the lights turn green; the cyclist close behind as the car is to move off.
     expect(near('leave-test-centre/green','cromar-pedestrian'),'pedestrian in front').toBeLessThan(9);
@@ -122,7 +122,7 @@ describe('decision routes, driven',()=>{
       expect(Math.hypot(r.car.position.x-end.x,r.car.position.z-end.z)).toBeLessThan(12);
     },900_000);
   }
-  it('holds the car when the learner pulls out of the test centre in front of the silver car, records it, and asks again',async()=>{
+  it('holds the car when the learner pulls out of the test centre in front of the brown car, records it, and asks again',async()=>{
     const r=await drive({'leave-test-centre/line':['look-right','signal-left','go']},0);
     expect(r.result?.dangerous).toBe(1);
     expect(r.result?.interventions).toBe(1);

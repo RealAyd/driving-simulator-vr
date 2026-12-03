@@ -32,9 +32,9 @@ right into Ashbourn Way, left on to Malvern Drive, Parc Tŷ Glas and right into 
 | 3 | Caerphilly Road at the Birchgrove lights, left into Heathwood Road | Green; a pedestrian still on the crossing over Caerphilly Road in front, in the car's lane | Mirrors, signal left; look along the crossing, give way; look again, left mirror, go |
 | 4 | Pull up on Heathwood Road, on the straight before St Anthony Road | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past, then left into Heathway | Mirror and blind spot, wait; again, go |
-| 6 | Emerging left out of Cefn Carnau Road on to St Isan Road | A white car coming along St Isan Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 6 | Emerging left out of Cefn Carnau Road on to St Isan Road | A orange car coming along St Isan Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 7 | Emerging right out of St Isan Road on to Heathway | A blue car coming down Heathway from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 8 | Maes-y-coed Road at the Caerphilly Road lights, right turn | Green; a silver car coming out of Tŷ Wern Road opposite, going straight over | Mirrors, signal right, position; wait in the junction; look into Caerphilly Road, go |
+| 8 | Maes-y-coed Road at the Caerphilly Road lights, right turn | Green; a brown car coming out of Tŷ Wern Road opposite, going straight over | Mirrors, signal right, position; wait in the junction; look into Caerphilly Road, go |
 
 **The mix** (rule 4): traffic lights (1, 3, 8), a roundabout (2), emerging left (6) and right (7), a right turn across
 oncoming traffic (8), a pedestrian crossing (3, the signal crossing at the Birchgrove lights), and the pull-up and move-off

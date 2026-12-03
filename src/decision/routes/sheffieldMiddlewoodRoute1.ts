@@ -63,11 +63,11 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
   actors:[
     // Along the Winn Gardens footway from the left, across the car park's way out.
     {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-46.9,-593.5],[-59.1,-584.9]])},
-    {id:'tc-car',name:'silver car',colour:'#b8bcc2',speed:10,path:pts(TC_CAR)},
+    {id:'tc-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(TC_CAR)},
     {id:'langsett-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(LANGSETT_CAR)},
-    {id:'worrall-car',name:'white car',colour:'#e5e7eb',speed:11,path:pts(WORRALL_CAR)},
+    {id:'worrall-car',name:'orange car',colour:'#cc5a14',speed:11,path:pts(WORRALL_CAR)},
     // Behind the car along Wadsley Lane, to its pull-up, and past it.
-    {id:'wadsley-car',name:'grey car',colour:'#8a9099',speed:10,yields:true,path:pts(WADSLEY_CAR)},
+    {id:'wadsley-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(WADSLEY_CAR)},
     // Waiting at the Middlewood Road crossing on the left, then across in front of the car.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[497.6,490.8],[507.4,491.2]])},
     {id:'home-car',name:'black car',colour:'#1f2328',speed:11,path:pts(HOME_CAR)}
@@ -82,7 +82,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       instructAt:p(-71.8,-616.6),
       starts:[{actor:'tc-pedestrian',at:p(-71.8,-616.6),delay:0},{actor:'tc-car',at:p(-71.8,-616.6),delay:2}],
       endAt:p(-65.3,-573.8),
-      // The way out, Winn Gardens both ways, and Middlewood Road where the silver car turns in.
+      // The way out, Winn Gardens both ways, and Middlewood Road where the brown car turns in.
       quiet:[{x:-52,z:-588,radius:26},{x:-82,z:-566,radius:24},{x:-120,z:-595,radius:30}],
       place:{
         footway:{pause:{kind:'stop',at:p(-56.1,-594.3)},when:{actor:'tc-pedestrian',at:p(-51.7,-590.3)},panel:'right',frame:{yaw:25,pitch:30},
@@ -119,14 +119,14 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
               message:'Signal right so the drivers on Winn Gardens know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car turning in from Middlewood Road was a second or two away, in the half of the road you had to cross. Wait for it to pass. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the silver car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the brown car',
+              message:'The brown car turning in from Middlewood Road was a second or two away, in the half of the road you had to cross. Wait for it to pass. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the brown car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the brown car\'s way.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal right and wait: the silver car turning in from Middlewood Road was close, in the half of the road you had to cross.'
+          explain:'Signal right and wait: the brown car turning in from Middlewood Road was close, in the half of the road you had to cross.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -134,7 +134,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
           neutral:['mirror-right'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the silver car passed. Look right again just before you go.'}},
+              message:'Your last look right was before the brown car passed. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: turning right, you join the far half of the road, where the traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
@@ -225,7 +225,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       instructAt:p(-477,-71.9),
       starts:[{actor:'worrall-car',at:p(-485.2,-66.1),delay:0}],
       endAt:p(-557.3,-2.3),
-      // The junction, Worrall Road to the right, where the white car comes from, and Prescott Road, where it turns off.
+      // The junction, Worrall Road to the right, where the orange car comes from, and Prescott Road, where it turns off.
       quiet:[{x:-565,z:-22,radius:26},{x:-600,z:-65,radius:40},{x:-545,z:20,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-546,-32.3)},frame:{yaw:0,pitch:22},state:'Approaching the top of Langsett Avenue at 15 mph.'},
@@ -254,21 +254,21 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: turning left, you join the traffic coming down Worrall Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming down Worrall Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s lane.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming down Worrall Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s lane.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming down Worrall Road from the right was close.'
+          explain:'Give way: the orange car coming down Worrall Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car passed. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car passed. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: Well Lane is opposite, and something may be overtaking a parked car on your side of Worrall Road.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',

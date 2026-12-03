@@ -1,6 +1,6 @@
 /**
  * Morden route 2's road users' paths (scene morden-route-2, metres: x east, z south): lane paths planned on the scene's
- * roads (as the car's own way is), from a start to the points given, the scene's parked cars eased round (the white van
+ * roads (as the car's own way is), from a start to the points given, the scene's parked cars eased round (the blue van
  * on Hillcross Avenue: its left lane, offset from the road's centreline). Regenerate with the scene's tools when the
  * scene is rebuilt (content/packs/morden-london/HOW_WE_BUILT_IT.md).
  */

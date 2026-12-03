@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test';
 
 // The decision mock test (src/decision): the car drives itself; at each decision the scene stops, the learner picks
 // observations and actions in order, confirms, and Continue plays on. Brentwood route 1's eight challenges, with the
-// silver car pulled out in front of (the examiner holds the car), then practising a challenge from the results.
+// brown car pulled out in front of (the examiner holds the car), then practising a challenge from the results.
 // The same again pressing Skip ahead whenever it is offered: every challenge still comes, in the same order.
 for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahead between challenges':''}: pause, choose in order, confirm, the examiner holds an unsafe go, results and practice`,async({page})=>{
   test.setTimeout(1_800_000);
@@ -75,7 +75,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     else await expect(page.locator('#decision-note')).toHaveText('Recorded.');
     await page.click('#decision-continue');
   }
-  // Pulling out in front of the silver car was held, and the decision came again once it had passed.
+  // Pulling out in front of the brown car was held, and the decision came again once it had passed.
   expect(seen).toEqual(Object.keys(answers));
   // Asked at the junctions (each once, before its first decision), never moving off or pulling up.
   console.log(`G40 commits: ${commits.join(', ')}`);
@@ -88,7 +88,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   await expect(page.locator('#results-title')).toHaveText('Scenarios: FAIL');
   await expect(page.locator('#results-summary')).toHaveText('1 minor · 0 serious · 1 dangerous');
   // The signal before the mirrors stays marked although the mirrors came after.
-  await expect(page.locator('.decision-faults')).toContainText(['Pulled out in front of the silver car','Signalled before the mirrors']);
+  await expect(page.locator('.decision-faults')).toContainText(['Pulled out in front of the brown car','Signalled before the mirrors']);
   // Practise leaving the test centre again: the marking shows after the decision.
   await page.click('.decision-practise >> nth=0');
   await page.waitForFunction(()=>(window as any).__drivingPractice.decision()?.state==='paused',undefined,{timeout:300_000,polling:250});

@@ -21,13 +21,13 @@ Road, right into the test centre.
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Leaving the test centre: the Tudor Drive lights, ahead into Sutton Common Road | Red light; a pedestrian still crossing the start of Sutton Common Road as it turns green | Interior mirror, slow down, stop, no signal; on green, give way until they are across; look both ways, go |
-| 2 | Sutton Common Road mini-roundabout, left into Forest Road | A white car coming up Ridge Road, from the right, going ahead into Forest Road | Mirrors, signal left; give way; look right again, go |
+| 2 | Sutton Common Road mini-roundabout, left into Forest Road | A orange car coming up Ridge Road, from the right, going ahead into Forest Road | Mirrors, signal left; give way; look right again, go |
 | 3 | Pull up on Forest Road, past Romany Gardens | | Choose well past Romany Gardens, mirrors, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | A cyclist coming along Forest Road behind, turning into Morden Way | Mirror and blind spot, wait; again, go |
 | 5 | Glastonbury Road, right on to Reigate Avenue (40 mph) | A blue car coming along Reigate Avenue from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
 | 6 | Sutton Common Road zebra crossing by Taunton Close | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
 | 7 | Elm Road West, left on to Epsom Road | A black car coming down Epsom Road from the right, signalling into Lower Morden Lane | Mirrors, signal left; look right, give way (a signal is no promise); look right and left, go |
-| 8 | Epsom Road, right into the test centre | A silver car coming the other way through the Tudor Drive lights | Mirrors, signal right, position; wait for it; look into the way in, go |
+| 8 | Epsom Road, right into the test centre | A brown car coming the other way through the Tudor Drive lights | Mirrors, signal right, position; wait for it; look into the way in, go |
 
 The mix: lights, a mini-roundabout, emerging right and left, a right turn across oncoming traffic, a zebra, and the
 pull-up and move-off pair. **No large roundabout on this route** (route 2 has the Beverley roundabout): Rosehill, the
@@ -49,14 +49,14 @@ moving off), right on to Hillcross Avenue, the Beverley roundabout and back down
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, right on to Tudor Drive | A white car coming down Tudor Drive from the right; then a blue car coming out of the lights from the left | Look right, signal right, give way; look left, give way; look right and left, go |
+| 1 | Leaving the test centre, right on to Tudor Drive | A orange car coming down Tudor Drive from the right; then a blue car coming out of the lights from the left | Look right, signal right, give way; look left, give way; look right and left, go |
 | 2 | Tudor Drive zebra crossing (with an island) by Cardinal Avenue | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
 | 3 | Beverley roundabout, second exit (ahead) on to Grand Drive | A black car coming round from Lower Morden Lane, from the right | Interior mirror, no signal; look right, give way; look right again, go |
-| 4 | Grand Drive at the Cannon Hill Lane lights, turn right | Green; a silver car coming down Grand Drive | Mirrors, signal right, position; wait in the junction; look into Cannon Hill Lane, go |
+| 4 | Grand Drive at the Cannon Hill Lane lights, turn right | Green; a brown car coming down Grand Drive | Mirrors, signal right, position; wait in the junction; look into Cannon Hill Lane, go |
 | 5 | Camborne Road mini-roundabout, ahead into Churston Drive | A green car coming up Camborne Road, from the right, turning across into Cannon Hill Lane | Interior mirror, no signal; look right, give way; look right again, go |
 | 6 | Pull up on Churston Drive, past Thurleston Avenue | A grey car behind | Choose past Thurleston Avenue, mirrors, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The grey car coming past, turning into Templecombe Way | Mirrors, wait; mirror and blind spot, go |
-| 8 | Churston Drive, right on to Hillcross Avenue | A white van coming along Hillcross Avenue from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
+| 8 | Churston Drive, right on to Hillcross Avenue | A blue van coming along Hillcross Avenue from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
 
 The mix: lights with a right turn across oncoming traffic, a large roundabout and a mini-roundabout, emerging right
 (twice: leaving the centre and on to Hillcross Avenue), a zebra, and the pull-up and move-off pair. **No emerging left

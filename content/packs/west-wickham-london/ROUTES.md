@@ -31,7 +31,7 @@ service road to the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre: Rose Walk, right on to Glebe Way | A white car coming along Glebe Way from the right | Look right, signal right, give way; look right and left, go |
+| 1 | Leaving the test centre: Rose Walk, right on to Glebe Way | A orange car coming along Glebe Way from the right | Look right, signal right, give way; look right and left, go |
 | 2 | Pull up on Glebe Way, past Silver Lane | A cyclist behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Glebe Way roundabout, third exit into Addington Road (from Glebe Way) | A black car coming round from Addington Road, from the right, on its way to Addington Road north | Mirrors, signal right; look right, give way; look right again, go |

@@ -157,11 +157,16 @@ export function vehicleCredit():string{
 export const ROAD_USER_CAR_MODELS:readonly CarModelSpec[]=SETS.current.road.map(id=>CAR_MODELS[id]);
 export const CAR_MODEL:CarModelSpec=ROAD_USER_CAR_MODELS[0]!;
 
-/** Paint colours for parked cars: everyday colours, none purple or yellow (those identify the exercise's road users). */
-export const PARKED_CAR_COLOURS=['#c9ccd1','#3f444b','#4d5f73','#1f2f4f','#8e1f1f','#17191c','#2f4a3a','#6d737b'] as const;
+/** Paint colours for parked cars: everyday colours, none purple or yellow (those identify the exercise's road users),
+ * and none white, silver or pale grey (the owner's rule, 3 Dec 2026: under the daylight they read as unpainted). */
+export const PARKED_CAR_COLOURS=['#6b4226','#3f444b','#4d5f73','#1f2f4f','#8e1f1f','#17191c','#2f4a3a','#1f4a47'] as const;
+/** A vehicle given no colour of its own. */
+export const DEFAULT_PAINT='#3f444b';
+/** The panel van's paint. */
+export const VAN_PAINT='#1e4a7a';
 
 /**
- * A plain white panel van drawn from project-owned geometry (src/world/streetscapeMesh.ts):
+ * A plain panel van drawn from project-owned geometry (src/world/streetscapeMesh.ts):
  * no free model with a clear licence was found. Its body fills exactly its collision box.
  */
 export const PANEL_VAN={id:'project-panel-van',length:5.3,width:2.0,height:2.3} as const;

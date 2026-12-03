@@ -69,8 +69,8 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'gate-car',name:'red car',colour:'#b91c1c',speed:14,path:pts(GATE_CAR)},
     // Behind the car down Somerby Hill, past it at the kerb, and left into Bridge End Grove.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'sandon-car',name:'silver car',colour:'#c3c7cf',speed:10,path:pts(SANDON_CAR)},
-    {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MINI_CAR.slice(102))},
+    {id:'sandon-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(SANDON_CAR)},
+    {id:'mini-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(MINI_CAR.slice(102))},
     {id:'shelley-car',name:'black car',colour:'#1f2328',speed:10,path:pts(SHELLEY_CAR)},
     // Waiting at the Harrowby Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1240.3,192.8],[-1249.5,193.8]])},
@@ -261,7 +261,7 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'sandon-car',at:p(-1363.5,-475.1),delay:0}],
       lights:p(-1363.6,-473.7),lightsAll:true,
       endAt:p(-1307.7,-488.9),
-      // The junction, and Sandon Road ahead, where the oncoming silver car comes from.
+      // The junction, and Sandon Road ahead, where the oncoming brown car comes from.
       // (And Beacon Lane and New Beacon Road, driven out and back, with cars parked along them and little room to meet
       // traffic at their junction: kept clear from here until the car is back on Beacon Lane nearly at the lights.)
       quietUntil:p(-1328.1,-484.4),
@@ -299,14 +299,14 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
           neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming silver car',
-              message:'Green does not give you priority over oncoming traffic going ahead. The silver car coming down Sandon Road was a few seconds away. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming brown car',
+              message:'Green does not give you priority over oncoming traffic going ahead. The brown car coming down Sandon Road was a few seconds away. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait in the junction: the silver car coming down Sandon Road was going ahead, and it has priority over you turning right.'
+          explain:'Wait in the junction: the brown car coming down Sandon Road was going ahead, and it has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -336,9 +336,9 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Uplands Drive, Tennyson Avenue and Shelley Avenue have cars parked both sides, with no room to meet traffic:
       // kept clear until the car is on Shelley Avenue.)
       quietUntil:p(-413.7,-1202),
-      // The mini-roundabout, and Harrowby Lane to the east (where the white car comes from) and west (where it goes);
+      // The mini-roundabout, and Harrowby Lane to the east (where the orange car comes from) and west (where it goes);
       // Uplands Drive, Tennyson Avenue and Shelley Avenue.
-      // (And all of Harrowby Lane the white car comes along, from where it sets off: a background car standing in its
+      // (And all of Harrowby Lane the orange car comes along, from where it sets off: a background car standing in its
       // way would keep it, and so the car at the line, waiting for good.)
       quiet:[{x:-717,z:-1289,radius:24},{x:-650,z:-1300,radius:40},{x:-790,z:-1294,radius:30},
         {x:-380,z:-1347,radius:30},{x:-470,z:-1338,radius:40},{x:-560,z:-1320,radius:40},
@@ -370,14 +370,14 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Harrowby Lane from the right was going over the mini-roundabout, across your way on to it. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Harrowby Lane from the right was going over the mini-roundabout, across your way on to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Harrowby Lane from the right was going over the mini-roundabout in front of you.'
+          explain:'Give way: the orange car coming along Harrowby Lane from the right was going over the mini-roundabout in front of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -385,13 +385,13 @@ export const GRANTHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went over. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went over. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone on along Harrowby Lane and nothing more was coming: this was the time to go.'}}
+              message:'The orange car had gone on along Harrowby Lane and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone and nothing more was coming.'
+          explain:'Look right again, then go: the orange car had gone and nothing more was coming.'
         }
       ]
     },

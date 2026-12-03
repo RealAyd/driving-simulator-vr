@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'parkside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(88.3,251.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Penistone Road lights on Parkside Road. They are red.'}},
   // (Stopped in position, and at the give way line: with the lights on Halifax Road and traffic about, the blue and
-  // white cars cannot be timed to a moment on the move; they come as the car waits.)
+  // orange cars cannot be timed to a moment on the move; they come as the car waits.)
   'southey-green-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(400.5,-1004.9)},when:{actor:'halifax-car',at:p(437.1,-1022.7)},frame:{yaw:0,pitch:44,shift:-4},
     state:'In position to turn right into Southey Green Road.'}},
   'southey-green-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(797.2,-901.9)},when:{actor:'rbt-car',at:p(809.5,-883.9)},frame:{yaw:-60,pitch:44,shift:-4},
@@ -69,11 +69,11 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
   shifts:[{from:p(789.9,-604.9),to:p(787.6,-590.1),left:.35},{from:p(392,-1000),to:p(428,-991),left:.9},{from:p(-76,993),to:p(-108,993),left:1.2},
     {from:p(-838,-738),to:p(-832,-751),left:-.7}],
   actors:[
-    {id:'mwr-car',name:'silver car',colour:'#b8bcc2',speed:11,path:pts(MWR_CAR)},
+    {id:'mwr-car',name:'brown car',colour:'#6b4226',speed:11,path:pts(MWR_CAR)},
     // On the crossing over the slip to Penistone Road, left to right, as the lights turn green.
     {id:'parkside-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[123.4,246.6],[129.6,250.9]])},
     {id:'halifax-car',name:'blue car',colour:'#2563eb',speed:12,path:pts(HALIFAX_CAR)},
-    {id:'rbt-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RBT_CAR)},
+    {id:'rbt-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(RBT_CAR)},
     // Down Wordsworth Avenue behind the car, past it at the kerb, and left on to Herries Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'herries-car',name:'black car',colour:'#1f2328',speed:11,path:pts(HERRIES_CAR)}
@@ -88,7 +88,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       instructAt:p(-846.8,-776.9),
       starts:[{actor:'mwr-car',at:p(-828.4,-743.1),delay:0}],
       endAt:p(-846.2,-688.1),
-      // The junction, and Middlewood Road to the right, where the silver car comes from.
+      // The junction, and Middlewood Road to the right, where the brown car comes from.
       quiet:[{x:-864,z:-716,radius:26},{x:-895,z:-748,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-844.4,-731.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Winn Gardens at 15 mph.'},
@@ -117,21 +117,21 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: turning left, you join the traffic coming down Middlewood Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming down Middlewood Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the silver car\'s lane.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the brown car',
+              message:'The brown car coming down Middlewood Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the brown car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the brown car\'s lane.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the silver car coming down Middlewood Road from the right was close.'
+          explain:'Give way: the brown car coming down Middlewood Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the silver car passed. Look right again just before you go.'}},
+              message:'Your last look right was before the brown car passed. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: something may be overtaking on your side of Middlewood Road, or queuing back from the Middlewood Drive lights.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
@@ -298,7 +298,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       instructAt:p(702.9,-918.2),
       starts:[{actor:'rbt-car',at:p(702.9,-918.2),delay:0}],
       endAt:p(824.2,-842.4),
-      // The entry, and the circulating carriageway to the right, where the white car comes round.
+      // The entry, and the circulating carriageway to the right, where the orange car comes round.
       quiet:[{x:812,z:-900,radius:30},{x:810,z:-860,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(740,-911)},frame:{yaw:0,pitch:22},state:'Approaching the Southey Green Road roundabout at 30 mph.'},
@@ -329,14 +329,14 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming round the roundabout from Wordsworth Avenue, on your right, was close and crossing your entry. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming round the roundabout from Wordsworth Avenue, on your right, was close and crossing your entry. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from the right was close.'
+          explain:'Give way: the orange car coming round from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -344,7 +344,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
           neutral:['look-left','mirror-right'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car passed. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car passed. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'Nothing more was coming round from the right: this was the time to go.'}}
           ],

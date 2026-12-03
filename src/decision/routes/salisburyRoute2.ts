@@ -59,9 +59,9 @@ export const SALISBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(132,-31.3),to:p(118.3,-28.6),left:.35},{from:p(-496,230.5),to:p(-495.7,226.6),left:.6},{from:p(-436.4,217.1),to:p(-432,213.2),left:-.6}],
   actors:[
     // Down Manor Road from the left as the car comes out of Rougemont Close, in the lane it joins.
-    {id:'manor-down',name:'white car',colour:'#e5e7eb',speed:10,path:pts(MANOR_DOWN)},
+    {id:'manor-down',name:'orange car',colour:'#cc5a14',speed:10,path:pts(MANOR_DOWN)},
     // Down Manor Road and along Kelsey Road behind the car, coming up to it pulled up, and past it.
-    {id:'pass-car',name:'grey car',colour:'#8a9099',speed:10,yields:true,path:pts(PASS_CAR)},
+    {id:'pass-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(PASS_CAR)},
     {id:'rampart-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(RAMPART_CAR)},
     // Waiting at the Castle Street lights on the left, then across in front of the car.
     {id:'castle-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-443.6,29.1],[-436.4,30.1]])},
@@ -78,7 +78,7 @@ export const SALISBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(181.7,-180.1),
       starts:[{actor:'manor-down',at:p(179.1,-181.6),delay:0}],
       endAt:p(218.8,-147.3),
-      // The junction, and Manor Road to the left, where the white car comes from.
+      // The junction, and Manor Road to the left, where the orange car comes from.
       quiet:[{x:219,z:-163,radius:24},{x:228,z:-215,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(196,-174)},frame:{yaw:0,pitch:22},state:'Leaving the test centre along Rougemont Close.'},
@@ -106,21 +106,21 @@ export const SALISBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
               message:'Look both ways, and left as well as right: turning right, you join the lane of the traffic coming from the left.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming down Manor Road from the left was close, in the lane you were turning into. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming down Manor Road from the left was close, in the lane you were turning into. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','look-left','give-way'],['look-left','look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming down Manor Road from the left was close, in the lane you were turning into.'
+          explain:'Give way: the orange car coming down Manor Road from the left was close, in the lane you were turning into.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
-              message:'Your last look left was before the white car passed. Look left again just before you go.'}},
+              message:'Your last look left was before the orange car passed. Look left again just before you go.'}},
             {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
               message:'Look right too before you go: turning right, you cross the lane of anyone coming up Manor Road.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',

@@ -1,4 +1,5 @@
 import type {FaultLevel,RecordedFault} from './assess';
+import {gapLine} from './gap';
 import {COMMIT_STAGE,type DecisionRunResult} from './runner';
 
 
@@ -28,7 +29,7 @@ export function decisionReport(r:DecisionRunResult):DecisionReport{
       decisions:r.records.filter(x=>x.challengeId===c.id).map(x=>({
         stageId:x.stageId,state:x.stageId===COMMIT_STAGE?'Before the junction: your lane and signal.':c.place[x.stageId]?.state??'',
         sequence:x.sequence,faults:x.verdict.faults,
-        explain:x.explain??c.stages.find(s=>s.id===x.stageId)?.explain??'',intervened:x.verdict.intervened
+        explain:[x.gap?gapLine(x.gap):'',x.explain??c.stages.find(s=>s.id===x.stageId)?.explain??''].filter(Boolean).join(' '),intervened:x.verdict.intervened
       }))
     }))
   };

@@ -23,7 +23,7 @@ moving off), right on to Sheffield Road, ahead at the Hazlehurst Lane mini-round
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, left on to Sheffield Road | A white car coming up Sheffield Road from the right | Look right, signal left, give way; look right and left, go |
+| 1 | Leaving the test centre, left on to Sheffield Road | A orange car coming up Sheffield Road from the right | Look right, signal left, give way; look right and left, go |
 | 2 | Sheffield Road roundabout, first exit into Peveril Road | A black car coming round from Lockoford Lane, from the right, on its way out north | Mirrors, signal left; look right, give way; look right again, go |
 | 3 | Highfield Lane, the signal crossing (traffic lights) | Red; a pedestrian crossing from the far side into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
 | 4 | Highfield Lane at the Newbold Road mini-roundabout, left into Newbold Road | A green car coming down Newbold Road, from the right, going ahead | Mirrors, signal left; look right, give way; look right again, go |

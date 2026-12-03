@@ -62,14 +62,14 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     // Crossing Sutton Common Road, right to left, on the far side of the junction, still crossing as the lights turn green.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-737.4,196],[-730.2,185.2]])},
-    {id:'ridge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RIDGE_CAR)},
+    {id:'ridge-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(RIDGE_CAR)},
     // Behind the car along Forest Road, past it at the kerb, and left into Morden Way.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'reigate-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(REIGATE_CAR)},
     // Waiting at the Sutton Common Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-109.6,780.3],[-101.4,776.3]])},
     {id:'epsom-car',name:'black car',colour:'#1f2328',speed:10,path:pts(EPSOM_CAR)},
-    {id:'stonecot-car',name:'silver car',colour:'#c3c7cf',speed:10,path:pts(STONECOT_CAR)}
+    {id:'stonecot-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(STONECOT_CAR)}
   ],
   challenges:[
     {
@@ -164,7 +164,7 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-334.9,450.7),
       starts:[{actor:'ridge-car',at:p(-309.8,467.2),delay:0}],
       endAt:p(-221.8,495.8),
-      // The mini-roundabout, and Ridge Road to the right, where the white car comes from.
+      // The mini-roundabout, and Ridge Road to the right, where the orange car comes from.
       quiet:[{x:-242,z:517,radius:26},{x:-285,z:550,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-268.1,494.7)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 25 mph.'},
@@ -193,14 +193,14 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming up Ridge Road from the right was close, going ahead into Forest Road, the road you were turning into. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming up Ridge Road from the right was close, going ahead into Forest Road, the road you were turning into. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming up Ridge Road from the right was close, on its way across the mini-roundabout into Forest Road.'
+          explain:'Give way: the orange car coming up Ridge Road from the right was close, on its way across the mini-roundabout into Forest Road.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -208,13 +208,13 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went across. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went across. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had turned off into Morden Way and nothing more was coming: this was the time to go.'}}
+              message:'The orange car had turned off into Morden Way and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-right','mirror-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone and nothing more was coming.'
+          explain:'Look right again, then go: the orange car had gone and nothing more was coming.'
         }
       ]
     },
@@ -524,10 +524,10 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Turn right into the test centre, please.',
       instructAt:p(-648.5,62.8),
       starts:[{actor:'stonecot-car',at:p(-624,31.2),delay:0}],
-      // (The Tudor Drive lights held green all round: the silver car comes through them from Stonecot Hill.)
+      // (The Tudor Drive lights held green all round: the brown car comes through them from Stonecot Hill.)
       lights:p(-759.2,192.8),lightsAll:true,
       endAt:p(-732.9,146.7),
-      // The way in, Epsom Road ahead, where the oncoming silver car comes from, and the junction.
+      // The way in, Epsom Road ahead, where the oncoming brown car comes from, and the junction.
       quiet:[{x:-714,z:146,radius:20},{x:-735,z:165,radius:24},{x:-750,z:185,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-685.7,109.9)},frame:{yaw:0,pitch:20},state:'On Epsom Road at 30 mph, the test centre\'s way in ahead on the right.'},
@@ -560,14 +560,14 @@ export const MORDEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
           neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming silver car',
-              message:'The silver car coming through the lights from Stonecot Hill was going ahead up Epsom Road, and it has priority over you turning right. It was a few seconds away. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming brown car',
+              message:'The brown car coming through the lights from Stonecot Hill was going ahead up Epsom Road, and it has priority over you turning right. It was a few seconds away. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the silver car coming the other way through the lights was going ahead, and it has priority over you turning right.'
+          explain:'Wait: the brown car coming the other way through the lights was going ahead, and it has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

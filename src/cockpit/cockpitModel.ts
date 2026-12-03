@@ -1,4 +1,4 @@
-import {Color3,CreateBox,CreateCylinder,CreatePlane,CreateRibbon,CreateSphere,CreateTorus,DynamicTexture,Mesh,Quaternion,StandardMaterial,TransformNode,Vector3,type Scene} from '../engine/babylon';
+import {Color3,CreateBox,CreateCapsule,CreateCylinder,CreatePlane,CreateRibbon,CreateSphere,CreateTorus,DynamicTexture,Mesh,Quaternion,StandardMaterial,TransformNode,Vector3,type Scene} from '../engine/babylon';
 import type {Vec3} from '../contracts';
 import type {SeatConfig} from './seat';
 import type {Grip} from './driverBody';
@@ -26,7 +26,9 @@ export const CABIN={
 export const STEERING_RATIO=4;
 
 /** How far (radians of wheel turn) the hands follow the wheel before they feed it through (pull-push). */
-export const HANDS_FOLLOW=1.2;
+export const HANDS_FOLLOW=.6;
+/** How far along the forearm, elbow to wrist, the sleeve's cuff comes. */
+const CUFF=.9;
 /** Where the hands hold the rim when the wheel is centred: about twenty to three (75° either side of the top), low on the sides of the wheel with the forearms rising from below, as in a driving game's cockpit view. */
 const GRIP=5*Math.PI/12;
 /** Steering-wheel rim radius (metres). */
@@ -204,18 +206,28 @@ export function buildCockpit(scene:Scene,vehicleNode:TransformNode,seat:SeatConf
   part('steering-spoke-lower',.034,.02,.16,.095,trim);
   part('steering-hub',.12,.045,.09,.012,trim,.012);
   part('steering-hub-pad',.1,.012,.07,.012,glossBlack,.04);
-  part('steering-top-mark',.03,.04,.024,-RIM,mat('steering-mark',new Color3(.85,.55,.1)));
+  part('steering-top-mark',.03,.04,.024,-RIM,mat('steering-mark',new Color3(.6,.5,.34)));
 
   // The driver's hands on the rim at twenty to three: the back of each hand towards the driver, knuckles round the
-  // outside of the rim, thumb along the inside; bare forearms (sleeves pushed up). The hands turn with the wheel up to
+  // outside of the rim, thumb along the inside; sleeves to the cuff. The hands turn with the wheel up to
   // HANDS_FOLLOW, then hold there as the wheel is fed through them (pull-push steering).
-  const skin=mat('driver-skin',new Color3(.8,.62,.5));
+  // (A mid, matt skin tone: a pale one glares yellow under the daylight this close to the eye.)
+  const skin=mat('driver-skin',new Color3(.56,.41,.33),.02);
   const sleeve=mat('driver-sleeve',new Color3(.14,.17,.24));
   const handRing=new TransformNode('driver-hands',scene);
   handRing.parent=column;
   const blob=(name:string,parent:TransformNode,d:[number,number,number],at:[number,number,number],material=skin)=>{
-    const m=CreateSphere(name,{diameterX:d[0],diameterY:d[1],diameterZ:d[2],segments:8},scene);
+    const m=CreateSphere(name,{diameterX:d[0],diameterY:d[1],diameterZ:d[2],segments:10},scene);
     m.material=material;m.parent=parent;m.position.set(...at);m.isPickable=false;
+    return m;
+  };
+  /** A rounded length (a finger joint) from one point to another. */
+  const seg=(name:string,parent:TransformNode,a:[number,number,number],b:[number,number,number],r:number)=>{
+    const A=new Vector3(...a),B=new Vector3(...b),d=B.subtract(A),len=d.length();
+    const m=CreateCapsule(name,{radius:r,height:len+2*r,tessellation:10,subdivisions:1,capSubdivisions:5},scene);
+    m.material=skin;m.parent=parent;m.isPickable=false;m.position.copyFrom(A.add(B).scale(.5));
+    m.rotationQuaternion=new Quaternion();
+    Quaternion.FromUnitVectorsToRef(new Vector3(0,1,0),d.scale(1/len),m.rotationQuaternion);
     return m;
   };
   const hands=[-1,1].map(side=>{
@@ -226,27 +238,30 @@ export function buildCockpit(scene:Scene,vehicleNode:TransformNode,seat:SeatConf
     hand.position.set(RIM*Math.sin(phi),0,-RIM*Math.cos(phi));
     hand.rotation.y=-phi;
     const name=`driver-hand-${side<0?'left':'right'}`;
-    blob(`${name}-back`,hand,[.088,.034,.08],[0,.03,.004]);
-    // Knuckles and fingers wrapped round the outside of the rim, towards the dashboard.
+    // The hand holds the outside of the rim: its back outwards, the fingers over the far side of the rim and curled
+    // back under it, the thumb lying along the near side pointing up the wheel, the wrist coming back to the driver.
+    const back=blob(`${name}-back`,hand,[.08,.092,.032],[0,.034,-.034]);
+    back.rotation.x=-.28;
     for(let i=0;i<4;i++){
-      const x=(i-1.5)*.02;
-      blob(`${name}-finger-${i}`,hand,[.021,.03,.032],[x,.006,-.03]);
-      blob(`${name}-tip-${i}`,hand,[.019,.022,.026],[x,-.022,-.012]);
+      const x=(i-1.5)*.0195,short=i===3?.8:i===0?.92:1,r=i===3?.0085:.0095;
+      seg(`${name}-finger-${i}-a`,hand,[x,.004,-.04],[x,-.03*short,-.03],r);
+      seg(`${name}-finger-${i}-b`,hand,[x,-.03*short,-.03],[x,-.036*short,.004],r*.95);
+      seg(`${name}-finger-${i}-c`,hand,[x,-.036*short,.004],[x,-.02*short,.02],r*.88);
     }
-    // Thumb along the inside of the rim, pointing up the wheel.
-    blob(`${name}-thumb`,hand,[.05,.022,.024],[-side*.03,.02,.032]);
-    // Wrist, towards the driver.
-    blob(`${name}-wrist`,hand,[.06,.045,.06],[0,.06,.03]);
+    seg(`${name}-thumb-a`,hand,[-side*.03,.05,-.022],[-side*.046,.026,-.002],.0125);
+    seg(`${name}-thumb-b`,hand,[-side*.046,.026,-.002],[-side*.07,.022,.004],.0105);
+    blob(`${name}-wrist`,hand,[.058,.05,.042],[0,.082,-.024]);
     return hand;
   });
   const wrists=hands.map(h=>h.getChildMeshes().find(m=>m.name.endsWith('-wrist'))!);
   const limb=(name:string,radius:number,material:StandardMaterial,taper=1.2)=>{
-    const m=CreateCylinder(name,{height:1,diameterTop:radius*2,diameterBottom:radius*2*taper,tessellation:12},scene);
+    const m=CreateCylinder(name,{height:1,diameterTop:radius*2,diameterBottom:radius*2*taper,tessellation:14},scene);
     m.material=material;m.parent=root;m.isPickable=false;m.rotationQuaternion=new Quaternion();
     return m;
   };
-  // Forearms taper from the elbow (bottom) to the wrist (top).
-  const arms=[-1,1].map(side=>({side,upper:limb(`driver-upper-arm-${side}`,.05,sleeve,1.1),fore:limb(`driver-forearm-${side}`,.028,skin,1.45)}));
+  // Sleeves down to the cuff, a short length of wrist beyond it: the forearm tapers from the elbow.
+  const arms=[-1,1].map(side=>({side,upper:limb(`driver-upper-arm-${side}`,.05,sleeve,1.1),fore:limb(`driver-forearm-${side}`,.031,sleeve,1.4),
+    wrist:limb(`driver-wrist-${side}`,.0235,skin,1.12)}));
   const UP=new Vector3(0,1,0);
   const place=(m:Mesh,a:Vector3,b:Vector3)=>{
     const d=b.subtract(a),len=d.length();
@@ -264,14 +279,16 @@ export function buildCockpit(scene:Scene,vehicleNode:TransformNode,seat:SeatConf
     for(const h of hands)h.computeWorldMatrix(true);
     for(const w of wrists)w.computeWorldMatrix(true);
     const toRoot=root.getWorldMatrix().clone().invert();
-    for(const {side,upper,fore} of arms){
+    for(const {side,upper,fore,wrist} of arms){
       const hand=Vector3.TransformCoordinates(wrists[side<0?0:1]!.getAbsolutePosition(),toRoot);
       // Shoulders low and wide of the eye, elbows down by the sides: the forearms rise into view from the bottom
       // corners of the picture to the wheel.
       const shoulder=new Vector3(eye.x+side*.23,eye.y-.3,eye.z+.12);
       const elbow=shoulder.add(hand).scale(.5).add(new Vector3(side*.12,-.2,.06));
       place(upper,shoulder,elbow);
-      place(fore,elbow,hand);
+      const end=elbow.add(hand.subtract(elbow).scale(CUFF));
+      place(fore,elbow,end);
+      place(wrist,end,hand);
     }
   };
 
@@ -335,7 +352,7 @@ export function buildCockpit(scene:Scene,vehicleNode:TransformNode,seat:SeatConf
     }) as [Grip,Grip];
   };
   const hideSimpleArms=()=>{
-    for(const {upper,fore} of arms){upper.isVisible=false;fore.isVisible=false}
+    for(const {upper,fore,wrist} of arms){upper.isVisible=false;fore.isVisible=false;wrist.isVisible=false}
   };
 
   // Windscreen wipers: two blades parked along the bottom of the windscreen, pointing to the driver's side, that

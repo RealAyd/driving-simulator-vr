@@ -61,9 +61,9 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // And kept left into the Mogden Lane roundabout, clear of the bollard on the splitter island's nose.
   shifts:[{from:p(25.6,390.6),to:p(7.3,402.6),left:.9},{from:p(-339.5,498.5),to:p(-369.5,500.1),left:.35}],
   actors:[
-    {id:'worton-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WORTON_CAR)},
+    {id:'worton-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WORTON_CAR)},
     {id:'blue-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(BLUE_CAR)},
-    {id:'vangogh-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(VANGOGH_CAR)},
+    {id:'vangogh-car',name:'grey car',colour:'#555b63',speed:9,path:pts(VANGOGH_CAR)},
     // On the crossing just round the corner in Mogden Lane, from the far kerb to the island, late on the lights.
     {id:'mogden-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[560.1,283.3],[558.4,275.6]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
@@ -71,7 +71,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // (Paced to come down to the mini-roundabout as the car stops at the line, as a driver easing up to it would.)
     {id:'hall-car',name:'green car',colour:'#15803d',speed:9,waits:true,path:pts(HALL_CAR)},
-    {id:'heath-car',name:'white car',colour:'#f5f5f4',speed:9,path:pts(HEATH_CAR)}
+    {id:'heath-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(HEATH_CAR)}
   ],
   challenges:[
     {
@@ -83,8 +83,8 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(241.81,-436.47),
       starts:[{actor:'worton-car',at:p(241.81,-436.47),delay:0},{actor:'blue-car',at:p(241.81,-436.47),delay:0}],
       endAt:p(275.7,-485.9),
-      // The way out, Worton Road to the right, where the white car comes from, and to the left. (And the Ruskin Road
-      // mini-roundabout the white car goes on round: a bus waiting at it, its front out over the give way line, was run
+      // The way out, Worton Road to the right, where the orange car comes from, and to the left. (And the Ruskin Road
+      // mini-roundabout the orange car goes on round: a bus waiting at it, its front out over the give way line, was run
       // into.)
       quiet:[{x:238,z:-470,radius:22},{x:275,z:-485,radius:30},{x:200,z:-465,radius:30},{x:150,z:-462,radius:16}],
       place:{
@@ -107,12 +107,12 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Signal right so the drivers on Worton Road know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are turning right: a left signal misleads everyone on Worton Road.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Worton Road from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Worton Road from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'left',go:'left'},
-          explain:'Signal right and wait: the white car coming along Worton Road from the right was close, in the lane you were crossing.'
+          explain:'Signal right and wait: the orange car coming along Worton Road from the right was close, in the lane you were crossing.'
         },
         {
           id:'left',safe:'wait',go:'go',wait:'give-way',
@@ -122,7 +122,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
               message:'Look left as well: turning right, you join the far lane, and its traffic comes from the left, out of the Ruskin Road mini-roundabout.'}},
             {kind:'unsafe',id:'pulled-out-left',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The white car had passed, but the blue car coming from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The orange car had passed, but the blue car coming from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
@@ -547,7 +547,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'heath-car',at:p(-539.1,-276),delay:0}],
       endAt:p(-486.9,-304.6),
-      // The junction, Hall Road to the right, where the white car comes from, and County Gardens just along Worton Road.
+      // The junction, Hall Road to the right, where the orange car comes from, and County Gardens just along Worton Road.
       quiet:[{x:-514,z:-274,radius:22},{x:-522,z:-235,radius:30},{x:-505,z:-285,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-574,-276.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Heath Road at 20 mph.'},
@@ -576,29 +576,29 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the lane you join comes from the right, up Hall Road.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming up Hall Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming up Hall Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming up Hall Road from the right was close.'
+          explain:'Give way: the orange car coming up Hall Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: something may be coming out of County Gardens or overtaking towards you.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Worton Road was clear: this was the time to go.'}}
+              message:'The orange car had gone by and Worton Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and Worton Road was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and Worton Road was clear.'
         }
       ]
     }

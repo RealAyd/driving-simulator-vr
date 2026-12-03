@@ -27,8 +27,8 @@ roundabout, down Solar Way and left into the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, left on to Solar Way | A silver car coming down Solar Way from the right, from the Mollison Avenue roundabout | Mirrors, signal left; look right, give way; look right and left, go |
-| 2 | Innova Way roundabout (small), first exit into Innova Way | A white car coming round from Innova Way, on the right | Mirrors, signal left; look right, give way; look right again, go |
+| 1 | Leaving the test centre, left on to Solar Way | A brown car coming down Solar Way from the right, from the Mollison Avenue roundabout | Mirrors, signal left; look right, give way; look right and left, go |
+| 2 | Innova Way roundabout (small), first exit into Innova Way | A orange car coming round from Innova Way, on the right | Mirrors, signal left; look right, give way; look right again, go |
 | 3 | Mollison Avenue at the Ordnance Road lights, turn right | Green; a blue car coming up Mollison Avenue the other way, going ahead | Mirrors, signal right, position; wait in the junction; look into Ordnance Road, go |
 | 4 | Zebra crossing on Ordnance Road, by Tysoe Avenue | A pedestrian stepping on from the left | Interior mirror, slow down, give way; look both ways along it, go |
 | 5 | Pull up on Totteridge Road, on the straight | A cyclist behind | Choose the straight clear of the junctions and the cars parked opposite, mirrors, signal; handbrake, neutral, cancel signal |

@@ -51,7 +51,7 @@ export const CENTRE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
 ## Road users (`RouteActor`)
 
 ```ts
-{id:'kings-car',name:'grey car',colour:'#8a9099',speed:10,path:pts(KINGS),
+{id:'kings-car',name:'grey car',colour:'#555b63',speed:10,path:pts(KINGS),
  kind:'car'|'cyclist'|'pedestrian',  // default car
  yields:true,      // brakes for the learner's car (one following it)
  waits:true,       // shown standing at the start of its path while its challenge is in hand (a car at a give way line, someone at the kerb)

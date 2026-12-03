@@ -58,7 +58,7 @@ node tools/scenes/build_scene.mjs preston-route-1 "Preston" 53.764602 -2.741636 
 
 As Kettering: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
 roundabouts, give way ends and parked cars by metres along it, and each road user's path planned on the scene's roads.
-The black car at the roundabout and the grey car on Pedders Lane are planned on the roads; the white car on Chain Caul
+The black car at the roundabout and the grey car on Pedders Lane are planned on the roads; the orange car on Chain Caul
 Way and the blue car on Tulketh Road (round its bend) go along one road only, so each is the road's centreline offset into its left lane
 (`tools/scenes/lane_path.py`). The cyclist on Larches Avenue is the road's centreline offset, eased out round the car
 at the kerb so it passes 2.9 m from the car's middle. Larches Avenue has cars parked along much of it in the scene: the

@@ -131,7 +131,8 @@ function laneAt(leg:Leg,s:number):number{
 }
 /** Cyclists' jerseys (bright, as most are). */
 const JERSEYS=['#f97316','#0ea5e9','#facc15','#22c55e','#e11d48','#a855f7'];
-const COLOURS=['#1f2a44','#c9ccd1','#7a1e1e','#2e3a2f','#4d5f73','#3f444b','#24476b','#5b6168','#8a8f96','#14161a'];
+// (No white, silver or pale grey: under the daylight they read as unpainted.)
+const COLOURS=['#1f2a44','#6b4226','#7a1e1e','#2e3a2f','#4d5f73','#3f444b','#24476b','#1f4a47','#cc5a14','#14161a'];
 const mph=(v:number)=>v/2.237;
 /** Signalling this far before a turn (metres). */
 /** A learner standing in the road is passed only this far to one side, centre to centre (metres): two half-widths

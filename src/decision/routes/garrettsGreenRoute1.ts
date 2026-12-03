@@ -68,10 +68,10 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   shifts:[{from:p(-416.2,-649.9),to:p(-429,-662.4),left:.8},{from:p(516.4,-10.9),to:p(517.1,19),left:.5},
     {from:p(-47.2,877.6),to:p(-59.2,886.5),left:.8},{from:p(206.1,-11.5),to:p(212.4,-12.1),left:-.8}],
   actors:[
-    {id:'granby-e-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GRANBY_E_CAR)},
+    {id:'granby-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GRANBY_E_CAR)},
     {id:'granby-w-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(GRANBY_W_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     // Behind the car down Mackadown Lane, and out round it at the kerb.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the crossing on The Radleys, from the kerb on the car's left, across in front of it.
@@ -89,10 +89,10 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
       instructAt:p(251.32,-53.87),
       // (The blue car comes from the end of Granby Avenue, only 50 m away: set going as the car comes to the line, so
-      // it comes after the white car.)
+      // it comes after the orange car.)
       starts:[{actor:'granby-e-car',at:p(251.32,-53.87),delay:0},{actor:'granby-w-car',at:p(220.3,-17.3),delay:3}],
       endAt:p(185.6,-24.2),
-      // The way out, Granby Avenue to the right, where the white car comes from, and to the left, towards its end.
+      // The way out, Granby Avenue to the right, where the orange car comes from, and to the left, towards its end.
       quiet:[{x:213,z:-9,radius:22},{x:180,z:-32,radius:30},{x:238,z:14,radius:28}],
       place:{
         line:{pause:{kind:'stop',at:p(216.6,-12.7)},when:{actor:'granby-e-car',at:p(185.9,-26.3)},frame:{yaw:-70,pitch:32},
@@ -114,12 +114,12 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
               message:'Signal right so the drivers on Granby Avenue know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are turning right: a left signal misleads everyone on Granby Avenue.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Granby Avenue from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming along Granby Avenue from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'left',go:'left'},
-          explain:'Signal right and wait: the white car coming along Granby Avenue from the right was close, in the lane you were crossing.'
+          explain:'Signal right and wait: the orange car coming along Granby Avenue from the right was close, in the lane you were crossing.'
         },
         {
           id:'left',safe:'wait',go:'go',wait:'give-way',
@@ -129,7 +129,7 @@ export const GARRETTS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
               message:'Look left as well: turning right, you join the far lane, and its traffic comes from the left, from the end of Granby Avenue.'}},
             {kind:'unsafe',id:'pulled-out-left',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The white car had passed, but the blue car coming from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The orange car had passed, but the blue car coming from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],

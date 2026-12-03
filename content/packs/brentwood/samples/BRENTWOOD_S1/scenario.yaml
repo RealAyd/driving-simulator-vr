@@ -52,12 +52,12 @@ traffic: # scripted, repeatable (spec.json; positions at each stage from capture
     movement: "Towards the junction at 12.5 m/s (28 mph), not slowing, not signalling; passes the mouth and carries on south-west"
     stage_1: "43 m from the mouth (about 3.4 s away)"
     stage_2: "Passed; 17 m beyond the mouth, going away"
-  - who: "White car"
+  - who: "Orange car"
     from: "the left (south-west), in the far lane"
     movement: "Towards and past the junction at 11 m/s (25 mph), not signalling; it stays in its own lane (never in the path of a left turn)"
     stage_1: "39 m from the mouth"
     stage_2: "Passed; going away to the north-east"
-  - who: "Silver car"
+  - who: "Brown car"
     from: "the right, near lane, well behind the blue car"
     movement: "12.5 m/s (28 mph)"
     stage_1: "160 m away"
@@ -66,7 +66,7 @@ traffic: # scripted, repeatable (spec.json; positions at each stage from capture
 stages:
   - id: 1
     moment: "t = 6 s"
-    shows: "Blue car coming from the right, 3.4 s away; white car coming from the left in the far lane, 39 m away"
+    shows: "Blue car coming from the right, 3.4 s away; orange car coming from the left in the far lane, 39 m away"
     images:
       main: capture/a1-behind.jpg # behind the car: where the learner is (traffic is out of this view)
       look_right: capture/a2-right.jpg # shown when Look right is pressed
@@ -76,9 +76,9 @@ stages:
       plan_1s: capture/a6-plan-1s.jpg
     correct_decision: "Wait: the blue car is close enough that it would have to slow if you came out"
   - id: 2
-    entered_by: "Give way (wait): time moves on about 5 s, the blue and white cars pass"
+    entered_by: "Give way (wait): time moves on about 5 s, the blue and orange cars pass"
     moment: "t = 11 s"
-    shows: "Both cars gone; the silver car 102 m to the right (about 8 s); the left clear"
+    shows: "Both cars gone; the brown car 102 m to the right (about 8 s); the left clear"
     images:
       main: capture/b1-behind.jpg
       look_right: capture/b2-right.jpg
@@ -113,12 +113,12 @@ accepted_sequences: # any of these scores as correct; extra harmless actions (a 
   - [check_left_mirror, look_right, look_left, give_way, look_left, look_right, turn_left]
 
 conditional_actions:
-  - "look_left in stage 2: good practice, not required (the white car has gone and the far lane does not cross a left turn)"
+  - "look_left in stage 2: good practice, not required (the orange car has gone and the far lane does not cross a left turn)"
   - "check_left_mirror at any time: acceptable (a cyclist or pedestrian on the left); no hazard there in this scenario"
 
 distractors:
   - {action: creep_forward, why: "Nothing restricts the view in this scene, so creeping gains nothing; edging out with the blue car 3 s away can make its driver think you are pulling out"}
-  - {action: signal_right, why: "Wrong direction: misleading to the blue and silver cars' drivers and to pedestrians"}
+  - {action: signal_right, why: "Wrong direction: misleading to the blue and brown cars' drivers and to pedestrians"}
   - {action: sound_horn, why: "No one needs warning of your presence; the horn is not used to claim a gap"}
 
 faults: # contextual: graded on what the stage shows; titles and levels as the driving-practice engine shows them
@@ -147,7 +147,7 @@ faults: # contextual: graded on what the stage shows; titles and levels as the d
     heading: "Junctions - observation"
     title: "No look left"
     message: "Look left too: a vehicle overtaking towards you, or turning into the road, would be in your way."
-  - when: "give_way pressed in stage 2 (road clear both ways, the silver car about 8 s away)"
+  - when: "give_way pressed in stage 2 (road clear both ways, the brown car about 8 s away)"
     level: minor
     heading: "Progress - undue hesitation"
     title: "Missed a safe gap"
@@ -169,7 +169,7 @@ faults: # contextual: graded on what the stage shows; titles and levels as the d
 
 feedback_correct: >-
   Good emerging. You looked both ways, saw the blue car was too close for you to come out without making it slow, and
-  waited. After it passed you looked right again, saw the silver car was well back, and went. Turning left you join the
+  waited. After it passed you looked right again, saw the brown car was well back, and went. Turning left you join the
   near lane, where traffic comes from your right: that is the look that matters last.
 
 scene:

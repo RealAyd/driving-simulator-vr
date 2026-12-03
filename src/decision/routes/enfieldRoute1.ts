@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or traffic on the way sets when the car gets there. */
 const BEFORE:Record<string,BeforeMerge>={
-  // (At the line: the first decision is taken where the car waits, so the silver car is there whatever the start.)
+  // (At the line: the first decision is taken where the car waits, so the brown car is there whatever the start.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(587.4,-268.9)},when:{actor:'solar-car',at:p(584.4,-300)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the test centre\'s way out, at the edge of Solar Way.'}},
   // (At the line: the island hides the car coming round until there.)
@@ -70,8 +70,8 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // And wide of the corner coming back off Solar Way into the test centre's way in (a sharp left turn).
     {from:p(581.8,-274),to:p(586,-271.3),left:-.8}],
   actors:[
-    {id:'solar-car',name:'silver car',colour:'#c3c7cf',speed:9,path:pts(SOLAR_CAR)},
-    {id:'innova-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(INNOVA_CAR)},
+    {id:'solar-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(SOLAR_CAR)},
+    {id:'innova-car',name:'orange car',colour:'#cc5a14',speed:7,path:pts(INNOVA_CAR)},
     {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(ONCOMING_CAR)},
     // Waiting at the Ordnance Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.7,487.6],[201,476.6]])},
@@ -91,7 +91,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes up to the edge of Solar Way, so it is there whatever the start.)
       starts:[{actor:'solar-car',at:p(640,-274.7),delay:0}],
       endAt:p(579,-237.6),
-      // The way out, Solar Way to the right, where the silver car comes from, and to the left.
+      // The way out, Solar Way to the right, where the brown car comes from, and to the left.
       quiet:[{x:582,z:-266,radius:22},{x:586,z:-305,radius:30},{x:578,z:-228,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(620.2,-277)},frame:{yaw:0,pitch:22},state:'Driving out of the test centre.'},
@@ -120,29 +120,29 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the lane you join comes down Solar Way from the right, and the view that way is poor.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming down Solar Way from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the silver car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the brown car',
+              message:'The brown car coming down Solar Way from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the brown car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the brown car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the silver car coming down Solar Way from the right was close.'
+          explain:'Give way: the brown car coming down Solar Way from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the silver car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the brown car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: something may be overtaking towards you up Solar Way.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The silver car had gone by and Solar Way was clear: this was the time to go.'}}
+              message:'The brown car had gone by and Solar Way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the silver car had gone by and Solar Way was clear.'
+          explain:'Look right and left again, then go: the brown car had gone by and Solar Way was clear.'
         }
       ]
     },
@@ -159,7 +159,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (And the Innova Way end at Mollison Avenue, where the car turns right across the northbound carriageway, kept
       // quiet until the car is on its way south: in traffic, a car coming north met it there.)
       quietUntil:p(747.5,124),
-      // The roundabout, Innova Way to the right, where the white car comes from, and Electric Avenue; the end of Innova
+      // The roundabout, Innova Way to the right, where the orange car comes from, and Electric Avenue; the end of Innova
       // Way and Mollison Avenue's northbound carriageway coming up to it.
       quiet:[{x:549,z:45,radius:22},{x:505,z:54,radius:30},{x:550,z:88,radius:16},{x:745,z:76,radius:24},{x:741,z:115,radius:30}],
       place:{
@@ -191,14 +191,14 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming round from Innova Way, on your right, was already on the roundabout, crossing your way in. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming round from Innova Way, on your right, was already on the roundabout, crossing your way in. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from Innova Way, on your right, was already on the roundabout.'
+          explain:'Give way: the orange car coming round from Innova Way, on your right, was already on the roundabout.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -206,13 +206,13 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went round. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went round. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone out into Innova Way and nothing more was coming: this was the time to go.'}}
+              message:'The orange car had gone out into Innova Way and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone out into Innova Way.'
+          explain:'Look right again, then go: the orange car had gone out into Innova Way.'
         }
       ]
     },

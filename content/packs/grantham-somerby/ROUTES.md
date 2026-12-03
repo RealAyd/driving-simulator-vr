@@ -26,8 +26,8 @@ round the Somerby Hill roundabout, and back into the airfield.
 | 1 | Leaving the test centre, emerging right on to Somerby Hill (A52, 50 mph) | A red car coming up Somerby Hill from the right, in the near lane | Mirrors, signal right; look right, give way; look right, left and right, go |
 | 2 | Pull up on Somerby Hill, past Somerby Grove (the hill the evidence names for hill starts) | | Choose past Somerby Grove, mirrors, signal; handbrake, neutral, cancel signal |
 | 3 | Move off (on the hill) | A cyclist coming down Somerby Hill behind, turning into Bridge End Grove | Mirror and blind spot, wait; again, go |
-| 4 | The Sandon Road lights, right into Beacon Lane | Green; a silver car coming down Sandon Road through the lights | Mirrors, signal right, position; wait in the junction; look into Beacon Lane, go |
-| 5 | Harrowby Lane mini-roundabout, from New Beacon Road, right into Uplands Drive | A white car coming along Harrowby Lane from the right, over the mini-roundabout | Mirrors, signal right; look right, give way; look right again, go |
+| 4 | The Sandon Road lights, right into Beacon Lane | Green; a brown car coming down Sandon Road through the lights | Mirrors, signal right, position; wait in the junction; look into Beacon Lane, go |
+| 5 | Harrowby Lane mini-roundabout, from New Beacon Road, right into Uplands Drive | A orange car coming along Harrowby Lane from the right, over the mini-roundabout | Mirrors, signal right; look right, give way; look right again, go |
 | 6 | Shelley Avenue, left on to Harrowby Lane | A black car coming along Harrowby Lane from the right | Mirrors, signal left; look right, give way; look right and left (the zebra just along), go |
 | 7 | Harrowby Road zebra crossing, by Stuart Street | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
 | 8 | Somerby Hill roundabout, all the way round (fifth exit) | A blue car coming round from the Grantham Southern Relief Road | Mirrors, signal right, right-hand lane; look right, give way; look right again, go |

@@ -189,7 +189,7 @@ export class CarModel{
       if(!(mesh instanceof Mesh)||mesh.getTotalVertices()===0)continue;
       const world=mesh.computeWorldMatrix(true);
       const positions=mesh.getVerticesData(VertexBuffer.PositionKind)!,normals=mesh.getVerticesData(VertexBuffer.NormalKind),indices=mesh.getIndices()!;
-      // Glass tinted dark, as the moving cars' is (pale glass on a white or silver car read as one colour).
+      // Glass tinted dark, as the moving cars' is (pale glass on a white or brown car read as one colour).
       const own=(mesh.material as StandardMaterial|null)?.diffuseColor??Color3.Gray();
       const c=this.painted(mesh.material?.name)?paint:GLASS.test(mesh.material?.name??'')?own.scale(.28):own;
       // Colours baked into the vertices (the new set's parked models, from their textures), where there are some.

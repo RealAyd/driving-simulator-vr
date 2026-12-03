@@ -31,7 +31,7 @@ to Navigation Way and Chain Caul Way towards the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, right out of Hardy Close on to Chain Caul Way | A white car coming along Chain Caul Way from the right | Look right, signal right, give way; look right and left, go |
+| 1 | Leaving the test centre, right out of Hardy Close on to Chain Caul Way | A orange car coming along Chain Caul Way from the right | Look right, signal right, give way; look right and left, go |
 | 2 | Navigation Way roundabout, first exit on to Pedders Way | A black car coming round from Mariners Way, from the right, on its way up Pedders Way | Mirrors, signal left; look right, give way; look right again, go |
 | 3 | Pedders Lane, right into Egerton Road | A grey car coming down Pedders Lane towards the car | Mirrors, signal right, position; wait in the road; look into Egerton Road, go |
 | 4 | Egerton Road, left on to Tulketh Road | A blue car coming round Tulketh Road's bend from the right | Mirrors, signal left; look right, give way; look right and left, go |

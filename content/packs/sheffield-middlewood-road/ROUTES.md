@@ -21,9 +21,9 @@ into the car park.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the car park, right on to Winn Gardens | Someone walking along the Winn Gardens footway from the left; then a silver car turning in from Middlewood Road, from the right | Look along the footway, give way; look right, signal right, give way; look right and left, go |
+| 1 | Leaving the car park, right on to Winn Gardens | Someone walking along the Winn Gardens footway from the left; then a brown car turning in from Middlewood Road, from the right | Look along the footway, give way; look right, signal right, give way; look right and left, go |
 | 2 | Middlewood Road, right into Langsett Avenue (known junction, confirmed) | A blue car coming up Middlewood Road | Mirrors, signal right, position; wait; look into Langsett Avenue, go |
-| 3 | Top of Langsett Avenue, left on to Worrall Road | A white car coming down Worrall Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 3 | Top of Langsett Avenue, left on to Worrall Road | A orange car coming down Worrall Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 4 | Pull up on Wadsley Lane, past Braemore Road | | Choose well past Braemore Road, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | A grey car coming along Wadsley Lane behind | Mirrors, wait; mirror and blind spot, go |
 | 6 | Middlewood Road signal crossing by Lennox Road | Red; a pedestrian stepping out from the left | Interior mirror, slow down; wait at the line; on green, check the crossing both ways, go |
@@ -48,10 +48,10 @@ Gardens and left into the car park.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving: end of Winn Gardens, left on to Middlewood Road (known junction) | A silver car coming down Middlewood Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 1 | Leaving: end of Winn Gardens, left on to Middlewood Road (known junction) | A brown car coming down Middlewood Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Parkside Road, left at the lights on to Penistone Road | Red light; someone still on the crossing over the slip as it turns green | Mirrors, signal left, stop; on green, look along the crossing, give way; left mirror, go |
 | 3 | Halifax Road, right into Southey Green Road | A blue car coming down Halifax Road (the far carriageway) | In position: mirrors, signal right; wait; look into Southey Green Road, go |
-| 4 | Southey Green Road roundabout, turn right (third exit) on to Wordsworth Avenue (known junction) | A white car coming round from Wordsworth Avenue, on the right | Mirrors, signal right, position; look right, give way; look right again, go |
+| 4 | Southey Green Road roundabout, turn right (third exit) on to Wordsworth Avenue (known junction) | A orange car coming round from Wordsworth Avenue, on the right | Mirrors, signal right, position; look right, give way; look right again, go |
 | 5 | Pull up on Wordsworth Avenue, past Avisford Road | | Choose well past Avisford Road, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | A cyclist coming down Wordsworth Avenue behind | Mirror and blind spot, wait; again, go |
 | 7 | End of Wordsworth Avenue, right on to Herries Road | A black car coming along Herries Road from the right | Mirrors, signal right; look right, give way; look right and left, go |

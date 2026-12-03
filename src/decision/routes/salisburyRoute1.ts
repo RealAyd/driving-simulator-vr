@@ -66,11 +66,11 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {from:p(205.1,-375.2),to:p(207.2,-367.7),left:.6},{from:p(15.1,729.1),to:p(11.2,730),left:-.35},{from:p(-231.8,620.6),to:p(-233.6,618.2),left:-.5}],
   actors:[
     // Along Kelsey Road and up Manor Road, past the end of Rougemont Close as the car comes out.
-    {id:'manor-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(MANOR_CAR)},
+    {id:'manor-car',name:'orange car',colour:'#cc5a14',speed:10,path:pts(MANOR_CAR)},
     {id:'london-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(LONDON_CAR)},
     {id:'denison-car',name:'yellow car',colour:'#ca8a04',speed:9,path:pts(DENISON_CAR)},
     // Along Bishopdown Road and into Denison Rise behind the car, coming up to it pulled up, and past it.
-    {id:'follow-car',name:'grey car',colour:'#8a9099',speed:10,yields:true,path:pts(FOLLOW_CAR)},
+    {id:'follow-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(FOLLOW_CAR)},
     // Waiting at the London Road crossing on the left, then across in front of the car.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-155.4,309.1],[-163,305.2]])},
     // East along Kelsey Road, coming the other way as the car waits to turn into Manor Road.
@@ -88,7 +88,7 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-227.7,599),
       // (Kept quiet on along Bourne Avenue: with cars parked along one kerb there is no room to meet traffic in it.)
       quietUntil:p(-21.4,429.5),
-      // The junction, Manor Road to the right, where the white car comes from, and Bourne Avenue.
+      // The junction, Manor Road to the right, where the orange car comes from, and Bourne Avenue.
       quiet:[{x:-232,z:617,radius:24},{x:-240,z:670,radius:40},{x:90,z:640,radius:55},{x:91,z:715,radius:22},{x:50,z:510,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-257,604.6)},frame:{yaw:0,pitch:22},state:'Leaving the test centre along Rougemont Close.'},
@@ -117,21 +117,21 @@ export const SALISBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: turning left, the traffic in the lane you join comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming up Manor Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s lane.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming up Manor Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the orange car\'s lane.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming up Manor Road from the right was close.'
+          explain:'Give way: the orange car coming up Manor Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car passed. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car passed. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: a car may be coming down Manor Road, and people cross at the bus stop.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',

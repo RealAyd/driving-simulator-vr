@@ -26,7 +26,7 @@ back to the test centre, right into it.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre: the way out, left on to Lordship Lane | A pedestrian walking along the footway from the bus stop, across the way out; then a white car along Lordship Lane from the right | Look left, signal left, give way; look right, give way; look right and left, go |
+| 1 | Leaving the test centre: the way out, left on to Lordship Lane | A pedestrian walking along the footway from the bus stop, across the way out; then a orange car along Lordship Lane from the right | Look left, signal left, give way; look right, give way; look right and left, go |
 | 2 | Lordship Lane, the signal crossing by Gladstone Avenue | Lights red, a pedestrian crossing from the left | Interior mirror, slow down, wait at the line; on green check both ways, go |
 | 3 | Pull up on Lordship Lane, past Walpole Road | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past, on into Kevelioc Road | Mirror and blind spot, wait; again, go |

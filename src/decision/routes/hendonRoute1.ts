@@ -63,13 +63,13 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(211.9,467.1),to:p(194.2,491.4),left:.35},{from:p(-718.6,-474.3),to:p(-720,-462.9),left:.4}],
   actors:[
     {id:'aero-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(AERO_CAR)},
-    {id:'burroughs-van',name:'white van',colour:'#f5f5f4',speed:10,path:pts(BURROUGHS_VAN)},
+    {id:'burroughs-van',name:'blue van',colour:'#1e4a7a',speed:10,path:pts(BURROUGHS_VAN)},
     // Behind the car along The Burroughs, past it at the kerb, and right into Burroughs Gardens.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',yields:true,path:pts(CYCLIST)},
     // Crossing the mouth of Aerodrome Road, from the far side, as the car comes to turn in.
     {id:'aerodrome-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-157.1,-123.1],[-160.3,-114.3]])},
     {id:'gpw-car',name:'black car',colour:'#1f2328',speed:9,path:pts(GPW_CAR)},
-    {id:'gpw-oncoming',name:'silver car',colour:'#c3c7cf',speed:9,path:pts(GPW_ONCOMING)}
+    {id:'gpw-oncoming',name:'brown car',colour:'#6b4226',speed:9,path:pts(GPW_ONCOMING)}
   ],
   challenges:[
     {
@@ -212,7 +212,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(356.4,119.5),
       starts:[{actor:'burroughs-van',at:p(364.4,148.3),delay:0}],
       endAt:p(321.6,234.7),
-      // The junction, Church Road to the left (east), where the white van comes from, and The Burroughs, where it goes.
+      // The junction, Church Road to the left (east), where the blue van comes from, and The Burroughs, where it goes.
       quiet:[{x:374,z:222,radius:22},{x:318,z:245,radius:36},{x:430,z:220,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(370.3,177.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Church End at 15 mph.'},
@@ -240,14 +240,14 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
               message:'Look left too: turning right, you join the far lane, and its traffic comes along Church Road from the left.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white van',
-              message:'The right was clear, but the white van coming along Church Road from the left was close, going on down The Burroughs in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white van\'s way',
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue van',
+              message:'The right was clear, but the blue van coming along Church Road from the left was close, going on down The Burroughs in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue van\'s way',
               message:'The view was already clear: creeping forward only puts the front of the car into the near lane, in the way of anything coming up The Burroughs, while you wait for the van.'}}
           ],
           accepted:[['look-right','look-left','give-way'],['look-left','look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the right was clear, but the white van coming along Church Road from the left was close, in the lane you were joining.'
+          explain:'Give way: the right was clear, but the blue van coming along Church Road from the left was close, in the lane you were joining.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -256,7 +256,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Turning right, you join the far lane: look left along Church Road for traffic coming towards it before you go.'}},
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before you waited for the white van. Look right again just before you go.'}},
+              message:'Your last look right was before you waited for the blue van. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The Burroughs and Church Road were clear both ways: this was the time to go.'}}
           ],
@@ -518,7 +518,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going late, so it comes down Grahame Park Way as the car comes to wait, not before.)
       starts:[{actor:'gpw-oncoming',at:p(-805.3,-536.4),delay:0}],
       endAt:p(-718.9,-469.1),
-      // The junction, Grahame Park Way ahead, where the oncoming silver car comes from, and the mouth of Heritage Avenue.
+      // The junction, Grahame Park Way ahead, where the oncoming brown car comes from, and the mouth of Heritage Avenue.
       quiet:[{x:-722,z:-540,radius:20},{x:-690,z:-553,radius:26},{x:-718,z:-522,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-800,-536.4)},frame:{yaw:0,pitch:20},state:'On Grahame Park Way at 30 mph, Heritage Avenue ahead on the right.'},
@@ -551,14 +551,14 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
           neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming silver car',
-              message:'The silver car coming down Grahame Park Way was going on past Heritage Avenue, and it has priority over you turning right. It was a few seconds away. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming brown car',
+              message:'The brown car coming down Grahame Park Way was going on past Heritage Avenue, and it has priority over you turning right. It was a few seconds away. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the silver car coming the other way was going on past Heritage Avenue, and it has priority over you turning right.'
+          explain:'Wait: the brown car coming the other way was going on past Heritage Avenue, and it has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',

@@ -51,7 +51,7 @@ node tools/scenes/build_scene.mjs kettering-route-1 "Kettering" 52.37793 -0.7252
 
 As Chesterfield: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
 roundabouts and side roads by metres along it, and each road user's path planned on the scene's roads (eased round the
-car pulled up, for the cyclist). The white car on Orion Way and the green car on Sussex Road go along one road only, so
+car pulled up, for the cyclist). The orange car on Orion Way and the green car on Sussex Road go along one road only, so
 each is the road's centreline offset into its left lane (`tools/scenes/lane_path.py`); the green car's is eased over
 past a car parked on Sussex Road's last stretch. Each car the car waits for at a line was checked to pass at least 4 m
 from the car's nose there. Every road user a pause waits for is set going from close in, as the car comes to its stop,

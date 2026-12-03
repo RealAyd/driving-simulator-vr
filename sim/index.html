@@ -403,6 +403,9 @@ body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-ce
 #skip-fade{position:absolute;inset:0;background:#05070d;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}#skip-fade.on{opacity:1}
 #decision-expand{position:absolute;left:var(--sl);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:0 14px 14px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 #decision-expand[hidden]{display:none}
+#gap-label{position:absolute;left:0;top:0;padding:3px 9px;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;border:2px solid #fbbf24;z-index:3}
+#gap-label.off::after{display:none}
+#gap-label::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;margin-left:-1px;background:#fbbf24}
 #decision-drag-hint{position:absolute;left:calc(50% + 18vw);top:58%;transform:translate(-50%,-50%);color:#fff;opacity:.85;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));animation:dp-drag 1.8s ease-in-out infinite}
 #decision-drag-hint.dp-right{left:calc(50% - 18vw)}
 #decision-drag-hint[hidden]{display:none}
@@ -1202,6 +1205,7 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
     <div id="decision-after" class="dp-after" hidden><p id="decision-note" class="dp-note" role="status"></p><ul id="decision-feedback" class="dp-feedback"></ul><button id="decision-continue" type="button" class="primary">Continue</button></div>
   </div>
   <!-- While a decision is on screen: the picture can be dragged to look round the car (shown until the first drag). -->
+  <div id="gap-label" role="status" hidden></div>
   <div id="decision-drag-hint" aria-hidden="true" hidden><svg viewBox="0 0 64 40" width="64" height="40"><path d="M10 20h44M10 20l7-6M10 20l7 6M54 20l-7-6M54 20l-7 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="6" fill="currentColor"/></svg></div>
   <!-- The challenge hidden to see the whole road: this tab brings it back. -->
   <button id="decision-expand" class="hud-panel" type="button" aria-label="Show the scenario" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scenario</span></button>

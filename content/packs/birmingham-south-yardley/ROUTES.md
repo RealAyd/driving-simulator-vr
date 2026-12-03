@@ -27,7 +27,7 @@ the Clay Lane mini-roundabout, left into the test centre.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, left on to Clay Lane | A white car coming up Clay Lane from the right | Look right, signal left, give way; look right and left, go |
+| 1 | Leaving the test centre, left on to Clay Lane | A orange car coming up Clay Lane from the right | Look right, signal left, give way; look right and left, go |
 | 2 | Gilbertstone Avenue at the Coventry Road lights, turn left | Red; a pedestrian stepping out across Gilbertstone Avenue from the left | Mirrors, signal left, slow down, wait at the line; on green, left mirror and a look left, go |
 | 3 | Pull up on Clay Lane, south of Coventry Road | A cyclist behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |

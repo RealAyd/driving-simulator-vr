@@ -45,7 +45,7 @@ node tools/scenes/build_scene.mjs cardiff-llanishen-route-1 "Cardiff (Llanishen)
 
 As Pembroke Dock: the car's way planned through points on the scene's roads (`decisionPath`), a probe listing stop lines,
 crossings, roundabouts, side roads and parked cars by metres along it, and each road user's path planned on the scene's
-roads, or a road's centreline offset into its left lane where it only goes along one road (the white car on St Isan Road,
+roads, or a road's centreline offset into its left lane where it only goes along one road (the orange car on St Isan Road,
 the blue car on Heathway). No cars are parked along Heathwood Road, so the pull-up is chosen for its side roads: the
 straight between Ton-yr-ywen Avenue and St Anthony Road; the cyclist's path eases round the car pulled up (3.4 m apart).
 Each road user a pause waits for is set going from close in, as the car comes up to its line, and the first decision is

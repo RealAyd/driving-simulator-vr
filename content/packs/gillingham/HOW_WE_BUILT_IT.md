@@ -69,14 +69,14 @@ without traffic, with 30 background road users in two patterns (4 and 14), and w
 | Found | Fix |
 |---|---|
 | A road user's planned path turned into the test centre's way out, or into Featherby Road | The road's centreline, offset into the lane |
-| The silver car on Beechings Way was past its point when the car came to the moving pause (the car slowed round the Cornwallis Roundabout) | Started later (as the car leaves the roundabout), and faster |
+| The brown car on Beechings Way was past its point when the car came to the moving pause (the car slowed round the Cornwallis Roundabout) | Started later (as the car leaves the roundabout), and faster |
 | Waiting to turn into Featherby Road, the car stood on the central reservation | The gap's way moved in the map data (step 3) |
 | Off the carriageway, and touching a lamp post or the splitter island's bollard, at the roundabout by Tesco | The ring read as four lanes wide (step 3): the way on drives cleanly. The way off towards the centre does not, with any shift tried: the route ends just short of the roundabout (a shared engine change, in the build report) |
 | With traffic, a car queued at the Will Adams Roundabout kept the car short of its line while the black car went by | The black car set going once the car is at the line, its path cut to start near |
 | With traffic, a car waiting to come out of The Chase on to Featherby Road and the car each waited for the other | The ends of The Chase and Hanway kept clear while the emerge on to the A2 is in hand |
 | With traffic, the blue car of challenge 1, gone on round the roundabout by Tesco, met a car at the Tesco way in | Its path ended at the roundabout |
 | With traffic (pattern 14), a car turning into The Chase touched the car on Featherby Road | The emerge's direction given earlier (220 m before the end of the road), so the ends of The Chase and Hanway are kept clear from further back |
-| With traffic, the white van following the car to its pull-up was already past its point when the car stopped | Its point moved 4 m on (still behind the car, about to pass) |
+| With traffic, the blue van following the car to its pull-up was already past its point when the car stopped | Its point moved 4 m on (still behind the car, about to pass) |
 | With traffic, the car easing round a car parked on Courteney Road on the way back met a car coming the other way | Courteney Road read as a main road (step 3): no kerb parking |
 
 Results are in the build report.

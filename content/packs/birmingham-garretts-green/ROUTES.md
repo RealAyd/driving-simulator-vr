@@ -24,7 +24,7 @@ mini-roundabout, Garretts Green Lane, right into Granby Avenue, left into the te
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, right on to Granby Avenue | A white car coming along Granby Avenue from the right; then a blue car from the left, from the end of Granby Avenue | Look right, signal right, give way; look left, give way; look right and left, go |
+| 1 | Leaving the test centre, right on to Granby Avenue | A orange car coming along Granby Avenue from the right; then a blue car from the left, from the end of Granby Avenue | Look right, signal right, give way; look left, give way; look right and left, go |
 | 2 | Meadway roundabout, right (third exit) on to Meadway | A black car coming round from Meadway, from the right, on its way to Lea Hall Road | Mirrors, signal right; look right, give way; look right again, go |
 | 3 | Meadway at the Mackadown Lane lights, turn right | Green; a grey car coming along East Meadway opposite, going ahead | Mirrors, signal right, position; wait in the junction; look into Mackadown Lane, go |
 | 4 | Pull up on Mackadown Lane, south of the low bridge | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |

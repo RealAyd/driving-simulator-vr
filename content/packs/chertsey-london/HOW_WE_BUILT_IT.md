@@ -34,7 +34,7 @@ node tools/scenes/build_scene.mjs chertsey-london-route-1 "Chertsey (London)" 51
 
 As Wood Green: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
 roundabouts, mini-roundabouts, parked cars and street furniture by metres along it, and each road user's path planned
-on the scene's roads the same way, from a start pose through points (the white car's run on along Hanworth Lane is its
+on the scene's roads the same way, from a start pose through points (the orange car's run on along Hanworth Lane is its
 centreline offset into the near lane, `tools/scenes/lane_path.py`, as the planner stops a path just past its last
 junction). The cyclist's path is the car's own way, eased 1.9 m out to the right round the pull-up. What the map and the
 plan changed:

@@ -61,11 +61,11 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Whalley Drive (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(-160.7,-343.1),to:p(-150.4,-365.9),left:.5}],
   actors:[
-    {id:'leave-car',name:'silver car',colour:'#c0c4ca',speed:8,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'brown car',colour:'#6b4226',speed:8,path:pts(LEAVE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
     // Behind the car up Whalley Drive, past it at the kerb, and on towards Sherwood Drive.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'oncoming-car',name:'grey car',colour:'#8a9099',speed:9,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     // On the crossing on Sherwood Drive, from the far (west) kerb across the car's lane, on the red.
     {id:'jemima-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[294.3,20.9],[303.7,19.1],[304.3,22]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
@@ -82,7 +82,7 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car moves off, so it comes down Wilton Avenue as the car reaches the line.)
       starts:[{actor:'leave-car',at:p(-8.4,338.5),delay:0}],
       endAt:p(-40.6,325.5),
-      // The way out, Wilton Avenue to the right, where the silver car comes from, and to the left down to Church Green
+      // The way out, Wilton Avenue to the right, where the brown car comes from, and to the left down to Church Green
       // Road, where it goes.
       quiet:[{x:-37,z:311,radius:14},{x:-32,z:285,radius:18},{x:-47,z:342,radius:16},{x:-20,z:370,radius:18}],
       place:{
@@ -102,12 +102,12 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
               message:'Signal left so the drivers on Wilton Avenue know what you are doing.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming down Wilton Avenue from the right was close, in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the brown car',
+              message:'The brown car coming down Wilton Avenue from the right was close, in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-left','give-way'],['signal-left','look-right','give-way'],['look-right','look-left','signal-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal left and wait: the silver car coming down Wilton Avenue from the right was close, in the lane you join.'
+          explain:'Signal left and wait: the brown car coming down Wilton Avenue from the right was close, in the lane you join.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -115,16 +115,16 @@ export const BLETCHLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the silver car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the brown car went by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: someone may be walking across the way out, or coming up Wilton Avenue on your side.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The silver car had gone by and Wilton Avenue was clear both ways: this was the time to go.'}}
+              message:'The brown car had gone by and Wilton Avenue was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the silver car had gone by and Wilton Avenue was clear.'
+          explain:'Look right and left again, then go: the brown car had gone by and Wilton Avenue was clear.'
         }
       ]
     },

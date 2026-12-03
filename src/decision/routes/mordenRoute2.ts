@@ -56,16 +56,16 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // ahead: room for the grey car to pass).
   shifts:[{from:p(-25.4,-500.2),to:p(-7.8,-474.8),left:.35}],
   actors:[
-    {id:'tudor-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TUDOR_CAR)},
+    {id:'tudor-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(TUDOR_CAR)},
     {id:'lights-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(LIGHTS_CAR)},
     // Waiting at the Tudor Drive zebra on the left, then across both halves in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[138.6,252.8],[142.5,242.1]])},
     {id:'bev-car',name:'black car',colour:'#1f2328',speed:9,path:pts(BEV_CAR)},
-    {id:'grand-car',name:'silver car',colour:'#c3c7cf',speed:10,path:pts(GRAND_CAR)},
+    {id:'grand-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(GRAND_CAR)},
     {id:'camborne-car',name:'green car',colour:'#15803d',speed:8,path:pts(CAMBORNE_CAR)},
     // Behind the car along Churston Drive, to its pull-up, past it, and left into Templecombe Way.
-    {id:'churston-car',name:'grey car',colour:'#8a9099',speed:9,yields:true,path:pts(CHURSTON_CAR)},
-    {id:'hill-car',name:'white van',colour:'#f5f5f4',speed:10,path:pts(HILL_CAR)}
+    {id:'churston-car',name:'grey car',colour:'#555b63',speed:9,yields:true,path:pts(CHURSTON_CAR)},
+    {id:'hill-car',name:'blue van',colour:'#1e4a7a',speed:10,path:pts(HILL_CAR)}
   ],
   challenges:[
     {
@@ -79,7 +79,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (The Tudor Drive lights held green all round: the blue car comes through them from Sutton Common Road.)
       lights:p(517.3,576.3),lightsAll:true,
       endAt:p(443.9,525.9),
-      // The way out, Tudor Drive to the right, where the white car comes from, and the lights to the left.
+      // The way out, Tudor Drive to the right, where the orange car comes from, and the lights to the left.
       quiet:[{x:458,z:532,radius:22},{x:438,z:516,radius:26},{x:490,z:560,radius:34}],
       place:{
         line:{pause:{kind:'stop',at:p(463.8,528.6)},when:{actor:'tudor-car',at:p(443.4,522)},frame:{yaw:-70,pitch:32},
@@ -101,12 +101,12 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
               message:'Signal right so the drivers on Tudor Drive know what you are doing.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are turning right: a left signal misleads everyone on Tudor Drive.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming down Tudor Drive from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming down Tudor Drive from the right was a second or two away in the lane you were crossing. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-right','give-way'],['signal-right','look-right','give-way'],['look-right','look-left','signal-right','give-way']],
           next:{wait:'left',go:'left'},
-          explain:'Signal right and wait: the white car coming down Tudor Drive from the right was close, in the lane you were crossing.'
+          explain:'Signal right and wait: the orange car coming down Tudor Drive from the right was close, in the lane you were crossing.'
         },
         {
           id:'left',safe:'wait',go:'go',wait:'give-way',
@@ -116,7 +116,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
               message:'Look left as well: turning right, you join the far lane, and its traffic comes from the left, out of the lights.'}},
             {kind:'unsafe',id:'pulled-out-left',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The white car had passed, but the blue car coming out of the lights from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The orange car had passed, but the blue car coming out of the lights from the left was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
@@ -281,7 +281,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'grand-car',at:p(-441.3,-361),delay:0}],
       lights:p(-495.4,-441.5),lightsAll:true,
       endAt:p(-457.8,-467.2),
-      // The junction, and Grand Drive ahead, where the oncoming silver car comes from.
+      // The junction, and Grand Drive ahead, where the oncoming brown car comes from.
       quiet:[{x:-498,z:-448,radius:28},{x:-525,z:-492,radius:38}],
       place:{
         approach:{pause:{kind:'moving',at:p(-474.7,-410.9)},frame:{yaw:0,pitch:20},state:'Approaching the lights on green.'},
@@ -314,14 +314,14 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
           neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming silver car',
-              message:'Green does not give you priority over oncoming traffic going ahead. The silver car coming down Grand Drive was a few seconds away. The examiner had to stop the car.'}},
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming brown car',
+              message:'Green does not give you priority over oncoming traffic going ahead. The brown car coming down Grand Drive was a few seconds away. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait in the junction: the silver car coming down Grand Drive was going ahead, and it has priority over you turning right.'
+          explain:'Wait in the junction: the brown car coming down Grand Drive was going ahead, and it has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -523,7 +523,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(93.1,-309.9),
       starts:[{actor:'hill-car',at:p(93.1,-309.9),delay:0}],
       endAt:p(93.3,-210.3),
-      // The junction, and Hillcross Avenue to the right (south-west), where the white van comes from.
+      // The junction, and Hillcross Avenue to the right (south-west), where the blue van comes from.
       quiet:[{x:133,z:-247,radius:26},{x:100,z:-218,radius:36},{x:165,z:-295,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(113.1,-275.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Churston Drive at 15 mph.'},
@@ -551,14 +551,14 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: the traffic in the near lane of Hillcross Avenue comes from the right, from the Beverley roundabout.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white van',
-              message:'The white van coming along Hillcross Avenue from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white van\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the white van\'s lane.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue van',
+              message:'The blue van coming along Hillcross Avenue from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue van\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the blue van\'s lane.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white van coming along Hillcross Avenue from the right was close.'
+          explain:'Give way: the blue van coming along Hillcross Avenue from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -567,7 +567,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Turning right, you join the far lane: look left for traffic coming along it before you go.'}},
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white van passed. Look right again just before you go.'}},
+              message:'Your last look right was before the blue van passed. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'Hillcross Avenue was clear both ways: this was the time to go.'}}
           ],

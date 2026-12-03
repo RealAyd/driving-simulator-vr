@@ -28,7 +28,7 @@ marked as optional.
 
 | # | Location and approach | Movement and decision | Traffic that makes it | Status |
 |---|---|---|---|---|
-| B1 | End of Kavanaghs Road at London Road | **Sample S1**: emerge left, wait, look again, go | Blue car from the right; white car from the left | ready (sample) |
+| B1 | End of Kavanaghs Road at London Road | **Sample S1**: emerge left, wait, look again, go | Blue car from the right; orange car from the left | ready (sample) |
 | B2 | Same junction, view right blocked | Creep and peep, then decide | Van parked on London Road near the mouth (authored) | check: whether parking is allowed there |
 | B3 | London Road, turning right into Kavanaghs Road (test 2) | Right turn across oncoming traffic | Oncoming cars with a closing gap; car behind | ready |
 | B4 | London Road between the centre and Kavanaghs Road | Pull up on the left at a safe, legal place (test 1) | Choice: bus stop, driveway, junction opposite, clear stretch | check: restrictions (yellow lines) not mapped |

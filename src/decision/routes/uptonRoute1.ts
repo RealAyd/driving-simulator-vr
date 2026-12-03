@@ -62,15 +62,15 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // roundabout west (its exit swings north then sharply west: the car cut the corner on to the pavement).
   shifts:[{from:p(354.4,182.6),to:p(355.6,199.6),left:-.65},{from:p(356.5,210.5),to:p(356.6,214.5),left:.8},{from:p(348,243.7),to:p(343.6,237.2),left:-1.6},{from:p(340.4,234),to:p(339,234.2),left:1.4},{from:p(332.4,235.5),to:p(329.1,235.4),left:-.8},{from:p(269.3,239.6),to:p(239.3,241.8),left:.5}],
   actors:[
-    {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-g-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_G_CAR)},
     // On the crossing over Arrowe Park Road south of the lights, from the near kerb, late on the lights.
     {id:'ford-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-175.6,-367.6],[-185.6,-367.4]])},
-    {id:'ring-s-car',name:'silver car',colour:'#c0c4c8',speed:9,path:pts(RING_S_CAR)},
+    {id:'ring-s-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(RING_S_CAR)},
     {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(ONCOMING_CAR)},
     // Behind the car along Leeswood Road, past it at the kerb, and left into Northbrook Way.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'emerge-car',name:'grey car',colour:'#8a9099',speed:11,path:pts(EMERGE_CAR)}
+    {id:'emerge-car',name:'grey car',colour:'#555b63',speed:11,path:pts(EMERGE_CAR)}
   ],
   challenges:[
     {
@@ -83,7 +83,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes to the line, so it is there as the car stops.)
       starts:[{actor:'leave-car',at:p(-145.9,265.4),delay:0}],
       endAt:p(-124.7,246.3),
-      // The way out, Arrowe Park Road to the right, where the white car comes from, and to the left.
+      // The way out, Arrowe Park Road to the right, where the orange car comes from, and to the left.
       quiet:[{x:-121,z:263,radius:22},{x:-113,z:295,radius:30},{x:-127,z:236,radius:22}],
       place:{
         line:{pause:{kind:'stop',at:p(-126,266.2)},when:{actor:'leave-car',at:p(-114.6,282)},frame:{yaw:-70,pitch:32},
@@ -102,12 +102,12 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
               message:'Signal left so the drivers on Arrowe Park Road know what you are doing.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming up Arrowe Park Road from the right was a few seconds away in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
+              message:'The orange car coming up Arrowe Park Road from the right was a few seconds away in the lane you were joining. Wait for it to pass. The examiner had to stop the car.'}}
           ],
           accepted:[['look-right','signal-left','give-way'],['signal-left','look-right','give-way'],['look-right','look-left','signal-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Signal left and wait: the white car coming up Arrowe Park Road from the right was close, in the lane you were joining.'
+          explain:'Signal left and wait: the orange car coming up Arrowe Park Road from the right was close, in the lane you were joining.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -115,16 +115,16 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
             {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: someone may be overtaking towards you, or walking across the way out.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Arrowe Park Road was clear: this was the time to go.'}}
+              message:'The orange car had gone by and Arrowe Park Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by and Arrowe Park Road was clear.'
+          explain:'Look right and left again, then go: the orange car had gone by and Arrowe Park Road was clear.'
         }
       ]
     },
@@ -273,7 +273,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes to the line, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'ring-s-car',at:p(-157.2,37.9),delay:0}],
       endAt:p(-110.7,82.3),
-      // The roundabout's north side and its Upton Road exit, the Upton Bypass entry, where the silver car comes from, and
+      // The roundabout's north side and its Upton Road exit, the Upton Bypass entry, where the brown car comes from, and
       // Arrowe Park Road south, where it leaves.
       quiet:[{x:-152,z:70,radius:20},{x:-188,z:80,radius:18},{x:-132,z:92,radius:16},{x:-120,z:78,radius:14}],
       place:{
@@ -305,14 +305,14 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
-              message:'The silver car coming round the roundabout from the Upton Bypass, on your right, was close, crossing your way in and out. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the silver car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the silver car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the brown car',
+              message:'The brown car coming round the roundabout from the Upton Bypass, on your right, was close, crossing your way in and out. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the brown car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the brown car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the silver car coming round from the Upton Bypass, on your right, was close.'
+          explain:'Give way: the brown car coming round from the Upton Bypass, on your right, was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -320,13 +320,13 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the silver car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the brown car went by. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The silver car had gone on round towards Arrowe Park Road and nothing more was coming: this was the time to go.'}}
+              message:'The brown car had gone on round towards Arrowe Park Road and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the silver car had gone on round.'
+          explain:'Look right again, then go: the brown car had gone on round.'
         }
       ]
     },

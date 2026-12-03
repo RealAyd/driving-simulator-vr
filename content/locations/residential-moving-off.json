@@ -108,7 +108,7 @@
       "id": "parked-car-ahead",
       "kind": "parked-vehicle",
       "vehicleModel": "batch-b-compact-hatchback",
-      "colour": "#c9ccd1",
+      "colour": "#6b4226",
       "position": {
         "x": -2.131,
         "z": -13
@@ -170,7 +170,7 @@
       "id": "parked-car-ahead-east-1",
       "kind": "parked-vehicle",
       "vehicleModel": "batch-b-saloon",
-      "colour": "#f1f1ee",
+      "colour": "#1e4a7a",
       "position": {
         "x": 2.176,
         "z": -48
@@ -202,7 +202,7 @@
       "id": "parked-car-ahead-east-3",
       "kind": "parked-vehicle",
       "vehicleModel": "batch-b-compact-hatchback",
-      "colour": "#6d737b",
+      "colour": "#1f4a47",
       "position": {
         "x": 2.131,
         "z": -112
