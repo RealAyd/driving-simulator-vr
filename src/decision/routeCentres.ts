@@ -1,0 +1,17 @@
+/**
+ * Which test centre each Scenarios route is at (its route id without the number), by the centre's name in
+ * content/centres: the Drive tab lists a chosen centre's own routes first.
+ */
+export const ROUTE_CENTRE:Readonly<Record<string,string>>={
+  brentwood:'Brentwood (London)',chelmsford:'Chelmsford (Hanbury Road)',salisbury:'Salisbury',
+  'morden-london':'Morden (London)','sheffield-middlewood-road':'Sheffield (Middlewood Road)',gillingham:'Gillingham',
+  'hendon-london':'Hendon (London)','isleworth-fleming-way':'Isleworth (Fleming Way)',loughborough:'Loughborough',
+  'grantham-somerby':'Grantham (Somerby)','birmingham-garretts-green':'Birmingham (Garretts Green)',chesterfield:'Chesterfield',
+  'enfield-innova':'Enfield (Innova Business Park)','pembroke-dock':'Pembroke Dock',tottenham:'Tottenham',
+  'birmingham-south-yardley':'Birmingham (South Yardley)','wood-green-london':'Wood Green (London)',kettering:'Kettering',
+  'cardiff-llanishen':'Cardiff (Llanishen)',upton:'Upton',bletchley:'Bletchley','chertsey-london':'Chertsey (London)',
+  northampton:'Northampton',preston:'Preston','west-wickham-london':'West Wickham (London)'
+};
+
+/** The centre a route id ("brentwood-2") is at, or null. */
+export const routeCentre=(routeId:string)=>ROUTE_CENTRE[routeId.replace(/-\d+$/,'')]??null;

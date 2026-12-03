@@ -634,6 +634,7 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 .learn-list{display:grid;gap:8px}
 .learn-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px!important;border-radius:16px;background:var(--surface-2)!important;border:1px solid var(--line)!important;color:var(--ink)!important;text-align:left}
 .learn-row .tile{flex:none;width:60px;height:60px;border-radius:15px;overflow:hidden;color:var(--c)}.learn-row .tile svg{display:block;width:100%;height:100%}
+.learn-row .tile.icon{display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent)}.learn-row .tile.icon svg{width:30px;height:30px}
 .learn-row .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-3);font-weight:700;font-size:14px}
 .learn-row.done .n{background:var(--accent);color:var(--accent-ink)}
 .learn-row .t{display:grid;gap:2px;min-width:0;flex:1}.learn-row .t b{font-size:16px}.learn-row .t span{font-size:13px;color:var(--faint)}
@@ -641,6 +642,10 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 .chapter-hero{display:grid;place-items:center;height:170px;border-radius:18px;margin:10px 0 4px;color:var(--c);background:radial-gradient(90% 120% at 50% 0%,color-mix(in srgb,var(--c) 45%,transparent),transparent 75%),color-mix(in srgb,var(--c) 18%,var(--surface-2))}
 .chapter-hero svg{width:140px;height:140px;display:block;border-radius:22px;box-shadow:0 10px 24px rgba(2,6,23,.22)}
 .chapter-progress{margin:0 0 12px;color:var(--faint);font-size:14px}
+/* Drive: the learner's test centre, then what to drive there. */
+.centre-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:14px 16px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent)}
+.centre-txt{display:grid;gap:2px;min-width:0}.centre-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}.centre-txt b{font-size:18px}.centre-txt span{font-size:13px;color:var(--faint)}
+#drive-picker .search-row{margin:10px 0}
 /* Next up: one obvious thing to do, at the top of Home. */
 .next-up{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:14px;padding:14px 16px!important;border-radius:16px;border:none!important;background:var(--accent)!important;color:var(--accent-ink)!important;text-align:left}
 .next-up-txt{display:grid;gap:2px;min-width:0}.next-up-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}.next-up-txt b{font-size:16px}
@@ -859,7 +864,20 @@ start();
         <h1 id="chapter-title" class="place-title"></h1><p id="chapter-progress" class="chapter-progress"></p>
         <button id="chapter-next" type="button" class="next-up"><span class="next-up-txt"><small>Next</small><b id="chapter-next-title"></b></span><span class="next-up-go">Start</span></button>
         <h2 class="group">All lessons</h2><div id="chapter-items" class="learn-list" role="list"></div></div>
-      <div id="drive-pane" class="tab-pane" hidden><h1 class="place-title">Drive</h1><div id="drive-cards" class="mode-cards"></div></div>
+      <div id="drive-pane" class="tab-pane" hidden><h1 class="place-title">Drive</h1>
+        <div id="drive-home">
+          <button id="drive-choose" type="button" class="next-up"><span class="next-up-txt"><small>Your test centre</small><b>Choose your test centre</b></span><span class="next-up-go">Choose</span></button>
+          <div id="drive-centre" class="centre-card" hidden><span class="centre-txt"><small>Your test centre</small><b id="drive-centre-name"></b><span id="drive-centre-detail"></span></span><button id="drive-change" type="button" class="link">Change</button></div>
+          <div id="drive-actions" class="learn-list" role="list"></div>
+          <h2 class="group">More</h2><div id="drive-more" class="learn-list" role="list"></div>
+        </div>
+        <div id="drive-picker" hidden>
+          <button id="drive-picker-back" type="button" class="link">← Drive</button>
+          <div class="search-row"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="drive-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre or postcode" aria-label="Test centre or postcode"></div>
+          <ul id="drive-results" class="area-results" hidden></ul><p id="drive-status" class="unit" role="status"></p>
+          <h2 class="group">All UK driving test centres</h2><div id="drive-browser" class="centre-browser"></div>
+        </div>
+      </div>
       <div id="me-pane" class="tab-pane" hidden><h1 class="place-title">Me</h1>
         <div class="me-account"><button id="me-account" type="button" class="me-row"><b id="me-account-title">Sign in</b><span id="me-account-sub"></span></button></div>
         <div id="home-menu" class="home-menu me-list"><button id="tutorial-home" type="button" class="tutorial-button">Tutorial</button><button id="words-home" type="button" class="tutorial-button">Words explained</button><button id="ways-home" type="button" class="tutorial-button">Ways to use it</button><a id="help-home" class="tutorial-button help-button" href="support.html" aria-label="Help and support"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Help</span></a><button id="theme-toggle" type="button" class="tutorial-button theme-toggle" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dark</span></button><button id="text-size" type="button" class="tutorial-button" aria-label="Text size: normal. Tap for larger text">A<span class="a2">A</span></button><button id="home-fullscreen" type="button" class="fs-button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>

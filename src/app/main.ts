@@ -54,7 +54,7 @@ import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.j
 import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
-import {setUpAreaSearch,setUpCentreBrowser} from '../ui/areaSearch';
+import {setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
 import {showRecentToast} from '../access/recent';
 import {fullScreenNow,installed,portraitTouch,preferLandscape,setUpFullscreen} from '../ui/fullscreen';
 import {Assessor} from '../assessment/assessor';
@@ -86,6 +86,7 @@ import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
 import {drillsDone,lessonsDone,markDrillDone,markLessonDone} from '../lessons/progress';
+import {routeCentre} from '../decision/routeCentres';
 import {CHAPTERS,chapterProgress,nextToLearn,progressLabel,type Chapter,type ChapterItem} from '../lessons/chapters';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
 import type {SimModule} from '../contracts';
@@ -1975,6 +1976,7 @@ export async function boot():Promise<void>{
     byId('drive-pane').hidden=t!=='drive';byId('me-pane').hidden=t!=='me';byId('learn-pane').hidden=t!=='learn';byId('chapter-pane').hidden=true;
     showHome(null);byId('home-main').hidden=t!=='home';
     if(t==='learn')renderLearn();
+    if(t==='drive')renderDrive();
     if(t==='me'){
       const chip=byId('account-chip'),signedIn=chip.textContent!=='Sign in';
       byId('me-account-title').textContent=signedIn?'Your account':'Sign in';
@@ -1986,14 +1988,6 @@ export async function boot():Promise<void>{
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-tab]'))b.addEventListener('click',()=>showTab(b.dataset['tab'] as Tab));
   byId('me-account').addEventListener('click',()=>byId('account-chip').click());
-  // Drive: the drive cards from Home (each opens its places, as from Home).
-  byId('drive-cards').replaceChildren(...[...document.querySelectorAll<HTMLButtonElement>('#home-main .mode-card:not([data-drive-mode=lesson])')].map(card=>{
-    const copy=card.cloneNode(true) as HTMLButtonElement;
-    for(const a of ['data-drive-mode','data-scenarios'])copy.removeAttribute(a);
-    copy.querySelectorAll('[data-try]').forEach(t=>t.remove());
-    copy.addEventListener('click',()=>card.click());
-    return copy;
-  }));
   // A card opened from Home or Drive marks the tab it belongs to.
   for(const b of document.querySelectorAll<HTMLButtonElement>('#home-main [data-drive-mode],#home-main [data-scenarios]'))
     b.addEventListener('click',()=>{for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
@@ -2086,6 +2080,60 @@ export async function boot():Promise<void>{
   };
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-exercise]'))
     button.addEventListener('click',()=>showExercise(button.dataset.exercise!));
+  // ---- Drive: the learner's test centre (kept on this device), then its mock test, free drive and Scenarios ----
+  const CENTRE_KEY='dp-centre';
+  const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'?v:null}catch{return null}};
+  const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
+  const driveTile=(colour:string,svg:string)=>{const t=document.createElement('span');t.className='tile icon';t.style.setProperty('--c',colour);t.innerHTML=svg;return t};
+  const DRIVE_ICON={
+    test:'<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8h7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m8.5 16 1.4 1.4 2.6-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    free:'<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    route:'<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m9.4 12.4 1.9 1.9 3.5-3.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    place:'<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+  };
+  const driveRow=(title:string,sub:string,colour:string,icon:string,go:()=>void)=>{
+    const r=row(title,sub,driveTile(colour,icon),false,go);
+    return r;
+  };
+  /** Opens the centre's streets for a mock test or a free drive (built on the phone), ready to start. */
+  const driveAtCentre=async(mode:'test'|'free')=>{
+    const c=savedCentre();if(!c)return;
+    driveMode=mode;
+    const id=await openArea(c);
+    if(id)byId('exercise-back').textContent='← Drive';
+  };
+  const openRoute=async(route:DecisionRoute)=>{
+    driveMode='test';
+    await openDecision(route);
+    if(!byId('exercise-detail').hidden)byId('exercise-back').textContent='← Drive';
+  };
+  function renderDrive(){
+    const c=savedCentre();
+    byId('drive-home').hidden=false;byId('drive-picker').hidden=true;
+    byId('drive-choose').hidden=!!c;byId('drive-centre').hidden=!c;
+    const rows:HTMLElement[]=[];
+    if(c){
+      const name=centreName(c),known=TEST_CENTRES.find(t=>t.name===name);
+      byId('drive-centre-name').textContent=name;
+      byId('drive-centre-detail').textContent=known?.passRate!=null?`Pass rate ${known.passRate.toFixed(0)}%`:'';
+      rows.push(driveRow('Mock test','Marked as on the test','#f59e0b',DRIVE_ICON.test,()=>void driveAtCentre('test')));
+      rows.push(driveRow('Free drive','Nothing marked','#60a5fa',DRIVE_ICON.free,()=>void driveAtCentre('free')));
+      for(const r of DECISION_ROUTES.filter(r=>routeCentre(r.id)===name))
+        rows.push(driveRow(r.title,'Scenarios','#10b981',DRIVE_ICON.route,()=>void openRoute(r)));
+    }
+    byId('drive-actions').replaceChildren(...rows);
+    byId('drive-more').replaceChildren(
+      driveRow('All Scenarios',`${DECISION_ROUTES.length} routes at ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
+        byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true)}),
+      driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}));
+  }
+  const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
+  const keepCentre=(r:import('../generator/area').AreaRequest)=>{try{localStorage.setItem(CENTRE_KEY,JSON.stringify(r))}catch{/* this visit only */}renderDrive()};
+  byId('drive-choose').addEventListener('click',showPicker);
+  byId('drive-change').addEventListener('click',showPicker);
+  byId('drive-picker-back').addEventListener('click',renderDrive);
+  setUpAreaSearch(byId<HTMLInputElement>('drive-query'),byId('drive-results'),byId('drive-status'),keepCentre);
+  setUpCentreBrowser(byId('drive-browser'),keepCentre);
   // ---- Learn: chapters (src/lessons/chapters.ts), a chapter's lessons and drills, and the next one to do ----
   const isDone=(i:ChapterItem)=>i.kind==='lesson'?lessonsDone().includes(i.id):drillsDone().includes(i.exercise);
   const itemTitle=(i:ChapterItem)=>{
