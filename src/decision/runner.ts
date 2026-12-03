@@ -4,6 +4,10 @@ import {SteeringAssist} from '../vehicle/steeringAssist';
 import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
+import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
+
+/** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
+export const COMMIT_STAGE='commit';
 
 /**
  * Plays a decision mock test: drives the car along the route (assisted steering, and speed: gently, slowing for
@@ -66,7 +70,9 @@ export interface RunnerScene{
 
 export interface PausedAt{challenge:ChallengeDef;stage:Stage;place:StagePlace;index:number;of:number}
 
-export interface StageRecord{challengeId:string;stageId:string;sequence:string[];verdict:StageVerdict}
+export interface StageRecord{challengeId:string;stageId:string;sequence:string[];verdict:StageVerdict;
+  /** What was right there, where the stage has no explanation of its own (the lane and signal). */
+  explain?:string}
 export interface DecisionRunResult extends DecisionResult{
   route:DecisionRoute;
   /** The challenges driven, in order (one when practising). */
@@ -775,7 +781,8 @@ export class DecisionRunner{
   submit(sequence:readonly string[]):StageVerdict{
     const c=this.route.challenges[this.challenge]!;
     if(this.phase!=='paused')throw new Error('Not paused for a decision');
-    const history=new Map(this.records.filter(r=>r.challengeId===c.id).map(r=>[r.stageId,r.sequence] as const));
+    // (The lane and signal committed to before the junction are marked on their own: never a stage's checks.)
+    const history=new Map(this.records.filter(r=>r.challengeId===c.id&&r.stageId!==COMMIT_STAGE).map(r=>[r.stageId,r.sequence] as const));
     const verdict=assessStage(c,this.stage,sequence,history);
     this.last={challengeId:c.id,stageId:this.stage,sequence:[...sequence],verdict};
     this.records.push(this.last);
@@ -783,6 +790,15 @@ export class DecisionRunner{
     const signal=[...sequence].reverse().map(a=>ACTION_SIGNAL[a]).find(Boolean);
     if(signal)this.scene.setSignal(signal);
     this.phase='submitted';
+    return verdict;
+  }
+
+  /** The lane and signal chosen before this challenge's junction: marked and kept with its decisions. */
+  commit(commit:Commit,answer:CommitAnswer):CommitVerdict{
+    const c=this.route.challenges[this.challenge]!;
+    const verdict=judgeCommit(commit,answer);
+    this.records.push({challengeId:c.id,stageId:COMMIT_STAGE,sequence:commitSequence(answer),explain:commitReason(commit),
+      verdict:{decision:'none',intervened:false,next:this.stage,faults:verdict.faults.map(f=>({...f,challengeId:c.id,stageId:COMMIT_STAGE,ruleId:`commit-${f.heading}`,at:null}))}});
     return verdict;
   }
 

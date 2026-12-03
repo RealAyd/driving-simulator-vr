@@ -1,5 +1,6 @@
 import type {FaultLevel,RecordedFault} from './assess';
-import type {DecisionRunResult} from './runner';
+import {COMMIT_STAGE,type DecisionRunResult} from './runner';
+
 
 /** A decision mock test as saved with the attempt and shown on the results screen (plain data). */
 export interface DecisionReport{
@@ -25,8 +26,9 @@ export function decisionReport(r:DecisionRunResult):DecisionReport{
       id:c.id,title:c.title,where:c.where,instruction:c.instruction,index:r.route.challenges.indexOf(c),
       worst:r.challenges.find(x=>x.id===c.id)?.worst??null,
       decisions:r.records.filter(x=>x.challengeId===c.id).map(x=>({
-        stageId:x.stageId,state:c.place[x.stageId]?.state??'',sequence:x.sequence,faults:x.verdict.faults,
-        explain:c.stages.find(s=>s.id===x.stageId)?.explain??'',intervened:x.verdict.intervened
+        stageId:x.stageId,state:x.stageId===COMMIT_STAGE?'Before the junction: your lane and signal.':c.place[x.stageId]?.state??'',
+        sequence:x.sequence,faults:x.verdict.faults,
+        explain:x.explain??c.stages.find(s=>s.id===x.stageId)?.explain??'',intervened:x.verdict.intervened
       }))
     }))
   };

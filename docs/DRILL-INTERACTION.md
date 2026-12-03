@@ -40,6 +40,37 @@ ours will work and do better. It is the plan for sections 5 and 6 of the brief.
 
 Everything is one decision at a time, with one obvious button and the scene always visible behind it.
 
+### More from the owner's second set of recordings (3 Dec)
+
+13. **Parking drills, Guided mode:** a blue path painted on the road, a live chip "Kerb 35 cm 0°" that turns amber when
+    off (80 cm, 21°), mirror insets (left, right), a rear camera with guide lines, steering arrows, D/R, Brake and Gas.
+    "Look around" turns amber when a look is due, then green once done. A "Finished" button ends the manoeuvre.
+14. **A camera sheet:** Driver, Cabin, Behind, Above, Auto, Close.
+15. **The result card for a faulted run:** "Completed. Keep practising. Only a run with no recorded faults counts
+    towards mastery", with chips (35 s, 0 corrections, 1 minor, "68 cm from the kerb").
+16. **Lessons:** chapters (Know your car, Car control, Roundabouts, Parking, On the road, Your test area, Test prep),
+    each lesson with Learn, Watch, Guided and Test tabs, "The examiner marks" chips, "More about it" sections, and
+    "Know this already? Quick check, 1 min".
+17. **Their test area:** a centre's roundabouts (59 in Basildon, "Key" ones starred), its routes with miles, minutes,
+    roundabouts and turns, and per route: "Route Preview" (a real-world map, an exit and lane quiz, turn-by-turn
+    filters for roundabouts and right turns), "Drive in 3D", and "Drive it for real" (voice directions in a real car).
+18. **Test mode, single-lane roundabout:** "Pick a signal" only (no lane row), then one GO button. "+10 XP".
+
+## Surpassing, not matching
+
+The owner's standard: every part must be better than theirs, not the same. For each part, what makes ours better:
+
+| Part | Theirs | Ours |
+|---|---|---|
+| The lane and signal | Asked at a made-up roundabout | Asked at the real junction on the learner's own route; the lane row comes from the map's lanes on that approach |
+| Teaching a wrong answer | A line of text | The line, and the junction from above with the lane chosen and the car it would cut across |
+| Test mode | Still asks the lane and signal | Asks nothing: marked from what the learner actually does, as on the real test |
+| Looking | A gate that blocks driving | The head turns to what matters and holds on it; no gate |
+| The gap | A timer in a corner | The timer on the vehicle being judged, outlined in Practice |
+| Parking tolerances | 45 cm | 30 cm green, 45 cm allowed, as instructors teach (the owner's rule) |
+| Where faults go | The run's result | Kept with the place, feeding weak-spot coaching ("the wrong lane at the Kings Road roundabout, twice") |
+| Routes | A map preview and a quiz | The same junctions drivable in 3D with the traffic that catches learners there |
+
 ## How ours will work
 
 We take the same rhythm (learn, commit, decide, instant feedback, result, next) and add what they cannot do: our
@@ -93,7 +124,8 @@ do next time, "1 of 3 clean", and one next step. "Practice run, not counted" wit
 
 ## Build order
 
-1. The commit panel: drills, the mock test and Scenarios.
+1. The commit panel: Scenarios first (built: src/decision/commit.ts, asked before each junction's first decision,
+   the lane row only where the map has two lanes on the approach), then drills and the mock test.
 2. Look around and the look-to-the-traffic view, with the Practice pause.
 3. Go or wait with the live gap tied to a vehicle; decision drive on phones.
 4. The result card and drill progress (Practice, Drive, Test; 3 clean in a row).

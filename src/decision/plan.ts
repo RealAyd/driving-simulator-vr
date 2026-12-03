@@ -99,3 +99,28 @@ const FURNITURE_SIZE=1.2;
 /** Kept this much further from street furniture than from a parked car (metres): turning, the car's front corner
  * swings out past the line it follows. */
 const FURNITURE_ROOM=.6;
+
+/** Looked at this far before the pause (metres along the way): on the approach, short of the junction itself. */
+const APPROACH_BACK=25;
+
+/** Lanes in the car's direction on the approach to a point on its way: the road under the way APPROACH_BACK metres
+ * before it (a one-way road's lanes all go the car's way; a two-way road's are split each way). */
+export function approachLanes(place:Location,path:ReadonlyArray<Vec2>,at:Vec2):number{
+  if(path.length<2||!place.roads.length)return 1;
+  let near=0,best=Infinity;
+  path.forEach((p,i)=>{const d=Math.hypot(p.x-at.x,p.z-at.z);if(d<best){best=d;near=i}});
+  let i=near,back=0;
+  while(i>0&&back<APPROACH_BACK){back+=Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z);i--}
+  const q=path[i]!;
+  const dist=(r:Location['roads'][number])=>{
+    let m=Infinity;
+    for(let k=1;k<r.centreline.length;k++){
+      const a=r.centreline[k-1]!,b=r.centreline[k]!,dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1;
+      const t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.z-a.z)*dz)/l2));
+      m=Math.min(m,Math.hypot(a.x+dx*t-q.x,a.z+dz*t-q.z));
+    }
+    return m;
+  };
+  const road=place.roads.reduce((a,b)=>dist(b)<dist(a)?b:a);
+  return road.oneway?road.lanes.count:Math.max(1,Math.floor(road.lanes.count/2));
+}

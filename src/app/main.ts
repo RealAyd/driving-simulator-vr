@@ -121,7 +121,8 @@ import {AdaptiveScale} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {DECISION_ROUTES} from '../decision/routes';
-import {decisionPath,junctionDiscs,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
 import {ACTION_LOOK} from '../decision/actions';
@@ -2440,7 +2441,16 @@ export async function boot():Promise<void>{
     look:decisionLook,
     replay:instruction=>examinerVoice.say(instruction,true),
     submit:sequence=>decision?decision.runner.submit(sequence):null,
-    continue:()=>decision?.runner.continue()
+    continue:()=>decision?.runner.continue(),
+    commitFor:at=>{
+      if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
+      const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
+      return commitFor(at.challenge.title,at.challenge.turn,approachLanes(place,decision.runner.path,first));
+    },
+    commit:(c,answer)=>{
+      // (The plan only: the signal goes on when it is chosen among the stage's actions, after the mirrors.)
+      return decision?decision.runner.commit(c,answer):null;
+    }
   });
   const decisionScene:RunnerScene={
     car:()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading,speed:vehicle.state.speed,steerAngle:vehicle.state.steerAngle}),
@@ -2494,7 +2504,7 @@ export async function boot():Promise<void>{
     vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
     vehicle.reset();
     decision.result=null;decision.frozen=false;
-    decisionPanel.hide();
+    decisionPanel.reset();
     decision.runner.begin(decision.practice);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
     runtime?.traffic?.reset();
@@ -2702,7 +2712,10 @@ export async function boot():Promise<void>{
     /** Diagnostics: the paused decision framed this way instead (choosing a challenge's camera). */
     decisionFrame:(frame:{yaw:number;pitch:number;shift?:number})=>{if(decision?.frozen){decisionFrame=frame;showFrame(frame)}},
     decision:()=>decision?{state:decision.runner.state,heldBy:decision.runner.heldBy,at:decision.runner.current?{challenge:decision.runner.current.challenge.id,stage:decision.runner.current.stage.id}:null,
-      frozen:decision.frozen,practice:decision.practice,records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
+      frozen:decision.frozen,practice:decision.practice,
+      /** The lane and signal being asked (with the right answer), or null. */
+      commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,
+      records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
     act:(action:InputAction)=>onAction(action),

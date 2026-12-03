@@ -428,6 +428,12 @@ body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-ce
 .dp-row{display:flex;gap:6px;margin-top:6px}.dp-row button{flex:1}
 #hud #decision-panel button.primary{background:#0d9488;border-color:#2dd4bf;color:#fff}
 .dp-confirm,.dp-after{display:grid;gap:8px}.dp-confirm p{font-size:15px;font-weight:700}
+.dp-commit{display:grid;gap:8px}.dp-commit[hidden],.dp-commit-result[hidden]{display:none}
+.dp-choice{display:flex;gap:6px}.dp-choice button{flex:1}
+#hud .dp-choice button{min-height:40px;border-radius:999px}
+#hud .dp-choice button[aria-checked="true"]{background:#0d9488;border-color:#2dd4bf;color:#fff}
+.dp-commit-result{margin:0;padding:6px 8px;border-radius:8px;line-height:1.35;background:rgba(45,212,191,.12)}
+.dp-commit-result.wrong{background:rgba(245,158,11,.14)}
 .dp-feedback{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .dp-feedback li{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.05);line-height:1.35}
 .dp-feedback li.sev-serious,.dp-feedback li.sev-dangerous{background:rgba(239,68,68,.16)}
@@ -1176,6 +1182,13 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
   <div id="decision-panel" class="hud-panel" role="dialog" aria-labelledby="decision-instruction" hidden>
     <button id="decision-minimise" type="button" class="dp-minimise" aria-label="Hide the scenario to see the whole road" title="See the whole road"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="dp-head"><span id="decision-step" class="dp-step"></span><div class="dp-examiner"><span>Examiner</span><button id="decision-replay" type="button" class="dp-replay" aria-label="Replay instruction"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Replay</button></div><p id="decision-instruction" class="dp-instruction"></p><p id="decision-state" class="dp-state"></p></div>
+    <div id="decision-commit" class="dp-commit" hidden>
+      <p id="decision-commit-ask" class="dp-ask"></p>
+      <div id="decision-lanes" class="dp-choice" role="radiogroup" aria-label="Your lane"><button type="button" data-lane="left" role="radio" aria-checked="false">Left lane</button><button type="button" data-lane="right" role="radio" aria-checked="false">Right lane</button></div>
+      <div class="dp-choice dp-signals" role="radiogroup" aria-label="Your signal"><button type="button" data-signal="left" role="radio" aria-checked="false">Signal left</button><button type="button" data-signal="none" role="radio" aria-checked="false">No signal</button><button type="button" data-signal="right" role="radio" aria-checked="false">Signal right</button></div>
+      <button id="decision-commit-go" type="button" class="primary" disabled></button>
+    </div>
+    <p id="decision-commit-result" class="dp-commit-result" role="status" hidden></p>
     <ol id="decision-sequence" class="dp-seq" aria-label="Your order" hidden></ol>
     <div id="decision-choose" class="dp-choose">
       <p class="dp-ask">Select your next actions in the right order</p>

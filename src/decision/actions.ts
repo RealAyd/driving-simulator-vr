@@ -27,7 +27,12 @@ export const ACTION_LABEL:Record<string,string>={
   'neutral':'Neutral',
   'signal-off':'Cancel signal',
   'hazards':'Hazard lights',
-  'go':'Go'
+  'go':'Go',
+  'commit-lane-left':'Left lane',
+  'commit-lane-right':'Right lane',
+  'commit-signal-left':'Signal left on the way in',
+  'commit-signal-right':'Signal right on the way in',
+  'commit-signal-none':'No signal on the way in'
 };
 
 /** What an observation shows (the camera turns there for a moment while the scene is paused). */

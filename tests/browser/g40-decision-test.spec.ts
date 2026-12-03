@@ -42,7 +42,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   };
 
 
-  const seen:string[]=[];
+  const seen:string[]=[],commits:string[]=[];
   for(;;){
     const at=await page.waitForFunction(()=>{const d=(window as any).__drivingPractice.decision(),s=(window as any).__drivingPractice.session();
       return d?.state==='paused'?`${d.at.challenge}/${d.at.stage}`:s==='finished'?'finished':null},undefined,{timeout:300_000,polling:250}).then(h=>h.jsonValue());
@@ -54,6 +54,16 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     const t=await page.evaluate(()=>(window as any).__drivingPractice.simTime());
     await page.waitForTimeout(600);
     expect(await page.evaluate(()=>(window as any).__drivingPractice.simTime())).toBe(t);
+    // Before a junction's first decision: the lane and the signal, then the stage's buttons.
+    const commit=await page.evaluate(()=>(window as any).__drivingPractice.decision().commit);
+    if(commit){
+      commits.push(`${at}:${commit.direction}`);
+      await expect(page.locator('#decision-buttons')).toBeHidden();
+      await expect(page.locator('#decision-commit-go')).toBeDisabled();
+      if(commit.right.lane)await page.click(`#decision-lanes [data-lane="${commit.right.lane}"]`);
+      await page.click(`#decision-commit [data-signal="${commit.right.signal}"]`);
+      await page.click('#decision-commit-go');
+    }
     for(const a of answers[at as string]!)await page.click(`#decision-buttons [data-action="${a}"]`);
     // Done asks first; No goes back to the buttons, still paused.
     await page.click('#decision-done');
@@ -67,6 +77,10 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   }
   // Pulling out in front of the silver car was held, and the decision came again once it had passed.
   expect(seen).toEqual(Object.keys(answers));
+  // Asked at the junctions (each once, before its first decision), never moving off or pulling up.
+  console.log(`G40 commits: ${commits.join(', ')}`);
+  expect(commits.length).toBeGreaterThan(2);
+  expect(commits.some(c=>/rose-valley/.test(c))).toBe(false);
   if(skip)expect(await page.evaluate(()=>(window as any).skips)).toBeGreaterThan(2);
   else await expect(page.locator('#skip-ahead')).toBeHidden();
   console.log(`G40 ${skip?'with skips':'no skips'}: ${Math.round(await page.evaluate(()=>(window as any).__drivingPractice.simTime()))} s driven, skips ${await page.evaluate(()=>(window as any).skips??0)}`);
