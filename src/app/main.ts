@@ -2419,6 +2419,8 @@ export async function boot():Promise<void>{
     if(!behind)setBehind(true);
     aimCamera(frame.yaw,frame.pitch,frame.shift);
   };
+  /** The picture while the lane and signal are chosen: from above and behind, the approach's lanes in view. */
+  const COMMIT_FRAME={yaw:0,pitch:58};
   let lookTimer=0;
   /** The decision panel put away, with its picture and the look it was holding. */
   const clearDecisionPanel=()=>{clearTimeout(lookTimer);decisionFrame=null;decisionPanel.hide()};
@@ -2449,6 +2451,7 @@ export async function boot():Promise<void>{
     },
     commit:(c,answer)=>{
       // (The plan only: the signal goes on when it is chosen among the stage's actions, after the mirrors.)
+      if(decisionFrame)showFrame(decisionFrame);
       return decision?decision.runner.commit(c,answer):null;
     }
   });
@@ -2482,6 +2485,8 @@ export async function boot():Promise<void>{
         decisionFrame=at.place.frame;
         showFrame(at.place.frame);
         decisionPanel.show(at,decision?.practice!==null);
+        // (The lane and signal are chosen looking down on the approach; the stage's own picture comes after.)
+        if(decisionPanel.asked)showFrame(COMMIT_FRAME);
         // (The first decision: a short tour of the panel and the picture.)
         setTimeout(()=>{if(decision?.frozen&&!tutorial.active)tutorial.startOnce('decision',DECISION_TOUR)},700);
       }else{
