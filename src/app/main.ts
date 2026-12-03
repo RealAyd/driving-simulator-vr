@@ -1977,7 +1977,10 @@ export async function boot():Promise<void>{
   // Brentwood area, before it replaces the centre's own).
   const sceneAsked=new URLSearchParams(location.search).get('scene');
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-drive-mode]'))b.addEventListener('click',()=>{
-    showHome(b.dataset.driveMode as typeof driveMode);
+    const mode=b.dataset.driveMode as typeof driveMode;
+    // Mock tests and Free drive open Drive at the learner's test centre once there is one (the places the first time).
+    if((mode==='test'||mode==='free')&&!sceneAsked&&savedCentre()){elsewhereMode=mode;showTab('drive');return}
+    showHome(mode);
     if(sceneAsked&&/^[a-z0-9-]+$/.test(sceneAsked))void openArea({label:'',lat:0,lon:0,scene:sceneAsked,testCentre:true});
   });
   byId('place-back').addEventListener('click',()=>showHome(null));
@@ -2063,7 +2066,8 @@ export async function boot():Promise<void>{
   }
   // A card opened from Home or Drive marks the tab it belongs to.
   for(const b of document.querySelectorAll<HTMLButtonElement>('#home-main [data-drive-mode],#home-main [data-scenarios]'))
-    b.addEventListener('click',()=>{for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
+    b.addEventListener('click',()=>{if(!byId('drive-pane').hidden)return;// (opened Drive at the kept centre)
+    for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
   byId('place-back').addEventListener('click',()=>markTab('home'));
   for(const item of menu.querySelectorAll<HTMLElement>(':scope>button'))if(item.id==='tutorial-home')item.addEventListener('click',()=>showTab('home'),{capture:true});
   /** Briefing text: paragraphs split on blank lines; a short first line is its heading. */
@@ -2201,6 +2205,8 @@ export async function boot():Promise<void>{
     await openDecision(route);
     if(!byId('exercise-detail').hidden)byId('exercise-back').textContent='← Drive';
   };
+  /** The places Somewhere else opens: a mock test's or a free drive's (as the card that led to Drive). */
+  let elsewhereMode:'test'|'free'='free';
   function renderDrive(){
     const c=savedCentre();
     byId('drive-home').hidden=false;byId('drive-picker').hidden=true;
@@ -2219,7 +2225,8 @@ export async function boot():Promise<void>{
     byId('drive-more').replaceChildren(
       driveRow('All Scenarios',`${DECISION_ROUTES.length} routes at ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
         byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true)}),
-      driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}));
+      driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}),
+      driveRow('Somewhere else','Any town, postcode or test centre','#94a3b8',DRIVE_ICON.place,()=>{byId('drive-pane').hidden=true;showHome(elsewhereMode)}));
   }
   const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
   const keepCentre=(r:import('../generator/area').AreaRequest)=>{try{localStorage.setItem(CENTRE_KEY,JSON.stringify(r))}catch{/* this visit only */}renderDrive()};
@@ -2451,8 +2458,10 @@ export async function boot():Promise<void>{
       console.warn('[Driving Practice] area not built',error);
     }finally{building=false}
   };
-  setUpAreaSearch(byId<HTMLInputElement>('area-query'),byId('area-results'),areaStatus,request=>void openArea(request));
-  setUpCentreBrowser(byId('centre-browser'),request=>{byId('area-status').scrollIntoView({block:'nearest'});void openArea(request)});
+  // A test centre chosen here becomes the learner's (when none is kept yet): next time the cards open Drive at it.
+  const firstCentre=(request:import('../generator/area').AreaRequest)=>{if((request.testCentre||request.centre)&&!savedCentre())try{localStorage.setItem(CENTRE_KEY,JSON.stringify(request))}catch{/* this visit only */}};
+  setUpAreaSearch(byId<HTMLInputElement>('area-query'),byId('area-results'),areaStatus,request=>{firstCentre(request);void openArea(request)});
+  setUpCentreBrowser(byId('centre-browser'),request=>{firstCentre(request);byId('area-status').scrollIntoView({block:'nearest'});void openArea(request)});
 
   const start=(scenarioId:string,options:{familiarisation?:boolean}={})=>{
     if(session.state!=='ready')return;
