@@ -103,6 +103,42 @@ const CHEVRON_HEIGHT=.6,CHEVRON_BOTTOM=.5;
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;
 
+/** The direction a road leaves one of its ends by (into the road), from the first few metres. */
+function leaving(road:Location['roads'][number],atEnd:boolean):Vec2{
+  const length=roadLength(road);
+  const a=pointAtAlong(road,atEnd?length:0),b=pointAtAlong(road,atEnd?Math.max(0,length-6):Math.min(length,6));
+  const d=Math.hypot(b.x-a.x,b.z-a.z)||1;
+  return {x:(b.x-a.x)/d,z:(b.z-a.z)/d};
+}
+
+/**
+ * The road with a different limit that traffic comes from into `road` at one of its ends, where that change is signed;
+ * null where none is. Where the map splits a street at a junction, the street's pieces meet the side road there too:
+ * the main road carries on at its own limit, so it gets no sign. A limit changes for the road where its straight-on
+ * piece has a different limit; where the road runs straight on at its own limit across a junction, only the lower
+ * limit is signed (entering a 20 from a 30 road, as at the mouth of a 20 zone); a road that ends at the junction is
+ * signed when any road there has a different limit.
+ */
+export function limitChangeInto(location:Location,road:Location['roads'][number],atEnd:boolean){
+  const mph=road.speedLimitMph;
+  if(!mph)return null;
+  const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
+  const into=leaving(road,atEnd);
+  const others=location.roads.flatMap(o=>o===road?[]:[false,true].flatMap(e=>{
+    const p=e?o.centreline.at(-1)!:o.centreline[0]!;
+    return Math.hypot(p.x-end.x,p.z-end.z)<3?[{road:o,out:leaving(o,e)}]:[];
+  }));
+  const different=others.filter(o=>o.road.speedLimitMph&&o.road.speedLimitMph!==mph);
+  if(!different.length)return null;
+  // The straight-on piece: the one leaving the junction most nearly opposite to this road (within 35 degrees).
+  const straight=others.map(o=>({...o,dot:o.out.x*into.x+o.out.z*into.z})).filter(o=>o.dot<-Math.cos(35*Math.PI/180))
+    .sort((a,b)=>a.dot-b.dot)[0];
+  if(!straight)return different[0]!.road;
+  if(straight.road.speedLimitMph&&straight.road.speedLimitMph!==mph)return straight.road;
+  const higher=different.find(o=>o.road.speedLimitMph!>mph);
+  return higher?higher.road:null;
+}
+
 export function layoutSignage(location:Location,layout:StreetLayout|null):SignPlan{
   const plan:SignPlan={panels:[],shelters:[],canopies:[],colliders:[]};
   const lamps=layout?.lamps??[],trees=layout?.trees??[],stops=layout?.town?.busStops??[];
@@ -225,8 +261,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     for(const atEnd of [false,true]){
       if(road.oneway&&atEnd)continue;
       const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
-      const before=location.roads.find(o=>o!==road&&o.speedLimitMph&&o.speedLimitMph!==mph&&
-        [o.centreline[0]!,o.centreline.at(-1)!].some(e=>Math.hypot(e.x-end.x,e.z-end.z)<3));
+      const before=limitChangeInto(location,road,atEnd);
       if(!before)continue;
       // Traffic entering the road (its direction of travel), the sign standing `back` metres in from the end.
       const enter=(back:number)=>{const p=pointAtAlong(road,atEnd?length-back:back);return {x:p.x,z:p.z,dir:atEnd?{x:-p.direction.x,z:-p.direction.z}:p.direction}};
