@@ -23,6 +23,9 @@ export interface BuiltWorld{
   dispose():void;
 }
 
+/** How far the ground reaches beyond the outermost roads (metres): past the haze's end (650 m) and the mirrors' range. */
+const GROUND_MARGIN=900;
+
 /** Cell size for a large area's roads (metres). */
 const ROAD_CELL=200;
 
@@ -150,7 +153,12 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
 
   // Subdivided: one huge two-triangle plane loses depth precision where it is clipped near the camera, and the grass
   // 2 cm below then shows through the road (seen in software rendering from some viewpoints).
-  const ground=CreateGround('verge',{width:2000,height:2000,subdivisions:40},scene);
+  // As far as the haze in every direction from any road (a test route's area can be several kilometres across: a plane
+  // 2 km square round the middle ended in sky a hundred metres from some of its roads). Squares about 50 m across.
+  const xs=location.roads.flatMap(r=>r.centreline.map(p=>p.x)),zs=location.roads.flatMap(r=>r.centreline.map(p=>p.z));
+  const [gx0,gx1,gz0,gz1]=xs.length?[Math.min(...xs)-GROUND_MARGIN,Math.max(...xs)+GROUND_MARGIN,Math.min(...zs)-GROUND_MARGIN,Math.max(...zs)+GROUND_MARGIN]:[-1000,1000,-1000,1000];
+  const ground=CreateGround('verge',{width:gx1-gx0,height:gz1-gz0,subdivisionsX:Math.ceil((gx1-gx0)/50),subdivisionsY:Math.ceil((gz1-gz0)/50)},scene);
+  ground.position.x=(gx0+gx1)/2;ground.position.z=(gz0+gz1)/2;
   // A paved town ground sits a little lower, so the areas drawn on it (gardens, car parks, paths) stay clearly above it.
   ground.position.y=location.ground==='paved'?-.06:-.02;
   ground.material=grass;
