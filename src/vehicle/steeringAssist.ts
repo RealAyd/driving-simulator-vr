@@ -7,8 +7,10 @@ import {steerLimit,type VehicleParams} from './kinematics';
  * and decisions. It only proposes a steering input; the driver's own
  * steering always overrides it, and its use is recorded in the results.
  */
-/** Sideways acceleration the assisted car slows to round a bend (m/s²): gentle, so it follows the curve. */
-const BEND_LATERAL=2;
+/** Sideways acceleration the assisted car slows to round a bend (m/s²): ordinary driving, so it follows the curve. */
+const BEND_LATERAL=3;
+/** Length of path a bend is measured over (metres). */
+const BEND_SPAN=12;
 /** Above this speed (m/s), the small turns of the wheel from where it is are tried too. */
 const FINE_FROM=2.5;
 /** Predictive steering looks this far ahead (seconds, and at least metres at a crawl), weighs the car's heading at the
@@ -125,10 +127,12 @@ export class SteeringAssist{
     if(this.atLock&&off>.5&&speed>2.5&&Math.abs(this.turnBetween(at-3,at+9))>.35)return Math.min(1,.25+off*.25);
     let need=0;
     // (From here: a bend the car is already in counts, but only a real one, not moving out past a parked car or a bus.)
-    for(let d=0;d<speed*speed/3+15;d+=2){
-      const turn=Math.abs(this.turnBetween(at+d,at+d+6));
-      if(turn<(d<2?.6:.05))continue;
-      const radius=6/turn,allowed=Math.max(3,Math.sqrt(BEND_LATERAL*radius));
+    // (Over 12 m of path: the swing out past a parked car and back is not a bend; at 6 m it read as one, held the car
+    // at 15 to 20 mph on streets with parked cars, braking against Go most of the time: the owner's "hard to keep moving".)
+    for(let d=0;d<speed*speed/4+15;d+=2){
+      const turn=Math.abs(this.turnBetween(at+d,at+d+BEND_SPAN));
+      if(turn<(d<2?.6:.12))continue;
+      const radius=BEND_SPAN/turn,allowed=Math.max(3,Math.sqrt(BEND_LATERAL*radius));
       // Deceleration needed to be at the allowed speed by then.
       need=Math.max(need,(speed*speed-allowed*allowed)/(2*Math.max(2,d)));
     }
