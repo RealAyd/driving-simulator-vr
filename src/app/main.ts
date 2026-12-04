@@ -17,6 +17,7 @@ import {
   type AttemptConditions,type AttemptResult,type FollowingVehicleActorDef,type PassingVehicleActorDef,type PedestrianActorDef,type Pose,type Scenario
 } from '../contracts';
 import {busVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
+import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
@@ -317,6 +318,8 @@ export async function boot():Promise<void>{
   let streetLamps:readonly Lamp[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{if(conditionsCar)weather.apply(conditions,streetLamps,conditionsCar)};
+  /** Other road users drive with their lights on after dark and in rain. */
+  const roadLightsOn=()=>conditions.time!=='day'||conditions.rain;
   const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);return [l.id,l] as const}));
   const scenarios=new Map([crossingJson,movingOffJson,movingOffIntroJson,brentwoodGuidedJson,kingsRoadZebraJson,goodmayesFreeDriveJson,goodmayesMockTestJson,goodmayesLessonJson,carParkLessonJson].map(raw=>{
     const s=parseScenario(raw);
@@ -630,11 +633,16 @@ export async function boot():Promise<void>{
   let learnerBody:TransformNode|null=null;
   // L plates, front and back: this is the learner's car.
   let lPlates:ReturnType<typeof addLPlates>|null=null;
+  // Its lamps (brake, indicators, head and tail, reversing), lit as the driver works the controls.
+  let learnerLights:VehicleLights|null=null,learnerLamps:TransformNode|null=null,learnerLayout:LampLayout|null=null;
   function makeLearnerBody(){
     if(learnerBody||!carModel)return;
     learnerBody=carModel.instantiate(vehicleNode,'learner-car','#c81e1e',4.3);
     lPlates=addLPlates(learnerBody);
-    learnerBody.setEnabled(false);lPlates.setEnabled(false);
+    learnerLamps=new TransformNode('learner-car-lamps',scene);learnerLamps.parent=vehicleNode;
+    learnerLayout=findLamps(vehicleNode,learnerBody.getChildMeshes(false),{vertexColours:true,highBrake:true});
+    learnerLights=new VehicleLights(scene,learnerLamps,'learner-car',learnerLayout,carModel.lens(learnerBody));
+    learnerBody.setEnabled(false);lPlates.setEnabled(false);learnerLamps.setEnabled(false);
   }
   const learnerBox=scene.getMeshByName('car-body');
   let learnerTravelled=0;
@@ -816,15 +824,17 @@ export async function boot():Promise<void>{
       // (Road users on foot that walk a path: a decision test's pedestrians.)
       ...passers.filter(p=>p.def.body==='pedestrian').map((p,i)=>walkerFigure(p,appearance(i*17+11),groundAt))];
     for(const f of figures)people.add(f);
+    // Road users' lamps: brake lamps from their speed (simulation time), head and tail lamps after dark and in rain.
+    const lamps=(speed:()=>number)=>({time:flashTime,speed,simTime:()=>clock.time,lightsOn:roadLightsOn});
     const visuals=[
       ...(traffic?.cars.map((c,i)=>c.kind==='bus'
-        ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,flashTime,busModels[i%2?'double':'single'])
+        ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
         :c.kind==='cycle'?vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible)
-        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible,roadUserModel(i),4.3,{side:()=>c.indicating??'off',time:flashTime}))??[]),
+        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible,roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
-      ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH)]:[]),
-      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present,roadUserModel(i+1),2*p.size.halfLength,{side:()=>p.indicating,time:flashTime})]),
-      ...buses.map(b=>busVisual(scene,b,BUS_SIZE,()=>clock.time,busModels[b.def.deck]))
+      ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
+      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present,roadUserModel(i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
+      ...buses.map(b=>busVisual(scene,b,BUS_SIZE,{...lamps(()=>b.speed),time:()=>clock.time},busModels[b.def.deck]))
     ];
     // Route guidance on the road is optional: off for an independent attempt, on while learning the controls.
     const guided=!!scenario.guide&&showGuide;
@@ -3134,8 +3144,12 @@ export async function boot():Promise<void>{
     // From behind, the learner's car is drawn with a car model (wheels turning) in place of the plain body box.
     if(learnerBody){
       const show=behind;
-      if(learnerBody.isEnabled()!==show){learnerBody.setEnabled(show);lPlates?.setEnabled(show);if(learnerBox)learnerBox.isVisible=!show;cockpit.root.setEnabled(!show)}
+      if(learnerBody.isEnabled()!==show){learnerBody.setEnabled(show);lPlates?.setEnabled(show);learnerLamps?.setEnabled(show);if(learnerBox)learnerBox.isVisible=!show;cockpit.root.setEnabled(!show)}
       if(show&&carModel){learnerTravelled+=vehicle.state.speed*dt;carModel.roll(learnerBody,learnerTravelled)}
+      if(show){
+        const lit=carControls.isOn('dipped')||carControls.isOn('main-beam');
+        learnerLights?.set({tail:lit,head:lit,dark:roadLightsOn(),brake:lastControls.brake>.05,indicator:vehicle.indicators.state,flash:vehicle.indicators.isLit(clock.time),reverse:input.reverse});
+      }
     }
     for(const mirror of mirrors){
       mirror.update(pose);
@@ -3265,6 +3279,8 @@ gap:decision.runner.judged(),gapShown,
     place:()=>lastPlace,
     scenario:()=>runtime?.scenario.id??null,
     vehicle:()=>({...vehicle.state,indicator:vehicle.indicators.state,surface:vehicle.surfaceKind}),
+    /** Diagnostics: where the learner car's lamps were found (its frame: forward −z), once its body is drawn. */
+    learnerLamps:()=>learnerLayout,
     /** The examiner's and instructor's voice: what was said, how (recorded clips or the device's voice). */
     voiceLog:()=>examinerVoice.log,
     voice:()=>({...examinerVoice.stats,voice:examinerVoice.voiceName,muted:examinerVoice.muted,audio:sound.context?.state??null}),

@@ -6,7 +6,7 @@ import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import type {AnimationGroup} from '@babylonjs/core/Animations/animationGroup';
 import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 
-import {CAR_MODELS,parkedModelIds,parkedSize,type CarModelId,type CarModelSpec} from './carSpecs';
+import {CAR_MODELS,PART_LOOK,parkedModelIds,parkedSize,partMaterialName,vehiclePart,type CarModelId,type CarModelSpec,type VehiclePart} from './carSpecs';
 import {versioned} from './versioned';
 // The meshopt decoder for compressed models (EXT_meshopt_compression), shipped with the app: no outside fetch.
 import meshoptDecoderUrl from 'meshoptimizer/meshopt_decoder.js?url';
@@ -27,9 +27,10 @@ interface GltfMaterial{
  * Loads a GLB into an asset container, or resolves null (missing file, e.g. a
  * licensed asset that is not deployed). glTF's physically based materials are
  * swapped for StandardMaterial with the same colours and textures: cheaper on
- * phones and lit like the rest of the scene.
+ * phones and lit like the rest of the scene. A vehicle's parts (glass, tyres, rims, lamps: see vehiclePart) are drawn
+ * in their shared clean look instead, and `livery` is the colour its baked-in red is drawn in.
  */
-export async function loadModel(scene:Scene,url:string):Promise<AssetContainer|null>{
+export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}):Promise<AssetContainer|null>{
   try{
     const [{LoadAssetContainerAsync}]=await Promise.all([
       import('@babylonjs/core/Loading/sceneLoader'),
@@ -53,12 +54,27 @@ export async function loadModel(scene:Scene,url:string):Promise<AssetContainer|n
       const colours=mesh.getVerticesData(VertexBuffer.ColorKind);
       if(!colours)continue;
       for(let i=0;i<colours.length;i++)if(i%4!==3)colours[i]=Math.pow(colours[i]!,1/2.2);
+      if(vehicle?.livery)deepenLivery(colours,Color3.FromHexString(vehicle.livery));
       (mesh as Mesh).setVerticesData(VertexBuffer.ColorKind,colours,false,4);
+      // (Four-part colours that are all opaque: drawn as solid, not blended and sorted after everything solid, where
+      // they covered lamps drawn on the body and sorted wrongly against each other.)
+      let opaque=true;
+      for(let i=3;i<colours.length;i+=4)if(colours[i]!<.999){opaque=false;break}
+      if(opaque)for(const m of container.meshes)if((m as Mesh).geometry===geometry)m.hasVertexAlpha=false;
     }
-    const converted=new Map<unknown,StandardMaterial>();
+    const converted=new Map<unknown,StandardMaterial>(),parts=new Map<VehiclePart,StandardMaterial>();
     for(const mesh of container.meshes){
+      // (A copy of another mesh draws with that mesh's material.)
+      if('sourceMesh' in mesh)continue;
       const pbr=mesh.material as unknown as GltfMaterial|null;
       if(!pbr)continue;
+      const part=vehicle?vehiclePart(pbr.name,mesh.name):null;
+      if(part){
+        let m=parts.get(part);
+        if(!m){m=partMaterial(scene,part);parts.set(part,m);container.materials.push(m)}
+        mesh.material=m;
+        continue;
+      }
       let std=converted.get(pbr);
       if(!std){
         std=new StandardMaterial(pbr.name,scene);
@@ -76,6 +92,10 @@ export async function loadModel(scene:Scene,url:string):Promise<AssetContainer|n
           std.specularColor=new Color3(.45,.47,.5);
           std.specularPower=48;
         }
+        // A bus's destination display: lit after dark (Weather), its own picture glowing.
+        if(vehicle&&/destination/i.test(mesh.name)&&std.diffuseTexture){
+          std.name='vehicle-destination';std.emissiveTexture=std.diffuseTexture;std.emissiveColor=Color3.Black();
+        }
         converted.set(pbr,std);
         container.materials.push(std);
       }
@@ -86,6 +106,27 @@ export async function loadModel(scene:Scene,url:string):Promise<AssetContainer|n
     console.warn(`[Driving Practice] model not loaded: ${url}`,error);
     if(isStaleImport(error))reportStaleBuild();
     return null;
+  }
+}
+
+/** A vehicle part's shared look (PART_LOOK). */
+function partMaterial(scene:Scene,part:VehiclePart):StandardMaterial{
+  const look=PART_LOOK[part],m=new StandardMaterial(partMaterialName(part),scene);
+  m.diffuseColor=new Color3(...look.colour);
+  m.specularColor=new Color3(look.specular,look.specular,look.specular);m.specularPower=look.power;
+  // Lamps keep a little of their colour in shadow (a lens catches light), unlit by day.
+  if(part==='taillamp')m.emissiveColor=new Color3(.1,0,0);
+  if(part==='headlamp')m.emissiveColor=new Color3(.12,.12,.12);
+  return m;
+}
+
+/** Baked-in reds (a livery, washed pink by the conversion from linear) drawn in `livery`, shaded as they were. */
+function deepenLivery(colours:Float32Array|number[],livery:Color3):void{
+  for(let i=0;i<colours.length;i+=4){
+    const r=colours[i]!,g=colours[i+1]!,b=colours[i+2]!;
+    if(r<.6||r-g<.3||r-b<.25)continue;
+    const k=r;// (its brightness: the shaded sides darker)
+    colours[i]=livery.r*k;colours[i+1]=livery.g*k;colours[i+2]=livery.b*k;
   }
 }
 
@@ -104,7 +145,7 @@ export class CarModel{
   static async load(scene:Scene,spec:CarModelSpec,variant:'full'|'parked'='full'):Promise<CarModel|null>{
     const url=variant==='parked'?spec.parkedUrl:spec.url;
     if(!url)return null;
-    const container=await loadModel(scene,url);
+    const container=await loadModel(scene,url,{...(spec.livery?{livery:spec.livery}:{})});
     return container?new CarModel(container,spec):null;
   }
 
@@ -122,7 +163,9 @@ export class CarModel{
     }else for(const g of entries.animationGroups)g.dispose();
     const paint=new StandardMaterial(`${id}-paint-${++this.count}`,parent.getScene());
     paint.diffuseColor=Color3.FromHexString(colour);
-    paint.specularColor=new Color3(.25,.25,.25);
+    // A glossy finish: a tighter, brighter highlight than the scenery's.
+    paint.specularColor=new Color3(.42,.42,.42);paint.specularPower=72;
+    let lens:StandardMaterial|null=null;
     for(const root of entries.rootNodes){
       root.parent=holder;
       for(const mesh of root.getChildMeshes(false) as AbstractMesh[])
@@ -131,11 +174,20 @@ export class CarModel{
           const texture=(mesh.material as StandardMaterial).diffuseTexture;
           if(texture&&!paint.diffuseTexture)paint.diffuseTexture=texture;
           mesh.material=paint;
+        }else if(mesh.material?.name===partMaterialName('taillamp')&&!('sourceMesh' in mesh)){
+          // Its own tail lamp lenses (they light up as this car brakes: see VehicleLights).
+          lens??=(mesh.material as StandardMaterial).clone(`${id}-taillamp`);
+          mesh.material=lens;
         }
     }
+    if(lens)this.lenses.set(holder,lens);
     if(this.spec.glassShell)this.addGlassShell(holder);
     return holder;
   }
+
+  /** A copy's own tail lamp lens material, if the model has tail lamp lenses. */
+  lens(copy:TransformNode):StandardMaterial|null{return this.lenses.get(copy)??null}
+  private readonly lenses=new WeakMap<TransformNode,StandardMaterial>();
 
   /** The body paint (and the roof, where a model has one of its own). */
   private painted(material:string|undefined):boolean{return material===this.spec.paintMaterial||(!!material&&material===this.spec.roofMaterial)}
@@ -189,9 +241,10 @@ export class CarModel{
       if(!(mesh instanceof Mesh)||mesh.getTotalVertices()===0)continue;
       const world=mesh.computeWorldMatrix(true);
       const positions=mesh.getVerticesData(VertexBuffer.PositionKind)!,normals=mesh.getVerticesData(VertexBuffer.NormalKind),indices=mesh.getIndices()!;
-      // Glass tinted dark, as the moving cars' is (pale glass on a white or brown car read as one colour).
-      const own=(mesh.material as StandardMaterial|null)?.diffuseColor??Color3.Gray();
-      const c=this.painted(mesh.material?.name)?paint:GLASS.test(mesh.material?.name??'')?own.scale(.28):own;
+      // Glass tinted dark, as the moving cars' is (pale glass on a white or brown car read as one colour). The parts in
+      // their shared look are already (vehiclePart).
+      const name=mesh.material?.name??'',own=(mesh.material as StandardMaterial|null)?.diffuseColor??Color3.Gray();
+      const c=this.painted(name)?paint:GLASS.test(name)&&!name.startsWith('vehicle-part-')?own.scale(.28):own;
       // Colours baked into the vertices (the new set's parked models, from their textures), where there are some.
       const vc=this.painted(mesh.material?.name)?null:mesh.getVerticesData(VertexBuffer.ColorKind);
       const stride=vc&&positions.length?vc.length/(positions.length/3):4;
@@ -207,32 +260,62 @@ export class CarModel{
         for(const i of indices)target.indices.push(base+i);
         continue;
       }
-      // No normals (simplified parked-car models): each face's normal points out of the car (their triangles do not
-      // all wind the same way, and an inward roof or window was unlit: one colour with a black top), and the faces
-      // meeting at a corner share their average (smooth, not crumpled facets).
-      const w:number[]=[];
+      // No normals (simplified parked-car models): made once per model (smoothNormals) in the mesh's own frame.
+      const local=smoothNormals(mesh,Vector3.TransformCoordinates(new Vector3(x,y+centreHeight,z),Matrix.Invert(world)));
       for(let i=0;i<positions.length;i+=3){
         Vector3.TransformCoordinatesFromFloatsToRef(positions[i]!,positions[i+1]!,positions[i+2]!,world,p);
-        w.push(p.x,p.y,p.z);
-      }
-      const smooth=new Float32Array(positions.length);
-      for(let t=0;t<indices.length;t+=3){
-        const [a,b2,d]=[indices[t]!*3,indices[t+1]!*3,indices[t+2]!*3];
-        const e1=new Vector3(w[b2]!-w[a]!,w[b2+1]!-w[a+1]!,w[b2+2]!-w[a+2]!),e2=new Vector3(w[d]!-w[a]!,w[d+1]!-w[a+1]!,w[d+2]!-w[a+2]!);
-        Vector3.CrossToRef(e1,e2,n);// (length: twice the area, so larger faces count for more)
-        const cx=(w[a]!+w[b2]!+w[d]!)/3-x,cy=(w[a+1]!+w[b2+1]!+w[d+1]!)/3-(y+centreHeight),cz=(w[a+2]!+w[b2+2]!+w[d+2]!)/3-z;
-        if(n.x*cx+n.y*cy+n.z*cz<0)n.scaleInPlace(-1);
-        for(const k of [a,b2,d]){smooth[k]!+=n.x;smooth[k+1]!+=n.y;smooth[k+2]!+=n.z}
-      }
-      for(let k=0;k<w.length;k+=3){
-        const len=Math.hypot(smooth[k]!,smooth[k+1]!,smooth[k+2]!)||1;
-        target.positions.push(w[k]!,w[k+1]!,w[k+2]!);target.normals.push(smooth[k]!/len,smooth[k+1]!/len,smooth[k+2]!/len);target.colors.push(...colourAt(k/3),1);
+        Vector3.TransformNormalFromFloatsToRef(local[i]!,local[i+1]!,local[i+2]!,world,n);n.normalize();
+        target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),1);
       }
       for(const i of indices)target.indices.push(base+i);
     }
     entries.dispose();
     holder.dispose();
   }
+}
+
+/**
+ * Normals for a mesh that has none (the simplified parked-car models), in its own frame, made once per model: each
+ * face's normal points out of the car (away from `centre`: their triangles do not all wind the same way, and an inward
+ * roof or window was unlit: one colour with a black top), and each corner takes the average of the faces meeting at
+ * its point (welded by position: the models' faces do not share corners) that bend less than 50 degrees from its own:
+ * smooth panels, not crumpled facets, with their creases kept.
+ */
+const smoothed=new WeakMap<object,Float32Array>();
+function smoothNormals(mesh:Mesh,centre:Vector3):Float32Array{
+  const key=mesh.geometry??mesh;
+  const done=smoothed.get(key);
+  if(done)return done;
+  const pos=mesh.getVerticesData(VertexBuffer.PositionKind)!,idx=mesh.getIndices()!;
+  const faces=new Float32Array(idx.length*3);// each corner's face normal (area-weighted)
+  for(let t=0;t<idx.length;t+=3){
+    const a=idx[t]!*3,b=idx[t+1]!*3,c=idx[t+2]!*3;
+    const e1x=pos[b]!-pos[a]!,e1y=pos[b+1]!-pos[a+1]!,e1z=pos[b+2]!-pos[a+2]!,e2x=pos[c]!-pos[a]!,e2y=pos[c+1]!-pos[a+1]!,e2z=pos[c+2]!-pos[a+2]!;
+    let nx=e1y*e2z-e1z*e2y,ny=e1z*e2x-e1x*e2z,nz=e1x*e2y-e1y*e2x;
+    const ox=(pos[a]!+pos[b]!+pos[c]!)/3-centre.x,oy=(pos[a+1]!+pos[b+1]!+pos[c+1]!)/3-centre.y,oz=(pos[a+2]!+pos[b+2]!+pos[c+2]!)/3-centre.z;
+    if(nx*ox+ny*oy+nz*oz<0){nx=-nx;ny=-ny;nz=-nz}
+    for(let k=t*3;k<t*3+9;k+=3){faces[k]=nx;faces[k+1]=ny;faces[k+2]=nz}
+  }
+  // The corners at each point (to a millimetre).
+  const at=new Map<string,number[]>();
+  for(let k=0;k<idx.length;k++){
+    const v=idx[k]!*3,id=`${Math.round(pos[v]!*1000)},${Math.round(pos[v+1]!*1000)},${Math.round(pos[v+2]!*1000)}`;
+    (at.get(id)??at.set(id,[]).get(id)!).push(k);
+  }
+  const out=new Float32Array(pos.length),crease=Math.cos(50*Math.PI/180);
+  for(const corners of at.values())for(const k of corners){
+    const fx=faces[k*3]!,fy=faces[k*3+1]!,fz=faces[k*3+2]!,fl=Math.hypot(fx,fy,fz)||1;
+    let sx=0,sy=0,sz=0;
+    for(const j of corners){
+      const gx=faces[j*3]!,gy=faces[j*3+1]!,gz=faces[j*3+2]!,gl=Math.hypot(gx,gy,gz)||1;
+      if((fx*gx+fy*gy+fz*gz)/(fl*gl)>=crease){sx+=gx;sy+=gy;sz+=gz}
+    }
+    // (A vertex shared by corners of different faces takes the last; the models' corners are not shared.)
+    const v=idx[k]!*3,l=Math.hypot(sx,sy,sz)||1;
+    out[v]=sx/l;out[v+1]=sy/l;out[v+2]=sz/l;
+  }
+  smoothed.set(key,out);
+  return out;
 }
 
 /** Window glass, by its material's name in the parked models. */

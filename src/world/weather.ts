@@ -129,9 +129,10 @@ export class Weather{
       m.specularColor=wet?new Color3(shine,shine,shine):base.specular.clone();
       m.specularPower=wet?48:base.power;
     }
-    // Traffic's head and tail lamps glow after dark (their own colours).
+    // Traffic's head and tail lamps glow after dark (their own colours; the lamps' glow round them is drawn by each
+    // vehicle's VehicleLights).
     for(const m of scene.materials){
-      if(!(m instanceof StandardMaterial)||!/^(Light|Red light|Back light)$/.test(m.name))continue;
+      if(!(m instanceof StandardMaterial)||!/^(Light|Red light|Back light|vehicle-part-headlamp|vehicle-part-taillamp|vehicle-destination)$/.test(m.name))continue;
       const base=this.remember(m);
       m.emissiveColor=conditions.time==='day'?base.emissive.clone():base.diffuse.scale(conditions.time==='night'?.95:.5);
     }
