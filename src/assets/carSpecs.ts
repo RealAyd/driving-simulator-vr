@@ -18,6 +18,11 @@ export interface CarModelSpec{
    * so they read as glass instead of showing the bare inside.
    */
   glassShell?:boolean;
+  /**
+   * The livery colour its baked-in red is drawn in (the buses': their vertex colours, converted from linear, came out
+   * pink).
+   */
+  livery?:string;
   /** Model size in its own units (metres): length, width (with mirrors) and height. */
   length:number;
   width:number;
@@ -95,13 +100,48 @@ function aq<N extends string>(name:N,length:number,width:number,height:number):R
 export type CarModelId=keyof typeof CAR_MODELS;
 
 /**
+ * A part of a vehicle model, from its material's name (and its mesh's: the earlier set's lamp clusters reuse the glass
+ * and chrome materials for their lenses and surrounds). Each part is drawn in one clean shared look (PART_LOOK) rather
+ * than its glTF colour, which, converted from linear, washed out: grey tyres, white rims, pale milky glass, an orange
+ * exhaust, tail lamps hidden behind a pale glass cover.
+ */
+export type VehiclePart='glass'|'tyre'|'sidewall'|'rim'|'trim'|'metal'|'headlamp'|'taillamp';
+export function vehiclePart(material:string,mesh:string):VehiclePart|null{
+  if(material==='Red light'||material==='Back light')return 'taillamp';
+  if(material==='Light')return 'headlamp';
+  if(material==='Screens')return /rear light/i.test(mesh)?'taillamp':/fr?ont light/i.test(mesh)?'headlamp':'glass';
+  if(material==='Tyre')return /wheel/i.test(mesh)?'tyre':'trim';
+  if(/sidewall/i.test(material))return 'sidewall';
+  if(material==='Wheels')return /light/i.test(mesh)?'metal':'rim';
+  if(material==='Grill')return 'trim';
+  if(material==='Exhaust')return 'metal';
+  return null;
+}
+/** Each part's look (gamma-space colour; specular level and sharpness): dark glass with a sharp sheen, near-black
+ * tyres, satin alloy rims, deep red tail lamps, clear bright head lamps. */
+export const PART_LOOK:Record<VehiclePart,{colour:[number,number,number];specular:number;power:number}>={
+  glass:{colour:[.045,.055,.065],specular:.75,power:110},
+  tyre:{colour:[.055,.055,.06],specular:.04,power:16},
+  sidewall:{colour:[.085,.085,.09],specular:.06,power:16},
+  rim:{colour:[.5,.52,.54],specular:.55,power:48},
+  trim:{colour:[.075,.078,.085],specular:.12,power:32},
+  metal:{colour:[.42,.43,.45],specular:.5,power:64},
+  headlamp:{colour:[.86,.88,.9],specular:.9,power:128},
+  taillamp:{colour:[.5,.03,.03],specular:.7,power:96}
+};
+/** Material names given to the part looks (the night lamps and the parked-car bake find them by these). */
+export const partMaterialName=(part:VehiclePart)=>`vehicle-part-${part}`;
+
+/** A London bus's red. */
+const BUS_RED='#c8150f';
+/**
  * Red buses (asset Batch A, the owner's): the lightweight single- and double-decker. They face −Z (no turn), are
  * scaled to the bus's collision length, and their wheels-rolling clip (one turn in 2 s, 0.47 m wheels) turns the
  * wheels backwards for forward travel, hence the negative distance per loop. No paint material: they stay red.
  */
 export const BUS_MODELS={
-  single:{id:'batch-a-bus-single-decker-red',url:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',paintMaterial:'(none)',yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:3.2},
-  double:{id:'batch-a-bus-double-decker-red',url:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',paintMaterial:'(none)',yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:4.21}
+  single:{id:'batch-a-bus-single-decker-red',url:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:3.2},
+  double:{id:'batch-a-bus-double-decker-red',url:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:4.21}
 } as const satisfies Record<string,CarModelSpec>;
 
 /**
