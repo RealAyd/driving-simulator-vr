@@ -315,15 +315,35 @@ export class Traffic implements SimModule{
   private toQuiet(d:Driver,reach:number):number{
     const zones=this.options.keepClear?.()??[];
     if(zones.length===0)return Infinity;
-    const inside=(p:Vec2)=>zones.some(c=>Math.hypot(p.x-c.x,p.z-c.z)<c.radius);
+    // (Where the way crosses into a circle, not the first point of it drawn inside: the points of a road can be tens of
+    // metres apart, and a car stopping short of the first one inside stood well into the circle, in the picture
+    // (Salisbury 2, the Castle Road roundabout: waiting at its give way line, inside the circle).)
+    // (Along a stretch from a to b, the first point (as a share of it, from `from` on) inside a circle: where the stretch
+    // crosses into one, or `from` itself in one it starts in. Infinity: none.)
+    const entry=(a:Vec2,b:Vec2,from:number)=>{
+      let t=Infinity;
+      const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz;
+      for(const c of zones){
+        const fx=a.x-c.x,fz=a.z-c.z,k=fx*fx+fz*fz-c.radius*c.radius,h=fx*dx+fz*dz,disc=h*h-l2*k;
+        if(disc<0||l2===0){if(k<0)t=Math.min(t,from);continue}
+        const u0=(-h-Math.sqrt(disc))/l2,u1=(-h+Math.sqrt(disc))/l2;
+        if(u1<from||u0>1)continue;
+        t=Math.min(t,Math.max(u0,from));
+      }
+      return t;
+    };
     let base=-d.s;
     for(const leg of [d.leg,d.next]){
       if(!leg)break;
-      for(let i=0;i<leg.points.length;i++){
-        const along=base+leg.lengths[i]!;
-        if(along<0)continue;
-        if(along>reach)return Infinity;
-        if(inside(leg.points[i]!))return along;
+      for(let i=1;i<leg.points.length;i++){
+        const a0=base+leg.lengths[i-1]!,a1=base+leg.lengths[i]!;
+        if(a1<0)continue;
+        if(a0>reach)return Infinity;
+        // (From where the car is on it: a circle its way has already gone into, behind it, is not ahead.)
+        const u=entry(leg.points[i-1]!,leg.points[i]!,a0<0&&a1>a0?-a0/(a1-a0):0);
+        if(u===Infinity)continue;
+        const along=a0+(a1-a0)*u;
+        return along>reach?Infinity:along;
       }
       base+=leg.lengths.at(-1)!;
     }
