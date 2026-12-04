@@ -157,9 +157,11 @@ export function activeVehicleSet():VehicleSet{return vehicleSet}
 
 const SETS:Record<VehicleSet,{road:CarModelId[];kerb:CarModelId[]}>={
   mixed:{road:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-saloon','v2-pickup'],
-    kerb:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','batch-b-large-saloon','v2-pickup']},
+    kerb:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','v2-pickup']},
   current:{road:['batch-b-compact-hatchback','batch-b-saloon'],
-    kerb:['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','batch-b-large-saloon']},
+    // The large saloon is left out of the kerb (4 Dec 2026): only its heavily simplified copy is in the repository,
+    // and it reads as a crumpled block. It returns when rebuilt from the owner's pack.
+    kerb:['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon']},
   // The Kenney Car Kit (?cars=kenney): the owner's look at a stylised set; the van parked only.
   kenney:{road:['kenney-hatchback','kenney-saloon','kenney-suv','kenney-estate','kenney-people-carrier','kenney-taxi'],
     kerb:['kenney-hatchback','kenney-hatchback','kenney-saloon','kenney-saloon','kenney-suv','kenney-estate','kenney-people-carrier','kenney-van']},
