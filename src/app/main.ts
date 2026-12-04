@@ -1,3 +1,4 @@
+import {Viewport} from '@babylonjs/core/Maths/math.viewport';
 import locationJson from '../../content/locations/representative-residential-straight.json';
 import crossingJson from '../../content/scenarios/crossing-restricted-view.json';
 import movingOffJson from '../../content/scenarios/moving-off-safely.json';
@@ -3188,6 +3189,20 @@ export async function boot():Promise<void>{
     showcase={root,stop:()=>{scene.onBeforeRenderObservable.remove(tick);for(const v of visuals)(v as unknown as {dispose():void}).dispose();root.dispose(false,true)}};
     return out;
   };
+  // Upright with the start sheet up, the sheet covers the lower part of the screen: the preview is drawn in the part
+  // above it, so it shows the road ahead and not the car's ceiling.
+  const startScreen=byId('screen-start'),startCard=startScreen.querySelector<HTMLElement>('.card');
+  let previewTop=1;
+  const framePreview=()=>{
+    let top=1;
+    if(startCard&&!startScreen.hidden&&startScreen.classList.contains('sheet')&&window.innerHeight>window.innerWidth){
+      const f=startCard.getBoundingClientRect().top/window.innerHeight;
+      if(f>.2&&f<.9)top=f;
+    }
+    if(Math.abs(top-previewTop)<.005)return;
+    previewTop=top;
+    camera.viewport=new Viewport(0,1-top,1,top);
+  };
   const perf=new PerfProbe();
   const hudPlace=byId('hud-place');
   let placeTimer=0,lastPlace:PlaceLabel|null=null;
@@ -3197,6 +3212,7 @@ export async function boot():Promise<void>{
     if(conditions.rain)weather.update(camera.position,performance.now()/1000);
     weather.setHeadlights(carControls.isOn('main-beam')?'main':carControls.isOn('dipped')?'dipped':'off');
     if(!byId('exercise-detail').hidden)refreshDriveButton();
+    framePreview();
     if(session.state==='running'&&runtime){
       perf.record(engine.getDeltaTime());
       // (Watch at double speed: the simulation and the head's turns run at twice real time.)
