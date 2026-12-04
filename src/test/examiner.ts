@@ -91,7 +91,10 @@ export class Examiner implements SimModule{
     words?:{briefing?:string;pullUp?:string;end?:string};
     /** Manoeuvres to ask for, in order, spread over the drive (manoeuvres.ts), and what they need from the car. */
     manoeuvres?:readonly ManoeuvreKind[];
-    manoeuvreInput?:Omit<ManoeuvreInput,'say'>}){}
+    manoeuvreInput?:Omit<ManoeuvreInput,'say'>;
+    /** The manoeuvres on their own: each asked for as soon as the car is moving, and the drive ends after the last
+     *  (one not asked for, nowhere suitable yet, is asked for again further on). */
+    manoeuvresOnly?:boolean}){}
 
   private get briefing(){return this.options.words?.briefing??BRIEFING}
   private get pullUpWords(){return this.options.words?.pullUp??PULL_UP}
@@ -153,9 +156,13 @@ export class Examiner implements SimModule{
       const m=this.manoeuvre!;
       m.update(dt);
       if(m.done){
-        this.manoeuvre=null;this.manoeuvresDone++;
+        this.manoeuvre=null;
+        const only=!!this.options.manoeuvresOnly;
+        if(only&&m.skipped){this.phase='driving';this.sinceDirection=0;return}
+        this.manoeuvresDone++;
         this.options.listener?.manoeuvreDone?.(m.kind,m.faults,m.notes);
         this.options.events.emit('examiner.manoeuvre',{kind:m.kind,done:true,faults:m.faults.length});
+        if(only&&this.manoeuvresDone>=(this.options.manoeuvres?.length??0)){this.phase='stopping';this.time=0;this.say(this.endWords);return}
         // On from here: the rest of the route planned from where the car now is.
         this.phase='driving';this.sinceDirection=0;
         this.plan(Math.max(600,this.options.target-this.routeDone),this.options.seed+101*this.manoeuvresDone);
@@ -171,7 +178,7 @@ export class Examiner implements SimModule{
       const next=kinds[this.manoeuvresDone];
       // (A lesson: one after each junction. A test: spread over the drive.)
       const share=this.options.words?1:Math.min(this.steps.length-1,Math.ceil((this.manoeuvresDone+1)*this.steps.length/(kinds.length+1)));
-      if(next&&input&&this.index>=Math.max(1,share)&&this.sinceDirection>3&&l.speed>3&&!this.spoken&&(!step||Math.hypot(l.x-step.at.x,l.z-step.at.z)>QUIET)){
+      if(next&&input&&(this.options.manoeuvresOnly||this.index>=Math.max(1,share))&&this.sinceDirection>3&&l.speed>3&&!this.spoken&&(!step||Math.hypot(l.x-step.at.x,l.z-step.at.z)>QUIET)){
         this.manoeuvre=new Manoeuvre(next,{...input,say:text=>this.say(text)});
         this.phase='manoeuvre';
         this.options.listener?.manoeuvreStart?.(next);

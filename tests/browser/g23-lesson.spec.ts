@@ -92,3 +92,27 @@ test('G23: lesson 11, manoeuvres: the emergency stop (pull in, briefing, STOP on
   expect(m.notes.join(' ')).toMatch(/brakes on \d\.\d s after/);
   expect(errors).toEqual([]);
 });
+
+test('G23: Learn › Manoeuvres › one manoeuvre: started on its own, asked for as soon as the car is moving',async({page})=>{
+  test.setTimeout(400_000);
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('./?routeSeed=2');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await page.click('[data-tab=learn]');
+  await page.locator('#chapter-list .learn-row',{hasText:'Manoeuvres'}).click();
+  await page.click('#chapter-items .learn-row:has(b:text-is("Pulling up on the right"))');
+  await expect(page.locator('#exercise-title')).toHaveText('Pulling up on the right');
+  await expect(page.locator('#exercise-briefing')).toContainText('pulling up on the right');
+  await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
+  const examiner=async()=>await read(page,'examiner()') as {index:number;manoeuvre:{kind:string}|null}|null;
+  const started=Date.now();
+  await driveUntil(page,async()=>!!(await examiner())?.manoeuvre,120_000);
+  const e=(await examiner())!;
+  expect(e.manoeuvre?.kind).toBe('pull-up-right');
+  // Before the first junction of the lesson's route: no driving around first.
+  expect(e.index).toBe(0);
+  expect(Date.now()-started).toBeLessThan(90_000);
+  expect(errors).toEqual([]);
+});

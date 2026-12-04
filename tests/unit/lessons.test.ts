@@ -139,3 +139,34 @@ describe('the instructor at traffic lights',()=>{
     expect(unsaid).toContain('Amber: stop at the line if you safely can.');
   });
 });
+
+describe('a manoeuvre on its own (Learn › Manoeuvres)',()=>{
+  /** Drives the lesson's route at a steady speed with only `kind` asked for; what was said, by the first junction. */
+  function untilFirstJunction(kind:'pull-up-right'|'parallel-park'){
+    let time=0;
+    const events=new EventLog(()=>time);
+    const learner={x:sp.position.x,z:sp.position.z,heading:sp.headingDeg*Math.PI/180,speed:0,indicator:'off' as 'off'|'left'|'right',blocked:false};
+    const said:string[]=[];
+    const l=lesson('manoeuvres');
+    const examiner=new Examiner(net,()=>learner,{target:l.length,seed:1,say:t=>said.push(t),events,onComplete:()=>{},
+      planner:(s,target,seed)=>planLesson(net,l,goodmayes,s,target,seed),words:{briefing:'Move off.'},
+      manoeuvres:[kind],manoeuvresOnly:true,
+      manoeuvreInput:{location:goodmayes,parked:[],now:()=>time,learner:()=>learner,looks:()=>[],traffic:()=>[]}});
+    examiner.reset();
+    const leg=examiner.legs[0]!,n=Math.ceil(Math.abs(leg.to-leg.from));
+    for(let k=0;k<=n&&examiner.index===0;k++){
+      const p=pointAtAlong(leg.road,leg.from+(leg.to-leg.from)*k/n);
+      Object.assign(learner,{x:p.x,z:p.z,heading:Math.atan2(p.direction.x*leg.dir,-p.direction.z*leg.dir),speed:8});
+      for(let f=0;f<8;f++){time+=1/60;examiner.fixedUpdate(1/60)}
+    }
+    return said;
+  }
+  it('is asked for as soon as the car is moving, before the first junction (no lesson route driven first)',()=>{
+    expect(untilFirstJunction('pull-up-right')).toContain('Please pull up on the right-hand side of the road, when it\'s safe to do so.');
+  });
+  it('one with nowhere to do it yet (no parked car to park behind) is not counted done: the drive does not end',()=>{
+    const said=untilFirstJunction('parallel-park');
+    expect(said.some(t=>/end of your test/.test(t))).toBe(false);
+    expect(said.at(-1)).toMatch(/^At the end of the road|^Take the|^At the|turn/);
+  });
+});

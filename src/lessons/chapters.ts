@@ -1,10 +1,13 @@
 import {LESSONS} from './syllabus';
+import type {ManoeuvreKind} from '../test/manoeuvres';
 
 /**
  * The Learn tab: the lessons and drills in chapters, in the order a learner takes them. A lesson is one of the
- * instructor's lessons (syllabus.ts) at Goodmayes; a drill is a short scored exercise (main.ts EXERCISES).
+ * instructor's lessons (syllabus.ts) at Goodmayes; a drill is a short scored exercise (main.ts EXERCISES); a manoeuvre
+ * is one of the test's manoeuvres on its own at Goodmayes, asked for as soon as the car is moving.
  */
-export type ChapterItem={kind:'lesson';id:string}|{kind:'drill';exercise:string;title:string;summary:string};
+export type ChapterItem={kind:'lesson';id:string}|{kind:'drill';exercise:string;title:string;summary:string}
+  |{kind:'manoeuvre';manoeuvre:ManoeuvreKind;title:string;summary:string};
 export interface Chapter{id:string;title:string;summary:string;colour:string;items:readonly ChapterItem[]}
 
 const lesson=(id:string):ChapterItem=>{
@@ -26,12 +29,18 @@ export const CHAPTERS:readonly Chapter[]=[
     {kind:'drill',exercise:'zebra',title:'Zebra crossing',summary:'Someone hidden by a van'},
     {kind:'drill',exercise:'kings-road',title:'Kings Road zebra',summary:'A real zebra crossing in Brentwood'}]},
   {id:'manoeuvres',title:'Manoeuvres',summary:'The emergency stop, pulling up on the right, parking',colour:'#f472b6',items:[
+    {kind:'manoeuvre',manoeuvre:'emergency-stop',title:'Emergency stop',summary:'Stop quickly and safely when told'},
+    {kind:'manoeuvre',manoeuvre:'pull-up-right',title:'Pulling up on the right',summary:'Then reverse about two car lengths'},
+    {kind:'manoeuvre',manoeuvre:'parallel-park',title:'Parallel parking',summary:'Reverse in behind a parked car'},
     lesson('manoeuvres')]},
   {id:'test-ready',title:'Test ready',summary:'Everything on one drive',colour:'#22d3ee',items:[
     lesson('mixed')]}
 ];
 
-const key=(i:ChapterItem)=>i.kind==='lesson'?`lesson:${i.id}`:`drill:${i.exercise}`;
+const key=(i:ChapterItem)=>i.kind==='lesson'?`lesson:${i.id}`:i.kind==='drill'?`drill:${i.exercise}`:`drill:${manoeuvreDrill(i.manoeuvre)}`;
+
+/** The key a manoeuvre on its own is kept under with the drills driven to their end. */
+export const manoeuvreDrill=(k:ManoeuvreKind)=>`manoeuvre-${k}`;
 
 /** A chapter's progress: how many done, and the first not done (null when all are). */
 export function chapterProgress(c:Chapter,done:(i:ChapterItem)=>boolean):{done:number;total:number;next:ChapterItem|null}{

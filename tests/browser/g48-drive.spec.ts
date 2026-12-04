@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 
-// The Drive tab: the learner's test centre, chosen once and kept; under it its mock test, free drive and its own
-// Scenarios routes; Back from a route comes to Drive.
+// The Drive tab: every way to drive, before a test centre is chosen too (a mock test asks for one first, then opens
+// there); the test centre is kept; its own Scenarios routes; Manoeuvres, each one started on its own; Back comes to Drive.
 test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
 
 test('G48: Drive: choose a test centre once; its mock test, free drive and Scenarios routes',async({page},testInfo)=>{
@@ -10,13 +10,25 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await page.click('[data-tab=drive]');
   await expect(page.locator('#drive-choose')).toBeVisible();
+  const rows=page.locator('#drive-actions .learn-row b');
+  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Scenarios']);
   await page.screenshot({path:testInfo.outputPath('g48-empty.png')});
-  await page.click('#drive-choose');
+  // Manoeuvres: each one on its own, opened ready to start; Back comes to Drive.
+  await page.locator('#drive-actions .learn-row',{hasText:'Manoeuvres'}).click();
+  await expect(page.locator('#chapter-items .learn-row b')).toHaveText(['Emergency stop','Pulling up on the right','Parallel parking','Manoeuvres and the emergency stop']);
+  await expect(page.locator('#chapter-back')).toHaveText('← Drive');
+  await page.click('#chapter-back');
+  await expect(page.locator('#drive-choose')).toBeVisible();
+  // A mock test before a test centre is chosen: the picker, and the chosen centre opens for it.
+  await page.locator('#drive-actions .learn-row',{hasText:'Mock test'}).click();
+  await expect(page.locator('#drive-query')).toBeVisible();
   await page.click('#drive-browser summary >> text=A–D');
   await page.click('#drive-browser button:has(b:text-is("Brentwood (London)"))');
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:120_000});
+  await expect(page.locator('#exercise-back')).toHaveText('← Drive');
+  await page.click('#exercise-back');
   await expect(page.locator('#drive-centre-name')).toHaveText('Brentwood (London)');
-  const rows=page.locator('#drive-actions .learn-row b');
-  await expect(rows).toHaveText(['Mock test','Free drive','Brentwood route 1','Brentwood route 2']);
+  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Brentwood route 1','Brentwood route 2','Scenarios']);
   await page.screenshot({path:testInfo.outputPath('g48-centre.png')});
   // Kept: still there after a reload.
   await page.reload();

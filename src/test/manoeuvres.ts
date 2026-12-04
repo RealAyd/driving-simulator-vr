@@ -134,6 +134,8 @@ export class Manoeuvre{
   /** What the emergency stop is waiting for (diagnostics). */
   waiting='';
 
+  /** Not asked for after all: nowhere suitable came up (no parked car to park behind, no clear straight). */
+  skipped=false;
   constructor(readonly kind:ManoeuvreKind,private readonly input:ManoeuvreInput){}
 
   private fault(rule:string,severity:ManoeuvreFault['severity'],text:string,coach:string){
@@ -225,7 +227,7 @@ export class Manoeuvre{
           this.go('stopping');
         }else if(this.since>45){
           // Nowhere suitable for a long while: not asked on this drive.
-          this.notes.push('The emergency stop was not asked for: no clear straight came up.');this.done=true;
+          this.notes.push('The emergency stop was not asked for: no clear straight came up.');this.skipped=this.done=true;
         }
         return;
       }
@@ -357,7 +359,7 @@ export class Manoeuvre{
     switch(this.phase){
       case 'start':{
         this.target=Manoeuvre.parkingTarget(this.input.location,this.input.parked,l);
-        if(!this.target){this.notes.push('Parallel parking was not asked for: no parked car with room behind it on this road.');this.done=true;return}
+        if(!this.target){this.notes.push('Parallel parking was not asked for: no parked car with room behind it on this road.');this.skipped=this.done=true;return}
         this.input.say(PARK_ASK);
         const t=this.target,half=roadHalfWidth(t.road);
         // Assisted: alongside the parked car, then reversing in behind it on an S-curve to the kerb.
