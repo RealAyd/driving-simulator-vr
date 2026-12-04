@@ -1,4 +1,4 @@
-import {Color3,CreatePlane,FreeCamera,Frustum,Matrix,RenderTargetTexture,StandardMaterial,Vector3,type AbstractMesh,type Camera,type Mesh,type Scene,type TransformNode} from '../engine/babylon';
+import {Color3,CreatePlane,DynamicTexture,FreeCamera,Frustum,Matrix,RenderTargetTexture,StandardMaterial,Vector3,type AbstractMesh,type Camera,type Mesh,type Scene,type TransformNode} from '../engine/babylon';
 import {localToWorld,type Pose} from '../contracts';
 import type {QualityProfile} from '../engine/quality';
 
@@ -8,12 +8,28 @@ const MOUNT={x:0,y:1.05,z:2.05},TILT=.5;
 const FOV_ACROSS=110,ASPECT=16/9;
 /** It sees the bay round the car, not the town. */
 const RANGE=30;
+/** The guide lines, as a car's camera draws them: across at these distances behind the bumper (m; red, amber,
+ * green), and the car's width out to the last of them. The bumper is this far behind the camera (m). */
+export const GUIDE_LINES=[.5,1,2] as const;
+const GUIDE_COLOURS=['#ef4444','#f59e0b','#22c55e'],GUIDE_HALF_WIDTH=.9,BUMPER=.1;
+
+/**
+ * Where a point on the ground shows in the picture (0..1 across from the left and down from the top, as the
+ * camera sees it, before the picture is mirrored): `right` metres from the middle of the car, `back` metres behind
+ * the bumper.
+ */
+export function guidePoint(right:number,back:number):{u:number;v:number}{
+  const across=FOV_ACROSS*Math.PI/180,t=Math.tan(across/2)/ASPECT,d=BUMPER+back;
+  const depth=MOUNT.y*Math.sin(TILT)+d*Math.cos(TILT),up=d*Math.sin(TILT)-MOUNT.y*Math.cos(TILT);
+  return {u:.5+right/(depth*t*ASPECT)/2,v:.5-up/(depth*t)/2};
+}
 
 /**
  * The reversing camera (parking in a bay, in reverse): a small picture on the right of the screen, as a car's
- * screen shows it (mirrored, as the door mirrors are). It costs a render of what is within 30 m behind the car, at a
- * small size, every other frame on a phone, and only while shown: in the raised view behind the car (the usual one
- * for the bay parks) the three mirrors are off, so it costs less than the mirrors do from the driver's seat.
+ * screen shows it (mirrored, as the door mirrors are), with its distance lines. It costs a render of what is within
+ * 30 m behind the car, at a small size, every other frame on a phone, and only while shown: in the raised view behind
+ * the car (the usual one for the bay parks) the three mirrors are off, so it costs less than the mirrors do from the
+ * driver's seat. The lines are a texture drawn once.
  */
 export class RearCamera{
   private readonly texture:RenderTargetTexture;
@@ -55,6 +71,13 @@ export class RearCamera{
     frameMat.disableLighting=true;frameMat.emissiveColor=new Color3(.04,.06,.1);frameMat.diffuseColor=Color3.Black();frameMat.backFaceCulling=false;
     const frame=CreatePlane('mirror-rear-camera-frame',{width:ASPECT+.08,height:1.08},scene);
     frame.material=frameMat;frame.parent=this.screen;frame.position.z=-.002;frame.renderingGroupId=3;frame.isPickable=false;
+    // The guide lines over the picture: drawn once, a plane in front of it.
+    const guides=new DynamicTexture('rear-camera-guides',{width:512,height:288},scene,true);
+    drawGuides(guides);
+    const guideMat=new StandardMaterial('rear-camera-guides',scene);
+    guideMat.disableLighting=true;guideMat.emissiveTexture=guides;guideMat.opacityTexture=guides;guideMat.diffuseColor=Color3.Black();guideMat.backFaceCulling=false;
+    const guide=CreatePlane('mirror-rear-camera-guides',{width:ASPECT,height:1},scene);
+    guide.material=guideMat;guide.parent=this.screen;guide.position.z=.002;guide.renderingGroupId=3;guide.isPickable=false;
     this.screen.setEnabled(false);
   }
 
@@ -84,4 +107,27 @@ export class RearCamera{
     this.screen.position.set(across-w/2-gap,half-h/2-.32*half,-1);
   }
   dispose():void{this.show(false);this.screen.dispose(false,true);this.texture.dispose();this.camera.dispose()}
+}
+
+/** The guide lines: the car's width (fading as it goes back) and the distance lines across it. */
+function drawGuides(texture:DynamicTexture){
+  const ctx=texture.getContext() as CanvasRenderingContext2D,{width:w,height:h}=texture.getSize();
+  ctx.clearRect(0,0,w,h);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const at=(right:number,back:number)=>{const p=guidePoint(right,back);return [p.u*w,p.v*h] as const};
+  const far=GUIDE_LINES[GUIDE_LINES.length-1]!;
+  GUIDE_LINES.forEach((d,i)=>{
+    const from=i?GUIDE_LINES[i-1]!:0,colour=GUIDE_COLOURS[i]!;
+    ctx.strokeStyle=colour;ctx.lineWidth=5;
+    for(const side of [-1,1]){
+      ctx.beginPath();ctx.moveTo(...at(side*GUIDE_HALF_WIDTH,from));ctx.lineTo(...at(side*GUIDE_HALF_WIDTH,d));ctx.stroke();
+    }
+    // Across: a short tick in from each side (the middle left clear to see).
+    const tick=GUIDE_HALF_WIDTH*.45;
+    ctx.lineWidth=d===far?4:6;
+    for(const side of [-1,1]){
+      ctx.beginPath();ctx.moveTo(...at(side*GUIDE_HALF_WIDTH,d));ctx.lineTo(...at(side*(GUIDE_HALF_WIDTH-tick),d));ctx.stroke();
+    }
+  });
+  texture.update();
 }

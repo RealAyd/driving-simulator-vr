@@ -407,7 +407,10 @@ body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-ce
 
 .dp-head{padding-right:34px}
 #hud #decision-panel .dp-minimise{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px}
-#skip-ahead,#watch-skip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;z-index:5}
+#skip-ahead,#watch-bar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5}
+#skip-ahead,#watch-bar .hud-panel{padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer}
+#watch-bar{display:flex;gap:10px}#watch-bar[hidden]{display:none}#watch-bar .hud-panel{position:static}
+#watch-speed{font-variant-numeric:tabular-nums}#watch-speed[aria-pressed="true"]{background:#0f766e;border-color:var(--accent)}
 #skip-fade{position:absolute;inset:0;background:#05070d;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}#skip-fade.on{opacity:1}
 #decision-expand{position:absolute;left:var(--sl);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:0 14px 14px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 #decision-expand[hidden]{display:none}
@@ -1306,7 +1309,7 @@ start();
   <div id="hud-task" role="status" aria-live="polite" hidden></div>
   <div id="hud-bay" class="hud-pill" role="status" hidden></div>
   <div id="hud-ref" class="hud-pill" role="status" hidden></div>
-  <button id="watch-skip" class="hud-panel" type="button" hidden>Your turn <span aria-hidden="true">››</span></button>
+  <div id="watch-bar" hidden><button id="watch-speed" class="hud-panel" type="button" aria-pressed="false">2×</button><button id="watch-skip" class="hud-panel" type="button">Your turn <span aria-hidden="true">››</span></button></div>
   <div id="hud-turn" role="status" hidden>Your turn</div>
   <button id="skip-ahead" class="hud-panel" type="button" hidden>Skip ahead <span aria-hidden="true">››</span></button>
   <div id="skip-fade" aria-hidden="true" hidden></div>
