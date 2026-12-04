@@ -180,6 +180,10 @@ export class SteeringAssist{
     // Coarse (every quarter turn of the input), then halving either side of the best: 13 tries.
     let best=0,bestCost=Infinity;
     for(let i=-4;i<=4;i++){const u=i/4,c=cost(u);if(c<bestCost){bestCost=c;best=u}}
+    // (And small turns of the wheel from where it is: with only the coarse tries, the best flipped from one step to the
+    // next and the wheel twitched a degree or two back and forth several times a second (Brentwood 1: 363 quick
+    // reversals in a drive; with these, 56, the line kept as well).
+    {const u0=this.wheelAngle/limit;for(const du of [0,-1/32,1/32,-1/16,1/16]){const u=u0+du;if(u<-1||u>1)continue;const c=cost(u);if(c<bestCost){bestCost=c;best=u}}}
     for(const step of [.125,.0625]){
       const around=best;
       for(const u of [around-step,around+step]){if(u<-1||u>1)continue;const c=cost(u);if(c<bestCost){bestCost=c;best=u}}

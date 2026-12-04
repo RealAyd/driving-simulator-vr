@@ -105,6 +105,8 @@ const WAVE_AFTER=8;
 const ACTOR_KNOT=8;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
 const LEAD_CLEAR=60;
+/** Stood this long (s) at red lights no challenge is about: they change for the car. */
+const RED_WAIT=12;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
 /** Held by one standing background road user this long (seconds), whatever it waits for, it turns off. */
@@ -266,7 +268,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.clearing=0;
+    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
     this.standing.clear();this.standAt.clear();this.actorStand.clear();
   }
 
@@ -282,7 +284,7 @@ export class DecisionRunner{
   /** From the start (the whole test), or practising one challenge. The car must already be at `startPose`. */
   begin(only:number|null=null):void{
     this.only=only;this.challenge=only??0;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;
+    this.phase='drive';this.released=false;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
@@ -739,7 +741,17 @@ export class DecisionRunner{
     const c=this.phase==='finished'?null:this.inHand().find(x=>x.lights&&s>=from(x))??null;
     // (Driving back to the centre, nothing left to decide: lights the car comes to are held green for it, rather than it
     // standing through a long cycle at a big junction.)
-    const at=c?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):null);
+    // (Stood at red lights that no challenge is about, a while: they change for the car, rather than it standing through
+    // a long cycle with nothing to decide (Cardiff's Ty Glas Road lights, 38 s). Held green until it is past them.)
+    const car=this.scene.car();
+    if(!c&&!this.ending&&this.phase==='drive'){
+      // (Or queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
+      const ahead=this.heldBy.match(/^traffic (\S+)$/)?.[1],queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
+      this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
+      if(this.redWait>RED_WAIT&&!this.greenAt)this.greenAt=this.stopAhead(RETURN_LIGHTS);
+    }
+    if(this.greenAt&&car.speed>1){const ahead=this.stopAhead(RETURN_LIGHTS);if(!ahead||ahead.x!==this.greenAt.x||ahead.z!==this.greenAt.z){this.greenAt=null;this.redWait=0}}
+    const at=c?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
     const red=!!c&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
     const aspect=red?'red':c?.lightsAll?'all-green':'green',key=at?`${at.x},${at.z},${aspect}`:'';
     if(key===this.heldKey)return;
@@ -747,6 +759,9 @@ export class DecisionRunner{
     this.scene.holdLights?.(at,aspect);
   }
   private heldKey='';
+  private redWait=0;
+  /** Lights changed for the car after a long wait at red (RED_WAIT), held green until it is past them. */
+  private greenAt:Vec2|null=null;
 
   /** The stop line of the next traffic lights on the car's way within `reach` metres (for the car's direction), or null. */
   private stopAhead(reach:number):Vec2|null{
