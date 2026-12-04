@@ -72,7 +72,8 @@ import {sweepFor,sweepPlan,type SweepUser} from '../cockpit/lookAround';
 import {ObservationTracker,type ObservationSource,type ObservationTarget} from '../cockpit/observation';
 import {DriverHead} from '../cockpit/seat';
 import {applyPose,configureScene,groundAt,onGround,setGround} from '../engine/babylonAdapter';
-import {Camera,Engine,FreeCamera,Matrix,Scene,TransformNode,Vector3} from '../engine/babylon';
+import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} from '../engine/babylon';
+import {BodyMotion} from '../cockpit/bodyMotion';
 import {FixedStepClock} from '../engine/clock';
 import {PerfProbe} from '../engine/perfProbe';
 import {pickQualityProfile} from '../engine/quality';
@@ -2746,6 +2747,14 @@ export async function boot():Promise<void>{
   /** Diagnostics: render every mirror every frame, seen or not (to measure what each mirror shows). */
   let allMirrorsLive=false;
   let glance=FORWARD_GLANCE;
+  // The car's body on its springs (cockpit/bodyMotion.ts): the cabin and the driver's view tip and lean together, so
+  // the world outside moves, not the dashboard. Not in a headset (the view must follow the head alone).
+  const BODY_KEY='dp-body-motion';
+  const body=new BodyMotion();
+  const bodyToggle=byId<HTMLInputElement>('body-toggle');
+  bodyToggle.checked=(()=>{try{return localStorage.getItem(BODY_KEY)!=='off'}catch{return true}})();
+  bodyToggle.addEventListener('change',()=>{try{localStorage.setItem(BODY_KEY,bodyToggle.checked?'on':'off')}catch{/* this visit only */}body.reset()});
+  const tiltM=new Matrix(),tiltQ=new Quaternion();
   // Behind-the-car view: a camera following the car, for getting a feel for its position on the road. Not a driver's
   // view: the head (and so observations) stays in the driver's seat, and the results say how long it was used.
   let behind=false,behindSeconds=0;
@@ -2979,6 +2988,9 @@ export async function boot():Promise<void>{
     const alpha=session.state==='running'?clock.alpha:1;
     const flat=vehicle.interpolatedPose(alpha);
     applyPose(vehicleNode,flat);
+    if(session.state==='running')body.update(dt,vehicle.state.speed,flat.heading);else if(session.state!=='paused')body.reset();
+    const tilted=bodyToggle.checked&&!viewer.active&&!overhead;
+    vehicleNode.rotation.x=tilted?-body.pitch:0;vehicleNode.rotation.z=tilted?-body.roll:0;
     // The cameras and mirrors go where the car is drawn: on the ground.
     const pose=onGround(flat);
     if(viewer.active)updateViewer(dt,pose);
@@ -3005,9 +3017,20 @@ export async function boot():Promise<void>{
     }else{
       // (Level, not glancing down at the road just ahead: a held view, a headset, or a decision framed from the seat.)
       glance+=Math.max(-dt*.5,Math.min(dt*.5,(heldView||viewer.active?0:FORWARD_GLANCE)-glance));
-      const across=Math.hypot(look.x,look.z);
-      camera.position.set(eye.x,eye.y,eye.z);
-      camera.setTarget(new Vector3(eye.x+look.x,eye.y+look.y-Math.tan(glance)*across,eye.z+look.z));
+      if(tilted){
+        // From the seat as the cabin is tipped: the eye, the look (and its glance down) and the up all in the car's frame.
+        const w=vehicleNode.computeWorldMatrix(true),p=head.pitch-glance,cp=Math.cos(p);
+        const e=Vector3.TransformCoordinates(new Vector3(head.seat.eye.x,head.seat.eye.y,head.seat.eye.z),w);
+        const d=Vector3.TransformNormal(new Vector3(Math.sin(head.yaw)*cp,Math.sin(p),-Math.cos(head.yaw)*cp),w);
+        const up=Vector3.TransformNormal(Vector3.Up(),w);
+        camera.position.copyFrom(e);camera.setTarget(e.add(d));
+        // (setTarget keeps the camera level: its roll comes from the cabin's up.)
+        Matrix.LookAtRHToRef(e,e.add(d),up,tiltM);tiltM.invert();Quaternion.FromRotationMatrixToRef(tiltM,tiltQ);tiltQ.toEulerAnglesToRef(camera.rotation);
+      }else{
+        const across=Math.hypot(look.x,look.z);
+        camera.position.set(eye.x,eye.y,eye.z);
+        camera.setTarget(new Vector3(eye.x+look.x,eye.y+look.y-Math.tan(glance)*across,eye.z+look.z));
+      }
     }
     // From behind, the learner's car is drawn with a car model (wheels turning) in place of the plain body box.
     if(learnerBody){
@@ -3149,7 +3172,9 @@ gap:decision.runner.judged(),gapShown,
     holdView:(view:ViewTarget|null)=>holdView(view,'touch'),
     /** Diagnostics: stop simulation time while views can still be turned, to compare views at one instant. */
     freezeTime:(frozen:boolean)=>{if(session.state==='running')frozen?clock.pause():clock.resume()},
-    camera:()=>({position:camera.position.asArray(),forward:camera.getForwardRay(1).direction.asArray()}),
+    camera:()=>({position:camera.position.asArray(),forward:camera.getForwardRay(1).direction.asArray(),up:camera.upVector.asArray()}),
+    /** The car body on its springs now (radians: pitch positive nose down, roll positive leaning right). */
+    body:()=>({pitch:body.pitch,roll:body.roll}),
     events:()=>events.events.map(e=>({...e})),
     simTime:()=>clock.time,
     sound:()=>sound.stats,
