@@ -44,7 +44,8 @@ export const DRIVE_TOUR:readonly TourStep[]=[
   {target:'#hud-controls-toggle',title:'Car controls',text:'Headlights, main beam, fog light, wipers and washers, demisters, horn and window. The examiner’s “show me” question asks you to use one of these.'},
   {target:'#hud-task-toggle',title:'Task',text:'Repeats the last instruction from the examiner or instructor, spoken and on screen.'},
   {target:'#hud-sound',title:'Sound',text:'Engine, traffic and the spoken directions. Turn it off and directions are still shown on screen.'},
-  {target:'#hud-behind',title:'Camera',text:'Switch between the driver’s seat and a view from behind the car (practice only; the driver’s view is what you see on test).'},
+  {target:'#hud-behind',title:'Camera',text:'Switch between the driver’s seat and a view from behind the car (practice only; the driver’s view is what you see on test). Bay parking starts in it, from above, with the bay to park in shown in green and a green pin where to stop or turn. Drag to swing round the car; 360° observation looks from the driver’s seat and comes back.'},
+  {target:'#hud-bay',title:'In the bay',text:'How far the car is from each side line of the bay, and how far off straight. Green: inside both lines and within 12°, as the examiner wants it. Amber: on or over a line, or crooked.'},
   {target:'#hud-fullscreen',title:'Full screen',text:'Use the whole phone screen.'},
   {target:'#hud-pause',title:'Pause',text:'Pause, restart, or end the drive and see your report.'},
   {target:'#hud-tutorial',title:'See this again',text:'Tap ? at any time to replay this tour.'}

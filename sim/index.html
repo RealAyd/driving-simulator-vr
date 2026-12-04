@@ -611,6 +611,12 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 .map-key{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:12.5px;color:#292524}
 .map-key b{display:inline-block;min-width:1.6em}
 .map-key .key-minor b{color:#ea580c}.map-key .key-serious b{color:#dc2626}.map-key .key-dangerous b{color:#7f1d1d}
+#hud-bay{position:absolute;left:50%;top:calc(var(--st) + 52px);transform:translateX(-50%);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;
+  padding:6px 14px;border-radius:999px;background:rgba(180,110,10,.9);color:#fff;border:1px solid rgba(255,255,255,.25)}
+#hud-bay.good{background:rgba(22,150,80,.92)}
+/* Behind the car (no interior mirror to keep clear): the task under the top bar and the view label, not between them. */
+body.behind #hud-task{top:calc(var(--st) + 52px);max-width:calc(100vw - 2 * (var(--sr) + 64px))}
+body.behind #hud-bay{top:calc(var(--st) + 98px)}
 #hud-flash{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:150px;height:150px;display:grid;place-items:center;
   background:#d4202a;color:#fff;font:900 40px/1 system-ui,sans-serif;letter-spacing:.04em;border:6px solid #fff;outline:3px solid #d4202a;
   clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);z-index:5;pointer-events:none}
@@ -1288,6 +1294,7 @@ start();
   <div id="hud-status"></div>
   <div id="hud-credit" hidden></div>
   <div id="hud-task" role="status" aria-live="polite" hidden></div>
+  <div id="hud-bay" class="hud-pill" role="status" hidden></div>
   <button id="skip-ahead" class="hud-panel" type="button" hidden>Skip ahead <span aria-hidden="true">››</span></button>
   <div id="skip-fade" aria-hidden="true" hidden></div>
   <div id="hud-tip" role="status" aria-live="polite" hidden><span id="hud-tip-text"></span><button id="hud-tip-close" type="button" aria-label="Close the tip">×</button></div>

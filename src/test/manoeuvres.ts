@@ -1,5 +1,6 @@
-import type {Location,Road,Vec2} from '../contracts';
-import {judgeAngle,judgeKerbGap} from '../examiner/rules';
+import type {Bay,Location,Road,Vec2} from '../contracts';
+import {BAY_CORRECTIONS_ALLOWED,judgeAngle,judgeBay,judgeKerbGap} from '../examiner/rules';
+import {BAY_TURN,aislePosition,bayFit,bayPaths,freeBays,type BayFit} from '../world/carPark';
 import {pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {judgeMoveOff,judgeTurn,type Look} from '../assessment/routine';
 import {junctionPoints} from './pullUp';
@@ -19,11 +20,20 @@ import {routeLanePath} from './routePath';
  * - Parallel park: alongside the car ahead, then reverse in behind it within about two car lengths, parallel to and
  *   close to the kerb; a look round before reversing and looks while reversing.
  *
+ * - Forward bay park (a car park): drive forwards into a marked bay, within the lines and straight, then reverse out
+ *   into the aisle with a look all round before and while reversing.
+ * - Reverse bay park: drive past the bay, then reverse into it, within the lines and straight; a look round before
+ *   reversing and looks while reversing; then a look all round before driving out.
+ *
  * The examiner hands control here and back (examiner.ts); the faults go to the marking and the instructor.
  */
 
-export type ManoeuvreKind='emergency-stop'|'pull-up-right'|'parallel-park';
-export const MANOEUVRE_NAMES:Readonly<Record<ManoeuvreKind,string>>={'emergency-stop':'Emergency stop','pull-up-right':'Pulling up on the right and reversing','parallel-park':'Parallel parking'};
+export type ManoeuvreKind='emergency-stop'|'pull-up-right'|'parallel-park'|'forward-bay'|'reverse-bay';
+export const MANOEUVRE_NAMES:Readonly<Record<ManoeuvreKind,string>>={'emergency-stop':'Emergency stop','pull-up-right':'Pulling up on the right and reversing','parallel-park':'Parallel parking',
+  'forward-bay':'Forward bay park','reverse-bay':'Reverse bay park'};
+/** The bay parks (in a car park): asked for at once, from a standstill in the aisle. */
+export const BAY_KINDS:readonly ManoeuvreKind[]=['forward-bay','reverse-bay'];
+export const isBayPark=(k:ManoeuvreKind)=>BAY_KINDS.includes(k);
 export interface ManoeuvreFault{rule:string;severity:'minor'|'serious'|'dangerous';text:string;
   /** What the instructor says about it ("Next time, …"). */
   coach:string}
@@ -44,7 +54,13 @@ export interface ManoeuvreInput{
   /** Shown big on screen at once (the emergency stop's "Stop!", for a muted phone too). */
   flash?(text:string):void;
   /** Paths for assisted steering during the manoeuvre (forwards, and for reversing); null: the route's. */
-  setPath?(forward:Vec2[]|null,reverse:Vec2[]|null):void;
+  setPath?(forward:Vec2[]|null,reverse:Vec2[]|null,
+    /** Reversing round a tight turn (into or out of a bay): the assistance aims nearer behind the car. */
+    tight?:boolean):void;
+  /** Shown on screen only, not spoken (a sentence with no recorded clip). */
+  show?(text:string):void;
+  /** The bay to park in (highlighted in practice), and null once done. */
+  target?(bay:Bay|null):void;
 }
 
 // What the examiner says (also in the recorded voice's sentence list).
@@ -55,7 +71,9 @@ export const MOVE_OFF_WORDS='When you\'re ready: mirrors, look over your right s
 export const MANOEUVRE_BRIEFING:Readonly<Record<ManoeuvreKind,{say:string;notes:readonly number[]}>>={
   'emergency-stop':{say:'Today we\'ll practise the emergency stop. First I\'ll ask you to pull up on the left; then, when I say stop, stop as quickly and safely as you can.',notes:[1]},
   'pull-up-right':{say:'Today we\'ll practise pulling up on the right and reversing. I\'ll ask you to pull up on the right soon after we move off.',notes:[3,2]},
-  'parallel-park':{say:'Today we\'ll practise parallel parking. I\'ll ask you to park behind a car at the kerb as soon as there is one.',notes:[2]}
+  'parallel-park':{say:'Today we\'ll practise parallel parking. I\'ll ask you to park behind a car at the kerb as soon as there is one.',notes:[2]},
+  'forward-bay':{say:'Today we\'ll practise forward bay parking in a car park: into the green bay, then reversing out.',notes:[2]},
+  'reverse-bay':{say:'Today we\'ll practise reverse bay parking in a car park: past the green bay, then reversing into it.',notes:[2]}
 };
 export const STOP_BRIEFING='Shortly, I\'ll ask you to carry out an emergency stop. When I say stop, stop the car as quickly and safely as you can, as if a child had run out. Move off when you\'re ready.';
 export const STOP_NOW='Stop!';
@@ -65,6 +83,23 @@ export const RIGHT_REVERSE='Now reverse for about two car lengths, keeping reaso
 export const RIGHT_DONE='Thank you. Rejoin the traffic and carry on along the road when you\'re ready.';
 export const PARK_ASK='I\'d like you to park behind the car ahead. Pull up alongside it, then reverse in behind it, within about two car lengths, reasonably close to the kerb.';
 export const PARK_DONE='Thank you. Move off when you\'re ready.';
+// The bay parks' requests: on screen only (no recorded clip yet; the phone's own voice can stall the rest on iPhone).
+export const FORWARD_BAY_ASK='Drive forwards into the green bay.';
+export const FORWARD_BAY_OUT='Now reverse out into the aisle.';
+export const REVERSE_BAY_ASK='Stop by the green pin, then reverse into the bay.';
+/** Spoken (recorded): parked forwards, before the request to reverse out (shown). */
+export const BAY_THANKS='Thank you.';
+/** Shown, not spoken: no clip of them yet. */
+export const BAY_SHOWN:readonly string[]=[FORWARD_BAY_ASK,FORWARD_BAY_OUT,REVERSE_BAY_ASK];
+/** The bay parks' coaching lines with no recorded clip: shown after "Next time," rather than spoken. */
+export const BAY_COACHING:readonly string[]=[
+  'check the mirror on the side of the bay before you turn in',
+  'drive right into the bay',
+  'finish between the lines of the bay',
+  'reverse right into the bay',
+  'straighten up so the car is square in the bay',
+  'take it slowly so you need fewer corrections'
+];
 /** What the instructor says after a manoeuvre with a fault ("Next time, …"): every coaching line used below. */
 export const MANOEUVRE_COACHING:readonly string[]=[
   'brake as soon as I say stop',
@@ -141,6 +176,18 @@ export class Manoeuvre{
   private junctions:Vec2[]|null=null;
   /** What the emergency stop is waiting for (diagnostics). */
   waiting='';
+  /** The bay parks: the bay, the way along the aisle the car came, and the changes of direction so far. */
+  bay:Bay|null=null;
+  private along:1|-1=1;
+  corrections=0;
+  private lastDir=0;
+  private turnedIn=false;
+  /** Where the car is in the bay now (null: no bay, or not a bay park). */
+  fit():BayFit|null{
+    if(!this.bay)return null;
+    const l=this.input.learner();
+    return bayFit(this.bay,l,HALF_WIDTH,CAR_LENGTH/2);
+  }
 
   /** Not asked for after all: nowhere suitable came up (no parked car to park behind, no clear straight). */
   skipped=false;
@@ -187,6 +234,7 @@ export class Manoeuvre{
       case 'emergency-stop':return this.emergencyStop(l,k,now,dt);
       case 'pull-up-right':return this.pullUpRight(l,k,now);
       case 'parallel-park':return this.parallelPark(l,k,now);
+      case 'forward-bay':case 'reverse-bay':return this.bayPark(l,now);
     }
   }
 
@@ -421,4 +469,117 @@ export class Manoeuvre{
         return;
     }
   }
+
+  /** The free bay to park in: the practice bay if it is free, else the nearest free bay ahead with room to turn in. */
+  static bayTarget(location:Location,parked:readonly Vec2[],l:{x:number;z:number;heading:number},kind:ManoeuvreKind):Bay|null{
+    const free=freeBays(location.bays,parked);
+    const fits=(b:Bay)=>{const p=aislePosition(b,l);const ahead=-p.v*p.along;return p.u<-3&&p.u>-7&&ahead>(kind==='reverse-bay'?6:9)&&ahead<45};
+    const practice=free.find(b=>b.practice&&fits(b));
+    if(practice)return practice;
+    return free.filter(fits).sort((a,b)=>{const pa=aislePosition(a,l),pb=aislePosition(b,l);return -pa.v*pa.along-(-pb.v*pb.along)})[0]??null;
+  }
+
+  /** Counts the changes between forwards and reverse (shuffles) from when it is called. */
+  private trackDirection(l:ManoeuvreLearner){
+    const d=l.speed>.25?1:l.speed<-.25?-1:0;
+    if(d!==0){if(this.lastDir!==0&&d!==this.lastDir)this.corrections++;this.lastDir=d}
+  }
+
+  /** The finished position in the bay: faults, and a note of where it ended. */
+  private judgeInBay(heading:string,rule:string){
+    const fit=this.fit()!,bay=this.bay!;
+    const cm=(m:number)=>`${Math.round(m*100)} cm`;
+    this.notes.push(`In the bay: ${cm(fit.left)} from the left line, ${cm(fit.right)} from the right, ${Math.round(fit.angle)}° off straight; ${this.corrections} correction${this.corrections===1?'':'s'}.`);
+    for(const f of judgeBay(fit,bay.width)){
+      const coach=/straight/.test(f.text)?'straighten up so the car is square in the bay':/fully in/.test(f.text)?(this.kind==='reverse-bay'?'reverse right into the bay':'drive right into the bay'):'finish between the lines of the bay';
+      this.fault(`${rule}-control`,f.severity,`${heading} – control: ${f.text}.`,coach);
+    }
+    if(this.corrections>BAY_CORRECTIONS_ALLOWED)this.fault(`${rule}-control`,'minor',`${heading} – control: ${this.corrections} corrections (shuffles) to get into the bay (up to ${BAY_CORRECTIONS_ALLOWED} allowed).`,'take it slowly so you need fewer corrections');
+  }
+
+  // ---- Bay parks (a car park) ----
+  private bayPark(l:ManoeuvreLearner,now:number){
+    const reverse=this.kind==='reverse-bay',heading=reverse?'Reverse park':'Forward park',rule=reverse?'reverse-park':'forward-park';
+    const show=(t:string)=>(this.input.show??this.input.say)(t);
+    switch(this.phase){
+      case 'start':{
+        this.bay=Manoeuvre.bayTarget(this.input.location,this.input.parked,l,this.kind);
+        if(!this.bay){this.notes.push(`${MANOEUVRE_NAMES[this.kind]} was not asked for: no free bay ahead.`);this.skipped=this.done=true;return}
+        this.along=aislePosition(this.bay,l).along;
+        const p=bayPaths(this.bay,l,CAR_LENGTH/2,this.along);
+        this.input.target?.(this.bay);
+        show(reverse?REVERSE_BAY_ASK:FORWARD_BAY_ASK);
+        this.askedAt=now;this.moveOffFrom=now;
+        if(reverse){this.input.setPath?.(p.passBay,p.reverseIn,true);this.go('approach')}
+        else{this.input.setPath?.(p.forwardIn,null);this.go('in')}
+        return;
+      }
+      // Forward: into the bay, then reversing out.
+      case 'in':{
+        const fit=this.fit()!;
+        this.trackDirection(l);
+        if(!this.turnedIn&&fit.inside>-2.5){
+          this.turnedIn=true;
+          const side=this.along<0?'right':'left';
+          if(!this.lookedSince(this.askedAt-3,[`${side}-door`,`${side}-shoulder`]))this.fault(`${rule}-observation`,'minor',`${heading} – observation: no check of the ${side} mirror before turning into the bay.`,'check the mirror on the side of the bay before you turn in');
+        }
+        if(this.stillFor>1.5&&fit.inside>-.3||this.stillFor>6&&fit.inside>-2){
+          this.judgeInBay(heading,rule);
+          this.input.say(BAY_THANKS);show(FORWARD_BAY_OUT);
+          this.input.setPath?.(null,bayPaths(this.bay!,l,CAR_LENGTH/2,this.along).reverseOut(l),true);
+          this.lastDir=0;this.go('out');
+        }
+        return;
+      }
+      case 'out':{
+        // (Standing still is counted from here: however long the look round before it.)
+        if(l.speed<-.2&&!this.reverseFrom){
+          this.reverseFrom={along:0,time:now};this.stillFor=0;
+          // (DVSA: reversing out of a bay without looking round is serious: people walk behind parked cars.)
+          if(!this.lookedSince(now-6,['left-shoulder','right-shoulder']))this.fault(`${rule}-observation`,'serious',`${heading} – observation: reversed out of the bay without looking round over the shoulders.`,'look all round before you reverse, over both shoulders');
+        }
+        this.watchReversing(l);
+        if(this.reverseFrom&&this.stillFor>1.5&&this.fit()!.inside<-1.5){
+          if(this.looksMissed)this.fault(`${rule}-observation`,'minor',`${heading} – observation: not looking round while reversing out.`,'keep looking all round while you reverse');
+          this.notes.push('Reversed out of the bay into the aisle.');
+          this.input.setPath?.(null,null);this.input.target?.(null);this.done=true;
+        }
+        return;
+      }
+      // Reverse: past the bay, stop, reverse in, then drive out.
+      case 'approach':{
+        const p=aislePosition(this.bay!,l),past=p.v*this.along;
+        // (How far past the bay's middle line the car is, and where to stop: the diagnostics show it.)
+        this.waiting=`past ${past.toFixed(2)} m, stop at ${(BAY_TURN+.6).toFixed(1)} m`;
+        if(this.stillFor>1&&past>.5){
+          this.stoppedAt=now;this.lastDir=0;
+          // (From where the car stopped: a little short of the place or past it.)
+          this.input.setPath?.(null,bayPaths(this.bay!,l,CAR_LENGTH/2,this.along).reverseInFrom(l),true);
+          this.go('reverse');
+        }
+        else if(past>BAY_PAST_LIMIT){this.notes.push('Drove on past the bay without reversing into it.');this.input.setPath?.(null,null);this.input.target?.(null);this.done=true}
+        return;
+      }
+      case 'reverse':{
+        if(l.speed<-.2&&!this.reverseFrom){
+          this.reverseFrom={along:0,time:now};this.stillFor=0;
+          if(!this.lookedSince(now-6,['left-shoulder','right-shoulder']))this.fault(`${rule}-observation`,'minor',`${heading} – observation: no look round (over the shoulders) before reversing.`,'look all round before you reverse, over both shoulders');
+        }
+        if(this.reverseFrom)this.trackDirection(l);
+        this.watchReversing(l);
+        const fit=this.fit()!;
+        if(this.reverseFrom&&(this.stillFor>2&&fit.inside>-1||this.stillFor>6)){
+          this.judgeInBay(heading,rule);
+          if(this.looksMissed)this.fault(`${rule}-observation`,'minor',`${heading} – observation: not looking round while reversing.`,'keep looking all round while you reverse');
+          this.input.say(PARK_DONE);this.moveOffFrom=now;this.input.setPath?.(null,null);this.input.target?.(null);this.go('after');
+        }
+        return;
+      }
+      case 'after':
+        if(l.speed>.5){this.judgeMovingOff('parking');this.done=true}
+        return;
+    }
+  }
 }
+/** Driven on this far past the bay (m) without reversing: the reverse bay park is given up. */
+const BAY_PAST_LIMIT=25;

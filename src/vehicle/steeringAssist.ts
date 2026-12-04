@@ -139,7 +139,10 @@ export class SteeringAssist{
 
   /** A path to follow while reversing (a manoeuvre): points in the order the car goes over them. */
   private reversePath:SteeringAssist|null=null;
-  setReversePath(path:Vec2[]|null):void{this.reversePath=path&&path.length>1?new SteeringAssist(path,this.params):null}
+  /** How far behind the car (m, at a standstill) reversing aims along the reverse path: nearer follows a tight turn
+   * more closely (a bay), further is steadier along a kerb. */
+  private reverseLookahead=2.5;
+  setReversePath(path:Vec2[]|null,lookahead=2.5):void{this.reversePath=path&&path.length>1?new SteeringAssist(path,this.params):null;this.reverseLookahead=lookahead}
   get canReverse():boolean{return !!this.reversePath}
 
   /**
@@ -149,7 +152,7 @@ export class SteeringAssist{
   steerReverse(pose:Pose,speed:number):number{
     const r=this.reversePath;
     if(!r||speed>-.2)return 0;
-    const v=Math.abs(speed),lookahead=Math.max(2.5,2.5+.5*v);
+    const v=Math.abs(speed),lookahead=Math.max(this.reverseLookahead,this.reverseLookahead+.5*v);
     const target=r.pointAt(r.progress(pose.position.x,pose.position.z)+lookahead);
     const dx=target.x-pose.position.x,dz=target.z-pose.position.z;
     // Measured from the way the car is moving (backwards).

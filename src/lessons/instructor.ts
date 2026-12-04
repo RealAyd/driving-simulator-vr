@@ -1,5 +1,5 @@
 import {judgeMoveOff,judgeTurn} from '../assessment/routine';
-import {MANOEUVRE_NAMES,type ManoeuvreFault,type ManoeuvreKind} from '../test/manoeuvres';
+import {MANOEUVRE_COACHING,MANOEUVRE_NAMES,type ManoeuvreFault,type ManoeuvreKind} from '../test/manoeuvres';
 import {IMPROVE,INFO,type Location,type Seconds,type SimEvent,type SimModule,type Vec2} from '../contracts';
 import type {EventLog} from '../app/eventLog';
 import type {ExaminerListener} from '../test/examiner';
@@ -39,6 +39,8 @@ export interface InstructorInput{
   say:(text:string)=>void;
   /** Takes back a reminder that no longer holds (not said yet: dropped; on screen: cleared). */
   unsay?:(text:string)=>void;
+  /** Shows a line without speaking it (one with no recorded clip). Without it, it is said. */
+  show?:(text:string)=>void;
   /** Reminders before junctions (mirrors, signal, lights, crossings…); off at the hardest level: feedback only. */
   reminders?:boolean;
 }
@@ -232,7 +234,10 @@ export class Instructor implements SimModule,ExaminerListener{
       this.input.say('Well done, that was good.');
     }else{
       this.improve.push(`${IMPROVE}${name}: ${faults.map(f=>f.coach).join('; ')}.${notes.length?` ${notes.join(' ')}`:''}`);
-      this.input.say(`Next time, ${faults[0]!.coach}.`);
+      // (Said when there is a clip of it; a bay park's own coaching is shown: the phone's voice can stall on iPhone.)
+      const spoken=faults.find(f=>MANOEUVRE_COACHING.includes(f.coach));
+      if(spoken)this.input.say(`Next time, ${spoken.coach}.`);
+      else (this.input.show??this.input.say)(`Next time, ${faults[0]!.coach}.`);
     }
   }
 
@@ -420,7 +425,7 @@ export class Instructor implements SimModule,ExaminerListener{
   /** The lesson report notes: what went well, what to work on. */
   notes():string[]{
     const out=[...this.good,...this.improve];
-    if(this.manoeuvres===0&&this.stops===0)out.push(`${INFO}The lesson ended before any junctions were reached.`);
+    if(this.manoeuvres===0&&this.stops===0&&out.length===0)out.push(`${INFO}The lesson ended before any junctions were reached.`);
     out.push(`${INFO}${this.input.lesson.rules}`);
     return out;
   }
