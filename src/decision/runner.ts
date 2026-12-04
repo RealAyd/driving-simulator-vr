@@ -653,10 +653,14 @@ export class DecisionRunner{
     this.scene.paused({challenge:c,stage,place,index:this.challenge,of:this.route.challenges.length});
   }
 
-  /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it). */
+  /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
+   * one waiting on one of the route's own road users (queued behind one standing where the moment shows it, it goes
+   * nowhere until after the moment; waited for, the moment came late, that road user already set going: Brentwood 2,
+   * a car queued behind the brown car standing in Mascalls Lane as the Brook Street lights turn green). */
   private trafficAhead(c:ChallengeDef):boolean{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
-    return (this.scene.traffic?.()??[]).some(q=>(q.x-car.x)*fx+(q.z-car.z)*fz>3&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
+    const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
+    return (this.scene.traffic?.()??[]).some(q=>(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
   private endWait=0;
