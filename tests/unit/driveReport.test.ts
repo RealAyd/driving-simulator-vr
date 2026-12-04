@@ -19,7 +19,7 @@ const routes=out?DECISION_ROUTES.filter(r=>!wanted||wanted.includes(r.id)):[];
       const r=await drive({},null,30,seed,route);
       const minutes=r.driven/60;
       appendFileSync(out!,JSON.stringify({route:route.id,seed,passed:r.result?.passed??null,faults:(r.result?.faults??[]).map(f=>f.ruleId),
-        minutes:+minutes.toFixed(1),weavesPerMin:+(r.reversals/Math.max(minutes,.1)).toFixed(1),
+        minutes:+minutes.toFixed(1),weavesPerMin:+(r.reversals/Math.max(minutes,.1)).toFixed(1),wheelWeavesPerMin:+(r.wheelReversals/Math.max(minutes,.1)).toFixed(1),meanOff:+r.meanOff.toFixed(2),worstOff:+r.worstOff.toFixed(2),worstOffAt:r.worstOffAt,
         closestTraffic:+r.closestTraffic.toFixed(2),closestTrafficWho:r.closestTrafficWho,closestActor:+r.closest.toFixed(2),
         touches:r.metWho,offRoadSteps:r.offRoad,offAt:r.offAt,fixedHits:r.fixedHits,redRun:r.redRun,
         longestStand:+r.longestStand.toFixed(1),standAt:r.standAt,quiet:r.pauses.flatMap(p=>p.quiet),

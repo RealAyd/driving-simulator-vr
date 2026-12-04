@@ -114,6 +114,10 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   let skips=0,driven=0;
   // Steering corrections: the wheel turned back the other way by more than a tenth of a full turn (a weave).
   let reversals=0,lastSteer=0,steerDir=0;
+  // (The front wheels' angle turning back the other way by at least a degree, moving: a correction the driver sees.)
+  let wheelReversals=0,wheelPeak=0,wheelDir=0;
+  // (How far the car strays from its planned line, moving: the most, and where.)
+  let pathIndex=0,worstOff=0,worstOffAt='',offSum=0,offSteps=0;
   for(let t=0;t<2400&&!result;t+=DT){driven=t;
     if(pending){
       const p:PausedAt=pending;pending=null;
@@ -126,6 +130,12 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     const before=car;
     const ctl=runner.controls();
     car=stepVehicle(car,ctl,LEARNER_CAR,DT);
+    {const w=car.steerAngle,d=w-wheelPeak;if(Math.abs(d)>Math.PI/180){const dir=Math.sign(d);if(wheelDir&&dir!==wheelDir&&car.speed>2)wheelReversals++;wheelDir=dir;wheelPeak=w}else if(Math.sign(d)===wheelDir&&Math.abs(w)>Math.abs(wheelPeak))wheelPeak=w}
+    if(car.speed>2&&runner.state==='drive'){
+      let best=Infinity,bi=pathIndex;
+      for(let i=Math.max(0,pathIndex-5);i<Math.min(path.length-1,pathIndex+40);i++){const a=path[i]!,b=path[i+1]!,dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((car.position.x-a.x)*dx+(car.position.z-a.z)*dz)/l2)),d=Math.hypot(a.x+dx*t-car.position.x,a.z+dz*t-car.position.z);if(d<best){best=d;bi=i}}
+      if(best<8){pathIndex=bi;offSum+=best;offSteps++;if(best>worstOff){worstOff=best;worstOffAt=`${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)}) ${car.speed.toFixed(1)} m/s`}}
+    }
     {const d=ctl.steer-lastSteer;if(Math.abs(d)>.1){const dir=Math.sign(d);if(steerDir&&dir!==steerDir&&car.speed>2)reversals++;steerDir=dir;lastSteer=ctl.steer}}
     lights.fixedUpdate(DT);
     for(const a of actors.values()){a.fixedUpdate(DT);const d=Math.hypot(a.pose.position.x-car.position.x,a.pose.position.z-car.position.z);if(a.started&&a.present&&d<closest){closest=d;closestWho=`${a.id} at ${t.toFixed(1)} s (${car.position.x.toFixed(1)}, ${car.position.z.toFixed(1)})`}}
@@ -168,7 +178,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   // (Where each road user ended up, and what held the car last: diagnostics for a drive that did not finish.)
   const final=Object.fromEntries([...actors].map(([id,a])=>[id,`(${a.pose.position.x.toFixed(1)}, ${a.pose.position.z.toFixed(1)}) ${a.started?'started':'waiting'} ${a.speed.toFixed(1)} m/s, pace ${a.pace===null?'-':a.pace.toFixed(2)}, travelled ${a.travelled.toFixed(1)}`]));
   const near=others().filter(c=>Math.hypot(c.pose.position.x-car.position.x,c.pose.position.z-car.position.z)<60).map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)}) ${c.speed.toFixed(1)} ${background!.reasons().find(x=>x.id===c.id)?.why}`);
-  return {reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
+  return {wheelReversals,worstOff,worstOffAt,meanOff:offSum/Math.max(1,offSteps),reversals,skips,driven,final,near,heldBy:runner.heldBy,result:result as DecisionRunResult|null,pauses,said,signals,closest,closestWho,offRoad,offAt,car,closestTraffic,closestTrafficWho,met,metWho,redRun,redAt,fixedHits,retired,longestStand,standAt,nearby:nearSum/Math.max(1,nearSteps),ahead:aheadSum/Math.max(1,nearSteps)};
 }
 
 export const segDistance=(a:{x:number;z:number},b:{x:number;z:number},p:{x:number;z:number})=>{
