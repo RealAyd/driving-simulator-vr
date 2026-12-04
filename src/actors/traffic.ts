@@ -296,6 +296,11 @@ export class Traffic implements SimModule{
     return dx*Math.sin(learner.pose.heading)-dz*Math.cos(learner.pose.heading)>0&&Math.hypot(dx,dz)<260;
   }
 
+  /** Going the learner's way just ahead of it (within 150 m): it leads the learner through a junction kept clear. */
+  private leadsLearner(pose:Pose,learner:{pose:Pose}):boolean{
+    const lp=learner.pose.position,dx=pose.position.x-lp.x,dz=pose.position.z-lp.z;
+    return Math.cos(pose.heading-learner.pose.heading)>.7&&dx*Math.sin(learner.pose.heading)-dz*Math.cos(learner.pose.heading)>0&&Math.hypot(dx,dz)<150;
+  }
   /** Whether a point is in a circle kept clear now (or within `margin` metres of one). */
   private inQuiet(p:Vec2,margin=0):boolean{
     return (this.options.keepClear?.()??[]).some(c=>Math.hypot(p.x-c.x,p.z-c.z)<c.radius+margin);
@@ -471,7 +476,7 @@ export class Traffic implements SimModule{
   }
 
   /** The way on at the end of a leg: a side road it turns into, or another road at the node (not straight back). */
-  private choose(leg:Leg,kind:TrafficCar['kind'],learner:{pose:Pose}):Leg|null{
+  private choose(leg:Leg,kind:TrafficCar['kind'],learner:{pose:Pose},from?:Pose):Leg|null{
     let options=this.waysOn(leg,kind);
     // Not into a road that leads nowhere (it stops at the edge of the area, where the map data ends): a car there
     // would have to vanish in view. Only when there is nothing else. (A bus, kept to the through roads, takes a side
@@ -498,6 +503,15 @@ export class Traffic implements SimModule{
       const clear=pick.filter(o=>!this.closedTo(o.road,o.dir));
       if(clear.length)pick=clear;
       else{const others=options.filter(o=>!this.closedTo(o.road,o.dir));if(others.length)pick=others;else if(!this.seen(end,learner))return null}
+    }
+    // Leading the learner into a junction kept clear (let in, as it is no part of the picture): straight on through it
+    // where it can, out of it the way it came in. Turning there, it waited in the junction (across the oncoming lane,
+    // or round a mini-roundabout for the scenario's own road user going round it) just as the learner came to the
+    // moment, in the picture (Morden 2 at Churston Drive and the Cannon Hill Lane lights, Salisbury 1 at Bishopdown).
+    if(from&&this.options.keepClear&&this.inQuiet(end)&&this.leadsLearner(from,learner)){
+      const dir=endDir(leg);
+      const ahead=pick.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
+      if(ahead.length)pick=ahead;
     }
     return pick[Math.floor(this.rand()*pick.length)]!.make();
   }
@@ -545,7 +559,7 @@ export class Traffic implements SimModule{
   }
 
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */
-  private waysOn(leg:Leg,kind:TrafficCar['kind']):Array<{road:Road;dir:1|-1;make:()=>Leg}>{
+  private waysOn(leg:Leg,kind:TrafficCar['kind']):Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>{
     const bus=kind==='bus',cycle=kind==='cycle';
     if(!leg.road)return [];
     if(leg.exit){const exit=leg.exit;return [{road:exit.road,dir:exit.dir,make:()=>this.legOf(exit.road,exit.dir,undefined,bus,cycle)}]}
@@ -578,7 +592,7 @@ export class Traffic implements SimModule{
         return cos>-UTURN_COS&&!(cos<-.5&&!!o.road.name&&o.road.name===leg.road!.name&&o.road!==leg.road);
       });
     }
-    return options.map(({road,dir,make})=>({road,dir,make}));
+    return options.map(({road,dir,at,make})=>({road,dir,...(at===undefined?{}:{at}),make}));
   }
 
   private at(leg:Leg,s:number):{x:number;z:number;dir:Vec2}{
@@ -811,9 +825,7 @@ export class Traffic implements SimModule{
       // A junction kept clear just ahead (one this car is not already in): it waits short of it until it is released,
       // unless it is going the learner's way ahead of it (it leads the learner through, so is no part of the picture).
       if(this.options.keepClear&&!this.inQuiet(pos)){
-        const lp=learner.pose.position,ldx=pos.x-lp.x,ldz=pos.z-lp.z;
-        const leads=Math.cos(car.pose.heading-learner.pose.heading)>.7&&ldx*Math.sin(learner.pose.heading)-ldz*Math.cos(learner.pose.heading)>0&&Math.hypot(ldx,ldz)<150;
-        const toQuiet=leads?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
+        const toQuiet=this.leadsLearner(car.pose,learner)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
         if(toQuiet<QUIET_LOOKAHEAD){
           const room=toQuiet-car.halfLength-1;
           if(room<gap){gap=Math.max(0,room);why='junction kept clear';leadSpeed=0;following=false}
@@ -1365,7 +1377,7 @@ export class Traffic implements SimModule{
         }
         // (Chosen in good time; again now if it has since been closed: a junction kept clear for a moment in hand.)
         const closed=!!d.upcoming?.road&&(!!this.options.keepClear||!!this.options.others)&&this.closedTo(d.upcoming.road,d.upcoming.dir);
-        const next=d.upcoming!==undefined&&!closed?d.upcoming:this.choose(d.leg,car.kind,learner);
+        const next=d.upcoming!==undefined&&!closed?d.upcoming:this.choose(d.leg,car.kind,learner,car.pose);
         d.upcoming=undefined;
         // No way on (the edge of the area): it waits there while the learner can see it, and goes once it cannot.
         if(!next){if(this.seen(car.pose.position,learner)){d.s=d.leg.lengths.at(-1)!;car.speed=0;break}car.visible=false;break}
@@ -1383,7 +1395,7 @@ export class Traffic implements SimModule{
       {
         const remaining=d.leg.lengths.at(-1)!-d.s;
         if(d.leg.road&&!d.leg.exit&&remaining<SIGNAL_AHEAD&&d.upcoming===undefined){
-          d.upcoming=this.choose(d.leg,car.kind,learner);
+          d.upcoming=this.choose(d.leg,car.kind,learner,car.pose);
           // (By the way through the junction to it: the exit is the same whichever lane round a roundabout is taken.)
           d.signal=d.upcoming?this.turnSignal(d.leg,this.connector(d.leg,d.upcoming)):'off';
         }
