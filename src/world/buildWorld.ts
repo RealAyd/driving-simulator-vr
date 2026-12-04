@@ -11,6 +11,7 @@ import {junctionMouths,mouthLane,mouthLinePoint,mouthPoint,schoolFrontages} from
 import {layoutRoundabouts,splitterOutline} from './roundaboutLayout';
 import type {Terrain} from './terrain';
 import {CellStream,type StreamRange} from './cellStream';
+import {carParkMarkings} from './carParkMesh';
 
 export interface BuiltWorld{
   root:TransformNode;
@@ -270,6 +271,9 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
       return out;
     },stream);
   }
+
+  // A car park's bay lines (with the road paint) and the signs painted in blue badge bays.
+  {const cp=carParkMarkings(scene,location);for(const m of [...cp.lines,...cp.signs])m.parent=root;add(white,...cp.lines)}
 
   // Mini-roundabouts: junction surface, painted disc, give-way lines on each entry.
   for(const j of location.junctions){

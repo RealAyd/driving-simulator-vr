@@ -50,9 +50,10 @@ const buildings=[
   {id:'offices',footprint:[{x:-8,z:-54},{x:30,z:-54},{x:30,z:-70},{x:-8,z:-70}],height:11,levels:3,heightSource:'estimated',use:'office',source:'approximate',roof:'flat'},
   {id:'parade',footprint:[{x:-8,z:54},{x:-8,z:66},{x:30,z:66},{x:30,z:54}],height:6.5,levels:2,heightSource:'estimated',use:'shop',name:'Station Parade',business:'cafe',source:'approximate',roof:'pitched'}
 ];
-// Trees on the island between the aisles, and round the edge.
+// Trees on the island between the aisles, and round the edge (none just behind the practice bay: the raised view
+// looks down from over the island there).
 const trees=[];
-for(let z=-36;z<=36;z+=9)trees.push({x:13.5,z});
+for(let z=-36;z<=36;z+=9)if(Math.abs(z-PRACTICE.z)>6)trees.push({x:13.5,z});
 for(const z of [-30,-10,10,30])trees.push({x:36.8,z});
 const areas=[{kind:'green',polygon:[{x:10.3,z:-40.5},{x:16.7,z:-40.5},{x:16.7,z:40.5},{x:10.3,z:40.5}]}];
 
