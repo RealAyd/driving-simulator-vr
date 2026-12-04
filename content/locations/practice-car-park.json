@@ -1,0 +1,3319 @@
+{
+ "schemaVersion": 2,
+ "id": "practice-car-park",
+ "name": "Supermarket car park",
+ "fidelity": "representative",
+ "drivingSide": "left",
+ "description": "A made-up UK supermarket car park for the bay parking drills: two aisles of 2.5 x 4.8 m bays with parked cars, a planted island, lamp columns, the shop on one side and houses on the other. Not a real place.",
+ "sources": [
+  {
+   "title": "Authored layout (tools/carpark/make-car-park.mjs)",
+   "licence": "Project-owned",
+   "notes": "Bay size 2.5 x 4.8 m and a 7 m aisle, as in UK car park design guidance. Buildings are placeholders; parked cars use the project's own vehicle models."
+  }
+ ],
+ "reviewStatus": "unreviewed",
+ "roads": [
+  {
+   "id": "aisle-a",
+   "name": "Car park",
+   "centreline": [
+    {
+     "x": 0,
+     "z": 44
+    },
+    {
+     "x": 0,
+     "z": -44
+    }
+   ],
+   "lanes": {
+    "count": 4,
+    "width": 4.15
+   },
+   "surfaceHeight": 0,
+   "pavementWidth": 2,
+   "kerbHeight": 0.12,
+   "markings": {
+    "centre": "none",
+    "edges": false
+   }
+  },
+  {
+   "id": "aisle-b",
+   "name": "Car park",
+   "centreline": [
+    {
+     "x": 27,
+     "z": 44
+    },
+    {
+     "x": 27,
+     "z": -44
+    }
+   ],
+   "lanes": {
+    "count": 4,
+    "width": 4.15
+   },
+   "surfaceHeight": 0,
+   "pavementWidth": 2,
+   "kerbHeight": 0.12,
+   "markings": {
+    "centre": "none",
+    "edges": false
+   }
+  },
+  {
+   "id": "cross-north",
+   "name": "Car park",
+   "centreline": [
+    {
+     "x": -10.3,
+     "z": -44
+    },
+    {
+     "x": 37.3,
+     "z": -44
+    }
+   ],
+   "lanes": {
+    "count": 2,
+    "width": 3.5
+   },
+   "surfaceHeight": 0,
+   "pavementWidth": 2,
+   "kerbHeight": 0.12,
+   "markings": {
+    "centre": "none",
+    "edges": false
+   }
+  },
+  {
+   "id": "cross-south",
+   "name": "Car park",
+   "centreline": [
+    {
+     "x": -10.3,
+     "z": 44
+    },
+    {
+     "x": 37.3,
+     "z": 44
+    }
+   ],
+   "lanes": {
+    "count": 2,
+    "width": 3.5
+   },
+   "surfaceHeight": 0,
+   "pavementWidth": 2,
+   "kerbHeight": 0.12,
+   "markings": {
+    "centre": "none",
+    "edges": false
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "id": "bay-car-aisle-a-w1",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": -5.9,
+    "z": -37.494
+   },
+   "headingDeg": 269.243,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w3",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": -5.9,
+    "z": -32.534
+   },
+   "headingDeg": 449.874,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w4",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#6b4226",
+   "position": {
+    "x": -5.9,
+    "z": -29.949
+   },
+   "headingDeg": 269.992,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w5",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": -5.9,
+    "z": -27.526
+   },
+   "headingDeg": 270.109,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w6",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": -5.9,
+    "z": -25
+   },
+   "headingDeg": 269.615,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w8",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": -5.9,
+    "z": -19.953
+   },
+   "headingDeg": 270.678,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w10",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": -5.9,
+    "z": -14.996
+   },
+   "headingDeg": 449.235,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w11",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": -5.9,
+    "z": -12.528
+   },
+   "headingDeg": 270.522,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w12",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": -5.9,
+    "z": -9.958
+   },
+   "headingDeg": 449.928,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w13",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": -6.05,
+    "z": -7.453
+   },
+   "headingDeg": 269.619,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w15",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#17191c",
+   "position": {
+    "x": -5.9,
+    "z": -2.444
+   },
+   "headingDeg": 450.443,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w16",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": -6.05,
+    "z": -0.013
+   },
+   "headingDeg": 269.308,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w18",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#6b4226",
+   "position": {
+    "x": -6.05,
+    "z": 5.07
+   },
+   "headingDeg": 270.048,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w19",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#17191c",
+   "position": {
+    "x": -6.05,
+    "z": 7.452
+   },
+   "headingDeg": 450.553,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w20",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": -5.9,
+    "z": 10.007
+   },
+   "headingDeg": 270.352,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w21",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": -5.9,
+    "z": 12.562
+   },
+   "headingDeg": 270.724,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w22",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": -5.9,
+    "z": 14.978
+   },
+   "headingDeg": 269.48,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w24",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": -6.05,
+    "z": 19.967
+   },
+   "headingDeg": 450.829,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w26",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#17191c",
+   "position": {
+    "x": -5.9,
+    "z": 24.925
+   },
+   "headingDeg": 269.944,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w27",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f4a47",
+   "position": {
+    "x": -6.05,
+    "z": 27.445
+   },
+   "headingDeg": 270.527,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w29",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": -5.9,
+    "z": 32.508
+   },
+   "headingDeg": 269.906,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-w31",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": -6.05,
+    "z": 37.433
+   },
+   "headingDeg": 270.12,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e1",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 5.9,
+    "z": -37.46
+   },
+   "headingDeg": 270.607,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e3",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 5.9,
+    "z": -32.451
+   },
+   "headingDeg": 89.97,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e4",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#17191c",
+   "position": {
+    "x": 6.05,
+    "z": -30.065
+   },
+   "headingDeg": 90.472,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e6",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 6.05,
+    "z": -25.076
+   },
+   "headingDeg": 269.931,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e7",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 5.9,
+    "z": -22.503
+   },
+   "headingDeg": 89.576,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e8",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 5.9,
+    "z": -20.036
+   },
+   "headingDeg": 90.393,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e10",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 5.9,
+    "z": -15.037
+   },
+   "headingDeg": 270.082,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e11",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 5.9,
+    "z": -12.512
+   },
+   "headingDeg": 270.764,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e12",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#6b4226",
+   "position": {
+    "x": 6.05,
+    "z": -9.945
+   },
+   "headingDeg": 90.083,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e13",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#3f444b",
+   "position": {
+    "x": 6.05,
+    "z": -7.494
+   },
+   "headingDeg": 89.213,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e14",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 5.9,
+    "z": -4.921
+   },
+   "headingDeg": 90.784,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e15",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": 6.05,
+    "z": -2.492
+   },
+   "headingDeg": 270.838,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e16",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": 6.05,
+    "z": 0.052
+   },
+   "headingDeg": 90.127,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e17",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 6.05,
+    "z": 2.445
+   },
+   "headingDeg": 270.288,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e18",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 6.05,
+    "z": 5.038
+   },
+   "headingDeg": 269.075,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e20",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 5.9,
+    "z": 9.925
+   },
+   "headingDeg": 90.623,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e22",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 6.05,
+    "z": 15.025
+   },
+   "headingDeg": 90.021,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e24",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 5.9,
+    "z": 19.99
+   },
+   "headingDeg": 89.37,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e25",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 5.9,
+    "z": 22.471
+   },
+   "headingDeg": 89.369,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e26",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 5.9,
+    "z": 25.063
+   },
+   "headingDeg": 89.615,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e27",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 5.9,
+    "z": 27.474
+   },
+   "headingDeg": 89.934,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e28",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 5.9,
+    "z": 30.026
+   },
+   "headingDeg": 269.586,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e29",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 5.9,
+    "z": 32.552
+   },
+   "headingDeg": 89.127,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e30",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#3f444b",
+   "position": {
+    "x": 6.05,
+    "z": 34.948
+   },
+   "headingDeg": 270.207,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-a-e31",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 6.05,
+    "z": 37.467
+   },
+   "headingDeg": 269.037,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w1",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 21.1,
+    "z": -37.562
+   },
+   "headingDeg": 270.908,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w2",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#17191c",
+   "position": {
+    "x": 21.1,
+    "z": -34.932
+   },
+   "headingDeg": 450.854,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w3",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#6b4226",
+   "position": {
+    "x": 20.95,
+    "z": -32.549
+   },
+   "headingDeg": 450.719,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w4",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 21.1,
+    "z": -30.053
+   },
+   "headingDeg": 269.991,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w5",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": 21.1,
+    "z": -27.445
+   },
+   "headingDeg": 269.152,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w6",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 21.1,
+    "z": -25.074
+   },
+   "headingDeg": 450.046,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w7",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": 21.1,
+    "z": -22.526
+   },
+   "headingDeg": 269.107,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w8",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 21.1,
+    "z": -19.994
+   },
+   "headingDeg": 450.076,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w9",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 21.1,
+    "z": -17.539
+   },
+   "headingDeg": 270.61,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w10",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 21.1,
+    "z": -15.072
+   },
+   "headingDeg": 270.465,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w12",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 21.1,
+    "z": -9.971
+   },
+   "headingDeg": 449.334,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w13",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": 20.95,
+    "z": -7.565
+   },
+   "headingDeg": 270.219,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w15",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 20.95,
+    "z": -2.501
+   },
+   "headingDeg": 450.325,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w16",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#6b4226",
+   "position": {
+    "x": 20.95,
+    "z": -0.011
+   },
+   "headingDeg": 270.311,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w17",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 21.1,
+    "z": 2.513
+   },
+   "headingDeg": 270.538,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w19",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 20.95,
+    "z": 7.574
+   },
+   "headingDeg": 270.356,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w20",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 20.95,
+    "z": 10.073
+   },
+   "headingDeg": 270.658,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w21",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": 20.95,
+    "z": 12.555
+   },
+   "headingDeg": 270.606,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w22",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 20.95,
+    "z": 14.925
+   },
+   "headingDeg": 270.502,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w23",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#17191c",
+   "position": {
+    "x": 21.1,
+    "z": 17.472
+   },
+   "headingDeg": 270.937,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w24",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 21.1,
+    "z": 20.035
+   },
+   "headingDeg": 270.796,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w26",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#6b4226",
+   "position": {
+    "x": 20.95,
+    "z": 25.054
+   },
+   "headingDeg": 450.212,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w27",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 21.1,
+    "z": 27.465
+   },
+   "headingDeg": 450.422,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w28",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 21.1,
+    "z": 30.075
+   },
+   "headingDeg": 270.283,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w29",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#17191c",
+   "position": {
+    "x": 21.1,
+    "z": 32.503
+   },
+   "headingDeg": 449.867,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w30",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#17191c",
+   "position": {
+    "x": 20.95,
+    "z": 35.031
+   },
+   "headingDeg": 269.526,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-w31",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 21.1,
+    "z": 37.568
+   },
+   "headingDeg": 449.145,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e1",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": 32.9,
+    "z": -37.431
+   },
+   "headingDeg": 90.658,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e2",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": 33.05,
+    "z": -34.989
+   },
+   "headingDeg": 89.509,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e3",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 32.9,
+    "z": -32.423
+   },
+   "headingDeg": 90.887,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e4",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": 33.05,
+    "z": -29.992
+   },
+   "headingDeg": 90.126,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e8",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#3f444b",
+   "position": {
+    "x": 33.05,
+    "z": -20.067
+   },
+   "headingDeg": 269.376,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e9",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 32.9,
+    "z": -17.505
+   },
+   "headingDeg": 90.849,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e10",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 32.9,
+    "z": -15.051
+   },
+   "headingDeg": 90.011,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e11",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#3f444b",
+   "position": {
+    "x": 33.05,
+    "z": -12.568
+   },
+   "headingDeg": 270.879,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e12",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": 32.9,
+    "z": -9.976
+   },
+   "headingDeg": 269.01,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e14",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 33.05,
+    "z": -5.049
+   },
+   "headingDeg": 90.247,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e15",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 33.05,
+    "z": -2.531
+   },
+   "headingDeg": 269.032,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e16",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#17191c",
+   "position": {
+    "x": 32.9,
+    "z": -0.041
+   },
+   "headingDeg": 270.917,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e18",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 32.9,
+    "z": 5.001
+   },
+   "headingDeg": 90.941,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e19",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#8e1f1f",
+   "position": {
+    "x": 32.9,
+    "z": 7.56
+   },
+   "headingDeg": 89.979,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e20",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#6b4226",
+   "position": {
+    "x": 33.05,
+    "z": 9.984
+   },
+   "headingDeg": 89.227,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e21",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#3f444b",
+   "position": {
+    "x": 33.05,
+    "z": 12.53
+   },
+   "headingDeg": 89.313,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e23",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 32.9,
+    "z": 17.532
+   },
+   "headingDeg": 89.686,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e24",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#4d5f73",
+   "position": {
+    "x": 32.9,
+    "z": 19.999
+   },
+   "headingDeg": 89.376,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e25",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-compact-hatchback",
+   "colour": "#2f4a3a",
+   "position": {
+    "x": 33.05,
+    "z": 22.501
+   },
+   "headingDeg": 89.632,
+   "size": {
+    "width": 1.899,
+    "depth": 4,
+    "height": 1.319
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e28",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#3f444b",
+   "position": {
+    "x": 32.9,
+    "z": 30.043
+   },
+   "headingDeg": 89.62,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e30",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f4a47",
+   "position": {
+    "x": 32.9,
+    "z": 35.054
+   },
+   "headingDeg": 90.132,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  },
+  {
+   "id": "bay-car-aisle-b-e31",
+   "kind": "parked-vehicle",
+   "vehicleModel": "batch-b-saloon",
+   "colour": "#1f2f4f",
+   "position": {
+    "x": 32.9,
+    "z": 37.448
+   },
+   "headingDeg": 89.03,
+   "size": {
+    "width": 1.807,
+    "depth": 4.6,
+    "height": 1.369
+   }
+  }
+ ],
+ "bays": [
+  {
+   "id": "aisle-a-w1",
+   "position": {
+    "x": -5.9,
+    "z": -37.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w2",
+   "position": {
+    "x": -5.9,
+    "z": -35
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w3",
+   "position": {
+    "x": -5.9,
+    "z": -32.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w4",
+   "position": {
+    "x": -5.9,
+    "z": -30
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w5",
+   "position": {
+    "x": -5.9,
+    "z": -27.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w6",
+   "position": {
+    "x": -5.9,
+    "z": -25
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w7",
+   "position": {
+    "x": -5.9,
+    "z": -22.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w8",
+   "position": {
+    "x": -5.9,
+    "z": -20
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w9",
+   "position": {
+    "x": -5.9,
+    "z": -17.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w10",
+   "position": {
+    "x": -5.9,
+    "z": -15
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w11",
+   "position": {
+    "x": -5.9,
+    "z": -12.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w12",
+   "position": {
+    "x": -5.9,
+    "z": -10
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w13",
+   "position": {
+    "x": -5.9,
+    "z": -7.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w14",
+   "position": {
+    "x": -5.9,
+    "z": -5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w15",
+   "position": {
+    "x": -5.9,
+    "z": -2.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8,
+   "kind": "disabled"
+  },
+  {
+   "id": "aisle-a-w16",
+   "position": {
+    "x": -5.9,
+    "z": 0
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8,
+   "kind": "disabled"
+  },
+  {
+   "id": "aisle-a-w17",
+   "position": {
+    "x": -5.9,
+    "z": 2.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8,
+   "kind": "disabled"
+  },
+  {
+   "id": "aisle-a-w18",
+   "position": {
+    "x": -5.9,
+    "z": 5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w19",
+   "position": {
+    "x": -5.9,
+    "z": 7.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w20",
+   "position": {
+    "x": -5.9,
+    "z": 10
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w21",
+   "position": {
+    "x": -5.9,
+    "z": 12.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w22",
+   "position": {
+    "x": -5.9,
+    "z": 15
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w23",
+   "position": {
+    "x": -5.9,
+    "z": 17.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w24",
+   "position": {
+    "x": -5.9,
+    "z": 20
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w25",
+   "position": {
+    "x": -5.9,
+    "z": 22.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w26",
+   "position": {
+    "x": -5.9,
+    "z": 25
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w27",
+   "position": {
+    "x": -5.9,
+    "z": 27.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w28",
+   "position": {
+    "x": -5.9,
+    "z": 30
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w29",
+   "position": {
+    "x": -5.9,
+    "z": 32.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w30",
+   "position": {
+    "x": -5.9,
+    "z": 35
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-w31",
+   "position": {
+    "x": -5.9,
+    "z": 37.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e1",
+   "position": {
+    "x": 5.9,
+    "z": -37.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e2",
+   "position": {
+    "x": 5.9,
+    "z": -35
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e3",
+   "position": {
+    "x": 5.9,
+    "z": -32.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e4",
+   "position": {
+    "x": 5.9,
+    "z": -30
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e5",
+   "position": {
+    "x": 5.9,
+    "z": -27.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e6",
+   "position": {
+    "x": 5.9,
+    "z": -25
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e7",
+   "position": {
+    "x": 5.9,
+    "z": -22.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e8",
+   "position": {
+    "x": 5.9,
+    "z": -20
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e9",
+   "position": {
+    "x": 5.9,
+    "z": -17.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e10",
+   "position": {
+    "x": 5.9,
+    "z": -15
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e11",
+   "position": {
+    "x": 5.9,
+    "z": -12.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e12",
+   "position": {
+    "x": 5.9,
+    "z": -10
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e13",
+   "position": {
+    "x": 5.9,
+    "z": -7.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e14",
+   "position": {
+    "x": 5.9,
+    "z": -5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e15",
+   "position": {
+    "x": 5.9,
+    "z": -2.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e16",
+   "position": {
+    "x": 5.9,
+    "z": 0
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e17",
+   "position": {
+    "x": 5.9,
+    "z": 2.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e18",
+   "position": {
+    "x": 5.9,
+    "z": 5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e19",
+   "position": {
+    "x": 5.9,
+    "z": 7.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8,
+   "practice": true
+  },
+  {
+   "id": "aisle-a-e20",
+   "position": {
+    "x": 5.9,
+    "z": 10
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e21",
+   "position": {
+    "x": 5.9,
+    "z": 12.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e22",
+   "position": {
+    "x": 5.9,
+    "z": 15
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e23",
+   "position": {
+    "x": 5.9,
+    "z": 17.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e24",
+   "position": {
+    "x": 5.9,
+    "z": 20
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e25",
+   "position": {
+    "x": 5.9,
+    "z": 22.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e26",
+   "position": {
+    "x": 5.9,
+    "z": 25
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e27",
+   "position": {
+    "x": 5.9,
+    "z": 27.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e28",
+   "position": {
+    "x": 5.9,
+    "z": 30
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e29",
+   "position": {
+    "x": 5.9,
+    "z": 32.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e30",
+   "position": {
+    "x": 5.9,
+    "z": 35
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-a-e31",
+   "position": {
+    "x": 5.9,
+    "z": 37.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w1",
+   "position": {
+    "x": 21.1,
+    "z": -37.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w2",
+   "position": {
+    "x": 21.1,
+    "z": -35
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w3",
+   "position": {
+    "x": 21.1,
+    "z": -32.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w4",
+   "position": {
+    "x": 21.1,
+    "z": -30
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w5",
+   "position": {
+    "x": 21.1,
+    "z": -27.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w6",
+   "position": {
+    "x": 21.1,
+    "z": -25
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w7",
+   "position": {
+    "x": 21.1,
+    "z": -22.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w8",
+   "position": {
+    "x": 21.1,
+    "z": -20
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w9",
+   "position": {
+    "x": 21.1,
+    "z": -17.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w10",
+   "position": {
+    "x": 21.1,
+    "z": -15
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w11",
+   "position": {
+    "x": 21.1,
+    "z": -12.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w12",
+   "position": {
+    "x": 21.1,
+    "z": -10
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w13",
+   "position": {
+    "x": 21.1,
+    "z": -7.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w14",
+   "position": {
+    "x": 21.1,
+    "z": -5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w15",
+   "position": {
+    "x": 21.1,
+    "z": -2.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w16",
+   "position": {
+    "x": 21.1,
+    "z": 0
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w17",
+   "position": {
+    "x": 21.1,
+    "z": 2.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w18",
+   "position": {
+    "x": 21.1,
+    "z": 5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w19",
+   "position": {
+    "x": 21.1,
+    "z": 7.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w20",
+   "position": {
+    "x": 21.1,
+    "z": 10
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w21",
+   "position": {
+    "x": 21.1,
+    "z": 12.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w22",
+   "position": {
+    "x": 21.1,
+    "z": 15
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w23",
+   "position": {
+    "x": 21.1,
+    "z": 17.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w24",
+   "position": {
+    "x": 21.1,
+    "z": 20
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w25",
+   "position": {
+    "x": 21.1,
+    "z": 22.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w26",
+   "position": {
+    "x": 21.1,
+    "z": 25
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w27",
+   "position": {
+    "x": 21.1,
+    "z": 27.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w28",
+   "position": {
+    "x": 21.1,
+    "z": 30
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w29",
+   "position": {
+    "x": 21.1,
+    "z": 32.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w30",
+   "position": {
+    "x": 21.1,
+    "z": 35
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-w31",
+   "position": {
+    "x": 21.1,
+    "z": 37.5
+   },
+   "headingDeg": 270,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e1",
+   "position": {
+    "x": 32.9,
+    "z": -37.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e2",
+   "position": {
+    "x": 32.9,
+    "z": -35
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e3",
+   "position": {
+    "x": 32.9,
+    "z": -32.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e4",
+   "position": {
+    "x": 32.9,
+    "z": -30
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e5",
+   "position": {
+    "x": 32.9,
+    "z": -27.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e6",
+   "position": {
+    "x": 32.9,
+    "z": -25
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e7",
+   "position": {
+    "x": 32.9,
+    "z": -22.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e8",
+   "position": {
+    "x": 32.9,
+    "z": -20
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e9",
+   "position": {
+    "x": 32.9,
+    "z": -17.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e10",
+   "position": {
+    "x": 32.9,
+    "z": -15
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e11",
+   "position": {
+    "x": 32.9,
+    "z": -12.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e12",
+   "position": {
+    "x": 32.9,
+    "z": -10
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e13",
+   "position": {
+    "x": 32.9,
+    "z": -7.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e14",
+   "position": {
+    "x": 32.9,
+    "z": -5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e15",
+   "position": {
+    "x": 32.9,
+    "z": -2.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e16",
+   "position": {
+    "x": 32.9,
+    "z": 0
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e17",
+   "position": {
+    "x": 32.9,
+    "z": 2.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e18",
+   "position": {
+    "x": 32.9,
+    "z": 5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e19",
+   "position": {
+    "x": 32.9,
+    "z": 7.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e20",
+   "position": {
+    "x": 32.9,
+    "z": 10
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e21",
+   "position": {
+    "x": 32.9,
+    "z": 12.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e22",
+   "position": {
+    "x": 32.9,
+    "z": 15
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e23",
+   "position": {
+    "x": 32.9,
+    "z": 17.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e24",
+   "position": {
+    "x": 32.9,
+    "z": 20
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e25",
+   "position": {
+    "x": 32.9,
+    "z": 22.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e26",
+   "position": {
+    "x": 32.9,
+    "z": 25
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e27",
+   "position": {
+    "x": 32.9,
+    "z": 27.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e28",
+   "position": {
+    "x": 32.9,
+    "z": 30
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e29",
+   "position": {
+    "x": 32.9,
+    "z": 32.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e30",
+   "position": {
+    "x": 32.9,
+    "z": 35
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  },
+  {
+   "id": "aisle-b-e31",
+   "position": {
+    "x": 32.9,
+    "z": 37.5
+   },
+   "headingDeg": 90,
+   "width": 2.5,
+   "depth": 4.8
+  }
+ ],
+ "buildings": [
+  {
+   "id": "shop",
+   "footprint": [
+    {
+     "x": -14,
+     "z": -36
+    },
+    {
+     "x": -14,
+     "z": 36
+    },
+    {
+     "x": -46,
+     "z": 36
+    },
+    {
+     "x": -46,
+     "z": -36
+    }
+   ],
+   "height": 8,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "shop",
+   "name": "Market Hall Foods",
+   "business": "supermarket",
+   "source": "approximate",
+   "roof": "flat"
+  },
+  {
+   "id": "terrace-1",
+   "footprint": [
+    {
+     "x": 40,
+     "z": -40
+    },
+    {
+     "x": 40,
+     "z": -31.2
+    },
+    {
+     "x": 49,
+     "z": -31.2
+    },
+    {
+     "x": 49,
+     "z": -40
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-2",
+   "footprint": [
+    {
+     "x": 40,
+     "z": -31
+    },
+    {
+     "x": 40,
+     "z": -22.2
+    },
+    {
+     "x": 49,
+     "z": -22.2
+    },
+    {
+     "x": 49,
+     "z": -31
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-3",
+   "footprint": [
+    {
+     "x": 40,
+     "z": -22
+    },
+    {
+     "x": 40,
+     "z": -13.2
+    },
+    {
+     "x": 49,
+     "z": -13.2
+    },
+    {
+     "x": 49,
+     "z": -22
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-4",
+   "footprint": [
+    {
+     "x": 40,
+     "z": -13
+    },
+    {
+     "x": 40,
+     "z": -4.2
+    },
+    {
+     "x": 49,
+     "z": -4.2
+    },
+    {
+     "x": 49,
+     "z": -13
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-5",
+   "footprint": [
+    {
+     "x": 40,
+     "z": -4
+    },
+    {
+     "x": 40,
+     "z": 4.8
+    },
+    {
+     "x": 49,
+     "z": 4.8
+    },
+    {
+     "x": 49,
+     "z": -4
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-6",
+   "footprint": [
+    {
+     "x": 40,
+     "z": 5
+    },
+    {
+     "x": 40,
+     "z": 13.8
+    },
+    {
+     "x": 49,
+     "z": 13.8
+    },
+    {
+     "x": 49,
+     "z": 5
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-7",
+   "footprint": [
+    {
+     "x": 40,
+     "z": 14
+    },
+    {
+     "x": 40,
+     "z": 22.8
+    },
+    {
+     "x": 49,
+     "z": 22.8
+    },
+    {
+     "x": 49,
+     "z": 14
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-8",
+   "footprint": [
+    {
+     "x": 40,
+     "z": 23
+    },
+    {
+     "x": 40,
+     "z": 31.8
+    },
+    {
+     "x": 49,
+     "z": 31.8
+    },
+    {
+     "x": 49,
+     "z": 23
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "terrace-9",
+   "footprint": [
+    {
+     "x": 40,
+     "z": 32
+    },
+    {
+     "x": 40,
+     "z": 40.8
+    },
+    {
+     "x": 49,
+     "z": 40.8
+    },
+    {
+     "x": 49,
+     "z": 32
+    }
+   ],
+   "height": 8.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "residential",
+   "source": "approximate",
+   "roof": "pitched"
+  },
+  {
+   "id": "offices",
+   "footprint": [
+    {
+     "x": -8,
+     "z": -54
+    },
+    {
+     "x": 30,
+     "z": -54
+    },
+    {
+     "x": 30,
+     "z": -70
+    },
+    {
+     "x": -8,
+     "z": -70
+    }
+   ],
+   "height": 11,
+   "levels": 3,
+   "heightSource": "estimated",
+   "use": "office",
+   "source": "approximate",
+   "roof": "flat"
+  },
+  {
+   "id": "parade",
+   "footprint": [
+    {
+     "x": -8,
+     "z": 54
+    },
+    {
+     "x": -8,
+     "z": 66
+    },
+    {
+     "x": 30,
+     "z": 66
+    },
+    {
+     "x": 30,
+     "z": 54
+    }
+   ],
+   "height": 6.5,
+   "levels": 2,
+   "heightSource": "estimated",
+   "use": "shop",
+   "name": "Station Parade",
+   "business": "cafe",
+   "source": "approximate",
+   "roof": "pitched"
+  }
+ ],
+ "trees": [
+  {
+   "x": 13.5,
+   "z": -36
+  },
+  {
+   "x": 13.5,
+   "z": -27
+  },
+  {
+   "x": 13.5,
+   "z": -18
+  },
+  {
+   "x": 13.5,
+   "z": -9
+  },
+  {
+   "x": 13.5,
+   "z": 0
+  },
+  {
+   "x": 13.5,
+   "z": 9
+  },
+  {
+   "x": 13.5,
+   "z": 18
+  },
+  {
+   "x": 13.5,
+   "z": 27
+  },
+  {
+   "x": 13.5,
+   "z": 36
+  },
+  {
+   "x": 36.8,
+   "z": -30
+  },
+  {
+   "x": 36.8,
+   "z": -10
+  },
+  {
+   "x": 36.8,
+   "z": 10
+  },
+  {
+   "x": 36.8,
+   "z": 30
+  }
+ ],
+ "ground": "grass",
+ "areas": [
+  {
+   "kind": "green",
+   "polygon": [
+    {
+     "x": 10.3,
+     "z": -40.5
+    },
+    {
+     "x": 16.7,
+     "z": -40.5
+    },
+    {
+     "x": 16.7,
+     "z": 40.5
+    },
+    {
+     "x": 10.3,
+     "z": 40.5
+    }
+   ]
+  }
+ ],
+ "townLampSpacing": 24,
+ "spawn": {
+  "position": {
+   "x": -1.3,
+   "z": 30
+  },
+  "headingDeg": 0,
+  "roadId": "aisle-a"
+ }
+}

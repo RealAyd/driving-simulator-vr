@@ -67,6 +67,39 @@ export function judgeAngle(degrees:number):{severity:FaultGrade|null;text:string
   return d<=ANGLE_ALLOWED?{severity:null,text:`straight to within ${d}°`}:{severity:'minor',text:`${d}° off straight (up to 12° allowed)`};
 }
 
+// ---- Bay parking: where the car finished in the bay ----
+
+/** Over a side line by less than this (m): a wheel on the line, a driving fault. More, the car is over it. */
+export const BAY_LINE_ON=.25;
+/** The car's end nearest the aisle may stick out of the bay's open end by this much (m) and still be in it. */
+export const BAY_OUT_ALLOWED=.3;
+/** Shuffles (changes between forwards and reverse) allowed while parking, done safely with fresh looks. */
+export const BAY_CORRECTIONS_ALLOWED=2;
+
+export interface BayPlace{left:number;right:number;back:number;inside:number;angle:number;across:number}
+/**
+ * How the car finished in a bay (gaps from the car's body to the inside of each line, m: negative is over it):
+ * inside the lines and straight is good; a wheel on a line, not fully in, or more than 12° off straight is a driving
+ * fault; finishing with the car's middle over a side line (in the next bay) is serious. Empty: finished well.
+ */
+export function judgeBay(p:BayPlace,width:number):Array<{severity:FaultGrade;text:string}>{
+  const out:Array<{severity:FaultGrade;text:string}>=[];
+  const cm=(m:number)=>`${Math.round(Math.abs(m)*100)} cm`;
+  if(Math.abs(p.across)>width/2)out.push({severity:'serious',text:'finished across the line, partly in the next bay'});
+  else for(const [side,gap] of [['left',p.left],['right',p.right]] as const)
+    if(gap<0)out.push({severity:'minor',text:gap>-BAY_LINE_ON?`a wheel on the ${side} line`:`${cm(gap)} over the ${side} line`});
+  if(p.inside<-BAY_OUT_ALLOWED)out.push({severity:'minor',text:`not fully in the bay (${cm(p.inside)} out of it)`});
+  if(p.back<-.05)out.push({severity:'minor',text:`${cm(p.back)} over the line at the back of the bay`});
+  const a=judgeAngle(p.angle);
+  if(a.severity)out.push({severity:a.severity,text:a.text});
+  return out;
+}
+/** The live reading while parking (the chip): green when inside both side lines and straight to within 12°. */
+export function bayReading(p:BayPlace):{good:boolean;text:string}{
+  const cm=(m:number)=>`${m<0?'−':''}${Math.round(Math.abs(m)*100)} cm`;
+  return {good:p.left>=0&&p.right>=0&&p.angle<=ANGLE_ALLOWED,text:`Left ${cm(p.left)} · Right ${cm(p.right)} · ${Math.round(p.angle)}°`};
+}
+
 // ---- Gap judgement ----
 
 export type GapSituation='turn-left'|'turn-right'|'cross'|'roundabout'|'right-across-oncoming';
