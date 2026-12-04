@@ -30,9 +30,10 @@ export interface PracticalEntitlement{
 }
 
 /** One test centre's requests, as the simulator may see them: no requester, no email, no free text; days, not times. */
-export interface CentreDemand{centre:string;area:string;requests:number;firstAt:string;lastAt:string}
-/** Fewer requests than this for a centre are not shown: a handful could point to who asked. */
-export const MIN_DEMAND=3;
+/** premiumRequests: how many of the requests came from Premium learners (0 when Practical does not say). */
+export interface CentreDemand{centre:string;area:string;requests:number;premiumRequests:number;firstAt:string;lastAt:string}
+/** Every requested centre counts, from 1 request (the owner's decision, 4 December 2026; Practical does the same). */
+export const MIN_DEMAND=1;
 
 export interface PracticalApi{
   /** Where the learner's browser goes to consent at Practical (its address for this state and PKCE challenge). */
@@ -104,7 +105,7 @@ export function verifyNotice(body:string,timestamp:string|undefined,signature:st
 /**
  * Only the fields named in CentreDemand, of the right kinds; anything else Practical sends is dropped. Dates are cut to
  * the day (UTC), centres with fewer than MIN_DEMAND requests are left out (Practical should already do both), and the
- * most requested come first.
+ * centres Premium learners asked for most come first, then the most requested.
  */
 export function cleanDemand(rows:unknown[]):CentreDemand[]{
   const out:CentreDemand[]=[];
@@ -114,10 +115,11 @@ export function cleanDemand(rows:unknown[]):CentreDemand[]{
     const text=(v:unknown,n:number)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):null;
     const centre=text(o['centre'],120),area=text(o['area'],12),first=text(o['firstAt'],40),last=text(o['lastAt'],40);
     const requests=typeof o['requests']==='number'&&Number.isInteger(o['requests'])&&o['requests']>0?o['requests']:null;
+    const p=o['premiumRequests'],premiumRequests=typeof p==='number'&&Number.isInteger(p)&&p>0?Math.min(p,requests??0):0;
     if(centre&&area&&first&&last&&requests&&requests>=MIN_DEMAND&&!Number.isNaN(Date.parse(first))&&!Number.isNaN(Date.parse(last)))
-      out.push({centre,area,requests,firstAt:new Date(first).toISOString().slice(0,10),lastAt:new Date(last).toISOString().slice(0,10)});
+      out.push({centre,area,requests,premiumRequests,firstAt:new Date(first).toISOString().slice(0,10),lastAt:new Date(last).toISOString().slice(0,10)});
   }
-  return out.sort((a,b)=>b.requests-a.requests||a.centre.localeCompare(b.centre));
+  return out.sort((a,b)=>b.premiumRequests-a.premiumRequests||b.requests-a.requests||a.centre.localeCompare(b.centre));
 }
 
 /**
