@@ -9,6 +9,8 @@ import {steerLimit,type VehicleParams} from './kinematics';
  */
 /** Sideways acceleration the assisted car slows to round a bend (m/s²): gentle, so it follows the curve. */
 const BEND_LATERAL=2;
+/** Above this speed (m/s), the small turns of the wheel from where it is are tried too. */
+const FINE_FROM=2.5;
 /** Predictive steering looks this far ahead (seconds, and at least metres at a crawl), weighs the car's heading at the
  * end against the path's this much, and is used while the car is within this many metres of the path (tuned on the
  * mock test routes of many centres: tests/stress/assist.test.ts). */
@@ -183,7 +185,9 @@ export class SteeringAssist{
     // (And small turns of the wheel from where it is: with only the coarse tries, the best flipped from one step to the
     // next and the wheel twitched a degree or two back and forth several times a second (Brentwood 1: 363 quick
     // reversals in a drive; with these, 56, the line kept as well).
-    {const u0=this.wheelAngle/limit;for(const du of [0,-1/32,1/32,-1/16,1/16]){const u=u0+du;if(u<-1||u>1)continue;const c=cost(u);if(c<bestCost){bestCost=c;best=u}}}
+    // (Not at a crawl, squeezing by: there the coarse tries keep the car its clearest of what it passes (Salisbury 1,
+    // a bus waiting for it: 0.2 m with these).)
+    if(speed>FINE_FROM){const u0=this.wheelAngle/limit;for(const du of [0,-1/32,1/32,-1/16,1/16]){const u=u0+du;if(u<-1||u>1)continue;const c=cost(u);if(c<bestCost){bestCost=c;best=u}}}
     for(const step of [.125,.0625]){
       const around=best;
       for(const u of [around-step,around+step]){if(u<-1||u>1)continue;const c=cost(u);if(c<bestCost){bestCost=c;best=u}}
