@@ -37,10 +37,13 @@ export class RearCamera{
   /** The picture: a plane just in front of the main camera, drawn over everything. */
   private readonly screen:Mesh;
   private on=false;
+  private readonly every:number;
+  private due=true;
   constructor(private readonly scene:Scene,private readonly view:Camera,carNode:TransformNode,quality:QualityProfile){
     const width=quality.id==='phone'?256:384,height=Math.round(width/ASPECT);
     this.texture=new RenderTargetTexture('rear-camera',{width,height},scene,false);
-    this.texture.refreshRate=quality.id==='phone'?2:1;
+    // (Every other frame on a phone: the frames the sun's shadow map is not redrawn, see `update`.)
+    this.every=quality.id==='phone'?2:1;
     this.texture.uScale=-1;this.texture.uOffset=1;
     this.camera=new FreeCamera('rear-camera',Vector3.Zero(),scene);
     this.camera.inputs.clear();
@@ -50,13 +53,13 @@ export class RearCamera{
     this.camera.freezeProjectionMatrix(Matrix.PerspectiveFovRH(fov,ASPECT,this.camera.minZ,this.camera.maxZ));
     this.texture.activeCamera=this.camera;
     // (Its own list, culled to its view: given none, a render target draws the whole town.)
-    const planes=Frustum.GetPlanes(Matrix.Identity());
+    const planes=Frustum.GetPlanes(Matrix.Identity()),list:AbstractMesh[]=[];
     this.texture.getCustomRenderList=()=>{
       this.camera.getViewMatrix(true);
       Frustum.GetPlanesToRef(this.camera.getTransformationMatrix(),planes);
-      const list:AbstractMesh[]=[];
+      list.length=0;
       for(const mesh of scene.meshes)
-        if(mesh.isEnabled()&&mesh.isVisible&&!mesh.name.startsWith('mirror-rear-camera')&&!mesh.isDescendantOf(carNode)&&(mesh.alwaysSelectAsActiveMesh||mesh.isInFrustum(planes)))list.push(mesh);
+        if(mesh.isEnabled()&&mesh.isVisible&&(mesh.alwaysSelectAsActiveMesh||mesh.isInFrustum(planes))&&!mesh.name.startsWith('mirror-rear-camera')&&!mesh.isDescendantOf(carNode))list.push(mesh);
       return list;
     };
     const mat=new StandardMaterial('rear-camera-screen',scene);
@@ -86,16 +89,24 @@ export class RearCamera{
     if(on===this.on)return;
     this.on=on;
     this.screen.setEnabled(on);
-    const list=this.scene.customRenderTargets,i=list.indexOf(this.texture);
-    if(on&&i<0)list.push(this.texture);
-    if(!on&&i>=0)list.splice(i,1);
+    this.sync();
+  }
+
+  /** In the scene's render targets only while shown and due. */
+  private sync():void{
+    const want=this.on&&this.due,list=this.scene.customRenderTargets,i=list.indexOf(this.texture);
+    if(want&&i<0)list.push(this.texture);
+    if(!want&&i>=0)list.splice(i,1);
   }
   get shown():boolean{return this.on}
 
   /** Each rendered frame while shown: the camera on the car, the picture on the right under the top bar (clear of
-   * the car in the middle and the pedals below). */
-  update(car:Pose):void{
+   * the car in the middle and the pedals below). `frame` counts the frames drawn: redrawn every other one on a phone,
+   * the odd ones (the sun's shadow map is redrawn on the even ones), so no frame draws both. */
+  update(car:Pose,frame:number):void{
     if(!this.on)return;
+    this.due=this.every<=1||frame%this.every===1;
+    this.sync();
     const p=localToWorld(car,MOUNT),back=localToWorld(car,{x:0,y:MOUNT.y-Math.tan(TILT)*4,z:MOUNT.z+4});
     this.camera.position.set(p.x,p.y,p.z);
     this.camera.setTarget(new Vector3(back.x,back.y,back.z));

@@ -114,7 +114,8 @@ export class Mirror{
     const width=quality.mirrorResolution;
     const height=Math.max(32,Math.round(width*spec.height/spec.width));
     this.texture=new RenderTargetTexture(`mirror-${spec.id}`,{width,height},scene,false);
-    this.texture.refreshRate=quality.mirrorUpdateInterval;
+    // (Redrawn when `tick` says: the mirrors take turns, so no frame draws all three.)
+    this.interval=quality.mirrorUpdateInterval;
     // Mirror glass, housings and arms belong to the learner car too. Door
     // mirrors see the car's own side (its body hides what is directly behind
     // it); the interior mirror looks out through the rear window.
@@ -123,13 +124,14 @@ export class Mirror{
       &&(!mesh.isDescendantOf(this.ownCar)||(seesOwnBody&&mesh.name==='car-body'));
     // Only what is inside this mirror's view and range, as the main camera culls. (Given a list of its own, a render
     // target draws all of it: every mirror drew the whole town, about three times the main view's draw calls.)
-    const planes=Frustum.GetPlanes(Matrix.Identity());
+    // (The view test first: it is cheap and leaves few meshes for the own-car test, which walks up each mesh's parents.)
+    const planes=Frustum.GetPlanes(Matrix.Identity()),list:AbstractMesh[]=[];
     this.texture.getCustomRenderList=()=>{
       this.camera.getViewMatrix(true);
       Frustum.GetPlanesToRef(this.camera.getTransformationMatrix(),planes);
-      const list:AbstractMesh[]=[];
+      list.length=0;
       for(const mesh of scene.meshes)
-        if(mesh.isEnabled()&&mesh.isVisible&&seen(mesh)&&(mesh.alwaysSelectAsActiveMesh||mesh.isInFrustum(planes)))list.push(mesh);
+        if(mesh.isEnabled()&&mesh.isVisible&&(mesh.alwaysSelectAsActiveMesh||mesh.isInFrustum(planes))&&seen(mesh))list.push(mesh);
       return list;
     };
     // A mirror reverses left and right relative to a camera looking backwards.
@@ -211,7 +213,11 @@ export class Mirror{
     this.arm.material=shell;
   }
 
+  /** Whether the glass is on screen (and so drawn at all). */
   private active=true;
+  /** Redrawn every `interval` frames, on the frames `tick` gives it. */
+  private interval:number;
+  private due=true;
 
   /**
    * Renders the mirror only while its glass is on screen; a mirror nobody
@@ -220,17 +226,30 @@ export class Mirror{
   setActive(active:boolean):void{
     if(active===this.active)return;
     this.active=active;
-    const list=this.scene.customRenderTargets;
-    const index=list.indexOf(this.texture);
-    if(active&&index<0)list.push(this.texture);
-    if(!active&&index>=0)list.splice(index,1);
+    this.sync();
   }
 
   get isActive():boolean{return this.active}
 
   /** Renders every `frames` frames: 1 while the driver is looking at this mirror. */
-  setRefresh(frames:number):void{
-    if(this.texture.refreshRate!==frames)this.texture.refreshRate=frames;
+  setRefresh(frames:number):void{this.interval=Math.max(1,frames)}
+  get refreshEvery():number{return this.interval}
+
+  /**
+   * Once a frame, before the scene is drawn: whether this mirror redraws in this frame. Each mirror has its own
+   * `slot` (0, 1, 2), so the mirrors take turns: one frame draws one mirror, not three every third frame (a frame
+   * that drew them all at once missed the screen's refresh, and a phone at 60 frames a second fell to 30).
+   */
+  tick(frame:number,slot:number):void{
+    this.due=this.interval<=1||(frame+slot)%this.interval===0;
+    this.sync();
+  }
+
+  /** In the scene's render targets only while shown and due. */
+  private sync():void{
+    const on=this.active&&this.due,list=this.scene.customRenderTargets,index=list.indexOf(this.texture);
+    if(on&&index<0)list.push(this.texture);
+    if(!on&&index>=0)list.splice(index,1);
   }
 
   /** Moves the mirror camera with the car. Call once per rendered frame. */

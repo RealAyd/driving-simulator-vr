@@ -79,6 +79,7 @@ import {Camera,Engine,FreeCamera,Matrix,Quaternion,Scene,TransformNode,Vector3} 
 import {BodyMotion} from '../cockpit/bodyMotion';
 import {FixedStepClock} from '../engine/clock';
 import {PerfProbe} from '../engine/perfProbe';
+import {PerfOverlay,perfOverlayWanted} from '../ui/perfOverlay';
 import {pickQualityProfile} from '../engine/quality';
 import {KeyboardInput,type InputAction,type ViewTarget} from '../input/keyboard';
 import {SteerRamp} from '../input/steerRamp';
@@ -307,8 +308,9 @@ export async function boot():Promise<void>{
   const devicePixels=Math.min(window.devicePixelRatio||1,quality.id==='phone'?3:2);
   const setSharpness=(level:number)=>engine.setHardwareScalingLevel(level/devicePixels);
   setSharpness(quality.hardwareScaling);
-  // (Sharper while the phone keeps up; never coarser than where it starts: one device pixel in three was too blurry.)
-  const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling):null;
+  // (Sharper while the phone keeps up. Struggling at the start's level, one step coarser rather than half the frame
+  // rate; never as coarse as one device pixel in three, which was too blurry.)
+  const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling,2.5):null;
 
   const scene=new Scene(engine);
   configureScene(scene);
@@ -3018,7 +3020,7 @@ export async function boot():Promise<void>{
     const g=decision&&runtime?.scenario.id===decision.scenarioId&&session.state==='running'&&!decisionPanel.asked?decision.runner.judged():null;
     const p=g?runtime?.passers.find(x=>x.id===g.id):undefined;
     gapShown=null;
-    if(!g||!p){gapLabelEl.hidden=true;return}
+    if(!g||!p){if(!gapLabelEl.hidden)gapLabelEl.hidden=true;return}
     const at=p.pose.position,viewport=camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()),ratio=canvas.clientWidth/engine.getRenderWidth();
     const v=Vector3.Project(new Vector3(at.x,groundAt(at.x,at.z)+(p.def.body==='car'?1.75:2.05),at.z),Matrix.IdentityReadOnly,scene.getTransformMatrix(),viewport);
     const w=canvas.clientWidth,h=canvas.clientHeight,behindCamera=v.z<0||v.z>1;
@@ -3159,9 +3161,12 @@ export async function boot():Promise<void>{
   /** Diagnostics: a top-down camera (or one looking at `target`) for layout review screenshots. */
   let overhead:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null=null;
   const perf=new PerfProbe();
+  // ?perf=1: a frame-rate readout in the corner (to read numbers off a phone).
+  const perfOverlay=perfOverlayWanted(location.search)?new PerfOverlay(engine,scene,()=>engine.getHardwareScalingLevel()*devicePixels):null;
   const hudPlace=byId('hud-place');
-  let placeTimer=0,lastPlace:PlaceLabel|null=null;
+  let placeTimer=0,lastPlace:PlaceLabel|null=null,frameNo=0,shownWheelTurn='';
   engine.runRenderLoop(()=>{
+    perfOverlay?.begin();
     const dt=engine.getDeltaTime()/1000;
     pollController();
     if(conditions.rain)weather.update(camera.position,performance.now()/1000);
@@ -3180,7 +3185,8 @@ export async function boot():Promise<void>{
       if(watchOver)handOver();
       showGap();
       // Skip ahead: offered on a long way between a decision test's challenges.
-      skipButton.hidden=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
+      const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
+      if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
       // Stopping unusually early: the pedestrian waits; prompt the learner on.
       const trigger=runtime.zones.stats.get('pedestrian-trigger');
       stoppedEarlyFor=trigger&&!trigger.entered&&vehicle.state.speed<.15?stoppedEarlyFor+dt:0;
@@ -3255,13 +3261,16 @@ export async function boot():Promise<void>{
     // Reversing in or out of a bay: the reversing camera (on the screen only, not in a headset).
     const bayM=session.state==='running'&&bayDrill()?runtime?.examiner?.manoeuvre:null;
     rearCamera.show(!!bayM&&input.reverse&&(bayM.phase==='reverse'||bayM.phase==='out')&&!viewer.active&&!xr.active&&!overhead);
-    rearCamera.update(pose);
-    for(const mirror of mirrors){
+    frameNo++;
+    rearCamera.update(pose,frameNo);
+    mirrors.forEach((mirror,slot)=>{
       mirror.update(pose);
       mirror.setActive(mirrorsOn&&!behind&&(allMirrorsLive||camera.isInFrustum(mirror.glass)));
       // The mirror being looked at updates every frame so approaching traffic stays readable.
       mirror.setRefresh(allMirrorsLive||heldView===mirror.spec.id?1:quality.mirrorUpdateInterval);
-    }
+      // (The others take turns, one a frame.)
+      mirror.tick(frameNo,slot);
+    });
     runtime?.renderVisuals();
     showBayReading();
     showBayReference();
@@ -3270,7 +3279,7 @@ export async function boot():Promise<void>{
     if(session.state==='running'&&clock.time-(driveTrack.at(-1)?.t??-9)>=1)driveTrack.push({t:clock.time,x:vehicle.state.position.x,z:vehicle.state.position.z});
     tiltSteer=tilt.read(dt);
     const wheelTurn=`rotate(${Math.round((steeringMode==='tilt'?tiltSteer:vehicle.state.steerAngle/.6)*120)}deg)`;
-    hudWheel.style.transform=wheelTurn;
+    if(wheelTurn!==shownWheelTurn){shownWheelTurn=wheelTurn;hudWheel.style.transform=wheelTurn}
     // Turning right turns the wheel clockwise as the driver sees it.
     cockpit.setWheel(vehicle.state.steerAngle*STEERING_RATIO);
     if(driverBody&&!behind)driverBody.update(cockpit.grips());
@@ -3280,7 +3289,7 @@ export async function boot():Promise<void>{
     cockpit.setWipers(1.75*(.5-.5*Math.cos(2*Math.PI*wiperPhase)));
     controlsPanel.update();
     if(session.state==='ready'){
-      wheelPreview.style.transform=wheelTurn;
+      if(wheelPreview.style.transform!==wheelTurn)wheelPreview.style.transform=wheelTurn;
       if(steeringMode==='tilt')showTiltState();
     }
     if(steeringMode==='tilt'){
@@ -3330,8 +3339,9 @@ export async function boot():Promise<void>{
       for(const s of scenery)s.update(at.x,at.z,until);
       showBuildingSigns();
     }
-    shadows?.follow(pose.position.x,pose.position.z,dt);
+    shadows?.follow(pose.position.x,pose.position.z,dt,frameNo);
     scene.render();
+    perfOverlay?.end();
   });
   window.addEventListener('resize',()=>{engine.resize();viewer.layout()});
   // Turning the phone, or opening from the Home Screen, can report the new size only after the resize event: the
