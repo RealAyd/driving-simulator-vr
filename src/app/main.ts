@@ -99,7 +99,7 @@ import {VehicleController,type ControlSource} from '../vehicle/vehicleController
 import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
-import {buildStreetscape} from '../world/streetscapeMesh';
+import {buildStreetscape,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
 import {StaticObstacles} from '../world/obstacles';
@@ -346,7 +346,7 @@ export async function boot():Promise<void>{
   function* locationStages(id:string):Generator<[number,string]>{
     if(place.id===id)return;
     yield [3,'Clearing away the last place'];
-    scenery=[];
+    scenery=[];streets=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
     shadows?.dispose();shadows=null;
     world.dispose();
@@ -398,6 +398,10 @@ export async function boot():Promise<void>{
    * ran a phone's browser out of memory): updated as the car moves. Empty for a small area (all built at once).
    */
   let scenery:Array<{update(x:number,z:number,until?:number):number;readonly timing:{cells:number;ms:number;slowestStep:number}}>=[];
+  /** The houses and shops (and their sections, built near the car only in a large area). */
+  let streets:BuiltStreetscape|null=null;
+  /** Shows the signs on buildings whose section is built (shop names never hang where no building is drawn). */
+  const showBuildingSigns=()=>{if(signage)for(const [key,m] of signage.sections){const on=!streets||streets.built(key);if(m.isEnabled()!==on)m.setEnabled(on)}};
   /** Dressing the place in stages, reporting percent from `from` to `to`. */
   function* dressStages(from:number,to:number):Generator<[number,string]>{
     const at=(k:number)=>from+(to-from)*k;
@@ -417,7 +421,8 @@ export async function boot():Promise<void>{
     const modelTrees=!!layout&&!!streetModels?.has('tree');
     const large=!!world.roads,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    if(layout||vans.length>0)scenery.push(buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,large?STREET_RANGE:null));
+    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,large?STREET_RANGE:null):null;
+    if(streets)scenery.push(streets);
     if(modelTrees)streetModels!.placeTrees(world.root,layout!.trees);
     yield [at(.55),'Parking cars'];
     scenery.push(bakeParkedCars(scene,world.root,parked,carModels,large?PARKED_RANGE:null));
@@ -427,7 +432,11 @@ export async function boot():Promise<void>{
     signPlan=layoutSignage(place,layout);
     // Modelled shelters replace the drawn ones (the plan, and so the colliders, are unchanged).
     const modelShelters=!!streetModels?.has('shelter');
-    signage=buildSignage(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root);
+    // Signs on a building are drawn with its section of the street (only while that is built: large areas).
+    const sectionOfBuilding=new Map((layout?.town?.buildings??[]).map(t=>[t.id,sectionKey(t.ring[0]!.x,t.ring[0]!.z)]));
+    signage=buildSignage(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root,
+      p=>large?sectionOfBuilding.get(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??'')??null:null);
+    showBuildingSigns();
     if(modelShelters)streetModels!.placeShelters(world.root,signPlan.shelters);
     streetModels?.replaceBeacons(world.root,place);
     // Background people on the pavements (scenery: no colliders, never in the road, never assessed).
@@ -3156,6 +3165,7 @@ export async function boot():Promise<void>{
     if(scenery.length){
       const at=session.state==='running'?vehicle.state.position:spawnOf(place).position,until=performance.now()+STREAM_MS;
       for(const s of scenery)s.update(at.x,at.z,until);
+      showBuildingSigns();
     }
     shadows?.follow(pose.position.x,pose.position.z,dt);
     scene.render();

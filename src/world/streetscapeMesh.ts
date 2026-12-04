@@ -559,11 +559,15 @@ export interface BuiltStreetscape{
   update(x:number,z:number,until?:number):number;
   /** Diagnostics (CellStream.timing). */
   readonly timing:{cells:number;ms:number;slowestStep:number};
+  /** Whether a section (`sectionKey`) is built now. */
+  built(key:string):boolean;
   dispose():void;
 }
 
 /** Section size for the street's meshes: each view (and each mirror) draws only the sections in front of it. */
 const CHUNK=200;
+/** The section a point's scenery is built in (a town building's: its outline's first corner). */
+export const sectionKey=(x:number,z:number)=>`${Math.floor(x/CHUNK)},${Math.floor(z/CHUNK)}`;
 
 /**
  * Builds the street's meshes under `parent`. `parked` adds a soft ground shadow under each parked car. With `stream`
@@ -573,7 +577,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   // What goes in each section, drawn when the section is built.
   const work=new Map<string,Array<(b:Builders)=>void>>();
   const at=(x:number,z:number,draw:(b:Builders)=>void)=>{
-    const key=`${Math.floor(x/CHUNK)},${Math.floor(z/CHUNK)}`;
+    const key=sectionKey(x,z);
     (work.get(key)??work.set(key,[]).get(key)!).push(draw);
   };
   const street=layout??{houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[]};
@@ -646,6 +650,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     get meshes(){return cells.meshes()},
     update:(x,z,until)=>cells.update(x,z,until),
     timing:cells.timing,
+    built:key=>cells.has(key),
     dispose(){
       cells.dispose();
       for(const m of materials){m.diffuseTexture?.dispose();m.dispose()}
