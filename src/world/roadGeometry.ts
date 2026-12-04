@@ -41,11 +41,12 @@ export function pavementWidthAt(road:Road,along:number,side:number):number{
 
 /** Projects a point onto a road centreline (closest segment). */
 export function sampleRoad(road:Road,x:number,z:number):RoadSample{
-  let best:RoadSample|null=null;
-  let bestDistance=Infinity;
+  // (The nearest so far as plain numbers, one result object at the end: asked many times every simulation step.)
+  let found=false,bestDistance=Infinity,bestAlong=0,bestLateral=0,bestUx=0,bestUz=0;
   let along=0;
-  for(let i=0;i<road.centreline.length-1;i++){
-    const a=road.centreline[i]!,b=road.centreline[i+1]!;
+  const line=road.centreline;
+  for(let i=0;i<line.length-1;i++){
+    const a=line[i]!,b=line[i+1]!;
     const dx=b.x-a.x,dz=b.z-a.z;
     const length=Math.hypot(dx,dz);
     if(length===0)continue;
@@ -54,15 +55,14 @@ export function sampleRoad(road:Road,x:number,z:number):RoadSample{
     const px=a.x+ux*t,pz=a.z+uz*t;
     const distance=Math.hypot(x-px,z-pz);
     if(distance<bestDistance){
-      bestDistance=distance;
+      found=true;bestDistance=distance;bestAlong=along+t;bestUx=ux;bestUz=uz;
       // Right of travel direction (ux,uz) is (-uz,ux) in this convention.
-      const lateral=(x-px)*(-uz)+(z-pz)*ux;
-      best={roadId:road.id,along:along+t,lateral,direction:{x:ux,z:uz},distance};
+      bestLateral=(x-px)*(-uz)+(z-pz)*ux;
     }
     along+=length;
   }
-  if(!best)throw new Error(`Road ${road.id} has no non-zero segments`);
-  return best;
+  if(!found)throw new Error(`Road ${road.id} has no non-zero segments`);
+  return {roadId:road.id,along:bestAlong,lateral:bestLateral,direction:{x:bestUx,z:bestUz},distance:bestDistance};
 }
 
 /** Point and travel direction at a distance along a road centreline. */
