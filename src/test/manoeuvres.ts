@@ -178,7 +178,8 @@ export class Manoeuvre{
   waiting='';
   /** The bay parks: the bay, the way along the aisle the car came, and the changes of direction so far. */
   bay:Bay|null=null;
-  private along:1|-1=1;
+  /** Which way along the aisle the car came (+1: towards the bay's right, looking into it). */
+  along:1|-1=1;
   corrections=0;
   private lastDir=0;
   private turnedIn=false;
