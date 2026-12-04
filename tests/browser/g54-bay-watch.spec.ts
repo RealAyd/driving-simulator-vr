@@ -15,11 +15,11 @@ async function openDrill(page:Page,title:string){
   await page.click(`#chapter-items .learn-row:has(b:text-is("${title}"))`);
   await expect(page.locator('#exercise-briefing')).toContainText(title);
 }
-/** Each reference point shown, in order, and whether the reversing camera came on (recorded in the page each frame). */
+/** Each reference point shown while watching, in order, and whether the reversing camera came on (recorded in the page each frame). */
 const record=()=>{
   const w=window as unknown as {__drivingPractice:{bayRef():{id:string}|null;rearCamera():boolean;watch():{on:boolean}};__seen?:{refs:string[];rear:boolean}};
   const seen={refs:[] as string[],rear:false};w.__seen=seen;
-  const frame=()=>{const r=w.__drivingPractice.bayRef();if(r&&seen.refs.at(-1)!==r.id)seen.refs.push(r.id);if(w.__drivingPractice.rearCamera())seen.rear=true;requestAnimationFrame(frame)};
+  const frame=()=>{const r=w.__drivingPractice.bayRef();if(r&&w.__drivingPractice.watch().on&&seen.refs.at(-1)!==r.id)seen.refs.push(r.id);if(w.__drivingPractice.rearCamera())seen.rear=true;requestAnimationFrame(frame)};
   requestAnimationFrame(frame);
 };
 
