@@ -177,21 +177,60 @@ export function mapWorldUVs(mesh:Mesh,kind:SurfaceKind):void{
 }
 
 /**
- * Sky: a dome that follows the camera (main view and mirrors), pale haze at the horizon to blue overhead.
+ * The sky's picture, top row overhead to bottom row at the horizon (u once round): the gradient from the haze to blue,
+ * with fair-weather cumulus, thickest a little above the horizon and thinning overhead (where the dome's texture
+ * pinches) and into the haze. Tiles round (u).
+ */
+function skyTexture(scene:Scene,horizon:Color3,zenith:Color3):DynamicTexture{
+  const W=1024,H=256,tex=new DynamicTexture('sky-dome',{width:W,height:H},scene,true);
+  const ctx=tex.getContext() as unknown as CanvasRenderingContext2D,img=ctx.createImageData(W,H),rand=random(4721);
+  // Tiling value noise on a W x H grid: `cx` cells round, `cy` up.
+  const noise=(cx:number,cy:number)=>{
+    const g=Array.from({length:cx*(cy+1)},()=>rand()),s=(t:number)=>t*t*(3-2*t);
+    return (x:number,y:number)=>{
+      const fx=x/W*cx,fy=y/H*cy,i=Math.floor(fx),j=Math.floor(fy),u=s(fx-i),v=s(fy-j);
+      const at=(a:number,b:number)=>g[Math.min(cy,b)*cx+((a%cx)+cx)%cx]!;
+      return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-v)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*v;
+    };
+  };
+  const o=[noise(9,3),noise(22,6),noise(50,12),noise(110,24)];
+  for(let y=0;y<H;y++){
+    // Height up the dome (0 horizon, 1 overhead), as the vertices' v (buildSky).
+    const h=1-y/(H-1),t=Math.pow(h,.55);
+    const r0=horizon.r+(zenith.r-horizon.r)*t,g0=horizon.g+(zenith.g-horizon.g)*t,b0=horizon.b+(zenith.b-horizon.b)*t;
+    const band=Math.min(1,h/.05)*Math.max(0,1-Math.max(0,h-.35)/.4);
+    for(let x=0;x<W;x++){
+      // Clouds stretched along the horizon (perspective), soft-edged, a little grey underneath.
+      const n=o[0]!(x,y)*.5+o[1]!(x,y)*.28+o[2]!(x,y)*.14+o[3]!(x,y)*.08;
+      const c=Math.max(0,Math.min(1,(n-.49)/.16))*band;
+      const shade=1-.16*Math.max(0,Math.min(1,(o[2]!(x,y+6)-.4)*2));
+      const cr=.97*shade,cg=.97*shade,cb=.98*shade;
+      const i=(y*W+x)*4;
+      img.data[i]=Math.round((r0+(cr-r0)*c)*255);img.data[i+1]=Math.round((g0+(cg-g0)*c)*255);img.data[i+2]=Math.round((b0+(cb-b0)*c)*255);img.data[i+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+  tex.update(true);
+  tex.wrapU=Texture.WRAP_ADDRESSMODE;tex.wrapV=Texture.CLAMP_ADDRESSMODE;
+  return tex;
+}
+
+/**
+ * Sky: a dome that follows the camera (main view and mirrors), pale haze at the horizon to blue overhead, with clouds.
  * Radius inside the mirror cameras' far plane (600 m) so the mirrors see it too.
  */
 export function buildSky(scene:Scene,horizon:Color3,zenith:Color3):Mesh{
   const sky=CreateSphere('sky-dome',{diameter:1100,segments:16,sideOrientation:Mesh.BACKSIDE},scene);
-  const p=sky.getVerticesData(VertexBuffer.PositionKind)!;
-  const colours=new Float32Array(p.length/3*4);
-  for(let i=0,k=0;i<p.length;i+=3,k+=4){
-    const h=Math.max(0,p[i+1]!/550),t=Math.pow(h,.55);
-    colours[k]=horizon.r+(zenith.r-horizon.r)*t;colours[k+1]=horizon.g+(zenith.g-horizon.g)*t;colours[k+2]=horizon.b+(zenith.b-horizon.b)*t;colours[k+3]=1;
-  }
-  sky.setVerticesData(VertexBuffer.ColorKind,colours);
+  const p=sky.getVerticesData(VertexBuffer.PositionKind)!,uv=sky.getVerticesData(VertexBuffer.UVKind)!;
+  // Round the dome as made (u), and up it by height (v: 0 at the horizon and below, 1 overhead).
+  const uvs=new Float32Array(p.length/3*2);
+  for(let i=0,k=0;i<p.length;i+=3,k+=2){uvs[k]=uv[k]!;uvs[k+1]=Math.max(0,p[i+1]!/550)}
+  sky.setVerticesData(VertexBuffer.UVKind,uvs);
   const m=new StandardMaterial('sky-dome',scene);
   m.disableLighting=true;
+  m.diffuseTexture=skyTexture(scene,horizon,zenith);
   m.diffuseColor=Color3.Black();
+  // (Unlit: the picture times this, which weather.ts dims and tints at dusk and night.)
   m.emissiveColor=Color3.White();
   m.backFaceCulling=false;
   m.fogEnabled=false;
