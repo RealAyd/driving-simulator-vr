@@ -2,6 +2,8 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {RoadNetwork} from '../../src/test/route';
 import {allPhrases,examinerPhrases,phraseFile,phraseKey,sentences} from '../../src/audio/phrases';
+import {MANOEUVRE_SENTENCES,MOVE_OFF_WORDS} from '../../src/test/manoeuvres';
+import instructorClips from '../../public/voice/index.json';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 import brentwoodJson from '../../content/locations/brentwood-paired-mini-roundabouts.json';
 
@@ -28,4 +30,8 @@ describe('the recorded voice\'s sentences',()=>{
         for(const s of sentences(step.say))expect(examiner.has(phraseKey(s)),s).toBe(true);
     }
   },30000);
+  it('a manoeuvre on its own says only recorded sentences (a sentence left to the phone\'s voice can stall the rest on iPhone)',()=>{
+    const files=new Set(instructorClips.files);
+    for(const s of [MOVE_OFF_WORDS,...MANOEUVRE_SENTENCES].flatMap(sentences))expect(files.has(phraseFile(s)),s).toBe(true);
+  });
 });

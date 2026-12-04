@@ -49,6 +49,14 @@ export interface ManoeuvreInput{
 
 // What the examiner says (also in the recorded voice's sentence list).
 export const PULL_IN='Please pull up on the left at the next safe and convenient place.';
+/** What the instructor says to begin a lesson, after its opening words (on its own for a manoeuvre on its own). */
+export const MOVE_OFF_WORDS='When you\'re ready: mirrors, look over your right shoulder, and move off.';
+/** A manoeuvre on its own: its briefing's opening line (on the screen), and the paragraphs of the manoeuvres lesson's briefing it uses. */
+export const MANOEUVRE_BRIEFING:Readonly<Record<ManoeuvreKind,{say:string;notes:readonly number[]}>>={
+  'emergency-stop':{say:'Today we\'ll practise the emergency stop. First I\'ll ask you to pull up on the left; then, when I say stop, stop as quickly and safely as you can.',notes:[1]},
+  'pull-up-right':{say:'Today we\'ll practise pulling up on the right and reversing. I\'ll ask you to pull up on the right soon after we move off.',notes:[3,2]},
+  'parallel-park':{say:'Today we\'ll practise parallel parking. I\'ll ask you to park behind a car at the kerb as soon as there is one.',notes:[2]}
+};
 export const STOP_BRIEFING='Shortly, I\'ll ask you to carry out an emergency stop. When I say stop, stop the car as quickly and safely as you can, as if a child had run out. Move off when you\'re ready.';
 export const STOP_NOW='Stop!';
 export const STOP_DONE='Thank you. I won\'t ask you to do that again. Move off when you\'re ready.';

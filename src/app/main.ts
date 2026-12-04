@@ -91,7 +91,7 @@ import {drillsDone,lessonsDone,markDrillDone,markLessonDone} from '../lessons/pr
 import {cleanRuns,recordRun,streakLabel,weakSpot} from '../lessons/coaching';
 import {routeCentre} from '../decision/routeCentres';
 import {CHAPTERS,chapterProgress,manoeuvreDrill,nextToLearn,progressLabel,type Chapter,type ChapterItem} from '../lessons/chapters';
-import {MANOEUVRE_NAMES,type ManoeuvreKind} from '../test/manoeuvres';
+import {MANOEUVRE_BRIEFING,MANOEUVRE_NAMES,MOVE_OFF_WORDS,type ManoeuvreKind} from '../test/manoeuvres';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
 import type {SimModule} from '../contracts';
 import {SteeringAssist} from '../vehicle/steeringAssist';
@@ -139,12 +139,6 @@ import {renderDecisionResults} from '../ui/decisionResults';
 
 const LOOK_SENSITIVITY=.004;
 const SIM_STEP=1/60;
-/** A manoeuvre on its own: the instructor's opening words, and the paragraphs of the manoeuvres lesson's briefing it uses. */
-const MANOEUVRE_BRIEFING:Readonly<Record<ManoeuvreKind,{say:string;notes:readonly number[]}>>={
-  'emergency-stop':{say:'Today we\'ll practise the emergency stop. First I\'ll ask you to pull up on the left; then, when I say stop, stop as quickly and safely as you can.',notes:[1]},
-  'pull-up-right':{say:'Today we\'ll practise pulling up on the right and reversing. I\'ll ask you to pull up on the right soon after we move off.',notes:[3,2]},
-  'parallel-park':{say:'Today we\'ll practise parallel parking. I\'ll ask you to park behind a car at the kerb as soon as there is one.',notes:[2]}
-};
 /** Indicators flash by wall-clock time (seconds): on while the scene is paused, for a decision about a signal. */
 const flashTime=()=>performance.now()/1000;
 /** Background road users on a decision test's streets (busier than a drive's: nothing else needs the phone's time). */
@@ -867,7 +861,9 @@ export async function boot():Promise<void>{
       manoeuvreStart:k=>{for(const l of listeners)l.manoeuvreStart?.(k)},manoeuvreDone:(k,f,n)=>{for(const l of listeners)l.manoeuvreDone?.(k,f,n)}};
     const lessonScore=(r:import('../test/route').Route)=>lesson?r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,place)??0):0;
     const onlyManoeuvre=lesson?.id==='manoeuvres'?chosenManoeuvre:null;
-    const lessonWords=lesson?{briefing:`${onlyManoeuvre?MANOEUVRE_BRIEFING[onlyManoeuvre].say:lesson.briefing[0]} When you're ready: mirrors, look over your right shoulder, and move off.`,
+    // (A manoeuvre on its own: only the move-off words are spoken, recorded like the manoeuvre's own requests; its
+    // briefing is on the screen. A sentence with no clip is the phone's own voice, which on iPhone can stall the rest.)
+    const lessonWords=lesson?{briefing:`${onlyManoeuvre?'':`${lesson.briefing[0]} `}${MOVE_OFF_WORDS}`,
       pullUp:'That\'s the end of the lesson route. Pull up on the left at the next safe place, please.',
       end:'Well done. Let\'s go through how it went.'}:null;
     const examiner=mock?new Examiner(net,()=>{
