@@ -28,12 +28,13 @@ test('G46: 360° observation sweeps the moving-off checks and holds on the cycli
   await page.evaluate(()=>{const l=document.getElementById('hud-view-label')!;new MutationObserver(()=>(window as any).sawLabel(l.textContent??'')).observe(l,{childList:true,characterData:true,subtree:true})});
   await look.dispatchEvent('pointerdown');
   await expect(look).toHaveAttribute('aria-pressed','true');
+  // Standing, all round: interior mirror, left blind spot and mirror, then the right ones, the right mirror last.
   // The sweep ends by itself, looking ahead again.
   await expect(look).toHaveAttribute('aria-pressed','false',{timeout:120_000});
   await expect(page.locator('#hud-view-label')).toHaveText('View: Forward');
   const events=await read(page,'events()') as Array<{type:string;payload:any}>;
   const sweep=events.find(e=>e.type==='view.sweep')!;
-  expect(sweep.payload.views).toEqual(['interior','right-shoulder','right-door']);
+  expect(sweep.payload.views).toEqual(['interior','left-shoulder','left-door','right-shoulder','right-door']);
   // Each view counted as that observation.
   const dwelt=events.filter(e=>e.type==='observation.dwell').map(e=>e.payload.target);
   for(const v of sweep.payload.views)expect(dwelt).toContain(v);

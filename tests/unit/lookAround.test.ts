@@ -9,13 +9,13 @@ const user=(kind:SweepUser['kind'],x:number,z:number):SweepUser=>({id:kind,name:
 
 describe('360° observation',()=>{
   it('chooses the checks for the moment',()=>{
-    expect(sweepFor({speed:0,reversing:false,indicator:'off'})).toEqual(['interior','right-shoulder','right-door']);
-    expect(sweepFor({speed:0,reversing:false,indicator:'left'})).toEqual(['interior','left-shoulder','left-door']);
+    expect(sweepFor({speed:0,reversing:false,indicator:'off'})).toEqual(['interior','left-shoulder','left-door','right-shoulder','right-door']);
+    expect(sweepFor({speed:0,reversing:false,indicator:'left'})).toEqual(['interior','right-shoulder','right-door','left-shoulder','left-door']);
     expect(sweepFor({speed:9,reversing:false,indicator:'left'})).toEqual(['interior','left-door']);
     // Ending on the mirror on the side of the turn: the signal given, else the turn the examiner said.
     expect(sweepFor({speed:9,reversing:false,indicator:'right'})).toEqual(['interior','right-door']);
     expect(sweepFor({speed:9,reversing:false,indicator:'off',turn:'left'})).toEqual(['interior','left-door']);
-    expect(sweepFor({speed:0,reversing:false,indicator:'off',turn:'left'})).toEqual(['interior','left-shoulder','left-door']);
+    expect(sweepFor({speed:0,reversing:false,indicator:'off',turn:'left'})).toEqual(['interior','right-shoulder','right-door','left-shoulder','left-door']);
     expect(sweepFor({speed:9,reversing:false,indicator:'right',turn:'left'})).toEqual(['interior','right-door']);
     expect(sweepFor({speed:0,reversing:true,indicator:'off'})).toEqual(['left-shoulder','left-door','interior','right-door','right-shoulder']);
   });
