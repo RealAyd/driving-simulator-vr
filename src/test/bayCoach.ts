@@ -82,11 +82,21 @@ export function bayReference(kind:'forward-bay'|'reverse-bay',phase:string,bay:B
 
 // ---- Watch: a model bay park ----
 
+/**
+ * How far (m, along the row) the bay-side door mirror is past the line it meets: reversing in, the line it stops at
+ * (on the way past); driving in, the line it turns in at. Negative: short of it. Null: no such line now.
+ */
+export function mirrorToLine(kind:'forward-bay'|'reverse-bay',phase:string,bay:Bay,along:1|-1,car:CarAt):number|null{
+  const past=()=>pointPast(bay,along,car,`${baySide(along)}-mirror`);
+  if(kind==='reverse-bay')return phase==='approach'?past()-linePast(bay,STOP_LINE):null;
+  return phase==='in'?past()+linePast(bay,TURN_LINE):null;
+}
+
 export interface DemoInput{
   kind:'forward-bay'|'reverse-bay';
   /** The manoeuvre's phase, and how the car sits in the bay (null before there is a bay). */
   phase:string;fit:BayFit|null;
-  /** Reversing in: how far along the row the bay-side door mirror is (pointPast), and where it should stop. */
+  /** How far the bay-side door mirror is past its line (mirrorToLine; negative: short of it), or null. */
   mirrorPast:number|null;
   /** Signed speed (m/s), the gear, the simulation's clock (s), and whether a look is under way. */
   speed:number;gear:'drive'|'reverse';t:number;looking:boolean;
@@ -103,8 +113,10 @@ export interface DemoOutput{
   done?:boolean;
 }
 
-/** Speeds (m/s): a slow walk forwards, slower back. */
-const CREEP=1.2,CREEP_BACK=.9;
+/** Speeds (m/s): along the aisle at a car park's 5 mph, a slow walk forwards near the line, slower back. */
+const AISLE=2.2,CREEP=1.2,CREEP_BACK=.9;
+/** Down to a creep this far (m) before the line. */
+const SLOW_FROM=5;
 /** Brake this far (m) before the reference line, at a creep (firmly): the car stops on it. */
 export const STOP_LEAD=.4;
 /** A glance over a shoulder this often (s) while reversing. */
@@ -143,13 +155,15 @@ export class BayDemo{
       return out;
     }
     if(i.looking&&a<.05){out.brake=1;return out}
-    const go=(stop:boolean,speed:number)=>{if(stop)out.brake=1;else if(a<speed)out.throttle=.6};
+    const go=(stop:boolean,speed:number)=>{if(stop)out.brake=1;else if(a<speed)out.throttle=.6;else if(a>speed+.3)out.brake=.35};
+    // Along the aisle at its pace, a creep from a few metres before the line.
+    const pace=(i.mirrorPast??0)<-SLOW_FROM?AISLE:CREEP;
     switch(i.phase){
-      case 'approach':go((i.mirrorPast??-99)>-STOP_LEAD,CREEP);break;
+      case 'approach':go((i.mirrorPast??-99)>-STOP_LEAD,pace);break;
       case 'in':
         // The mirror on the bay's side once more, just before turning in.
         if(!this.mirrorChecked&&fit&&fit.inside>-4.5){this.mirrorChecked=true;out.look=`${i.side}-door`}
-        go(!!fit&&fit.back<.45,CREEP);break;
+        go(!!fit&&fit.back<.45,fit&&fit.angle>60?pace:CREEP);break;
       case 'reverse':go(!!fit&&fit.back<.4,CREEP_BACK);break;
       case 'out':{
         const clear=!!fit&&fit.inside<-2.2;

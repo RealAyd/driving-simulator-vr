@@ -98,7 +98,8 @@ import {MANOEUVRE_BRIEFING,MANOEUVRE_NAMES,MOVE_OFF_WORDS,isBayPark,type Manoeuv
 import {BayHighlight} from '../world/carParkMesh';
 import {BayReferenceMarks} from '../world/bayReferenceMesh';
 import {RearCamera} from '../cockpit/rearCamera';
-import {BayDemo,STOP_LINE,bayReference,baySide,pointPast,type BayRef,type DemoOutput} from '../test/bayCoach';
+import {BayDemo,bayReference,baySide,mirrorToLine,type BayRef,type DemoOutput} from '../test/bayCoach';
+import {BayFraming} from '../cockpit/bayFraming';
 import {BAY_REVERSE_LOOKAHEAD,bayPaths} from '../world/carPark';
 import {bayReading} from '../examiner/rules';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
@@ -579,7 +580,9 @@ export async function boot():Promise<void>{
   let lastControls:Controls={throttle:0,brake:0,steer:0};
   /** Watch: the model bay park being driven (null: the learner drives), its pedals this frame, and Watch asked for
    * on the briefing (the next start is watched). */
-  let watching:BayDemo|null=null,watchOut:DemoOutput={throttle:0,brake:1},watchNext=false;
+  let watching:BayDemo|null=null,watchOut:DemoOutput={throttle:0,brake:1},watchNext=false,watchOver=false,watchFast=false;
+  /** How many times real time the simulation runs: twice while watching at double speed. */
+  const simRate=()=>watching&&watchFast?2:1;
   /** A parked practice: the car cannot move, nothing is scored or saved, and it needs no session. */
   const parkedOnly=()=>!!runtime&&(runtime.familiarisation||runtime.scenario.stationary);
   // ---- Sound: starts with the first tap or key press (browsers allow audio only after one) ----
@@ -734,7 +737,7 @@ export async function boot():Promise<void>{
     clearTimeout(sweepTimer);
     if(!sweeping)return;
     sweeping=false;lookButton.classList.remove('selected');lookButton.setAttribute('aria-pressed','false');
-    if(forward&&session.state==='running'){forwardView();if(sweepFromBehind)setBehind(true)}
+    if(forward&&session.state==='running'){forwardView();if(sweepFromBehind)setBehind(true,true)}
     sweepFromBehind=false;
   };
   /** The look round began in the behind view: back to it after (the looks themselves are from the driver's seat). */
@@ -769,7 +772,7 @@ export async function boot():Promise<void>{
       holdView(view,'touch');
       // (Who is there, said while the head holds on them.)
       if(st.sees){seen.push(st.sees.id);byId('hud-view-label').textContent=st.line!}
-      sweepTimer=window.setTimeout(()=>step(i+1),st.seconds*1000);
+      sweepTimer=window.setTimeout(()=>step(i+1),st.seconds*1000/simRate());
     };
     step(0);
   };
@@ -1073,6 +1076,8 @@ export async function boot():Promise<void>{
 
   const step=(dt:number,time:number)=>{
     if(!runtime)return;
+    // (Watch's driver each step, as the car's own controls are read: the same at any frame rate or speed.)
+    driveWatch();
     const before=events.events.length;
     vehicle.fixedUpdate(dt);
     runtime.afterVehicleStep(before);
@@ -1125,9 +1130,9 @@ export async function boot():Promise<void>{
     // A bay park: from above and behind the car, the bays round it in view (as an instructor shows it).
     if(bayDrill())raisedView();
     // Watch: asked for on the briefing, this attempt is the sim's own model bay park.
-    watching=watchNext&&bayDrill()?new BayDemo():null;watchNext=false;watchOut={throttle:0,brake:1};glanceUntil=-1;
+    watching=watchNext&&bayDrill()?new BayDemo():null;watchNext=false;watchOver=false;watchOut={throttle:0,brake:1};glanceUntil=-1;
     document.body.classList.toggle('watching',!!watching);
-    byId('watch-skip').hidden=!watching;
+    byId('watch-bar').hidden=!watching;
   };
   /** The mock test report's route line and map: the way driven, and the kinds of junction directed through. */
   const sheetExtras=(result:AttemptResult):SheetExtras=>{
@@ -2872,10 +2877,13 @@ export async function boot():Promise<void>{
   const behindButton=byId('hud-behind');
   /** A bay parking drill: the behind view starts raised (the bays round the car in view). */
   const bayDrill=()=>!!runtime?.examiner&&runtime.scenario.rubricId==='lesson'&&!!chosenManoeuvre&&isBayPark(chosenManoeuvre)&&!runtime.familiarisation;
-  const BAY_PITCH=degToRad(40);
-  const setBehind=(on:boolean)=>{
+  const BAY_PITCH=degToRad(48);
+  /** The raised view of a bay park, framed on the car and the bay. */
+  const bayFraming=new BayFraming();
+  /** `keep`: back from a look round, as the learner left it (their own swing round kept). */
+  const setBehind=(on:boolean,keep=false)=>{
     behind=on;
-    if(on){orbit.yaw=0;orbit.pitch=bayDrill()?BAY_PITCH:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}
+    if(on){bayFraming.reset();if(!keep){orbit.yaw=0;orbit.pitch=bayDrill()?BAY_PITCH:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}}
     behindButton.setAttribute('aria-pressed',String(on));
     document.body.classList.toggle('behind',on);
     behindButton.setAttribute('aria-label',on?'Camera: back to the driver\'s seat':'Camera: switch to behind the car');
@@ -2914,7 +2922,8 @@ export async function boot():Promise<void>{
     const m=session.state==='running'&&bayDrill()?runtime?.examiner?.manoeuvre:null,fit=m?.bay&&bayHighlight.enabled?m.fit():null;
     const v=vehicle.state;
     bayRefNow=m&&fit&&(m.kind==='forward-bay'||m.kind==='reverse-bay')?bayReference(m.kind,m.phase,m.bay!,m.along,{x:v.position.x,z:v.position.z,heading:v.heading},fit):null;
-    bayRefs.show(bayRefNow);bayRefs.update(performance.now()/1000);
+    const now=performance.now()/1000;
+    bayRefs.show(bayRefNow,now);bayRefs.update(now,camera.position);
     if(refChip.hidden===!!bayRefNow)refChip.hidden=!bayRefNow;
     if(bayRefNow&&refChip.textContent!==bayRefNow.cue)refChip.textContent=bayRefNow.cue;
   };
@@ -2923,6 +2932,7 @@ export async function boot():Promise<void>{
   let glanceUntil=-1;
   const endGlance=()=>{glanceUntil=-1;forwardView();if(behind)behindLabel()};
   const handOver=()=>{
+    watchOver=false;
     if(!watching||session.state!=='running')return;
     watching=null;
     examinerVoice.stop();endSweep(false);
@@ -2935,20 +2945,32 @@ export async function boot():Promise<void>{
   };
   let turnTimer=0;
   byId('watch-skip').addEventListener('click',handOver);
+  /** Each simulation step while watching: the model driver's pedals, gear and looks. Finished (or cut short), it
+   * hands over after the frame's steps (watchOver). */
   const driveWatch=()=>{
-    if(!watching||session.state!=='running'||!runtime)return;
+    if(!watching||watchOver||session.state!=='running'||!runtime)return;
     const m=runtime.examiner?.manoeuvre??null,kind=chosenManoeuvre;
-    if(runtime.examiner?.phase==='stopping'||kind!=='forward-bay'&&kind!=='reverse-bay'){handOver();return}
+    if(runtime.examiner?.phase==='stopping'||kind!=='forward-bay'&&kind!=='reverse-bay'){watchOut={throttle:0,brake:1};watchOver=true;return}
     const v=vehicle.state,at={x:v.position.x,z:v.position.z,heading:v.heading},t=clock.time;
     if(glanceUntil>=0&&t>=glanceUntil)endGlance();
-    const side=m?.bay?baySide(m.along):'left';
-    const mirrorPast=m?.bay&&m.phase==='approach'?pointPast(m.bay,m.along,at,`${side}-mirror`)-(m.bay.width/2+STOP_LINE*m.bay.width):null;
-    watchOut=watching.update({kind,phase:m?.phase??'',fit:m?.bay?m.fit():null,mirrorPast,speed:v.speed,gear:input.reverse?'reverse':'drive',t,looking:sweeping||glanceUntil>=0,side});
+    const mirrorPast=m?.bay?mirrorToLine(kind,m.phase,m.bay,m.along,at):null;
+    watchOut=watching.update({kind,phase:m?.phase??'',fit:m?.bay?m.fit():null,mirrorPast,speed:v.speed,gear:input.reverse?'reverse':'drive',t,looking:sweeping||glanceUntil>=0,side:m?.bay?baySide(m.along):'left'});
     if(watchOut.gear)setGear(watchOut.gear==='reverse');
     if(watchOut.look==='all-round'){if(!sweeping)lookAround()}
     else if(watchOut.look){holdView(watchOut.look,'touch');glanceUntil=t+.8}
-    if(watchOut.done)handOver();
+    if(watchOut.done)watchOver=true;
   };
+  // Watch at double speed (the learner's choice, remembered on this device): the whole model park, looks included.
+  const WATCH_SPEED_KEY='dp-watch-speed';
+  watchFast=(()=>{try{return localStorage.getItem(WATCH_SPEED_KEY)==='2'}catch{return false}})();
+  const speedButton=byId('watch-speed');
+  const showWatchSpeed=()=>{speedButton.setAttribute('aria-pressed',String(watchFast));speedButton.setAttribute('aria-label',watchFast?'Watch at normal speed':'Watch at double speed')};
+  showWatchSpeed();
+  speedButton.addEventListener('click',()=>{
+    watchFast=!watchFast;showWatchSpeed();
+    try{localStorage.setItem(WATCH_SPEED_KEY,watchFast?'2':'1')}catch{/* this visit only */}
+    canvas.focus();
+  });
   // ---- Decision mock test: camera, the paused decision, practice ----
   /** The behind-the-car camera turning to a framing (radians), over a moment. */
   let cameraAim:{yaw:number;pitch:number;until:number}|null=null;
@@ -3147,12 +3169,15 @@ export async function boot():Promise<void>{
     if(!byId('exercise-detail').hidden)refreshDriveButton();
     if(session.state==='running'&&runtime){
       perf.record(engine.getDeltaTime());
-      head.animate(dt);
+      // (Watch at double speed: the simulation and the head's turns run at twice real time.)
+      const rate=simRate();
+      head.animate(dt*rate);
       if(behind)behindSeconds+=dt;
       const wantFov=behind||heldView?.endsWith('shoulder')||!heldView?HORIZONTAL_FOV:heldView==='interior'?MIRROR_FOCUS_FOV.interior:MIRROR_FOCUS_FOV.door;
       camera.fov+=Math.max(-3*dt,Math.min(3*dt,wantFov-camera.fov));
       observation.source=observationSource();
-      clock.advance(dt,step);
+      clock.advance(dt*rate,step);
+      if(watchOver)handOver();
       showGap();
       // Skip ahead: offered on a long way between a decision test's challenges.
       skipButton.hidden=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
@@ -3183,14 +3208,22 @@ export async function boot():Promise<void>{
         orbit.yaw+=headingDelta(cameraAim.yaw,orbit.yaw)*k;orbit.pitch+=(cameraAim.pitch-orbit.pitch)*k;
         if(performance.now()>cameraAim.until)cameraAim=null;
       }
-      // On a circle round the car (straight behind at first): looking at the car, and on past it when behind it.
-      // (Parking in a bay: further out and aimed nearer the car, so the car and the bay's lines are both in the picture.)
-      const bay=bayDrill(),r=Math.hypot(BEHIND_EYE.y,BEHIND_EYE.z)*(bay?1.3:1),flat=r*Math.cos(orbit.pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
-      const from=localToWorld(pose,{x:flat*Math.sin(orbit.yaw),y:r*Math.sin(orbit.pitch),z:flat*Math.cos(orbit.yaw)});
-      shiftNow+=((decision?cameraShift:0)-shiftNow)*Math.min(1,dt*4);
-      const to=localToWorld(pose,{x:shiftNow,y:.6*(1-ahead),z:-(bay?2:7)*ahead*ahead});
-      camera.position.set(from.x,from.y,from.z);
-      camera.setTarget(new Vector3(to.x,to.y,to.z));
+      const r=Math.hypot(BEHIND_EYE.y,BEHIND_EYE.z);
+      if(bayDrill()){
+        // Parking in a bay: further out, framed on the car and the bay to park in (bayFraming.ts), swung round by a drag.
+        const m=runtime?.examiner?.manoeuvre,aspect=engine.getAspectRatio(camera),across=camera.fov/2;
+        const f=bayFraming.update(dt,pose,m?.bay&&bayHighlight.enabled?m.bay:null,{halfAcross:across,halfUp:Math.atan(Math.tan(across)/aspect),pitch:orbit.pitch},orbit.yaw,r*1.3,bayRefNow?.marks.flat());
+        camera.position.set(f.eye.x,f.eye.y,f.eye.z);
+        camera.setTarget(new Vector3(f.look.x,f.look.y,f.look.z));
+      }else{
+        // On a circle round the car (straight behind at first): looking at the car, and on past it when behind it.
+        const flat=r*Math.cos(orbit.pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
+        const from=localToWorld(pose,{x:flat*Math.sin(orbit.yaw),y:r*Math.sin(orbit.pitch),z:flat*Math.cos(orbit.yaw)});
+        shiftNow+=((decision?cameraShift:0)-shiftNow)*Math.min(1,dt*4);
+        const to=localToWorld(pose,{x:shiftNow,y:.6*(1-ahead),z:-7*ahead*ahead});
+        camera.position.set(from.x,from.y,from.z);
+        camera.setTarget(new Vector3(to.x,to.y,to.z));
+      }
     }else{
       // (Level, not glancing down at the road just ahead: a held view, a headset, or a decision framed from the seat.)
       glance+=Math.max(-dt*.5,Math.min(dt*.5,(heldView||viewer.active?0:FORWARD_GLANCE)-glance));
@@ -3231,7 +3264,6 @@ export async function boot():Promise<void>{
     }
     runtime?.renderVisuals();
     showBayReading();
-    driveWatch();
     showBayReference();
     people.update(clock.time,vehicle.state.position);
     // Where the car goes, once a second (the report's map).
@@ -3382,7 +3414,7 @@ gap:decision.runner.judged(),gapShown,
     driver:()=>({loaded:!!driverBody,arms:driverBody?.debug()??null,grips:cockpit.grips().map(g=>g.point.asArray()),eye:camera.position.asArray()}),
     gear:()=>input.reverse?'reverse':'drive',
     /** Watch: whether the sim is driving a model bay park, and the reference point shown now (bay parks). */
-    watch:()=>({on:!!watching,done:watching?.done??false,out:watchOut}),
+    watch:()=>({on:!!watching,done:watching?.done??false,out:watchOut,rate:simRate()}),
     rearCamera:()=>rearCamera.shown,
     bayRef:()=>bayRefNow?{id:bayRefNow.id,cue:bayRefNow.cue,carPoint:bayRefNow.carPoint,marks:bayRefNow.marks.length}:null,
     pedestrian:()=>runtime?.pedestrian?{state:runtime.pedestrian.state,position:{...runtime.pedestrian.position}}:null,
