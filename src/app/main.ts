@@ -66,7 +66,7 @@ import {MovingOffAssessor} from '../assessment/movingOff';
 import {CAR_MODELS,CarModel,PROP_ASSETS,PropLibrary,bakeParkedCars,loadCarModels,type ParkedCar} from '../assets/models';
 import {addLPlates} from '../cockpit/lPlates';
 import {learnerCarModel,roadUserCarModels,useVehicleSet,vehicleCredit} from '../assets/carSpecs';
-import {BUS_MODELS,DEFAULT_PAINT,PANEL_VAN,VAN_PAINT,type CarModelId} from '../assets/carSpecs';
+import {BUS_MODELS,DEFAULT_PAINT,PANEL_VAN,PARKED_CAR_COLOURS,VAN_PAINT,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {RouteSummary} from '../assessment/routeSummary';
 import {ViewPracticeSummary} from '../assessment/viewPractice';
 import {STEERING_RATIO,buildCockpit} from '../cockpit/cockpitModel';
@@ -3136,6 +3136,36 @@ export async function boot():Promise<void>{
   });
   /** Diagnostics: a top-down camera (or one looking at `target`) for layout review screenshots. */
   let overhead:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null=null;
+  /** Diagnostics (vehicle review screenshots): every vehicle model in use, side by side on the ground ahead. */
+  let showcase:{root:TransformNode;stop:()=>void}|null=null;
+  const vehicleShowcase=(on:boolean,spacing=7)=>{
+    showcase?.stop();showcase=null;
+    if(!on)return [];
+    const root=new TransformNode('vehicle-showcase',scene),p=vehicle.state.position,h=vehicle.state.heading;
+    const fx=Math.sin(h),fz=-Math.cos(h),rx=Math.cos(h),rz=Math.sin(h);
+    const out:Array<{id:string;kind:string;x:number;y:number;z:number;heading:number;length:number;height:number}>=[];
+    const at=(k:number,side:number)=>({x:p.x+fx*(12+k*spacing)+rx*side,z:p.z+fz*(12+k*spacing)+rz*side});
+    const visuals:Array<{update():void}>=[];
+    const still={time:()=>0,speed:()=>8,simTime:()=>clock.time,lightsOn:roadLightsOn,side:()=>'off' as const};
+    const moving:Array<[string,CarModel|null,number,string]>=[['learner',carModel,4.3,'#c81e1e'],...roadUserCars.map((m,i)=>[m.spec.id,m,4.3,['#1f2f4f','#8e1f1f','#3f444b'][i%3]!] as [string,CarModel,number,string])];
+    moving.forEach(([id,model,length,colour],k)=>{
+      const q=at(k,.3),pose={position:{x:q.x,y:groundAt(q.x,q.z),z:q.z},heading:h};
+      visuals.push(vehicleVisual(scene,`showcase-${k}`,colour,()=>pose,'car',()=>true,model,length,still));
+      out.push({id,kind:'moving',...pose.position,heading:h,length,height:model?model.spec.height*length/model.spec.length:1.5});
+    });
+    (['single','double'] as const).forEach((deck,k)=>{
+      const q=at(moving.length+k*2,.3),pose={position:{x:q.x,y:groundAt(q.x,q.z),z:q.z},heading:h};
+      const bus={id:`showcase-bus-${deck}`,pose,visible:true,indicating:false as boolean,def:{colour:'#c8150f'}};
+      visuals.push(busVisual(scene,bus,BUS_SIZE,still,busModels[deck]));
+      out.push({id:`bus-${deck}`,kind:'bus',...pose.position,heading:h,length:BUS_SIZE.halfLength*2,height:BUS_SIZE.height});
+    });
+    const parked=[...carModels].filter(([,m])=>m).map(([id],k)=>{const q=at(k,3.9);return {model:id,colour:PARKED_CAR_COLOURS[k%PARKED_CAR_COLOURS.length]!,x:q.x,y:groundAt(q.x,q.z),z:q.z,heading:h}});
+    bakeParkedCars(scene,root,parked,carModels);
+    for(const c of parked){const s=parkedSize(CAR_MODELS[c.model]);out.push({id:c.model,kind:'parked',x:c.x,y:c.y,z:c.z,heading:h,length:s.length,height:s.height})}
+    const tick=scene.onBeforeRenderObservable.add(()=>{for(const v of visuals)v.update()});
+    showcase={root,stop:()=>{scene.onBeforeRenderObservable.remove(tick);for(const v of visuals)(v as unknown as {dispose():void}).dispose();root.dispose(false,true)}};
+    return out;
+  };
   const perf=new PerfProbe();
   const hudPlace=byId('hud-place');
   let placeTimer=0,lastPlace:PlaceLabel|null=null;
@@ -3435,6 +3465,9 @@ gap:decision.runner.judged(),gapShown,
         heaviest:meshes.map(m=>[m.name,m.getTotalIndices()/3] as const).sort((a,b)=>b[1]-a[1]).slice(0,8),
         trianglesBy:Object.fromEntries(['streetscape','parked-cars'].map(p=>[p,meshes.filter(m=>m.name.startsWith(p)).reduce((n,m)=>n+m.getTotalIndices()/3,0)]))};
     },
+    /** Diagnostics (vehicle review screenshots): the learner's car, the road users' cars, the buses and every parked
+     * model in a row ahead of the car (moving models in its lane, parked ones beside them); returns where each stands. */
+    vehicleShowcase,
     overhead:(view:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null)=>{
       const label=byId('hud-view-label');
       // Screenshots from this camera must not be mistaken for a driver's view.
