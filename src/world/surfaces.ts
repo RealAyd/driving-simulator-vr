@@ -42,12 +42,12 @@ const PAINT:Record<SurfaceKind,Painter>={
   asphalt(img,rand){
     const broad=valueNoise(rand,6),fine=valueNoise(rand,48);
     for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
-      const v=80+(broad(x,y)-.5)*14+(fine(x,y)-.5)*10+(rand()-.5)*16;
-      put(img,x,y,v,v+1,v+4);
+      const v=90+(broad(x,y)-.5)*14+(fine(x,y)-.5)*10+(rand()-.5)*16;
+      put(img,x,y,v,v+1,v+3);
     }
     // Aggregate: light and dark stones a pixel or two across.
-    for(let n=0;n<9000;n++){
-      const x=Math.floor(rand()*SIZE),y=Math.floor(rand()*SIZE),light=rand()<.55,v=light?100+rand()*45:38+rand()*12;
+    for(let n=0;n<12000;n++){
+      const x=Math.floor(rand()*SIZE),y=Math.floor(rand()*SIZE),light=rand()<.55,v=light?112+rand()*50:42+rand()*14;
       put(img,x,y,v,v,v+2);
       if(rand()<.4)put(img,x+1,y,v,v,v+2);
     }
@@ -74,7 +74,9 @@ const PAINT:Record<SurfaceKind,Painter>={
     const broad=valueNoise(rand,5),clumps=valueNoise(rand,30);
     for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
       const b=broad(x,y),c=clumps(x,y),n=rand();
-      put(img,x,y,64+b*22+c*10+n*18,104+b*26+c*20+n*26,52+b*10+n*12);
+      // Mown grass as it looks from a car: olive green, darker clumps, a little dry yellow (bright lime read as plastic).
+      const dry=Math.max(0,b-.6)*1.6;
+      put(img,x,y,62+b*18+c*8+n*16+dry*22,92+b*20+c*18+n*22+dry*6,48+b*8+n*10);
     }
   }
 };
@@ -103,9 +105,53 @@ export function surfaceTexture(scene:Scene,kind:SurfaceKind):Texture{
   return t;
 }
 
+/**
+ * Broad light and shade across a surface, multiplied over its texture at a much larger scale (so a road does not look
+ * like one small tile repeated): soft blotches, and on roads darker rectangles where it has been patched. One small
+ * texture per kind, sampled once more per pixel.
+ */
+const MACRO_SIZE=256;
+/** Metres covered by one repeat of each surface's broad variation (not a multiple of its texture's repeat). */
+export const MACRO_REPEAT:Record<SurfaceKind,number>={asphalt:29.3,paving:21.7,kerb:13.1,grass:26.9};
+const macroCache=new WeakMap<Scene,Map<SurfaceKind,Texture>>();
+function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
+  let m=macroCache.get(scene);
+  if(!m){m=new Map();macroCache.set(scene,m)}
+  let t=m.get(kind);
+  if(!t||!t.getInternalTexture()){
+    const N=MACRO_SIZE,tex=new DynamicTexture(`surface-macro-${kind}`,{width:N,height:N},scene,true);
+    const ctx=tex.getContext() as unknown as CanvasRenderingContext2D;
+    const img=ctx.createImageData(N,N),rand=random(kind.length*104729+7);
+    // (valueNoise works on SIZE-pixel coordinates: scaled to this texture.)
+    const k=SIZE/N,a=valueNoise(rand,4),b=valueNoise(rand,11),depth=kind==='grass'?.2:kind==='asphalt'?.13:.1;
+    const shade=new Float32Array(N*N);
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++)shade[y*N+x]=1-depth*(a(x*k,y*k)*.65+b(x*k,y*k)*.35);
+    if(kind==='asphalt'){
+      // Patch repairs: rectangles of newer, darker surfacing with a slightly darker seam.
+      for(let i=0;i<5;i++){
+        const w=8+Math.floor(rand()*40),h=6+Math.floor(rand()*24),x0=Math.floor(rand()*N),y0=Math.floor(rand()*N),d=.86+rand()*.06;
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+          const edge=x===0||y===0||x===w-1||y===h-1,i2=((y0+y)%N)*N+(x0+x)%N;
+          shade[i2]=shade[i2]!*(edge?d-.05:d);
+        }
+      }
+    }
+    for(let i=0;i<N*N;i++){const v=Math.round(Math.min(1,shade[i]!)*255);img.data[i*4]=v;img.data[i*4+1]=v;img.data[i*4+2]=v;img.data[i*4+3]=255}
+    ctx.putImageData(img,0,0);
+    tex.update(true);
+    tex.wrapU=tex.wrapV=Texture.WRAP_ADDRESSMODE;
+    tex.uScale=tex.vScale=SURFACE_REPEAT[kind]/MACRO_REPEAT[kind];
+    t=tex;
+    m.set(kind,t);
+  }
+  return t;
+}
+
 /** Puts a surface texture on a material: the texture carries the colour, the material only tints it. */
 export function texture(material:StandardMaterial,kind:SurfaceKind,tint=new Color3(1,1,1)):void{
   material.diffuseTexture=surfaceTexture(material.getScene(),kind);
+  // (The ambient texture multiplies the lit colour in the standard material: broad variation at no light cost.)
+  material.ambientTexture=macroTexture(material.getScene(),kind);
   material.diffuseColor=tint;
 }
 
