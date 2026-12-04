@@ -407,7 +407,7 @@ body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-ce
 
 .dp-head{padding-right:34px}
 #hud #decision-panel .dp-minimise{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px}
-#skip-ahead{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;z-index:5}
+#skip-ahead,#watch-skip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;z-index:5}
 #skip-fade{position:absolute;inset:0;background:#05070d;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}#skip-fade.on{opacity:1}
 #decision-expand{position:absolute;left:var(--sl);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:0 14px 14px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 #decision-expand[hidden]{display:none}
@@ -617,6 +617,15 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 /* Behind the car (no interior mirror to keep clear): the task under the top bar and the view label, not between them. */
 body.behind #hud-task{top:calc(var(--st) + 52px);max-width:calc(100vw - 2 * (var(--sr) + 64px))}
 body.behind #hud-bay{top:calc(var(--st) + 98px)}
+/* The instructor's reference point (bay parks): under the bay reading, amber like its marks in the world. */
+#hud-ref{position:absolute;left:50%;top:calc(var(--st) + 94px);transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;
+  padding:6px 14px;border-radius:999px;background:rgba(245,178,18,.95);color:#1f1500;border:1px solid rgba(255,255,255,.35)}
+#hud-bay[hidden]+#hud-ref{top:calc(var(--st) + 52px)}
+body.behind #hud-ref{top:calc(var(--st) + 140px)}body.behind #hud-bay[hidden]+#hud-ref{top:calc(var(--st) + 98px)}
+/* Watch: the sim drives; the driving controls are not used meanwhile. */
+body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-buttons,body.watching #signal-buttons{display:none!important}
+#hud-turn{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:14px 30px;border-radius:999px;background:rgba(22,150,80,.94);color:#fff;
+  font:800 26px/1.1 system-ui,sans-serif;pointer-events:none;z-index:5}
 #hud-flash{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:150px;height:150px;display:grid;place-items:center;
   background:#d4202a;color:#fff;font:900 40px/1 system-ui,sans-serif;letter-spacing:.04em;border:6px solid #fff;outline:3px solid #d4202a;
   clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);z-index:5;pointer-events:none}
@@ -668,7 +677,7 @@ body.behind #hud-bay{top:calc(var(--st) + 98px)}
 #screen-start.sheet .detail-main,#screen-start.sheet .detail-side{display:contents}
 #screen-start.sheet #exercise-back{order:1;align-self:flex-start}#screen-start.sheet #exercise-title{order:2;margin:0!important}
 #screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
-#screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
+#screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice,#screen-start.sheet #start-watch{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
 #screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet #words-briefing{order:9;align-self:flex-start}
 #screen-start.sheet #drive-settings{order:10}
 #screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}#screen-start.sheet #briefing-more{order:8;align-self:flex-start;margin-top:-4px}
@@ -1016,6 +1025,7 @@ start();
         <div class="detail-side">
       <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
           <button id="start-practice" class="primary" type="button">Start practice</button>
+          <button id="start-watch" type="button" class="wide" hidden>Watch first</button>
           <p id="session-note" class="unit session-note" hidden></p>
           <p id="pad-screen-status" class="unit" role="status" hidden></p>
       <div id="intro-option" class="intro-option" hidden>
@@ -1295,6 +1305,9 @@ start();
   <div id="hud-credit" hidden></div>
   <div id="hud-task" role="status" aria-live="polite" hidden></div>
   <div id="hud-bay" class="hud-pill" role="status" hidden></div>
+  <div id="hud-ref" class="hud-pill" role="status" hidden></div>
+  <button id="watch-skip" class="hud-panel" type="button" hidden>Your turn <span aria-hidden="true">››</span></button>
+  <div id="hud-turn" role="status" hidden>Your turn</div>
   <button id="skip-ahead" class="hud-panel" type="button" hidden>Skip ahead <span aria-hidden="true">››</span></button>
   <div id="skip-fade" aria-hidden="true" hidden></div>
   <div id="hud-tip" role="status" aria-live="polite" hidden><span id="hud-tip-text"></span><button id="hud-tip-close" type="button" aria-label="Close the tip">×</button></div>
