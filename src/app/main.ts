@@ -15,7 +15,7 @@ import {
   type AttemptConditions,type AttemptResult,type FollowingVehicleActorDef,type PassingVehicleActorDef,type PedestrianActorDef,type Pose,type Scenario
 } from '../contracts';
 import {busVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
-import {VehicleLights,findLamps} from '../actors/vehicleLights';
+import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
@@ -617,13 +617,14 @@ export async function boot():Promise<void>{
   // L plates, front and back: this is the learner's car.
   let lPlates:ReturnType<typeof addLPlates>|null=null;
   // Its lamps (brake, indicators, head and tail, reversing), lit as the driver works the controls.
-  let learnerLights:VehicleLights|null=null,learnerLamps:TransformNode|null=null;
+  let learnerLights:VehicleLights|null=null,learnerLamps:TransformNode|null=null,learnerLayout:LampLayout|null=null;
   function makeLearnerBody(){
     if(learnerBody||!carModel)return;
     learnerBody=carModel.instantiate(vehicleNode,'learner-car','#c81e1e',4.3);
     lPlates=addLPlates(learnerBody);
     learnerLamps=new TransformNode('learner-car-lamps',scene);learnerLamps.parent=vehicleNode;
-    learnerLights=new VehicleLights(scene,learnerLamps,'learner-car',findLamps(vehicleNode,learnerBody.getChildMeshes(false),{vertexColours:true,highBrake:true}),carModel.lens(learnerBody));
+    learnerLayout=findLamps(vehicleNode,learnerBody.getChildMeshes(false),{vertexColours:true,highBrake:true});
+    learnerLights=new VehicleLights(scene,learnerLamps,'learner-car',learnerLayout,carModel.lens(learnerBody));
     learnerBody.setEnabled(false);lPlates.setEnabled(false);learnerLamps.setEnabled(false);
   }
   const learnerBox=scene.getMeshByName('car-body');
@@ -3225,6 +3226,8 @@ gap:decision.runner.judged(),gapShown,
     place:()=>lastPlace,
     scenario:()=>runtime?.scenario.id??null,
     vehicle:()=>({...vehicle.state,indicator:vehicle.indicators.state,surface:vehicle.surfaceKind}),
+    /** Diagnostics: where the learner car's lamps were found (its frame: forward −z), once its body is drawn. */
+    learnerLamps:()=>learnerLayout,
     /** The examiner's and instructor's voice: what was said, how (recorded clips or the device's voice). */
     voiceLog:()=>examinerVoice.log,
     voice:()=>({...examinerVoice.stats,voice:examinerVoice.voiceName,muted:examinerVoice.muted,audio:sound.context?.state??null}),

@@ -1,5 +1,8 @@
 import {describe,expect,it} from 'vitest';
-import {BrakeWatch,clusterSpot} from '../../src/actors/vehicleLights';
+import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
+import {CreateBox,Scene,StandardMaterial,TransformNode} from '../../src/engine/babylon';
+import {BrakeWatch,clusterSpot,findLamps} from '../../src/actors/vehicleLights';
 import {PART_LOOK,vehiclePart} from '../../src/assets/carSpecs';
 
 describe('brake lamps from speed',()=>{
@@ -42,6 +45,41 @@ describe('lamp clusters',()=>{
     expect(spot.h).toBeCloseTo(.08,2);
     expect(clusterSpot(lamp,'front')!.nz).toBe(-1);
     expect(clusterSpot(lamp.slice(0,2),'rear')).toBeNull();
+  });
+});
+
+describe('finding lamps',()=>{
+  it('on a red car, the red lamp clusters and not the red body (its paint is a material over red vertex colours)',()=>{
+    const scene=new Scene(new NullEngine()),frame=new TransformNode('car',scene);
+    const box=(name:string,size:[number,number,number],at:[number,number,number],rgb:[number,number,number],material:string)=>{
+      const m=CreateBox(name,{width:size[0],height:size[1],depth:size[2]},scene);
+      m.position.set(...at);m.parent=frame;m.material=new StandardMaterial(material,scene);
+      m.setVerticesData(VertexBuffer.ColorKind,Array.from({length:m.getTotalVertices()},()=>[...rgb,1]).flat(),false,4);
+      return m;
+    };
+    // A 4 m body, 1.8 m wide, red all over; tail lamps 30 cm wide just inside its corners, at 0.9 m.
+    const body=box('body',[1.8,1.4,4],[0,.7,0],[.8,.05,.05],'car-paint-1'),tail=box('tail',[1.8,.3,1.2],[0,.9,1.4],[.8,.05,.05],'car-paint-1');
+    const lamps=[-1,1].map(s=>box(`lamp${s}`,[.3,.1,.05],[s*.55,.9,2.01],[.9,.05,.05],'Body'));
+    const layout=findLamps(frame,[body,tail,...lamps],{vertexColours:true});
+    const [l,r]=layout.tail;
+    expect(l!.x).toBeCloseTo(-.55,1);expect(r!.x).toBeCloseTo(.55,1);
+    expect(l!.y).toBeCloseTo(.9,1);
+    expect(l!.w).toBeLessThan(.4);
+    // On the body's surface (the lamps stand 1 to 3.5 cm proud of it here), facing back.
+    expect(l!.z).toBeGreaterThan(2.03);expect(l!.nz).toBe(1);
+  });
+  it('a lamp set back under the body\'s surface is brought out onto it, where the body would hide it',()=>{
+    const scene=new Scene(new NullEngine()),frame=new TransformNode('car',scene);
+    const body=CreateBox('body',{width:1.8,height:1.4,depth:4},scene);body.position.y=.7;body.parent=frame;body.material=new StandardMaterial('car-paint-1',scene);
+    // Lamp graphics 10 cm inside a rear cover (the body box ends at z 2).
+    const lamps=[-1,1].map(s=>{
+      const m=CreateBox(`lamp${s}`,{width:.3,height:.1,depth:.05},scene);m.position.set(s*.55,.9,1.88);m.parent=frame;
+      m.material=new StandardMaterial('Body',scene);
+      m.setVerticesData(VertexBuffer.ColorKind,Array.from({length:m.getTotalVertices()},()=>[.9,.05,.05,1]).flat(),false,4);
+      return m;
+    });
+    const layout=findLamps(frame,[body,...lamps],{vertexColours:true});
+    for(const spot of [...layout.tail,...layout.right.filter(s=>s.nz===1)])expect(spot.z).toBeGreaterThan(2);
   });
 });
 

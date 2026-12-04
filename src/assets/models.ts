@@ -56,6 +56,11 @@ export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}
       for(let i=0;i<colours.length;i++)if(i%4!==3)colours[i]=Math.pow(colours[i]!,1/2.2);
       if(vehicle?.livery)deepenLivery(colours,Color3.FromHexString(vehicle.livery));
       (mesh as Mesh).setVerticesData(VertexBuffer.ColorKind,colours,false,4);
+      // (Four-part colours that are all opaque: drawn as solid, not blended and sorted after everything solid, where
+      // they covered lamps drawn on the body and sorted wrongly against each other.)
+      let opaque=true;
+      for(let i=3;i<colours.length;i+=4)if(colours[i]!<.999){opaque=false;break}
+      if(opaque)for(const m of container.meshes)if((m as Mesh).geometry===geometry)m.hasVertexAlpha=false;
     }
     const converted=new Map<unknown,StandardMaterial>(),parts=new Map<VehiclePart,StandardMaterial>();
     for(const mesh of container.meshes){

@@ -87,7 +87,8 @@ export function findLamps(frame:TransformNode,parts:readonly AbstractMesh[],opti
   const colours=meshes.map(m=>{
     const name=m.material?.name;
     const part=name===partMaterialName('taillamp')?'tail':name===partMaterialName('headlamp')?'head':null;
-    const vc=!part&&options.vertexColours?m.getVerticesData(VertexBuffer.ColorKind):null;
+    // (Not the painted body: a red car's own vertex colours are red all over.)
+    const vc=!part&&options.vertexColours&&!/-paint-\d+$/.test(name??'')?m.getVerticesData(VertexBuffer.ColorKind):null;
     return {part,vc,stride:vc?vc.length/(m.getTotalVertices()):4};
   });
   each((k,i,q)=>{
@@ -106,12 +107,24 @@ export function findLamps(frame:TransformNode,parts:readonly AbstractMesh[],opti
     for(const m of meshes){const r=ray.intersectsMesh(m as Mesh,false);if(r.hit&&r.distance<best)best=r.distance}
     return best<Infinity?best:fallback;
   };
+  // A cluster's lamp face where the body stands proud of it (a lens under a clear or tinted cover, a lamp set back in
+  // its housing): out on the first surface met from outside, so the body does not hide it.
+  // (Over the whole lens, a 3 by 3 grid of rays: the centre alone may fall between the strips of a lamp's graphic.)
+  const onSurface=(s:Spot):Spot=>{
+    let z=s.z;
+    for(const fx of [-.5,0,.5])for(const fy of [-.5,0,.5]){
+      const x=s.x+fx*s.w,y=s.y+fy*s.h;
+      if(s.nz>0){const d=hit(new Vector3(x,y,max.z+1),new Vector3(0,0,-1),Infinity);if(d<Infinity)z=Math.max(z,max.z+1-d+LIFT)}
+      else{const d=hit(new Vector3(x,y,min.z-1),new Vector3(0,0,1),Infinity);if(d<Infinity)z=Math.min(z,min.z-1+d-LIFT)}
+    }
+    return {...s,z};
+  };
   const cluster=(kind:'tail'|'head',side:'left'|'right'):Spot=>{
     const facing=kind==='tail'?'rear':'front',own=clusterSpot(found[kind][side],facing);
-    if(own)return own;
+    if(own)return onSurface(own);
     // The other side's, mirrored.
     const other=clusterSpot(found[kind][side==='left'?'right':'left'],facing);
-    if(other)return {...other,x:2*cx-other.x};
+    if(other)return onSurface({...other,x:2*cx-other.x});
     const sx=side==='left'?-1:1,x=cx+sx*half*.72,y=min.y+height*(kind==='tail'?options.tailHeight??.55:options.headHeight??.46);
     const {w,h}=options.lampSize??{w:.16,h:.08};
     if(kind==='tail')return {x,y,z:max.z+1-hit(new Vector3(x,y,max.z+1),new Vector3(0,0,-1),1)+LIFT,nx:0,nz:1,w,h};
@@ -129,8 +142,8 @@ export function findLamps(frame:TransformNode,parts:readonly AbstractMesh[],opti
       const d=hit(new Vector3(px+n.x,h.y,pz+n.z),new Vector3(-n.x,0,-n.z),1);
       indicators[side].push({x:px+n.x*(1-d+LIFT),y:h.y,z:pz+n.z*(1-d+LIFT),nx:n.x,nz:n.z,w:.1,h:.07});
     }
-    // Rear: the outer part of the tail lamp, a little proud of it.
-    indicators[side].push({x:t.x+sx*Math.max(0,t.w/2-.06),y:t.y,z:t.z+.006,nx:0,nz:1,w:.12,h:Math.max(.06,Math.min(.1,t.h*.8))});
+    // Rear: at the outer end of the tail lamp, a little proud of it (amber beside the red, not lost in its heart).
+    indicators[side].push(onSurface({x:t.x+sx*Math.max(0,t.w/2-.03),y:t.y,z:t.z+.006,nx:0,nz:1,w:.13,h:Math.max(.07,Math.min(.1,t.h*.8))}));
     // Side repeater: on the front wing, behind the wheel arch.
     const wz=min.z+length*.27,wy=min.y+height*.5;
     const wx=sx*(half+1)+cx-sx*hit(new Vector3(cx+sx*(half+1),wy,wz),new Vector3(-sx,0,0),1);
@@ -155,7 +168,7 @@ const GROUPS={
   tail:{hot:new Color3(1,.32,.26),rim:new Color3(.85,.05,.03),glow:[.1,.22]},
   brake:{hot:new Color3(1,.62,.52),rim:new Color3(1,.1,.05),glow:[.18,.36]},
   head:{hot:new Color3(1,1,1),rim:new Color3(1,.95,.84),glow:[.16,.45]},
-  indicator:{hot:new Color3(1,.8,.36),rim:new Color3(1,.5,.03),glow:[.22,.34]},
+  indicator:{hot:new Color3(1,.74,.22),rim:new Color3(1,.46,0),glow:[.22,.34]},
   reverse:{hot:new Color3(1,1,1),rim:new Color3(.9,.93,1),glow:[.08,.22]}
 } as const;
 type Group=keyof typeof GROUPS;
