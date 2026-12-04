@@ -24,8 +24,14 @@ export interface BuiltWorld{
   dispose():void;
 }
 
+/** How far the ground reaches beyond the outermost roads (metres): past the haze's end (650 m) and the mirrors' range. */
+const GROUND_MARGIN=900;
+
 /** Cell size for a large area's roads (metres). */
 const ROAD_CELL=200;
+
+/** Where the sun shines (unit vector): from the south-west, about 38 degrees up. */
+export const SUN_DIRECTION=new Vector3(.5,-.62,-.6).normalize();
 
 /** Haze at the horizon (also the fog colour) and the sky overhead. */
 const SKY=new Color3(.76,.83,.88),ZENITH=new Color3(.34,.55,.82);
@@ -53,6 +59,16 @@ function markings(scene:Scene,road:Road,offset:number,dash:number,gap:number,wid
     out.push(line);
   }
   return out;
+}
+
+/**
+ * Paint lies a few millimetres above the road: further off than about 70 m the depth buffer cannot tell them apart and
+ * the lines flicker in and out of the tarmac. Drawn nearer by a little more than the surface's own depth slope, they
+ * always win (a road seen at a grazing angle, where it matters, has a steep slope; nothing else lies that close).
+ */
+function paintOnRoad(m:StandardMaterial):void{
+  m.zOffset=-1;
+  m.zOffsetUnits=-4;
 }
 
 interface Sample{x:number;z:number;rx:number;rz:number;along:number}
@@ -120,13 +136,16 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   buildSky(scene,SKY,ZENITH).parent=root;
 
   // Sky fill (slightly blue) weaker than the sun, as on a clear day: faces away from the sun and shadows stay readable.
+  // (Sky and sun together just under 1 on level ground: the material clamps the light at 1 before the texture, so with
+  // more the sunlit and the shaded road came out the same and no shadow showed. Day values: weather.ts.)
   const hemi=new HemisphericLight('sky-light',new Vector3(0,1,0),scene);
-  hemi.intensity=.68;
+  hemi.intensity=.5;
   hemi.diffuse=new Color3(.86,.92,1);
-  hemi.groundColor=new Color3(.42,.43,.4);
-  // Afternoon sun from the south-west, low enough for shadows to model buildings and cars.
-  const sun=new DirectionalLight('sun',new Vector3(-.45,-.8,.4),scene);
-  sun.intensity=1.05;
+  hemi.groundColor=new Color3(.5,.5,.47);
+  // Afternoon sun from the south-west (shining north-east: x east, z south), low enough for shadows to model buildings
+  // and cars and to reach across the road.
+  const sun=new DirectionalLight('sun',SUN_DIRECTION.clone(),scene);
+  sun.intensity=.85;
   sun.diffuse=new Color3(1,.96,.88);
 
   const tarmac=material(scene,'tarmac',new Color3(.24,.25,.27));
@@ -142,10 +161,16 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   const surfaceOf=new Map<StandardMaterial,SurfaceKind>([[tarmac,'asphalt'],[pavement,'paving'],[kerb,'kerb'],[grass,location.ground==='paved'?'paving':'grass']]);
   const white=material(scene,'road-white',new Color3(.95,.95,.93));
   white.emissiveColor=new Color3(.25,.25,.25);
+  paintOnRoad(white);
 
   // Subdivided: one huge two-triangle plane loses depth precision where it is clipped near the camera, and the grass
   // 2 cm below then shows through the road (seen in software rendering from some viewpoints).
-  const ground=CreateGround('verge',{width:2000,height:2000,subdivisions:40},scene);
+  // As far as the haze in every direction from any road (a test route's area can be several kilometres across: a plane
+  // 2 km square round the middle ended in sky a hundred metres from some of its roads). Squares about 50 m across.
+  const xs=location.roads.flatMap(r=>r.centreline.map(p=>p.x)),zs=location.roads.flatMap(r=>r.centreline.map(p=>p.z));
+  const [gx0,gx1,gz0,gz1]=xs.length?[Math.min(...xs)-GROUND_MARGIN,Math.max(...xs)+GROUND_MARGIN,Math.min(...zs)-GROUND_MARGIN,Math.max(...zs)+GROUND_MARGIN]:[-1000,1000,-1000,1000];
+  const ground=CreateGround('verge',{width:gx1-gx0,height:gz1-gz0,subdivisionsX:Math.ceil((gx1-gx0)/50),subdivisionsY:Math.ceil((gz1-gz0)/50)},scene);
+  ground.position.x=(gx0+gx1)/2;ground.position.z=(gz0+gz1)/2;
   // A paved town ground sits a little lower, so the areas drawn on it (gardens, car parks, paths) stay clearly above it.
   ground.position.y=location.ground==='paved'?-.06:-.02;
   ground.material=grass;
@@ -426,6 +451,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // ---- Junction mouths: give way lines (and the triangle before them), or a STOP line and STOP on the road;
   // outside schools, yellow zig-zags and SCHOOL KEEP CLEAR (junctionControls.ts) ----
   const yellow=material(scene,'road-yellow',new Color3(.95,.78,.12));
+  paintOnRoad(yellow);
   const paint=(name:string,w:number,h:number,p:{x:number;z:number},heading:number,y:number,mat:StandardMaterial)=>{
     const g=CreateGround(name,{width:w,height:h},scene);
     g.position.set(p.x,y,p.z);g.rotation.y=rotationYFromHeading(heading);g.parent=root;add(mat,g);
@@ -446,6 +472,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
         ctx.fillText(line,0,0);ctx.restore()});
       tex.update(true);tex.hasAlpha=true;
       mat.diffuseTexture=tex;mat.useAlphaFromDiffuseTexture=true;mat.specularColor=new Color3(0,0,0);mat.emissiveColor=new Color3(.25,.25,.25);
+      paintOnRoad(mat);
       mat.freeze();
       legends.set(text,mat);
     }

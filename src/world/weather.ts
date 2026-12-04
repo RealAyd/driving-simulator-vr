@@ -34,8 +34,9 @@ export function conditionsFromName(name:string|null|undefined):Conditions{
 }
 
 interface Look{sky:Color3;fog:Color3;fogStart:number;fogEnd:number;hemi:number;hemiColour:Color3;ground:Color3;sun:number;sunColour:Color3;exposure:number;skyGlow:Color3}
+// (By day the sky and sun add up to just under 1 on level ground: more is clamped away, and shadows no longer show.)
 const LOOKS:Record<TimeOfDay,Look>={
-  day:{sky:new Color3(.76,.83,.88),fog:new Color3(.76,.83,.88),fogStart:180,fogEnd:650,hemi:.68,hemiColour:new Color3(.86,.92,1),ground:new Color3(.42,.43,.4),sun:1.05,sunColour:new Color3(1,.96,.88),exposure:1.12,skyGlow:Color3.White()},
+  day:{sky:new Color3(.76,.83,.88),fog:new Color3(.76,.83,.88),fogStart:180,fogEnd:650,hemi:.5,hemiColour:new Color3(.86,.92,1),ground:new Color3(.5,.5,.47),sun:.85,sunColour:new Color3(1,.96,.88),exposure:1.16,skyGlow:Color3.White()},
   dusk:{sky:new Color3(.62,.52,.5),fog:new Color3(.55,.5,.52),fogStart:120,fogEnd:520,hemi:.42,hemiColour:new Color3(.8,.78,.9),ground:new Color3(.3,.28,.3),sun:.45,sunColour:new Color3(1,.7,.5),exposure:1.2,skyGlow:new Color3(.75,.62,.62)},
   night:{sky:new Color3(.04,.05,.09),fog:new Color3(.05,.06,.09),fogStart:40,fogEnd:260,hemi:.3,hemiColour:new Color3(.55,.62,.85),ground:new Color3(.18,.18,.2),sun:.1,sunColour:new Color3(.6,.7,1),exposure:1.6,skyGlow:new Color3(.08,.09,.15)}
 };

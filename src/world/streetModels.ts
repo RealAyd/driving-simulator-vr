@@ -1,4 +1,5 @@
-import {TransformNode,type Scene} from '../engine/babylon';
+import {TransformNode,VertexData,type Mesh,type Scene} from '../engine/babylon';
+import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
 import type {AssetContainer} from '@babylonjs/core/assetContainer';
 import type {Location} from '../contracts';
 import {loadModel} from '../assets/models';
@@ -34,6 +35,8 @@ export class StreetModels{
   /** Loads every model; any that fail are left out (the drawn shapes are kept for those). */
   static async load(scene:Scene):Promise<StreetModels>{
     const entries=await Promise.all((Object.keys(STREET_MODELS) as StreetModelId[]).map(async id=>[id,await loadModel(scene,STREET_MODELS[id])] as const));
+    const tree=entries.find(([id])=>id==='tree')?.[1];
+    if(tree)for(const m of tree.meshes)softenCrown(m as Mesh);
     return new StreetModels(scene,new Map(entries.filter((e):e is readonly [StreetModelId,AssetContainer]=>e[1]!==null)));
   }
 
@@ -123,4 +126,32 @@ export class StreetModels{
     }
     return n;
   }
+}
+
+/**
+ * The tree model has no normals of its own, so each facet was lit flat and the crown looked like a cut gem. It gets
+ * smooth normals; the leaves (its green vertices) are lit as a rounded mass: each normal mostly points out from the
+ * crown's middle, some of the surface's kept so the crown still has broken light.
+ */
+export function softenCrown(mesh:Mesh):void{
+  const p=mesh.getVerticesData?.(VertexBuffer.PositionKind),c=mesh.getVerticesData(VertexBuffer.ColorKind),idx=mesh.getIndices();
+  if(!p||!c||!idx)return;
+  // (Shared vertices: these normals are smooth everywhere, the trunk included.)
+  const n:number[]=[];
+  VertexData.ComputeNormals(p,idx,n);
+  const stride=c.length/(p.length/3);
+  const leaf=(i:number)=>c[i*stride+1]!>c[i*stride]!*1.05&&c[i*stride+1]!>c[i*stride+2]!;
+  let cx=0,cy=0,cz=0,k=0;
+  for(let i=0;i<p.length/3;i++)if(leaf(i)){cx+=p[i*3]!;cy+=p[i*3+1]!;cz+=p[i*3+2]!;k++}
+  if(k===0)return;
+  cx/=k;cy/=k;cz/=k;
+  for(let i=0;i<p.length/3;i++){
+    if(!leaf(i))continue;
+    let x=p[i*3]!-cx,y=p[i*3+1]!-cy,z=p[i*3+2]!-cz;
+    const l=Math.hypot(x,y,z)||1;
+    x=x/l*.6+n[i*3]!*.4;y=y/l*.6+n[i*3+1]!*.4;z=z/l*.6+n[i*3+2]!*.4;
+    const m=Math.hypot(x,y,z)||1;
+    n[i*3]=x/m;n[i*3+1]=y/m;n[i*3+2]=z/m;
+  }
+  mesh.setVerticesData(VertexBuffer.NormalKind,n,false);
 }

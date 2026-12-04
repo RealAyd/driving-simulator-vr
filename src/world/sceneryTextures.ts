@@ -47,7 +47,9 @@ function texture(scene:Scene,name:string,size:number,draw:(ctx:CanvasRenderingCo
   draw(tex.getContext() as unknown as CanvasRenderingContext2D);
   tex.update(true);
   tex.wrapU=tex.wrapV=wrap?Texture.WRAP_ADDRESSMODE:Texture.CLAMP_ADDRESSMODE;
-  tex.anisotropicFilteringLevel=1;
+  // Tiling brick and roofs are seen along a street at a slant: filtered for that, or a terrace's far end blurs to a
+  // smear. (Not the detail sheet: filtered across its regions, neighbours would bleed in.)
+  tex.anisotropicFilteringLevel=wrap?4:1;
   return tex;
 }
 

@@ -30,6 +30,9 @@ export class CellStream{
     if(!range)for(const {key} of this.centres)this.built.set(key,finish(build(key)));
   }
 
+  /** Whether the cell `key` is built now (always, for a small area). */
+  has(key:string):boolean{return this.built.has(key)}
+
   /** Every mesh built now. */
   meshes():Mesh[]{return [...this.built.values()].flat()}
 
