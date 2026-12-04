@@ -103,6 +103,8 @@ const STANDING_WAITS=4;
 const WAVE_AFTER=8;
 /** A background road user stood this long (seconds) blocked by a route's road user turns off. */
 const ACTOR_KNOT=8;
+/** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
+const LEAD_CLEAR=60;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
 /** Held by one standing background road user this long (seconds), whatever it waits for, it turns off. */
@@ -610,6 +612,17 @@ export class DecisionRunner{
     const place=c.place[this.stage]!,pause=place.pause;
     const there=pause.kind==='moving'?s>=this.s(pause.at):car.speed<.05&&s>=this.s(pause.at)-1.2;
     this.atLine=there&&pause.kind==='stop'?this.atLine+1/60:0;
+    // Coming to a moment on the move: a background car going the car's way, standing just ahead in the challenge's
+    // junction (waiting there, as often for the route's own road user the moment is about, which is timed to meet the
+    // car, so it would not go before the moment came): it turns off, so the car comes to the moment on the move and
+    // first in line, as depicted. (Brentwood 1, King Edward Road: the car came to it at a crawl behind one.)
+    if(pause.kind==='moving'&&!there){
+      const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),to=this.s(pause.at)-s;
+      if(to<LEAD_CLEAR)for(const q of this.scene.traffic?.()??[]){
+        const dx=q.x-car.x,dz=q.z-car.z,along=dx*fx+dz*fz;
+        if(along>0&&along<to+25&&Math.abs(dx*fz-dz*fx)<3.5&&q.speed<1&&Math.cos(q.heading-car.heading)>.5&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius))this.scene.retire?.(q.id);
+      }
+    }
     if(!there)return;
     // (Stopped at red lights: the decision comes once they change.)
     if(pause.kind==='stop'&&this.redNow(c))return;

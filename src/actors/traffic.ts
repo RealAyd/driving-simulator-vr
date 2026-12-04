@@ -830,6 +830,9 @@ export class Traffic implements SimModule{
         if(Math.abs(cross)<.35||Math.hypot(op.x-pos.x,op.z-pos.z)>70)continue;
         // Where the two straight ways meet: t along this car's, u along the other's.
         const rx=op.x-pos.x,rz=op.z-pos.z,t=(rx*gz-rz*gx)/cross,u=(rx*fwd.z-rz*fwd.x)/cross;
+        // (Not one behind this car going much its way, its line a little off this one's after a turn: that one follows
+        // this car. Stopped for, this car stood in front of it and was run into: Brentwood 2, Mascalls Lane.)
+        if(rx*fwd.x+rz*fwd.z<0&&Math.cos(o.pose.heading-car.pose.heading)>.5)continue;
         const clear=o.halfLength+car.halfWidth+1;
         if(t<car.halfLength||t>50||u<-clear||u>60)continue;
         const mine=(t-car.halfLength)/Math.max(car.speed,1),theirs=(u-clear)/o.speed,gone=(u+clear)/o.speed;
@@ -895,6 +898,19 @@ export class Traffic implements SimModule{
       // Counted 15 m nearer than it is: a learner can be slow through a narrow gap, so traffic waits in good time.
       // (Not a learner getting nowhere, waiting for traffic to come by.)
       if(this.learnerIdle<5&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&learnerAlong<60&&Math.abs(learnerLeft)<4)oncoming.push({along:learnerAlong-15});
+      // A scenario's own road user on wheels coming this way, or about to (its way ahead round a corner into this
+      // road): parked cars on this side are passed after it too. It keeps to its path and gives way to no one but the
+      // learner, so this car must not be out in its lane when it comes: Brentwood 2, Mascalls Gardens.
+      for(const o of this.options.others?.()??[]){
+        if(o.speed<.3||o.halfLength<.5)continue;
+        let nearest=Infinity;
+        for(const q of [o.pose,...(o.ahead?.()??[])]){
+          if(Math.cos(q.heading-car.pose.heading)>-.5)continue;
+          const dx=q.position.x-pos.x,dz=q.position.z-pos.z,along=dx*fwd.x+dz*fwd.z;
+          if(along>0&&along<60&&Math.abs(dx*fwd.z-dz*fwd.x)<4)nearest=Math.min(nearest,along);
+        }
+        if(nearest<Infinity)oncoming.push({along:nearest});
+      }
       // Nose to nose with the learner stopped in a gap one car wide (parked cars on both sides): after a moment,
       // tuck in to this side's kerb so the learner can come through, and stay there until they have gone by.
       const facingLearner=Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>-3&&learnerAlong<25;

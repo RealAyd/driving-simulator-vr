@@ -226,7 +226,9 @@ export class PassingVehicle implements SimModule{
       const gap=this.gapToLearner();
       if(gap<Infinity){
         const ahead=Math.max(0,this.learner().speed??0);
-        target=Math.max(0,Math.min(this.cruise,ahead+.6*(gap-STOP_GAP-1.2*ahead)));
+        // (Never above its pace: following the learner off from a stop, it otherwise ran on at its cruising speed with a
+        // pace of 3 m/s set, and was past its point when the moment came: Chelmsford 2, Melbourne Avenue.)
+        target=Math.max(0,Math.min(target,ahead+.6*(gap-STOP_GAP-1.2*ahead)));
         if(this.speed>target)this.speed=Math.max(target,this.speed-Math.min(MAX_DECEL[this.def.body],Math.max(1.5,(this.speed-target)*2))*dt);
       }
     }else if(this.def.yieldsToLearner&&this.learner){
