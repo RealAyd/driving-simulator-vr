@@ -5,6 +5,7 @@ import {
 import type {QualityProfile} from '../engine/quality';
 import type {Lamp} from './streetscape';
 import {groundAt} from '../engine/babylonAdapter';
+import {setVehicleSky,type SkyLook} from '../assets/vehicleFinish';
 
 /**
  * Driving conditions: day or night, dry or rain (driving tests run in both). Cheap enough for any phone: the light
@@ -81,6 +82,13 @@ function glows(name:string,scene:Scene,list:readonly Glow[],colour:Color3):Mesh{
   return mesh;
 }
 
+/** The sky and street the vehicles' paint and glass reflect, by the time of day (vehicleFinish). */
+const VEHICLE_SKY:Record<TimeOfDay,SkyLook>={
+  day:{zenith:new Color3(.42,.6,.84),horizon:new Color3(.86,.9,.93),houses:new Color3(.42,.34,.3),ground:new Color3(.3,.3,.31),lamps:false},
+  dusk:{zenith:new Color3(.33,.31,.45),horizon:new Color3(.74,.6,.55),houses:new Color3(.2,.17,.17),ground:new Color3(.15,.14,.15),lamps:true},
+  night:{zenith:new Color3(.015,.02,.04),horizon:new Color3(.05,.055,.08),houses:new Color3(.025,.025,.03),ground:new Color3(.025,.025,.03),lamps:true}
+};
+
 export class Weather{
   private conditions:Conditions=DAY;
   private pools:Mesh|null=null;
@@ -120,6 +128,9 @@ export class Weather{
     const dome=scene.getMeshByName('sky-dome'),skyMaterial=scene.getMaterialByName('sky-dome') as StandardMaterial|null;
     if(dome)dome.isVisible=!overcast;
     if(skyMaterial)skyMaterial.emissiveColor=look.skyGlow;
+    // What the vehicles' paint and glass reflect: this sky over the street (overcast and darker in rain).
+    const reflected=VEHICLE_SKY[conditions.time];
+    setVehicleSky(scene,wet?{...reflected,zenith:grey(reflected.zenith,.85).scale(conditions.time==='day'?1.1:1),horizon:grey(reflected.horizon,.7).scale(.9)}:reflected);
     // A wet road: darker and shinier (the sky and lamps catch in it); pavements a little darker.
     for(const [name,dark,shine] of [['tarmac',.72,.38],['pavement',.82,.2],['kerb',.85,.15]] as const){
       const m=scene.getMaterialByName(name) as StandardMaterial|null;

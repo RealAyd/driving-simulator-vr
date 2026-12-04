@@ -49,7 +49,7 @@ export const CAR_MODELS={
   // poly by muha692, Generic passenger car pack by Comrade1280, Mercedes-Benz Sprinter 2006 by Max (Sketchfab).
   // Real sizes, facing −Z; the pack's wheels turn (one turn per clip). Bodies painted by the app (badges and
   // lettering removed with the paint).
-  ...v2('peugeot-208',4.06,1.87,1.6),
+  ...v2('peugeot-208',4.06,1.87,1.6,1.948),
   ...v2('compact',3.7,1.82,1.48,1.733),
   ...v2('coupe',4.39,1.96,1.32,1.959),
   ...v2('hatchback',4.1,1.8,1.4,1.953),
@@ -173,7 +173,8 @@ const SETS:Record<VehicleSet,{road:CarModelId[];kerb:CarModelId[]}>={
 
 /** The models used for other road users' cars (alternating). */
 export function roadUserCarModels():CarModelSpec[]{return SETS[vehicleSet].road.map(id=>CAR_MODELS[id])}
-/** The learner's own car (seen from behind the car): the Peugeot 208, the owner's choice, in every set. */
+/** The learner's own car (seen from behind the car): the Peugeot 208, the owner's choice, in every set; smooth-shaded,
+ * with glass of its own and the Batch B hatchback's turning wheels (tools/assets/refine-learner-car.mjs). */
 export const LEARNER_CAR:CarModelId='v2-peugeot-208';
 export function learnerCarModel():CarModelSpec{return CAR_MODELS[LEARNER_CAR]}
 /** Models for cars parked at the kerb (drawn in proportion: some appear more than once). */

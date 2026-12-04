@@ -981,22 +981,22 @@
       "storage": "public",
       "pack": "sketchfab-muha692-peugeot-208",
       "sourceFile": "v2-peugeot-208",
-      "use": "Moving traffic in the ?cars=new test set only",
+      "use": "The learner's own car (seen from behind), in every set; moving traffic in the ?cars=new test set",
       "modifications": [
         "tools/assets/build-v2-vehicles.mjs (glTF-Transform 4.5.1): world transforms baked, turned to face -Z, scaled to real length, stood on the ground",
         "Number plates and maker badges removed or blanked; body texture greyscaled so the app can paint it",
         "Windows (painted pale blue in its texture) tinted dark",
-        "Wheels split out and given a WheelSpin animation",
-        "Simplified (meshoptimizer), textures 256 px JPEG, quantized",
-        "tools/assets/compress-models.mjs (2026-10-26): welded and meshopt-compressed (EXT_meshopt_compression); the app ships the decoder"
+        "Simplified (meshoptimizer), textures baked to vertex colours, quantized",
+        "tools/assets/compress-models.mjs (2026-10-26): welded and meshopt-compressed (EXT_meshopt_compression); the app ships the decoder",
+        "tools/assets/refine-learner-car.mjs (2026-12-04): normals rebuilt by crease angle (40 degrees: smooth panels, crisp edges); the windows split into their own glass part; its plain black wheels replaced by the Batch B compact hatchback's wheel (rim, tyre and sidewall, the tyre and sidewall merged; driving-practice-batch-b-cars, the project owner's), sized to its wheels, with a WheelSpin animation (1.948 m a turn)"
       ],
       "stats": {
-        "triangles": 15495,
-        "materials": 4,
-        "textures": 2,
-        "bytes": 218644
+        "triangles": 17031,
+        "materials": 6,
+        "textures": 0,
+        "bytes": 184124
       },
-      "build": "node tools/assets/build-v2-vehicles.mjs <peugeot glb> <pack glb> <sprinter glb> <outdir>"
+      "build": "node tools/assets/build-v2-vehicles.mjs <peugeot glb> <pack glb> <sprinter glb> <outdir>, then node tools/assets/refine-learner-car.mjs <that glb> public/assets/models/vehicles/batch-b-compact-hatchback.glb"
     },
     {
       "id": "v2-pickup-parked",

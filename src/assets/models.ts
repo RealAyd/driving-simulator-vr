@@ -8,6 +8,7 @@ import type {BaseTexture} from '@babylonjs/core/Materials/Textures/baseTexture';
 
 import {CAR_MODELS,PART_LOOK,parkedModelIds,parkedSize,partMaterialName,vehiclePart,type CarModelId,type CarModelSpec,type VehiclePart} from './carSpecs';
 import {versioned} from './versioned';
+import {applyFinish,applyParkedFinish,reflectivity,type FinishKind} from './vehicleFinish';
 // The meshopt decoder for compressed models (EXT_meshopt_compression), shipped with the app: no outside fetch.
 import meshoptDecoderUrl from 'meshoptimizer/meshopt_decoder.js?url';
 export {CAR_MODEL,CAR_MODELS,type CarModelSpec} from './carSpecs';
@@ -91,6 +92,7 @@ export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}
           std.diffuseColor=std.diffuseColor.scale(.28);
           std.specularColor=new Color3(.45,.47,.5);
           std.specularPower=48;
+          if(vehicle)applyFinish(std,'glass');
         }
         // A bus's destination display: lit after dark (Weather), its own picture glowing.
         if(vehicle&&/destination/i.test(mesh.name)&&std.diffuseTexture){
@@ -117,8 +119,13 @@ function partMaterial(scene:Scene,part:VehiclePart):StandardMaterial{
   // Lamps keep a little of their colour in shadow (a lens catches light), unlit by day.
   if(part==='taillamp')m.emissiveColor=new Color3(.1,0,0);
   if(part==='headlamp')m.emissiveColor=new Color3(.12,.12,.12);
+  const finish=PART_FINISH[part];
+  if(finish)applyFinish(m,finish);
   return m;
 }
+/** Each part's finish (vehicleFinish): tyres reflect nothing. */
+// (A tail lamp only a sheen: a clear lens's reflection of the sky washed its red out.)
+const PART_FINISH:Record<VehiclePart,FinishKind|null>={glass:'glass',tyre:null,sidewall:null,rim:'metal',trim:'trim',metal:'metal',headlamp:'lens',taillamp:'trim'};
 
 /** Baked-in reds (a livery, washed pink by the conversion from linear) drawn in `livery`, shaded as they were. */
 function deepenLivery(colours:Float32Array|number[],livery:Color3):void{
@@ -165,6 +172,8 @@ export class CarModel{
     paint.diffuseColor=Color3.FromHexString(colour);
     // A glossy finish: a tighter, brighter highlight than the scenery's.
     paint.specularColor=new Color3(.42,.42,.42);paint.specularPower=72;
+    // And clear-coated: the street and sky reflected along it (vehicleFinish).
+    applyFinish(paint,'paint');
     let lens:StandardMaterial|null=null;
     for(const root of entries.rootNodes){
       root.parent=holder;
@@ -211,6 +220,7 @@ export class CarModel{
     this.shellMaterial??=(()=>{
       const m=new StandardMaterial('vehicle-glass-shell',holder.getScene());
       m.diffuseColor=new Color3(.07,.08,.095);m.specularColor=new Color3(.4,.42,.45);m.specularPower=48;
+      applyFinish(m,'glass');
       return m;
     })();
     shell.material=this.shellMaterial;
@@ -250,12 +260,15 @@ export class CarModel{
       const stride=vc&&positions.length?vc.length/(positions.length/3):4;
       // (Already in gamma space: converted at load.)
       const colourAt=(v:number):[number,number,number]=>vc?[vc[v*stride]!,vc[v*stride+1]!,vc[v*stride+2]!]:[c.r,c.g,c.b];
+      // How much it reflects (the vertex alpha: see applyParkedFinish): each part as its finish.
+      const part=/^vehicle-part-(.+)$/.exec(name)?.[1] as VehiclePart|undefined;
+      const shine=this.painted(name)?reflectivity('paint'):GLASS.test(name)&&!part?reflectivity('glass'):part?reflectivity(PART_FINISH[part]):.3;
       const base=target.positions.length/3;
       if(normals){
         for(let i=0;i<positions.length;i+=3){
           Vector3.TransformCoordinatesFromFloatsToRef(positions[i]!,positions[i+1]!,positions[i+2]!,world,p);
           Vector3.TransformNormalFromFloatsToRef(normals[i]!,normals[i+1]!,normals[i+2]!,world,n);n.normalize();
-          target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),1);
+          target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),shine);
         }
         for(const i of indices)target.indices.push(base+i);
         continue;
@@ -265,7 +278,7 @@ export class CarModel{
       for(let i=0;i<positions.length;i+=3){
         Vector3.TransformCoordinatesFromFloatsToRef(positions[i]!,positions[i+1]!,positions[i+2]!,world,p);
         Vector3.TransformNormalFromFloatsToRef(local[i]!,local[i+1]!,local[i+2]!,world,n);n.normalize();
-        target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),1);
+        target.positions.push(p.x,p.y,p.z);target.normals.push(n.x,n.y,n.z);target.colors.push(...colourAt(i/3),shine);
       }
       for(const i of indices)target.indices.push(base+i);
     }
@@ -341,6 +354,7 @@ export function bakeParkedCars(scene:Scene,parent:TransformNode,cars:ParkedCar[]
   const material=new StandardMaterial('parked-cars',scene);
   material.specularColor=new Color3(.22,.22,.22);
   material.backFaceCulling=false;
+  applyParkedFinish(material);
   // One mesh per 100 m section, so each view draws only the cars in front of it, and none further than 160 m away
   // (a generated area has hundreds of parked cars). With `stream` (a large area), a section is built only while the
   // car is near it.
