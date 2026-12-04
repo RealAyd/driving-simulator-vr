@@ -635,7 +635,9 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     const meshes:Mesh[]=[];
     for(const [g,kind,mat] of [[b.brick,'brick',materials[0]!],[b.roof,'roof',materials[1]!],[b.detail,'detail',materials[2]!]] as const){
       const m=g.mesh(`streetscape-${kind}-${key}`,scene,mat,parent);
-      if(m)meshes.push(m);
+      // (Receiving from the start: the materials are frozen, so a mesh only takes shadows if it does when first drawn.
+      // Harmless without shadows.)
+      if(m){m.receiveShadows=true;meshes.push(m)}
       yield;
     }
     return meshes;

@@ -26,6 +26,9 @@ export interface BuiltWorld{
 /** Cell size for a large area's roads (metres). */
 const ROAD_CELL=200;
 
+/** Where the sun shines (unit vector): from the south-west, about 38 degrees up. */
+export const SUN_DIRECTION=new Vector3(.5,-.62,-.6).normalize();
+
 /** Haze at the horizon (also the fog colour) and the sky overhead. */
 const SKY=new Color3(.76,.83,.88),ZENITH=new Color3(.34,.55,.82);
 
@@ -119,13 +122,16 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   buildSky(scene,SKY,ZENITH).parent=root;
 
   // Sky fill (slightly blue) weaker than the sun, as on a clear day: faces away from the sun and shadows stay readable.
+  // (Sky and sun together just under 1 on level ground: the material clamps the light at 1 before the texture, so with
+  // more the sunlit and the shaded road came out the same and no shadow showed. Day values: weather.ts.)
   const hemi=new HemisphericLight('sky-light',new Vector3(0,1,0),scene);
-  hemi.intensity=.68;
+  hemi.intensity=.5;
   hemi.diffuse=new Color3(.86,.92,1);
-  hemi.groundColor=new Color3(.42,.43,.4);
-  // Afternoon sun from the south-west, low enough for shadows to model buildings and cars.
-  const sun=new DirectionalLight('sun',new Vector3(-.45,-.8,.4),scene);
-  sun.intensity=1.05;
+  hemi.groundColor=new Color3(.5,.5,.47);
+  // Afternoon sun from the south-west (shining north-east: x east, z south), low enough for shadows to model buildings
+  // and cars and to reach across the road.
+  const sun=new DirectionalLight('sun',SUN_DIRECTION.clone(),scene);
+  sun.intensity=.85;
   sun.diffuse=new Color3(1,.96,.88);
 
   const tarmac=material(scene,'tarmac',new Color3(.24,.25,.27));

@@ -166,6 +166,6 @@ export function configureTone(scene:Scene):void{
   ip.toneMappingEnabled=true;
   // Khronos PBR Neutral: keeps colours and mid-tones as authored (ACES darkened brick and faces too much on phones).
   ip.toneMappingType=ImageProcessingConfiguration.TONEMAPPING_KHR_PBR_NEUTRAL;
-  ip.exposure=1.12;
+  ip.exposure=1.16;
   ip.contrast=1;
 }
