@@ -400,7 +400,7 @@ body:not(.steer-buttons) #steer-buttons{display:none}
 .signal.lit .ind{color:#fbbf24;text-shadow:0 0 8px #fbbf24}
 #touch-controls{right:var(--sr);bottom:var(--sb);display:flex;gap:6px;align-items:stretch}
 /* Decision mock test: the car drives itself (no pedals, steering, views or signal buttons); a panel at each decision. */
-body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-centre,body.decision #hud-behind,body.decision #hud-view-label,body.decision #hud-controls,body.decision #hud-controls-toggle,body.decision #hud-left{display:none!important}
+body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-centre,body.deciding #hud-behind,body.decision #hud-view-label,body.decision #hud-controls,body.decision #hud-controls-toggle,body.decision #hud-left{display:none!important}
 /* On the left: traffic to give way to comes from the right, which stays in view. */
 #decision-panel{left:var(--sl);top:var(--st);bottom:var(--sb);width:min(36vw,330px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;font-size:13px}
 #decision-panel p{margin:0}

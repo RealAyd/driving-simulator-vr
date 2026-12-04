@@ -1666,7 +1666,7 @@ export async function boot():Promise<void>{
       if(pressed.has('signal-left'))onAction('indicator-left');
       if(pressed.has('signal-right'))onAction('indicator-right');
       if(pressed.has('recentre'))onAction('recentre');
-      if(c.viewPressed)setBehind(!behind);
+      if(c.viewPressed)toggleView();
       return;
     }
     if(!viewer.active||!viewerMode)return;
@@ -1708,7 +1708,7 @@ export async function boot():Promise<void>{
     if(!ours)return;
     if(pressed.has('pause')){viewerPause('Paused');return}
     // Change view: the driver's seat or behind the car (practice only: no mirrors or shoulder checks from there).
-    if(c.viewPressed)setBehind(!behind);
+    if(c.viewPressed)toggleView();
     if(pressed.has('recentre'))headTracker.recentre();
     if(viewerMode==='driving'){
       if(pressed.has('signal-left'))onAction('indicator-left');
@@ -2515,7 +2515,7 @@ export async function boot():Promise<void>{
       const traffic=runtime.traffic;
       p.traffic=traffic&&(()=>traffic.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed})));
     }
-    document.body.classList.toggle('decision',!!decision);
+    document.body.classList.toggle('decision',!!decision);if(!decision)document.body.classList.remove('deciding');
     runtime.runner.drivenForLearner=!!decision;
     attachRunner();
     visitDrive=driveKind(scenarioId);
@@ -2772,7 +2772,16 @@ export async function boot():Promise<void>{
     if(on){label.textContent='View: Behind the car (drag to look all round; not a driver\'s view)';label.classList.add('behind');label.classList.remove('forward')}
     else{label.classList.remove('behind');showView(heldView??'forward')}
   };
-  behindButton.addEventListener('click',()=>{if(session.state==='running'&&!viewer.active)setBehind(!behind)});
+  // The mock test is driven from the driver's seat unless the learner chose behind the car (remembered). Its paused
+  // decisions keep their own pictures; after one, the drive goes back to the view chosen.
+  const DECISION_VIEW_KEY='dp-decision-view';
+  let decisionBehind=(()=>{try{return localStorage.getItem(DECISION_VIEW_KEY)==='behind'}catch{return false}})();
+  const toggleView=()=>{
+    if(decision?.frozen)return;
+    setBehind(!behind);
+    if(decision){decisionBehind=behind;try{localStorage.setItem(DECISION_VIEW_KEY,behind?'behind':'seat')}catch{/* this visit only */}}
+  };
+  behindButton.addEventListener('click',()=>{if(session.state==='running'&&!viewer.active)toggleView()});
   // ---- Decision mock test: camera, the paused decision, practice ----
   /** The behind-the-car camera turning to a framing (radians), over a moment. */
   let cameraAim:{yaw:number;pitch:number;until:number}|null=null;
@@ -2789,6 +2798,8 @@ export async function boot():Promise<void>{
     if(!behind)setBehind(true);
     aimCamera(frame.yaw,frame.pitch,frame.shift);
   };
+  /** The view while the mock test drives on: the driver's seat, or behind the car if chosen. */
+  const driveView=()=>{forwardView();setBehind(decisionBehind);if(decisionBehind)aimCamera(0,null)};
   /** The picture while the lane and signal are chosen: from above and behind, the approach's lanes in view. */
   const COMMIT_FRAME={yaw:0,pitch:58};
   let lookTimer=0;
@@ -2806,7 +2817,7 @@ export async function boot():Promise<void>{
     else holdView(look,'touch');
     lookTimer=window.setTimeout(()=>{
       if(!decision||session.state!=='running')return;
-      if(decisionFrame)showFrame(decisionFrame);else{forwardView();if(!behind)setBehind(true)}
+      if(decisionFrame)showFrame(decisionFrame);else driveView();
     },1700);
   };
   // The gap at a decision, on the road user it is about: the seconds until it reaches the car's way.
@@ -2876,7 +2887,7 @@ export async function boot():Promise<void>{
     say:text=>{examinerVoice.say(text,true);hud.setTask(text)},
     freeze:on=>{
       if(!decision)return;
-      decision.frozen=on;
+      decision.frozen=on;document.body.classList.toggle('deciding',on);
       if(on)clock.pause();else if(session.state==='running')clock.resume();
     },
     paused:at=>{
@@ -2892,8 +2903,7 @@ export async function boot():Promise<void>{
       }else{
         decisionFrame=null;
         decisionPanel.hide();
-        forwardView();if(!behind)setBehind(true);
-        aimCamera(0,null);
+        driveView();
       }
     },
     finished:result=>{
@@ -2913,8 +2923,7 @@ export async function boot():Promise<void>{
     decision.runner.begin(decision.practice);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
     runtime?.traffic?.reset();
-    setBehind(true);
-    aimCamera(0,null);
+    driveView();
   };
   /** Skip ahead: behind a short fade the car is put before the next scenario (or the end), and traffic brought in round it. */
   const skipButton=byId<HTMLButtonElement>('skip-ahead'),skipFade=byId('skip-fade');
@@ -2931,7 +2940,7 @@ export async function boot():Promise<void>{
         vehicle.reset();
         decision.runner.skipped();
         runtime?.traffic?.reset();
-        setBehind(true);aimCamera(0,null);
+        driveView();
       }
       skipFade.classList.remove('on');
       setTimeout(()=>{skipFade.hidden=true;skipping=false},350);

@@ -1,0 +1,48 @@
+import {expect,test,type Page} from '@playwright/test';
+
+// The mock test drives from the driver's seat; the camera button switches to behind the car while driving (hidden
+// while a decision is shown), and the choice is kept after a decision and on the next visit.
+test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
+
+async function practise(page:Page){
+  await page.goto('./');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await read(page,"openDecision('brentwood-1')");
+  await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
+  await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
+  // (Wilson's Corner: the lane and signal are asked first.)
+  await read(page,'decisionPractise(3)');
+}
+
+test('G52: the mock test drives from the driver\'s seat; behind the car is the learner\'s choice, kept',async({page})=>{
+  test.setTimeout(600_000);
+  await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision'])localStorage.setItem(k,'1')}catch{}});
+  await practise(page);
+  await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:30_000}).toBe('drive');
+  expect((await read(page,'behind()')).on).toBe(false);
+  await expect(page.locator('#hud-behind')).toBeVisible();
+  await page.click('#hud-behind');
+  expect((await read(page,'behind()')).on).toBe(true);
+  // At a decision: its own picture, and no camera button over the panel.
+  await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:120_000}).toBe('paused');
+  await expect(page.locator('#hud-behind')).toBeHidden();
+  // Back to the driver's seat chosen while driving: kept after the decision.
+  const answer=async()=>{
+    const d=await read(page,'decision()');
+    if(d.commit){if(d.commit.right.lane)await page.click(`#decision-lanes [data-lane="${d.commit.right.lane}"]`);await page.click(`#decision-commit [data-signal="${d.commit.right.signal}"]`);await page.click('#decision-commit-go')}
+    for(const a of ['mirror-interior','mirror-right','signal-right','look-right','give-way'])await page.click(`#decision-buttons [data-action="${a}"]`);
+    await page.click('#decision-done');await page.click('#decision-yes');await page.click('#decision-continue');
+  };
+  await answer();
+  await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:30_000}).toBe('drive');
+  expect((await read(page,'behind()')).on).toBe(true);
+  await page.click('#hud-behind');
+  expect((await read(page,'behind()')).on).toBe(false);
+  // Chosen again (behind the car), then a new visit: it drives from behind the car.
+  await page.click('#hud-behind');
+  await practise(page);
+  await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:30_000}).toBe('drive');
+  expect((await read(page,'behind()')).on).toBe(true);
+});
