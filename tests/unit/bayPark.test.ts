@@ -1,9 +1,10 @@
 import {describe,expect,it} from 'vitest';
 import {parseLocation,type Bay} from '../../src/contracts';
-import {BAY_COACHING,BAY_SHOWN,MANOEUVRE_COACHING,Manoeuvre,type ManoeuvreKind} from '../../src/test/manoeuvres';
+import {BAY_COACHING,BAY_SHOWN,FORWARD_BAY_ASK,FORWARD_BAY_OUT,REVERSE_BAY_ASK,MANOEUVRE_COACHING,Manoeuvre,type ManoeuvreKind} from '../../src/test/manoeuvres';
+import {placeLabel} from '../../src/world/placeLabel';
 import {SteeringAssist} from '../../src/vehicle/steeringAssist';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
-import {bayFit,bayLines,bayPaths,freeBays,inBay} from '../../src/world/carPark';
+import {BAY_REVERSE_LOOKAHEAD,bayFit,bayLines,bayPaths,freeBays,inBay} from '../../src/world/carPark';
 import {bayReading,judgeBay} from '../../src/examiner/rules';
 import {phraseFile,sentences} from '../../src/audio/phrases';
 import instructorClips from '../../public/voice/index.json';
@@ -26,9 +27,10 @@ function overlaps(a:{x:number;z:number;h:number;w:number;l:number},b:{x:number;z
 
 /**
  * A learner doing a bay park with assisted steering and the car's own model: drives at a crawl, stops where the
- * manoeuvre waits, looks round where `o` says, and reverses slowly.
+ * manoeuvre waits, looks round where `o` says, and reverses slowly (`crawl`: its speed forwards, m/s; reversing in
+ * proportion).
  */
-function run(kind:ManoeuvreKind,o:{lookBefore?:boolean;lookWhile?:boolean;mirror?:boolean;shortBy?:number}={}){
+function run(kind:ManoeuvreKind,o:{crawl?:number;lookBefore?:boolean;lookWhile?:boolean;mirror?:boolean;shortBy?:number}={}){
   let time=0;
   const looks:Array<{time:number;target:string}>=[];
   const look=(...t:string[])=>{for(const target of t){time+=.4;looks.push({time,target})}};
@@ -40,7 +42,7 @@ function run(kind:ManoeuvreKind,o:{lookBefore?:boolean;lookWhile?:boolean;mirror
   const m=new Manoeuvre(kind,{location:carPark,parked,now:()=>time,looks:()=>looks,traffic:()=>[],
     learner:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,indicator:'off'}),
     say:t=>said.push(t),show:t=>shown.push(t),target:b=>{if(b)target=b},
-    setPath:(f,r,t)=>{if(f)assist.setPath(f);assist.setReversePath(r,t?1.6:2.5)}});
+    setPath:(f,r,t)=>{if(f)assist.setPath(f);assist.setReversePath(r,t?BAY_REVERSE_LOOKAHEAD:2.5)}});
   let phase='';
   for(let i=0;i<60*180&&!m.done;i++){
     const dt=1/60;
@@ -60,13 +62,13 @@ function run(kind:ManoeuvreKind,o:{lookBefore?:boolean;lookWhile?:boolean;mirror
       case 'in':{
         // To about the bay's back (the path runs 2 m on past where the car should stop).
         const stop=fit&&fit.back<.45;
-        throttle=!stop&&car.speed<1.6?.3:0;brake=stop?1:0;break;
+        throttle=!stop&&car.speed<(o.crawl??1.6)?.3:0;brake=stop?1:0;break;
       }
-      case 'approach':throttle=left(assist)>.8&&car.speed<1.8?.3:0;brake=left(assist)<=.8?1:0;break;
+      case 'approach':throttle=left(assist)>.8&&car.speed<(o.crawl??1.8)?.3:0;brake=left(assist)<=.8?1:0;break;
       case 'reverse':case 'out':{
         reverse=true;
         const done=phase==='reverse'?!!fit&&fit.back<.45+(o.shortBy??0):!!rev&&left(rev)<3.5;
-        throttle=!done&&car.speed>-1?.35:0;brake=done?1:0;
+        throttle=!done&&car.speed>-(o.crawl??1.6)/1.6?.35:0;brake=done?1:0;
         steer=assist.steerReverse(car,car.speed);
         if(o.lookWhile!==false&&Math.floor(time*10)%30===0)looks.push({time,target:'right-shoulder'});
         break;
@@ -90,6 +92,9 @@ describe('the car park',()=>{
     expect(taken.length).toBeGreaterThan(carPark.bays.length/2);
     const sp=carPark.spawn;
     expect(Manoeuvre.bayTarget(carPark,parked,{x:sp.position.x,z:sp.position.z,heading:0},'reverse-bay')).toBe(practice[0]);
+  });
+  it('is labelled a practice car park, not a real place',()=>{
+    expect(placeLabel(carPark,carPark.spawn.position.x,carPark.spawn.position.z).text).toBe('Practice car park · representative, not a real place');
   });
   it('draws a line shared by two bays once',()=>{
     const row=carPark.bays.filter(b=>b.id.startsWith('aisle-a-e'));
@@ -144,16 +149,23 @@ describe('the bay parks, driven with assisted steering',()=>{
     expect(hit).toBeNull();
     expect(target?.practice).toBe(true);
     expect(m.done).toBe(true);
-    expect(shown[0]).toMatch(/reverse into it/);
+    expect(shown[0]).toBe(REVERSE_BAY_ASK);
     expect(said).toEqual(['Thank you. Move off when you\'re ready.']);
     expect(m.faults).toEqual([]);
     expect(m.notes.join(' ')).toMatch(/In the bay: \d+ cm from the left line, \d+ cm from the right, \d+° off straight; 0 corrections/);
   });
+  it('the assistance keeps to the bay from a slow crawl to about 5 mph: within the lines, nothing hit',()=>{
+    for(const kind of ['forward-bay','reverse-bay'] as const)for(const crawl of [1.2,2.4]){
+      const {m,hit}=run(kind,{crawl});
+      expect(hit,`${kind} at ${crawl} m/s`).toBeNull();
+      expect(m.faults,`${kind} at ${crawl} m/s`).toEqual([]);
+    }
+  },30_000);
   it('forward bay park: into the bay within the lines, then reversed out into the aisle, no faults',()=>{
     const {m,said,shown,hit}=run('forward-bay');
     expect(hit).toBeNull();
     expect(m.done).toBe(true);
-    expect(shown).toEqual(expect.arrayContaining([expect.stringMatching(/forwards into the green bay/),expect.stringMatching(/reverse out/)]));
+    expect(shown).toEqual([FORWARD_BAY_ASK,FORWARD_BAY_OUT]);
     expect(said).toEqual(['Thank you.']);
     expect(m.faults).toEqual([]);
     expect(m.notes.join(' ')).toMatch(/Reversed out of the bay/);

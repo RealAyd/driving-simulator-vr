@@ -1,6 +1,6 @@
 import type {Bay,Location,Road,Vec2} from '../contracts';
 import {BAY_CORRECTIONS_ALLOWED,judgeAngle,judgeBay,judgeKerbGap} from '../examiner/rules';
-import {aislePosition,bayFit,bayPaths,freeBays,type BayFit} from '../world/carPark';
+import {BAY_TURN,aislePosition,bayFit,bayPaths,freeBays,type BayFit} from '../world/carPark';
 import {pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from '../world/roadGeometry';
 import {judgeMoveOff,judgeTurn,type Look} from '../assessment/routine';
 import {junctionPoints} from './pullUp';
@@ -84,9 +84,9 @@ export const RIGHT_DONE='Thank you. Rejoin the traffic and carry on along the ro
 export const PARK_ASK='I\'d like you to park behind the car ahead. Pull up alongside it, then reverse in behind it, within about two car lengths, reasonably close to the kerb.';
 export const PARK_DONE='Thank you. Move off when you\'re ready.';
 // The bay parks' requests: on screen only (no recorded clip yet; the phone's own voice can stall the rest on iPhone).
-export const FORWARD_BAY_ASK='Drive forwards into the green bay, and stop within its lines.';
-export const FORWARD_BAY_OUT='Now reverse out of the bay, and stop in the aisle.';
-export const REVERSE_BAY_ASK='Drive past the green bay, stop, then reverse into it, finishing within its lines.';
+export const FORWARD_BAY_ASK='Drive forwards into the green bay.';
+export const FORWARD_BAY_OUT='Now reverse out into the aisle.';
+export const REVERSE_BAY_ASK='Stop by the green pin, then reverse into the bay.';
 /** Spoken (recorded): parked forwards, before the request to reverse out (shown). */
 export const BAY_THANKS='Thank you.';
 /** Shown, not spoken: no clip of them yet. */
@@ -548,6 +548,8 @@ export class Manoeuvre{
       // Reverse: past the bay, stop, reverse in, then drive out.
       case 'approach':{
         const p=aislePosition(this.bay!,l),past=p.v*this.along;
+        // (How far past the bay's middle line the car is, and where to stop: the diagnostics show it.)
+        this.waiting=`past ${past.toFixed(2)} m, stop at ${(BAY_TURN+.6).toFixed(1)} m`;
         if(this.stillFor>1&&past>.5){
           this.stoppedAt=now;this.lastDir=0;
           // (From where the car stopped: a little short of the place or past it.)

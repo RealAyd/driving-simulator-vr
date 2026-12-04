@@ -10,6 +10,8 @@ import kingsRoadJson from '../../content/locations/brentwood-kings-road-zebra.js
 import kingsRoadZebraJson from '../../content/scenarios/brentwood-kings-road-zebra.json';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 import goodmayesFreeDriveJson from '../../content/scenarios/goodmayes-free-drive.json';
+import carParkJson from '../../content/locations/practice-car-park.json';
+import carParkLessonJson from '../../content/scenarios/car-park-lesson.json';
 import {
   INFO,degToRad,headingDelta,localDirectionToWorld,localToWorld,parseLocation,parseScenario,
   type AttemptConditions,type AttemptResult,type FollowingVehicleActorDef,type PassingVehicleActorDef,type PedestrianActorDef,type Pose,type Scenario
@@ -91,7 +93,10 @@ import {drillsDone,lessonsDone,markDrillDone,markLessonDone} from '../lessons/pr
 import {cleanRuns,recordRun,streakLabel,weakSpot} from '../lessons/coaching';
 import {routeCentre} from '../decision/routeCentres';
 import {CHAPTERS,chapterProgress,manoeuvreDrill,nextToLearn,progressLabel,type Chapter,type ChapterItem} from '../lessons/chapters';
-import {MANOEUVRE_BRIEFING,MANOEUVRE_NAMES,MOVE_OFF_WORDS,type ManoeuvreKind} from '../test/manoeuvres';
+import {MANOEUVRE_BRIEFING,MANOEUVRE_NAMES,MOVE_OFF_WORDS,isBayPark,type ManoeuvreKind} from '../test/manoeuvres';
+import {BayHighlight} from '../world/carParkMesh';
+import {BAY_REVERSE_LOOKAHEAD,bayPaths} from '../world/carPark';
+import {bayReading} from '../examiner/rules';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
 import type {SimModule} from '../contracts';
 import {SteeringAssist} from '../vehicle/steeringAssist';
@@ -304,14 +309,16 @@ export async function boot():Promise<void>{
   configureScene(scene);
   // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's last choice.
   const weather=new Weather(scene,quality);
+  /** The bay to park in during a bay parking drill (hidden otherwise). */
+  const bayHighlight=new BayHighlight(scene);
   const CONDITIONS_KEY='dp-conditions';
   let conditions:Conditions=new URLSearchParams(location.search).has('time')||new URLSearchParams(location.search).has('weather')
     ?conditionsFrom(location.search):conditionsFromName((()=>{try{return localStorage.getItem(CONDITIONS_KEY)}catch{return null}})());
   let streetLamps:readonly Lamp[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{if(conditionsCar)weather.apply(conditions,streetLamps,conditionsCar)};
-  const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);return [l.id,l] as const}));
-  const scenarios=new Map([crossingJson,movingOffJson,movingOffIntroJson,brentwoodGuidedJson,kingsRoadZebraJson,goodmayesFreeDriveJson,goodmayesMockTestJson,goodmayesLessonJson].map(raw=>{
+  const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);return [l.id,l] as const}));
+  const scenarios=new Map([crossingJson,movingOffJson,movingOffIntroJson,brentwoodGuidedJson,kingsRoadZebraJson,goodmayesFreeDriveJson,goodmayesMockTestJson,goodmayesLessonJson,carParkLessonJson].map(raw=>{
     const s=parseScenario(raw);
     if(!locations.has(s.locationId))throw new Error(`Scenario ${s.id} is for unknown location ${s.locationId}`);
     return [s.id,s] as const;
@@ -405,8 +412,8 @@ export async function boot():Promise<void>{
     const layout=layoutStreetscape(place)??layoutTownscape(place);
     streetLamps=layout?.lamps??[];
     yield [at(.25),'Building houses and gardens'];
-    // (And the vehicles a decision route parks: passed as the kerb's own are.)
-    kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
+    // (And the vehicles a decision route parks, and the cars in a car park's bays: passed as the kerb's own are.)
+    kerbCars=[...kerbFootprints(layout),...place.blocks.filter(b=>b.id.startsWith('route-parked-')||b.id.startsWith('bay-car-')).map(b=>({x:b.position.x,z:b.position.z,heading:degToRad(b.headingDeg),halfWidth:b.size.width/2,halfLength:b.size.depth/2}))];
     const parked:ParkedCar[]=[
       ...place.blocks.filter(b=>b.vehicleModel&&b.vehicleModel in CAR_MODELS).map(b=>({model:b.vehicleModel as CarModelId,colour:b.colour??DEFAULT_PAINT,x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg)})),
       ...(layout?.cars??[]).map(c=>({model:c.model,colour:c.colour,x:c.x,y:c.y,z:c.z,heading:c.heading}))
@@ -529,7 +536,8 @@ export async function boot():Promise<void>{
     // Past the end of the route (driving on after "pull up when it's safe"): along the road, as in a free drive, not
     // straight on over the next corner (the route's last point carried on in a straight line: into a building).
     let assistNow=runtime?.assist??null;
-    if(mode==='assist'&&runtime?.afterRoute&&assistNow&&assistNow.length-assistNow.progress(vehicle.state.position.x,vehicle.state.position.z)<4){
+    // (Not in a manoeuvre: its path ends where the car stops, in a bay or at the kerb.)
+    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre&&assistNow&&assistNow.length-assistNow.progress(vehicle.state.position.x,vehicle.state.position.z)<4){
       if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state);
       assistNow=runtime.afterRoute.assist;
     }
@@ -692,8 +700,11 @@ export async function boot():Promise<void>{
     clearTimeout(sweepTimer);
     if(!sweeping)return;
     sweeping=false;lookButton.classList.remove('selected');lookButton.setAttribute('aria-pressed','false');
-    if(forward&&session.state==='running')forwardView();
+    if(forward&&session.state==='running'){forwardView();if(sweepFromBehind)setBehind(true)}
+    sweepFromBehind=false;
   };
+  /** The look round began in the behind view: back to it after (the looks themselves are from the driver's seat). */
+  let sweepFromBehind=false;
   /** Everyone on the road near the car (scripted road users, the car following, background traffic). */
   const sweepUsers=():SweepUser[]=>{
     const r=runtime;if(!r)return [];
@@ -706,7 +717,7 @@ export async function boot():Promise<void>{
   const lookAround=()=>{
     if(session.state!=='running'||decision)return;
     if(sweeping){endSweep(true);return}
-    if(behind)setBehind(false);
+    if(behind){setBehind(false);sweepFromBehind=true}
     // (What each view shows is read as the head gets there: the road moves on during the sweep.)
     // (The turn coming: the examiner's last direction, said in the last half minute.)
     const said=[...events.events].reverse().find(e=>e.type==='examiner.direction'&&clock.time-e.time<TURN_FRESH);
@@ -849,7 +860,7 @@ export async function boot():Promise<void>{
       learner:()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading,speed:Math.abs(vehicle.state.speed),indicator:vehicle.indicators.state}),
       traffic:()=>(traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
       signals:()=>trafficSignals?.stops??[],parked:kerbCars,
-      say:text=>{examinerVoice.say(text,true);hud.setTask(text)},
+      say:text=>{examinerVoice.say(text,true);hud.setTask(text)},show:text=>hud.setTask(text),
       unsay:text=>{examinerVoice.unsay(text);if(byId('hud-task').textContent===text)hud.setTask(runtime?.examiner?.lastSaid??examiner?.lastSaid??'',false)},
       reminders:level.reminders}):null;
     // The examiner tells the marking and the instructor about each direction.
@@ -895,10 +906,17 @@ export async function boot():Promise<void>{
         looks:()=>{const out:Array<{time:number;target:string}>=[];for(let i=events.events.length-1;i>=0&&out.length<40;i--){const e=events.events[i]!;if(e.type==='observation.dwell')out.push({time:e.time,target:String(e.payload['target'])})}return out},
         traffic:()=>(traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
         flash:text=>hud.flash(text),
-        setPath:(forward,reverse)=>{
+        show:text=>hud.setTask(text),
+        // (The bay to park in: green, with a pin where to stop before reversing in, or where to turn in.)
+        target:bay=>{
+          if(!bay){bayHighlight.show(null);return}
+          const l=vehicle.state,p=bayPaths(bay,{x:l.position.x,z:l.position.z,heading:l.heading},2.1);
+          bayHighlight.show(bay,onlyManoeuvre==='reverse-bay'?p.stopPlace:p.turnPlace);
+        },
+        setPath:(forward,reverse,tight)=>{
           if(forward)routeAssist?.setPath(forward);
           else if(!reverse){const path=routeLanePath(examiner!.legs,kerbCars,drivingView(place).junctions,onCarriageway);if(path.length>1)routeAssist?.setPath(path)}
-          routeAssist?.setReversePath(reverse);
+          routeAssist?.setReversePath(reverse,tight?BAY_REVERSE_LOOKAHEAD:undefined);
         }}}):null;
     if(examiner){
       examiner.reset();
@@ -1040,6 +1058,7 @@ export async function boot():Promise<void>{
     buttonSteer.reset();
     if(behind)setBehind(false);
     behindSeconds=0;
+    bayHighlight.show(null);
     if(runtime){
       const s=runtime.scenario;
       vehicle.setSpawn(s.start?{position:{x:s.start.position.x,y:0,z:s.start.position.z},heading:degToRad(s.start.headingDeg)}:spawnOf(place));
@@ -1067,6 +1086,8 @@ export async function boot():Promise<void>{
     // Calibrated on the exercise screen, or else where the phone is held as the drive begins.
     if(steeringMode==='tilt'&&tilt.receiving&&!tilt.calibrated)tilt.calibrate();
     if(decision&&runtime?.scenario.id===decision.scenarioId)beginDecision();
+    // A bay park: from above and behind the car, the bays round it in view (as an instructor shows it).
+    if(bayDrill())raisedView();
   };
   /** The mock test report's route line and map: the way driven, and the kinds of junction directed through. */
   const sheetExtras=(result:AttemptResult):SheetExtras=>{
@@ -1091,7 +1112,7 @@ export async function boot():Promise<void>{
       // A lesson driven to its end counts as done (the home screen then offers the next one).
       // A drill driven to its end counts as done (the Learn tab ticks it).
       // Its clean runs in a row, and its faults kept with where they happened (Home offers the weakest spot again).
-      const drillKey=Object.entries(EXERCISES).find(([k,e])=>k!=='goodmayes'&&e.scenario===result.scenarioId)?.[0];
+      const drillKey=Object.entries(EXERCISES).find(([k,e])=>k!=='goodmayes'&&k!=='car-park'&&e.scenario===result.scenarioId)?.[0];
       let streak:number|null=null;
       if(outcome==='completed'&&drillKey&&!decided){
         markDrillDone(drillKey);
@@ -1968,7 +1989,9 @@ export async function boot():Promise<void>{
     'kings-road':{scenario:'brentwood-kings-road-zebra'},
     goodmayes:{scenario:'goodmayes-free-drive',test:'goodmayes-mock-test',lesson:'goodmayes-lesson'},
     zebra:{scenario:'crossing-restricted-view'},
-    'moving-off':{scenario:'moving-off-safely',intro:'moving-off-intro'}
+    'moving-off':{scenario:'moving-off-safely',intro:'moving-off-intro'},
+    // (The bay parks: a manoeuvre on its own, in a car park.)
+    'car-park':{scenario:'car-park-lesson',lesson:'car-park-lesson'}
   };
   let chosen:{scenario:string;intro?:string}|null=null;
   // Home screen: Scenarios (the app's, on their own screen), then Mock Tests, Guided Practice (lessons and drills) and Free Drive; each of those three opens the places
@@ -2304,7 +2327,8 @@ export async function boot():Promise<void>{
     byId('home-main').hidden=true;byId('place-list').hidden=true;
     if(i.kind==='drill')showExercise(i.exercise);
     else if(i.kind==='manoeuvre'){
-      showExercise('goodmayes');
+      // (The road manoeuvres at Goodmayes; the bay parks in the car park.)
+      showExercise(isBayPark(i.manoeuvre)?'car-park':'goodmayes');
       showLesson(LESSONS.find(x=>x.id==='manoeuvres')!);
       chosenManoeuvre=i.manoeuvre;
       lessonBack.hidden=true;
@@ -2801,9 +2825,12 @@ export async function boot():Promise<void>{
   const orbit={yaw:0,pitch:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)};
   const ORBIT_SENSITIVITY=.008;
   const behindButton=byId('hud-behind');
+  /** A bay parking drill: the behind view starts raised (the bays round the car in view). */
+  const bayDrill=()=>!!runtime?.examiner&&runtime.scenario.rubricId==='lesson'&&!!chosenManoeuvre&&isBayPark(chosenManoeuvre)&&!runtime.familiarisation;
+  const BAY_PITCH=degToRad(40);
   const setBehind=(on:boolean)=>{
     behind=on;
-    if(on){orbit.yaw=0;orbit.pitch=Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}
+    if(on){orbit.yaw=0;orbit.pitch=bayDrill()?BAY_PITCH:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)}
     behindButton.setAttribute('aria-pressed',String(on));
     document.body.classList.toggle('behind',on);
     behindButton.setAttribute('aria-label',on?'Camera: back to the driver\'s seat':'Camera: switch to behind the car');
@@ -2821,6 +2848,20 @@ export async function boot():Promise<void>{
     if(decision){decisionBehind=behind;try{localStorage.setItem(DECISION_VIEW_KEY,behind?'behind':'seat')}catch{/* this visit only */}}
   };
   behindButton.addEventListener('click',()=>{if(session.state==='running'&&!viewer.active)toggleView()});
+  const raisedView=()=>{if(!viewer.active&&!xr.active)setBehind(true)};
+  // The live reading while parking in a bay: the gaps to its side lines and the angle, green within tolerance.
+  const bayChip=byId('hud-bay');
+  const showBayReading=()=>{
+    bayHighlight.update();
+    const m=session.state==='running'?runtime?.examiner?.manoeuvre:null,fit=m?.bay&&bayHighlight.enabled?m.fit():null;
+    // (Once the car's end is near the bay's open end: further off, the gaps say nothing yet.)
+    const on=!!fit&&fit.inside>-3;
+    if(bayChip.hidden===on)bayChip.hidden=!on;
+    if(!on)return;
+    const r=bayReading(fit!);
+    if(bayChip.textContent!==r.text)bayChip.textContent=r.text;
+    bayChip.classList.toggle('good',r.good);
+  };
   // ---- Decision mock test: camera, the paused decision, practice ----
   /** The behind-the-car camera turning to a framing (radians), over a moment. */
   let cameraAim:{yaw:number;pitch:number;until:number}|null=null;
@@ -3056,10 +3097,11 @@ export async function boot():Promise<void>{
         if(performance.now()>cameraAim.until)cameraAim=null;
       }
       // On a circle round the car (straight behind at first): looking at the car, and on past it when behind it.
-      const r=Math.hypot(BEHIND_EYE.y,BEHIND_EYE.z),flat=r*Math.cos(orbit.pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
+      // (Parking in a bay: further out and aimed nearer the car, so the car and the bay's lines are both in the picture.)
+      const bay=bayDrill(),r=Math.hypot(BEHIND_EYE.y,BEHIND_EYE.z)*(bay?1.3:1),flat=r*Math.cos(orbit.pitch),ahead=Math.max(0,Math.cos(orbit.yaw));
       const from=localToWorld(pose,{x:flat*Math.sin(orbit.yaw),y:r*Math.sin(orbit.pitch),z:flat*Math.cos(orbit.yaw)});
       shiftNow+=((decision?cameraShift:0)-shiftNow)*Math.min(1,dt*4);
-      const to=localToWorld(pose,{x:shiftNow,y:.6*(1-ahead),z:-7*ahead*ahead});
+      const to=localToWorld(pose,{x:shiftNow,y:.6*(1-ahead),z:-(bay?2:7)*ahead*ahead});
       camera.position.set(from.x,from.y,from.z);
       camera.setTarget(new Vector3(to.x,to.y,to.z));
     }else{
@@ -3093,6 +3135,7 @@ export async function boot():Promise<void>{
       mirror.setRefresh(allMirrorsLive||heldView===mirror.spec.id?1:quality.mirrorUpdateInterval);
     }
     runtime?.renderVisuals();
+    showBayReading();
     people.update(clock.time,vehicle.state.position);
     // Where the car goes, once a second (the report's map).
     if(session.state==='running'&&clock.time-(driveTrack.at(-1)?.t??-9)>=1)driveTrack.push({t:clock.time,x:vehicle.state.position.x,z:vehicle.state.position.z});
@@ -3233,7 +3276,8 @@ gap:decision.runner.judged(),gapShown,
     /** Junction mouths (give way or STOP lines): a point 12 m back in the lane coming out, facing the line. */
     mouths:()=>junctionMouths(place).map(m=>{const p=mouthPoint(m,12,1.6);return {id:m.id,kind:m.kind,road:m.road.name??m.road.id,x:p.x,z:p.z,headingDeg:Math.atan2(p.dir.x,-p.dir.z)*180/Math.PI}}),
     signals:()=>runtime?.trafficSignals?.stops.map(s=>({id:s.id,road:s.road.name??s.road.id,state:s.state}))??[],
-    examiner:()=>runtime?.examiner?{phase:runtime.examiner.phase,index:runtime.examiner.index,manoeuvre:runtime.examiner.manoeuvre?{kind:runtime.examiner.manoeuvre.kind,phase:runtime.examiner.manoeuvre.phase,faults:runtime.examiner.manoeuvre.faults.map(f=>f.rule),notes:[...runtime.examiner.manoeuvre.notes],waiting:runtime.examiner.manoeuvre.waiting}:null,lastSaid:runtime.examiner.lastSaid,steps:runtime.examiner.steps.map(s=>({say:s.say,at:s.at,to:s.to.road.name??s.to.road.id}))}:null,
+    examiner:()=>runtime?.examiner?{phase:runtime.examiner.phase,index:runtime.examiner.index,manoeuvre:runtime.examiner.manoeuvre?{kind:runtime.examiner.manoeuvre.kind,phase:runtime.examiner.manoeuvre.phase,faults:runtime.examiner.manoeuvre.faults.map(f=>f.rule),notes:[...runtime.examiner.manoeuvre.notes],waiting:runtime.examiner.manoeuvre.waiting,
+      bay:runtime.examiner.manoeuvre.bay?.id??null,fit:runtime.examiner.manoeuvre.fit(),corrections:runtime.examiner.manoeuvre.corrections,chip:document.getElementById('hud-bay')?.hidden?null:document.getElementById('hud-bay')?.textContent??null}:null,lastSaid:runtime.examiner.lastSaid,steps:runtime.examiner.steps.map(s=>({say:s.say,at:s.at,to:s.to.road.name??s.to.road.id}))}:null,
     meshMaterials:(pattern:string)=>scene.meshes.filter(m=>new RegExp(pattern).test(m.name)).slice(0,60).map(m=>({name:m.name,material:m.material?.name??null,alpha:m.material?.alpha??null,diffuse:(m.material as unknown as {diffuseColor?:{asArray():number[]}}|null)?.diffuseColor?.asArray()??null,enabled:m.isEnabled(),at:m.getAbsolutePosition().asArray().map(v=>Math.round(v*10)/10),visible:m.isVisible})),
     driver:()=>({loaded:!!driverBody,arms:driverBody?.debug()??null,grips:cockpit.grips().map(g=>g.point.asArray()),eye:camera.position.asArray()}),
     gear:()=>input.reverse?'reverse':'drive',

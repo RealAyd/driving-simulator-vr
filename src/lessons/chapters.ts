@@ -4,7 +4,8 @@ import type {ManoeuvreKind} from '../test/manoeuvres';
 /**
  * The Learn tab: the lessons and drills in chapters, in the order a learner takes them. A lesson is one of the
  * instructor's lessons (syllabus.ts) at Goodmayes; a drill is a short scored exercise (main.ts EXERCISES); a manoeuvre
- * is one of the test's manoeuvres on its own at Goodmayes, asked for as soon as the car is moving.
+ * is one of the test's manoeuvres on its own, asked for as soon as the car is moving (at Goodmayes; the bay parks at
+ * once, in a car park).
  */
 export type ChapterItem={kind:'lesson';id:string}|{kind:'drill';exercise:string;title:string;summary:string}
   |{kind:'manoeuvre';manoeuvre:ManoeuvreKind;title:string;summary:string};
@@ -32,6 +33,8 @@ export const CHAPTERS:readonly Chapter[]=[
     {kind:'manoeuvre',manoeuvre:'emergency-stop',title:'Emergency stop',summary:'Stop quickly and safely when told'},
     {kind:'manoeuvre',manoeuvre:'pull-up-right',title:'Pulling up on the right',summary:'Then reverse about two car lengths'},
     {kind:'manoeuvre',manoeuvre:'parallel-park',title:'Parallel parking',summary:'Reverse in behind a parked car'},
+    {kind:'manoeuvre',manoeuvre:'forward-bay',title:'Forward bay park',summary:'Into a bay, then reverse out'},
+    {kind:'manoeuvre',manoeuvre:'reverse-bay',title:'Reverse bay park',summary:'Reverse into a bay in a car park'},
     lesson('manoeuvres')]},
   {id:'test-ready',title:'Test ready',summary:'Everything on one drive',colour:'#22d3ee',items:[
     lesson('mixed')]}

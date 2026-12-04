@@ -74,10 +74,15 @@ export function bayLines(bays:readonly Bay[]):Array<[Vec2,Vec2]>{
 
 /** Radius of the arcs the paths use (m): a little wider than the car's tightest turn (4.2 m), so assisted steering keeps to them. */
 export const BAY_TURN=4.8;
+/** Reversing round into or out of a bay, the assistance aims this near behind the car (m at a standstill): a tight
+ * turn is followed closely (at the 2.5 m kept for reversing along a kerb, the car came round 20 cm wide). */
+export const BAY_REVERSE_LOOKAHEAD=1.6;
 /** Stop this far (m) beyond where the turn in starts, before reversing: room to stop a little short. */
 const STOP_PAST=.6;
 /** The tightest arc a path asks for (m). */
 const MIN_TURN=4.5;
+/** Driving in, how much later the turn starts (m): see forwardIn. */
+const IN_LATE=.2;
 /** How far from the back line the car's end should finish (m). */
 export const BAY_BACK_GAP=.35;
 
@@ -107,9 +112,13 @@ export function bayPaths(bay:Bay,car:{x:number;z:number;heading:number},halfLeng
   };
   return {
     /** Forwards in: along the aisle, round into the bay, on to its back. */
-    forwardIn:[...approach(-s*R),...arc(f,{u:0,v:-s*R},R,Math.PI,Math.PI/2*(s>0?1:3)).slice(1),...line({u:0,v:0},{u:end+2,v:0}).slice(1)],
+    // (The turn starts IN_LATE further on than an arc onto the middle line would: the car follows a turn a little
+    // inside it, and finished some 20 cm off the middle towards the bay's near side.)
+    forwardIn:[...approach(-s*(R+IN_LATE)),...arc(f,{u:0,v:-s*(R+IN_LATE)},R,Math.PI,Math.PI/2*(s>0?1:3)),...line({u:0,v:0},{u:end+2,v:0}).slice(1)],
     /** Reversing in, from the stopping place past the bay: the forward part ends there. */
     passBay:approach(s*(R+STOP_PAST)+.01).concat([fromBay(f,u0,s*(R+STOP_PAST))]),
+    /** Where the turn into the bay starts, driving in (the pin). */
+    turnPlace:fromBay(f,u0,-s*(R+IN_LATE)),
     /** Where to stop before reversing in (the pin). */
     stopPlace:fromBay(f,u0,s*(R+STOP_PAST)),
     reverseIn:[fromBay(f,u0,s*R),...arc(f,{u:0,v:s*R},R,Math.PI,Math.PI+(s>0?Math.PI/2:-Math.PI/2)).slice(1),...line({u:0,v:0},{u:end+2,v:0}).slice(1)],

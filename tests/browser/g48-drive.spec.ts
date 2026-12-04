@@ -15,7 +15,7 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await page.screenshot({path:testInfo.outputPath('g48-empty.png')});
   // Manoeuvres: each one on its own, opened ready to start; Back comes to Drive.
   await page.locator('#drive-actions .learn-row',{hasText:'Manoeuvres'}).click();
-  await expect(page.locator('#chapter-items .learn-row b')).toHaveText(['Emergency stop','Pulling up on the right','Parallel parking','Manoeuvres and the emergency stop']);
+  await expect(page.locator('#chapter-items .learn-row b')).toHaveText(['Emergency stop','Pulling up on the right','Parallel parking','Forward bay park','Reverse bay park','Manoeuvres and the emergency stop']);
   await expect(page.locator('#chapter-back')).toHaveText('← Drive');
   await page.click('#chapter-back');
   await expect(page.locator('#drive-choose')).toBeVisible();
