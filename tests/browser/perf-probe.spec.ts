@@ -2,7 +2,7 @@ import {expect,test,type Page} from '@playwright/test';
 import {pick} from './home';
 // Diagnostic only (not in CI): steady-state frame times per exercise (PERF_EXERCISES, default all three),
 // stationary at the start, forward view with mirrors and one mirror view; plus scene counts.
-test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
+test.use({viewport:{width:Number(process.env.PERF_W??932),height:Number(process.env.PERF_H??430)},hasTouch:true,isMobile:true});
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 test('perf probe',async({page})=>{
   test.skip(!process.env.PERF_PROBE,'diagnostic');
@@ -17,7 +17,7 @@ test('perf probe',async({page})=>{
     await read(page,'freezeTime(true)');
     await page.waitForTimeout(3000);
     const st=await read(page,'sceneStats()');
-    const row:any={triangles:Math.round(st.triangles),vertices:st.vertices,meshes:st.meshes,materials:st.materials,textures:st.textures,extra:await read(page,'sceneExtras?.()')??null};
+    const row:any={triangles:Math.round(st.triangles),vertices:st.vertices,meshes:st.meshes,activeMeshes:st.activeMeshes,drawCalls:st.drawCalls,materials:st.materials,textures:st.textures,extra:await read(page,'sceneExtras?.()')??null};
     const measure=async(label:string)=>{
       await page.waitForTimeout(1000);
       await read(page,'resetPerf()');
