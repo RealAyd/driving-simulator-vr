@@ -532,8 +532,9 @@ export class Manoeuvre{
         return;
       }
       case 'out':{
+        // (Standing still is counted from here: however long the look round before it.)
         if(l.speed<-.2&&!this.reverseFrom){
-          this.reverseFrom={along:0,time:now};
+          this.reverseFrom={along:0,time:now};this.stillFor=0;
           // (DVSA: reversing out of a bay without looking round is serious: people walk behind parked cars.)
           if(!this.lookedSince(now-6,['left-shoulder','right-shoulder']))this.fault(`${rule}-observation`,'serious',`${heading} – observation: reversed out of the bay without looking round over the shoulders.`,'look all round before you reverse, over both shoulders');
         }
@@ -561,7 +562,7 @@ export class Manoeuvre{
       }
       case 'reverse':{
         if(l.speed<-.2&&!this.reverseFrom){
-          this.reverseFrom={along:0,time:now};
+          this.reverseFrom={along:0,time:now};this.stillFor=0;
           if(!this.lookedSince(now-6,['left-shoulder','right-shoulder']))this.fault(`${rule}-observation`,'minor',`${heading} – observation: no look round (over the shoulders) before reversing.`,'look all round before you reverse, over both shoulders');
         }
         if(this.reverseFrom)this.trackDirection(l);

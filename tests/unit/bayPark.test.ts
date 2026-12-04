@@ -30,7 +30,7 @@ function overlaps(a:{x:number;z:number;h:number;w:number;l:number},b:{x:number;z
  * manoeuvre waits, looks round where `o` says, and reverses slowly (`crawl`: its speed forwards, m/s; reversing in
  * proportion).
  */
-function run(kind:ManoeuvreKind,o:{crawl?:number;lookBefore?:boolean;lookWhile?:boolean;mirror?:boolean;shortBy?:number}={}){
+function run(kind:ManoeuvreKind,o:{pause?:number;crawl?:number;lookBefore?:boolean;lookWhile?:boolean;mirror?:boolean;shortBy?:number}={}){
   let time=0;
   const looks:Array<{time:number;target:string}>=[];
   const look=(...t:string[])=>{for(const target of t){time+=.4;looks.push({time,target})}};
@@ -43,12 +43,12 @@ function run(kind:ManoeuvreKind,o:{crawl?:number;lookBefore?:boolean;lookWhile?:
     learner:()=>({x:car.position.x,z:car.position.z,heading:car.heading,speed:car.speed,indicator:'off'}),
     say:t=>said.push(t),show:t=>shown.push(t),target:b=>{if(b)target=b},
     setPath:(f,r,t)=>{if(f)assist.setPath(f);assist.setReversePath(r,t?BAY_REVERSE_LOOKAHEAD:2.5)}});
-  let phase='';
+  let phase='',phaseAt=0;
   for(let i=0;i<60*180&&!m.done;i++){
     const dt=1/60;
     m.update(dt);
     if(m.phase!==phase){
-      phase=m.phase;
+      phase=m.phase;phaseAt=time;
       if(phase==='in'&&o.mirror!==false)look('right-door');
       if((phase==='reverse'||phase==='out')&&o.lookBefore!==false)look('left-shoulder','left-door','interior','right-door','right-shoulder');
       if(phase==='after')look('left-shoulder','left-door','interior','right-door','right-shoulder');
@@ -67,6 +67,7 @@ function run(kind:ManoeuvreKind,o:{crawl?:number;lookBefore?:boolean;lookWhile?:
       case 'approach':throttle=left(assist)>.8&&car.speed<(o.crawl??1.8)?.3:0;brake=left(assist)<=.8?1:0;break;
       case 'reverse':case 'out':{
         reverse=true;
+        if(time-phaseAt<(o.pause??0)){brake=1;break}
         const done=phase==='reverse'?!!fit&&fit.back<.45+(o.shortBy??0):!!rev&&left(rev)<3.5;
         throttle=!done&&car.speed>-(o.crawl??1.6)/1.6?.35:0;brake=done?1:0;
         steer=assist.steerReverse(car,car.speed);
@@ -159,6 +160,14 @@ describe('the bay parks, driven with assisted steering',()=>{
       const {m,hit}=run(kind,{crawl});
       expect(hit,`${kind} at ${crawl} m/s`).toBeNull();
       expect(m.faults,`${kind} at ${crawl} m/s`).toEqual([]);
+    }
+  },30_000);
+  it('a long look round before reversing (8 s at a standstill) is no reason to judge the car where it stands',()=>{
+    for(const kind of ['forward-bay','reverse-bay'] as const){
+      // (The look round itself is then more than 6 s old: that is an observation fault, rightly.)
+      const {m}=run(kind,{pause:8});
+      expect(m.faults.filter(f=>f.rule.endsWith('-control')),kind).toEqual([]);
+      expect(m.notes.join(' '),kind).toMatch(/In the bay: \d+ cm from the left line, \d+ cm from the right/);
     }
   },30_000);
   it('forward bay park: into the bay within the lines, then reversed out into the aisle, no faults',()=>{
