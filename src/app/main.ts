@@ -536,8 +536,8 @@ export async function boot():Promise<void>{
     // Past the end of the route (driving on after "pull up when it's safe"): along the road, as in a free drive, not
     // straight on over the next corner (the route's last point carried on in a straight line: into a building).
     let assistNow=runtime?.assist??null;
-    // (Not in a manoeuvre: its path ends where the car stops, in a bay or at the kerb.)
-    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre&&assistNow&&assistNow.length-assistNow.progress(vehicle.state.position.x,vehicle.state.position.z)<4){
+    // (Not parking in a bay: the path ends in the bay, where the car stops, not on along the aisle.)
+    if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow&&assistNow.length-assistNow.progress(vehicle.state.position.x,vehicle.state.position.z)<4){
       if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state);
       assistNow=runtime.afterRoute.assist;
     }
