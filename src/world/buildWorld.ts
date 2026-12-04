@@ -60,6 +60,16 @@ function markings(scene:Scene,road:Road,offset:number,dash:number,gap:number,wid
   return out;
 }
 
+/**
+ * Paint lies a few millimetres above the road: further off than about 70 m the depth buffer cannot tell them apart and
+ * the lines flicker in and out of the tarmac. Drawn nearer by a little more than the surface's own depth slope, they
+ * always win (a road seen at a grazing angle, where it matters, has a steep slope; nothing else lies that close).
+ */
+function paintOnRoad(m:StandardMaterial):void{
+  m.zOffset=-1;
+  m.zOffsetUnits=-4;
+}
+
 interface Sample{x:number;z:number;rx:number;rz:number;along:number}
 
 /**
@@ -150,6 +160,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   const surfaceOf=new Map<StandardMaterial,SurfaceKind>([[tarmac,'asphalt'],[pavement,'paving'],[kerb,'kerb'],[grass,location.ground==='paved'?'paving':'grass']]);
   const white=material(scene,'road-white',new Color3(.95,.95,.93));
   white.emissiveColor=new Color3(.25,.25,.25);
+  paintOnRoad(white);
 
   // Subdivided: one huge two-triangle plane loses depth precision where it is clipped near the camera, and the grass
   // 2 cm below then shows through the road (seen in software rendering from some viewpoints).
@@ -436,6 +447,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   // ---- Junction mouths: give way lines (and the triangle before them), or a STOP line and STOP on the road;
   // outside schools, yellow zig-zags and SCHOOL KEEP CLEAR (junctionControls.ts) ----
   const yellow=material(scene,'road-yellow',new Color3(.95,.78,.12));
+  paintOnRoad(yellow);
   const paint=(name:string,w:number,h:number,p:{x:number;z:number},heading:number,y:number,mat:StandardMaterial)=>{
     const g=CreateGround(name,{width:w,height:h},scene);
     g.position.set(p.x,y,p.z);g.rotation.y=rotationYFromHeading(heading);g.parent=root;add(mat,g);
@@ -456,6 +468,7 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
         ctx.fillText(line,0,0);ctx.restore()});
       tex.update(true);tex.hasAlpha=true;
       mat.diffuseTexture=tex;mat.useAlphaFromDiffuseTexture=true;mat.specularColor=new Color3(0,0,0);mat.emissiveColor=new Color3(.25,.25,.25);
+      paintOnRoad(mat);
       mat.freeze();
       legends.set(text,mat);
     }
