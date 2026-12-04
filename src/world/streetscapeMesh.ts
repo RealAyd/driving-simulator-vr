@@ -23,7 +23,7 @@ export const COLOURS={
   slate:[.46,.48,.53],clay:[.66,.4,.32],
   stone:[.84,.82,.76],hedge:[.42,.58,.33],leaves:[.38,.55,.3],fence:[.6,.47,.35],
   lawn:[.43,.56,.33],path:[.86,.84,.79],drive:[.7,.66,.62],bark:[.36,.28,.22],
-  lamp:[.36,.4,.4],lantern:[.88,.88,.84],wallBrick:[.68,.42,.33],grate:[1,1,1],shadow:[.16,.16,.17],
+  lamp:[.36,.4,.4],lantern:[.88,.88,.84],wallBrick:[.68,.42,.33],grate:[1,1,1],shadow:[.19,.19,.2],
   ashlar:[.8,.77,.7],concrete:[.72,.71,.68],felt:[.3,.31,.33],glass:[.16,.2,.24],opening:[.1,.11,.12],carPark:[.33,.34,.36],
   signWhite:[.93,.93,.9],busRed:[.75,.12,.1],accessPath:[.5,.5,.5],street:[.26,.27,.29]
 } satisfies Record<string,RGB>;
@@ -619,7 +619,8 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   for(const c of [...parked,...vans])at(c.x,c.z,b=>{
     const f={x:Math.sin(c.heading),z:-Math.cos(c.heading)},a={x:-f.z,z:f.x};
     const P=(u:number,v:number):V3=>[c.x+a.x*u+f.x*v,c.y+.004,c.z+a.z*u+f.z*v];
-    const w=c.width/2+.05,l=c.length/2+.05;
+    // Inside the body's outline, so it reads as shade under the car and not as a slab it stands on.
+    const w=c.width/2-.12,l=c.length/2-.2;
     b.detail.flat([P(-w,-l),P(w,-l),P(w,l),P(-w,l)],COLOURS.shadow,[0,1,0]);
   });
 
