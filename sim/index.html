@@ -681,10 +681,13 @@ body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-b
 #screen-start.sheet #exercise-back{order:1;align-self:flex-start}#screen-start.sheet #exercise-title{order:2;margin:0!important}
 #screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
 #screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice,#screen-start.sheet #start-watch{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
-#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet #words-briefing{order:9;align-self:flex-start}
+#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet .brief-links{order:9}
 #screen-start.sheet #drive-settings{order:10}
-#screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}#screen-start.sheet #briefing-more{order:8;align-self:flex-start;margin-top:-4px}
-#screen-start:not(.sheet) #briefing-more,#exercise-briefing.open+#briefing-more{display:none}
+.brief-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+/* Closed: the heading and the first three lines of the first paragraph; More opens the rest. */
+#screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}
+#screen-start.sheet #exercise-briefing:not(.open)>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+#screen-start:not(.sheet) #briefing-more{display:none}
 @media (orientation:landscape) and (max-height:560px){
   #screen-start.sheet{place-items:stretch end}
   #screen-start.sheet .card{width:min(420px,52vw);max-height:none;height:100%;border-radius:22px;margin:0}
@@ -1023,7 +1026,7 @@ start();
           <div id="lesson-list" class="lesson-list" role="list" hidden></div>
           <button id="lesson-back" type="button" class="link" hidden>← All lessons</button>
           <div id="exercise-briefing" class="briefing-box"></div>
-          <button id="briefing-more" type="button" class="link">More</button><button id="words-briefing" type="button" class="link">What do these words mean?</button>
+          <div class="brief-links"><button id="briefing-more" type="button" class="link">More</button><button id="words-briefing" type="button" class="link">What do these words mean?</button></div>
         </div>
         <div class="detail-side">
       <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>

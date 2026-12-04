@@ -2161,8 +2161,8 @@ export async function boot():Promise<void>{
       el.textContent=part;
       return el;
     }));
-    // (More: only where there is more than the first paragraph.)
-    if(target.id==='exercise-briefing'){target.classList.remove('open');byId('briefing-more').hidden=target.children.length<=2}
+    // (More: only where there is more than the first paragraph, or it is longer than the three lines shown.)
+    if(target.id==='exercise-briefing'){target.classList.remove('open');byId('briefing-more').hidden=target.children.length<=2&&(target.children[1]?.textContent?.length??0)<=130}
   };
   /** Shows the scene of an exercise behind its settings, with the car at its start. */
   /** Whether to paint the exercise's route guidance on the road (exercise screen option; off by default). */
@@ -2231,7 +2231,7 @@ export async function boot():Promise<void>{
     byId('exercise-briefing').classList.remove('open');
     const runs=entry?(['lesson','free','test'] as const).filter(m=>m==='free'||!!entry[m]):[];
     byId('run-modes').hidden=runs.length<2;
-    byId('briefing-more').addEventListener('click',()=>byId('exercise-briefing').classList.add('open'));
+    byId('briefing-more').addEventListener('click',()=>{byId('exercise-briefing').classList.add('open');byId('briefing-more').hidden=true});
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-run]')){
       b.hidden=!runs.includes(b.dataset['run'] as typeof runs[number]);
       b.setAttribute('aria-pressed',String(b.dataset['run']===driveMode));
