@@ -2338,7 +2338,7 @@ export async function boot():Promise<void>{
     byId('drive-actions').replaceChildren(
       driveRow('Mock test','Marked as on the test','#f59e0b',DRIVE_ICON.test,()=>void driveAtCentre('test')),
       driveRow('Free drive','Nothing marked','#60a5fa',DRIVE_ICON.free,()=>void driveAtCentre('free')),
-      driveRow('Manoeuvres','Emergency stop, pulling up on the right, parallel parking','#f472b6',DRIVE_ICON.park,()=>{
+      driveRow('Manoeuvres','Bay parking, parallel parking, pulling up on the right, emergency stop','#f472b6',DRIVE_ICON.park,()=>{
         byId('drive-pane').hidden=true;showChapter(manoeuvres,'drive')}),
       ...routes.map(r=>driveRow(r.title,'Real test route: stop and choose what to do','#10b981',DRIVE_ICON.route,()=>void openRoute(r))),
       driveRow('Scenarios',`Real test routes: stop and choose what to do. ${DECISION_ROUTES.length} routes, ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
