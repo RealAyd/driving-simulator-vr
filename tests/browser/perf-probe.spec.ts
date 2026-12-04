@@ -15,6 +15,8 @@ test('perf probe',async({page})=>{
     await page.click('#start-practice');
     await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
     await read(page,'freezeTime(true)');
+    // (Draw calls are counted once instrumentation is on: averaged over the frames after.)
+    await read(page,'countDrawCalls()');
     await page.waitForTimeout(3000);
     const st=await read(page,'sceneStats()');
     const row:any={triangles:Math.round(st.triangles),vertices:st.vertices,meshes:st.meshes,activeMeshes:st.activeMeshes,drawCalls:st.drawCalls,materials:st.materials,textures:st.textures,extra:await read(page,'sceneExtras?.()')??null};
