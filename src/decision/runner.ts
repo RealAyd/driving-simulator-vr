@@ -178,6 +178,9 @@ const TRAFFIC_MARGIN=.3;
 const TURNING_ACROSS=.9,ACROSS_ROOM=1.2;
 /** Extra room (metres) kept from one coming the other way slowly or standing. */
 const ONCOMING_ROOM=.35;
+/** Extra room (metres) kept from a cyclist just ahead that is stopping or stopped (for a side road's mouth, say): the
+ * car holds back behind it rather than pull level with it. */
+const CYCLE_STOPPING_ROOM=1;
 
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};
 /** Roughly how far apart two boxes are (metres; 0 or less: they touch), from each one's corners and side middles. */
@@ -229,6 +232,8 @@ export class DecisionRunner{
   get state(){return this.phase}
   /** Diagnostics: what last held the car to its speed (a bend, a stop, a road user, traffic, a junction, lights). */
   heldBy='';
+  /** Each cyclist's speed at the last step (to tell one slowing). */
+  private cycleSpeeds=new Map<string,number>();
   get current():{challenge:ChallengeDef;stage:Stage}|null{
     const c=this.route.challenges[this.challenge];
     const st=c?.stages.find(x=>x.id===this.stage);
@@ -345,8 +350,16 @@ export class DecisionRunner{
         if(Math.hypot(p.x-q.x,p.z-q.z)<2.2){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-FOLLOW)),'road user');break}
       }
     }
+    const cycleSpeeds=new Map<string,number>();
     for(const q of this.scene.traffic?.()??[]){
+      // (A cyclist, by its size: its speed now, to tell next step whether it is slowing.)
+      const cycle=(q.halfWidth??.9)<.5&&(q.halfLength??2.2)<1.3,was=this.cycleSpeeds.get(q.id);
+      if(cycle)cycleSpeeds.set(q.id,q.speed);
       if(Math.hypot(q.x-car.x,q.z-car.z)>50)continue;
+      // A cyclist just ahead, stopping or stopped: held back behind, not passed close as it pulls up (Chelmsford 1,
+      // pattern 14: passing one braking for a side road's mouth, the car stopped beside it a hand's width off).
+      const qa=(q.x-car.x)*Math.sin(car.heading)-(q.z-car.z)*Math.cos(car.heading),qs=Math.abs((q.x-car.x)*Math.cos(car.heading)+(q.z-car.z)*Math.sin(car.heading));
+      const cycleStopping=cycle&&qa>0&&qa<20&&qs<3&&(q.speed<.3||(q.speed<4&&was!==undefined&&q.speed<was-1e-3));
       // (Where it is, and where it will be in a second.)
       const other={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2};
       const soon={...other,x:q.x+Math.sin(q.heading)*q.speed,z:q.z-Math.cos(q.heading)*q.speed};
@@ -360,7 +373,7 @@ export class DecisionRunner{
         // (One coming the other way slowly or standing, waiting for the car on a narrow road: passed with more room, or
         // waited for, as the car eases out round parked cars.)
         const oncoming=off>Math.PI-TURNING_ACROSS&&q.speed<1.5;
-        const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0);
+        const margin=TRAFFIC_MARGIN+(across?ACROSS_ROOM:0)+(oncoming?ONCOMING_ROOM:0)+(cycleStopping?CYCLE_STOPPING_ROOM:0);
         if(Math.min(boxGap(me,other),boxGap(me,soon))<margin){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
           v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
@@ -368,6 +381,7 @@ export class DecisionRunner{
         }
       }
     }
+    this.cycleSpeeds=cycleSpeeds;
     // A mini-roundabout or roundabout on the way (one the car is not already on): given way to traffic on it, or coming
     // on to it, before going on. (One standing on it a while is waiting for the car, so is not waited for.)
     for(const j of this.scene.junctions?.()??[]){
@@ -653,10 +667,14 @@ export class DecisionRunner{
     this.scene.paused({challenge:c,stage,place,index:this.challenge,of:this.route.challenges.length});
   }
 
-  /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it). */
+  /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
+   * one waiting on one of the route's own road users (queued behind one standing where the moment shows it, it goes
+   * nowhere until after the moment; waited for, the moment came late, that road user already set going: Brentwood 2,
+   * a car queued behind the brown car standing in Mascalls Lane as the Brook Street lights turn green). */
   private trafficAhead(c:ChallengeDef):boolean{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
-    return (this.scene.traffic?.()??[]).some(q=>(q.x-car.x)*fx+(q.z-car.z)*fz>3&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
+    const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
+    return (this.scene.traffic?.()??[]).some(q=>(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
   private endWait=0;
