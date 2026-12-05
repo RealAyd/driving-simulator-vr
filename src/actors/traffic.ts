@@ -80,6 +80,8 @@ interface Driver{car:TrafficCar;leg:Leg;s:number;lat:number;next:Leg|null;
   /** Backing up to make room for the learner (or another car) it met face to face where neither could pass: who it
    * makes room for, and how far it has backed. */
   backing?:{for:string;moved:number;stuck?:number;
+    /** Its last step back would have brought it into touch (so was not taken). */
+    touching?:boolean;
     /** More room wanted than the first time (the other could still not get by). */
     extra?:number}|undefined;
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
@@ -1558,6 +1560,7 @@ export class Traffic implements SimModule{
    */
   private backUp(d:Driver,learner:{pose:Pose;speed:number},dt:number){
     const b=d.backing!,car=d.car,pos=car.pose.position,fwd={x:Math.sin(car.pose.heading),z:-Math.cos(car.pose.heading)};
+    const s0=d.s,lat0=d.lat,moved0=b.moved,wasPose=car.pose;
     const them=this.other(b.for,learner);
     const room=them?(them.pose.position.x-pos.x)*fwd.x+(them.pose.position.z-pos.z)*fwd.z-car.halfLength-them.halfLength:Infinity;
     // Done: the other is no longer in its way (gone by, turned away, moved aside); or there is room now. Face to face,
@@ -1566,7 +1569,7 @@ export class Traffic implements SimModule{
     const facing=!!them&&Math.cos(them.pose.heading-car.pose.heading)<-.5;
     const clear=facing?room>6+(b.extra??0)&&this.roomToPass(d,10+(b.extra??0)):room>4+(b.extra??0)&&b.moved>=3;
     // (Back along the way it came: its road, or its way through a junction.)
-    let stuck=d.s<=.5||b.moved>=BACK_MAX;
+    let stuck=d.s<=.5||b.moved>=BACK_MAX||!!b.touching;
     for(const o of this.drivers){
       if(o===d||!o.car.visible)continue;
       const dx=o.car.pose.position.x-pos.x,dz=o.car.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z,side=Math.abs(dx*fwd.z-dz*fwd.x);
@@ -1601,6 +1604,14 @@ export class Traffic implements SimModule{
     }
     d.why=`backing for ${b.for}`;
     this.place(d);
+    // Never into touch backing either (as on the move, above): a long body backing round a bend swings its front
+    // across, so a bus that had pulled up beside the learner at the lights backed its front corner into it, in the
+    // picture (Chelmsford 2). That step is not taken: held there, it is stuck (as behind traffic, above), so it gives
+    // up backing after a while and goes on as before.
+    if(d.s!==s0||d.lat!==lat0){
+      b.touching=this.intoTouch(car,wasPose,car.pose,learner,false);
+      if(b.touching){d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
+    }
   }
 
   /**
