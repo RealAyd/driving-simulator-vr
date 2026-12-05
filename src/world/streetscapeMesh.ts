@@ -22,8 +22,8 @@ export const COLOURS={
   'render-cream':[.92,.88,.79],'render-white':[.95,.95,.92],
   slate:[.46,.48,.53],clay:[.66,.4,.32],
   stone:[.84,.82,.76],hedge:[.42,.58,.33],leaves:[.38,.55,.3],fence:[.6,.47,.35],
-  lawn:[.46,.62,.36],path:[.86,.84,.79],drive:[.7,.66,.62],bark:[.36,.28,.22],
-  lamp:[.36,.4,.4],lantern:[.88,.88,.84],wallBrick:[.68,.42,.33],grate:[1,1,1],shadow:[.16,.16,.17],
+  lawn:[.43,.56,.33],path:[.86,.84,.79],drive:[.7,.66,.62],bark:[.36,.28,.22],
+  lamp:[.36,.4,.4],lantern:[.88,.88,.84],wallBrick:[.68,.42,.33],grate:[1,1,1],shadow:[.19,.19,.2],
   ashlar:[.8,.77,.7],concrete:[.72,.71,.68],felt:[.3,.31,.33],glass:[.16,.2,.24],opening:[.1,.11,.12],carPark:[.33,.34,.36],
   signWhite:[.93,.93,.9],busRed:[.75,.12,.1],accessPath:[.5,.5,.5],street:[.26,.27,.29]
 } satisfies Record<string,RGB>;
@@ -559,11 +559,15 @@ export interface BuiltStreetscape{
   update(x:number,z:number,until?:number):number;
   /** Diagnostics (CellStream.timing). */
   readonly timing:{cells:number;ms:number;slowestStep:number};
+  /** Whether a section (`sectionKey`) is built now. */
+  built(key:string):boolean;
   dispose():void;
 }
 
 /** Section size for the street's meshes: each view (and each mirror) draws only the sections in front of it. */
 const CHUNK=200;
+/** The section a point's scenery is built in (a town building's: its outline's first corner). */
+export const sectionKey=(x:number,z:number)=>`${Math.floor(x/CHUNK)},${Math.floor(z/CHUNK)}`;
 
 /**
  * Builds the street's meshes under `parent`. `parked` adds a soft ground shadow under each parked car. With `stream`
@@ -573,7 +577,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   // What goes in each section, drawn when the section is built.
   const work=new Map<string,Array<(b:Builders)=>void>>();
   const at=(x:number,z:number,draw:(b:Builders)=>void)=>{
-    const key=`${Math.floor(x/CHUNK)},${Math.floor(z/CHUNK)}`;
+    const key=sectionKey(x,z);
     (work.get(key)??work.set(key,[]).get(key)!).push(draw);
   };
   const street=layout??{houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[]};
@@ -615,7 +619,8 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   for(const c of [...parked,...vans])at(c.x,c.z,b=>{
     const f={x:Math.sin(c.heading),z:-Math.cos(c.heading)},a={x:-f.z,z:f.x};
     const P=(u:number,v:number):V3=>[c.x+a.x*u+f.x*v,c.y+.004,c.z+a.z*u+f.z*v];
-    const w=c.width/2+.05,l=c.length/2+.05;
+    // Inside the body's outline, so it reads as shade under the car and not as a slab it stands on.
+    const w=c.width/2-.12,l=c.length/2-.2;
     b.detail.flat([P(-w,-l),P(w,-l),P(w,l),P(-w,l)],COLOURS.shadow,[0,1,0]);
   });
 
@@ -635,7 +640,9 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     const meshes:Mesh[]=[];
     for(const [g,kind,mat] of [[b.brick,'brick',materials[0]!],[b.roof,'roof',materials[1]!],[b.detail,'detail',materials[2]!]] as const){
       const m=g.mesh(`streetscape-${kind}-${key}`,scene,mat,parent);
-      if(m)meshes.push(m);
+      // (Receiving from the start: the materials are frozen, so a mesh only takes shadows if it does when first drawn.
+      // Harmless without shadows.)
+      if(m){m.receiveShadows=true;meshes.push(m)}
       yield;
     }
     return meshes;
@@ -644,6 +651,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     get meshes(){return cells.meshes()},
     update:(x,z,until)=>cells.update(x,z,until),
     timing:cells.timing,
+    built:key=>cells.has(key),
     dispose(){
       cells.dispose();
       for(const m of materials){m.diffuseTexture?.dispose();m.dispose()}

@@ -1,27 +1,32 @@
-import {forwardFromHeading,rightFromHeading,degToRad,type Block,type Pose} from '../contracts';
+import {degToRad,type Block,type Pose} from '../contracts';
 import type {CollisionQuery} from '../vehicle/vehicleController';
 
 export interface Box{id:string;cx:number;cz:number;heading:number;halfW:number;halfD:number}
 
-function corners(b:Box):Array<{x:number;z:number}>{
-  const f=forwardFromHeading(b.heading),r=rightFromHeading(b.heading);
-  return [[1,1],[1,-1],[-1,-1],[-1,1]].map(([sr,sf])=>({
-    x:b.cx+r.x*b.halfW*sr!+f.x*b.halfD*sf!,
-    z:b.cz+r.z*b.halfW*sr!+f.z*b.halfD*sf!
-  }));
+/** The four corners of a box (x, z pairs, in the order right-front, right-back, left-back, left-front) into `out`. */
+function corners(b:Box,out:Float64Array):void{
+  const fx=Math.sin(b.heading),fz=-Math.cos(b.heading),rx=Math.cos(b.heading),rz=Math.sin(b.heading);
+  for(let k=0;k<4;k++){
+    const sr=k<2?1:-1,sf=k===0||k===3?1:-1;
+    out[2*k]=b.cx+rx*b.halfW*sr+fx*b.halfD*sf;
+    out[2*k+1]=b.cz+rz*b.halfW*sr+fz*b.halfD*sf;
+  }
+}
+// (Scratch space: asked for every car every simulation step, it allocates nothing.)
+const CA=new Float64Array(8),CB=new Float64Array(8);
+/** Whether two sets of corners are apart along an axis. */
+function apart(ax:number,az:number):boolean{
+  const a0=CA[0]!*ax+CA[1]!*az,a1=CA[2]!*ax+CA[3]!*az,a2=CA[4]!*ax+CA[5]!*az,a3=CA[6]!*ax+CA[7]!*az;
+  const b0=CB[0]!*ax+CB[1]!*az,b1=CB[2]!*ax+CB[3]!*az,b2=CB[4]!*ax+CB[5]!*az,b3=CB[6]!*ax+CB[7]!*az;
+  return Math.max(a0,a1,a2,a3)<Math.min(b0,b1,b2,b3)||Math.max(b0,b1,b2,b3)<Math.min(a0,a1,a2,a3);
 }
 
 /** Separating-axis overlap test for two oriented rectangles on the ground. */
 export function boxesOverlap(a:Box,b:Box):boolean{
-  const ca=corners(a),cb=corners(b);
-  for(const box of [a,b]){
-    for(const axis of [forwardFromHeading(box.heading),rightFromHeading(box.heading)]){
-      const project=(points:Array<{x:number;z:number}>)=>points.map(p=>p.x*axis.x+p.z*axis.z);
-      const pa=project(ca),pb=project(cb);
-      if(Math.max(...pa)<Math.min(...pb)||Math.max(...pb)<Math.min(...pa))return false;
-    }
-  }
-  return true;
+  corners(a,CA);corners(b,CB);
+  // Each box's forward, then its right.
+  return !(apart(Math.sin(a.heading),-Math.cos(a.heading))||apart(Math.cos(a.heading),Math.sin(a.heading))
+    ||apart(Math.sin(b.heading),-Math.cos(b.heading))||apart(Math.cos(b.heading),Math.sin(b.heading)));
 }
 
 /** Grid cell size for finding the boxes near a vehicle (metres). */

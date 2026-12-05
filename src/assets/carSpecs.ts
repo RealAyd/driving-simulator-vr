@@ -18,6 +18,11 @@ export interface CarModelSpec{
    * so they read as glass instead of showing the bare inside.
    */
   glassShell?:boolean;
+  /**
+   * The livery colour its baked-in red is drawn in (the buses': their vertex colours, converted from linear, came out
+   * pink).
+   */
+  livery?:string;
   /** Model size in its own units (metres): length, width (with mirrors) and height. */
   length:number;
   width:number;
@@ -44,7 +49,7 @@ export const CAR_MODELS={
   // poly by muha692, Generic passenger car pack by Comrade1280, Mercedes-Benz Sprinter 2006 by Max (Sketchfab).
   // Real sizes, facing −Z; the pack's wheels turn (one turn per clip). Bodies painted by the app (badges and
   // lettering removed with the paint).
-  ...v2('peugeot-208',4.06,1.87,1.6),
+  ...v2('peugeot-208',4.06,1.87,1.6,1.948),
   ...v2('compact',3.7,1.82,1.48,1.733),
   ...v2('coupe',4.39,1.96,1.32,1.959),
   ...v2('hatchback',4.1,1.8,1.4,1.953),
@@ -95,13 +100,48 @@ function aq<N extends string>(name:N,length:number,width:number,height:number):R
 export type CarModelId=keyof typeof CAR_MODELS;
 
 /**
+ * A part of a vehicle model, from its material's name (and its mesh's: the earlier set's lamp clusters reuse the glass
+ * and chrome materials for their lenses and surrounds). Each part is drawn in one clean shared look (PART_LOOK) rather
+ * than its glTF colour, which, converted from linear, washed out: grey tyres, white rims, pale milky glass, an orange
+ * exhaust, tail lamps hidden behind a pale glass cover.
+ */
+export type VehiclePart='glass'|'tyre'|'sidewall'|'rim'|'trim'|'metal'|'headlamp'|'taillamp';
+export function vehiclePart(material:string,mesh:string):VehiclePart|null{
+  if(material==='Red light'||material==='Back light')return 'taillamp';
+  if(material==='Light')return 'headlamp';
+  if(material==='Screens')return /rear light/i.test(mesh)?'taillamp':/fr?ont light/i.test(mesh)?'headlamp':'glass';
+  if(material==='Tyre')return /wheel/i.test(mesh)?'tyre':'trim';
+  if(/sidewall/i.test(material))return 'sidewall';
+  if(material==='Wheels')return /light/i.test(mesh)?'metal':'rim';
+  if(material==='Grill')return 'trim';
+  if(material==='Exhaust')return 'metal';
+  return null;
+}
+/** Each part's look (gamma-space colour; specular level and sharpness): dark glass with a sharp sheen, near-black
+ * tyres, satin alloy rims, deep red tail lamps, clear bright head lamps. */
+export const PART_LOOK:Record<VehiclePart,{colour:[number,number,number];specular:number;power:number}>={
+  glass:{colour:[.045,.055,.065],specular:.75,power:110},
+  tyre:{colour:[.055,.055,.06],specular:.04,power:16},
+  sidewall:{colour:[.085,.085,.09],specular:.06,power:16},
+  rim:{colour:[.5,.52,.54],specular:.55,power:48},
+  trim:{colour:[.075,.078,.085],specular:.12,power:32},
+  metal:{colour:[.42,.43,.45],specular:.5,power:64},
+  headlamp:{colour:[.86,.88,.9],specular:.9,power:128},
+  taillamp:{colour:[.5,.03,.03],specular:.7,power:96}
+};
+/** Material names given to the part looks (the night lamps and the parked-car bake find them by these). */
+export const partMaterialName=(part:VehiclePart)=>`vehicle-part-${part}`;
+
+/** A London bus's red. */
+const BUS_RED='#c8150f';
+/**
  * Red buses (asset Batch A, the owner's): the lightweight single- and double-decker. They face −Z (no turn), are
  * scaled to the bus's collision length, and their wheels-rolling clip (one turn in 2 s, 0.47 m wheels) turns the
  * wheels backwards for forward travel, hence the negative distance per loop. No paint material: they stay red.
  */
 export const BUS_MODELS={
-  single:{id:'batch-a-bus-single-decker-red',url:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',paintMaterial:'(none)',yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:3.2},
-  double:{id:'batch-a-bus-double-decker-red',url:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',paintMaterial:'(none)',yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:4.21}
+  single:{id:'batch-a-bus-single-decker-red',url:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-single-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:3.2},
+  double:{id:'batch-a-bus-double-decker-red',url:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',parkedUrl:'assets/models/vehicles/batch-a-bus-double-decker-red.glb',paintMaterial:'(none)',livery:BUS_RED,yawOffset:0,wheelLoopMetres:-2.953,glassShell:true,length:11.26,width:3.12,height:4.21}
 } as const satisfies Record<string,CarModelSpec>;
 
 /**
@@ -117,9 +157,11 @@ export function activeVehicleSet():VehicleSet{return vehicleSet}
 
 const SETS:Record<VehicleSet,{road:CarModelId[];kerb:CarModelId[]}>={
   mixed:{road:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-saloon','v2-pickup'],
-    kerb:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','batch-b-large-saloon','v2-pickup']},
+    kerb:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','v2-pickup']},
   current:{road:['batch-b-compact-hatchback','batch-b-saloon'],
-    kerb:['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','batch-b-large-saloon']},
+    // The large saloon is left out of the kerb (4 Dec 2026): only its heavily simplified copy is in the repository,
+    // and it reads as a crumpled block. It returns when rebuilt from the owner's pack.
+    kerb:['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon']},
   // The Kenney Car Kit (?cars=kenney): the owner's look at a stylised set; the van parked only.
   kenney:{road:['kenney-hatchback','kenney-saloon','kenney-suv','kenney-estate','kenney-people-carrier','kenney-taxi'],
     kerb:['kenney-hatchback','kenney-hatchback','kenney-saloon','kenney-saloon','kenney-suv','kenney-estate','kenney-people-carrier','kenney-van']},
@@ -133,7 +175,8 @@ const SETS:Record<VehicleSet,{road:CarModelId[];kerb:CarModelId[]}>={
 
 /** The models used for other road users' cars (alternating). */
 export function roadUserCarModels():CarModelSpec[]{return SETS[vehicleSet].road.map(id=>CAR_MODELS[id])}
-/** The learner's own car (seen from behind the car): the Peugeot 208, the owner's choice, in every set. */
+/** The learner's own car (seen from behind the car): the Peugeot 208, the owner's choice, in every set; smooth-shaded,
+ * with glass of its own and the Batch B hatchback's turning wheels (tools/assets/refine-learner-car.mjs). */
 export const LEARNER_CAR:CarModelId='v2-peugeot-208';
 export function learnerCarModel():CarModelSpec{return CAR_MODELS[LEARNER_CAR]}
 /** Models for cars parked at the kerb (drawn in proportion: some appear more than once). */
@@ -158,8 +201,9 @@ export const ROAD_USER_CAR_MODELS:readonly CarModelSpec[]=SETS.current.road.map(
 export const CAR_MODEL:CarModelSpec=ROAD_USER_CAR_MODELS[0]!;
 
 /** Paint colours for parked cars: everyday colours, none purple or yellow (those identify the exercise's road users),
- * and none white, silver or pale grey (the owner's rule, 3 Dec 2026: under the daylight they read as unpainted). */
-export const PARKED_CAR_COLOURS=['#6b4226','#3f444b','#4d5f73','#1f2f4f','#8e1f1f','#17191c','#2f4a3a','#1f4a47'] as const;
+ * none white, silver or pale grey (the owner's rule, 3 Dec 2026: under the daylight they read as unpainted), and none
+ * near black (4 Dec 2026: the body lost its shape against its own ground shadow). */
+export const PARKED_CAR_COLOURS=['#6b4226','#3f444b','#4d5f73','#2b4a80','#8e1f1f','#2a5a8c','#2f4a3a','#1f4a47'] as const;
 /** A vehicle given no colour of its own. */
 export const DEFAULT_PAINT='#3f444b';
 /** The panel van's paint. */

@@ -327,25 +327,30 @@ describe('Practical Premium: the admin hub counts Premium drives as recorded, no
 });
 
 describe('Practical test-centre requests: only what the simulator may see',()=>{
-  it('keeps centre, area, count and the days; drops requesters, emails, anything else, malformed rows and centres with under 3 requests; most requested first',()=>{
+  it('keeps centre, area, counts and the days; drops requesters, emails, anything else and malformed rows; every centre from 1 request; Premium-requested first, then most requested',()=>{
     const rows=cleanDemand([
       {centre:'Goodmayes',area:'IG3',requests:4,firstAt:'2026-11-01T10:00:00Z',lastAt:'2026-11-20T23:30:00Z',email:'x@example.com',requester:'Jo',note:'call me'},
       {centre:'Hendon',area:'NW9',requests:9,firstAt:'2026-11-02T08:00:00Z',lastAt:'2026-11-21T08:00:00Z',requesterIds:['u1','u2']},
-      {centre:'Morden',area:'SM4',requests:2,firstAt:'2026-11-01T10:00:00Z',lastAt:'2026-11-02T10:00:00Z'},
+      {centre:'Morden',area:'SM4',requests:1,premiumRequests:1,firstAt:'2026-11-01T10:00:00Z',lastAt:'2026-11-02T10:00:00Z'},
+      {centre:'Sidcup',area:'DA14',requests:2,premiumRequests:7,firstAt:'2026-11-01',lastAt:'2026-11-01'},
+      {centre:'Kettering',area:'NN16',requests:3,premiumRequests:-2,firstAt:'2026-11-01',lastAt:'2026-11-01'},
       {centre:'',area:'E1',requests:5,firstAt:'2026-11-01',lastAt:'2026-11-01'},
       {centre:'Tottenham',area:'N17',requests:-1,firstAt:'2026-11-01',lastAt:'2026-11-01'},
       {centre:'Enfield',area:'EN3',requests:6,firstAt:'yesterday',lastAt:'2026-11-01'},
       'junk',null,
     ]);
     expect(rows).toEqual([
-      {centre:'Hendon',area:'NW9',requests:9,firstAt:'2026-11-02',lastAt:'2026-11-21'},
-      {centre:'Goodmayes',area:'IG3',requests:4,firstAt:'2026-11-01',lastAt:'2026-11-20'}]);
+      {centre:'Sidcup',area:'DA14',requests:2,premiumRequests:2,firstAt:'2026-11-01',lastAt:'2026-11-01'},
+      {centre:'Morden',area:'SM4',requests:1,premiumRequests:1,firstAt:'2026-11-01',lastAt:'2026-11-02'},
+      {centre:'Hendon',area:'NW9',requests:9,premiumRequests:0,firstAt:'2026-11-02',lastAt:'2026-11-21'},
+      {centre:'Goodmayes',area:'IG3',requests:4,premiumRequests:0,firstAt:'2026-11-01',lastAt:'2026-11-20'},
+      {centre:'Kettering',area:'NN16',requests:3,premiumRequests:0,firstAt:'2026-11-01',lastAt:'2026-11-01'}]);
     expect(JSON.stringify(rows)).not.toMatch(/@|Jo|call|u1|T\d\d:/);
   });
   it('the admin route: the sanitised table, or unavailable when Practical cannot be asked',async()=>{
     const {premium,api}=setup();
     api.demand=[{centre:'Hendon',area:'NW9',requests:3,firstAt:'2026-11-02T08:00:00Z',lastAt:'2026-11-03T08:00:00Z',email:'a@b.c'}];
-    expect(await premium.centreDemand()).toEqual([{centre:'Hendon',area:'NW9',requests:3,firstAt:'2026-11-02',lastAt:'2026-11-03'}]);
+    expect(await premium.centreDemand()).toEqual([{centre:'Hendon',area:'NW9',requests:3,premiumRequests:0,firstAt:'2026-11-02',lastAt:'2026-11-03'}]);
     api.centreDemand=async()=>{throw new Error('down')};
     expect(await premium.centreDemand()).toBe(null);
   });

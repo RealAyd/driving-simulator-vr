@@ -9,6 +9,8 @@ import {steerLimit,type VehicleParams} from './kinematics';
  */
 /** Sideways acceleration the assisted car slows to round a bend (m/s²): gentle, so it follows the curve. */
 const BEND_LATERAL=2;
+/** Length of path a bend is measured over (metres). */
+const BEND_SPAN=6;
 /** Above this speed (m/s), the small turns of the wheel from where it is are tried too. */
 const FINE_FROM=2.5;
 /** Predictive steering looks this far ahead (seconds, and at least metres at a crawl), weighs the car's heading at the
@@ -126,9 +128,9 @@ export class SteeringAssist{
     let need=0;
     // (From here: a bend the car is already in counts, but only a real one, not moving out past a parked car or a bus.)
     for(let d=0;d<speed*speed/3+15;d+=2){
-      const turn=Math.abs(this.turnBetween(at+d,at+d+6));
+      const turn=Math.abs(this.turnBetween(at+d,at+d+BEND_SPAN));
       if(turn<(d<2?.6:.05))continue;
-      const radius=6/turn,allowed=Math.max(3,Math.sqrt(BEND_LATERAL*radius));
+      const radius=BEND_SPAN/turn,allowed=Math.max(3,Math.sqrt(BEND_LATERAL*radius));
       // Deceleration needed to be at the allowed speed by then.
       need=Math.max(need,(speed*speed-allowed*allowed)/(2*Math.max(2,d)));
     }
@@ -137,7 +139,10 @@ export class SteeringAssist{
 
   /** A path to follow while reversing (a manoeuvre): points in the order the car goes over them. */
   private reversePath:SteeringAssist|null=null;
-  setReversePath(path:Vec2[]|null):void{this.reversePath=path&&path.length>1?new SteeringAssist(path,this.params):null}
+  /** How far behind the car (m, at a standstill) reversing aims along the reverse path: nearer follows a tight turn
+   * more closely (a bay), further is steadier along a kerb. */
+  private reverseLookahead=2.5;
+  setReversePath(path:Vec2[]|null,lookahead=2.5):void{this.reversePath=path&&path.length>1?new SteeringAssist(path,this.params):null;this.reverseLookahead=lookahead}
   get canReverse():boolean{return !!this.reversePath}
 
   /**
@@ -147,7 +152,7 @@ export class SteeringAssist{
   steerReverse(pose:Pose,speed:number):number{
     const r=this.reversePath;
     if(!r||speed>-.2)return 0;
-    const v=Math.abs(speed),lookahead=Math.max(2.5,2.5+.5*v);
+    const v=Math.abs(speed),lookahead=Math.max(this.reverseLookahead,this.reverseLookahead+.5*v);
     const target=r.pointAt(r.progress(pose.position.x,pose.position.z)+lookahead);
     const dx=target.x-pose.position.x,dz=target.z-pose.position.z;
     // Measured from the way the car is moving (backwards).

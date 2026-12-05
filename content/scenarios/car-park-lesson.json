@@ -1,0 +1,11 @@
+{
+ "schemaVersion": 1,
+ "id": "car-park-lesson",
+ "locationId": "practice-car-park",
+ "title": "Bay parking",
+ "learningObjective": "Park in a marked bay, forwards or in reverse, within the lines and straight, with all-round observation before and while reversing.",
+ "briefing": "Bay parking\n\nA supermarket car park. Made up for practice; not a real place.",
+ "rubricId": "lesson",
+ "controllerDriving": {"assistedSpeedMph": 5, "accelerationLimit": 1},
+ "end": {"timeLimitSeconds": 600}
+}

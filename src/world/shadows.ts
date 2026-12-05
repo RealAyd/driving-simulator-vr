@@ -1,4 +1,4 @@
-import type {AbstractMesh,DirectionalLight,Scene,TransformNode} from '../engine/babylon';
+import {Frustum,Matrix,type AbstractMesh,type DirectionalLight,type Scene,type TransformNode} from '../engine/babylon';
 import {ShadowGenerator} from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
 import type {QualityProfile} from '../engine/quality';
@@ -26,15 +26,23 @@ export function sunPosition(x:number,z:number,dir:{x:number;y:number;z:number},t
   return {x:r.x*a+u.x*b+d.x*t,y:r.y*a+u.y*b+d.y*t,z:r.z*a+u.z*b+d.z*t};
 }
 /** Never cast: flat ground surfaces and pads, markings, signs, sky, mirror glass (they would add draw calls for no visible shadow). */
-const NO_CAST=/^(sky-dome|verge|streetscape-detail|town-area|signage|merged-(tarmac|pavement|kerb|road-white|grass)|carriageway-|pavement-|kerb-|marking-|mirror-|.*-giveway-|.*-stripe-|.*-zigzag-|.*-stud-|.*-stop-|rb\d-(surface|disc)|exercise-guide)/;
+const NO_CAST=/^(sky-dome|verge|streetscape-detail|town-area|signage|merged-(tarmac|pavement|kerb|road-white|grass)|carriageway-|pavement-|kerb-|marking-|mirror-|.*-giveway-|.*-stripe-|.*-zigzag-|.*-stud-|.*-stop-|rb\d-(surface|disc)|exercise-guide|.*-lamps-)/;
+
+/** Whether a mesh casts (by its name, which does not change: worked out once per mesh). */
+const casterByMesh=new WeakMap<AbstractMesh,boolean>();
+function casts(mesh:AbstractMesh):boolean{
+  let c=casterByMesh.get(mesh);
+  if(c===undefined){c=!NO_CAST.test(mesh.name);casterByMesh.set(mesh,c)}
+  return c;
+}
 
 export class SunShadows{
   private readonly generator:ShadowGenerator;
   private sweep=0;
-  private frame=0;
   private readonly texel:number;
   /** Parts that cast but never receive (the cockpit would otherwise sit in its own roof's shadow). */
   private readonly castOnly:TransformNode[]=[];
+  private readonly castOnlyMeshes=new WeakSet<AbstractMesh>();
 
   constructor(private readonly scene:Scene,private readonly sun:DirectionalLight,quality:QualityProfile){
     const size=quality.id==='phone'?1024:2048;
@@ -54,12 +62,24 @@ export class SunShadows{
     // map and the sun's position always agree: moved between redraws, the shadows jumped back and forth each frame
     // (plain to see at a phone's 10 to 15 frames a second).
     map.refreshRate=0;
-    map.renderListPredicate=(mesh:AbstractMesh)=>mesh.isEnabled()&&mesh.isVisible&&!NO_CAST.test(mesh.name);
+    // Only the casters inside the sun's box round the car (its view of the map): given every caster in the place, the
+    // map drew the whole town (every house, tree and parked car near or far) each time it was redrawn.
+    // (The map's own list stays empty but present: Babylon sizes the sun's box only when the map has a list.)
+    map.renderList=[];
+    const planes=Frustum.GetPlanes(Matrix.Identity()),list:AbstractMesh[]=[];
+    map.getCustomRenderList=()=>{
+      Frustum.GetPlanesToRef(this.generator.getTransformMatrix(),planes);
+      list.length=0;
+      for(const mesh of scene.meshes)
+        if(mesh.isEnabled()&&mesh.isVisible&&casts(mesh)&&(mesh.alwaysSelectAsActiveMesh||mesh.isInFrustum(planes)))list.push(mesh);
+      return list;
+    };
   }
 
-  /** Once a frame: centre the shadow map on the car; now and then, let new meshes receive shadows. */
-  follow(x:number,z:number,dt:number):void{
-    if(this.frame++%EVERY===0){
+  /** Once a frame: centre the shadow map on the car; now and then, let new meshes receive shadows. `frame` counts the
+   * frames drawn: the map is redrawn on the even ones (the reversing camera, every other frame on a phone, takes the odd). */
+  follow(x:number,z:number,dt:number,frame:number):void{
+    if(frame%EVERY===0){
       const p=sunPosition(x,z,this.sun.direction,this.texel);
       this.sun.position.set(p.x,p.y,p.z);
       // (No map once the sun is gone, the place being rebuilt: nothing to redraw.)
@@ -67,8 +87,11 @@ export class SunShadows{
     }
     if((this.sweep-=dt)>0)return;
     this.sweep=1;
+    // (A mesh found cast-only is not asked again: the test walks up its parents.)
     for(const m of this.scene.meshes)
-      if(!m.receiveShadows&&m.name!=='sky-dome'&&!this.isCastOnly(m))m.receiveShadows=true;
+      if(!m.receiveShadows&&!this.castOnlyMeshes.has(m)){
+        if(m.name==='sky-dome'||this.isCastOnly(m))this.castOnlyMeshes.add(m);else m.receiveShadows=true;
+      }
   }
 
   castOnlyUnder(node:TransformNode):void{this.castOnly.push(node)}
@@ -84,7 +107,10 @@ export class SunShadows{
   }
 
   /** Diagnostics: shadow casters drawn into the map last frame, and the map size. */
-  get stats(){const m=this.generator.getShadowMap();return {mapSize:m?.getSize().width??0,casters:m?.renderList?.length??0}}
+  get stats(){
+    const m=this.generator.getShadowMap();
+    return {mapSize:m?.getSize().width??0,casters:(m?.getCustomRenderList?.(0,[],0)??[]).length,everyFrames:EVERY};
+  }
 
   dispose():void{this.generator.dispose()}
 }

@@ -416,10 +416,18 @@ function drawCanopy(g:Geometry,c:Canopy):void{
   }
 }
 
-export interface BuiltSignage{mesh:Mesh|null;faces:number;sheet:{width:number;height:number;scale?:number};dispose():void}
+export interface BuiltSignage{mesh:Mesh|null;faces:number;sheet:{width:number;height:number;scale?:number};
+  /** Signs on buildings, one mesh per scenery section (keyed as `section` gave): shown only while the section's buildings are. */
+  sections:Map<string,Mesh>;
+  dispose():void}
 
-export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode):BuiltSignage{
-  if(plan.panels.length===0&&plan.shelters.length===0&&plan.canopies.length===0)return {mesh:null,faces:0,sheet:{width:0,height:0},dispose(){}};
+/**
+ * `section`: the scenery section of the building a panel is on (shop names, boards, a chemist's cross, a pub's sign),
+ * or null: those panels are drawn per section, so that in a large area (buildings built near the car only) a shop's
+ * name never hangs in the air where its building is not built.
+ */
+export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode,section:(panel:SignPanel)=>string|null=()=>null):BuiltSignage{
+  if(plan.panels.length===0&&plan.shelters.length===0&&plan.canopies.length===0)return {mesh:null,faces:0,sheet:{width:0,height:0},sections:new Map(),dispose(){}};
   const sheet=new FaceSheet();
   // Fascias are as wide as their lettering (within the shopfront).
   for(const p of plan.panels){
@@ -435,12 +443,15 @@ export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode):Bui
   sheet.add({key:'white',w:6,h:6,draw:(ctx,w,h)=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}});
   sheet.pack();
   const white=sheet.region('white');
-  const g=new Geometry([(white.u0+white.u1)/2,(white.v0+white.v1)/2]);
+  const whiteUV:[number,number]=[(white.u0+white.u1)/2,(white.v0+white.v1)/2];
+  const main=new Geometry(whiteUV),bySection=new Map<string,Geometry>();
   plan.panels.forEach((p,i)=>{
+    const key=section(p),g=key===null?main:bySection.get(key)??bySection.set(key,new Geometry(whiteUV)).get(key)!;
     drawPanel(g,p,sheet.region(keys[i]!));
     for(const q of p.posts)prism(g,q.x,q.z,q.y,q.height,q.radius,q.radius,POST,6);
     if(p.bracket)drawBracket(g,p);
   });
+  const g=main;
   for(const s of plan.shelters)drawShelter(g,s);
   for(const c of plan.canopies)drawCanopy(g,c);
   const material=new StandardMaterial('signage',scene);
@@ -451,6 +462,9 @@ export function buildSignage(scene:Scene,plan:SignPlan,parent:TransformNode):Bui
   material.backFaceCulling=true;
   material.freeze();
   const mesh=g.mesh('signage',scene,material,parent);
-  return {mesh,faces:plan.panels.length,sheet:{width:sheet.width,height:sheet.height,scale:sheet.scale},dispose(){mesh?.dispose();material.diffuseTexture?.dispose();material.dispose()}};
+  const sections=new Map<string,Mesh>();
+  for(const [key,sg] of bySection){const m=sg.mesh(`signage-${key}`,scene,material,parent);if(m)sections.set(key,m)}
+  return {mesh,faces:plan.panels.length,sheet:{width:sheet.width,height:sheet.height,scale:sheet.scale},sections,
+    dispose(){mesh?.dispose();for(const m of sections.values())m.dispose();material.diffuseTexture?.dispose();material.dispose()}};
 }
 

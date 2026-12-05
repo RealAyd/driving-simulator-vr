@@ -9,7 +9,7 @@
 # Everyday models only: compact Mini and BMW saloon (moving and parked); since 2026-10-20 also the Dodge-like
 # large saloon and the pickup, parked only (ONLY=parked builds just those). Per model, glTF-Transform 4.5.1:
 # weld, dedup, prune; the moving version is simplified to half (meshoptimizer, ratio 0.5) and the
-# parked version much further (ratio 0.06, error 0.05, normals dropped so faces can be merged; flat normals are
+# parked version much further (ratio 0.06, error 0.05; since 4 Dec 2026 the hatchback and saloon use PARKED_RATIO=0.25 PARKED_ERROR=0.02, about 2,100 to 2,900 triangles, as 0.06 crumpled them; normals dropped so faces can be merged; flat normals are
 # rebuilt when parked cars are baked, as for the Quaternius parked cars). Then quantise.
 set -euo pipefail
 SRC="${1:?folder with the extracted Batch B corrected pack}"

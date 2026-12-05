@@ -1,10 +1,11 @@
 import {applyPose,rotationYFromHeading} from '../engine/babylonAdapter';
-import {Color3,CreateBox,CreatePlane,Mesh,Ray,StandardMaterial,TransformNode,Vector3,VertexData,type AbstractMesh,type Scene} from '../engine/babylon';
+import {Color3,CreateBox,Mesh,StandardMaterial,TransformNode,VertexData,type Scene} from '../engine/babylon';
 import type {Appearance} from '../world/crowd';
 import type {Figure} from '../world/peopleMesh';
 import type {CarModel} from '../assets/models';
 import type {FollowingVehicle} from './followingVehicle';
 import type {Pedestrian} from './pedestrian';
+import {BrakeWatch,VehicleLights,findLamps,lampLayout,type Indicating,type LampOptions} from './vehicleLights';
 
 function mat(scene:Scene,name:string,colour:Color3):StandardMaterial{
   const m=new StandardMaterial(name,scene);
@@ -114,8 +115,8 @@ class Shapes{
  * A generic single-deck bus (project-owned shapes, no operator's livery, no route or destination shown),
  * forward −z, nearside (doors) on −x, exactly filling its collision box.
  */
-function busBody(paint:RGB,W:number,L:number,H:number):{body:Shapes;lamps:{left:Shapes;right:Shapes}}{
-  const g=new Shapes(),lampsBy={left:new Shapes(),right:new Shapes()};
+function busBody(paint:RGB,W:number,L:number,H:number):Shapes{
+  const g=new Shapes();
   const skirt:RGB=[.25,.26,.28],glass:RGB=[.1,.12,.15],tyre:RGB=[.06,.06,.06],hub:RGB=[.5,.5,.52],roof:RGB=[.8,.81,.82];
   const w=W/2,l=L/2,o=.012;
   g.box(0,.32,0,W,.6,L,skirt,'+x-x+z-z');
@@ -151,37 +152,30 @@ function busBody(paint:RGB,W:number,L:number,H:number):{body:Shapes;lamps:{left:
   g.box(0,1.75,l+o,W*.8,.9,.001,glass,'+z');
   for(const side of [-1,1]){
     g.box(side*(w-.28),.55,-l-o*2,.32,.18,.001,[.95,.95,.9],'-z');
-    g.box(side*(w-.2),.55,l+o*2,.22,.4,.001,[.6,.05,.05],'+z');
-    // Indicators (separate meshes, a side each: they flash).
-    const lamps=side<0?lampsBy.left:lampsBy.right;
-    lamps.box(side*(w-.06),.82,-l-o*3,.14,.12,.001,[1,.62,.1],'-z');
-    lamps.box(side*(w-.06),1.05,l+o*3,.14,.12,.001,[1,.62,.1],'+z');
-    lamps.box(side*(w+o*3),.75,-l+1.2,.001,.1,.25,[1,.62,.1],side>0?'+x':'-x');
+    g.box(side*(w-.2),.7,l+o*2,.22,.4,.001,[.6,.05,.05],'+z');
   }
-  return {body:g,lamps:lampsBy};
+  return g;
 }
 
 /**
  * The bus as drawn: the red bus model (single- or double-decker) when loaded, scaled to the bus's length, its wheels
- * turning with the distance driven; otherwise simple shapes in the bus's colour. Hidden once it has left;
- * indicators flash (1.5 Hz) while it signals to pull away.
+ * turning with the distance driven; otherwise simple shapes in the bus's colour. Hidden once it has left. Its lamps
+ * as a car's (VehicleLights): indicators flash (1.5 Hz) while it signals to pull away.
  */
 export function busVisual(scene:Scene,bus:{id:string;pose:import('../contracts').Pose;visible:boolean;
   /** Signalling: to pull away from a stop (true: the offside, right), or a side for a turn. */
-  indicating:boolean|Indicating;def:{colour:string}},size:{halfWidth:number;halfLength:number;height:number},time:()=>number,model:CarModel|null=null){
+  indicating:boolean|Indicating;def:{colour:string}},size:{halfWidth:number;halfLength:number;height:number},lamps:Omit<Lamps,'side'>,model:CarModel|null=null){
   const root=new TransformNode(`actor-${bus.id}`,scene);
   const c=Color3.FromHexString(bus.def.colour);
-  const {body,lamps}=busBody([c.r,c.g,c.b],size.halfWidth*2,size.halfLength*2,size.height);
   const copy=model?.instantiate(root,bus.id,bus.def.colour,size.halfLength*2)??null;
   if(!copy){
     const m=mat(scene,`${bus.id}-bus`,new Color3(1,1,1));
     m.backFaceCulling=false;m.twoSidedLighting=true;
-    body.mesh(`${bus.id}-bus-body`,scene,m,root);
+    busBody([c.r,c.g,c.b],size.halfWidth*2,size.halfLength*2,size.height).mesh(`${bus.id}-bus-body`,scene,m,root);
   }
-  const lampMats={left:mat(scene,`${bus.id}-bus-lamps-left`,new Color3(.35,.22,.05)),right:mat(scene,`${bus.id}-bus-lamps-right`,new Color3(.35,.22,.05))};
-  // (Shown only while lit, as a car's.)
-  const lampMeshes={left:lamps.left.mesh(`${bus.id}-bus-lamps-left`,scene,lampMats.left,root),right:lamps.right.mesh(`${bus.id}-bus-lamps-right`,scene,lampMats.right,root)};
-  for(const side of ['left','right'] as const){lampMats[side].backFaceCulling=false;lampMats[side].emissiveColor.set(1,.6,.08);lampMeshes[side].isVisible=false}
+  // (A bus's lamps are low: the head lamps 55 cm up, the tail lamps 70 cm to a metre, tall clusters.)
+  const lights=lampsOn(scene,root,bus.id,`bus:${model?.spec.id??'drawn'}:${size.halfLength}`,{tailHeight:.85/size.height,headHeight:.55/size.height,lampSize:{w:.22,h:.34}});
+  const drive=lampDriver(lights,{...lamps,side:()=>bus.indicating===true?'right':bus.indicating===false?'off':bus.indicating});
   let travelled=0,last={...bus.pose.position};
   return {
     update(){
@@ -192,8 +186,7 @@ export function busVisual(scene:Scene,bus:{id:string;pose:import('../contracts')
         last={...bus.pose.position};
         model.roll(copy,travelled);
       }
-      const side=bus.indicating===true?'right':bus.indicating===false?'off':bus.indicating,on=Math.floor(time()*3)%2===0;
-      for(const s of ['left','right'] as const)lampMeshes[s].isVisible=side===s&&on;
+      if(bus.visible)drive();
     },
     dispose:()=>root.dispose(false,true)
   };
@@ -252,100 +245,44 @@ function cyclistLegs(a:number):Shapes{
   return g;
 }
 
-/** Which way a road user is signalling. */
-export type Indicating='left'|'right'|'off';
+export type {Indicating} from './vehicleLights';
 
-/**
- * Indicator lamps at a car's four corners (forward −z, left −x): amber, flashing (1.5 Hz, as the bus's) on the side
- * signalled, dim otherwise. `update` takes the side and the time now (wall-clock time: they go on flashing while
- * the scene is paused, for a decision about a road user's signal).
- */
-/** One indicator lamp: where it is on the body (the car's own frame) and the way it faces out. */
-interface Lamp{side:'left'|'right';x:number;y:number;z:number;nx:number;nz:number;w:number;h:number}
+/** A road user's lamps: the side it signals, the time to flash by (wall-clock: indicators go on flashing while the
+ * scene is paused, for a decision about a road user's signal), its speed and the simulation time (brake lamps), and
+ * whether vehicles have their lights on (after dark, in rain). */
+export interface Lamps{side:()=>Indicating;time:()=>number;speed?:()=>number;simTime?:()=>number;lightsOn?:()=>boolean}
 
-/**
- * Where a car's indicators are, as on a real car: at the outer corners of the headlights (and round them), in the
- * tail lights, and a small repeater on each front wing behind the wheel. Found on the body itself (a ray in from outside to its surface,
- * in the car's frame, the root at the origin): `box` is the body's extent, `meshes` what a ray can hit (none: the box).
- */
-function lampPlaces(box:{min:Vector3;max:Vector3},meshes:readonly AbstractMesh[]):Lamp[]{
-  const {min,max}=box,height=max.y-min.y,length=max.z-min.z;
-  // (The box's width takes in the mirrors; the lamps are a little in from the body's sides.)
-  const half=(max.x-min.x)/2,cx=(min.x+max.x)/2;
-  const hit=(from:Vector3,dir:Vector3,fallback:number):number=>{
-    const ray=new Ray(from,dir,20);let best=Infinity;
-    for(const m of meshes){const r=ray.intersectsMesh(m as Mesh,false);if(r.hit&&r.distance<best)best=r.distance}
-    return best<Infinity?best:fallback;
+/** Drives a vehicle's lamps from its road user's state (see Lamps); call each frame. */
+function lampDriver(lights:VehicleLights,lamps:Lamps):()=>void{
+  const brakes=new BrakeWatch();
+  return ()=>{
+    const on=lamps.lightsOn?.()??false;
+    lights.set({tail:on,head:on,dark:on,brake:lamps.speed&&lamps.simTime?brakes.update(lamps.speed(),lamps.simTime()):false,
+      indicator:lamps.side(),flash:Math.floor(lamps.time()*3)%2===0});
   };
-  const lamps:Lamp[]=[];
-  for(const [side,sx] of [['left',-1],['right',1]] as const){
-    const x=cx+sx*half*.74;
-    // Front: headlight height, just outside the surface (facing forward, −z).
-    const fy=min.y+height*.46,fz=min.z-1+hit(new Vector3(x,fy,min.z-1),new Vector3(0,0,1),1);
-    lamps.push({side,x,y:fy,z:fz-.012,nx:0,nz:-1,w:.15,h:.07});
-    // And round the corner of the headlight (seen from the side at an angle, as most cars' are).
-    {
-      const n={x:sx*Math.SQRT1_2,z:-Math.SQRT1_2},px=cx+sx*half*.86,pz=min.z+length*.05;
-      const d=hit(new Vector3(px+n.x,fy,pz+n.z),new Vector3(-n.x,0,-n.z),1);
-      lamps.push({side,x:px+n.x*(1-d+.012),y:fy,z:pz+n.z*(1-d+.012),nx:n.x,nz:n.z,w:.1,h:.07});
-    }
-    // Rear: in the tail light, a little higher (facing back, +z).
-    const ry=min.y+height*.55,rz=max.z+1-hit(new Vector3(x,ry,max.z+1),new Vector3(0,0,-1),1);
-    lamps.push({side,x,y:ry,z:rz+.012,nx:0,nz:1,w:.14,h:.08});
-    // Side repeater: on the front wing, behind the wheel arch (facing out to that side).
-    const wz=min.z+length*.27,wy=min.y+height*.5;
-    const wx=sx*(half+1)+cx-sx*hit(new Vector3(cx+sx*(half+1),wy,wz),new Vector3(-sx,0,0),1);
-    lamps.push({side,x:wx+sx*.012,y:wy,z:wz,nx:sx,nz:0,w:.09,h:.04});
-  }
-  return lamps;
 }
 
-/**
- * A car's indicator lamps: small amber plates on its body, each facing out its own way (seen only from that side: the
- * rear ones not from in front), flashing at 1.5 Hz on the side signalled. Shown only while lit: unlit, a mark on the
- * body reads as a dark spot, not a lamp. `update` takes the side and the time now (wall-clock time: they go on
- * flashing while the scene is paused, for a decision about a road user's signal).
- */
-function indicatorLamps(scene:Scene,root:TransformNode,id:string,places:readonly Lamp[]){
-  const lampMat=(side:string)=>{
-    const m=mat(scene,`${id}-indicator-${side}`,new Color3(.35,.22,.05));
-    m.emissiveColor.set(1,.6,.08);m.backFaceCulling=true;
-    return m;
-  };
-  const mats={left:lampMat('left'),right:lampMat('right')},meshes={left:[] as Mesh[],right:[] as Mesh[]};
-  for(const l of places){
-    const lamp=CreatePlane(`${id}-indicator`,{width:l.w,height:l.h},scene);
-    // (A plane faces −z; turned to face out along (nx, nz).)
-    lamp.rotation.y=Math.atan2(-l.nx,-l.nz);
-    lamp.position.set(l.x,l.y,l.z);lamp.material=mats[l.side];lamp.parent=root;lamp.isPickable=false;lamp.isVisible=false;
-    meshes[l.side].push(lamp);
-  }
-  return (side:Indicating,time:number)=>{
-    const on=Math.floor(time*3)%2===0;
-    for(const s of ['left','right'] as const)for(const lamp of meshes[s])lamp.isVisible=side===s&&on;
-  };
+/** A vehicle's lamps, found on it as drawn (the root still at the origin, facing −z) once per model and size. */
+function lampsOn(scene:Scene,root:TransformNode,id:string,key:string,options:LampOptions,lens:StandardMaterial|null=null):VehicleLights{
+  root.computeWorldMatrix(true);
+  const parts=root.getChildMeshes(false).filter(m=>m.getTotalVertices()>0);
+  return new VehicleLights(scene,root,id,lampLayout(key,()=>findLamps(root,parts,options)),lens);
 }
 
 /**
  * Body for other vehicles: the car model when one is loaded (scaled to the
  * collision length), otherwise simple shapes; or a cyclist on a bicycle.
  * `visible`: hidden until the road user sets off, so a waiting actor never sits in the road.
- * `signals`: which way a car is signalling now (its indicators flash), and the time to flash them by.
+ * `lamps`: what drives a car's lamps (indicators, brake, head and tail lamps): see Lamps.
  */
 export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>import('../contracts').Pose,shape:'car'|'cyclist'='car',visible:()=>boolean=()=>true,model:CarModel|null=null,length=4.3,
-  signals?:{side:()=>Indicating;time:()=>number}){
+  lamps?:Lamps){
   const root=new TransformNode(`actor-${id}`,scene);
-  let lamps:((side:Indicating,time:number)=>void)|null=null;
-  const flash=()=>{if(lamps&&signals)lamps(signals.side(),signals.time())};
+  let drive:(()=>void)|null=null;
+  const flash=()=>{if(drive&&visible())drive()};
   if(shape==='car'&&model){
     const copy=model.instantiate(root,id,colour,length);
-    if(signals){
-      // (Found on the model as drawn, before it is placed: the root still at the origin, facing −z.)
-      root.computeWorldMatrix(true);
-      const parts=root.getChildMeshes(false).filter(m=>m.getTotalVertices()>0);
-      for(const m of parts){m.computeWorldMatrix(true);m.refreshBoundingInfo({})}
-      lamps=indicatorLamps(scene,root,id,lampPlaces(root.getHierarchyBoundingVectors(true),parts));
-    }
+    if(lamps)drive=lampDriver(lampsOn(scene,root,id,`${model.spec.id}:${length}`,{vertexColours:true,highBrake:true},model.lens(copy)),lamps);
     let travelled=0,last=pose().position;
     return {
       update(){
@@ -396,7 +333,7 @@ export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>impor
   cabin.position.set(0,1.18,.25);cabin.material=mat(scene,`${id}-glass`,new Color3(.12,.14,.18));cabin.parent=root;
   const roof=CreateBox(`${id}-roof`,{width:1.62,height:.08,depth:2.0},scene);
   roof.position.set(0,1.44,.3);roof.material=paint;roof.parent=root;
-  if(shape==='car'&&signals)lamps=indicatorLamps(scene,root,id,lampPlaces({min:new Vector3(-.89,0,-length/2),max:new Vector3(.89,1.45,length/2)},[]));
+  if(shape==='car'&&lamps)drive=lampDriver(lampsOn(scene,root,id,`drawn:${length}`,{highBrake:true}),lamps);
   return {
     update(){root.setEnabled(visible());applyPose(root,pose());flash()},
     dispose:()=>root.dispose(false,true)

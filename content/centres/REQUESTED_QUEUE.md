@@ -1,8 +1,9 @@
 # Next centres to build: the ones learners asked for
 
 From the admin hub's Test Centre Requests (16 November 2026, updated 21 November: Bletchley now 2 requests; Hull and "Alvaston", Derby (Alvaston), added), matched to DVSA centres in `test-centres.json`, duplicates
-merged, and the centres already built left out (Grantham (Somerby), Hendon, Isleworth). Ordered by requests, then by the
-pass 1 evidence score, then by tests a year. Each centre: pass 2 (its evidence file), then one route (BATCH_BUILD_BRIEF).
+merged, and the centres already built left out (Grantham (Somerby), Hendon, Isleworth). Ordered by Premium requests, then by
+requests, then by the pass 1 evidence score, then by tests a year (the owner's order, 4 December 2026; until
+Practical's daily list has been read, every centre's Premium count is taken as 0). Each centre: pass 2 (its evidence file), then one route (BATCH_BUILD_BRIEF).
 
 Name matching: "Garrets Green" and "Garretts Green" are Birmingham (Garretts Green); "Yardley Test Centre" and "South
 Yardley" are Birmingham (South Yardley); "Pembroke Dock" and "Pembrokedock" one; "Enovia" and "Enfield" are Enfield (Innova

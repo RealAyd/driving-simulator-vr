@@ -9,8 +9,10 @@ import {pavementWidthAt,roadHalfWidth,sampleRoad} from './roadGeometry';
 export interface PlaceLabel{text:string;road:string|null;speedLimitMph:number|null;title:string}
 
 export function placeLabel(location:Location,x:number,z:number,previousRoad:string|null=null):PlaceLabel{
-  if(!location.placeName)return {text:'Practice street · representative, not a real place',road:null,speedLimitMph:null,
-    title:'A made-up street for practice: its layout does not reproduce a real road.'};
+  if(!location.placeName)return location.bays.length
+    ?{text:'Practice car park · representative, not a real place',road:null,speedLimitMph:null,title:'A made-up car park for practice: its layout does not reproduce a real one.'}
+    :{text:'Practice street · representative, not a real place',road:null,speedLimitMph:null,
+      title:'A made-up street for practice: its layout does not reproduce a real road.'};
   // In a junction keep the street the car came from, so the label does not flicker between arms.
   if(previousRoad&&location.junctions.some(j=>Math.hypot(x-j.position.x,z-j.position.z)<=j.radius+1)){
     const road=location.roads.find(r=>r.name===previousRoad);

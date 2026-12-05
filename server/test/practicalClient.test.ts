@@ -172,7 +172,7 @@ describe('the live Practical client (proposed contract, against a fake Practical
   it('test-centre requests with their own credential only, then cut to what the simulator may see',async()=>{
     fake.demand=[{centre:'Hendon',area:'NW9',requests:5,firstAt:'2026-11-02T08:00:00Z',lastAt:'2026-11-03T09:00:00Z',email:'x@y.z'}];
     const {premium}=setup();
-    expect(await premium.centreDemand()).toEqual([{centre:'Hendon',area:'NW9',requests:5,firstAt:'2026-11-02',lastAt:'2026-11-03'}]);
+    expect(await premium.centreDemand()).toEqual([{centre:'Hendon',area:'NW9',requests:5,premiumRequests:0,firstAt:'2026-11-02',lastAt:'2026-11-03'}]);
     expect(fake.seen.filter(r=>r.url.endsWith('/centre-demand')).at(-1)!.auth).toBe(`Bearer ${DEMAND_TOKEN}`);
     expect(await setup(client({demandToken:null})).premium.centreDemand()).toBe(null);
   });

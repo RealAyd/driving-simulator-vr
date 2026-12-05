@@ -49,6 +49,10 @@ fetch('/api/visits',{method:'POST',credentials:'same-origin',keepalive:true,head
   --accent:#2dd4bf;--accent-ink:#04201d;--accent-soft:rgba(45,212,191,.14);
   --go:#16a34a;--stop:#dc2626;--amber:#f59e0b;
   --panel:rgba(10,15,28,.6);
+  /* The driving view's panels: a little denser than --panel instead of frosted (backdrop-blurred) glass. Over a
+     picture redrawn every frame, the browser blurs what is behind each frosted panel again every frame, a
+     full-screen-sized cost on a phone's graphics processor for a blur the moving road hardly shows. */
+  --hud-glass:rgba(10,15,28,.74);
   --sl:max(10px,env(safe-area-inset-left));--sr:max(10px,env(safe-area-inset-right));--sb:max(8px,env(safe-area-inset-bottom));--st:max(8px,env(safe-area-inset-top))}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -345,18 +349,18 @@ html[data-theme="light"] .ways-dialog{background:#fff}
 @media (prefers-reduced-motion:reduce){#rotate-hint svg{animation:none}}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:10;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #hud button,#sim-canvas{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.hud-panel{position:absolute;background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:5px;pointer-events:auto;
-  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.hud-panel{position:absolute;background:var(--hud-glass);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:5px;pointer-events:auto;
+  box-shadow:0 8px 28px rgba(0,0,0,.28)}
 #hud button{border-radius:11px;padding:0 9px;font-size:12px;font-weight:600;line-height:1.1;min-height:40px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--ink)}
 #hud button:active{background:rgba(255,255,255,.16)}
 #hud-status{position:absolute;left:var(--sl);bottom:calc(var(--sb) + 100px);font-size:11px;color:var(--soft);background:var(--panel);border-radius:8px;padding:3px 8px}
 body.phone #hud-status{display:none}
 #hud-credit{position:absolute;left:50%;top:1px;transform:translateX(-50%);font-size:9px;color:#e2e8f0;opacity:.7;text-shadow:0 0 3px #000;white-space:nowrap}
-#hud-tip{position:absolute;left:50%;top:calc(var(--st) + 56px);transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 2 * (var(--sr) + 215px)));display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;background:rgba(10,15,28,.82);border:1px solid var(--accent);border-radius:14px;padding:8px 8px 8px 14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#hud-tip{position:absolute;left:50%;top:calc(var(--st) + 56px);transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 2 * (var(--sr) + 215px)));display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;background:rgba(10,15,28,.82);border:1px solid var(--accent);border-radius:14px;padding:8px 8px 8px 14px}
 #hud-tip span{flex:1}
 #hud-tip button{pointer-events:auto;flex:none;min-width:28px;min-height:28px;padding:0;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--ink);font-size:16px;line-height:1}
-#hud-task{position:absolute;left:50%;top:calc(var(--st) + 4px);transform:translateX(-50%);max-width:calc(100vw - 2 * (var(--sr) + 215px));text-align:center;font-size:13px;font-weight:500;background:rgba(10,15,28,.78);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:7px 14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.hud-pill{position:absolute;left:var(--sl);top:var(--st);font-size:12px;font-weight:700;background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 11px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#hud-task{position:absolute;left:50%;top:calc(var(--st) + 4px);transform:translateX(-50%);max-width:calc(100vw - 2 * (var(--sr) + 215px));text-align:center;font-size:13px;font-weight:500;background:rgba(10,15,28,.78);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:7px 14px}
+.hud-pill{position:absolute;left:var(--sl);top:var(--st);font-size:12px;font-weight:700;background:var(--hud-glass);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 11px}
 .hud-pill.mirror{border-color:var(--accent);color:var(--accent)}
 /* The street, in the speed panel (the top left is where the interior mirror is). */
 #hud-place{font-size:10.5px;color:#cbd5e1;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 2px}
@@ -372,7 +376,7 @@ body.phone #hud-status{display:none}
 #hud-sound[aria-pressed="false"]{color:var(--soft)}
 #hud-fps{min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
 /* Round icon buttons on the left edge (camera). */
-#hud .hud-round{position:absolute;left:var(--sl);top:calc(var(--st) + 56px);width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:var(--panel);border:1px solid rgba(255,255,255,.12);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#hud .hud-round{position:absolute;left:var(--sl);top:calc(var(--st) + 56px);width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center;pointer-events:auto;background:var(--hud-glass);border:1px solid rgba(255,255,255,.12);color:var(--ink)}
 #hud-behind[aria-pressed="true"]{background:#0f766e;border-color:var(--accent)}
 .hud-pill.behind{border-color:#fbbf24;color:#fbbf24}
 #hud-tilt{display:none;align-items:center;gap:6px}
@@ -407,7 +411,10 @@ body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-ce
 
 .dp-head{padding-right:34px}
 #hud #decision-panel .dp-minimise{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px}
-#skip-ahead{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer;z-index:5}
+#skip-ahead,#watch-bar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5}
+#skip-ahead,#watch-bar .hud-panel{padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer}
+#watch-bar{display:flex;gap:10px}#watch-bar[hidden]{display:none}#watch-bar .hud-panel{position:static}
+#watch-speed{font-variant-numeric:tabular-nums}#watch-speed[aria-pressed="true"]{background:#0f766e;border-color:var(--accent)}
 #skip-fade{position:absolute;inset:0;background:#05070d;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}#skip-fade.on{opacity:1}
 #decision-expand{position:absolute;left:var(--sl);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:0 14px 14px 0;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 #decision-expand[hidden]{display:none}
@@ -611,6 +618,21 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 .map-key{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:12.5px;color:#292524}
 .map-key b{display:inline-block;min-width:1.6em}
 .map-key .key-minor b{color:#ea580c}.map-key .key-serious b{color:#dc2626}.map-key .key-dangerous b{color:#7f1d1d}
+#hud-bay{position:absolute;left:50%;top:calc(var(--st) + 52px);transform:translateX(-50%);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;
+  padding:6px 14px;border-radius:999px;background:rgba(180,110,10,.9);color:#fff;border:1px solid rgba(255,255,255,.25)}
+#hud-bay.good{background:rgba(22,150,80,.92)}
+/* Behind the car (no interior mirror to keep clear): the task under the top bar and the view label, not between them. */
+body.behind #hud-task{top:calc(var(--st) + 52px);max-width:calc(100vw - 2 * (var(--sr) + 64px))}
+body.behind #hud-bay{top:calc(var(--st) + 98px)}
+/* The instructor's reference point (bay parks): under the bay reading, amber like its marks in the world. */
+#hud-ref{position:absolute;left:50%;top:calc(var(--st) + 94px);transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;
+  padding:6px 14px;border-radius:999px;background:rgba(245,178,18,.95);color:#1f1500;border:1px solid rgba(255,255,255,.35)}
+#hud-bay[hidden]+#hud-ref{top:calc(var(--st) + 52px)}
+body.behind #hud-ref{top:calc(var(--st) + 140px)}body.behind #hud-bay[hidden]+#hud-ref{top:calc(var(--st) + 98px)}
+/* Watch: the sim drives; the driving controls are not used meanwhile. */
+body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-buttons,body.watching #signal-buttons{display:none!important}
+#hud-turn{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:14px 30px;border-radius:999px;background:rgba(22,150,80,.94);color:#fff;
+  font:800 26px/1.1 system-ui,sans-serif;pointer-events:none;z-index:5}
 #hud-flash{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:150px;height:150px;display:grid;place-items:center;
   background:#d4202a;color:#fff;font:900 40px/1 system-ui,sans-serif;letter-spacing:.04em;border:6px solid #fff;outline:3px solid #d4202a;
   clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);z-index:5;pointer-events:none}
@@ -662,17 +684,20 @@ a.wide-link svg{vertical-align:-3px;margin-right:6px}
 #screen-start.sheet .detail-main,#screen-start.sheet .detail-side{display:contents}
 #screen-start.sheet #exercise-back{order:1;align-self:flex-start}#screen-start.sheet #exercise-title{order:2;margin:0!important}
 #screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
-#screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
-#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet #words-briefing{order:9;align-self:flex-start}
+#screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice,#screen-start.sheet #start-watch{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
+#screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet .brief-links{order:9}
 #screen-start.sheet #drive-settings{order:10}
-#screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}#screen-start.sheet #briefing-more{order:8;align-self:flex-start;margin-top:-4px}
-#screen-start:not(.sheet) #briefing-more,#exercise-briefing.open+#briefing-more{display:none}
+.brief-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+/* Closed: the heading and the first three lines of the first paragraph; More opens the rest. */
+#screen-start.sheet #exercise-briefing:not(.open)>:nth-child(n+3){display:none}
+#screen-start.sheet #exercise-briefing:not(.open)>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+#screen-start:not(.sheet) #briefing-more{display:none}
 @media (orientation:landscape) and (max-height:560px){
   #screen-start.sheet{place-items:stretch end}
   #screen-start.sheet .card{width:min(420px,52vw);max-height:none;height:100%;border-radius:22px;margin:0}
 }
 .run-modes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
-.drive-settings>summary{font-weight:600}
+.drive-settings>summary{font-weight:600;gap:12px}
 /* Next up: one obvious thing to do, at the top of Home. */
 .next-up{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:14px;padding:14px 16px!important;border-radius:16px;border:none!important;background:var(--accent)!important;color:var(--accent-ink)!important;text-align:left}
 .next-up-txt{display:grid;gap:2px;min-width:0}.next-up-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}.next-up-txt b{font-size:16px}
@@ -1005,11 +1030,12 @@ start();
           <div id="lesson-list" class="lesson-list" role="list" hidden></div>
           <button id="lesson-back" type="button" class="link" hidden>← All lessons</button>
           <div id="exercise-briefing" class="briefing-box"></div>
-          <button id="briefing-more" type="button" class="link">More</button><button id="words-briefing" type="button" class="link">What do these words mean?</button>
+          <div class="brief-links"><button id="briefing-more" type="button" class="link">More</button><button id="words-briefing" type="button" class="link">What do these words mean?</button></div>
         </div>
         <div class="detail-side">
       <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
           <button id="start-practice" class="primary" type="button">Start practice</button>
+          <button id="start-watch" type="button" class="wide" hidden>Watch first</button>
           <p id="session-note" class="unit session-note" hidden></p>
           <p id="pad-screen-status" class="unit" role="status" hidden></p>
       <div id="intro-option" class="intro-option" hidden>
@@ -1288,6 +1314,10 @@ start();
   <div id="hud-status"></div>
   <div id="hud-credit" hidden></div>
   <div id="hud-task" role="status" aria-live="polite" hidden></div>
+  <div id="hud-bay" class="hud-pill" role="status" hidden></div>
+  <div id="hud-ref" class="hud-pill" role="status" hidden></div>
+  <div id="watch-bar" hidden><button id="watch-speed" class="hud-panel" type="button" aria-pressed="false">2×</button><button id="watch-skip" class="hud-panel" type="button">Your turn <span aria-hidden="true">››</span></button></div>
+  <div id="hud-turn" role="status" hidden>Your turn</div>
   <button id="skip-ahead" class="hud-panel" type="button" hidden>Skip ahead <span aria-hidden="true">››</span></button>
   <div id="skip-fade" aria-hidden="true" hidden></div>
   <div id="hud-tip" role="status" aria-live="polite" hidden><span id="hud-tip-text"></span><button id="hud-tip-close" type="button" aria-label="Close the tip">×</button></div>

@@ -8,6 +8,11 @@ const $=<T extends HTMLElement>(id:string)=>{
   return el as T;
 };
 
+/** Sets an element's text only when it differs (a write, even of the same text, makes the browser lay the page out again). */
+export function setText(el:HTMLElement,text:string):void{
+  if(el.textContent!==text)el.textContent=text;
+}
+
 /** DOM overlays and HUD. Reads simulation state; never changes scoring. */
 export class Hud{
   private readonly speed=$('hud-speed');
@@ -28,9 +33,16 @@ export class Hud{
 
   private readonly gear=$('hud-gear');
 
+  /** What `update` last wrote (it runs every frame: the page is changed only when something shown changes). */
+  private shown='';
+
   update(speedMps:number,reverse:boolean,indicator:IndicatorState,lit:boolean,fps:number):void{
-    this.speed.textContent=String(Math.round(mpsToMph(Math.abs(speedMps))));
-    this.gear.textContent=reverse?'R':'D';
+    const speed=Math.round(mpsToMph(Math.abs(speedMps))),rate=Math.round(fps);
+    const key=`${speed}|${reverse}|${indicator}|${lit}|${rate}`;
+    if(key===this.shown)return;
+    this.shown=key;
+    setText(this.speed,String(speed));
+    setText(this.gear,reverse?'R':'D');
     // The signal buttons show the active state: amber while on, bright while lit.
     const l=this.left.parentElement!,r=this.right.parentElement!;
     l.classList.toggle('lit',indicator==='left'&&lit);
@@ -39,7 +51,7 @@ export class Hud{
     r.classList.toggle('armed',indicator==='right');
     l.setAttribute('aria-pressed',String(indicator==='left'));
     r.setAttribute('aria-pressed',String(indicator==='right'));
-    this.fps.textContent=`${Math.round(fps)} fps`;
+    setText(this.fps,`${rate} fps`);
   }
 
   private readonly limit=$('hud-limit');

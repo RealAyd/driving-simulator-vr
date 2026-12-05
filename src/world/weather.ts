@@ -5,6 +5,7 @@ import {
 import type {QualityProfile} from '../engine/quality';
 import type {Lamp} from './streetscape';
 import {groundAt} from '../engine/babylonAdapter';
+import {setVehicleSky,type SkyLook} from '../assets/vehicleFinish';
 
 /**
  * Driving conditions: day or night, dry or rain (driving tests run in both). Cheap enough for any phone: the light
@@ -34,8 +35,9 @@ export function conditionsFromName(name:string|null|undefined):Conditions{
 }
 
 interface Look{sky:Color3;fog:Color3;fogStart:number;fogEnd:number;hemi:number;hemiColour:Color3;ground:Color3;sun:number;sunColour:Color3;exposure:number;skyGlow:Color3}
+// (By day the sky and sun add up to just under 1 on level ground: more is clamped away, and shadows no longer show.)
 const LOOKS:Record<TimeOfDay,Look>={
-  day:{sky:new Color3(.76,.83,.88),fog:new Color3(.76,.83,.88),fogStart:180,fogEnd:650,hemi:.68,hemiColour:new Color3(.86,.92,1),ground:new Color3(.42,.43,.4),sun:1.05,sunColour:new Color3(1,.96,.88),exposure:1.12,skyGlow:Color3.White()},
+  day:{sky:new Color3(.76,.83,.88),fog:new Color3(.76,.83,.88),fogStart:180,fogEnd:650,hemi:.5,hemiColour:new Color3(.86,.92,1),ground:new Color3(.5,.5,.47),sun:.85,sunColour:new Color3(1,.96,.88),exposure:1.16,skyGlow:Color3.White()},
   dusk:{sky:new Color3(.62,.52,.5),fog:new Color3(.55,.5,.52),fogStart:120,fogEnd:520,hemi:.42,hemiColour:new Color3(.8,.78,.9),ground:new Color3(.3,.28,.3),sun:.45,sunColour:new Color3(1,.7,.5),exposure:1.2,skyGlow:new Color3(.75,.62,.62)},
   night:{sky:new Color3(.04,.05,.09),fog:new Color3(.05,.06,.09),fogStart:40,fogEnd:260,hemi:.3,hemiColour:new Color3(.55,.62,.85),ground:new Color3(.18,.18,.2),sun:.1,sunColour:new Color3(.6,.7,1),exposure:1.6,skyGlow:new Color3(.08,.09,.15)}
 };
@@ -80,6 +82,13 @@ function glows(name:string,scene:Scene,list:readonly Glow[],colour:Color3):Mesh{
   return mesh;
 }
 
+/** The sky and street the vehicles' paint and glass reflect, by the time of day (vehicleFinish). */
+const VEHICLE_SKY:Record<TimeOfDay,SkyLook>={
+  day:{zenith:new Color3(.42,.6,.84),horizon:new Color3(.86,.9,.93),houses:new Color3(.42,.34,.3),ground:new Color3(.3,.3,.31),lamps:false},
+  dusk:{zenith:new Color3(.33,.31,.45),horizon:new Color3(.74,.6,.55),houses:new Color3(.2,.17,.17),ground:new Color3(.15,.14,.15),lamps:true},
+  night:{zenith:new Color3(.015,.02,.04),horizon:new Color3(.05,.055,.08),houses:new Color3(.025,.025,.03),ground:new Color3(.025,.025,.03),lamps:true}
+};
+
 export class Weather{
   private conditions:Conditions=DAY;
   private pools:Mesh|null=null;
@@ -119,6 +128,9 @@ export class Weather{
     const dome=scene.getMeshByName('sky-dome'),skyMaterial=scene.getMaterialByName('sky-dome') as StandardMaterial|null;
     if(dome)dome.isVisible=!overcast;
     if(skyMaterial)skyMaterial.emissiveColor=look.skyGlow;
+    // What the vehicles' paint and glass reflect: this sky over the street (overcast and darker in rain).
+    const reflected=VEHICLE_SKY[conditions.time];
+    setVehicleSky(scene,wet?{...reflected,zenith:grey(reflected.zenith,.85).scale(conditions.time==='day'?1.1:1),horizon:grey(reflected.horizon,.7).scale(.9)}:reflected);
     // A wet road: darker and shinier (the sky and lamps catch in it); pavements a little darker.
     for(const [name,dark,shine] of [['tarmac',.72,.38],['pavement',.82,.2],['kerb',.85,.15]] as const){
       const m=scene.getMaterialByName(name) as StandardMaterial|null;
@@ -128,9 +140,10 @@ export class Weather{
       m.specularColor=wet?new Color3(shine,shine,shine):base.specular.clone();
       m.specularPower=wet?48:base.power;
     }
-    // Traffic's head and tail lamps glow after dark (their own colours).
+    // Traffic's head and tail lamps glow after dark (their own colours; the lamps' glow round them is drawn by each
+    // vehicle's VehicleLights).
     for(const m of scene.materials){
-      if(!(m instanceof StandardMaterial)||!/^(Light|Red light|Back light)$/.test(m.name))continue;
+      if(!(m instanceof StandardMaterial)||!/^(Light|Red light|Back light|vehicle-part-headlamp|vehicle-part-taillamp|vehicle-destination)$/.test(m.name))continue;
       const base=this.remember(m);
       m.emissiveColor=conditions.time==='day'?base.emissive.clone():base.diffuse.scale(conditions.time==='night'?.95:.5);
     }

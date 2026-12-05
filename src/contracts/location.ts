@@ -208,6 +208,24 @@ export const PlacedModelSchema=z.object({
   replacesBlock:z.string().optional()
 }).strict();
 
+/**
+ * A marked parking bay (a car park): a rectangle `width` across and `depth` deep, with white lines down both sides and
+ * across the back. `headingDeg` (clockwise from north) points from the bay's open end, on the aisle, to its back.
+ * The bay parking drills use them (src/test/manoeuvres.ts); a car parked in one is a `parked-vehicle` block.
+ */
+export const BaySchema=z.object({
+  id:z.string().min(1),
+  /** The middle of the bay. */
+  position:point,
+  headingDeg:z.number(),
+  width:z.number().min(2).max(4).default(2.4),
+  depth:z.number().min(4).max(7).default(4.8),
+  /** A blue badge bay (wider margins painted, the wheelchair sign on the ground). */
+  kind:z.enum(['standard','disabled']).default('standard'),
+  /** The bay the drills use first, when it is free. */
+  practice:z.boolean().default(false)
+}).strict();
+
 export const HouseStyle=z.enum(['terrace','semi','semi-bay','detached']);
 export const HousePalette=z.enum(['red-brick','brown-brick','buff-brick','render-cream','render-white']);
 
@@ -279,6 +297,7 @@ export const LocationSchema=z.object({
    */
   streetParking:z.number().min(0).max(1).default(0),
   models:z.array(PlacedModelSchema).default([]),
+  bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),
   spawn:z.object({position:point,headingDeg:z.number(),roadId:z.string()}).strict()
 }).strict().superRefine((location,ctx)=>{
@@ -300,6 +319,7 @@ export const LocationSchema=z.object({
 export type Location=z.infer<typeof LocationSchema>;
 export type Road=z.infer<typeof RoadSchema>;
 export type Block=z.infer<typeof BlockSchema>;
+export type Bay=z.infer<typeof BaySchema>;
 export type Crossing=z.infer<typeof CrossingSchema>;
 export type Junction=z.infer<typeof JunctionSchema>;
 export type SignalGroup=z.infer<typeof SignalGroupSchema>;
