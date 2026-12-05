@@ -327,15 +327,24 @@ export class Traffic implements SimModule{
     // (Salisbury 2, the Castle Road roundabout: waiting at its give way line, inside the circle).)
     // (Along a stretch from a to b, the first point (as a share of it, from `from` on) inside a circle: where the stretch
     // crosses into one, or `from` itself in one it starts in. Infinity: none.)
+    // (The stretch is the road's line; the car drives its lane, off to the side of it by its offset, so its body is in
+    // the circle that much before the line is: the circle is widened by it. Not where the car is already within that
+    // width of it (going by its edge, or out of it): there, by the circle itself. Stopped where the line came in, it
+    // stood just inside, waiting at the Castle Road give way line in Salisbury 2.)
+    const off=Math.abs(d.lat);
+    const cross=(a:Vec2,dx:number,dz:number,l2:number,c:Vec2,r:number)=>{
+      const fx=a.x-c.x,fz=a.z-c.z,k=fx*fx+fz*fz-r*r,h=fx*dx+fz*dz,disc=h*h-l2*k;
+      if(disc<0||l2===0)return k<0?{u0:-Infinity,u1:Infinity}:null;
+      return {u0:(-h-Math.sqrt(disc))/l2,u1:(-h+Math.sqrt(disc))/l2};
+    };
     const entry=(a:Vec2,b:Vec2,from:number)=>{
       let t=Infinity;
       const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz;
       for(const c of zones){
-        const fx=a.x-c.x,fz=a.z-c.z,k=fx*fx+fz*fz-c.radius*c.radius,h=fx*dx+fz*dz,disc=h*h-l2*k;
-        if(disc<0||l2===0){if(k<0)t=Math.min(t,from);continue}
-        const u0=(-h-Math.sqrt(disc))/l2,u1=(-h+Math.sqrt(disc))/l2;
-        if(u1<from||u0>1)continue;
-        t=Math.min(t,Math.max(u0,from));
+        let u=cross(a,dx,dz,l2,c,c.radius+off);
+        if(u&&u.u0<from&&from<u.u1)u=cross(a,dx,dz,l2,c,c.radius);
+        if(!u||u.u1<from||u.u0>1)continue;
+        t=Math.min(t,Math.max(u.u0,from));
       }
       return t;
     };
