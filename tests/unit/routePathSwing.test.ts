@@ -73,3 +73,24 @@ describe('lane path out of a right turn',()=>{
     expect(zAt(path,35)+101.5).toBeGreaterThan(1.8-.01);
   });
 });
+
+describe('lane path off a mini-roundabout',()=>{
+  // North to a mini-roundabout (its middle at z = -50), left onto a road west from its edge.
+  const north=road('north',[{x:0,z:0},{x:0,z:-44}]),west=road('west',[{x:-6,z:-50},{x:-200,z:-50}]);
+  const legs=[{road:north,dir:1 as const,from:0,to:44},{road:west,dir:1 as const,from:0,to:194}];
+  const mini={position:{x:0,z:-50},radius:8,discDiameter:2};
+
+  it('eases off the way round into the road out: no kink at the end of it',()=>{
+    const path=routeLanePath(legs,[],[mini]);
+    let sharpest=0;
+    for(let i=1;i<path.length-1;i++){
+      const a=path[i-1]!,b=path[i]!,c=path[i+1]!;
+      // (From halfway round on: the way out.)
+      if(b.x>-3||Math.hypot(b.x,b.z+50)>20)continue;
+      const turn=Math.abs(Math.atan2((b.x-a.x)*(c.z-b.z)-(b.z-a.z)*(c.x-b.x),(b.x-a.x)*(c.x-b.x)+(b.z-a.z)*(c.z-b.z)));
+      sharpest=Math.max(sharpest,turn);
+    }
+    // (Before: about 75 degrees at once where the way round met the road out.)
+    expect(sharpest).toBeLessThan(.6);
+  });
+});

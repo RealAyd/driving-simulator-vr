@@ -45,6 +45,34 @@ function crossing(a:Vec2,b:Vec2,c:Vec2,d:Vec2):Vec2|null{
 /** How far beyond the end of one lane, or before the start of the next, their crossing is used for a corner (m). */
 const CROSSING_REACH=4;
 
+/** Off a mini-roundabout: the way round ends going round the disc, and the road out leaves at an angle to that (as
+ * much as a right angle, more where the road is mapped from a point beside the ring), so the last LEAVE_MINI metres
+ * of the way round are eased into the road out instead of a kink at the end of it. Through the kink the car ran wide,
+ * onto the pavement beside the exit. */
+const LEAVE_MINI=4;
+/** How far the car's middle keeps from a mini-roundabout's painted disc's edge while easing out (metres; a little
+ * inside how far the way round keeps, miniRoundabout.ts). */
+const DISC_ROOM=2.3;
+function leaveMini(m:MiniRoundabout,round:Vec2[],to:Vec2|undefined,onRoad?:(x:number,z:number)=>boolean):Vec2[]{
+  const end=round.at(-1);
+  if(!to||!end||round.length<4)return round;
+  let k=round.length-1;
+  while(k>round.length/2&&Math.hypot(round[k]!.x-end.x,round[k]!.z-end.z)<LEAVE_MINI)k--;
+  const from=round[k]!,eased:Vec2[]=[];
+  for(let n=1;n<6;n++){const t=n/6,u=1-t;eased.push({x:u*u*from.x+2*u*t*end.x+t*t*to.x,z:u*u*from.z+2*u*t*end.z+t*t*to.z})}
+  // (Clear of the painted disc as the way round is, and with the car's whole width on the carriageway where that is
+  // known.)
+  const clear=Math.min(m.discDiameter/2+DISC_ROOM,...round.slice(k).map(p=>Math.hypot(p.x-m.position.x,p.z-m.position.z)))-.05;
+  const pts=[from,...eased,to];
+  const fits=pts.every((p,i)=>{
+    if(Math.hypot(p.x-m.position.x,p.z-m.position.z)<clear)return false;
+    if(!onRoad)return true;
+    const n=pts[Math.min(i+1,pts.length-1)]!,o=pts[Math.max(i-1,0)]!,dx=n.x-o.x,dz=n.z-o.z,l=Math.hypot(dx,dz)||1;
+    return onRoad(p.x,p.z)&&onRoad(p.x-dz/l*HALF_WIDTH,p.z+dx/l*HALF_WIDTH)&&onRoad(p.x+dz/l*HALF_WIDTH,p.z-dx/l*HALF_WIDTH);
+  });
+  return fits?[...round.slice(0,k+1),...eased]:round;
+}
+
 /** Turning right by more than this at the end of a leg (radians) takes the right-hand lane of a one-way road. */
 const RIGHT_TURN=.5;
 
@@ -204,7 +232,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
         for(const p of kept)if(!onRing(ring,p,.5)&&p!==next)out.push({x:p.x,z:p.z});
         continue;
       }
-      if(mini)out.push(...aroundMini(mini,prev,start,TIGHTEST_TURN));
+      if(mini)out.push(...leaveMini(mini,aroundMini(mini,prev,start,TIGHTEST_TURN),to,onRoad));
       else out.push(...curve(prev,start,from,to));
     }
     for(const p of kept)out.push({x:p.x,z:p.z});
