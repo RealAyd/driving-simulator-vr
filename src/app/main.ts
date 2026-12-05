@@ -41,6 +41,7 @@ import {Soundscape,type RoadUserSound} from '../audio/soundscape';
 import {Traffic} from '../actors/traffic';
 import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
+import {registerCorridor} from '../experiments/corridorMask';
 import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {SHOW_ME,TELL_ME,pick,tellMeChoices,type ShowMeQuestion,type TellMeQuestion} from '../test/vehicleChecks';
 import {CAR_CONTROLS,CarControls,type CarControlId} from '../vehicle/carControls';
@@ -297,9 +298,14 @@ export async function boot():Promise<void>{
 
   const canvas=byId<HTMLCanvasElement>('sim-canvas');
   const quality=pickQualityProfile(location.search,matchMedia('(pointer: coarse)').matches,innerWidth);
+  const tilesWanted=new URLSearchParams(location.search).get('tiles')==='1';
+  let backdrop:import('../experiments/tilesBackdrop').TilesBackdrop|null=null;
   let engine:Engine;
   try{
-    engine=new Engine(canvas,quality.antialias,{stencil:true,preserveDrawingBuffer:false},true);
+    // (?tiles=1, an experiment: Google's 3D tiles beyond the built world need 64-bit matrices, and the plug-in that
+    // cuts the built world to its strip is registered before any material is made.)
+    if(tilesWanted)registerCorridor();
+    engine=new Engine(canvas,quality.antialias,{stencil:true,preserveDrawingBuffer:false,useHighPrecisionMatrix:tilesWanted},true);
   }catch(error){
     session.fail('This browser could not start 3D graphics (WebGL). Try an up-to-date Chrome, Edge, Safari or Firefox.');
     throw error;
@@ -366,6 +372,7 @@ export async function boot():Promise<void>{
     scenery=[];streets=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
     shadows?.dispose();shadows=null;
+    backdrop?.dispose();backdrop=null;
     world.dispose();
     place=locations.get(id)!;
     settleStart(place);
@@ -3147,6 +3154,28 @@ export async function boot():Promise<void>{
     session.to('running');clock.resume();canvas.focus();
   };
   /** A decision route chosen: its scene is built and shown, ready to start. */
+  // Experiment (?tiles=1): the real place beyond the built strip, from Google's 3D tiles (src/experiments/).
+  const startBackdrop=async(route:DecisionRoute)=>{
+    backdrop?.dispose();backdrop=null;
+    const key=paidAccess.mapsKey,at=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(place.description??'');
+    const path=decisionPath(place,route,[...kerbCars,...furniture]);
+    if(!key||!at||!path)return;
+    let credit=document.getElementById('tiles-backdrop-credit');
+    if(!credit){
+      const box=document.createElement('div');
+      box.style.cssText='position:fixed;left:calc(env(safe-area-inset-left,0px) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 4px);z-index:5;display:flex;align-items:center;gap:6px;font-size:10px;color:#f1f5f9;text-shadow:0 0 3px #000;pointer-events:none;white-space:nowrap';
+      const logo=document.createElement('img');logo.src='https://maps.gstatic.com/mapfiles/api-3/images/google_white5_hdpi.png';logo.alt='Google';logo.height=12;
+      credit=document.createElement('span');credit.id='tiles-backdrop-credit';
+      box.append(logo,credit);document.body.append(box);
+    }
+    const here=place;
+    const {TilesBackdrop}=await import('../experiments/tilesBackdrop');
+    if(place!==here)return;
+    const half=Number(new URLSearchParams(location.search).get('tilesStrip'))||45;
+    const error=Number(new URLSearchParams(location.search).get('tilesError'))||(quality.id==='phone'?32:20);
+    backdrop=new TilesBackdrop(scene,camera,{key,origin:{lat:Number(at[1]),lon:Number(at[2])},path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?1200:2000,credit});
+    (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
+  };
   const openDecision=async(route:DecisionRoute)=>{
     decisionAsked=null;
     // (No label: the scene's own name, which the pack is checked against.)
@@ -3154,6 +3183,7 @@ export async function boot():Promise<void>{
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
     if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
+    if(id&&tilesWanted)void startBackdrop(route);
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{
     const route=DECISION_ROUTES.find(r=>r.id===b.dataset['decisionRoute']);
@@ -3386,6 +3416,7 @@ export async function boot():Promise<void>{
       showBuildingSigns();
     }
     shadows?.follow(pose.position.x,pose.position.z,dt,frameNo);
+    backdrop?.update();
     scene.render();
     perfOverlay?.end();
   });
