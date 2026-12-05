@@ -43,8 +43,11 @@ export const CAR_MODELS={
   'batch-b-compact-hatchback':{id:'batch-b-compact-hatchback',url:'assets/models/vehicles/batch-b-compact-hatchback.glb',parkedUrl:'assets/models/vehicles/batch-b-compact-hatchback-parked.glb',paintMaterial:'Body',roofMaterial:'Body.01',yawOffset:Math.PI,wheelLoopMetres:8.04,length:4.55,width:2.16,height:1.5,parkedLength:4},
   'batch-b-saloon':{id:'batch-b-saloon',url:'assets/models/vehicles/batch-b-saloon.glb',parkedUrl:'assets/models/vehicles/batch-b-saloon-parked.glb',paintMaterial:'Body',yawOffset:Math.PI,wheelLoopMetres:8.04,length:5.04,width:1.98,height:1.5,parkedLength:4.6},
   // Parked only (2026-10-20): the large saloon (uk_car_01) and the pickup (uk_car_07), for variety on drives.
-  'batch-b-large-saloon':{id:'batch-b-large-saloon',parkedUrl:'assets/models/vehicles/batch-b-large-saloon-parked.glb',paintMaterial:'Body',yawOffset:Math.PI,length:5.24,width:1.98,height:1.47,parkedLength:4.9},
-  'batch-b-pickup':{id:'batch-b-pickup',parkedUrl:'assets/models/vehicles/batch-b-pickup-parked.glb',paintMaterial:'Body',yawOffset:Math.PI,length:5.69,width:2.26,height:1.87,parkedLength:5.3},
+  // Since 5 Dec 2026 both are drawn with the saloon's parked model: only heavily simplified copies of their own are in
+  // the repository, and they read as crumpled blocks. Their sizes (and so every parked car's place and collision box)
+  // are unchanged; their own models return when rebuilt from the owner's pack.
+  'batch-b-large-saloon':{id:'batch-b-large-saloon',parkedUrl:'assets/models/vehicles/batch-b-saloon-parked.glb',paintMaterial:'Body',yawOffset:Math.PI,length:5.24,width:1.98,height:1.47,parkedLength:4.9},
+  'batch-b-pickup':{id:'batch-b-pickup',parkedUrl:'assets/models/vehicles/batch-b-saloon-parked.glb',paintMaterial:'Body',yawOffset:Math.PI,length:5.69,width:2.26,height:1.87,parkedLength:5.3},
   // The new set (2026-10-23, tried with ?cars=new; tools/assets/build-v2-vehicles.mjs), CC-BY 4.0: Peugeot 208 low
   // poly by muha692, Generic passenger car pack by Comrade1280, Mercedes-Benz Sprinter 2006 by Max (Sketchfab).
   // Real sizes, facing −Z; the pack's wheels turn (one turn per clip). Bodies painted by the app (badges and
@@ -157,11 +160,9 @@ export function activeVehicleSet():VehicleSet{return vehicleSet}
 
 const SETS:Record<VehicleSet,{road:CarModelId[];kerb:CarModelId[]}>={
   mixed:{road:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-saloon','v2-pickup'],
-    kerb:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','v2-pickup']},
+    kerb:['v2-peugeot-208','batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','batch-b-large-saloon','v2-pickup']},
   current:{road:['batch-b-compact-hatchback','batch-b-saloon'],
-    // The large saloon is left out of the kerb (4 Dec 2026): only its heavily simplified copy is in the repository,
-    // and it reads as a crumpled block. It returns when rebuilt from the owner's pack.
-    kerb:['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon']},
+    kerb:['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-saloon','batch-b-large-saloon']},
   // The Kenney Car Kit (?cars=kenney): the owner's look at a stylised set; the van parked only.
   kenney:{road:['kenney-hatchback','kenney-saloon','kenney-suv','kenney-estate','kenney-people-carrier','kenney-taxi'],
     kerb:['kenney-hatchback','kenney-hatchback','kenney-saloon','kenney-saloon','kenney-suv','kenney-estate','kenney-people-carrier','kenney-van']},
