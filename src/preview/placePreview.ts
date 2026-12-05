@@ -102,7 +102,9 @@ export class PlacePreview{
     Matrix.FromArray(ecefToLocalMatrix(at)).decompose(g.scaling,g.rotationQuaternion,g.position);
     let touched=false;
     canvas.addEventListener('pointerdown',()=>{touched=true},{once:true});
-    const isTile=(m:AbstractMesh)=>m.isEnabled()&&m.isDescendantOf(g);
+    // Ground is read only off detailed tiles: a coarse tile is a flat slab across many kilometres, which can sit
+    // hundreds of metres below the real ground and would put the camera under it (an empty sky).
+    const isTile=(m:AbstractMesh)=>m.isEnabled()&&m.isDescendantOf(g)&&m.getBoundingInfo().boundingBox.extendSizeWorld.length()<1000;
     const down=new Ray(new Vector3(0,3000,0),new Vector3(0,-1,0),4000);
     let ground:number|null=null;
     engine.runRenderLoop(()=>{
