@@ -1,9 +1,14 @@
-import {describe,expect,it} from 'vitest';
+import {afterAll,beforeAll,describe,expect,it,vi} from 'vitest';
 import {centreName,centreOf,cleanName,pointsOf,tally,weekStart} from '../src/board.js';
 import {loadConfig} from '../src/config.js';
 import {OutboxMailer,fakeIdentities,fakeStripe} from '../src/providers.js';
 import {Service} from '../src/service.js';
 import {MemoryStore,type Drive} from '../src/store.js';
+
+// A fixed midweek noon: drives are made "minutes ago", and a run just after midnight (or early on a Monday) would
+// otherwise put them on two days (or in two weeks) and change the daily cap's count.
+beforeAll(()=>{vi.useFakeTimers({toFake:['Date'],now:new Date('2026-11-18T12:00:00Z')})});
+afterAll(()=>{vi.useRealTimers()});
 
 let n=0;
 const mock=(owner:string,minutesAgo:number,passed:boolean,driving:number,p:Partial<Drive>={}):Drive=>({id:`d${++n}`,accountId:owner,owner,kind:'test',
