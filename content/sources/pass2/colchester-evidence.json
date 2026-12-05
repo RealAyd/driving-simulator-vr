@@ -1,0 +1,1826 @@
+{
+  "centre": "Colchester",
+  "status": "ok",
+  "centre_position": {
+    "lat": 51.87212,
+    "lon": 0.92817
+  },
+  "address_checked": "2026-12-05",
+  "address": "Grange Way, Colchester CO2 8HF",
+  "address_note": "gov.uk's find-driving-test-centre page opened but its postcode search could not be run from this machine (it gave back the empty form). Address taken from DVSA's centre data as quoted on passrates.uk (DVSA find a driving test centre, captured 2026-05-12, OGL; car tests offered) and matched by two local driving schools' pages (Mutlows, October 2025; Costello's, with 2025-26 pass rates), which both give Grange Way, CO2 8HF; pass 1 records 9,977 tests in 2024-25, so the centre is open here. The postcode centroid (51.872116, 0.928174, postcodes.io) is the position given. OpenStreetMap has the building itself (way/352587533, government=driving_test_centre) 53 m north-east of that position, between Grange Way (way/32668807) and an unnamed access road (way/32985947) that leaves Grange Way on its west side 300 m south of Whitehall Road: same site, matches. Every free route list (s1) starts with 'DTC left, Grange Way, end of road left, Whitehall Road', which fits this site. Recheck on gov.uk when the search can be run.",
+  "searches": [
+    "\"Colchester driving test\" route Grange Way roundabout tips instructor",
+    "Colchester driving test centre mock test route video Whitehall Road Old Heath",
+    "Colchester driving test reddit OR forum \"Old Heath\" OR \"Mersea Road\" OR \"Southway\" passed my test (no results)",
+    "Colchester driving test centre tips roundabouts \"Grange Way\" instructor Colchester driving school"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz",
+      "url": "https://www.drivingtesttips.biz/colchester-driving-test-routes.html",
+      "also": [
+        "https://www.drivingtesttips.biz/colchester-driving-test-routes-6-10.html",
+        "https://www.drivingtesttips.biz/driving-test-routes/colchester-driving-test-routes-new.html",
+        "https://intensivelessons.co.uk/driving-test-routes/Essex/Colchester (routes 1 to 15, the same text: counted once)",
+        "https://www.youtube.com/watch?v=PbFUeoSnSzs and https://www.youtube.com/watch?v=L0cUkyYeDG8 (the DRIVE IN UK channel's drives of routes 1 and 8; titles and descriptions only, which repeat the lists' wording: counted once with them)"
+      ],
+      "published": "undated (routes 1-10; 11-15 marked new)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Turn-by-turn lists that all start and end at the current site on Grange Way. Read for road and junction names only; no route copied. Near the centre they name Grange Way, Whitehall Road and its mini-roundabouts with Old Heath Road and Haven Road, Old Heath Road and its lights with Military Road, Bourne Road and Wimpole Road, Abbot's Road, Mersea Road and its mini-roundabouts, Haven Road and its roundabout, Hythe Hill, Maudlyn Road, Barn Hall Avenue and Cavendish Avenue.",
+      "names": [
+        "Abberton Road",
+        "Abbot's Road",
+        "Abbot's Road / Mersea Road mini-roundabout",
+        "Adelaide Drive",
+        "Alton Drive",
+        "Avenue of Remembrance",
+        "Avon Way",
+        "Balkerne Hill",
+        "Barn Hall Avenue",
+        "Berechurch Hall Road",
+        "Berechurch Road",
+        "Bird Farm Road",
+        "Boadicea Way",
+        "Bounstead Road",
+        "Bourne Road",
+        "Bourne Road / Mersea Road junction",
+        "Brightlingsea Road",
+        "Bromley Road",
+        "Butt Road",
+        "Cambridge Road",
+        "Cavendish Avenue",
+        "Church Lane",
+        "Churchill Way",
+        "Circular Road East",
+        "Circular Road North",
+        "Circular Road South",
+        "Circular Road West",
+        "Clacton Road",
+        "Colchester Road",
+        "Colne Bank Avenue",
+        "Colne Causeway",
+        "Colne Causeway / Eastern Approach roundabout",
+        "Creffield Road",
+        "Cymbeline Way",
+        "Daniel Cole Road",
+        "Drury Road",
+        "Eastern Approach",
+        "Fingringhoe Road",
+        "Fitzwalter Road",
+        "Gainsborough Road",
+        "Glen Avenue",
+        "Grange Way",
+        "Grange Way / Whitehall Road junction",
+        "Greenstead Roundabout",
+        "Gurdon Road",
+        "Hamlet Drive",
+        "Haven Road",
+        "Haven Road / Colne Causeway / Hythe Quay roundabout",
+        "Haven Road / Whitehall Road mini-roundabout",
+        "Haye Lane",
+        "Head Gate",
+        "Head Street (Rowhedge)",
+        "Hythe Hill",
+        "Hythe Hill / Maudlyn Road mini-roundabout",
+        "Iceni Way",
+        "John Kent Avenue",
+        "Kingfisher Close",
+        "Layer Road",
+        "Layer Road double mini-roundabout",
+        "Lexden Road",
+        "Lockhart Avenue",
+        "Longridge",
+        "Magazine Farm Way",
+        "Magdalen Street",
+        "Magdalen Street / Southway roundabout",
+        "Magnolia Drive",
+        "Maldon Road",
+        "Maldon Road / Shrub End Road / Drury Road traffic lights",
+        "Maudlyn Road",
+        "Maudlyn Road / Hythe Quay mini-roundabout",
+        "Mersea Road",
+        "Mersea Road mini-roundabouts (Stansted Road, Queensland Drive, Berechurch Hall Road)",
+        "Meyrick Crescent",
+        "Military Road",
+        "Norman Way",
+        "Normandy Avenue",
+        "Old Heath Road",
+        "Old Heath Road / Abbot's Road mini-roundabout",
+        "Old Heath Road / Fingringhoe Road / Rowhedge Road junction",
+        "Old Heath Road / Military Road / Bourne Road / Wimpole Road traffic lights",
+        "Parsons Hill",
+        "Pownall Crescent",
+        "Queen Elizabeth Way",
+        "Queens Road",
+        "Queensland Drive",
+        "Rayner Road",
+        "Rectory Road (Rowhedge)",
+        "Rowhedge Road",
+        "Saint Andrew's Avenue",
+        "Salisbury Avenue",
+        "School Road (Elmstead)",
+        "Shrub End Road",
+        "Silverthorne Close",
+        "Southway",
+        "St Clare Road",
+        "St John's Street",
+        "Stanwell Street",
+        "Sussex Road",
+        "The Chantry",
+        "The Commons",
+        "The Willows",
+        "The test centre's way out on to Grange Way",
+        "Tye Road",
+        "Van Dyck Road",
+        "Victoria Road",
+        "Walnut Tree Way",
+        "Westway",
+        "Whitehall Road",
+        "Whitehall Road / Old Heath Road mini-roundabout",
+        "Wimpole Road",
+        "Wimpole Road / Magdalen Street traffic lights",
+        "Winston Avenue"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "instructor-page",
+      "author": "Mutlows Driving School",
+      "url": "https://mutlows.com/2025/10/22/mastering-the-colchester-driving-test-routes-tips-what-to-expect-in-2025/",
+      "published": "2025-10-22",
+      "read_on": "2026-12-05",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "A local school's general guide to the Colchester test (Grange Way, CO2 8HF): places it says come up regularly. General, and mostly north of the town (2 km or more from the centre).",
+      "names": [
+        "Grange Way",
+        "Greenstead Roundabout",
+        "Saint Andrew's Avenue",
+        "Cowdray Avenue",
+        "Ipswich Road",
+        "Ipswich Road retail park",
+        "A133",
+        "A12 slip roads",
+        "Parsons Heath"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "instructor-page",
+      "author": "Costello's Driving School",
+      "url": "https://www.costellosdriving.co.uk/blog/colchester-driving-test-routes",
+      "published": "undated (2025-26 pass rates)",
+      "read_on": "2026-12-05",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "A local school's guide to the Colchester test from Grange Way: roads it says tests use, and three junctions it says cause the most faults (all 3 km or more from the centre).",
+      "names": [
+        "Grange Way",
+        "Saint Andrew's Avenue (A133)",
+        "Northern Approach (A134)",
+        "Ipswich Road",
+        "Old Heath Road",
+        "Magdalen Street",
+        "Whitehall Road / Old Heath Road",
+        "Military Road / Magdalen Street",
+        "North Station roundabout",
+        "A12 / A120 Crown interchange",
+        "Albert roundabout"
+      ]
+    }
+  ],
+  "not_used": [
+    {
+      "url": "https://www.gov.uk/find-driving-test-centre",
+      "why": "opened, but the postcode search gave back the empty form; address check to repeat"
+    },
+    {
+      "url": "https://passrates.uk/centres/colchester",
+      "why": "address (from DVSA data) and pass rates only; used for the address check"
+    },
+    {
+      "url": "https://www.drivejohnsons.co.uk/test-centres/practical/essex-driving-test-centre/colchester-driving-test-centre",
+      "why": "now a general page about test centres; names no roads"
+    },
+    {
+      "url": "https://bills-wheels.co.uk/test-routes-in-colchester/",
+      "why": "403 to automated reading; left alone"
+    },
+    {
+      "url": "https://drivingtestroutes.co.uk/colchester",
+      "why": "generated route site (search result only, not opened)"
+    },
+    {
+      "url": "https://www.drivingtestroutes.co/colchester-driving-test-routes",
+      "why": "generated route site (search result only, not opened)"
+    },
+    {
+      "url": "https://driveatest.co.uk/centres/colchester/",
+      "why": "generated practice routes (search result only, not opened)"
+    },
+    {
+      "url": "https://www.steerclear.io/test-centres/colchester",
+      "why": "generated practice routes (search result only, not opened)"
+    },
+    {
+      "url": "https://www.testroutes.uk/colchester/",
+      "why": "generated practice routes (search result only, not opened)"
+    },
+    {
+      "url": "https://godriveready.com/east/colchester-driving-test-routes/",
+      "why": "generated route site (search result only, not opened)"
+    },
+    {
+      "url": "https://audrive.net/en/route/390",
+      "why": "app route listing (search result only, not opened)"
+    },
+    {
+      "url": "https://www.driving-test-centre.com/colchester-driving-test-routes.php",
+      "why": "route download site (search result only, not opened)"
+    },
+    {
+      "url": "https://drivesoon.co.uk/driving-test-route/essex/colchester-driving-test-routes.pdf",
+      "why": "route PDF from a lesson-booking site (search result only, not opened)"
+    },
+    {
+      "url": "https://www.rateddriving.com/driving-lessons/essex/colchester/tiptree/",
+      "why": "template page per pass 1; not opened"
+    },
+    {
+      "url": "https://drivingdata-uk.pages.dev/test-centres/colchester/",
+      "why": "pass rates only per pass 1"
+    },
+    {
+      "url": "https://www.myfourwheels.co.uk/locations/colchester/mock-driving-test",
+      "why": "template page per pass 1, names no roads; not opened"
+    },
+    {
+      "url": "https://drivingtestpass.pages.dev/centres/colchester",
+      "why": "template page per pass 1; not opened"
+    },
+    {
+      "url": "https://payhip.com/b/17THX",
+      "why": "paid route pack; never used"
+    }
+  ],
+  "places": [
+    {
+      "name": "Grange Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.87231,
+        "lon": 0.92895,
+        "osm": "way/32668807"
+      },
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "near_m": 47
+    },
+    {
+      "name": "Whitehall Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87652,
+        "lon": 0.93059,
+        "osm": "way/4436689"
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "near_m": 248
+    },
+    {
+      "name": "Old Heath Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.8694,
+        "lon": 0.92725,
+        "osm": "way/61687742"
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "near_m": 171
+    },
+    {
+      "name": "Military Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88371,
+        "lon": 0.90853,
+        "osm": "way/4362236"
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "near_m": 1364
+    },
+    {
+      "name": "Magdalen Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.88543,
+        "lon": 0.90932,
+        "osm": "way/4362233"
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "near_m": 1778
+    },
+    {
+      "name": "Southway",
+      "kind": "road",
+      "map": {
+        "lat": 51.88666,
+        "lon": 0.9,
+        "osm": "way/373062681"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2305
+    },
+    {
+      "name": "Maldon Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88551,
+        "lon": 0.89127,
+        "osm": "way/373396869"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2893
+    },
+    {
+      "name": "Salisbury Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.88447,
+        "lon": 0.89039,
+        "osm": "way/25554397"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2783
+    },
+    {
+      "name": "Butt Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88584,
+        "lon": 0.89464,
+        "osm": "way/78415883"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2753
+    },
+    {
+      "name": "Layer Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.85864,
+        "lon": 0.86713,
+        "osm": "way/70752934"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4450
+    },
+    {
+      "name": "Boadicea Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.875,
+        "lon": 0.87602,
+        "osm": "way/24678212"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3590
+    },
+    {
+      "name": "Berechurch Hall Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.86015,
+        "lon": 0.88666,
+        "osm": "way/32622442"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1851
+    },
+    {
+      "name": "Berechurch Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.86962,
+        "lon": 0.89469,
+        "osm": "way/66772729"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1899
+    },
+    {
+      "name": "Meyrick Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 51.87905,
+        "lon": 0.90421,
+        "osm": "way/32295520"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1756
+    },
+    {
+      "name": "Mersea Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87482,
+        "lon": 0.90808,
+        "osm": "way/61687822"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1225
+    },
+    {
+      "name": "Bourne Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87752,
+        "lon": 0.91284,
+        "osm": "way/28015522"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1213
+    },
+    {
+      "name": "Pownall Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 51.87834,
+        "lon": 0.9046,
+        "osm": "way/25898573"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1675
+    },
+    {
+      "name": "Circular Road South",
+      "kind": "road",
+      "map": {
+        "lat": 51.87805,
+        "lon": 0.89597,
+        "osm": "way/32675854"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1973
+    },
+    {
+      "name": "Circular Road West",
+      "kind": "road",
+      "map": {
+        "lat": 51.88035,
+        "lon": 0.89095,
+        "osm": "way/25554400"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2574
+    },
+    {
+      "name": "Circular Road North",
+      "kind": "road",
+      "map": {
+        "lat": 51.88178,
+        "lon": 0.89415,
+        "osm": "way/25554399"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2340
+    },
+    {
+      "name": "Circular Road East",
+      "kind": "road",
+      "map": {
+        "lat": 51.88299,
+        "lon": 0.89991,
+        "osm": "way/32259202"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2201
+    },
+    {
+      "name": "Shrub End Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87408,
+        "lon": 0.86406,
+        "osm": "way/62198667"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4410
+    },
+    {
+      "name": "Norman Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.88318,
+        "lon": 0.87363,
+        "osm": "way/177848844"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3940
+    },
+    {
+      "name": "The Commons",
+      "kind": "road",
+      "map": {
+        "lat": 51.87972,
+        "lon": 0.86958,
+        "osm": "way/62198754"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4110
+    },
+    {
+      "name": "Winston Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.87805,
+        "lon": 0.87003,
+        "osm": "way/43330683"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4050
+    },
+    {
+      "name": "Walnut Tree Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.87415,
+        "lon": 0.86916,
+        "osm": "way/43029335"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4060
+    },
+    {
+      "name": "Iceni Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.87172,
+        "lon": 0.8724,
+        "osm": "way/61693764"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3830
+    },
+    {
+      "name": "John Kent Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.86882,
+        "lon": 0.87157,
+        "osm": "way/43029340"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3900
+    },
+    {
+      "name": "Abbot's Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87049,
+        "lon": 0.92352,
+        "osm": "way/25554054"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 178
+    },
+    {
+      "name": "Creffield Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.8856,
+        "lon": 0.88763,
+        "osm": "way/31480317"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3160
+    },
+    {
+      "name": "Cambridge Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88346,
+        "lon": 0.88265,
+        "osm": "way/24677795"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3370
+    },
+    {
+      "name": "Queens Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.8851,
+        "lon": 0.88058,
+        "osm": "way/31480305"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3570
+    },
+    {
+      "name": "Victoria Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88364,
+        "lon": 0.88147,
+        "osm": "way/31480357"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3450
+    },
+    {
+      "name": "Lexden Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.8901,
+        "lon": 0.86884,
+        "osm": "way/28602963"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4540
+    },
+    {
+      "name": "Church Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.88648,
+        "lon": 0.86211,
+        "osm": "way/728079265"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4810
+    },
+    {
+      "name": "Parsons Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.88541,
+        "lon": 0.86223,
+        "osm": "way/24678092"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4760
+    },
+    {
+      "name": "Magazine Farm Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.88369,
+        "lon": 0.86602,
+        "osm": "way/42876839"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4460
+    },
+    {
+      "name": "Gainsborough Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88188,
+        "lon": 0.86957,
+        "osm": "way/24678090"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4170
+    },
+    {
+      "name": "Van Dyck Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.8815,
+        "lon": 0.86868,
+        "osm": "way/24678089"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4220
+    },
+    {
+      "name": "Daniel Cole Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.875,
+        "lon": 0.9023,
+        "osm": "way/62093334"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1806
+    },
+    {
+      "name": "Gurdon Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87305,
+        "lon": 0.90079,
+        "osm": "way/32798340"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1857
+    },
+    {
+      "name": "Haye Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.84117,
+        "lon": 0.92189,
+        "osm": "way/25751741"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3470
+    },
+    {
+      "name": "Abberton Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.83715,
+        "lon": 0.93077,
+        "osm": "way/60810831"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3890
+    },
+    {
+      "name": "Fingringhoe Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.86212,
+        "lon": 0.93349,
+        "osm": "way/61687720"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 468
+    },
+    {
+      "name": "Lockhart Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.88909,
+        "lon": 0.8763,
+        "osm": "way/730118243"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4030
+    },
+    {
+      "name": "Cymbeline Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.89609,
+        "lon": 0.88637,
+        "osm": "way/1361498840"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3920
+    },
+    {
+      "name": "Westway",
+      "kind": "road",
+      "map": {
+        "lat": 51.89451,
+        "lon": 0.89176,
+        "osm": "way/374140035"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3319
+    },
+    {
+      "name": "Balkerne Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.88847,
+        "lon": 0.89362,
+        "osm": "way/4436897"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2907
+    },
+    {
+      "name": "Head Gate",
+      "kind": "road",
+      "map": {
+        "lat": 51.88741,
+        "lon": 0.89581,
+        "osm": "way/55293146"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2794
+    },
+    {
+      "name": "St John's Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.88765,
+        "lon": 0.89909,
+        "osm": "way/373425144"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2622
+    },
+    {
+      "name": "Stanwell Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.88723,
+        "lon": 0.901,
+        "osm": "way/33491398"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2445
+    },
+    {
+      "name": "Colne Bank Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.89715,
+        "lon": 0.89364,
+        "osm": "way/43997620"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3660
+    },
+    {
+      "name": "St Clare Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.8883,
+        "lon": 0.86832,
+        "osm": "way/34517806"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4490
+    },
+    {
+      "name": "Alton Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.8883,
+        "lon": 0.87083,
+        "osm": "way/28624822"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4330
+    },
+    {
+      "name": "Fitzwalter Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88708,
+        "lon": 0.87101,
+        "osm": "way/28624730"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4260
+    },
+    {
+      "name": "The Chantry",
+      "kind": "road",
+      "map": {
+        "lat": 51.89012,
+        "lon": 0.8773,
+        "osm": "way/28624561"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4030
+    },
+    {
+      "name": "Sussex Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.89019,
+        "lon": 0.88155,
+        "osm": "way/730118393"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3780
+    },
+    {
+      "name": "Barn Hall Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.87536,
+        "lon": 0.91919,
+        "osm": "way/662825044"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 608
+    },
+    {
+      "name": "Cavendish Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.87326,
+        "lon": 0.92053,
+        "osm": "way/25712442"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 340
+    },
+    {
+      "name": "Churchill Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.87476,
+        "lon": 0.91583,
+        "osm": "way/32777280"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 885
+    },
+    {
+      "name": "Normandy Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.87386,
+        "lon": 0.91066,
+        "osm": "way/32295269"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1145
+    },
+    {
+      "name": "Bounstead Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.85419,
+        "lon": 0.88284,
+        "osm": "way/106288019"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3700
+    },
+    {
+      "name": "Rowhedge Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.86536,
+        "lon": 0.93206,
+        "osm": "way/25750811"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 468
+    },
+    {
+      "name": "Head Street (Rowhedge)",
+      "kind": "road",
+      "map": {
+        "lat": 51.85756,
+        "lon": 0.94568,
+        "osm": "way/145007635"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2020
+    },
+    {
+      "name": "Rectory Road (Rowhedge)",
+      "kind": "road",
+      "map": {
+        "lat": 51.85689,
+        "lon": 0.94215,
+        "osm": "way/145007637"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1950
+    },
+    {
+      "name": "The Willows",
+      "kind": "road",
+      "map": {
+        "lat": 51.87045,
+        "lon": 0.90508,
+        "osm": "way/32478930"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1269
+    },
+    {
+      "name": "Queensland Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.86447,
+        "lon": 0.91043,
+        "osm": "way/32770626"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1390
+    },
+    {
+      "name": "Adelaide Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.86024,
+        "lon": 0.90959,
+        "osm": "way/32777821"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1636
+    },
+    {
+      "name": "Queen Elizabeth Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.86896,
+        "lon": 0.90728,
+        "osm": "way/665959426"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1253
+    },
+    {
+      "name": "Silverthorne Close",
+      "kind": "road",
+      "map": {
+        "lat": 51.87013,
+        "lon": 0.90748,
+        "osm": "way/32487595"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1433
+    },
+    {
+      "name": "Wimpole Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88325,
+        "lon": 0.91369,
+        "osm": "way/4436691"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1364
+    },
+    {
+      "name": "Hythe Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.88458,
+        "lon": 0.92185,
+        "osm": "way/4362232"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1360
+    },
+    {
+      "name": "Maudlyn Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88377,
+        "lon": 0.92459,
+        "osm": "way/4413196"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1284
+    },
+    {
+      "name": "Haven Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87525,
+        "lon": 0.93524,
+        "osm": "way/32669379"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 582
+    },
+    {
+      "name": "Glen Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.89177,
+        "lon": 0.87078,
+        "osm": "way/28624884"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4510
+    },
+    {
+      "name": "Rayner Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87579,
+        "lon": 0.87229,
+        "osm": "way/43029373"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 3860
+    },
+    {
+      "name": "Colne Causeway",
+      "kind": "road",
+      "map": {
+        "lat": 51.88032,
+        "lon": 0.92893,
+        "osm": "way/25538033"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 904
+    },
+    {
+      "name": "Eastern Approach",
+      "kind": "road",
+      "map": {
+        "lat": 51.88296,
+        "lon": 0.93209,
+        "osm": "way/4413190"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 970
+    },
+    {
+      "name": "Avon Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.8876,
+        "lon": 0.9434,
+        "osm": "way/61692592"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1444
+    },
+    {
+      "name": "Magnolia Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.89249,
+        "lon": 0.94088,
+        "osm": "way/5731718"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2059
+    },
+    {
+      "name": "Hamlet Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.89074,
+        "lon": 0.94478,
+        "osm": "way/5782435"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2279
+    },
+    {
+      "name": "Kingfisher Close",
+      "kind": "road",
+      "map": {
+        "lat": 51.89122,
+        "lon": 0.94752,
+        "osm": "way/43539916"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2503
+    },
+    {
+      "name": "Longridge",
+      "kind": "road",
+      "map": {
+        "lat": 51.89393,
+        "lon": 0.9483,
+        "osm": "way/25542383"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2388
+    },
+    {
+      "name": "Bromley Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.89576,
+        "lon": 0.94091,
+        "osm": "way/62198269"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2770
+    },
+    {
+      "name": "Tye Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.88586,
+        "lon": 0.98268,
+        "osm": "way/4360871"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4040
+    },
+    {
+      "name": "Clacton Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87909,
+        "lon": 0.99999,
+        "osm": "way/26470303"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4990
+    },
+    {
+      "name": "School Road (Elmstead)",
+      "kind": "road",
+      "map": {
+        "lat": 51.87406,
+        "lon": 0.99207,
+        "osm": "way/26470315"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 4390
+    },
+    {
+      "name": "Brightlingsea Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87715,
+        "lon": 0.96103,
+        "osm": "way/153009662"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 2130
+    },
+    {
+      "name": "Colchester Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.87424,
+        "lon": 0.95971,
+        "osm": "way/103294704"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "near_m": 1866
+    },
+    {
+      "name": "Saint Andrew's Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.89259,
+        "lon": 0.91882,
+        "osm": "way/190739355"
+      },
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "near_m": 1320
+    },
+    {
+      "name": "Cowdray Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.89388,
+        "lon": 0.91613,
+        "osm": "way/28467789"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "near_m": 2434
+    },
+    {
+      "name": "Ipswich Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.89093,
+        "lon": 0.91782,
+        "osm": "way/4364554"
+      },
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "near_m": 2159
+    },
+    {
+      "name": "The test centre's way out on to Grange Way",
+      "kind": "junction",
+      "map": {
+        "lat": 51.87261,
+        "lon": 0.92901,
+        "osm": "node/367523887"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Every list starts by turning left out of the centre on to Grange Way: the centre's access road (way/32985947, unnamed) meets Grange Way here."
+    },
+    {
+      "name": "Grange Way / Whitehall Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 51.87444,
+        "lon": 0.92673,
+        "osm": "node/27231764"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The end of Grange Way: left (most lists) or right (one list) on to Whitehall Road; on the way back every list turns off Whitehall Road into Grange Way here."
+    },
+    {
+      "name": "Whitehall Road / Old Heath Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.87342,
+        "lon": 0.92453,
+        "osm": "node/27231770"
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "note": "In most lists, out and back. Costello's names the two roads together as a test spot."
+    },
+    {
+      "name": "Old Heath Road / Abbot's Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.87105,
+        "lon": 0.92623,
+        "osm": "node/251227459"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Abbot's Road / Mersea Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.87207,
+        "lon": 0.90943,
+        "osm": "node/278529761"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Mersea Road / Stansted Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.86394,
+        "lon": 0.90835,
+        "osm": "node/365311916"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "One of the run of mini-roundabouts on Mersea Road the lists go through."
+    },
+    {
+      "name": "Mersea Road / Queensland Drive mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.86308,
+        "lon": 0.90802,
+        "osm": "node/369076756"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Mersea Road / Berechurch Hall Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.86128,
+        "lon": 0.90774,
+        "osm": "node/280842908"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bourne Road / Mersea Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 51.87717,
+        "lon": 0.90821,
+        "osm": "node/415891812"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Old Heath Road / Military Road / Bourne Road / Wimpole Road traffic lights",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 51.88063,
+        "lon": 0.91387,
+        "osm": "node/27231796"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Named as the Old Heath Road and Bourne Road lights: through to Military Road, right into Wimpole Road, or from Bourne Road."
+    },
+    {
+      "name": "Wimpole Road / Magdalen Street / Barrack Street traffic lights",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 51.88515,
+        "lon": 0.91355,
+        "osm": "node/2003365379"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Old Heath Road / Fingringhoe Road / Rowhedge Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 51.86792,
+        "lon": 0.9283,
+        "osm": "node/251227462"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Where Old Heath Road becomes Fingringhoe Road and Rowhedge Road leaves: a plain junction on the map (no mini-roundabout tagged); one list calls it a mini-roundabout."
+    },
+    {
+      "name": "Haven Road / Whitehall Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.87692,
+        "lon": 0.93259,
+        "osm": "node/27231124"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Haven Road / Colne Causeway / Hythe Quay roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.88025,
+        "lon": 0.92679,
+        "osm": "ring of junction=roundabout ways (way/4413195, 660772340 to 660772354)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists' Haven Road roundabout."
+    },
+    {
+      "name": "Hythe Hill / Maudlyn Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.88439,
+        "lon": 0.92408,
+        "osm": "node/26588352"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists' Hythe Hill roundabout."
+    },
+    {
+      "name": "Maudlyn Road / Hythe Quay mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.88359,
+        "lon": 0.92623,
+        "osm": "node/27007523"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Colne Causeway / Eastern Approach roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.88056,
+        "lon": 0.93079,
+        "osm": "ring of junction=roundabout ways (way/4413192, 660772356 to 660772378)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Greenstead Roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.88443,
+        "lon": 0.93239,
+        "osm": "ring of mini-roundabouts (way/4399946 and others)"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "Named by Mutlows as one of the busiest roundabouts on tests; the lists go round it to and from St Andrew's Avenue and Avon Way."
+    }
+  ],
+  "unmatched": [
+    "Drury Road",
+    "Avenue of Remembrance",
+    "Bird Farm Road",
+    "Ipswich Road retail park, A12 slip roads, A133 (s2: general, 2 km or more north; the A133 is St Andrew's Avenue)",
+    "North Station roundabout, A12 / A120 Crown interchange, Albert roundabout (s3: 3 to 6 km north of the centre, beyond the test area round Grange Way; not looked up)",
+    "Northern Approach (s3; Nominatim gives Northern Approach Road 4.5 km north)",
+    "Parsons Heath (s2; Nominatim gives it 3.3 km north-east)",
+    "Maldon Road / Shrub End Road / Drury Road traffic lights, Layer Road double mini-roundabout, Magdalen Street / Southway roundabout (s1; 2.3 to 4 km west, the roads matched but the junctions not pinned)"
+  ],
+  "match_note": "Names within 2.5 km were matched in an OpenStreetMap download round the centre (api.openstreetmap.org, 5 December 2026); the rest with Nominatim (bounded to about 6 km), which refused a few lookups from this machine (HTTP 629). near_m is the nearest point of the road to the centre.",
+  "summary": "7 confirmed and 85 likely roads, 2 confirmed and 16 likely junctions; the route lists (s1) start and end at the current site, and two local schools' pages (s2, s3) confirm Grange Way, Whitehall Road, Old Heath Road, Military Road, Magdalen Street, St Andrew's Avenue and Ipswich Road. One route meeting the overlap rule looks possible from the map (Grange Way, Whitehall Road, Old Heath Road to its lights, Wimpole Road, Hythe Hill, Maudlyn Road, Hythe Quay, Haven Road and back, with lights, a zebra, mini-roundabouts and the Haven Road roundabout all within 1.5 km), and a second to the south (Old Heath Road, Abbot's Road, Mersea Road and its mini-roundabouts, Bourne Road)."
+}

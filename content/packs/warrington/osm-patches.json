@@ -1,0 +1,25 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1024277754,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The 12 m mouth of the Orford Community Hub's car park on Capesthorne Road, where the test centre is: a service road with no name on the map. Named for the place the route uses it to reach, so the planner treats it as a road to drive out of; every test leaves by it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 932331385,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park's road behind that mouth, where test cars wait: unnamed on the map. Named as the way out it continues (see the fix above)."
+ },
+ {
+  "op": "drop-tag",
+  "type": "way",
+  "id": 932331385,
+  "k": "access",
+  "why": "Tagged access=private (the hub's own car park, not a public road), which the scene builder leaves out; the test centre's candidates use it, and the route starts on it."
+ }
+]

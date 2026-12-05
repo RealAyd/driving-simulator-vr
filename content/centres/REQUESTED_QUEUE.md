@@ -16,7 +16,7 @@ left out.
 Read from Practical's centre-demand on 5 December. These come straight after batch 6, ahead of batch 7, by the owner's
 order (Premium first). "DVSA Bodmin" and "Bodmin" are one centre; "Old Fire Station" is Leeds (The Old Fire Station),
 Gipton Approach, LS9 6NL (the owner confirmed the address; a new site, so no DVSA pass rate or test count yet).
-Pass 1 has not been run for these.
+All four were built in batch 7 (5 December 2026). The Old Fire Station is a temporary site (Fearnville moved there on 1 June 2026, until further notice): recheck it monthly.
 
 | Centre | Requests | Premium | Tests a year | Batch |
 |---|---|---|---|---|

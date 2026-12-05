@@ -1,0 +1,1244 @@
+{
+  "centre": "Leeds (The Old Fire Station)",
+  "status": "ok",
+  "centre_position": {
+    "lat": 53.80273,
+    "lon": -1.49416
+  },
+  "address_checked": "2026-12-05",
+  "address": "The Old Fire Station, Gipton Approach, Leeds LS9 6NL",
+  "address_note": "Confirmed on gov.uk's find-driving-test-centre service on 2026-12-05 (postcode search LS9 6NL: 'Leeds (The Old Fire Station)', car, ADI part 2 and part 3 tests, at this address; the nearest other centres listed are Leeds (Colton Mill), Horsforth and Wakefield, and neither the Harehills nor the Fearnville site is listed any more). OpenStreetMap has the building ('The Old Fire Station', way 452496077, a community centre) 4 m from the position given, so the position matches. Its car park is a one-way aisle (Fire Station Houses, way 626437188) in from and out to the north-east-bound carriageway of Gipton Approach, with a gap across to the other carriageway (ways 626437190 and 736495199). The site is temporary ('until further notice'): recheck monthly.",
+  "moved_note": "A DVSA notice passed on by the Motor Schools Association (s2, 29 May 2026) moved every car, ADI and standards check test booked at Leeds Fearnville (Fearnville Leisure Centre, Oakwood Lane, LS8 3LF, about 1.4 km north) to the Old Fire Station from 1 June 2026, until further notice. The only free route lists found (s1) start and end at an older Leeds centre still, Hillcrest House on Harehills Lane at the corner of Lupton Avenue (about 0.9 km west-north-west). Both are older addresses, so by the rules s1 is used for roads further out only, never for how a route leaves and returns. The roads round the Old Fire Station (Gipton Approach, Wykebeck Valley Road, Oakwood Lane, the Gipton and Coldcotes estates) were further out from Harehills and are on its lists. No free list or account for the Fearnville site was found (only a paid pack).",
+  "searches": [
+    "\"Old Fire Station\" Gipton driving test centre route",
+    "Leeds Fearnville driving test routes roads roundabout tips",
+    "Leeds Fearnville driving test centre instructor tips Oakwood Lane Easterly Road roundabout",
+    "\"Gipton\" OR \"Old Fire Station\" driving test Leeds reddit 2026",
+    "Leeds Harehills OR Fearnville \"mock test\" driving route video York Road Gipton"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz",
+      "url": "https://www.drivingtesttips.biz/leeds-driving-test-routes-harehills.html",
+      "also": [
+        "https://www.drivingtesttips.biz/leeds-driving-test-routes-harehills-5-8.html",
+        "https://drivingtesttips.biz/driving-test-routes/leeds-harehills-driving-test-routes-9-13.html",
+        "https://www.drivingtesttips.biz/extended-driving-test/extended-driving-test-routes/leeds-harehills-extended-driving-test-routes.html",
+        "https://www.drivingtesttips.biz/driving-instructor-training/adi-driving-test-routes/leeds-adi-driving-test-routes.html"
+      ],
+      "published": "undated (routes 1 to 13, extended routes 1 to 3 and ADI routes 1 to 6, all from the same publisher and centre, counted as one source)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": true,
+      "note": "Turn-by-turn lists from the Harehills centre (Hillcrest House, Harehills Lane). Read for road and junction names only; no route copied. Near the Old Fire Station they name York Road and its lights at Gipton Approach and Selby Road, Gipton Approach to its end, Wykebeck Valley Road and its two mini-roundabouts, Oakwood Lane, Coldcotes Drive and Coldcotes Circus, Beech Lane, Foundry Approach and its roundabout, Oak Tree Drive and its roundabout with Amberton Road, Amberton Road, Foundry Lane and South Parkway Approach. Only names within about 2.5 km of the current site were matched; the rest (Roundhay, Gledhow, Chapel Allerton, Crossgates, Seacroft, Moortown, Aberford, the M1) are further out and left.",
+      "names": [
+        "Amberton Approach",
+        "Amberton Road",
+        "Amberton Street",
+        "Ashley Road",
+        "Bayswater Road",
+        "Beech Crescent",
+        "Beech Lane",
+        "Beech Walk",
+        "Berkeley Street",
+        "Broadway",
+        "Coldcotes Avenue",
+        "Coldcotes Circus",
+        "Coldcotes Drive",
+        "Compton Road",
+        "Darfield Road",
+        "Dunhill Rise",
+        "East Park Parade",
+        "Easterly Road",
+        "Fearnville Road",
+        "Foundry Approach",
+        "Foundry Avenue",
+        "Foundry Drive",
+        "Foundry Lane",
+        "Foundry Mill Drive",
+        "Foundry Mill Street",
+        "Gipton Approach",
+        "Grove Road",
+        "Halton Moor Avenue",
+        "Halton Moor Road",
+        "Harehills Lane",
+        "Ironwood Approach",
+        "Ivy Road",
+        "Ivy Street",
+        "Kimberley Road",
+        "Lawrence Road",
+        "Lombard Street",
+        "Montagu Avenue",
+        "Moresdale Lane",
+        "Neville Road",
+        "Newmarket Lane",
+        "North Farm Road",
+        "Nowell Lane",
+        "Oak Tree Crescent",
+        "Oak Tree Drive",
+        "Oak Tree Walk",
+        "Oaktree Mount",
+        "Oaktree Place",
+        "Oakwood Lane",
+        "Portage Avenue",
+        "Primrose Lane",
+        "Raincliffe Road",
+        "Selby Avenue",
+        "Selby Road",
+        "South Parkway",
+        "South Parkway Approach",
+        "Stanley Road",
+        "Stoney Rock Lane",
+        "Strathmore Drive",
+        "Thorn Mount",
+        "Thorn Terrace",
+        "Thorn Walk",
+        "Torre Road",
+        "Vinery View",
+        "Welbeck Road",
+        "Wykebeck Mount",
+        "Wykebeck Road",
+        "Wykebeck Valley Road",
+        "York Road"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "news",
+      "author": "Motor Schools Association of Great Britain (passing on DVSA's notice, on GoRoadie)",
+      "url": "https://www.goroadie.com/associations/msagb/posts/734",
+      "published": "2026-05-29",
+      "read_on": "2026-12-05",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "names": [],
+      "note": "The move from Fearnville to the Old Fire Station, from 1 June 2026, until further notice; candidates park where the cones show. Silent on routes."
+    },
+    {
+      "id": "s3",
+      "kind": "official",
+      "author": "DVSA, gov.uk find-driving-test-centre",
+      "url": "https://www.gov.uk/find-driving-test-centre",
+      "published": "read 2026-12-05",
+      "read_on": "2026-12-05",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "names": [],
+      "note": "Address only; silent on routes."
+    }
+  ],
+  "not_used": [
+    {
+      "url": "https://www.drivingtesttips.biz/harehills-driving-test-centre.html",
+      "why": "the Harehills centre's page: its old address and general text (dual carriageways including the A64, all kinds of roundabout); its learner reviews are about examiners and name no roads"
+    },
+    {
+      "url": "https://drivingtesttips.biz/taxi-test-tips/taxi-test-routes/leeds-harehills-taxi-test-routes.html",
+      "why": "same publisher as s1, taxi routes; not read"
+    },
+    {
+      "url": "https://intensivelessons.co.uk/Practical-Test-Centres/West-Yorkshire/Leeds-Fearnville",
+      "why": "the Fearnville site's address and pass rate only; used for the moved note"
+    },
+    {
+      "url": "https://passrates.uk/guide/passing-driving-test-leeds",
+      "why": "a city-wide guide; names no road near this centre (only that Harehills routes go to Roundhay and Chapel Allerton)"
+    },
+    {
+      "url": "https://payhip.com/b/WsBdQ",
+      "why": "paid route pack for the Fearnville site; never used"
+    },
+    {
+      "url": "https://payhip.com/b/Re3EV",
+      "why": "paid route pack for Colton Mill (another centre); never used"
+    },
+    {
+      "url": "https://www.myfourwheels.co.uk/locations/gipton/mock-driving-test",
+      "why": "template page (sales); names no roads"
+    },
+    {
+      "url": "https://drivesidekick.pages.dev/blog/test-centres/leeds-harehills-driving-test-centre.html",
+      "why": "template page for an app that generates routes; not used"
+    },
+    {
+      "url": "https://www.passmefast.co.uk/test-centres/practical/west-yorkshire/leeds-hillcrest-house",
+      "why": "template page (pass 1), about the old Harehills address; not read"
+    },
+    {
+      "url": "https://www.rateddriving.com/driving-lessons/yorkshire/leeds/roundhay/",
+      "why": "template page (pass 1); not read"
+    }
+  ],
+  "places": [
+    {
+      "name": "Gipton Approach",
+      "kind": "road",
+      "map": {
+        "lat": 53.80232,
+        "lon": -1.49359,
+        "osm": "way/1561060948"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "York Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80172,
+        "lon": -1.494,
+        "osm": "way/752668235"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Selby Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80182,
+        "lon": -1.48802,
+        "osm": "way/39123825"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Harehills Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.80134,
+        "lon": -1.49826,
+        "osm": "way/35405134"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Neville Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.79794,
+        "lon": -1.49058,
+        "osm": "way/4325585"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Wykebeck Valley Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80404,
+        "lon": -1.48704,
+        "osm": "way/684353438"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Wykebeck Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.79882,
+        "lon": -1.48812,
+        "osm": "way/82890831"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Wykebeck Mount",
+      "kind": "road",
+      "map": {
+        "lat": 53.7992,
+        "lon": -1.48912,
+        "osm": "way/82890846"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Selby Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.8,
+        "lon": -1.48443,
+        "osm": "way/4325582"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Halton Moor Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.79774,
+        "lon": -1.48649,
+        "osm": "way/4325583"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Kimberley Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80716,
+        "lon": -1.50247,
+        "osm": "way/54967960"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Nowell Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.80555,
+        "lon": -1.5045,
+        "osm": "way/669888987"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Dunhill Rise",
+      "kind": "road",
+      "map": {
+        "lat": 53.80016,
+        "lon": -1.48322,
+        "osm": "way/80430058"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Beech Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.8099,
+        "lon": -1.49391,
+        "osm": "way/23177926"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Beech Walk",
+      "kind": "road",
+      "map": {
+        "lat": 53.80975,
+        "lon": -1.49074,
+        "osm": "way/193967731"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oakwood Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.80963,
+        "lon": -1.48886,
+        "osm": "way/733326040"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "North Farm Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80986,
+        "lon": -1.49439,
+        "osm": "way/679786032"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Foundry Approach",
+      "kind": "road",
+      "map": {
+        "lat": 53.80963,
+        "lon": -1.49475,
+        "osm": "way/39821587"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Coldcotes Circus",
+      "kind": "road",
+      "map": {
+        "lat": 53.80872,
+        "lon": -1.49383,
+        "osm": "way/498828508"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists also write Colcotes Circus and Coldcoates Circus."
+    },
+    {
+      "name": "Coldcotes Drive",
+      "kind": "road",
+      "map": {
+        "lat": 53.8089,
+        "lon": -1.49545,
+        "osm": "way/39821324"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists also write Cold Cottes Drive."
+    },
+    {
+      "name": "Coldcotes Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.81014,
+        "lon": -1.4998,
+        "osm": "way/23177822"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oak Tree Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 53.81006,
+        "lon": -1.49691,
+        "osm": "way/39820118"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oak Tree Walk",
+      "kind": "road",
+      "map": {
+        "lat": 53.81035,
+        "lon": -1.49957,
+        "osm": "way/39820297"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Ivy Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.79817,
+        "lon": -1.50479,
+        "osm": "way/22819642"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Beech Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 53.81121,
+        "lon": -1.49308,
+        "osm": "way/39926319"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oaktree Mount",
+      "kind": "road",
+      "map": {
+        "lat": 53.8113,
+        "lon": -1.49443,
+        "osm": "way/23177992"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists write Oak Tree Mount."
+    },
+    {
+      "name": "Torre Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.79936,
+        "lon": -1.50754,
+        "osm": "way/1561061095"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oak Tree Drive",
+      "kind": "road",
+      "map": {
+        "lat": 53.81053,
+        "lon": -1.50115,
+        "osm": "way/52829639"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Foundry Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.81057,
+        "lon": -1.50163,
+        "osm": "way/54843164"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oaktree Place",
+      "kind": "road",
+      "map": {
+        "lat": 53.81177,
+        "lon": -1.49269,
+        "osm": "way/39907767"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists write Oak Tree Place."
+    },
+    {
+      "name": "Welbeck Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.79655,
+        "lon": -1.50797,
+        "osm": "way/26377593"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists write Wellbeck Rd."
+    },
+    {
+      "name": "East Park Parade",
+      "kind": "road",
+      "map": {
+        "lat": 53.79609,
+        "lon": -1.5071,
+        "osm": "way/761839593"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Foundry Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.81151,
+        "lon": -1.48522,
+        "osm": "way/149851051"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Ivy Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.79825,
+        "lon": -1.50942,
+        "osm": "way/403762511"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Amberton Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.81306,
+        "lon": -1.49108,
+        "osm": "way/685203892"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "South Parkway Approach",
+      "kind": "road",
+      "map": {
+        "lat": 53.81144,
+        "lon": -1.48414,
+        "osm": "way/149851055"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Foundry Drive",
+      "kind": "road",
+      "map": {
+        "lat": 53.81221,
+        "lon": -1.50302,
+        "osm": "way/54843168"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Compton Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80886,
+        "lon": -1.50892,
+        "osm": "way/813939437"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Thorn Walk",
+      "kind": "road",
+      "map": {
+        "lat": 53.81325,
+        "lon": -1.50016,
+        "osm": "way/193967761"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Vinery View",
+      "kind": "road",
+      "map": {
+        "lat": 53.79642,
+        "lon": -1.51038,
+        "osm": "way/39899426"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Stanley Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80693,
+        "lon": -1.51288,
+        "osm": "way/23120999"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Stoney Rock Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.80693,
+        "lon": -1.51288,
+        "osm": "way/38422349"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Thorn Mount",
+      "kind": "road",
+      "map": {
+        "lat": 53.81462,
+        "lon": -1.49794,
+        "osm": "way/54871517"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Raincliffe Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.79736,
+        "lon": -1.5132,
+        "osm": "way/39898752"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Amberton Approach",
+      "kind": "road",
+      "map": {
+        "lat": 53.81525,
+        "lon": -1.49589,
+        "osm": "way/54871634"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Portage Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.79591,
+        "lon": -1.47624,
+        "osm": "way/82892801"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Thorn Terrace",
+      "kind": "road",
+      "map": {
+        "lat": 53.81509,
+        "lon": -1.49876,
+        "osm": "way/54871522"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Berkeley Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.81213,
+        "lon": -1.50863,
+        "osm": "way/82899076"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Strathmore Drive",
+      "kind": "road",
+      "map": {
+        "lat": 53.81245,
+        "lon": -1.50799,
+        "osm": "way/54843053"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Amberton Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.81544,
+        "lon": -1.49463,
+        "osm": "way/54871679"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Ashley Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.81074,
+        "lon": -1.5112,
+        "osm": "way/22818970"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Halton Moor Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.78993,
+        "lon": -1.49572,
+        "osm": "way/4325592"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Also Halton Moor Rd / Newmarket Lane in the lists."
+    },
+    {
+      "name": "Lombard Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.79461,
+        "lon": -1.47648,
+        "osm": "way/4325556"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Foundry Mill Drive",
+      "kind": "road",
+      "map": {
+        "lat": 53.81144,
+        "lon": -1.47782,
+        "osm": "way/54750642"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "South Parkway",
+      "kind": "road",
+      "map": {
+        "lat": 53.81295,
+        "lon": -1.48057,
+        "osm": "way/54750426"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Foundry Mill Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.81223,
+        "lon": -1.479,
+        "osm": "way/4372863"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Darfield Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.8102,
+        "lon": -1.51257,
+        "osm": "way/39954268"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lawrence Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.81581,
+        "lon": -1.4982,
+        "osm": "way/22819414"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Newmarket Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.78981,
+        "lon": -1.49985,
+        "osm": "way/183494670"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bayswater Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.80956,
+        "lon": -1.51717,
+        "osm": "way/6009997"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Primrose Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.79672,
+        "lon": -1.47157,
+        "osm": "way/516480536"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Fearnville Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.81785,
+        "lon": -1.49142,
+        "osm": "way/23186047"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Moresdale Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.81193,
+        "lon": -1.47291,
+        "osm": "way/54751774"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Grove Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.79611,
+        "lon": -1.46988,
+        "osm": "way/37746633"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Montagu Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.81874,
+        "lon": -1.49271,
+        "osm": "way/95792663"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Ironwood Approach",
+      "kind": "road",
+      "map": {
+        "lat": 53.80984,
+        "lon": -1.4696,
+        "osm": "way/149759009"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Broadway",
+      "kind": "road",
+      "map": {
+        "lat": 53.79193,
+        "lon": -1.47488,
+        "osm": "way/236099637"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Easterly Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.81797,
+        "lon": -1.50573,
+        "osm": "way/83602180"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists write Easterley Rd and Easterly Rd."
+    },
+    {
+      "name": "York Road / Gipton Approach traffic lights",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 53.80157,
+        "lon": -1.49417,
+        "osm": "node/982506849"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists turn from York Road into Gipton Approach here (and out of it on to York Road). The test centre's way in and out is on Gipton Approach 60 m north."
+    },
+    {
+      "name": "Gipton Approach / Wykebeck Valley Road junction (the end of Gipton Approach)",
+      "kind": "junction",
+      "map": {
+        "lat": 53.80526,
+        "lon": -1.4877,
+        "osm": "node/245504900"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists come to the end of Gipton Approach and turn left on to Wykebeck Valley Road."
+    },
+    {
+      "name": "Wykebeck Valley Road / Oakwood Lane mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 53.80963,
+        "lon": -1.48886,
+        "osm": "node/245504897"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists' 'Wykebeck Valley Rd roundabout', left into Oakwood Lane or right on along Wykebeck Valley Road."
+    },
+    {
+      "name": "Coldcotes Drive / Oakwood Lane junction (the end of Coldcotes Drive)",
+      "kind": "junction",
+      "map": {
+        "lat": 53.81022,
+        "lon": -1.48947,
+        "osm": "node/250634336"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists turn right out of Coldcotes Drive on to Oakwood Lane, and left into it from Oakwood Lane."
+    },
+    {
+      "name": "Oakwood Lane / Foundry Lane / Amberton Road roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 53.81302,
+        "lon": -1.49071,
+        "osm": "way/39818836"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Unnamed on the map. The lists come to it along Foundry Lane (third exit, Amberton Road) and leave it by Oakwood Lane."
+    },
+    {
+      "name": "Oak Tree Drive / Amberton Road roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 53.8143,
+        "lon": -1.49434,
+        "osm": "way/39819100"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists' 'Oak Tree Drive roundabout' and 'Amberton Rd roundabout'."
+    },
+    {
+      "name": "Foundry Approach roundabout (Foundry Approach / Oak Tree Drive / Coldcotes Avenue)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 53.81054,
+        "lon": -1.50142,
+        "osm": "way/945873394"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Coldcotes Circus",
+      "kind": "junction",
+      "map": {
+        "lat": 53.80963,
+        "lon": -1.49475,
+        "osm": "node/479100680"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "A one-way circus round a green; Foundry Approach, Beech Lane, North Farm Road, Coldcotes Drive and South Farm Road meet it."
+    },
+    {
+      "name": "Wykebeck Valley Road / Foundry Lane mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 53.81151,
+        "lon": -1.48522,
+        "osm": "node/245508462"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists' 'Wykebeck Valley Rd 2nd mini roundabout' and 'Foundry Lane mini roundabout'."
+    },
+    {
+      "name": "South Parkway roundabout (South Parkway / South Parkway Approach / Foundry Mill Drive)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 53.81301,
+        "lon": -1.48005,
+        "osm": "way/54750426"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "York Road / Selby Road traffic lights",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 53.80183,
+        "lon": -1.48721,
+        "osm": "node/3166461943"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists turn right off York Road into Selby Road here."
+    },
+    {
+      "name": "Wykebeck Valley Road / York Road junction (the end of Wykebeck Valley Road)",
+      "kind": "junction",
+      "map": {
+        "lat": 53.80231,
+        "lon": -1.48638,
+        "osm": "node/479155571"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists turn left out of Wykebeck Valley Road on to York Road."
+    }
+  ],
+  "unmatched": [
+    "Austhorpe Road, Barwick Road, Crossgates Road, Crossgates Lane, Station Road, Church Lane, Green Lane, Graveleythorpe Road, Park Street, Wilfred Avenue, Valley Drive, Templenewsam Road (Crossgates, Halton and Temple Newsam): beyond the 2 km map download, not checked, not used",
+    "Ramshead Approach, Ramshead Drive, North Parkway, Kentmere Avenue, Rosgill Drive (Seacroft): 2.2 km or more out, not used",
+    "Burmantofts Street, Skinner Lane, Lincoln Green Road, Roseville Road, Roundhay Road, Harehills Road, Harehills Avenue (towards the city centre and Harehills): 1.6 km or more west, not used",
+    "Gledhow, Lidgett, Roundhay and Moortown roads, the Ring Road, the A58, A63, A642, A659 and A1, the M1: far out, not checked",
+    "Montague Place: no road of that name on the map; Montagu Avenue and Montagu Place near Easterly Road are probably meant",
+    "Oak Tree Mount and Oak Tree Place: the map writes Oaktree Mount and Oaktree Place (matched above)",
+    "Londesborough Terrace: not found under that name near Ivy Street"
+  ],
+  "matching_note": "Names were matched on an OpenStreetMap API download of 2 km round the centre (the one the scene is built from), each placed at the point of the road nearest the centre; Nominatim was asked only for the address.",
+  "summary": "0 confirmed and 68 likely roads plus 12 likely junctions, all from one route-list publisher whose lists start and end at an older Leeds centre (Harehills, 0.9 km away; the test centre itself moved here from Fearnville on 1 June 2026), so nothing counts for leaving and returning; nothing first-hand was found. The roads round the Old Fire Station are on the lists (Gipton Approach, Wykebeck Valley Road, Oakwood Lane, Coldcotes Drive, Oak Tree Drive, Foundry Approach, Amberton Road, York Road), so a route meeting the overlap rule (most of its length on named roads, 3 known junctions) looks possible as a loop north by Oakwood Lane and back by Coldcotes Drive; a second could go south and east by York Road, Selby Road and Halton Moor."
+}

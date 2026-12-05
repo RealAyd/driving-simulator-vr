@@ -1,0 +1,1033 @@
+{
+  "centre": "Warrington",
+  "status": "ok",
+  "centre_position": {
+    "lat": 53.41024,
+    "lon": -2.57849
+  },
+  "address_checked": "2026-12-05",
+  "address": "Warrington Borough Council Orford Day Centre, Festival Avenue, Warrington WA2 9EP",
+  "address_note": "gov.uk's centre finder could not be opened from this machine (find-driving-test-centre refused the connection, 502). Address taken from DVSA's centre data as quoted on passrates.uk (DVSA find a driving test centre, captured 2026-05-12, OGL: Warrington Borough Council Orford Day Centre, Festival Avenue, Warrington WA2 9EP, car and ADI part 3) and matched by drivingtesttips.biz's centre page, driveJohnson's area page (pass rates to 2025-26) and every route site read; DVSA's figures show 7,550 tests here in 2025-26, so the centre is open. OpenStreetMap has 'Warrington Driving Test Centre' (node/11232602453, operator DVSA, in the Orford Community Hub, Festival Avenue, WA2 9EP) at exactly the position given: matches. Its car park is reached only from Capesthorne Road (service way/1024277754), 60 m east of the end of Festival Avenue. Recheck on gov.uk when reachable.",
+  "moved_note": "Pass 1 noted one listing with a Winwick Road address (WA2 7NE); no source found says when or whether the centre moved, and every source read gives Festival Avenue. One paid app's free preview (not used) starts its routes at traffic lights on to Long Lane, which fit no way out of the Festival Avenue site, so its lists may come from an older site; the free route list used (s1) is built from the Festival Avenue address and names the roads round it, so it is used, with care, for the roads near the centre.",
+  "searches": [
+    "Warrington driving test centre Festival Avenue Orford test route roads roundabout",
+    "Warrington driving test Orford reddit OR forum passed failed roundabout",
+    "Warrington driving test route mock test video Orford \"Festival Avenue\" instructor",
+    "Warrington driving test centre tips \"Winwick Road\" OR \"Long Lane\" OR \"Birchwood Way\" roundabout instructor (no results)",
+    "Warrington driving test centre moved \"Winwick Road\" \"Festival Avenue\" Orford (nothing on a move)"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "Drive A Test (driveatest.co.uk)",
+      "url": "https://driveatest.co.uk/centres/warrington/",
+      "published": "undated (pass rates to 2025-26)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Ten free routes, each a Google Maps link from the centre's Festival Avenue address through 4 to 8 named roads and back. Its FAQ says the routes are converted from published driving school route guides and PDFs, and marks any it generated itself (none here). Not first-hand, and the waypoints are a road list, not turns: no junctions taken from it. Many of its roads near the centre (School Road, Povey Road, Capesthorne Road, Bruce Avenue, Statham Avenue, Martin Avenue, Greenwood Crescent, Windermere Avenue) are also in the paid app's preview (not used), so both may come from one older list. No route order copied.",
+      "names": [
+        "Festival Avenue",
+        "School Road",
+        "Park Road",
+        "Station Road",
+        "Lambs Lane",
+        "Marsh House Lane",
+        "Orford Avenue",
+        "Martin Avenue",
+        "Statham Avenue",
+        "Howson Road",
+        "Greenwood Crescent",
+        "Delph Lane",
+        "Newton Road",
+        "Clough Avenue",
+        "Capesthorne Road",
+        "Windermere Avenue",
+        "Blackbrook Avenue",
+        "Orford Green",
+        "Long Lane",
+        "Kerfoot Street",
+        "Lilford Avenue",
+        "Cromwell Avenue",
+        "Hollins Lane",
+        "Sandy Lane",
+        "Fisher Avenue",
+        "Orford Road",
+        "Birchdale Road",
+        "Larkfield Avenue",
+        "Farrell Street",
+        "Battersby Lane",
+        "Hallfields Road",
+        "Birtles Road",
+        "Birchwood Park Avenue",
+        "Locking Stumps Lane",
+        "Cinnamon Lane",
+        "Bruce Avenue",
+        "Povey Road",
+        "O'Leary Street",
+        "Orford Lane",
+        "Way",
+        "Northway",
+        "Hunter Avenue",
+        "Mendip Avenue",
+        "Cleveland Road",
+        "Link Road",
+        "Crab Lane",
+        "Cotswold Road",
+        "Lancing Avenue"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "instructor-page",
+      "author": "Asia Driving School (blog guide to the Warrington centre)",
+      "url": "https://www.asiadriving.co.uk/post/warrington-driving-test-centre-routes-pass-rate-and-test-day-guide",
+      "published": "undated (September; figures to July 2026)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "A driving school's guide to the roads and situations worth practising from the centre, not a record of tests (it says it draws partly on other guides): likely at most. Names Festival Avenue and the end of its road for the start, the A49 Winwick Road and A50 Long Lane, the A57 and its larger roundabouts, Orford Green, Orford Road, Padgate Lane, Blackbrook Avenue and their mini-roundabouts, Birchwood Way, Woolston Grange Avenue and the Scotland Road bus gate in the town centre.",
+      "names": [
+        "Festival Avenue",
+        "Winwick Road (A49)",
+        "Long Lane (A50)",
+        "A57",
+        "Orford Green",
+        "Orford Road",
+        "Padgate Lane",
+        "Blackbrook Avenue",
+        "Padgate Lane mini-roundabouts",
+        "Birchwood Way",
+        "Woolston Grange Avenue",
+        "Scotland Road bus gate"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "template",
+      "author": "RouteBuddy (routebuddy.co.uk; its partner page on newdriverprogramme.com counted with it)",
+      "url": "https://routebuddy.co.uk/warrington-driving-test-routes/",
+      "also": [
+        "https://newdriverprogramme.com/blog/warrington-driving-test-routes/ (RouteBuddy's text for the same centre: counted once)"
+      ],
+      "published": "2026 (undated)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "A route app's centre pages (the routes themselves are sold in the app and were not looked at). The free text lists typical roads and roundabouts: weak support only, and mostly south and west of the town centre, 3 km or more away.",
+      "names": [
+        "Manchester Road (A57)",
+        "Knutsford Road",
+        "Wilderspool Causeway",
+        "Lovely Lane",
+        "A49",
+        "A5061",
+        "Winwick Road roundabout",
+        "Sankey Way roundabout"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "instructor-page",
+      "author": "Ashley Neal (driving school, Warrington test centre page)",
+      "url": "https://www.ashleyneal.com/warrington-green-test-centre/",
+      "published": "undated (pass rates to 2024-25)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Says routes may use the roads round Orford, Longford, Winwick, Padgate, Bewsey and Fearnhead, and busier roads towards the A49, the A57 and the town centre. Areas, not roads, apart from the two A roads.",
+      "names": [
+        "A49",
+        "A57"
+      ]
+    }
+  ],
+  "not_used": [
+    {
+      "url": "https://www.drivingtestroutes.co/warrington-driving-test-routes",
+      "why": "preview of a paid app's routes (routes 1 to 3 turn by turn, the rest in the app); never used"
+    },
+    {
+      "url": "https://rhubarb-whale-39k8.squarespace.com/warrington-driving-test-routes",
+      "why": "the same paid app's page (pass 1 'paid'); never used"
+    },
+    {
+      "url": "https://payhip.com/b/eEsYL",
+      "why": "paid route pack (pass 1); never used"
+    },
+    {
+      "url": "https://www.passmefast.co.uk/resource_files/test-routes/cheshire/WarringtonDrivingTestRoutes.pdf",
+      "why": "refused automated reading (403); left alone"
+    },
+    {
+      "url": "https://passmefast.co.uk/test-centres/practical/cheshire/warrington",
+      "why": "refused automated reading (403); left alone"
+    },
+    {
+      "url": "https://www.rateddriving.com/intensive-driving-course/warrington/",
+      "why": "refused automated reading (403); template page (pass 1)"
+    },
+    {
+      "url": "https://examroutes.co.uk/26339/warrington-test-routes-exposed-junctions-roundabouts-mapped-2026/",
+      "why": "refused automated reading (403); left alone"
+    },
+    {
+      "url": "https://drivingtestroutes.com/driving-test-routes-in-warrington/",
+      "why": "payment required (402); never used"
+    },
+    {
+      "url": "https://www.udrivedrivertraining.co.uk/the-easiest-and-hardest-driving-test-routes-in-warrington/",
+      "why": "refused automated reading (403); left alone"
+    },
+    {
+      "url": "https://www.reddit.com/r/LearnerDriverUK/comments/1cn6m7j/failed_on_a_roundabout/",
+      "why": "refused automated reading (403); the search snippet does not tie it to Warrington"
+    },
+    {
+      "url": "https://www.testroutes.co.uk/warrington-driving-test-centre/",
+      "why": "a route app's centre page (routes sold in the app); names only 'the A49 or A57'; not used"
+    },
+    {
+      "url": "https://drivingtesttips.biz/warrington-driving-test-centre.html",
+      "why": "centre page (address matches); its text is a template naming only 'the A49'; no route lists for Warrington"
+    },
+    {
+      "url": "https://intensivelessons.co.uk/driving-test-routes/Cheshire/Warrington",
+      "why": "no routes listed for Warrington"
+    },
+    {
+      "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/warrington/",
+      "why": "address and pass rates only (matches); names areas, no roads"
+    },
+    {
+      "url": "https://www.myfourwheels.co.uk/locations/warrington/mock-driving-test",
+      "why": "template page; names no roads"
+    },
+    {
+      "url": "https://totaldrive.co.uk/?p=5542",
+      "why": "no text about the centre returned"
+    },
+    {
+      "url": "https://just-drive.co.uk/?p=16964",
+      "why": "not found (404)"
+    },
+    {
+      "url": "https://drivesim.uk/test-centres/warrington",
+      "why": "a driving simulator's centre page: its roads and roundabouts are read off OpenStreetMap, not from tests; not evidence"
+    },
+    {
+      "url": "https://www.steerclear.io/test-centres/warrington",
+      "why": "an app's practice routes on the local roads ('not a copy of any examiner's sheet'): map-made, not evidence"
+    },
+    {
+      "url": "https://www.sixpointcheck.co.uk/routes/warrington",
+      "why": "roads and features 'measured around the centre' from map data: not evidence"
+    },
+    {
+      "url": "https://roadrehearsal.co.uk/centres/warrington/",
+      "why": "a game's practice routes built from OpenStreetMap (routes sold): not evidence"
+    }
+  ],
+  "places": [
+    {
+      "name": "Festival Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41031,
+        "lon": -2.5794,
+        "osm": "way/30737893"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "The centre's address; every s1 route starts and ends at the centre. s2 names it for the first minutes of the test."
+    },
+    {
+      "name": "Long Lane (A50)",
+      "kind": "road",
+      "map": {
+        "lat": 53.40764,
+        "lon": -2.58208,
+        "osm": "way/23896544"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "name": "Orford Green (A50)",
+      "kind": "road",
+      "map": {
+        "lat": 53.40666,
+        "lon": -2.57769,
+        "osm": "way/30799354"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "name": "Orford Road (A50)",
+      "kind": "road",
+      "map": {
+        "lat": 53.40507,
+        "lon": -2.57381,
+        "osm": "way/1149017379"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "The A50 south of the Hilden Place roundabout (Orford Road also names a short residential road beside it)."
+    },
+    {
+      "name": "Blackbrook Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41284,
+        "lon": -2.56418,
+        "osm": "way/1004808117"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "name": "Winwick Road (A49)",
+      "kind": "road",
+      "map": {
+        "lat": 53.40745,
+        "lon": -2.59473,
+        "osm": "way/189107702"
+      },
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "confidence": "confirmed",
+      "note": "s3 and s4 name the A49; s2 names A49 Winwick Road."
+    },
+    {
+      "name": "Manchester Road (A57)",
+      "kind": "road",
+      "map": {
+        "lat": 53.39665,
+        "lon": -2.5733,
+        "osm": "way/1021961909"
+      },
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "confidence": "confirmed",
+      "note": "s2 and s4 name the A57 only; s3 names Manchester Road (A57). The A57 nearest the centre is Manchester Road, about 1.5 km south."
+    },
+    {
+      "name": "Capesthorne Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.40969,
+        "lon": -2.57802,
+        "osm": "way/529469041"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "School Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.40983,
+        "lon": -2.58113,
+        "osm": "way/30737798"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sandy Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.40983,
+        "lon": -2.58113,
+        "osm": "way/30737797"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Povey Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.40883,
+        "lon": -2.58002,
+        "osm": "way/30737948"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Park Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.40852,
+        "lon": -2.57853,
+        "osm": "way/30737994"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bruce Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.40878,
+        "lon": -2.5763,
+        "osm": "way/30738008"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Greenwood Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 53.41202,
+        "lon": -2.57686,
+        "osm": "way/30761466"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Statham Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.413,
+        "lon": -2.57944,
+        "osm": "way/28563292"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Birtles Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.40743,
+        "lon": -2.57783,
+        "osm": "way/30737968"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Martin Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.4082,
+        "lon": -2.5737,
+        "osm": "way/30738302"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hallfields Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.40665,
+        "lon": -2.58053,
+        "osm": "way/457199521"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Windermere Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41468,
+        "lon": -2.58073,
+        "osm": "way/30761297"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Fisher Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41258,
+        "lon": -2.58766,
+        "osm": "way/28563296"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Clough Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41098,
+        "lon": -2.58857,
+        "osm": "way/28563389"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Howson Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.41443,
+        "lon": -2.58647,
+        "osm": "way/28563354"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Northway",
+      "kind": "road",
+      "map": {
+        "lat": 53.41269,
+        "lon": -2.58881,
+        "osm": "way/28563419"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Birchwood Way (A574)",
+      "kind": "road",
+      "map": {
+        "lat": 53.40491,
+        "lon": -2.57051,
+        "osm": "way/4899020"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "O'Leary Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.40156,
+        "lon": -2.58093,
+        "osm": "way/23897759"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Mendip Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41582,
+        "lon": -2.59092,
+        "osm": "way/28563188"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Orford Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.40121,
+        "lon": -2.58352,
+        "osm": "way/30744265"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hunter Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41499,
+        "lon": -2.59397,
+        "osm": "way/28563102"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cleveland Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.4161,
+        "lon": -2.59339,
+        "osm": "way/946972826"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Padgate Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.40155,
+        "lon": -2.56752,
+        "osm": "way/23897581"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cotswold Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.41623,
+        "lon": -2.59372,
+        "osm": "way/946972821"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cinnamon Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.41533,
+        "lon": -2.56123,
+        "osm": "way/30909549"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Marsh House Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.39858,
+        "lon": -2.58291,
+        "osm": "way/948233300"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Battersby Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.39875,
+        "lon": -2.5845,
+        "osm": "way/23558670"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Orford Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.39885,
+        "lon": -2.58501,
+        "osm": "way/946857887"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cromwell Avenue (A574)",
+      "kind": "road",
+      "map": {
+        "lat": 53.41399,
+        "lon": -2.5982,
+        "osm": "way/23597909"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Station Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.40595,
+        "lon": -2.55778,
+        "osm": "way/163632066"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Matched to the Station Road at Padgate, from Padgate Roundabout down to the Padgate Lane mini-roundabout (s1 gives no town; the other Station Roads in Warrington are further off)."
+    },
+    {
+      "name": "Delph Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.42175,
+        "lon": -2.56762,
+        "osm": "way/1011111965"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lancing Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.41845,
+        "lon": -2.59606,
+        "osm": "way/28563478"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Kerfoot Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.40176,
+        "lon": -2.5961,
+        "osm": "way/27889913"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Newton Road (A49)",
+      "kind": "road",
+      "map": {
+        "lat": 53.42034,
+        "lon": -2.5978,
+        "osm": "way/954261943"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The A49 north of the Stump Cross roundabout."
+    },
+    {
+      "name": "Lambs Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.4033,
+        "lon": -2.55532,
+        "osm": "way/25453362"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Crab Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.41802,
+        "lon": -2.55588,
+        "osm": "way/23897153"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lilford Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.40373,
+        "lon": -2.60428,
+        "osm": "way/23688565"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Birchdale Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.39986,
+        "lon": -2.55625,
+        "osm": "way/22779031"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Larkfield Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.39756,
+        "lon": -2.55793,
+        "osm": "way/22779390"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Farrell Street",
+      "kind": "road",
+      "map": {
+        "lat": 53.3917,
+        "lon": -2.57568,
+        "osm": "way/1024595685"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Locking Stumps Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.4166,
+        "lon": -2.54576,
+        "osm": "way/30799900"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Scotland Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.39067,
+        "lon": -2.59252,
+        "osm": "way/31964498"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "In the town centre, with its bus gate (s2), about 2.4 km south-west."
+    },
+    {
+      "name": "Woolston Grange Avenue (B5210)",
+      "kind": "road",
+      "map": {
+        "lat": 53.41312,
+        "lon": -2.54284,
+        "osm": "way/4054547"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lovely Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.39799,
+        "lon": -2.60803,
+        "osm": "way/1011024763"
+      },
+      "sources": [
+        "s3"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hollins Lane",
+      "kind": "road",
+      "map": {
+        "lat": 53.43102,
+        "lon": -2.59882,
+        "osm": "way/1026565062"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Wilderspool Causeway",
+      "kind": "road",
+      "map": {
+        "lat": 53.38502,
+        "lon": -2.59108,
+        "osm": "way/23558065"
+      },
+      "sources": [
+        "s3"
+      ],
+      "confidence": "likely",
+      "note": "About 3.0 km from the centre (Nominatim), outside the map download."
+    },
+    {
+      "name": "Sankey Way (A5061)",
+      "kind": "road",
+      "map": {
+        "lat": 53.38874,
+        "lon": -2.60775,
+        "osm": "way/985999494"
+      },
+      "sources": [
+        "s3"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Birchwood Park Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 53.42236,
+        "lon": -2.53053,
+        "osm": "way/4054555"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "About 3.2 km from the centre (Nominatim), outside the map download."
+    },
+    {
+      "name": "Knutsford Road",
+      "kind": "road",
+      "map": {
+        "lat": 53.38077,
+        "lon": -2.56555,
+        "osm": "way/974839199"
+      },
+      "sources": [
+        "s3"
+      ],
+      "confidence": "likely",
+      "note": "About 3.4 km from the centre (Nominatim), outside the map download."
+    },
+    {
+      "name": "Test centre way out on to Capesthorne Road",
+      "kind": "junction",
+      "map": {
+        "lat": 53.40979,
+        "lon": -2.57774,
+        "osm": "service way/1024277754 at Capesthorne Road way/529469041"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "The car park of the Orford Community Hub (OSM node/11232602453, \"Warrington Driving Test Centre\") is reached only from Capesthorne Road, 60 m east of the end of Festival Avenue. Every s1 route starts and ends at the centre; s2 names the first junction, at the end of the road. Neither names this mouth itself, so likely."
+    },
+    {
+      "name": "Padgate Lane / Station Road / Green Lane mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 53.40532,
+        "lon": -2.55785,
+        "osm": "node/244665529"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 names Padgate Lane and its mini-roundabouts; this is the one mini-roundabout on Padgate Lane (where Station Road comes down from Padgate Roundabout)."
+    },
+    {
+      "name": "Scotland Road bus gate",
+      "kind": "feature",
+      "map": {
+        "lat": 53.39067,
+        "lon": -2.59252,
+        "osm": "way/31964498"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "In the town centre, about 2.4 km south-west: out of reach of a route of this length."
+    }
+  ],
+  "unmatched": [
+    "Link Road (s1, route 9, between Cleveland Road and Capesthorne Road): no road of that name within 6 km but Winwick Link Road, 2.5 km north, which does not fit between them",
+    "\"Way\" (s1, route 7: a waypoint with no road name, between Orford Lane and Larkfield Avenue)",
+    "Winwick Road roundabout (s3): the A49 Winwick Road has several roundabouts (Stump Cross, Fordton Island); the page does not say which, so not placed",
+    "Sankey Way roundabout (s3): Sankey Way (A5061, about 3 km west) has several; not placed",
+    "\"A57 junctions and larger or double roundabouts\" (s2): no junction named; not placed"
+  ],
+  "matching_note": "Names were matched on an OpenStreetMap API download 2.5 km round the centre (the one the scene is built from); Birchwood Park Avenue, Knutsford Road and Wilderspool Causeway, further out, with Nominatim.",
+  "summary": "7 confirmed and 49 likely roads plus 3 likely junctions or features, from one free route list (s1, not first-hand), a driving school's guide (s2) and two weaker pages; nothing first-hand was found. The roads round the centre (Capesthorne Road, Festival Avenue, School Road, Orford Green and Orford Road, Blackbrook Avenue, Padgate Lane and Station Road) carry one route meeting the length share easily, but only two junctions are named (the way out, the Padgate Lane mini-roundabout), so 3 known junctions on a route is not possible; a second route could go west by Long Lane to the A49."
+}

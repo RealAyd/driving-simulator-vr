@@ -1,0 +1,1007 @@
+{
+ "centre": "Bodmin",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.45974,
+  "lon": -4.70616
+ },
+ "address_checked": "2026-12-05",
+ "address": "Driving Test Centre Bodmin Beatrice Road, Units 32 - 36, Walker Lines Offices, Beatrice Road, Bodmin PL31 1RD",
+ "address_note": "gov.uk find-driving-test-centre searched for PL31 1RD on 2026-12-05: the Bodmin centre at Walker Lines, Beatrice Road (car and motorcycle module 2; candidates park in the bays outside). postcodes.io puts PL31 1RD at 50.45974,-4.706161, the position given; Beatrice Road (way/165937644) is 78 m away and the centre's service road (way/791283981) is taken as its way out. The old centre was on Dennison Road (s5), so every published route list (s1, s2) is from before the move.",
+ "searches": [
+  "Bodmin driving test centre Walker Lines Beatrice Road test route tips roundabout",
+  "\"Bodmin\" driving test route instructor mock test video A30 Carminnow",
+  "Bodmin driving test centre moved Walker Lines Beatrice Road new test centre"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (Smart Bookings Ltd)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Cornwall/Bodmin",
+   "published": "undated (reproduces the routes DVSA published before it stopped publishing them)",
+   "read_on": "2026-12-05",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Dennison Road",
+    "Higher Bore Street",
+    "Lower Bore Street",
+    "Town End",
+    "Westheath Avenue",
+    "Westheath Road",
+    "Boundary Road",
+    "Dunmere Road",
+    "Midway Road",
+    "Corporation Road",
+    "St Mary's Road",
+    "Trelawney Road",
+    "Rock Lane",
+    "Barn Lane",
+    "Crinnicks Hill",
+    "St Nicholas Street",
+    "Turf Street",
+    "Priory Road",
+    "Launceston Road",
+    "A30",
+    "Helland Road",
+    "Old Callywith Road",
+    "Castle Street",
+    "Cardell Road",
+    "Berrycombe Road",
+    "Tower Hill",
+    "Cooksland Road",
+    "Priors Barn Road",
+    "Carminnow Road",
+    "Normandy Way",
+    "Respryn Road",
+    "Lostwithiel Road",
+    "Beacon Road",
+    "Crabtree Lane",
+    "Lanhydrock View",
+    "Valley View",
+    "Harleigh Road",
+    "Fore Street",
+    "Berrycombe Hill",
+    "Finn VC Estate",
+    "Robartes Road",
+    "Plas Newydd Avenue",
+    "Castle Canyke Road",
+    "Beatrice Road",
+    "Roman Drive",
+    "A38",
+    "Bugle Road",
+    "Luxulyan Road",
+    "Lanivet Road",
+    "Mount Folly",
+    "Crockwell Street",
+    "Barrack Road",
+    "Omaha Road",
+    "Truro Road",
+    "Scarletts Well Road",
+    "Vivian Road",
+    "Queens Crescent",
+    "Broomfield Drive",
+    "Whitestone Road",
+    "St Georges Crescent",
+    "Dawe Crescent",
+    "Foster Drive",
+    "Bawden Road",
+    "Kirland Road",
+    "Blowing House Lane",
+    "Gladstone Road",
+    "Marks Drive",
+    "Castle Hill",
+    "Lanhydrock Road",
+    "Cross Lane"
+   ],
+   "note": "Twelve turn-by-turn route lists, all starting from the old centre on Dennison Road, so they count only for roads further out, never for how routes leave and return. Named junctions used here: the Turf Street mini-roundabout and Priory Road, the roundabouts where Priory Road meets Launceston Road, Carminow Cross (from Carminow Road on to the A38), Carminow Road to Normandy Way, Castle Canyke Road to St Nicholas Street, and Omaha Road / Normandy Way / Beatrice Road (one route ends Omaha Road, left into Normandy Way, first left into Beatrice Road)."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (routes pages, standard and extended)",
+   "url": "https://www.drivingtesttips.biz/bodmin-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/extended-driving-test/extended-driving-test-routes/bodmin-extended-driving-test-routes.html"
+   ],
+   "published": "undated (says the routes may have altered since DVSA stopped publishing them)",
+   "read_on": "2026-12-05",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Dennison Road",
+    "St Nicholas Street",
+    "Castle Canyke Road",
+    "Carminnow Road",
+    "A38",
+    "Normandy Way",
+    "Priory Road",
+    "Turf Street",
+    "Launceston Road",
+    "Lostwithiel Road"
+   ],
+   "note": "The same old route lists as s1 (same wording in places): counts once with s1."
+  },
+  {
+   "id": "s3",
+   "kind": "editorial",
+   "author": "drivingtesttips.biz (editorial text on its centre page)",
+   "url": "https://www.drivingtesttips.biz/bodmin-driving-test-centre.html",
+   "published": "undated; page carries reviews to 2023",
+   "read_on": "2026-12-05",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "A30 dual carriageway"
+   ],
+   "note": "General description: town junctions, roundabouts and crossroads, rural roads, and a dual carriageway such as the A30 likely. No route detail."
+  },
+  {
+   "id": "s4",
+   "kind": "learner-account",
+   "author": "learners' and parents' reviews on the drivingtesttips.biz centre page",
+   "url": "https://www.drivingtesttips.biz/bodmin-driving-test-centre.html",
+   "published": "2023-06 and 2023-09",
+   "read_on": "2026-12-05",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "right out of the test centre, down the hill, then right again",
+    "a road that ended in a one-way system"
+   ],
+   "note": "Post-move, first-hand: one account says tests turn right out of the test centre, go down the hill and turn right again (Beatrice Road, then Normandy Way, by the map; our judgement). Names no roads. No usernames recorded."
+  },
+  {
+   "id": "s5",
+   "kind": "news",
+   "author": "DVSA (GovDelivery bulletin)",
+   "url": "https://content.govdelivery.com/accounts/UKDVSA/bulletins/15b139c",
+   "published": "2016-08-15",
+   "read_on": "2026-12-05",
+   "first_hand": true,
+   "before_centre_moved": true,
+   "names": [
+    "Dennison Road",
+    "Dragon Leisure Centre, Lostwithiel Road"
+   ],
+   "note": "The Dennison Road centre closed for roadworks; tests ran from the Dragon Leisure Centre, Lostwithiel Road, from 25 August 2016. Dates the old route lists (s1, s2) to the old site."
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://payhip.com/b/mW0qY",
+   "why": "paid route pack"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/",
+   "why": "generic template pages, no centre-specific route content"
+  },
+  {
+   "url": "https://www.veygo.com/",
+   "why": "generic template article, no road names for this centre"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/",
+   "why": "template mock-test page, no first-hand content"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/",
+   "why": "template text on the centre page beyond the route lists (s1)"
+  },
+  {
+   "url": "https://passrates.uk/",
+   "why": "address and pass rates only (DVSA data); confirms the Beatrice Road address"
+  },
+  {
+   "url": "https://www.gov.uk/government/publications/",
+   "why": "2012 FOI answer with test counts only"
+  },
+  {
+   "url": "https://www.motorcycletesttips.uk/",
+   "why": "motorcycle routes from the old site, same publisher family as s2"
+  }
+ ],
+ "places": [
+  {
+   "name": "Beatrice Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.460062,
+    "lon": -4.705184,
+    "osm": "way/165937644"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's own road (Walker Lines is on it). Named by the old lists only as a road further out (one ends Normandy Way, first left into Beatrice Road); the first-hand account (s4) has tests turning right out of the centre on to it."
+  },
+  {
+   "name": "Normandy Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.460939,
+    "lon": -4.708456,
+    "osm": "way/48701953"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Between Beatrice Road and Omaha Road, and south to Carminow Road. The old lists use it both ways."
+  },
+  {
+   "name": "Omaha Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.462444,
+    "lon": -4.711829,
+    "osm": "way/60070411"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Between Normandy Way and Castle Canyke Road."
+  },
+  {
+   "name": "Castle Canyke Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.465382,
+    "lon": -4.714862,
+    "osm": "way/1378984715"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From Beatrice Road north-west to St Nicholas Street."
+  },
+  {
+   "name": "Roman Drive",
+   "kind": "road",
+   "map": {
+    "lat": 50.460766,
+    "lon": -4.706594,
+    "osm": "way/60070268"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Estate road off Beatrice Road."
+  },
+  {
+   "name": "St Nicholas Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.466848,
+    "lon": -4.717402,
+    "osm": "way/1246660753"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From Lostwithiel Road north to Turf Street."
+  },
+  {
+   "name": "Turf Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.470946,
+    "lon": -4.71797,
+    "osm": "way/8598371"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Its mini-roundabout with Priory Road is on most old routes."
+  },
+  {
+   "name": "Priory Road (A389)",
+   "kind": "road",
+   "map": {
+    "lat": 50.470697,
+    "lon": -4.714403,
+    "osm": "way/8591409"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the Turf Street mini-roundabout east through the Launceston Road and Gilbert Road roundabouts to the A38."
+  },
+  {
+   "name": "Launceston Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.469484,
+    "lon": -4.708237,
+    "osm": "way/315228145"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cooksland Road (A38)",
+   "kind": "road",
+   "map": {
+    "lat": 50.467529,
+    "lon": -4.700515,
+    "osm": "way/509514962"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carminow Road (Carminnow Rd in s1)",
+   "kind": "road",
+   "map": {
+    "lat": 50.456654,
+    "lon": -4.704368,
+    "osm": "way/1378983431"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From Carminow Cross west past Normandy Way."
+  },
+  {
+   "name": "Respryn Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.457167,
+    "lon": -4.70648,
+    "osm": "way/145942987"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lostwithiel Road (B3268)",
+   "kind": "road",
+   "map": {
+    "lat": 50.449551,
+    "lon": -4.706839,
+    "osm": "way/165845676"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beacon Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.463931,
+    "lon": -4.71737,
+    "osm": "way/1246660750"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crabtree Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.461086,
+    "lon": -4.722294,
+    "osm": "way/47155092"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lanhydrock View",
+   "kind": "road",
+   "map": {
+    "lat": 50.462467,
+    "lon": -4.721223,
+    "osm": "way/61501741"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Valley View",
+   "kind": "road",
+   "map": {
+    "lat": 50.463518,
+    "lon": -4.719226,
+    "osm": "way/60070254"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harleigh Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.465391,
+    "lon": -4.716662,
+    "osm": "way/27717551"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fore Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.471222,
+    "lon": -4.721327,
+    "osm": "way/184873688"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lower Bore Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.471432,
+    "lon": -4.726267,
+    "osm": "way/165882285"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Higher Bore Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.471332,
+    "lon": -4.728924,
+    "osm": "way/48701958"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Midway Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.472565,
+    "lon": -4.743413,
+    "osm": "way/67116241"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cardell Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.473149,
+    "lon": -4.72711,
+    "osm": "way/47215647"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tower Hill",
+   "kind": "road",
+   "map": {
+    "lat": 50.472058,
+    "lon": -4.717059,
+    "osm": "way/60070436"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castle Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.473051,
+    "lon": -4.715478,
+    "osm": "way/60376264"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westheath Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 50.468017,
+    "lon": -4.737535,
+    "osm": "way/48649440"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westheath Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.463009,
+    "lon": -4.738664,
+    "osm": "way/43844072"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Boundary Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.469183,
+    "lon": -4.745146,
+    "osm": "way/148065404"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dunmere Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.470512,
+    "lon": -4.736593,
+    "osm": "way/185884417"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Corporation Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.468198,
+    "lon": -4.736186,
+    "osm": "way/47274771"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Mary's Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.464721,
+    "lon": -4.736046,
+    "osm": "way/43844073"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Trelawney Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.466062,
+    "lon": -4.734086,
+    "osm": "way/47274769"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rock Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.467684,
+    "lon": -4.73071,
+    "osm": "way/43844085"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Barn Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.468076,
+    "lon": -4.727305,
+    "osm": "way/43844007"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crockwell Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.471541,
+    "lon": -4.718838,
+    "osm": "way/43635375"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Truro Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.452181,
+    "lon": -4.761533,
+    "osm": "way/509521897"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Scarletts Well Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.474895,
+    "lon": -4.7372,
+    "osm": "way/148065416"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cross Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.474278,
+    "lon": -4.715306,
+    "osm": "way/146370715"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Robartes Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.470142,
+    "lon": -4.725015,
+    "osm": "way/47215640"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Finn VC Estate",
+   "kind": "road",
+   "map": {
+    "lat": 50.47215,
+    "lon": -4.725549,
+    "osm": "way/60070367"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Whitestone Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.464437,
+    "lon": -4.734866,
+    "osm": "way/1378983835"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kirland Road (Kirkland Road in s1)",
+   "kind": "road",
+   "map": {
+    "lat": 50.458793,
+    "lon": -4.734134,
+    "osm": "way/279309838"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Callywith Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.478166,
+    "lon": -4.704732,
+    "osm": "way/1378984662"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Helland Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.482014,
+    "lon": -4.719448,
+    "osm": "way/146370713"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dennison Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.472776,
+    "lon": -4.724476,
+    "osm": "way/5047657"
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "likely",
+   "note": "The old centre's road: counts only as a road further out."
+  },
+  {
+   "name": "A38 (Tollgate House junction to Carminow Cross)",
+   "kind": "road",
+   "map": {
+    "lat": 50.463043,
+    "lon": -4.695742,
+    "osm": "way/8591400"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A38 has no name on the map; recorded by way. s1 joins it at Carminow Cross."
+  },
+  {
+   "name": "A38 (approach to Carminow Cross, north side)",
+   "kind": "road",
+   "map": {
+    "lat": 50.461007,
+    "lon": -4.694744,
+    "osm": "way/509520035"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A38 has no name on the map; recorded by way. s1 joins it at Carminow Cross."
+  },
+  {
+   "name": "A38 (way into Carminow Cross from the north)",
+   "kind": "road",
+   "map": {
+    "lat": 50.460284,
+    "lon": -4.694624,
+    "osm": "way/145943594"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A38 has no name on the map; recorded by way. s1 joins it at Carminow Cross."
+  },
+  {
+   "name": "Test centre way out on to Beatrice Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.45974,
+    "lon": -4.70581,
+    "osm": "way/791283981 (service road) meets way/165937644"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "First-hand (s4): tests turn right out of the centre here."
+  },
+  {
+   "name": "Beatrice Road / Normandy Way junction",
+   "kind": "junction",
+   "map": {
+    "lat": 50.459524,
+    "lon": -4.706343,
+    "osm": "node shared by way/165937644 and way/48701953"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "s1 turns into Beatrice Road here from Normandy Way; s4's 'down the hill and right again' fits it (our judgement). Two separate sources only if s4 is read that way, so kept likely."
+  },
+  {
+   "name": "Normandy Way / Omaha Road junction",
+   "kind": "junction",
+   "map": {
+    "lat": 50.462156,
+    "lon": -4.710336,
+    "osm": "Normandy Way way/48701953 meets Omaha Road way/60070411"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Omaha Road / Castle Canyke Road junction",
+   "kind": "junction",
+   "map": {
+    "lat": 50.463073,
+    "lon": -4.709503,
+    "osm": "Omaha Road meets Castle Canyke Road way/1378984715"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castle Canyke Road / St Nicholas Street / Lostwithiel Road junction",
+   "kind": "junction",
+   "map": {
+    "lat": 50.465702,
+    "lon": -4.71586,
+    "osm": "end of way/1378984715"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Turf Street mini-roundabout (Turf Street / Priory Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 50.4712795,
+    "lon": -4.7175731,
+    "osm": "node/33809473"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Launceston Road roundabout on Priory Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.46901,
+    "lon": -4.711492,
+    "osm": "ring of ways 544817272, 1246660769, 1246660770"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1's 'roundabouts' where Priory Road meets Launceston Road (our reading: this one and the Gilbert Road one just east)."
+  },
+  {
+   "name": "Gilbert Road roundabout on Priory Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.468435,
+    "lon": -4.709644,
+    "osm": "ring way/8591401"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carminow Cross roundabout (A38 / A30 / Carminow Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.459767,
+    "lon": -4.69479,
+    "osm": "ring of ways 4072600 and others; motorway_junction node/61088601"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carminow Road / Normandy Way junction",
+   "kind": "junction",
+   "map": {
+    "lat": 50.456654,
+    "lon": -4.704371,
+    "osm": "Carminow Road way/1378983431 meets Normandy Way"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  }
+ ],
+ "unmatched": [
+  "Priors Barn Road (only a residential 'Priors Barn' found)",
+  "Barrack Road",
+  "Berrycombe Hill",
+  "Bugle Road",
+  "Luxulyan Road",
+  "Lanivet Road",
+  "Old Coach Road",
+  "Town End",
+  "Blowing House Lane",
+  "Plas Newydd Avenue (only a bus stop)",
+  "Crinnicks Hill (only a bus stop)",
+  "Mount Folly (only a bus stop)",
+  "Queens Crescent (only a bus stop)",
+  "Castle Hill"
+ ],
+ "summary": "0 confirmed and 58 likely places (48 roads, 10 junctions): the old route lists (s1, s2 counted once, both from the Dennison Road site) name many roads and junctions round Bodmin, and one first-hand post-move account (s4) has tests turning right out of the Walker Lines centre, down the hill and right again. Routes meeting the overlap rule look possible (Beatrice Road, Normandy Way, Castle Canyke Road, St Nicholas Street, Priory Road, the A38 and Carminow Cross, Carminow Road), though no road reaches confirmed."
+}
