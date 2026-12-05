@@ -11,6 +11,22 @@ Business Park), the car test centre (Brancroft Way is the small one); "Cold Wate
 Norwich (Peachman Way); "Manton Lane" is Bedford; "Castleford Pontefract" is Pontefract; "Alvaston" is Derby (Alvaston); "Hull Driving Test Center" is Hull. "Crown Court.6" matches no centre:
 left out.
 
+## Added from Practical's list (5 December 2026), Premium requests first
+
+Read from Practical's centre-demand on 5 December. These come straight after batch 6, ahead of batch 7, by the owner's
+order (Premium first). "DVSA Bodmin" and "Bodmin" are one centre; "Old Fire Station" is Leeds (The Old Fire Station),
+Gipton Approach, LS9 6NL (the owner confirmed the address; a new site, so no DVSA pass rate or test count yet).
+Pass 1 has not been run for these.
+
+| Centre | Requests | Premium | Tests a year | Batch |
+|---|---|---|---|---|
+| Bodmin | 2 | 2 | 5561 | 7 |
+| Colchester | 1 | 1 | 9977 | 7 |
+| Leeds (The Old Fire Station) | 1 | 1 | new site | 7 |
+| Warrington | 1 | 0 | 6124 | 7 |
+
+## The earlier list
+
 | # | Centre | Requests | Pass 1 score | Tests a year | Batch |
 |---|---|---|---|---|---|
 | 1 | Birmingham (Garretts Green) | 4 | 6 | 21871 | 3 |
@@ -33,16 +49,16 @@ left out.
 | 18 | Herne Bay | 1 | 6 | 7912 | 6 |
 | 19 | Pontefract | 1 | 5.5 | 4883 | 6 |
 | 20 | Sidcup (London) | 1 | 5 | 12809 | 6 |
-| 21 | Glasgow (Baillieston) | 1 | 5 | 9478 | 7 |
-| 22 | Camborne | 1 | 5 | 5967 | 7 |
-| 23 | Grimsby Coldwater | 1 | 5 | 5754 | 7 |
-| 24 | Aberdeen North | 1 | 5 | 1724 | 7 |
-| 25 | Norwich (Peachman Way) | 1 | 4.5 | 11012 | 7 |
-| 26 | Blackpool | 1 | 4.5 | 6271 | 8 |
-| 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 8 |
-| 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 8 |
-| 29 | Hull | 1 | 3 | 9439 | 8 |
-| 30 | Bedford | 1 | 3 | 8958 | 8 |
+| 21 | Glasgow (Baillieston) | 1 | 5 | 9478 | 8 |
+| 22 | Camborne | 1 | 5 | 5967 | 8 |
+| 23 | Grimsby Coldwater | 1 | 5 | 5754 | 8 |
+| 24 | Aberdeen North | 1 | 5 | 1724 | 8 |
+| 25 | Norwich (Peachman Way) | 1 | 4.5 | 11012 | 8 |
+| 26 | Blackpool | 1 | 4.5 | 6271 | 9 |
+| 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 9 |
+| 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 9 |
+| 29 | Hull | 1 | 3 | 9439 | 9 |
+| 30 | Bedford | 1 | 3 | 8958 | 9 |
 
 Batches 1 and 2 were the pilots and batch 2 (Gillingham, Hendon, Isleworth, Grantham, Loughborough). The owner's
 order: these next, before the rest of the 350.
