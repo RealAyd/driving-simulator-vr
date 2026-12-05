@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 7954471,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The Five Arches Business Estate's own road from Maidstone Road up to the test centre at 2 Crayside: a service road with no name on the map (only the estate's name as an address tag). Named for the place the route uses it to reach, so the planner treats it as a road to turn into and out of; every test leaves and returns by it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 189950831,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The estate's one-way way out on to Maidstone Road, 26 m and unnamed, so the route planner would read it as a link or a stub and not drive out by it. Named as the estate road it continues (see the fix above)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 37248795,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The estate's one-way way in from Maidstone Road, 25 m and unnamed, so the route planner would not turn into it and the route could not come back to the centre. Named as the estate road it leads to (see the fixes above)."
+ }
+]

@@ -1,0 +1,1439 @@
+{
+  "centre": "Durham",
+  "status": "ok",
+  "centre_position": {
+    "lat": 54.74651,
+    "lon": -1.60998
+  },
+  "address_checked": "2026-12-05",
+  "address": "1st Floor Enna House, Whitfield Court Industrial Estate, St Johns Rd, Meadowfield, DH7 8XL",
+  "address_note": "Confirmed on gov.uk's find-driving-test-centre service on 2026-12-05 (postcode search DH7 8XL: 'Durham', car, ADI part 2 and part 3 tests, at this address). The postcode's centroid (54.746493, -1.609955) is 2 m from the position given, and OpenStreetMap has Whitfield Court (service way 96238267) off St. John's Road (way 27470728) beside it, so the position matches. The centre has not closed or moved from this address.",
+  "moved_note": "Every free route list (s1) starts and ends at a centre off Hallgarth Street in Durham city, about 4.5 km north-east: the lists predate the move to Meadowfield. DVSA's figures show a separate 'Durham Meadowfield' centre from October 2010 (drivingdata-uk.pages.dev, from DVSA data), so the move was about then. By the rules the lists are used for roads further out from the old site only, which the Meadowfield, Brandon and Langley Moor roads are; never for how a route leaves and returns. Pass 1's other addresses (Belmont Business Park, the Arnison Centre) come from template pages and match no gov.uk entry.",
+  "searches": [
+    "Durham driving test centre Meadowfield St Johns Road test route roads roundabout tips instructor",
+    "Durham driving test centre moved Meadowfield Enna House Hallgarth Street closed",
+    "\"Meadowfield\" driving test Durham reddit OR forum passed failed \"Langley Moor\" OR \"Brandon\" OR \"Neville's Cross\""
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz",
+      "url": "https://www.drivingtesttips.biz/durham-driving-test-routes.html",
+      "also": [
+        "https://www.drivingtesttips.biz/durham-driving-test-routes-6-9.html",
+        "https://www.drivingtesttips.biz/driving-test-routes/durham-driving-test-routes-new.html",
+        "https://intensivelessons.co.uk/driving-test-routes/Durham/Durham (the same lists, word for word: counted once)"
+      ],
+      "published": "undated (the routes DVSA published before it stopped; routes 10 to 13 marked new)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": true,
+      "names": [
+        "A167",
+        "A690",
+        "Black Road",
+        "Brandon Lane",
+        "Briar Avenue",
+        "Broom Crescent",
+        "Broom Lane",
+        "Browney Lane",
+        "Burnigill Road",
+        "Colliery Road",
+        "Cook Avenue",
+        "Crossgate Peth",
+        "Dryburn Road",
+        "Elvet Hill Road",
+        "Grove Road",
+        "Harle Street",
+        "Kingston Avenue",
+        "Lime Park",
+        "Lowes Barn Bank",
+        "Lowland Road",
+        "Margery Lane",
+        "Neville's Cross Bank",
+        "Oak Green",
+        "Oakridge Road",
+        "Potters Bank",
+        "Quarryheads Lane",
+        "Sawmill Lane",
+        "School Road",
+        "South Road",
+        "Stack Garth",
+        "Station Road (Brandon)",
+        "Stonebridge Roundabout",
+        "Sutton Street",
+        "Taylor Avenue",
+        "Tiree Close",
+        "Toll House Road",
+        "Valley View",
+        "Victoria Court",
+        "Whitehouse Court",
+        "Whitehouse Lane",
+        "Woodland Terrace"
+      ],
+      "note": "Turn-by-turn lists for 13 routes, all from the old city centre site. Routes 2 and 6 come out to Meadowfield, Brandon and Langley Moor (Browney Lane, the A690, Sawmill Lane, Brandon Lane, Black Road and the Brandon estate roads) by the A167 or the Stone Bridge roundabout; route 4 and route 11 use Ushaw Moor and Bearpark. Only the names near the current site were taken (the city, Gilesgate, Belmont, Shincliffe, Bowburn and Framwellgate Moor roads, 4 km or more away, were left); no route order copied."
+    },
+    {
+      "id": "s2",
+      "kind": "official",
+      "author": "DVSA, gov.uk find-driving-test-centre",
+      "url": "https://www.gov.uk/find-driving-test-centre",
+      "published": "read 2026-12-05",
+      "read_on": "2026-12-05",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "names": [],
+      "note": "Address only; silent on routes."
+    }
+  ],
+  "not_used": [
+    {
+      "url": "https://rhubarb-whale-39k8.squarespace.com/durham-driving-test-routes",
+      "why": "preview of a paid app's routes (its first example is s1's route 6); never used"
+    },
+    {
+      "url": "https://payhip.com/b/rdAR1",
+      "why": "paid route pack; never used"
+    },
+    {
+      "url": "https://www.motorcycletesttips.uk/riding-test/motorcycle-test-routes/durham-motorcycle-test-routes/",
+      "why": "same publisher as s1, motorcycle routes from the old site; not used"
+    },
+    {
+      "url": "https://passrates.uk/centres/durham",
+      "why": "address (from DVSA data, captured 2026-05-12) and pass rates only; agrees with gov.uk"
+    },
+    {
+      "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Durham/Durham",
+      "why": "address and facilities only; agrees with gov.uk"
+    },
+    {
+      "url": "https://drivingdata-uk.pages.dev/test-centres/durham/",
+      "why": "pass rates only (template page); its 'Durham Meadowfield' page dates the move"
+    },
+    {
+      "url": "https://drivingtestpass.pages.dev/centres/durham",
+      "why": "template page with a wrong address (Arnison Centre)"
+    },
+    {
+      "url": "https://www.passmefast.co.uk/test-centres/practical/county-durham/durham",
+      "why": "403 / bot challenge; left alone"
+    },
+    {
+      "url": "https://www.veygo.com/driving-test-centres/durham/",
+      "why": "403 / blocked; left alone"
+    },
+    {
+      "url": "https://theaa.com/driving-school/locations/location/durham",
+      "why": "template page, names no roads"
+    },
+    {
+      "url": "https://www.myfourwheels.co.uk/locations/durham/mock-driving-test",
+      "why": "template page (pass 1); not read"
+    }
+  ],
+  "places": [
+    {
+      "name": "Browney Lane",
+      "kind": "road",
+      "map": {
+        "lat": 54.74284,
+        "lon": -1.61396,
+        "osm": "way/27507788"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sawmill Lane",
+      "kind": "road",
+      "map": {
+        "lat": 54.75067,
+        "lon": -1.63394,
+        "osm": "way/4018166"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists write Sawmill Lane and Sawmills Lane."
+    },
+    {
+      "name": "Grove Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.74823,
+        "lon": -1.63454,
+        "osm": "way/50240009"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Briar Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 54.74862,
+        "lon": -1.63751,
+        "osm": "way/50240008"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lowland Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.7512,
+        "lon": -1.63062,
+        "osm": "way/50235597"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lime Park",
+      "kind": "road",
+      "map": {
+        "lat": 54.75338,
+        "lon": -1.63225,
+        "osm": "way/50240038"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Brandon Lane",
+      "kind": "road",
+      "map": {
+        "lat": 54.75449,
+        "lon": -1.63021,
+        "osm": "way/4018167"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Black Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.75871,
+        "lon": -1.61044,
+        "osm": "way/28852127"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Tiree Close",
+      "kind": "road",
+      "map": {
+        "lat": 54.75635,
+        "lon": -1.62283,
+        "osm": "way/50233913"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Stack Garth",
+      "kind": "road",
+      "map": {
+        "lat": 54.75664,
+        "lon": -1.62445,
+        "osm": "way/50233916"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Harle Street",
+      "kind": "road",
+      "map": {
+        "lat": 54.74789,
+        "lon": -1.61827,
+        "osm": "way/103567365"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Neville's Cross Bank",
+      "kind": "road",
+      "map": {
+        "lat": 54.76914,
+        "lon": -1.59768,
+        "osm": "way/33477085"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lowes Barn Bank",
+      "kind": "road",
+      "map": {
+        "lat": 54.76673,
+        "lon": -1.5955,
+        "osm": "way/4020591"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Broom Lane",
+      "kind": "road",
+      "map": {
+        "lat": 54.76957,
+        "lon": -1.61469,
+        "osm": "way/683235710"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Potters Bank",
+      "kind": "road",
+      "map": {
+        "lat": 54.76653,
+        "lon": -1.58296,
+        "osm": "way/24080379"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "South Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.75723,
+        "lon": -1.58766,
+        "osm": "way/95958594"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Durham Road, way 299589454)",
+      "kind": "road",
+      "map": {
+        "lat": 54.74083,
+        "lon": -1.64572,
+        "osm": "way/299589454"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Durham Road, way 860342853)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7423,
+        "lon": -1.6394,
+        "osm": "way/860342853"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Durham Road, way 1132247695)",
+      "kind": "road",
+      "map": {
+        "lat": 54.743,
+        "lon": -1.6379,
+        "osm": "way/1132247695"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Durham Road, way 96238353)",
+      "kind": "road",
+      "map": {
+        "lat": 54.74566,
+        "lon": -1.63368,
+        "osm": "way/96238353"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Durham Road, way 1132247696)",
+      "kind": "road",
+      "map": {
+        "lat": 54.74383,
+        "lon": -1.63635,
+        "osm": "way/1132247696"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 96238325)",
+      "kind": "road",
+      "map": {
+        "lat": 54.75032,
+        "lon": -1.62063,
+        "osm": "way/96238325"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 1132247692)",
+      "kind": "road",
+      "map": {
+        "lat": 54.74805,
+        "lon": -1.62867,
+        "osm": "way/1132247692"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (High Street, way 27687167)",
+      "kind": "road",
+      "map": {
+        "lat": 54.75843,
+        "lon": -1.6097,
+        "osm": "way/27687167"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Grove Terrace, way 27687163)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76178,
+        "lon": -1.60633,
+        "osm": "way/27687163"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 35166863)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76272,
+        "lon": -1.60566,
+        "osm": "way/35166863"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 35166864)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76242,
+        "lon": -1.6058,
+        "osm": "way/35166864"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 441315474)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76074,
+        "lon": -1.60722,
+        "osm": "way/441315474"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 441315485)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7636,
+        "lon": -1.60532,
+        "osm": "way/441315485"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 441315490)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76506,
+        "lon": -1.60308,
+        "osm": "way/441315490"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (High Street, way 1071755979)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76032,
+        "lon": -1.60758,
+        "osm": "way/1071755979"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Neville's Cross Bank, way 4020592)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76736,
+        "lon": -1.59968,
+        "osm": "way/4020592"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 8132430)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76679,
+        "lon": -1.60036,
+        "osm": "way/8132430"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (unnamed stretch, way 24597648)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76746,
+        "lon": -1.5995,
+        "osm": "way/24597648"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 (Neville's Cross Bank, way 33477085)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76914,
+        "lon": -1.59768,
+        "osm": "way/33477085"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 502115292)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7683,
+        "lon": -1.59341,
+        "osm": "way/502115292"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 502115305)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76915,
+        "lon": -1.59404,
+        "osm": "way/502115305"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 502115307)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76886,
+        "lon": -1.59385,
+        "osm": "way/502115307"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 502115311)",
+      "kind": "road",
+      "map": {
+        "lat": 54.77018,
+        "lon": -1.59437,
+        "osm": "way/502115311"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 502115313)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76969,
+        "lon": -1.59424,
+        "osm": "way/502115313"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 1134132862)",
+      "kind": "road",
+      "map": {
+        "lat": 54.77047,
+        "lon": -1.59442,
+        "osm": "way/1134132862"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 4010080)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73524,
+        "lon": -1.58815,
+        "osm": "way/4010080"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 4854169)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73511,
+        "lon": -1.58814,
+        "osm": "way/4854169"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 4854173)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73331,
+        "lon": -1.58795,
+        "osm": "way/4854173"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 24218233)",
+      "kind": "road",
+      "map": {
+        "lat": 54.74604,
+        "lon": -1.58928,
+        "osm": "way/24218233"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 28172739)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73837,
+        "lon": -1.58738,
+        "osm": "way/28172739"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 37009113)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7386,
+        "lon": -1.58732,
+        "osm": "way/37009113"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 217571157)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73554,
+        "lon": -1.58802,
+        "osm": "way/217571157"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 362145721)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73611,
+        "lon": -1.58819,
+        "osm": "way/362145721"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 362145722)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7361,
+        "lon": -1.58802,
+        "osm": "way/362145722"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 362145724)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73555,
+        "lon": -1.58823,
+        "osm": "way/362145724"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 362145725)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73685,
+        "lon": -1.58776,
+        "osm": "way/362145725"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 502196972)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73912,
+        "lon": -1.58737,
+        "osm": "way/502196972"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 502196974)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73978,
+        "lon": -1.58729,
+        "osm": "way/502196974"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 1134148984)",
+      "kind": "road",
+      "map": {
+        "lat": 54.73379,
+        "lon": -1.58811,
+        "osm": "way/1134148984"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 24218232)",
+      "kind": "road",
+      "map": {
+        "lat": 54.74728,
+        "lon": -1.58965,
+        "osm": "way/24218232"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 502196973)",
+      "kind": "road",
+      "map": {
+        "lat": 54.74158,
+        "lon": -1.58797,
+        "osm": "way/502196973"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 527093234)",
+      "kind": "road",
+      "map": {
+        "lat": 54.75269,
+        "lon": -1.59081,
+        "osm": "way/527093234"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 24218229)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7566,
+        "lon": -1.59257,
+        "osm": "way/24218229"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 25223063)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7566,
+        "lon": -1.59278,
+        "osm": "way/25223063"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 1126960915)",
+      "kind": "road",
+      "map": {
+        "lat": 54.75298,
+        "lon": -1.59097,
+        "osm": "way/1126960915"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 24218230)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76197,
+        "lon": -1.59234,
+        "osm": "way/24218230"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Douglas Gardens, way 27681090)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76382,
+        "lon": -1.59234,
+        "osm": "way/27681090"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Douglas Gardens, way 502196975)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76436,
+        "lon": -1.59234,
+        "osm": "way/502196975"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Douglas Gardens, way 502196976)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76423,
+        "lon": -1.59234,
+        "osm": "way/502196976"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (unnamed stretch, way 891205685)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76216,
+        "lon": -1.59234,
+        "osm": "way/891205685"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 24215722)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76717,
+        "lon": -1.59239,
+        "osm": "way/24215722"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Elvet Moor, way 27681088)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76535,
+        "lon": -1.59233,
+        "osm": "way/27681088"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Darlington Road, way 502115294)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76764,
+        "lon": -1.59276,
+        "osm": "way/502115294"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Elvet Moor, way 502115297)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76639,
+        "lon": -1.59226,
+        "osm": "way/502115297"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Elvet Moor, way 502115300)",
+      "kind": "road",
+      "map": {
+        "lat": 54.7669,
+        "lon": -1.59228,
+        "osm": "way/502115300"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Elvet Moor, way 502115302)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76672,
+        "lon": -1.59225,
+        "osm": "way/502115302"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Douglas Gardens, way 502196977)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76492,
+        "lon": -1.59234,
+        "osm": "way/502196977"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Douglas Gardens, way 502196978)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76456,
+        "lon": -1.59233,
+        "osm": "way/502196978"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Elvet Moor, way 502196979)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76585,
+        "lon": -1.59231,
+        "osm": "way/502196979"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 (Elvet Moor, way 502196980)",
+      "kind": "road",
+      "map": {
+        "lat": 54.76555,
+        "lon": -1.59232,
+        "osm": "way/502196980"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Broom Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 54.77635,
+        "lon": -1.63639,
+        "osm": "way/41532088"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Kingston Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 54.78393,
+        "lon": -1.63489,
+        "osm": "way/53506095"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Taylor Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 54.78386,
+        "lon": -1.62951,
+        "osm": "way/53506099"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Victoria Court",
+      "kind": "road",
+      "map": {
+        "lat": 54.78059,
+        "lon": -1.64149,
+        "osm": "way/41532122"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Valley View",
+      "kind": "road",
+      "map": {
+        "lat": 54.77484,
+        "lon": -1.63348,
+        "osm": "way/41532132"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Toll House Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.77773,
+        "lon": -1.6007,
+        "osm": "way/16368381"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Elvet Hill Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.7637,
+        "lon": -1.5796,
+        "osm": "way/1505898900"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Quarryheads Lane",
+      "kind": "road",
+      "map": {
+        "lat": 54.76815,
+        "lon": -1.57745,
+        "osm": "way/24793872"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Margery Lane",
+      "kind": "road",
+      "map": {
+        "lat": 54.77361,
+        "lon": -1.58444,
+        "osm": "way/785997324"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Crossgate Peth",
+      "kind": "road",
+      "map": {
+        "lat": 54.77441,
+        "lon": -1.58606,
+        "osm": "way/24237533"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sutton Street",
+      "kind": "road",
+      "map": {
+        "lat": 54.77761,
+        "lon": -1.58496,
+        "osm": "way/786955303"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Dryburn Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.79059,
+        "lon": -1.59271,
+        "osm": "way/8317352"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 / Browney Lane junction (Meadowfield)",
+      "kind": "junction",
+      "map": {
+        "lat": 54.74924,
+        "lon": -1.62366,
+        "osm": "node/300637456"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 / Sawmill Lane junction (Brandon)",
+      "kind": "junction",
+      "map": {
+        "lat": 54.74817,
+        "lon": -1.6283,
+        "osm": "node/21300256"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A690 / Black Road junction (Langley Moor)",
+      "kind": "junction",
+      "map": {
+        "lat": 54.75842,
+        "lon": -1.6097,
+        "osm": "node/317208938"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "A signal crossing is on the A690 20 m north of it."
+    },
+    {
+      "name": "Black Road / Brandon Lane junction",
+      "kind": "junction",
+      "map": {
+        "lat": 54.75972,
+        "lon": -1.61194,
+        "osm": "node/9472294609"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The map names the last 25 m, to Brandon Lane, Whitwell Villas."
+    },
+    {
+      "name": "Sawmill Lane / Lowland Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 54.75031,
+        "lon": -1.63311,
+        "osm": "node/638555844"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sawmill Lane / Grove Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 54.74981,
+        "lon": -1.63192,
+        "osm": "node/638593952"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Stone Bridge roundabout (A690 / Broom Lane / Neville's Cross Bank)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 54.76712,
+        "lon": -1.60018,
+        "osm": "way/4018160"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists write Stonebridge Roundabout."
+    },
+    {
+      "name": "A690 / Lowes Barn Bank junction",
+      "kind": "junction",
+      "map": {
+        "lat": 54.76758,
+        "lon": -1.59933,
+        "osm": "node/21320286"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "A167 / Lowes Barn Bank / Potters Bank traffic lights",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 54.7669,
+        "lon": -1.59228,
+        "osm": "node/21181743"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cock o' the North roundabout (A167 / South Road)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 54.75291,
+        "lon": -1.59067,
+        "osm": "way/921736786"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Browney Lane / A167 junction (Burnigill Road in the lists; a roundabout on the map since 2015)",
+      "kind": "junction",
+      "map": {
+        "lat": 54.73584,
+        "lon": -1.58814,
+        "osm": "way/921736787"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    }
+  ],
+  "unmatched": [
+    "Station Road (Brandon): the map has Station Avenue there, not Station Road",
+    "Oak Green: only Oak Green Flats is named on the map (the road beside it has no name)",
+    "Burnigill Road: the map names the whole road to the A167 Browney Lane (Burnigill is a street in Meadowfield)",
+    "Stonebridge: the roundabout is Stone Bridge on the map (matched above)",
+    "Neville's Cross lights (A690 / A167): north of the map download, not placed",
+    "Oakridge Road, Whitehouse Lane, Cook Avenue, Colliery Road, Whitehouse Court, School Road, Woodland Terrace (Ushaw Moor and Bearpark, about 4 km north-west): Nominatim was refusing requests from this machine (HTTP 629) when they were tried, twice; not checked, not used"
+  ],
+  "matching_note": "Names within 2 km of the centre were matched on an OpenStreetMap API download of the area (the one the scene is built from), and the further ones with Nominatim, which limited requests from this shared machine.",
+  "summary": "0 confirmed and 88 likely roads (the A690 and A167 counted by stretch) plus 11 likely junctions, all from one route-list publisher whose lists start from the old city centre site (pre-move); nothing first-hand was found. Near Meadowfield the lists name Browney Lane, the A690 through Meadowfield and Langley Moor, Sawmill Lane, Brandon Lane, Black Road and the Brandon estate roads, so one route meeting the overlap rule (most of its length on named roads, 3 known junctions) looks possible as a loop by Langley Moor and Brandon; a second could go north to the Stone Bridge roundabout and the A167."
+}

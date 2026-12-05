@@ -1,0 +1,97 @@
+# How the Durham route was built
+
+Batch 6, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 5 routes
+(`../preston/HOW_WE_BUILT_IT.md`, `../bletchley/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7):
+the evidence pointed to roads and junctions; the route was chosen for what it teaches and for what the engine can drive
+as depicted. One route per centre, carrying the whole mix.
+
+## 1. Find the centre as it is now
+
+gov.uk's find-driving-test-centre service, searched on 5 December 2026 for DH7 8XL, gives "Durham" at 1st Floor Enna
+House, Whitfield Court Industrial Estate, St Johns Rd, Meadowfield, DH7 8XL. The postcode's centroid is 2 m from the
+position we were given, and OpenStreetMap has Whitfield Court (service way 96238267) off St. John's Road (way 27470728)
+beside it. The centre has not moved or closed since; it moved here from Durham city (off Hallgarth Street) in about
+2010, which matters for the evidence (section 2). The centre's building is not named on the map; Whitfield Court, the
+estate's own road, is the way in and out, was added to the scene by its id and keeps its own name. The route starts on
+it 70 m from St. John's Road, facing out.
+
+## 2. Read the evidence, then choose
+
+`content/sources/pass2/durham-evidence.json`: 0 confirmed and 88 likely roads plus 11 likely junctions, all from one
+route-list publisher (drivingtesttips.biz, routes 1 to 13; intensivelessons.co.uk copies it word for word). Every list
+starts and ends at the old city site, so by the rules the lists count for roads further out only, never for how a
+route leaves and returns. Two of the lists come out to Meadowfield, Brandon and Langley Moor: Browney Lane, the A690,
+Sawmill Lane, Brandon Lane, Black Road and the Brandon estate roads. Nothing first-hand was found. The route copies
+neither list: it takes their roads in a loop of our own from the current site.
+
+The choice: right out of Whitfield Court on to St. John's Road, north to its end on the A690, right through Meadowfield
+to Langley Moor (High Street), ahead over the signal crossing by Black Road, left into Sleetburn Lane, left on to
+Brandon Lane and west along it through Brandon to its end (pulling up and moving off on the way), left there down to
+Sawmill Lane, Sawmill Lane to the A690, left, right into Browney Lane, and left into St. John's Road towards the centre
+(6.4 km, 78% on the evidence's roads).
+
+What the map changed:
+
+- **No roundabout and no mini-roundabout in reach.** No mini-roundabout is mapped in the download. The roundabouts
+  are Stone Bridge on the A690 (2.4 km north), the one at the far end of Browney Lane on the A167 (1.8 km south-east)
+  and Cock o' the North on the A167 (1.4 km east, reached only by the A167). A loop through any of them goes by the
+  A167 (a 60 and 70 mph dual carriageway) and Neville's Cross, over 10 km; out and back along Browney Lane to its
+  roundabout repeats 2 km of road each way. Emerging turns (four of them, two right and two left) carry the give way
+  work instead.
+- **No junction traffic lights in reach either**: the nearest are on the A167 at Lowes Barn Bank, 2.5 km away. The
+  lights on the route are the signal crossing's on High Street, by Black Road.
+- **St. John's Road is the only way from the centre to anywhere** (north to the A690, south to Browney Lane). Going
+  out north and coming back from the south drives all of it once, without repeating any.
+- **Brandon Lane ends on a bend**: at its west end it meets the road from Pit Lane down to Sawmill Lane (unnamed on the
+  map) at a sharp angle, so the left turn is tight and the traffic to give way to comes down Pit Lane from the right.
+- **A pelican crossing 35 m before Browney Lane** on the A690. The right turn into Browney Lane is a known junction;
+  the crossing is held green both ways for that challenge, so the decision is the oncoming car, not the lights.
+- **The way back ends on St. John's Road**, 80 m past the Browney Lane junction and about 250 m short of Whitfield
+  Court: the route planner runs a route on 80 m past its last junction, and a turn into Whitfield Court would pass the
+  start point again (a point passed twice is matched to the wrong end of the drive).
+
+## 3. Build the scene
+
+One OpenStreetMap download round the centre (`fetch_osm.py`, half 2000 m, 6 x 6 tiles), then the scene from it, 2.3 km
+square centred 1.1 km north-west of the centre (no map fixes were needed):
+
+```
+python3 -I tools/centres/fetch_osm.py durham.osm 54.752 -1.615 2000 6
+node tools/scenes/build_scene.mjs durham-route-1 "Durham" 54.75226 -1.623676 1150 durham.osm 54.746765,-1.609902 54.746753,-1.610447 96238267
+```
+
+313 roads, 3 signal crossings, 3 sets of signals, no mini-roundabouts, no zebra crossings.
+
+## 4. Plan the line, probe it, script the road users
+
+As Preston: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings, give way
+ends and parked cars by metres along it. Every scripted car stays on one road, so each is that road's centreline
+offset into its left lane (`tools/scenes/lane_path.py`): the orange car north up St. John's Road past Whitfield Court,
+the black car south-west along the A690 past the end of St. John's Road, the grey car down Pit Lane past the end of
+Brandon Lane, the blue car north-east along the A690 past Sawmill Lane, and the white car south-west along the A690
+past Browney Lane. The cyclist on Brandon Lane is the road's centreline offset, eased out round the car at the kerb so
+it passes 2.9 m from the car's middle. The pedestrian crosses High Street from the far kerb into the car's lane. Cars
+are parked along St. John's Road in the scene, on the far side from the car both ways; none on Brandon Lane, where the
+car is shifted 0.6 m to the kerb for the pull-up.
+
+## 5. Drive it headless
+
+`ROUTES=durham-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` (results in `ROUTES.md`). Tuning from the
+runs:
+
+Nothing needed fixing: all 6 passed on the first run. What was checked before it, from the probe and a line check
+(the car's box on the carriageway all the way, nothing fixed within reach):
+
+| Checked | Result |
+|---|---|
+| The tight left turn at the end of Brandon Lane, and the corners at the A690 | On the carriageway throughout; no shift needed |
+| Lamp columns along Sawmill Lane | 2.3 m or more from the line |
+| The red light at the crossing | The pause point is where the car stops for red, 5.6 m short of the stop line's lane point (0.2 m from it in the drive) |
+| The pelican crossing 35 m before Browney Lane | Held green both ways for the right turn (`lightsAll`) |
+| The cyclist and the car at the kerb | The cyclist is set going by the move-off, once the car is stopped, from 60 m behind; it passes 2.9 m from the car's middle |
+
+## Still to do
+
+Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
+drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`) are listed
+in the build report; every direction used already has a voice clip on another route.

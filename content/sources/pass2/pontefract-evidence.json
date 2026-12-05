@@ -1,0 +1,1677 @@
+{
+ "centre": "Pontefract",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.70778,
+  "lon": -1.34057
+ },
+ "address_checked": "2026-12-05",
+ "address": "7 Flemming Court, Whistler Drive, Castleford WF10 5HW",
+ "address_note": "gov.uk's centre finder could not be opened from this machine (find-driving-test-centre did not answer). Address taken from DVSA's centre data as quoted on passrates.uk (DVSA find a driving test centre, captured 2026-05-12, OGL) and matched by three driving schools' pages (Bill Plant, LDC, totaldrive); pass 1 records 4,883 tests, so the centre is open. (The same pass-rate page's own text still gives the old WF8 postcode in places.) OSM has the Flemming Court site (way/320499710, landuse named Flemming Court) at the given position: matches. Its way in is a service road (way/701233460) off the north side of Whistler Drive (A6196), about 350 m along it from the Colorado Way roundabout. The centre is still called Pontefract though it is in Glasshoughton, Castleford (learners also call it Castleford Pontefract).",
+ "moved_note": "The centre moved here from Baghill Station, Station Lane, Pontefract (WF8 1RB), about 3 km south-east; a local news report of the move could not be opened (date not found). Every free route list (s1) starts and ends at the old site. By the rules they are used for roads further out only, never for how a route leaves and returns; and nearly all their roads are in Pontefract town, out of reach of a route from Flemming Court.",
+ "searches": [
+  "\"Pontefract driving test centre\" Flemming Court Whistler Drive Castleford moved",
+  "Pontefract driving test centre Castleford test routes Glasshoughton Xscape roundabout instructor",
+  "Castleford Pontefract driving test route Colorado Way Whistler Drive",
+  "gov.uk find driving test centre Pontefract WF10 5HW"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/pontefract-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/pontefract-driving-test-routes-6-10.html",
+    "https://www.drivingtesttips.biz/driving-instructor-training/adi-driving-test-routes/pontefract-adi-driving-test-routes.html",
+    "https://intensivelessons.co.uk/driving-test-routes/West-Yorkshire/Pontefract (the same lists: counted once)"
+   ],
+   "published": "undated",
+   "read_on": "2026-12-05",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Turn-by-turn lists from the old centre at Baghill Station, Pontefract. Read for road and junction names only; no route copied. Near the current site the ADI lists name Park Road (A639), the M62 junction 32 roundabout, Holywell Lane, Fryston Road, Redhill Drive, Airedale Road, College Road, Hastings Crescent and Sheepwalk Lane; everything else is in Pontefract, Carleton, Knottingley, Ferrybridge or Featherstone.",
+   "names": [
+    "Ackton Lane",
+    "Ackworth Road",
+    "Airedale Road",
+    "Argyle Road",
+    "Ashdene Grove",
+    "Askham Avenue",
+    "Baghill Lane",
+    "Bexhill Close",
+    "Bondgate",
+    "Box Lane",
+    "Broad Lane",
+    "Broadway",
+    "Byram Park Road",
+    "Carleton Crescent",
+    "Carleton Glen",
+    "Carleton Park Road",
+    "Carleton Road",
+    "Castle Syke View",
+    "Castleford Lane",
+    "Chequerfield Lane",
+    "Chequerfield Road",
+    "Churchbalk Drive",
+    "Churchbalk Lane",
+    "Cobblers Lane",
+    "Cockpit Lane",
+    "College Road",
+    "Cornmarket",
+    "Crest Drive",
+    "Crest Mount",
+    "Cromwell Crescent",
+    "Darkfield Lane",
+    "Doncaster Road",
+    "East Drive",
+    "Eastbourne View",
+    "Eastfield Drive",
+    "Estcourt Road",
+    "Ferrybridge Road",
+    "Finkle Street",
+    "Fishergate",
+    "Friars Nook",
+    "Friarwood Lane",
+    "Front Street",
+    "Fryston Road",
+    "Greenhill Mount",
+    "Grove Road",
+    "Hardwick Road",
+    "Harewood Avenue",
+    "Harewood Mount",
+    "Hastings Crescent",
+    "Havertop Lane",
+    "Headlands Lane",
+    "High Street",
+    "Highfield Road",
+    "Holgate Road",
+    "Holmfield Lane",
+    "Holywell Lane",
+    "Horsefair",
+    "Jubilee Way",
+    "Kings Crescent",
+    "Knottingley Road",
+    "Ladybalk Lane",
+    "Liquorice Way",
+    "Long Crest",
+    "Loscoe Lane",
+    "Lynwood Crescent",
+    "Lyon Road",
+    "Marlpit Lane",
+    "Midland Road",
+    "Mill Dam Lane",
+    "Mill Hill",
+    "Mill Hill Avenue",
+    "Mill Hill Lane",
+    "Millfield Crescent",
+    "Monkhill Avenue",
+    "Monkhill Drive",
+    "Monkhill Lane",
+    "Monkhill Mount",
+    "Monument Lane",
+    "New Hall Road",
+    "North Baileygate",
+    "Northfield Drive",
+    "Northgate",
+    "Oakwell Avenue",
+    "Old Great North Road",
+    "Orchard Head Drive",
+    "Orchard Head Lane",
+    "Park Lane",
+    "Park Road",
+    "Pontefract Road",
+    "Redhill Drive",
+    "Richmond Avenue",
+    "Rigg Lane",
+    "Rockhill Drive",
+    "Ropergate",
+    "Rossiter Drive",
+    "Rutland Avenue",
+    "Sheepwalk Lane",
+    "Skinner Lane",
+    "South Baileygate",
+    "Southgate",
+    "Spittal Hardwick Lane",
+    "Spurriers Avenue",
+    "St Josephs Mount",
+    "Station Lane",
+    "Station Road",
+    "Stonegate Drive",
+    "Stranglands Lane",
+    "Stuart Road",
+    "Sutton Lane",
+    "Swanhill Lane",
+    "Tanners Row",
+    "The Circle",
+    "The Square",
+    "The Underpass",
+    "Valley Road",
+    "Viking Mount",
+    "Viking Road",
+    "Wakefield Road",
+    "Warren Avenue",
+    "Wentbridge Lane",
+    "West Drive",
+    "Westbourne Road",
+    "Western Avenue",
+    "M62 junction 32 roundabout"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "Bill Plant Driving School",
+   "url": "https://www.billplant.co.uk/driving-lessons/where-to-find-us/wakefield/castleford/",
+   "published": "undated",
+   "read_on": "2026-12-05",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "A driving school's page about lessons in Castleford (general, not one instructor's account, and about lessons more than tests); it gives the centre's current address. Names the A639 and the roundabouts along it, the roundabouts near Junction 32, Wheldon Road (hill starts) and the Junction 32 retail park car parks.",
+   "names": [
+    "A639",
+    "roundabouts on the A639",
+    "roundabouts near Junction 32",
+    "Wheldon Road",
+    "Junction 32 retail park"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://passrates.uk/centres/pontefract",
+   "why": "address source only (DVSA data, OGL); no roads"
+  },
+  {
+   "url": "https://drivingdata-uk.pages.dev/test-centres/pontefract/",
+   "why": "pass rates only (template page); no address or roads"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/pontefract/",
+   "why": "could not be opened from this machine; pass 1: template page with the current address"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/west-yorkshire/pontefract",
+   "why": "could not be opened from this machine; pass 1: template page"
+  },
+  {
+   "url": "https://theaa.com/driving-school/locations/location/pontefract",
+   "why": "template page; no roads tests use"
+  },
+  {
+   "url": "https://bsm.co.uk/locations/pontefract",
+   "why": "template page; no roads tests use"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/pontefract/mock-driving-test",
+   "why": "template page; no roads tests use"
+  },
+  {
+   "url": "https://payhip.com/b/nLUED",
+   "why": "paid route pack; never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/pontefract-driving-test-routes",
+   "why": "preview of paid routes; never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Colorado Way (A639)",
+   "kind": "road",
+   "map": {
+    "lat": 53.71317,
+    "lon": -1.34723,
+    "osm": "way/4880154"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2 names the A639 by its number, as the busy main road learners practise on, with its roundabouts. On the map the A639 through Glasshoughton is Colorado Way (ways 4880154, 31188435, 4872265 and others) from the Leeds Road roundabout to Park Road, 350 m from the centre at its nearest. No source gives the name Colorado Way."
+  },
+  {
+   "name": "Park Road (A639)",
+   "kind": "road",
+   "map": {
+    "lat": 53.70921,
+    "lon": -1.33158,
+    "osm": "way/733095792"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Named by s1 (the lists from the old site come up it to the motorway junction and on to Castleford) and, as the A639, by s2. 0.6 km east of the current centre; a dual carriageway with signal junctions."
+  },
+  {
+   "name": "Wheldon Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.73705,
+    "lon": -1.31261,
+    "osm": "way/149911860"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2: hill starts; 3.7 km north of the centre, past Castleford town centre."
+  },
+  {
+   "name": "Colorado Way / Whistler Drive roundabout (A639 / A6196)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.70936,
+    "lon": -1.33683,
+    "osm": "way/4872266 (ring)"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2 names the roundabouts along the A639 and by Junction 32 (the outlet village) as a group, not one by one. This is the A639 roundabout beside the outlet village, 350 m from the centre: every drive from the centre meets it first."
+  },
+  {
+   "name": "Colorado Way / Thunderhead Ridge roundabout (A639)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.71084,
+    "lon": -1.34515,
+    "osm": "way/4880155 (ring)"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The next A639 roundabout west, by the outlet village's far side and Keystone Avenue; named by s2 only as one of the group."
+  },
+  {
+   "name": "M62 junction 32 roundabout (Park Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.7061,
+    "lon": -1.3297,
+    "osm": "way/983255050 (part of the ring)"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The motorway junction's signal-controlled gyratory on Park Road, 0.75 km south-east of the centre; s1's lists cross it. s2's 'roundabouts near Junction 32' may include it."
+  },
+  {
+   "name": "Ackton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69283,
+    "lon": -1.36745,
+    "osm": "way/38707097"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ackworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.66294,
+    "lon": -1.34789,
+    "osm": "way/4867879"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Airedale Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.71989,
+    "lon": -1.32429,
+    "osm": "way/68578989"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "1.7 km from the current centre (north or east of it): named by the lists for ADI part 2 tests, which ran out this way from the old site."
+  },
+  {
+   "name": "Argyle Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.71252,
+    "lon": -1.26748,
+    "osm": "way/31025346"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ashdene Grove",
+   "kind": "road",
+   "map": {
+    "lat": 53.70648,
+    "lon": -1.29004,
+    "osm": "way/159475447"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Baghill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69191,
+    "lon": -1.29543,
+    "osm": "way/72574859"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bexhill Close",
+   "kind": "road",
+   "map": {
+    "lat": 53.69859,
+    "lon": -1.29025,
+    "osm": "way/159476479"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bondgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.69845,
+    "lon": -1.29638,
+    "osm": "way/216489176"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Box Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69801,
+    "lon": -1.29881,
+    "osm": "way/906070616"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Broad Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69348,
+    "lon": -1.30554,
+    "osm": "way/958740519"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 53.68775,
+    "lon": -1.30068,
+    "osm": "way/115886773"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carleton Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.68294,
+    "lon": -1.31098,
+    "osm": "node/496735890"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carleton Glen",
+   "kind": "road",
+   "map": {
+    "lat": 53.68603,
+    "lon": -1.30754,
+    "osm": "way/950224166"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carleton Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.68184,
+    "lon": -1.30954,
+    "osm": "way/30970212"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carleton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.67998,
+    "lon": -1.30234,
+    "osm": "way/48994147"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castle Syke View",
+   "kind": "road",
+   "map": {
+    "lat": 53.6795,
+    "lon": -1.31632,
+    "osm": "way/116439813"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castleford Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69908,
+    "lon": -1.37203,
+    "osm": "way/900249052"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chequerfield Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.68899,
+    "lon": -1.29268,
+    "osm": "way/115789029"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chequerfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.68495,
+    "lon": -1.29709,
+    "osm": "way/115789026"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Churchbalk Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.68181,
+    "lon": -1.30271,
+    "osm": "way/115674080"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Churchbalk Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.68347,
+    "lon": -1.3021,
+    "osm": "way/48994166"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cobblers Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69251,
+    "lon": -1.28952,
+    "osm": "way/116394003"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cockpit Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69384,
+    "lon": -1.30972,
+    "osm": "way/1312509267"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "College Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.7205,
+    "lon": -1.3258,
+    "osm": "way/159483819"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "1.7 km from the current centre (north or east of it): named by the lists for ADI part 2 tests, which ran out this way from the old site."
+  },
+  {
+   "name": "Cornmarket",
+   "kind": "road",
+   "map": {
+    "lat": 53.6918,
+    "lon": -1.31342,
+    "osm": "way/97432153"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crest Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.68086,
+    "lon": -1.30241,
+    "osm": "way/115674075"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crest Mount",
+   "kind": "road",
+   "map": {
+    "lat": 53.68234,
+    "lon": -1.30342,
+    "osm": "way/115674079"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cromwell Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.692,
+    "lon": -1.30105,
+    "osm": "way/116204976"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Darkfield Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.70682,
+    "lon": -1.29128,
+    "osm": "way/159475446"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "East Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.68683,
+    "lon": -1.29627,
+    "osm": "way/115674647"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eastbourne View",
+   "kind": "road",
+   "map": {
+    "lat": 53.69,
+    "lon": -1.28875,
+    "osm": "way/353919851"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eastfield Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.69256,
+    "lon": -1.29432,
+    "osm": "way/116204953"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Estcourt Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.67473,
+    "lon": -1.26794,
+    "osm": "way/48994130"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ferrybridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.70329,
+    "lon": -1.29383,
+    "osm": "way/222625663"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Finkle Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.69259,
+    "lon": -1.3099,
+    "osm": "way/24884144"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fishergate",
+   "kind": "road",
+   "map": {
+    "lat": 53.71057,
+    "lon": -1.26416,
+    "osm": "way/149029460"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Friars Nook",
+   "kind": "road",
+   "map": {
+    "lat": 53.68629,
+    "lon": -1.30123,
+    "osm": "way/115893393"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Friarwood Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69095,
+    "lon": -1.30675,
+    "osm": "way/965854515"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Front Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.69152,
+    "lon": -1.31569,
+    "osm": "way/1118893234"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fryston Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.72889,
+    "lon": -1.31412,
+    "osm": "way/68578946"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "2.9 km from the current centre (north or east of it): named by the lists for ADI part 2 tests, which ran out this way from the old site."
+  },
+  {
+   "name": "Greenhill Mount",
+   "kind": "road",
+   "map": {
+    "lat": 53.68112,
+    "lon": -1.30224,
+    "osm": "way/115674085"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grove Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.68846,
+    "lon": -1.30513,
+    "osm": "way/965318577"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hardwick Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.6693,
+    "lon": -1.30612,
+    "osm": "way/216477913"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harewood Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.68805,
+    "lon": -1.2994,
+    "osm": "way/115789032"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harewood Mount",
+   "kind": "road",
+   "map": {
+    "lat": 53.68979,
+    "lon": -1.30052,
+    "osm": "way/965854523"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hastings Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.72198,
+    "lon": -1.3246,
+    "osm": "way/159474014"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "1.9 km from the current centre (north or east of it): named by the lists for ADI part 2 tests, which ran out this way from the old site."
+  },
+  {
+   "name": "Havertop Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69777,
+    "lon": -1.38599,
+    "osm": "way/249953186"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Headlands Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69409,
+    "lon": -1.31214,
+    "osm": "way/905324663"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Highfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.68127,
+    "lon": -1.31554,
+    "osm": "way/116439812"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Holgate Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.67674,
+    "lon": -1.31835,
+    "osm": "way/159504259"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Holmfield Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.70607,
+    "lon": -1.29477,
+    "osm": "way/159475453"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Holywell Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.71647,
+    "lon": -1.32661,
+    "osm": "way/14407918"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "1.3 km from the current centre (north or east of it): named by the lists for ADI part 2 tests, which ran out this way from the old site."
+  },
+  {
+   "name": "Horsefair",
+   "kind": "road",
+   "map": {
+    "lat": 53.69319,
+    "lon": -1.30748,
+    "osm": "way/4867885"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Jubilee Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.69003,
+    "lon": -1.31492,
+    "osm": "way/409336080"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kings Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.6865,
+    "lon": -1.2967,
+    "osm": "node/496727587"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Knottingley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.70105,
+    "lon": -1.27884,
+    "osm": "way/1116759134"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Liquorice Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.69105,
+    "lon": -1.31334,
+    "osm": "way/963559757"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Long Crest",
+   "kind": "road",
+   "map": {
+    "lat": 53.68223,
+    "lon": -1.30177,
+    "osm": "way/115674077"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Loscoe Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69342,
+    "lon": -1.37872,
+    "osm": "way/38706209"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lynwood Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.67911,
+    "lon": -1.3077,
+    "osm": "way/116394800"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lyon Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.6801,
+    "lon": -1.31005,
+    "osm": "way/116394804"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marlpit Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.67829,
+    "lon": -1.27521,
+    "osm": "way/72574623"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Midland Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.69311,
+    "lon": -1.30151,
+    "osm": "way/116394009"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mill Dam Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.69738,
+    "lon": -1.3028,
+    "osm": "way/908977778"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mill Hill Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.68316,
+    "lon": -1.31903,
+    "osm": "way/115891572"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mill Hill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.68488,
+    "lon": -1.32069,
+    "osm": "way/749346295"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Millfield Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.68148,
+    "lon": -1.31706,
+    "osm": "way/116439809"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Monkhill Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.6999,
+    "lon": -1.3076,
+    "osm": "way/159476153"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Monkhill Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.69935,
+    "lon": -1.30753,
+    "osm": "way/159476138"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Monkhill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.7049,
+    "lon": -1.30714,
+    "osm": "way/836870436"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Monkhill Mount",
+   "kind": "road",
+   "map": {
+    "lat": 53.70027,
+    "lon": -1.30885,
+    "osm": "way/159476154"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Monument Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.68461,
+    "lon": -1.30221,
+    "osm": "way/115674649"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "New Hall Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.70346,
+    "lon": -1.30096,
+    "osm": "way/159481131"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "North Baileygate",
+   "kind": "road",
+   "map": {
+    "lat": 53.69655,
+    "lon": -1.30424,
+    "osm": "way/177437704"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Northfield Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.6947,
+    "lon": -1.2959,
+    "osm": "way/116204982"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Northgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.69446,
+    "lon": -1.30752,
+    "osm": "way/904964454"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oakwell Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.68177,
+    "lon": -1.3188,
+    "osm": "way/116396265"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Orchard Head Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.707,
+    "lon": -1.29684,
+    "osm": "way/159475440"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Orchard Head Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.70468,
+    "lon": -1.29669,
+    "osm": "way/116214314"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Redhill Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.71941,
+    "lon": -1.32635,
+    "osm": "way/115616790"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "1.6 km from the current centre (north or east of it): named by the lists for ADI part 2 tests, which ran out this way from the old site."
+  },
+  {
+   "name": "Richmond Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.71247,
+    "lon": -1.27613,
+    "osm": "way/149135125"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ropergate",
+   "kind": "road",
+   "map": {
+    "lat": 53.69051,
+    "lon": -1.31235,
+    "osm": "way/1038381607"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rossiter Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.7043,
+    "lon": -1.2647,
+    "osm": "way/105665424"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rutland Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.67868,
+    "lon": -1.30938,
+    "osm": "way/116394807"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sheepwalk Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.71793,
+    "lon": -1.31179,
+    "osm": "way/31025653"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "2.2 km from the current centre (north or east of it): named by the lists for ADI part 2 tests, which ran out this way from the old site."
+  },
+  {
+   "name": "Skinner Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.70048,
+    "lon": -1.31134,
+    "osm": "way/975245033"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Baileygate",
+   "kind": "road",
+   "map": {
+    "lat": 53.69549,
+    "lon": -1.30116,
+    "osm": "way/353917446"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Southgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.6896,
+    "lon": -1.31252,
+    "osm": "way/407983265"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Spittal Hardwick Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.71242,
+    "lon": -1.31379,
+    "osm": "way/224476800"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Spurriers Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.7045,
+    "lon": -1.26682,
+    "osm": "way/105665294"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stonegate Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.67935,
+    "lon": -1.31798,
+    "osm": "way/116396264"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stranglands Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.7137,
+    "lon": -1.28398,
+    "osm": "way/31025462"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stuart Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.69281,
+    "lon": -1.31169,
+    "osm": "way/904660863"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sutton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.7219,
+    "lon": -1.26164,
+    "osm": "way/393000088"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Swanhill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.68383,
+    "lon": -1.30388,
+    "osm": "way/115793835"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tanners Row",
+   "kind": "road",
+   "map": {
+    "lat": 53.69585,
+    "lon": -1.30144,
+    "osm": "way/1311892919"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Circle",
+   "kind": "road",
+   "map": {
+    "lat": 53.68585,
+    "lon": -1.29845,
+    "osm": "way/907636363"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Valley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.69081,
+    "lon": -1.31139,
+    "osm": "way/44175980"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Viking Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.68928,
+    "lon": -1.30379,
+    "osm": "way/965854526"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Warren Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.70537,
+    "lon": -1.26345,
+    "osm": "way/105665715"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "West Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.68533,
+    "lon": -1.29999,
+    "osm": "way/115674644"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westbourne Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.68682,
+    "lon": -1.31879,
+    "osm": "way/51901249"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Western Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.6934,
+    "lon": -1.29188,
+    "osm": "way/115885426"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  }
+ ],
+ "unmatched": [
+  "Askham Avenue (s1; not found within 6 km of the centre)",
+  "Byram Park Road (s1; not found within 6 km of the centre)",
+  "Doncaster Road (s1; 7.5 km from the centre, outside the 6 km check)",
+  "High Street (s1; ambiguous: the only match is at Sharlston, 6 km)",
+  "Ladybalk Lane (s1; not found within 6 km of the centre)",
+  "Mill Hill (s1; ambiguous: the only match is at Mill Hill Avenue, a different road the lists name separately)",
+  "Old Great North Road (s1; 6.5 km from the centre, outside the 6 km check)",
+  "Park Lane (s1; ambiguous: the only match is at Methley, 5.9 km)",
+  "Pontefract Road (s1; ambiguous: the only match is at Ferrybridge; several roads of this name)",
+  "Rigg Lane (s1; not found within 6 km of the centre)",
+  "Rockhill Drive (s1; not found within 6 km of the centre)",
+  "St Josephs Mount (s1; not found within 6 km of the centre)",
+  "Station Lane (s1; ambiguous: the only match is at Featherstone, 3.5 km; the lists mean the old centre's Station Lane in Pontefract)",
+  "Station Road (s1; ambiguous: the only match is at Allerton Bywater, 4.2 km)",
+  "The Square (s1; ambiguous: the only match is at Ferrybridge)",
+  "The Underpass (s1; not found within 6 km of the centre)",
+  "Viking Mount (s1; not found within 6 km of the centre)",
+  "Wakefield Road (s1; ambiguous: the only match is at Featherstone; several roads of this name)",
+  "Wentbridge Lane (s1; 6.7 km from the centre, outside the 6 km check)",
+  "Hardwick Service Road, Number of Road (s1; not road names)",
+  "Airdale Road, Carlton Road, Carlton Park Road, Ferry bridge Road, Ladtbalk Lane, Mil Hill Avenue, North Bailey Gate, South Bailey Gate, Underpass (s1's spellings of names counted above)",
+  "A1 Business Park (s1; a place in Knottingley, not a road)",
+  "Junction 32 retail park car parks (s2; private car parks, for parking practice)"
+ ],
+ "summary": "1 confirmed and 105 likely roads plus 3 likely junctions, but nearly all from one route-list publisher whose lists start at the old centre in Pontefract, 3 km away; nothing first-hand and nothing written about the Flemming Court site. Within reach of the current centre the evidence gives only the A639 (Colorado Way and Park Road) and its roundabouts, so one route can use those but cannot reach more than half its length on named roads or 3 known junctions without driving the A639 up and back; a second route would be map-only."
+}

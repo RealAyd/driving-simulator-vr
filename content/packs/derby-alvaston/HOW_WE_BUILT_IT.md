@@ -1,0 +1,110 @@
+# How the Derby (Alvaston) route was built
+
+Batch 6, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 4 and 5
+routes (`../kettering/HOW_WE_BUILT_IT.md`, `../preston/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md`
+section 7): the evidence pointed to roads and junctions; the route was chosen for what it teaches and for what the
+engine can drive as depicted. One route per centre, carrying the whole mix.
+
+## 1. Find the centre as it is now
+
+gov.uk's centre finder, searched for DE21 7AY on 5 December 2026, lists Derby (Alvaston) at Off Belmore Way, Alvaston,
+Derby DE21 7AY, for car, ADI part 2 and ADI part 3 tests: open, and at the position we were given. OpenStreetMap has a
+DVSA office area named "Driving Test Centre" (way 1305593902) 20 m from that point, beside the building with the
+address (way 425418156), in a yard west of Belmore Way. The map joins the yard to public roads only by private service
+roads from Quintin Road, on the far side. Because gov.uk says "Off Belmore Way", the way in is taken to be the gated,
+unrestricted service road off Belmore Way (way 609498722, and way 609498725 behind it), 50 m east of the yard: *to
+confirm on the ground*. Both ways were added to the scene by their ids; the route starts on the first, facing Belmore
+Way.
+
+## 2. Read the evidence, then choose
+
+`content/sources/pass2/derby-alvaston-evidence.json` (written in this batch): 0 confirmed and 51 likely roads plus 5
+likely junctions, all from one route-list publisher (drivingtesttips.biz, routes 1 to 14; intensivelessons.co.uk has
+the same text) and one weaker lessons page. The lists start and end at the old Derby centre on Sinfin Lane, about 4 km
+south-west, so they are used for roads further out only. Paid route sellers were not opened. The route copies none of
+the lists: it takes the roads they name within reach of Belmore Way (Raynesway and its roundabouts, Shardlow Road,
+Boulton Lane, Crayford Road, Holbrook Road) in an order of our own.
+
+The choice: right out of the way in, Belmore Way, the second exit at the Raynesway Park roundabout, Raynesway south
+through the lights at Raynesway Island, Shardlow Road round Blue Peter Island, right into Nunsfield Drive, left on to
+Boulton Lane, left at the Brackens Lane mini-roundabout into Crayford Road, left into Holbrook Road to pull up, then
+Field Lane back to Shardlow Road, the signal crossing at Blue Peter Island, and Raynesway and Belmore Way back (4.5 km,
+65% on the evidence's roads).
+
+What the map changed:
+
+- **Belmore Way is a dead end to the north** and reaches only the Raynesway Park roundabout to the south: every route
+  from this centre starts with that roundabout.
+- **Boulton Lane's north end is left-out only** (on to Harvey Road westbound), so the loop goes out by Shardlow Road
+  and comes back by Field Lane, not the other way round.
+- **A first plan turned right into Field Lane** and came back by Courtland Drive: a signal crossing's stop line is at
+  the mouth of Field Lane, where the car would wait to turn. The right turn moved to Nunsfield Drive.
+- **The two big roundabouts on Raynesway have traffic lights.** The Raynesway Park roundabout has none on Belmore
+  Way's entry, so the give way there is the roundabout challenge; the ring signal 27 m on and Raynesway Island's lights
+  are left to the engine (lights no challenge is about change for the car after a wait). The black car's path starts
+  just past its own stop line, so a red does not hold it.
+- **The way back ends on Belmore Way** about 280 m short of the way in: the route planner runs a route on 80 m past
+  its last junction, and Belmore Way has none between the roundabout and the way in.
+
+## 3. Build the scene
+
+One OpenStreetMap download round the centre (`fetch_osm.py`, half 2500 m, 6 x 6 tiles), the one map fix, then the scene
+from it, 2 km square centred 750 m south of the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py derby.osm 52.90185 -1.43092 2500 6
+python3 -I tools/centres/patch_osm.py derby.osm content/packs/derby-alvaston/osm-patches.json derby-p.osm
+node tools/scenes/build_scene.mjs derby-alvaston-route-1 "Derby (Alvaston)" 52.895113 -1.429654 1000 derby-p.osm 52.902425,-1.430086 52.902658,-1.429446 609498722,609498725
+```
+
+The fix (`osm-patches.json`): Shardlow Road's last 15 m into Blue Peter Island, north-west bound (way 457945707), is
+mapped with 4 lanes. Drawn 12 m wide about its centreline, its outer lanes lay on the central island between the two
+carriageways, and the car's line into the roundabout ran over pavement for 15 m. Set to 2 lanes, as the stretch before
+it.
+
+## 4. Plan the line, probe it, script the road users
+
+As Kettering: the car's way planned through points on the scene's roads (never a point on a roundabout's ring: one
+there sent the first plan round the ring and up to the next roundabout), a probe listing stop lines, crossings,
+roundabouts, give way ends and parked cars by metres along it, and each road user's path planned on the scene's roads.
+The black car at the roundabout, the grey car on Shardlow Road, the blue car on Boulton Lane and the green car at the
+mini-roundabout are planned on the roads; the orange car on Belmore Way goes past the way in and on up the dead end,
+which the planner will not do, so it is the road's centreline offset into its left lane
+(`tools/scenes/lane_path.py`). The cyclist on Holbrook Road is the road's centreline offset, eased out round the car at
+the kerb so it passes 2.7 m from the car's middle; it is set going by the move-off, once the car is at the kerb, from
+60 m behind. The car is shifted 0.7 m to the kerb for the pull-up.
+
+Each give way stop is far enough back that the car it waits for passes at least 4 m from its nose: the green car at
+the mini-roundabout first turned right into Boulton Lane, 2.7 m from the waiting car; it now goes ahead into Crayford
+Road, the road the car turns into.
+
+## 5. Drive it headless
+
+`ROUTES=derby-alvaston-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` (results in `ROUTES.md`). Tuning,
+from a first drive without traffic and one with (pattern 4) before the test runs, then from the test runs:
+
+| Found | Fix |
+|---|---|
+| The grey car passed 2.39 m from the middle of the car waiting to turn right (the limit is 2.2 m) | The wait moved 3.7 m back along Shardlow Road, before the line starts to cut across: 2.64 m |
+| Joining the Raynesway Park roundabout, the car's side came within 0.5 m of the chevron sign on the middle island | The line moved 0.4 m out (to the left) there (`shifts`): 0.85 m |
+| Leaving that roundabout for Belmore Way on the way back, the car's side came within 0.6 m of the street name sign on the nose beside the narrow way out (0.35 m with a first shift, made to the wrong side) | The line moved 0.3 m to the left there: 0.75 m, with 2.5 m to the lamp on the other side |
+| On Belmore Way's bend the car passed the last parked car 0.45 m from its side | The line moved 0.25 m out (to the right) there: 0.7 m |
+| With traffic, a car going round Blue Peter Island was inside the crossing challenge's quiet area when the scene stopped | The quiet circle beyond the crossing shrunk to stop short of the roundabout |
+| Pattern 14 (first test run: 5 of 6 passed): a background car came out of Oak Drive 60 m ahead of the car on Boulton Lane, led it into the mini-roundabout going round to Brackens Lane, and stood in the middle of it waiting for the green car, which was held 4 m short of its point waiting for the learner's car; the scene stopped with it there, and the two then touched | The ten side roads along Boulton Lane kept quiet from the emerge on to it until the mini-roundabout (a circle a little way into each, on a point of the road's own line so the road reads as closed; `quietUntil` on the emerge), so nothing pulls out just ahead of the car. Setting the green car going later was tried first and did not help: a road user on the move is seen 5 s ahead |
+| Pattern 14: a car coming out of Holbrook Road passed 0.35 m from the car turning left into it (0.57 m in the first run, one standing at its give way line; the limit is 0.25 m) | The mouth of Holbrook Road kept quiet from the mini-roundabout until the car has turned in (`quietUntil` on the mini-roundabout) |
+
+The crossing's stop came as estimated: the car stops for the red with its middle at (173.5, -22.3), 3.15 m before the
+point where its line first comes within 2.5 m of the stop line's lane point.
+
+After these, all 6 tests pass (11 minutes). One thing seen that is the engine's, not this route's: a background car
+ahead of the learner's car that has to cross a scripted road user's path stops for it wherever it is, even in the
+middle of a mini-roundabout, while that road user is itself held short of its point waiting for the learner's car. Here
+it is avoided by keeping the side roads quiet, so nothing joins Boulton Lane just ahead of the car; a slow road user
+already ahead on Boulton Lane (a bus at a stop) could still do it.
+
+## Still to do
+
+Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
+drive. Shared changes for the app (a button in `sim/index.html`, the centre's name in `src/decision/routeCentres.ts`,
+the sources in `public/legal/credits.html`) are listed in the build report; every direction used already has a voice
+clip on another route.

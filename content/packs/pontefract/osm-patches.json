@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 7994213631,
+  "k": "crossing",
+  "v": "traffic_signals",
+  "why": "Colorado Way, the crossing by Xscape: mapped as a marked crossing between two pedestrian-crossing signal nodes (8889335469, 8889335470), so the scene had the stop lines and signals but no crossing to walk on; tagged as the signal crossing it is."
+ }
+]

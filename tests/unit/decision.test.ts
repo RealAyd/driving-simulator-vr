@@ -76,7 +76,9 @@ describe('turn buttons',()=>{
       'wood-green-london-1:boreham-crossing','wood-green-london-1:awlfield-mini','wood-green-london-1:risley-roundabout',
       'kettering-1:pytchley-crossing',
       'bletchley-1:rickley-mini','bletchley-1:jemima-crossing','chertsey-london-1:curfew-mini','chertsey-london-1:heriot-crossing',
-      'northampton-1:mill-lane-crossing','preston-1:blackpool-crossing','west-wickham-london-1:addington-crossing']);
+      'northampton-1:mill-lane-crossing','preston-1:blackpool-crossing','west-wickham-london-1:addington-crossing',
+      'derby-alvaston-1:raynesway-roundabout','derby-alvaston-1:shardlow-crossing','durham-1:langley-crossing',
+      'herne-bay-1:flyover-roundabout','pontefract-1:colorado-crossing','sidcup-london-1:sidcup-hill-zebra']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

@@ -1,0 +1,909 @@
+{
+  "centre": "Derby (Alvaston)",
+  "status": "ok",
+  "centre_position": {
+    "lat": 52.90185,
+    "lon": -1.43092
+  },
+  "address_checked": "2026-12-05",
+  "address": "Off Belmore Way, Alvaston, Derby DE21 7AY",
+  "address_note": "gov.uk's centre finder (find-driving-test-centre, searched for DE21 7AY on 2026-12-05) lists Derby (Alvaston) at Off Belmore Way, Alvaston, Derby, DE21 7AY, for car, ADI part 2 and ADI part 3 tests: open, and matching the position given (the postcode's point). OSM has a DVSA office area named \"Driving Test Centre\" (way/1305593902) 20 m from that point, beside the building with the DE21 7AY address (way/425418156), in the yard west of Belmore Way. The map joins that yard to public roads only by private service roads from Quintin Road to the west; the unrestricted service roads off Belmore Way (way/609498722, gated, and way/609498725) pass 50 m east of it. gov.uk says off Belmore Way, so the way in is taken to be way/609498722: to confirm on the ground. Pass 1's other address (Quintin Road, DE24 7GY, on a paid route seller's page) is the same site seen from its west side; not used.",
+  "moved_note": "Every free route list (s1) starts and ends at a Derby centre on Sinfin Lane (about 4 km south-west), not at Belmore Way: the lists are about that earlier site (the date of the move to Alvaston was not found). By the rules they are used for roads further out only, never for how a route leaves and returns.",
+  "searches": [
+    "\"Alvaston\" driving test centre Belmore Way test routes roads",
+    "Derby Alvaston driving test route Raynesway roundabout tips instructor",
+    "Derby Alvaston driving test reddit OR forum route",
+    "Derby Alvaston mock test route youtube",
+    "(duckduckgo and bing returned no usable results from this machine; the pass 1 pages and driveJohnson's Derby pages were opened directly)"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz",
+      "url": "https://www.drivingtesttips.biz/derby-driving-test-routes.html",
+      "also": [
+        "https://www.drivingtesttips.biz/derby-driving-test-routes-6-10.html",
+        "https://www.drivingtesttips.biz/driving-test-routes/derby-driving-test-routes-new.html",
+        "https://intensivelessons.co.uk/driving-test-routes/Derbyshire/Derby-Alvaston (routes 1 to 14 under the Alvaston name, the same text: counted once)"
+      ],
+      "published": "undated (routes 1-10; 11-14 marked new)",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": true,
+      "note": "Turn-by-turn lists from a DTC on Sinfin Lane (the old Derby site). Read for road and junction names only; no route copied. Within reach of the Alvaston site they name Raynesway, the Alvaston Bypass, London Road, Shardlow Road (A6), Harvey Road, Boulton Lane, Brackens Lane, Crayford Road, Holbrook Road, Bembridge Drive, Bracknell Drive, Coleman Street and Matthew Street, and the roundabouts on Raynesway.",
+      "names": [
+        "Alvaston Bypass",
+        "Bakeacre Lane",
+        "Barrow Lane",
+        "Bembridge Drive",
+        "Blagreaves Avenue",
+        "Blagreaves Lane",
+        "Boulton Lane",
+        "Brackens Lane",
+        "Bracknell Drive",
+        "Breedon Avenue",
+        "Brierfield Way",
+        "Buckford Lane",
+        "Burton Road",
+        "Chellaston Road",
+        "Chelton Drive",
+        "Coleman Street",
+        "Coles Lane",
+        "Constable Lane",
+        "Crayford Road",
+        "Derby Road",
+        "Doles Lane",
+        "Donington Drive",
+        "Findern",
+        "Freeman Avenue",
+        "Frizams Lane",
+        "Glenwood Road",
+        "Goodsmoor Road",
+        "Grampian Way",
+        "Harvey Road",
+        "Hillsway",
+        "Holbrook Road",
+        "Jubilee Road",
+        "Kenilworth Avenue",
+        "Kipling Drive",
+        "Littleover Crescent",
+        "London Road",
+        "Manor Road",
+        "Matthew Street",
+        "Merrill Way",
+        "Moorway Lane",
+        "Newdigate Street",
+        "Oaklands Avenue",
+        "Orchard Close",
+        "Osmaston Park Road",
+        "Osmaston Road",
+        "Parkway",
+        "Pastures Hill",
+        "Raynesway",
+        "Rykneld Road",
+        "Shardlow Road",
+        "Shelton Drive",
+        "Sinfin Avenue",
+        "Sinfin Lane",
+        "Staker Lane",
+        "Stenson Road",
+        "Sunnyhill Avenue",
+        "Swarkestone Road",
+        "The Hollow",
+        "Uppermoor Road",
+        "Uttoxeter New Road",
+        "Valley Avenue",
+        "Valley Road",
+        "Walton Avenue",
+        "Warwick Avenue",
+        "Willington Road",
+        "Wilmore Road",
+        "Wordsworth Avenue",
+        "Wragley Way"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "instructor-page",
+      "author": "driveJohnson's (Derby lessons page)",
+      "url": "https://www.drivejohnsons.co.uk/test-centres/practical/derbyshire-driving-test-centres/derby",
+      "published": "undated",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "About lessons round the city, not the test: gives the centre's address (Off Belmore Way), and says it is beside a junction on the A6 with complicated roundabouts close by. Weaker support for the Raynesway roundabouts only; no road named.",
+      "names": []
+    },
+    {
+      "id": "s3",
+      "kind": "official",
+      "author": "DVSA, gov.uk find a driving test centre",
+      "url": "https://www.gov.uk/find-driving-test-centre",
+      "published": "read live",
+      "read_on": "2026-12-05",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "names": [],
+      "note": "Address only; silent on routes."
+    }
+  ],
+  "not_used": [
+    {
+      "url": "https://rhubarb-whale-39k8.squarespace.com/derby-alvaston-driving-test-routes",
+      "why": "Sells route files (paid); its robots file also bars automated readers."
+    },
+    {
+      "url": "https://payhip.com/b/JReGm",
+      "why": "Paid route list."
+    },
+    {
+      "url": "https://www.myfourwheels.co.uk/locations/alvaston/mock-driving-test",
+      "why": "Template page: no road or junction named."
+    },
+    {
+      "url": "https://drivingdata-uk.pages.dev/test-centres/derby-alvaston/",
+      "why": "Pass rates only: no road or junction named."
+    },
+    {
+      "url": "https://passrates.uk/guide/passing-driving-test-derby",
+      "why": "Template guide: names the A38 roundabouts on the far side of the city (Markeaton, Kingsway, Little Eaton) and districts only; nothing usable near the centre."
+    }
+  ],
+  "places": [
+    {
+      "name": "Alvaston Bypass",
+      "kind": "road",
+      "map": {
+        "lat": 52.90055,
+        "lon": -1.42364,
+        "osm": "way/4076363"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Moorway Lane",
+      "kind": "road",
+      "map": {
+        "lat": 52.89657,
+        "lon": -1.51044,
+        "osm": "way/245348398"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Barrow Lane",
+      "kind": "road",
+      "map": {
+        "lat": 52.8546,
+        "lon": -1.45593,
+        "osm": "way/370320880"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bembridge Drive",
+      "kind": "road",
+      "map": {
+        "lat": 52.88697,
+        "lon": -1.41854,
+        "osm": "node/7778466695"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Blagreaves Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.88842,
+        "lon": -1.5037,
+        "osm": "way/27930536"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Blagreaves Lane",
+      "kind": "road",
+      "map": {
+        "lat": 52.88865,
+        "lon": -1.50089,
+        "osm": "way/32981268"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "The Hollow",
+      "kind": "road",
+      "map": {
+        "lat": 52.89871,
+        "lon": -1.5099,
+        "osm": "way/515546857"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Boulton Lane",
+      "kind": "road",
+      "map": {
+        "lat": 52.89447,
+        "lon": -1.42884,
+        "osm": "way/377196819"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Brackens Lane",
+      "kind": "road",
+      "map": {
+        "lat": 52.89008,
+        "lon": -1.44021,
+        "osm": "node/7778408567"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bracknell Drive",
+      "kind": "road",
+      "map": {
+        "lat": 52.88534,
+        "lon": -1.43748,
+        "osm": "way/67809549"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Breedon Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.88774,
+        "lon": -1.49696,
+        "osm": "way/182812644"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Burton Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.91651,
+        "lon": -1.47982,
+        "osm": "way/78316436"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Chellaston Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.88691,
+        "lon": -1.45004,
+        "osm": "way/140112549"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Coleman Street",
+      "kind": "road",
+      "map": {
+        "lat": 52.89393,
+        "lon": -1.44446,
+        "osm": "way/397811793"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Constable Lane",
+      "kind": "road",
+      "map": {
+        "lat": 52.91141,
+        "lon": -1.50871,
+        "osm": "way/27765909"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Crayford Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.8884,
+        "lon": -1.43605,
+        "osm": "way/67809573"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Donington Drive",
+      "kind": "road",
+      "map": {
+        "lat": 52.88891,
+        "lon": -1.49498,
+        "osm": "way/30145216"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Freeman Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.89155,
+        "lon": -1.49366,
+        "osm": "node/1933430720"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Glenwood Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.8663,
+        "lon": -1.43319,
+        "osm": "way/67801033"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Goodsmoor Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.88508,
+        "lon": -1.48944,
+        "osm": "way/1556415162"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Grampian Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.88304,
+        "lon": -1.49219,
+        "osm": "way/27093667"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Harvey Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.89555,
+        "lon": -1.42853,
+        "osm": "way/457945702"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hillsway",
+      "kind": "road",
+      "map": {
+        "lat": 52.87592,
+        "lon": -1.43887,
+        "osm": "way/30483079"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Holbrook Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.88907,
+        "lon": -1.42893,
+        "osm": "way/70431624"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Kenilworth Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.89885,
+        "lon": -1.48217,
+        "osm": "way/913016880"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Newdigate Street",
+      "kind": "road",
+      "map": {
+        "lat": 52.897,
+        "lon": -1.47875,
+        "osm": "node/292177962"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Littleover Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 52.90275,
+        "lon": -1.49976,
+        "osm": "way/27093799"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "London Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.90124,
+        "lon": -1.43714,
+        "osm": "way/1456977000"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Manor Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.90808,
+        "lon": -1.50157,
+        "osm": "way/11069705"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Matthew Street",
+      "kind": "road",
+      "map": {
+        "lat": 52.89309,
+        "lon": -1.43913,
+        "osm": "node/7775396894"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Merrill Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.88493,
+        "lon": -1.451,
+        "osm": "way/61940397"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oaklands Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.88565,
+        "lon": -1.50264,
+        "osm": "way/36345979"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Orchard Close",
+      "kind": "road",
+      "map": {
+        "lat": 52.89626,
+        "lon": -1.5049,
+        "osm": "way/27794251"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Osmaston Park Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.89204,
+        "lon": -1.4567,
+        "osm": "way/230216353"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Osmaston Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.89317,
+        "lon": -1.45393,
+        "osm": "way/113807590"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Pastures Hill",
+      "kind": "road",
+      "map": {
+        "lat": 52.90454,
+        "lon": -1.51604,
+        "osm": "way/403054637"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Raynesway",
+      "kind": "road",
+      "map": {
+        "lat": 52.90189,
+        "lon": -1.42841,
+        "osm": "way/220769511"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Shardlow Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.89675,
+        "lon": -1.42851,
+        "osm": "way/457945704"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sinfin Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.88361,
+        "lon": -1.4498,
+        "osm": "node/7775909060"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sinfin Lane",
+      "kind": "road",
+      "map": {
+        "lat": 52.89715,
+        "lon": -1.47883,
+        "osm": "way/4389513"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Stenson Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.89647,
+        "lon": -1.49286,
+        "osm": "way/182813206"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sunnyhill Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.88874,
+        "lon": -1.49021,
+        "osm": "way/26952457"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Swarkestone Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.86854,
+        "lon": -1.43837,
+        "osm": "way/154521861"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Uttoxeter New Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.91642,
+        "lon": -1.5036,
+        "osm": "way/34150784"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Walton Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.88402,
+        "lon": -1.45116,
+        "osm": "way/23255889"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Warwick Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.9026,
+        "lon": -1.49339,
+        "osm": "way/184283560"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Wilmore Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.88206,
+        "lon": -1.4607,
+        "osm": "way/457944201"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Wordsworth Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.88562,
+        "lon": -1.48533,
+        "osm": "node/800958378"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Wragley Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.87074,
+        "lon": -1.4925,
+        "osm": "way/4641865"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Shelton Drive",
+      "kind": "road",
+      "map": {
+        "lat": 52.87892,
+        "lon": -1.44364,
+        "osm": "way/26451788"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Jubilee Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.88214,
+        "lon": -1.44437,
+        "osm": "way/171488582"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Raynesway / Alvaston Bypass roundabout (Raynesway Park)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.90004,
+        "lon": -1.42655,
+        "osm": "way/70108922 (ring)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The part-signalled roundabout where Belmore Way, Raynesway and the A6 Alvaston Bypass slip roads meet, 350 m from the centre; the lists come off the bypass here on to Raynesway."
+    },
+    {
+      "name": "Raynesway / London Road roundabout (Raynesway Island)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.89714,
+        "lon": -1.4286,
+        "osm": "way/10373218 (ring)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Signalled roundabout where Raynesway meets London Road (A6) and Shardlow Road; the lists go through it between Raynesway and Harvey Road."
+    },
+    {
+      "name": "Shardlow Road / Harvey Road roundabout (Blue Peter Island)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.89573,
+        "lon": -1.42764,
+        "osm": "way/183348578 (ring)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Roundabout where Shardlow Road, Harvey Road, Elvaston Lane and Beech Avenue meet; the lists turn between the A6 and Harvey Road here."
+    },
+    {
+      "name": "Crayford Road / Holbrook Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 52.8871,
+        "lon": -1.43429,
+        "osm": "way/466201616 (Holbrook Road's end)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Holbrook Road leaves Crayford Road here; one list turns from Crayford Road into Holbrook Road."
+    },
+    {
+      "name": "Harvey Road / Coleman Street lights",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 52.89218,
+        "lon": -1.44411,
+        "osm": "way/397811793 (Coleman Street)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Signal junction on Harvey Road 1.3 km south-west of the centre; three lists turn into Coleman Street and back on to Harvey Road."
+    }
+  ],
+  "unmatched": [
+    "Bakeacre Lane (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Brierfield Way (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Buckford Lane (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Doles Lane (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Frizams Lane (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Kipling Drive (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Rykneld Road (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Staker Lane (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Willington Road (s1; matched over 6 km from the centre, on the old centre's side of the city)",
+    "Coles Lane (s1; not found near the centre)",
+    "Uppermoor Road (s1; not found near the centre)",
+    "Valley Avenue (s1; not found near the centre)",
+    "Chelton Drive (s1; not found near the centre)",
+    "Derby Road (s1: the Chellaston one; the match in reach is Spondon's, another road)",
+    "Valley Road (s1: Littleover's; the match in reach is Chaddesden's, another road)",
+    "Parkway (s1, Chellaston; only Volkswagen Parkway on Pride Park matched, another road)",
+    "Findern (s1: a village on the A38, over 6 km away; not a road)"
+  ],
+  "summary": "0 confirmed and 51 likely roads plus 5 likely junctions, all from one route-list publisher whose lists start from the old centre on Sinfin Lane (pre-move), with one weaker lessons page; nothing first-hand. Near the Belmore Way site the lists name Raynesway and its roundabouts, Shardlow Road, Harvey Road, Boulton Lane, Crayford Road and Holbrook Road, so one route meeting the overlap rule (most of its length on named roads, 3 known junctions) looks possible; a second would have to share the only way out (Belmore Way and the Raynesway roundabouts) and use London Road or Harvey Road.",
+  "to_confirm": "Where tests leave and return (which gate off Belmore Way); a first-hand source for the Alvaston site."
+}

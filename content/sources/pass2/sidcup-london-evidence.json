@@ -1,0 +1,1891 @@
+{
+ "centre": "Sidcup (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.41939,
+  "lon": 0.1226
+ },
+ "address_checked": "2026-12-05",
+ "address": "2 Crayside, Five Arches Business Estate, Maidstone Road, Sidcup DA14 5AG",
+ "address_note": "gov.uk's centre finder could not be opened from this machine (refused with a 403). Address taken from DVSA's centre data as quoted on passrates.uk (DVSA find a driving test centre, OGL) and matched by drivingtesttips.biz's centre page; pass 1 records 12,809 tests, so the centre is open. postcodes.io puts DA14 5AG at 51.419393, 0.122601, the position given: matches. OSM has a building tagged DA14 5AG (way/535431725) about 50 m from that point on the Five Arches Business Estate, whose roads are the estate road (way/7954471), a one-way way out to Maidstone Road (way/189950831) and a one-way way in (way/37248795). passrates.uk's own map pin (DA14 6FJ, about 1.7 km north-west) looks like a geocode of the town, not of the address. The DVSA theory test centre in Sidcup (node/13098649336) is a different place. One template page gives \"Sidcup High Street DA14 6EL\": not borne out. Recheck on gov.uk when reachable.",
+ "moved_note": "Every free route list (s1) starts by turning right out of a centre by St Johns Road and Craybrooke Road and coming to the end of the road at Sidcup Hill, and ends by Sidcup Hill: an older centre in the middle of Sidcup, about 1.4 km north-west of Crayside (date of the move not found; pass 1 dates the lists to about 2014). By the rules they are used for roads further out only, never for how a route leaves and returns. Foots Cray, Ruxley Corner, North Cray Road and the North Cray estate were \"further out\" from the old centre and are next to the new one.",
+ "searches": [
+  "pass 1's searches for the centre (not re-run)",
+  "four web searches for Sidcup driving test routes, instructor tips and the centre's address, tried on duckduckgo, bing, mojeek and marginalia: none of the result pages could be read from this machine"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/sidcup-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/sidcup-driving-test-routes-5-8.html",
+    "https://www.drivingtesttips.biz/driving-test-routes/sidcup-driving-test-routes-9-13.html"
+   ],
+   "published": "undated (routes 1 to 13; pass 1 dates them to about 2014)",
+   "read_on": "2026-12-05",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Turn-by-turn lists from the old centre by St Johns Road. Read for road and junction names only; no route copied. Near the current site they name Maidstone Road, Foots Cray High Street, North Cray Road, St James Way, Ellenborough Road, Thursland Road, Bedens Road, St George's Road, Palm Avenue, Rectory Lane, Knoll Road, The Drive, Sidcup Hill, Cray Road, Edgington Way, Sevenoaks Way, Crittall's Corner and the Sidcup By-pass.",
+   "names": [
+    "Alma Road",
+    "Ashfield Lane",
+    "Avery Hill Road",
+    "Bedens Road",
+    "Bexley High Street",
+    "Bexley Lane",
+    "Bexley Road",
+    "Birchwood Road",
+    "Blackfen Road",
+    "Bladindon Drive",
+    "Blendon Road",
+    "Bostall Road",
+    "Bourne Road",
+    "Canterbury Avenue",
+    "Chaucer Road",
+    "Cherrydown Road",
+    "Chislehurst Road",
+    "Christchurch Road",
+    "Church Road",
+    "Clifton Road",
+    "Colemans Heath",
+    "County Gate",
+    "Cradley Road",
+    "Cray Road",
+    "Craybrooke Road",
+    "Crescent Road",
+    "Crittall's Corner (Sidcup By-pass / Sevenoaks Way / Cray Road)",
+    "Cross Road",
+    "Crouch Croft",
+    "Dartford Road",
+    "Edgington Way",
+    "Ellenborough Road",
+    "Elm Road",
+    "Elmwood Drive",
+    "Eynsford Crescent",
+    "Faraday Avenue",
+    "Farwell Road",
+    "Felton Lea",
+    "Foots Cray High Street",
+    "Foots Cray Lane",
+    "Foots Cray lights (Sidcup Hill / Cray Road / Foots Cray High Street / Rectory Lane)",
+    "Footscray Road",
+    "Gerda Road",
+    "Glenesk Road",
+    "Glenhurst Avenue",
+    "Goodwin Drive",
+    "Granville Road",
+    "Green Lane",
+    "Greenway",
+    "Greenwood Road",
+    "Grovelands Road",
+    "Hadlow Road",
+    "Halfway Street",
+    "Harefield Road",
+    "Hartford Road",
+    "Hatherley Crescent",
+    "Hatherley Road",
+    "Heatherside Road",
+    "Heathfield Lane",
+    "Hollies Avenue",
+    "Hurst Road",
+    "Joydens Wood Road",
+    "Kestlake Road",
+    "Knoll Road",
+    "Knoll Road / Sidcup Hill junction",
+    "Larchwood Road",
+    "Lodge Lane",
+    "London Road",
+    "Longlands Park Crescent",
+    "Longlands Road",
+    "Longmead Drive",
+    "Lullingstone Close",
+    "Lullingstone Crescent",
+    "Maidstone Road",
+    "Main Road",
+    "Manor Road",
+    "Manor Way",
+    "Marlborough Park Avenue",
+    "Maylands Drive",
+    "Midfield Way",
+    "North Cray Road",
+    "North Cray Road / St James Way junction",
+    "Northcote Road",
+    "Old Farm Avenue",
+    "Old Perry Street",
+    "Onslow Drive",
+    "Palm Avenue",
+    "Palm Avenue / Maidstone Road junction",
+    "Parkhill Road",
+    "Penhill Road",
+    "Perry Street",
+    "Rectory Lane",
+    "Rectory Lane / Knoll Road / The Drive mini-roundabout",
+    "Restons Crescent",
+    "Riefield Road",
+    "Rochester Way",
+    "Royal Road",
+    "Ruxley Corner roundabout (Maidstone Road / Edgington Way / Sandy Lane / North Cray Road)",
+    "Sandhurst Road",
+    "Sevenoaks Way",
+    "Sidcup By-pass (A20)",
+    "Sidcup Hill",
+    "Southwood Road",
+    "Spurrell Avenue",
+    "St George's Road",
+    "St James Way",
+    "St Johns Road",
+    "Stafford Road",
+    "Station Road",
+    "Summerhouse Drive",
+    "Thaxted Road",
+    "The Drive",
+    "The Green",
+    "The Oval",
+    "Thursland Road",
+    "Tile Kiln Lane",
+    "Tyron Way",
+    "Upperton Road",
+    "Valley Road",
+    "Vicarage Road",
+    "Walton Road",
+    "Wellington Avenue",
+    "Willersley Avenue",
+    "Wisley Road",
+    "Woodlands Park",
+    "Wren Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "centre-page",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/sidcup-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-05",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Same publisher as s1 (counted once with it). General text only: the A20 dual carriageway, busy town roads and roundabouts are likely. Gives the Crayside address.",
+   "names": [
+    "Sidcup By-pass (A20)"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "learner",
+   "author": "learner reviews on drivingtesttips.biz's centre page",
+   "url": "https://www.drivingtesttips.biz/sidcup-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-05",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "One account describes the kinds of road on test (dual carriageway, main road, country road, residential); no road is named, so it confirms nothing on the map.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://sidcupdrivingtestcentreuk.blogspot.com/2025/11/sidcup-driving-test-centre-complete.html",
+   "why": "template page (pass 1); names no roads"
+  },
+  {
+   "url": "https://drivingtestpass.pages.dev/centres/sidcup",
+   "why": "template page (pass 1); its address (Sidcup High Street) is not borne out"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/sidcup/mock-driving-test",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://www.veygo.com/?p=37378",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://payhip.com/b/aXESC",
+   "why": "paid route pack; never used"
+  },
+  {
+   "url": "https://www.passrates.uk/",
+   "why": "address and pass rate only; used for the address check"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/",
+   "why": "its Sidcup pages did not load (server error)"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/",
+   "why": "refused automated reading (403); not read"
+  },
+  {
+   "url": "https://driver-services.dvsa.gov.uk/",
+   "why": "gov.uk centre finder: refused from this machine (403); to recheck"
+  }
+ ],
+ "places": [
+  {
+   "name": "Alma Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.431663,
+    "lon": 0.105213,
+    "osm": "way/54509789"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ashfield Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.414565,
+    "lon": 0.078477,
+    "osm": "way/36911836"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Avery Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.445048,
+    "lon": 0.081654,
+    "osm": "way/38432354"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bedens Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.418893,
+    "lon": 0.12891,
+    "osm": "way/7955129"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bexley High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.441075,
+    "lon": 0.151221,
+    "osm": "way/1386115618"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bexley Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.42667,
+    "lon": 0.115458,
+    "osm": "way/4314544"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bexley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.450475,
+    "lon": 0.085373,
+    "osm": "way/33201815"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Birchwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.408377,
+    "lon": 0.159935,
+    "osm": "way/60807748"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Blackfen Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.44897,
+    "lon": 0.113815,
+    "osm": "way/38431867"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bladindon Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.444092,
+    "lon": 0.121385,
+    "osm": "way/5172046"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Written \"Bladinon Rd\" in the list: taken to be this road (our judgement)."
+  },
+  {
+   "name": "Blendon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.447688,
+    "lon": 0.126251,
+    "osm": "way/4956364"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bostall Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.410167,
+    "lon": 0.107538,
+    "osm": "way/7976780"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bourne Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.443793,
+    "lon": 0.151639,
+    "osm": "way/33549075"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Canterbury Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.435714,
+    "lon": 0.116113,
+    "osm": "way/4300091"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chaucer Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.437437,
+    "lon": 0.117864,
+    "osm": "way/22727559"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cherrydown Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.433843,
+    "lon": 0.124129,
+    "osm": "way/4314873"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chislehurst Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385728,
+    "lon": 0.08734,
+    "osm": "way/4955972"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Christchurch Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.42919,
+    "lon": 0.097704,
+    "osm": "way/4292511"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.424614,
+    "lon": 0.104974,
+    "osm": "way/4956081"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Clifton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.427549,
+    "lon": 0.088698,
+    "osm": "way/35551709"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Written \"Cliftons Rd\" in the list: taken to be this road (our judgement)."
+  },
+  {
+   "name": "Colemans Heath",
+   "kind": "road",
+   "map": {
+    "lat": 51.430991,
+    "lon": 0.063256,
+    "osm": "way/4352632"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "County Gate",
+   "kind": "road",
+   "map": {
+    "lat": 51.432752,
+    "lon": 0.076592,
+    "osm": "way/4450032"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cradley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.439763,
+    "lon": 0.078659,
+    "osm": "way/4288978"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cray Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.417674,
+    "lon": 0.117125,
+    "osm": "way/4955986"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Craybrooke Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.42471,
+    "lon": 0.106866,
+    "osm": "way/35666824"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "By the old test centre (s1 starts and ends here): the lists predate the move."
+  },
+  {
+   "name": "Crescent Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.43075,
+    "lon": 0.098377,
+    "osm": "way/4292506"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cross Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.424182,
+    "lon": 0.1079,
+    "osm": "way/27027804"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crouch Croft",
+   "kind": "road",
+   "map": {
+    "lat": 51.429836,
+    "lon": 0.062537,
+    "osm": "way/8142102"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dartford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.436782,
+    "lon": 0.159535,
+    "osm": "way/37120016"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Edgington Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.415065,
+    "lon": 0.126156,
+    "osm": "way/139035064"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ellenborough Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.420555,
+    "lon": 0.129238,
+    "osm": "way/7955174"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elm Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.424822,
+    "lon": 0.101012,
+    "osm": "way/4288981"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elmwood Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.444238,
+    "lon": 0.13004,
+    "osm": "way/40309472"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eynsford Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.43768,
+    "lon": 0.121034,
+    "osm": "way/5171984"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Faraday Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.434027,
+    "lon": 0.117785,
+    "osm": "way/85560736"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Farwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.427012,
+    "lon": 0.113371,
+    "osm": "way/4955917"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Felton Lea",
+   "kind": "road",
+   "map": {
+    "lat": 51.423189,
+    "lon": 0.094579,
+    "osm": "way/35631483"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Foots Cray High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.418131,
+    "lon": 0.11926,
+    "osm": "way/4955992"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Foots Cray Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.435632,
+    "lon": 0.11976,
+    "osm": "way/4955836"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Footscray Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.434282,
+    "lon": 0.075952,
+    "osm": "way/38726327"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gerda Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.434526,
+    "lon": 0.072337,
+    "osm": "way/4450031"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Glenesk Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.457143,
+    "lon": 0.064596,
+    "osm": "way/1010242435"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Glenhurst Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.438562,
+    "lon": 0.135155,
+    "osm": "way/5171959"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Goodwin Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.432629,
+    "lon": 0.125651,
+    "osm": "way/4314876"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Granville Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.427381,
+    "lon": 0.108554,
+    "osm": "way/35871903"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.42354,
+    "lon": 0.066674,
+    "osm": "way/38582064"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greenway",
+   "kind": "road",
+   "map": {
+    "lat": 51.423762,
+    "lon": 0.063181,
+    "osm": "way/5790304"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greenwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.424935,
+    "lon": 0.167285,
+    "osm": "way/5170974"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grovelands Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.410825,
+    "lon": 0.105396,
+    "osm": "way/485179285"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hadlow Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.426512,
+    "lon": 0.105458,
+    "osm": "way/4956094"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Halfway Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.439247,
+    "lon": 0.089338,
+    "osm": "way/30498698"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harefield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.431891,
+    "lon": 0.123494,
+    "osm": "way/4314875"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hartford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.445966,
+    "lon": 0.149888,
+    "osm": "way/5172114"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hatherley Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.432843,
+    "lon": 0.105062,
+    "osm": "way/24255449"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hatherley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.427146,
+    "lon": 0.103025,
+    "osm": "way/4487931"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Heatherside Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.431595,
+    "lon": 0.119877,
+    "osm": "way/7954167"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Heathfield Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.415824,
+    "lon": 0.071014,
+    "osm": "way/36911862"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hollies Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.437456,
+    "lon": 0.092837,
+    "osm": "way/4288463"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hurst Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.43941,
+    "lon": 0.120726,
+    "osm": "way/5171032"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Joydens Wood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.426547,
+    "lon": 0.17082,
+    "osm": "way/5170939"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kestlake Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.448667,
+    "lon": 0.120497,
+    "osm": "way/971166252"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Knoll Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.423325,
+    "lon": 0.112207,
+    "osm": "way/7954254"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Larchwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.434672,
+    "lon": 0.069127,
+    "osm": "way/4450025"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lodge Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.449484,
+    "lon": 0.122929,
+    "osm": "way/137062897"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.452536,
+    "lon": 0.167964,
+    "osm": "way/92736113"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Longlands Park Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.433036,
+    "lon": 0.086665,
+    "osm": "way/4799244"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Longlands Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.432906,
+    "lon": 0.102306,
+    "osm": "way/1158123001"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Longmead Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.434531,
+    "lon": 0.122923,
+    "osm": "way/4443621"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lullingstone Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.413706,
+    "lon": 0.10632,
+    "osm": "way/7976734"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lullingstone Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.413706,
+    "lon": 0.10588,
+    "osm": "way/7976776"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Maidstone Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.416484,
+    "lon": 0.12311,
+    "osm": "way/5096754"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Main Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.405704,
+    "lon": 0.114969,
+    "osm": "way/620665905"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Manor Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.43185,
+    "lon": 0.10034,
+    "osm": "way/4292505"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Manor Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.440459,
+    "lon": 0.144402,
+    "osm": "way/5171951"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marlborough Park Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.439033,
+    "lon": 0.102514,
+    "osm": "way/970154632"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Maylands Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.42973,
+    "lon": 0.122876,
+    "osm": "way/38109102"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Midfield Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.409007,
+    "lon": 0.109991,
+    "osm": "way/25833993"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "North Cray Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.419513,
+    "lon": 0.132288,
+    "osm": "way/5170681"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Northcote Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.42614,
+    "lon": 0.087914,
+    "osm": "way/7953724"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Farm Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.43656,
+    "lon": 0.091633,
+    "osm": "way/4288979"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Perry Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.416007,
+    "lon": 0.089561,
+    "osm": "way/36932876"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Onslow Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.433121,
+    "lon": 0.122693,
+    "osm": "way/4314543"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Palm Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.418177,
+    "lon": 0.125603,
+    "osm": "way/37247478"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Parkhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.431827,
+    "lon": 0.085957,
+    "osm": "way/4799245"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Penhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.441834,
+    "lon": 0.117778,
+    "osm": "way/40308082"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Perry Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.458089,
+    "lon": 0.175682,
+    "osm": "way/5154223"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rectory Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.418942,
+    "lon": 0.118374,
+    "osm": "way/541866485"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Restons Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.446324,
+    "lon": 0.086813,
+    "osm": "way/293465375"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Riefield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.45335,
+    "lon": 0.078267,
+    "osm": "way/39823760"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rochester Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.445796,
+    "lon": 0.157705,
+    "osm": "way/110682208"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Royal Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.430996,
+    "lon": 0.123159,
+    "osm": "way/85560090"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sandhurst Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.429612,
+    "lon": 0.099876,
+    "osm": "way/4292507"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sevenoaks Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.412381,
+    "lon": 0.112815,
+    "osm": "way/4955887"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sidcup By-pass (A20)",
+   "kind": "road",
+   "map": {
+    "lat": 51.413406,
+    "lon": 0.111093,
+    "osm": "way/7976705"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2 is the same publisher as s1 (counted once)."
+  },
+  {
+   "name": "Sidcup Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.420029,
+    "lon": 0.1151,
+    "osm": "way/4956089"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Southwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.435194,
+    "lon": 0.065096,
+    "osm": "way/1055870637"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Spurrell Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.424754,
+    "lon": 0.168077,
+    "osm": "way/31557753"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St George's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.417584,
+    "lon": 0.126046,
+    "osm": "way/115611449"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St James Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.420626,
+    "lon": 0.132741,
+    "osm": "way/7955239"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Johns Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.428663,
+    "lon": 0.108289,
+    "osm": "way/146617212"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "By the old test centre (s1 starts and ends here): the lists predate the move."
+  },
+  {
+   "name": "Stafford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.427169,
+    "lon": 0.089615,
+    "osm": "way/35551624"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.428108,
+    "lon": 0.101315,
+    "osm": "way/35471361"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Summerhouse Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.424321,
+    "lon": 0.166083,
+    "osm": "way/549835623"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thaxted Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.434131,
+    "lon": 0.07336,
+    "osm": "way/4450027"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.426605,
+    "lon": 0.11179,
+    "osm": "way/4314545"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Green",
+   "kind": "road",
+   "map": {
+    "lat": 51.457719,
+    "lon": 0.088007,
+    "osm": "way/38434973"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Oval",
+   "kind": "road",
+   "map": {
+    "lat": 51.444704,
+    "lon": 0.103601,
+    "osm": "way/4298147"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thursland Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.418765,
+    "lon": 0.129902,
+    "osm": "way/7955196"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tile Kiln Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.431162,
+    "lon": 0.167174,
+    "osm": "way/38431067"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tyron Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.422968,
+    "lon": 0.092831,
+    "osm": "way/7953691"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Upperton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.422503,
+    "lon": 0.09794,
+    "osm": "way/7953927"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Valley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.410034,
+    "lon": 0.110909,
+    "osm": "way/36970074"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Vicarage Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.438578,
+    "lon": 0.153407,
+    "osm": "way/5170586"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Walton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.42801,
+    "lon": 0.111961,
+    "osm": "way/4955909"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wellington Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.447896,
+    "lon": 0.103455,
+    "osm": "way/4300065"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Willersley Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.441645,
+    "lon": 0.09594,
+    "osm": "way/4300083"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wisley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.412646,
+    "lon": 0.105746,
+    "osm": "way/7976759"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodlands Park",
+   "kind": "road",
+   "map": {
+    "lat": 51.424578,
+    "lon": 0.162894,
+    "osm": "way/30410352"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wren Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.42814,
+    "lon": 0.11524,
+    "osm": "way/4955936"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ruxley Corner roundabout (Maidstone Road / Edgington Way / Sandy Lane / North Cray Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.415069,
+    "lon": 0.126658,
+    "osm": "ring of junction=roundabout ways (Ruxley Corner way/539258712 and others)"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists call it only \"roundabout\" at the end of Foots Cray High Street and Maidstone Road and on North Cray Road: taken to be Ruxley Corner, the only roundabout there (our judgement)."
+  },
+  {
+   "name": "Crittall's Corner (Sidcup By-pass / Sevenoaks Way / Cray Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.413004,
+    "lon": 0.113168,
+    "osm": "node/429884631"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named in four of the listed routes."
+  },
+  {
+   "name": "Foots Cray lights (Sidcup Hill / Cray Road / Foots Cray High Street / Rectory Lane)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.418673,
+    "lon": 0.11802,
+    "osm": "traffic signals where Sidcup Hill way/4956089 meets Foots Cray High Street way/4955992, Cray Road way/4955986 and Rectory Lane way/541866485"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists go through these lights between Sidcup Hill, Foots Cray High Street, Cray Road and Rectory Lane."
+  },
+  {
+   "name": "Rectory Lane / Knoll Road / The Drive mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.425421,
+    "lon": 0.112465,
+    "osm": "node/419261399"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists turn here between Rectory Lane, Knoll Road and The Drive."
+  },
+  {
+   "name": "Palm Avenue / Maidstone Road junction",
+   "kind": "junction",
+   "map": {
+    "lat": 51.416177,
+    "lon": 0.123597,
+    "osm": "Palm Avenue way/37247478 at Maidstone Road way/5096754"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists come out of the North Cray estate here, turning right at the end of the road."
+  },
+  {
+   "name": "Knoll Road / Sidcup Hill junction",
+   "kind": "junction",
+   "map": {
+    "lat": 51.421918,
+    "lon": 0.110658,
+    "osm": "Knoll Road way/7954254 at Sidcup Hill way/4956089"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists come down Knoll Road and turn left at its end."
+  },
+  {
+   "name": "North Cray Road / St James Way junction",
+   "kind": "junction",
+   "map": {
+    "lat": 51.422499,
+    "lon": 0.133857,
+    "osm": "St James Way way/7955239 at North Cray Road way/5170681"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists turn off North Cray Road into the estate here."
+  }
+ ],
+ "unmatched": [
+  "Baldwyns Park (s1; no road of that name found within about 6 km)",
+  "Brigden Road (s1; no road of that name found within about 6 km)",
+  "Elm Street (s1; no road of that name found within about 6 km)",
+  "Foots Cray Road (s1; no road of that name found within about 6 km)",
+  "High Street (s1; several within 6 km, Sidcup's and St Mary Cray's among them: which is meant is not clear)",
+  "High View (s1; no road of that name found within about 6 km)",
+  "Hillview (s1; no road of that name found within about 6 km)",
+  "St James Road (s1, written \"St James Rd\"; no road of that name found within about 6 km)",
+  "Whitehorse Hill (s1; no road of that name found within about 6 km)",
+  "Danson Underpass (s1; the A2 underpass at the Danson interchange, about 3.5 km north: not found by name)"
+ ],
+ "summary": "0 confirmed and 119 likely roads plus 7 likely junctions, all from one route-list publisher whose lists start from the old centre in the middle of Sidcup (pre-move); the one first-hand account names no roads. The lists do name the roads round the new site (Maidstone Road, Foots Cray High Street, Ruxley Corner, North Cray Road, the North Cray estate, Rectory Lane, Knoll Road, Sidcup Hill), so one route meeting the overlap rule (most of its length on named roads, 3 known junctions) is possible; a second with little shared road looks possible too, south by Edgington Way, Sevenoaks Way and Crittall's Corner or north by Bexley Lane and Hurst Road, but both must use the short stretch of Maidstone Road outside the estate."
+}

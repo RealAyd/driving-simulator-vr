@@ -10,7 +10,8 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'enfield-innova':'Enfield (Innova Business Park)','pembroke-dock':'Pembroke Dock',tottenham:'Tottenham',
   'birmingham-south-yardley':'Birmingham (South Yardley)','wood-green-london':'Wood Green (London)',kettering:'Kettering',
   'cardiff-llanishen':'Cardiff (Llanishen)',upton:'Upton',bletchley:'Bletchley','chertsey-london':'Chertsey (London)',
-  northampton:'Northampton',preston:'Preston','west-wickham-london':'West Wickham (London)'
+  northampton:'Northampton',preston:'Preston','west-wickham-london':'West Wickham (London)',
+  'derby-alvaston':'Derby (Alvaston)',durham:'Durham','herne-bay':'Herne Bay',pontefract:'Pontefract','sidcup-london':'Sidcup (London)'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

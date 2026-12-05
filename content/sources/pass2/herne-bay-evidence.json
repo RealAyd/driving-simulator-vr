@@ -1,0 +1,1604 @@
+{
+  "centre": "Herne Bay",
+  "status": "ok",
+  "centre_position": {
+    "lat": 51.36194,
+    "lon": 1.15002
+  },
+  "address_checked": "2026-12-05",
+  "address": "Altira Business Park, Margate Road, Herne Bay CT6 6GZ",
+  "address_note": "gov.uk's find-driving-test-centre page opened but its postcode search could not be run from this machine (it gave back the empty form). Address taken from DVSA's centre data as quoted on passrates.uk (data updated May 2026: Altira Business Park, Margate Road, Thanet Way, Herne Bay, CT6 6GZ; 7.9K tests in 2024-25) and matched by drivingtesttips.biz's centre page and intensivelessons.co.uk (both give the older postcode CT6 6LA for the same park). The postcode centroid (51.361942, 1.150016, postcodes.io) is the position given. OpenStreetMap has the building itself, \"Herne Bay Test Centre\" (way/752286194), 165 m west-north-west of that centroid on the north side of The Boulevard, the business park's road, with its car park reached by a service road (way/88199914) off The Boulevard: same site, matches. A DVSA notice passed on by the Motor Schools Association (13 January 2026) moved car tests to a temporary address at 16 Reculver Road until 23 January 2026 because of roadworks, and calls Altira the current site (Herne Bay MPTC): the centre is back there. Recheck on gov.uk when the search can be run.",
+  "moved_note": "The centre moved in January 2009 from Sea Street, in the town centre about 2.6 km west, to the multi-purpose test centre at Broomfield (Altira Business Park), by a local news report of 21 January 2009 (s3). Every free route list (s1) starts and ends at the old site (out on to Avenue Road or Sea Street, back by Broadway), so the lists predate the move: by the rules they are used for roads further out only, never for how a route leaves and returns. From the current site the map allows one way out: The Boulevard to the Margate Road flyover's north roundabout.",
+  "searches": [
+    "Herne Bay driving test centre Altira Business Park test route roundabouts tips instructor",
+    "\"Herne Bay\" driving test centre moved Altira Park Broadway when opened",
+    "Herne Bay driving test route video OR reddit \"Margate Road\" OR \"Reculver Road\" OR \"Beltinge\" learner test Altira",
+    "Herne Bay Altira Park \"The Boulevard\" roundabout name Margate Road flyover Blacksole"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz",
+      "url": "https://www.drivingtesttips.biz/herne-bay-driving-test-routes.html",
+      "also": [
+        "https://www.drivingtesttips.biz/herne-bay-driving-test-routes-6-10.html",
+        "https://www.drivingtesttips.biz/driving-test-routes/herne-bay-driving-test-routes-11-12.html",
+        "https://www.drivingtesttips.biz/extended-driving-test/extended-driving-test-routes/herne-bay-extended-driving-test-routes.html",
+        "https://intensivelessons.co.uk/driving-test-routes/Kent/Herne-Bay (the same lists, word for word: counted once)"
+      ],
+      "published": "undated (routes 1-10; 11-12 marked new; extended routes 1-2); all from before the move of January 2009",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": true,
+      "note": "Turn-by-turn lists from the old centre in the town (Sea Street / Broadway). Read for road and junction names only; no route copied. Near the current site they name Margate Road and its fly-over roundabouts, the A299 slip roads, Mickleburgh Hill, Reculver Road, Hunters Forstal Road, Mill Lane, Kingsfield Road and Pear Tree Road.",
+      "names": [
+        "A299",
+        "Albany Drive",
+        "Alma Road",
+        "Avenue Road",
+        "Beach Street",
+        "Beacon Avenue",
+        "Beacon Hill",
+        "Beltinge Hill",
+        "Beltinge Road",
+        "Beltinge slip road",
+        "Blackburn Road",
+        "Blean View Road",
+        "Bognor Drive",
+        "Broadway",
+        "Broomfield slip road",
+        "Bullockstone Road",
+        "Canterbury Road",
+        "Canterbury Road roundabouts",
+        "Cavendish Road",
+        "Central Avenue",
+        "Central Parade",
+        "Chamberlain Drive",
+        "Charles Street",
+        "Clarence Road",
+        "Cliff Avenue",
+        "Cliff Sea Grove",
+        "Cobblers Bridge Road",
+        "Cornwall Road",
+        "Coulter Road",
+        "Coventry Gardens",
+        "Cross Street",
+        "Dence Park",
+        "Dolphin Street",
+        "Douglas Road",
+        "Downs Park",
+        "East Street",
+        "Eddington Lane",
+        "Eddington Way",
+        "Eddington slip road",
+        "Fernlea Drive",
+        "Fife Road",
+        "Fleetwood Avenue",
+        "Glen Avenue",
+        "Gordon Road",
+        "Grand Drive",
+        "Grange Road",
+        "Greenhill Bridge Road",
+        "Greenhill Road",
+        "Hampton Pier Avenue",
+        "Hawthorn Road / May Street",
+        "Heart In Hand Road",
+        "Herne Avenue",
+        "High Street",
+        "Hillborough Road",
+        "Hoath slip road",
+        "Hunters Forstal Road",
+        "Ivanhoe Road",
+        "King Edward Avenue",
+        "Kings Road",
+        "Kingsfield Road",
+        "Landon Road",
+        "Lawrence Gardens",
+        "Leighville Drive",
+        "Lower Herne Road",
+        "Margate Road",
+        "Margate Road fly-over roundabouts",
+        "May Street",
+        "Mayfield Road",
+        "Mickleburgh Avenue",
+        "Mickleburgh Hill",
+        "Mill Lane",
+        "Mill View Road",
+        "Minster Drive",
+        "Mortimer Street",
+        "New Street",
+        "North Street",
+        "Oakdale Road",
+        "Old Thanet Way",
+        "Osborne Gardens",
+        "Owls Hatch Road",
+        "Pear Tree Road",
+        "Pier Avenue",
+        "Queen Street",
+        "Queens Gardens",
+        "Reculver Road",
+        "Reculver Road roundabout",
+        "Reculver slip road",
+        "Rose Gardens",
+        "Salisbury Road",
+        "Sea Street",
+        "Sea Street / Greenhill Bridge Road traffic lights",
+        "Sea View Road",
+        "Selsea Avenue",
+        "South Road",
+        "Spenser Road",
+        "Station Road",
+        "Sussex Gardens",
+        "Sweechbridge Road",
+        "Sweechgate",
+        "Terminus Drive",
+        "Thanet Way",
+        "The Circus",
+        "Thornden Wood Road",
+        "Underdown Road",
+        "Victoria Park",
+        "West Cliff Gardens",
+        "Western Avenue",
+        "Western Esplanade",
+        "Westlands Road",
+        "William Street"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz (editorial text on its centre page)",
+      "url": "https://www.drivingtesttips.biz/herne-bay-driving-test-centre.html",
+      "published": "undated; page carries reviews to 2026-01",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "General description at the Altira address: busy town roads and rural roads with sharp bends, roundabouts, crossroads and junctions, and dual carriageway A roads such as the A299. Same site as s1: counts once with it. The reviews on the page name no roads.",
+      "names": [
+        "A299 (dual carriageway)"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "news",
+      "author": "thisiskent, as kept by the Herne Bay Matters community site",
+      "url": "https://phil-rose.squarespace.com/blog/tag/Learners",
+      "published": "2009-01-21",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "The new multi-purpose test centre at Broomfield, off the Thanet Way, opening as the old one in Sea Street closed (January 2009). Evidence for the move and its date, not for routes.",
+      "names": [
+        "Sea Street (the old centre)",
+        "Broomfield, off the Thanet Way (the new centre)"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "news",
+      "author": "Motor Schools Association of Great Britain, passing on a DVSA notice",
+      "url": "https://www.goroadie.com/associations/msagb/posts/696",
+      "published": "2026-01-13",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Car tests started from a temporary address at 16 Reculver Road from 13 to 23 January 2026 because of roadworks near the centre; motorcycle and instructor tests stayed at the current site. Evidence that the centre is open at Altira, and that tests ran from Reculver Road for ten days; not for routes.",
+      "names": [
+        "Reculver Road",
+        "Cornwallis Avenue (parking for the temporary site)"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "notice",
+      "author": "Kent County Council Highways, Transportation & Waste, passed on by Herne and Broomfield Parish Council",
+      "url": "https://herneandbroomfield-pc.gov.uk/?p=4983",
+      "published": "2022-11-15",
+      "read_on": "2026-12-05",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "A road closure notice: the Margate Road Interchange closed for a night in November 2022 \"between the junctions of Willow Farm Way roundabout and The Boulevard roundabout\". Used only for what the flyover and its two roundabouts are called (the one south of the A299 and the one north of it); not for routes.",
+      "names": [
+        "Margate Road Interchange",
+        "Willow Farm Way roundabout",
+        "The Boulevard roundabout"
+      ]
+    }
+  ],
+  "not_used": [
+    {
+      "url": "https://www.gov.uk/find-driving-test-centre",
+      "why": "opened, but the postcode search gave back the empty form; address check to repeat"
+    },
+    {
+      "url": "https://passrates.uk/centres/herne-bay",
+      "why": "address (from DVSA data) and pass rates only; used for the address check"
+    },
+    {
+      "url": "https://drivingdata-uk.pages.dev/test-centres/herne-bay",
+      "why": "pass rates only"
+    },
+    {
+      "url": "https://www.passmefast.co.uk/test-centres/practical/kent/herne-bay",
+      "why": "403 / bot challenge; left alone (template content per pass 1)"
+    },
+    {
+      "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Kent/Herne-Bay",
+      "why": "address only; its route lists are s1's, word for word"
+    },
+    {
+      "url": "https://www.learnerdriving.com/driving-lessons/herne-bay",
+      "why": "instructor directory; the address only"
+    },
+    {
+      "url": "https://www.myfourwheels.co.uk/locations/herne-bay/mock-driving-test",
+      "why": "template page per pass 1, names no roads; not opened"
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/car-practical-driving-tests-taken-and-passed-at-herne-bay",
+      "why": "DVSA figures for 2008 to 2011; no roads"
+    },
+    {
+      "url": "https://payhip.com/b/rF7ma",
+      "why": "paid route pack; never used"
+    }
+  ],
+  "places": [
+    {
+      "name": "Margate Road flyover, north roundabout (Margate Road / A299 slip roads / the flyover / the way to Altira Park)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.3616,
+        "lon": 1.146849,
+        "osm": "ring of junction=roundabout ways (way/921248206, 921248208, 4547886)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Named in most lists as the Margate Road fly-over roundabouts. The business park the centre now stands on is reached from its north arm, so every drive from the current site starts and ends here: known from the address as much as from the lists."
+    },
+    {
+      "name": "Margate Road flyover, south roundabout (Margate Road / the flyover / Willow Farm Way)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.359381,
+        "lon": 1.148359,
+        "osm": "ring of junction=roundabout ways (way/1166795501, 1166795504, 4001254)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The other end of the flyover over the A299; the lists cross it between Margate Road and the slip roads."
+    },
+    {
+      "name": "Margate Road / Hunters Forstal Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.358459,
+        "lon": 1.148893,
+        "osm": "node/5406843613"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "One list comes along Hunters Forstal Road to a roundabout and turns right on to Margate Road: the mini-roundabout on the map here."
+    },
+    {
+      "name": "Kingsfield Road / Hunters Forstal Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 51.357636,
+        "lon": 1.144315,
+        "osm": "node/20997092"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "A list leaves Kingsfield Road at its end, left on to Hunters Forstal Road."
+    },
+    {
+      "name": "Kingsfield Road / Mill Lane junction",
+      "kind": "junction",
+      "map": {
+        "lat": 51.359169,
+        "lon": 1.141252,
+        "osm": "node/28379437"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Lists turn off Mill Lane into Kingsfield Road and come back out of it on to Mill Lane."
+    },
+    {
+      "name": "Mickleburgh Hill / Reculver Road / Margate Road junction",
+      "kind": "junction",
+      "map": {
+        "lat": 51.363679,
+        "lon": 1.144759,
+        "osm": "node/1979452563"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Lists join Margate Road from Reculver Road and turn off Margate Road into Reculver Road here."
+    },
+    {
+      "name": "King Edward Avenue / Mickleburgh Hill junction",
+      "kind": "junction",
+      "map": {
+        "lat": 51.36737,
+        "lon": 1.141242,
+        "osm": "node/29064153"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Lists come out of King Edward Avenue left on to Mickleburgh Hill."
+    },
+    {
+      "name": "Reculver Road roundabout (Reculver Road / Sanderling Road)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.369585,
+        "lon": 1.169356,
+        "osm": "way/44459621"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Several lists go ahead at a roundabout on Reculver Road on the way to Sweechbridge Road. 1.6 km from the centre."
+    },
+    {
+      "name": "Queen's Roundabout (Canterbury Road / Mickleburgh Hill / King's Road)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.368273,
+        "lon": 1.133058,
+        "osm": "way/905760815"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Lists turn between Canterbury Road, Mickleburgh Hill and King's Road at a roundabout: this one. 1.4 km from the centre."
+    },
+    {
+      "name": "High Street / Canterbury Road / Beltinge Road traffic lights",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 51.371273,
+        "lon": 1.134065,
+        "osm": "node at the junction (highway=traffic_signals)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Lists turn between High Street, Canterbury Road and Beltinge Road here; the lists do not call it lights, the map does. 1.5 km from the centre."
+    },
+    {
+      "name": "Eddington Junction roundabouts (Canterbury Road / Thanet Way / A299 slip roads)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.358347,
+        "lon": 1.130094,
+        "osm": "ways named Eddington Junction (way/176864791, 4549121)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The run of roundabouts on Canterbury Road where the lists join and leave the old Thanet Way and the A299. 1.4 km from the centre."
+    },
+    {
+      "name": "Margate Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.361651,
+        "lon": 1.146449,
+        "osm": "way/176870860"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The road the business park is reached from, over the A299 by the flyover; in most lists (with Mickleburgh Hill, which it becomes)."
+    },
+    {
+      "name": "Mickleburgh Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.36361,
+        "lon": 1.144756,
+        "osm": "way/221131275"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Margate Road carried on towards the town."
+    },
+    {
+      "name": "Reculver Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.365467,
+        "lon": 1.147067,
+        "osm": "way/187200836"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "From the Mickleburgh Hill junction north-east to Reculver; the temporary site of January 2026 was on it."
+    },
+    {
+      "name": "Beltinge Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.370621,
+        "lon": 1.140975,
+        "osm": "way/4544337"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Canterbury Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.362466,
+        "lon": 1.132258,
+        "osm": "way/1116599318"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Mill Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.359568,
+        "lon": 1.141143,
+        "osm": "way/170939707"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "South of the A299, between Hunters Forstal Road and the A299 slip road (the same name carries on south to Herne)."
+    },
+    {
+      "name": "Hunters Forstal Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.357561,
+        "lon": 1.144935,
+        "osm": "way/4001251"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Tertiary road south of the A299, from the Margate Road mini-roundabout to Mill Lane."
+    },
+    {
+      "name": "Heart In Hand Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.359511,
+        "lon": 1.169304,
+        "osm": "way/1203346927"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sweechbridge Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.363031,
+        "lon": 1.17096,
+        "osm": "way/645663752"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sea View Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.368379,
+        "lon": 1.150038,
+        "osm": "way/221131277"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Grange Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.367561,
+        "lon": 1.148631,
+        "osm": "way/4800302"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "King Edward Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.367417,
+        "lon": 1.143037,
+        "osm": "way/4597616"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Mickleburgh Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.365676,
+        "lon": 1.138407,
+        "osm": "way/4568284"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Mayfield Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.363821,
+        "lon": 1.136338,
+        "osm": "way/4568285"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Spenser Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.365265,
+        "lon": 1.134614,
+        "osm": "way/1259320742"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Douglas Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.364134,
+        "lon": 1.133275,
+        "osm": "way/4568229"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Ivanhoe Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.365151,
+        "lon": 1.135604,
+        "osm": "way/4568281"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Herne Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.364676,
+        "lon": 1.136543,
+        "osm": "way/4568283"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Oakdale Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.365265,
+        "lon": 1.134614,
+        "osm": "way/4568280"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Kingsfield Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.358722,
+        "lon": 1.144638,
+        "osm": "way/4548703"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "Estate road between Mill Lane and Hunters Forstal Road."
+    },
+    {
+      "name": "Pear Tree Road (the map: Peartree Road)",
+      "kind": "road",
+      "map": {
+        "lat": 51.360226,
+        "lon": 1.146278,
+        "osm": "way/6196720"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The map spells it Peartree Road: a loop off Kingsfield Road."
+    },
+    {
+      "name": "Mill View Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.354521,
+        "lon": 1.133453,
+        "osm": "way/4001245"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Osborne Gardens",
+      "kind": "road",
+      "map": {
+        "lat": 51.368481,
+        "lon": 1.159506,
+        "osm": "way/4616238"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Coventry Gardens",
+      "kind": "road",
+      "map": {
+        "lat": 51.367795,
+        "lon": 1.163179,
+        "osm": "way/902789318"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Terminus Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.369743,
+        "lon": 1.158078,
+        "osm": "way/4616267"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cliff Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.369858,
+        "lon": 1.150774,
+        "osm": "way/4616222"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Beacon Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.371582,
+        "lon": 1.140384,
+        "osm": "way/4596842"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Beacon Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.368761,
+        "lon": 1.143807,
+        "osm": "way/4800338"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hillborough Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.37046,
+        "lon": 1.142035,
+        "osm": "way/6477197"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Dence Park",
+      "kind": "road",
+      "map": {
+        "lat": 51.368107,
+        "lon": 1.141505,
+        "osm": "way/4597615"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Downs Park",
+      "kind": "road",
+      "map": {
+        "lat": 51.368872,
+        "lon": 1.13721,
+        "osm": "way/4544336"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Landon Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.368264,
+        "lon": 1.145831,
+        "osm": "way/4597621"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Rose Gardens",
+      "kind": "road",
+      "map": {
+        "lat": 51.368136,
+        "lon": 1.147573,
+        "osm": "way/4800311"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Glen Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.369195,
+        "lon": 1.147847,
+        "osm": "way/4800312"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lawrence Gardens",
+      "kind": "road",
+      "map": {
+        "lat": 51.36549,
+        "lon": 1.144737,
+        "osm": "way/6196713"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Salisbury Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.370234,
+        "lon": 1.143631,
+        "osm": "way/4616220"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Alma Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.370828,
+        "lon": 1.143531,
+        "osm": "way/4616219"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "High Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.371418,
+        "lon": 1.130463,
+        "osm": "way/44451711"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Avenue Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.371017,
+        "lon": 1.118132,
+        "osm": "way/44446836"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Station Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.368539,
+        "lon": 1.121505,
+        "osm": "way/40613590"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Kings Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.368476,
+        "lon": 1.130765,
+        "osm": "way/4542129"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sea Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.369098,
+        "lon": 1.113743,
+        "osm": "way/208352035"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Greenhill Bridge Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.363394,
+        "lon": 1.108667,
+        "osm": "way/144064329"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Greenhill Road (the map: Greenhill Road (West))",
+      "kind": "road",
+      "map": {
+        "lat": 51.360513,
+        "lon": 1.103683,
+        "osm": "way/221133299"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Thanet Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.360823,
+        "lon": 1.148062,
+        "osm": "way/146918221"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The A299 dual carriageway (70 mph) and its slip roads; the lists join it at Eddington, Broomfield, Beltinge, Hoath and Reculver."
+    },
+    {
+      "name": "Eddington Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.361412,
+        "lon": 1.128699,
+        "osm": "way/75510235"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Eddington Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.361883,
+        "lon": 1.123255,
+        "osm": "way/1322123688"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cobblers Bridge Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.36511,
+        "lon": 1.112252,
+        "osm": "way/4607105"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bullockstone Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.360938,
+        "lon": 1.114109,
+        "osm": "way/27116201"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lower Herne Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.355249,
+        "lon": 1.129814,
+        "osm": "way/5203974"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "May Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.363763,
+        "lon": 1.167276,
+        "osm": "way/4621375"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Central Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.368873,
+        "lon": 1.110523,
+        "osm": "way/144194265"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Western Esplanade",
+      "kind": "road",
+      "map": {
+        "lat": 51.371759,
+        "lon": 1.115309,
+        "osm": "way/299658637"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Central Parade",
+      "kind": "road",
+      "map": {
+        "lat": 51.372706,
+        "lon": 1.134505,
+        "osm": "way/178658408"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Pier Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.366291,
+        "lon": 1.119429,
+        "osm": "way/116908426"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "The Circus",
+      "kind": "road",
+      "map": {
+        "lat": 51.365278,
+        "lon": 1.118485,
+        "osm": "way/170939708"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Beach Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.369793,
+        "lon": 1.126376,
+        "osm": "way/4544587"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Mortimer Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.371952,
+        "lon": 1.132893,
+        "osm": "way/4746489"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "North Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.371458,
+        "lon": 1.131711,
+        "osm": "way/4845041"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "East Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.372433,
+        "lon": 1.13287,
+        "osm": "way/4746450"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "William Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.369044,
+        "lon": 1.127981,
+        "osm": "way/4548945"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "New Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.370813,
+        "lon": 1.129292,
+        "osm": "way/4845038"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Underdown Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.370512,
+        "lon": 1.129267,
+        "osm": "way/4615999"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Queens Gardens",
+      "kind": "road",
+      "map": {
+        "lat": 51.369323,
+        "lon": 1.130527,
+        "osm": "way/4845037"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "South Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.370311,
+        "lon": 1.131441,
+        "osm": "way/4615997"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Gordon Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.367523,
+        "lon": 1.127582,
+        "osm": "way/4597611"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Queen Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.369808,
+        "lon": 1.12803,
+        "osm": "way/4566886"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Charles Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.372459,
+        "lon": 1.131768,
+        "osm": "way/96572422"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Dolphin Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.371332,
+        "lon": 1.12298,
+        "osm": "way/4746497"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Victoria Park",
+      "kind": "road",
+      "map": {
+        "lat": 51.370311,
+        "lon": 1.131441,
+        "osm": "way/4615998"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cavendish Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.369149,
+        "lon": 1.131941,
+        "osm": "way/4845034"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Albany Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.366764,
+        "lon": 1.115938,
+        "osm": "way/4845373"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Leighville Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.367271,
+        "lon": 1.115209,
+        "osm": "way/4845375"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Western Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.369313,
+        "lon": 1.117832,
+        "osm": "way/69731061"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Clarence Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.370712,
+        "lon": 1.116229,
+        "osm": "way/4845450"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Grand Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.368011,
+        "lon": 1.105254,
+        "osm": "way/4746538"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Minster Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.368889,
+        "lon": 1.114927,
+        "osm": "way/4845374"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bognor Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.3676,
+        "lon": 1.112359,
+        "osm": "way/4881028"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Fleetwood Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.365381,
+        "lon": 1.114692,
+        "osm": "way/144194266"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cross Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.364975,
+        "lon": 1.113933,
+        "osm": "way/4544244"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Westlands Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.361653,
+        "lon": 1.102787,
+        "osm": "way/27110954"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Fife Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.361281,
+        "lon": 1.100632,
+        "osm": "way/27110955"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Blackburn Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.360357,
+        "lon": 1.100939,
+        "osm": "way/221133300"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Coulter Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.359831,
+        "lon": 1.098068,
+        "osm": "way/27111357"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cornwall Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.359738,
+        "lon": 1.096904,
+        "osm": "way/27111222"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Blean View Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.359537,
+        "lon": 1.100364,
+        "osm": "way/27111360"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Chamberlain Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.369809,
+        "lon": 1.09979,
+        "osm": "way/4746548"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Sussex Gardens",
+      "kind": "road",
+      "map": {
+        "lat": 51.366477,
+        "lon": 1.101301,
+        "osm": "way/27084877"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Owls Hatch Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.352831,
+        "lon": 1.102291,
+        "osm": "way/4542748"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Thornden Wood Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.329474,
+        "lon": 1.076403,
+        "osm": "way/4541866"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Broadway (the map: The Broadway)",
+      "kind": "road",
+      "map": {
+        "lat": 51.370714,
+        "lon": 1.108755,
+        "osm": "way/4746526"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    }
+  ],
+  "unmatched": [
+    "Hawthorn Road / May Street (Nominatim gives Heart in Hand Road at Hawthorn Corner for the first; May Street is a track on the map)",
+    "Beltinge Hill (not on the map; Beltinge Road and Beacon Hill are)",
+    "Old Thanet Way (the map names the old road Thanet Way, A2990)",
+    "Fernlea Drive",
+    "Sweechgate",
+    "Selsea Avenue, Hampton Pier Avenue, West Cliff Gardens, Cliff Sea Grove (far side of the town, 3 km or more west; Nominatim refused the lookups, not checked)"
+  ],
+  "match_note": "Names within 2.5 km were matched in an OpenStreetMap download round the centre (api.openstreetmap.org, 5 December 2026); the rest with Nominatim, which refused about a third of the lookups from this machine (HTTP 629).",
+  "summary": "0 confirmed and 102 likely places (91 roads, 11 junctions), all from one route-list publisher whose lists predate the centre's move to Altira Business Park in January 2009; no first-hand source was found. One route meeting the overlap rule looks possible from the map (the Margate Road flyover roundabouts, the Hunters Forstal Road mini-roundabout, Hunters Forstal Road, Kingsfield Road and Mill Lane south of the A299), and a second north of it (Mickleburgh Hill, Reculver Road, Grange Road and King Edward Avenue); there are no traffic lights within 1.4 km and the only zebra is 1.9 km out on Reculver Road."
+}
