@@ -83,6 +83,9 @@ export class PlacePreview{
     const engine=this.engine=new Engine(canvas,true,{useHighPrecisionMatrix:true,preserveDrawingBuffer:false},true);
     const scene=new Scene(engine);
     scene.clearColor=new Color4(.72,.82,.93,1);
+    // Right-handed, as the tiles' Earth-centred content is: in Babylon's default left-handed scene its glTF loader
+    // flips the tiles' z, and the place lands about 10 000 km from the camera (an empty sky).
+    scene.useRightHandedSystem=true;
     new HemisphericLight('preview-sky',new Vector3(0,1,0),scene).intensity=1;
     const camera=new ArcRotateCamera('preview-camera',-Math.PI/2,.95,320,new Vector3(0,FIRST_GUESS,0),scene);
     camera.lowerRadiusLimit=90;camera.upperRadiusLimit=900;camera.upperBetaLimit=1.35;camera.lowerBetaLimit=.25;
