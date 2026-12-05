@@ -18,6 +18,61 @@ const TIGHTEST_TURN=4.7;
 /** Kept this far from the left kerb, eased over for something on the right (metres). */
 const KERB_ROOM=.3;
 
+/** Out past a parked car and back in: the most the path moves across per metre along. 1 in 16 turns it by under
+ * 0.07 radians, which the bend braking (SteeringAssist.brakeFor) takes for a bend no sharper than 30 mph allows. */
+const EASE=1/16;
+/** Over the first SETTLE metres of a road turned into (the car slower, coming out of the turn): up to SETTLE_EASE
+ * across per metre, so the car comes out of the turn onto its lane and eases out for a car parked further along
+ * later. */
+const SETTLE=30,SETTLE_EASE=1/8;
+/** A car parked within this many metres of the corner of the road turned into: the car turns in already easing out. */
+const TURN_IN=12;
+/** The furthest a swing reaches either side of where the room is needed (metres). */
+const EASE_REACH=60;
+
+/**
+ * Where the line from `a` through `b` crosses the line from `c` through `d`, if that is at or beyond `b` and at or
+ * before `c` (each no more than CROSSING_REACH metres): null otherwise, or where the lines are near parallel.
+ */
+function crossing(a:Vec2,b:Vec2,c:Vec2,d:Vec2):Vec2|null{
+  const la=Math.hypot(b.x-a.x,b.z-a.z),lc=Math.hypot(d.x-c.x,d.z-c.z);
+  if(la<.1||lc<.1)return null;
+  const ux=(b.x-a.x)/la,uz=(b.z-a.z)/la,vx=(d.x-c.x)/lc,vz=(d.z-c.z)/lc,cr=ux*vz-uz*vx;
+  if(Math.abs(cr)<.3)return null;
+  const wx=c.x-b.x,wz=c.z-b.z,s=(wx*vz-wz*vx)/cr,t=(wx*uz-wz*ux)/cr;
+  return s>=0&&t<=0&&s<CROSSING_REACH&&-t<CROSSING_REACH?{x:b.x+ux*s,z:b.z+uz*s}:null;
+}
+/** How far beyond the end of one lane, or before the start of the next, their crossing is used for a corner (m). */
+const CROSSING_REACH=4;
+
+/** Off a mini-roundabout: the way round ends going round the disc, and the road out leaves at an angle to that (as
+ * much as a right angle, more where the road is mapped from a point beside the ring), so the last LEAVE_MINI metres
+ * of the way round are eased into the road out instead of a kink at the end of it. Through the kink the car ran wide,
+ * onto the pavement beside the exit. */
+const LEAVE_MINI=4;
+/** How far the car's middle keeps from a mini-roundabout's painted disc's edge while easing out (metres; a little
+ * inside how far the way round keeps, miniRoundabout.ts). */
+const DISC_ROOM=2.3;
+function leaveMini(m:MiniRoundabout,round:Vec2[],to:Vec2|undefined,onRoad?:(x:number,z:number)=>boolean):Vec2[]{
+  const end=round.at(-1);
+  if(!to||!end||round.length<4)return round;
+  let k=round.length-1;
+  while(k>round.length/2&&Math.hypot(round[k]!.x-end.x,round[k]!.z-end.z)<LEAVE_MINI)k--;
+  const from=round[k]!,eased:Vec2[]=[];
+  for(let n=1;n<6;n++){const t=n/6,u=1-t;eased.push({x:u*u*from.x+2*u*t*end.x+t*t*to.x,z:u*u*from.z+2*u*t*end.z+t*t*to.z})}
+  // (Clear of the painted disc as the way round is, and with the car's whole width on the carriageway where that is
+  // known.)
+  const clear=Math.min(m.discDiameter/2+DISC_ROOM,...round.slice(k).map(p=>Math.hypot(p.x-m.position.x,p.z-m.position.z)))-.05;
+  const pts=[from,...eased,to];
+  const fits=pts.every((p,i)=>{
+    if(Math.hypot(p.x-m.position.x,p.z-m.position.z)<clear)return false;
+    if(!onRoad)return true;
+    const n=pts[Math.min(i+1,pts.length-1)]!,o=pts[Math.max(i-1,0)]!,dx=n.x-o.x,dz=n.z-o.z,l=Math.hypot(dx,dz)||1;
+    return onRoad(p.x,p.z)&&onRoad(p.x-dz/l*HALF_WIDTH,p.z+dx/l*HALF_WIDTH)&&onRoad(p.x+dz/l*HALF_WIDTH,p.z-dx/l*HALF_WIDTH);
+  });
+  return fits?[...round.slice(0,k+1),...eased]:round;
+}
+
 /** Turning right by more than this at the end of a leg (radians) takes the right-hand lane of a one-way road. */
 const RIGHT_TURN=.5;
 
@@ -70,20 +125,38 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
       raw.push({x:p.x,z:p.z,dx,dz,lane,hi,lo,leg:legIndex,edge});
     }
   }
-  // Each point takes the tightest room needed within 24 m ahead (pulled out in good time) and 12 m behind (back in
-  // soon after, out of the way of traffic coming the other way: a car out in the road for 24 m after passing met cars
-  // turning out of junctions head on).
-  // Turning into a road with a car parked a little way in, the car turns in already easing out towards the crown (it
-  // has no straight run to ease out on): from the corner, the first 24 m of the road turned into ease out three times
-  // as early.
+  // Out past parked cars and back in again at no more than EASE across per metre along: a sharper swing reads as a
+  // bend to the assistance's bend braking, which held the car well under the limit past parked cars.
+  // Parked cars too close together for the path to get back to its lane between them are passed in one swing, at the
+  // shallower of the two, not in and out between them (a zig-zag, each kink of it another "bend").
+  // Turning into a road with a car parked just inside (TURN_IN), the car turns in already easing out towards the crown
+  // (it has no straight run to ease out on): from the corner it eases out three times as early. A car parked further
+  // in is eased out to after the car is on its lane out of the turn (SETTLE): before, a car parked up to about 30 m
+  // in had the path out towards the crown from the corner on, and the car came out of a right turn 1.5 m or more off
+  // its lane, into the way of traffic coming the other way.
+  const along=[0];
+  for(let i=1;i<raw.length;i++)along.push(along[i-1]!+Math.hypot(raw[i]!.x-raw[i-1]!.x,raw[i]!.z-raw[i-1]!.z));
   const legStart=raw.map(p=>raw.findIndex(q=>q.leg===p.leg)); // (index of the first point of each point's leg)
+  const need=raw.map(p=>p.hi);
+  for(let i=0,last=-1;i<raw.length;i++){
+    if(need[i]!>=raw[i]!.lane-.05)continue;
+    if(last>=0&&last<i-1&&raw[last]!.leg===raw[i]!.leg
+      &&along[i]!-along[last]!<(raw[last]!.lane-need[last]!+raw[i]!.lane-need[i]!)/EASE){
+      const shallow=Math.max(need[last]!,need[i]!);
+      for(let k=last+1;k<i;k++)need[k]=Math.min(need[k]!,shallow);
+    }
+    last=i;
+  }
   const lanePoints=raw.map((p,i)=>{
     let hi=p.lane,lo=-Infinity;
-    for(let j=Math.max(0,i-8);j<=Math.min(raw.length-1,i+8);j++){
-      const turnedIn=p.leg>0&&raw[j]!.leg===p.leg&&j>i&&j-legStart[i]!<=8;
-      const ease=Math.abs(j-i)*(j<i?.6:.3);
-      hi=Math.min(hi,raw[j]!.hi+(turnedIn?.1*Math.abs(j-i):ease));lo=Math.max(lo,raw[j]!.lo-ease);
+    for(let j=i;j>=0&&along[i]!-along[j]!<EASE_REACH;j--)hi=Math.min(hi,need[j]!+(along[i]!-along[j]!)*EASE);
+    for(let j=i;j<raw.length&&along[j]!-along[i]!<EASE_REACH;j++){
+      const ahead=along[j]!-along[i]!,sameRoad=p.leg>0&&raw[j]!.leg===p.leg,start=along[legStart[i]!]!;
+      // (The part of the way to it within SETTLE of the corner.)
+      const settling=sameRoad?Math.max(0,Math.min(along[j]!,start+SETTLE)-along[i]!):0;
+      hi=Math.min(hi,need[j]!+(sameRoad&&along[j]!-start<=TURN_IN?ahead*EASE/3:(ahead-settling)*EASE+settling*SETTLE_EASE));
     }
+    for(let j=Math.max(0,i-8);j<=Math.min(raw.length-1,i+8);j++)lo=Math.max(lo,raw[j]!.lo-Math.abs(j-i)*(j<i?.6:.3));
     // Pressed from the right (a traffic island's bollard) with nothing on the left: over to the left as far as it
     // needs, short of the kerb; between things both sides, the middle of the gap.
     const off=hi>=lo?hi:hi>=p.lane?Math.min(lo,p.edge):(hi+lo)/2;
@@ -106,8 +179,14 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     if(!m||ringLanes(m))return m;
     return Math.hypot(q.x-m.position.x,q.z-m.position.z)<m.radius/2&&Math.hypot(r.x-m.position.x,r.z-m.position.z)<m.radius/2?null:m;
   };
+  // (Its middle control point: where the two lane lines cross, so the curve leaves one lane and joins the next in
+  // line with each, where that is beyond the end of the one and before the start of the next (a right turn: the
+  // lanes cross out in the junction). Halfway between the ends otherwise: a left turn's lanes cross short of the
+  // corner, and a curve through there would be tighter than the car can turn.)
+  // (The halfway point on a right turn left the curve joining the road turned into at about 7 degrees to it, towards
+  // the left kerb: the car came out of the turn heading for the parked cars there.)
   const curve=(prev:Vec2,start:Vec2,from:Vec2,to:Vec2)=>{
-    const c={x:(prev.x+start.x)/2,z:(prev.z+start.z)/2},out:Vec2[]=[];
+    const c=crossing(from,prev,start,to)??{x:(prev.x+start.x)/2,z:(prev.z+start.z)/2},out:Vec2[]=[];
     for(let k=1;k<6;k++){const t=k/6,u=1-t;out.push({x:u*u*from.x+2*u*t*c.x+t*t*to.x,z:u*u*from.z+2*u*t*c.z+t*t*to.z})}
     return out;
   };
@@ -153,7 +232,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
         for(const p of kept)if(!onRing(ring,p,.5)&&p!==next)out.push({x:p.x,z:p.z});
         continue;
       }
-      if(mini)out.push(...aroundMini(mini,prev,start,TIGHTEST_TURN));
+      if(mini)out.push(...leaveMini(mini,aroundMini(mini,prev,start,TIGHTEST_TURN),to,onRoad));
       else out.push(...curve(prev,start,from,to));
     }
     for(const p of kept)out.push({x:p.x,z:p.z});
