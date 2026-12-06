@@ -42,7 +42,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
   await page.click('#start-practice');
   const answers:Record<string,string[]>={
-    'leave-test-centre/footway':['mirror-interior','mirror-left','signal-left','look-left','look-right','give-way'],
+    'leave-test-centre/footway':['mirror-interior','mirror-left','signal-left','give-way'],
     'leave-test-centre/line':['look-right','go'],
     'leave-test-centre/clear':['look-right','look-left','go'],
     'station-crossing/approach':['mirror-interior','slow-down','give-way'],

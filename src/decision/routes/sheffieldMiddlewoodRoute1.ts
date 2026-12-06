@@ -96,16 +96,16 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
         {
           id:'footway',safe:'wait',go:'go',wait:'give-way',
           buttons:['look-left','look-right','mirror-interior','give-way','go','horn'],
-          neutral:['mirror-interior','look-right'],
+          // (The pedestrian is in full view from the seat: no look is needed to see them. The looks for the road come
+          // at its edge.)
+          neutral:['mirror-interior','look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left','look-right'],any:true,fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking',
-              message:'Waiting was right, but look along the footway first so you know who you are waiting for.'}},
             {kind:'unsafe',id:'across-footway',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove across the footway in front of a pedestrian',
               message:'People on the footway have priority across a way out. The pedestrian was about to walk across in front of you: wait for them. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:{level:'serious',heading:'Use of horn',title:'Horn at a pedestrian',
               message:'Sounding the horn to hurry someone on the footway is aggressive and can startle them. Wait for them to pass.'}}
           ],
-          accepted:[['look-left','give-way'],['look-left','look-right','give-way'],['look-right','look-left','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-left','look-right','give-way'],['look-right','look-left','give-way']],
           next:{wait:'line',go:'line'},
           explain:'Wait: the pedestrian walking along the footway from the left has priority across the way out.'
         },

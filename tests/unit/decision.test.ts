@@ -38,8 +38,10 @@ describe('decision challenges as authored',()=>{
   });
   it('leaving Brentwood: the signal at the first stop, after the mirrors; given at the road\'s edge instead it still counts',()=>{
     const c=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!.challenges.find(x=>x.id==='leave-test-centre')!;
-    expect(c.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-left','signal-left','look-left','look-right','give-way']);
-    expect(assessStage(c,'footway',['signal-left','look-left','give-way']).faults.map(f=>f.ruleId)).toEqual(['mirrors-before-signal']);
+    // (The pedestrian is in view from the seat: mirrors, signal, then give way to them; the looks come at the road.)
+    expect(c.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-left','signal-left','give-way']);
+    expect(c.stages[1]!.accepted[0]![0]).toBe('look-right');
+    expect(assessStage(c,'footway',['signal-left','give-way']).faults.map(f=>f.ruleId)).toEqual(['mirrors-before-signal']);
     const late=new Map([['footway',['look-left','give-way']]]);
     expect(assessStage(c,'line',['look-right','signal-left','give-way'],late).faults).toEqual([]);
     expect(assessStage(c,'line',['look-right','give-way'],late).faults.map(f=>f.ruleId)).toEqual(['no-signal']);

@@ -40,9 +40,6 @@ function signalFirst(stages:readonly Stage[],turn:'left'|'right',always=false):r
   const starts=(seq:readonly string[])=>seq.filter(a=>routine.includes(a)).join()===routine.join()&&seq.indexOf(signal)<=3;
   if(first.accepted.every(starts))return stages;
   const unique=(seqs:readonly (readonly string[])[])=>[...new Map(seqs.map(q=>[q.join(),q])).values()];
-  // (The answer shown is one that also looks the other way from the turn, where the stage has one.)
-  const other=turn==='left'?'look-right':'look-left';
-  const sorted=[...first.accepted].sort((a,b)=>+b.includes(other)-+a.includes(other));
   return stages.map(st=>{
     if(st===first){
       const ruled=st.rules.some(r=>r.kind==='before'&&r.action===signal);
@@ -51,7 +48,7 @@ function signalFirst(stages:readonly Stage[],turn:'left'|'right',always=false):r
       return {...st,rules:rules.map(late),neutral:(st.neutral??[]).filter(a=>!routine.includes(a)),
         buttons:st.buttons.includes(signal)?st.buttons:[...st.buttons,signal],
         explain:asked?st.explain:st.explain.replace(', then wait',`, signal ${turn}, then wait`),
-        accepted:unique(sorted.map(q=>[...routine,...q.filter(a=>!routine.includes(a))]))};
+        accepted:unique(first.accepted.map(q=>[...routine,...q.filter(a=>!routine.includes(a))]))};
     }
     // (Given again, or only now: harmless.)
     // (Never signalled, where the challenge's own rules do not ask for it: marked on going.)
