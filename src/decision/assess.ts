@@ -57,6 +57,8 @@ export interface Stage{
   next:{wait?:string;go?:string;then?:string};
   /** What the right decision was here and why (results screen). */
   explain:string;
+  /** Words for a button here other than its usual ones (the wait at a red light is "Stop"). */
+  labels?:Readonly<Record<string,string>>;
 }
 
 export interface ChallengeLogic{

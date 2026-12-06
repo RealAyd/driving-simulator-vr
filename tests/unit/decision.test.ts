@@ -13,6 +13,19 @@ const C1=challenge(BRENTWOOD_ROUTE_1,'king-edward-emerge'),C2=challenge(BRENTWOO
 const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 
 describe('decision challenges as authored',()=>{
+  it('a red light at a crossing: interior mirror, then Stop; on green: the mirrors, then go (no look asked)',()=>{
+    const c=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!.challenges.find(x=>x.id==='station-crossing')!;
+    const [red,green]=c.stages;
+    expect(red!.accepted[0]).toEqual(['mirror-interior','give-way']);
+    expect(red!.labels?.['give-way']).toBe('Stop');
+    expect(green!.accepted[0]).toEqual(['mirror-interior','mirror-left','mirror-right','go']);
+    expect(assessStage(c,green!.id,['mirror-interior','mirror-left','mirror-right','go']).faults).toEqual([]);
+    expect(assessStage(c,green!.id,['go']).faults.map(f=>f.ruleId)).toContain('check-crossing');
+  });
+  it('a right turn never asks to position to the right, on any route',()=>{
+    for(const r of DECISION_ROUTES)for(const c of r.challenges)for(const st of c.stages)
+      expect(st.accepted[0],`${r.id} ${c.id}/${st.id}`).not.toContain('position-right');
+  });
   it('moving off is always signalled, after the mirrors; pulling up, a signal before the place is chosen is no fault',()=>{
     const route=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!;
     const off=route.challenges.find(x=>x.id==='rose-valley-move-off')!;

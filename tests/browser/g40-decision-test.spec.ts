@@ -8,9 +8,21 @@ import {expect,test} from '@playwright/test';
  * Answers the steps asked: each wanted action as soon as a step offers it (the step's model action until then), then
  * the model's actions to the end. Returns what was chosen.
  */
-async function answerSteps(page:import('@playwright/test').Page,wanted:readonly string[]):Promise<string[]>{
+async function answerSteps(page:import('@playwright/test').Page,wanted:readonly string[],commits:string[]=[],at=''):Promise<string[]>{
   const todo=[...wanted],chosen:string[]=[];
   for(let n=0;n<14;n++){
+    // The lane and signal: asked once the mirrors are chosen, never before them.
+    const commit=await page.evaluate(()=>(window as any).__drivingPractice.decision()?.commit);
+    if(commit){
+      expect(chosen.filter(a=>a.startsWith('mirror-')).length,`${at}: the mirrors before the lane and signal`).toBeGreaterThan(0);
+      commits.push(`${at}:${commit.direction}`);
+      await expect(page.locator('#decision-commit-go')).toBeDisabled();
+      if(commit.right.lane)await page.click(`#decision-lanes [data-lane="${commit.right.lane}"]`);
+      await page.click(`#decision-commit [data-signal="${commit.right.signal}"]`);
+      await page.click('#decision-commit-go');
+      chosen.push(`commit-${commit.right.signal}`);
+      continue;
+    }
     const step=await page.evaluate(()=>(window as any).__drivingPractice.decision()?.step) as {ask:string;options:string[];target:string}|null;
     if(!step)break;
     // One step at a time: a few choices, never the whole set.
@@ -44,10 +56,10 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   const answers:Record<string,string[]>={
     'leave-test-centre/footway':['mirror-interior','mirror-left','signal-left','give-way'],
     'leave-test-centre/line':['look-right','go'],
-    'leave-test-centre/clear':['look-right','look-left','go'],
-    'station-crossing/approach':['mirror-interior','slow-down','give-way'],
-    'station-crossing/clear':['look-right','look-left','go'],
-    'high-street-lights/approach':['signal-right','mirror-interior','mirror-right','position-right','give-way'],
+    'leave-test-centre/clear':['look-both','go'],
+    'station-crossing/approach':['mirror-interior','give-way'],
+    'station-crossing/clear':['mirror-interior','mirror-left','mirror-right','go'],
+    'high-street-lights/approach':['signal-right','mirror-interior','mirror-right','give-way'],
     'high-street-lights/clear':['look-left','go'],
     'wilsons-corner/approach':['mirror-interior','mirror-right','signal-right','look-right','give-way'],
     'wilsons-corner/clear':['look-right','go'],
@@ -58,7 +70,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     'rose-valley-move-off/check':['mirror-right','blind-spot-right','give-way'],
     'rose-valley-move-off/clear':['mirror-right','blind-spot-right','go'],
     'king-edward-emerge/approach':['mirror-interior','mirror-left','signal-left','look-right','give-way'],
-    'king-edward-emerge/clear':['look-right','look-left','go']
+    'king-edward-emerge/clear':['look-both','go']
   };
 
 
@@ -74,16 +86,6 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     const t=await page.evaluate(()=>(window as any).__drivingPractice.simTime());
     await page.waitForTimeout(600);
     expect(await page.evaluate(()=>(window as any).__drivingPractice.simTime())).toBe(t);
-    // Before a junction's first decision: the lane and the signal, then the stage's buttons.
-    const commit=await page.evaluate(()=>(window as any).__drivingPractice.decision().commit);
-    if(commit){
-      commits.push(`${at}:${commit.direction}`);
-      await expect(page.locator('#decision-buttons')).toBeHidden();
-      await expect(page.locator('#decision-commit-go')).toBeDisabled();
-      if(commit.right.lane)await page.click(`#decision-lanes [data-lane="${commit.right.lane}"]`);
-      await page.click(`#decision-commit [data-signal="${commit.right.signal}"]`);
-      await page.click('#decision-commit-go');
-    }
     // Undo takes a step back, still paused.
     if(at==='leave-test-centre/footway'){
       const first=await page.evaluate(()=>(window as any).__drivingPractice.decision().step);
@@ -94,11 +96,12 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
       expect(await page.evaluate(()=>(window as any).__drivingPractice.decision().step)).toEqual(first);
     }
     // The last choice submits: no further button.
-    const chosen=await answerSteps(page,answers[at as string]!);
+    const chosen=await answerSteps(page,answers[at as string]!,commits,at as string);
     console.log(`G40 ${at}: ${chosen.join(', ')}`);
     if(at==='leave-test-centre/line')await expect(page.locator('#decision-note')).toHaveText(/examiner took control/);
     else await expect(page.locator('#decision-note')).toHaveText('Recorded.');
-    await page.click('#decision-continue');
+    // (A mock test goes on by itself: no Continue to press.)
+    await expect(page.locator('#decision-panel')).toBeHidden({timeout:10_000});
   }
   // Pulling out in front of the brown car was held, and the decision came again once it had passed.
   expect(seen).toEqual(Object.keys(answers));

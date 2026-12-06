@@ -16,7 +16,23 @@ export interface Step{
   target:string;
 }
 
-const kind=(id:string)=>id in ACTION_LOOK?'look':id in ACTION_SIGNAL||id==='hazards'?'signal':'act';
+const kind=(id:string)=>id in ACTION_LOOK||id===LOOK_BOTH?'look':id in ACTION_SIGNAL||id==='hazards'?'signal':'act';
+/** One choice for a look right and a look left in a row (the owner's rule: "Look both ways", not one then the other). */
+export const LOOK_BOTH='look-both';
+const SIDE_LOOKS=['look-right','look-left'];
+
+/** The looks right and left at the front of what is still to come, in the model's order (two or more in a row). */
+function bothWays(remaining:readonly string[]):string[]|null{
+  let n=0;
+  while(n<remaining.length&&SIDE_LOOKS.includes(remaining[n]!)&&(n===0||remaining[n]!==remaining[n-1]))n++;
+  return n>=2?remaining.slice(0,n):null;
+}
+
+/** What a choice records: "Look both ways" is the looks it stands for, in the model's order. */
+export function expand(stage:Stage,picked:readonly string[],choice:string):string[]{
+  if(choice!==LOOK_BOTH)return [choice];
+  return bothWays(left(stage.accepted[0]??[],picked))??['look-right','look-left'];
+}
 /** Choices at a step that is not the decision. */
 const CHOICES=3;
 
@@ -33,7 +49,8 @@ export function nextStep(stage:Stage,picked:readonly string[]):Step|null{
   if(picked.some(decides))return null;
   const model=stage.accepted[0]??[];
   const remaining=left(model,picked);
-  const target=remaining[0];
+  const both=bothWays(remaining);
+  const target=both?LOOK_BOTH:remaining[0];
   if(target===undefined)return null;
   const order=(ids:string[])=>[...new Set(ids)].sort((a,b)=>stage.buttons.indexOf(a)-stage.buttons.indexOf(b));
   // The decision: going or waiting, nothing else beside them.
@@ -41,13 +58,14 @@ export function nextStep(stage:Stage,picked:readonly string[]):Step|null{
     const both=[stage.wait,stage.go].filter((a):a is string=>!!a&&stage.buttons.includes(a));
     if(both.length>1)return {ask:'Your decision',options:both,target};
   }
-  const tempt=remaining.find(a=>!decides(a)&&kind(a)!==kind(target));
-  const pool=stage.buttons.filter(b=>!model.includes(b)&&!picked.includes(b)&&!decides(b));
+  const tempt=remaining.slice(both?.length??0).find(a=>!decides(a)&&kind(a)!==kind(target));
+  const pool=stage.buttons.filter(b=>!model.includes(b)&&!picked.includes(b)&&!decides(b)&&!(both&&SIDE_LOOKS.includes(b)));
   // (Different wrong ones from step to step; ones of the target's kind first: the wrong mirror beside the right one.)
   const turned=[...pool.slice(picked.length%Math.max(1,pool.length)),...pool.slice(0,picked.length%Math.max(1,pool.length))];
   const wrong=[...turned.filter(b=>kind(b)===kind(target)),...turned.filter(b=>kind(b)!==kind(target))];
   const options=[target,...(tempt?[tempt]:[]),...wrong].slice(0,CHOICES);
-  return {ask:picked.length===0?'What first?':'What next?',options:order(options),target};
+  const order2=(ids:string[])=>order(ids.map(i=>i===LOOK_BOTH?'look-right':i)).map(i=>i==='look-right'&&both?LOOK_BOTH:i);
+  return {ask:picked.length===0?'What first?':'What next?',options:both?order2(options):order(options),target};
 }
 
 /** Whether a choice is the model answer's next action, or one of its kind the model also takes (either mirror first). */
@@ -55,5 +73,6 @@ export function onModel(stage:Stage,picked:readonly string[],choice:string):bool
   const step=nextStep(stage,picked);
   if(!step)return false;
   const model=stage.accepted[0]??[];
+  if(choice===LOOK_BOTH)return step.target===LOOK_BOTH;
   return choice===step.target||left(model,picked).includes(choice)&&kind(choice)===kind(step.target);
 }

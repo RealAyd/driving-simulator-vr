@@ -30,11 +30,11 @@ test('G52: the mock test drives from the driver\'s seat; behind the car is the l
   await expect(page.locator('#hud-behind')).toBeHidden();
   // Back to the driver's seat chosen while driving: kept after the decision.
   const answer=async()=>{
-    const d=await read(page,'decision()');
-    if(d.commit){if(d.commit.right.lane)await page.click(`#decision-lanes [data-lane="${d.commit.right.lane}"]`);await page.click(`#decision-commit [data-signal="${d.commit.right.signal}"]`);await page.click('#decision-commit-go')}
-    // (Each step's model action, to the end.)
+    // (Each step's model action, to the end; the lane and signal, once the mirrors are chosen, as they are asked.)
     for(let n=0;n<14;n++){
-      const step=(await read(page,'decision()'))?.step;
+      const d=await read(page,'decision()');
+      if(d?.commit){if(d.commit.right.lane)await page.click(`#decision-lanes [data-lane="${d.commit.right.lane}"]`);await page.click(`#decision-commit [data-signal="${d.commit.right.signal}"]`);await page.click('#decision-commit-go');continue}
+      const step=d?.step;
       if(!step)break;
       await page.click(`#decision-buttons [data-action="${step.target}"]`);
     }

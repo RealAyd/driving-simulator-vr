@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {assessStage,type Stage} from '../../src/decision/assess';
-import {nextStep,onModel} from '../../src/decision/steps';
+import {expand,LOOK_BOTH,nextStep,onModel} from '../../src/decision/steps';
 import {DECISION_ROUTES} from '../../src/decision/routes';
 
 const stage:Stage={
@@ -32,6 +32,17 @@ describe('a decision asked one step at a time',()=>{
     expect(s).toEqual({ask:'Your decision',options:['give-way','go'],target:'give-way'});
     expect(nextStep(stage,['mirror-interior','mirror-left','signal-left','look-right','go'])).toBeNull();
   });
+  it('a look right and a look left in a row are one choice, "Look both ways", in the order the answer takes them',()=>{
+    const both:Stage={...stage,accepted:[['look-right','look-left','look-right','go']],safe:'go'};
+    const s=nextStep(both,[])!;
+    expect(s.target).toBe(LOOK_BOTH);
+    expect(s.options).toContain(LOOK_BOTH);
+    expect(s.options).not.toContain('look-right');
+    expect(expand(both,[],LOOK_BOTH)).toEqual(['look-right','look-left','look-right']);
+    expect(nextStep(both,['look-right','look-left','look-right'])!.ask).toBe('Your decision');
+    // (One look alone stays itself.)
+    expect(nextStep({...stage,accepted:[['look-right','go']],safe:'go'},[])!.target).toBe('look-right');
+  });
   it('on every route, following each step\'s target gives the stage\'s fault-free answer in no more steps than it has actions',()=>{
     let stages=0;
     for(const route of DECISION_ROUTES)for(const c of route.challenges)for(const st of c.stages){
@@ -40,8 +51,10 @@ describe('a decision asked one step at a time',()=>{
         expect(s.options.length,`${route.id} ${c.id}/${st.id}`).toBeGreaterThan(1);
         expect(s.options.length).toBeLessThanOrEqual(3);
         expect(s.options).toContain(s.target);
-        for(const o of s.options)expect(st.buttons,`${route.id} ${c.id}/${st.id} ${o}`).toContain(o);
-        picked.push(s.target);
+        for(const o of s.options)if(o!==LOOK_BOTH)expect(st.buttons,`${route.id} ${c.id}/${st.id} ${o}`).toContain(o);
+        // (Look both ways only where the stage has both looks.)
+        if(s.options.includes(LOOK_BOTH))expect(st.buttons).toEqual(expect.arrayContaining(['look-right','look-left']));
+        picked.push(...expand(st,picked,s.target));
         expect(picked.length).toBeLessThanOrEqual(st.accepted[0]!.length);
       }
       expect(picked).toEqual([...st.accepted[0]!]);

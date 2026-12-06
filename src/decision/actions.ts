@@ -5,6 +5,7 @@
 export const ACTION_LABEL:Record<string,string>={
   'look-right':'Look right',
   'look-left':'Look left',
+  'look-both':'Look both ways',
   'mirror-interior':'Interior mirror',
   'mirror-left':'Left mirror',
   'mirror-right':'Right mirror',
