@@ -1,6 +1,7 @@
 import type {StageVerdict} from '../decision/assess';
 import {actionLabel} from '../decision/actions';
 import type {PausedAt} from '../decision/runner';
+import {nextStep,onModel,type Step} from '../decision/steps';
 import {gapLine,type JudgedGap} from '../decision/gap';
 import {commitQuestion,type Commit,type CommitAnswer,type CommitLane,type CommitSignal,type CommitVerdict} from '../decision/commit';
 
@@ -27,10 +28,11 @@ export interface DecisionPanelHooks{
 }
 
 /**
- * The paused decision: the examiner's direction, where the car is, the buttons for this situation; the order chosen
- * shows as numbered steps (Undo takes the last back). Done asks "Finished your observations?": No goes back to the
- * buttons, Yes submits the order for marking and shows Continue. A mock test says only that it was recorded (or that
- * the examiner took control); practice shows the marking and the right decision there and then.
+ * The paused decision: the examiner's direction, where the car is, then one step at a time (src/decision/steps.ts):
+ * "What first?", "What next?", "Your decision", each with a few choices. What is chosen shows as numbered steps (Undo
+ * takes the last back); the last choice submits the order for marking and shows Continue. A mock test says only that
+ * it was recorded (or that the examiner took control); practice ticks each choice and shows the marking and the right
+ * decision there and then.
  */
 export class DecisionPanel{
   private sequence:string[]=[];
@@ -43,10 +45,7 @@ export class DecisionPanel{
   private signal:CommitSignal|null=null;
 
   constructor(private readonly hooks:DecisionPanelHooks){
-    byId('decision-undo').addEventListener('click',()=>{this.sequence.pop();this.render()});
-    byId('decision-done').addEventListener('click',()=>this.confirming(true));
-    byId('decision-no').addEventListener('click',()=>this.confirming(false));
-    byId('decision-yes').addEventListener('click',()=>this.submit());
+    byId('decision-undo').addEventListener('click',()=>{if(this.flash)return;this.sequence.pop();this.render()});
     byId('decision-continue').addEventListener('click',()=>{this.hide();this.hooks.continue()});
     // Hidden to see the whole road while paused; the tab on the left brings it back.
     byId('decision-replay').addEventListener('click',()=>{if(this.at)this.hooks.replay(this.at.challenge.instruction)});
@@ -77,20 +76,10 @@ export class DecisionPanel{
     byId('decision-step').textContent=practice?'Practice':`Scenario ${at.index+1} of ${at.of}`;
     byId('decision-instruction').textContent=`“${at.challenge.instruction}”`;
     byId('decision-state').textContent=at.place.state;
-    byId('decision-confirm').hidden=true;byId('decision-after').hidden=true;byId('decision-choose').hidden=false;
+    byId('decision-after').hidden=true;byId('decision-choose').hidden=false;
     // Before the first decision at a junction: the lane and the signal, committed to first.
     const commit=this.committed===at.challenge.id?null:this.hooks.commitFor(at);
     this.asking=commit;this.lane=null;this.signal=null;
-    const buttons=byId('decision-buttons');
-    // (The decision, giving way or going, comes last: the checks and actions are chosen first.)
-    const decide=(id:string)=>id===at.stage.go||id===at.stage.wait;
-    buttons.replaceChildren(...[...at.stage.buttons.filter(id=>!decide(id)),...at.stage.buttons.filter(decide)].map(id=>{
-      const b=document.createElement('button');
-      b.type='button';b.dataset['action']=id;b.textContent=actionLabel(id);
-      if(id===at.stage.go||id===at.stage.wait)b.classList.add('decide');
-      b.addEventListener('click',()=>this.press(id));
-      return b;
-    }));
     // (On the right where what matters is on the left.)
     const right=at.place.panel==='right';
     byId('decision-panel').classList.toggle('dp-right',right);byId('decision-expand').classList.toggle('dp-right',right);
@@ -135,7 +124,7 @@ export class DecisionPanel{
   /** A new run: every junction's lane and signal asked again. */
   reset():void{this.committed='';this.hide()}
 
-  hide():void{byId('decision-commit-result').hidden=true;byId('decision-panel').hidden=true;byId('decision-expand').hidden=true;byId('decision-drag-hint').hidden=true;this.at=null}
+  hide():void{clearTimeout(this.flash);this.flash=0;byId('decision-commit-result').hidden=true;byId('decision-panel').hidden=true;byId('decision-expand').hidden=true;byId('decision-drag-hint').hidden=true;this.at=null}
 
   /** The picture has been dragged: the hint is not shown again. */
   dragged():void{
@@ -143,34 +132,46 @@ export class DecisionPanel{
     try{localStorage.setItem(DRAGGED,'1')}catch{/* not kept: shown again next time */}
   }
 
-  private decided(){const st=this.at?.stage;return !!st&&this.sequence.some(a=>a===st.go||a===st.wait)}
+  /** The step being asked (null: none left, or nothing shown). */
+  get step():Step|null{return this.at&&!this.asking&&byId('decision-after').hidden?nextStep(this.at.stage,this.sequence):null}
+
+  private flash=0;
 
   private press(id:string):void{
-    if(!this.at||this.decided()||!byId('decision-confirm').hidden)return;
-    // (Pressing the same observation twice in a row adds nothing.)
-    if(this.sequence.at(-1)!==id)this.sequence.push(id);
+    const at=this.at;
+    if(!at||this.flash||!nextStep(at.stage,this.sequence)?.options.includes(id))return;
+    const right=onModel(at.stage,this.sequence,id);
+    this.sequence.push(id);
     this.hooks.look(id);
-    this.render();
+    const then=()=>{this.flash=0;if(this.at!==at)return;if(nextStep(at.stage,this.sequence))this.render();else this.submit()};
+    // Practice: the choice ticked or crossed for a moment before the next step.
+    if(!this.practice){then();return}
+    const b=byId('decision-buttons').querySelector<HTMLButtonElement>(`[data-action="${id}"]`);
+    b?.classList.add(right?'dp-ok':'dp-no');
+    this.flash=window.setTimeout(then,450);
   }
 
   private render():void{
     const list=byId('decision-sequence');
     list.replaceChildren(...this.sequence.map(a=>{const li=document.createElement('li');li.textContent=actionLabel(a);return li}));
     list.hidden=this.sequence.length===0;
-    const locked=this.decided();
-    for(const b of byId('decision-buttons').querySelectorAll<HTMLButtonElement>('button'))b.disabled=locked;
-    byId<HTMLButtonElement>('decision-undo').disabled=this.sequence.length===0;
-  }
-
-  private confirming(on:boolean):void{
-    byId('decision-confirm').hidden=!on;byId('decision-choose').hidden=on;
-    if(on)byId('decision-yes').focus();
+    byId<HTMLButtonElement>('decision-undo').hidden=this.sequence.length===0;
+    const at=this.at,step=at?nextStep(at.stage,this.sequence):null;
+    if(!at||!step)return;
+    byId('decision-ask').textContent=step.ask;
+    byId('decision-buttons').replaceChildren(...step.options.map(id=>{
+      const b=document.createElement('button');
+      b.type='button';b.dataset['action']=id;b.textContent=actionLabel(id);
+      if(id===at.stage.go||id===at.stage.wait)b.classList.add('decide');
+      b.addEventListener('click',()=>this.press(id));
+      return b;
+    }));
   }
 
   private submit():void{
     const verdict=this.hooks.submit(this.sequence);
     if(!verdict){this.hide();return}
-    byId('decision-confirm').hidden=true;
+    byId('decision-choose').hidden=true;
     byId('decision-after').hidden=false;
     const note=byId('decision-note'),feedback=byId('decision-feedback');
     feedback.replaceChildren();

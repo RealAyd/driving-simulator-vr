@@ -1,10 +1,30 @@
 import {expect,test} from '@playwright/test';
 
 // The decision mock test (src/decision): the car drives itself; at each decision the scene stops, the learner picks
-// observations and actions in order, confirms, and Continue plays on. Brentwood route 1's eight challenges, with the
+// observations and actions one step at a time (a few choices each), and Continue plays on. Brentwood route 1's eight challenges, with the
 // brown car pulled out in front of (the examiner holds the car), then practising a challenge from the results.
 // The same again pressing Skip ahead whenever it is offered: every challenge still comes, in the same order.
-for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahead between challenges':''}: pause, choose in order, confirm, the examiner holds an unsafe go, results and practice`,async({page})=>{
+/**
+ * Answers the steps asked: each wanted action as soon as a step offers it (the step's model action until then), then
+ * the model's actions to the end. Returns what was chosen.
+ */
+async function answerSteps(page:import('@playwright/test').Page,wanted:readonly string[]):Promise<string[]>{
+  const todo=[...wanted],chosen:string[]=[];
+  for(let n=0;n<14;n++){
+    const step=await page.evaluate(()=>(window as any).__drivingPractice.decision()?.step) as {ask:string;options:string[];target:string}|null;
+    if(!step)break;
+    // One step at a time: a few choices, never the whole set.
+    expect(step.options.length).toBeLessThanOrEqual(3);
+    await expect(page.locator('#decision-buttons button')).toHaveCount(step.options.length);
+    await expect(page.locator('#decision-ask')).toHaveText(step.ask);
+    const pick=todo.length&&step.options.includes(todo[0]!)?todo.shift()!:step.target;
+    await page.click(`#decision-buttons [data-action="${pick}"]`);
+    chosen.push(pick);
+  }
+  return chosen;
+}
+
+for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahead between challenges':''}: pause, choose step by step, the examiner holds an unsafe go, results and practice`,async({page})=>{
   test.setTimeout(1_800_000);
   if(skip)await page.addInitScript(()=>{(window as any).skips=0;setInterval(()=>{const b=document.getElementById('skip-ahead');if(b&&!b.hidden){(window as any).skips++;b.click()}},700)});
   await page.setViewportSize({width:844,height:390});
@@ -64,13 +84,18 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
       await page.click(`#decision-commit [data-signal="${commit.right.signal}"]`);
       await page.click('#decision-commit-go');
     }
-    for(const a of answers[at as string]!)await page.click(`#decision-buttons [data-action="${a}"]`);
-    // Done asks first; No goes back to the buttons, still paused.
-    await page.click('#decision-done');
-    await page.click('#decision-no');
-    await expect(page.locator('#decision-buttons')).toBeVisible();
-    await page.click('#decision-done');
-    await page.click('#decision-yes');
+    // Undo takes a step back, still paused.
+    if(at==='leave-test-centre/footway'){
+      const first=await page.evaluate(()=>(window as any).__drivingPractice.decision().step);
+      await page.click(`#decision-buttons [data-action="${first.target}"]`);
+      await expect(page.locator('#decision-sequence li')).toHaveCount(1);
+      await page.click('#decision-undo');
+      await expect(page.locator('#decision-sequence li')).toHaveCount(0);
+      expect(await page.evaluate(()=>(window as any).__drivingPractice.decision().step)).toEqual(first);
+    }
+    // The last choice submits: no further button.
+    const chosen=await answerSteps(page,answers[at as string]!);
+    console.log(`G40 ${at}: ${chosen.join(', ')}`);
     if(at==='leave-test-centre/line')await expect(page.locator('#decision-note')).toHaveText(/examiner took control/);
     else await expect(page.locator('#decision-note')).toHaveText('Recorded.');
     await page.click('#decision-continue');
@@ -92,7 +117,6 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   // Practise leaving the test centre again: the marking shows after the decision.
   await page.click('.decision-practise >> nth=0');
   await page.waitForFunction(()=>(window as any).__drivingPractice.decision()?.state==='paused',undefined,{timeout:300_000,polling:250});
-  for(const a of ['look-left','give-way'])await page.click(`#decision-buttons [data-action="${a}"]`);
-  await page.click('#decision-done');await page.click('#decision-yes');
+  await answerSteps(page,['look-left','give-way']);
   await expect(page.locator('#decision-note')).toHaveText('Well judged.');
 });

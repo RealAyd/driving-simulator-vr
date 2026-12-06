@@ -3188,8 +3188,8 @@ export async function boot():Promise<void>{
     const {TilesBackdrop}=await import('../experiments/tilesBackdrop');
     if(place!==here)return;
     const half=Number(new URLSearchParams(location.search).get('tilesStrip'))||45;
-    const error=Number(new URLSearchParams(location.search).get('tilesError'))||(quality.id==='phone'?32:20);
-    backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?1200:2000,credit});
+    const error=Number(new URLSearchParams(location.search).get('tilesError'))||(quality.id==='phone'?48:20);
+    backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?1200:2000,every:quality.id==='phone'?3:1,credit});
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
   const openDecision=async(route:DecisionRoute)=>{
@@ -3460,6 +3460,8 @@ export async function boot():Promise<void>{
       /** The lane and signal being asked (with the right answer), or null. */
 gap:decision.runner.judged(),gapShown,
             commit:decisionPanel.asked?{...decisionPanel.asked,right:rightAnswer(decisionPanel.asked)}:null,
+      /** The step being asked: its choices and the model answer's next action. */
+      step:decisionPanel.step,
       records:decision.runner.records.map(r=>({challenge:r.challengeId,stage:r.stageId,sequence:r.sequence,faults:r.verdict.faults.map(f=>f.ruleId)}))}:null,
     openScene:(id:string,label:string,stage?:{actors:unknown[]})=>/^[a-z0-9-]+$/.test(id)?openArea({label,lat:0,lon:0,scene:id,...(stage?{stage}:{})}):Promise.resolve(),
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */

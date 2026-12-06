@@ -1,0 +1,53 @@
+import {describe,expect,it} from 'vitest';
+import {assessStage,type Stage} from '../../src/decision/assess';
+import {nextStep,onModel} from '../../src/decision/steps';
+import {DECISION_ROUTES} from '../../src/decision/routes';
+
+const stage:Stage={
+  id:'approach',safe:'wait',go:'go',wait:'give-way',
+  buttons:['look-right','look-left','mirror-interior','mirror-left','mirror-right','signal-left','signal-right','horn','give-way','go'],
+  rules:[],accepted:[['mirror-interior','mirror-left','signal-left','look-right','give-way']],next:{},explain:''
+};
+
+describe('a decision asked one step at a time',()=>{
+  it('asks what comes first with three choices: the right one, a later action of another kind, a wrong one',()=>{
+    const s=nextStep(stage,[])!;
+    expect(s.ask).toBe('What first?');
+    expect(s.options).toHaveLength(3);
+    expect(s.options).toContain('mirror-interior');
+    // (The signal can be chosen before the mirrors: the order is the learner's to get right.)
+    expect(s.options).toContain('signal-left');
+    expect(s.target).toBe('mirror-interior');
+  });
+  it('carries on from whatever was chosen, and never offers the same thing twice',()=>{
+    const s=nextStep(stage,['signal-left'])!;
+    expect(s.ask).toBe('What next?');
+    expect(s.options).not.toContain('signal-left');
+    expect(s.target).toBe('mirror-interior');
+    expect(onModel(stage,['mirror-interior'],'mirror-left')).toBe(true);
+    expect(onModel(stage,[],'signal-left')).toBe(false);
+  });
+  it('ends with the decision alone, and is over once it is made',()=>{
+    const s=nextStep(stage,['mirror-interior','mirror-left','signal-left','look-right'])!;
+    expect(s).toEqual({ask:'Your decision',options:['give-way','go'],target:'give-way'});
+    expect(nextStep(stage,['mirror-interior','mirror-left','signal-left','look-right','go'])).toBeNull();
+  });
+  it('on every route, following each step\'s target gives the stage\'s fault-free answer in no more steps than it has actions',()=>{
+    let stages=0;
+    for(const route of DECISION_ROUTES)for(const c of route.challenges)for(const st of c.stages){
+      const picked:string[]=[];
+      for(let s=nextStep(st,picked);s;s=nextStep(st,picked)){
+        expect(s.options.length,`${route.id} ${c.id}/${st.id}`).toBeGreaterThan(1);
+        expect(s.options.length).toBeLessThanOrEqual(3);
+        expect(s.options).toContain(s.target);
+        for(const o of s.options)expect(st.buttons,`${route.id} ${c.id}/${st.id} ${o}`).toContain(o);
+        picked.push(s.target);
+        expect(picked.length).toBeLessThanOrEqual(st.accepted[0]!.length);
+      }
+      expect(picked).toEqual([...st.accepted[0]!]);
+      expect(assessStage(c,st.id,picked).faults.filter(f=>f.at!==null),`${route.id} ${c.id}/${st.id}`).toEqual([]);
+      stages++;
+    }
+    expect(stages).toBeGreaterThan(100);
+  });
+});

@@ -56,12 +56,11 @@ export const DRIVE_TOUR:readonly TourStep[]=[
 /** A decision mock test, the first time it pauses for a decision. */
 /** The Scenarios screen, once: what a learner coming from the Driving Practice app is looking at. */
 export const SCENARIOS_TOUR:readonly TourStep[]=[
-  {target:'#place-title',title:'Just like the Driving Practice app',text:'The same scenarios, now on real test routes in 3D. The examiner gives an instruction, the scene stops, and you select your actions in the right order. Your review comes at the end.'}
+  {target:'#place-title',title:'Just like the Driving Practice app',text:'The same scenarios, now on real test routes in 3D. The examiner gives an instruction, the scene stops, and you choose what to do, one step at a time. Your review comes at the end.'}
 ];
 export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-instruction',title:'The examiner',text:'As in the Driving Practice app: the examiner gives the instruction. Replay says it again.'},
-  {target:'#decision-buttons',title:'Your actions, in order',text:'Select your next actions in the right order, then Give way or Go. Tapping a mirror or a look shows you that view. Undo takes the last one back.'},
-  {target:'#decision-done',title:'Done',text:'Confirm when you have finished. The scene stays still while you decide: time spent thinking never counts against you.'},
+  {target:'#decision-buttons',title:'One step at a time',text:'Choose what you would do first, then next, then your decision. Tapping a mirror or a look shows you that view. Undo takes the last one back. The scene stays still while you decide: time spent thinking never counts against you.'},
   {target:'#decision-minimise',title:'See the whole road',text:'Hide the buttons to study the scene. The tab at the side brings them back.'},
   {target:'#decision-drag-hint',title:'Look around',text:'Drag anywhere on the picture to swing the camera round the car, and up or down, to spot every hazard.'}
 ];

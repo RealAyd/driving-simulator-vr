@@ -32,8 +32,13 @@ test('G52: the mock test drives from the driver\'s seat; behind the car is the l
   const answer=async()=>{
     const d=await read(page,'decision()');
     if(d.commit){if(d.commit.right.lane)await page.click(`#decision-lanes [data-lane="${d.commit.right.lane}"]`);await page.click(`#decision-commit [data-signal="${d.commit.right.signal}"]`);await page.click('#decision-commit-go')}
-    for(const a of ['mirror-interior','mirror-right','signal-right','look-right','give-way'])await page.click(`#decision-buttons [data-action="${a}"]`);
-    await page.click('#decision-done');await page.click('#decision-yes');await page.click('#decision-continue');
+    // (Each step's model action, to the end.)
+    for(let n=0;n<14;n++){
+      const step=(await read(page,'decision()'))?.step;
+      if(!step)break;
+      await page.click(`#decision-buttons [data-action="${step.target}"]`);
+    }
+    await page.click('#decision-continue');
   };
   await answer();
   await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:30_000}).toBe('drive');

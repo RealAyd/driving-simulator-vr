@@ -60,6 +60,8 @@ export interface BackdropOptions{
   /** Screen-space error the tiles are refined to (pixels; larger is coarser and lighter). */
   errorTarget:number;
   maxCachedTiles:number;
+  /** Frames between the tiles' own updates (1: every frame). */
+  every:number;
   credit:HTMLElement;
 }
 
@@ -74,6 +76,7 @@ export class TilesBackdrop{
   private heightGoal=100;
   private measured=false;
   private lastSlow=0;
+  private frameCount=0;
   private disposed=false;
 
   constructor(private readonly scene:Scene,private readonly camera:Camera,private readonly options:BackdropOptions){
@@ -121,7 +124,8 @@ export class TilesBackdrop{
   /** Once a frame, before the scene is drawn. */
   update():void{
     if(this.disposed)return;
-    this.tiles.update();
+    // (Which tiles are wanted is worked out every `every` frames: a moving car changes it slowly.)
+    if(this.frameCount++%this.options.every===0)this.tiles.update();
     if(Math.abs(this.heightGoal-this.height)>.005){
       // (A large correction at once, as detail arrives; small ones eased, as the car goes up and down hill.)
       this.height+=(this.heightGoal-this.height)*(Math.abs(this.heightGoal-this.height)>3?1:.04);
@@ -132,9 +136,13 @@ export class TilesBackdrop{
     this.lastSlow=now;
     // What is cut by the strip: the built world to inside it, the tiles to outside it.
     const {builtRoot}=this.options;
+    // (Tiles wholly in the fog are not drawn: most of what is loaded lies beyond it.)
+    const eyeAt=this.camera.globalPosition,far=this.scene.fogEnd>0?this.scene.fogEnd+40:Infinity;
     for(const m of this.scene.meshes){
       if(m.isDescendantOf(this.tiles.group)){
-        if(m.layerMask!==TILES_LAYER){m.layerMask=TILES_LAYER;m.isPickable=true;setCorridorMode(m.material,CORRIDOR_TILES)}
+        if(m.layerMask!==TILES_LAYER&&m.layerMask!==0){m.isPickable=true;setCorridorMode(m.material,CORRIDOR_TILES)}
+        const ball=m.getBoundingInfo().boundingSphere;
+        m.layerMask=Vector3.Distance(ball.centerWorld,eyeAt)-ball.radiusWorld>far?0:TILES_LAYER;
       }else if(m.name!=='sky-dome'&&m.isDescendantOf(builtRoot))setCorridorMode(m.material,CORRIDOR_BUILT);
     }
     // The tile ground just ahead of the car, kept at the road's height. (Ahead, not under: only what the camera
@@ -155,7 +163,7 @@ export class TilesBackdrop{
 
   stats(){
     let meshes=0,triangles=0;
-    for(const m of this.tiles.group.getChildMeshes())if(m.isEnabled()){meshes++;triangles+=m.getTotalIndices()/3}
+    for(const m of this.tiles.group.getChildMeshes())if(m.isEnabled()&&m.layerMask!==0){meshes++;triangles+=m.getTotalIndices()/3}
     return {...this.tiles.stats,measured:this.measured,meshes,triangles,height:this.height,requests:this.auth.requests,megabytes:+(this.auth.bytes/1e6).toFixed(1),problem:this.auth.problem};
   }
 
