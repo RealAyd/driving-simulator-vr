@@ -13,7 +13,7 @@ async function practise(page:Page){
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
   // (Wilson's Corner: the lane and signal are asked first.)
-  await read(page,'decisionPractise(3)');
+  await read(page,"decisionPractise('wilsons-corner')");
 }
 
 test('G52: Scenarios drive from behind the car; the driver\'s seat is the learner\'s choice, kept',async({page})=>{
@@ -32,6 +32,8 @@ test('G52: Scenarios drive from behind the car; the driver\'s seat is the learne
   const answer=async()=>{
     // (Each step's model action, to the end; the lane and signal, once the mirrors are chosen, as they are asked.)
     for(let n=0;n<14;n++){
+      // (Practice shows each choice ticked for a moment before the next step, or the lane and signal, comes up.)
+      await page.waitForTimeout(600);
       const d=await read(page,'decision()');
       if(d?.commit){if(d.commit.right.lane)await page.click(`#decision-lanes [data-lane="${d.commit.right.lane}"]`);await page.click(`#decision-commit [data-signal="${d.commit.right.signal}"]`);await page.click('#decision-commit-go');continue}
       const step=d?.step;

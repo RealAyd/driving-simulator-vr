@@ -3549,7 +3549,8 @@ export async function boot():Promise<void>{
     openDecision:(id:string)=>{const r=DECISION_ROUTES.find(x=>x.id===id);return r?openDecision(r):Promise.resolve()},
     /** Diagnostics: one challenge of the decision test being driven, practised on its own from a little before it
      * (choosing its camera, or checking it, without driving the route to it). */
-    decisionPractise:(index:number)=>{if(!decision)return;decision.practice=index;resetAttempt();if(session.state!=='running')session.to('running');clock.resume()},
+    /** One challenge on its own, by its place in the route or its id ("wilsons-corner"). */
+    decisionPractise:(which:number|string)=>{if(!decision)return;const index=typeof which==='number'?which:decision.route.challenges.findIndex(c=>c.id===which);if(index<0)return;decision.practice=index;resetAttempt();if(session.state!=='running')session.to('running');clock.resume()},
     /** Diagnostics: the paused decision framed this way instead (choosing a challenge's camera). */
     decisionFrame:(frame:{yaw:number;pitch:number;shift?:number})=>{if(decision?.frozen){decisionFrame=frame;showFrame(frame)}},
     decision:()=>decision?{state:decision.runner.state,heldBy:decision.runner.heldBy,at:decision.runner.current?{challenge:decision.runner.current.challenge.id,stage:decision.runner.current.stage.id}:null,
