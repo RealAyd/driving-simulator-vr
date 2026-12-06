@@ -17,15 +17,18 @@ export interface Step{
 }
 
 const kind=(id:string)=>id in ACTION_LOOK||id===LOOK_BOTH?'look':id in ACTION_SIGNAL||id==='hazards'?'signal':'act';
-/** One choice for a look right and a look left in a row (the owner's rule: "Look both ways", not one then the other). */
+/**
+ * One choice for the looks (the owner's rule: "Look both ways", never "Look right" or "Look left" on their own). It
+ * records the looks the model takes at that point, in its order: one, or a right and left in a row.
+ */
 export const LOOK_BOTH='look-both';
 const SIDE_LOOKS=['look-right','look-left'];
 
-/** The looks right and left at the front of what is still to come, in the model's order (two or more in a row). */
+/** The looks right and left at the front of what is still to come, in the model's order (one, or more in a row). */
 function bothWays(remaining:readonly string[]):string[]|null{
   let n=0;
   while(n<remaining.length&&SIDE_LOOKS.includes(remaining[n]!)&&(n===0||remaining[n]!==remaining[n-1]))n++;
-  return n>=2?remaining.slice(0,n):null;
+  return n>=1?remaining.slice(0,n):null;
 }
 
 /** What a choice records: "Look both ways" is the looks it stands for, in the model's order. */
@@ -58,14 +61,16 @@ export function nextStep(stage:Stage,picked:readonly string[]):Step|null{
     const both=[stage.wait,stage.go].filter((a):a is string=>!!a&&stage.buttons.includes(a));
     if(both.length>1)return {ask:'Your decision',options:both,target};
   }
-  const tempt=remaining.slice(both?.length??0).find(a=>!decides(a)&&kind(a)!==kind(target));
-  const pool=stage.buttons.filter(b=>!model.includes(b)&&!picked.includes(b)&&!decides(b)&&!(both&&SIDE_LOOKS.includes(b)));
+  const tempt=remaining.slice(both?.length??0).find(a=>!decides(a)&&kind(a)!==kind(target)&&!SIDE_LOOKS.includes(a));
+  // (The side looks only ever as "Look both ways": offered as a wrong choice where the model takes no look here.)
+  const looks=stage.buttons.some(b=>SIDE_LOOKS.includes(b))&&!both?[LOOK_BOTH]:[];
+  const pool=[...stage.buttons.filter(b=>!model.includes(b)&&!picked.includes(b)&&!decides(b)&&!SIDE_LOOKS.includes(b)),...looks];
   // (Different wrong ones from step to step; ones of the target's kind first: the wrong mirror beside the right one.)
   const turned=[...pool.slice(picked.length%Math.max(1,pool.length)),...pool.slice(0,picked.length%Math.max(1,pool.length))];
   const wrong=[...turned.filter(b=>kind(b)===kind(target)),...turned.filter(b=>kind(b)!==kind(target))];
   const options=[target,...(tempt?[tempt]:[]),...wrong].slice(0,CHOICES);
-  const order2=(ids:string[])=>order(ids.map(i=>i===LOOK_BOTH?'look-right':i)).map(i=>i==='look-right'&&both?LOOK_BOTH:i);
-  return {ask:picked.length===0?'What first?':'What next?',options:both?order2(options):order(options),target};
+  const order2=(ids:string[])=>order(ids.map(i=>i===LOOK_BOTH?'look-right':i)).map(i=>i==='look-right'?LOOK_BOTH:i);
+  return {ask:picked.length===0?'What first?':'What next?',options:order2(options),target};
 }
 
 /** Whether a choice is the model answer's next action, or one of its kind the model also takes (either mirror first). */

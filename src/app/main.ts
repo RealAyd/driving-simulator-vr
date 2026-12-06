@@ -619,7 +619,7 @@ export async function boot():Promise<void>{
   const sound=new Soundscape();
   const examinerVoice=new ExaminerVoice();
   // Sound stays on: resumed after each spoken sentence, when the page comes back, and checked each second.
-  examinerVoice.onSpoken=()=>sound.keepAlive();
+  examinerVoice.onSpoken=()=>sound.revive();
   // Recorded sentences, played through the car's sound (the device's voice for anything else): the examiner's in
   // Ryan's voice, the instructor's (lessons, practice) in Sonia's.
   examinerVoice.audio=()=>sound.context;
@@ -2740,6 +2740,8 @@ export async function boot():Promise<void>{
   showSound();
   const pause=()=>{
     if(!session.to('paused'))return;
+    // (Staging admins: Start at, on a Scenarios run only.)
+    byId('pause-from').hidden=!(decision&&runtime?.scenario.id===decision.scenarioId&&document.body.classList.contains('staging-admin')&&byId('pause-from').childElementCount);
     examinerVoice.stop();
     controlsPanel.open(false);
     clock.pause();
@@ -3164,15 +3166,19 @@ export async function boot():Promise<void>{
   /** Staging, for the admins: the scenario the next Scenarios run starts at (0: the first). */
   let startFrom=0;
   const startFromRow=byId('start-from');
+  // (On the start sheet, and on the Pause menu during the drive: the run started again from that scenario.)
+  const pauseFromRow=byId('pause-from');
   const showStartFrom=(route:DecisionRoute|null)=>{
     const allowed=!!route&&document.body.classList.contains('staging-admin');
-    startFromRow.hidden=!allowed;
+    startFromRow.hidden=!allowed;pauseFromRow.hidden=!allowed;
     if(!allowed||!route)return;
-    startFromRow.replaceChildren(...route.challenges.map((c,i)=>{
+    const buttons=(go:(i:number)=>void)=>route.challenges.map((c,i)=>{
       const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=c.title;
-      b.addEventListener('click',()=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()});
+      b.addEventListener('click',()=>go(i));
       return b;
-    }));
+    });
+    startFromRow.replaceChildren(...buttons(i=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()}));
+    pauseFromRow.replaceChildren(...buttons(i=>{if(!decision)return;startFrom=i;decision.practice=null;byId<HTMLButtonElement>('restart-button').click()}));
   };
   /** The car where the test (or the challenge practised) starts, and the runner going. */
   const beginDecision=()=>{

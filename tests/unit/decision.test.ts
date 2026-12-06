@@ -13,12 +13,13 @@ const C1=challenge(BRENTWOOD_ROUTE_1,'king-edward-emerge'),C2=challenge(BRENTWOO
 const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 
 describe('decision challenges as authored',()=>{
-  it('a red light at a crossing: interior mirror, then Stop; on green: the mirrors, then go (no look asked)',()=>{
+  it('a red light at a crossing: interior mirror, then Stop; on green: the interior mirror, then go (no look asked)',()=>{
     const c=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!.challenges.find(x=>x.id==='station-crossing')!;
     const [red,green]=c.stages;
     expect(red!.accepted[0]).toEqual(['mirror-interior','give-way']);
     expect(red!.labels?.['give-way']).toBe('Stop');
-    expect(green!.accepted[0]).toEqual(['mirror-interior','mirror-left','mirror-right','go']);
+    expect(green!.accepted[0]).toEqual(['mirror-interior','go']);
+    expect(assessStage(c,green!.id,['mirror-interior','go']).faults).toEqual([]);
     expect(assessStage(c,green!.id,['mirror-interior','mirror-left','mirror-right','go']).faults).toEqual([]);
     expect(assessStage(c,green!.id,['go']).faults.map(f=>f.ruleId)).toContain('check-crossing');
   });

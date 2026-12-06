@@ -56,7 +56,7 @@ export class Soundscape{
         let was=this.ctx.state as string;
         this.ctx.addEventListener('statechange',()=>{
           const now=this.ctx!.state as string;
-          if(was==='running'&&(now==='interrupted'||now==='suspended'))this.onInterrupted();
+          if(was==='running'&&(now==='interrupted'||now==='suspended')&&!this.reviving)this.onInterrupted();
           was=now;
         });
       }
@@ -137,6 +137,19 @@ export class Soundscape{
     if(session&&session.type!=='playback')session.type='playback';
     void ctx.resume().catch(()=>{});
   }
+
+  /**
+   * After a spoken direction on iPhone: the speech can take the audio session and leave this sound silent while it
+   * still reports 'running' (heard again only after a pause and resume). Suspended and resumed, it plays again.
+   */
+  revive():void{
+    const ctx=this.ctx;
+    if(!ctx||ctx.state!=='running'||document.hidden){this.keepAlive();return}
+    // (Its own suspend: not the phone interrupting, so the drive goes on.)
+    this.reviving=true;
+    void ctx.suspend().then(()=>ctx.resume()).catch(()=>{}).finally(()=>setTimeout(()=>{this.reviving=false},500));
+  }
+  private reviving=false;
 
   setMuted(muted:boolean):void{
     this.muted=muted;

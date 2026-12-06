@@ -32,7 +32,7 @@ describe('a decision asked one step at a time',()=>{
     expect(s).toEqual({ask:'Your decision',options:['give-way','go'],target:'give-way'});
     expect(nextStep(stage,['mirror-interior','mirror-left','signal-left','look-right','go'])).toBeNull();
   });
-  it('a look right and a look left in a row are one choice, "Look both ways", in the order the answer takes them',()=>{
+  it('the looks are one choice, "Look both ways", in the order the answer takes them',()=>{
     const both:Stage={...stage,accepted:[['look-right','look-left','look-right','go']],safe:'go'};
     const s=nextStep(both,[])!;
     expect(s.target).toBe(LOOK_BOTH);
@@ -40,8 +40,11 @@ describe('a decision asked one step at a time',()=>{
     expect(s.options).not.toContain('look-right');
     expect(expand(both,[],LOOK_BOTH)).toEqual(['look-right','look-left','look-right']);
     expect(nextStep(both,['look-right','look-left','look-right'])!.ask).toBe('Your decision');
-    // (One look alone stays itself.)
-    expect(nextStep({...stage,accepted:[['look-right','go']],safe:'go'},[])!.target).toBe('look-right');
+    // (One look alone is asked the same way, and records that look; "Look right" and "Look left" are never offered.)
+    const one:Stage={...stage,accepted:[['look-right','go']],safe:'go'};
+    expect(nextStep(one,[])!.target).toBe(LOOK_BOTH);
+    expect(expand(one,[],LOOK_BOTH)).toEqual(['look-right']);
+    expect(nextStep({...stage,accepted:[['mirror-interior','go']],safe:'go'},[])!.options).not.toContain('look-left');
   });
   it('on every route, following each step\'s target gives the stage\'s fault-free answer in no more steps than it has actions',()=>{
     let stages=0;
@@ -51,6 +54,8 @@ describe('a decision asked one step at a time',()=>{
         expect(s.options.length,`${route.id} ${c.id}/${st.id}`).toBeGreaterThan(1);
         expect(s.options.length).toBeLessThanOrEqual(3);
         expect(s.options).toContain(s.target);
+        expect(s.options,`${route.id} ${c.id}/${st.id}`).not.toEqual(expect.arrayContaining(['look-right']));
+        expect(s.options,`${route.id} ${c.id}/${st.id}`).not.toEqual(expect.arrayContaining(['look-left']));
         for(const o of s.options)if(o!==LOOK_BOTH)expect(st.buttons,`${route.id} ${c.id}/${st.id} ${o}`).toContain(o);
         // (Look both ways only where the stage has both looks.)
         if(s.options.includes(LOOK_BOTH))expect(st.buttons).toEqual(expect.arrayContaining(['look-right','look-left']));

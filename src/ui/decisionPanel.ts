@@ -202,7 +202,7 @@ export class DecisionPanel{
   /** What has been chosen, as listed: a look right and left together as "Look both ways". */
   private shown():string[]{
     const out:string[]=[];let i=0;
-    for(const n of this.counts){const part=this.sequence.slice(i,i+n);out.push(n>1&&part.every(a=>a==='look-right'||a==='look-left')?'look-both':part[0]!);i+=n}
+    for(const n of this.counts){const part=this.sequence.slice(i,i+n);out.push(part.length>0&&part.every(a=>a==='look-right'||a==='look-left')?'look-both':part[0]!);i+=n}
     return [...out,...this.sequence.slice(i)];
   }
 

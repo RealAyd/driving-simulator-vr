@@ -6,8 +6,8 @@ import type {ChallengeDef,DecisionRoute} from './route';
  *
  * - A red light at a pedestrian crossing, going straight on: the interior mirror, then stop. Stopping is the giving
  *   way, to the light and to whoever crosses, so the wait reads "Stop" and slowing down first is not asked. On green:
- *   the interior mirror and both door mirrors (for a cyclist or a motorcyclist coming by), then go. From the seat the
- *   whole crossing is in view, so a look right and left is harmless but not asked.
+ *   the interior mirror, then go (the owner, 6 December 2026). The door mirrors too are fine. From the seat the whole
+ *   crossing is in view, so a look right and left is harmless but not asked.
  * - No "position to the right" asked for a right turn: on a road with one lane each way there is nowhere to move
  *   over to. It stays harmless; moving over before the signal is still marked.
  */
@@ -32,16 +32,16 @@ function redLightStop(c:ChallengeDef):ChallengeDef{
     accepted:unique([...stop.accepted.map(without),...stop.accepted])
   };
   const go=clear.go;
-  const checks=[...MIRRORS,go];
+  const checks=['mirror-interior',go];
   const rules:StageRule[]=clear.rules.map(r=>r.kind==='required'&&r.anyOf.some(a=>LOOKS.includes(a))
-    ?{...r,anyOf:[...new Set([...r.anyOf,'mirror-left','mirror-right'])],
-      fault:{...r.fault,message:'Green means go only if the way is clear. Check your mirrors for anyone coming by, and the crossing for anyone late across, before you move off.'}}:r);
+    ?{...r,anyOf:[...new Set([...r.anyOf,...MIRRORS])],
+      fault:{...r.fault,message:'Green means go only if the way is clear. Check your mirror for anyone coming by, and the crossing for anyone late across, before you move off.'}}:r);
   const green:Stage={...clear,
     buttons:[...new Set([...clear.buttons.filter(b=>b!==go&&b!==clear.wait),...MIRRORS,...[clear.wait,go].filter((b):b is string=>!!b)])],
     neutral:[...new Set([...clear.neutral??[],...LOOKS,...MIRRORS])],
     rules,
-    accepted:unique([checks,...clear.accepted]),
-    explain:clear.explain.replace(/^[^:]*:/,'Mirrors, then go:')
+    accepted:unique([checks,[...MIRRORS,go],['mirror-interior','mirror-right','mirror-left',go],...clear.accepted]),
+    explain:clear.explain.replace(/^[^:]*:/,'Interior mirror, then go:')
   };
   return {...c,stages:[stopped,green]};
 }
