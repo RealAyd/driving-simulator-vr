@@ -54,6 +54,9 @@ const turnAngle=(a:Vec2,b:Vec2)=>Math.atan2(a.x*b.z-a.z*b.x,a.x*b.x+a.z*b.z);
 const ORD=['first','second','third','fourth','fifth'];
 /** Sharpest turn a route takes at a side road or road end (radians, about 135°). */
 const SHARPEST=2.35;
+/** A turn sharper than this (radians, about 110°) from one one-way road onto another beside it is a U-turn between the
+ * halves of a dual carriageway. */
+const U_TURN=1.9;
 /** Driving a route can still do from a turn for it to count as leading on (not soon into a dead end). */
 const LEADS_ON=800;
 /** Where nothing leads on that far: the least a way on must still allow (to drive on, and to pull up). */
@@ -417,12 +420,17 @@ export class RoadNetwork{
   /**
    * The way ahead for free driving (no route): along the road from `pos`; the next turning on the side signalled
    * (`turn`, at least `from` metres on); at a road's end the way signalled, else straight on, else the way that leads
-   * furthest. About `metres` long, or to a dead end; with how far along it the signalled turning is (null: none).
+   * furthest. About `metres` long, or to a dead end; with how far along it the signalled turning is (null: none),
+   * and whether it stops at a dead end or the edge of the area (`ends`: nothing leads on from its last leg).
+   * At a road's end a way that leads on comes before one that soon ends, straight on or not (straight on into the
+   * last few metres before the edge of the area is how the car ran off the end of the road).
+   * `slowing`: metres the car needs to slow for a turning; one signalled nearer than that is passed (at a road's end,
+   * where the way also goes straight on), since the car would run wide off the road trying to take it.
    */
-  wayAhead(pos:RoadPos,turn:'left'|'right'|null,metres=220,from=8):{legs:RouteLeg[];turnAt:number|null}{
+  wayAhead(pos:RoadPos,turn:'left'|'right'|null,metres=220,from=8,slowing=0):{legs:RouteLeg[];turnAt:number|null;ends:boolean}{
     const legs:RouteLeg[]=[];
     const side=(o:Option)=>Math.abs(o.angle)<.6?null:o.angle>0?'right':'left';
-    let at=pos,driven=0,want=turn,turnAt:number|null=null;
+    let at=pos,driven=0,want=turn,turnAt:number|null=null,ends=false;
     // (Further while the turning signalled is still to come.)
     while((driven<metres||want&&driven<700)&&legs.length<16){
       const ds=this.decisions(at);
@@ -430,24 +438,35 @@ export class RoadNetwork{
       // The road ahead running into a dead end or the edge of the area (nothing leads on from its end): the last side
       // road off it that leads on is the way, as the route planner takes it (never on to the edge's barrier).
       const last=ds.at(-1),deadEnd=!last||last.kind==='end'&&!last.options.some(o=>this.leadsOn(o));
-      const lastSide=deadEnd&&!want?[...ds].reverse().find(d=>d.kind==='side'&&Math.abs(d.along-at.along)+driven>=from&&this.leadsOn(d.options[0]!)):undefined;
+      // (Where none leads on far, the side road that goes furthest, if it goes further than the way on at the end.)
+      const sides=deadEnd&&!want?ds.filter(d=>d.kind==='side'&&Math.abs(d.along-at.along)+driven>=from+slowing):[];
+      const endReach=Math.max(0,...(last?.options??[]).map(o=>this.reach(o)));
+      const lastSide=[...sides].reverse().find(d=>this.leadsOn(d.options[0]!))
+        ??sides.filter(d=>this.reach(d.options[0]!)>endReach+50).sort((a,b)=>this.reach(b.options[0]!)-this.reach(a.options[0]!))[0];
       for(const d of ds){
         const to=Math.abs(d.along-at.along);
         if(d.kind==='side'){
           const o=d.options[0]!;
-          if(want&&side(o)===want&&driven+to>=from&&this.reach(o)>0){taken={d,o};break}
+          if(want&&side(o)===want&&driven+to>=from+slowing&&this.reach(o)>0){taken={d,o};break}
           if(d===lastSide){taken={d,o};break}
           continue;
         }
-        const os=d.options.filter(o=>this.reach(o)>0);
+        // (Not round onto the other half of a dual carriageway where it runs close by the end of this half: the map
+        // has no way across there, and the car ran over the central reservation trying to turn round.)
+        const acrossMedian=(o:Option)=>at.road.oneway&&o.road.oneway&&Math.abs(o.angle)>U_TURN&&o.from>0&&o.from<len(o.road);
+        const all=d.options.filter(o=>this.reach(o)>0&&!acrossMedian(o));
+        // The ways that lead on; where none does (a few streets with no way round), those with room to drive on.
+        const on=all.filter(o=>this.leadsOn(o)),far=on.length?on:all.filter(o=>this.reach(o)>=MIN_ONWARD),os=far.length?far:all;
         const pick=(list:Option[])=>[...list].sort((a,b)=>this.reach(b)-this.reach(a)||Math.abs(a.angle)-Math.abs(b.angle))[0];
-        const o=(want?pick(os.filter(x=>side(x)===want)):undefined)??(d.straight&&os.includes(d.straight)?d.straight:undefined)??pick(os);
+        // (The way signalled even where it soon ends: the driver asked for it, and the car is stopped before the end.)
+        const straightOn=!!d.straight&&os.includes(d.straight);
+        const o=(want&&(driven+to>=slowing||!straightOn)?pick(all.filter(x=>side(x)===want)):undefined)??(d.straight&&os.includes(d.straight)?d.straight:undefined)??pick(os);
         if(o)taken={d,o};
       }
       const end=taken?taken.d.along:at.dir>0?len(at.road):0;
       legs.push({road:at.road,dir:at.dir,from:at.along,to:end});
       driven+=Math.abs(end-at.along);
-      if(!taken)break;
+      if(!taken){ends=true;break}
       if(want&&side(taken.o)===want){want=null;turnAt=driven}
       at={road:taken.o.road,dir:taken.o.dir,along:taken.o.from};
       // Stopped at a junction: some of the road beyond it too (a path ending at a corner would not turn into it).
@@ -456,7 +475,7 @@ export class RoadNetwork{
         legs.push({road:at.road,dir:at.dir,from:at.along,to:at.along+at.dir*Math.min(80,room)});
       }
     }
-    return {legs,turnAt};
+    return {legs,turnAt,ends};
   }
 
   /** Metres to a dead end or the edge of the area ahead (Infinity when the road ends at a junction). */

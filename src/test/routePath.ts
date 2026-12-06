@@ -35,7 +35,10 @@ const OFF_RIGHT_LANE=2/5;
  * LANE_REACH metres of a turn into it, however far (and no slower than EASE), or LANE_REACH_ON metres going straight
  * on into it. At 1 in 16 the car came 3.6 m over to the nearside lane of a four-lane road over some 50 m, and was
  * still out in the offside lane at the lights; straight on, it came along a metre out past a car waiting to come out
- * of a side road on the right. */
+ * of a side road on the right. Not on a road turned off again within TURN_BACK_REACH (and the next turn does not
+ * hurry it either): there the path stays at EASE, and the corner curves do the rest. Moving over quickly on the 20 m
+ * between a right turn and a left one (Brentwood, onto Warley Hill), the car ran wide out of the left turn onto the
+ * kerb. */
 const LANE_REACH=18,LANE_REACH_ON=9;
 /** Parked cars close together are passed in one swing only where that leaves ONCOMING_ROOM metres to the right-hand
  * kerb for a car coming the other way (or the road is one-way). On a narrow street lined with parked cars the one
@@ -165,8 +168,9 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
   // its lane, into the way of traffic coming the other way.
   // Approaching a turn the car comes back in after a parked car sooner (TURN_BACK); coming off the right-hand lane of a
   // one-way road, it moves over to its lane on the new road sooner (OFF_RIGHT_LANE), and into a road with its lane
-  // further left, over to it within LANE_REACH (LANE_REACH_ON going straight on). Cars close together are passed in one swing only where traffic coming
-  // the other way can still get by (ONCOMING_ROOM), and the tips of the swings are rounded (ROUND).
+  // further left, over to it within LANE_REACH (LANE_REACH_ON going straight on). Cars close together are passed in
+  // one swing only where traffic coming the other way can still get by (ONCOMING_ROOM), and the tips of the swings are
+  // rounded (ROUND).
   const along=[0];
   for(let i=1;i<raw.length;i++)along.push(along[i-1]!+Math.hypot(raw[i]!.x-raw[i-1]!.x,raw[i]!.z-raw[i-1]!.z));
   const legStart=raw.map(p=>raw.findIndex(q=>q.leg===p.leg)); // (index of the first point of each point's leg)
@@ -199,9 +203,11 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     for(let j=i;j>=0&&along[i]!-along[j]!<EASE_REACH;j--){
       // (The right-hand lane of a one-way road behind, no parked car there.)
       const offRight=raw[j]!.leg!==p.leg&&raw[j]!.lane<-.05&&need[j]!>=raw[j]!.lane-.05;
-      // (And a squeeze behind, a bollard on the right; the lane of another road behind, further right.)
-      const pinch=los[j]!>raw[j]!.lane,lane=raw[j]!.leg!==p.leg&&need[j]!>=raw[j]!.lane-.05?(p.lane-raw[j]!.lane)/(turnsAfter[j]?LANE_REACH:LANE_REACH_ON):0;
-      const rate=offRight?OFF_RIGHT_LANE:Math.max(pinch?Math.max(PINCH_BACK,backAt[i]!):backAt[i]!,lane);
+      // (The lane of another road behind, no parked car there: over to this one at EASE, or within LANE_REACH where the
+      // road is not turned off again soon. And a squeeze behind, a bollard on the right.)
+      const lanes=raw[j]!.leg!==p.leg&&need[j]!>=raw[j]!.lane-.05,soon=backAt[i]===TURN_BACK,back=lanes?EASE:backAt[i]!;
+      const lane=lanes&&!soon?(p.lane-raw[j]!.lane)/(turnsAfter[j]?LANE_REACH:LANE_REACH_ON):0,pinch=los[j]!>raw[j]!.lane;
+      const rate=offRight?OFF_RIGHT_LANE:Math.max(pinch?Math.max(PINCH_BACK,back):back,lane);
       hi=Math.min(hi,need[j]!+(along[i]!-along[j]!)*rate);
     }
     for(let j=i;j<raw.length&&along[j]!-along[i]!<EASE_REACH;j++){

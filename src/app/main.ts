@@ -24,6 +24,7 @@ import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
 import {roundMinis} from '../world/miniRoundabout';
 import {centralReservations} from '../world/dualCarriageway';
+import {closeRoadEnds,ROAD_END_ID} from '../world/roadEnds';
 import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
@@ -564,13 +565,13 @@ export async function boot():Promise<void>{
     }
     // The driver's own button/key steering always overrides tilt and the assistance.
     // Assisted steering follows the lane forwards only; reversing is steered by the driver (straight back otherwise).
-    if(mode==='assist'&&runtime?.freeAssist&&c.steer===0)runtime.freeAssist.update(vehicle.pose,vehicle.indicators.state);
+    if(mode==='assist'&&runtime?.freeAssist&&c.steer===0)runtime.freeAssist.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
     // Past the end of the route (driving on after "pull up when it's safe"): along the road, as in a free drive, not
     // straight on over the next corner (the route's last point carried on in a straight line: into a building).
     let assistNow=runtime?.assist??null;
     // (Not parking in a bay: the path ends in the bay, where the car stops, not on along the aisle.)
     if(mode==='assist'&&runtime?.afterRoute&&!runtime.examiner?.manoeuvre?.bay&&assistNow&&assistNow.length-assistNow.progress(vehicle.state.position.x,vehicle.state.position.z)<4){
-      if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state);
+      if(c.steer===0)runtime.afterRoute.update(vehicle.pose,vehicle.indicators.state,vehicle.state.speed);
       assistNow=runtime.afterRoute.assist;
     }
     // (Reversing in a manoeuvre: the assistance follows its reverse path where it has one.)
@@ -581,13 +582,28 @@ export async function boot():Promise<void>{
     // Assisted steering also eases off for a bend too tight for the speed (only what keeps the car on the road: the
     // speed a test expects is slower, and still the learner's to judge).
     const bendBrake=mode==='assist'&&c.steer===0&&assistNow&&vehicle.state.speed>0&&!keys.reverse?assistNow.brakeFor(vehicle.pose,vehicle.state.speed):0;
-    lastControls=viewerDrive??{throttle:bendBrake>0?0:c.throttle,brake:Math.max(c.brake,bendBrake),steer,reverse:!!keys.reverse,...(bendBrake>0?{driverBrake:c.brake}:{})};
+    // And stops before the end of a road that only ends (a cul-de-sac, the edge of the area), with no route to follow.
+    const roadEnd=mode==='assist'?endWatch():null;
+    const endBrake=roadEnd&&c.steer===0&&vehicle.state.speed>=0&&!keys.reverse?roadEnd.brakeForEnd(vehicle.pose,vehicle.state.speed):0;
+    const assistBrake=Math.max(bendBrake,endBrake);
+    lastControls=viewerDrive??{throttle:assistBrake>0?0:c.throttle,brake:Math.max(c.brake,assistBrake),steer,reverse:!!keys.reverse,...(assistBrake>0?{driverBrake:c.brake}:{})};
     // The tell me question comes before the drive: the car stays where it is until it is answered. A parked
     // practice (an introduction, or sitting in the car in the headset) holds the car whatever key or button is pressed.
     if(runtime?.examiner?.phase==='tell-me'||parkedOnly())lastControls={throttle:0,brake:1,steer:0};
     return lastControls;
   }};
   let lastControls:Controls={throttle:0,brake:0,steer:0};
+  /**
+   * The assistance that stops the car before a road's end, where it is steering with no route: a free drive's, or the
+   * one that takes over past the end of a test's or lesson's route. (Not an exercise on a street of its own, whose
+   * road is driven to its end.)
+   */
+  const endWatch=():FreeDriveAssist|null=>{
+    if(!runtime)return null;
+    if(runtime.freeAssist)return driveKind(runtime.scenario.id)==='free drive'?runtime.freeAssist:null;
+    const after=runtime.afterRoute,route=runtime.assist;
+    return after&&route&&!runtime.examiner?.manoeuvre?.bay&&route.length-route.progress(vehicle.state.position.x,vehicle.state.position.z)<4?after:null;
+  };
   /** Watch: the model bay park being driven (null: the learner drives), its pedals this frame, and Watch asked for
    * on the briefing (the next start is watched). */
   let watching:BayDemo|null=null,watchOut:DemoOutput={throttle:0,brake:1},watchNext=false,watchOver=false,watchFast=false;
@@ -2598,6 +2614,9 @@ export async function boot():Promise<void>{
         const b=await buildArea(request,(step,percent)=>{areaStatus.textContent=step;void rep(percent*.5,step)});
         const {location:l,scenario:sc,mockTest,lesson:lessonScenario}=b;
         prepareRoundabouts(l);centralReservations(l);
+        // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
+        // that just ends is closed off with a hedge.
+        if(!request.scene)closeRoadEnds(l);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);
@@ -3409,8 +3428,12 @@ export async function boot():Promise<void>{
     if((edgeTimer-=dt)<=0){
       edgeTimer=.5;
       const {x,z}=vehicle.state.position;
-      const near=session.state==='running'&&place.blocks.some(b=>b.id.startsWith('edge-barrier')&&!b.id.startsWith('edge-barrier-hedge')&&Math.hypot(b.position.x-x,b.position.z-z)<35);
-      if(near&&!edgeWarned)hud.setTask('End of the mapped area ahead. Turn round, or tap R to reverse.');
+      const barrier=session.state==='running'?place.blocks.find(b=>b.id.startsWith('edge-barrier')&&!b.id.startsWith('edge-barrier-hedge')&&Math.hypot(b.position.x-x,b.position.z-z)<35):undefined;
+      // (Or the assisted steering's way ahead only ends, with no route to follow: the car is being stopped before the end.)
+      const ending=session.state==='running'&&steeringNow()==='assist'&&(endWatch()?.roomToEnd(vehicle.pose)??Infinity)<35;
+      const near=!!barrier||ending;
+      // A road closed off inside the area (a cul-de-sac, a street the map data stops on) is not the area's edge.
+      if(near&&!edgeWarned)hud.setTask(barrier&&!barrier.id.startsWith(ROAD_END_ID)?'End of the mapped area ahead. Turn round, or tap R to reverse.':'Road ends ahead');
       edgeWarned=near;
     }
     // Location label: the street the car is on (a few times a second; the DOM only changes with the street).
