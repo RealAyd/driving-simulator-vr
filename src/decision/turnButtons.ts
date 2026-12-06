@@ -14,7 +14,40 @@ const SECURING=new Set(['stopped']);
  * harmless too (kept on); the other way is a serious fault (it misleads everyone round the car).
  */
 export function withTurnButtons(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>c.turn?{...c,stages:c.stages.map(st=>SECURING.has(st.id)?st:turnStage(c,st,c.turn!))}:c)};
+  return {...route,challenges:route.challenges.map(c=>c.turn?{...c,stages:signalFirst(c.stages,c.turn).map(st=>SECURING.has(st.id)?st:turnStage(c,st,c.turn!))}:c)};
+}
+
+/**
+ * The owner's rule, at every turn: the interior mirror, the door mirror on the side of the turn (the other one too is
+ * fine), then the signal, and only then the looks and the decision. A challenge written with its signal at a later
+ * stop (the footway, then the road's edge on the way out of a test centre) or after a look has it moved to the first
+ * stop, after the mirrors. A signal given at a later stop instead is still accepted; one given before the mirrors is
+ * a minor fault. (Challenges with no signal in their answer, as moving off or meeting traffic, stay as written; so do
+ * those that already begin with the mirrors and the signal.)
+ */
+function signalFirst(stages:readonly Stage[],turn:'left'|'right'):readonly Stage[]{
+  const signal=`signal-${turn}`,routine=['mirror-interior',`mirror-${turn}`,signal];
+  const first=stages[0];
+  if(!first||!stages.some(st=>st.accepted[0]?.includes(signal)))return stages;
+  const starts=(seq:readonly string[])=>seq.filter(a=>routine.includes(a)).join()===routine.join()&&seq.indexOf(signal)<=3;
+  if(first.accepted.every(starts))return stages;
+  const unique=(seqs:readonly (readonly string[])[])=>[...new Map(seqs.map(q=>[q.join(),q])).values()];
+  // (The answer shown is one that also looks the other way from the turn, where the stage has one.)
+  const other=turn==='left'?'look-right':'look-left';
+  const sorted=[...first.accepted].sort((a,b)=>+b.includes(other)-+a.includes(other));
+  return stages.map(st=>{
+    if(st===first){
+      const ruled=st.rules.some(r=>r.kind==='before'&&r.action===signal);
+      const rules:StageRule[]=ruled?[...st.rules]:[...st.rules,{kind:'before',id:'mirrors-before-signal',action:signal,needs:routine.slice(0,2),scope:'challenge',
+        fault:{level:'minor',heading:'Use of mirrors - signalling',title:'Signal before the mirrors',message:`Check the interior mirror and the ${turn} mirror before you signal ${turn}.`}}];
+      return {...st,rules:rules.map(late),neutral:(st.neutral??[]).filter(a=>!routine.includes(a)),
+        accepted:unique(sorted.map(q=>[...routine,...q.filter(a=>!routine.includes(a))]))};
+    }
+    // (Given again, or only now: harmless.)
+    return {...st,rules:st.rules.map(late),neutral:[...new Set([...st.neutral??[],signal])],accepted:unique(st.accepted.map(q=>q.filter(a=>a!==signal)))};
+  });
+  /** The signal counts wherever in the challenge it was given. */
+  function late(r:StageRule):StageRule{return r.kind==='required'&&r.anyOf.includes(signal)?{...r,scope:'challenge'}:r}
 }
 
 function turnStage(c:ChallengeDef,st:Stage,turn:'left'|'right'):Stage{

@@ -13,11 +13,35 @@ const C1=challenge(BRENTWOOD_ROUTE_1,'king-edward-emerge'),C2=challenge(BRENTWOO
 const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 
 describe('decision challenges as authored',()=>{
+  it('every turn that signals: interior mirror, the mirror on that side, the signal, then the looks and the decision',()=>{
+    for(const route of DECISION_ROUTES)for(const c of route.challenges){
+      const signal=`signal-${c.turn}`;
+      if(!c.turn||!c.stages.some(st=>st.accepted[0]!.includes(signal)))continue;
+      const first=c.stages[0]!.accepted[0]!,at=(a:string)=>first.indexOf(a);
+      expect(at(signal),`${route.id} ${c.id}`).toBeGreaterThan(at(`mirror-${c.turn}`));
+      expect(at(`mirror-${c.turn}`),`${route.id} ${c.id}`).toBeGreaterThan(at('mirror-interior'));
+      expect(at('mirror-interior'),`${route.id} ${c.id}`).toBeGreaterThanOrEqual(0);
+      for(const look of ['look-left','look-right'])if(first.includes(look))expect(at(look),`${route.id} ${c.id}`).toBeGreaterThan(at(signal));
+    }
+  });
+  it('leaving Brentwood: the signal at the first stop, after the mirrors; given at the road\'s edge instead it still counts',()=>{
+    const c=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!.challenges.find(x=>x.id==='leave-test-centre')!;
+    expect(c.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-left','signal-left','look-left','look-right','give-way']);
+    expect(assessStage(c,'footway',['signal-left','look-left','give-way']).faults.map(f=>f.ruleId)).toEqual(['mirrors-before-signal']);
+    const late=new Map([['footway',['look-left','give-way']]]);
+    expect(assessStage(c,'line',['look-right','signal-left','give-way'],late).faults).toEqual([]);
+    expect(assessStage(c,'line',['look-right','give-way'],late).faults.map(f=>f.ruleId)).toEqual(['no-signal']);
+  });
   for(const route of DECISION_ROUTES)for(const c of route.challenges){
     it(`${route.id} ${c.id}: every accepted sequence is fault-free`,()=>{
-      for(const st of c.stages)for(const seq of st.accepted){
-        const v=assessStage(c,st.id,seq);
-        expect(v.faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);
+      // (Each stage after the earlier stages' answers: a signal given at the first stop counts at the later ones.)
+      const history=new Map<string,readonly string[]>();
+      for(const st of c.stages){
+        for(const seq of st.accepted){
+          const v=assessStage(c,st.id,seq,history);
+          expect(v.faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);
+        }
+        history.set(st.id,st.accepted[0]!);
       }
     });
     it(`${route.id} ${c.id}: pressing every button does not pass`,()=>{
