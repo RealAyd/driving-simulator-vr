@@ -42,10 +42,21 @@ describe('lane path past parked cars',()=>{
     expect(mostBraking(path,20,380,THIRTY)).toBe(0);
   });
 
-  it('passes cars parked close together in one swing, not in and out between them',()=>{
-    const path=routeLanePath([leg],[parkedNorth(180),parkedNorth(215)]);
-    for(let s=180;s<=215;s+=1)expect(outAt(path,s)).toBeGreaterThan(1.8-.01);
+  it('passes cars parked close together in one swing, not in and out between them, where oncoming traffic can get by',()=>{
+    // (Two 3.6 m lanes, the lane line 1.8 m left of the centre line; cars parked 2.7 m left of it.)
+    const wide={road:{...north,lanes:{count:2,width:3.6}} as Road,dir:1 as const,from:0,to:400};
+    const parkedWide=(along:number)=>({...parkedNorth(along),x:-2.7});
+    const path=routeLanePath([wide],[parkedWide(180),parkedWide(215)]);
+    // (Room to pass: 2.4 m from each parked car's middle, 1.5 m out from this lane line.)
+    for(let s=180;s<=215;s+=1)expect(outAt(path,s)+.3).toBeGreaterThan(1.5-.01);
     expect(mostBraking(path,20,380,THIRTY)).toBe(0);
+  });
+
+  it('on a narrow street, goes back in at the gap between them, where traffic coming the other way can get by',()=>{
+    // (In one swing the car was over the centre line the whole way, face to face with oncoming traffic.)
+    const path=routeLanePath([leg],[parkedNorth(180),parkedNorth(215)]);
+    for(const s of [180,215])expect(outAt(path,s)).toBeGreaterThan(1.8-.01);
+    expect(outAt(path,197.5)).toBeLessThan(outAt(path,180)-.3);
   });
 });
 
@@ -92,5 +103,30 @@ describe('lane path off a mini-roundabout',()=>{
     }
     // (Before: about 75 degrees at once where the way round met the road out.)
     expect(sharpest).toBeLessThan(.6);
+  });
+});
+
+describe('lane path into a turn',()=>{
+  // North 100 m, then right (east); a car parked on the left kerb 70 m along, just short of the junction.
+  const north=road('north',[{x:0,z:0},{x:0,z:-100}]),east=road('east',[{x:0,z:-100},{x:200,z:-100}]);
+  const legs=[{road:north,dir:1 as const,from:0,to:100},{road:east,dir:1 as const,from:0,to:200}];
+
+  it('is back on its lane to wait at the turn, not out where traffic coming the other way passes',()=>{
+    const path=routeLanePath(legs,[parkedNorth(70)]);
+    // Out with room to pass by the car.
+    expect(outAt(path,70)).toBeGreaterThan(1.8-.01);
+    // (Before: still 0.7 m out at the junction, at 1 in 16 back in.)
+    expect(outAt(path,94)).toBeLessThan(.3);
+  });
+
+  it('comes off the right-hand lane of a one-way road onto its lane on the road turned into',()=>{
+    // North on a one-way road of two lanes (in its right-hand lane to turn right), then right along a two-way road.
+    const oneway={...north,oneway:true} as Road;
+    const path=routeLanePath([{road:oneway,dir:1 as const,from:0,to:100},legs[1]!],[]);
+    // (The lane line of the road turned into: 1.5 m left of its middle, z = -101.5.)
+    for(const x of [15,20,30]){
+      const i=path.findIndex(p=>p.x>=x),a=path[i-1]!,b=path[i]!,z=a.z+(b.z-a.z)*(x-a.x)/(b.x-a.x);
+      expect(Math.abs(z+101.5),`${x} m along`).toBeLessThan(.3);
+    }
   });
 });
