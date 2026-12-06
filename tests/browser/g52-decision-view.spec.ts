@@ -1,6 +1,6 @@
 import {expect,test,type Page} from '@playwright/test';
 
-// The mock test drives from the driver's seat; the camera button switches to behind the car while driving (hidden
+// Scenarios drive seen from behind the car; the camera button switches to the driver's seat while driving (hidden
 // while a decision is shown), and the choice is kept after a decision and on the next visit.
 test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
@@ -16,15 +16,15 @@ async function practise(page:Page){
   await read(page,'decisionPractise(3)');
 }
 
-test('G52: the mock test drives from the driver\'s seat; behind the car is the learner\'s choice, kept',async({page})=>{
+test('G52: Scenarios drive from behind the car; the driver\'s seat is the learner\'s choice, kept',async({page})=>{
   test.setTimeout(600_000);
-  await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision'])localStorage.setItem(k,'1')}catch{}});
+  await page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'])localStorage.setItem(k,'1')}catch{}});
   await practise(page);
   await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:30_000}).toBe('drive');
-  expect((await read(page,'behind()')).on).toBe(false);
+  expect((await read(page,'behind()')).on).toBe(true);
   await expect(page.locator('#hud-behind')).toBeVisible();
   await page.click('#hud-behind');
-  expect((await read(page,'behind()')).on).toBe(true);
+  expect((await read(page,'behind()')).on).toBe(false);
   // At a decision: its own picture, and no camera button over the panel.
   await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:120_000}).toBe('paused');
   await expect(page.locator('#hud-behind')).toBeHidden();
@@ -42,12 +42,12 @@ test('G52: the mock test drives from the driver\'s seat; behind the car is the l
   };
   await answer();
   await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:30_000}).toBe('drive');
-  expect((await read(page,'behind()')).on).toBe(true);
-  await page.click('#hud-behind');
   expect((await read(page,'behind()')).on).toBe(false);
-  // Chosen again (behind the car), then a new visit: it drives from behind the car.
+  await page.click('#hud-behind');
+  expect((await read(page,'behind()')).on).toBe(true);
+  // The driver's seat chosen again, then a new visit: it drives from the driver's seat.
   await page.click('#hud-behind');
   await practise(page);
   await expect.poll(async()=>(await read(page,'decision()'))?.state,{timeout:30_000}).toBe('drive');
-  expect((await read(page,'behind()')).on).toBe(true);
+  expect((await read(page,'behind()')).on).toBe(false);
 });

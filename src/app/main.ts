@@ -47,7 +47,7 @@ import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {SHOW_ME,TELL_ME,pick,tellMeChoices,type ShowMeQuestion,type TellMeQuestion} from '../test/vehicleChecks';
 import {CAR_CONTROLS,CarControls,type CarControlId} from '../vehicle/carControls';
 import {CarControlsPanel,askTellMe,hideQuestion} from '../ui/carControlsPanel';
-import {DRIVE_TOUR,DECISION_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
+import {DRIVE_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
 import {nextTip,type ControllerNames,type TipInput} from '../ui/controlTips';
 import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
 import {Instructor} from '../lessons/instructor';
@@ -2941,10 +2941,11 @@ export async function boot():Promise<void>{
     else{byId('hud-view-label').classList.remove('behind');showView(heldView??'forward')}
   };
   function behindLabel(){const label=byId('hud-view-label');label.textContent='View: Behind the car (drag to look all round; not a driver\'s view)';label.classList.add('behind');label.classList.remove('forward')}
-  // The mock test is driven from the driver's seat unless the learner chose behind the car (remembered). Its paused
-  // decisions keep their own pictures; after one, the drive goes back to the view chosen.
+  // Scenarios are driven seen from behind the car (the owner's choice) unless the learner chose the driver's seat
+  // (remembered). The marking is the same either way. Its paused decisions keep their own pictures; after one, the
+  // drive goes back to the view chosen.
   const DECISION_VIEW_KEY='dp-decision-view';
-  let decisionBehind=(()=>{try{return localStorage.getItem(DECISION_VIEW_KEY)==='behind'}catch{return false}})();
+  let decisionBehind=(()=>{try{return localStorage.getItem(DECISION_VIEW_KEY)!=='seat'}catch{return true}})();
   const toggleView=()=>{
     if(decision?.frozen)return;
     setBehind(!behind);
@@ -3175,6 +3176,8 @@ export async function boot():Promise<void>{
     decision.result=null;decision.frozen=false;
     decisionPanel.reset();
     decision.runner.begin(decision.practice,from);
+    // (The first Scenarios drive: the camera button, and that the driver's seat is there for the choosing.)
+    setTimeout(()=>{if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR)},1500);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
     runtime?.traffic?.reset();
     driveView();
