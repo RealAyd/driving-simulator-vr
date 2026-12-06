@@ -24,12 +24,19 @@ Ingrave Road, Queen's Road, Rose Valley, King Edward Road, Kings Road, Warley Hi
 |---|---|---|---|
 | 1 | Leaving the test centre, left on to Warley Hill | Pedestrian on the footway across the way out; then a car up Warley Hill from the right | wait, both |
 | 2 | Kings Road signal crossing by the station | Red (held) with a pedestrian crossing; then green, the crossing clear | both |
-| 3 | Kings Road / High Street lights, right into the High Street | Green (held); oncoming car down Weald Road going ahead | both |
-| 4 | Wilson's Corner, first mini-roundabout, right on to Ingrave Road | Car from Ingrave Road (right) on to the mini; then a car waiting at the second mini (left) that gives way to you | both |
-| 5 | Queen's Road, a van parked on your side | Oncoming car: hold back behind the van, then pass | both |
-| 6 | Rose Valley, pull up on the left | The Close just ahead on the left: stop past it; then handbrake, neutral, cancel the signal | choose |
-| 7 | Moving off from the same place | Cyclist out of The Close coming past; then clear | both |
-| 8 | King Edward Road, left on to Kings Road | Car down Kings Road from the right; then clear | both |
+| 3 | Queen's Road roundabout from Kings Road, first exit (Kings Road north) | White car from Queen's Road coming round across your entry; then clear. Asked: left lane, signal left (the entry flares to two lanes) | both |
+| 4 | Kings Road / Chatham Way mini-roundabout, ahead | Yellow car out of Chatham Way (right) going across into the service road; then clear. No signal | both |
+| 5 | Kings Road / High Street lights, right into the High Street | Green (held); oncoming car down Weald Road going ahead | both |
+| 6 | Wilson's Corner, first mini-roundabout, right on to Ingrave Road | Car from Ingrave Road (right) on to the mini; then clear | both |
+| 7 | Ingrave Road / Queen's Road mini-roundabout, right into Queen's Road | Silver car out of Queen's Road (right) going round to Ingrave Road south-east; then clear. Signal right | both |
+| 8 | Queen's Road, a van parked on your side | Oncoming car: hold back behind the van, then pass | both |
+| 9 | Queen's Road / Crown Street mini-roundabout, left into Rose Valley | Green car down Crown Street (right) going round to Queen's Road; then clear. Signal left | both |
+| 10 | Rose Valley, pull up on the left | The Close just ahead on the left: stop past it; then handbrake, neutral, cancel the signal | choose |
+| 11 | Moving off from the same place | Cyclist out of The Close coming past; then clear | both |
+| 12 | King Edward Road, left on to Kings Road | Car down Kings Road from the right; then clear | both |
+
+Challenges 3, 4, 7 and 9 were added on 6 December 2026: every roundabout the route drives through is now tested (the
+owner: "I passed through too many roundabouts and none of them are tested").
 
 The crossings by Wilson's Corner and the station crossing (at challenge 8) are held green while no one uses them.
 

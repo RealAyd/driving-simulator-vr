@@ -3097,7 +3097,7 @@ export async function boot():Promise<void>{
     commitFor:at=>{
       if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
       const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
-      return commitFor(at.challenge.title,at.challenge.turn,approachLanes(place,decision.runner.path,first));
+      return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first));
     },
     commit:(c,answer)=>{
       // (The plan only: the signal goes on when it is chosen among the stage's actions, after the mirrors.)
