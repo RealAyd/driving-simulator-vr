@@ -61,7 +61,8 @@ import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
 import {placeToGeo,type Geo} from '../preview/geo';
-import {setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
+import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
+import {chapterPage,deepLinkPath,nextRoute,resolveDeepLink,type DeepLink} from './deepLink';
 import {showRecentToast} from '../access/recent';
 import {fullScreenNow,installed,portraitTouch,preferLandscape,setUpFullscreen} from '../ui/fullscreen';
 import {Assessor} from '../assessment/assessor';
@@ -1119,6 +1120,8 @@ export async function boot():Promise<void>{
   let lastResult:AttemptResult|null=null;
   /** Where the result card's Next goes when the scenario names no next one: the next thing to learn. */
   let resultsNext:ChapterItem|null=null;
+  /** After a whole Scenarios route: the centre's next route, if it has one. */
+  let resultsRoute:DecisionRoute|null=null;
   /** Diagnostics: a timing variation to use instead of a random one (tests). */
   let forcedVariant:string|null=null;
   const clearHeldButtons=()=>{for(const b of document.querySelectorAll('[data-hold].held'))b.classList.remove('held')};
@@ -1233,9 +1236,11 @@ export async function boot():Promise<void>{
       const next=runtime!.scenario.next;
       const learn=!next&&outcome==='completed'&&(drillKey||result.lesson)?nextToLearn(isDone):null;
       resultsNext=learn?.item??null;
+      const after=!next&&decided&&!decided.practice&&decision?nextRoute(DECISION_ROUTES.map(r=>r.id),decision.route.id):null;
+      resultsRoute=after?DECISION_ROUTES.find(r=>r.id===after)??null:null;
       const nextButton=byId<HTMLButtonElement>('next-button');
-      nextButton.hidden=!next&&!learn;
-      nextButton.textContent=next?.label??(learn?`Next: ${itemTitle(learn.item).title}`:'');
+      nextButton.hidden=!next&&!learn&&!resultsRoute;
+      nextButton.textContent=next?.label??(learn?`Next: ${itemTitle(learn.item).title}`:resultsRoute?`Next: ${resultsRoute.title}`:'');
       const advance=!nextButton.hidden&&clean;
       nextButton.classList.toggle('primary',advance);nextButton.classList.toggle('wide',!advance);
       const retry=byId('retry-button');retry.classList.toggle('primary',!advance);retry.classList.toggle('wide',advance);
@@ -2821,7 +2826,11 @@ export async function boot():Promise<void>{
   byId('next-button').addEventListener('click',()=>{
     const next=runtime?.scenario.next;
     if(session.state!=='finished')return;
-    if(!next){if(resultsNext){session.to('ready');openItem(resultsNext,'Learn')}return}
+    if(!next){
+      if(resultsRoute){const r=resultsRoute;session.to('ready');void openRoute(r)}
+      else if(resultsNext){session.to('ready');openItem(resultsNext,'Learn')}
+      return;
+    }
     session.to('ready');
     const key=Object.keys(EXERCISES).find(k=>EXERCISES[k]!.scenario===next.scenarioId);
     showExercise(key??null);
@@ -3253,6 +3262,42 @@ export async function boot():Promise<void>{
     const route=DECISION_ROUTES.find(r=>r.id===b.dataset['decisionRoute']);
     if(route)void openDecision(route);
   });
+  // Links straight into training (src/app/deepLink.ts): /practice/moving-off, /scenario/brentwood-1, /test/brentwood
+  // arrive as ?go=<path>; what the path names is opened ready to start, anything else stays on the home screen.
+  const openDeepLink=async(link:DeepLink,focus:string)=>{
+    if(link.kind==='item'||link.kind==='chapter'){
+      const c=CHAPTERS.find(x=>x.id===link.chapter)!;
+      if(link.kind==='chapter'&&chapterPage(focus)){showTab('learn');showChapter(c);return}
+      const item=link.kind==='item'?c.items[link.index]!:chapterProgress(c,isDone).next??c.items[0]!;
+      showTab('learn');openItem(item,c.title);return;
+    }
+    if(link.kind==='scenario'){
+      const route=DECISION_ROUTES.find(r=>r.id===link.route)!;
+      await openRoute(route);
+      startFrom=Math.min(link.from,route.challenges.length-1);
+      return;
+    }
+    if(link.kind==='scenarios'){
+      const c=savedCentre(),mine=c?DECISION_ROUTES.find(r=>routeCentre(r.id)===centreName(c)):undefined;
+      if(mine){await openRoute(mine);return}
+      showTab('drive');byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true);
+      return;
+    }
+    const centre=link.centre?TEST_CENTRES.find(t=>t.name===link.centre):undefined;
+    showTab('drive');
+    if(centre)await driveAtCentreOf(centreRequest(centre),link.mode);
+    else await driveAtCentre(link.mode);
+  };
+  {
+    const path=deepLinkPath(location.search);
+    if(path!==null){
+      const q=new URLSearchParams(location.search);q.delete('go');
+      history.replaceState(null,'',`${location.pathname}${q.size?`?${q}`:''}${location.hash}`);
+      const link=resolveDeepLink(path,DECISION_ROUTES.map(r=>r.id),TEST_CENTRES.map(c=>c.name));
+      // (Once the rest of the page is set up.)
+      if(link)setTimeout(()=>void openDeepLink(link,path.toLowerCase().split('/').filter(Boolean)[1]??''),0);
+    }
+  }
   /** Diagnostics: a top-down camera (or one looking at `target`) for layout review screenshots. */
   let overhead:{x:number;z:number;height:number;target?:{x:number;y:number;z:number}}|null=null;
   /** Diagnostics (vehicle review screenshots): every vehicle model in use, side by side on the ground ahead. */

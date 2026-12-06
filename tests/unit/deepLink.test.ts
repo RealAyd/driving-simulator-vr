@@ -1,0 +1,58 @@
+import {describe,expect,it} from 'vitest';
+import {nextRoute,PRACTICE_FOCUS,resolveDeepLink} from '../../src/app/deepLink';
+import {DECISION_ROUTES} from '../../src/decision/routes';
+import {CHAPTERS} from '../../src/lessons/chapters';
+import {TEST_CENTRES} from '../../src/ui/areaSearch';
+
+const routes=DECISION_ROUTES.map(r=>r.id),centres=TEST_CENTRES.map(c=>c.name);
+const go=(path:string)=>resolveDeepLink(path,routes,centres);
+/** The Driving Practice app's "what you failed on" values. */
+const APP_FOCUS=['moving-off','junctions','mirrors','roundabouts','traffic-lights','crossings','meeting-traffic','positioning','hazards','speed','signals','manoeuvres','emergency-stop','independent-driving','steering'];
+
+describe('links straight into training',()=>{
+  it('opens each supported app focus on real training, and the rest on the home screen',()=>{
+    for(const f of APP_FOCUS){
+      const link=go(`/practice/${f}`);
+      if(f in PRACTICE_FOCUS)expect(link,f).not.toBeNull();
+      else expect(link,f).toBeNull();
+    }
+    expect(Object.keys(PRACTICE_FOCUS).every(f=>APP_FOCUS.includes(f))).toBe(true);
+  });
+  it('opens moving off on the moving-off drill and the emergency stop on its manoeuvre',()=>{
+    const drill=go('/practice/moving-off'),stop=go('practice/emergency-stop');
+    expect(drill?.kind).toBe('item');expect(stop?.kind).toBe('item');
+    const at=(l:typeof drill)=>l?.kind==='item'?CHAPTERS.find(c=>c.id===l.chapter)!.items[l.index]:null;
+    expect(at(drill)).toMatchObject({kind:'drill',exercise:'moving-off'});
+    expect(at(stop)).toMatchObject({kind:'manoeuvre',manoeuvre:'emergency-stop'});
+  });
+  it('takes any chapter, lesson, drill or manoeuvre by its id',()=>{
+    expect(go('/practice/lights-crossings')).toEqual({kind:'chapter',chapter:'lights-crossings'});
+    expect(go('/practice/left-turns')?.kind).toBe('item');
+    expect(go('/practice/zebra')?.kind).toBe('item');
+    expect(go('/practice/parallel-park')?.kind).toBe('item');
+    expect(go('/learn/crossroads')?.kind).toBe('item');
+  });
+  it('opens a Scenarios route by id, by centre, or from a later scenario',()=>{
+    expect(go('/scenario/brentwood-1')).toEqual({kind:'scenario',route:'brentwood-1',from:0});
+    expect(go('/scenario/brentwood-1/4')).toEqual({kind:'scenario',route:'brentwood-1',from:3});
+    expect(go('/scenario/brentwood')).toEqual({kind:'scenario',route:'brentwood-1',from:0});
+    expect(go('/route/morden')).toEqual({kind:'scenario',route:'morden-london-1',from:0});
+    expect(go('/scenarios')).toEqual({kind:'scenarios'});
+    expect(go('/scenario/nowhere')).toBeNull();
+    expect(go('/scenario/brentwood-1/0')).toBeNull();
+  });
+  it('opens a mock test or free drive at a test centre',()=>{
+    expect(go('/test/brentwood')).toEqual({kind:'centre',mode:'test',centre:'Brentwood (London)'});
+    expect(go('/drive/salisbury')).toEqual({kind:'centre',mode:'free',centre:'Salisbury'});
+    expect(go('/test')).toEqual({kind:'centre',mode:'test',centre:null});
+    expect(go('/test/nowhere-at-all')).toBeNull();
+  });
+  it('leaves anything else on the home screen',()=>{
+    for(const p of ['','/','/practice','/practice/speed','/admin','/practice/moving-off/extra','/a/b/c/d'])expect(go(p),p).toBeNull();
+  });
+  it('goes from one route to the next at the same centre',()=>{
+    expect(nextRoute(routes,'brentwood-1')).toBe('brentwood-2');
+    expect(nextRoute(routes,'brentwood-2')).toBeNull();
+    expect(nextRoute(routes,'bodmin-1')).toBeNull();
+  });
+});
