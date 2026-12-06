@@ -8,13 +8,20 @@ import type {DecisionRoute} from '../../src/decision/route';
 import {drive,loadScene,segDistance} from './decisionDrive';
 import {BACK_TO_CENTRE,TO_NEXT} from '../../src/decision/runner';
 
+/** A Brentwood 1 challenge's place in the route (practised on its own), by id: the route gains challenges. */
+const indexOf=(id:string)=>BRENTWOOD_ROUTE_1.challenges.findIndex(c=>c.id===id);
+
 /** Every pause of each route driven right, in order. */
 const PAUSES:Record<string,string[]>={
   'brentwood-1':['leave-test-centre/footway','leave-test-centre/line','leave-test-centre/clear',
     'station-crossing/approach','station-crossing/clear',
+    'queens-road-roundabout/approach','queens-road-roundabout/clear',
+    'chatham-mini/approach','chatham-mini/clear',
     'high-street-lights/approach','high-street-lights/clear',
     'wilsons-corner/approach','wilsons-corner/clear',
+    'ingrave-mini/approach','ingrave-mini/clear',
     'queens-road-meeting/approach','queens-road-meeting/held',
+    'crown-street-mini/approach','crown-street-mini/clear',
     'rose-valley-pull-up/approach','rose-valley-pull-up/stopped',
     'rose-valley-move-off/check','rose-valley-move-off/clear',
     'king-edward-emerge/approach','king-edward-emerge/clear'],
@@ -133,7 +140,7 @@ describe('decision routes, driven',()=>{
     expect(r.closest).toBeGreaterThan(3);
   },120_000);
   it('holds the car behind the van when the learner tries to squeeze past into the oncoming car',async()=>{
-    const r=await drive({'queens-road-meeting/approach':['mirror-interior','go']},4);
+    const r=await drive({'queens-road-meeting/approach':['mirror-interior','go']},indexOf('queens-road-meeting'));
     expect(r.result?.interventions).toBe(1);
     expect(r.result?.dangerous).toBe(1);
     expect(r.pauses.map(p=>p.at.stage.id)).toEqual(['approach','held']);
@@ -141,7 +148,7 @@ describe('decision routes, driven',()=>{
     expect(r.closest).toBeGreaterThan(2.2);
   },120_000);
   it('practises one challenge on its own, from a little before it, and pulls up just past it',async()=>{
-    const r=await drive({'rose-valley-move-off/clear':['mirror-right','blind-spot-right','give-way']},6);
+    const r=await drive({'rose-valley-move-off/clear':['mirror-right','blind-spot-right','give-way']},indexOf('rose-valley-move-off'));
     expect(r.result?.practice).toBe(true);
     expect(r.pauses.map(keyOf)).toEqual(['rose-valley-move-off/check','rose-valley-move-off/clear']);
     expect(r.result?.faults.map(f=>f.ruleId)).toEqual(['hesitation']);

@@ -3,13 +3,15 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,INGRAVE,KINGS,QUEENS,TC_CAR,WEALD} from './brentwoodRoute1Paths';
+import {CHATHAM_CAR,CROWN_CAR,CYCLIST,INGRAVE,KINGS,QUEENS,QUEENS_MINI_CAR,RING_CAR,TC_CAR,WEALD} from './brentwoodRoute1Paths';
 
 /**
- * Brentwood route 1, town centre and residential return: eight challenges from the test centre on Warley Hill, up
- * Kings Road past the station, right at the High Street lights, Wilson's Corner, Queen's Road, Rose Valley and back
- * by King Edward Road (the owner's route, 6 November 2026; content/packs/brentwood/ROUTES.md). Scene brentwood-routes
- * (OpenStreetMap). A practice route, not a confirmed test route.
+ * Brentwood route 1, town centre and residential return: twelve challenges from the test centre on Warley Hill, up
+ * Kings Road past the station, the Queen's Road roundabout and the Chatham Way mini-roundabout, right at the High
+ * Street lights, Wilson's Corner, the Ingrave Road and Crown Street mini-roundabouts, Queen's Road, Rose Valley and back
+ * by King Edward Road (the owner's route, 6 November 2026; content/packs/brentwood/ROUTES.md). Every roundabout the
+ * route drives through is a challenge (the owner, 6 December 2026: "I passed through too many roundabouts and none of
+ * them are tested"). Scene brentwood-routes (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
 const p=(x:number,z:number):Vec2=>({x,z});
@@ -23,14 +25,24 @@ const flash:Fault={level:'minor',heading:'Response to signals - other road users
   message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'};
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts): the approach and the decision at
- * the line taken together, close in, where the junction and what is coming are both in view. */
+ * the line taken together, close in, where the junction and what is coming are both in view. (And only where a look
+ * each way shows what it is for: Wilson's Corner's was 20 m back, between the buildings, the red car hidden and a look
+ * either way a wall 5 m off; now 6 m short of the line, past them. The roundabouts' about 9 m short.) */
 const BEFORE:Record<string,BeforeMerge>={
   'station-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(572.6,-494.4)},lights:'red',when:{actor:'station-pedestrian',at:p(583.7,-519.7)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing. The lights are red.'}},
+  'queens-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(586.6,-586.5)},when:{actor:'ring-car',at:p(603.1,-604.4)},frame:{yaw:-35,pitch:50,shift:-5},
+    state:'Approaching the roundabout.'}},
+  'chatham-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(489.8,-890.9)},when:{actor:'chatham-car',at:p(499.4,-911.9)},frame:{yaw:-40,pitch:50,shift:-5},
+    state:'Approaching the mini-roundabout.'}},
   'high-street-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(466.7,-954.7)},when:{actor:'weald-car',at:p(447,-1006.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the lights on green.'}},
-  'wilsons-corner':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(972.9,-1186.3)},when:{actor:'ingrave-car',at:p(1002,-1181.1)},frame:{yaw:-35,pitch:50,shift:-5},
+  'wilsons-corner':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(986.1,-1191.8)},when:{actor:'ingrave-car',at:p(1002,-1181.1)},frame:{yaw:-45,pitch:50,shift:-5},
     state:'Approaching Wilson\'s Corner.'}},
+  'ingrave-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1105.2,-1016.4)},when:{actor:'queens-mini-car',at:p(1098.8,-992)},frame:{yaw:-40,pitch:50,shift:-5},
+    state:'Approaching the mini-roundabout.'}},
+  'crown-street-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(771.1,-794.7)},when:{actor:'crown-car',at:p(748.4,-801.7)},frame:{yaw:-50,pitch:50,shift:-5},
+    state:'Approaching the mini-roundabout.'}},
   'king-edward-emerge':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(591.6,-459.3)},when:{actor:'kings-car',at:p(573.4,-478.4)},frame:{yaw:-45,pitch:50,shift:-5},
     state:'Approaching the end of King Edward Road.'}}
 };
@@ -56,9 +68,17 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'tc-car',name:'brown car',colour:'#6b4226',speed:11,path:pts(TC_CAR)},
     // Waiting at the station crossing, east kerb, then across in front of the car.
     {id:'station-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[585.7,-519.4],[570.7,-521.6],[570.4,-532]])},
+    // Round the Queen's Road roundabout from Queen's Road, across the Kings Road entry: right on to it, left off it.
+    {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RING_CAR),
+      signals:[{from:p(634.4,-655.1),to:p(602.5,-602.1),side:'right'},{from:p(601.7,-600.9),to:p(585.1,-626.7),side:'left'}]},
+    // Out of Chatham Way, ahead over the mini-roundabout (no signal) and into the service road opposite.
+    {id:'chatham-car',name:'yellow car',colour:'#ca8a04',speed:8,path:pts(CHATHAM_CAR),
+      signals:[{from:p(549.4,-929.6),to:p(476.5,-905.6),side:'off'}]},
     {id:'weald-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(WEALD)},
     {id:'ingrave-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(INGRAVE)},
+    {id:'queens-mini-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(QUEENS_MINI_CAR)},
     {id:'queens-car',name:'black car',colour:'#1f2328',speed:10,path:pts(QUEENS)},
+    {id:'crown-car',name:'green car',colour:'#166534',speed:8,path:pts(CROWN_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'kings-car',name:'grey car',colour:'#555b63',speed:10,path:pts(KINGS)}
   ],
@@ -203,6 +223,145 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
+      id:'queens-road-roundabout',
+      turn:'left',
+      title:'Roundabout, first exit',
+      where:'Queen\'s Road roundabout, from Kings Road, first exit',
+      // (Kings Road is two-way up to 30 m before the roundabout, then one-way in, two lanes: OpenStreetMap way 225718673.)
+      lanes:2,
+      instruction:'At the roundabout, take the first exit, please.',
+      instructAt:p(580.5,-546.6),
+      // (Set going once the car has moved off from the station crossing: the timing does not depend on how long it waited there.)
+      starts:[{actor:'ring-car',at:p(576,-517.1),delay:0}],
+      endAt:p(585.1,-626.7),
+      // The roundabout, and Queen's Road, where the white car comes from.
+      quiet:[{x:596,z:-605,radius:22},{x:622,z:-640,radius:22}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(584.4,-569.1)},frame:{yaw:0,pitch:20},state:'Approaching the roundabout at 20 mph, in the left lane.'},
+        line:{pause:{kind:'stop',at:p(587.6,-593.4)},when:{actor:'ring-car',at:p(603.1,-604.4)},frame:{yaw:-30,pitch:34},
+          state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(587.6,-593.4)},when:{actor:'ring-car',at:p(584.6,-629.5)},frame:{yaw:-15,pitch:36},
+          state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-right'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
+              message:'Signal left on the approach to take the first exit, so the drivers on the roundabout and behind you know where you are going.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are going past twelve o\'clock, to Queen\'s Road or back down Kings Road, not off at the first exit.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Slow down for the roundabout: the white car was coming round it from Queen\'s Road, on your right.'}}
+          ],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'line'},
+          explain:'Interior and left mirrors, then signal left, in the left lane, for the first exit.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
+              message:'The white car was already on the roundabout, coming round from the right across your entry. Give way to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['look-right','look-left','give-way'],['look-right','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the white car was on the roundabout, coming round from your right.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          rules:[
+            {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The white car had gone off up Kings Road and nothing more was coming round: this was the time to go.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['look-right','look-left','go'],['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go: the white car had gone and nothing more was coming round.'
+        }
+      ]
+    },
+    {
+      id:'chatham-mini',
+      title:'Mini-roundabout, ahead',
+      where:'Kings Road at the Chatham Way mini-roundabout, ahead',
+      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      instructAt:p(514.3,-823.9),
+      starts:[{actor:'chatham-car',at:p(518.7,-812.8),delay:0}],
+      endAt:p(480.8,-918.2),
+      // The mini-roundabout, and Chatham Way, where the yellow car comes from.
+      quiet:[{x:488,z:-909,radius:16},{x:520,z:-921,radius:22}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(494.9,-873.7)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        line:{pause:{kind:'stop',at:p(487.6,-899.7)},when:{actor:'chatham-car',at:p(499.4,-911.9)},frame:{yaw:-40,pitch:34},
+          state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(487.6,-899.7)},when:{actor:'chatham-car',at:p(470.7,-904.3)},frame:{yaw:-10,pitch:36},
+          state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
+          rules:[
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'You are going straight ahead: no signal on the way in or out. A left signal says you are turning off before Kings Road carries on.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'You are going straight ahead: no signal on the way in or out. A right signal says you are turning right into Chatham Way.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
+              message:'Slow down for a mini-roundabout: the yellow car was coming out of Chatham Way, on your right.'}}
+          ],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-right']],
+          next:{then:'line'},
+          explain:'Interior mirror and no signal: you were going straight ahead.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the yellow car',
+              message:'The yellow car coming out of Chatham Way, on your right, was going on to the mini-roundabout across your way. Give way to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['look-right','look-left','give-way'],['look-right','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the yellow car from Chatham Way, on your right, was coming on to the mini-roundabout.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','signal-left','give-way','go'],
+          neutral:['mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the yellow car went across. Look right again just before you go.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The yellow car had gone across and nothing more was coming out of Chatham Way: this was the time to go.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'Straight ahead at a mini-roundabout needs no signal on the way out either.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go straight ahead with no signal: the yellow car had gone across.'
+        }
+      ]
+    },
+    {
       id:'high-street-lights',
       turn:'right',
       title:'Traffic lights, right turn',
@@ -340,6 +499,75 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
+      id:'ingrave-mini',
+      turn:'right',
+      title:'Mini-roundabout, right turn',
+      where:'Ingrave Road at the Queen\'s Road mini-roundabout, right into Queen\'s Road',
+      instruction:'At the mini-roundabout, turn right, please.',
+      instructAt:p(1066.7,-1079.1),
+      starts:[{actor:'queens-mini-car',at:p(1058.2,-1094.6),delay:0}],
+      // (The crossing on Queen's Road just past the mini-roundabout, which the silver car comes through: no one using it.
+      // Turned red for someone crossing, it held the silver car there, and the moment came with the car at the line.)
+      lights:p(1089,-980.8),lightsAll:true,
+      // (Past that crossing: let go just before it, it changed as the car came to it.)
+      endAt:p(1079.6,-972.9),
+      // The mini-roundabout, and Queen's Road, where the silver car comes from.
+      quiet:[{x:1111,z:-999,radius:16},{x:1085,z:-978,radius:22}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(1095.7,-1031.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        line:{pause:{kind:'stop',at:p(1109.4,-1008.3)},when:{actor:'queens-mini-car',at:p(1098.8,-992)},frame:{yaw:-40,pitch:34},
+          state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(1109.4,-1008.3)},when:{actor:'queens-mini-car',at:p(1124.2,-987.1)},frame:{yaw:-10,pitch:36},
+          state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach to turn right at a mini-roundabout.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A left signal says you are taking the first exit, down Ingrave Road: the silver car would come on expecting you to keep out of its way.'}}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'line'},
+          explain:'Interior and right mirrors, then signal right for Queen\'s Road.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: at a mini-roundabout you give way to traffic from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the silver car',
+              message:'The silver car coming out of Queen\'s Road, on your right, was going round the mini-roundabout across your way. Give way to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['look-right','look-left','give-way'],['look-right','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the silver car from Queen\'s Road, on your right, was coming on to the mini-roundabout.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          rules:[
+            {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the silver car went round. Look right again just before you go.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The silver car had gone off down Ingrave Road and nothing more was coming out of Queen\'s Road: this was the time to go.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['look-right','look-left','go'],['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go round: the silver car had gone. Your right signal stays on until you turn; no left signal is needed to come off.'
+        }
+      ]
+    },
+    {
       id:'queens-road-meeting',
       turn:'right',
       title:'Meeting traffic',
@@ -387,6 +615,71 @@ export const BRENTWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['mirror-right','go'],['mirror-interior','mirror-right','go']],
           next:{go:'done'},
           explain:'Right mirror, then pass the van, giving it plenty of room: the black car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'crown-street-mini',
+      turn:'left',
+      title:'Mini-roundabout, left turn',
+      where:'Queen\'s Road at the Crown Street mini-roundabout, left into Rose Valley',
+      instruction:'At the mini-roundabout, turn left, please.',
+      instructAt:p(822.3,-825.8),
+      starts:[{actor:'crown-car',at:p(839.9,-837.3),delay:0}],
+      endAt:p(751.8,-773),
+      // The mini-roundabout, and Crown Street, where the green car comes from.
+      quiet:[{x:754,z:-788,radius:16},{x:736,z:-817,radius:22}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(786.5,-803.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 20 mph.'},
+        line:{pause:{kind:'stop',at:p(763,-790.3)},when:{actor:'crown-car',at:p(748.4,-801.7)},frame:{yaw:-50,pitch:34},
+          state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(763,-790.3)},when:{actor:'crown-car',at:p(742,-771.4)},frame:{yaw:-10,pitch:36},
+          state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach to turn left at a mini-roundabout.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are going round past Crown Street: the green car would wait for you when there was no need.'}}
+          ],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'line'},
+          explain:'Interior and left mirrors, then signal left for Rose Valley.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: at a mini-roundabout you give way to traffic from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the green car',
+              message:'The green car coming down Crown Street, on your right, was going round the mini-roundabout across your way. Give way to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['look-right','look-left','give-way'],['look-right','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the green car from Crown Street, on your right, was coming on to the mini-roundabout.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          rules:[
+            {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the green car went round. Look right again just before you go.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The green car had gone off along Queen\'s Road and nothing more was coming down Crown Street: this was the time to go.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['look-right','look-left','go'],['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then turn left into Rose Valley: the green car had gone.'
         }
       ]
     },

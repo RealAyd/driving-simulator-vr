@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 
 // The decision mock test (src/decision): the car drives itself; at each decision the scene stops, the learner picks
-// observations and actions one step at a time (a few choices each), and Continue plays on. Brentwood route 1's eight challenges, with the
+// observations and actions one step at a time (a few choices each), and Continue plays on. Brentwood route 1's twelve challenges, with the
 // brown car pulled out in front of (the examiner holds the car), then practising a challenge from the results.
 // The same again pressing Skip ahead whenever it is offered: every challenge still comes, in the same order.
 /**
@@ -59,12 +59,20 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     'leave-test-centre/clear':['look-both','go'],
     'station-crossing/approach':['mirror-interior','give-way'],
     'station-crossing/clear':['mirror-interior','mirror-left','mirror-right','go'],
+    'queens-road-roundabout/approach':['mirror-interior','mirror-left','signal-left','look-both','give-way'],
+    'queens-road-roundabout/clear':['look-both','go'],
+    'chatham-mini/approach':['mirror-interior','look-both','give-way'],
+    'chatham-mini/clear':['look-both','go'],
     'high-street-lights/approach':['signal-right','mirror-interior','mirror-right','give-way'],
     'high-street-lights/clear':['look-left','go'],
     'wilsons-corner/approach':['mirror-interior','mirror-right','signal-right','look-right','give-way'],
     'wilsons-corner/clear':['look-right','go'],
+    'ingrave-mini/approach':['mirror-interior','mirror-right','signal-right','look-both','give-way'],
+    'ingrave-mini/clear':['look-both','go'],
     'queens-road-meeting/approach':['mirror-interior','give-way'],
     'queens-road-meeting/held':['mirror-right','go'],
+    'crown-street-mini/approach':['mirror-interior','mirror-left','signal-left','look-both','give-way'],
+    'crown-street-mini/clear':['look-both','go'],
     'rose-valley-pull-up/approach':['mirror-interior','mirror-left','stop-past-junction','signal-left'],
     'rose-valley-pull-up/stopped':['handbrake','neutral','signal-off'],
     'rose-valley-move-off/check':['mirror-right','blind-spot-right','give-way'],
@@ -81,7 +89,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
     if(at==='finished')break;
     seen.push(at as string);
     await expect(page.locator('#decision-panel')).toBeVisible();
-    await expect(page.locator('#decision-step')).toHaveText(/^Scenario \d of 8$/);
+    await expect(page.locator('#decision-step')).toHaveText(/^Scenario \d+ of 12$/);
     // The scene is still while deciding.
     const t=await page.evaluate(()=>(window as any).__drivingPractice.simTime());
     await page.waitForTimeout(600);

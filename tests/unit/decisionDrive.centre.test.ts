@@ -29,9 +29,11 @@ const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
 
 (ROUTES.length?describe:describe.skip)(`decision routes${centre?` for ${centre}`:''}: as authored`,()=>{
   for(const route of ROUTES){
-    it(`${route.id}: eight challenges, the decision rules every route keeps`,()=>{
-      expect(route.challenges).toHaveLength(8);
-      expect(new Set(route.challenges.map(c=>c.id)).size).toBe(8);
+    // (Eight a route; Brentwood 1, the roundabouts pilot, has twelve: every roundabout it drives through is tested.)
+    const count=route.id==='brentwood-1'?12:8;
+    it(`${route.id}: ${count===8?'eight':'twelve'} challenges, the decision rules every route keeps`,()=>{
+      expect(route.challenges).toHaveLength(count);
+      expect(new Set(route.challenges.map(c=>c.id)).size).toBe(count);
       for(const c of route.challenges){
         // (The number of stages and the turn each says are checked for every route in tests/unit/decision.test.ts.)
         for(const st of c.stages){

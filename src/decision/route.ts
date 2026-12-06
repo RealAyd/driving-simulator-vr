@@ -45,6 +45,9 @@ export interface ChallengeDef extends ChallengeLogic{
   /** The way the car turns or pulls out here (a turn, pulling in, moving off, out round an obstruction): every stage
    * then shows both signals and all three mirrors (withTurnButtons). */
   turn?:'left'|'right';
+  /** Lanes on the approach in the car's direction, where the map's road 25 m before the first pause does not tell (a
+   * two-way road that flares to two lanes just before a roundabout): asked as "Which lane" when two or more. */
+  lanes?:number;
   /** Where on the route it is, for the results ("Queen's Road roundabout, from Kings Road"). */
   where:string;
   /** What the examiner says, and where (the car passing this point). */

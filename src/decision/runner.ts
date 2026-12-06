@@ -341,6 +341,11 @@ export class DecisionRunner{
     }
     const stop=this.stopAt();
     if(stop!==null)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,stop-s-.2)),'stop');
+    // (Already stopped there, within the 1.2 m a stop counts from: it stays put for the moment. Held a little short by
+    // traffic on a roundabout, it otherwise crept the last half metre once that had gone, just as the road user the
+    // moment waits for reached its point, and the moment came late, that road user past it: Brentwood 1, Queen's Road
+    // roundabout, pattern 14.)
+    if(stop!==null&&!this.ending&&car.speed<.05&&s>=stop-1.2)v=lim(v,0,'stop');
     // Road users ahead on the way: the route's own (by where they are), and background traffic (by its outline: one
     // alongside, cutting in or turning across is kept clear of too).
     for(const a of this.route.actors){
