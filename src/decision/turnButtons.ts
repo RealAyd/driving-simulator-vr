@@ -14,7 +14,7 @@ const SECURING=new Set(['stopped']);
  * harmless too (kept on); the other way is a serious fault (it misleads everyone round the car).
  */
 export function withTurnButtons(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>c.turn?{...c,stages:signalFirst(c.stages,c.turn).map(st=>SECURING.has(st.id)?st:turnStage(c,st,c.turn!))}:c)};
+  return {...route,challenges:route.challenges.map(c=>c.turn?{...c,stages:signalFirst(c.stages,c.turn,MOVING_OFF.test(c.id)).map(st=>({...st,rules:st.rules.map(early)})).map(st=>SECURING.has(st.id)?st:turnStage(c,st,c.turn!))}:c)};
 }
 
 /**
@@ -25,10 +25,18 @@ export function withTurnButtons(route:DecisionRoute):DecisionRoute{
  * a minor fault. (Challenges with no signal in their answer, as moving off or meeting traffic, stay as written; so do
  * those that already begin with the mirrors and the signal.)
  */
-function signalFirst(stages:readonly Stage[],turn:'left'|'right'):readonly Stage[]{
+/** Moving off from the kerb: always signalled (the owner's rule), after the mirrors. */
+const MOVING_OFF=/move-off$/;
+/** Pulling up: a signal given before the place is chosen is talked through, not marked (the owner: what matters is the
+ * mirrors before it). */
+const early=(r:StageRule):StageRule=>r.id==='signal-junction'&&r.kind==='before'?{...r,fault:{...r.fault,level:'feedback'}}:r;
+
+function signalFirst(stages:readonly Stage[],turn:'left'|'right',always=false):readonly Stage[]{
   const signal=`signal-${turn}`,routine=['mirror-interior',`mirror-${turn}`,signal];
   const first=stages[0];
-  if(!first||!stages.some(st=>st.accepted[0]?.includes(signal)))return stages;
+  const asked=stages.some(st=>st.accepted[0]?.includes(signal));
+  if(!first||!asked&&!always)return stages;
+  const last=stages.at(-1)!;
   const starts=(seq:readonly string[])=>seq.filter(a=>routine.includes(a)).join()===routine.join()&&seq.indexOf(signal)<=3;
   if(first.accepted.every(starts))return stages;
   const unique=(seqs:readonly (readonly string[])[])=>[...new Map(seqs.map(q=>[q.join(),q])).values()];
@@ -41,10 +49,15 @@ function signalFirst(stages:readonly Stage[],turn:'left'|'right'):readonly Stage
       const rules:StageRule[]=ruled?[...st.rules]:[...st.rules,{kind:'before',id:'mirrors-before-signal',action:signal,needs:routine.slice(0,2),scope:'challenge',
         fault:{level:'minor',heading:'Use of mirrors - signalling',title:'Signal before the mirrors',message:`Check the interior mirror and the ${turn} mirror before you signal ${turn}.`}}];
       return {...st,rules:rules.map(late),neutral:(st.neutral??[]).filter(a=>!routine.includes(a)),
+        buttons:st.buttons.includes(signal)?st.buttons:[...st.buttons,signal],
+        explain:asked?st.explain:st.explain.replace(', then wait',`, signal ${turn}, then wait`),
         accepted:unique(sorted.map(q=>[...routine,...q.filter(a=>!routine.includes(a))]))};
     }
     // (Given again, or only now: harmless.)
-    return {...st,rules:st.rules.map(late),neutral:[...new Set([...st.neutral??[],signal])],accepted:unique(st.accepted.map(q=>q.filter(a=>a!==signal)))};
+    // (Never signalled, where the challenge's own rules do not ask for it: marked on going.)
+    const must:StageRule[]=!asked&&st===last?[{kind:'required',id:'no-signal',anyOf:[signal],when:'go',scope:'challenge',
+      fault:{level:'minor',heading:'Signals - necessary',title:'No signal to move off',message:`Signal ${turn} before you move off, after the mirrors, so those behind know.`}}]:[];
+    return {...st,rules:[...st.rules.map(late),...must],neutral:[...new Set([...st.neutral??[],signal])],accepted:unique(st.accepted.map(q=>q.filter(a=>a!==signal)))};
   });
   /** The signal counts wherever in the challenge it was given. */
   function late(r:StageRule):StageRule{return r.kind==='required'&&r.anyOf.includes(signal)?{...r,scope:'challenge'}:r}

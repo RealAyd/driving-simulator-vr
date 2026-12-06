@@ -13,6 +13,18 @@ const C1=challenge(BRENTWOOD_ROUTE_1,'king-edward-emerge'),C2=challenge(BRENTWOO
 const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 
 describe('decision challenges as authored',()=>{
+  it('moving off is always signalled, after the mirrors; pulling up, a signal before the place is chosen is no fault',()=>{
+    const route=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!;
+    const off=route.challenges.find(x=>x.id==='rose-valley-move-off')!;
+    expect(off.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-right','signal-right','blind-spot-right','give-way']);
+    for(const r of DECISION_ROUTES)for(const c of r.challenges)if(/move-off$/.test(c.id))expect(c.stages[0]!.accepted[0],`${r.id} ${c.id}`).toContain(`signal-${c.turn}`);
+    const unsignalled=new Map([['check',['mirror-interior','mirror-right','blind-spot-right','give-way']]]);
+    expect(assessStage(off,'clear',['mirror-right','blind-spot-right','go'],unsignalled).faults.map(f=>f.ruleId)).toEqual(['no-signal']);
+    expect(assessStage(off,'clear',['mirror-right','blind-spot-right','signal-right','go'],unsignalled).faults).toEqual([]);
+    const up=route.challenges.find(x=>x.id==='rose-valley-pull-up')!;
+    const v=assessStage(up,'approach',['mirror-interior','mirror-left','signal-left','stop-past-junction']);
+    expect(v.faults.every(f=>f.level==='feedback')).toBe(true);
+  });
   it('every turn that signals: interior mirror, the mirror on that side, the signal, then the looks and the decision',()=>{
     for(const route of DECISION_ROUTES)for(const c of route.challenges){
       const signal=`signal-${c.turn}`;
