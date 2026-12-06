@@ -3216,7 +3216,9 @@ export async function boot():Promise<void>{
     if(place!==here)return;
     const half=Number(new URLSearchParams(location.search).get('tilesStrip'))||45;
     const error=Number(new URLSearchParams(location.search).get('tilesError'))||(quality.id==='phone'?48:20);
-    backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?1200:2000,every:quality.id==='phone'?3:1,credit});
+    // (Phones keep few tiles: Safari reloads a page that takes too much memory, as when a screenshot is taken. The
+    // renderer counts tiles, not bytes, and a decoded tile with its texture is about a megabyte.)
+    backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?320:1500,every:quality.id==='phone'?3:1,credit});
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
   const openDecision=async(route:DecisionRoute)=>{
