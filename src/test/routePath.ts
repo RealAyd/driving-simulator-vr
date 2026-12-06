@@ -21,6 +21,35 @@ const KERB_ROOM=.3;
 /** Out past a parked car and back in: the most the path moves across per metre along. 1 in 16 turns it by under
  * 0.07 radians, which the bend braking (SteeringAssist.brakeFor) takes for a bend no sharper than 30 mph allows. */
 const EASE=1/16;
+/** Within TURN_BACK_REACH metres of a turn (more than TURN_BACK_ANGLE radians at the end of a leg), back in after a
+ * parked car at up to TURN_BACK across per metre: the car is slowing for the turn, and it waits to turn on its lane,
+ * not out towards the crown where traffic coming the other way passes close by (at 1 in 16 it waited 1.1 m out to
+ * turn right, and a cyclist coming the other way passed within 2 m). */
+const TURN_BACK=1/8,TURN_BACK_REACH=25,TURN_BACK_ANGLE=.5;
+/** Off the right-hand lane of a one-way road (taken for a right turn at its end): over to the lane of the road turned
+ * into at up to OFF_RIGHT_LANE across per metre, most of it in the turn itself. At 1 in 16 the path stayed out towards
+ * the crown of the new road for some 35 m, and turned in sharply at a bend just along it, where the car cut over the
+ * kerb; at 1 in 5, off a short one-way stretch, the turn cut the corner and the car ran wide onto the pavement. */
+const OFF_RIGHT_LANE=2/5;
+/** Into a road whose lane is further left (a wider road, out of the middle of a one-way street): over to it within
+ * LANE_REACH metres of a turn into it, however far (and no slower than EASE), or LANE_REACH_ON metres going straight
+ * on into it. At 1 in 16 the car came 3.6 m over to the nearside lane of a four-lane road over some 50 m, and was
+ * still out in the offside lane at the lights; straight on, it came along a metre out past a car waiting to come out
+ * of a side road on the right. */
+const LANE_REACH=18,LANE_REACH_ON=9;
+/** Parked cars close together are passed in one swing only where that leaves ONCOMING_ROOM metres to the right-hand
+ * kerb for a car coming the other way (or the road is one-way). On a narrow street lined with parked cars the one
+ * swing held the car over the centre line the length of the street, face to face with oncoming traffic; it goes back
+ * in at each gap, where traffic coming the other way can get by. */
+const ONCOMING_ROOM=2.4;
+/** Where the path turns out towards the crown (out past a parked car, or out again after a gap) the corner is rounded
+ * over ROUND metres either side, never towards the parked cars: the sharp tip of a swing in to a gap and out again
+ * read as a bend to the bend braking. */
+const ROUND=4;
+/** Squeezed between a parked car on the left and a traffic island's bollard on the right, back over to the left after
+ * the car at up to PINCH_BACK across per metre (as before the gentler swings): at 1 in 16 the car stayed out by the
+ * bollard and clipped it. The squeeze is passed slowly, so no bend braking to spare there. */
+const PINCH_BACK=1/5;
 /** Over the first SETTLE metres of a road turned into (the car slower, coming out of the turn): up to SETTLE_EASE
  * across per metre, so the car comes out of the turn onto its lane and eases out for a car parked further along
  * later. */
@@ -101,7 +130,7 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined):number{
  */
 export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
   onRoad?:(x:number,z:number)=>boolean):Vec2[]{
-  const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number}>=[];
+  const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){
     const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),lane=laneFor(leg,legs[legIndex+1]);
     for(let k=0;k<=n;k++){
@@ -122,7 +151,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
       }
       // (How far left the car can go: to just short of the left kerb.)
       const edge=Math.max(lane,roadHalfWidth(leg.road)-HALF_WIDTH-KERB_ROOM);
-      raw.push({x:p.x,z:p.z,dx,dz,lane,hi,lo,leg:legIndex,edge});
+      raw.push({x:p.x,z:p.z,dx,dz,lane,hi,lo,leg:legIndex,edge,half:roadHalfWidth(leg.road),oneway:!!leg.road.oneway});
     }
   }
   // Out past parked cars and back in again at no more than EASE across per metre along: a sharper swing reads as a
@@ -134,29 +163,61 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
   // in is eased out to after the car is on its lane out of the turn (SETTLE): before, a car parked up to about 30 m
   // in had the path out towards the crown from the corner on, and the car came out of a right turn 1.5 m or more off
   // its lane, into the way of traffic coming the other way.
+  // Approaching a turn the car comes back in after a parked car sooner (TURN_BACK); coming off the right-hand lane of a
+  // one-way road, it moves over to its lane on the new road sooner (OFF_RIGHT_LANE), and into a road with its lane
+  // further left, over to it within LANE_REACH (LANE_REACH_ON going straight on). Cars close together are passed in one swing only where traffic coming
+  // the other way can still get by (ONCOMING_ROOM), and the tips of the swings are rounded (ROUND).
   const along=[0];
   for(let i=1;i<raw.length;i++)along.push(along[i-1]!+Math.hypot(raw[i]!.x-raw[i-1]!.x,raw[i]!.z-raw[i-1]!.z));
   const legStart=raw.map(p=>raw.findIndex(q=>q.leg===p.leg)); // (index of the first point of each point's leg)
+  const legEnd=raw.map((p,i)=>{let k=i;while(k+1<raw.length&&raw[k+1]!.leg===p.leg)k++;return k}); // (and the last)
+  // (Whether each point's leg ends in a turn; how quickly each point may come back in after a parked car: quicker
+  // approaching a turn.)
+  const turnsAfter=raw.map((p,i)=>{
+    const a=raw[legEnd[i]!]!,n=raw[legEnd[i]!+1];
+    return !!n&&Math.abs(Math.atan2(a.dx*n.dz-a.dz*n.dx,a.dx*n.dx+a.dz*n.dz))>TURN_BACK_ANGLE;
+  });
+  const backAt=raw.map((p,i)=>turnsAfter[i]&&along[legEnd[i]!]!-along[i]!<TURN_BACK_REACH?TURN_BACK:EASE);
   const need=raw.map(p=>p.hi);
   for(let i=0,last=-1;i<raw.length;i++){
     if(need[i]!>=raw[i]!.lane-.05)continue;
     if(last>=0&&last<i-1&&raw[last]!.leg===raw[i]!.leg
-      &&along[i]!-along[last]!<(raw[last]!.lane-need[last]!+raw[i]!.lane-need[i]!)/EASE){
+      &&along[i]!-along[last]!<(raw[last]!.lane-need[last]!)/backAt[i]!+(raw[i]!.lane-need[i]!)/EASE){
       const shallow=Math.max(need[last]!,need[i]!);
-      for(let k=last+1;k<i;k++)need[k]=Math.min(need[k]!,shallow);
+      if(raw[i]!.oneway||raw[i]!.half+shallow-HALF_WIDTH>=ONCOMING_ROOM)for(let k=last+1;k<i;k++)need[k]=Math.min(need[k]!,shallow);
     }
     last=i;
   }
-  const lanePoints=raw.map((p,i)=>{
-    let hi=p.lane,lo=-Infinity;
-    for(let j=i;j>=0&&along[i]!-along[j]!<EASE_REACH;j--)hi=Math.min(hi,need[j]!+(along[i]!-along[j]!)*EASE);
+  // (How far left each point must be for things on its right, spread a few metres either way.)
+  const los=raw.map((p,i)=>{
+    let lo=-Infinity;
+    for(let j=Math.max(0,i-8);j<=Math.min(raw.length-1,i+8);j++)lo=Math.max(lo,raw[j]!.lo-Math.abs(j-i)*(j<i?.6:.3));
+    return lo;
+  });
+  const his=raw.map((p,i)=>{
+    let hi=p.lane;
+    for(let j=i;j>=0&&along[i]!-along[j]!<EASE_REACH;j--){
+      // (The right-hand lane of a one-way road behind, no parked car there.)
+      const offRight=raw[j]!.leg!==p.leg&&raw[j]!.lane<-.05&&need[j]!>=raw[j]!.lane-.05;
+      // (And a squeeze behind, a bollard on the right; the lane of another road behind, further right.)
+      const pinch=los[j]!>raw[j]!.lane,lane=raw[j]!.leg!==p.leg&&need[j]!>=raw[j]!.lane-.05?(p.lane-raw[j]!.lane)/(turnsAfter[j]?LANE_REACH:LANE_REACH_ON):0;
+      const rate=offRight?OFF_RIGHT_LANE:Math.max(pinch?Math.max(PINCH_BACK,backAt[i]!):backAt[i]!,lane);
+      hi=Math.min(hi,need[j]!+(along[i]!-along[j]!)*rate);
+    }
     for(let j=i;j<raw.length&&along[j]!-along[i]!<EASE_REACH;j++){
       const ahead=along[j]!-along[i]!,sameRoad=p.leg>0&&raw[j]!.leg===p.leg,start=along[legStart[i]!]!;
       // (The part of the way to it within SETTLE of the corner.)
       const settling=sameRoad?Math.max(0,Math.min(along[j]!,start+SETTLE)-along[i]!):0;
       hi=Math.min(hi,need[j]!+(sameRoad&&along[j]!-start<=TURN_IN?ahead*EASE/3:(ahead-settling)*EASE+settling*SETTLE_EASE));
     }
-    for(let j=Math.max(0,i-8);j<=Math.min(raw.length-1,i+8);j++)lo=Math.max(lo,raw[j]!.lo-Math.abs(j-i)*(j<i?.6:.3));
+    return hi;
+  });
+  const lanePoints=raw.map((p,i)=>{
+    // (The mean over ROUND metres either side, on the same leg, where that is further right; not in a squeeze.)
+    let sum=0,n=0;
+    for(let k=i;k>=0&&raw[k]!.leg===p.leg&&along[i]!-along[k]!<=ROUND;k--){sum+=his[k]!;n++}
+    for(let k=i+1;k<raw.length&&raw[k]!.leg===p.leg&&along[k]!-along[i]!<=ROUND;k++){sum+=his[k]!;n++}
+    const hi=los[i]!>p.lane?his[i]!:Math.min(his[i]!,sum/n),lo=los[i]!;
     // Pressed from the right (a traffic island's bollard) with nothing on the left: over to the left as far as it
     // needs, short of the kerb; between things both sides, the middle of the gap.
     const off=hi>=lo?hi:hi>=p.lane?Math.min(lo,p.edge):(hi+lo)/2;
