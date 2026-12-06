@@ -299,11 +299,13 @@ export async function boot():Promise<void>{
 
   const canvas=byId<HTMLCanvasElement>('sim-canvas');
   const quality=pickQualityProfile(location.search,matchMedia('(pointer: coarse)').matches,innerWidth);
-  const tilesWanted=new URLSearchParams(location.search).get('tiles')==='1';
+  const tilesWanted=new URLSearchParams(location.search).get('tiles')!=='0';
   let backdrop:import('../experiments/tilesBackdrop').TilesBackdrop|null=null;
+  const hideTilesCredit=()=>{const box=document.getElementById('tiles-backdrop-credit')?.parentElement;if(box)box.style.display='none'};
   let engine:Engine;
   try{
-    // (?tiles=1, an experiment: Google's 3D tiles beyond the built world need 64-bit matrices, and the plug-in that
+    // (Scenarios show the real place beyond the built world from Google's 3D tiles, unless ?tiles=0: the tiles need
+    // 64-bit matrices, and the plug-in that
     // cuts the built world to its strip is registered before any material is made.)
     if(tilesWanted)registerCorridor();
     engine=new Engine(canvas,quality.antialias,{stencil:true,preserveDrawingBuffer:false,useHighPrecisionMatrix:tilesWanted},true);
@@ -374,6 +376,7 @@ export async function boot():Promise<void>{
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
     shadows?.dispose();shadows=null;
     backdrop?.dispose();backdrop=null;
+    hideTilesCredit();
     world.dispose();
     place=locations.get(id)!;
     settleStart(place);
@@ -2608,6 +2611,8 @@ export async function boot():Promise<void>{
   const openArea=async(request:import('../generator/area').AreaRequest)=>{
     if(building||session.state!=='ready')return;
     building=true;
+    // (The Google backdrop belongs to one Scenarios route: gone when any place is opened, put back by openDecision.)
+    backdrop?.dispose();backdrop=null;hideTilesCredit();
     try{
       // One loading screen: the map data and the streets (the first half), then the place itself.
       const built=await withLoading(request.label?`Building the streets round ${request.label}…`:'Building the streets…',async rep=>{
@@ -3189,9 +3194,11 @@ export async function boot():Promise<void>{
     session.to('running');clock.resume();canvas.focus();
   };
   /** A decision route chosen: its scene is built and shown, ready to start. */
-  // Experiment (?tiles=1): the real place beyond the built strip, from Google's 3D tiles (src/experiments/).
+  // Scenarios: the real place beyond the built strip, from Google's 3D tiles (src/experiments/). Off with ?tiles=0,
+  // and where the service gives no Maps key or the place's position on the Earth is not known.
   const startBackdrop=async(route:DecisionRoute)=>{
     backdrop?.dispose();backdrop=null;
+    hideTilesCredit();
     const key=paidAccess.mapsKey,at=placeOrigin.get(place.id);
     const path=decisionPath(place,route,[...kerbCars,...furniture]);
     if(!key||!at||!path)return;
@@ -3203,6 +3210,7 @@ export async function boot():Promise<void>{
       credit=document.createElement('span');credit.id='tiles-backdrop-credit';
       box.append(logo,credit);document.body.append(box);
     }
+    credit.parentElement!.style.display='flex';
     const here=place;
     const {TilesBackdrop}=await import('../experiments/tilesBackdrop');
     if(place!==here)return;
