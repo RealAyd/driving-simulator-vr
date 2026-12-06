@@ -26,6 +26,8 @@ npm run build:server   # server typecheck + build
 PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test --workers=1   # browser tests (serve dist-sim: build first)
 ```
 
+The order of work, from a request to staging, is in `docs/WORKING-PROCEDURE.md`.
+
 Run the tests that cover what you changed before committing. When a test asserts text you removed, assert the behaviour instead.
 
 ## Never
