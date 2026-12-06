@@ -9,7 +9,8 @@ import {expect,test} from '@playwright/test';
  * the model's actions to the end. Returns what was chosen.
  */
 async function answerSteps(page:import('@playwright/test').Page,wanted:readonly string[],commits:string[]=[],at=''):Promise<string[]>{
-  const todo=[...wanted],chosen:string[]=[];
+  // (A look right or left is only offered as "Look both ways".)
+  const todo=wanted.map(a=>a==='look-right'||a==='look-left'?'look-both':a).filter((a,i,all)=>a!=='look-both'||all[i-1]!=='look-both'),chosen:string[]=[];
   for(let n=0;n<14;n++){
     // The lane and signal: asked once the mirrors are chosen, never before them.
     const commit=await page.evaluate(()=>(window as any).__drivingPractice.decision()?.commit);
