@@ -13,7 +13,7 @@ import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture'
 import {Ray} from '@babylonjs/core/Culling/ray';
 import '@babylonjs/core/Culling/ray';
 import {Matrix,TransformNode,Vector3,type AbstractMesh,type Camera,type Scene} from '../engine/babylon';
-import {ecefToLocalMatrix,type Geo} from '../preview/geo';
+import {ecefToLocalMatrix,sceneScale,type Geo} from '../preview/geo';
 import {corridor,setCorridorMode,CORRIDOR_BUILT,CORRIDOR_OFF,CORRIDOR_TILES} from './corridorMask';
 
 const TILES_ROOT='https://tile.googleapis.com/v1/3dtiles/root.json';
@@ -61,13 +61,6 @@ export interface BackdropOptions{
   errorTarget:number;
   maxCachedTiles:number;
   credit:HTMLElement;
-}
-
-/** Scene metres per true metre, east and south: the scenes were laid out at a constant 111 320 m per degree. */
-function sceneScale(lat:number):{x:number;z:number}{
-  const A=6378137,E2=6.6943799901413165e-3,s=Math.sin(lat*Math.PI/180),w=1-E2*s*s;
-  const n=A/Math.sqrt(w),m=A*(1-E2)/(w*Math.sqrt(w)),perDeg=Math.PI/180;
-  return {x:111320/(n*perDeg),z:111320/(m*perDeg)};
 }
 
 export class TilesBackdrop{

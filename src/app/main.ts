@@ -2226,6 +2226,8 @@ export async function boot():Promise<void>{
   let shownKey:string|null=null;
   /** Where each built place is on the Earth, for See the place. */
   const placeGeo=new Map<string,Geo>();
+  /** Each built place's origin on the Earth: scene metres are measured from it. */
+  const placeOrigin=new Map<string,Geo>();
   const showExercise=(key:string|null)=>{
     shownKey=key;
     const entry=key?EXERCISES[key]!:null;
@@ -2278,7 +2280,18 @@ export async function boot():Promise<void>{
       const {PlacePreview}=await import('../preview/placePreview');
       if(view.hidden)return;
       placeView??=new PlacePreview(key,{canvas:byId<HTMLCanvasElement>('place-view-canvas'),status,credit:byId('place-view-credit')});
-      placeView.show(at);
+      // Marked on it: where the drive starts and, for Scenarios, the way driven.
+      const sc=scenarios.get(chosen!.scenario)!,origin=placeOrigin.get(sc.locationId);
+      let marks:import('../preview/placePreview').PlaceMarks|undefined;
+      if(origin&&place.id===sc.locationId){
+        const {sceneScale}=await import('../preview/geo');
+        const k=sceneScale(origin.lat),centre={x:(at.lon-origin.lon)*111320*Math.cos(origin.lat*Math.PI/180),z:(origin.lat-at.lat)*111320};
+        const rel=(p:{x:number;z:number})=>({x:(p.x-centre.x)/k.x,z:(p.z-centre.z)/k.z});
+        const begin=sc.start?.position??spawnOf(place).position;
+        const route=decisionAsked&&sc.locationId===decisionLocation?decisionPath(place,decisionAsked,[...kerbCars,...furniture]):null;
+        marks={start:rel(begin),...(route?{path:route.map(rel)}:{})};
+      }
+      placeView.show(at,marks);
     }catch(error){
       status.textContent='The 3D view could not open.';
       console.warn('[Driving Practice] place view',error instanceof Error?error.message:error);
@@ -2597,7 +2610,10 @@ export async function boot():Promise<void>{
       const {location:l}=built;
       // The view in "See the place" looks at the start of a staged drive, otherwise at the place's centre.
       const begin=request.stage?.start?.position;
-      if(built.origin)placeGeo.set(l.id,begin?placeToGeo(built.origin,begin.x,begin.z):built.origin);
+      // (A prebuilt scene gives its origin in its description.)
+      const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
+      const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
+      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin)}
       events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
       areaStatus.textContent='';
       showExercise(l.id);
@@ -3157,7 +3173,7 @@ export async function boot():Promise<void>{
   // Experiment (?tiles=1): the real place beyond the built strip, from Google's 3D tiles (src/experiments/).
   const startBackdrop=async(route:DecisionRoute)=>{
     backdrop?.dispose();backdrop=null;
-    const key=paidAccess.mapsKey,at=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(place.description??'');
+    const key=paidAccess.mapsKey,at=placeOrigin.get(place.id);
     const path=decisionPath(place,route,[...kerbCars,...furniture]);
     if(!key||!at||!path)return;
     let credit=document.getElementById('tiles-backdrop-credit');
@@ -3173,7 +3189,7 @@ export async function boot():Promise<void>{
     if(place!==here)return;
     const half=Number(new URLSearchParams(location.search).get('tilesStrip'))||45;
     const error=Number(new URLSearchParams(location.search).get('tilesError'))||(quality.id==='phone'?32:20);
-    backdrop=new TilesBackdrop(scene,camera,{key,origin:{lat:Number(at[1]),lon:Number(at[2])},path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?1200:2000,credit});
+    backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?1200:2000,credit});
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
   const openDecision=async(route:DecisionRoute)=>{

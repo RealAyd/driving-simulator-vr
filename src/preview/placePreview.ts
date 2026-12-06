@@ -12,7 +12,12 @@ import {Engine} from '@babylonjs/core/Engines/engine';
 import {Scene} from '@babylonjs/core/scene';
 import {ArcRotateCamera} from '@babylonjs/core/Cameras/arcRotateCamera';
 import {HemisphericLight} from '@babylonjs/core/Lights/hemisphericLight';
-import {Color4} from '@babylonjs/core/Maths/math.color';
+import {Color3,Color4} from '@babylonjs/core/Maths/math.color';
+import {CreateSphere} from '@babylonjs/core/Meshes/Builders/sphereBuilder';
+import {CreateCylinder} from '@babylonjs/core/Meshes/Builders/cylinderBuilder';
+import {CreateTube} from '@babylonjs/core/Meshes/Builders/tubeBuilder';
+import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
+import type {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {Matrix,Vector3} from '@babylonjs/core/Maths/math.vector';
 import {Ray} from '@babylonjs/core/Culling/ray';
 import {DracoDecoder} from '@babylonjs/core/Meshes/Compression/dracoDecoder';
@@ -56,10 +61,30 @@ class WatchedAuth extends AuthBase{
   }
 }
 
+/** What is marked on the view, in metres east (x) and south (z) of the place shown. */
+export interface PlaceMarks{
+  /** Where the drive starts: a pin. */
+  start:{x:number;z:number};
+  /** The way driven: a line on the roads. */
+  path?:ReadonlyArray<{x:number;z:number}>;
+}
+
 export interface PreviewElements{canvas:HTMLCanvasElement;status:HTMLElement;credit:HTMLElement}
 
 /** Height (ellipsoid metres) the view first looks at: UK roads lie about 45 to 300 m above the ellipsoid. */
 const FIRST_GUESS=90;
+
+/** The way, with a point every `step` metres or so. */
+function resample(path:ReadonlyArray<{x:number;z:number}>,step:number):{x:number;z:number}[]{
+  const out:{x:number;z:number}[]=[];
+  path.forEach((p,i)=>{
+    const a=path[i-1];
+    if(!a){out.push({x:p.x,z:p.z});return}
+    const n=Math.max(1,Math.ceil(Math.hypot(p.x-a.x,p.z-a.z)/step));
+    for(let k=1;k<=n;k++)out.push({x:a.x+(p.x-a.x)*k/n,z:a.z+(p.z-a.z)*k/n});
+  });
+  return out;
+}
 
 export class PlacePreview{
   private engine:Engine|null=null;
@@ -75,8 +100,11 @@ export class PlacePreview{
 
   get open():boolean{return this.engine!==null}
 
-  /** Shows the place round `at` from above, slowly turning; a drag turns it, a pinch or the wheel zooms. */
-  show(at:Geo):void{
+  /**
+   * Shows the place round `at` from above, slowly turning; a drag turns it, a pinch or the wheel zooms. With `marks`,
+   * the start is pinned and the way driven is drawn, and the view takes in the whole way.
+   */
+  show(at:Geo,marks?:PlaceMarks):void{
     this.close();
     const {canvas,status,credit}=this.ui;
     status.textContent='Loading the 3D view…';credit.textContent='';
@@ -107,18 +135,59 @@ export class PlacePreview{
     const isTile=(m:AbstractMesh)=>m.isEnabled()&&m.isDescendantOf(g)&&m.getBoundingInfo().boundingBox.extendSizeWorld.length()<1000;
     const down=new Ray(new Vector3(0,3000,0),new Vector3(0,-1,0),4000);
     let ground:number|null=null;
+    // The marks: drawn over the tiles (never hidden behind a building), at the height of the ground under them.
+    const flat=(name:string,r:number,g:number,b:number)=>{const m=new StandardMaterial(name,scene);m.disableLighting=true;m.emissiveColor=new Color3(r,g,b);return m};
+    const over=<T extends Mesh>(mesh:T,material:StandardMaterial)=>{mesh.material=material;mesh.renderingGroupId=1;mesh.isPickable=false;return mesh};
+    const line=resample(marks?.path??[],20),heights:(number|null)[]=line.map(()=>null);
+    const lineMaterial=flat('preview-route',.1,.55,1),pinMaterial=flat('preview-start',1,.78,.1);
+    let route:Mesh|null=null,next=0;
+    const pin=marks?[over(CreateSphere('preview-start',{diameter:1,segments:12},scene),pinMaterial),over(CreateCylinder('preview-start-post',{diameter:.22,height:1,tessellation:8},scene),pinMaterial)] as const:null;
+    if(line.length>1){
+      // The whole way in view, looked at from its middle.
+      const xs=line.map(p=>p.x),zs=line.map(p=>p.z);
+      const span=Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs));
+      camera.target.x=(Math.max(...xs)+Math.min(...xs))/2;camera.target.z=(Math.max(...zs)+Math.min(...zs))/2;
+      camera.upperRadiusLimit=Math.max(900,span*1.6);camera.radius=Math.min(camera.upperRadiusLimit,Math.max(320,span*.95));
+      down.origin.x=camera.target.x;down.origin.z=camera.target.z;
+    }
+    const groundAt=(x:number,z:number):number|null=>{
+      probe.origin.set(x,3000,z);
+      const hit=scene.pickWithRay(probe,isTile);
+      return hit?.hit&&hit.pickedPoint?hit.pickedPoint.y:null;
+    };
+    const probe=new Ray(new Vector3(0,3000,0),new Vector3(0,-1,0),4000);
+    const drawMarks=()=>{
+      const base=ground??FIRST_GUESS;
+      // (The pin and the line keep their size on screen as the view zooms.)
+      const size=camera.radius/320;
+      if(pin&&marks){
+        const y=groundAt(marks.start.x,marks.start.z)??base,[ball,post]=pin;
+        ball.scaling.setAll(14*size);ball.position.set(marks.start.x,y+34*size,marks.start.z);
+        post.scaling.set(14*size,34*size,14*size);post.position.set(marks.start.x,y+17*size,marks.start.z);
+      }
+      if(line.length<2)return;
+      // (Some of the way each time: its ground comes in as the tiles do.)
+      for(let n=0;n<60;n++,next=(next+1)%line.length){const y=groundAt(line[next]!.x,line[next]!.z);if(y!==null)heights[next]=y}
+      let last=base;
+      const points=line.map((p,i)=>new Vector3(p.x,(last=heights[i]??last)+2,p.z));
+      route?.dispose();
+      route=over(CreateTube('preview-route',{path:points,radius:2.6*size,tessellation:6,cap:3},scene),lineMaterial);
+    };
+    drawMarks();
     engine.runRenderLoop(()=>{
       if(!touched)camera.alpha+=engine.getDeltaTime()*.00004;
       tiles.update();
       scene.render();
     });
-    // Once a second: the ground straight below the place (the view then looks at it), the credits, and any problem.
+    // Once a second: the ground straight below the place (the view then looks at it), the marks on that ground, the
+    // credits, and any problem.
     this.timer=window.setInterval(()=>{
       const hit=scene.pickWithRay(down,isTile);
       if(hit?.hit&&hit.pickedPoint){
         const y=hit.pickedPoint.y;
         if(ground===null||Math.abs(y-ground)>.5){ground=y;camera.target.y=y}
       }
+      drawMarks();
       const lines=[...new Set(tiles.getAttributions().filter(a=>a.type==='string').map(a=>String(a.value)))];
       credit.textContent=lines.join('; ');
       status.textContent=auth.problem??(auth.loaded===0?'Loading the 3D view…':'');

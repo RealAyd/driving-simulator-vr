@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {ecefToLocal,ecefToLocalMatrix,geodeticToEcef,placeToGeo} from '../../src/preview/geo';
+import {ecefToLocal,ecefToLocalMatrix,geodeticToEcef,placeToGeo,sceneScale} from '../../src/preview/geo';
 
 const at={lat:51.5,lon:-0.12};
 const apply=(m:number[],p:readonly [number,number,number])=>[0,1,2].map(c=>p[0]*m[c]!+p[1]*m[4+c]!+p[2]*m[8+c]!+m[12+c]!);
@@ -24,5 +24,10 @@ describe('preview geography',()=>{
   it('a place point back to latitude and longitude (the builder\'s metres per degree)',()=>{
     const g=placeToGeo(at,0,-111.32);
     expect(g.lat).toBeCloseTo(51.501,6);expect(g.lon).toBeCloseTo(-.12,9);
+  });
+  it('scene metres against true metres (a route line lands on the real road)',()=>{
+    // 1000 scene metres east and south of the place, as the Earth has them.
+    const k=sceneScale(at.lat),g=placeToGeo(at,1000,1000),e=ecefToLocal(geodeticToEcef(g.lat,g.lon,0),at);
+    expect(1000/k.x).toBeCloseTo(e[0],0);expect(1000/k.z).toBeCloseTo(e[2],0);
   });
 });

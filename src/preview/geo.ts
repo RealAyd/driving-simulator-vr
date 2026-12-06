@@ -49,3 +49,9 @@ export function ecefToLocalMatrix(at:Geo):number[]{
 export function placeToGeo(origin:Geo,x:number,z:number):Geo{
   return {lat:origin.lat-z/111320,lon:origin.lon+x/(111320*Math.cos(origin.lat*R))};
 }
+
+/** Scene metres per true metre, east and south, at a latitude: places are laid out at a constant 111 320 m per degree. */
+export function sceneScale(lat:number):{x:number;z:number}{
+  const s=Math.sin(lat*R),w=1-E2*s*s;
+  return {x:111320/(A/Math.sqrt(w)*R),z:111320/(A*(1-E2)/(w*Math.sqrt(w))*R)};
+}
