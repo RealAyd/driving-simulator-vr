@@ -3151,15 +3151,30 @@ export async function boot():Promise<void>{
       runtime?.runner.finish('completed');
     }
   };
+  /** Staging, for the admins: the scenario the next Scenarios run starts at (0: the first). */
+  let startFrom=0;
+  const startFromRow=byId('start-from');
+  const showStartFrom=(route:DecisionRoute|null)=>{
+    const allowed=!!route&&document.body.classList.contains('staging-admin');
+    startFromRow.hidden=!allowed;
+    if(!allowed||!route)return;
+    startFromRow.replaceChildren(...route.challenges.map((c,i)=>{
+      const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=c.title;
+      b.addEventListener('click',()=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()});
+      return b;
+    }));
+  };
   /** The car where the test (or the challenge practised) starts, and the runner going. */
   const beginDecision=()=>{
     if(!decision)return;
-    const p=decision.runner.startPose(decision.practice);
+    // (Staging, for the admins: the whole test from a later scenario, chosen on the start sheet. Once.)
+    const from=decision.practice===null?Math.min(startFrom,decision.route.challenges.length-1):0;startFrom=0;
+    const p=decision.runner.startPose(decision.practice??(from||null));
     vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
     vehicle.reset();
     decision.result=null;decision.frozen=false;
     decisionPanel.reset();
-    decision.runner.begin(decision.practice);
+    decision.runner.begin(decision.practice,from);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
     runtime?.traffic?.reset();
     driveView();
@@ -3228,6 +3243,7 @@ export async function boot():Promise<void>{
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
     if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
+    showStartFrom(id?route:null);
     if(id&&tilesWanted)void startBackdrop(route);
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{

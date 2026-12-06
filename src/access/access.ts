@@ -545,6 +545,8 @@ export class Access{
     // "or with your email" only under a Google or Apple button.
     document.querySelector<HTMLElement>('#account-signin .divider')!.hidden=!this.config?.googleClientId&&!this.config?.appleServicesId;
     // Staging (sign-in first) is a test site: a way to the public one for anyone but the admins.
+    // (Staging only: test tools for the admins, as starting Scenarios at a later scenario.)
+    document.body.classList.toggle('staging-admin',signedIn&&!!me.admin&&!!this.config?.signInFirst&&/^staging\.|^localhost$|^127\./.test(location.hostname));
     for(const el of document.querySelectorAll<HTMLElement>('[data-public-link]'))el.hidden=!this.config?.signInFirst||(signedIn&&!!me.admin);
     const chip=byId('account-chip');
     const starterLeft=signedIn?me.allowances.lesson+me.allowances.test+me.allowances.free:0;

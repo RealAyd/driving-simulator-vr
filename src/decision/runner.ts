@@ -286,13 +286,15 @@ export class DecisionRunner{
   /** Path metres where practising challenge `only` starts. */
   private startS(only:number):number{return Math.max(0,this.s(this.route.challenges[only]!.instructAt)-30)}
 
-  /** From the start (the whole test), or practising one challenge. The car must already be at `startPose`. */
-  begin(only:number|null=null):void{
-    this.only=only;this.challenge=only??0;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
+  /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
+   * challenge `from` on. The car must already be at `startPose`. */
+  begin(only:number|null=null,from=0):void{
+    this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
     this.phase='drive';this.released=false;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
+    else if(from)this.assist.placedAt(this.startS(from));
     this.showWaiting();
     this.heldKey='-';this.holdLights();
     this.scene.setSignal('off');
