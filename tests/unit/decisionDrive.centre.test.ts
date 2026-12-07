@@ -36,14 +36,17 @@ const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
       expect(new Set(route.challenges.map(c=>c.id)).size).toBe(count);
       for(const c of route.challenges){
         // (The number of stages and the turn each says are checked for every route in tests/unit/decision.test.ts.)
+        // (Each stage marked with the model answers before it: a signal given at the first stage counts at the last.)
+        const history=new Map<string,readonly string[]>();
         for(const st of c.stages){
           expect(c.place[st.id],`${c.id}/${st.id}`).toBeTruthy();
-          for(const seq of st.accepted)expect(assessStage(c,st.id,seq).faults,`${c.id}/${st.id}: ${seq.join(', ')}`).toEqual([]);
+          for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${c.id}/${st.id}: ${seq.join(', ')}`).toEqual([]);
           for(const b of st.buttons)expect(assessStage(c,st.id,[b]).faults.some(f=>f.ruleId.startsWith('unnecessary-')),`${c.id}/${st.id}: ${b}`).toBe(false);
           if(st.wait)expect(st.wait).toBe('give-way');
           expect(st.buttons).not.toContain('wait');
           if(st.wait==='give-way'||st.buttons.includes('slow-down')||c.place[st.id]?.pause.kind==='moving')expect(st.buttons,`${c.id}/${st.id}`).toContain('mirror-interior');
           if(c.turn&&st.id!=='stopped')for(const b of TURN_BUTTONS)expect(st.buttons,`${c.id}/${st.id}: ${b}`).toContain(b);
+          history.set(st.id,st.accepted[0]!);
         }
         // Pressing every button never passes.
         expect(c.stages.flatMap(st=>levels(assessStage(c,st.id,st.buttons))).some(l=>l==='serious'||l==='dangerous'),c.id).toBe(true);
