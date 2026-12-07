@@ -39,6 +39,7 @@ import {BODMIN_ROUTE_1} from './bodminRoute1';
 import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
 import {WARRINGTON_ROUTE_1} from './warringtonRoute1';
+import {BELVEDERE_ROUTE_1} from './belvedereRoute1';
 
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,
@@ -71,4 +72,5 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   BODMIN_ROUTE_1,
   COLCHESTER_ROUTE_1,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,
-  WARRINGTON_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);
+  WARRINGTON_ROUTE_1,
+  BELVEDERE_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);
