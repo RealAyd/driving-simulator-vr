@@ -1,0 +1,52 @@
+[
+ {
+  "op": "move-node",
+  "id": 390394565,
+  "lat": 51.4813636,
+  "lon": 0.12295,
+  "why": "Woolwich Road at the Knee Hill lights is mapped as two one-way carriageways (westbound ways 687387704 and 687387705, eastbound 687387706 and 34069064) 5.5 m apart with no island between them; the scene left a 0.25 m strip of pavement along their meeting edge, across the right turn into Knee Hill. The westbound carriageway's nodes are moved 0.6 m north so the two carriageways meet with no gap. Node 390394565."
+ },
+ {
+  "op": "move-node",
+  "id": 10686794982,
+  "lat": 51.4813643,
+  "lon": 0.1226046,
+  "why": "Woolwich Road at the Knee Hill lights is mapped as two one-way carriageways (westbound ways 687387704 and 687387705, eastbound 687387706 and 34069064) 5.5 m apart with no island between them; the scene left a 0.25 m strip of pavement along their meeting edge, across the right turn into Knee Hill. The westbound carriageway's nodes are moved 0.6 m north so the two carriageways meet with no gap. Node 10686794982."
+ },
+ {
+  "op": "move-node",
+  "id": 10686794989,
+  "lat": 51.4813644,
+  "lon": 0.1225576,
+  "why": "Woolwich Road at the Knee Hill lights is mapped as two one-way carriageways (westbound ways 687387704 and 687387705, eastbound 687387706 and 34069064) 5.5 m apart with no island between them; the scene left a 0.25 m strip of pavement along their meeting edge, across the right turn into Knee Hill. The westbound carriageway's nodes are moved 0.6 m north so the two carriageways meet with no gap. Node 10686794989."
+ },
+ {
+  "op": "move-node",
+  "id": 390394564,
+  "lat": 51.4813648,
+  "lon": 0.1223398,
+  "why": "Woolwich Road at the Knee Hill lights is mapped as two one-way carriageways (westbound ways 687387704 and 687387705, eastbound 687387706 and 34069064) 5.5 m apart with no island between them; the scene left a 0.25 m strip of pavement along their meeting edge, across the right turn into Knee Hill. The westbound carriageway's nodes are moved 0.6 m north so the two carriageways meet with no gap. Node 390394564."
+ },
+ {
+  "op": "move-node",
+  "id": 10686794986,
+  "lat": 51.4813645,
+  "lon": 0.1222135,
+  "why": "Woolwich Road at the Knee Hill lights is mapped as two one-way carriageways (westbound ways 687387704 and 687387705, eastbound 687387706 and 34069064) 5.5 m apart with no island between them; the scene left a 0.25 m strip of pavement along their meeting edge, across the right turn into Knee Hill. The westbound carriageway's nodes are moved 0.6 m north so the two carriageways meet with no gap. Node 10686794986."
+ },
+ {
+  "op": "move-node",
+  "id": 6443297120,
+  "lat": 51.4813632,
+  "lon": 0.1217481,
+  "why": "Woolwich Road at the Knee Hill lights is mapped as two one-way carriageways (westbound ways 687387704 and 687387705, eastbound 687387706 and 34069064) 5.5 m apart with no island between them; the scene left a 0.25 m strip of pavement along their meeting edge, across the right turn into Knee Hill. The westbound carriageway's nodes are moved 0.6 m north so the two carriageways meet with no gap. Node 6443297120."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 263005741,
+  "k": "name",
+  "v": "Albert Road",
+  "why": "The short one-way link from Nuxley Road into Albert Road, by the triangle where Nuxley Road splits: unnamed on the map (highway=unclassified), so the route planner would not turn into it and took the other arm instead, a near U-turn round the triangle's tip on two 3 m one-way lanes that the car could not follow without its middle crossing the tip's pavement. It leads only into Albert Road and is named for it, so the way back to the centre uses it, as traffic for Albert Road does."
+ }
+]

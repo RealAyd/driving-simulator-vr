@@ -1,0 +1,1145 @@
+{
+  "centre": "Belvedere (London)",
+  "status": "ok",
+  "centre_position": {
+    "lat": 51.48359,
+    "lon": 0.14236
+  },
+  "address_checked": "2026-12-07",
+  "address": "33 Woolwich Road, Belvedere DA17 5EE",
+  "address_note": "gov.uk's centre finder could not be opened from this machine (a postcode form; the find-driving-test-centre service did not connect). Address taken from DVSA's centre data as quoted on passrates.uk (DVSA find a driving test centre, OGL) and matched by drivingtesttips.biz, intensivelessons.co.uk and driveJohnson's; drivingdata.co.uk shows 2025-26 results for it (40.5% of 4,245 tests), so the centre is open. postcodes.io puts DA17 5EE at 51.483605, 0.142249, the position given: matches. The centre is on the one-way service road on the south side of Woolwich Road (way/5180220), entered from Albert Road (one-way north); route lists that end \"Albert Rd, Slip Rd, DTC\" and an Albert Road DA17 5LJ address seen on some pages are the same site, about 240 m away. Erith (London) is a different, separate DVSA centre (Crabtree Manorway North, DA17 6LJ, about 2.6 km north-east, 51.6% of 5,809 tests in 2025-26): its address is also in Belvedere, which is why pages mix the two up. Recheck on gov.uk when reachable.",
+  "moved_note": "No sign of a move: the free route lists start and end on the slip road by Woolwich Road and Albert Road, where the centre is now.",
+  "searches": [
+    "pass 1's searches for the centre (not re-run)",
+    "\"Belvedere driving test centre 33 Woolwich Road DA17 5EE\"",
+    "\"Belvedere driving test routes Woolwich Road Picardy Street Lower Road roundabout\""
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz",
+      "url": "https://www.drivingtesttips.biz/belvedere-driving-test-routes-1-5.html",
+      "also": [
+        "https://www.drivingtesttips.biz/belvedere-driving-test-routes-6-10.html",
+        "https://www.drivingtesttips.biz/driving-test-routes/belvedere-driving-test-routes-11-15.html",
+        "https://intensivelessons.co.uk/driving-test-routes/Kent/Belvedere-London"
+      ],
+      "published": "undated (routes 1 to 15)",
+      "read_on": "2026-12-07",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Turn-by-turn lists that start and end at the slip road outside the centre. intensivelessons.co.uk carries the same lists (copied text, counted once). Read for road and junction names only; no route copied. Most named: Woolwich Road, Albert Road, Knee Hill, Eastern Way, Bedonwell Road, Nuxley Road, Harrow Manorway, Bronze Age Way, Picardy Road, Lower Road, Brampton Road.",
+      "names": [
+        "Abbey Road",
+        "Abbey Wood Road",
+        "Abbott's Walk",
+        "Albert Road",
+        "Basildon Road",
+        "Bedonwell Road",
+        "Bedwell Road",
+        "Belmont Road",
+        "Bexley Road",
+        "Blithdale Road",
+        "Bostall Hill",
+        "Bostall Hill Road",
+        "Bowness Road",
+        "Brampton Road",
+        "Bronze Age Way",
+        "Brook Street",
+        "Canberra Road",
+        "Church Manorway",
+        "Cumberland Drive",
+        "Dunwich Road",
+        "Eastern Way",
+        "Erith Road",
+        "Eynsham Drive",
+        "Gilbert Road",
+        "Glenview",
+        "Harold Avenue",
+        "Harrow Manorway",
+        "Heron Hill",
+        "Hurlingham Road",
+        "Hurst Lane",
+        "Hythe Avenue",
+        "Ightham Road",
+        "King Harolds Way",
+        "Knee Hill",
+        "Langley Road",
+        "Leckwith Avenue",
+        "Lenham Road",
+        "Lesney Park Road",
+        "Little Heath Road",
+        "Lodge Hill",
+        "Long Lane",
+        "Longleigh Lane",
+        "Lower Road",
+        "McLeod Road",
+        "New Road",
+        "Northend Road",
+        "Nurstead Road",
+        "Nuxley Road",
+        "Okehampton Crescent",
+        "Orchard Avenue",
+        "Park Crescent",
+        "Parsonage Manorway",
+        "Pembury Road",
+        "Pettman Crescent",
+        "Picardy Manorway",
+        "Picardy Road",
+        "Picardy Street",
+        "Plumstead High Street",
+        "Queens Road",
+        "St Augustines Road",
+        "Swanton Road",
+        "Upper Wickham Lane",
+        "Victoria Road",
+        "West Heath Road",
+        "Westergate Road",
+        "Western Way",
+        "Woodhurst Road",
+        "Woolwich Road"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "instructor-page",
+      "author": "driveJohnson's (a local instructor's tip on its Belvedere page)",
+      "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/london/belvedere/",
+      "also": [],
+      "published": "undated",
+      "read_on": "2026-12-07",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "An instructor's tip: the test starts in a one-way street; turning right at its end, keep right over. No roads named. Its paid route pack was not used.",
+      "names": []
+    },
+    {
+      "id": "s3",
+      "kind": "learner-account",
+      "author": "review on drivingtesttips.biz's Belvedere centre page",
+      "url": "https://www.drivingtesttips.biz/belvedere-driving-test-centre.html",
+      "also": [],
+      "published": "undated (comments from about 2020 to 2024)",
+      "read_on": "2026-12-07",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "An instructor's account mentions a zebra crossing incident on a test and that Belvedere tests used the bays at Erith for a time. No roads named.",
+      "names": []
+    }
+  ],
+  "not_used": [
+    {
+      "url": "https://www.billplant.co.uk/driving-lessons/where-to-find-us/london/east-london/belvedere/",
+      "why": "areas covered by a driving school (names Picardy Road and Lower Road as places it teaches, not test roads)"
+    },
+    {
+      "url": "https://passrates.uk/guide/belvedere-driving-test-centre",
+      "why": "general guide (the A206, roundabouts, level crossings); no road or junction a test uses"
+    },
+    {
+      "url": "https://passrates.uk/centres/belvedere-london",
+      "why": "pass rates and the DVSA address only (used for the address)"
+    },
+    {
+      "url": "https://drivingdata.co.uk/test-centres/belvedere-london/",
+      "why": "pass rates only (used to show the centre is open)"
+    },
+    {
+      "url": "https://drivingdata.co.uk/test-centres/erith-london/",
+      "why": "the other centre, Erith; pass rates only (used to settle the two sites)"
+    },
+    {
+      "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Kent/Belvedere-London",
+      "why": "centre details only"
+    },
+    {
+      "url": "https://belvederedrivingtestcentre.blogspot.com/",
+      "why": "template page; names no roads"
+    },
+    {
+      "url": "https://www.drivingtests.co.uk/",
+      "why": "template centre page; names no roads"
+    },
+    {
+      "url": "https://payhip.com/b/840E1",
+      "why": "paid routes: never used"
+    },
+    {
+      "url": "https://www.passmefast.co.uk/",
+      "why": "refused automated reading (403)"
+    }
+  ],
+  "places": [
+    {
+      "name": "Abbey Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.490556,
+        "lon": 0.13995,
+        "osm": "way/34870121"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Abbey Wood Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.489768,
+        "lon": 0.122355,
+        "osm": "way/1068453316"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Abbott's Walk",
+      "kind": "road",
+      "map": {
+        "lat": 51.475613,
+        "lon": 0.125848,
+        "osm": "way/33645741"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Albert Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.482415,
+        "lon": 0.144209,
+        "osm": "way/26630556"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Basildon Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.486209,
+        "lon": 0.107223,
+        "osm": "way/59419280"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bedonwell Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.479125,
+        "lon": 0.143198,
+        "osm": "way/5132900"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bedwell Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.482792,
+        "lon": 0.145515,
+        "osm": "way/5132866"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Belmont Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.471351,
+        "lon": 0.152663,
+        "osm": "way/27596110"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bexley Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.479269,
+        "lon": 0.165574,
+        "osm": "way/34306600"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Blithdale Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.489174,
+        "lon": 0.110889,
+        "osm": "way/32394198"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bostall Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.481375,
+        "lon": 0.121067,
+        "osm": "way/34069194"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bostall Hill Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.481953,
+        "lon": 0.118073,
+        "osm": "way/39472459"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bowness Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.464342,
+        "lon": 0.152659,
+        "osm": "way/606175962"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Brampton Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.480247,
+        "lon": 0.122708,
+        "osm": "way/5173225"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Bronze Age Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.491542,
+        "lon": 0.163737,
+        "osm": "way/4930027"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Brook Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.481223,
+        "lon": 0.153703,
+        "osm": "way/33967973"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Canberra Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.478567,
+        "lon": 0.12508,
+        "osm": "way/5821623"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Church Manorway",
+      "kind": "road",
+      "map": {
+        "lat": 51.490227,
+        "lon": 0.167846,
+        "osm": "way/34699656"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Cumberland Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.475361,
+        "lon": 0.133548,
+        "osm": "way/5227961"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Dunwich Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.471588,
+        "lon": 0.138635,
+        "osm": "way/1525938021"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Eastern Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.50123,
+        "lon": 0.14065,
+        "osm": "way/37697634"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Erith Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.48495,
+        "lon": 0.155404,
+        "osm": "way/156347874"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Eynsham Drive",
+      "kind": "road",
+      "map": {
+        "lat": 51.49353,
+        "lon": 0.110838,
+        "osm": "way/38366912"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Gilbert Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.491332,
+        "lon": 0.148181,
+        "osm": "way/34870065"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Glenview",
+      "kind": "road",
+      "map": {
+        "lat": 51.479515,
+        "lon": 0.127626,
+        "osm": "way/5173245"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Harold Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.482268,
+        "lon": 0.140369,
+        "osm": "way/5180194"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Harrow Manorway",
+      "kind": "road",
+      "map": {
+        "lat": 51.488833,
+        "lon": 0.122193,
+        "osm": "way/1574002132"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Heron Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.487093,
+        "lon": 0.142941,
+        "osm": "way/175274624"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hurlingham Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.474148,
+        "lon": 0.143656,
+        "osm": "way/33821775"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hurst Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.482382,
+        "lon": 0.125453,
+        "osm": "way/34069334"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Hythe Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.474985,
+        "lon": 0.140452,
+        "osm": "way/38348187"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Ightham Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.474728,
+        "lon": 0.148489,
+        "osm": "way/5132895"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "King Harolds Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.477588,
+        "lon": 0.134384,
+        "osm": "way/5173250"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Knee Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.481409,
+        "lon": 0.122326,
+        "osm": "way/704092448"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Langley Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.47749,
+        "lon": 0.119087,
+        "osm": "way/5173136"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Leckwith Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.479077,
+        "lon": 0.132388,
+        "osm": "way/5173251"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lenham Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.477741,
+        "lon": 0.138592,
+        "osm": "way/5227944"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lesney Park Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.477722,
+        "lon": 0.17256,
+        "osm": "way/5227512"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Little Heath Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.473482,
+        "lon": 0.145032,
+        "osm": "way/1525938022"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lodge Hill",
+      "kind": "road",
+      "map": {
+        "lat": 51.47596,
+        "lon": 0.115334,
+        "osm": "way/5173127"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Long Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.471612,
+        "lon": 0.136041,
+        "osm": "way/550735552"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Longleigh Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.477417,
+        "lon": 0.123271,
+        "osm": "way/5173142"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lower Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.490904,
+        "lon": 0.151735,
+        "osm": "way/34869921"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "McLeod Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.487735,
+        "lon": 0.114399,
+        "osm": "way/32394947"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "New Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.483796,
+        "lon": 0.126765,
+        "osm": "way/34884464"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Northend Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.471953,
+        "lon": 0.181071,
+        "osm": "way/4930057"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Nurstead Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.474615,
+        "lon": 0.148574,
+        "osm": "way/5132893"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Nuxley Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.48142,
+        "lon": 0.14448,
+        "osm": "way/34140317"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Okehampton Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 51.474293,
+        "lon": 0.125129,
+        "osm": "way/1072335029"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Orchard Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 51.480111,
+        "lon": 0.138108,
+        "osm": "way/5180201"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Park Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 51.478901,
+        "lon": 0.170743,
+        "osm": "way/5227527"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Parsonage Manorway",
+      "kind": "road",
+      "map": {
+        "lat": 51.477822,
+        "lon": 0.149054,
+        "osm": "way/5132871"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Pembury Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.476346,
+        "lon": 0.133828,
+        "osm": "way/5227953"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Pettman Crescent",
+      "kind": "road",
+      "map": {
+        "lat": 51.490592,
+        "lon": 0.083207,
+        "osm": "way/135616321"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Picardy Manorway",
+      "kind": "road",
+      "map": {
+        "lat": 51.490456,
+        "lon": 0.155702,
+        "osm": "way/5192295"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Picardy Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.484327,
+        "lon": 0.14816,
+        "osm": "way/1377428519"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Picardy Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.491428,
+        "lon": 0.149025,
+        "osm": "way/104647545"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Plumstead High Street",
+      "kind": "road",
+      "map": {
+        "lat": 51.487557,
+        "lon": 0.091837,
+        "osm": "way/295081930"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Queens Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.479293,
+        "lon": 0.178491,
+        "osm": "way/585763325"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "St Augustines Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.490772,
+        "lon": 0.14453,
+        "osm": "way/34871279"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Swanton Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.472384,
+        "lon": 0.151669,
+        "osm": "way/5132892"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Upper Wickham Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.471577,
+        "lon": 0.110913,
+        "osm": "way/585771524"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Victoria Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.478063,
+        "lon": 0.176226,
+        "osm": "way/5227505"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "West Heath Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.481248,
+        "lon": 0.127101,
+        "osm": "way/311644329"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Westergate Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.481322,
+        "lon": 0.133682,
+        "osm": "way/5173257"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Western Way",
+      "kind": "road",
+      "map": {
+        "lat": 51.498968,
+        "lon": 0.096655,
+        "osm": "way/10698316"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Woodhurst Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.486948,
+        "lon": 0.10513,
+        "osm": "way/38351227"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Woolwich Road",
+      "kind": "road",
+      "map": {
+        "lat": 51.483815,
+        "lon": 0.142229,
+        "osm": "way/5180220"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "The centre's one-way service road (the Woolwich Road slip) and its end at Woolwich Road",
+      "kind": "junction",
+      "map": {
+        "lat": 51.483797,
+        "lon": 0.139131,
+        "osm": "way/5180220 (one-way west, entered from Albert Road way/26630556)"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "The lists start along the slip road to the end of the road and turn right or left on to Woolwich Road; the instructor's tip (s2) describes the same: a one-way street at the start, keep right if turning right at its end."
+    },
+    {
+      "name": "Woolwich Road mini-roundabout (Woolwich Road / Heron Hill / Albert Road)",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.484057,
+        "lon": 0.143265,
+        "osm": "node/32438670"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Knee Hill lights (Woolwich Road / Knee Hill / Brampton Road / Bostall Hill)",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 51.48136,
+        "lon": 0.122339,
+        "osm": "traffic signals node/10686794982 and others where Woolwich Road meets Knee Hill and Brampton Road"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Knee Hill roundabouts (Knee Hill / Harrow Manorway / McLeod Road)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 51.488756,
+        "lon": 0.121788,
+        "osm": "ring of junction=roundabout ways (Knee Hill way/4929986 and others)"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The lists name two roundabouts on Knee Hill; the map has one ring by Harrow Manorway, under the Harrow Manorway flyover, and the roundabout at Knee Hill and McLeod Road (our judgement which is which)."
+    },
+    {
+      "name": "Picardy Road mini-roundabout (Picardy Road / Erith Road / Nuxley Road)",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 51.484218,
+        "lon": 0.148055,
+        "osm": "node/1686055444"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely"
+    },
+    {
+      "name": "Lower Road lights at Bronze Age Way",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 51.490255,
+        "lon": 0.16417,
+        "osm": "near Lower Road way/34869921 and Bronze Age Way way/4930027"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "No signals mapped there in the OSM data read; place given between the two roads."
+    }
+  ],
+  "unmatched": [
+    "Bedonwell Road mini-roundabout (s1; no mini-roundabout on Bedonwell Road in the OSM data read)"
+  ],
+  "summary": "0 confirmed and 68 likely roads, and 1 confirmed and 5 likely junctions: one route-list publisher (copied once more) whose lists start and end at the current site, plus a first-hand instructor tip on the one-way start. The lists cover the roads round the centre well (Woolwich Road, Knee Hill and its lights and roundabouts, Picardy Road and its mini-roundabout, Nuxley Road, Albert Road, Abbey Road, Heron Hill), so two routes meeting the overlap rule look possible: one west by Knee Hill and Abbey Road, one south and east by Bedonwell Road, Brook Street and Erith Road."
+}
