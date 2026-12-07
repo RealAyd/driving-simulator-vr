@@ -11,6 +11,20 @@ Business Park), the car test centre (Brancroft Way is the small one); "Cold Wate
 Norwich (Peachman Way); "Manton Lane" is Bedford; "Castleford Pontefract" is Pontefract; "Alvaston" is Derby (Alvaston); "Hull Driving Test Center" is Hull. "Crown Court.6" matches no centre:
 left out.
 
+## Added from Practical's list (7 December 2026)
+
+Read from Practical's centre-demand on 7 December, in the owner's order (Premium, then requests, then the pass 1 score,
+then tests a year). Belvedere and Worksop are Premium requests promised within 72 hours (by 10 December). Worksop was
+typed freely, not picked from the list; it matches the one DVSA centre of that name. Pass 1 notes that some older pages
+call Erith (London) "Belvedere (London)" at the same Crabtree Manorway North address: the build settles the current site.
+
+| # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
+|---|---|---|---|---|---|---|
+| 1 | Belvedere (London) | 1 | 1 | 6 | 4337 | building (7 December) |
+| 2 | Worksop | 1 | 1 | 5.5 | 6022 | next |
+| 3 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | queued |
+| 4 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
+
 ## Added from Practical's list (5 December 2026), Premium requests first
 
 Read from Practical's centre-demand on 5 December. These come straight after batch 6, ahead of batch 7, by the owner's
