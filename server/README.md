@@ -164,6 +164,14 @@ Authorization header and never appear in an error. Practical must allowlist the 
 as before. `src/practical.ts` holds the provisional contract and the mock; `src/premium.ts` the rules;
 `src/premiumStore.ts` the records.
 
+- **Results for Practical's readiness score** (`src/simResults.ts`; off unless `PRACTICAL_RESULTS=1` as well, set in
+  the Hostless app's settings): each finished drive of a linked learner is queued once, under the drive's id, in
+  `practical_results` and sent server to server (`POST /api/integrations/simulator/results`, the Premium credential).
+  Mock tests go as tests (an Easy one as practice), drills with their `/practice/<focus>`, Scenarios runs as practice
+  (an unsafe decision is serious, never dangerous); free drives are not sent; abandoned drives go as not completed.
+  Retried after 1, 5 and 30 minutes, then 2, 6 and 12 hours, given up after 10 tries; a payload Practical refuses
+  (400/422) is not retried; 404 "Not linked" ends the link here. The admin hub's Practical Premium report counts them
+  by state. Practical's side: RealAyd/Driving-Practice `docs/SIMULATOR-RESULTS-API.md`.
 - **Linking** (`POST /api/practical/link`, then `/api/practical/link/finish {state, code}`): a one-time state and a PKCE
   challenge for Practical's sign-in; the code comes back and is exchanged server to server for the verified Practical
   account. The only way accounts are linked: no email is matched. One Practical account to one simulator account.
