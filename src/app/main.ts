@@ -2139,7 +2139,7 @@ export async function boot():Promise<void>{
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-tab]'))b.addEventListener('click',()=>showTab(b.dataset['tab'] as Tab));
   byId('me-account').addEventListener('click',()=>byId('account-chip').click());
-  // ---- Me: drives, progress, history, leaderboard, invite, share and feedback, then the settings ----
+  // ---- Me: drives, progress, history, leaderboard (when on), invite, share and feedback, then the settings ----
   const ME_ICON:Record<string,string>={
     drives:'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 8v10" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/>',
     progress:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
@@ -2176,7 +2176,7 @@ export async function boot():Promise<void>{
     add('progress','#60a5fa','Your progress',`${lessons} of ${LESSONS.length} lessons · ${drills} drill${drills===1?'':'s'}${weak?' · 1 to work on':''}`,
       ()=>{if(gate&&signedIn)paidAccess.openAt('profile');else showTab('learn')},'me-progress');
     if(gate&&signedIn)add('history','#a78bfa','History','',()=>paidAccess.openAt('history'),'me-history');
-    if(gate)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
+    if(gate&&paidAccess.boardOn)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
     if(gate)add('invite','#34d399','Invite a friend','You both get 2 free drives',()=>paidAccess.invite(),'me-invite');
     add('share','#f472b6','Share Driving Practice',shareNote,()=>void shareApp(),'me-share');
     // Leave a review: the store for this phone; on a computer, both.

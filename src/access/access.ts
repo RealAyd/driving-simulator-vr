@@ -10,7 +10,7 @@ type Pack={id:string;label:string;price:string;description:string;sessions:numbe
   preview?:boolean;
   deal?:string;sticker?:string;
   unlimited?:{days?:number;monthly?:boolean};saleEnds?:string};
-type Config={gate:boolean;googleClientId:string|null;mapsKey?:string|null;appleServicesId:string|null;appleRedirect:string;packs:Pack[];devCheckout:boolean;signInFirst?:boolean;
+type Config={gate:boolean;googleClientId:string|null;mapsKey?:string|null;appleServicesId:string|null;appleRedirect:string;packs:Pack[];devCheckout:boolean;signInFirst?:boolean;leaderboard?:boolean;
   /** Practical Premium (Release 2), only where it is on: the scenarios open first to it. */
   practicalPremium?:{premiumFirst:string[]}};
 /** The learner's Practical link and what Practical says now ('unconfirmed': it could not be asked). */
@@ -139,6 +139,8 @@ export class Access{
     if(ref||signin||checkout||linking){for(const k of ['ref','signin','checkout','practical','state','code'])params.delete(k);history.replaceState(null,'',`${location.pathname}${params.size?`?${params}`:''}${location.hash}`)}
     this.wire();
     this.config=await this.untilReady();
+    byId('board-home').hidden=!this.boardOn;
+    byId('account-board').hidden=!this.boardOn;
     await this.refresh();
     byId('account-chip').hidden=false;
     if(signin==='expired'||signin==='failed')this.open(signin==='expired'?'That sign-in link has expired or was used already: ask for a new code.':'Sign-in did not finish. Please try again.');
@@ -183,6 +185,8 @@ export class Access{
 
   // ---- Practical Premium (Release 2: only where the server has it on) ----
 
+  /** Whether the leaderboards are on here (the service's LEADERBOARD switch). */
+  get boardOn():boolean{return !!this.config?.leaderboard}
   /** Whether Practical Premium is on here. */
   get premiumOn():boolean{return !!this.config?.practicalPremium}
   /** The Google Maps browser key for the 3D place preview, where the service has one. */
@@ -433,7 +437,8 @@ export class Access{
     const box=byId('profile');
     if(!this.me.signedIn){box.hidden=true;return}
     const r=await api<Profile>('profile');
-    if(r.status===200&&r.data)renderProfile(box,r.data);
+    if(r.status===200&&r.data)renderProfile(box,this.boardOn?r.data:{...r.data,badge:null});
+    if(!this.boardOn)return;
     const b=await api<Board>('board');
     const rank=byId('account-board-rank');
     rank.textContent=b.status===200&&b.data?.me?ordinal(b.data.me.rank):'';
@@ -441,6 +446,7 @@ export class Access{
 
   /** The leaderboard screen: a first-time intro, then the board (signing in first when needed). */
   openBoard():void{
+    if(!this.boardOn)return;
     byId('screen-board').hidden=false;
     let seen=false;try{seen=localStorage.getItem('board-intro')==='1'}catch{}
     byId('board-intro').hidden=seen;
@@ -495,7 +501,6 @@ export class Access{
       void this.loadBoard();
     });
     byId('account-board').addEventListener('click',()=>{this.close();this.openBoard()});
-    byId('board-home').hidden=false;
     byId('board-home').addEventListener('click',()=>this.openBoard());
     let email='';
     byId('email-form').addEventListener('submit',e=>{

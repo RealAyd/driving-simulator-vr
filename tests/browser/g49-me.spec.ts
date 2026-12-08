@@ -1,6 +1,6 @@
 import {expect,test,type Page} from '@playwright/test';
 
-// The Me tab: drives, progress, history, leaderboard, invite, share and feedback on the tab itself, then the settings.
+// The Me tab: drives, progress, history, invite, share and feedback on the tab itself, then the settings.
 test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
 const me={signedIn:true,id:'a',email:'learner@example.com',balance:4,allowances:{lesson:0,test:0,free:0},starterBought:false,referralCode:'ABCD2345',
   invited:0,rewarded:0,history:[],trial:{lesson:0,test:0,free:0},unlimitedUntil:null};
@@ -12,7 +12,7 @@ async function signedIn(page:Page){
   await page.route('**/api/board**',r=>r.fulfill({json:{centre:null,week:'',leaders:[],me:null}}));
 }
 
-test('G49: Me, signed in: the account, drives left, progress, history, leaderboard, invite, share and feedback',async({page})=>{
+test('G49: Me, signed in: the account, drives left, progress, history, invite, share and feedback (no leaderboard while it is off)',async({page})=>{
   await signedIn(page);
   await page.goto('./');
   await page.evaluate(()=>localStorage.setItem('dp-lessons-done',JSON.stringify(['moving-off-stopping','left-turns'])));
@@ -21,7 +21,9 @@ test('G49: Me, signed in: the account, drives left, progress, history, leaderboa
   await expect(page.locator('#account-chip')).toBeVisible({timeout:30_000});
   await page.click('[data-tab=me]');
   await expect(page.locator('#me-account-sub')).toHaveText('learner@example.com');
-  await expect(page.locator('#me-rows .learn-row')).toHaveCount(9);
+  await expect(page.locator('#me-rows .learn-row')).toHaveCount(8);
+  await expect(page.locator('#me-board')).toHaveCount(0);
+  await expect(page.locator('#board-home')).toBeHidden();
   await expect(page.locator('#me-drives')).toContainText('4 drives left');
   await expect(page.locator('#me-progress')).toContainText('2 of 11 lessons');
   await expect(page.locator('#home-menu')).toBeVisible();

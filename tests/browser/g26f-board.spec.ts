@@ -10,7 +10,7 @@ test('G26f: the leaderboard for the learner\'s centre, and their name on it',asy
   test.setTimeout(120_000);
   const sent:unknown[]=[];
   await page.route('**/access.json',r=>r.fulfill({json:{gate:true}}));
-  await page.route('**/api/config',r=>r.fulfill({json:{gate:true,googleClientId:null,appleServicesId:null,appleRedirect:'',packs:[],devCheckout:false}}));
+  await page.route('**/api/config',r=>r.fulfill({json:{gate:true,googleClientId:null,appleServicesId:null,appleRedirect:'',packs:[],devCheckout:false,leaderboard:true}}));
   await page.route('**/api/me',r=>r.fulfill({json:me}));
   await page.route('**/api/profile',r=>r.fulfill({json:empty}));
   await page.route('**/api/recent',r=>r.fulfill({json:{recent:[]}}));
@@ -60,7 +60,7 @@ test('G26f: the leaderboard for the learner\'s centre, and their name on it',asy
 test('G26f: before a mock test: join the leaderboard by completing one; the button opens Mock Tests',async({page})=>{
   test.setTimeout(120_000);
   await page.route('**/access.json',r=>r.fulfill({json:{gate:true}}));
-  await page.route('**/api/config',r=>r.fulfill({json:{gate:true,googleClientId:null,appleServicesId:null,appleRedirect:'',packs:[],devCheckout:false}}));
+  await page.route('**/api/config',r=>r.fulfill({json:{gate:true,googleClientId:null,appleServicesId:null,appleRedirect:'',packs:[],devCheckout:false,leaderboard:true}}));
   await page.route('**/api/me',r=>r.fulfill({json:me}));
   await page.route('**/api/profile',r=>r.fulfill({json:{totals:{lesson:0,test:0,free:0,minutes:0},best:null,weak:[],progress:[],recent:[]}}));
   await page.route('**/api/recent',r=>r.fulfill({json:{recent:[]}}));

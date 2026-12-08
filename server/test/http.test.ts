@@ -36,7 +36,7 @@ describe('the API over HTTP',()=>{
   it('signed out: config lists the packs; me says signed out, with the device\'s free try',async()=>{
     const c=client();
     const cfg=await c('/api/config');
-    expect(cfg.json).toMatchObject({gate:true,devCheckout:true});
+    expect(cfg.json).toMatchObject({gate:true,devCheckout:true,leaderboard:false});
     expect((cfg.json!['packs'] as Array<{id:string}>).map(p=>p.id)).toEqual(['black-friday-week','monthly']);
     expect((await c('/api/me')).json).toEqual({signedIn:false,trial:{lesson:1,test:1,free:1}});
   });
