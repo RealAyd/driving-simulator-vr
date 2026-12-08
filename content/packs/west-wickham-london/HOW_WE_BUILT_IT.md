@@ -1,4 +1,4 @@
-# How the West Wickham (London) route was built
+# How the West Wickham (London) routes were built
 
 Batch 5, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 4 routes
 (`../upton/HOW_WE_BUILT_IT.md`, `../wood-green-london/HOW_WE_BUILT_IT.md`, `../kettering/HOW_WE_BUILT_IT.md`). Judgement
@@ -72,6 +72,34 @@ three minutes with), with a copy that also records the closest the car's box com
 | With traffic (pattern 14), the cyclist was past the car before it had pulled up | The cyclist set going only as the car comes to its stop, from 50 m behind |
 | With traffic, cars stopped at the crossing's red light on the far side, and one at the mouth of the service road just past it, were in the picture | The crossing, the service road's mouth and the road on to the roundabout kept quiet from the Glebe Way roundabout until the car is at the crossing; the crossing's own quiet circles kept to the crossing itself (a car the learner followed, turning into the service road, was otherwise held in front of the car for 45 s) |
 | With traffic, cars knotted at the Wickham Crescent junction on Wickham Court Road, holding the car | Kept quiet from Stambourne Way until the car is at the Glebe Way lights |
+
+## Route 2 (December 2026)
+
+Built for the owner's decision of two routes per centre (`../ROUTE2_BUILD_BRIEF.md`), the same way.
+
+- **The choice.** Route 1 has the south and east (the Glebe Way roundabout, Addington Road, Corkscrew Hill). Route 2
+  goes north, where the evidence names Station Road and Red Lodge Road with its mini-roundabout: out down Rose Walk as the
+  lists do, Wickham Court Road, Station Road, Red Lodge Road, then a residential loop (The Avenue, The Drive, Pickhurst
+  Rise) back to Red Lodge Road and Hawes Lane, home by Rose Walk across Glebe Way (3.0 km, 51% on the evidence's
+  roads). A western loop (Ravenswood Crescent, Manor Park Road, the Wickham Road roundabout, the High Street) was
+  looked at: it has the large roundabout but no mini-roundabout, no right turn into a side road short of the High
+  Street lights, and a 300 m spacing problem at the station lights.
+- **The scene.** From a fresh download round the north side (`fetch_osm.py`, half 1500 m, 4 x 4 tiles), 1.12 km square,
+  centred 320 m north of the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py ww-north.osm 51.3790 -0.0150 1500 4
+node tools/scenes/build_scene.mjs west-wickham-london-route-2 "West Wickham (London)" 51.37791 -0.01122 560 ww-north.osm 51.374366,-0.01093 51.37405,-0.01179
+```
+
+- **The line and the road users.** As route 1: the car's way planned through points, a probe listing stop lines,
+  crossings, the mini-roundabout, give way ends and parked cars (and which kerb each is on) by metres along it. Each give
+  way stop is where the car's nose is 1 m short of the road it joins (at the mini-roundabout, 9.5 m from its middle);
+  the crossing's stop 3.15 m short of the stop line. The cars on one road (Wickham Court Road, The Avenue, Glebe Way)
+  are the road's centreline offset into the left lane; the two that go over the mini-roundabout are planned on the
+  scene's roads; the cyclist is the car's own lane eased 1.9 m out round it, back in before the cars parked opposite.
+- **Every direction** is one another route already uses, so it has a voice clip.
+- **Drives**: all six passed at the first full run (`ROUTES.md`); nothing needed tuning.
 
 ## Still to do
 

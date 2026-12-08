@@ -31,6 +31,7 @@ import {CHERTSEY_ROUTE_1} from './chertseyRoute1';
 import {NORTHAMPTON_ROUTE_1} from './northamptonRoute1';
 import {PRESTON_ROUTE_1} from './prestonRoute1';
 import {WEST_WICKHAM_ROUTE_1} from './westWickhamRoute1';
+import {WEST_WICKHAM_ROUTE_2} from './westWickhamRoute2';
 import {DERBY_ALVASTON_ROUTE_1} from './derbyAlvastonRoute1';
 import {DURHAM_ROUTE_1} from './durhamRoute1';
 import {HERNE_BAY_ROUTE_1} from './herneBayRoute1';
@@ -65,7 +66,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   CHERTSEY_ROUTE_1,
   NORTHAMPTON_ROUTE_1,
   PRESTON_ROUTE_1,
-  WEST_WICKHAM_ROUTE_1,
+  WEST_WICKHAM_ROUTE_1,WEST_WICKHAM_ROUTE_2,
   DERBY_ALVASTON_ROUTE_1,
   DURHAM_ROUTE_1,
   HERNE_BAY_ROUTE_1,

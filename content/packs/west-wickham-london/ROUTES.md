@@ -1,18 +1,19 @@
-# West Wickham (London) decision route
+# West Wickham (London) decision routes
 
-One "Decisions only" practice route from the West Wickham (London) test centre at 56 Glebe Way, West Wickham BR4 0RL
+Two Scenarios practice routes from the West Wickham (London) test centre at 56 Glebe Way, West Wickham BR4 0RL
 (DVSA's centre data as quoted on passrates.uk, matched by drivingtesttips.biz's centre page and Drive Johnsons' centre
-list, checked 21 November 2026; gov.uk's centre finder results could not be read from this machine). One route per
-centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from OpenStreetMap data and the published
-evidence in `content/sources/pass2/west-wickham-london-evidence.json`, November 2026. A practice route, not a confirmed
-test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
+list, checked 21 November 2026; gov.uk's centre finder results could not be read from this machine). Two routes per
+centre (the owner's decision, 8 December 2026), the whole mix across them. Built from OpenStreetMap data and the
+published evidence in `content/sources/pass2/west-wickham-london-evidence.json`, November and December 2026. Practice
+routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** In OpenStreetMap the centre is a unit in the shopping parade on the south side of Glebe Way (A232,
 30 mph), "The Driving Test Centre" (node 9979821624), between the parade's own service road (named Glebe Way, in front
 of the shops) and Rose Walk, the side road at the parade's east end. drivingtesttips.biz says its parking is limited,
-with more on Rose Walk, and every listed route starts "DTC, Rose Walk". The route starts on Rose Walk 85 m short of Glebe
-Way, facing it, turns right on to Glebe Way, and comes back along Glebe Way from the west, left into the parade's
-service road; the drive ends in front of the centre. *To confirm: where tests start and finish at the centre.*
+with more on Rose Walk, and every listed route starts "DTC, Rose Walk". Both routes start on Rose Walk 85 m short of
+Glebe Way. Route 1 faces Glebe Way, turns right on to it, and comes back along Glebe Way from the west, left into the
+parade's service road; the drive ends in front of the centre. Route 2 faces the other way, down Rose Walk to Wickham
+Court Road, and comes back straight across Glebe Way into Rose Walk, where it began. *To confirm: where tests start and finish at the centre.*
 
 **Evidence.** Two route-list sites carry the same old DVSA routes (intensivelessons.co.uk, eight routes, and
 drivingtesttips.biz, counted once); every one leaves by Rose Walk, so they fit the current site. A separate driving
@@ -21,7 +22,7 @@ Hill's steep bends, the Coney Hill Road junction, the busy High Street and the A
 Wickham Court Road: with the lists, these are *confirmed*. One learner's own account (2019) names a one-way system by
 Langley Park School for Girls, about 1.4 km north.
 
-## Glebe Way and Corkscrew Hill (scene `west-wickham-london-route-1`, 2.9 km)
+## Route 1: Glebe Way and Corkscrew Hill (scene `west-wickham-london-route-1`, 2.9 km)
 
 Out along Rose Walk, right on to Glebe Way, east past Silver Lane (pulling up and moving off), the third exit at the
 Glebe Way roundabout into Addington Road, over the signal crossing, the third exit at the Corkscrew Hill roundabout (at
@@ -56,12 +57,12 @@ out by Rose Walk (1) is on every listed route, as a road rather than a junction 
 Corkscrew Hill, Wood Lodge Lane, Rose Walk). Not named in the evidence: Stambourne Way (0.41 km) and the roundabouts'
 rings.
 
-## Checker
+### Checker
 
 `node tools/centres/check_route.mjs west-wickham-london-1`: passes (2.9 km, 81% on confirmed or likely roads, 3 of 8 at
 known junctions, spacing met; not on the route: a mini-roundabout, above).
 
-## Choices
+### Choices
 
 - **Why this route.** Out the way the listed routes go (Rose Walk), east along the centre's own road to the roundabout
   both sources name, down Addington Road to the crossing and the Kent Gate Way end, then up Corkscrew Hill (its bends,
@@ -78,7 +79,7 @@ known junctions, spacing met; not on the route: a mini-roundabout, above).
   Hill Road's junction with Croydon Road (named by the second source; reached only by a longer loop east), the High
   Street crossings west of the lights, and the learner's one-way system by Langley Park School for Girls (1.4 km north).
 
-## Found on the map
+### Found on the map
 
 - **The parade's service road** in front of the centre is named Glebe Way on the map and lies within 20 m of Glebe Way
   all along: the last two through points sit just off it, on the shops' side, so the plan takes it.
@@ -95,7 +96,7 @@ known junctions, spacing met; not on the route: a mini-roundabout, above).
   turning into it): kept quiet from Stambourne Way until the car is at the Glebe Way lights.
 - No map fixes were needed (no `osm-patches.json`).
 
-## Drives
+### Drives
 
 `ROUTES=west-wickham-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass (as authored, the
 plan clear of parked cars, the drive without traffic, patterns 4 and 14, Skip ahead; 333 s), after the tuning in
@@ -104,6 +105,86 @@ red light run. The closest scripted road user is the cyclist passing the car pul
 closest bollards to the car's side are 0.61 to 0.75 m (the three splitter islands). The longest stand is 25 s with
 traffic (pattern 4), queued on Addington Road where the one-way Croydon Road link joins it; 13 s without, at the
 pull-up, waiting for the cyclist.
+
+## Route 2: Station Road, The Avenue and Hawes Lane (scene `west-wickham-london-route-2`, 3.0 km)
+
+Out along Rose Walk the other way, as every listed route leaves, right on to Wickham Court Road, ahead at the Glebe Way
+lights into Station Road and over its signal crossing, ahead through the West Wickham station lights into Red Lodge
+Road, right at the Red Lodge Road mini-roundabout on to The Avenue, right into The Drive, right on to Pickhurst Rise,
+left on to Red Lodge Road, left into Hawes Lane (pulling up and moving off past The Mead), right into Rose Walk, and
+straight across Glebe Way into Rose Walk by the test centre, where the drive ends.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: Rose Walk, right on to Wickham Court Road | An orange car coming down Wickham Court Road from the right | Look right, signal right, give way; look right and left, go |
+| 2 | Station Road, the signal crossing just past the Glebe Way lights | Red; a pedestrian stepping out from the left | Mirror, slow down, wait at the line; check both ways, go on green |
+| 3 | Red Lodge Road mini-roundabout, right on to The Avenue | A black car coming off The Avenue from the right, turning right across the car's way towards Red Lodge Road north | Mirrors, signal right; look right, give way; look right again, go |
+| 4 | The Avenue, right into The Drive | A blue car coming along The Avenue the other way | Mirrors, signal right, position; wait; look into The Drive, go |
+| 5 | Pickhurst Rise, left on to Red Lodge Road | A red car coming down Red Lodge Road from the right, over the mini-roundabout | Mirrors, signal left; look right, give way; look right and left, go |
+| 6 | Pull up on Hawes Lane, past The Mead | A cyclist behind | Choose the straight clear of the junction and of the cars parked opposite, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 8 | Rose Walk, straight across Glebe Way to the test centre | A grey car coming along Glebe Way from the right | Look right and left, give way; look right and left again, go |
+
+**The mix** (rule 4): traffic lights and a pedestrian crossing (2: the signal crossing met on red, with the Glebe Way
+lights driven through just before it), a mini-roundabout (3), emerging right (1) and left (5), a right turn across
+oncoming traffic (4), and the pull-up and move-off pair (6, 7); 8 is a crossroads, straight across a main road.
+**No large roundabout**: the north side of the centre has none in reach; route 1 has the Glebe Way roundabout, so the
+centre has the whole mix. Route 1 has no mini-roundabout; route 2 brings it.
+
+**Known junctions** (1 of 8): the Glebe Way, High Street, Station Road and Wickham Court Road lights, at the start of
+challenge 2. **The rule the area cannot meet** (at least 3): every other known junction in the evidence is south or
+east of the centre (the Glebe Way and Corkscrew Hill roundabouts and Kent Gate Way, all on route 1's side, the Coney Hill
+Road junction 0.9 km east) or 1.4 km north (the learner's one-way system by Langley Park School for Girls). The north
+side's roads are in the evidence as roads (Station Road and Red Lodge Road with its mini-roundabout, Wickham Court Road,
+Rose Walk), not as junctions; the mini-roundabout (3) is the one the second source's list names, recorded with Red Lodge
+Road. Route 1 has 3 of 8; the owner's exception (`../ROUTE_TEMPLATE_RULES.md` section 3) covers route 2.
+
+**Overlap** (rule 3): 51% of 3.0 km on confirmed or likely roads (Rose Walk 0.46 km, Station Road 0.46, Red Lodge Road
+0.30, Wickham Court Road 0.29). Not named in the evidence: Hawes Lane (0.61 km), The Avenue (0.42), The Drive (0.28)
+and Pickhurst Rise (0.14), the residential loop that gives the right turn, the emerging left and a pull-up with room.
+
+**The two routes together**: route 1 leaves Rose Walk north on to Glebe Way and goes east and south (the Glebe Way
+roundabout, Addington Road, Corkscrew Hill); route 2 leaves it south on to Wickham Court Road and goes north (Station
+Road, Red Lodge Road, The Avenue, Hawes Lane). They share Rose Walk and the Glebe Way lights (route 1 turns right there,
+route 2 goes straight on). 16 different scenarios.
+
+### Checker
+
+`node tools/centres/check_route.mjs west-wickham-london-2`: 3.0 km, 51% on confirmed or likely roads, spacing met (the
+closest are the pull-up and move-off pair and then 318 m); 1 of 8 at known junctions (above); not on the route: a
+roundabout (route 1 has it).
+
+### Choices
+
+- **Leaving.** Down Rose Walk to Wickham Court Road, as every listed route does; route 1 leaves the other way. The
+  Glebe Way lights are 290 m up Wickham Court Road, too close to the first challenge to be one themselves, so the
+  challenge is the signal crossing 110 m past them on Station Road, with the decision before it on Station Road just
+  past the lights.
+- **The mini-roundabout.** Red Lodge Road and The Avenue, 0.2 km past the station lights: right on to The Avenue, the
+  car from The Avenue turning right across the car's way.
+- **The residential loop** (The Avenue, The Drive, Pickhurst Rise) turns the route back south with a right turn into a
+  side road and an emerging left on to Red Lodge Road, 20 m short of the mini-roundabout, so the hazard comes over it.
+- **The pull-up.** Hawes Lane, 30 m past The Mead: the scene parks cars only on the far side of Hawes Lane, and none
+  opposite the place for 20 m either way, so the cyclist has room to pass (2.5 m centre to centre with the car pulled
+  0.6 m in).
+- **The way back.** Hawes Lane, right into Rose Walk, and straight across Glebe Way into Rose Walk by the centre: the
+  crossroads is the last challenge, and the drive ends in Rose Walk where it began.
+- **Left out.** The station lights themselves (Station Road, Red Lodge Road, Beckenham Road and Ravenswood Crescent; 330
+  m from the crossing and 180 m from the mini-roundabout, driven through), Ravenswood Crescent, Manor Park Road and the
+  High Street to the Wickham Road roundabout (a longer western loop), and the Langley Park one-way system.
+
+### Found on the map
+
+- **Hawes Lane's parked cars** are all on its far side from the car (southbound); the left kerb is clear its length.
+- **Pickhurst Rise and Rays Road** meet Red Lodge Road as a staggered crossroads 20 m short of the mini-roundabout:
+  both mouths are kept quiet with the emerging left and the mini-roundabout.
+- No map fixes were needed (no `osm-patches.json`).
+
+### Drives
+
+`ROUTES=west-wickham-london-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass (as authored, the
+plan clear of parked cars, the drive without traffic, patterns 4 and 14, Skip ahead; 212 s), first time: a pass with no
+faults, every pause as depicted, nothing hit, nothing off the road, no red light run.
 
 ## Open items
 
