@@ -18,17 +18,19 @@ score, then tests a year). Belvedere and Worksop are Premium requests promised w
 was typed freely, not picked from the list; it matches the one DVSA centre of that name. Pass 1 notes that some older
 pages call Erith (London) "Belvedere (London)" at the same Crabtree Manorway North address: the build settled the current
 site. Swindon is the car test centre (Fenn Close), not Swindon LGV. "Nottingham" matches two car test centres,
-Nottingham (Colwick) and Nottingham (Chilwell): both queued (the owner's decision, 8 December), the one request counted for each.
+Nottingham (Colwick) and Nottingham (Chilwell): both queued (the owner's decision, 8 December), the one request counted for each. Stafford (ST16 2RF, added 8 December):
+pass 1 found older pages giving Weston Road or Beaconside; the build must settle the current site.
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
 | 1 | Belvedere (London) | 1 | 1 | 6 | 4337 | built (7 December), live 8 December |
-| 2 | Worksop | 1 | 1 | 5.5 | 6022 | building (8 December) |
+| 2 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
 | 3 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | queued |
 | 4 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | queued |
 | 5 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
 | 6 | Swindon | 1 | 0 | 3.5 | 9470 | queued |
 | 7 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | queued |
+| 8 | Stafford | 1 | 0 | 3 | 3783 | queued |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
