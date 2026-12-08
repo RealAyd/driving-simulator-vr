@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 674709762,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The centre's way in from Coach Road, an unnamed service road (way 674709762) into The Point, where the units with the centre's postcode are: named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 674709763,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The service road's continuation past the centre's units (way 674709763, a parking aisle), named with it so the car can start outside the centre and the route can finish there."
+ }
+]

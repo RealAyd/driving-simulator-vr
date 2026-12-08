@@ -1,0 +1,1188 @@
+{
+ "centre": "Worksop",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.32317,
+  "lon": -1.15948
+ },
+ "address_checked": "2026-12-08",
+ "address": "Unit 4, The Point, Coach Road, Shireoaks, Worksop S81 8BW",
+ "address_note": "gov.uk's centre finder was not opened from this machine (a postcode form). Address from DVSA's centre data as quoted on passrates.uk (DVSA find a driving test centre, OGL, captured 2026-05-12), matched by drivingtesttips.biz's centre page, driveJohnson's and Total Drive; drivingdata shows 2025-26 results (55.2% of 5,975 tests), so the centre is open. postcodes.io puts S81 8BW at 53.32317, -1.15948, the position given: matches. On the map the centre is one of the small units of The Point (buildings with the S81 8BW postcode, UPRNs 10013978847 and 10013972518) on an unnamed service road off the south-east side of Coach Road (way/60322064), about 290 m from Shireoaks Common and 450 m from the A57 roundabout. Recheck on gov.uk when reachable.",
+ "moved_note": "The free route lists (car, ADI and motorcycle) all start and end at Slack Walk in the town centre, about 3.4 km south-east: an older site. They are used only for roads further out, never for how routes leave and return. No source describes leaving or returning to Coach Road: that part is map-only.",
+ "searches": [
+  "pass 1's searches for the centre (not re-run)",
+  "\"Worksop driving test centre Coach Road Shireoaks test route roundabout\"",
+  "\"Worksop driving test route video Shireoaks Gateford Road Sandy Lane\""
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (with its sister pages for ADI and motorcycle tests)",
+   "url": "https://www.drivingtesttips.biz/worksop-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/worksop-driving-test-routes-6-10.html",
+    "https://www.drivingtesttips.biz/driving-instructor-training/adi-driving-test-routes/worksop-adi-driving-test-routes.html",
+    "https://motorcycletesttips.uk/riding-test/motorcycle-test-routes/worksop-motorcycle-test-routes",
+    "https://intensivelessons.co.uk/driving-test-routes/Nottinghamshire/Worksop"
+   ],
+   "published": "undated (car routes 1 to 10, ADI routes 1 to 3, motorcycle routes 1 to 5)",
+   "read_on": "2026-12-08",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Turn-by-turn lists in one format that start and end at Slack Walk, the older town-centre site; the ADI and motorcycle pages are the same publisher's format and intensivelessons.co.uk carries the car lists word for word, so all count once. Read for road and junction names only; no route copied. Near the current centre they use the A57 bypass and its roundabouts, Claylands Avenue, Gateford Road (its lights at Turner Road, Babbage Way and Raymoth Lane, and the Sandy Lane mini-roundabout), Sandy Lane, Babbage Way, Shireoaks Road and Shireoaks Common.",
+   "names": [
+    "A57 (the Worksop bypass)",
+    "Alderson Road",
+    "Almond Grove",
+    "Anston Avenue",
+    "Babbage Way",
+    "Blyth Road",
+    "Bracebridge",
+    "Bracebridge Avenue",
+    "Bridge Place",
+    "Bridge Street",
+    "Carlton Road",
+    "Cheapside",
+    "Claylands Avenue",
+    "Danesfield Road",
+    "Devonshire Street",
+    "Eastgate",
+    "Gateford Road",
+    "Gloucester Road",
+    "Hemmingfield Crescent",
+    "Hemmingfield Road",
+    "High Hoe Road",
+    "James Street",
+    "Kilton Crescent",
+    "Kilton Hill",
+    "Kilton Road",
+    "Kingsway",
+    "Longfellow Drive",
+    "Mansfield Road",
+    "Memorial Avenue",
+    "Netherton Road",
+    "Newcastle Avenue",
+    "Newcastle Street",
+    "Overend Road",
+    "Owday Lane",
+    "Park Street",
+    "Plantation Hill",
+    "Potter Street",
+    "Priorswell Road",
+    "Queen Street",
+    "Raines Avenue",
+    "Raines Park Road",
+    "Raymoth Lane",
+    "Rayton Spur",
+    "Retford Road",
+    "Robinson Drive",
+    "Sandy Lane",
+    "Shepherds Avenue",
+    "Shireoaks Common",
+    "Shireoaks Road",
+    "Slack Walk",
+    "South Parade",
+    "Sparken Dale",
+    "Sparken Hill",
+    "Spring Walk",
+    "St Anne's Drive",
+    "Stanley Street",
+    "Sunfield Avenue",
+    "Sunny Bank",
+    "The Oval",
+    "Thievesdale Avenue",
+    "Thievesdale Lane",
+    "Turner Road",
+    "Valley Road",
+    "Water Meadows",
+    "Watson Road",
+    "Westgate",
+    "Woodsetts Lane"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/worksop-driving-test-centre.html",
+   "why": "centre guide: the current address, and that routes include country roads, villages and the A57; no road or junction beyond the A57 (s1's publisher, counted with s1)"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/worksop/",
+   "why": "driving school page: the current address on Coach Road, and Watson Road, Gateford Road and the A57 as roads its lessons use, not test roads; its paid route pack was not used"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/nottinghamshire/worksop",
+   "why": "no content returned to a plain request"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/worksop/",
+   "why": "blocked by the site's security service"
+  },
+  {
+   "url": "https://rateddriving.com/driving-lessons/nottinghamshire/worksop/",
+   "why": "no content returned to a plain request"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/worksop/mock-driving-test",
+   "why": "mock test advert; no roads named"
+  },
+  {
+   "url": "https://totaldrive.co.uk/driving-schools/driving-instructors-worksop/",
+   "why": "instructor directory: the centre's address only"
+  },
+  {
+   "url": "https://just-drive.co.uk/?p=22364",
+   "why": "driving school page; no roads named"
+  },
+  {
+   "url": "https://passrates.uk/centres/worksop",
+   "why": "centre details (address), no roads"
+  },
+  {
+   "url": "https://payhip.com/b/fzqCO",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "A57 (the Worksop bypass)",
+   "kind": "road",
+   "map": {
+    "lat": 53.316882,
+    "lon": -1.151058,
+    "osm": "way/4448005"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Unnamed on the map (trunk road A57); the bypass from the Gateford Road roundabout south past Shireoaks Common and Sandy Lane."
+  },
+  {
+   "name": "Alderson Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.298788,
+    "lon": -1.126156,
+    "osm": "way/74680480"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Almond Grove",
+   "kind": "road",
+   "map": {
+    "lat": 53.295982,
+    "lon": -1.125841,
+    "osm": "way/74678243"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Anston Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.315213,
+    "lon": -1.1275,
+    "osm": "way/28507525"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Babbage Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.312019,
+    "lon": -1.128833,
+    "osm": "way/28495189"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Blyth Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.31653,
+    "lon": -1.114475,
+    "osm": "way/48223515"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bracebridge",
+   "kind": "road",
+   "map": {
+    "lat": 53.303686,
+    "lon": -1.109125,
+    "osm": "way/293777068"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bracebridge Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.305976,
+    "lon": -1.105753,
+    "osm": "way/55464376"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bridge Place",
+   "kind": "road",
+   "map": {
+    "lat": 53.305377,
+    "lon": -1.124196,
+    "osm": "way/28524292"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.30295,
+    "lon": -1.124658,
+    "osm": "way/23032495"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carlton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.332571,
+    "lon": -1.118363,
+    "osm": "way/48223504"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cheapside",
+   "kind": "road",
+   "map": {
+    "lat": 53.302444,
+    "lon": -1.11286,
+    "osm": "way/28524202"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Claylands Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.319954,
+    "lon": -1.146759,
+    "osm": "way/28524164"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Danesfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.296814,
+    "lon": -1.122124,
+    "osm": "way/74676576"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Devonshire Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.301511,
+    "lon": -1.130939,
+    "osm": "way/55463966"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eastgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.307706,
+    "lon": -1.120846,
+    "osm": "way/28497314"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gateford Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.316515,
+    "lon": -1.131768,
+    "osm": "way/45421732"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gloucester Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.322942,
+    "lon": -1.110638,
+    "osm": "way/28623937"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hemmingfield Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.327262,
+    "lon": -1.115475,
+    "osm": "way/28625232"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hemmingfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.326473,
+    "lon": -1.114708,
+    "osm": "way/28623457"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "High Hoe Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.307352,
+    "lon": -1.109649,
+    "osm": "way/29021314"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "James Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.314616,
+    "lon": -1.128219,
+    "osm": "way/28507532"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kilton Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.310516,
+    "lon": -1.107782,
+    "osm": "way/29004384"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kilton Hill",
+   "kind": "road",
+   "map": {
+    "lat": 53.317502,
+    "lon": -1.108418,
+    "osm": "way/28496722"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kilton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.307453,
+    "lon": -1.10374,
+    "osm": "way/168369004"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kingsway",
+   "kind": "road",
+   "map": {
+    "lat": 53.312122,
+    "lon": -1.114303,
+    "osm": "way/29024545"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Longfellow Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.310238,
+    "lon": -1.105219,
+    "osm": "way/55464356"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mansfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.299552,
+    "lon": -1.150843,
+    "osm": "way/162533515"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Memorial Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.303822,
+    "lon": -1.117895,
+    "osm": "way/28507420"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Netherton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.296755,
+    "lon": -1.115184,
+    "osm": "way/29021542"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Newcastle Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.303754,
+    "lon": -1.128711,
+    "osm": "way/55464263"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Newcastle Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.304177,
+    "lon": -1.124281,
+    "osm": "way/859026228"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Overend Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.310027,
+    "lon": -1.123973,
+    "osm": "way/29003983"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Owday Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.342521,
+    "lon": -1.129974,
+    "osm": "way/27693925"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Park Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.299952,
+    "lon": -1.123729,
+    "osm": "way/16961654"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Plantation Hill",
+   "kind": "road",
+   "map": {
+    "lat": 53.313908,
+    "lon": -1.102924,
+    "osm": "way/29023861"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Potter Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.302745,
+    "lon": -1.119195,
+    "osm": "way/28497126"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Priorswell Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.305851,
+    "lon": -1.115644,
+    "osm": "way/28524064"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.302988,
+    "lon": -1.12247,
+    "osm": "way/41079384"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Raines Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.321935,
+    "lon": -1.122246,
+    "osm": "way/28978771"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Raines Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.322802,
+    "lon": -1.12763,
+    "osm": "way/28978797"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Raymoth Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.325342,
+    "lon": -1.128479,
+    "osm": "way/626201509"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rayton Spur",
+   "kind": "road",
+   "map": {
+    "lat": 53.308699,
+    "lon": -1.102088,
+    "osm": "way/29023803"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Retford Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.303364,
+    "lon": -1.109184,
+    "osm": "way/41532621"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Robinson Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.297631,
+    "lon": -1.127054,
+    "osm": "way/55463952"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sandy Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.311657,
+    "lon": -1.134268,
+    "osm": "way/28495178"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shepherds Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.313926,
+    "lon": -1.114205,
+    "osm": "way/28179462"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shireoaks Common",
+   "kind": "road",
+   "map": {
+    "lat": 53.326875,
+    "lon": -1.161024,
+    "osm": "way/41533292"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shireoaks Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.313353,
+    "lon": -1.147139,
+    "osm": "way/142429390"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Slack Walk",
+   "kind": "road",
+   "map": {
+    "lat": 53.300383,
+    "lon": -1.126098,
+    "osm": "way/74680518"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Parade",
+   "kind": "road",
+   "map": {
+    "lat": 53.311254,
+    "lon": -1.117921,
+    "osm": "way/29024595"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sparken Dale",
+   "kind": "road",
+   "map": {
+    "lat": 53.294117,
+    "lon": -1.124574,
+    "osm": "way/74678119"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sparken Hill",
+   "kind": "road",
+   "map": {
+    "lat": 53.288969,
+    "lon": -1.117757,
+    "osm": "way/473903203"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Spring Walk",
+   "kind": "road",
+   "map": {
+    "lat": 53.29954,
+    "lon": -1.128697,
+    "osm": "way/74680473"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Anne's Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.305128,
+    "lon": -1.141851,
+    "osm": "way/75276930"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stanley Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.314605,
+    "lon": -1.127204,
+    "osm": "way/28507473"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sunfield Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.312863,
+    "lon": -1.114171,
+    "osm": "way/29024529"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sunny Bank",
+   "kind": "road",
+   "map": {
+    "lat": 53.313107,
+    "lon": -1.117377,
+    "osm": "way/29024558"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Oval",
+   "kind": "road",
+   "map": {
+    "lat": 53.311689,
+    "lon": -1.114393,
+    "osm": "way/29024565"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thievesdale Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.325628,
+    "lon": -1.116707,
+    "osm": "way/28623137"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thievesdale Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.325255,
+    "lon": -1.108412,
+    "osm": "way/28496205"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Turner Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.313334,
+    "lon": -1.124621,
+    "osm": "way/23032543"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Valley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.319603,
+    "lon": -1.126535,
+    "osm": "way/28507967"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Water Meadows",
+   "kind": "road",
+   "map": {
+    "lat": 53.301636,
+    "lon": -1.134101,
+    "osm": "way/55463948"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Watson Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.302753,
+    "lon": -1.121151,
+    "osm": "way/45328591"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.301638,
+    "lon": -1.127031,
+    "osm": "way/28524198"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodsetts Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.330806,
+    "lon": -1.153464,
+    "osm": "way/28498722"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "A57 roundabout at Shireoaks Common and Claylands Avenue",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.32379,
+    "lon": -1.154667,
+    "osm": "ring way/4448000"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"Clayland Ave roundabout\" and the A57 bypass roundabout at the Shireoaks Common turn (from the town side: routes join the bypass and come off at Claylands Avenue or Shireoaks Common)."
+  },
+  {
+   "name": "A57 roundabout at Gateford Road and Woodsetts Lane",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.329728,
+    "lon": -1.154908,
+    "osm": "ring way/4447994 (signal-controlled on the map)"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "A57 roundabout at Sandy Lane",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.310513,
+    "lon": -1.14253,
+    "osm": "ring way/4448006"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shireoaks Road roundabout (Sandy Lane / Shireoaks Road / Vesuvius Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.311923,
+    "lon": -1.140786,
+    "osm": "ring way/922854774"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists call it the \"Shireoaks Rd mini roundabout\"; the map now has a small roundabout there, with Vesuvius Way as a fourth arm (the junction has been rebuilt since the lists were written; our reading)."
+  },
+  {
+   "name": "Gateford Road mini-roundabout at Sandy Lane",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.309713,
+    "lon": -1.124408,
+    "osm": "node/313061226"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists come down Sandy Lane to it and turn left or right on to Gateford Road."
+  },
+  {
+   "name": "Sandy Lane where its two arms meet (Sandy Lane / Babbage Way)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.311106,
+    "lon": -1.130273,
+    "osm": "where Sandy Lane (the arm to the Gateford Road mini-roundabout) leaves Sandy Lane and Babbage Way"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists, coming east along Sandy Lane past the mini-roundabouts, turn right here for the Gateford Road mini-roundabout (our reading of \"2 x mini roundabouts ahead, right\")."
+  },
+  {
+   "name": "Gateford Road lights at Babbage Way and Sandy Lane",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.31248,
+    "lon": -1.127295,
+    "osm": "traffic signals and signal crossings round Gateford Road / Babbage Way"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gateford Road lights at Turner Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.313576,
+    "lon": -1.128243,
+    "osm": "traffic signals and signal crossings round Gateford Road / Turner Road"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gateford Road at Claylands Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 53.319029,
+    "lon": -1.131867,
+    "osm": "the end of Claylands Avenue way/28524145 at Gateford Road"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists come along Claylands Avenue to the end and turn left on to Gateford Road."
+  },
+  {
+   "name": "Gateford Road lights at Raymoth Lane",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.325281,
+    "lon": -1.133537,
+    "osm": "traffic signals node/8710460613 and signal crossings"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Watson Road / Potter Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.302401,
+    "lon": -1.121054,
+    "osm": "node/175855376"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kilton Road / Kilton Hill / High Hoe Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.308689,
+    "lon": -1.110526,
+    "osm": "node/313061283"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  }
+ ],
+ "unmatched": [
+  "A1 and its slip road (s1; beyond the test area, east of the town)",
+  "B6079 towards Retford (s1; beyond the test area)",
+  "The Green and One Hundred Acre Lane (s1, ADI routes; Carlton in Lindrick, beyond the test area)"
+ ],
+ "summary": "0 confirmed and 67 likely roads, and 0 confirmed and 12 likely junctions: one route-list publisher (car, ADI and motorcycle lists in one format, copied once more), all from the older Slack Walk site in the town centre, so nothing on how tests leave or return to Coach Road. Near the current centre the lists name the A57 bypass roundabouts, Claylands Avenue, Gateford Road and its lights, Sandy Lane and its mini-roundabout and Shireoaks Road, enough for one route meeting the overlap rule (more than half on likely roads, 3 or more known junctions) with a map-only start and finish; a second, north by Gateford Road and Raymoth Lane, looks possible."
+}
