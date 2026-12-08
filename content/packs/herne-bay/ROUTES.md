@@ -1,10 +1,10 @@
-# Herne Bay decision route
+# Herne Bay decision routes
 
-One "Decisions only" practice route from the Herne Bay test centre at Altira Business Park, Margate Road, CT6 6GZ
+Two "Decisions only" practice routes from the Herne Bay test centre at Altira Business Park, Margate Road, CT6 6GZ
 (DVSA's centre data as quoted on passrates.uk, updated May 2026; gov.uk's centre finder opened but its search could not
-be run from this machine: *to recheck on the gov.uk centre finder*). One route per centre, carrying as much of the mix
-as the area allows (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from OpenStreetMap data and the published evidence
-in `content/sources/pass2/herne-bay-evidence.json`, December 2026. A practice route, not a confirmed test route. How it
+be run from this machine: *to recheck on the gov.uk centre finder*). Two routes per centre (the owner's decision, 8 December
+2026; `../ROUTE2_BUILD_BRIEF.md`), each carrying as much of the mix as the area allows. Built from OpenStreetMap data and the published evidence
+in `content/sources/pass2/herne-bay-evidence.json`, December 2026. Practice routes, not confirmed test routes. How it
 was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The centre's building is in OpenStreetMap ("Herne Bay Test Centre", way 752286194) on the north
@@ -23,7 +23,7 @@ service road, The Boulevard and the link to the Margate Road flyover's north rou
 allows anyway. Near the current site the lists name the Margate Road flyover and its two roundabouts, the Hunters
 Forstal Road mini-roundabout, Hunters Forstal Road, Kingsfield Road and Mill Lane.
 
-## Hunters Forstal Road and Kingsfield Road (scene `herne-bay-route-1`, 3.1 km)
+## Route 1: Hunters Forstal Road and Kingsfield Road (scene `herne-bay-route-1`, 3.1 km)
 
 Out of the test centre right on to The Boulevard, left at its roundabout down the link to The Boulevard roundabout
 north of the Margate Road flyover, first exit over the flyover (across the A299 Thanet Way), ahead at the Willow Farm
@@ -62,12 +62,12 @@ Roundabout, the High Street lights and the Eddington junction (1.4 km or more).
 it, Hunters Forstal Road 0.98, Kingsfield Road 0.37, Mill Lane 0.14). Not named by the lists: The Boulevard (0.40 km,
 the business park's road, built after them), the centre's service road and the roundabouts' rings.
 
-## Checker
+## Route 1: checker
 
 `node tools/centres/check_route.mjs herne-bay-1`: passes (3.1 km, 81% on likely roads, 5 of 8 at known junctions,
 spacing met; lights and crossing not on the route, as above).
 
-## Choices
+## Route 1: choices
 
 - **Why this route.** The way out is fixed by the map (the service road, The Boulevard, the link, the flyover's north
   roundabout). From there the lists' nearest roads south of the A299: the flyover, Margate Road, the mini-roundabout,
@@ -78,6 +78,73 @@ spacing met; lights and crossing not on the route, as above).
   on the way out.
 - **Left out.** The A299 Thanet Way (trunk road, dual carriageway, joined only by slip roads); the town centre roads the
   lists use most (2 km or more west, round the old centre); the roads north of the A299 (a possible second route).
+
+## Route 2: Mickleburgh Hill and Reculver Road (scene `herne-bay-route-2`, 2.9 km)
+
+Out of the test centre right on to The Boulevard, left at its roundabout down the link, the roundabout north of the
+Margate Road flyover on to Margate Road west (driven), pulling up and moving off past Talmead Road, ahead up Mickleburgh
+Hill past Reculver Road, right into King Edward Avenue, meeting traffic among the cars parked along it, Grange Road,
+right on to Reculver Road, left out of Reculver Road on to Margate Road, the first exit at the roundabout north of the
+flyover up the link, and The Boulevard back towards the test centre.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, right on to The Boulevard | A cyclist coming along The Boulevard from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | Pull up on Margate Road, past Talmead Road | | Choose past Talmead Road, mirrors, signal; handbrake, neutral, cancel signal |
+| 3 | Move off | A cyclist coming along Margate Road behind, past the car | Mirror and blind spot, wait; again, go |
+| 4 | Mickleburgh Hill, right into King Edward Avenue | A red car coming down Mickleburgh Hill | Mirrors, signal right; wait; look into King Edward Avenue, go |
+| 5 | King Edward Avenue, cars parked on the car's side (meeting traffic) | A white car coming the other way | Interior mirror, hold back; right mirror, then pass when it has gone by |
+| 6 | Grange Road, right on to Reculver Road | A blue car coming up Reculver Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 7 | Reculver Road, left on to Mickleburgh Hill and Margate Road | A green car coming down Mickleburgh Hill from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 8 | The roundabout north of the flyover, from Margate Road, first exit up the link to The Boulevard | A black car coming round off the A299 slip road, from the right | Mirrors, signal left; look right, give way; look right again, go |
+
+**The mix**: a roundabout (8), emerging right (1, 6) and left (7), a right turn across oncoming traffic (4), the
+pull-up and move-off pair (2, 3), and meeting traffic past parked cars (5), which neither route had. **Not on this
+route**: traffic lights and a pedestrian crossing (the area has neither in reach, as for route 1) and a
+mini-roundabout (route 1 has the Hunters Forstal Road one; none north of the A299 within reach).
+
+**The way out** is the same as route 1's: the service road and The Boulevard are the only way out, and the roundabout
+north of the flyover the only way from it. So the first challenge is at the same place (with a cyclist, where route 1
+has a car), and the route shares The Boulevard, its roundabout and the link with route 1. Past the flyover's north
+roundabout the two routes share no road: route 1 goes south over the flyover, route 2 north of the A299.
+
+**Known junctions** (rule 3): 3 of 8: King Edward Avenue / Mickleburgh Hill (4), Mickleburgh Hill / Reculver Road /
+Margate Road (7) and the flyover's north roundabout (8), all from lists made for the old centre, as roads further out.
+
+**Overlap** (rule 3): 77% of 2.9 km on likely roads (Margate Road 0.57 km, Reculver Road 0.53, Mickleburgh Hill 0.52,
+King Edward Avenue 0.35, Grange Road 0.26). Not named: The Boulevard (0.40 km, the business park's road), the
+unnamed piece of Margate Road at the Reculver Road junction (0.13 km) and the roundabouts' rings.
+
+**Not copied.** The lists use these roads from the town centre, in other orders; nothing follows a list.
+
+## Route 2: checker
+
+`node tools/centres/check_route.mjs herne-bay-2`: passes.
+
+```
+herne-bay-2 (Herne Bay: Mickleburgh Hill and Reculver Road): 2.9 km
+  On confirmed or likely roads: 77%
+  1. leave-test-centre            emerging-right             0 m
+  2. margate-pull-up              pull-up                  370 m (+370)
+  3. margate-move-off             move-off                 438 m (+68)
+  4. kea-turn                     right-turn              1061 m (+623)  at King Edward Avenue / Mickleburgh Hill junction
+  5. kea-meeting                  other                   1365 m (+304)
+  6. grange-emerge                emerging-right          1721 m (+356)
+  7. reculver-emerge              emerging-left           2251 m (+530)  at Mickleburgh Hill / Reculver Road / Margate Road junction
+  8. flyover-roundabout           roundabout              2561 m (+311)  at Margate Road flyover, north roundabout
+  At known junctions: 3 of 8
+  Mix: not on this route: lights, mini-roundabout, crossing
+```
+
+## Route 2: choices
+
+- **Why this route.** Route 1 kept Mickleburgh Hill, Reculver Road and King Edward Avenue for a second route. The loop
+  up Mickleburgh Hill, along King Edward Avenue and Grange Road and back down Reculver Road gives a right turn off a
+  hill, a residential road with cars parked along one side, and two T-junctions out on to main roads.
+- **Grange Road meets Reculver Road at a sharp angle**: the car turns right almost back on itself, and the blue car
+  comes up Reculver Road from behind the car's right shoulder.
+- **Left out.** The Queen's Roundabout and the High Street lights (1.2 km and more west, across the town), and Reculver
+  Road's own roundabout (1.4 km east).
 
 ## Found on the map
 
@@ -105,6 +172,11 @@ spacing met; lights and crossing not on the route, as above).
   the flyover, each carriageway on its way in, while the car goes over (the quiet circles of challenges 2 and 8). *For
   the app: bridges drawn at a height, and traffic on another level not counted as in the car's way.*
 
+- **Route 2: King Edward Avenue** has cars parked along its north side most of the way: the car's line runs near the
+  middle of the road past them, so the meeting challenge waits in the one gap where the line is kept in its own lane (1 m
+  in) and the white car can pass.
+- **Route 2: The Boulevard east of the way out** has cars parked on its north side: the cyclist rides out round them.
+
 ## Drives
 
 `ROUTES=herne-bay-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring rules, the way
@@ -121,6 +193,13 @@ scene draws the flyover on the same level as the A299 it crosses (a bridge is a 
 height), so A299 traffic and the car on the flyover gave way to each other where the two cross. The route keeps the A299
 quiet either side of the flyover while the car goes over (challenges 2 and 8), so its traffic waits short of it.
 
+Route 2: `ROUTES=herne-bay-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring
+rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with Skip
+ahead). Fixed on the way: the cyclist's path went through cars parked on The Boulevard; the white car was set going too
+late, so the car stood waiting for it at the first pause (now set going 80 m before); and with traffic (pattern 14) a
+car coming the other way met the car on Grange Road (narrow, cars parked) and crept past within 0.12 m: Grange Road is
+kept quiet from the meeting until near its end, and Skip ahead is not offered there.
+
 ## Open items
 
 - The address on gov.uk's centre finder; where tests start and finish.
@@ -129,3 +208,4 @@ quiet either side of the flyover while the car goes over (challenges 2 and 8), s
 - Give way markings and the roundabouts' lane markings are taken from the map, not surveyed.
 - The flyover drawn on the ground where it crosses the A299 (a matter for the app, above).
 - Played in the app and every paused picture checked; then staging and the owner's drive.
+- Route 2: whether tests from Altira Park go north of the A299 (the lists, from the old centre, do).
