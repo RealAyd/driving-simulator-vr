@@ -1,4 +1,4 @@
-# How the Wood Green (London) route was built
+# How the Wood Green (London) routes were built
 
 Batch 4, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Tottenham and
 Garretts Green routes (`../tottenham/HOW_WE_BUILT_IT.md`, `../birmingham-garretts-green/HOW_WE_BUILT_IT.md`). Judgement
@@ -64,6 +64,42 @@ The full drive test (main session, then here), first run: all four drives failed
 from the car centre to centre (the test asks over 2.2): the car pulled in 0.6 m and the cyclist 1.9 m out round it.
 Second run: all four drives put a wheel over the kerbed footway corner on the inside of the turn from the way in into
 the car park aisle, at the very end: the line kept 1.6 m wide of it there (`shifts`).
+
+## Route 2 (December 2026)
+
+Built by `../ROUTE2_BUILD_BRIEF.md` the same way as route 1, with the same evidence and map fixes.
+
+**Choosing.** Route 1 leaves left and works east (Tower Gardens). Route 2 leaves right, and the first roads west that
+the evidence names are past the High Road lights: Station Road with its two mini-roundabouts, Park Avenue and Bounds
+Green Road. The streets between (Coombe Road, St Albans Crescent, the Noel Park estate) are short and not named. The
+loop comes back along High Road to Lordship Lane, so the route ends turning left into the centre.
+
+**Scene.** The same download as route 1 (here half 1600 m, 4 x 4 tiles, the fixes applied), the scene 1.4 km square
+centred 530 m west of route 1's scene and 250 m south:
+
+```
+python3 -I tools/centres/fetch_osm.py wg.osm 51.59859 -0.1044 1600 4 --patches content/packs/wood-green-london/osm-patches.json
+node tools/scenes/build_scene.mjs wood-green-london-route-2 "Wood Green (London)" 51.598590 -0.111341 700 wg.osm 51.598660,-0.104085 51.598554,-0.103993 1285784813,1285784815
+```
+
+402 roads, six mini-roundabouts, six zebras, 30 signal crossings, 17 sets of lights. Route 1's coordinates move to
+route 2's scene by (+1229.6, -30); the start and the last two points are route 1's.
+
+**Road users.** Lane paths planned on the scene's roads: the orange car east along Lordship Lane past the way out, the
+red car east along Station Road round the Mayes Road mini-roundabout into Mayes Road, the black car down Park Avenue
+round the Park Avenue mini-roundabout to Station Road west; the cyclist is the car's lane on Park Avenue eased 1.8 m out
+(2.3 m from the car's middle at the kerb). Three pedestrians: on the crossing just past the Lordship Lane stop line, on
+the crossing at the start of High Road, and on the Lordship Lane zebra.
+
+**Drives.**
+
+| Found | Fix |
+|---|---|
+| Turning right out of Park Avenue's one-lane end on to Bounds Green Road, the car's middle crossed the island's corner (0.6 m, then 1.1 m, still touched) | The line kept 1.4 m left there |
+| Into the car park, the kerbed corner route 1 met | Route 1's shift, 1.6 m wide of it |
+| The decision tests: the Bounds Green Road lights first had a red light and then someone crossing on green (three decisions, kept only for two hazards at one place in the owner's list), and the Mayes Road mini-roundabout's "go" stage had no interior mirror | The lights taken on green, with the pedestrian; the mirror added |
+
+With traffic (patterns 4 and 14) and with Skip ahead the route passed first time.
 
 ## Still to do
 

@@ -1,11 +1,11 @@
-# Wood Green (London) decision route
+# Wood Green (London) decision routes
 
-One "Decisions only" practice route from the Wood Green (London) test centre, beside Wood Green Crown Court, Woodhall
+Two "Decisions only" practice routes from the Wood Green (London) test centre, beside Wood Green Crown Court, Woodhall
 House, Lordship Lane, N22 5LF (DVSA's centre data as quoted in 2026; listed as current on gov.uk's "Check which driving
 test centres you can move your test to", updated 15 October 2026; the gov.uk centre finder not reachable from the build
-machine, *to recheck*). One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built
+machine, *to recheck*). Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built
 from OpenStreetMap data and the published evidence in `content/sources/pass2/wood-green-london-evidence.json`,
-November 2026. A practice route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The
+November and December 2026. Practice routes, not confirmed test routes. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The
 format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The test centre's car park is on the north side of Lordship Lane (A109, 20 mph), reached by a
@@ -16,7 +16,7 @@ ends back in the car park, right in from Lordship Lane. *To confirm: where tests
 intensivelessons.co.uk) name some 60 roads and 22 junctions, all likely; a local forum thread also names the way out on
 to Lordship Lane (its bus stop) and the Great Cambridge roundabout, but not as test accounts. Nothing is confirmed.
 
-## Lordship Lane and Tower Gardens (scene `wood-green-london-route-1`, 3.5 km)
+## Route 1: Lordship Lane and Tower Gardens (scene `wood-green-london-route-1`, 3.5 km)
 
 Out of the test centre left on to Lordship Lane, east over the signal crossing by Gladstone Avenue and ahead through
 the Boreham Road and The Roundway lights, pulling up and moving off past Walpole Road, left into Awlfield Avenue, ahead at
@@ -41,7 +41,7 @@ and move-off pair (3, 4). The area has no large give way roundabout within reach
 A406, 2.2 km north-east) is a signal-controlled gyratory over the A406. The nearest kind is the Waltheof Avenue
 roundabout (an island about 10 m across), which the evidence names; the file says so here.
 
-## Checker
+## Route 1: checker
 
 `node tools/centres/check_route.mjs wood-green-london-1`: passes.
 
@@ -63,7 +63,7 @@ Of the five, the pull-up counts only because its direction is given near the Tur
 placed at known junctions (1, 5, 6, 8). Kevelioc Road (219 m) is the only road on the route no source names, besides the
 way in.
 
-## Choices
+## Route 1: choices
 
 - **Lordship Lane** carries most of the route both ways: every listed route leaves and returns by it, and it gives the
   signal crossing, two sets of junction lights, bus stops and the pull-up on a main road.
@@ -80,6 +80,76 @@ way in.
   without a challenge (too close to the way out and the way in).
 - **Tottenham next door.** None of its roads (White Hart Lane, Weir Hall Road, Wilbury Way, the A10) is used.
 
+## Route 2: Station Road and Park Avenue (scene `wood-green-london-route-2`, 2.6 km)
+
+Out of the test centre right on to Lordship Lane, west over the zebra by Redvers Road, ahead at the High Road lights into
+Station Road, ahead at the Mayes Road mini-roundabout, right at the Park Avenue mini-roundabout into Park Avenue,
+pulling up and moving off past Ranelagh Road, right at the lights on to Bounds Green Road, right at the High Road lights
+on to High Road, left at the Lordship Lane lights, and east along Lordship Lane back to the test centre, left into it.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: the way out, right on to Lordship Lane | An orange car coming along Lordship Lane from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | Lordship Lane at the High Road lights, ahead into Station Road | Lights red, a pedestrian crossing just past the stop line | Interior mirror, stop; on green interior mirror, go |
+| 3 | Station Road at the Mayes Road mini-roundabout, ahead | A red car from Station Road ahead, coming round from the right into Mayes Road | Interior mirror, no signal; look right, give way; look right again, go |
+| 4 | Station Road at the Park Avenue mini-roundabout, right into Park Avenue | A black car coming down Park Avenue, from the right, going round to Station Road | Mirrors, signal right; look right, give way; look right again, go |
+| 5 | Pull up on Park Avenue, past Ranelagh Road | | Choose past Ranelagh Road, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | A cyclist coming up Park Avenue behind, past the car | Mirror and blind spot, wait; again, go |
+| 7 | Bounds Green Road at the High Road lights, right on to High Road (green) | A pedestrian crossing the start of High Road | Mirrors, signal right; give way to the pedestrian; look into High Road, go |
+| 8 | Lordship Lane, the zebra crossing by Redvers Road | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
+
+**The mix**: traffic lights (2, 7), a pedestrian crossing (8, and the crossing at the lights in 2), two
+mini-roundabouts (3, 4), emerging right (1), a right turn (7, at the lights, giving way to someone crossing the road
+turned into: High Road is a T here, so there is no oncoming traffic) and the pull-up and move-off pair (5, 6). **Not on
+this route**: a roundabout and emerging left (route 1 has both: the Waltheof Avenue roundabout, and leaving the test
+centre left). No large give way roundabout lies within reach on this side either.
+
+**Known junctions** (rule 3): 3 of 8: the test centre's way out (1), the High Road / Lordship Lane lights (2) and the
+Park Avenue mini-roundabout (4; the evidence records "two roundabouts" along Station Road at one point, which the
+checker puts at this one, so the Mayes Road mini-roundabout (3), the other of the two, is not counted).
+
+**Overlap** (rule 3): 88% of 2.6 km on likely roads (Lordship Lane 0.87 km, Station Road 0.65, Park Avenue 0.45,
+Bounds Green Road 0.37). Not named: High Road (0.22 km, the A105 between the two sets of lights; the evidence names its
+lights with Lordship Lane, not the road) and the test centre's own way.
+
+**The two routes together**: route 2 leaves the other way (right, west) and comes back from the west, turning left into
+the centre, where route 1 leaves left and comes back from the east turning right. They share only Lordship Lane between
+the way out and Redvers Road (driven, the zebra a challenge on route 2 only). 16 different scenarios.
+
+**Not copied.** The lists use Station Road, Park Avenue and Bounds Green Road from the old High Road side; no stretch
+runs in a list's order beyond what the roads force.
+
+## Route 2: checker
+
+`node tools/centres/check_route.mjs wood-green-london-2`: passes.
+
+```
+wood-green-london-2 (Wood Green: Station Road and Park Avenue): 2.6 km
+  On confirmed or likely roads: 88%
+  1. leave-test-centre            emerging-right             0 m  at Test centre way out on Lordship Lane
+  2. lordship-lights              lights                   362 m (+362)  at High Road / Lordship Lane lights
+  3. mayes-mini                   mini-roundabout          746 m (+384)
+  4. park-mini                    mini-roundabout         1103 m (+357)  at Station Road mini-roundabouts (Mayes Road, Park Avenue)
+  5. park-pull-up                 pull-up                 1406 m (+303)
+  6. park-move-off                move-off                1460 m (+54)
+  7. bounds-green-lights          lights+right-turn       1884 m (+424)
+  8. lordship-zebra               crossing                2394 m (+510)
+  At known junctions: 3 of 8
+  Mix: not on this route: roundabout, emerging-left
+```
+
+## Route 2: choices
+
+- **Why this route.** West of the test centre every way north or south off Lordship Lane is a short residential street
+  outside the evidence, so route 2 goes through the High Road lights (a junction of one-way pieces with crossings on
+  every arm) into Station Road, which the lists use with its two mini-roundabouts, and back by Park Avenue, Bounds Green
+  Road and High Road: a loop on main roads and bus routes, with two sets of lights, a signal crossing and a zebra.
+- **The Bounds Green Road lights** are taken on green: someone is crossing the start of High Road as the car comes to
+  turn into it (the Highway Code's rule 170), where route 1 has the red-light decision.
+- **Left out.** The Park Avenue signal crossing (180 m past the mini-roundabout) and the Park Avenue / Bounds Green
+  Road lights (driven: too close to the challenges either side), Mayes Road and Western Road south of Station Road (the
+  way back to High Road is by one-way streets), and the Wood Green gyratory's other arms.
+
 ## Found on the map
 
 - **The way in and the car park aisle are unnamed and short** (16 m and 14 m): the planner will not turn into a short
@@ -95,11 +165,23 @@ way in.
 - **The cyclist at the pull-up** came 2.07 m from the car centre to centre (the drive test asks over 2.2): the car pulls
   in 0.6 m (from 0.5) and the cyclist goes 1.9 m out round it (from 1.6), 2.4 m.
 
+- **Route 2: the High Road lights** at Lordship Lane are a set of one-way pieces round a small block, one signal set
+  with nine stop lines; Lordship Lane west of it runs straight into Station Road.
+- **Route 2: Park Avenue's last 20 m before Bounds Green Road** is a one-lane piece beside an island: turning right
+  out of it the car's middle crossed the island's corner. The line is kept 1.4 m left there.
+- **Route 2: the way in to the car park**: as route 1, the line is kept 1.6 m wide of the kerbed corner where the way
+  in turns into the aisle.
+
 ## Drives
 
 Not driven yet (the build machine was busy). To run:
 `ROUTES=wood-green-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`. The authoring rules part
 (`-t "as authored"`) passes.
+
+Route 2: `ROUTES=wood-green-london-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the
+authoring rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with
+Skip ahead), 4 minutes. Fixed on the way: the car's middle crossed the island at the end of Park Avenue turning right
+on to Bounds Green Road, and the kerbed corner in the car park (both lines moved, above).
 
 ## Open items
 
@@ -108,3 +190,4 @@ Not driven yet (the build machine was busy). To run:
 - The drives (as authored, traffic patterns 4 and 14, Skip ahead); then played in the app and every paused picture
   checked; then staging and the owner's drive.
 - Signal phases, give way markings and crossing positions are taken from the map, not surveyed.
+- Route 2: whether tests from the current site use Station Road and Park Avenue (the lists do).
