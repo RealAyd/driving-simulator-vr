@@ -1,6 +1,6 @@
 # Building a centre's decision route (batch 2 on)
 
-One helper per centre, **one route per centre** (the owner's decision), carrying the whole mix (ROUTE_TEMPLATE_RULES section 4). As the pilots (Salisbury, Sheffield (Middlewood Road), Morden) were built, with the tools that
+One helper per centre, **two routes per centre** (the owner's decision, 8 December 2026; route 2: ROUTE2_BUILD_BRIEF.md), carrying the whole mix (ROUTE_TEMPLATE_RULES section 4). As the pilots (Salisbury, Sheffield (Middlewood Road), Morden) were built, with the tools that
 came out of them. Read first, in this order:
 
 1. `content/packs/ROUTE_TEMPLATE_RULES.md` (the rules) and `EVIDENCE_PLAN.md` section 7 (**judgement comes first**:
