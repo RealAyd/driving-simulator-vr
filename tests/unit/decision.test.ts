@@ -117,7 +117,7 @@ describe('turn buttons',()=>{
       'morden-london-1:leave-test-centre','hendon-london-1:aerodrome-lights','morden-london-1:sutton-zebra',
       'morden-london-2:tudor-zebra','morden-london-2:beverley-roundabout','morden-london-2:churston-mini',
       'sheffield-middlewood-road-1:middlewood-crossing','sheffield-middlewood-road-1:leppings-lights',
-      'gillingham-1:bowater-roundabout','gillingham-1:sovereign-lights',
+      'gillingham-1:bowater-roundabout','gillingham-1:sovereign-lights','gillingham-2:twydall-zebra','gillingham-2:london-road-lights',
       'loughborough-1:beacon-roundabout',
       'isleworth-fleming-way-1:mogden-roundabout',
       'birmingham-garretts-green-1:radleys-crossing',

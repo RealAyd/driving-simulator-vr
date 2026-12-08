@@ -1,4 +1,4 @@
-# How the Gillingham route was built
+# How the Gillingham routes were built
 
 From the template rules (`../ROUTE_TEMPLATE_RULES.md`) and the evidence plan (`../EVIDENCE_PLAN.md`), by the steps in
 `tools/centres/README.md`, as the Morden pilot (`../morden-london/HOW_WE_BUILT_IT.md`). Judgement first: the evidence
@@ -25,12 +25,13 @@ What the map and the engine changed:
   roundabout (signal-controlled, five arms), or south to Hoath Lane. Everything the evidence names near the centre is
   beyond Bowaters, so the route goes through it, and comes back the same way.
 - **Two directions from Bowaters.** West: Sovereign Boulevard (the A2), Ito Way (the A289) and Featherby Road, all on
-  the lists. North and east: Twydall Lane, Beechings Way, Pump Lane and London Road, all on the lists. Two routes were
-  built and driven, one each way. With the owner's decision of one route per centre (from batch 2 on), the west one
-  was kept: it has seven of the nine kinds in the mix (all but the mini-roundabout, there being none on its roads),
-  where the north-east one (two mini-roundabouts, a zebra, the roundabout by Tesco, emerging right on to London Road)
-  had no emerging left and no right turn across oncoming traffic; and 78% of it is on evidence roads (the other 69%).
-  The north-east route's scene, route and paths were deleted; its design is in this file's history.
+  the lists. North and east: Twydall Lane, Beechings Way, Pump Lane and London Road, all on the lists. Each route takes
+  one, so they leave in different directions. Both were built and driven in November; with the owner's decision then of
+  one route per centre the west one was kept (seven of the nine kinds in the mix, 78% on evidence roads) and the
+  north-east one deleted. With two routes per centre (the owner's decision, 8 December 2026) the north-east one came
+  back from the repository's history as route 2, its road users renamed by colour as every route's were (no white or
+  silver cars), its text as Scenarios, and retuned for traffic (section 5). It has two mini-roundabouts, a zebra and
+  emerging right; route 1 has the emerging left and the right turn across oncoming traffic it lacks.
 - **Left out on judgement:** Hoath Way (confirmed), a 50 mph dual carriageway with no junction to decide at between
   Bowaters and Hoath Lane; the Hempstead Valley roundabouts (confirmed) 2.7 km south and Gillingham town (Canterbury
   Street, the Nelson Road junction, confirmed) 3 km north-west, each too far to share a scene with the centre and still
@@ -38,12 +39,13 @@ What the map and the engine changed:
 - **Featherby Road from the north.** From the A2 westbound it is a right turn across the eastbound carriageway with no
   gap; from Beechings Way it is a right turn through the central reservation (a real right turn across oncoming
   traffic), and at its south end a left turn on to the A2 at 40 mph (emerging left). Route 1 takes it that way.
-- **Emerging, which way.** Featherby Road on to Sovereign Boulevard is a left turn and the test centre's way out on to
-  Courteney Road a right turn (checked by heading along the planned line).
+- **Emerging, which way.** Featherby Road on to Sovereign Boulevard is a left turn, the test centre's way out on to
+  Courteney Road and Pump Lane on to London Road right turns (checked by heading along the planned line).
 
 ## 3. Build the scenes
 
-The scene `gillingham-route-1`: 2.4 km square, north-west of the centre (51.372446, 0.574838). The OpenStreetMap
+One scene per route: `gillingham-route-1` 2.4 km square, north-west of the centre (51.372446, 0.574838);
+`gillingham-route-2` 2.3 km square, north-east (51.370200, 0.585913). The OpenStreetMap
 download: 16 tiles, merged, then four fixes (`osm-patches.json`, explained in `ROUTES.md`): the Beechings Way central reservation gap's east
 end moved 5 m west, Courteney Road (two ways) read as a main road, and the ring of the roundabout by Tesco read as
 four lanes wide.
@@ -51,6 +53,7 @@ four lanes wide.
 ```
 python3 -I tools/centres/fetch_osm.py gillingham.osm 51.37110 0.57872 1600 4 --patches content/packs/gillingham/osm-patches.json
 node tools/scenes/build_scene.mjs gillingham-route-1 "Gillingham" 51.372446 0.574838 1200 gillingham.osm 51.365064,0.579944 51.365088,0.579513 31241841
+node tools/scenes/build_scene.mjs gillingham-route-2 "Gillingham" 51.370200 0.585913 1150 gillingham.osm 51.365064,0.579944 51.365088,0.579513 31241841
 ```
 
 ## 4. Plan the line, probe it, script the road users
@@ -58,12 +61,13 @@ node tools/scenes/build_scene.mjs gillingham-route-1 "Gillingham" 51.372446 0.57
 As Morden: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
 mini-roundabouts, give way ends and the parked cars along it by metres, and each road user's path generated on the
 scene's roads. Where the planner turned a road user off before the point it had to reach (into the test centre's way
-out, into Featherby Road), its path is the road's centreline offset into the left lane instead. The pull-up is where no car is parked
-on either kerb for 30 m behind and 40 m ahead (Featherby Road between Chilham Road and Elmfield).
+out, into Featherby Road), its path is the road's centreline offset into the left lane instead. The pull-ups are where no car is parked
+on either kerb for 30 m behind and 40 m ahead (Featherby Road between Chilham Road and Elmfield; Pump Lane, with none
+parked).
 
 ## 5. Drive it headless
 
-`ROUTES=gillingham-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: the route with the right answers,
+`CENTRE=gillingham npx vitest run tests/unit/decisionDrive.centre.test.ts`: both routes with the right answers,
 without traffic, with 30 background road users in two patterns (4 and 14), and with Skip ahead. Tuning on the way:
 
 | Found | Fix |
@@ -78,6 +82,8 @@ without traffic, with 30 background road users in two patterns (4 and 14), and w
 | With traffic (pattern 14), a car turning into The Chase touched the car on Featherby Road | The emerge's direction given earlier (220 m before the end of the road), so the ends of The Chase and Hanway are kept clear from further back |
 | With traffic, the blue van following the car to its pull-up was already past its point when the car stopped | Its point moved 4 m on (still behind the car, about to pass) |
 | With traffic, the car easing round a car parked on Courteney Road on the way back met a car coming the other way | Courteney Road read as a main road (step 3): no kerb parking |
+| Route 2, with traffic (pattern 14), a car going round the Goudhurst Road mini-roundabout was on it as the car came up | The direction given 65 m earlier on Goudhurst Road, so traffic is kept off the mini-roundabout from further back |
+| Route 2, with traffic (pattern 14), moving off on Pump Lane, a car coming the other way turned into Begonia Avenue behind the grey car and stood across the car's lane | The mouth of Begonia Avenue kept quiet from the move-off until the car is past it |
 
 Results are in the build report.
 

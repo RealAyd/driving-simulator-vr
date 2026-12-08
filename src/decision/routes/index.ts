@@ -14,6 +14,7 @@ import {HENDON_ROUTE_1} from './hendonRoute1';
 import {ISLEWORTH_ROUTE_1} from './isleworthRoute1';
 import {LOUGHBOROUGH_ROUTE_1} from './loughboroughRoute1';
 import {GILLINGHAM_ROUTE_1} from './gillinghamRoute1';
+import {GILLINGHAM_ROUTE_2} from './gillinghamRoute2';
 import {GRANTHAM_ROUTE_1} from './granthamRoute1';
 import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
@@ -47,7 +48,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,MORDEN_ROUTE_1,MORDEN_ROUTE_2,
   SHEFFIELD_MIDDLEWOOD_ROUTE_1,SHEFFIELD_MIDDLEWOOD_ROUTE_2,
   LOUGHBOROUGH_ROUTE_1,ISLEWORTH_ROUTE_1,
-  GILLINGHAM_ROUTE_1,
+  GILLINGHAM_ROUTE_1,GILLINGHAM_ROUTE_2,
   HENDON_ROUTE_1,
   GRANTHAM_ROUTE_1,
   CHESTERFIELD_ROUTE_1,
