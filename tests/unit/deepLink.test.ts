@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {nextRoute,PRACTICE_FOCUS,resolveDeepLink} from '../../src/app/deepLink';
+import {focusOf,nextRoute,PRACTICE_FOCUS,resolveDeepLink} from '../../src/app/deepLink';
 import {DECISION_ROUTES} from '../../src/decision/routes';
 import {CHAPTERS} from '../../src/lessons/chapters';
 import {TEST_CENTRES} from '../../src/ui/areaSearch';
@@ -54,5 +54,20 @@ describe('links straight into training',()=>{
     expect(nextRoute(routes,'brentwood-1')).toBe('brentwood-2');
     expect(nextRoute(routes,'brentwood-2')).toBeNull();
     expect(nextRoute(routes,'bodmin-1')).toBeNull();
+  });
+});
+
+describe('focusOf: the /practice/ slug Practical gets for a drill or lesson',()=>{
+  it('the app\'s focus value when one names it, else its chapter\'s, else its own id; every one opens again',()=>{
+    expect(focusOf('drill:moving-off')).toBe('moving-off');
+    expect(focusOf('lesson:traffic-lights')).toBe('traffic-lights');
+    expect(focusOf('manoeuvre:emergency-stop')).toBe('emergency-stop');
+    expect(focusOf('lesson:nothing-like-this')).toBe(undefined);
+    for(const c of CHAPTERS)for(const i of c.items){
+      const key=i.kind==='lesson'?`lesson:${i.id}`:i.kind==='drill'?`drill:${i.exercise}`:`manoeuvre:${i.manoeuvre}`;
+      const f=focusOf(key)!;
+      expect(f,key).toMatch(/^[a-z0-9][a-z0-9-]*$/);
+      expect(resolveDeepLink(`/practice/${f}`,[],[]),key).not.toBe(null);
+    }
   });
 });

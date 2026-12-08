@@ -1,4 +1,4 @@
-import type {Drive,DriveResult,Mode} from './store.js';
+import type {Drive,DriveAbout,DriveResult,Mode} from './store.js';
 
 /**
  * A learner's profile, from their own finished drives: how many of each kind, the last few with how they went, their
@@ -28,8 +28,20 @@ export function cleanResult(raw:unknown):DriveResult|undefined{
       return label?[{label,driving:n(x['driving'],99)??0,serious:n(x['serious'],99)??0,dangerous:n(x['dangerous'],99)??0}]:[];
     });
   }
+  const a=r['about'] as Record<string,unknown>|undefined;
+  if(a&&typeof a==='object'&&ABOUT_MODES.includes(a['mode'] as DriveAbout['mode'])){
+    const about:DriveAbout={mode:a['mode'] as DriveAbout['mode']};
+    const focus=text(a['focus'],60),centre=text(a['centre'],60),route=text(a['route'],60);
+    if(focus&&/^[a-z0-9][a-z0-9-]*$/.test(focus))about.focus=focus;
+    if(centre)about.centre=centre;
+    if(route)about.route=route;
+    if(LEVELS.includes(a['level'] as NonNullable<DriveAbout['level']>))about.level=a['level'] as DriveAbout['level'];
+    out.about=about;
+  }
   return Object.keys(out).length?out:undefined;
 }
+const ABOUT_MODES:readonly DriveAbout['mode'][]=['test','drill','scenario','free'];
+const LEVELS:readonly NonNullable<DriveAbout['level']>[]=['easy','standard','test'];
 
 export interface Profile{
   totals:Record<Mode,number>&{minutes:number};

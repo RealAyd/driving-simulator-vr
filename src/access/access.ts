@@ -29,7 +29,9 @@ type Me=({signedIn:false}|{signedIn:true;id:string;email:string|null;balance:num
 export type PaidDrive={id:string};
 /** How a finished drive went, for the learner's profile (the server keeps it with the drive). */
 export interface DriveSummary{seconds:number;test?:{passed:boolean;driving:number;serious:number;dangerous:number;finished:boolean};
-  lesson?:{title:string;good:number;improve:number};areas?:Array<{label:string;driving:number;serious:number;dangerous:number}>}
+  lesson?:{title:string;good:number;improve:number};areas?:Array<{label:string;driving:number;serious:number;dangerous:number}>;
+  /** What kind of drive it was, for Practical's readiness score (server/src/simResults.ts). */
+  about?:{mode:'test'|'drill'|'scenario'|'free';focus?:string;centre?:string;route?:string;level?:'easy'|'standard'|'test'}}
 /**
  * What the account screen is for: the account itself; signing up once the free try of a kind is used ("save your
  * progress", then the drive carries on); or the paywall, the packs from the Starter Pass up.

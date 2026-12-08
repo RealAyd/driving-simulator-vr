@@ -1,4 +1,5 @@
 import {NotLinkedError,PRACTICAL_ID,type PracticalApi} from './practical.js';
+import type {PracticalResult,SendAnswer} from './simResults.js';
 
 /**
  * The live Practical client (Release 2), for the PROPOSED contract (RealAyd/Driving-Practice,
@@ -12,6 +13,8 @@ import {NotLinkedError,PRACTICAL_ID,type PracticalApi} from './practical.js';
  *   → {practicalAccountId}, service-authenticated (the Premium credential).
  * - Entitlement: POST <base>/api/integrations/simulator/entitlement {practicalAccountId} → PracticalEntitlement,
  *   service-authenticated (the Premium credential; scope simulator.premium.read). Checked by parseEntitlement.
+ * - Results: POST <base>/api/integrations/simulator/results PracticalResult → 201 stored, 200 stored before, 400/422 not
+ *   taken, 404 not linked, service-authenticated (the Premium credential). Agreed 8 December 2026 (simResults.ts).
  * - Test-centre requests: GET <base>/api/integrations/simulator/centre-demand → [{centre, area, requests, firstAt,
  *   lastAt}], its own credential (scope simulator.centre-demand.read). Sanitised again by cleanDemand.
  *
@@ -71,6 +74,16 @@ export class HttpPracticalApi implements PracticalApi{
     const r=await this.call('GET','/api/integrations/simulator/centre-demand',this.o.demandToken);
     if(!Array.isArray(r))throw new Error('Practical: malformed test-centre answer');
     return r;
+  }
+
+  async sendResult(r:PracticalResult):Promise<SendAnswer>{
+    let res:Response;
+    try{
+      res=await this.fetch(`${this.base}/api/integrations/simulator/results`,{method:'POST',redirect:'error',signal:AbortSignal.timeout(this.o.timeoutMs??5000),
+        headers:{Authorization:`Bearer ${this.o.premiumToken}`,Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(r)});
+    }catch(e){return {unreachable:e instanceof Error&&e.name==='TimeoutError'?'timeout':'network'}}
+    const detail=await res.json().then((b:unknown)=>(b as {detail?:unknown}|null)?.detail,()=>undefined);
+    return {status:res.status,...(typeof detail==='string'?{detail}:{})};
   }
 
   /** One request: JSON in and out, the credential in the header, a time limit; any failure throws (never grants). */

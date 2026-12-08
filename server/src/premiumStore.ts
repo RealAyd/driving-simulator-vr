@@ -1,5 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {MongoServerError,type Db} from 'mongodb';
+import type {QueuedResult} from './simResults.js';
 
 /**
  * What Practical Premium keeps, apart from the simulator's accounts and ledger (which it never changes): the link
@@ -42,6 +43,13 @@ export interface PremiumStore{
   checkCounts(since:Date):Promise<Record<'confirmed'|'inactive'|'error',number>>;
   /** How many accounts are linked now. */
   linkCount():Promise<number>;
+  /** A result for Practical, queued once per drive (false: it was queued before). */
+  queueResult(q:QueuedResult):Promise<boolean>;
+  /** Results due to be sent now, oldest first. */
+  dueResults(now:Date,limit:number):Promise<QueuedResult[]>;
+  updateResult(id:string,patch:Partial<QueuedResult>):Promise<void>;
+  /** For the admin hub: results queued since a moment, by state. */
+  resultCounts(since:Date):Promise<Partial<Record<QueuedResult['state'],number>>>;
 }
 
 export class MemoryPremiumStore implements PremiumStore{
@@ -74,6 +82,18 @@ export class MemoryPremiumStore implements PremiumStore{
     return n;
   }
   async linkCount(){return this.links.length}
+  private readonly results=new Map<string,QueuedResult>();
+  async queueResult(q:QueuedResult){if(this.results.has(q.id))return false;this.results.set(q.id,structuredClone(q));return true}
+  async dueResults(now:Date,limit:number){
+    return [...this.results.values()].filter(q=>q.state==='pending'&&q.nextAt.getTime()<=now.getTime())
+      .sort((a,b)=>a.nextAt.getTime()-b.nextAt.getTime()).slice(0,limit).map(q=>structuredClone(q));
+  }
+  async updateResult(id:string,patch:Partial<QueuedResult>){const q=this.results.get(id);if(q)Object.assign(q,structuredClone(patch))}
+  async resultCounts(since:Date){
+    const n:Partial<Record<QueuedResult['state'],number>>={};
+    for(const q of this.results.values())if(q.queuedAt.getTime()>=since.getTime())n[q.state]=(n[q.state]??0)+1;
+    return n;
+  }
 }
 
 type Doc<T>=Omit<T,'id'>&{_id:string};
@@ -83,6 +103,7 @@ export class MongoPremiumStore implements PremiumStore{
   private get states(){return this.db.collection<LinkState&{_id:string}>('practical_link_states')}
   private get log(){return this.db.collection<Doc<EntitlementCheck>>('entitlement_checks')}
   private get events(){return this.db.collection<{_id:string;until:Date}>('practical_notice_events')}
+  private get results(){return this.db.collection<Doc<QueuedResult>>('practical_results')}
   async indexes(){
     // One Practical account to one simulator account, both ways.
     await this.links.createIndex({practicalAccountId:1},{unique:true});
@@ -90,6 +111,8 @@ export class MongoPremiumStore implements PremiumStore{
     await this.log.createIndex({accountId:1,at:-1});
     await this.log.createIndex({at:-1});
     await this.events.createIndex({until:1},{expireAfterSeconds:0});
+    await this.results.createIndex({state:1,nextAt:1});
+    await this.results.createIndex({queuedAt:-1});
   }
   async link(l:PracticalLink){
     // (Replaced whole on a relink: the unique index refuses, as 'taken', a Practical account linked to another account.)
@@ -128,4 +151,18 @@ export class MongoPremiumStore implements PremiumStore{
     return n;
   }
   async linkCount(){return this.links.countDocuments({})}
+  async queueResult(q:QueuedResult){
+    const {id,...rest}=q;
+    try{await this.results.insertOne({_id:id,...rest});return true}
+    catch(e){if(e instanceof MongoServerError&&e.code===11000)return false;throw e}
+  }
+  async dueResults(now:Date,limit:number){
+    return (await this.results.find({state:'pending',nextAt:{$lte:now}},{sort:{nextAt:1},limit}).toArray()).map(({_id,...rest})=>({...rest,id:_id}) as QueuedResult);
+  }
+  async updateResult(id:string,patch:Partial<QueuedResult>){const {id:_,...set}=patch;await this.results.updateOne({_id:id},{$set:set})}
+  async resultCounts(since:Date){
+    const n:Partial<Record<QueuedResult['state'],number>>={};
+    for(const r of await this.results.aggregate<{_id:QueuedResult['state'];n:number}>([{$match:{queuedAt:{$gte:since}}},{$group:{_id:'$state',n:{$sum:1}}}]).toArray())n[r._id]=r.n;
+    return n;
+  }
 }

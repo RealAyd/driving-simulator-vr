@@ -1,4 +1,5 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
+import type {PracticalResult,SendAnswer} from './simResults.js';
 
 /**
  * The Practical backend, as the simulator's server sees it. PROPOSED: follows the draft contract
@@ -44,6 +45,8 @@ export interface PracticalApi{
   entitlement(practicalAccountId:string):Promise<unknown>;
   /** New "Request my test centre" demand, sanitised by Practical. */
   centreDemand():Promise<unknown[]>;
+  /** One simulator result for Practical's readiness score (simResults.ts): Practical's answer; never throws. */
+  sendResult(r:PracticalResult):Promise<SendAnswer>;
 }
 
 /** How old Practical's answer may be (ms), and how far ahead of the simulator's clock it may say it was made. */
@@ -166,6 +169,9 @@ export class MockPracticalApi implements PracticalApi{
   readonly accounts=new Map<string,MockGrant[]|'error'|{raw:unknown}>();
   demand:unknown[]=[];
   calls=0;
+  /** Results received (by resultId, the first copy kept), and answers to give instead, in order, for tests. */
+  readonly results=new Map<string,PracticalResult>();
+  answers:SendAnswer[]=[];
   constructor(private readonly now:()=>Date=()=>new Date()){}
   /** Local fakes: the mock's own consent page (http.ts, dev fakes only). */
   authorizeUrl(p:{state:string;codeChallenge:string;redirectUri:string}){
@@ -201,4 +207,12 @@ export class MockPracticalApi implements PracticalApi{
     return mockResolve(a??[],this.now());
   }
   async centreDemand(){return this.demand}
+  async sendResult(r:PracticalResult):Promise<SendAnswer>{
+    const given=this.answers.shift();
+    if(given)return given;
+    if(!this.accounts.has(r.practicalAccountId))return {status:404,detail:'Not linked'};
+    if(this.results.has(r.resultId))return {status:200};
+    this.results.set(r.resultId,structuredClone(r));
+    return {status:201};
+  }
 }

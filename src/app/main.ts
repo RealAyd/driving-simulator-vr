@@ -62,7 +62,7 @@ import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
 import {placeToGeo,type Geo} from '../preview/geo';
 import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
-import {chapterPage,deepLinkPath,nextRoute,resolveDeepLink,type DeepLink} from './deepLink';
+import {chapterPage,deepLinkPath,focusOf,nextRoute,resolveDeepLink,type DeepLink} from './deepLink';
 import {showRecentToast} from '../access/recent';
 import {fullScreenNow,installed,portraitTouch,preferLandscape,setUpFullscreen} from '../ui/fullscreen';
 import {Assessor} from '../assessment/assessor';
@@ -136,7 +136,7 @@ import type {Controls} from '../vehicle/kinematics';
 import {VIEWER_PROFILES,estimatedScreenWidthMm,type ScreenInfo} from '../xr/viewerProfiles';
 import {EventLog} from './eventLog';
 import {Session} from './session';
-import {Access,type PaidDrive} from '../access/access';
+import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
 import {AdaptiveScale} from '../engine/renderScale';
@@ -1205,7 +1205,15 @@ export async function boot():Promise<void>{
       session.to('finished');
       // Counted as completed only when it was (an exit part-way, a crash or running out of time is not).
       // (With how it went, for the learner's profile: the verdict and faults, the lesson's marks, the mark sheet's areas.)
-      paidAccess.report(paidDrive,outcome==='completed'?'completed':'ended',outcome,{seconds:Math.round(result.durationSeconds),
+      // (What kind of drive it was, for Practical's readiness score: public names only, a test centre's only when it is one.)
+      const placeName=locations.get(scenarios.get(result.scenarioId)?.locationId??'')?.name??'';
+      const centre=TEST_CENTRES.find(t=>t.name===placeName||t.name.replace(/ \(.*\)$/,'')===placeName)?.name;
+      const lessonDone=result.lesson?LESSONS.find(x=>x.number===result.lesson!.number):undefined;
+      const focus=drillKey?focusOf(`drill:${drillKey}`):lessonDone?focusOf(lessonDone.id==='manoeuvres'&&chosenManoeuvre?`manoeuvre:${chosenManoeuvre}`:`lesson:${lessonDone.id}`):undefined;
+      const about:DriveSummary['about']=decided&&decisionAsked?{mode:'scenario',route:decisionAsked.title,...(routeCentre(decisionAsked.id)?{centre:routeCentre(decisionAsked.id)!}:{})}
+        :result.mockTest?{mode:'test',level:difficulty,...(centre?{centre}:{})}
+        :drillKey||lessonDone?{mode:'drill',...(focus?{focus}:{})}:{mode:'free'};
+      paidAccess.report(paidDrive,outcome==='completed'?'completed':'ended',outcome,{seconds:Math.round(result.durationSeconds),about,
         ...(result.mockTest?{test:result.mockTest}:{}),
         ...(result.lesson?{lesson:{title:result.lesson.title,good:result.lesson.good,improve:result.lesson.improve}}:{}),
         ...(result.findings.length?{areas:markSheet(result.findings)}:{})});

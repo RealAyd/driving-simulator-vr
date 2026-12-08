@@ -53,6 +53,8 @@ export interface Config{
    * lists scenario ids open first to verified Premium; PRACTICAL_CHALLENGES_GA=1 opens them to everyone.
    */
   practicalPremium:{premiumFirst:string[];generalAvailability:boolean;noticeSecret:string|null;
+    /** PRACTICAL_RESULTS=1: linked learners' finished drives go to Practical's readiness score (off by default). */
+    results:boolean;
     /** The live Practical (practicalClient.ts); null: the local mock (local fakes only). */
     live:{base:string;clientId:string;premiumToken:string;demandToken:string|null}|null}|null;
 }
@@ -108,7 +110,7 @@ export function loadConfig(env:NodeJS.ProcessEnv=process.env):Config{
       .map(p=>devFakes&&!p.links.test?{...p,links:{...p.links,test:`https://buy.stripe.com/test_dev_${p.id}`}}:p),
     devFakes,
     practicalPremium:premiumOn?{premiumFirst:(env['PRACTICAL_PREMIUM_FIRST']??'').split(',').map(s=>s.trim()).filter(Boolean),
-      generalAvailability:env['PRACTICAL_CHALLENGES_GA']==='1',noticeSecret:env['PRACTICAL_NOTICE_SECRET']||null,
+      generalAvailability:env['PRACTICAL_CHALLENGES_GA']==='1',noticeSecret:env['PRACTICAL_NOTICE_SECRET']||null,results:env['PRACTICAL_RESULTS']==='1',
       live:live?{base:env['PRACTICAL_API_BASE']!,clientId:env['PRACTICAL_CLIENT_ID']!,premiumToken:env['PRACTICAL_PREMIUM_TOKEN']!,
         demandToken:env['PRACTICAL_DEMAND_TOKEN']||null}:null}:null
   };

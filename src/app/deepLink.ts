@@ -58,6 +58,18 @@ function practice(name:string):DeepLink|null{
   return item(`lesson:${name}`)??item(`drill:${name}`)??item(`manoeuvre:${name}`);
 }
 
+/**
+ * The /practice/<focus> slug for a lesson, drill or manoeuvre (`lesson:<id>`, `drill:<exercise>`,
+ * `manoeuvre:<kind>`), for Practical's readiness score: the app's focus value that opens it, else its chapter's, else
+ * its own id (which /practice/ opens too).
+ */
+export function focusOf(key:string):string|undefined{
+  const named=(v:string)=>Object.entries(PRACTICE_FOCUS).find(([,x])=>x===v)?.[0];
+  const c=CHAPTERS.find(x=>x.items.some(i=>(i.kind==='lesson'?`lesson:${i.id}`:i.kind==='drill'?`drill:${i.exercise}`:`manoeuvre:${i.manoeuvre}`)===key));
+  if(!c)return undefined;
+  return named(key)??named(`chapter:${c.id}`)??named(`page:${c.id}`)??key.slice(key.indexOf(':')+1);
+}
+
 /** Opens the chapter's page (a list to choose from) rather than its next item. */
 export const chapterPage=(focus:string)=>PRACTICE_FOCUS[focus]?.startsWith('page:')??false;
 

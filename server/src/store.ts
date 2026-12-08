@@ -112,7 +112,12 @@ export interface DriveResult{
   test?:{passed:boolean;driving:number;serious:number;dangerous:number;finished:boolean};
   lesson?:{title:string;good:number;improve:number};
   areas?:Array<{label:string;driving:number;serious:number;dangerous:number}>;
+  /** What kind of drive it was, for Practical's readiness score (simResults.ts). */
+  about?:DriveAbout;
 }
+/** A Scenarios run, a mock test (and its level), a drill or lesson (its /practice/<focus>), or a free drive; the test
+ * centre and route by their public names. */
+export interface DriveAbout{mode:'test'|'drill'|'scenario'|'free';focus?:string;centre?:string;route?:string;level?:'easy'|'standard'|'test'}
 
 export type DriveStatus='started'|'loaded'|'failed'|'completed'|'ended'|'unpaid';
 export const DRIVE_OUTCOMES=['completed','collision','left-route','time-limit','abandoned'] as const;
