@@ -108,3 +108,34 @@ Played in the app and every paused picture checked (camera angles are first choi
 drive. Shared changes for the app (a button in `sim/index.html`, the centre's name in `src/decision/routeCentres.ts`,
 the sources in `public/legal/credits.html`) are listed in the build report; every direction used already has a voice
 clip on another route.
+
+## Route 2 (8 December 2026)
+
+When the owner gave every centre two routes, route 2 was built by `../ROUTE2_BUILD_BRIEF.md`, the same steps as above.
+
+**Choose.** The way out is fixed (Belmore Way and the Raynesway Park roundabout), so route 2 differs from Raynesway
+Island on: west by London Road, Brighton Road and Radford Street (the Bembridge Drive and Bracknell Drive estate,
+named in route 1's notes as a second route's, lies south of route 1's loop and would have shared its roads), round by
+the Radford Street mini-roundabout, Benson Street and Coleman Street to the Harvey Road / Coleman Street lights (the
+known junction route 1 could not reach), and back east along Harvey Road. A first plan went west along Harvey Road and
+right into Coleman Street: the map's one-way carriageways at the lights do not allow it, so the loop runs the other way.
+Blue Peter Island from Harvey Road was tried as a roundabout challenge: the way to Shardlow Road is a slip road off the
+ring, so the challenge there is the signal crossing on its Harvey Road arm.
+
+**Scene.** The same download (the one map fix applied), built round the route:
+
+```
+node tools/scenes/build_scene.mjs derby-alvaston-route-2 "Derby (Alvaston)" 52.89711 -1.43530 850 derby-p.osm 52.902425,-1.430086 52.902658,-1.429446 609498722,609498725
+```
+
+**Line, probe, road users.** As route 1. The van on Belmore Way, the grey car on Radford Street and the blue car on
+Benson Street are planned on the scene's roads; the van starts 20 m from the dead end (the planner finds no way from its
+very end). The grey car, planned with the car pulled up as a parked car, still passed 2.3 m from its middle, so its path
+is eased 1 m further out past the car (3.4 m). The pedestrians walk straight lines across the crossings.
+
+**Drive.** Found with single drives (`decisionDrive.ts`'s `drive`):
+
+| Found | Fix |
+|---|---|
+| At the Blue Peter Island crossing the car had all but stopped before the pedestrian reached their point (the "on the move" picture came at 1.3 m/s) | The pedestrian set going 50 m earlier, with the direction |
+| With Skip ahead and traffic (first test run: 5 of 6 passed), a bus coming out of Bower Street met the car turning in from Brighton Road (0.2 m) | Bower Street kept quiet from Raynesway Island until the car is through it (`quietUntil`), its circles clear of Brighton Road itself: a first circle over Brighton Road's mouth held traffic there, and the car stood 69 s behind it |
