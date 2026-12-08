@@ -35,6 +35,7 @@ import {DURHAM_ROUTE_1} from './durhamRoute1';
 import {HERNE_BAY_ROUTE_1} from './herneBayRoute1';
 import {PONTEFRACT_ROUTE_1} from './pontefractRoute1';
 import {SIDCUP_ROUTE_1} from './sidcupRoute1';
+import {SIDCUP_ROUTE_2} from './sidcupRoute2';
 import {BODMIN_ROUTE_1} from './bodminRoute1';
 import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
@@ -70,6 +71,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   HERNE_BAY_ROUTE_1,
   PONTEFRACT_ROUTE_1,
   SIDCUP_ROUTE_1,
+  SIDCUP_ROUTE_2,
   BODMIN_ROUTE_1,
   COLCHESTER_ROUTE_1,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,

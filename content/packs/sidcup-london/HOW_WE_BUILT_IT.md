@@ -1,4 +1,4 @@
-# How the Sidcup route was built
+# How the Sidcup routes were built
 
 Batch 6, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the earlier batches
 (`../preston/HOW_WE_BUILT_IT.md`, `../kettering/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section
@@ -93,8 +93,58 @@ left corners over the pavement), so the cyclist passes 2.3 m from the car's midd
 | With traffic (patterns 4 and 14, and with Skip ahead), the car stood for good at the Bexley Lane end of Rectory Lane, face to face with a background car: 760 m of Rectory Lane is a single track on the map (`lanes=1`, 3.2 m in the scene), with no room to meet | The single track is kept quiet from the Foots Cray lights until the car is out of it (`quietUntil` on the lights challenge, 14 circles along the lane); the mini-roundabout's direction is given 20 m later, clear of the Bexley Lane junction |
 | With traffic (pattern 14), turning left off North Cray Road into St James Way (5.5 m wide), the car's front swung within 0.09 m of a car waiting at the give way line. A first fix, the line moved 0.7 m to the left round the corner, put the car's middle over the corner's pavement (offRoad, at (792.3, -263.2)) | The line left as planned; the end of St James Way is kept quiet until the car is round the corner (`quietUntil` on the roundabout challenge, one circle), as Enfield's Innova Way end is |
 
+## Route 2 (December 2026)
+
+Built by `../ROUTE2_BUILD_BRIEF.md` (the owner's decision: two routes per centre), the same way as route 1, with the
+same evidence and the same three map fixes.
+
+**Choosing.** Route 1 leaves left and goes east and north (Ruxley Corner, the North Cray estate, Rectory Lane). Route 2
+leaves right, towards Foots Cray, and goes south: the lists' other big roundabout, Crittall's Corner, is 700 m down Cray
+Road from the Foots Cray lights, and south of it Sevenoaks Way, Midfield Way, Bostall Road and Valley Road are all on
+the lists. The way back comes along Edgington Way to Ruxley Corner from the other side, so the route ends with a right
+turn into the centre where route 1 ends with a left turn.
+
+**Scene.** The same download (`fetch_osm.py`, half 1400 m, 4 x 4 tiles, the fixes applied), the scene 1.5 km square
+centred 325 m west and 700 m south of the postcode's point:
+
+```
+python3 -I tools/centres/fetch_osm.py wide.osm 51.41939 0.1226 1400 4 --patches content/packs/sidcup-london/osm-patches.json
+node tools/scenes/build_scene.mjs sidcup-london-route-2 "Sidcup (London)" 51.413102 0.117921 750 wide.osm 51.418644,0.122715 51.418537,0.123018 7954471,189950831,37248795
+```
+
+175 roads, two mini-roundabouts, one zebra, seven signal crossings, four sets of lights. Route 1's coordinates move to
+route 2's scene by (+310, -780).
+
+**What the map changed.**
+
+- **Crittall's Corner** has the Sidcup By-pass on a bridge over it (level 1 on the map, so it is not a junction) and
+  lights only where the by-pass's westbound slip road joins the ring and on the ring just before it. The car's way in
+  from Cray Road and round the east and south sides has none; the black car starts just past the slip road's lights.
+- **Cray Road's last 120 m before the roundabout** is a one-lane one-way piece that widens to three lanes at the give way
+  line: the car's planned line took the far lane early, over the kerb (the first drive ran off the road there). The
+  line is kept 2.2 m to the left there (`shifts`).
+- **Sevenoaks Way's two halves** taper into one point on the map just north of Midfield Way (both one-way ways end at
+  the same node), so for 60 m the two directions' lanes overlap. The car turns right there without a challenge, and the
+  way back past it is kept quiet (below).
+- **The test centre's way in** is a 2.8 m service road: turning right into it from Maidstone Road, the car swung wide
+  over the outside kerb, then (with the line moved in too far) over the island between the way in and the way out. The
+  line is kept 0.75 m to the right through the mouth.
+
+**Road users.** Lane paths planned on the scene's roads, as route 1: the orange car along Maidstone Road from Ruxley
+Corner, the black car off the slip road round Crittall's Corner's north side to Edgington Way, the green car up Sandy
+Lane round Ruxley Corner to North Cray Road, the grey car along Maidstone Road from Foots Cray; the cyclist is the
+car's lane on Midfield Way eased 1.8 m out (2.3 m from the car's middle at the kerb, pulled in 0.5 m); the pedestrian
+crosses the Sevenoaks Way signal crossing from the island.
+
+**Drives** (`ROUTES=sidcup-london-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`):
+
+| Found | Fix |
+|---|---|
+| Without traffic, the car ran over the kerb on Cray Road's one-lane piece before Crittall's Corner, cut the corner turning left out of Midfield Way, and ran over the kerb turning right into the way in | The line kept 2.2 m left on Cray Road, 0.5 m right out of Midfield Way, 0.75 m right into the way in |
+| With traffic (pattern 4), a car coming out of Cornwall Drive met the car on Sevenoaks Way; (pattern 14) the car stood for good at the Midfield Way junction, where the two halves of Sevenoaks Way meet at one point, and a car crept past it within 0.3 m at the Bostall Road mini-roundabout | The way back from the move-off to Crittall's Corner (the Bostall Road mini-roundabouts, Valley Road, the Midfield Way junction, Sevenoaks Way past Cornwall Drive) kept quiet until the car is at Crittall's Corner (`quietUntil` on the move-off, 16 circles); Skip ahead is not offered on that stretch |
+
 ## Still to do
 
-Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
+Both routes: played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`) are listed
 in the build report; every direction used already has a voice clip on another route.
