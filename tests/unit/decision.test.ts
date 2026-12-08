@@ -120,6 +120,7 @@ describe('turn buttons',()=>{
       'gillingham-1:bowater-roundabout','gillingham-1:sovereign-lights',
       'loughborough-1:beacon-roundabout',
       'isleworth-fleming-way-1:mogden-roundabout',
+      'isleworth-fleming-way-2:bridge-road-mini','isleworth-fleming-way-2:london-road-zebra',
       'birmingham-garretts-green-1:radleys-crossing',
       'grantham-somerby-1:harrowby-zebra',
       'chesterfield-1:highfield-crossing',

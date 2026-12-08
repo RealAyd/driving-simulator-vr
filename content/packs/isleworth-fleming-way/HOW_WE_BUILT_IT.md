@@ -86,3 +86,33 @@ traffic, 15 with):
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the voice clips for new directions, the sources in
 `public/legal/credits.html`) are listed in the build report.
+
+## Route 2 (8 December 2026)
+
+When the owner gave every centre two routes, route 2 was built by `../ROUTE2_BUILD_BRIEF.md`, the same steps as above.
+
+**Choose.** A different drive from the same way out: left out of Fleming Way (route 1 turns right), west along Worton
+Road to the Bridge Road mini-roundabout and north up Bridge Road, the first version's dropped direction. Known junctions
+that suit a scenario on the way: the Worton Road / Bridge Road mini-roundabout and the London Road / Bridge Road lights;
+the third is the Worton Road / Twickenham Road lights on the way home, from the Twickenham Road side (route 1 uses the
+Worton Road side). The emerging right turn took the most finding: London Road's side roads all come out the wrong way
+for a loop home, and Linkfield Road's end on London Road is one way out, so the route goes down St. John's Road and
+comes back up to Linkfield Road by the Grainger Road mini-roundabout, then out of Linkfield Road right on to Twickenham
+Road. The crossing is the zebra on London Road by Thornbury Road (the one by Star Road is 200 m after the lights).
+
+**Scene.** The same download (no new map fixes), built round the route:
+
+```
+node tools/scenes/build_scene.mjs isleworth-fleming-way-route-2 "Isleworth (Fleming Way)" 51.47101 -0.33912 1000 isleworth.osm 51.466834,-0.336369 51.467202,-0.336456 1379295298,5217117
+```
+
+**Line, probe, road users.** As route 1. Each road user's path planned on the scene's roads; the grey car on St. John's
+Road planned with the car pulled up as a parked car, so it passes with room (2.5 m between their middles). The car
+coming from the right at the way out is Worton Road's westbound lane; the blue car comes down Bridge Road and turns
+right round the mini-roundabout across the car's way; the black car and the green car come north up Twickenham Road.
+
+**Drive.** Found with a single drive (`decisionDrive.ts`'s `drive`):
+
+| Found | Fix |
+|---|---|
+| Turning left into Fleming Way at the end, the car's middle went over the kerb | Its line kept 1 m right round the corner (a `shift`) |
