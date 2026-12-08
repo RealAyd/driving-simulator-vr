@@ -1,4 +1,4 @@
-# How the Upton route was built
+# How the Upton routes were built
 
 Batch 4, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 3 routes
 (`../tottenham/HOW_WE_BUILT_IT.md`, `../chesterfield/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md`
@@ -77,3 +77,27 @@ drive without traffic (`decisionDrive.ts`'s `drive`, under a minute):
 After the tuning all six checks pass. Still to do: played in the app and every paused picture checked (camera angles are first choices),
 then staging and the owner's drive. Shared changes for the app (a button in `sim/index.html`, the voice clip check for
 the directions, the sources in `public/legal/credits.html`) are listed in the build report.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`: every centre gets a second route, a different drive from the same centre.
+
+- **Choose.** Route 1 goes west; route 2 goes north and east (Arrowe Park Road, Ford Road, the A5027 and Upton Road),
+  the list roads route 1 does not use. A loop south (right out to the Arrowe Brook Road lights) was tried first: the map
+  has Brookdale Avenue in two dead-end halves, so there is no way back short of Greasby.
+- **Scene.** The same download, a scene 2.08 km square centred north-east of the centre so the A5027 lights are inside:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py upton.osm 53.37939 -3.09857 2000 6
+  node tools/scenes/build_scene.mjs upton-route-2 "Upton" 53.381941 -3.093649 520 upton.osm 53.379246,-3.098615 53.379255,-3.098118 888517464
+  ```
+
+- **Line and road users** as route 1: the car's way planned through points, probed for lights, crossings, rings and
+  parked cars; each road user's path planned on the scene's roads and cut; the cyclist's moved 2.6 m right past the
+  car pulled up, between the cars parked on the far kerb. The start and the way back into the centre are route 1's.
+- **Tuning from the drives.** The drive without traffic passed first time. With traffic:
+
+| Found | Fix |
+|---|---|
+| Patterns 4 and 14: on Ford Road east of Hannay Close (narrow, cars parked both sides), a car coming the other way met the car and crept past it (0.09 m), or the car stood 119 s | Ford Road kept clear of background traffic from the move-off to the A5027 (`quietUntil`) |
+| Pattern 4 and Skip ahead: a car waiting in the A5027 junction's middle when the Upton Road lights challenge stopped | The junction in the same `quiet`, so none is there by then |
