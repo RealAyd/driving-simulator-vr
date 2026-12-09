@@ -1,19 +1,20 @@
-# Warrington decision route
+# Warrington decision routes
 
-One "Decisions only" practice route from the Warrington test centre at Warrington Borough Council Orford Day Centre,
+Two "Decisions only" practice routes from the Warrington test centre at Warrington Borough Council Orford Day Centre,
 Festival Avenue, Warrington WA2 9EP (DVSA's centre data as quoted on passrates.uk, checked 5 December 2026; gov.uk's
-finder could not be reached from this machine). One route per centre, carrying the whole mix
-(`../ROUTE_TEMPLATE_RULES.md` section 5). Built from OpenStreetMap data and the published evidence in
-`content/sources/pass2/warrington-evidence.json`, December 2026. A practice route, not a confirmed test route. How it
-was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
+finder could not be reached from this machine). Two routes per centre (the owner's decision, 8 December
+2026); together they carry the whole mix. Built from OpenStreetMap data and the published evidence in
+`content/sources/pass2/warrington-evidence.json`, December 2026. Practice routes, not confirmed test routes. How they
+were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** OpenStreetMap has "Warrington Driving Test Centre" (node 11232602453) at exactly the position we
 were given, in the Orford Community Hub. Its car park is reached only from Capesthorne Road, by a short unnamed service
 road (way 1024277754) and the car park's own road behind it (way 932331385, tagged private). Both were added to the
-scene by a map fix (`osm-patches.json`: named "Driving Test Centre", the private tag dropped). The route starts in the
-car park facing the way out and turns left on to Capesthorne Road. It comes back by Park Road and finishes on
+scene by a map fix (`osm-patches.json`: named "Driving Test Centre", the private tag dropped). Both routes start in the
+car park facing the way out; route 1 turns left on to Capesthorne Road, route 2 right. Route 1 comes back by Park Road and finishes on
 Capesthorne Road 80 m past the Park Road junction, about 120 m short of the way in: the route planner always runs a
-route on 80 m past its last junction, and a turn into the car park would pass the start point again. *To confirm:
+route on 80 m past its last junction, and a turn into the car park would pass the start point again. Route 2 comes back through Poplars Island and finishes on
+Capesthorne Road short of the way in, for the same reason. *To confirm:
 where tests start and finish (the car park, or the kerb on Capesthorne Road).*
 
 **Evidence.** 7 confirmed and 49 likely roads, from one free route list (Drive A Test, not first-hand), a driving
@@ -21,7 +22,7 @@ school's guide (Asia Driving School) and two weaker pages (RouteBuddy, Ashley Ne
 junctions are named in reach: the test centre's way out on to Capesthorne Road and the Padgate Lane / Station Road /
 Green Lane mini-roundabout.
 
-## Capesthorne Road and Padgate (scene `warrington-route-1`, 5.3 km)
+## Route 1: Capesthorne Road and Padgate (scene `warrington-route-1`, 5.3 km)
 
 Out of the test centre left on to Capesthorne Road, ahead at the Poplars Island roundabout, north-east along
 Capesthorne Road (pulling up and moving off past Barrow Avenue, then the zebra crossing by Greenwood Crescent), right at
@@ -62,7 +63,7 @@ Padgate Lane 0.97, Orford Road 0.65, Orford Green 0.58, Birtles Road 0.19, Park 
 **Spacing** (rule 2): 300 m or more between challenges (the closest are 3 and 4, 332 m), the pull-up and move-off pair
 apart.
 
-## Checker
+## Route 1: checker
 
 `node tools/centres/check_route.mjs warrington-1`:
 
@@ -83,7 +84,7 @@ warrington-1 (Warrington: Capesthorne Road and Padgate): 5.3 km
 
 Everything else is met. The one unmet rule is the area's, as above.
 
-## Choices
+## Route 1: choices
 
 - **Why this route.** The centre's only way out is on to Capesthorne Road, and the evidence's roads ring it:
   Capesthorne Road north-east to Blackbrook Avenue, Blackbrook Avenue and Station Road south to Padgate, Padgate Lane
@@ -100,7 +101,7 @@ Everything else is met. The one unmet rule is the area's, as above.
 - **Left out.** Festival Avenue (a cul-de-sac the way out does not reach), Long Lane and the A49 Winwick Road to the
   west (a second route), Birchwood Way beyond its lights, and the town-centre roads.
 
-## Found on the map
+## Route 1: found on the map
 
 - **The way out** is a service road with no name, and the car park behind it is tagged private: both fixed in
   `osm-patches.json` so the scene keeps them.
@@ -111,7 +112,7 @@ Everything else is met. The one unmet rule is the area's, as above.
   north and coming back in at the east.
 - **Cars parked** along Capesthorne Road by the way out, on Burton Road and on Park Road; the car's line passes them.
 
-## Drives
+## Route 1: drives
 
 `ROUTES=warrington-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`: all 6 pass (the
 authoring rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with
@@ -122,6 +123,75 @@ the Orford Road lights, past the car waiting to turn).
 
 Fixed before the full run (`HOW_WE_BUILT_IT.md` section 5): a wheel over the pavement on the left turn out of the car
 park's mouth, and the grey car's clearance at the lights.
+
+## Route 2: Long Lane and Poplars Avenue (scene `warrington-route-2`, 3.1 km)
+
+Out of the test centre right on to Capesthorne Road, Povey Road and School Road, right out of School Road on to Long
+Lane, through the Beatty Avenue lights and the signal crossing, right into Fisher Avenue, left on to Sandy Lane, right
+(third exit) at the Northway roundabout on to Howson Road (pulling up and moving off), right on to Poplars Avenue over its
+zebra and its signal crossing, and through the Poplars Island roundabout on to Capesthorne Road towards the test centre
+(finishing there, as route 1 does).
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, right on to Capesthorne Road | A blue car coming down Capesthorne Road from the left, from Poplars Island | Mirrors, signal right; look both ways, give way; look both ways again, go |
+| 2 | School Road, right on to Long Lane | An orange car coming along Long Lane from the right, round the bend | Mirrors, signal right; look right, give way; look right and left, go |
+| 3 | Long Lane, right into Fisher Avenue | A white van coming along Long Lane the other way, going ahead | Mirrors, signal right; wait; look into Fisher Avenue, go |
+| 4 | Northway roundabout, right (third exit) on to Howson Road | A black car coming round from Howson Road, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 5 | Pull up on Howson Road, in a gap between the parked cars | A grey car behind | Choose a gap clear of the parked cars, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The grey car coming past | Mirrors, wait; mirror and blind spot, go |
+| 7 | Poplars Avenue zebra crossing | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
+| 8 | Poplars Avenue signal crossing by Poplars Island | Red; a pedestrian crossing from the left | Interior mirror, then stop; on green, the interior mirror, then go |
+
+**The mix**: traffic lights at a pedestrian crossing (8), a zebra crossing (7), a roundabout (4), emerging right (1, 2),
+a right turn across oncoming traffic (3), and the pull-up and move-off pair (5, 6). **No mini-roundabout or emerging
+left on this route** (route 1 has the Padgate Lane mini-roundabout and the left turn out of the test centre): the west
+side of the area has no mini-roundabout in reach, and the centre's way out is the one emerging turn either way.
+
+**Known junctions**: the checker counts **1 of 8** (the way out). Not met, and it cannot be here, as for route 1: the
+evidence names only the way out and the Padgate Lane mini-roundabout (route 1's) near the centre. Every challenge is on
+a road the evidence names or its junction with one: Long Lane, Fisher Avenue, Sandy Lane, Northway (the roundabout),
+Howson Road, Capesthorne Road; Poplars Avenue is not in the evidence file.
+
+**Overlap** (rule 3): 68% of 3.1 km on confirmed or likely roads (Fisher Avenue 0.51 km, Howson Road 0.49, Long Lane
+0.48, Capesthorne Road 0.29, School Road 0.18, Povey Road and the Northway roundabout). Not named: Poplars Avenue (0.83
+km), the car park and Poplars Island.
+
+**The two routes together**: route 1 goes north-east and east (Blackbrook Avenue, Padgate, Orford Road), route 2 west
+(Long Lane, Fisher Avenue, the Northway roundabout, Poplars Avenue). They share the car park's mouth and Capesthorne
+Road by it. 16 different scenarios.
+
+## Route 2: checker
+
+`node tools/centres/check_route.mjs warrington-2`: 3.1 km, 68% on confirmed or likely roads, spacing met (the closest
+pair 302 m); not in the mix: mini-roundabout and emerging left, as above. One rule not met: 1 of 8 at known junctions
+(the area's, as above).
+
+## Route 2: choices
+
+- **Why this loop.** Route 1 keeps east; the evidence's roads west of the centre (Long Lane, Fisher Avenue, Sandy Lane,
+  Northway, Howson Road) make a short loop back by Poplars Avenue, which carries both its crossings.
+- **Not Northway from Long Lane.** Long Lane meets the Northway dual carriageway in a knot of one-way pieces; the line
+  into it crossed the pavement. Fisher Avenue, a plain T-junction 30 m past the Long Lane signal crossing, takes the
+  right turn instead; that crossing is held green while the turn is in hand.
+- **The pull-up.** Howson Road between the cars parked along it: an 85 m gap, the car stopping in the middle of it.
+  Howson Road is kept free of background traffic from there to Poplars Avenue: there is no room to meet a car.
+
+## Route 2: found on the map
+
+- **The scene** is 1.7 km square round the loop, west of the test centre, with route 1's map fixes for the car park.
+- **The blue car** leaving comes down Capesthorne Road in its lane (the road's centreline moved 1.5 m into it): the
+  planner would not plan that short way for it.
+- **The grey car** passing the car at the kerb on Howson Road keeps to its lane and moves out to 0.9 m right of the
+  middle of the road round the car, then back.
+
+## Route 2: drives
+
+`CENTRE=warrington ROUTES=warrington-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the
+authoring rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with
+Skip ahead). The first run passed all but Skip ahead: after the move-off, a background car met the car face to face on
+Howson Road between the parked cars and neither could pass. Howson Road is now kept quiet from the pull-up to Poplars
+Avenue (`quietUntil`), then all 6 pass.
 
 ## Open items
 

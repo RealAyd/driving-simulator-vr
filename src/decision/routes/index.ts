@@ -26,7 +26,9 @@ import {CHESTERFIELD_ROUTE_2} from './chesterfieldRoute2';
 import {GARRETTS_GREEN_ROUTE_1} from './garrettsGreenRoute1';
 import {GARRETTS_GREEN_ROUTE_2} from './garrettsGreenRoute2';
 import {PEMBROKE_DOCK_ROUTE_1} from './pembrokeDockRoute1';
+import {PEMBROKE_DOCK_ROUTE_2} from './pembrokeDockRoute2';
 import {SOUTH_YARDLEY_ROUTE_1} from './southYardleyRoute1';
+import {SOUTH_YARDLEY_ROUTE_2} from './southYardleyRoute2';
 import {WOOD_GREEN_ROUTE_1} from './woodGreenRoute1';
 import {WOOD_GREEN_ROUTE_2} from './woodGreenRoute2';
 import {KETTERING_ROUTE_1} from './ketteringRoute1';
@@ -55,8 +57,10 @@ import {SIDCUP_ROUTE_2} from './sidcupRoute2';
 import {BODMIN_ROUTE_1} from './bodminRoute1';
 import {BODMIN_ROUTE_2} from './bodminRoute2';
 import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
+import {COLCHESTER_ROUTE_2} from './colchesterRoute2';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
 import {WARRINGTON_ROUTE_1} from './warringtonRoute1';
+import {WARRINGTON_ROUTE_2} from './warringtonRoute2';
 import {BELVEDERE_ROUTE_1} from './belvedereRoute1';
 import {BELVEDERE_ROUTE_2} from './belvedereRoute2';
 import {WORKSOP_ROUTE_1} from './worksopRoute1';
@@ -76,8 +80,8 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   GARRETTS_GREEN_ROUTE_1,
   GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,
   TOTTENHAM_ROUTE_1,
-  PEMBROKE_DOCK_ROUTE_1,
-  SOUTH_YARDLEY_ROUTE_1,
+  PEMBROKE_DOCK_ROUTE_1,PEMBROKE_DOCK_ROUTE_2,
+  SOUTH_YARDLEY_ROUTE_1,SOUTH_YARDLEY_ROUTE_2,
   WOOD_GREEN_ROUTE_1,
   WOOD_GREEN_ROUTE_2,
   KETTERING_ROUTE_1,
@@ -102,10 +106,11 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   SIDCUP_ROUTE_1,
   SIDCUP_ROUTE_2,
   BODMIN_ROUTE_1,
+  COLCHESTER_ROUTE_1,COLCHESTER_ROUTE_2,
   BODMIN_ROUTE_1,BODMIN_ROUTE_2,
   COLCHESTER_ROUTE_1,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,
-  WARRINGTON_ROUTE_1,
+  WARRINGTON_ROUTE_1,WARRINGTON_ROUTE_2,
   BELVEDERE_ROUTE_1,
   BELVEDERE_ROUTE_2,
   WORKSOP_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);

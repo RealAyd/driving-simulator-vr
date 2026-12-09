@@ -1,4 +1,4 @@
-# How the Warrington route was built
+# How the Warrington routes were built
 
 Batch 7, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 6 routes
 (`../durham/HOW_WE_BUILT_IT.md`, `../sidcup-london/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md`
@@ -86,6 +86,30 @@ nothing fixed within reach) and single drives:
 | The cyclist and the car at the kerb | Set going by the move-off, from 90 m behind; it passes 2.7 m from the car's middle |
 | Lights before a pause | No signals between any instruction and its pauses but the Orford Road lights, held green (`lightsAll`) |
 | Islands and bollards on Station Road before the mini-roundabout | 2.2 m or more from the line; no fixed hits |
+
+## Route 2
+
+December 2026, by `../ROUTE2_BUILD_BRIEF.md` (every centre gets two routes).
+
+1. **Read the evidence again for what route 1 left out.** Route 1 names Long Lane and the A49 to the west as a possible
+   second route. A fresh OpenStreetMap download (6 x 6 tiles, half 2600 m round the centre, the car park fixes applied)
+   was surveyed for roundabouts, mini-roundabouts, signals and crossings before choosing. The A49 junctions are large
+   signal-controlled gyratories; the Northway roundabout, Sandy Lane, Fisher Avenue and Howson Road are in reach.
+2. **Choose.** Right out of the car park (route 1 goes left), School Road to Long Lane, Fisher Avenue (the Long Lane /
+   Northway junction is a knot of one-way pieces the line cannot take on the road), the Northway roundabout, Howson
+   Road and Poplars Avenue home, with its zebra and signal crossing.
+3. **Build the scene.**
+
+   ```
+   python3 -I tools/centres/fetch_osm.py war.osm 53.41024 -2.57849 2600 6 --patches content/packs/warrington/osm-patches.json
+   node tools/scenes/build_scene.mjs warrington-route-2 "Warrington" 53.41042 -2.58482 850 war.osm 53.410015,-2.577948 53.409791,-2.577737 1024277754,932331385
+   ```
+
+4. **Plan the line, probe it, script the road users.** As route 1, with the line checked for sharp turns, street
+   furniture close to it and any of it off the carriageway. The road users' paths are planned on the scene's roads,
+   except the blue car leaving (Capesthorne Road's centreline moved into its lane) and the grey car (the car's own lane
+   on Howson Road moved out round the pull-up).
+5. **Check and drive.** The checker, `decision.test.ts` and the drive test (`ROUTES.md`, route 2: drives).
 
 ## Still to do
 

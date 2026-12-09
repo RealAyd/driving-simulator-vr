@@ -1,4 +1,4 @@
-# How the Pembroke Dock route was built
+# How the Pembroke Dock routes were built
 
 Batch 3, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of Isleworth (Fleming
 Way) (`../isleworth-fleming-way/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence
@@ -79,8 +79,31 @@ end. One thing found and fixed without a second drive:
 
 The drives with traffic (patterns 4 and 14) and with Skip ahead are the main session's to run.
 
+## Route 2
+
+December 2026, by `../ROUTE2_BUILD_BRIEF.md` (every centre gets two routes).
+
+1. **Read the evidence again for what route 1 left out.** Route 1 drives through the Western Way and London Road
+   pelicans and leaves out the Pembroke Ferry roundabouts. The same download was surveyed again for roundabouts,
+   mini-roundabouts, signals and crossings east of the town centre.
+2. **Choose.** Left at the Admiralty Way mini-roundabout (route 1 goes ahead), Western Way over its pelican, the
+   Tremeyrick Street mini-roundabout, the Pembroke Ferry roundabout on to Waterloo Road (the pull-up), London Road over
+   its pelican, and home the way it went out, right at the mini-roundabout. Pembroke town and the Cleddau Bridge
+   approach stay out, as for route 1.
+3. **Build the scene.** From route 1's download (`pd.osm`, the fixes applied), 1.9 km square, centred on the loop:
+
+   ```
+   node tools/scenes/build_scene.mjs pembroke-dock-route-2 "Pembroke Dock" 51.69673 -4.94100 950 pd.osm 51.69451,-4.95250 51.69381,-4.95259
+   ```
+
+4. **Plan the line, probe it, script the road users.** As route 1, with the line checked for sharp turns, street
+   furniture close to it and any of it off the carriageway: kept in from the splitter islands' bollards at the Pier Road
+   and Pembroke Ferry roundabouts and wide of the Market Place corner (`shift`s). The road users' paths are planned on
+   the scene's roads, except the grey car on Waterloo Road (the car's own lane moved out round the pull-up).
+5. **Check and drive.** The checker, `decision.test.ts` and the drive test (`ROUTES.md`, route 2: drives).
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
-drive. Shared changes for the app (a button in `sim/index.html` if wanted, the voice clips for new directions, the
-sources in `public/legal/credits.html`) are listed in the build report.
+drive. Shared changes for the app (a button in `sim/index.html`, the voice clips for new directions, the sources in
+`public/legal/credits.html`) are listed in the build report.
