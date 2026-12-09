@@ -139,6 +139,9 @@ spacing met; not on this route: the large roundabout and emerging left, both on 
   scene stopped, however the arms were kept clear (the engine lets a car already committed through). The way back
   drives through it; the last challenge is the left turn into Approach Road instead, a known junction.
 - **The pull-up** is on Sheffield Road coming back (no cars parked there), 90 m north of the mini-roundabout.
+  Sheffield Road is driven both ways here (south on the way out, north on the way back); the stop is pulled 0.4 m in
+  to the kerb, which moves it away from the southbound pass (about 5 m off), so it is nearest the northbound one. The
+  drives stop there as depicted; if the engine's nearest-point matching changes, this is the one stop to recheck.
 
 ### Drives (route 2)
 
