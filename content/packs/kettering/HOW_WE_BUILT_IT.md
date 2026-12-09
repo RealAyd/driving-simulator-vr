@@ -1,4 +1,4 @@
-# How the Kettering route was built
+# How the Kettering routes were built
 
 Batch 4, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Chesterfield and
 Tottenham routes (`../chesterfield/HOW_WE_BUILT_IT.md`, `../tottenham/HOW_WE_BUILT_IT.md`). Judgement first
@@ -67,6 +67,33 @@ Tuning from the first run:
 | Found | Fix |
 |---|---|
 | The drive never finished: at the Pytchley Road crossing the red light stopped the car 1.6 m short of the pause point, and the pedestrian is held at the kerb until the car has arrived (within 1.2 m), so each waited for the other | The crossing's stop moved to where the car stops for the red, (407.2, -81.8) |
+
+## Route 2: Windmill Avenue and London Road
+
+Built 9 December 2026 by `../ROUTE2_BUILD_BRIEF.md`, the same steps.
+
+**Choosing.** Route 1 stays south: the A509 roundabout, the Pytchley Road crossing and the Patrick Road estate. Route 2
+goes north to what route 1 left out, all named by the lists: Pytchley Lane, the Barton Road mini-roundabout, the Barton
+Road / Windmill Avenue lights, Windmill Avenue and London Road, coming back down Pytchley Road to the A509 roundabout.
+
+**Scene.** The same download, a 2 km square centred north of route 1's so the north end of Pytchley Road and the A509
+roundabout are both in (a first, smaller square left the roundabout out and the planner found no way back):
+
+```
+node tools/scenes/build_scene.mjs kettering-route-2 "Kettering" 52.384739 -0.718481 990 kettering.osm 52.377822,-0.725102 52.377903,-0.724837 674957827
+```
+
+**Road users.** As route 1: cars planned on the scene's roads or on a road's centreline in its left lane, the
+pedestrian on the crossing's line, the cyclist past the car pulled in 0.35 m to the kerb on Windmill Avenue (no cars
+parked along it).
+
+**Drives** (`CENTRE=kettering ROUTES=kettering-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`):
+
+| Found | Fix |
+|---|---|
+| Pytchley Lane meets Pytchley Road as a fork, and the give way point was placed past the fork's tip, in Pytchley Road's lane: the blue car passed 0.5 m from the car | The car waits at the end of Pytchley Lane, before the tip (10 m back) |
+| The sharp left from Piper's Hill Road on to London Road: the line turned before the tip of the pavement between the two roads | Its line kept 2.2 m right round the turn (a `shift`; the planned line checked on the carriageway) |
+| In traffic (pattern 4), a car coming up London Road met the car at that sharp left, the car swinging wide | The corner kept quiet until the car is round it |
 
 ## Still to do
 

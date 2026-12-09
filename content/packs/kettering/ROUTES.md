@@ -1,15 +1,15 @@
-# Kettering decision route
+# Kettering decision routes
 
-One "Decisions only" practice route from the Kettering test centre on Orion Way, Kettering Business Park, NN15 6NL
+Two "Decisions only" practice routes from the Kettering test centre on Orion Way, Kettering Business Park, NN15 6NL
 (DVSA's centre data as quoted on passrates.uk, captured May 2026; gov.uk could not be opened from this machine: *to
-recheck on the gov.uk centre finder*). One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md`
+recheck on the gov.uk centre finder*). Two routes per centre (the owner's decision, 8 December 2026), each carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md`
 section 5). Built from OpenStreetMap data and the published evidence in
-`content/sources/pass2/kettering-evidence.json`, November 2026. A practice route, not a confirmed test route. How it
-was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
+`content/sources/pass2/kettering-evidence.json`, November 2026. Practice routes, not confirmed test routes. How they
+were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The centre's building is in OpenStreetMap (way 171272698) at the south-west end of Orion Way,
-with its car park and way in on a service road (way 674957827) that meets Orion Way on its bend. The route starts on
-that service road beside the building, facing out, and turns right on to Orion Way. It comes back along Orion Way and
+with its car park and way in on a service road (way 674957827) that meets Orion Way on its bend. Both routes start on
+that service road beside the building, facing out, and turn right on to Orion Way. Route 1 comes back along Orion Way and
 finishes on it about 80 m short of the way in: the route planner always runs a route on 80 m past its last junction,
 and 80 m into the service road would pass the start point again (a point passed twice is matched to the wrong end of
 the drive). *To confirm: where tests start and finish.*
@@ -21,7 +21,7 @@ roads further out; here the way out (the service road and Orion Way) is the only
 current site the lists name Orion Way, Pytchley Lane, Pytchley Road (A509), the Orion Way and A509 roundabouts, and
 the Patrick Road, Northumberland Road and Sussex Road estate.
 
-## Pytchley Road and Patrick Road (scene `kettering-route-1`, 3.4 km)
+## Route 1: Pytchley Road and Patrick Road (scene `kettering-route-1`, 3.4 km)
 
 Out of the test centre right on to Orion Way, ahead at the Orion Way roundabout, first exit at the Pytchley Road
 roundabout (A509) on to Pytchley Road, over the signal crossing, right into Patrick Road, left round Northumberland
@@ -46,7 +46,7 @@ crossing are one challenge, a signal-controlled crossing met on red, as Chesterf
 are at Barton Road and Windmill Avenue, 1.5 km north. **No mini-roundabout**: the area lacks one in reach. The nearest
 are at the north end of Pytchley Road (Barton Road and London Road, 1.3 km north, named by the lists), in the
 Highfield Road estate (Barron Close, reached only by Bryant Road, 1 km north) and in the Pegasus Court retail park
-across the A509; each would add 2 km or more to a 3.4 km route. The Orion Way roundabout is a small roundabout (a
+across the A509; each would add 2 km or more to a 3.4 km route (route 2 takes the Barton Road one). The Orion Way roundabout is a small roundabout (a
 ring, not a mini), driven through: it is 250 m from the way out and 120 m from the A509 roundabout, too close for the
 spacing rule.
 
@@ -60,10 +60,42 @@ Bryant Road junction (beyond Patrick Road, leading only into an estate with one 
 **Overlap** (rule 3): 94% of 3.4 km on likely roads (Pytchley Road 1.16 km, Orion Way 0.86, Northumberland Road 0.62,
 Sussex Road 0.33, Patrick Road 0.17). Not named: the centre's service road and the A509 roundabout's ring.
 
+## Route 2: Windmill Avenue and London Road (scene `kettering-route-2`, 5.7 km)
+
+Out of the test centre right on to Orion Way, left at the Orion Way roundabout into Pytchley Lane, left out of it on to
+Pytchley Road, north to the Barton Road mini-roundabout and right on to Barton Road, left at the Windmill Avenue lights,
+Windmill Avenue (pulling up and moving off), Piper's Hill Road, left on to London Road over its signal crossing by
+Hillside Avenue, round its roundabout and back over the mini-roundabout, Pytchley Road south, right at the Pytchley
+Road roundabout (A509) on to Orion Way, and Orion Way back towards the test centre.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, right on to Orion Way | A white car coming round Orion Way's bend from the left | Mirrors, signal right, give way; look right and left, go |
+| 2 | Emerging left out of Pytchley Lane on to Pytchley Road | A blue car coming up Pytchley Road from the right | Mirrors, signal left; give way; look right and left, go |
+| 3 | Barton Road mini-roundabout, right on to Barton Road | A red car coming along Barton Road, on the right, across in front into London Road | Mirrors, signal right; give way; look right again, go |
+| 4 | Barton Road at the Windmill Avenue lights, left | Red, then green | Mirrors, signal left; wait at the red; left mirror on green, go |
+| 5 | Pull up on Windmill Avenue, on the straight before Piper's Hill Road | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 7 | London Road, the signal crossing by Hillside Avenue | Red; a pedestrian crossing | Interior mirror, slow down; wait at the line; look both ways, go |
+| 8 | Pytchley Road roundabout (A509), right on to Orion Way | A black car coming round from Orion Way, off to Holdenby | Mirrors, signal right; give way; look right again, go |
+
+**The mix** (rule 4): traffic lights (4, 7), a pedestrian crossing (7), the mini-roundabout route 1 lacks (3), a large
+roundabout (8), emerging left (2) and right (1), and the pull-up and move-off pair (5, 6). **Not on this route: a right
+turn across oncoming traffic**; route 1 has it (Patrick Road). On this loop the right turns are at the mini-roundabout,
+the A509 roundabout and the way out; the side roads off Windmill Avenue and London Road that a right turn would take
+lead into estates with no other way out.
+
+**Known junctions** (rule 3): 4 of 8 (Pytchley Lane on to Pytchley Road, 2; the Barton Road mini-roundabout, 3; the
+Barton Road / Windmill Avenue lights, 4; the A509 roundabout, 8). **Overlap**: 95% of 5.7 km on likely roads (Pytchley
+Road 2.38 km, Windmill Avenue 0.65, Piper's Hill Road 0.62, London Road 0.62, Orion Way 0.57, Barton Road 0.32,
+Pytchley Lane 0.23). Pytchley Road is the one way north, so both routes use it; route 2 takes it on past Patrick Road
+to the north end, the lights and the streets route 1 leaves out.
+
 ## Checker
 
 `node tools/centres/check_route.mjs kettering-1`: passes (3.4 km, 94% on likely roads, 6 of 8 at known junctions as it
-counts them, spacing met, mini-roundabout not on the route, as above).
+counts them, spacing met, mini-roundabout not on the route, as above). `node tools/centres/check_route.mjs kettering-2`:
+passes (5.7 km, 95%, 4 of 8, spacing met; the right turn across oncoming traffic not on it, as above).
 
 ## Choices
 
@@ -98,6 +130,10 @@ The first full run never finished: at the Pytchley Road crossing the red light h
 short of the pause point set from the planned line, and the pedestrian the pause waits for is held at the kerb until
 the car has arrived (within 1.2 m), so both waited for ever. The crossing's stop is now where the car stops for the
 red, (407.2, -81.8).
+
+`CENTRE=kettering ROUTES=kettering-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass. Fixed on the
+way (`HOW_WE_BUILT_IT.md`, route 2): the Pytchley Lane give way moved back before the fork's tip, the line kept wide
+round the sharp left on to London Road, and that corner kept quiet in traffic.
 
 ## Open items
 
