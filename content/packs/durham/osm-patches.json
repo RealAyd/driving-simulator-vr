@@ -1,0 +1,106 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 35166863,
+  "k": "name",
+  "v": "A690",
+  "why": "A690 link of under 40 m with no name on the map (the planner does not route through short unnamed ways, taking them for slips or stubs), between named or long stretches of the A690: given its road number as its name, so route 2 can drive the A690 through Langley Moor to the Stone Bridge roundabout. Its street plate reads A690."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 441315474,
+  "k": "name",
+  "v": "A690",
+  "why": "A690 link of under 40 m with no name on the map (the planner does not route through short unnamed ways, taking them for slips or stubs), between named or long stretches of the A690: given its road number as its name, so route 2 can drive the A690 through Langley Moor to the Stone Bridge roundabout. Its street plate reads A690."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 24597648,
+  "k": "name",
+  "v": "A690",
+  "why": "A690 link of under 40 m with no name on the map (the planner does not route through short unnamed ways, taking them for slips or stubs), between named or long stretches of the A690: given its road number as its name, so route 2 can drive the A690 through Langley Moor to the Stone Bridge roundabout. Its street plate reads A690."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 4010080,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 28172739,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 37009113,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 362145721,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 362145722,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 921736782,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1126960915,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 891205685,
+  "k": "name",
+  "v": "A167",
+  "why": "A167 link of under 40 m with no name on the map (the planner does not route through short unnamed ways), on the A167 at the Browney Lane roundabout, Cock o' the North or north of it: given its road number as its name, so route 2 can drive the A167. Its street plate reads A167."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 26343832,
+  "k": "name",
+  "v": "Browney Lane",
+  "why": "Link of under 40 m between Browney Lane and the A167 roundabout, the B6300 as Browney Lane is, with no name on the map (the planner does not route through short unnamed ways): named Browney Lane, as the road it continues."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 362145731,
+  "k": "name",
+  "v": "Browney Lane",
+  "why": "Link of under 40 m between Browney Lane and the A167 roundabout, the B6300 as Browney Lane is, with no name on the map (the planner does not route through short unnamed ways): named Browney Lane, as the road it continues."
+ }
+]
