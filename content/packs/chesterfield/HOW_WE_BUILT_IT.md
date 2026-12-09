@@ -1,4 +1,4 @@
-# How the Chesterfield route was built
+# How the Chesterfield routes were built
 
 Batch 2, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Isleworth (Fleming
 Way) route (`../isleworth-fleming-way/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the
@@ -79,3 +79,29 @@ The drives with traffic and with Skip ahead; played in the app and every paused 
 first choices), then staging and the owner's drive. Shared changes for the app (a button in `sim/index.html`, the
 sources in `public/legal/credits.html`) are listed in the build report; every direction used already has a voice clip
 on another route.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`: every centre gets a second route, a different drive from the same centre.
+
+- **Choose.** Route 1 goes north; route 2 goes south to the evidence's town-edge roads (Holywell Street, Saltergate,
+  Queen Street, Newbold Road), anticlockwise because Saltergate's eastern end is one-way westbound.
+- **Scene.** The same download, a scene 1.3 km square centred south-west of the centre, so Saltergate is inside:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py chesterfield.osm 53.24456 -1.42578 2000 6
+  node tools/scenes/build_scene.mjs chesterfield-route-2 "Chesterfield" 53.24247 -1.43433 650 chesterfield.osm 53.24449,-1.42758 53.24451,-1.42668 98830428
+  ```
+
+- **Line and road users** as route 1 (its start and its end on Approach Road): the car's way planned through points;
+  each road user's path planned on the scene's roads and cut; the cyclist's moved 2.6 m right past the car pulled up.
+- **Tuning from the drives.**
+
+| Found | Fix |
+|---|---|
+| Off Holywell Street on to Saltergate, the car on the kerb on the inside of the right turn | The line 1 m left round it |
+| St Margaret's Drive into Cross Street (narrow, one-way), the car on the inside corner | The line 0.6 m wide of it |
+| Pattern 14: a car coming down Queen Street met the car at the Cross Street corner; both stood 584 s | St Margaret's Drive, Cross Street and Queen Street kept clear from the turn in (`quietUntil`) |
+| Pattern 14: a car coming up Holywell Street stood in the mini-roundabout, crossing the blue car, as the scene stopped | The mini-roundabout and its three arms kept clear from the way out (`quietUntil`), the circle widened to 28 m |
+| The pause on the approach waited for the blue car at a point 2 m off its path | The point taken from the path |
+| A second mini-roundabout challenge (from Newbold Road, left): with traffic, a car turning from Sheffield Road into Newbold Road was circulating in the ring as the scene stopped, whatever was kept clear | Dropped; the last challenge is the left turn into Approach Road with someone crossing its mouth, and the pull-up moved 90 m north of the mini-roundabout for the spacing |
