@@ -1,4 +1,4 @@
-# How the Chertsey (London) route was built
+# How the Chertsey (London) routes were built
 
 Batch 5, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 4 routes
 (`../wood-green-london/HOW_WE_BUILT_IT.md`, `../kettering/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md`
@@ -81,3 +81,37 @@ Then all 6 pass.
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`) are listed
 in the build report; every direction used already has a voice clip on another route.
+
+## Route 2 (December 2026)
+
+The owner's decision of 8 December 2026: every centre gets a second route (`../ROUTE2_BUILD_BRIEF.md`). The way out
+(Hanworth Lane, The Knoll) and the way back (Guildford Road, The Knoll roundabout) are the only ones the park has, so
+route 2 shares them; between them it goes north-west by the A320 (the slip past the Pyrcroft Road roundabout, Chilsey
+Green Road, the Staines Road roundabout) and comes into town from the north (St Ann's Road, Windsor Street, Guildford
+Street), where route 1 goes north-east.
+
+**The scene.** `chertsey-london-route-2`, 2 km square, 350 m west and 250 m north of route 1's (the same download,
+the centre's fix applied):
+
+```
+python3 -I tools/centres/fetch_osm.py ch.osm 51.38465 -0.50943 2500 6 --patches content/packs/chertsey-london/osm-patches.json
+node tools/scenes/build_scene.mjs chertsey-london-route-2 "Chertsey (London)" 51.39004 -0.51015 1000 ch.osm 51.383949,-0.509977 51.383662,-0.510265 162180659,162180630
+```
+
+**Choosing against the engine.** A first plan by Pyrcroft Road west, the Ruxbury Road mini-roundabout and St Ann's
+Road could not leave the Pyrcroft Road roundabout by its west arm (the planner went round by residential side
+streets); the route takes Bell Bridge Road's slip instead. The three mini-roundabouts on the way into town by Curfew
+Bell Road are 60 to 130 m apart and from the Pyrcroft Road lights: one challenge fits, and the lights were kept.
+
+**Drives** (`decisionDrive.ts`'s `drive`, then the full drive test):
+
+| Found | Fix |
+|---|---|
+| The line ran on up Bell Bridge Road's lane past where the slip leaves it, and cut across the island | Moved on to the slip (`shift`, 4.9 m) |
+| Guildford Road's 3 m link down to the A320 put a wheel on the kerb | Kept 0.8 m left along it |
+| Pattern 4: a car coming up The Knoll met the black car leaving the roundabout, and held the car up behind it | The black car's path runs on down The Knoll; The Knoll kept quiet until the car is on Hanworth Lane |
+| Pattern 14: cars turning in and out of Hanworth Lane's service road locked up round the car at its corner with The Knoll for 20 minutes | The first challenge's direction given as the car sets off, with the service road, the corner and The Knoll in its quiet circles |
+| Skip ahead: on Guildford Road's narrow stretch a car coming up and the car each waited for the other | Guildford Road kept quiet from the Pyrcroft Road lights to its link on to the A320 |
+
+Without traffic: a pass, all 16 pauses as depicted, nothing touched, nothing off the carriageway; closest scripted road
+user the grey car going past the car waiting to turn into Guildford Street, 2.76 m.

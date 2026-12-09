@@ -29,6 +29,7 @@ import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
 import {UPTON_ROUTE_1} from './uptonRoute1';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
 import {CHERTSEY_ROUTE_1} from './chertseyRoute1';
+import {CHERTSEY_ROUTE_2} from './chertseyRoute2';
 import {NORTHAMPTON_ROUTE_1} from './northamptonRoute1';
 import {PRESTON_ROUTE_1} from './prestonRoute1';
 import {WEST_WICKHAM_ROUTE_1} from './westWickhamRoute1';
@@ -63,7 +64,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   CARDIFF_LLANISHEN_ROUTE_1,
   UPTON_ROUTE_1,
   BLETCHLEY_ROUTE_1,
-  CHERTSEY_ROUTE_1,
+  CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,
   NORTHAMPTON_ROUTE_1,
   PRESTON_ROUTE_1,
   WEST_WICKHAM_ROUTE_1,
