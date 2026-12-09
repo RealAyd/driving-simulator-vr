@@ -11,26 +11,32 @@ Business Park), the car test centre (Brancroft Way is the small one); "Cold Wate
 Norwich (Peachman Way); "Manton Lane" is Bedford; "Castleford Pontefract" is Pontefract; "Alvaston" is Derby (Alvaston); "Hull Driving Test Center" is Hull. "Crown Court.6" matches no centre:
 left out.
 
-## Added from Practical's list (7 and 8 December 2026)
+## Added from Practical's list (7 to 9 December 2026)
 
-Read from Practical's centre-demand on 7 and 8 December, in the owner's order (Premium, then requests, then the pass 1
-score, then tests a year). Belvedere and Worksop are Premium requests promised within 72 hours (by 10 December). Worksop
+Read from Practical's centre-demand on 7, 8 and 9 December, in the owner's order (Premium, then requests, then the pass 1
+score, then tests a year). Belvedere and Worksop were Premium requests promised within 72 hours (by 10 December). Worksop
 was typed freely, not picked from the list; it matches the one DVSA centre of that name. Pass 1 notes that some older
 pages call Erith (London) "Belvedere (London)" at the same Crabtree Manorway North address: the build settled the current
 site. Swindon is the car test centre (Fenn Close), not Swindon LGV. "Nottingham" matches two car test centres,
 Nottingham (Colwick) and Nottingham (Chilwell): both queued (the owner's decision, 8 December), the one request counted for each. Stafford (ST16 2RF, added 8 December):
-pass 1 found older pages giving Weston Road or Beaconside; the build must settle the current site.
+pass 1 found older pages giving Weston Road or Beaconside; the build must settle the current site. On 9 December Stafford's
+request became a Premium one, putting it first. Added 9 December: Kings Lynn, Knaresborough, Wolverhampton (typed
+"Wolverhaption") and Goodmayes (London) (the app's free drive and mock test are there already, but it has no Scenarios route).
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
 | 1 | Belvedere (London) | 1 | 1 | 6 | 4337 | built (7 December), live 8 December |
 | 2 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
-| 3 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | queued |
-| 4 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | queued |
-| 5 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
-| 6 | Swindon | 1 | 0 | 3.5 | 9470 | queued |
-| 7 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | queued |
-| 8 | Stafford | 1 | 0 | 3 | 3783 | queued |
+| 3 | Stafford | 1 | 1 | 3 | 3783 | building (9 December) |
+| 4 | Kings Lynn | 1 | 0 | 8 | 7405 | queued |
+| 5 | Goodmayes (London) | 1 | 0 | 7 | 21961 | queued |
+| 6 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | queued |
+| 7 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | queued |
+| 8 | Wolverhampton | 1 | 0 | 5 | 11719 | queued |
+| 9 | Knaresborough | 1 | 0 | 5 | 5305 | queued |
+| 10 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
+| 11 | Swindon | 1 | 0 | 3.5 | 9470 | queued |
+| 12 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | queued |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
