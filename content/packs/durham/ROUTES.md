@@ -1,18 +1,20 @@
-# Durham decision route
+# Durham decision routes
 
-One "Decisions only" practice route from the Durham test centre at 1st Floor Enna House, Whitfield Court Industrial
+Two Scenarios practice routes from the Durham test centre at 1st Floor Enna House, Whitfield Court Industrial
 Estate, St Johns Rd, Meadowfield, DH7 8XL (gov.uk's find-driving-test-centre service, checked 5 December 2026; the
-centre has not moved or closed since). One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md`
-section 5). Built from OpenStreetMap data and the published evidence in `content/sources/pass2/durham-evidence.json`,
-December 2026. A practice route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The
+centre has not moved or closed since). Two routes per centre (the owner's decision, 8 December 2026), the whole mix
+across them. Built from OpenStreetMap data and the published evidence in `content/sources/pass2/durham-evidence.json`,
+December 2026. Practice routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The
 format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The postcode's centroid is 2 m from the position we were given, beside Whitfield Court, the
 estate's own road (service way 96238267) off St. John's Road; the centre's building is not named on the map. Whitfield
-Court was added to the scene by its id and keeps its own name. The route starts on it 70 m from St. John's Road,
-facing out, and turns right. It comes back by Browney Lane and finishes on St. John's Road 80 m past the Browney Lane
+Court was added to the scene by its id and keeps its own name. Both routes start on it 70 m from St. John's Road,
+facing out. Route 1 turns right, comes back by Browney Lane and finishes on St. John's Road 80 m past the Browney Lane
 junction, about 250 m short of Whitfield Court: the route planner always runs a route on 80 m past its last junction,
-and a turn into Whitfield Court would pass the start point again. *To confirm: where tests start and finish (the
+and a turn into Whitfield Court passes the start point again. Route 2 turns left, comes back down St. John's Road from
+the north and turns into Whitfield Court, finishing 10 m short of where it began, in the other lane (each of its
+points near the start is placed in the lane it belongs to, so neither end is mistaken for the other). *To confirm: where tests start and finish (the
 estate's car park, or the kerb on St. John's Road).*
 
 **Evidence.** Every road and junction in the evidence file is *likely*: one route-list publisher (drivingtesttips.biz,
@@ -21,7 +23,7 @@ Durham city (off Hallgarth Street), which the centre left for Meadowfield in abo
 roads further out from the old site only, which the Meadowfield, Brandon and Langley Moor roads are, and never for how
 a route leaves and returns: that is from the map. Nothing first-hand was found.
 
-## Langley Moor and Brandon (scene `durham-route-1`, 6.4 km)
+## Route 1: Langley Moor and Brandon (scene `durham-route-1`, 6.4 km)
 
 Out of Whitfield Court right on to St. John's Road, north to its end, right on to the A690 through Meadowfield to
 Langley Moor (High Street), ahead over the signal crossing by Black Road, left into Sleetburn Lane, left on to Brandon
@@ -66,12 +68,12 @@ the lists from the old site never reach), Whitfield Court, the road from the end
 **Spacing** (rule 2): 300 m or more between challenges (the closest are 7 and 8, 304 m), the pull-up and move-off pair
 apart.
 
-## Checker
+### Checker
 
 `node tools/centres/check_route.mjs durham-1`: passes (6.4 km, 78% on likely roads, 3 of 8 at known junctions, spacing
 met; roundabout and mini-roundabout not on the route, as above).
 
-## Choices
+### Choices
 
 - **Why this route.** St. John's Road is the centre's only way out, north to the A690 or south to Browney Lane. Going
   out north and back from the south uses both ends once. Between them the lists' roads make one loop: the A690 through
@@ -88,7 +90,7 @@ met; roundabout and mini-roundabout not on the route, as above).
 - **Left out.** Black Road and the Brandon estate roads the lists name (Grove Road, Lowland Road, Briar Avenue, Lime
   Park), the A690 north to Stone Bridge and Neville's Cross, and the A167.
 
-## Found on the map
+### Found on the map
 
 - **Whitfield Court** is the estate's road, a service way; added to the scene by its id.
 - **The end of St. John's Road** on the A690 has no give way tag on the map; the challenge is authored as an emerging
@@ -100,7 +102,7 @@ met; roundabout and mini-roundabout not on the route, as above).
   calls it "towards Sawmill Lane", and the road to its right Pit Lane, as the map does.
 - No map fixes were needed (no `osm-patches.json`).
 
-## Drives
+### Drives
 
 `ROUTES=durham-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`: all 6 pass (the
 authoring rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with
@@ -110,6 +112,84 @@ hit, nothing off the road, no red light run, the closest scripted road user 2.8 
 the car goes over the crossing).
 
 Nothing needed fixing after the first run (`HOW_WE_BUILT_IT.md` section 5).
+
+## Route 2: the A167 and Stone Bridge (scene `durham-route-2`, 9.6 km)
+
+Out of Whitfield Court left on to St. John's Road, south to Browney Lane, east along Browney Lane to the A167, the first
+exit at the Browney Lane roundabout, north up the A167 dual carriageway, the first exit at the Cock o' the North
+roundabout, on up the A167 (Douglas Gardens and Elvet Moor), left at the Lowes Barn Bank and Potters Bank lights, along
+Lowes Barn Bank, the first exit at the Stone Bridge roundabout down the A690 (pulling up and moving off), through Langley
+Moor and Meadowfield, left into St. John's Road and left into Whitfield Court, where the drive ends.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, left out of Whitfield Court on to St. John's Road | An orange car coming down St. John's Road from the right, in the lane the car joins | Look right, signal left, give way; look right and left, go |
+| 2 | The Browney Lane roundabout on the A167, first exit north | A black car coming round from the A167 south, from the right, going north | Mirrors, signal left; look right, give way; look right again, go |
+| 3 | The Cock o' the North roundabout, first exit, on north up the A167 | A red car coming round from South Road, from the right, going north | Mirrors, signal left; look right, give way; look right again, go |
+| 4 | The A167 at the Lowes Barn Bank lights, left into Lowes Barn Bank | Green; a pedestrian on the crossing in Lowes Barn Bank | Mirrors, signal left; wait for the pedestrian; check the crossing both ways, go |
+| 5 | The Stone Bridge roundabout, first exit down the A690 | A blue car coming round from Broom Lane, from the right, signalling right for the A690 | Mirrors, signal left; look right, give way; look right again, go |
+| 6 | Pull up on the A690 between Stone Bridge and Langley Moor | A cyclist behind | Choose a straight clear of junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 8 | St. John's Road, left into Whitfield Court (the test centre) | A pedestrian crossing the mouth of Whitfield Court | Mirrors, signal left; wait for the pedestrian; look into Whitfield Court, go |
+
+**The mix** (rule 4): large roundabouts (2, 3, 5), traffic lights (4), emerging left (1), the pull-up and move-off pair
+(6, 7), and two left turns with a pedestrian in the road turned into (4, 8). Not on this route, and on route 1: emerging
+right, a right turn across oncoming traffic and a pedestrian crossing. **No mini-roundabout**: none is mapped in reach
+(route 1's notes). Route 1 has no roundabout and no junction lights; route 2 brings both. The loop runs clockwise, so
+its turns are left turns: the right turns are route 1's.
+
+**Known junctions** (rule 3): 4 of 8. The Browney Lane / A167 roundabout (2), Cock o' the North (3), the A167 / Lowes
+Barn Bank / Potters Bank lights (4) and the Stone Bridge roundabout (5, with the A690 / Lowes Barn Bank junction 40 m
+before it). These are the ones route 1's notes left for a second, longer route.
+
+**Overlap** (rule 3): 83% of 9.6 km on likely roads (Browney Lane 2.13 km, the A167 2.8 km, High Street 0.81, Lowes Barn
+Bank 0.48, the A690). Not named: St. John's Road (1.41 km, out and back), Whitfield Court.
+
+**The two routes together**: route 1 goes north-west (Langley Moor, Brandon Lane, Brandon, Sawmill Lane) and back by
+Browney Lane's west end; route 2 goes east and north (Browney Lane's east end, the A167, Lowes Barn Bank, Stone Bridge)
+and back down the A690. They share St. John's Road, and the A690 between St. John's Road and Langley Moor, which route 2
+drives the other way, through route 1's crossing without a challenge there. 16 different scenarios.
+
+### Checker
+
+`node tools/centres/check_route.mjs durham-2`: passes (9.6 km, 83% on likely roads, 4 of 8 at known junctions, spacing
+met; not on the route: mini-roundabout, emerging right, right turn, crossing, as above).
+
+### Choices
+
+- **Why this route.** The only ways from St. John's Road to anywhere else are the A690 (north-west of the railway) and
+  Browney Lane (south-east, to the A167). Route 1 takes the A690 out; route 2 takes Browney Lane out to the A167, the
+  only road across the river and the railway short of Neville's Cross, and comes back by Lowes Barn Bank, Stone Bridge
+  and the A690.
+- **Clockwise.** At the Browney Lane roundabout, the way on to the ring from Browney Lane and the way off north to the
+  A167 meet at one point; the other way round, the route would drive out along the A690 as route 1 does. Clockwise, the
+  first exit north is planned cleanly.
+- **The pull-up.** On the A690 (40 mph) about 400 m south of Stone Bridge: straight, with no junction and no cars parked
+  in the scene; the cyclist passes 2.5 m from the car's middle.
+- **The way back.** Through Langley Moor and Meadowfield on the A690, left into St. John's Road and left into Whitfield
+  Court, where the drive ends, 10 m short of where it began, in the other lane. (The planner runs a route 80 m past its
+  last turn: a turn into Whitfield Court is the last.)
+- **Left out.** The A167 north of the lights (Neville's Cross, Potters Bank), Broom Lane, and the crossing in Langley Moor
+  (route 1's challenge 3; driven the other way here, without a challenge).
+
+### Found on the map
+
+- **Short unnamed links**: the A690 through Langley Moor and the A167 at its roundabouts are split into short ways, some
+  under 40 m with no name, and the route planner does not take a short unnamed way (it reads one as a slip or a stub).
+  Thirteen are named in `osm-patches.json` (the A690's and A167's by their road numbers, the two links between Browney
+  Lane and its roundabout as Browney Lane); their street plates read so.
+- **Three roundabouts of three sizes**: Browney Lane's is small (a ring about 15 m across) on a dual carriageway;
+  Cock o' the North is drawn as its separate ring ways, with South Road; Stone Bridge is small, with three arms (the
+  A690 north and south and Broom Lane), Lowes Barn Bank joining the A690's arm 40 m out. Its splitter islands' bollards
+  came within reach of the car's side on the planned line, on the way on from Lowes Barn Bank and the way off down the
+  A690: the line is kept 0.6 m and 0.35 m left past them (`shifts`), 1.95 m and 1.55 m from the line; kept further left
+  leaving, the car's middle went over the kerb.
+
+### Drives
+
+`ROUTES=durham-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass (as authored, the plan clear of
+parked cars, the drive without traffic, patterns 4 and 14, Skip ahead), after the tuning in `HOW_WE_BUILT_IT.md`: a
+pass with no faults, every pause as depicted, nothing hit, nothing off the road, no red light run.
 
 ## Open items
 

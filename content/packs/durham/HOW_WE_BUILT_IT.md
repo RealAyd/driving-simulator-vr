@@ -1,4 +1,4 @@
-# How the Durham route was built
+# How the Durham routes were built
 
 Batch 6, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 5 routes
 (`../preston/HOW_WE_BUILT_IT.md`, `../bletchley/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7):
@@ -89,6 +89,43 @@ Nothing needed fixing: all 6 passed on the first run. What was checked before it
 | The red light at the crossing | The pause point is where the car stops for red, 5.6 m short of the stop line's lane point (0.2 m from it in the drive) |
 | The pelican crossing 35 m before Browney Lane | Held green both ways for the right turn (`lightsAll`) |
 | The cyclist and the car at the kerb | The cyclist is set going by the move-off, once the car is stopped, from 60 m behind; it passes 2.9 m from the car's middle |
+
+## Route 2 (December 2026)
+
+Built for the owner's decision of two routes per centre (`../ROUTE2_BUILD_BRIEF.md`), the same way.
+
+- **The choice.** Route 1's notes left the Stone Bridge roundabout, the A690 / Lowes Barn Bank junction and the A167's
+  lights and roundabouts for a second, longer route. Route 2 takes them in one loop: Browney Lane east to the A167, the
+  A167 north through Cock o' the North to the Lowes Barn Bank lights, Lowes Barn Bank to Stone Bridge, and the A690 back
+  through Langley Moor (9.6 km, 83% on the evidence's roads, 4 of 8 at known junctions).
+- **Clockwise, not anticlockwise.** Anticlockwise would leave by the A690 as route 1 does. Clockwise, the planner could
+  not at first get from Browney Lane on to the A167 north at the roundabout: the short links there (and on the A690 in
+  Langley Moor) have no name and are under 40 m, and the planner takes no such way. Named in `osm-patches.json` (13
+  ways), the loop plans.
+- **The scene.** From one download round the centre (`fetch_osm.py`, half 2000 m, 6 x 6 tiles, as route 1's), patched,
+  3.8 km square centred 750 m north-east of the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py durham.osm 54.752 -1.615 2000 6 --patches content/packs/durham/osm-patches.json
+node tools/scenes/build_scene.mjs durham-route-2 "Durham" 54.7518 -1.60181 1880 durham.osm 54.746765,-1.609902 54.746753,-1.610447 96238267
+```
+
+  (Route 1's scene was built before the patches; they touch none of its roads' plan.)
+- **The line and the road users.** As route 1: the car's way planned through points, a probe listing stop lines,
+  crossings, roundabouts, give way ends and parked cars by metres along it. Each roundabout's give way stop is where the
+  car's nose is 1 m short of the ring's outer edge. The cars that go round a roundabout are planned on the scene's roads;
+  the orange car on St. John's Road too, so it eases round the cars parked along it; the cyclist is the car's own lane
+  eased 1.9 m out round it. The two pedestrians cross the road the car turns into: Lowes Barn Bank at its crossing, and
+  the mouth of Whitfield Court along St. John's Road's footway.
+- **Every direction** is one another route already uses, so it has a voice clip.
+
+- **Drives.** Tuning from the runs:
+
+| Found | Fix |
+|---|---|
+| The car's side touched the bollards on the Stone Bridge roundabout's splitter islands, coming on to the ring from Lowes Barn Bank and leaving it down the A690 | The line kept 0.6 m left past the first and 0.35 m left past the second (`shifts`) |
+| Kept 0.7 m left leaving the ring, the car's middle went over the kerb (the exit is narrow between the kerb and the bollard) | 0.35 m |
+| With traffic (pattern 4), a car coming down the A167 and round Cock o' the North to leave south was at the edge of the circle kept quiet for South Road as the moment came | The circle kept to South Road's approach |
 
 ## Still to do
 

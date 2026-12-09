@@ -16,6 +16,7 @@ import {ISLEWORTH_ROUTE_1} from './isleworthRoute1';
 import {LOUGHBOROUGH_ROUTE_1} from './loughboroughRoute1';
 import {LOUGHBOROUGH_ROUTE_2} from './loughboroughRoute2';
 import {GILLINGHAM_ROUTE_1} from './gillinghamRoute1';
+import {GILLINGHAM_ROUTE_2} from './gillinghamRoute2';
 import {GRANTHAM_ROUTE_1} from './granthamRoute1';
 import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
@@ -37,8 +38,10 @@ import {NORTHAMPTON_ROUTE_1} from './northamptonRoute1';
 import {PRESTON_ROUTE_1} from './prestonRoute1';
 import {PRESTON_ROUTE_2} from './prestonRoute2';
 import {WEST_WICKHAM_ROUTE_1} from './westWickhamRoute1';
+import {WEST_WICKHAM_ROUTE_2} from './westWickhamRoute2';
 import {DERBY_ALVASTON_ROUTE_1} from './derbyAlvastonRoute1';
 import {DURHAM_ROUTE_1} from './durhamRoute1';
+import {DURHAM_ROUTE_2} from './durhamRoute2';
 import {HERNE_BAY_ROUTE_1} from './herneBayRoute1';
 import {PONTEFRACT_ROUTE_1} from './pontefractRoute1';
 import {SIDCUP_ROUTE_1} from './sidcupRoute1';
@@ -55,7 +58,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,MORDEN_ROUTE_1,MORDEN_ROUTE_2,
   SHEFFIELD_MIDDLEWOOD_ROUTE_1,SHEFFIELD_MIDDLEWOOD_ROUTE_2,
   LOUGHBOROUGH_ROUTE_1,LOUGHBOROUGH_ROUTE_2,ISLEWORTH_ROUTE_1,
-  GILLINGHAM_ROUTE_1,
+  GILLINGHAM_ROUTE_1,GILLINGHAM_ROUTE_2,
   HENDON_ROUTE_1,HENDON_ROUTE_2,
   GRANTHAM_ROUTE_1,
   CHESTERFIELD_ROUTE_1,
@@ -72,9 +75,9 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,
   NORTHAMPTON_ROUTE_1,
   PRESTON_ROUTE_1,PRESTON_ROUTE_2,
-  WEST_WICKHAM_ROUTE_1,
+  WEST_WICKHAM_ROUTE_1,WEST_WICKHAM_ROUTE_2,
   DERBY_ALVASTON_ROUTE_1,
-  DURHAM_ROUTE_1,
+  DURHAM_ROUTE_1,DURHAM_ROUTE_2,
   HERNE_BAY_ROUTE_1,
   PONTEFRACT_ROUTE_1,
   SIDCUP_ROUTE_1,
