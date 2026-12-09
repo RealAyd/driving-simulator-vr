@@ -20,7 +20,9 @@ import {GILLINGHAM_ROUTE_2} from './gillinghamRoute2';
 import {GRANTHAM_ROUTE_1} from './granthamRoute1';
 import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
+import {ENFIELD_ROUTE_2} from './enfieldRoute2';
 import {CHESTERFIELD_ROUTE_1} from './chesterfieldRoute1';
+import {CHESTERFIELD_ROUTE_2} from './chesterfieldRoute2';
 import {GARRETTS_GREEN_ROUTE_1} from './garrettsGreenRoute1';
 import {GARRETTS_GREEN_ROUTE_2} from './garrettsGreenRoute2';
 import {PEMBROKE_DOCK_ROUTE_1} from './pembrokeDockRoute1';
@@ -31,10 +33,12 @@ import {KETTERING_ROUTE_2} from './ketteringRoute2';
 import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
 import {CARDIFF_LLANISHEN_ROUTE_2} from './cardiffLlanishenRoute2';
 import {UPTON_ROUTE_1} from './uptonRoute1';
+import {UPTON_ROUTE_2} from './uptonRoute2';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
 import {CHERTSEY_ROUTE_1} from './chertseyRoute1';
 import {CHERTSEY_ROUTE_2} from './chertseyRoute2';
 import {NORTHAMPTON_ROUTE_1} from './northamptonRoute1';
+import {NORTHAMPTON_ROUTE_2} from './northamptonRoute2';
 import {PRESTON_ROUTE_1} from './prestonRoute1';
 import {PRESTON_ROUTE_2} from './prestonRoute2';
 import {WEST_WICKHAM_ROUTE_1} from './westWickhamRoute1';
@@ -62,7 +66,10 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   HENDON_ROUTE_1,HENDON_ROUTE_2,
   GRANTHAM_ROUTE_1,
   CHESTERFIELD_ROUTE_1,
+  CHESTERFIELD_ROUTE_2,
   ENFIELD_ROUTE_1,
+  ENFIELD_ROUTE_2,
+  GARRETTS_GREEN_ROUTE_1,
   GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,
   TOTTENHAM_ROUTE_1,
   PEMBROKE_DOCK_ROUTE_1,
@@ -71,9 +78,13 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   KETTERING_ROUTE_1,KETTERING_ROUTE_2,
   CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,
   UPTON_ROUTE_1,
+  UPTON_ROUTE_2,
   BLETCHLEY_ROUTE_1,
   CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,
   NORTHAMPTON_ROUTE_1,
+  NORTHAMPTON_ROUTE_2,
+  PRESTON_ROUTE_1,
+  WEST_WICKHAM_ROUTE_1,
   PRESTON_ROUTE_1,PRESTON_ROUTE_2,
   WEST_WICKHAM_ROUTE_1,WEST_WICKHAM_ROUTE_2,
   DERBY_ALVASTON_ROUTE_1,

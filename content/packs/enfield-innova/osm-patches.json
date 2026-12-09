@@ -5,5 +5,13 @@
   "lat": 51.6778122,
   "lon": -0.0207561,
   "why": "The test centre's way in (service road way 37760028, access=destination) stops at the cycle path beside Solar Way, 17 m short of the road, so the scene had no way out of the centre. Its first node moved west to the edge of Solar Way, where the way in meets it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1447372174,
+  "k": "name",
+  "v": "Hertford Road",
+  "why": "Hertford Road (A1055) south of the Monarchs Way roundabout: its southbound half past the traffic island is a short unnamed way, which the route planner will not route through (route 2 comes back south this way)."
  }
 ]

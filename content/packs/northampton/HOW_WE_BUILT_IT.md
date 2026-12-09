@@ -1,4 +1,4 @@
-# How the Northampton route was built
+# How the Northampton routes were built
 
 Batch 5, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 4 routes
 (`../kettering/HOW_WE_BUILT_IT.md`, `../upton/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7):
@@ -81,3 +81,32 @@ first runs:
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`, a voice
 clip for the new first direction) are listed in the build report.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`: every centre gets a second route, a different drive from the same centre.
+
+- **Choose.** Route 1 goes north and west, so route 2 goes south and east: left out of Heathfield Way, Gladstone Road
+  (the confirmed road) to the Spencer Bridge Road lights, and back north through Baring Road and Dallington Road to
+  Merthyr Road and its roundabout. The evidence's lights at Spencer Bridge Road and the Dallington Road / Merthyr Road
+  junction are on it; the zebra on Gladstone Road came from the map.
+- **Scene.** The same download (6 x 6 tiles round the centre), a scene 1.64 km square centred south-west of the centre
+  so Spencer Bridge Road is inside:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py northampton.osm 52.25327 -0.91594 2500 6
+  node tools/scenes/build_scene.mjs northampton-route-2 "Northampton" 52.24807 -0.91523 820 northampton.osm 52.251824,-0.912418 52.251698,-0.912902 8384691
+  ```
+
+- **Line and road users** as route 1: the car's way planned through points, probed for lights, crossings, rings and
+  parked cars; each road user's path planned on the scene's roads and cut; the cyclist's moved 2.6 m right past the
+  car pulled up. Pull-up first, on Gladstone Road: Dallington Road has cars parked along its far kerb, too close for a
+  cyclist to pass the car between them.
+- **Tuning from the drives.**
+
+| Found | Fix |
+|---|---|
+| Out of the way in, the car cut the corner on to Heathfield Way | Route 1's move (0.8 m right) |
+| Out of the Merthyr Road roundabout on to Gladstone Road north, the kerb, then (moved over) the splitter's bollard | Route 1's three moves, the last ending at the exit's mouth |
+| Out of the roundabout on to Gladstone Road south (driven through), the bollard on the right; moved left, the kerb | 0.4 m wider on the ring before the exit, 0.3 m left past the bollard |
+| Pattern 4: on Gladstone Road's bend at Tintern Avenue, a car out of its one-way arms crept past the car, which stood 76 s | The bend kept clear of background traffic from the move-off to the zebra (`quietUntil`) |

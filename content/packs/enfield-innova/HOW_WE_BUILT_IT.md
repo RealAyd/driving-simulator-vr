@@ -1,4 +1,4 @@
-# How the Enfield (Innova Business Park) route was built
+# How the Enfield (Innova Business Park) routes were built
 
 Batch 2, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Isleworth (Fleming
 Way) route (`../isleworth-fleming-way/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the
@@ -85,3 +85,29 @@ Played in the app and every paused picture checked (camera angles are first choi
 drive. The drives with background traffic (patterns 4 and 14) and with Skip ahead are run by the main session. Shared
 changes for the app (a button in `sim/index.html`, the voice clips for new directions, the sources in
 `public/legal/credits.html`) are listed in the build report.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`: every centre gets a second route, a different drive from the same centre.
+
+- **Choose.** Route 1 goes south; route 2 goes north to Waltham Cross on the list roads route 1 does not use (Hertford
+  Road north, the Monarchs Way roundabout, Eleanor Cross Road), with a residential loop (Longcroft Drive, Queen's Drive)
+  for the pull-up and an emerging turn.
+- **Map fix.** Hertford Road's southbound half by the traffic island south of the Monarchs Way roundabout is a short
+  unnamed way: named in `osm-patches.json` so the planner routes the way back through it.
+- **Scene.** The same download with the fixes, a scene 1.4 km square centred north-west of the centre:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py enfield.osm 51.67686 -0.02135 2500 6 --patches content/packs/enfield-innova/osm-patches.json
+  node tools/scenes/build_scene.mjs enfield-innova-route-2 "Enfield (Innova Business Park)" 51.683427 -0.026059 700 enfield.osm 51.677902,-0.019901 51.677938,-0.020452 37760028
+  ```
+
+- **Line and road users** as route 1 (its start, and its move at the corner into the way in); each road user's path
+  planned and cut; the cyclist's moved 2.6 m right past the car pulled up.
+- **Tuning from the drives** (each step checked by measuring the planned line's room to both kerbs):
+
+| Found | Fix |
+|---|---|
+| The car on the kerb turning right at the Bullsmoor Lane lights on to Hertford Road north | The line 1 m left where the two halves join |
+| The car off the road past the Britannia Road lights: the eastbound carriageway narrows to one lane whose middle is up to 2 m north of the planned line | The line moved 1.2 m, then 2.8 m left along that lane |
+| Pattern 14: a car met the car head on at the corner into Berwick Close (narrow, cars parked) | The loop from the pull-up to Queen's Drive kept clear of background traffic (`quietUntil`) |
