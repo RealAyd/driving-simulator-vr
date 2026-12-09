@@ -30,7 +30,6 @@ import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
 import {BusStopBoarding} from '../world/boarding';
 import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions} from '../world/weather';
-import {timeOfDayAt} from '../world/sun';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {layoutSignage,type SignPlan} from '../world/signage';
@@ -326,8 +325,8 @@ export async function boot():Promise<void>{
 
   const scene=new Scene(engine);
   configureScene(scene);
-  // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else the
-  // weather now where the drive is (?weather=live asks for that even under test automation, which otherwise drives in
+  // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else by day
+  // (driving tests are) and dry or raining as it is now where the drive is (?weather=live asks for that even under test automation, which otherwise drives in
   // the day and dry, so its pictures do not change with the clock).
   const weather=new Weather(scene,quality);
   /** The bay to park in during a bay parking drill (hidden otherwise). */
@@ -342,11 +341,11 @@ export async function boot():Promise<void>{
   let liveWeather=false;
   /** The Settings choice: Live while the weather is followed. */
   const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
-  let conditions:Conditions=askedConditions??(followsWeather()?{time:timeOfDayAt(weatherAt.lat,weatherAt.lon,new Date()),rain:false}:conditionsFromName(savedConditions()));
+  let conditions:Conditions=askedConditions??(followsWeather()?{time:'day',rain:false}:conditionsFromName(savedConditions()));
   let streetLamps:readonly Lamp[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{if(conditionsCar)weather.apply(conditions,streetLamps,conditionsCar)};
-  /** Day, dusk or night from the sun there; rain from the forecast for this hour (dry when it cannot be had). */
+  /** By day; rain from the forecast for this hour there (dry when it cannot be had). */
   const followWeather=async(at:{lat:number;lon:number})=>{
     weatherAt=at;
     if(!followsWeather())return;
@@ -354,7 +353,7 @@ export async function boot():Promise<void>{
       .then(r=>r.ok?r.json() as Promise<{rain?:boolean}>:null).then(r=>r?{rain:!!r.rain}:null).catch(()=>null);
     if(!followsWeather()||weatherAt!==at)return;
     liveWeather=!!rain;
-    conditions={time:timeOfDayAt(at.lat,at.lon,new Date()),rain:!!rain?.rain};
+    conditions={time:'day',rain:!!rain?.rain};
     applyConditions();showConditions();showCredit();
   };
   /** Other road users drive with their lights on after dark and in rain. */
