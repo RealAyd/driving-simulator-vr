@@ -1,4 +1,4 @@
-# How the Bodmin route was built
+# How the Bodmin routes were built
 
 Batch 7, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 6 routes
 (`../durham/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence pointed to roads and
@@ -86,6 +86,36 @@ Checked before the runs, from the probe and the actor paths:
 | Each scripted car passing the car at its pause | 5 m or more at the give way lines; 3.5 m from the white car at the right turn |
 | The red light at the crossing | The pause point is where the car stops for red, 5.4 m short of the stop line's lane point |
 | The cyclist and the car at the kerb | Set going by the move-off, once the car is stopped, from 70 m behind; passes 3.5 m from the car's middle |
+
+## Route 2: Carminow Cross and Priory Road
+
+Built 9 December 2026 by `../ROUTE2_BUILD_BRIEF.md`, the same steps.
+
+**Choosing.** The roads near Walker Lines that the evidence supports make one loop (route 1). Route 2 drives it the
+other way round, and puts its challenges where route 1 has none: emerging left on to Carminow Road, the first exit at
+Carminow Cross, the Gilbert Road roundabout, the Turf Street mini-roundabout, the pull-up on Castle Canyke Road and the
+right turn into Beatrice Road. Other loops were weighed and left: Lostwithiel Road and College Lane (old lists only,
+a dead end for a loop back), Launceston Road and the A30 (past 8 km). Whether this counts as a second route is for the
+owner (`ROUTES.md`, route 2).
+
+**Scene.** The same download, a 1.8 km square centred on the loop:
+
+```
+node tools/scenes/build_scene.mjs bodmin-route-2 "Bodmin" 50.464070 -4.706372 920 bodmin.osm 50.459893,-4.706019 50.45974,-4.705807 791283981
+```
+
+**Road users.** As route 1. The planner finds no way for a car starting on the A30 / A38 trunk pieces at Carminow
+Cross, so the blue car's path round the ring is built from the ring's own lane centrelines.
+
+**Drives** (`CENTRE=bodmin ROUTES=bodmin-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`):
+
+| Found | Fix |
+|---|---|
+| The line came within the car's width of the bollards on the splitters' noses into and out of the Gilbert Road roundabout (found by checking the car's outline along the line before driving) | Its line kept 1 m left on each (`shift`s; the car's outline 0.5 m clear) |
+| Turning left from Beatrice Road into Normandy Way, the car cut the corner over the pavement | Its line kept 0.9 m right round it |
+| The cyclist rode on past the car along a line 0.6 m nearer the kerb than the car's, through the cars parked further down Castle Canyke Road | Once past the car, the cyclist keeps to the car's own line |
+| The white car's path along Castle Canyke Road ran through the cars parked at its kerb | Eased out round them (up to 1.9 m) |
+| In traffic (pattern 4), background cars knotted at the side road joining Carminow Road before Carminow Cross, and the car stood 104 s | That junction kept quiet from before the direction for Carminow Cross |
 
 ## Still to do
 
