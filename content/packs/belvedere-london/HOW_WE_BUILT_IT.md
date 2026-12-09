@@ -1,4 +1,4 @@
-# How the Belvedere route was built
+# How the Belvedere routes were built
 
 A requested centre (December 2026), by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the
 model of the earlier batches (`../sidcup-london/HOW_WE_BUILT_IT.md`, `../colchester/HOW_WE_BUILT_IT.md`). Judgement
@@ -110,6 +110,36 @@ Road zebra from the car's side.
 | Without traffic, the car's middle crossed the pavement at the tip of the triangle where Nuxley Road splits at Albert Road: the planner took the arm that turns back round the tip on 3 m one-way lanes; shifts of the line did not cure it | `osm-patches.json`: the unnamed one-way link from Nuxley Road straight into Albert Road named Albert Road (the planner does not turn into short unnamed ways), so the route uses it |
 | With traffic (pattern 4), a background car came round the mini-roundabout from Erith Road towards the car while it stood at the give way line | Quiet circles further out along Erith Road and on Essenden Road |
 | The authoring check fails on the move-off's clear stage for this route and for every other route with a move-off (Sidcup's fails the same way on this branch): the shared rule that moving off is always signalled (`turnButtons.ts`) marks the signal at the challenge, but the check assesses each stage alone | Not fixable in the route: a shared test or engine change, listed in the build report |
+
+## Route 2 (December 2026)
+
+Built by `../ROUTE2_BUILD_BRIEF.md` the same way as route 1, with the same evidence and map fixes. The evidence file
+suggested the second route: "south and east by Bedonwell Road, Brook Street and Erith Road".
+
+**Choosing.** The one-way roads fix both ends: out along the service road and left (west) on to Woolwich Road, and back
+in only up Albert Road, which is reached only down Nuxley Road from the Picardy Road mini-roundabout. So route 2 goes
+west a little way, south by Westergate Road to Bedonwell Road, east by Parsonage Manorway, north up Brook Street and
+west along Erith Road to the mini-roundabout: clockwise, all left turns. A first try that turned right off Woolwich
+Road into Nuxley Road at the Picardy Road mini-roundabout from the west could not be planned (the planner took the
+car round by Essenden Road and Picardy Road instead).
+
+**Scene.** The same download (here half 1700 m, 4 x 4 tiles, the fixes applied), the scene 1.8 km square centred 50 m
+east and 125 m south of the postcode's point (a first, 1.6 km square, missed Brook Street):
+
+```
+python3 -I tools/centres/fetch_osm.py belv.osm 51.48359 0.14236 1700 4 --patches content/packs/belvedere-london/osm-patches.json
+node tools/scenes/build_scene.mjs belvedere-london-route-2 "Belvedere (London)" 51.482467 0.143081 900 belv.osm 51.483779,0.142937 51.483806,0.14236
+```
+
+293 roads, two mini-roundabouts, four zebras, no lights. Route 1's coordinates move to route 2's scene by (-515, -425).
+
+**Road users.** The cyclist leaving is route 1's orange car's lane on Woolwich Road, 0.8 m in to the kerb; the blue car
+on Bedonwell Road, the grey car up Brook Street (from south of the Parsonage Manorway junction) and the white car along
+Erith Road are lane paths along the roads' centrelines, 1.6 m to the left; the green car is planned on the scene's roads
+down Picardy Road round the mini-roundabout into Nuxley Road; the cyclist on Bedonwell Road is the car's own lane eased
+1.8 m out; the pedestrian walks the Albert Road footway across the service road's mouth.
+
+**Drives.** All six passed first time.
 
 ## Still to do
 
