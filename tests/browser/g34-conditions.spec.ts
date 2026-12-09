@@ -32,3 +32,23 @@ test('G34: conditions: night and rain chosen with the settings, applied to the d
   await expect(page.locator('input[name=conditions][value=night-rain]')).toBeChecked();
   expect(errors).toEqual([]);
 });
+
+test('G34: live: the weather now where the drive is, until the driver chooses',async({page})=>{
+  test.setTimeout(240_000);
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const asked:string[]=[];
+  await page.route('**/api/weather?**',route=>{asked.push(route.request().url());return route.fulfill({json:{rain:true}})});
+  await page.goto('./?weather=live');
+  await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
+  await pick(page,'goodmayes','free');
+  await expect(page.locator('#busy')).toBeHidden({timeout:120_000});
+  await expect(page.locator('input[name=conditions][value=live]')).toBeChecked();
+  await page.click('#start-practice');
+  await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
+  expect(asked.length).toBeGreaterThan(0);
+  expect(await read(page,'conditions()')).toMatch(/rain/);
+  expect(await read(page,'lightNow()')).toMatchObject({rain:true});
+  await expect(page.locator('#hud-credit')).toContainText('MET Norway');
+  expect(errors).toEqual([]);
+});

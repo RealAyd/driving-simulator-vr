@@ -30,6 +30,7 @@ import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
 import {BusStopBoarding} from '../world/boarding';
 import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions} from '../world/weather';
+import {timeOfDayAt} from '../world/sun';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {layoutSignage,type SignPlan} from '../world/signage';
@@ -325,16 +326,37 @@ export async function boot():Promise<void>{
 
   const scene=new Scene(engine);
   configureScene(scene);
-  // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's last choice.
+  // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else the
+  // weather now where the drive is (?weather=live asks for that even under test automation, which otherwise drives in
+  // the day and dry, so its pictures do not change with the clock).
   const weather=new Weather(scene,quality);
   /** The bay to park in during a bay parking drill (hidden otherwise). */
   const bayHighlight=new BayHighlight(scene);
   const CONDITIONS_KEY='dp-conditions';
-  let conditions:Conditions=new URLSearchParams(location.search).has('time')||new URLSearchParams(location.search).has('weather')
-    ?conditionsFrom(location.search):conditionsFromName((()=>{try{return localStorage.getItem(CONDITIONS_KEY)}catch{return null}})());
+  const askedConditions=(()=>{const q=new URLSearchParams(location.search);return q.get('weather')==='live'?null:q.has('time')||q.has('weather')?conditionsFrom(location.search):null})();
+  const savedConditions=()=>{try{return localStorage.getItem(CONDITIONS_KEY)}catch{return null}};
+  /** The drive follows the weather now unless the address or the driver chose conditions. */
+  const followsWeather=()=>!askedConditions&&savedConditions()===null&&(!navigator.webdriver||new URLSearchParams(location.search).get('weather')==='live');
+  /** Where the weather is followed: the drive's test centre, else the driver's centre, else London. */
+  let weatherAt={lat:51.5074,lon:-0.1278};
+  let liveWeather=false;
+  /** The Settings choice: Live while the weather is followed. */
+  const showConditions=()=>{for(const r of document.querySelectorAll<HTMLInputElement>('input[name="conditions"]'))r.checked=r.value===(followsWeather()?'live':conditionsName(conditions))};
+  let conditions:Conditions=askedConditions??(followsWeather()?{time:timeOfDayAt(weatherAt.lat,weatherAt.lon,new Date()),rain:false}:conditionsFromName(savedConditions()));
   let streetLamps:readonly Lamp[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{if(conditionsCar)weather.apply(conditions,streetLamps,conditionsCar)};
+  /** Day, dusk or night from the sun there; rain from the forecast for this hour (dry when it cannot be had). */
+  const followWeather=async(at:{lat:number;lon:number})=>{
+    weatherAt=at;
+    if(!followsWeather())return;
+    const rain=await fetch(`/api/weather?lat=${at.lat.toFixed(2)}&lon=${at.lon.toFixed(2)}`,{credentials:'omit'})
+      .then(r=>r.ok?r.json() as Promise<{rain?:boolean}>:null).then(r=>r?{rain:!!r.rain}:null).catch(()=>null);
+    if(!followsWeather()||weatherAt!==at)return;
+    liveWeather=!!rain;
+    conditions={time:timeOfDayAt(at.lat,at.lon,new Date()),rain:!!rain?.rain};
+    applyConditions();showConditions();showCredit();
+  };
   /** Other road users drive with their lights on after dark and in rain. */
   const roadLightsOn=()=>conditions.time!=='day'||conditions.rain;
   const locations=new Map([locationJson,brentwoodJson,kingsRoadJson,goodmayesJson,movingOffLocationJson,carParkJson].map(raw=>{const l=parseLocation(raw);prepareRoundabouts(l);centralReservations(l);return [l.id,l] as const}));
@@ -488,9 +510,10 @@ export async function boot():Promise<void>{
     const osm=place.sources.some(source=>source.licence.includes('ODbL'));
     // The test car set's models are CC BY 4.0: their authors are credited while they are on screen.
     const cars=vehicleCredit();
-    byId('hud-credit').hidden=!osm&&!terrain&&!cars;
+    const met=liveWeather&&followsWeather()?'weather: MET Norway (CC BY 4.0)':'';
+    byId('hud-credit').hidden=!osm&&!terrain&&!cars&&!met;
     // Terrain data (AWS Terrain Tiles: SRTM, EU-DEM/Copernicus and others) asks for attribution too.
-    byId('hud-credit').textContent=[osm?'Map data © OpenStreetMap contributors (ODbL) · area-inspired, not an official test route':'',terrain?'terrain: AWS Terrain Tiles (Mapzen; SRTM, Copernicus)':'',cars].filter(Boolean).join(' · ');
+    byId('hud-credit').textContent=[osm?'Map data © OpenStreetMap contributors (ODbL) · area-inspired, not an official test route':'',terrain?'terrain: AWS Terrain Tiles (Mapzen; SRTM, Copernicus)':'',cars,met].filter(Boolean).join(' · ');
   };
   const store=await openAttemptStore();
   // Car models (content/assets/register.json): other road users and parked cars; simple shapes for any that cannot load.
@@ -1991,11 +2014,14 @@ export async function boot():Promise<void>{
   else if(embedded)disableTilt('Not available here: this copy runs inside another page (such as the claude.ai viewer), which blocks motion sensors. Open the standalone preview link instead.');
   // ---- Conditions: day or night, dry or rain (remembered on this device) ----
   const conditionRadios=[...document.querySelectorAll<HTMLInputElement>('input[name="conditions"]')];
-  const showConditions=()=>{for(const r of conditionRadios)r.checked=r.value===conditionsName(conditions)};
   for(const r of conditionRadios)r.addEventListener('change',()=>{
+    if(r.value==='live'){
+      try{localStorage.removeItem(CONDITIONS_KEY)}catch{/* nothing kept */}
+      void followWeather(weatherAt);return;
+    }
     conditions=conditionsFromName(r.value);
     try{localStorage.setItem(CONDITIONS_KEY,r.value)}catch{/* this visit only */}
-    applyConditions();
+    applyConditions();showCredit();
   });
   showConditions();
   // Choosing tilt only shows the panel; access is asked by the Enable tilt button.
@@ -2343,6 +2369,7 @@ export async function boot():Promise<void>{
   const CENTRE_KEY='dp-centre';
   const savedCentre=():import('../generator/area').AreaRequest|null=>{try{const v=JSON.parse(localStorage.getItem(CENTRE_KEY)??'null');return v&&typeof v.lat==='number'&&typeof v.lon==='number'?v:null}catch{return null}};
   const centreName=(r:import('../generator/area').AreaRequest)=>r.centre??r.label.replace(/ test centre$/,'');
+  {const c=savedCentre();void followWeather(c?{lat:c.lat,lon:c.lon}:weatherAt)}
   const driveTile=(colour:string,svg:string)=>{const t=document.createElement('span');t.className='tile icon';t.style.setProperty('--c',colour);t.innerHTML=svg;return t};
   const DRIVE_ICON={
     test:'<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8h7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m8.5 16 1.4 1.4 2.6-2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -3264,6 +3291,8 @@ export async function boot():Promise<void>{
   };
   const openDecision=async(route:DecisionRoute)=>{
     decisionAsked=null;
+    const centre=TEST_CENTRES.find(t=>t.name===routeCentre(route.id));
+    if(centre)void followWeather({lat:centre.lat,lon:centre.lon});
     // (No label: the scene's own name, which the pack is checked against.)
     const id=await openArea({label:'',lat:0,lon:0,scene:route.scene,testCentre:true,
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
