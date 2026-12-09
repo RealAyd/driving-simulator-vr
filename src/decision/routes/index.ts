@@ -24,6 +24,7 @@ import {SOUTH_YARDLEY_ROUTE_1} from './southYardleyRoute1';
 import {WOOD_GREEN_ROUTE_1} from './woodGreenRoute1';
 import {KETTERING_ROUTE_1} from './ketteringRoute1';
 import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
+import {CARDIFF_LLANISHEN_ROUTE_2} from './cardiffLlanishenRoute2';
 import {UPTON_ROUTE_1} from './uptonRoute1';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
 import {CHERTSEY_ROUTE_1} from './chertseyRoute1';
@@ -58,7 +59,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   SOUTH_YARDLEY_ROUTE_1,
   WOOD_GREEN_ROUTE_1,
   KETTERING_ROUTE_1,
-  CARDIFF_LLANISHEN_ROUTE_1,
+  CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,
   UPTON_ROUTE_1,
   BLETCHLEY_ROUTE_1,
   CHERTSEY_ROUTE_1,

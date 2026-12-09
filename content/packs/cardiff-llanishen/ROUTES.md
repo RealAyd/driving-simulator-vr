@@ -1,14 +1,15 @@
-# Cardiff (Llanishen) decision route
+# Cardiff (Llanishen) decision routes
 
-One "Decisions only" practice route from the Cardiff (Llanishen) test centre, Cardiff Business Park, CF14 5GF (gov.uk's
-find-a-driving-test-centre, checked 17 November 2026; OpenStreetMap has the DVSA point on Lambourne Crescent). One route
-per centre, carrying the whole mix it can (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from OpenStreetMap data and the
-published evidence in `content/sources/pass2/cardiff-llanishen-evidence.json`, November 2026. A practice route, not a
-confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`. In Wales:
+Two "Decisions only" practice routes from the Cardiff (Llanishen) test centre, Cardiff Business Park, CF14 5GF (gov.uk's
+find-a-driving-test-centre, checked 17 November 2026; OpenStreetMap has the DVSA point on Lambourne Crescent). Two routes
+per centre (the owner's decision, 8 December 2026), each carrying the whole mix it can. Built from OpenStreetMap data and the
+published evidence in `content/sources/pass2/cardiff-llanishen-evidence.json`, November 2026. Practice routes, not
+confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`. In Wales:
 the road signs are bilingual; the rules, the markings and the route's words are as in England for this app.
 
-**Start and finish.** The route starts on Lambourne Crescent beside the DVSA point, facing north, and comes back the same
-way (Malvern Drive, Parc Tŷ Glas, right into Lambourne Crescent), finishing at the corner just past the start. *To
+**Start and finish.** Both routes start on Lambourne Crescent beside the DVSA point, facing north. Route 1 comes back by
+Malvern Drive, Parc Tŷ Glas and right into Lambourne Crescent, finishing at the corner just past the start; route 2 comes
+back down Parc Tŷ Glas from the lights and finishes on Lambourne Crescent just past the start. *To
 confirm: where in the business park tests start and finish (the centre's car park).*
 
 **Evidence.** The two route lists (drivingtesttips.biz, copied word for word by intensivelessons.co.uk) all start on
@@ -17,7 +18,7 @@ Llanishen they name Caerphilly Road, Heathwood Road, Cefn Carnau Road, St Isan R
 junctions between them. A 2023 Llanishen route video (Heathway, the A48) and an instructor's 2026 video (the Morrisons
 roundabout, Gabalfa) add to them; Heathway is the one road here named by two sources (*confirmed*).
 
-## Caerphilly Road and Heath (scene `cardiff-llanishen-route-1`, 7.2 km)
+## Route 1: Caerphilly Road and Heath (scene `cardiff-llanishen-route-1`, 7.2 km)
 
 Up Parc Tŷ Glas, left at the Tŷ Glas Avenue lights, Tŷ Glas Avenue and Tŷ Glas Road, first exit at the Morrisons
 roundabout, Caerphilly Road south to the Birchgrove lights, left over the crossing into Heathwood Road (pulling up and
@@ -40,7 +41,8 @@ right into Ashbourn Way, left on to Malvern Drive, Parc Tŷ Glas and right into 
 oncoming traffic (8), a pedestrian crossing (3, the signal crossing at the Birchgrove lights), and the pull-up and move-off
 pair (4, 5). **Not on this route: a mini-roundabout.** The two in reach are on Phoenix Way (a cul-de-sac estate off
 Caerphilly Road: only a loop round the estate reaches it) and at the Tŷ Glas Avenue / Fidlas Road junction, 1 km east,
-off every road the evidence names; taking either in would take the route past 8 km or below half on the evidence's roads.
+off every road the evidence names; taking either in would take the route past 8 km or below half on the evidence's roads
+(route 2 takes the Fidlas Road one).
 The Morrisons roundabout is small (a ring about 16 m across) but a full roundabout (Tŷ Glas Road, Thornhill Road, Beulah Road and Caerphilly Road).
 
 **Known junctions** (5 of 8, by the checker): the Morrisons roundabout (2), the Birchgrove lights (3), the Heathway /
@@ -51,10 +53,47 @@ Isan Road at Heathway (7).
 St Isan Road 0.43, Heathway 0.40, Cefn Carnau Road). Not named: the way out and back (Parc Tŷ Glas 0.71 km, Tŷ Glas Road
 0.66, Ashbourn Way 0.57, Tŷ Glas Avenue, Malvern Drive), Maes-y-coed Road (0.52) and the roundabout's ring.
 
+## Route 2: Fidlas Road and Heath (scene `cardiff-llanishen-route-2`, 7.7 km)
+
+Up Parc Tŷ Glas, right at the Tŷ Glas Avenue lights, Tŷ Glas Avenue over the signal crossing by Kimberley Terrace,
+ahead at the Fidlas Road mini-roundabout, Fidlas Road south, right (third exit) at the Rhydypenau roundabout on to
+Heathwood Road, through the small Heath Halt Road roundabout, right into Heathway, St Isan Road, right out on to
+Maes-y-coed Road, Heathwood Road back through both roundabouts, Fidlas Road north (pulling up and moving off), the
+mini-roundabout, Tŷ Glas Avenue, Parc Tŷ Glas and Lambourne Crescent.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: Parc Tŷ Glas at the Tŷ Glas Avenue lights, right | Lights red, then green | Mirrors, signal right; wait at the red; right mirror on green, go |
+| 2 | Tŷ Glas Avenue, the signal crossing by Kimberley Terrace | Red, a pedestrian crossing from the left; then green, the pedestrian across | Interior mirror, slow down; wait at the line; look both ways, go |
+| 3 | Fidlas Road mini-roundabout, ahead | A red car coming along Fidlas Road from the right, round in front | Interior mirror, no signal; give way; look right again, go |
+| 4 | Rhydypenau roundabout, right (third exit) on to Heathwood Road | A black car coming round from Heathwood Road, off to Llandennis Road | Mirrors, signal right; give way; look right again, go |
+| 5 | Heathwood Road, right into Heathway | A grey car coming along Heathwood Road towards the car | Mirrors, signal right, position; wait; check Heathway, go |
+| 6 | Emerging right out of St Isan Road on to Maes-y-coed Road | A blue car coming along Maes-y-coed Road from the right | Mirrors, signal right; give way; look right and left, go |
+| 7 | Pull up on Fidlas Road, on the straight between Three Arches Avenue and Fidlas Avenue | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 8 | Move off | The cyclist coming past, then on towards Tŷ Glas Avenue | Mirror and blind spot, wait; again, go |
+
+**The mix** (rule 4): traffic lights (1, 2), a pedestrian crossing (2, the signal crossing on Tŷ Glas Avenue), the
+mini-roundabout route 1 lacks (3), a roundabout (4), a right turn across oncoming traffic (5), emerging right (6), and
+the pull-up and move-off pair (7, 8). **Not on this route: emerging left**; route 1 has it (Cefn Carnau Road on to St
+Isan Road). On this loop the side roads off Fidlas Road and Heathwood Road are cul-de-sacs or come back on themselves,
+and the one left out that fits (Cefn Carnau Road) is route 1's.
+
+**Checker shortfalls** (both rules the area cannot meet for a second route, the owner to confirm):
+
+- **Overlap: 33% of 7.7 km on confirmed or likely roads** (Heathwood Road 1.81 km, St Isan Road 0.51, Heathway 0.24).
+  The evidence near Llanishen names only Caerphilly Road and the Heath roads; route 1 already drives Caerphilly Road,
+  and a genuinely different route has to leave by Tŷ Glas Avenue and Fidlas Road, which no source names (the evidence
+  summary said as much: a second route would rest mostly on the map). Tŷ Glas Avenue and Parc Tŷ Glas (2.8 km) are the
+  only way out of the business park that is not route 1's.
+- **Known junctions: 2 of 8** (Heathway / Heathwood Road, 5; the end of St Isan Road, 6). The lights, the crossing, the
+  mini-roundabout and the Rhydypenau roundabout are on the map, not in the evidence.
+
 ## Checker
 
 `node tools/centres/check_route.mjs cardiff-llanishen-1`: passes (7.2 km, 59% on confirmed or likely roads, 5 of 8 at
 known junctions, spacing met; the mini-roundabout is the one kind missing, above).
+`node tools/centres/check_route.mjs cardiff-llanishen-2`: 7.7 km, spacing met, emerging left missing (route 1 has it);
+overlap 33% and 2 of 8 at known junctions, both NOT MET, explained above.
 
 ## Choices
 
@@ -80,6 +119,7 @@ Fixes in `osm-patches.json`:
 ## Drives
 
 `ROUTES=cardiff-llanishen-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass (the authoring rules, the drive with the right answers, patterns 4 and 14, and Skip ahead).
+`CENTRE=cardiff-llanishen ROUTES=cardiff-llanishen-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass.
 
 Fixes after the first drives, all `shifts` on the car's line (no change to the scene):
 
@@ -94,6 +134,7 @@ Fixes after the first drives, all `shifts` on the car's line (no change to the s
 
 ## Open items
 
+- Route 2 rests mostly on the map (33% on the evidence's roads): a source naming Tŷ Glas Avenue or Fidlas Road.
 - Where tests start and finish inside Cardiff Business Park.
 - A first-hand source naming roads near Llanishen (the instructor videos' chapters name only the Morrisons roundabout
   and Gabalfa); the route lists' dates.
