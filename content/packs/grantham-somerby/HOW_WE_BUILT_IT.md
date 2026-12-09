@@ -94,3 +94,37 @@ Tuning on the way (the first build's two routes included, where it applies):
 Add the route to the home screen (`sim/index.html`) and the sources to `public/legal/credits.html` (shared files, not
 touched), record the voice clips (`node tools/voice/make_voice.mjs`), play it in the app and look at every paused
 picture, then staging and the owner's drive. Open items are in `ROUTES.md`.
+
+## Route 2 (8 December 2026)
+
+When the owner gave every centre two routes, route 2 was built by `../ROUTE2_BUILD_BRIEF.md`, the same steps as above.
+
+**Choose.** Every way out is Somerby Hill, and the only large roundabout in reach (the Somerby Hill roundabout) is
+route 1's, so route 2 goes the other way at the bottom of the hill: west into the town, to the evidence's "Wharf Road
+roundabout" (the Wharf Road / London Road / St Catherine's Road lights) and back up the hill for the hill start the
+evidence names. Two loops were tried first and dropped: Springfield Road and Huntingtower Road (no right turn into
+Huntingtower Road on the map; the scene's network has no turn into it from Harlaxton Road either), and London Road,
+Station Road East and Station Road the other way round (the planner took Commercial Road and Grantley Street instead).
+The loop kept runs London Road, Wharf Road, Station Road and Station Road East.
+
+**Scene.** A new download round the town and the airfield (`fetch_osm.py`, 52.907, -0.628, half 2300, 6 x 6 tiles),
+no map fixes, then the scene 2.6 km square, centred so that it holds the airfield's way in with Somerby Hill to its east
+(a first build, centred further west, ended the world just east of the gate):
+
+```
+python3 -I tools/centres/fetch_osm.py grantham2.osm 52.907 -0.628 2300 6
+node tools/scenes/build_scene.mjs grantham-somerby-route-2 "Grantham (Somerby)" 52.903901 -0.627926 1300 grantham2.osm 52.900143,-0.611852 52.899604,-0.611837 183635698,183635688,183635670
+```
+
+**Line, probe, road users.** As route 1. Each car's path planned on the scene's roads; the white car on Somerby Hill
+starts at the scene's edge, 200 m east of the gate, set going as the car comes down the airfield road. The grey car on
+the hill, planned in the car's lane, is moved out 3.3 m (into the other lane) past the car pulled up. The pedestrians
+walk straight lines across the crossings.
+
+**Drive.** Found with single drives (`decisionDrive.ts`'s `drive`):
+
+| Found | Fix |
+|---|---|
+| After the zebra the car stood for good, short of the pull-up | The pull-up's stop, moved 0.35 m to the kerb, lay nearer the way down Somerby Hill than the way up (the runner looks for a pause at the nearest point of the whole way): no shift, the stop on the way up's own line |
+| With traffic (pattern 14, first test run: 4 of 6 passed), the car stood on the bend of the narrow one-way link from Wharf Road into Station Road (3 m wide, a signal crossing on it) with its middle over the kerb | Its line kept 0.6 m left through the bend (a `shift`; a first try to the right made it worse, and ran the red at the link's stop line) |
+| With Skip ahead, a car from London Road was in the Bridge End Road junction beside the car as it waited to turn right: the whole set of lights had been held green | Only the car's own approach held green (and Springfield Road's, opposite, with it), and the junction's quiet circle made small enough to leave out the other ways' stop lines, where traffic waits at red |

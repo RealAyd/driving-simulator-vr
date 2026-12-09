@@ -122,7 +122,7 @@ describe('turn buttons',()=>{
       'isleworth-fleming-way-1:mogden-roundabout',
       'isleworth-fleming-way-2:bridge-road-mini','isleworth-fleming-way-2:london-road-zebra',
       'birmingham-garretts-green-1:radleys-crossing',
-      'grantham-somerby-1:harrowby-zebra',
+      'grantham-somerby-1:harrowby-zebra','grantham-somerby-2:bridge-end-zebra',
       'chesterfield-1:highfield-crossing',
       'pembroke-dock-1:leave-test-centre',
       'enfield-innova-1:ordnance-zebra',
