@@ -135,7 +135,8 @@ describe('turn buttons',()=>{
       'leeds-old-fire-station-1:oak-tree-crossing','warrington-1:capesthorne-zebra',
       'belvedere-london-1:woolwich-zebra','belvedere-london-1:knee-hill-roundabout','belvedere-london-1:picardy-mini',
       'worksop-1:claylands-roundabout','worksop-1:babbage-crossing',
-      'birmingham-garretts-green-2:meadway-crossing']);
+      'birmingham-garretts-green-2:meadway-crossing',
+      'hendon-london-2:colindale-crossing','hendon-london-2:heywood-mini']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

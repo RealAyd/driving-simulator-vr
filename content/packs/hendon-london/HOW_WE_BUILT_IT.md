@@ -1,4 +1,4 @@
-# How the Hendon (London) route was built
+# How the Hendon (London) routes were built
 
 Built from the template rules (`../ROUTE_TEMPLATE_RULES.md`) and the evidence plan (`../EVIDENCE_PLAN.md`) by the
 steps in `tools/centres/README.md`, with Morden as the model. Judgement first: the evidence pointed to roads and
@@ -96,3 +96,35 @@ without traffic, with 30 background road users (patterns 4 and 14), and with Ski
 
 Played in the app and every paused picture screenshotted and checked (camera angles are first choices), then
 staging and the owner's drive.
+
+## Route 2 (December 2026)
+
+The owner's decision of 8 December 2026: every centre gets a second route (`../ROUTE2_BUILD_BRIEF.md`). Route 2 is
+new (the west-and-north route dropped in November was not restored): it leaves the other way along Aerodrome Road, west,
+and takes Colindale Avenue, The Hyde, Montrose Avenue and Lanacre Avenue, with the Lanacre Avenue mini-roundabout the
+evidence names (route 1 has no mini-roundabout) and the Grahame Park Way roundabout from its Grahame Park Way arm.
+
+**The scene.** `hendon-london-route-2`, 2.4 km square, 1.1 km west and 0.7 km north of route 1's (the map data
+downloaded again, 4 x 4 tiles, the centre's fixes applied):
+
+```
+python3 -I tools/centres/fetch_osm.py hd.osm 51.5975 -0.2440 1700 4 --patches content/packs/hendon-london/osm-patches.json
+node tools/scenes/build_scene.mjs hendon-london-route-2 "Hendon" 51.598236 -0.24809 1200 hd.osm 51.59612,-0.23991 51.59577,-0.23992
+```
+
+**Plan, probe, script.** As route 1. Found on the way: the planner first cut from Colindale Avenue to the A5 through
+Annesley Avenue, and from Montrose Avenue to Lanacre Avenue through Angus Gardens (a point on each road it must take
+fixed both); a road user whose points all lie on Aerodrome Road (one long way in the map) turned off at random, so its
+plan is given a point past the roundabout and then cut.
+
+**Drives** (`decisionDrive.ts`'s `drive`, then the full drive test):
+
+| Found | Fix |
+|---|---|
+| Turning right out of Bristol Avenue's link on to Grahame Park Way, the car's line cut the inside corner on to the footway | Kept 1.5 m wide through the link (`shift`) |
+| Pattern 4: on Bristol Avenue a car coming the other way and the car each waited for the other for nearly two minutes | Lanacre Avenue and Bristol Avenue kept quiet from the Heywood Avenue mini-roundabout to Grahame Park Way (`quietUntil`) |
+| Skip ahead: a background car following the green car into Heywood Avenue touched it where its path ended | Its path ends just inside Heywood Avenue |
+| Pattern 14: coming back, a car waiting to come out of Caversham Road was in the way of the car turning in | The mouth of Caversham Road and the road itself kept quiet until the car is up it |
+
+Without traffic: a pass, all 17 pauses as depicted, nothing touched, nothing off the carriageway; closest scripted road
+user the cyclist past the car pulled up, 3.19 m.
