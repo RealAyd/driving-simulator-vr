@@ -19,6 +19,7 @@ import {GILLINGHAM_ROUTE_1} from './gillinghamRoute1';
 import {GILLINGHAM_ROUTE_2} from './gillinghamRoute2';
 import {GRANTHAM_ROUTE_1} from './granthamRoute1';
 import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
+import {TOTTENHAM_ROUTE_2} from './tottenhamRoute2';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
 import {ENFIELD_ROUTE_2} from './enfieldRoute2';
 import {CHESTERFIELD_ROUTE_1} from './chesterfieldRoute1';
@@ -38,6 +39,7 @@ import {CARDIFF_LLANISHEN_ROUTE_2} from './cardiffLlanishenRoute2';
 import {UPTON_ROUTE_1} from './uptonRoute1';
 import {UPTON_ROUTE_2} from './uptonRoute2';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
+import {BLETCHLEY_ROUTE_2} from './bletchleyRoute2';
 import {CHERTSEY_ROUTE_1} from './chertseyRoute1';
 import {CHERTSEY_ROUTE_2} from './chertseyRoute2';
 import {NORTHAMPTON_ROUTE_1} from './northamptonRoute1';
@@ -59,11 +61,13 @@ import {BODMIN_ROUTE_2} from './bodminRoute2';
 import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
 import {COLCHESTER_ROUTE_2} from './colchesterRoute2';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
+import {LEEDS_OLD_FIRE_STATION_ROUTE_2} from './leedsOldFireStationRoute2';
 import {WARRINGTON_ROUTE_1} from './warringtonRoute1';
 import {WARRINGTON_ROUTE_2} from './warringtonRoute2';
 import {BELVEDERE_ROUTE_1} from './belvedereRoute1';
 import {BELVEDERE_ROUTE_2} from './belvedereRoute2';
 import {WORKSOP_ROUTE_1} from './worksopRoute1';
+import {WORKSOP_ROUTE_2} from './worksopRoute2';
 
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,
@@ -80,6 +84,9 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   GARRETTS_GREEN_ROUTE_1,
   GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,
   TOTTENHAM_ROUTE_1,
+  TOTTENHAM_ROUTE_2,
+  PEMBROKE_DOCK_ROUTE_1,
+  SOUTH_YARDLEY_ROUTE_1,
   PEMBROKE_DOCK_ROUTE_1,PEMBROKE_DOCK_ROUTE_2,
   SOUTH_YARDLEY_ROUTE_1,SOUTH_YARDLEY_ROUTE_2,
   WOOD_GREEN_ROUTE_1,
@@ -91,6 +98,8 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   UPTON_ROUTE_1,
   UPTON_ROUTE_2,
   BLETCHLEY_ROUTE_1,
+  BLETCHLEY_ROUTE_2,
+  CHERTSEY_ROUTE_1,
   CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,
   NORTHAMPTON_ROUTE_1,
   NORTHAMPTON_ROUTE_2,
@@ -110,7 +119,11 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   BODMIN_ROUTE_1,BODMIN_ROUTE_2,
   COLCHESTER_ROUTE_1,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,
+  LEEDS_OLD_FIRE_STATION_ROUTE_2,
+  WARRINGTON_ROUTE_1,
   WARRINGTON_ROUTE_1,WARRINGTON_ROUTE_2,
   BELVEDERE_ROUTE_1,
+  WORKSOP_ROUTE_1,
+  WORKSOP_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
   BELVEDERE_ROUTE_2,
   WORKSOP_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);

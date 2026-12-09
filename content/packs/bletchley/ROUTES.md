@@ -1,12 +1,11 @@
-# Bletchley decision route
+# Bletchley decision routes
 
-One "Decisions only" practice route from the Bletchley test centre, Block 4, Government Buildings, Wilton Hostel, Wilton
+Two "Decisions only" practice routes from the Bletchley test centre, Block 4, Government Buildings, Wilton Hostel, Wilton
 Avenue, Bletchley, Milton Keynes MK3 6DH (DVSA's centre data as quoted on passrates.uk, captured May 2026, and
 drivingtesttips.biz's centre page; gov.uk could not be opened from this machine: *to recheck on the gov.uk centre
 finder*). A driving school's news post of 13 August 2026 describes new test programmes there into 2027, so the centre is
-open and not moving. One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from
-OpenStreetMap data and the published evidence in `content/sources/pass2/bletchley-evidence.json`, November 2026. A
-practice route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format:
+open and not moving. Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from
+OpenStreetMap data and the published evidence in `content/sources/pass2/bletchley-evidence.json`, November 2026. Practice routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format:
 `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The centre's building is in OpenStreetMap ("Driving test centre", way 226765740) on the east side
@@ -23,7 +22,7 @@ Everything else is *likely*: one route-list publisher (drivingtesttips.biz, 15 r
 motorcycle list in the same format; intensivelessons.co.uk copies 13 of them word for word). Every list leaves left on
 to Wilton Avenue and returns right into the centre, so they fit the current address.
 
-## Whalley Drive and Sherwood Drive (scene `bletchley-route-1`, 4.4 km)
+## Route 1: Whalley Drive and Sherwood Drive (scene `bletchley-route-1`, 4.4 km)
 
 Out of the test centre left on to Wilton Avenue, right on to Church Green Road, ahead at the Rickley Lane
 mini-roundabout, right into Whalley Drive, pulling up and moving off on Whalley Drive, right off Whalley Drive into
@@ -105,7 +104,73 @@ parked) and neither could pass. Cottingham Grove is now kept quiet from the Sher
 near its end (`quietUntil` on challenge 7: a challenge's quiet circles apply only from its direction on, so they could
 not sit on challenge 8).
 
+## Route 2: Princes Way and Findlay Way (scene `bletchley-route-2`, 3.6 km)
+
+East into central Bletchley, where route 1 goes west and north. Out of the test centre left on to Wilton Avenue, left
+along Church Green Road and left out of it on to Buckingham Road, ahead at the Sherwood Drive roundabout, ahead at the
+Brunel roundabout on to V7 Saxon Street, right at the Princes Way roundabout, along Princes Way over its signal
+crossing, ahead at the Queensway mini-roundabout into Findlay Way (pulling up and moving off), Oliver Road, Osborne
+Street, right out on to Duncombe Street, Locke Road, the Brunel roundabout on to Buckingham Road west, right into
+Church Green Road and right into Wilton Avenue, past the test centre's way in.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Church Green Road, left on to Buckingham Road | A blue car coming along Buckingham Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 2 | Princes Way roundabout, right (third exit) from V7 Saxon Street on to Princes Way | A black car coming round from Princes Way, from the right, out on Saxon Street north | Mirrors, signal right; look right, give way; look right again, go |
+| 3 | Princes Way, the signal crossing by North Street (traffic lights) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
+| 4 | Queensway mini-roundabout, ahead from Princes Way into Findlay Way | A red car coming out of Elizabeth Square, from the right, across on to Queensway | Interior mirror, no signal; look right, give way; look right again, go |
+| 5 | Pull up on Findlay Way, between Westfield Road and Brooklands Road | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past, on along Findlay Way | Mirror and blind spot, wait; again, go |
+| 7 | Osborne Street, right on to Duncombe Street | A grey car coming down Duncombe Street from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 8 | Buckingham Road, right into Church Green Road | An orange car coming along Buckingham Road towards the car | Mirrors, signal right, position; wait; look into Church Green Road, go |
+
+**The mix**, all of it: a large roundabout (2; the Brunel roundabout is driven through too), a mini-roundabout (4),
+emerging left (1) and right (7), a right turn across oncoming traffic (8), traffic lights with a pedestrian crossing
+(3, a signal crossing met on red: there are no junction lights on the loop) and the pull-up and move-off pair (5, 6).
+
+**Known junctions**: 4 of 8 by the checker: Church Green Road / Buckingham Road (1, and 8 coming back), the Princes Way
+roundabout (2) and the Princes Way / Queensway / Findlay Way mini-roundabout (4). Route 1 uses the Rickley Lane
+mini-roundabout, Whalley Drive / Sherwood Drive, the Sherwood Drive roundabout and Cottingham Grove; together the two
+routes use 7 of the 11 likely junctions (not used: Rickley Lane / Whalley Drive, the Brunel roundabout as a challenge,
+and the Water Eaton Road / Brooklands Road mini-roundabout, 400 m south of the loop).
+
+**Overlap**: 90% of 3.6 km on likely roads (Buckingham Road 0.93 km, Princes Way 0.60, Findlay Way 0.51, Church Green
+Road 0.35, V7 Saxon Street 0.28, Duncombe Street, Oliver Road, Osborne Street). Not named: the centre's service road,
+Locke Road and the roundabouts' rings.
+
+**Two routes together**: they share the centre's way out on to Wilton Avenue and the end of it (route 1 turns right on
+to Church Green Road, route 2 left), the Sherwood Drive roundabout (driven through by route 2, a challenge on route
+1) and Buckingham Road between Church Green Road and Sherwood Drive. 16 different challenges.
+
+### Checker
+
+`node tools/centres/check_route.mjs bletchley-2`: passes (3.6 km, 90% on confirmed or likely roads, 4 of 8 at known
+junctions, spacing met, the whole mix).
+
+### Found on the map
+
+- **Princes Way's signal crossing**: the car stops for the red 1.3 m short of the crossing's stop point, so the pause
+  is set where it stops.
+- **Findlay Way west of Brooklands Road** has cars parked along its south kerb; the pull-up is east of Brooklands
+  Road, where there are none.
+- **The Princes Way roundabout's ring** and **Duncombe Street past Osborne Street**: the planner takes another exit
+  (the ring) or turns off (Duncombe Street), so the black and grey cars follow the roads' own lines.
+- **V7 Saxon Street and Princes Way are dual carriageways** near the roundabout; where Princes Way's two carriageways
+  meet, a car coming the other way met the car in traffic, so it is kept quiet until the car is past.
+
+### Drives
+
+`ROUTES=bletchley-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring rules, the way
+clear of parked cars, the drive without traffic, traffic patterns 4 and 14, and Skip ahead). Without traffic: a pass
+with no faults, 16 of 16 pauses as depicted, nothing hit, nothing off the road, no red light run; closest scripted road
+user 2.8 m (the cyclist passing the car at the kerb). Fixed on the way: the crossing pause (above), and two meetings
+face to face in traffic, where Princes Way's carriageways meet and on Findlay Way's bend past the mini-roundabout (both
+kept quiet until the car is past).
+
 ## Open items
+
+- Route 2: the Princes Way roundabout is driven as a give way roundabout; its lights on the ring (if any) are not
+  modelled.
 
 - The address on gov.uk's centre finder; where tests start and finish in the car park.
 - A second first-hand source (instructor video, learner account) for any road beyond Wilton Avenue.

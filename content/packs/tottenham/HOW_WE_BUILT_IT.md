@@ -1,4 +1,4 @@
-# How the Tottenham route was built
+# How the Tottenham routes were built
 
 Batch 2, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Isleworth route
 (`../isleworth-fleming-way/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence
@@ -73,3 +73,21 @@ After these, a drive without traffic: every pause as depicted, a pass, nothing o
 The drives above, then played in the app and every paused picture checked (camera angles are first choices), then
 staging and the owner's drive. Shared changes for the app (a button in `sim/index.html`, a voice clip check for the
 directions, the sources in `public/legal/credits.html`) are listed in the build report.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`: a second drive in a different direction (south and east, where route 1 goes west and
+north), with as much of the mix as the area gives. The same download, a second scene centred 500 m south-west of the
+centre to take in The Roundway and the High Road:
+
+```
+python3 -I tools/centres/fetch_osm.py tottenham.osm 51.60746 -0.079 2000 6 --patches content/packs/tottenham/osm-patches.json
+node tools/scenes/build_scene.mjs tottenham-route-2 "Tottenham" 51.60297 -0.080445 1200 tottenham.osm 51.607298,-0.078254 51.606921,-0.078248 705734392,705734393
+```
+
+What the map decided: Beaufoy Road and Fryatt Road are filtered (no way through), Church Lane's south end is one way
+and The Roundway has no right turn into Fryatt Road, so the loop runs anticlockwise: White Hart Lane west, the A10
+south (the evidence's road), The Roundway, All Hallows Road, Church Lane, Church Road, Brereton Road, the High Road and
+back by Creighton Road. That loop has no roundabout, emerging right or right turn across traffic; route 1 has them.
+The line was planned and probed as route 1's, each road user's path planned on the scene's roads, and the drives run
+until all six passed (the fixes are listed in `ROUTES.md`).

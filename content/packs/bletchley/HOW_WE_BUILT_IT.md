@@ -1,4 +1,4 @@
-# How the Bletchley route was built
+# How the Bletchley routes were built
 
 Batch 5, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Kettering and
 Wood Green routes (`../kettering/HOW_WE_BUILT_IT.md`, `../wood-green-london/HOW_WE_BUILT_IT.md`). Judgement first
@@ -80,3 +80,19 @@ Played in the app and every paused picture checked (camera angles are first choi
 drive. Shared changes for the app (a button in `sim/index.html` if wanted, the sources in
 `public/legal/credits.html`) are listed in the build report; every direction used already has a voice clip on another
 route.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`: the evidence file already pointed to a second route east into central Bletchley
+(Buckingham Road, Saxon Street, Princes Way, Queensway). The same download, a second scene centred 500 m east of the
+centre:
+
+```
+python3 -I tools/centres/fetch_osm.py bl.osm 51.99382 -0.74268 2500 6 --patches content/packs/bletchley/osm-patches.json
+node tools/scenes/build_scene.mjs bletchley-route-2 "Bletchley" 51.9942 -0.7355 950 bl.osm 51.993874,-0.742245 51.993982,-0.742231 226765734
+```
+
+The loop is the one the one-way pieces allow (Saxon Street and Princes Way are dual by the roundabout, Queensway one
+way in places): out by Church Green Road and Buckingham Road, round by Princes Way and Findlay Way, back by Oliver Road,
+Osborne Street and Duncombe Street. The lists' roads are joined in an order of our own. Planned, probed and driven as
+route 1; the fixes are in `ROUTES.md`.

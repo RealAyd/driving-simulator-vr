@@ -1,4 +1,4 @@
-# How the Leeds (The Old Fire Station) route was built
+# How the Leeds (The Old Fire Station) routes were built
 
 Batch 7, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Sidcup, Herne Bay
 and Durham routes (`../sidcup-london/HOW_WE_BUILT_IT.md`, `../herne-bay/HOW_WE_BUILT_IT.md`). Judgement first
@@ -96,3 +96,18 @@ in `ROUTES.md`). Tuning from the first runs, each on a single drive without traf
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`) are listed
 in the build report; every direction used already has a voice clip on another route.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`, south and east by York Road, as route 1's notes suggested. The same download, a second
+scene centred 600 m east of the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py leeds.osm 53.80273 -1.49416 2000 6
+node tools/scenes/build_scene.mjs leeds-old-fire-station-route-2 "Leeds (The Old Fire Station)" 53.8060 -1.4860 950 leeds.osm 53.80273,-1.49384 53.80260,-1.49370 626437188,626437190,736495199
+```
+
+Tried and dropped: a loop by the Foundry Lane mini-roundabout and the South Parkway roundabout (no way back south from
+Foundry Lane but the way it came, and no U-turn round the roundabout for the planner), Oak Tree Lane (no left turn into
+it from York Road) and Harrison Crescent (reached only from York Road eastbound). Planned, probed and driven as route
+1; the fixes are in `ROUTES.md`.

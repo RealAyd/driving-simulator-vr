@@ -1,11 +1,10 @@
-# Tottenham decision route
+# Tottenham decision routes
 
-One "Decisions only" practice route from the Tottenham test centre at the Annex Building, Selby Centre, Selby Road,
+Two "Decisions only" practice routes from the Tottenham test centre at the Annex Building, Selby Centre, Selby Road,
 N17 8JL (DVSA's opening bulletin of 2 December 2016, and DVSA's centre data as quoted in 2026; gov.uk not reachable
-from the build machine, *to recheck*). One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md`
-section 5). Built from OpenStreetMap data and the published evidence in
-`content/sources/pass2/tottenham-evidence.json`, November 2026. A practice route, not a confirmed test route. How it
-was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
+from the build machine, *to recheck*). Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data and the published evidence in
+`content/sources/pass2/tottenham-evidence.json`, November 2026 (route 2: December 2026). Practice routes, not confirmed test routes. How they
+were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** Selby Road is a short cul-de-sac north off White Hart Lane, ending at the Selby Centre's gate.
 The route starts on it by the gate, facing south, and comes back up it, finishing about 70 m short of the gate (the
@@ -16,7 +15,7 @@ Centre.*
 learners' own accounts); the only roads named are Selby Road, the A10 Great Cambridge Road and the A406 North
 Circular (likely, from one editorial page). No free source gives the residential streets, so they rest on the map.
 
-## The A10 and Wilbury Way (scene `tottenham-route-1`, 3.7 km)
+## Route 1: the A10 and Wilbury Way (scene `tottenham-route-1`, 3.7 km)
 
 Down Selby Road, right into Oak Avenue, right out of Weir Hall Road on to White Hart Lane, right at the lights on to
 the A10 Great Cambridge Road (northbound), right at the Wilbury Way lights over the crossing into Wilbury Way (pulling
@@ -96,7 +95,77 @@ nothing hit, no red light run, closest scripted road user 2.9 m (the oncoming ca
 short of the line's end. The drives with traffic and with Skip ahead are still to run
 (`ROUTES=tottenham-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`).
 
+## Route 2: The Roundway and the High Road (scene `tottenham-route-2`, 4.0 km)
+
+Down Selby Road, right at the Creighton Road mini-roundabout on to White Hart Lane, west over the signal crossing,
+left at the lights on to the A10 Great Cambridge Road (southbound), ahead at the lights on to The Roundway (pulling up
+and moving off short of Fryatt Road), over the signal crossing by Flexmere Road, left into All Hallows Road and left on
+to Church Lane, right along Church Road, left into Brereton Road, left out of it on to the High Road, left into White
+Hart Lane, left at the mini-roundabout into Creighton Road, over its zebra, and right at the Creighton Road
+mini-roundabout back up Selby Road.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: the Creighton Road mini-roundabout, right on to White Hart Lane | An orange car coming along White Hart Lane from the right, ahead into Creighton Road | Mirrors, signal right; look right, give way; look right again, go |
+| 2 | White Hart Lane at the A10 lights, left over the crossing on to the A10 | Green; a pedestrian still on the crossing over the A10's southbound side, in the car's lane | Mirrors, signal left; look into the A10, give way; look again, go |
+| 3 | Pull up on The Roundway, past the A10 lights, short of Fryatt Road | A cyclist behind | Choose the straight clear of the lights and Fryatt Road, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | The cyclist coming past, into Fryatt Road | Mirror and blind spot, wait; again, go |
+| 5 | The Roundway, the signal crossing by Flexmere Road | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
+| 6 | Brereton Road, left on to the High Road | A grey car coming up the High Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 7 | Creighton Road, the zebra past the White Hart Lane mini-roundabout | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
+| 8 | Creighton Road mini-roundabout, right towards Selby Road | A green car coming down White Hart Lane from the right, turning right round it | Mirrors, signal right; look right, give way; look right again, go |
+
+**The mix**: traffic lights (2, and 5), a mini-roundabout (1, 8), emerging left (6), a pedestrian crossing (5, 7) and
+the pull-up and move-off pair (3, 4). **Not on this route: a roundabout, emerging right and a right turn across
+oncoming traffic** (route 1 has all three: the Weir Hall Avenue roundabout, Weir Hall Road on to White Hart Lane, and
+Selby Road into Oak Avenue). South and east of the centre none fits the loop: the only roundabouts are the small ones
+on Risley Avenue and Waltheof Gardens, off it (and Wood Green's route uses them); Fryatt Road's end at The Roundway is
+left in, left out; Church Lane's south end is one way.
+
+**Two routes together**: route 1 goes west and north (the A10 north, Wilbury Way, Weir Hall Avenue), route 2 south
+and east (the A10 south, The Roundway, Church Road, the High Road). They share Selby Road, the Creighton Road
+mini-roundabout (route 1 turns left there from White Hart Lane; route 2 turns right from Selby Road and right from
+Creighton Road) and White Hart Lane between it and the A10 lights. 16 different challenges.
+
+### Checker
+
+`node tools/centres/check_route.mjs tottenham-2`: 4.0 km; 8 challenges, spacing met; **two rules NOT MET, as for route
+1, both ones the area cannot meet:**
+
+- **On confirmed or likely roads: 12%** (Great Cambridge Road 0.26 km, Selby Road 0.17 km). The Roundway (0.78 km) is
+  the A10 too (OpenStreetMap ref A10 east of the Great Cambridge Road lights), but the evidence names the A10 only as
+  Great Cambridge Road, so the checker does not count it; with it, 31%. The evidence names three roads in all.
+- **At known junctions: 0 of 8**: the only one, the Great Cambridge roundabout, is a signal-controlled gyratory the
+  engine cannot drive as depicted (route 1's reasons). The owner's exception covers this rule.
+
+### Found on the map
+
+- **Beaufoy Road and Fryatt Road are closed to through traffic** (a gap between their pieces on the map, a modal
+  filter), so neither links White Hart Lane with Church Road or The Roundway; Fryatt Road is entered from The Roundway
+  only, and The Roundway has no right turn into it.
+- **The way into All Hallows Road from The Roundway** is a narrow one-way slip: the car's line is kept 0.8 m to the
+  outside of its bend (it crossed the kerb).
+- **The corner from the High Road into White Hart Lane**: the car's line is kept 0.8 m out from it (it crossed the
+  kerb).
+- **The A10 lights at White Hart Lane** are one set with the crossings on the A10 southbound: the car turning left
+  meets the crossing's stop line just after the turn, so the whole set is held green while challenge 2 is in hand.
+- **Brereton Road meets the High Road 25 m short of a signal crossing**: held green while challenge 6 is in hand, so
+  the grey car goes on past.
+
+### Drives
+
+`ROUTES=tottenham-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring rules, the way
+clear of parked cars, the drive without traffic, traffic patterns 4 and 14, and Skip ahead with 4 skips). Without
+traffic: a pass with no faults, 16 of 16 pauses as depicted, nothing hit, no red light run. Fixed on the way: the
+cyclist passing the car pulled up (0.4 m: now 2.3 m out round it, and set going only as the car pulls in), the two
+kerbs above, a red light just past the High Road junction (challenge 6 now held green to beyond it), a car coming out
+of Brereton Road close to the car turning in (its mouth kept quiet from challenge 5), and a car waiting in the
+mini-roundabout's north arm with Skip ahead (kept quiet from challenge 7). The last fix was checked with the Skip ahead
+drive only; the drives with traffic passed just before it.
+
 ## Open items
+
+- Route 2: whether tests use Church Road and the High Road by the stadium (no source names them).
 
 - The address on gov.uk, and where tests start and finish within the Selby Centre.
 - A first-hand source (instructor video, learner account) naming the residential roads round the centre.
