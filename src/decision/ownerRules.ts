@@ -8,11 +8,12 @@ import type {ChallengeDef,DecisionRoute} from './route';
  *   way, to the light and to whoever crosses, so the wait reads "Stop" and slowing down first is not asked. On green:
  *   the interior mirror, then go (the owner, 6 December 2026). The door mirrors too are fine. From the seat the whole
  *   crossing is in view, so a look right and left is harmless but not asked.
+ * - "Look both ways" looks both ways, even where only one side matters: the other side is never a fault.
  * - No "position to the right" asked for a right turn: on a road with one lane each way there is nowhere to move
  *   over to. It stays harmless; moving over before the signal is still marked.
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>noPositioning(redLightStop(c)))};
+  return {...route,challenges:route.challenges.map(c=>bothSides(noPositioning(redLightStop(c))))};
 }
 
 const MIRRORS=['mirror-interior','mirror-left','mirror-right'];
@@ -44,6 +45,12 @@ function redLightStop(c:ChallengeDef):ChallengeDef{
     explain:clear.explain.replace(/^[^:]*:/,'Interior mirror, then go:')
   };
   return {...c,stages:[stopped,green]};
+}
+
+/** "Look both ways" always looks both ways (steps.ts expand): the side the model does not need is never a fault. */
+function bothSides(c:ChallengeDef):ChallengeDef{
+  if(!c.stages.some(st=>st.buttons.some(b=>LOOKS.includes(b))))return c;
+  return {...c,stages:c.stages.map(st=>st.buttons.some(b=>LOOKS.includes(b))?{...st,neutral:[...new Set([...st.neutral??[],...LOOKS])]}:st)};
 }
 
 function noPositioning(c:ChallengeDef):ChallengeDef{

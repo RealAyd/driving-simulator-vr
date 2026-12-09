@@ -31,10 +31,15 @@ function bothWays(remaining:readonly string[]):string[]|null{
   return n>=1?remaining.slice(0,n):null;
 }
 
-/** What a choice records: "Look both ways" is the looks it stands for, in the model's order. */
+/**
+ * What a choice records: "Look both ways" is the looks it stands for, in the model's order, and always both ways: where
+ * the model takes one side only (a roundabout: traffic comes from the right), the other side follows it (the owner, 9
+ * December 2026: the camera looked right only, twice, on a "Look both ways").
+ */
 export function expand(stage:Stage,picked:readonly string[],choice:string):string[]{
   if(choice!==LOOK_BOTH)return [choice];
-  return bothWays(left(stage.accepted[0]??[],picked))??['look-right','look-left'];
+  const looks=bothWays(left(stage.accepted[0]??[],picked))??['look-right','look-left'];
+  return looks.length===1?[looks[0]!,looks[0]==='look-right'?'look-left':'look-right']:looks;
 }
 /** Choices at a step that is not the decision. */
 const CHOICES=3;

@@ -40,10 +40,12 @@ describe('a decision asked one step at a time',()=>{
     expect(s.options).not.toContain('look-right');
     expect(expand(both,[],LOOK_BOTH)).toEqual(['look-right','look-left','look-right']);
     expect(nextStep(both,['look-right','look-left','look-right'])!.ask).toBe('Your decision');
-    // (One look alone is asked the same way, and records that look; "Look right" and "Look left" are never offered.)
+    // (One look alone is asked the same way, and still looks both ways: that look, then the other side. "Look right"
+    // and "Look left" are never offered.)
     const one:Stage={...stage,accepted:[['look-right','go']],safe:'go'};
     expect(nextStep(one,[])!.target).toBe(LOOK_BOTH);
-    expect(expand(one,[],LOOK_BOTH)).toEqual(['look-right']);
+    expect(expand(one,[],LOOK_BOTH)).toEqual(['look-right','look-left']);
+    expect(expand({...one,accepted:[['look-left','go']]},[],LOOK_BOTH)).toEqual(['look-left','look-right']);
     expect(nextStep({...stage,accepted:[['mirror-interior','go']],safe:'go'},[])!.options).not.toContain('look-left');
   });
   it('on every route, following each step\'s target gives the stage\'s fault-free answer in no more steps than it has actions',()=>{
@@ -59,10 +61,17 @@ describe('a decision asked one step at a time',()=>{
         for(const o of s.options)if(o!==LOOK_BOTH)expect(st.buttons,`${route.id} ${c.id}/${st.id} ${o}`).toContain(o);
         // (Look both ways only where the stage has both looks.)
         if(s.options.includes(LOOK_BOTH))expect(st.buttons).toEqual(expect.arrayContaining(['look-right','look-left']));
-        picked.push(...expand(st,picked,s.target));
-        expect(picked.length).toBeLessThanOrEqual(st.accepted[0]!.length);
+        const got=expand(st,picked,s.target);
+        // ("Look both ways" always looks both ways: at most one side look more than the model takes.)
+        if(s.target===LOOK_BOTH)expect(got).toEqual(expect.arrayContaining(['look-right','look-left']));
+        picked.push(...got);
       }
-      expect(picked).toEqual([...st.accepted[0]!]);
+      // (The model's answer, in order, with only the other side's look added where it took one side.)
+      const model=[...st.accepted[0]!],extra=[...picked];
+      for(const a of model){const i=extra.indexOf(a);expect(i,`${route.id} ${c.id}/${st.id} ${a}`).toBeGreaterThanOrEqual(0);extra.splice(i,1)}
+      expect(extra.every(a=>a==='look-right'||a==='look-left'),`${route.id} ${c.id}/${st.id}`).toBe(true);
+      expect(picked.filter(a=>!extra.includes(a)||model.includes(a)).filter(a=>a!=='look-right'&&a!=='look-left'))
+        .toEqual(model.filter(a=>a!=='look-right'&&a!=='look-left'));
       expect(assessStage(c,st.id,picked).faults.filter(f=>f.at!==null),`${route.id} ${c.id}/${st.id}`).toEqual([]);
       stages++;
     }
