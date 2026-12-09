@@ -121,6 +121,11 @@ the station and the town to the south, route 2 west along Belton Road and Derby 
 the Station Boulevard approach to it. 16 different scenarios. The known junctions that suit a scenario and lie within
 reach are three, all used by route 1.
 
+**Kerb shift on a road driven both ways.** The pull-up on Belton Road is shifted 0.35 m to the kerb, and Belton Road is
+driven out and back. The runner places a route's points at the nearest point on the whole path, so a shifted stop could
+snap to the other pass. Here it does not: all six drive tests stop the car at the pull-up as depicted. It is left as it
+was (November), to be rechecked once the engine places points along the right pass.
+
 ### Route 2: checker
 
 `node tools/centres/check_route.mjs loughborough-2`:
