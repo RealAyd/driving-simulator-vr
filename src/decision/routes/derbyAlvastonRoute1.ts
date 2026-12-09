@@ -270,16 +270,18 @@ export const DERBY_ALVASTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
+          neutral:['mirror-right'],
           rules:[
             {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Nunsfield Drive',
               message:'Before you turn, look into the road you are turning into (on your right): someone may be crossing its mouth.'}},
+            {kind:'required',id:'check-opposite',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look into Elvaston Lane',
+              message:'This is a crossroads: look into Elvaston Lane on your left as well, as a driver coming out of it may be going ahead or turning.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The grey car had gone by and nothing more was coming: this was the time to turn.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['look-left','look-right','go'],['look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Check Nunsfield Drive is clear to turn into, then go: the grey car had gone by.'
+          explain:'Look into Elvaston Lane and Nunsfield Drive, then go: the grey car had gone by.'
         }
       ]
     },
