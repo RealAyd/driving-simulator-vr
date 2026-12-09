@@ -1,10 +1,10 @@
-# How the Loughborough route was built
+# How the Loughborough routes were built
 
 Loughborough is a batch 2 centre. It was built by the steps in `../../../tools/centres/README.md` and the brief
 (`../BATCH_BUILD_BRIEF.md`), with the Morden pilot (`../morden-london/`) as the model. Judgement came first: the
 evidence pointed to roads and junctions, and the route was chosen for what it teaches and for what the engine can drive
-as depicted. Two routes were built; the owner then settled on one route per centre, and route 1 was kept (`ROUTES.md`,
-"One route").
+as depicted. Two routes were built; the owner then settled on one route per centre, and route 1 was kept; with two
+routes per centre (8 December 2026) route 2 was restored (the end of this file).
 
 ## 1. Find the centre as it is now
 
@@ -101,3 +101,28 @@ Results: see the build report.
   - a button in `sim/index.html`;
   - the voice clips for the new directions (`node tools/voice/make_voice.mjs`);
   - the sources listed in `public/legal/credits.html`.
+
+## Route 2, restored (December 2026)
+
+The owner's decision of 8 December 2026: two routes per centre (`../ROUTE2_BUILD_BRIEF.md`). The second route built in
+November (Belton Road, Derby Road and Belton Road West; west from Gordon Road, the opposite way to route 1) was taken
+back from the history (commit b66a5d0, its last version), with its scene `loughborough-route-2` unchanged, and checked
+against today's engine and rules:
+
+- **One decision before and one after** (the owner's rule): the Belton Road lights had three stops (red, then green
+  with a pedestrian still crossing, then clear). Now the car comes up on green and the first decision is at the line,
+  with the pedestrian crossing the mouth of Belton Road; the second is going once they are across.
+- **The briefing** in today's words ("scenarios").
+- **The one-way square at the North Road lights**, coming back: the car's middle still came on to the island at the
+  tight left corner on to Station Boulevard; the November shift there now runs to the corner, and a second one holds
+  the line 0.7 m off the island for 7 m past it.
+
+**Drives** (`decisionDrive.ts`'s `drive`, then the full drive test):
+
+| Found | Fix |
+|---|---|
+| Patterns 4 and 14: leaving, a car backing out of the car's way in the North Road square came within 0.15 to 0.22 m | The square kept quiet from the way out until the car is into Meadow Lane (`quietUntil` on the first challenge) |
+| Patterns 4 and 14 and Skip ahead: coming back, the car's middle touched the island past the tight left corner on to Station Boulevard | Meadow Lane and the square kept quiet from the Belton Road zebra until the car is out on Station Boulevard, and the line held 0.7 m off the island past the corner |
+
+Without traffic: a pass, all 16 pauses as depicted, nothing touched, nothing off the carriageway; closest scripted road
+user the white van past the car pulled up, 2.76 m.
