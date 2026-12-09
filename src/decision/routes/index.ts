@@ -26,13 +26,16 @@ import {PEMBROKE_DOCK_ROUTE_1} from './pembrokeDockRoute1';
 import {SOUTH_YARDLEY_ROUTE_1} from './southYardleyRoute1';
 import {WOOD_GREEN_ROUTE_1} from './woodGreenRoute1';
 import {KETTERING_ROUTE_1} from './ketteringRoute1';
+import {KETTERING_ROUTE_2} from './ketteringRoute2';
 import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
+import {CARDIFF_LLANISHEN_ROUTE_2} from './cardiffLlanishenRoute2';
 import {UPTON_ROUTE_1} from './uptonRoute1';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
 import {CHERTSEY_ROUTE_1} from './chertseyRoute1';
 import {CHERTSEY_ROUTE_2} from './chertseyRoute2';
 import {NORTHAMPTON_ROUTE_1} from './northamptonRoute1';
 import {PRESTON_ROUTE_1} from './prestonRoute1';
+import {PRESTON_ROUTE_2} from './prestonRoute2';
 import {WEST_WICKHAM_ROUTE_1} from './westWickhamRoute1';
 import {DERBY_ALVASTON_ROUTE_1} from './derbyAlvastonRoute1';
 import {DURHAM_ROUTE_1} from './durhamRoute1';
@@ -40,6 +43,7 @@ import {HERNE_BAY_ROUTE_1} from './herneBayRoute1';
 import {PONTEFRACT_ROUTE_1} from './pontefractRoute1';
 import {SIDCUP_ROUTE_1} from './sidcupRoute1';
 import {BODMIN_ROUTE_1} from './bodminRoute1';
+import {BODMIN_ROUTE_2} from './bodminRoute2';
 import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
 import {WARRINGTON_ROUTE_1} from './warringtonRoute1';
@@ -61,20 +65,20 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   PEMBROKE_DOCK_ROUTE_1,
   SOUTH_YARDLEY_ROUTE_1,
   WOOD_GREEN_ROUTE_1,
-  KETTERING_ROUTE_1,
-  CARDIFF_LLANISHEN_ROUTE_1,
+  KETTERING_ROUTE_1,KETTERING_ROUTE_2,
+  CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,
   UPTON_ROUTE_1,
   BLETCHLEY_ROUTE_1,
   CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,
   NORTHAMPTON_ROUTE_1,
-  PRESTON_ROUTE_1,
+  PRESTON_ROUTE_1,PRESTON_ROUTE_2,
   WEST_WICKHAM_ROUTE_1,
   DERBY_ALVASTON_ROUTE_1,
   DURHAM_ROUTE_1,
   HERNE_BAY_ROUTE_1,
   PONTEFRACT_ROUTE_1,
   SIDCUP_ROUTE_1,
-  BODMIN_ROUTE_1,
+  BODMIN_ROUTE_1,BODMIN_ROUTE_2,
   COLCHESTER_ROUTE_1,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,
   WARRINGTON_ROUTE_1,

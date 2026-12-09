@@ -138,7 +138,8 @@ describe('turn buttons',()=>{
       'birmingham-garretts-green-2:meadway-crossing',
       'hendon-london-2:colindale-crossing','hendon-london-2:heywood-mini',
       'chertsey-london-2:bell-bridge-crossing',
-      'loughborough-2:belton-zebra']);
+      'loughborough-2:belton-zebra',
+      'cardiff-llanishen-2:tyglas-crossing','cardiff-llanishen-2:fidlas-mini','preston-2:pedders-crossing','kettering-2:london-road-crossing','bodmin-2:gilbert-roundabout']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

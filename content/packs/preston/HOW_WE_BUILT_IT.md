@@ -1,4 +1,4 @@
-# How the Preston route was built
+# How the Preston routes were built
 
 Batch 5, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the batch 4 routes
 (`../kettering/HOW_WE_BUILT_IT.md`, `../upton/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7):
@@ -73,6 +73,35 @@ runs:
 |---|---|
 | A wheel over the pavement at the tight left corner from Larches Avenue into Larches Lane (offRoad, at (-661.1, -30.0)) | The line moved 0.8 m out (to the right) round the corner (`shifts`) |
 | With traffic (pattern 4), the cyclist had passed the car before the move-off's first moment (33 m beyond its point): set going by the pull-up, it caught the car up while traffic held it on Larches Avenue | The cyclist is set going by the move-off, once the car is at the kerb, from 60 m behind it |
+
+## Route 2: Riversway and Mariners Way
+
+Built 9 December 2026 by `../ROUTE2_BUILD_BRIEF.md`, the same steps.
+
+**Choosing.** Route 1 goes north over the A583 into the Pedders Lane and Blackpool Road streets. Route 2 stays with the
+lists' other roads, the docks side: left out of Hardy Close (route 1 turns right), the Nelson Way roundabout (named by
+the lists, unused by route 1), along Riversway and Watery Lane (A583) past the Pedders Way lights to the Port Way
+lights, and back by Mariners Way and Navigation Way. Two first plans turned back on the dual carriageway through the
+Clyde Street gap (the Powis Road end, and a left into Port Way from the westbound side), so the loop runs east along
+the A583 and turns right into Port Way. The planner runs a route on 80 m past its last junction, which took the first
+version 80 m into Chain Caul Way past Hardy Close; the route now ends with a left into Chain Caul Road (a pedestrian
+crossing its end), finishing beside the test centre.
+
+**Scene.** The same download, a 2.5 km square centred east of route 1's so the Port Way lights and roundabout are in:
+
+```
+node tools/scenes/build_scene.mjs preston-route-2 "Preston" 53.762464 -2.740786 1250 preston.osm 53.760488,-2.752184 53.76073,-2.752478 61604649,61604644
+```
+
+**Road users.** As route 1: cars planned on the scene's roads or on a road's centreline in its left lane, the
+pedestrians on the crossing's line and along Chain Caul Way's footway, and the cyclist past the car pulled in 0.35 m
+to the kerb on Mariners Way (no cars parked along it).
+
+**Drives** (`CENTRE=preston ROUTES=preston-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`):
+
+| Found | Fix |
+|---|---|
+| Turning right into Port Way, the car stopped at a second signal in the same set, where the turn crosses the westbound carriageway, and waited there for ever: it stays red while the first is held green | The challenge holds the whole set green once its lights change (`lightsAll`) |
 
 ## Still to do
 

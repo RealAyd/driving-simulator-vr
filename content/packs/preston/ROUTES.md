@@ -1,16 +1,16 @@
-# Preston decision route
+# Preston decision routes
 
-One "Decisions only" practice route from the Preston test centre on Chain Caul Road, Preston PR2 2PD (DVSA's centre
+Two "Decisions only" practice routes from the Preston test centre on Chain Caul Road, Preston PR2 2PD (DVSA's centre
 data as quoted on passrates.uk, captured May 2026; gov.uk's centre finder could not be searched from this machine: *to
-recheck on the gov.uk centre finder*). One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md`
+recheck on the gov.uk centre finder*). Two routes per centre (the owner's decision, 8 December 2026), each carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md`
 section 5). Built from OpenStreetMap data and the published evidence in `content/sources/pass2/preston-evidence.json`,
-November 2026. A practice route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The
+November 2026. Practice routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The
 format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The centre's building is in OpenStreetMap (way 252360143, "Driving Test Centre") on the Riversway
 docks estate, between Chain Caul Road and Chain Caul Way. The only road mapped to it is Hardy Close, a named service
-road (ways 61604649 and 61604644) from Chain Caul Way; both were added to the scene by their ids. The route starts on
-Hardy Close beside the building, facing out, and turns right on to Chain Caul Way. It comes back along Chain Caul Way
+road (ways 61604649 and 61604644) from Chain Caul Way; both were added to the scene by their ids. Both routes start on
+Hardy Close beside the building, facing out; route 1 turns right on to Chain Caul Way, route 2 left. It comes back along Chain Caul Way
 and finishes on it about 40 m short of Hardy Close: the route planner always runs a route on 80 m past its last
 junction, and 80 m into Hardy Close would pass the start point again. *To confirm: where tests start and finish.* The
 route lists all leave by Chain Caul Road; nothing on the map joins the centre to Chain Caul Road, so the map wins on
@@ -20,7 +20,7 @@ the way out (Hardy Close), and Chain Caul Way is on every list.
 routes 1 to 10; intensivelessons.co.uk copies it word for word), whose lists start and end at the current site. Nothing
 first-hand was found (searches returned nothing from this machine).
 
-## Pedders Lane and Blackpool Road (scene `preston-route-1`, 5.2 km)
+## Route 1: Pedders Lane and Blackpool Road (scene `preston-route-1`, 5.2 km)
 
 Out of Hardy Close right on to Chain Caul Way, left at its end on to Navigation Way, first exit at the Navigation Way
 roundabout on to Pedders Way, ahead over the A583 (Riversway / Watery Lane) at the Pedders Way lights, north up Pedders
@@ -60,10 +60,39 @@ Strand Road and Water Lane junctions to the east (1 to 1.5 km), which a second r
 Whinfield Lane 0.62, Egerton Road 0.61, Larches Avenue 0.40, Pedders Lane 0.33, Pedders Way 0.25). Not named: Hardy
 Close and the roundabout's ring.
 
+## Route 2: Riversway and Mariners Way (scene `preston-route-2`, 4.6 km)
+
+Out of Hardy Close left on to Chain Caul Way, right (third exit) at the Nelson Way roundabout, Nelson Way, right at the
+lights on to Riversway (A583), east past the Pedders Way lights over the signal crossing, right at the Port Way lights,
+round the Port Way roundabout on to Mariners Way (pulling up and moving off), the Navigation Way roundabout, Navigation
+Way, right into Chain Caul Way and left into Chain Caul Road, finishing on Chain Caul Road beside the test centre.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, left out of Hardy Close on to Chain Caul Way | A blue car coming along Chain Caul Way from the right | Mirrors, signal left; give way; look right and left, go |
+| 2 | Nelson Way roundabout, right (third exit) on to Nelson Way | A black car coming round from Nelson Way, from the right | Mirrors, signal right; give way; look right again, go |
+| 3 | Watery Lane, the signal crossing past the Pedders Way lights | Red; a pedestrian crossing from the left-hand kerb to the central reserve | Interior mirror, slow down; wait at the line; look both ways, go |
+| 4 | Watery Lane at the Port Way lights, right into Port Way | Red, then green | Mirrors, signal right; wait at the red; right mirror on green, go |
+| 5 | Pull up on Mariners Way, on the straight west of the Port Way roundabout | A cyclist behind | Choose the straight clear of the entrances, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past, on towards the Navigation Way roundabout | Mirror and blind spot, wait; again, go |
+| 7 | Navigation Way, right into Chain Caul Way | A grey car coming along Navigation Way towards the car | Mirrors, signal right, position; wait; check Chain Caul Way, go |
+| 8 | Chain Caul Way, left into Chain Caul Road | A pedestrian crossing the end of Chain Caul Road along Chain Caul Way's footway | Mirrors, signal left; wait; look into Chain Caul Road again, left mirror, go |
+
+**The mix** (rule 4): traffic lights (3, 4), a pedestrian crossing (3), a roundabout (2), emerging left (1), right turns
+across oncoming traffic (4 at the lights, 7), the pull-up and move-off pair (5, 6), and a pedestrian at a side road
+(8). **Not on this route: emerging right** (route 1 has it, right out of Hardy Close) **and a mini-roundabout** (the
+area lacks one in reach, as route 1).
+
+**Known junctions** (rule 3): 4 of 8 (the Nelson Way roundabout, 2; the Pedders Way lights, 3; the Port Way lights, 4;
+Chain Caul Way and Navigation Way, 7). **Overlap**: 95% of 4.6 km on likely roads (Riversway 1.14 km, Mariners Way
+1.01, Chain Caul Way 0.90, Watery Lane 0.85). Route 1 crosses the A583 at the Pedders Way lights; route 2 drives along
+it, and shares only Chain Caul Way and Navigation Way with route 1.
+
 ## Checker
 
 `node tools/centres/check_route.mjs preston-1`: passes (5.2 km, 96% on likely roads, 5 of 8 at known junctions as it
-counts them, spacing met, mini-roundabout not on the route, as above).
+counts them, spacing met, mini-roundabout not on the route, as above). `node tools/centres/check_route.mjs preston-2`:
+passes (4.6 km, 95%, 4 of 8, spacing met; the mini-roundabout and emerging right not on it, as above).
 
 ## Choices
 
@@ -95,7 +124,11 @@ point, nothing hit, nothing off the road, no red light run, the closest scripted
 
 Fixed on the way (`HOW_WE_BUILT_IT.md` section 5): a wheel over the pavement at the tight corner from Larches Avenue
 into Larches Lane (the line moved 0.8 m out there), and, with traffic, the cyclist past the car before the move-off's
-first moment (it is now set going by the move-off, once the car is at the kerb). Tested on the engine as it was when
+first moment (it is now set going by the move-off, once the car is at the kerb).
+
+`CENTRE=preston ROUTES=preston-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass. Fixed on the
+way: the Port Way lights held green as a set (a second signal in the set, where the right turn crosses the westbound
+carriageway, otherwise stayed red). Tested on the engine as it was when
 this worktree was made; to be driven again on the latest traffic engine after merging.
 
 ## Open items

@@ -1,4 +1,4 @@
-# How the Cardiff (Llanishen) route was built
+# How the Cardiff (Llanishen) routes were built
 
 Batch 4, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of Pembroke Dock
 (`../pembroke-dock/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence pointed to roads
@@ -64,6 +64,45 @@ the builder's). Found and fixed:
 | In traffic (pattern 4), a background car was on the roundabout when the car paused at its line | The direction given 70 m earlier, and the Caerphilly Road and Beulah Road approaches kept quiet |
 
 All six pass: the authoring rules (2), and the drives without traffic, with traffic in patterns 4 and 14, and with Skip ahead.
+
+## Route 2: Fidlas Road and Heath
+
+Built 9 December 2026 by `../ROUTE2_BUILD_BRIEF.md`, the same steps.
+
+**Choosing.** Route 1 has Caerphilly Road, the Morrisons roundabout and the Birchgrove lights; the evidence names
+nothing else near Llanishen but the Heath roads. So route 2 leaves the other way, right at the Parc Tŷ Glas lights and
+east along Tŷ Glas Avenue, takes the Fidlas Road mini-roundabout (the kind route 1 lacks) and Fidlas Road down to the
+Rhydypenau roundabout, and does the Heath roads in another order: right into Heathway (a right turn across the
+oncoming), St Isan Road, right out on to Maes-y-coed Road, and back by Heathwood Road and Fidlas Road. A first plan,
+through Crystal Glen to Rhydypenau Road, had no path: the link is marked permit-only. The checker's overlap and
+known-junction rules are not met (33%, 2 of 8): a different drive from route 1 cannot be on the evidence's roads here
+(`ROUTES.md`, route 2).
+
+**Scene.** The same download, a 1.7 km square centred north-east of route 1's so the mini-roundabout and the
+Rhydypenau roundabout are in:
+
+```
+node tools/scenes/build_scene.mjs cardiff-llanishen-route-2 "Cardiff (Llanishen)" 51.52085 -3.18691 850 cl.osm 51.52250,-3.19259 51.52290,-3.19263
+```
+
+**Road users.** The red car at the mini-roundabout and the black car on the Rhydypenau ring are planned on the
+scene's roads; the grey car on Heathwood Road and the blue car on Maes-y-coed Road are on each road's centreline, offset
+into its left lane (planned on one road, they turned off at random). No cars are parked along Fidlas Road, so the
+pull-up is on the straight between Three Arches Avenue and Fidlas Avenue, the car pulled in 0.35 m to the kerb.
+Heathway and St Isan Road (narrow, cars parked) are kept quiet until the car is at the end of St Isan Road, and Fidlas
+Road after the move-off.
+
+**Drives** (`CENTRE=cardiff-llanishen ROUTES=cardiff-llanishen-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`):
+
+| Found | Fix |
+|---|---|
+| On the way back, the car ran over the island's nose where Heathwood Road splits before the Rhydypenau roundabout | Its line kept 0.7 m left there (a `shift`) |
+| Coming back towards the Fidlas Road mini-roundabout, the car ran along the edge of the kerb build-out where Tŷ Glas Avenue narrows (the planned lane is wider than the drawn carriageway) | Its line kept 1.6 m left, 2.6 m beside the build-out (`shift`s; the planned line checked clear of the kerbs) |
+| Leaving the mini-roundabout on to Tŷ Glas Avenue, the car clipped the splitter island | Its line kept 1.3 m left there |
+| Going round the small roundabout at Heath Halt Road on Heathwood Road, the car touched the bollard on a splitter's nose | Its line kept 1.2 m right coming in: the car's outline 0.5 m clear of both the bollard and the chevron posts on the island (the most the gap allows) |
+| In traffic (pattern 14), a background car came within 0.14 m on Fidlas Road after the move-off | Fidlas Road kept quiet after the move-off, to the mini-roundabout |
+| In traffic (pattern 4), a car in from the mini-roundabout met the car face to face where Fidlas Road narrows into it | The mini-roundabout and its approaches kept quiet after the move-off too |
+| In traffic (pattern 4), a car turned into the end of St Isan Road and met the car face to face between the parked cars; neither could pass and the drive never finished | St Isan Road kept quiet to its end, and the junction with Maes-y-coed Road |
 
 ## Still to do
 

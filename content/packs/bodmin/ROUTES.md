@@ -1,16 +1,17 @@
-# Bodmin decision route
+# Bodmin decision routes
 
-One "Decisions only" practice route from the Bodmin test centre at Units 32 - 36, Walker Lines Offices, Beatrice Road,
+Two "Decisions only" practice routes from the Bodmin test centre at Units 32 - 36, Walker Lines Offices, Beatrice Road,
 Bodmin, PL31 1RD (gov.uk's find-driving-test-centre service, checked 5 December 2026; the centre has not moved or closed
-since). One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from
-OpenStreetMap data and the published evidence in `content/sources/pass2/bodmin-evidence.json`, December 2026. A practice
-route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
+since). Two routes per centre (the owner's decision, 8 December 2026), each carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from
+OpenStreetMap data and the published evidence in `content/sources/pass2/bodmin-evidence.json`, December 2026. Practice
+routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The postcode's centroid is the position we were given, 78 m from Beatrice Road. The centre's
 building is not named on the map; the service road off Beatrice Road beside it (way 791283981) is taken as its way
-out and keeps the map's (lack of a) name. The route starts on it 25 m from Beatrice Road, facing out, and turns right.
-It comes back by Normandy Way from Carminow Road and finishes on Normandy Way 125 m short of Beatrice Road: the route
+out and keeps the map's (lack of a) name. Both routes start on it 25 m from Beatrice Road, facing out, and turn right.
+Route 1 comes back by Normandy Way from Carminow Road and finishes on Normandy Way 125 m short of Beatrice Road: the route
 planner runs a route on past its last junction, and a turn back into the centre would pass the start point again.
+Route 2 comes back along Castle Canyke Road and right into Beatrice Road, finishing on it about 80 m short of the way in.
 *To confirm: where tests start and finish at Walker Lines (the bays outside, or the service road).*
 
 **Evidence.** Every road and junction in the evidence file is *likely*. The route lists (intensivelessons.co.uk, and
@@ -20,7 +21,7 @@ how a route leaves and returns. Leaving is from the one first-hand, post-move ac
 drivingtesttips.biz (2023) about turning right out of the test centre, down the hill and right again. By the map that is
 right on to Beatrice Road, down to Normandy Way and right into it (our judgement), which is how this route leaves.
 
-## Castle Canyke, Priory Road and Carminow Cross (scene `bodmin-route-1`, 5.2 km)
+## Route 1: Castle Canyke, Priory Road and Carminow Cross (scene `bodmin-route-1`, 5.2 km)
 
 Out of the test centre right on to Beatrice Road, right into Normandy Way, right into Omaha Road, left at its end on to
 Castle Canyke Road, north-west to its end, right on to St Nicholas Street, pulling up and moving off past St. Petroc's
@@ -63,10 +64,48 @@ named: the centre's service road and the A38's way into Carminow Cross from the 
 **Spacing** (rule 2): 300 m or more between challenges (the closest are 6 after 5, 325 m), the pull-up and move-off
 pair apart. Between 6 and 7 the route drives 2.1 km of Priory Road and the A38 with no challenge.
 
+## Route 2: Carminow Cross and Priory Road (scene `bodmin-route-2`, 5.2 km)
+
+Out of the test centre right on to Beatrice Road, Normandy Way, left out of it on to Carminow Road, first exit at
+Carminow Cross on to the A38 north, Priory Road west through the Gilbert Road roundabout (ahead), the Launceston Road
+roundabout and over the signal crossing, left at the Turf Street mini-roundabout on to Turf Street, St Nicholas Street,
+Castle Canyke Road south-east (pulling up and moving off), and right into Beatrice Road towards the test centre.
+
+**Route 1's loop the other way round.** Bodmin's roads near Walker Lines make one loop into town and back (route 1);
+route 2 drives it anticlockwise, without Omaha Road, and its challenges are at other junctions or the same junctions
+from other arms: emerging left on to Carminow Road (route 1 turns right off it), the first exit at Carminow Cross from
+Carminow Road (route 1 comes in from the A38), the Gilbert Road roundabout, the Turf Street mini-roundabout as a
+challenge (route 1 only drives it), the pull-up on Castle Canyke Road and a right turn into Beatrice Road. The roads
+are largely route 1's. A loop on other roads (Lostwithiel Road, the Westheath estate, Launceston Road and the A30)
+would rest on the old lists alone, which start at the closed Dennison Road centre, or run past 8 km. *For the owner to
+confirm: whether a reversed loop counts as a second route here.*
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, right on to Beatrice Road | An orange car coming up Beatrice Road from the right | Mirrors, signal right, give way; look right and left, go |
+| 2 | Emerging left out of Normandy Way on to Carminow Road | A red car coming along Carminow Road from the right | Mirrors, signal left; give way; look right and left, go |
+| 3 | Carminow Cross, first exit on to the A38 north | A blue car coming round from the A30, on the right | Mirrors, signal left; give way; look right again, go |
+| 4 | Gilbert Road roundabout, ahead on Priory Road | A black car coming round from Priory Road, off along Gilbert Road | Interior mirror, no signal; give way; look right again, go |
+| 5 | Turf Street mini-roundabout, left on to Turf Street | A green car coming down Turf Street, on the right, across in front | Mirrors, signal left; give way; look right again, go |
+| 6 | Pull up on Castle Canyke Road, south-east of St Nicholas Street | A cyclist behind | Choose the straight clear of the junction and the parked cars, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 8 | Castle Canyke Road, right into Beatrice Road | A white car coming along Castle Canyke Road towards the car | Mirrors, signal right, position; wait; check Beatrice Road, go |
+
+**The mix** (rule 4): roundabouts (3, 4), the mini-roundabout route 1 lacks as a challenge (5), emerging left (2) and
+right (1), a right turn across oncoming traffic (8), and the pull-up and move-off pair (6, 7). **Not on this route:
+traffic lights and a pedestrian crossing.** The one set of signals in the scene is the crossing on Priory Road, 105 m
+past the Turf Street mini-roundabout from route 1's side and 100 m before it from route 2's: too close to the
+mini-roundabout for two challenges, and route 1 has it.
+
+**Known junctions** (rule 3): 5 of 8 (the way out, 1; Carminow Road / Normandy Way, 2; Carminow Cross, 3; the Gilbert
+Road roundabout, 4; the Turf Street mini-roundabout, 5). **Overlap**: 96% of 5.2 km on likely roads (Priory Road 1.42
+km, Castle Canyke Road 1.02, Carminow Road 0.74, the A38 0.62, St Nicholas Street 0.55, Normandy Way 0.35).
+
 ## Checker
 
 `node tools/centres/check_route.mjs bodmin-1`: passes (5.2 km, 96% on likely roads, 6 of 8 at known junctions, spacing
-met; mini-roundabout not on the route, as above).
+met; mini-roundabout not on the route, as above). `node tools/centres/check_route.mjs bodmin-2`: passes (5.2 km, 96%,
+5 of 8, spacing met; lights and a crossing not on it, as above).
 
 ## Choices
 
@@ -112,6 +151,11 @@ car waiting to turn right).
 Fixed on the way (`HOW_WE_BUILT_IT.md` section 5): the tight left corner from Omaha Road (a shift out from the kerb),
 the splitter bollards into the two Priory Road roundabouts (shifts to the left), and a background car meeting the white
 car at the end of Respryn Road (the white car now starts just past it).
+
+`CENTRE=bodmin ROUTES=bodmin-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all six pass. Fixed on the way
+(`HOW_WE_BUILT_IT.md`, route 2): the Gilbert Road splitter bollards and the corner into Normandy Way (shifts), the
+cyclist and the white car kept clear of the parked cars on Castle Canyke Road, and the side road before Carminow Cross
+kept quiet in traffic.
 
 ## Open items
 
