@@ -79,6 +79,38 @@ roads and cut to length. Two things to know here:
 | Without traffic and with pattern 14, the car's corner crossed the inside kerb turning from Greyfriars Way into the way in at the end | The line moved 0.8 m right through the turn (`shifts`); all six drives pass |
 | With traffic (pattern 4), a car turning from Sandon Road into Wogan Street cut across the car coming down Sandon Road to the mini-roundabout | The mouth of Wogan Street kept clear of traffic while the mini-roundabout challenge is in hand (a `quiet` circle) |
 
+## Route 2 (December 2026)
+
+South and west, by Greyfriars Place, Pans Road, Foregate Street, Chell Road and Doxey Road, back by Pans Road (route 1
+goes north and east). Its own scene, 1.24 km square, centred about 290 m south of the centre (the point given to the
+build tool; the scene reaches the Unicorn Way roundabout in the west and Gaol Square in the east):
+
+```
+python3 -I tools/centres/fetch_osm.py r2.osm 52.810003 -2.124733 620 3 --patches content/packs/stafford/osm-patches.json
+node tools/scenes/build_scene.mjs stafford-route-2 "Stafford" 52.810003 -2.124733 620 r2.osm 52.81262,-2.124168 52.812809,-2.124213 708453440
+```
+
+Planned, probed and driven as route 1. What the map changed:
+
+- **The arm of Greyfriars Place crosses Pans Road's two carriageways as one way through another**, so the planner
+  cannot turn right from it on to Pans Road west: a first plan went east to the Foregate Street junction and back. Route
+  2 turns left there instead and goes south by Foregate Street and the Gaol Square one-way system.
+- **No mini-roundabout** within reach to the south: the one at Tenterbanks and Victoria Road is reached from Broad Eye
+  only by Railway Street the wrong way, and the Broad Street ones are within 300 m of the Broad Eye roundabout. Route 1
+  has the mini-roundabout.
+- **The cyclist** is the car's own line on Mahogany Drive offset into the other half of the road while it passes, back
+  in before the cars parked opposite past the bend.
+
+Tuning from the drives (`CENTRE=stafford ROUTES=stafford-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`):
+
+| Found | Fix |
+|---|---|
+| The car's corner crossed the inside kerb turning from Greyfriars Way into the way in at the end, and (with traffic) from Pans Road into Greyfriars Place | The line moved 0.8 m right through both turns (`shifts`) |
+| The scene puts a roundabout's chevron board at the end of Foregate Street, where the car runs on into Snow Hill, on the car's line: the car touched it | The line moved 2.5 m left past it |
+| With traffic, cars crossing between the carriageways at the Foregate Street and Chell Road junction held the car up for 48 s and came within touching distance | Foregate Street and Gaol Square kept clear of traffic until the car is round on to Chell Road (`quietUntil` on challenge 2) |
+| With traffic, a car met the car face to face on Timberfields Road, and another crept past it on Pans Road after the Doxey roundabout | The estate's roads kept clear from the pull-up until the car is coming back down Timberfields Road; Pans Road kept clear past its bend |
+| With Skip ahead, a car on Broad Eye's link road stood inside the Broad Eye roundabout's quiet circle as the scene stopped | That circle made smaller |
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's

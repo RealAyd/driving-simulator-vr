@@ -19,7 +19,7 @@ was typed freely, not picked from the list; it matches the one DVSA centre of th
 pages call Erith (London) "Belvedere (London)" at the same Crabtree Manorway North address: the build settled the current
 site. Swindon is the car test centre (Fenn Close), not Swindon LGV. "Nottingham" matches two car test centres,
 Nottingham (Colwick) and Nottingham (Chilwell): both queued (the owner's decision, 8 December), the one request counted for each. Stafford (ST16 2RF, added 8 December):
-pass 1 found older pages giving Weston Road or Beaconside; the build must settle the current site. On 9 December Stafford's
+pass 1 found older pages giving Weston Road or Beaconside; the build settled the current site, Greyfriars Business Park (gov.uk). On 9 December Stafford's
 request became a Premium one, putting it first. Added 9 December: Kings Lynn, Knaresborough, Wolverhampton (typed
 "Wolverhaption") and Goodmayes (London) (the app's free drive and mock test are there already, but it has no Scenarios route).
 
@@ -27,7 +27,7 @@ request became a Premium one, putting it first. Added 9 December: Kings Lynn, Kn
 |---|---|---|---|---|---|---|
 | 1 | Belvedere (London) | 1 | 1 | 6 | 4337 | built (7 December), live 8 December |
 | 2 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
-| 3 | Stafford | 1 | 1 | 3 | 3783 | building (9 December) |
+| 3 | Stafford | 1 | 1 | 3 | 3783 | built (9 December) |
 | 4 | Kings Lynn | 1 | 0 | 8 | 7405 | queued |
 | 5 | Goodmayes (London) | 1 | 0 | 7 | 21961 | queued |
 | 6 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | queued |

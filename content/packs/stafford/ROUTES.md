@@ -101,6 +101,83 @@ point, nothing hit, nothing off the road, no red light run.
 Fixed on the way (`HOW_WE_BUILT_IT.md` section 5): the car waiting to turn right into Parkside Avenue moved left, the
 corner into the way in at the end, and the mouth of Wogan Street kept clear with traffic.
 
+## Route 2: Chell Road and Doxey Road (scene `stafford-route-2`, 4.3 km)
+
+South and west, where route 1 goes north and east: along Greyfriars Way, right down Greyfriars Place, left at the Pans
+Road lights, right on to Foregate Street (the A34 south), round the Gaol Square one-way system on to Chell Road, right
+at the Broad Eye roundabout, over Broad Eye Bridge and along Doxey Road, right into Timberfields Road, round Mahogany
+Drive (pulling up and moving off), right out of Timberfields Road on to Doxey Road, round the Unicorn Way roundabout and
+back along Doxey Road, left at the Doxey roundabout on to Pans Road, left at the Pans Road lights into Greyfriars Place,
+left at its end into Greyfriars Way, and back to the centre.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: the end of Greyfriars Way, right into Greyfriars Place | A white car coming out of the arm of Greyfriars Place towards the car, turning left into Greyfriars Place | Mirrors, signal right; wait; look into Greyfriars Place, go |
+| 2 | Greyfriars Place at the Pans Road lights, left on to Pans Road over the crossing at its mouth | Green; a pedestrian late on the crossing in front of the car | Mirrors, signal left; look left, give way; look left again, go |
+| 3 | Broad Eye roundabout from Chell Road, third exit, right on to Broad Eye | A black car coming round from Broad Eye, on the right, off on Broad Street | Mirrors, signal right; look right, give way; look right again, go |
+| 4 | Pull up on Mahogany Drive, past Spruce Way | None close | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | A cyclist coming along Mahogany Drive from behind, past the car | Mirror and blind spot, wait; again, go |
+| 6 | The end of Timberfields Road, right on to Doxey Road | A blue car coming along Doxey Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 7 | Doxey roundabout from Doxey Road, first exit, left on to Pans Road | A silver car coming round from Doxey Road (from Broad Eye), on the right, off up Pans Road | Mirrors, signal left; look right, give way; look right again, go |
+| 8 | The end of Greyfriars Place, left into Greyfriars Way | A yellow car coming along the arm of Greyfriars Place from the right, into Greyfriars Way | Mirrors, signal left; look right, give way; look right and left, go |
+
+**The mix**: traffic lights with a pedestrian crossing (2), roundabouts (3, 7), emerging right (6) and left (8), a right
+turn across oncoming traffic (1) and the pull-up and move-off pair (4, 5). **Not on this route: a mini-roundabout**
+(route 1 has it, at Browning Street). South of the centre the mini-roundabouts are on Tenterbanks and Broad Street in
+the town centre's one-way streets: the one at Victoria Road can be reached from Broad Eye only by coming back the wrong
+way along Railway Street, and the others are within 300 m of the Broad Eye roundabout.
+
+**Known junctions**: 5 of 8: the end of Greyfriars Way (1 and 8, the lists' first and last instruction), the Pans Road
+and Foregate Street lights (2, one set of lights with the Greyfriars Place arm), the Broad Eye roundabout (3, the lists'
+"Tenterbanks roundabout") and the Doxey Road roundabout (7). The route also drives through the lists' Foregate Street
+lights, the Gaol Square roundabout and the Doxey Road crossing.
+
+**Overlap**: 60% of 4.3 km on confirmed or likely roads (Doxey Road 0.92 km, Greyfriars Place 0.68, Greyfriars Way 0.44,
+Chell Road 0.35, Foregate Street 0.19). Not named: Pans Road (0.49), Timberfields Road and Mahogany Drive (0.70), the
+Gaol Square one-way system and the Broad Eye and Unicorn Way roundabouts.
+
+**Two routes together**: they share only Greyfriars Way, out and back. No challenge
+is repeated: route 1 leaves on to Greyfriars, route 2 turns right into Greyfriars Place at the end of Greyfriars Way and
+comes back out of it there, turning left.
+
+### Checker
+
+`node tools/centres/check_route.mjs stafford-2`: passes (4.3 km, 60% on confirmed or likely roads, 5 of 8 at known
+junctions, spacing met); the mix as above.
+
+### Choices
+
+- **Why this route.** The lists come back from the south by Doxey Road, Chell Road, Gaol Square and Foregate Street;
+  route 2 goes out that way instead, by Greyfriars Place and Pans Road (the lists' own way out of the centre runs right
+  down Greyfriars Place), and comes back up Pans Road. The Timberfields estate off Doxey Road gives a quiet pull-up and
+  the emerging right turn.
+- **The crossing at the Pans Road lights** is on the Greyfriars Place arm, between its stop lines: the car waits at the
+  first, on green, for someone late across.
+- **Unicorn Way.** Out of Timberfields Road the car turns right, goes round the Unicorn Way roundabout and comes back
+  along Doxey Road: the right turn out is the emerging right, and the Doxey roundabout is then 650 m on.
+- **The Doxey roundabout** is met only once as a roundabout: on the way out the car reaches Doxey Road from Broad Eye by
+  the one-way link past the roundabout's south side.
+
+### Found on the map
+
+- **The Greyfriars Place arm crosses Pans Road's two carriageways** as one way through another: the planner cannot turn
+  right from it on to Pans Road west (a first plan went round the Foregate Street junction and back), so route 2 turns
+  left there and goes south by Foregate Street.
+- **Gaol Square** is a one-way loop drawn as a roundabout ring; the car goes round it from Foregate Street to Chell Road.
+- **Doxey Road between Timberfields Road and the Doxey roundabout** is driven both ways (out and back): nothing is shifted
+  to the kerb there, and every point on it is on the line of the pass it belongs to.
+
+### Drives
+
+`CENTRE=stafford ROUTES=stafford-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`: 6 of 6
+pass (the authoring rules, the way clear of parked cars, the drive without traffic, traffic patterns 4 and 14, and Skip
+ahead), 10 minutes. Without traffic: a pass with no faults, every pause as depicted, nothing hit, nothing off the road,
+no red light run.
+
+Fixed on the way (`HOW_WE_BUILT_IT.md`, route 2): the corners into Greyfriars Place and the way in, the chevron board at
+the end of Foregate Street, and traffic kept off Foregate Street and Gaol Square, the Timberfields estate and Pans Road
+while the challenges before them are in hand.
+
 ## Open items
 
 - Which unit of the business park is the centre, and where tests wait to leave it.
