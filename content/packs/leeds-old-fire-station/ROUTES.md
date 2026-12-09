@@ -1,10 +1,9 @@
-# Leeds (The Old Fire Station) decision route
+# Leeds (The Old Fire Station) decision routes
 
-One "Decisions only" practice route from the Leeds (The Old Fire Station) test centre, The Old Fire Station, Gipton
-Approach, Leeds LS9 6NL (gov.uk's centre finder, 5 December 2026). One route per centre, carrying the whole mix
-(`../ROUTE_TEMPLATE_RULES.md` section 5). Built from OpenStreetMap data and the published evidence in
-`content/sources/pass2/leeds-old-fire-station-evidence.json`, December 2026. A practice route, not a confirmed test
-route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
+Two "Decisions only" practice routes from the Leeds (The Old Fire Station) test centre, The Old Fire Station, Gipton
+Approach, Leeds LS9 6NL (gov.uk's centre finder, 5 December 2026). Two routes per centre (the owner's decision, 8 December
+2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data and the published evidence in
+`content/sources/pass2/leeds-old-fire-station-evidence.json`, December 2026. Practice routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **The centre.** A temporary site: a DVSA notice passed on by the Motor Schools Association moved the tests booked at
 Leeds Fearnville (Fearnville Leisure Centre, Oakwood Lane, 1.4 km north) here from 1 June 2026, "until further
@@ -24,7 +23,7 @@ never for how a route leaves and returns. The roads round the Old Fire Station w
 lists. No free list or account for the Fearnville site, the one this centre replaced, was found; nothing first-hand
 names a road.
 
-## Oakwood Lane and Oak Tree Drive (scene `leeds-old-fire-station-route-1`, 4.3 km)
+## Route 1: Oakwood Lane and Oak Tree Drive (scene `leeds-old-fire-station-route-1`, 4.3 km)
 
 Left out of the car park on to Gipton Approach, left at its end on to Wykebeck Valley Road, left at the mini-roundabout
 into Oakwood Lane, the second exit at the Oakwood Lane roundabout on to Amberton Road, round the Oak Tree Drive
@@ -108,7 +107,76 @@ Fixed on the way (`HOW_WE_BUILT_IT.md` section 5): the crossing's pause moved to
 car's line moved clear of three kerbs it cut (the car park's way out, the end of Gipton Approach, the Foundry Approach
 roundabout's entry). Tested on the engine at commit 927949b.
 
+## Route 2: York Road (scene `leeds-old-fire-station-route-2`, 3.2 km)
+
+South and east, where route 1 goes north. Left out of the car park on to Gipton Approach (pulling up and moving off on
+it), right at its end on to Wykebeck Valley Road, left at its end on to York Road (the A64, a dual carriageway), east
+through the Killingbeck lights to the Oak Tree Lane lights and back west by the Magnolia Road slip, over York Road's
+signal crossing by Highways and through the Selby Road lights, right at the Gipton Approach lights and up Gipton Approach to the
+car park.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Pull up on Gipton Approach, past Brander Approach | A cyclist behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 2 | Move off | The cyclist coming past, on up Gipton Approach | Mirror and blind spot, wait; again, go |
+| 3 | The end of Gipton Approach, right on to Wykebeck Valley Road | A blue car coming up Wykebeck Valley Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 4 | The end of Wykebeck Valley Road, left on to York Road | A grey car coming along York Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 5 | York Road westbound at the Killingbeck lights (traffic lights) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
+| 6 | York Road westbound, the signal crossing by Highways | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
+| 7 | York Road westbound at the Selby Road lights (traffic lights) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
+| 8 | York Road at the Gipton Approach lights, right into Gipton Approach | Green; an orange car coming through the other way | Mirrors, signal right, position; wait in the junction; look into Gipton Approach, go |
+
+**The mix**: traffic lights (5, 7, 8) with pedestrian crossings (5, 6, 7), emerging right (3) and left (4), a right turn
+across oncoming traffic (8, at the lights) and the pull-up and move-off pair (1, 2). **Not on this route: a roundabout
+and a mini-roundabout** (route 1 has both, and the lists' others are north of the centre, on route 1's side): south and
+east of the centre the roads are York Road, a dual carriageway, and the estates off it. Three of the eight are signal
+crossings on York Road: the roads south and east give no other kind at the spacing the rules ask, and the crossings
+beyond a junction's own line (the Killingbeck lights eastbound, the Oak Tree Lane lights) cannot be staged, as the car
+stops at the junction's line. The way back east to west is the map's: York Road through the Oak Tree Lane lights and
+the Magnolia Road slip.
+
+**Known junctions**: 4 of 8: the end of Gipton Approach (3), the end of Wykebeck Valley Road on York Road (4), the York
+Road / Selby Road lights (7) and the York Road / Gipton Approach lights (8).
+
+**Overlap**: 92% of 3.2 km on likely roads (York Road 2.00 km, Gipton Approach 0.59, Wykebeck Valley Road 0.35); not
+named: the car park aisle and the slips at the Killingbeck and Oak Tree Lane junctions. As route 1: the lists start at
+an older centre, so their roads count only further out; Gipton Approach is the centre's own road.
+
+**Two routes together**: both leave the car park on to Gipton Approach and drive it to its end (route 1 turns left
+there, route 2 right; route 1's first challenge is the way out, route 2's the pull-up on it). They share nothing else
+but Gipton Approach back to the car park (route 1 down its south-west carriageway, route 2 up the north-east one).
+16 different challenges.
+
+### Checker
+
+`node tools/centres/check_route.mjs leeds-old-fire-station-2`: passes (3.2 km, 92% on likely roads, 4 of 8 at known
+junctions, spacing met); the mix as above.
+
+### Found on the map
+
+- **York Road is a dual carriageway** with no right turns at Wykebeck Valley Road or Oak Tree Lane: the car goes east
+  and comes back by the Magnolia Road slip at the Oak Tree Lane lights.
+- **The signal crossings' stop points** are where the car stops for the red (2 to 4 m short of the line).
+- **Leaving the car park** the car's line is kept clear of the kerb tip as route 1's; at the end of Gipton Approach it
+  is kept out from the island's tip; turning right off York Road into Gipton Approach it is kept clear of a street-name
+  post.
+- **York Road's crossing east of Killingbeck (eastbound) and the one west of it (westbound)** have lights but no
+  crossing drawn on the map; not used.
+
+### Drives
+
+`ROUTES=leeds-old-fire-station-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring
+rules, the way clear of parked cars, the drive without traffic, traffic patterns 4 and 14, and Skip ahead). Without
+traffic: a pass with no faults, 16 of 16 pauses as depicted, nothing hit, nothing off the road, no red light run;
+closest scripted road user 2.7 m (the cyclist passing the car at the kerb). Fixed on the way: the cyclist set going
+from behind the car, the kerb and post fixes above, the grey car on York Road started past the Selby Road lights (it
+was held there), and in traffic a car close behind a stopped cyclist near the Killingbeck lights and a long wait at the
+Selby Road red (that junction is now challenge 7, in place of the Rookwood Avenue crossing first tried).
+
 ## Open items
+
+- Route 2: whether tests use York Road (the A64) from this centre; the lists' York Road roads are from the older
+  centre.
 
 - The site is temporary ("until further notice"): recheck gov.uk's centre finder monthly; a route from Fearnville
   would be built again if tests go back.

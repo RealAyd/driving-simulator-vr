@@ -5,8 +5,7 @@ Avenue, Bletchley, Milton Keynes MK3 6DH (DVSA's centre data as quoted on passra
 drivingtesttips.biz's centre page; gov.uk could not be opened from this machine: *to recheck on the gov.uk centre
 finder*). A driving school's news post of 13 August 2026 describes new test programmes there into 2027, so the centre is
 open and not moving. Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from
-OpenStreetMap data and the published evidence in `content/sources/pass2/bletchley-evidence.json`, November 2026. A
-practice route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format:
+OpenStreetMap data and the published evidence in `content/sources/pass2/bletchley-evidence.json`, November 2026. Practice routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format:
 `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The centre's building is in OpenStreetMap ("Driving test centre", way 226765740) on the east side

@@ -40,6 +40,7 @@ import {SIDCUP_ROUTE_1} from './sidcupRoute1';
 import {BODMIN_ROUTE_1} from './bodminRoute1';
 import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
+import {LEEDS_OLD_FIRE_STATION_ROUTE_2} from './leedsOldFireStationRoute2';
 import {WARRINGTON_ROUTE_1} from './warringtonRoute1';
 import {BELVEDERE_ROUTE_1} from './belvedereRoute1';
 import {WORKSOP_ROUTE_1} from './worksopRoute1';
@@ -78,6 +79,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   BODMIN_ROUTE_1,
   COLCHESTER_ROUTE_1,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,
+  LEEDS_OLD_FIRE_STATION_ROUTE_2,
   WARRINGTON_ROUTE_1,
   BELVEDERE_ROUTE_1,
   WORKSOP_ROUTE_1,

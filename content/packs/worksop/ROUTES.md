@@ -4,8 +4,8 @@ Two "Decisions only" practice routes from the Worksop test centre at Unit 4, The
 S81 8BW (DVSA's centre data as quoted on passrates.uk, matched by drivingtesttips.biz's centre page, driveJohnson's and
 Total Drive; gov.uk's centre finder could not be opened from this machine: *to recheck on the gov.uk centre finder*).
 Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data
-and the published evidence in `content/sources/pass2/worksop-evidence.json`, December 2026. A practice route, not a
-confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
+and the published evidence in `content/sources/pass2/worksop-evidence.json`, December 2026. Practice routes, not
+confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
 **Start and finish.** The centre is one of the small units of The Point, on an unnamed service road off the south-east
 side of Coach Road, about 290 m from Shireoaks Common. The service road (way 674709762) and its continuation past the
