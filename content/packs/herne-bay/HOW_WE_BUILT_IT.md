@@ -1,4 +1,4 @@
-# How the Herne Bay route was built
+# How the Herne Bay routes were built
 
 Batch 6, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Kettering and
 Bletchley routes (`../kettering/HOW_WE_BUILT_IT.md`, `../bletchley/HOW_WE_BUILT_IT.md`). Judgement first
@@ -110,6 +110,36 @@ The scene builder marks the flyover's bridge as level 1, so it makes no junction
 and driven on the ground: A299 traffic crosses the flyover's line, traffic and the car on different levels give way to
 each other, and the drive tests' gap between the car and traffic ignores the level. The quiet circles above work round
 it for this route. Bridges at a height, and levels in those checks, would be the fix.
+
+## Route 2 (December 2026)
+
+Built by `../ROUTE2_BUILD_BRIEF.md` the same way as route 1, with the same evidence and map fixes. The only way out is
+route 1's (The Boulevard, its roundabout, the link, the flyover's north roundabout); from there route 2 goes north of
+the A299, where route 1 goes south.
+
+**Scene.** The same download (here half 2000 m, 4 x 4 tiles, the fixes applied), the scene 0.96 km square centred
+350 m west and 300 m north of the postcode's position:
+
+```
+python3 -I tools/centres/fetch_osm.py herne-bay.osm 51.36194 1.15002 2000 4 --patches content/packs/herne-bay/osm-patches.json
+node tools/scenes/build_scene.mjs herne-bay-route-2 "Herne Bay" 51.364635 1.144987 480 herne-bay.osm 51.362793,1.148590 51.362643,1.148600 88199914,88199921,176870880
+```
+
+161 roads, no lights, crossings or mini-roundabouts. Route 1's coordinates move to route 2's scene by (+19.8, +490).
+
+**Road users.** Lane paths planned on the scene's roads (the cyclist along The Boulevard, the cyclist past the car
+pulled up on Margate Road, eased 1.8 m out, the red car down Mickleburgh Hill, the green car down Mickleburgh Hill on to
+Margate Road, the black car off the A299 slip road round the roundabout), and two along a road's centreline, 1.6 m to
+the left, where the planner would not run them far enough (the white car on King Edward Avenue, the blue car up
+Reculver Road past Grange Road).
+
+**Drives.**
+
+| Found | Fix |
+|---|---|
+| The cyclist on The Boulevard rode through cars parked on its north side (the authoring test) | Started past the first ones, and out round the next |
+| The car stood still at the meeting's first pause, waiting for the white car | The white car set going 80 m before, not 20 m |
+| With traffic (pattern 14), a car met the car face to face on Grange Road, narrow with cars parked, and crept past within 0.12 m | Grange Road kept quiet from the meeting until near its end (`quietUntil`, five circles) |
 
 ## Still to do
 

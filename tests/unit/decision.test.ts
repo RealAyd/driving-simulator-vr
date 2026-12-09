@@ -132,6 +132,8 @@ describe('turn buttons',()=>{
       'northampton-1:mill-lane-crossing','northampton-2:gladstone-zebra','upton-2:arrowe-crossing','upton-2:houghton-lights','enfield-innova-2:britannia-crossing','enfield-innova-2:hertford-zebra','chesterfield-2:holywell-mini','chesterfield-2:saltergate-crossing','preston-1:blackpool-crossing','west-wickham-london-1:addington-crossing',
       'derby-alvaston-1:raynesway-roundabout','derby-alvaston-1:shardlow-crossing','durham-1:langley-crossing',
       'herne-bay-1:flyover-roundabout','pontefract-1:colorado-crossing','sidcup-london-1:sidcup-hill-zebra',
+      'sidcup-london-2:crittalls-roundabout','sidcup-london-2:sevenoaks-crossing',
+      'wood-green-london-2:lordship-lights','wood-green-london-2:mayes-mini','wood-green-london-2:lordship-zebra',
       'bodmin-1:priory-crossing','colchester-1:old-heath-zebra','colchester-1:haven-roundabout',
       'leeds-old-fire-station-1:oak-tree-crossing','warrington-1:capesthorne-zebra',
       'belvedere-london-1:woolwich-zebra','belvedere-london-1:knee-hill-roundabout','belvedere-london-1:picardy-mini',

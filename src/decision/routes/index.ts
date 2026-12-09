@@ -28,6 +28,7 @@ import {GARRETTS_GREEN_ROUTE_2} from './garrettsGreenRoute2';
 import {PEMBROKE_DOCK_ROUTE_1} from './pembrokeDockRoute1';
 import {SOUTH_YARDLEY_ROUTE_1} from './southYardleyRoute1';
 import {WOOD_GREEN_ROUTE_1} from './woodGreenRoute1';
+import {WOOD_GREEN_ROUTE_2} from './woodGreenRoute2';
 import {KETTERING_ROUTE_1} from './ketteringRoute1';
 import {KETTERING_ROUTE_2} from './ketteringRoute2';
 import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
@@ -47,14 +48,17 @@ import {DERBY_ALVASTON_ROUTE_1} from './derbyAlvastonRoute1';
 import {DURHAM_ROUTE_1} from './durhamRoute1';
 import {DURHAM_ROUTE_2} from './durhamRoute2';
 import {HERNE_BAY_ROUTE_1} from './herneBayRoute1';
+import {HERNE_BAY_ROUTE_2} from './herneBayRoute2';
 import {PONTEFRACT_ROUTE_1} from './pontefractRoute1';
 import {SIDCUP_ROUTE_1} from './sidcupRoute1';
+import {SIDCUP_ROUTE_2} from './sidcupRoute2';
 import {BODMIN_ROUTE_1} from './bodminRoute1';
 import {BODMIN_ROUTE_2} from './bodminRoute2';
 import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
 import {WARRINGTON_ROUTE_1} from './warringtonRoute1';
 import {BELVEDERE_ROUTE_1} from './belvedereRoute1';
+import {BELVEDERE_ROUTE_2} from './belvedereRoute2';
 import {WORKSOP_ROUTE_1} from './worksopRoute1';
 
 /** The decision mock test routes, as offered on the home screen. */
@@ -75,6 +79,9 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   PEMBROKE_DOCK_ROUTE_1,
   SOUTH_YARDLEY_ROUTE_1,
   WOOD_GREEN_ROUTE_1,
+  WOOD_GREEN_ROUTE_2,
+  KETTERING_ROUTE_1,
+  CARDIFF_LLANISHEN_ROUTE_1,
   KETTERING_ROUTE_1,KETTERING_ROUTE_2,
   CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,
   UPTON_ROUTE_1,
@@ -90,11 +97,15 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   DERBY_ALVASTON_ROUTE_1,
   DURHAM_ROUTE_1,DURHAM_ROUTE_2,
   HERNE_BAY_ROUTE_1,
+  HERNE_BAY_ROUTE_2,
   PONTEFRACT_ROUTE_1,
   SIDCUP_ROUTE_1,
+  SIDCUP_ROUTE_2,
+  BODMIN_ROUTE_1,
   BODMIN_ROUTE_1,BODMIN_ROUTE_2,
   COLCHESTER_ROUTE_1,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,
   WARRINGTON_ROUTE_1,
   BELVEDERE_ROUTE_1,
+  BELVEDERE_ROUTE_2,
   WORKSOP_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);
