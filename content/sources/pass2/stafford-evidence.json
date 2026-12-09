@@ -811,7 +811,21 @@
    "confidence": "likely"
   },
   {
-   "name": "Mill Bank mini-roundabout (South Walls, Bridge Street, Greengate Street)",
+   "name": "Mill Bank, Tenterbanks and Water Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.804481,
+    "lon": -2.118565,
+    "osm": "node/224942889"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"Millbank, mini roundabout right 2nd exit Tenterbanks\"."
+  },
+  {
+   "name": "South Walls, Mill Bank, Bridge Street and Greengate Street junction",
    "kind": "mini-roundabout",
    "map": {
     "lat": 52.805137,
@@ -821,7 +835,8 @@
    "sources": [
     "s1"
    ],
-   "confidence": "likely"
+   "confidence": "likely",
+   "note": "The lists' \"South Walls, T/L ahead, Millbank\"; mapped as a mini-roundabout."
   },
   {
    "name": "Tenterbanks roundabout (Chell Road, Broad Eye)",
@@ -835,6 +850,20 @@
     "s1"
    ],
    "confidence": "likely"
+  },
+  {
+   "name": "Doxey Road roundabout (Doxey Road, Pans Road, Unicorn Way side)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.808146,
+    "lon": -2.124659,
+    "osm": "ring way/886332984"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"Doxey Rd roundabout\" coming in from the west (route 8)."
   },
   {
    "name": "Queensway roundabout at Lammascote Road",
@@ -887,6 +916,35 @@
     "s1"
    ],
    "confidence": "likely"
+  },
+  {
+   "name": "Greyfriars Place at Greyfriars (the way on to the A34)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.81439,
+    "lon": -2.122682,
+    "osm": "node/30647145"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Where the short arm of Greyfriars Place meets the northbound carriageway of Greyfriars: left on to the A34 (the lists' \"Greyfriars Way, Left, Greyfriars\"); s2: tests very often turn out on to the A34 at Greyfriars."
+  },
+  {
+   "name": "The end of Greyfriars Way at Greyfriars Place",
+   "kind": "junction",
+   "map": {
+    "lat": 52.814273,
+    "lon": -2.123336,
+    "osm": "node/30647144"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where every list starts and ends: Greyfriars Way meets Greyfriars Place (straight on to Greyfriars, or right down Greyfriars Place)."
   }
  ],
  "unmatched": [
@@ -898,5 +956,5 @@
   "M6 feeder or Motorway Collector Road (s1; not a name on the map: read as the Creswell Interchange link roads at the M6, junction 14)",
   "A51 (s1; south-east beyond the town, out of the test area)"
  ],
- "summary": "1 confirmed and 40 likely roads, 2 confirmed and 12 likely junctions: one route-list publisher (s1, eight lists from the current centre, copied once more) and one instructor's tip (s2) confirming Greyfriars and its roundabouts at both ends. Two routes meeting the overlap rule look possible: one north by Greyfriars, Stone Road, the North Avenue lights and Eccleshall Road, one south and east by Browning Street, Sandon Road, Gaol Square, the town centre and Weston Road."
+ "summary": "1 confirmed and 40 likely roads, 3 confirmed and 15 likely junctions: one route-list publisher (s1, eight lists from the current centre, copied once more) and one instructor's tip (s2) confirming Greyfriars and its roundabouts at both ends. Two routes meeting the overlap rule look possible: one north by Greyfriars, Stone Road, the North Avenue lights and Eccleshall Road, one south and east by Browning Street, Sandon Road, Gaol Square, the town centre and Weston Road."
 }
