@@ -1,4 +1,4 @@
-# How the Birmingham (Garretts Green) route was built
+# How the Birmingham (Garretts Green) routes were built
 
 Batch 2, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Isleworth route
 (`../isleworth-fleming-way/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence pointed
@@ -80,3 +80,52 @@ The full drive test (main session), first run: as authored and without traffic p
 The full drive test; then played in the app and every paused picture checked (camera angles are first choices), then
 staging and the owner's drive. Shared changes for the app (a button in `sim/index.html`, the voice clips for new
 directions, the sources in `public/legal/credits.html`) are listed in the build report.
+
+## Route 2 (December 2026)
+
+The owner's decision of 8 December 2026: every centre gets a second route (`../ROUTE2_BUILD_BRIEF.md`), a different
+drive from the same test centre. Same evidence, same method.
+
+**Choosing.** Granby Avenue is the only way in and out, so route 2 shares it with route 1 and parts at its end. Route
+1 takes the junctions east of Garretts Green Lane; route 2 takes the west side the lists also name (Meadway west,
+Queens Road, Sedgemere Road) and comes back by the Sheldon Heath Road roundabout and the right turn into Granby
+Avenue. On Meadway west three features come within 350 m (the small Holbeach Road roundabout, the signal crossing and
+the Sheldon Heath Road lights): only the crossing is a challenge, and the Queens Road lights, 520 m on, are the lights
+challenge. No emerging left fits this loop (route 1 has one); `ROUTES.md` says why.
+
+**The scene.** The same download (with route 1's fixes), a new 2.4 km scene 250 m west of route 1's, so that the
+Queens Road mini-roundabout is well inside it (in a first build, 2.2 km square, it sat on the edge):
+
+```
+node tools/scenes/build_scene.mjs birmingham-garretts-green-route-2 "Birmingham (Garretts Green)" 52.472844 -1.786416 1200 gg.osm 52.472889,-1.771669 52.472458,-1.772259 849430648
+```
+
+**Plan, probe, script.** As route 1: the car's way planned through points, a probe listing stop lines, crossings,
+roundabouts and the parked cars along it by metres (with the side they are on), the road users' paths planned on the
+scene's roads. Two things learned again: a road user whose points all lie on its starting road turns off at random at
+the first junction (the car down Garretts Green Lane went into Granby Avenue), so its plan is given a point on a road
+past a later junction and then cut; and the cyclist's path is the car's own way moved across the lane (out to 1.2 m
+right of the centreline round the car pulled in, then back).
+
+**Drive without traffic** (`decisionDrive.ts`'s `drive`, 2 minutes):
+
+| Found | Fix |
+|---|---|
+| After the Queens Road lights the car stood for good on Queens Road, held at a red stop line facing it: the arm's signal is mapped mid-road with no direction, so the scene had a line both ways | The node tagged `traffic_signals:direction=backward` (for traffic coming up Queens Road) in `osm-patches.json`; scene rebuilt |
+| The car touched the splitter-island bollards on the way in to and out of the small Holbeach Road roundabout (turning left round its south side, its line cut in to them) | Kept 0.8 m left there (`shift`s) |
+| At the Sheldon Heath Road roundabout it touched the bollard on the way in from Garretts Green Lane, and put a wheel on the kerb on the way out | Kept 0.8 m left on the way in and 0.6 m right on the way out |
+
+Then: a pass, all 16 pauses as depicted (each road user within 0.15 m of its point), nothing touched, nothing off the
+carriageway, no red light run; closest scripted road user the grey car going past the car waiting to turn into Granby
+Avenue, 2.52 m.
+
+**Drives with traffic and Skip ahead** (the same harness, then the full drive test):
+
+| Found | Fix |
+|---|---|
+| Pattern 4: on Sedgemere Road a car coming the other way met the car face to face (0.31 m), and one waiting to let it by held it up 70 s | Sedgemere Road and Cockshut Hill kept quiet from the Queens Road mini-roundabout until the car nears the pull-up (`quietUntil`) |
+| Pattern 14: at the end of Granby Avenue a car coming the other way crept past the car 0.2 m off | The last 250 m of Granby Avenue kept quiet until the car is in the way in |
+| The drive test's parked-car check: the cyclist's line ran within 1.2 m of the cars parked along Cockshut Hill | The cyclist rides the middle of the lane (0.6 m further out) up to and after the car |
+
+`CENTRE=birmingham-garretts-green ROUTES=birmingham-garretts-green-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`:
+all 6 pass.

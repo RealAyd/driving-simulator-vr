@@ -11,14 +11,17 @@ import {MORDEN_ROUTE_2} from './mordenRoute2';
 import {SHEFFIELD_MIDDLEWOOD_ROUTE_1} from './sheffieldMiddlewoodRoute1';
 import {SHEFFIELD_MIDDLEWOOD_ROUTE_2} from './sheffieldMiddlewoodRoute2';
 import {HENDON_ROUTE_1} from './hendonRoute1';
+import {HENDON_ROUTE_2} from './hendonRoute2';
 import {ISLEWORTH_ROUTE_1} from './isleworthRoute1';
 import {LOUGHBOROUGH_ROUTE_1} from './loughboroughRoute1';
+import {LOUGHBOROUGH_ROUTE_2} from './loughboroughRoute2';
 import {GILLINGHAM_ROUTE_1} from './gillinghamRoute1';
 import {GRANTHAM_ROUTE_1} from './granthamRoute1';
 import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
 import {CHESTERFIELD_ROUTE_1} from './chesterfieldRoute1';
 import {GARRETTS_GREEN_ROUTE_1} from './garrettsGreenRoute1';
+import {GARRETTS_GREEN_ROUTE_2} from './garrettsGreenRoute2';
 import {PEMBROKE_DOCK_ROUTE_1} from './pembrokeDockRoute1';
 import {SOUTH_YARDLEY_ROUTE_1} from './southYardleyRoute1';
 import {WOOD_GREEN_ROUTE_1} from './woodGreenRoute1';
@@ -27,6 +30,7 @@ import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
 import {UPTON_ROUTE_1} from './uptonRoute1';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
 import {CHERTSEY_ROUTE_1} from './chertseyRoute1';
+import {CHERTSEY_ROUTE_2} from './chertseyRoute2';
 import {NORTHAMPTON_ROUTE_1} from './northamptonRoute1';
 import {PRESTON_ROUTE_1} from './prestonRoute1';
 import {WEST_WICKHAM_ROUTE_1} from './westWickhamRoute1';
@@ -46,13 +50,13 @@ import {WORKSOP_ROUTE_1} from './worksopRoute1';
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,MORDEN_ROUTE_1,MORDEN_ROUTE_2,
   SHEFFIELD_MIDDLEWOOD_ROUTE_1,SHEFFIELD_MIDDLEWOOD_ROUTE_2,
-  LOUGHBOROUGH_ROUTE_1,ISLEWORTH_ROUTE_1,
+  LOUGHBOROUGH_ROUTE_1,LOUGHBOROUGH_ROUTE_2,ISLEWORTH_ROUTE_1,
   GILLINGHAM_ROUTE_1,
-  HENDON_ROUTE_1,
+  HENDON_ROUTE_1,HENDON_ROUTE_2,
   GRANTHAM_ROUTE_1,
   CHESTERFIELD_ROUTE_1,
   ENFIELD_ROUTE_1,
-  GARRETTS_GREEN_ROUTE_1,
+  GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,
   TOTTENHAM_ROUTE_1,
   PEMBROKE_DOCK_ROUTE_1,
   SOUTH_YARDLEY_ROUTE_1,
@@ -61,7 +65,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   CARDIFF_LLANISHEN_ROUTE_1,
   UPTON_ROUTE_1,
   BLETCHLEY_ROUTE_1,
-  CHERTSEY_ROUTE_1,
+  CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,
   NORTHAMPTON_ROUTE_1,
   PRESTON_ROUTE_1,
   WEST_WICKHAM_ROUTE_1,

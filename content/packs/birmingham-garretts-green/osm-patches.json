@@ -21,5 +21,13 @@
   "k": "name",
   "v": "Mackadown Lane",
   "why": "Mackadown Lane under the low bridge by Tile Cross Road: two short unnamed ways (11 m and 43 m) join its two named parts; the route planner will not route through short unnamed ways, so Mackadown Lane could not be driven through."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 4298880392,
+  "k": "traffic_signals:direction",
+  "v": "backward",
+  "why": "The Queens Road arm's signal at the Meadway / Queens Road / Wheatcroft Road lights (route 2) is mapped on Queens Road itself with no direction, so the scene builder put a stop line both ways at it: one for traffic leaving the junction down Queens Road, which held the car turning left out of Meadway at a red it could not clear. It applies to traffic coming up Queens Road (against the way's direction): tagged so in our copy."
  }
 ]

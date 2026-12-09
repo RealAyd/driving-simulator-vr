@@ -1,15 +1,16 @@
-# Hendon (London) decision route
+# Hendon (London) decision routes
 
-One "Decisions only" practice route (one route per centre, the owner's decision) from the Hendon test centre at
+Two "Decisions only" practice routes (two per centre, the owner's decision of 8 December 2026) from the Hendon test centre at
 3 Aviation Drive, Beaufort Park, NW9 5TZ (the evidence file's address, checked 15 November 2026; the map's "DSA
 Driving Test Centre" point is on Aviation Drive, off the Boulevard Drive / Caversham Road crossroads). Built from
 OpenStreetMap data and the published evidence in `content/sources/pass2/hendon-london-evidence.json`, November 2026.
-A practice route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format:
+Practice routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format:
 `../ROUTE_FORMAT.md`.
 
-**Start and finish.** The route starts on Aviation Drive facing the crossroads and leaves down Caversham Road to
-Aerodrome Road, as every route in the old DVSA list leaves ("left" or "right" on to Aerodrome Road). It comes back by
-Heritage Avenue and Boulevard Drive and finishes on Aviation Drive by the centre. *To confirm: that Caversham Road is
+**Start and finish.** Both routes start on Aviation Drive facing the crossroads and leave down Caversham Road to
+Aerodrome Road, as every route in the old DVSA list leaves ("left" or "right" on to Aerodrome Road): route 1 left,
+route 2 right. Route 1 comes back by Heritage Avenue and Boulevard Drive, route 2 by Aerodrome Road and Caversham Road;
+both finish on Aviation Drive by the centre. *To confirm: that Caversham Road is
 the way tests leave today.*
 
 ## Route 1: Greyhound Hill, The Burroughs and Watford Way (scene `hendon-london-route-1`, 4.5 km)
@@ -43,7 +44,7 @@ the pedestrian crossing is at the Aerodrome Road lights instead).
 Burroughs 0.5 km, Greyhound Hill 0.4 km, Grahame Park Way, Church End). Not named anywhere: Caversham Road, Aviation
 Drive, Boulevard Drive and Heritage Avenue (the centre's ways out and in).
 
-## Checker output (`node tools/centres/check_route.mjs hendon-london-1`)
+## Route 1: checker output (`node tools/centres/check_route.mjs hendon-london-1`)
 
 ```
 hendon-london-1 (Hendon route 1): 4.5 km
@@ -60,7 +61,7 @@ hendon-london-1 (Hendon route 1): 4.5 km
   Mix: not on this route: mini-roundabout
 ```
 
-## Found on the map
+## Route 1: found on the map
 
 - **Five Ways Corner** (A1/A41) is a signal-controlled gyratory of one-way pieces: the engine does not see it as a
   roundabout. Left out, with the A1 beyond it.
@@ -81,6 +82,88 @@ hendon-london-1 (Hendon route 1): 4.5 km
 - **Church End / The Burroughs**: whether Church End gives way to The Burroughs is taken from the map's layout (a side
   road on to a primary road); not surveyed.
 
+## Route 2: Colindale Avenue, Montrose Avenue and Lanacre Avenue (scene `hendon-london-route-2`, 5.3 km)
+
+Out of the centre, Caversham Road, right on to Aerodrome Road, left (first exit) at the Grahame Park Way roundabout into
+Colindale Avenue, over its signal crossing and its zebra, right at the lights on to The Hyde, Burnt Oak Broadway, right
+into Montrose Avenue (pulling up and moving off), right at the Montrose Avenue mini-roundabout into Lanacre Avenue, ahead
+at the Heywood Avenue mini-roundabout, Lanacre Avenue round by Quakers Course, Bristol Avenue down to Grahame Park Way,
+left (first exit) at the roundabout on to Aerodrome Road, left into Caversham Road and back up Aviation Drive.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: Caversham Road, right on to Aerodrome Road | A orange car coming along Aerodrome Road from the right; then a blue car from the left, from Watford Way | Look right, signal right, give way; look left, give way; look right and left, go |
+| 2 | Colindale Avenue signal crossing, past Booth Road | Red; a pedestrian stepping out from the left | Interior mirror, slow down; wait at the line; on green, check the crossing both ways, go |
+| 3 | Colindale Avenue at the lights at The Hyde, turn right | Red; a pedestrian crossing the mouth of Colindale Avenue from the left | Mirrors, signal right, slow down; wait at the line; on green, right mirror and a look into The Hyde, go |
+| 4 | Burnt Oak Broadway, right into Montrose Avenue | A grey car coming down Burnt Oak Broadway the other way, going ahead | Mirrors, signal right; wait in the mouth of the junction; look into Montrose Avenue, go |
+| 5 | Pull up on Montrose Avenue, past Playfield Road | A cyclist behind | Choose well past Playfield Road, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 7 | Lanacre Avenue at the Heywood Avenue mini-roundabout, ahead | A green car coming along Lanacre Avenue the other way, going round in front into Heywood Avenue | Interior mirror, no signal; look right, give way; look right again, go |
+| 8 | Grahame Park Way roundabout, first exit on to Aerodrome Road | A black car coming round from Colindale Avenue, on its way to Aerodrome Road | Mirrors, signal left; look right, give way; look right again, go |
+
+**The mix** (rule 4): lights (3, and the crossing's lights in 2), a large roundabout (8) and a mini-roundabout (7; the
+one route 1 lacks), emerging right (1), a right turn across oncoming traffic (4, and right at the lights in 3), a
+pedestrian crossing (2) and the pull-up and move-off pair (5, 6). **No emerging left on this route**: route 1 has it
+(leaving the centre left). The one on this loop, Bristol Avenue's end on to Grahame Park Way, is a right turn through a
+link across the central reservation, 120 m short of the roundabout, which is the challenge there.
+
+**Known junctions: 2 of 8** (the Lanacre Avenue mini-roundabout, 7, and the Grahame Park Way roundabout, 8). **The rule
+of 3 is not met, and the area cannot meet it** (rule 3, the owner's decision): of the evidence's known junctions in
+reach, the Aerodrome Road / Watford Way lights are route 1's (twice), Five Ways Corner is a gyratory the engine cannot
+drive (route 1, below), and the rest (Apex Corner, the Hale Lane, Bunns Lane and Brent Street mini-roundabouts, the
+Deans Lane and Haley Road roundabouts, Queensbury Circle) are 2 to 4 km out. The Grahame Park Way roundabout is used
+from Grahame Park Way here (route 1 comes to it from Aerodrome Road), so the two routes do not share a scenario.
+
+**Overlap** (rule 3): 73% of 5.3 km on roads in the evidence file (Aerodrome Road 1.05 km, Lanacre Avenue 0.98,
+Colindale Avenue 0.85, Montrose Avenue 0.82, The Hyde as Edgware Road 0.46, Grahame Park Way). Not named: Caversham
+Road and Aviation Drive (the centre's way out and in), Bristol Avenue (0.25 km, the way from Lanacre Avenue down to
+Grahame Park Way) and the A5's short unnamed pieces at The Hyde.
+
+**The two routes together.** They leave in different directions on to Aerodrome Road (route 1 left, east to Watford
+Way; route 2 right, west to Colindale and Burnt Oak) and share only the centre's way out and Aerodrome Road between
+Caversham Road and Heritage Avenue. 16 different scenarios; between them every kind in the mix, the mini-roundabout
+(route 1's gap) now on route 2. Known junctions used by the two: the Aerodrome Road / Watford Way lights, the Grahame
+Park Way roundabout (from two arms) and the Lanacre Avenue mini-roundabout.
+
+### Route 2: checker output (`node tools/centres/check_route.mjs hendon-london-2`)
+
+```
+hendon-london-2 (Hendon route 2): 5.3 km
+  On confirmed or likely roads: 73%
+  1. leave-test-centre            emerging-right             0 m
+  2. colindale-crossing           lights+crossing          881 m (+881)
+  3. hyde-lights                  lights+right-turn       1500 m (+619)
+  4. montrose-right               right-turn              2201 m (+701)
+  5. montrose-pull-up             pull-up                 2630 m (+429)
+  6. montrose-move-off            move-off                2701 m (+71)
+  7. heywood-mini                 mini-roundabout         3462 m (+760)  at Lanacre Avenue mini-roundabout
+  8. gpw-roundabout               roundabout              4481 m (+1019)  at Aerodrome Road and Grahame Park Way roundabout
+  At known junctions: 2 of 8
+  Mix: not on this route: emerging-left
+  NOT MET: 2 of 8 at known junctions (at least 3)
+```
+
+The one rule not met is the known junctions, explained above.
+
+### Route 2: drives
+
+`CENTRE=hendon-london ROUTES=hendon-london-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the
+authoring rules, the way clear of parked cars, the right answers without traffic, traffic patterns 4 and 14, and Skip
+ahead). Background traffic is kept off Lanacre Avenue and Bristol Avenue from the Heywood Avenue mini-roundabout to
+Grahame Park Way, and off Caversham Road on the way back (`HOW_WE_BUILT_IT.md`).
+
+### Route 2: found on the map
+
+- **The lights at The Hyde** are one set with the Grove Park junction 40 m north: turning right, the car passes The
+  Hyde's own stop lines on the way out. The whole set is held for the car while the challenge is in hand.
+- **Bristol Avenue's link** across Grahame Park Way's central reservation (given two lanes for the dropped second route
+  in November, the fix kept since): turning right out of it on to the westbound carriageway, the car's line cut the
+  inside corner on to the footway. It is kept 1.5 m wide through the link (a `shift`).
+- **The Lanacre Avenue mini-roundabouts.** The evidence names "Lanacre Avenue mini-roundabout" at the middle of the road;
+  Lanacre Avenue has three (Montrose Avenue, Heywood Avenue, Quakers Course). The challenge is at Heywood Avenue, the
+  nearest to the evidence's point; the car also turns right at the Montrose Avenue one and right at Quakers Course,
+  without a challenge.
+
 ## Open items
 
 - Which way out tests use today (Caversham Road assumed), and whether Church End is still used.
@@ -88,3 +171,5 @@ hendon-london-1 (Hendon route 1): 4.5 km
 - Played in the app and every paused picture screenshotted and checked; then staging and the owner's drive.
 - The sources to add to `public/legal/credits.html` (`#route-sources`): drivingtesttips.biz, intensivelessons.co.uk
   and the Mill Hill Driving Test blog.
+- Route 2: a first-hand source for Montrose Avenue, Lanacre Avenue and Colindale Avenue as test roads today (the
+  evidence's list is about 2010).
