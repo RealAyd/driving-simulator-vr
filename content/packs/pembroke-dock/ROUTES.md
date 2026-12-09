@@ -1,23 +1,23 @@
-# Pembroke Dock decision route
+# Pembroke Dock decision routes
 
-One "Decisions only" practice route from the Pembroke Dock test centre, The Captain Superintendent's Building, Royal
+Two "Decisions only" practice routes from the Pembroke Dock test centre, The Captain Superintendent's Building, Royal
 Dockyard, SA72 6TD (Driving Test Tips centre page; DVSA data shows the centre testing in 2025-26; gov.uk not reachable
-from the build machine, *to recheck*). One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md`
-section 5). Built from OpenStreetMap data and the published evidence in
-`content/sources/pass2/pembroke-dock-evidence.json`, November 2026. A practice route, not a confirmed test route. How it
-was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`. In Wales: road signs and markings as in
+from the build machine, *to recheck*). Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`);
+together they carry the whole mix. Built from OpenStreetMap data and the published evidence in
+`content/sources/pass2/pembroke-dock-evidence.json`, November 2026. Practice routes, not confirmed test routes. How they
+were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`. In Wales: road signs and markings as in
 England for this app.
 
 **Start and finish.** The SA72 6TD point is on Admiralty Way inside the old Royal Dockyard, 90 m north of the Admiralty
-Way mini-roundabout. The route starts on Admiralty Way there, facing the mini-roundabout, and comes back up Admiralty
-Way, finishing about 60 m north of where it started. *To confirm: the centre's building and where tests start and finish
+Way mini-roundabout. Both routes start on Admiralty Way there, facing the mini-roundabout, and come back up Admiralty
+Way, finishing about 60 m north of where they started. *To confirm: the centre's building and where tests start and finish
 within the dockyard.*
 
 **Evidence.** Every road and junction in the evidence file is *likely* (one author; the second site copies it). The
 lists' routes all start and finish on Pier Road, 0.9 km east, so they probably describe an earlier site: how the route
 leaves and returns rests on the map.
 
-## Bush Street and London Road (scene `pembroke-dock-route-1`, 4.9 km)
+## Route 1: Bush Street and London Road (scene `pembroke-dock-route-1`, 4.9 km)
 
 Down Admiralty Way, ahead at the mini-roundabout into Melville Terrace, Melville Street, left at the Market Street
 mini-roundabout, right out of Market Street, Albion Square, Albion Road, ahead at the Laws Street mini-roundabout along
@@ -53,12 +53,12 @@ Commercial Row (8).
 Row). Not named: Albion Road (0.42 km), Meyrick Owen Way (0.27 km, probably newer than the lists), Market Place and the
 roundabouts' rings.
 
-## Checker
+## Route 1: checker
 
 `node tools/centres/check_route.mjs pembroke-dock-1`: passes (4.9 km, 81% on likely roads, 6 of 8 at known junctions,
 spacing met, nothing missing from the mix).
 
-## Choices
+## Route 1: choices
 
 - **Why this way round.** Bush Street can be entered from Ferry Lane only northbound (the right turn in from Ferry Lane
   southbound doubles back past the planner's sharpest turn), so the loop runs Bush Street, Ferry Lane, London Road west.
@@ -68,7 +68,7 @@ spacing met, nothing missing from the mix).
   past 7 km); the Pembroke Ferry roundabouts and the Cleddau Bridge approach (A477 trunk road); the London Road and
   Western Way pelicans (driven through).
 
-## Found on the map
+## Route 1: found on the map
 
 Fixes in `osm-patches.json`:
 
@@ -79,10 +79,95 @@ Fixes in `osm-patches.json`:
 - **Water Street at the Pier Road roundabout** began with a 9.6 m piece the lane path could not use: the car's line cut
   the corner on to the pavement. One node moved 8.5 m south along the road.
 
-## Drives
+## Route 1: drives
 
 Without traffic (before the Melville Street corner `shift`): passed, no faults, 17 pauses as depicted, nothing hit, no red light run, closest scripted road user the cyclist at 3.14 m; the car's side touched the pavement at the Melville Terrace corner, since kept 1 m right (`HOW_WE_BUILT_IT.md` section 5). The drives with traffic (patterns 4 and 14) and with Skip ahead are
 run by the main session (`ROUTES=pembroke-dock-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`).
+
+## Route 2: Llanion and Waterloo Road (scene `pembroke-dock-route-2`, 5.3 km)
+
+Down Admiralty Way, left at the mini-roundabout into Meyrick Owen Way, Market Place, Commercial Row and Western Way over
+its signal crossing, ahead at the Pier Road roundabout, Tremeyrick Street, right at the Tremeyrick Street
+mini-roundabout on to Essex Road, right (third exit) at the Pembroke Ferry roundabout on to Waterloo Road (pulling up and
+moving off), through the Waterloo roundabout on to London Road over its signal crossing, and back by the Pier Road
+roundabout, Western Way, Commercial Row, Market Place and Meyrick Owen Way, right at the mini-roundabout and up Admiralty
+Way.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: Admiralty Way mini-roundabout, left into Meyrick Owen Way | A red car coming along Whites Farm Way from the right, turning right into Melville Terrace | Mirrors, signal left; look right, give way; look right again, go |
+| 2 | Western Way signal crossing | Red; a pedestrian crossing from the left | Interior mirror, then slow down and stop; on green, look both ways, go |
+| 3 | Tremeyrick Street mini-roundabout, right on to Essex Road | A green car coming down Essex Road from the right, into Tremeyrick Street | Mirrors, signal right; look right, give way; look right again, go |
+| 4 | Pembroke Ferry roundabout, right (third exit) on to Waterloo Road | A black car coming round from Waterloo Road, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 5 | Pull up on Waterloo Road, on the straight | A grey car behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The grey car coming past | Mirrors, wait; mirror and blind spot, go |
+| 7 | London Road signal crossing, past the Waterloo roundabout | Red; a pedestrian crossing from the left | Interior mirror, then slow down and stop; on green, look both ways, go |
+| 8 | Admiralty Way mini-roundabout from Meyrick Owen Way, right into Admiralty Way | A blue car coming down Admiralty Way from the right, going on into Melville Terrace | Mirrors, signal right; look right, give way; look right again, go |
+
+**The mix**: traffic lights at two pedestrian crossings (2, 7), a large roundabout (4) and two mini-roundabouts (1, 3,
+8), and the pull-up and move-off pair (5, 6). **No emerging left or right, and no right turn across oncoming traffic, on
+this route**: route 1 has all three (Market Street, Queen Street, the Dimond Street crossroads). Route 2 keeps to the
+through roads east of the town centre, where the side roads it could use are route 1's.
+
+**Known junctions** (5 of 8, by the checker): the Admiralty Way mini-roundabout (1, 8), the Tremeyrick Street
+mini-roundabout (3) and the Pembroke Ferry roundabout (4). The checker also counts the Western Way crossing (2) at the
+Pier Road roundabout, since the challenge runs on through it (below); the crossing itself is 240 m short of it. The London
+Road crossing (7) is on a road the evidence names but is not a junction.
+
+**Overlap** (rule 3): 80% of 5.3 km on likely roads (Western Way 1.28 km, Waterloo Road 0.73, London Road 0.68, Essex
+Road 0.57, Commercial Row 0.54, Meyrick Owen Way 0.54, Admiralty Way 0.25, Tremeyrick Street 0.23). Not named: Market
+Place and the roundabouts' rings.
+
+**The two routes together**: route 1 goes through the town (Bush Street, Ferry Lane, Water Street, Dimond Street),
+route 2 round it to the east (Western Way, Essex Road, Waterloo Road). They share the Admiralty Way mini-roundabout (ahead
+on route 1, left and right on route 2), Commercial Row, Market Place and the Pier Road roundabout (a challenge only on
+route 1). 16 different scenarios.
+
+## Route 2: checker
+
+`node tools/centres/check_route.mjs pembroke-dock-2`: passes (5.3 km, 80% on likely roads, 5 of 8 at known junctions,
+spacing met, the closest pair 306 m); not in the mix: emerging left and right and the right turn, as above.
+
+## Route 2: choices
+
+- **Why this loop.** Route 1 left out the two pelicans (Western Way, London Road) and the Pembroke Ferry roundabout;
+  Western Way, Essex Road and Waterloo Road join them in one loop that starts and ends as route 1 does.
+- **The Pembroke Ferry roundabout** is the town end of the A477 roundabouts; the route turns on to Waterloo Road there and
+  does not go on to the Cleddau Bridge approach.
+- **The pull-up.** Waterloo Road on the straight, 300 m past the roundabout, no side roads and no cars parked along it in
+  the scene. Waterloo Road is driven once, so the stop is moved in to the kerb (a `shift`): the runner snaps a stop to the
+  nearest point on the whole path, so no stop on this route is moved on a road the route drives both ways (Western Way,
+  Commercial Row, Market Place and Meyrick Owen Way are driven both ways; their stops are the crossing's line and the
+  mini-roundabout's, left unshifted).
+- **Kept quiet past the Western Way crossing.** The Western Way crossing challenge runs on through the Pier Road
+  roundabout and the left turn from London Road into Tremeyrick Street, 14 m past the roundabout, with background traffic
+  kept out of both: with traffic coming through that junction there was no room for the car to turn in, and it stood
+  there for good.
+- **Driven through.** The Pier Road roundabout both ways (route 1's challenge) and the Waterloo roundabout (150 m from
+  the London Road crossing).
+
+## Route 2: found on the map
+
+- **The scene** is 1.9 km square round the loop, from the same download and map fixes as route 1; no new fixes.
+- **The line** is kept in from the splitter islands' bollards into and out of the Pier Road roundabout from Western Way,
+  and out of the Pembroke Ferry roundabout on to Waterloo Road, and wide of the kerb's corner from Market Place into
+  Commercial Row (`shift`s).
+- **The line coming back into the Pier Road roundabout** from London Road is taken 0.6 m wider before the left kink at
+  the entry: the car cut it on to the pavement.
+- **The red car** comes along Whites Farm Way from just past the cars parked in its lane, 50 m from the mini-roundabout.
+- **The green car** turning out of the Tremeyrick Street mini-roundabout past the car waiting at its line is kept 0.5 m
+  out from it (2.17 m away before, under the 2.2 m the drive test allows).
+- **The grey car** passing the car at the kerb on Waterloo Road keeps to its lane and moves out round the car, then back.
+
+## Route 2: drives
+
+`CENTRE=pembroke-dock ROUTES=pembroke-dock-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the
+authoring rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with
+Skip ahead). Earlier runs failed: the red car's path ran through cars parked on Whites Farm Way; the Western Way
+crossing's end point snapped to the way back, so the next challenge was never in hand and the green car came and went
+before the car reached the Tremeyrick Street line; in traffic the car stood for good at the turn into Tremeyrick Street;
+the green car passed 2.17 m from the car at its line; and the car's centre crossed the pavement coming back into the
+Pier Road roundabout. Each is fixed as above.
 
 ## Open items
 

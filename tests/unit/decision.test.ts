@@ -136,7 +136,8 @@ describe('turn buttons',()=>{
       'belvedere-london-1:woolwich-zebra','belvedere-london-1:knee-hill-roundabout','belvedere-london-1:picardy-mini',
       'worksop-1:claylands-roundabout','worksop-1:babbage-crossing',
       'birmingham-south-yardley-2:station-zebra','birmingham-south-yardley-2:castle-roundabout','colchester-2:mersea-zebra',
-      'warrington-2:poplars-zebra','warrington-2:poplars-crossing']);
+      'warrington-2:poplars-zebra','warrington-2:poplars-crossing',
+      'pembroke-dock-2:western-crossing','pembroke-dock-2:london-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
