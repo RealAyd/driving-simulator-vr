@@ -41,6 +41,7 @@ import {COLCHESTER_ROUTE_1} from './colchesterRoute1';
 import {COLCHESTER_ROUTE_2} from './colchesterRoute2';
 import {LEEDS_OLD_FIRE_STATION_ROUTE_1} from './leedsOldFireStationRoute1';
 import {WARRINGTON_ROUTE_1} from './warringtonRoute1';
+import {WARRINGTON_ROUTE_2} from './warringtonRoute2';
 import {BELVEDERE_ROUTE_1} from './belvedereRoute1';
 import {WORKSOP_ROUTE_1} from './worksopRoute1';
 
@@ -75,6 +76,6 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   BODMIN_ROUTE_1,
   COLCHESTER_ROUTE_1,COLCHESTER_ROUTE_2,
   LEEDS_OLD_FIRE_STATION_ROUTE_1,
-  WARRINGTON_ROUTE_1,
+  WARRINGTON_ROUTE_1,WARRINGTON_ROUTE_2,
   BELVEDERE_ROUTE_1,
   WORKSOP_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);
