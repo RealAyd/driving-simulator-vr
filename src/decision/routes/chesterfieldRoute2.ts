@@ -503,7 +503,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       turn:'left',
       title:'Turning left into the test centre',
       where:'Sheffield Road, left into Approach Road',
-      instruction:'Take the next road on the left, please, into the test centre.',
+      instruction:'Take the next road on the left, please.',
       instructAt:p(517.8,-138),
       starts:[{actor:'approach-pedestrian',at:p(517.8,-138),delay:0}],
       endAt:p(531,-222.7),
