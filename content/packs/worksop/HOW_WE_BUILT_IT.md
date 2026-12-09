@@ -1,4 +1,4 @@
-# How the Worksop route was built
+# How the Worksop routes were built
 
 A requested centre (December 2026), by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the
 model of the earlier batches (`../belvedere-london/HOW_WE_BUILT_IT.md`, `../bodmin/HOW_WE_BUILT_IT.md`). Judgement
@@ -83,3 +83,17 @@ left.
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive.
+
+## Route 2 (December 2026)
+
+By `../ROUTE2_BUILD_BRIEF.md`, north by the A57, Gateford Road and Gateford Park, as route 1's notes suggested. The
+same download and a scene built exactly as route 1's (so the two share coordinates):
+
+```
+python3 -I tools/centres/fetch_osm.py wkb.osm 53.317645 -1.147448 1620 6 --patches content/packs/worksop/osm-patches.json
+node tools/scenes/build_scene.mjs worksop-route-2 "Worksop" 53.317645 -1.147448 1620 wkb.osm 53.323215,-1.159179 53.323413,-1.159781 674709762,674709763
+```
+
+Planned, probed and driven as route 1. The lists' Raymoth Lane lights were tried as the lights and crossing challenge
+and dropped (the crossing is part of the junction's set); the A57 roundabout coming back from Claylands Avenue took
+its place. The rest is in `ROUTES.md`.

@@ -1,9 +1,9 @@
-# Worksop decision route
+# Worksop decision routes
 
-One "Decisions only" practice route from the Worksop test centre at Unit 4, The Point, Coach Road, Shireoaks, Worksop
+Two "Decisions only" practice routes from the Worksop test centre at Unit 4, The Point, Coach Road, Shireoaks, Worksop
 S81 8BW (DVSA's centre data as quoted on passrates.uk, matched by drivingtesttips.biz's centre page, driveJohnson's and
 Total Drive; gov.uk's centre finder could not be opened from this machine: *to recheck on the gov.uk centre finder*).
-One route per centre, carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from OpenStreetMap data
+Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data
 and the published evidence in `content/sources/pass2/worksop-evidence.json`, December 2026. A practice route, not a
 confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
@@ -19,7 +19,7 @@ lists, with intensivelessons.co.uk carrying the car lists word for word, so coun
 Slack Walk in the town centre, an older site about 3.4 km south-east, so the lists are used only for the roads and
 junctions further out. 0 confirmed and 67 likely roads, 0 confirmed and 12 likely junctions.
 
-## Claylands Avenue and Sandy Lane (scene `worksop-route-1`, 9.0 km)
+## Route 1: Claylands Avenue and Sandy Lane (scene `worksop-route-1`, 9.0 km)
 
 Right out of the service road on to Coach Road, along to Shireoaks Common, ahead at the A57 roundabout into Claylands
 Avenue, pulling up and moving off on Claylands Avenue, right at its end on to Gateford Road, south through the Turner
@@ -100,6 +100,68 @@ passing the car waiting to turn right into Coach Road).
 
 Fixed on the way (`HOW_WE_BUILT_IT.md` section 5): the line over the middle of Shireoaks Common waiting to turn right
 into Coach Road, and the corner cut over the middle of both roads turning right from Shireoaks Road into Shireoaks Row.
+
+## Route 2: Gateford Road and Gateford Park (scene `worksop-route-2`, 6.8 km)
+
+North, where route 1 goes south: right out of the service road on to Coach Road, Shireoaks Common, left at the A57
+roundabout on to the A57, round the Gateford roundabout (signal-controlled) on to Gateford Road, east, right into Lady
+Walk (pulling up and moving off), Fulmar Way and Kingfisher Walk through Gateford Park, right out on to Gateford Road,
+through the Ashes Park Avenue and Raymoth Lane lights, south to Claylands Avenue, right into it, west along it, right
+at the A57 roundabout on to Shireoaks Common, right into Coach Road and left into the service road.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | A57 roundabout on Shireoaks Common, left on to the A57 north | A black car coming round from the A57 south, on the right, off on the A57 north | Mirrors, signal left; look right, give way; look right again, go |
+| 2 | Gateford Road, right into Lady Walk | A silver car coming along Gateford Road towards the car | Mirrors, signal right, position; wait; look into Lady Walk, go |
+| 3 | Pull up on Lady Walk, between Mosgrove Close and The Mallards | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | The cyclist coming past, on down Lady Walk | Mirror and blind spot, wait; again, go |
+| 5 | Fulmar Way, left on to Kingfisher Walk | A blue car coming up Kingfisher Walk from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 6 | Kingfisher Walk, right on to Gateford Road | A red car coming along Gateford Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 7 | Gateford Road, right into Claylands Avenue | An orange car coming up Gateford Road towards the car | Mirrors, signal right, position; wait; look into Claylands Avenue, go |
+| 8 | A57 roundabout from Claylands Avenue, right on to Shireoaks Common | A white car coming round from the A57 north, on the right, off on the A57 south | Mirrors, signal right; look right, give way; look right again, go |
+
+**The mix**: roundabouts (1, 8), emerging left (5) and right (6), right turns across oncoming traffic (2, 7) and the
+pull-up and move-off pair (3, 4). **Not on this route: traffic lights, a pedestrian crossing and a mini-roundabout**
+(route 1 has all three: the Babbage Way lights and crossing and the Sandy Lane mini-roundabout). North of the centre
+there is no mini-roundabout, and the lights on the way (Ashes Park Avenue, Raymoth Lane) run their crossings with the
+junction as one set: the car stops at the junction's own line, so a crossing beyond it cannot be staged (tried at
+Raymoth Lane: the car waited at the junction). Both sets are driven through.
+
+**Known junctions**: 3 of 8: the A57 roundabout at Shireoaks Common (1, and 8 from Claylands Avenue) and Gateford Road
+at Claylands Avenue (7). The route also drives through the Gateford roundabout and the Raymoth Lane lights.
+Challenge 1 is at route 1's entry to the A57 roundabout (route 1 goes ahead into Claylands Avenue; route 2 turns left,
+with another road user).
+
+**Overlap**: 60% of 6.8 km on likely roads (Gateford Road 1.79 km, Claylands Avenue 1.83, Shireoaks Common 0.47).
+Not named: Coach Road (0.61, the centre's road), the A57 (0.48, named only by its roundabouts), Lady Walk, Fulmar Way and
+Kingfisher Walk (1.09, Gateford Park).
+
+**Two routes together**: they share Coach Road and Shireoaks Common to the A57 roundabout, and Claylands Avenue (route
+1 east, route 2 west). 16 different challenges.
+
+### Checker
+
+`node tools/centres/check_route.mjs worksop-2`: passes (6.8 km, 60% on likely roads, 3 of 8 at known junctions,
+spacing met); the mix as above.
+
+### Found on the map
+
+- **The A57 Gateford roundabout** has lights on its ring and entries; the car drives round it on the lights (no
+  challenge there).
+- **Gateford Park is a loop** with two ways out on to Gateford Road (Lady Walk and Kingfisher Walk); its other roads are
+  closes.
+- **Lady Walk** has cars parked along its west side; the pull-up is on the east side, between Mosgrove Close and The
+  Mallards.
+- **The A57 roundabout's ring** is one closed way the planner does not route other road users round: challenge 8's
+  white car follows the ring's own line. The car's line is kept out from the inside corner from Lady Walk into Fulmar
+  Way (it crossed the kerb).
+
+### Drives
+
+`ROUTES=worksop-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring rules, the way
+clear of parked cars, the drive without traffic, traffic patterns 4 and 14, and Skip ahead). Without traffic: a pass
+with no faults, 16 of 16 pauses as depicted, nothing hit, nothing off the road, no red light run; closest scripted road
+user 2.7 m (the cyclist passing the car at the kerb).
 
 ## Open items
 
