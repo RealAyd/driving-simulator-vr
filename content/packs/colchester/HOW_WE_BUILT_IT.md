@@ -1,4 +1,4 @@
-# How the Colchester route was built
+# How the Colchester routes were built
 
 Batch 7, by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of the Sidcup and Herne
 Bay routes (`../herne-bay/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence pointed
@@ -76,6 +76,35 @@ pause, and every pause as depicted. Tuning from the first runs:
 | Found | Fix |
 |---|---|
 | Pattern 14: on Port Lane, with cars parked along it, the car and a background car coming the other way each waited for the other for good (0.22 m apart) | Harsnett Road and Port Lane kept quiet from the lights challenge until the car is at the end of Port Lane (quiet circles along both, and `quietUntil` on challenge 5) |
+
+## Route 2
+
+December 2026, by `../ROUTE2_BUILD_BRIEF.md` (every centre gets two routes): a genuinely different drive from the same
+way out.
+
+1. **Read the evidence again for what route 1 left out.** Route 1 takes the roads north and west to the Hythe. The
+   evidence's roads to the south (Old Heath Road, Fingringhoe Road, Mersea Road, Abbot's Road, Berechurch Hall Road) and
+   its Mersea Road mini-roundabouts were unused. A fresh OpenStreetMap download (6 x 6 tiles, half 2600 m round the
+   centre) was surveyed for roundabouts, mini-roundabouts, signals and zebras before choosing.
+2. **Choose.** Out the only way (left on to Grange Way), then south: left at the Whitehall Road mini-roundabout (route
+   1 turns right there), Old Heath Road and Fingringhoe Road, Weir Lane across to Blackheath (the only road joining
+   Fingringhoe Road and Mersea Road), north up Mersea Road and home by Abbot's Road. No lights or large roundabout in
+   reach to the south; route 1 has both.
+3. **Build the scene.** The same start as route 1, the scene 2.4 km square round the loop's middle:
+
+   ```
+   python3 -I tools/centres/fetch_osm.py col.osm 51.87212 0.92817 2600 6
+   node tools/scenes/build_scene.mjs colchester-route-2 "Colchester" 51.86506 0.92087 1180 col.osm 51.872425,0.928286 51.872605,0.928606
+   ```
+
+4. **Plan the line, probe it, script the road users.** The car's way planned through points placed on the roads they
+   mean, then probed for mini-roundabouts, crossings, stop lines and parked cars by metres along it, and checked for
+   sharp turns, street furniture close to the line and any of it off the carriageway (none). Each road user's path is
+   planned on the scene's roads the same way (the green car down Old Heath Road, the red car up Fingringhoe Road, the
+   black car down Blackheath, the white car along Abbot's Road); the grey car is the car's own lane on Fingringhoe Road
+   moved out to 0.7 m right of the middle round the pull-up; the pedestrians walk straight lines (along the Grange Way
+   footway, over the Mersea Road zebra). Pause points are taken from the planned line itself.
+5. **Check and drive.** The checker, `decision.test.ts` and the drive test (`ROUTES.md`, route 2: drives).
 
 ## Still to do
 
