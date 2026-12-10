@@ -1,0 +1,2467 @@
+{
+ "centre": "Tolworth (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.383036,
+  "lon": -0.29356
+ },
+ "address_checked": "2026-12-10",
+ "address": "Douglas House, 1B Douglas Road, Tolworth KT6 7RZ",
+ "address_note": "Checked on gov.uk's Find a driving test centre (postcode KT6 7RZ, read 2026-12-10): Tolworth (London), Douglas House, 1B Douglas Road, Tolworth, KT6 7RZ; car, motorcycle module 2, ADI part 2 and part 3 tests; wheelchair access. gov.uk's map point is 51.383036, -0.29356, within 10 m of the postcode's point (postcodes.io) and 125 m from the position we were given (test-centres.json, 51.38411, -0.29304): same place. The same address is given by drivingtesttips.biz's centre page and Driving School Johnsons' Tolworth page, and drivingdata shows 10,164 car tests in 2025-26 (53.6%), so the centre is open. On the map the centre is the building named Tolworth Driving Test Centre (way/1077715615, operator DVSA, checked 2026-08-20) on the west side of Douglas Road 40 m south of Ewell Road, beside Sage Yard (way/185571561), the short yard off Douglas Road that the routes start from.",
+ "moved_note": "Pass 1's conflict is settled: gov.uk lists Tolworth (London) at Douglas House, Douglas Road, and no centre at Chessington (the one lessons page that sends Tolworth learners to Chessington, rateddriving.com, refused this machine; DriveSidekick's template page links a 'Chessington' centre page but gives no address). Passmefast's note that Tolworth took tests from the closed Carshalton centre refused this machine too; it would not change where Tolworth is. The free route lists all start and end at Douglas Road by Ewell Road, the current centre: they are used for leaving and returning as well as for roads further out.",
+ "searches": [
+  "pass 1's searches for the centre (not re-run)",
+  "\"Tolworth driving test route tips Douglas Road Ewell Road roundabout instructor\"",
+  "\"Tolworth driving test centre mock test route video A3 Hook roundabout\"",
+  "\"\\\"Tolworth\\\" driving test reddit roundabout failed\""
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (with its sister pages for ADI and motorcycle tests)",
+   "url": "https://www.drivingtesttips.biz/tolworth-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/tolworth-driving-test-routes-5-8.html",
+    "https://drivingtesttips.biz/driving-instructor-training/adi-driving-test-routes/tolworth-adi-driving-test-routes.html",
+    "https://motorcycletesttips.uk/riding-test/motorcycle-test-routes/tolworth-motorcycle-test-routes"
+   ],
+   "published": "undated (car routes 1 to 8, ADI routes 1 to 4, motorcycle routes 1 to 5)",
+   "read_on": "2026-12-10",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Turn-by-turn lists in one format that all start and end at Douglas Road by Ewell Road, the current centre; the ADI and motorcycle pages are the same publisher's format, so all count once. Read for road and junction names only; no route copied. Near the centre they use Ewell Road and its lights, Douglas Road, Dennan Road, Tolworth Park Road, Red Lion Road and its mini-roundabout at Thornhill Road, Thornhill Road, Hook Road, Ditton Road, Kingsdowne Road and the Upper Brighton Road roundabout, Langley Avenue, King Charles' Road, Hollyfield Road, Raeburn Avenue, Elgar Avenue, Tolworth Broadway and the A3's Tolworth and Hook junctions.",
+   "names": [
+    "Albany Crescent",
+    "Alexandra Drive",
+    "Alma Road",
+    "Angel Road",
+    "Ashcombe Avenue",
+    "Avenue Elmers",
+    "Avenue South",
+    "Avondale Avenue",
+    "Balaclava Road",
+    "Bazalgette Gardens",
+    "Beaconsfield Road",
+    "Beresford Avenue",
+    "Berrylands",
+    "Berrylands Road",
+    "Brighton Road",
+    "Brooklands Road",
+    "Chiltern Drive",
+    "Church Road",
+    "Claremont Road",
+    "Claygate Lane",
+    "Clayton Road",
+    "Common Road",
+    "Coombe Lane West",
+    "Copsem Lane",
+    "Corkran Road",
+    "Cotsford Avenue",
+    "Cotterill Road",
+    "Cox Lane",
+    "Cranbrook Drive",
+    "Cranleigh Road",
+    "Dennan Road",
+    "Ditton Hill Road",
+    "Ditton Road",
+    "Douglas Road",
+    "Effingham Road",
+    "Elgar Avenue",
+    "Ellerton Road",
+    "Elmbridge Avenue",
+    "Ember Lane",
+    "Ewell Road",
+    "Fircroft Road",
+    "Fleece Road",
+    "Foley Road",
+    "Forge Drive",
+    "Glenavon Close",
+    "Gordon Road",
+    "Grand Avenue",
+    "Grange Road",
+    "Greenfield Avenue",
+    "Greenwood Road",
+    "Grove Way",
+    "Hamilton Avenue",
+    "Hampton Court Way",
+    "Hare Lane",
+    "Hollyfield Road",
+    "Hook Road",
+    "Hunters Road",
+    "Imber Park Road",
+    "Jubilee Way",
+    "Kilnside",
+    "King Charles' Road",
+    "Kings Drive",
+    "Kingsdowne Road",
+    "Kingston Bypass (A3)",
+    "Kingston Road",
+    "Kirkleas Road",
+    "Lamberts Road",
+    "Langley Avenue",
+    "Langley Grove",
+    "Langley Road",
+    "Lingfield Avenue",
+    "Littleworth Road",
+    "Lovelace Gardens",
+    "Lovelace Road",
+    "Lyndhurst Avenue",
+    "Lynton Road",
+    "Malden Road",
+    "Malden Way",
+    "Manor Drive",
+    "Manor Road North",
+    "Manor Road South",
+    "Maple Road",
+    "Nelson Road",
+    "Oakcroft Road",
+    "Oakcroft Villas",
+    "Oaken Lane",
+    "Oakleigh Way",
+    "Old Malden Lane",
+    "Oxford Crescent",
+    "Parkside Crescent",
+    "Parkwood Avenue",
+    "Pine Gardens",
+    "Pine Walk",
+    "Portsmouth Road",
+    "Queens Drive",
+    "Raeburn Avenue",
+    "Rectory Lane",
+    "Red Lion Road",
+    "Regent Road",
+    "Saint Mary's Road",
+    "Selbourne Avenue",
+    "Selwood Road",
+    "Sharon Close",
+    "Somerset Avenue",
+    "South Lane",
+    "Southborough Close",
+    "St James' Road",
+    "St Leonard's Road",
+    "St Mark's Hill",
+    "St Matthew's Avenue",
+    "Station Road",
+    "Stevens Lane",
+    "Sugden Road",
+    "Surbiton Crescent",
+    "Surbiton Hill Park",
+    "Surbiton Hill Road",
+    "Surbiton Road",
+    "The Avenue",
+    "The Byeways",
+    "The Crest",
+    "The Drive",
+    "The Ridge",
+    "The Ridings",
+    "The Roystons",
+    "Thetford Road",
+    "Thorkhill Road",
+    "Thornhill Road",
+    "Tolworth Broadway",
+    "Tolworth Park Road",
+    "Tolworth Rise North",
+    "Traps Lane",
+    "Upper Brighton Road",
+    "Vallis Way",
+    "Victoria Road",
+    "Villiers Avenue",
+    "Warren Drive North",
+    "Waverley Avenue",
+    "Westbury Road",
+    "Windmill Lane",
+    "Windsor Avenue",
+    "Woodlands Road",
+    "Woodside Road",
+    "Woodstock Lane South",
+    "Worcester Park Road"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/tolworth-driving-test-centre.html",
+   "why": "centre guide: the current address, and that tests use the A3 dual carriageway, mini to multi-lane roundabouts and narrow residential streets; no other road named (s1's publisher, counted with s1)"
+  },
+  {
+   "url": "https://dodrive.uk/driving-test-centres/tolworth/",
+   "why": "template centre page: areas (Berrylands, Chessington, Hook, Long Ditton, Surbiton and others) and the A3, A240 and A309, no junctions; not first-hand"
+  },
+  {
+   "url": "https://drivesidekick.pages.dev/blog/test-centres/tolworth-driving-test-centre.html",
+   "why": "template centre page selling generated mock routes: the A3 and 'Kingston roads' only"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/surbiton/mock-driving-test",
+   "why": "mock test advert; no roads named"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/tolworth",
+   "why": "driving school page: the current address; its paid route pack was not used"
+  },
+  {
+   "url": "https://drivingdata-uk.pages.dev/test-centres/tolworth-london/",
+   "why": "pass rates and test numbers (2025-26), no roads"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/greater-london/tolworth-london",
+   "why": "refused this machine (HTTP 403)"
+  },
+  {
+   "url": "https://www.rateddriving.com/driving-lessons/surrey/tolworth/",
+   "why": "refused this machine (HTTP 403)"
+  },
+  {
+   "url": "https://payhip.com/b/hva7c",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/tolworth-london-driving-test-routes",
+   "why": "paid route app page: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Albany Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.359639,
+    "lon": -0.347083,
+    "osm": "way/151527831"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.5 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Alexandra Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.386901,
+    "lon": -0.291436,
+    "osm": "way/5230476"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists spell it Alexander Drive; the map's Alexandra Drive, the road leaving King Charles' Road where the lists turn."
+  },
+  {
+   "name": "Alma Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.383876,
+    "lon": -0.347996,
+    "osm": "way/163648959"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.8 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Angel Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385626,
+    "lon": -0.329257,
+    "osm": "way/122695749"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ashcombe Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.38413,
+    "lon": -0.304447,
+    "osm": "way/847797154"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Avenue Elmers",
+   "kind": "road",
+   "map": {
+    "lat": 51.395349,
+    "lon": -0.300016,
+    "osm": "way/5182873"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Avenue South",
+   "kind": "road",
+   "map": {
+    "lat": 51.38787,
+    "lon": -0.291876,
+    "osm": "way/4117580"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Avondale Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.382682,
+    "lon": -0.254053,
+    "osm": "way/5406083"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2.7 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Balaclava Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.391983,
+    "lon": -0.310827,
+    "osm": "way/125936507"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bazalgette Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.393906,
+    "lon": -0.268853,
+    "osm": "way/21144537"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beaconsfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.384996,
+    "lon": -0.294523,
+    "osm": "way/5405602"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beresford Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.383133,
+    "lon": -0.280252,
+    "osm": "way/5405964"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Berrylands",
+   "kind": "road",
+   "map": {
+    "lat": 51.391641,
+    "lon": -0.294038,
+    "osm": "way/1530599474"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Berrylands Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.392583,
+    "lon": -0.291756,
+    "osm": "way/219244533"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brighton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.390665,
+    "lon": -0.307997,
+    "osm": "way/374972737"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brooklands Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.382686,
+    "lon": -0.334365,
+    "osm": "way/163650353"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2.8 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Chiltern Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.391996,
+    "lon": -0.284312,
+    "osm": "way/5405950"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.381791,
+    "lon": -0.315052,
+    "osm": "way/53374859"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Claremont Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.39325,
+    "lon": -0.304313,
+    "osm": "way/441808878"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Claygate Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.374331,
+    "lon": -0.329321,
+    "osm": "way/162848197"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2.7 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Clayton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.367283,
+    "lon": -0.308479,
+    "osm": "way/284432677"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Common Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.360253,
+    "lon": -0.334567,
+    "osm": "way/3598834"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.8 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Coombe Lane West",
+   "kind": "road",
+   "map": {
+    "lat": 51.413789,
+    "lon": -0.270803,
+    "osm": "way/156305190"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.8 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Copsem Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.359675,
+    "lon": -0.362744,
+    "osm": "way/190515032"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 5.5 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Corkran Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385477,
+    "lon": -0.302681,
+    "osm": "way/152490261"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists spell it Corkran and Cockran."
+  },
+  {
+   "name": "Cotsford Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.395609,
+    "lon": -0.27136,
+    "osm": "way/21854067"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cotterill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.38348,
+    "lon": -0.297408,
+    "osm": "way/152493111"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cox Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.369646,
+    "lon": -0.299133,
+    "osm": "way/8399852"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cranbrook Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.383363,
+    "lon": -0.360794,
+    "osm": "way/162653027"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.7 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Cranleigh Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.382412,
+    "lon": -0.358387,
+    "osm": "way/162653029"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.5 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Dennan Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.381894,
+    "lon": -0.293824,
+    "osm": "way/223982083"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Also spelt Dennen in the motorcycle list."
+  },
+  {
+   "name": "Ditton Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.381791,
+    "lon": -0.315052,
+    "osm": "way/152431655"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ditton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.384906,
+    "lon": -0.29516,
+    "osm": "way/833451041"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Douglas Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.382946,
+    "lon": -0.293333,
+    "osm": "way/251673770"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Effingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.388213,
+    "lon": -0.316575,
+    "osm": "way/122943677"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elgar Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.382538,
+    "lon": -0.285802,
+    "osm": "way/1255956852"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ellerton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.383479,
+    "lon": -0.295918,
+    "osm": "way/5405592"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elmbridge Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.387754,
+    "lon": -0.271381,
+    "osm": "way/28569116"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ember Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.387141,
+    "lon": -0.350907,
+    "osm": "way/557169455"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.0 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Ewell Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.384376,
+    "lon": -0.292446,
+    "osm": "way/833813149"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fircroft Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.371331,
+    "lon": -0.295009,
+    "osm": "way/8399842"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The motorcycle list has Fircroft Ave; the map has Fircroft Road off Hunters Road."
+  },
+  {
+   "name": "Fleece Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.387254,
+    "lon": -0.315821,
+    "osm": "way/122698537"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Foley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.356413,
+    "lon": -0.341984,
+    "osm": "way/151527836"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.5 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Forge Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.357993,
+    "lon": -0.332651,
+    "osm": "way/151461255"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.9 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Glenavon Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.358661,
+    "lon": -0.333822,
+    "osm": "way/151461253"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.9 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Gordon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385191,
+    "lon": -0.292502,
+    "osm": "way/14262576"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Gorden Rd in the motorcycle list."
+  },
+  {
+   "name": "Grand Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.388879,
+    "lon": -0.27637,
+    "osm": "way/287115506"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grange Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.372137,
+    "lon": -0.30333,
+    "osm": "way/161461552"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greenfield Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.388888,
+    "lon": -0.281439,
+    "osm": "way/5405957"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greenwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.379948,
+    "lon": -0.329277,
+    "osm": "way/162848200"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2.5 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Grove Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.385944,
+    "lon": -0.360375,
+    "osm": "way/162652575"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.7 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Hamilton Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.37878,
+    "lon": -0.291315,
+    "osm": "way/431914294"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hampton Court Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.396989,
+    "lon": -0.342516,
+    "osm": "way/1278084176"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.7 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Hare Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.360108,
+    "lon": -0.345136,
+    "osm": "way/281221114"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.4 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Hollyfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385605,
+    "lon": -0.295765,
+    "osm": "way/5405596"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hook Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.382897,
+    "lon": -0.300572,
+    "osm": "way/39600956"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hunters Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.372541,
+    "lon": -0.303928,
+    "osm": "way/8399791"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Imber Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385177,
+    "lon": -0.352166,
+    "osm": "way/162783005"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.1 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Jubilee Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.374347,
+    "lon": -0.280183,
+    "osm": "way/589998989"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kilnside",
+   "kind": "road",
+   "map": {
+    "lat": 51.358655,
+    "lon": -0.33254,
+    "osm": "way/151461254"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.8 km out: beyond the area our routes use."
+  },
+  {
+   "name": "King Charles' Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.384674,
+    "lon": -0.288769,
+    "osm": "way/769788002"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kings Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.3888,
+    "lon": -0.288722,
+    "osm": "way/5230746"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kingsdowne Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385393,
+    "lon": -0.295432,
+    "osm": "way/14364845"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Also spelt Kingsdown in the motorcycle list."
+  },
+  {
+   "name": "Kingston Bypass (A3)",
+   "kind": "road",
+   "map": {
+    "lat": 51.378557,
+    "lon": -0.281198,
+    "osm": "way/155543398"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Trunk road: named by every list (the Tolworth and Hook junctions)."
+  },
+  {
+   "name": "Kingston Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.37855,
+    "lon": -0.28048,
+    "osm": "way/375335747"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kirkleas Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.384644,
+    "lon": -0.302181,
+    "osm": "way/52380913"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The ADI list spells it Kirklees Road."
+  },
+  {
+   "name": "Lamberts Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.395245,
+    "lon": -0.298917,
+    "osm": "way/1069901588"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Langley Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.386727,
+    "lon": -0.301024,
+    "osm": "way/1332442035"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Langley Grove",
+   "kind": "road",
+   "map": {
+    "lat": 51.410029,
+    "lon": -0.259876,
+    "osm": "way/159016595"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.8 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Langley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.38682,
+    "lon": -0.300864,
+    "osm": "way/1332442061"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lingfield Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.400523,
+    "lon": -0.299711,
+    "osm": "way/26844577"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Littleworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.373695,
+    "lon": -0.34815,
+    "osm": "way/154208830"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.9 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Lovelace Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.390143,
+    "lon": -0.30698,
+    "osm": "way/161720852"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lovelace Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.389296,
+    "lon": -0.305537,
+    "osm": "way/689719633"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lyndhurst Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.383603,
+    "lon": -0.27813,
+    "osm": "way/5405960"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lynton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.39584,
+    "lon": -0.266663,
+    "osm": "way/21139049"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Malden Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.369559,
+    "lon": -0.226412,
+    "osm": "way/226282879"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.9 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Malden Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.387905,
+    "lon": -0.271303,
+    "osm": "way/274785336"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Maiden Way in the motorcycle list."
+  },
+  {
+   "name": "Manor Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.3888,
+    "lon": -0.288722,
+    "osm": "way/4119681"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Manor Road North",
+   "kind": "road",
+   "map": {
+    "lat": 51.377444,
+    "lon": -0.336222,
+    "osm": "way/417401866"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.0 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Manor Road South",
+   "kind": "road",
+   "map": {
+    "lat": 51.37055,
+    "lon": -0.34257,
+    "osm": "way/126065444"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.7 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Maple Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.392025,
+    "lon": -0.310747,
+    "osm": "way/2407070"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Nelson Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.39454,
+    "lon": -0.266163,
+    "osm": "way/21139235"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oakcroft Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.373195,
+    "lon": -0.292773,
+    "osm": "way/91835515"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oakcroft Villas",
+   "kind": "road",
+   "map": {
+    "lat": 51.37179,
+    "lon": -0.295635,
+    "osm": "way/8399829"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oaken Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.36397,
+    "lon": -0.343168,
+    "osm": "way/126946272"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.0 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Oakleigh Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.380888,
+    "lon": -0.284821,
+    "osm": "way/5406012"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Malden Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.37539,
+    "lon": -0.264558,
+    "osm": "way/33337194"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oxford Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.390977,
+    "lon": -0.265869,
+    "osm": "way/26128870"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Parkside Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.391001,
+    "lon": -0.275129,
+    "osm": "way/24847707"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Parkwood Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.383167,
+    "lon": -0.356886,
+    "osm": "way/162653025"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.4 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Pine Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.390007,
+    "lon": -0.289629,
+    "osm": "way/5230358"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Pine Walk",
+   "kind": "road",
+   "map": {
+    "lat": 51.39352,
+    "lon": -0.286234,
+    "osm": "way/5230444"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Portsmouth Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.394695,
+    "lon": -0.313371,
+    "osm": "way/1070686353"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queens Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.387936,
+    "lon": -0.286504,
+    "osm": "way/4117555"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Raeburn Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.382408,
+    "lon": -0.281868,
+    "osm": "way/4882893"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rectory Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.380769,
+    "lon": -0.317504,
+    "osm": "way/53374858"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Red Lion Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.382435,
+    "lon": -0.289581,
+    "osm": "way/431914295"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Regent Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.393977,
+    "lon": -0.288326,
+    "osm": "way/5405949"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Saint Mary's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.382993,
+    "lon": -0.31257,
+    "osm": "way/374972618"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Selbourne Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.377425,
+    "lon": -0.293412,
+    "osm": "way/20922622"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The ADI list has Selbourne Rd; the map has Selbourne Avenue off Malden Road (our reading)."
+  },
+  {
+   "name": "Selwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.369588,
+    "lon": -0.308967,
+    "osm": "way/161636427"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sharon Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.384882,
+    "lon": -0.312315,
+    "osm": "way/152432365"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Somerset Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.370762,
+    "lon": -0.305742,
+    "osm": "way/161636429"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.392409,
+    "lon": -0.265288,
+    "osm": "way/168554212"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Southborough Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.385202,
+    "lon": -0.306005,
+    "osm": "way/152489808"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St James' Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.393163,
+    "lon": -0.304516,
+    "osm": "way/441808894"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Leonard's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.395483,
+    "lon": -0.307109,
+    "osm": "way/550350320"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Mark's Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.393218,
+    "lon": -0.304073,
+    "osm": "way/441808899"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Matthew's Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.385416,
+    "lon": -0.296658,
+    "osm": "way/847997516"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.365835,
+    "lon": -0.299888,
+    "osm": "way/161462668"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stevens Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.359317,
+    "lon": -0.329276,
+    "osm": "way/3598835"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.6 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Sugden Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.384264,
+    "lon": -0.320518,
+    "osm": "way/122695737"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Surbiton Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.398253,
+    "lon": -0.304005,
+    "osm": "way/4337442"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Surbiton Hill Park",
+   "kind": "road",
+   "map": {
+    "lat": 51.394719,
+    "lon": -0.295928,
+    "osm": "way/1530599480"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Surbiton Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.395284,
+    "lon": -0.299078,
+    "osm": "way/219244532"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Surbiton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.399409,
+    "lon": -0.302643,
+    "osm": "way/1263691676"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.388355,
+    "lon": -0.290187,
+    "osm": "way/4117577"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Byeways",
+   "kind": "road",
+   "map": {
+    "lat": 51.394304,
+    "lon": -0.28519,
+    "osm": "way/5405952"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Crest",
+   "kind": "road",
+   "map": {
+    "lat": 51.394496,
+    "lon": -0.285976,
+    "osm": "way/5405951"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.387021,
+    "lon": -0.304339,
+    "osm": "way/162756316"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Ridge",
+   "kind": "road",
+   "map": {
+    "lat": 51.394436,
+    "lon": -0.286921,
+    "osm": "way/5405948"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Ridings",
+   "kind": "road",
+   "map": {
+    "lat": 51.39595,
+    "lon": -0.287082,
+    "osm": "way/5405945"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Roystons",
+   "kind": "road",
+   "map": {
+    "lat": 51.394978,
+    "lon": -0.280556,
+    "osm": "way/5405122"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thetford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.39293,
+    "lon": -0.267525,
+    "osm": "way/21144500"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists have both Thetford Ave and Thetford Rd: the map has Thetford Road."
+  },
+  {
+   "name": "Thorkhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.385165,
+    "lon": -0.326348,
+    "osm": "way/32854123"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thornhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.37907,
+    "lon": -0.297582,
+    "osm": "way/432386660"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists also have Thidnhill, a misspelling."
+  },
+  {
+   "name": "Tolworth Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 51.3819598,
+    "lon": -0.2841819,
+    "osm": "way/724180675"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tolworth Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 51.3819598,
+    "lon": -0.2841819,
+    "osm": "way/724180675"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"The Broadway\" and \"Broadway\"."
+  },
+  {
+   "name": "Tolworth Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.379904,
+    "lon": -0.294697,
+    "osm": "way/14137445"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tolworth Rise North",
+   "kind": "road",
+   "map": {
+    "lat": 51.379582,
+    "lon": -0.280693,
+    "osm": "way/20929471"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Traps Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.414082,
+    "lon": -0.260032,
+    "osm": "way/22721935"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 4.2 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Upper Brighton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.383431,
+    "lon": -0.30042,
+    "osm": "way/156304863"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Vallis Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.36882,
+    "lon": -0.309182,
+    "osm": "way/161636432"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.39305,
+    "lon": -0.304464,
+    "osm": "way/441808908"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Villiers Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.395714,
+    "lon": -0.296809,
+    "osm": "way/626303101"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Warren Drive North",
+   "kind": "road",
+   "map": {
+    "lat": 51.382306,
+    "lon": -0.281759,
+    "osm": "way/5405959"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Waverley Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.391914,
+    "lon": -0.277915,
+    "osm": "way/5405963"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.398184,
+    "lon": -0.263344,
+    "osm": "way/233512561"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2.7 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Windmill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.385309,
+    "lon": -0.317668,
+    "osm": "way/375034020"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Windsor Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.395184,
+    "lon": -0.270792,
+    "osm": "way/23885149"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodlands Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.3824,
+    "lon": -0.307635,
+    "osm": "way/152489809"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodside Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.408174,
+    "lon": -0.261098,
+    "osm": "way/21850607"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 3.6 km out: beyond the area our routes use."
+  },
+  {
+   "name": "Woodstock Lane South",
+   "kind": "road",
+   "map": {
+    "lat": 51.375043,
+    "lon": -0.315931,
+    "osm": "way/161639882"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Worcester Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.372294,
+    "lon": -0.271922,
+    "osm": "way/1143789804"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Douglas Road at Ewell Road (the test centre's corner)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.3844303,
+    "lon": -0.2926281,
+    "osm": "node/2578590287"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Every car list leaves the centre along Douglas Road to Ewell Road (left or right) or comes back by it; the zebra and cycle (parallel) crossing on Ewell Road is beside it on the map."
+  },
+  {
+   "name": "Ewell Road lights at Elgar Avenue and Princes Avenue",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.3826184,
+    "lon": -0.2861283,
+    "osm": "traffic signals node/5005760312 and the signal crossings round it"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists turn left out of Elgar Avenue here on to Ewell Road and Tolworth Broadway, and go ahead or left here along Ewell Road."
+  },
+  {
+   "name": "Ewell Road lights at Ditton Road and Kingsdowne Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.3850823,
+    "lon": -0.2947138,
+    "osm": "the signal crossings of the Ewell Road / Ditton Road / Kingsdowne Road junction (one-way pieces round islands)"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ewell Road at Hollyfield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.3856049,
+    "lon": -0.2957648,
+    "osm": "node/1736768190"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "King Charles' Road at Ewell Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.3834484,
+    "lon": -0.2877495,
+    "osm": "node/304483"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists come down King Charles' Road to the end and turn left on to Ewell Road and Tolworth Broadway."
+  },
+  {
+   "name": "King Charles' Road at Alexandra Drive and Hollyfield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.386901,
+    "lon": -0.2914359,
+    "osm": "node/304487"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Upper Brighton Road roundabout (Kingsdowne Road, Langley Avenue, Langley Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.3868167,
+    "lon": -0.3009942,
+    "osm": "ring way/691092059"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists call it a mini-roundabout; the map has a small roundabout with an island (ring ways 691092058 and 691092059). Kingsdowne Road, the third exit to Upper Brighton Road, and Langley Avenue's fourth exit are in the lists."
+  },
+  {
+   "name": "Red Lion Road mini-roundabout at Thornhill Road",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.3780053,
+    "lon": -0.2923968,
+    "osm": "node/700084"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Red Lion Road at Tolworth Park Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.3793965,
+    "lon": -0.2908734,
+    "osm": "node/134922998"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thornhill Road at Hook Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.379844,
+    "lon": -0.3018749,
+    "osm": "node/25992157"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Douglas Road at Dennan Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.381894,
+    "lon": -0.2938243,
+    "osm": "node/23779844"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hook Road, Upper Brighton Road and Ditton Road (Southborough Road)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.3828974,
+    "lon": -0.3005723,
+    "osm": "node/304076"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where Ditton Road (both arms) and Southborough Road meet Hook Road and Upper Brighton Road, with signal crossings either side."
+  },
+  {
+   "name": "Langley Avenue at Southborough Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.3840802,
+    "lon": -0.3045089,
+    "osm": "node/134899504"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The ADI list's \"Southborough Ave\" to Langley Avenue: on the map, Southborough Road (our reading)."
+  },
+  {
+   "name": "Raeburn Avenue at Elgar Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 51.3854974,
+    "lon": -0.2807027,
+    "osm": "node/304455"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ewell Road roundabout at Raeburn Avenue and Warren Drive North",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.3822872,
+    "lon": -0.2819234,
+    "osm": "ring way/556560470"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The ADI list comes along Warren Drive North, \"mini roundabout ahead\", then left at the lights on to Tolworth Broadway: on the map a small roundabout (ring ways 556560470, 556560471, 589964605) where Ewell Road, Raeburn Avenue and Warren Drive North meet."
+  },
+  {
+   "name": "Tolworth Junction (A3)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.3793165,
+    "lon": -0.2810969,
+    "osm": "ring way/39601702 and the other Tolworth Junction ring ways"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A signal-controlled roundabout under the A3 Kingston Bypass; its ring is trunk road on the map."
+  },
+  {
+   "name": "Hook Junction (A3)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.3753315,
+    "lon": -0.3040909,
+    "osm": "ring way/22634542 and the other Hook Junction ring ways"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The roundabout under the A3 at Hook; its ring is trunk road on the map."
+  },
+  {
+   "name": "St Mark's Hill roundabout (Victoria Road, Claremont Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.3931762,
+    "lon": -0.3042646,
+    "osm": "ring way/5182824"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 1.4 km north, in Surbiton."
+  },
+  {
+   "name": "St Mark's Hill lights at Lambert's Road and Ewell Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.3953821,
+    "lon": -0.2986316,
+    "osm": "signal crossings round node/8117627553"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 1.4 km north."
+  },
+  {
+   "name": "Surbiton Hill Park roundabout at Elmbridge Avenue",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.3978109,
+    "lon": -0.2803843,
+    "osm": "ring way/4882889"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 1.8 km north."
+  },
+  {
+   "name": "The Roystons mini-roundabout (Chiltern Drive, The Byeways)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.3962962,
+    "lon": -0.281999,
+    "osm": "node/22485773"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 1.7 km north."
+  },
+  {
+   "name": "Fleece Road mini-roundabouts (Sugden Road, Ditton Hill Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.3842639,
+    "lon": -0.3205182,
+    "osm": "node/1370319061 and node/1370329122"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 1.9 km west, in Long Ditton."
+  }
+ ],
+ "unmatched": [
+  "Chestnut Avenue (adi; not found near the centre on the map)",
+  "Ember Court Road (moto; not found near the centre on the map)",
+  "Imber Drive (moto; not found near the centre on the map)",
+  "Millbourne Lane (adi; not found near the centre on the map)",
+  "Southborough Avenue (adi; not found near the centre on the map)",
+  "The Manor Drive (moto; not found near the centre on the map)",
+  "High Street (motorcycle list; Claygate High Street, beyond the area: Nominatim's nearest match was another High Street)",
+  "Manor Road (car list, with Sugden Road; in Long Ditton, not matched with confidence)",
+  "Meadow Close (car list, off Manor Road North in Hinchley Wood; Nominatim's only match was elsewhere)"
+ ],
+ "summary": "0 confirmed and 145 likely roads, and 0 confirmed and 22 likely junctions: one route-list publisher (car, ADI and motorcycle lists in one format), all from the current Douglas Road centre, so how tests leave and return is known. Round the centre the lists name Ewell Road and its lights, Douglas Road, Red Lion Road and its mini-roundabout, Thornhill and Hook Roads, Kingsdowne Road and the Upper Brighton Road roundabout, King Charles' Road, Raeburn Avenue and the Ewell Road roundabout: two routes meeting the overlap rule (more than half on likely roads, 3 or more known junctions) look possible, one east and north by King Charles' Road and Raeburn Avenue, one west and south by Kingsdowne Road, Hook Road and Red Lion Road. The A3's Tolworth and Hook junctions are trunk road and are left out."
+}
