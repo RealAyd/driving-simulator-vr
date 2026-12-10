@@ -3,13 +3,13 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BROADGATE_CAR,CYCLIST,EAVES_CAR,LBW_CAR,ONCOMING_CAR,RING_CAR} from './chaddertonRoute1Paths';
+import {BROADGATE_CAR,CYCLIST,LBW_CAR,ONCOMING_CAR,RING_CAR} from './chaddertonRoute1Paths';
 
 /**
  * Chadderton, Lydia Becker Way and Broadway: eight challenges from the test centre at 9 Broadgate, Broadway Business
  * Park: left out of the test centre on to Broadgate, pulling up and moving off on Broadgate, right at the end of
  * Broadgate across traffic coming round the bend from Grimshaw Lane, right out of Cavalier Square on to Lydia Becker Way,
- * the signal crossing at the Lydia Becker Way lights, the Eaves Lane and Foxdenton Lane lights on Broadway (the A663),
+ * the signal crossings at the Lydia Becker Way lights and at the Eaves Lane lights on Broadway (the A663),
  * and ahead at the Broadgate roundabout on the way back. Chosen from the map and the published evidence
  * (content/packs/chadderton/ROUTES.md). Scene chadderton-route-1 (OpenStreetMap). A practice route, not a confirmed
  * test route.
@@ -36,9 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the way out of the test centre, at the edge of Broadgate.'}},
   'lbw-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(608.7,-760.4)},lights:'red',when:{actor:'lbw-pedestrian',at:p(645,-757.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Lydia Becker Way, the crossing at the Broadway lights just ahead, at red.'}},
-  // (At the line: the red car is crossing as the car stops at the red light.)
-  'eaves-lights':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(485.2,13.4)},lights:'red',when:{actor:'eaves-car',at:p(475,38.7)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Stopped at the Eaves Lane and Foxdenton Lane lights, at red.'}},
+  'eaves-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(487,-13)},lights:'red',when:{actor:'eaves-pedestrian',at:p(485.6,21.7)},frame:{yaw:0,pitch:52,shift:-6},
+    state:'On Broadway, the crossing at the Eaves Lane and Foxdenton Lane lights just ahead, at red.'}},
   // (At the line: the houses on the corner hide Lydia Becker Way to the right until there.)
   'cavalier-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-144.1,-696.2)},when:{actor:'lbw-car',at:p(-129.1,-727.5)},frame:{yaw:-75,pitch:40,shift:-4},
     state:'At the end of Cavalier Square.'}},
@@ -74,7 +73,8 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'lbw-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(LBW_CAR)},
     // On the crossing at the Lydia Becker Way lights, from the pavement on the car's left across to the far one.
     {id:'lbw-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[645.2,-760.5],[645,-757.8],[644.8,-754.6],[644.6,-751.5],[644.5,-749.5]])},
-    {id:'eaves-car',name:'red car',colour:'#dc2626',speed:9,path:pts(EAVES_CAR)},
+    // On the crossing over Broadway at the Eaves Lane lights, from the pavement on the car's left across to the far one.
+    {id:'eaves-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[487.6,21.8],[485.6,21.7],[481.5,21.6],[477.4,21.4],[475.4,21.3]])},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(ONCOMING_CAR)}
   ],
@@ -458,23 +458,24 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'eaves-lights',
-      title:'Traffic lights at the crossroads',
-      where:'Broadway at the Eaves Lane and Foxdenton Lane lights',
+      id:'eaves-crossing',
+      title:'Pedestrian crossing at the traffic lights',
+      where:'Broadway, the signal crossing at the Eaves Lane and Foxdenton Lane lights',
       instruction:'Follow the road ahead, please.',
       instructAt:p(503.5,-75.9),
-      // (Set going as the car comes down Broadway, so it crosses on its green as the car stops at the red.)
-      starts:[{actor:'eaves-car',at:p(503.5,-75.9),delay:0}],
+      // (Set going as the car comes down Broadway, so they are on it as the car arrives, whatever held it up.)
+      starts:[{actor:'eaves-pedestrian',at:p(503.5,-75.9),delay:0}],
+      // (The whole set held green but for the crossing's red: the crossing is mapped as part of the junction's set.)
       lights:p(482.6,17.2),lightsAll:true,
       endAt:p(463.3,97.3),
-      // The crossroads, the approach to it, Foxdenton Lane, where the red car comes from, and Eaves Lane, where it goes.
+      // The crossing, the approach to it, and the crossroads past it.
       quiet:[{x:476,z:40,radius:30},{x:487,z:-13,radius:18},{x:440,z:5,radius:22},{x:505,z:72,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(487,-13)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 40 mph.'},
-        line:{pause:{kind:'stop',at:p(485.2,13.4)},lights:'red',when:{actor:'eaves-car',at:p(475,38.7)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(485.2,13.4)},lights:'red',when:{actor:'eaves-car',at:p(505.5,71)},frame:{yaw:0,pitch:30},
-          state:'Still at the lights.'}
+        approach:{pause:{kind:'moving',at:p(487,-13)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
+        line:{pause:{kind:'stop',at:p(485.2,13.4)},lights:'red',when:{actor:'eaves-pedestrian',at:p(481.5,21.6)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(485.2,13.4)},lights:'red',when:{actor:'eaves-pedestrian',at:p(475.4,21.3)},frame:{yaw:0,pitch:30},
+          state:'Still at the crossing.'}
       },
       stages:[
         {
@@ -487,14 +488,14 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-before-stopping',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Stopped before the mirror',
               message:'Check the interior mirror before you slow down to stop: you need to know how close the traffic behind is.'}},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The lights were red. Slow down in good time to stop at the line.'}},
+              message:'The crossing\'s lights were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red, with traffic crossing from Foxdenton Lane. Speeding up to get through would put you in its way.'}},
+              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red.'
+          explain:'Interior mirror, then slow down: the crossing was at red, with someone crossing.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -502,26 +503,26 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the red car was crossing from Foxdenton Lane on its green. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the red car was crossing from Foxdenton Lane.'
+          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'check-crossroads',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Look both ways across the crossroads for anyone still coming through on amber or red.'}},
+            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
+              message:'Green means go only if the way is clear. Check the crossing, and the crossroads past it, both ways before you move off: drivers here do go through on amber and red.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossroads was clear: this was the time to go.'}}
+              message:'The lights were green and the crossing was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check both ways across the crossroads, then go: the lights were green and the red car was through.'
+          explain:'Check the crossing and the crossroads both ways, then go: the lights were green and the pedestrian was across.'
         }
       ]
     },
