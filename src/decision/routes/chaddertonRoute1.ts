@@ -36,8 +36,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of the way out of the test centre, at the edge of Broadgate.'}},
   'lbw-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(608.7,-760.4)},lights:'red',when:{actor:'lbw-pedestrian',at:p(645,-757.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Lydia Becker Way, the crossing at the Broadway lights just ahead, at red.'}},
-  'eaves-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(487,-13)},lights:'red',when:{actor:'eaves-car',at:p(462.7,22)},frame:{yaw:0,pitch:52,shift:-6},
-    state:'On Broadway, the Eaves Lane and Foxdenton Lane lights just ahead, at red.'}},
+  // (At the line: the red car is crossing as the car stops at the red light.)
+  'eaves-lights':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(485.2,13.4)},lights:'red',when:{actor:'eaves-car',at:p(475,38.7)},frame:{yaw:0,pitch:40,shift:-4},
+    state:'Stopped at the Eaves Lane and Foxdenton Lane lights, at red.'}},
   // (At the line: the houses on the corner hide Lydia Becker Way to the right until there.)
   'cavalier-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-144.1,-696.2)},when:{actor:'lbw-car',at:p(-129.1,-727.5)},frame:{yaw:-75,pitch:40,shift:-4},
     state:'At the end of Cavalier Square.'}},
@@ -63,8 +64,9 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-120,-690],[-125,-738],[-46,-829],[60,-855],[259,-818],[562,-770],[667,-725],[607,-499],[572,-341],[522,-159],[457,121],[436,273],[356,425],
     [165,624],[-287,662],[-520,449],[-553,447],[-560,400]]),
   // Pulled in to the kerb on Broadgate north of the business park (no side roads or driveways along this stretch, and
-  // room for the cyclist to pass).
-  shifts:[{from:p(-624.9,-100.9),to:p(-623.2,-126),left:.5}],
+  // room for the cyclist to pass); and 1 m right on the way up to the Lydia Becker Way lights (the lamp column on the
+  // left of the narrow one-way approach: as planned, the car touched it).
+  shifts:[{from:p(-624.9,-100.9),to:p(-623.2,-126),left:.5},{from:p(618.4,-757.5),to:p(634.2,-756.5),left:-1}],
   actors:[
     {id:'broadgate-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BROADGATE_CAR)},
     // Along Broadgate from behind the car at the kerb, past it, and on north.
@@ -401,9 +403,9 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:642,z:-755,radius:20},{x:612,z:-760,radius:18},{x:668,z:-735,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(608.7,-760.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(634.1,-756.5)},lights:'red',when:{actor:'lbw-pedestrian',at:p(644.8,-754.6)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(633.9,-755.4)},lights:'red',when:{actor:'lbw-pedestrian',at:p(644.8,-754.6)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(634.1,-756.5)},lights:'red',when:{actor:'lbw-pedestrian',at:p(644.5,-749.5)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(633.9,-755.4)},lights:'red',when:{actor:'lbw-pedestrian',at:p(644.5,-749.5)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -461,8 +463,8 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Broadway at the Eaves Lane and Foxdenton Lane lights',
       instruction:'Follow the road ahead, please.',
       instructAt:p(503.5,-75.9),
-      // (Set going as the car comes down Broadway, so it crosses on its green as the car waits at the red.)
-      starts:[{actor:'eaves-car',at:p(503.5,-75.9),delay:0}],
+      // (Set going as the car comes down Broadway past Thatch Leach, so it crosses on its green as the car stops at the red.)
+      starts:[{actor:'eaves-car',at:p(523,-153.4),delay:0}],
       lights:p(482.6,17.2),lightsAll:true,
       endAt:p(463.3,97.3),
       // The crossroads, the approach to it, Foxdenton Lane, where the red car comes from, and Eaves Lane, where it goes.
