@@ -24,7 +24,8 @@ request became a Premium one, putting it first. Added 9 December: Kings Lynn, Kn
 "Wolverhaption") and Goodmayes (London) (the app's free drive and mock test are there already, but it has no Scenarios route).
 Added 10 December: Kingston (Tolworth) is Tolworth (London); Chadderton, Aylesbury (both Premium), Chichester, Norris Green
 (Liverpool) and Guildford. Norwich (Peachman Way) and Hull were asked for again: they stay in the earlier list below (batches 8 and 9)
-with their requests counted there. Loughborough and West Wickham were asked for too: both are built.
+with their requests counted there. Loughborough and West Wickham were asked for too: both are built. Later on 10 December: Tilbury added; Derby
+(Alvaston) had a second Premium request (built and live).
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -32,7 +33,7 @@ with their requests counted there. Loughborough and West Wickham were asked for 
 | 2 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
 | 3 | Stafford | 1 | 1 | 3 | 3783 | built (9 December), live 10 December |
 | 4 | Tolworth (London) | 2 | 1 | 6 | 9241 | built (10 December), live 10 December |
-| 5 | Chadderton | 1 | 1 | 5 | 12454 | queued |
+| 5 | Chadderton | 1 | 1 | 5 | 12454 | building (10 December) |
 | 6 | Aylesbury | 1 | 1 | 4 | 5864 | queued |
 | 7 | Chichester | 1 | 0 | 9 | 5295 | queued |
 | 8 | Kings Lynn | 1 | 0 | 8 | 7405 | queued |
@@ -41,11 +42,12 @@ with their requests counted there. Loughborough and West Wickham were asked for 
 | 11 | Guildford | 1 | 0 | 7 | 5032 | queued |
 | 12 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | queued |
 | 13 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | queued |
-| 14 | Wolverhampton | 1 | 0 | 5 | 11719 | queued |
-| 15 | Knaresborough | 1 | 0 | 5 | 5305 | queued |
-| 16 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
-| 17 | Swindon | 1 | 0 | 3.5 | 9470 | queued |
-| 18 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | queued |
+| 14 | Tilbury | 1 | 0 | 6 | 4185 | queued |
+| 15 | Wolverhampton | 1 | 0 | 5 | 11719 | queued |
+| 16 | Knaresborough | 1 | 0 | 5 | 5305 | queued |
+| 17 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
+| 18 | Swindon | 1 | 0 | 3.5 | 9470 | queued |
+| 19 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | queued |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
