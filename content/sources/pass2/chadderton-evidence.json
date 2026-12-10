@@ -1,0 +1,340 @@
+{
+ "centre": "Chadderton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.530377,
+  "lon": -2.168512
+ },
+ "address_checked": "2026-12-10",
+ "address": "9 Broadgate, Broadway Business Park, Chadderton, Oldham OL9 9XA",
+ "address_note": "gov.uk's Find a driving test centre (searched for OL9 9XA on 10 December 2026) lists Chadderton at 9 Broadgate, Broadway Business Park, Chadderton, Oldham OL9 9XA, for car and ADI part 3 tests, with a map pin at 53.532263, -2.169110. Matched by drivingtesttips.biz's centre page, intensivelessons.co.uk's centre page, Drive Johnson's Chadderton page and Total Drive's Chadderton page. postcodes.io puts OL9 9XA at 53.532183, -2.168839, the position given (53.53218, -2.16884): gov.uk's pin is that postcode point, on a unit 25 m west of Broadgate. OpenStreetMap has the centre itself (node 13321618148, 'Chadderton Test Centre', DVSA, addr:street Broadgate, OL9 9XA, mapped November 2025) about 210 m south-south-east of the pin, on the west side of Broadgate, with its car park and a one-way loop in and out off Broadgate (way 167003769). Both points are on Broadgate in Broadway Business Park, 200 m apart; the mapped building is used as the centre position (our reading, to confirm).",
+ "moved_note": "Not moved. Pass 1 noted OL9 0HX, from passrates.uk: its pages give OL9 9XA as the address too, and OL9 0HX (postcodes.io: 53.545921, -2.138001, about 3 km north-east, towards Oldham) appears only as the page's location line, a geocoding slip. gov.uk, DVSA's address on every other page, and OpenStreetMap all give 9 Broadgate, OL9 9XA.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Chadderton driving test routes Broadway roads roundabout\"",
+  "\"\\\"Chadderton\\\" driving test centre tips Broadway Business Park instructor\"",
+  "\"Chadderton driving test route video Broadway Foxdenton Lane Middleton Road\"",
+  "\"Chadderton driving test reddit OR forum passed failed roundabout\""
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-10",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): 9 Broadgate, Broadway Business Park. Names no route.",
+   "names": [
+    "Broadgate"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "instructor-page",
+   "author": "drivingtesttips.biz (centre guide)",
+   "url": "https://www.drivingtesttips.biz/driving-test-centres/chadderton-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-10",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "The current address. Tests start in an industrial area and head either towards Middleton or the other way towards Oldham, over stretches of dual carriageway such as the A663; busy routes with multi-lane roundabouts and junctions, fast A roads and narrow residential streets with mini-roundabouts. No route lists for Chadderton on the site.",
+   "names": [
+    "A663 (dual carriageway)",
+    "multi-lane roundabouts",
+    "mini-roundabouts in residential streets"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "Drive Johnson's (a driving school's article on Oldham test routes, published on hnmagazine.co.uk)",
+   "url": "https://hnmagazine.co.uk/?p=107553",
+   "published": "undated",
+   "read_on": "2026-12-10",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Oldham's tests (Chadderton is the centre for Oldham): roundabouts round Chadderton Way, Werneth and Hollins Road and towards the A627(M); junctions on Lees Road, Rochdale Road, Broadway and in Oldham town centre regularly come up; dual carriageways such as the A62, A627 and A663.",
+   "names": [
+    "Chadderton Way roundabouts",
+    "Broadway",
+    "Rochdale Road",
+    "Lees Road",
+    "Werneth",
+    "Hollins Road",
+    "A627(M)",
+    "A62",
+    "A627",
+    "A663"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "instructor-page",
+   "author": "Drive Johnson's (Chadderton page, an instructor's tip)",
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/chadderton",
+   "published": "undated",
+   "read_on": "2026-12-10",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The current address; an instructor's tip: at the crossroads controlled by traffic lights, watch for drivers going through on amber or red, and look every way before going. No road named. Same publisher as s2: counted once with it.",
+   "names": [
+    "crossroads at traffic lights"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "template",
+   "author": "passrates.uk (generated centre guide)",
+   "url": "https://passrates.uk/guide/chadderton-driving-test-centre",
+   "also": [
+    "https://passrates.uk/centres/chadderton"
+   ],
+   "published": "updated 25 May 2026",
+   "read_on": "2026-12-10",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "A generated guide: the A669 and the A627 corridor with multi-lane roundabouts, Hollinwood junctions, residential streets with unmarked crossroads in Chadderton and Royton. Weaker (not first-hand): names count as likely at most. Calls the A669 'Oldham Road'; on the map the A669 here is Middleton Road.",
+   "names": [
+    "A669",
+    "A627 corridor",
+    "Hollinwood junctions",
+    "roundabouts on the A627"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Greater-Manchester/Chadderton",
+   "why": "a route page with no routes listed for Chadderton; its centre page (Practical-Test-Centres) gives the current address"
+  },
+  {
+   "url": "https://drivingdata-uk.pages.dev/test-centres/chadderton/",
+   "why": "pass rates only, no roads"
+  },
+  {
+   "url": "https://www.theaa.com/driving-school/locations/location/chadderton",
+   "why": "lessons advert, no roads"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/chadderton/mock-driving-test",
+   "why": "mock test advert: local A roads and residential roads, none named"
+  },
+  {
+   "url": "https://totaldrive.co.uk/driving-schools/driving-instructors-chadderton/",
+   "why": "instructor directory: the current address, no roads"
+  },
+  {
+   "url": "https://drivingtests.co.uk/test-centres/chadderton",
+   "why": "test-swap advert, no roads"
+  },
+  {
+   "url": "https://www.rateddriving.com/intensive-driving-course/chadderton/",
+   "why": "refuses automated reading (403): left alone, so its Broadway and Foxdenton mentions in search snippets are not used"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/greater-manchester/chadderton",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/chadderton-manchester/",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://bsm.co.uk/locations/chadderton",
+   "why": "no content returned to a plain request"
+  },
+  {
+   "url": "https://just-drive.co.uk/?p=22204",
+   "why": "page not found"
+  },
+  {
+   "url": "https://payhip.com/b/5k1P7",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Broadgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.531805,
+    "lon": -2.16839,
+    "osm": "way/63223368"
+   },
+   "sources": [
+    "s0"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road (rank A, the address on gov.uk): the centre's only way in and out is off Broadgate, so every test leaves and returns along it. Broadgate runs north to Grimshaw Lane and Springs Road, and south-east to its roundabout by the M60 and on to junction 21, where Broadway starts. No source names its route."
+  },
+  {
+   "name": "Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 53.5379753,
+    "lon": -2.151076,
+    "osm": "way/498304072"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A663, from the M60 at junction 21 north past the Whitegate Lane, Eaves Lane and Lydia Becker Way lights to Middleton Road: dual carriageway in stretches, 40 mph. s1 names the A663's dual carriageways, s2 Broadway's junctions."
+  },
+  {
+   "name": "Chadderton Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.5521938,
+    "lon": -2.1310718,
+    "osm": "way/1099295796"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The A627 towards Oldham, about 3.4 km north-east; s2 by name, s4 as the A627 corridor. Beyond the reach of the routes here."
+  },
+  {
+   "name": "Middleton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.5457201,
+    "lon": -2.1440363,
+    "osm": "way/986658206"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "The A669 (s4 calls it Oldham Road): Broadway's north end meets it at the lights about 2 km north-east of the centre."
+  },
+  {
+   "name": "Rochdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.5425527,
+    "lon": -2.1187048,
+    "osm": "way/4907644"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "In Oldham, about 3.5 km north-east."
+  },
+  {
+   "name": "Lees Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.5425154,
+    "lon": -2.0997995,
+    "osm": "way/1130953025"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "In Oldham, about 4.7 km east."
+  },
+  {
+   "name": "Hollins Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.5212854,
+    "lon": -2.1328736,
+    "osm": "way/928899650"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "South of Oldham, about 2.7 km east-south-east."
+  },
+  {
+   "name": "Broadway, M60 junction 21 lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.5272896,
+    "lon": -2.1591345,
+    "osm": "node/10047874771"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Broadway's south end: Broadgate, Broadway, Hollinwood Avenue and the M60 slip roads at signals. s2 names Broadway's junctions in general; this is one of them (our reading)."
+  },
+  {
+   "name": "Broadway and Whitegate Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.5316665,
+    "lon": -2.153055,
+    "osm": "node/3841976973"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "A crossroads on Broadway at lights (Whitegate Lane and Jardine Way). s2 names Broadway's junctions in general, s3 crossroads at lights (same publisher): one source, our reading."
+  },
+  {
+   "name": "Broadway, Eaves Lane and Foxdenton Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.5340201,
+    "lon": -2.1526452,
+    "osm": "node/12612631035"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "A crossroads on Broadway at lights (Eaves Lane and Foxdenton Lane). As above: one publisher, our reading."
+  },
+  {
+   "name": "Broadway and Lydia Becker Way lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.5413858,
+    "lon": -2.1500077,
+    "osm": "node/11054753539"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Lydia Becker Way meets Broadway at lights. s2 names Broadway's junctions in general (our reading)."
+  },
+  {
+   "name": "Chadderton Way roundabouts",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.5521938,
+    "lon": -2.1310718,
+    "osm": "way/1099295796"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "s2 names the roundabouts round Chadderton Way; s4 (generated, weaker) roundabouts on the A627. About 3.4 km away: beyond the routes."
+  }
+ ],
+ "unmatched": [
+  "Werneth (s2; a district of Oldham about 3.5 km east, not a road)",
+  "A62 (s2; Oldham Road through Failsworth and Hollinwood, 2 to 3 km south-east, not on the routes)",
+  "A627(M) (s2; north of Chadderton Way, beyond the test area's near roads)",
+  "Hollinwood junctions (s4; generated wording, no junction named)"
+ ],
+ "summary": "2 confirmed roads (Broadway, the A663; Chadderton Way, the A627) and 6 likely (Broadgate, the centre's road, among them), 0 confirmed and 5 likely junctions; no route lists exist for Chadderton, so the evidence is two school publishers' general naming and a generated guide. Two routes meeting the overlap rule look possible only by both using Broadway (the confirmed road next to the centre) with Broadgate: one north by Springs Road and Lydia Becker Way, one south by junction 21 and Whitegate Lane; known junctions are Broadway's lights, by our reading."
+}
