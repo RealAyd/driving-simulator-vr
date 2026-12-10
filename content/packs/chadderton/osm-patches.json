@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 167003769,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way loop in and out of the test centre's car park off the west side of Broadgate (way 167003769), next to the centre (node 13321618148, 'Chadderton Test Centre', OL9 9XA): unnamed on the map, named so the planner can turn into it and the car can start and finish there (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 167003770,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way aisle from the west end of the loop (way 167003769) round the test centre's car park (way 167003770): unnamed on the map, named so the planner can take it and the drive can finish in the car park, clear of the stretch of the loop it starts on (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ }
+]
