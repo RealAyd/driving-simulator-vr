@@ -72,6 +72,7 @@ import {BELVEDERE_ROUTE_2} from './belvedereRoute2';
 import {WORKSOP_ROUTE_1} from './worksopRoute1';
 import {WORKSOP_ROUTE_2} from './worksopRoute2';
 import {TOLWORTH_ROUTE_1} from './tolworthRoute1';
+import {TOLWORTH_ROUTE_2} from './tolworthRoute2';
 
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,
@@ -110,4 +111,4 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   WARRINGTON_ROUTE_1,WARRINGTON_ROUTE_2,
   BELVEDERE_ROUTE_1,BELVEDERE_ROUTE_2,
   WORKSOP_ROUTE_1,WORKSOP_ROUTE_2,
-  TOLWORTH_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);
+  TOLWORTH_ROUTE_1,TOLWORTH_ROUTE_2,] as DecisionRoute[]).map(withOwnerRules);

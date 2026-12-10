@@ -152,7 +152,7 @@ describe('turn buttons',()=>{
       'tottenham-2:roundway-crossing','tottenham-2:creighton-zebra',
       'bletchley-2:princes-crossing','bletchley-2:queensway-mini',
       'leeds-old-fire-station-2:killingbeck-crossing','leeds-old-fire-station-2:highways-crossing','leeds-old-fire-station-2:selby-crossing',
-      'tolworth-london-1:ewell-toucan']);
+      'tolworth-london-1:ewell-toucan','tolworth-london-2:brighton-crossing','tolworth-london-2:red-lion-zebra','tolworth-london-2:ewell-zebra']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

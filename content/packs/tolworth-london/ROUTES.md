@@ -78,3 +78,62 @@ junctions, spacing met; mix without a large roundabout, as above).
   challenge); the Tolworth Junction.
 - **The pull-up.** Raeburn Avenue has no side road between the mini-roundabout and Elgar Avenue; the car stops 75 m
   short of the crossroads, pulled in 0.5 m (Raeburn Avenue is driven once, so the kerb shift is safe).
+
+## Route 2: Upper Brighton Road and Red Lion Road (scene `tolworth-route-2`, 3.2 km)
+
+Out of Sage Yard left on to Douglas Road and left at its end on to Ewell Road, through the Ditton Road lights into
+Kingsdowne Road, the first exit at the Upper Brighton Road roundabout, down Upper Brighton Road over its signal crossing
+and on down Hook Road, left into Thornhill Road, pulling up and moving off past Malvern Road, left at the Red Lion Road
+mini-roundabout, up Red Lion Road over its zebra crossing, left at its end on to Ewell Road, over the zebra crossing by
+Douglas Road, left into Douglas Road and right into Sage Yard.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: Douglas Road, left on to Ewell Road (Broomfield Road opposite) | An orange car coming along Ewell Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 2 | Upper Brighton Road roundabout from Kingsdowne Road, first exit | A black car coming round from Upper Brighton Road, from the right | Mirrors, signal left; look right, give way; look right again, go |
+| 3 | Upper Brighton Road, the signal crossing above Ditton Road | Red; a pedestrian crossing from the left | Interior mirror, stop; interior mirror, go |
+| 4 | Pull up on Thornhill Road, past Malvern Road | Malvern Road's mouth behind | Choose the straight past the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | A cyclist coming along Thornhill Road from behind, past the car | Mirror and blind spot, wait; again, go |
+| 6 | Red Lion Road mini-roundabout from Thornhill Road, left up Red Lion Road | A green car coming up Red Lion Road from the right, going ahead | Mirrors, signal left; look right, give way; look right again, go |
+| 7 | Red Lion Road, the zebra crossing by School Lane | A pedestrian stepping on from the car's side | Interior mirror, slow down, wait; check both ways, go |
+| 8 | Ewell Road, the zebra crossing by Douglas Road | A pedestrian stepping on from the car's side | Interior mirror, slow down, wait; check both ways, go |
+
+**The mix** (rule 4): a roundabout (2), a mini-roundabout (6), traffic lights and a pedestrian crossing (3), zebra
+crossings (7, 8), emerging left (1) and the pull-up and move-off pair (4, 5). Not on this route: emerging right and a
+right turn across oncoming traffic, both on route 1 (its challenges 1 and 8). The only right turns this side of the
+centre that suit are the ones route 1 uses or the lists' turns off Hook Road into roads further out.
+
+**Known junctions** (rule 3): the checker counts 5 of 8: Douglas Road at Ewell Road (1, 8), the Upper Brighton Road
+roundabout (2), the Hook Road / Upper Brighton Road / Ditton Road junction (3, the crossing 60 m above it) and the Red
+Lion Road mini-roundabout (6). Also on the route, driven: the Ditton Road lights, Kingsdowne Road's signal crossing,
+the Hook Road crossing and the end of Thornhill Road at Hook Road.
+
+**Overlap** (rule 3): 97% of 3.2 km on likely roads (Thornhill Road 0.68 km, Red Lion Road 0.63, Ewell Road 0.50,
+Upper Brighton Road 0.43, Kingsdowne Road 0.39, Hook Road 0.35, Douglas Road 0.11).
+
+**Different from route 1.** It leaves left where route 1 leaves right, and shares only the start and finish (Sage Yard,
+Douglas Road and Ewell Road's last 300 m, which route 1 drives the other way at the start). No scenario is repeated:
+route 2's last challenge, the zebra by Douglas Road, is one route 1 only drives over.
+
+**Not copied.** Car list 3 runs Thornhill Road, the Red Lion Road mini-roundabout and Hook Road the other way round, from
+Douglas Road; no list goes Kingsdowne Road, the roundabout's first exit, Hook Road and Thornhill Road in this order.
+
+## Route 2: checker
+
+`node tools/centres/check_route.mjs tolworth-london-2`: passes (3.2 km, 97% on likely roads, 5 of 8 at known
+junctions, spacing met; mix without emerging right or a right turn, as above).
+
+## Route 2: drives
+
+`CENTRE=tolworth-london ROUTES=tolworth-london-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 pass.
+
+## Route 2: choices
+
+- **Why this route.** The lists' left turns out of Douglas Road go to Kingsdowne Road and the roundabout they call a
+  mini-roundabout; Hook Road and Thornhill Road bring the route to the Red Lion Road mini-roundabout the lists use, and
+  Red Lion Road back to Ewell Road over two zebras.
+- **The pull-up.** Thornhill Road, 40 m past Malvern Road, pulled in 0.5 m (Thornhill Road is driven once).
+- **Left out.** The Hook Junction (trunk road); the Kingsdowne Road signal crossing (110 m before the roundabout, too
+  close); the Hook Road signal crossing (95 m after challenge 3); Langley Avenue and Southborough Road (a longer way to
+  Hook Road that would put the pull-up and an emerging right turn on the route but bring the Hook Road crossing too
+  close).

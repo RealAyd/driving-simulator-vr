@@ -61,8 +61,30 @@ so it passes 2.3 m from the car's middle. Pedestrians walk straight lines across
 | Turning left at the mini-roundabout into Raeburn Avenue, the car's left side ran over the pavement at the corner; moving the whole turn out put it into the splitter islands' bollards at the entry and the exit | The line kept 0.4 m left on the way in to the give way line and 0.6 m right through the exit (`shifts`) |
 | With traffic (pattern 14), on Ewell Road past the Ditton Road lights, a car queued the other way stood 0.24 m from the car going by | Ewell Road from Hollyfield Road through the lights to Douglas Road kept quiet until the car is at Douglas Road (`quietUntil` on the Hollyfield Road challenge), with Hollyfield Road behind the line |
 
+## Route 2
+
+The same download, the scene 1.2 km square centred 225 m west and 60 m south of the postcode's point:
+
+```
+node tools/scenes/build_scene.mjs tolworth-route-2 "Tolworth (London)" 51.382431 -0.296807 600 wide.osm 51.384118,-0.293360 51.383964,-0.2928535 185571561
+```
+
+188 roads, 5 zebras, 10 signal crossings, 7 sets of traffic lights, the Red Lion Road mini-roundabout; the Upper
+Brighton Road roundabout (ring ways 691092058, 691092059, 8 m reach). Road users as route 1: the orange car west along
+Ewell Road, the black car down Upper Brighton Road round the roundabout, the green car up Red Lion Road over the
+mini-roundabout, the cyclist on Thornhill Road, and pedestrians on the signal crossing and the two zebras.
+
+`CENTRE=tolworth-london ROUTES=tolworth-london-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`:
+
+| Found | Fix |
+|---|---|
+| The pedestrian on the Upper Brighton Road crossing, set going with the instruction 50 m before the approach, was already halfway over when the car got there | Set going 5 m before the approach |
+| Leaving the Upper Brighton Road roundabout at the first exit, the car ran over the splitter island's bollard | The line kept 1.3 m left through the exit |
+| Turning left out of Red Lion Road (three lanes wide at its end) on to Ewell Road, the car cut the corner over the pavement | The line kept 4.2 m right through the turn, out of the left lane's corner |
+| With traffic (pattern 4), a car already on the Red Lion Road mini-roundabout when its challenge began was still there as the scene stopped; at the end of Red Lion Road the car met cars turning in (0.23 m) and stood 42 s behind a bus | The mini-roundabout kept quiet from the move-off (`quietUntil`), and the end of Red Lion Road from the zebra until the car is on Ewell Road |
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
-drive. Every direction used already has a voice clip on another route except the two-part instructions (route 1,
-challenges 1 and 8; route 2, challenge 8), listed in the build report.
+drive. Three directions are new and need voice clips (`node tools/voice/make_voice.mjs`): route 1's leaving and
+test-centre instructions and route 2's leaving instruction (listed in the build report); the rest already have clips.
