@@ -151,7 +151,8 @@ describe('turn buttons',()=>{
       'pembroke-dock-2:western-crossing','pembroke-dock-2:london-crossing',
       'tottenham-2:roundway-crossing','tottenham-2:creighton-zebra',
       'bletchley-2:princes-crossing','bletchley-2:queensway-mini',
-      'leeds-old-fire-station-2:killingbeck-crossing','leeds-old-fire-station-2:highways-crossing','leeds-old-fire-station-2:selby-crossing']);
+      'leeds-old-fire-station-2:killingbeck-crossing','leeds-old-fire-station-2:highways-crossing','leeds-old-fire-station-2:selby-crossing',
+      'stafford-1:north-avenue-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

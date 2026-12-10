@@ -1,0 +1,960 @@
+{
+ "centre": "Stafford",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.81262,
+  "lon": -2.12451
+ },
+ "address_checked": "2026-12-09",
+ "address": "Unit 7, Greyfriars Business Park, Frank Foley Way, Stafford ST16 2RF",
+ "address_note": "gov.uk's Find a driving test centre (searched for ST16 2RF on 9 December 2026) lists Stafford at Unit 7, Greyfriars Business Park, Frank Foley Way, Stafford ST16 2RF, for car and ADI part 3 tests. Matched by passrates.uk (DVSA centre data, OGL, captured 2026-05-12), drivingtesttips.biz's centre page and driveJohnson's Stafford page; drivingdata's 2025-26 figures (45.8% of 5,365 tests) show it open. postcodes.io puts ST16 2RF at 52.812621, -2.124505, the position given: matches. On the map the business park (way 549573266, 'Greyfriars Business Park') is at the south end of Greyfriars Way, with Frank Foley Way (way 59824690) off its west side; the unit itself is not marked. The centre position is the building on the park's east service road (way 708453440).",
+ "moved_note": "Not moved. Pass 1 noted pages giving Weston Road ST16 3RS (drivingdata-uk.pages.dev) and Beaconside ST18 0BF (drivingtestpass.pages.dev): neither is on gov.uk, ST18 0BF is the Beaconside Health Centre's postcode, and both pages are generated directories; gov.uk, DVSA's data on passrates.uk, driveJohnson's and drivingtesttips.biz all give Greyfriars Business Park. The free route lists start and end at 'DTC, Greyfriars Way': the same site (Greyfriars Way is the business park's road), so they are used for leaving and returning too.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Stafford driving test centre Greyfriars Business Park Frank Foley Way\"",
+  "\"Stafford driving test centre Weston Road OR Beaconside address\"",
+  "\"Stafford driving test route tips roundabout Greyfriars Beaconside Eccleshall Road instructor\"",
+  "\"\\\"Stafford\\\" mock driving test route video Greyfriars Stone Road\""
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/stafford-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/stafford-driving-test-routes-5-8.html",
+    "https://intensivelessons.co.uk/driving-test-routes/Staffordshire/Stafford"
+   ],
+   "published": "undated (car routes 1 to 8)",
+   "read_on": "2026-12-09",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Turn-by-turn lists that start and end at the centre on Greyfriars Way; intensivelessons.co.uk carries the same eight lists word for word, so the two count once. Read for road and junction names only; no route copied. Near the centre they use Greyfriars and its roundabout at Stone Road and Eccleshall Road, Stone Road and the North Avenue lights, Eccleshall Road and Crab Lane, Beaconside, Sandon Road and its mini-roundabout at Browning Street, the Browning Street lights, Foregate Street, the Gaol Square roundabout, Tenterbanks, Mill Bank, South Walls, Queensway, Lammascote Road and Weston Road.",
+   "names": [
+    "A34",
+    "A51",
+    "Albert Terrace",
+    "Beaconside",
+    "Blackheath Lane",
+    "Browning Street",
+    "Carpet Street",
+    "Charnley Road",
+    "Chell Road",
+    "Christchurch Way",
+    "Clanford Road",
+    "Co-operative Street",
+    "Corporation Street",
+    "Crab Lane",
+    "Cresswell Farm Road",
+    "Creswell Grove",
+    "Crooked Bridge Road",
+    "Dartmouth Street",
+    "Doxey Road",
+    "Eccleshall Road",
+    "Eccleshall Road (A5013)",
+    "Fairway",
+    "Fonthill Road",
+    "Foregate Street",
+    "Gaol Road",
+    "Greyfriars",
+    "Greyfriars Place",
+    "Greyfriars Way",
+    "Holmcroft Road",
+    "Hopton Street",
+    "Jasmine Road",
+    "Lammascote Road",
+    "Lichfield Road",
+    "M6 feeder (the Motorway Collector Road)",
+    "Marston Road",
+    "Mill Bank",
+    "Newport Road (B5405)",
+    "North Avenue",
+    "North Road",
+    "Oxford Gardens",
+    "Queensway",
+    "Riverway",
+    "Sandon Road (B5066)",
+    "Seighford Road",
+    "South Walls",
+    "St Thomas Place",
+    "Stafford Road",
+    "Stone Road",
+    "Tenterbanks",
+    "Tixall Road",
+    "Weston Road (A518)",
+    "Within Lane"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "driveJohnson's (a driving school's Stafford page, with a local tip on the test)",
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/stafford/",
+   "published": "undated",
+   "read_on": "2026-12-09",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The current address; a tip that tests very often turn out on to the A34 at Greyfriars, a 30 mph road easy to creep over the limit on, with roundabouts at both ends and two lanes going ahead on one of them. Also names the large roundabouts on the A34, A449 and A518 round the town as test areas.",
+   "names": [
+    "Greyfriars (A34)",
+    "the roundabouts at both ends of Greyfriars",
+    "A34",
+    "A449",
+    "A518"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/stafford-driving-test-centre.html",
+   "why": "centre guide: the current address, and that tests use busy roads such as the A34, country roads and villages; no other road named (s1's publisher, counted with s1)"
+  },
+  {
+   "url": "https://passrates.uk/centres/stafford",
+   "why": "centre details and DVSA's address (used for the address check), no roads"
+  },
+  {
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "why": "the address check only"
+  },
+  {
+   "url": "https://drivingdata-uk.pages.dev/test-centres/stafford/",
+   "why": "pass rates; gives an address on Weston Road (ST16 3RS) that no other source has: not used for the address"
+  },
+  {
+   "url": "https://drivingtestpass.pages.dev/centres/stafford",
+   "why": "generated directory page; gives 'Beaconside, ST18 0BF' (a health centre's postcode): not used"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/staffordshire/stafford",
+   "why": "no content returned to a plain request"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/stafford/",
+   "why": "no content returned to a plain request"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/stafford/mock-driving-test",
+   "why": "mock test advert; no roads named"
+  },
+  {
+   "url": "https://www.gov.uk/guidance/staffordshire-frank-foley-way",
+   "why": "a probation office in the same business park; confirms the park's name only"
+  },
+  {
+   "url": "https://payhip.com/b/UZ9rO",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://driving2pass.gumroad.com/l/stafford",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Greyfriars Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.812816,
+    "lon": -2.124969,
+    "osm": "way/59824685"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The test centre's road: from the business park (Frank Foley Way and the units' service roads) north to Greyfriars Place by the retail park. Every list starts and ends here."
+  },
+  {
+   "name": "Greyfriars Place",
+   "kind": "road",
+   "map": {
+    "lat": 52.812899,
+    "lon": -2.122767,
+    "osm": "way/4785302"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The road past the retail park: its north arm meets Greyfriars (the A34) at the northbound carriageway, its south arm runs down to the Pans Road lights. The lists' \"Carpet St\" is not on the map; read as the short arm of Greyfriars Place to Greyfriars (our reading)."
+  },
+  {
+   "name": "Greyfriars",
+   "kind": "road",
+   "map": {
+    "lat": 52.812938,
+    "lon": -2.121892,
+    "osm": "way/58890771"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A34 north of the town centre, a dual carriageway at 30 mph from the Browning Street lights to the roundabout at Stone Road and Eccleshall Road. The instructor's tip (s2): a high chance of being sent this way out of the centre, roundabouts at both ends."
+  },
+  {
+   "name": "Stone Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.815886,
+    "lon": -2.123173,
+    "osm": "way/231462008"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A34 north from the Greyfriars roundabout to the North Avenue lights and the Beaconside roundabout. (Also the name of the short unclassified way behind Greyfriars, way 4894877.)"
+  },
+  {
+   "name": "North Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.823349,
+    "lon": -2.127896,
+    "osm": "way/24476174"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Holmcroft Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.820337,
+    "lon": -2.134284,
+    "osm": "way/4785296"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eccleshall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.815445,
+    "lon": -2.123565,
+    "osm": "way/852635459"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A5013 west from the Greyfriars roundabout towards the M6 (junction 14)."
+  },
+  {
+   "name": "Crab Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.824631,
+    "lon": -2.141397,
+    "osm": "way/8074377"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beaconside",
+   "kind": "road",
+   "map": {
+    "lat": 52.819802,
+    "lon": -2.102267,
+    "osm": "way/310498291"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A513 north of the town, between the Stone Road roundabout and Weston Road."
+  },
+  {
+   "name": "Sandon Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.813272,
+    "lon": -2.119044,
+    "osm": "way/37102617"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The B5066 north-east from the Browning Street mini-roundabout to Beaconside."
+  },
+  {
+   "name": "Weston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.806184,
+    "lon": -2.105962,
+    "osm": "way/15464910"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A518 east of the town centre."
+  },
+  {
+   "name": "Lammascote Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.806669,
+    "lon": -2.109532,
+    "osm": "way/80562861"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Walls",
+   "kind": "road",
+   "map": {
+    "lat": 52.805137,
+    "lon": -2.116248,
+    "osm": "way/206087669"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mill Bank",
+   "kind": "road",
+   "map": {
+    "lat": 52.804479,
+    "lon": -2.11857,
+    "osm": "way/20938711"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tenterbanks",
+   "kind": "road",
+   "map": {
+    "lat": 52.806776,
+    "lon": -2.122196,
+    "osm": "way/80542726"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chell Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.810216,
+    "lon": -2.119997,
+    "osm": "way/4785299"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Foregate Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.812797,
+    "lon": -2.121818,
+    "osm": "way/852640141"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A34 south of the Browning Street lights, one-way pairs to the Gaol Square roundabout; the lists come back north along it through its lights to Greyfriars."
+  },
+  {
+   "name": "Browning Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.812797,
+    "lon": -2.121818,
+    "osm": "way/1268207750"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gaol Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.812451,
+    "lon": -2.118977,
+    "osm": "way/1268211719"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 52.809723,
+    "lon": -2.118386,
+    "osm": "way/80353789"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tixall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.807197,
+    "lon": -2.103057,
+    "osm": "way/744424096"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Co-operative Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.81812,
+    "lon": -2.124319,
+    "osm": "way/24476205"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.81349,
+    "lon": -2.118968,
+    "osm": "way/4937307"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Albert Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 52.815283,
+    "lon": -2.119025,
+    "osm": "way/24476203"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Riverway",
+   "kind": "road",
+   "map": {
+    "lat": 52.806184,
+    "lon": -2.105962,
+    "osm": "way/3091086"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fairway",
+   "kind": "road",
+   "map": {
+    "lat": 52.805508,
+    "lon": -2.105455,
+    "osm": "way/9399435"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dartmouth Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.807166,
+    "lon": -2.100173,
+    "osm": "way/9399432"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oxford Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 52.814065,
+    "lon": -2.115023,
+    "osm": "way/155808445"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Corporation Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.814888,
+    "lon": -2.116828,
+    "osm": "way/289104494"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crooked Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.812451,
+    "lon": -2.118977,
+    "osm": "way/53345635"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Charnley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.819616,
+    "lon": -2.110357,
+    "osm": "way/79277764"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hopton Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.819257,
+    "lon": -2.110614,
+    "osm": "way/79643980"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Creswell Grove",
+   "kind": "road",
+   "map": {
+    "lat": 52.826629,
+    "lon": -2.146425,
+    "osm": "way/153227899"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Newport Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.802971,
+    "lon": -2.119936,
+    "osm": "way/289192990"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Seighford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.810396,
+    "lon": -2.156415,
+    "osm": "way/69286419"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "West of the M6, about 4 km out: beyond the 15-minute area for these routes, kept for the record."
+  },
+  {
+   "name": "Doxey Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.808281,
+    "lon": -2.124819,
+    "osm": "way/886332980"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lichfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.803565,
+    "lon": -2.113801,
+    "osm": "way/14306407"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Within Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.831801,
+    "lon": -2.068946,
+    "osm": "way/202293316"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Hopton, about 4 km north-east (Nominatim)."
+  },
+  {
+   "name": "Blackheath Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.809764,
+    "lon": -2.073157,
+    "osm": "way/4884294"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "East of Weston Road, about 3.5 km east (Nominatim)."
+  },
+  {
+   "name": "Fonthill Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.821973,
+    "lon": -2.108524,
+    "osm": "node/533881505"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Off Sandon Road (Nominatim gives a point; not in the road data downloaded)."
+  },
+  {
+   "name": "Jasmine Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.838613,
+    "lon": -2.178136,
+    "osm": "way/83282799"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Little Bridgeford, about 4 km north-west: beyond the area these routes use."
+  },
+  {
+   "name": "Greyfriars roundabout (Greyfriars, Stone Road, Eccleshall Road, Rowley Street)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.81554,
+    "lon": -2.123247,
+    "osm": "ring way/231462023 (with ways 4785298, 231462006, 231462007, 852635457, 852635458)"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The roundabout at the north end of Greyfriars, two lanes on its approaches; s2's tip about going ahead on a roundabout with two lanes ahead. Every list uses it."
+  },
+  {
+   "name": "Gaol Square roundabout (Foregate Street, Chell Road, Gaol Road, Queensway, Snow Hill)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.809611,
+    "lon": -2.118862,
+    "osm": "ways 289192719, 131505752, 289191611, 231462027"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The roundabout at the A34's south end of the Greyfriars and Foregate Street stretch; the lists' \"Chell Rd roundabout left Foregate St\" and \"Gaol Rd roundabout\". s2's \"roundabouts both ends of the road\" read as this one and the Greyfriars roundabout (our reading)."
+  },
+  {
+   "name": "Greyfriars, Browning Street and Foregate Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.8128,
+    "lon": -2.12182,
+    "osm": "node/11778780774"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Foregate Street lights at Pans Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.811614,
+    "lon": -2.120943,
+    "osm": "node/30647137 (and 8944042188)"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"2nd T/L ahead\" coming north on Foregate Street to Greyfriars (our reading: the first are at Gaol Square's exit)."
+  },
+  {
+   "name": "Stone Road, North Avenue and Holmcroft Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.823346,
+    "lon": -2.127899,
+    "osm": "node/12864055"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A crossroads on lights with signal crossings on its arms."
+  },
+  {
+   "name": "Stone Road roundabout at Beaconside (the A34)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.832338,
+    "lon": -2.132015,
+    "osm": "ways 231462017, 289108144, 1267949840"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eccleshall Road and Crab Lane junction",
+   "kind": "junction",
+   "map": {
+    "lat": 52.82463,
+    "lon": -2.141394,
+    "osm": "node/21381393"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Browning Street, Sandon Road and Gaol Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.813276,
+    "lon": -2.119041,
+    "osm": "node/153310381"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mill Bank, Tenterbanks and Water Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.804481,
+    "lon": -2.118565,
+    "osm": "node/224942889"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"Millbank, mini roundabout right 2nd exit Tenterbanks\"."
+  },
+  {
+   "name": "South Walls, Mill Bank, Bridge Street and Greengate Street junction",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.805137,
+    "lon": -2.116247,
+    "osm": "node/120465587"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"South Walls, T/L ahead, Millbank\"; mapped as a mini-roundabout."
+  },
+  {
+   "name": "Tenterbanks roundabout (Chell Road, Broad Eye)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.806871,
+    "lon": -2.122132,
+    "osm": "ways 231462012, 231462019, 231462025"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Doxey Road roundabout (Doxey Road, Pans Road, Unicorn Way side)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.808146,
+    "lon": -2.124659,
+    "osm": "ring way/886332984"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The lists' \"Doxey Rd roundabout\" coming in from the west (route 8)."
+  },
+  {
+   "name": "Queensway roundabout at Lammascote Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.806511,
+    "lon": -2.110242,
+    "osm": "ways 289192708, 289192714, 289192716"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Weston Road, Lammascote Road, Riverway and Corporation Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.806188,
+    "lon": -2.105962,
+    "osm": "node/12864037"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Walls lights at Queensway",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.806026,
+    "lon": -2.110911,
+    "osm": "node/12863708"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beaconside and Sandon Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.824226,
+    "lon": -2.105174,
+    "osm": "node/81127364"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greyfriars Place at Greyfriars (the way on to the A34)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.81439,
+    "lon": -2.122682,
+    "osm": "node/30647145"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Where the short arm of Greyfriars Place meets the northbound carriageway of Greyfriars: left on to the A34 (the lists' \"Greyfriars Way, Left, Greyfriars\"); s2: tests very often turn out on to the A34 at Greyfriars."
+  },
+  {
+   "name": "The end of Greyfriars Way at Greyfriars Place",
+   "kind": "junction",
+   "map": {
+    "lat": 52.814273,
+    "lon": -2.123336,
+    "osm": "node/30647144"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where every list starts and ends: Greyfriars Way meets Greyfriars Place (straight on to Greyfriars, or right down Greyfriars Place)."
+  }
+ ],
+ "unmatched": [
+  "Carpet Street (s1; not on the map near the centre: read as the short arm of Greyfriars Place to Greyfriars)",
+  "Christchurch Way and Stafford Road (s1, route 1's one-way system; not found near the centre, probably in another town on the A34)",
+  "North Road (s1; not on the map: read as North Avenue)",
+  "St Thomas Place (s1; not found by that name; St. Thomas Street is off Weston Road)",
+  "Cresswell Farm Road and Clanford Road (s1; not found near the centre)",
+  "M6 feeder or Motorway Collector Road (s1; not a name on the map: read as the Creswell Interchange link roads at the M6, junction 14)",
+  "A51 (s1; south-east beyond the town, out of the test area)"
+ ],
+ "summary": "1 confirmed and 40 likely roads, 3 confirmed and 15 likely junctions: one route-list publisher (s1, eight lists from the current centre, copied once more) and one instructor's tip (s2) confirming Greyfriars and its roundabouts at both ends. Two routes meeting the overlap rule look possible: one north by Greyfriars, Stone Road, the North Avenue lights and Eccleshall Road, one south and east by Browning Street, Sandon Road, Gaol Square, the town centre and Weston Road."
+}
