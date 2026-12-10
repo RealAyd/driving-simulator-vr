@@ -42,8 +42,6 @@ What the map changed:
 - **No side road on route 1's stretch of Broadway gives an emerging right turn**: Thatch Leach is drawn as one way that
   loops back on itself (the planner cannot come out of it), and Derwent Drive is not joined to Mill Fold Gardens. It
   comes from Cavalier Square, a loop off Lydia Becker Way with one way in and out.
-- **The Eaves Lane crossroads is drawn as one-way pieces**, and the short unnamed link from Foxdenton Lane across
-  Broadway into Eaves Lane is not taken by the planner: the red car's path there is laid along the pieces by hand.
 - **Known junctions**: the evidence names no junction, so the known junctions are Broadway's lights by our reading.
   Spacing leaves two of them as challenges on route 1 and one on route 2 (ROUTES.md).
 
@@ -81,7 +79,13 @@ and cut to length. Things to know here:
 `CENTRE=chadderton ROUTES=chadderton-N npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`
 (results in `ROUTES.md`). Tuning from the runs:
 
-TUNING
+| Found | Fix |
+|---|---|
+| Route 1: the car touched the lamp column on the left of the narrow one-way approach to the Lydia Becker Way lights | The line moved 1 m right up to the lights (`shifts`) |
+| Route 1: a car crossing from Foxdenton Lane on its green, while the car waited at the Eaves Lane lights at red, never came: holding the car's light red holds the whole set red, so it waited at its own red for good | The challenge became the signal crossing over Broadway at those lights, with someone crossing (an engine limit: a junction's other ways cannot be shown green while the car's is held red) |
+| Route 1, with traffic (pattern 14): cars crossing Broadway's last stretch and junction 21 jammed and held the car up for 80 s on its way to the Broadgate roundabout | Kept clear of traffic until the car is past junction 21 (`quietUntil` on challenge 7) |
+| Route 2: the line turned into the way in at the end before it opens out, and the car crossed the pavement at its corner | The line moved 1 m left through the turn (`shifts`) |
+| Route 2, with traffic (pattern 4): cars coming down Broadway held the car up for 60 s waiting to turn right at the Whitegate Lane lights | Kept clear until the car is in Whitegate Lane (`quietUntil` on challenge 2) |
 
 ## Still to do
 

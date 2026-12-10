@@ -41,10 +41,10 @@ on to Broadgate, ahead at the Broadgate roundabout, north up Broadgate and left 
 | 4 | The end of Broadgate, right towards Foxdenton Lane, across traffic coming round the bend from Grimshaw Lane | A silver car coming round the bend towards the car | Mirrors, signal right; wait; look both ways, go |
 | 5 | The end of Cavalier Square, right on to Lydia Becker Way | A blue car coming along Lydia Becker Way from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 6 | Lydia Becker Way, the signal crossing at the Broadway lights | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
-| 7 | Broadway at the Eaves Lane and Foxdenton Lane lights (a crossroads) | Red; a red car crossing from Foxdenton Lane into Eaves Lane on its green | Interior mirror, stop; on green, interior mirror, go |
+| 7 | Broadway, the signal crossing at the Eaves Lane and Foxdenton Lane lights (a crossroads) | Red; a pedestrian crossing Broadway from the car's left | Interior mirror, stop; on green, interior mirror, go |
 | 8 | The Broadgate roundabout from junction 21, ahead on Broadgate | A black car coming round from Gateway Crescent, on the right | Interior mirror, no signal; look right, give way; look right again, go |
 
-**The mix** (rule 4): traffic lights (6, 7) with a pedestrian crossing (6), a large roundabout (8), emerging left (1)
+**The mix** (rule 4): traffic lights with a pedestrian crossing (6, 7), a large roundabout (8), emerging left (1)
 and right (5), a right turn across oncoming traffic (4) and the pull-up and move-off pair (2, 3). No mini-roundabout:
 route 2 has it (the Eaves Lane mini-roundabout); none lies on route 1's roads.
 
@@ -76,8 +76,11 @@ rules: 2 of 8 at known junctions (above) and no mini-roundabout (route 2 has it)
 - **Cavalier Square** is a loop with one way in, off Lydia Becker Way: in by a right turn, round, and out by the
   emerging right turn. Its mouth is 210 m from the Lydia Becker Way roundabout, so the roundabout is driven through,
   and route 1's roundabout challenge is the Broadgate roundabout on the way back.
-- **The crossroads at Eaves Lane.** Drive Johnson's tip for Chadderton is about crossroads at lights: the red car
-  crossing on its green while the car waits at red, then a look both ways on green.
+- **The crossroads at Eaves Lane.** Drive Johnson's tip for Chadderton is about crossroads at lights, with drivers going
+  through on amber and red: the first plan had a car crossing from Foxdenton Lane on its green while the car waited at
+  red. The engine cannot stage it (holding the car's light red holds the whole set red, so the crossing car waited at
+  its own red for good), so the challenge is the crossing over Broadway at those lights, and the tip is in the advice
+  on green: check the crossing and the crossroads both ways before going.
 - **The Broadgate roundabout.** The scene leaves out the M60 slip roads (motorways are not built), so from junction 21
   Broadgate is the first way off on the scene, straight ahead: the instruction is "go straight ahead" rather than an
   exit number.
@@ -94,7 +97,12 @@ rules: 2 of 8 at known junctions (above) and no mini-roundabout (route 2 has it)
 ### Drives
 
 `CENTRE=chadderton ROUTES=chadderton-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-DRIVES1
+6 of 6 pass (the decision rules, the way clear of parked cars, and the drives without traffic, with traffic patterns
+4 and 14, and with Skip ahead), 22 minutes. Without traffic: a pass with no faults, every pause as depicted, each road
+user at its point, nothing hit, nothing off the road, no red light run; the cyclist passes 2.6 m from the car's middle.
+
+Fixed on the way (`HOW_WE_BUILT_IT.md` section 5): the lamp column at the Lydia Becker Way lights, the Eaves Lane
+challenge (a car crossing on its green cannot be staged), and junction 21 kept clear with traffic.
 
 ## Route 2: Whitegate Lane and Foxdenton Lane (scene `chadderton-route-2`, 4.6 km)
 
@@ -122,7 +130,7 @@ move-off pair (5, 6).
 
 **Different from route 1.** It leaves the other way (right, south), and no challenge is repeated: the Broadgate
 roundabout is taken from its other arm (from Broadgate north towards junction 21, with traffic from junction 21), the
-Eaves Lane lights from Eaves Lane (a pedestrian crossing, where route 1 has the crossroads from Broadway), and
+Eaves Lane lights from Eaves Lane (the crossing over Eaves Lane, where route 1 has the crossing over Broadway), and
 Foxdenton Lane is driven its whole length, where route 1 drives only its west end, the other way. Both routes share
 Broadgate and the stretch of Broadway between junction 21 and Whitegate Lane (route 1 southbound, route 2
 northbound), the roads every route from the centre needs.
