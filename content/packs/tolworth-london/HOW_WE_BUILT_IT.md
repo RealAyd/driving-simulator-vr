@@ -1,0 +1,68 @@
+# How the Tolworth routes were built
+
+By `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`, on the model of Sidcup and Worksop
+(`../sidcup-london/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence pointed to
+roads and junctions; the routes were chosen for what they teach and for what the engine can drive as depicted.
+
+## 1. Find the centre as it is now
+
+gov.uk's Find a driving test centre (postcode KT6 7RZ, read 10 December 2026) gives Tolworth (London), Douglas House,
+1B Douglas Road, Tolworth KT6 7RZ; its map point is within 10 m of the postcode's and 125 m from the position we were
+given. Pass 1's conflict (one lessons page sending Tolworth learners to Chessington; a note that Tolworth took the
+closed Carshalton centre's tests) does not change the address. On OpenStreetMap the centre is the building named
+Tolworth Driving Test Centre (way 1077715615) on Douglas Road beside Sage Yard (way 185571561), which is named on the
+map, so no map fix was needed; the scene adds it by its id.
+
+## 2. Read the evidence, then choose
+
+`content/sources/pass2/tolworth-london-evidence.json`: 145 likely roads and 22 likely junctions from one publisher's
+car, ADI and motorcycle lists, all from the current centre. Every car list leaves by Douglas Road and Ewell Road, left
+(Surbiton, Kingsdowne Road, Ditton Road) or right (Tolworth Broadway, King Charles' Road, Red Lion Road), or right down
+Douglas Road (Dennan Road, Tolworth Park Road). The two routes split that way: route 1 east and north, route 2 west and
+south.
+
+What the map changed (both routes):
+
+- **King Charles' Road is filtered** (a short cycleway, way 840551174, "experimental modal filter") south of Alexandra
+  Drive: cars cannot drive it through, though the lists do.
+- **The A3 junctions are trunk road.** The Tolworth Junction is a signal-controlled ring under the A3, the Hook
+  Junction another; both left out, as other centres leave trunk roads out.
+- **No right turn from Elgar Avenue on to Ewell Road**: the planner goes round the Tolworth Junction instead.
+- **Dennan Road from Ellerton Road** is a turn too sharp for the planner (126 degrees), so routes reach Douglas Road
+  from Ewell Road only.
+
+## 3. Build the scene
+
+One OpenStreetMap download round the centre (`fetch_osm.py`, half 2000 m, 5 x 5 tiles), then a scene per route,
+starting on Sage Yard facing Douglas Road:
+
+```
+python3 -I tools/centres/fetch_osm.py wide.osm 51.38297 -0.29357 2000 5
+node tools/scenes/build_scene.mjs tolworth-route-1 "Tolworth (London)" 51.386294 -0.289254 640 wide.osm 51.384118,-0.293360 51.383964,-0.2928535 185571561
+```
+
+Route 1: 266 roads, 4 zebras, 12 signal crossings, 6 sets of traffic lights; the small roundabout at the end of Ewell
+Road (ring ways 556560470, 556560471, 589964605, 5.8 m reach) is read as a mini-roundabout.
+
+## 4. Plan the line, probe it, script the road users
+
+As Sidcup: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
+roundabouts and side roads by metres along it, and each road user's path planned on the scene's roads by the same
+planner (a lane path). The cyclist is the car's lane path eased 1.8 m out round the car at the kerb (pulled in 0.5 m),
+so it passes 2.3 m from the car's middle. Pedestrians walk straight lines across the crossings and the side road's end.
+
+## 5. Drive it headless
+
+`CENTRE=tolworth-london ROUTES=tolworth-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts` (results in
+`ROUTES.md`). Tuning from the runs:
+
+| Found | Fix |
+|---|---|
+| Turning left at the mini-roundabout into Raeburn Avenue, the car's left side ran over the pavement at the corner; moving the whole turn out put it into the splitter islands' bollards at the entry and the exit | The line kept 0.4 m left on the way in to the give way line and 0.6 m right through the exit (`shifts`) |
+| With traffic (pattern 14), on Ewell Road past the Ditton Road lights, a car queued the other way stood 0.24 m from the car going by | Ewell Road from Hollyfield Road through the lights to Douglas Road kept quiet until the car is at Douglas Road (`quietUntil` on the Hollyfield Road challenge), with Hollyfield Road behind the line |
+
+## Still to do
+
+Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
+drive. Every direction used already has a voice clip on another route except the two-part instructions (route 1,
+challenges 1 and 8; route 2, challenge 8), listed in the build report.
