@@ -153,9 +153,13 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down Broadgate, so it comes round whatever held the car up on the way.)
       starts:[{actor:'ring-car',at:p(-303,543),delay:0}],
       endAt:p(-170.5,622.1),
+      // (Kept to until the car is in Whitegate Lane: with traffic, cars coming down Broadway held the car up for 60 s
+      // waiting to turn right at the Whitegate Lane lights.)
+      quietUntil:p(486,236.6),
       // The entry, the roundabout's south and west sides, where the black car comes round from junction 21, the way in
-      // from junction 21, Gateway Crescent, where the black car goes, and the car's way out towards junction 21.
-      quiet:[{x:-266,z:579,radius:14},{x:-250,z:605,radius:18},{x:-235,z:630,radius:18},{x:-200,z:632,radius:18},{x:-185,z:590,radius:16},{x:-172,z:620,radius:16}],
+      // from junction 21, Gateway Crescent, where the black car goes, and the car's way out towards junction 21; and the
+      // Whitegate Lane lights.
+      quiet:[{x:440,z:245,radius:28},{x:462,z:232,radius:18},{x:-266,z:579,radius:14},{x:-250,z:605,radius:18},{x:-235,z:630,radius:18},{x:-200,z:632,radius:18},{x:-185,z:590,radius:16},{x:-172,z:620,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-277.3,567.6)},frame:{yaw:0,pitch:22},state:'On Broadgate, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-267.3,577.4)},when:{actor:'ring-car',at:p(-253.7,605.3)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
