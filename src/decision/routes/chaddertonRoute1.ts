@@ -468,8 +468,11 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (The whole set held green but for the crossing's red: the crossing is mapped as part of the junction's set.)
       lights:p(482.6,17.2),lightsAll:true,
       endAt:p(463.3,97.3),
-      // The crossing, the approach to it, and the crossroads past it.
-      quiet:[{x:476,z:40,radius:30},{x:487,z:-13,radius:18},{x:440,z:5,radius:22},{x:505,z:72,radius:20}],
+      // (Kept to until the car is on Broadgate past junction 21: with traffic, cars crossing Broadway's last stretch and
+      // the junction jammed and held the car up for 80 s on its way to the roundabout.)
+      quietUntil:p(-138.9,741.6),
+      // The crossing, the approach to it, and the crossroads past it; Broadway's last stretch and junction 21.
+      quiet:[{x:476,z:40,radius:30},{x:487,z:-13,radius:18},{x:440,z:5,radius:22},{x:505,z:72,radius:20},{x:125,z:675,radius:30},{x:80,z:722,radius:32},{x:30,z:790,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(487,-13)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
         line:{pause:{kind:'stop',at:p(485.2,13.4)},lights:'red',when:{actor:'eaves-pedestrian',at:p(481.5,21.6)},frame:{yaw:0,pitch:30},
