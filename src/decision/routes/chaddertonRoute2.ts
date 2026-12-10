@@ -61,8 +61,10 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Way and on west to Grimshaw Lane, Broadgate south, the way in, and the aisle round the car park.
   through:pts([[-508,351],[-375,486],[-262,581],[-175,620],[316,390],[400,299],[549,225],[660,171],[590,50],[525,-13],[444,-90],[191,-319],[18,-600],
     [-289,-698],[-521,-689],[-604,-386],[-618,-100],[-577,137],[-495,369],[-528,367],[-535,320]]),
-  // Pulled in to the kerb on Foxdenton Lane (no side roads along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(335.5,-222.9),to:p(321.9,-237.5),left:.5}],
+  // Pulled in to the kerb on Foxdenton Lane (no side roads along this stretch, and room for the cyclist to pass); and
+  // 0.7 m right through the right turn into the way in at the end (as planned, the car's corner crossed the pavement on
+  // the left of the narrow way in).
+  shifts:[{from:p(335.5,-222.9),to:p(321.9,-237.5),left:.5},{from:p(-497.4,367.8),to:p(-512.4,376.8),left:-.7}],
   actors:[
     {id:'broadgate-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BROADGATE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
