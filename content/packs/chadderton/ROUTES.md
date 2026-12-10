@@ -163,7 +163,12 @@ reports one rule: 1 of 8 at known junctions (above).
 ### Drives
 
 `CENTRE=chadderton ROUTES=chadderton-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-DRIVES2
+6 of 6 pass (the decision rules, the way clear of parked cars, and the drives without traffic, with traffic patterns
+4 and 14, and with Skip ahead), 13 minutes. Without traffic: a pass with no faults, every pause as depicted, each road
+user at its point, nothing hit, nothing off the road, no red light run; the cyclist passes 2.6 m from the car's middle.
+
+Fixed on the way (`HOW_WE_BUILT_IT.md` section 5): the turn into the way in at the end, and the Whitegate Lane lights,
+Broadway by Gorse Street and the Eaves Lane crossroads kept clear with traffic.
 
 ## Sentences needing a voice clip
 

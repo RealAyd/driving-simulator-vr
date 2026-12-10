@@ -86,6 +86,8 @@ and cut to length. Things to know here:
 | Route 1, with traffic (pattern 14): cars crossing Broadway's last stretch and junction 21 jammed and held the car up for 80 s on its way to the Broadgate roundabout | Kept clear of traffic until the car is past junction 21 (`quietUntil` on challenge 7) |
 | Route 2: the line turned into the way in at the end before it opens out, and the car crossed the pavement at its corner | The line moved 1 m left through the turn (`shifts`) |
 | Route 2, with traffic (pattern 4): cars coming down Broadway held the car up for 60 s waiting to turn right at the Whitegate Lane lights | Kept clear until the car is in Whitegate Lane (`quietUntil` on challenge 2) |
+| Route 2, with traffic (pattern 14), once that was kept clear: a car coming on to Broadway by Gorse Street touched the car | Broadway by Gorse Street kept clear too (challenge 2's `quiet`) |
+| Route 2, with traffic (pattern 4 and Skip ahead): a car stood at the Broadway stop line inside the Eaves Lane crossing's circle as the scene stopped | That circle made smaller, round the crossroads itself |
 
 ## Still to do
 
