@@ -463,8 +463,8 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Broadway at the Eaves Lane and Foxdenton Lane lights',
       instruction:'Follow the road ahead, please.',
       instructAt:p(503.5,-75.9),
-      // (Set going as the car comes down Broadway past Thatch Leach, so it crosses on its green as the car stops at the red.)
-      starts:[{actor:'eaves-car',at:p(523,-153.4),delay:0}],
+      // (Set going as the car comes down Broadway, so it crosses on its green as the car stops at the red.)
+      starts:[{actor:'eaves-car',at:p(503.5,-75.9),delay:0}],
       lights:p(482.6,17.2),lightsAll:true,
       endAt:p(463.3,97.3),
       // The crossroads, the approach to it, Foxdenton Lane, where the red car comes from, and Eaves Lane, where it goes.
