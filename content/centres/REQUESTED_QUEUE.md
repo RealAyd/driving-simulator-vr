@@ -31,7 +31,7 @@ with their requests counted there. Loughborough and West Wickham were asked for 
 | 1 | Belvedere (London) | 1 | 1 | 6 | 4337 | built (7 December), live 8 December |
 | 2 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
 | 3 | Stafford | 1 | 1 | 3 | 3783 | built (9 December), live 10 December |
-| 4 | Tolworth (London) | 2 | 1 | 6 | 9241 | building (10 December) |
+| 4 | Tolworth (London) | 2 | 1 | 6 | 9241 | built (10 December), live 10 December |
 | 5 | Chadderton | 1 | 1 | 5 | 12454 | queued |
 | 6 | Aylesbury | 1 | 1 | 4 | 5864 | queued |
 | 7 | Chichester | 1 | 0 | 9 | 5295 | queued |
