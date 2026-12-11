@@ -1,0 +1,489 @@
+{
+ "centre": "Norwich (Peachman Way)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.63486,
+  "lon": 1.37088
+ },
+ "address_checked": "2026-12-11 (gov.uk)",
+ "address": "Plot 16A, Peachman Way, Broadlands Business Park, Thorpe St Andrew, Norwich NR7 0WE",
+ "address_note": "gov.uk's Find a driving test centre (searched for NR7 0WE on 11 December 2026) lists Norwich (Peachman Way) at Plot 16A, Peachman Way, Broadlands Business Park, Thorpe St Andrew, Norwich NR7 0WE, for car, motorcycle module 1 and 2, ADI part 2 and ADI part 3 tests, with a map pin at 52.634243, 1.375311: the position given (52.63435, 1.37497) is that pin, near enough. The pin falls on the large unit east of Peachman Way, south of Cranley Road. OpenStreetMap maps the centre itself 300 m west: the building way 616359306, 'DVSA Norwich Test Centre', 16a Peachman Way, NR7 0WE, operator Driver & Vehicle Standards Agency, with its car park and a fenced manoeuvring area ('Test area') to the south, reached by an unnamed road (way 148687775) west from the Peachman Way roundabout, where Peachman Way, Brook Road and Cranley Road meet. routepov.com's 21 recorded test traces all start and finish in that car park (52.6349, 1.3707), not at the pin. So the mapped building is used: gov.uk's pin is the postcode point. Departure: the car park's front aisle, then east along the centre's road into the Peachman Way roundabout (way out 54363831, 52.634867, 1.372376). Return: the roundabout's way in to the centre's road (way 54363830, 52.634749, 1.372658), finishing on the car park's west aisle (way 1422406894). No street-level imagery could be viewed here (the YouTube videos are blocked to automated reading): which door, and where tests wait to leave, are to confirm on site.",
+ "moved_note": "Moved, before this build: car tests moved from Jupiter Road, Hellesdon (NR6 6SU; gov.uk now lists Jupiter Road for lorry and bus tests only, and says that site closes on 31 October 2026) to Peachman Way. Pass 1 noted that intensivelessons.co.uk's and drivingtesttips.biz's route lists start from Mile Cross Lane, the old centre: they are used only for roads further out (s4), never for leaving or returning. The current site is settled by gov.uk, OpenStreetMap and the recorded traces (s1).",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Norwich Peachman Way driving test routes roads roundabouts tips\"",
+  "YouTube: \"Norwich driving test route Peachman Way\", \"Norwich Driving Test Route 4K POV with Tips\", \"Norwich test route Thorpe Broadland\", \"steerclear Norwich Test Routes roundabouts\"",
+  "owner's standard sources (11 December 2026): routepov.com/centres/norwich, fskdriving.co.uk/test-routes/norwich (and norwich-peachman-way)"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Plot 16A, Peachman Way, Broadlands Business Park. Names no route.",
+   "names": [
+    "Peachman Way"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page and route pages)",
+   "url": "https://routepov.com/centres/norwich",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "21 GPS traces recorded on real tests from the centre (6.4 to 15 miles), all starting and finishing in the centre's car park. The centre page counts the roads they use: Cranley Road 20 of 21, Broadland Way 19, Green Lane 18, Green Lane North 18, Peachman Way 17, Plumstead Road East 16, Salhouse Road 11, Plumstead Road 9. The route pages' points were read to count, in our own words, the roads and junctions each trace passes (Yarmouth Road 9, Dussindale Drive 7, Poppy Way 4, Thunder Lane 4; the junctions under places); nothing is kept or reproduced.",
+   "names": [
+    "Cranley Road",
+    "Broadland Way",
+    "Green Lane",
+    "Green Lane North",
+    "Peachman Way",
+    "Plumstead Road East",
+    "Salhouse Road",
+    "Plumstead Road",
+    "Yarmouth Road",
+    "Dussindale Drive",
+    "Poppy Way",
+    "Thunder Lane"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "video",
+   "author": "Testroute (YouTube channel, seven Norwich route videos: Centre, Thorpe, Lakenham, Gas Hill, George Hill, Sprowston, Chapelfield Grove)",
+   "url": "https://www.youtube.com/results?search_query=Norwich+Driving+Test+Route+4K+POV+with+Tips",
+   "published": "about 8 to 9 days before 11 December 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and the chapter lists shown in YouTube's search results only (the videos themselves are blocked to automated reading): Centre route 0:00 Cranley Road, 1:02 Broadland Way, 2:32 Yarmouth Road; Gas Hill 0:00 Peachman Way, 0:59 Broadland Way; Sprowston 0:00 Cranley Road, 0:51 Green Lane; Chapelfield Grove 0:00 Cranley Road, 0:40 Green Lane, 2:04 Green Lane North. Its format ('4K POV', 'Watch the full route') looks like routepov.com's own channel, so it is counted once with s1.",
+   "names": [
+    "Cranley Road",
+    "Broadland Way",
+    "Yarmouth Road",
+    "Peachman Way",
+    "Green Lane",
+    "Green Lane North"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "L2P Driving Tuition, Axel Lamka, Shehata Channel, How-2-Drive (YouTube)",
+   "url": "https://www.youtube.com/results?search_query=Norwich+driving+test+route+Peachman+Way",
+   "published": "2 years to 6 months before 11 December 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles only, the videos cannot be read here (YouTube answers with its bot check): 'Norwich Driving Test - Peachman Way Test Centre - New Test Route No.1' to 'No.5' (L2P Driving Tuition, 6 to 7 months ago, 31 to 41 minutes; the description says the routes use higher speed and country roads); 'Test route 6 07/02/2024 Norwich Peachman Way' and 'Test Route 2 ... Peachman Way Norwich' (Axel Lamka); 'Norwich Driving Test - Peachman Way Test Centre - Road 1' and 'Road 2 (Brundall)' (Shehata Channel); 'Mock Driving Test - Norwich' (How-2-Drive). No roads or timestamps could be read.",
+   "names": []
+  },
+  {
+   "id": "s4",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk route list (the same list is on drivingtesttips.biz: counted once)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Norfolk/Norwich-Peachman-Way",
+   "also": [
+    "https://www.drivingtesttips.biz/norwich-driving-test-routes.html"
+   ],
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Headed Peachman Way, but every route starts and ends on Mile Cross Lane and Chartwell Road, by the old Jupiter Road centre: before the move. Used only for roads further out: Plumstead Road and Plumstead Road East, Thunder Lane, Woodside Road and Blue Boar Lane, Mousehold Lane, Heartsease Lane, Harvey Lane, St Williams Way, Rackheath Lane.",
+   "names": [
+    "Plumstead Road",
+    "Plumstead Road East",
+    "Thunder Lane",
+    "Woodside Road",
+    "Blue Boar Lane",
+    "Mousehold Lane",
+    "Heartsease Lane",
+    "Harvey Lane",
+    "St Williams Way",
+    "Rackheath Lane"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "template",
+   "author": "drivingtesttips.biz (centre guide)",
+   "url": "https://www.drivingtesttips.biz/norwich-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Lists both Peachman Way and Jupiter Road; in general: fast A roads such as the A47, rural roads, residential streets, roundabouts and crossroads. No route.",
+   "names": [
+    "A47",
+    "roundabouts",
+    "rural roads"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/norwich",
+   "why": "no page (404, also /norwich-peachman-way): FSK Driving covers Greater Manchester centres only"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/norfolk/norwich-peachman-way",
+   "why": "sample routes from the old centre (pass 1); not re-read"
+  },
+  {
+   "url": "https://passrates.uk/guide/passing-driving-test-norwich",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Norfolk/Norwich-Peachman-Way",
+   "why": "centre page: the current address, no roads"
+  },
+  {
+   "url": "https://payhip.com/b/76fZq",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Peachman Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.63482,
+    "lon": 1.372651,
+    "osm": "way/684554061"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road (s0): every recorded test (s1) leaves and returns on it; 17 of 21 traces drive it beyond the roundabout, about half of them round its loop south to the Poppy Way roundabout first; s2 names it in its route chapters."
+  },
+  {
+   "name": "Cranley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.634951,
+    "lon": 1.373321,
+    "osm": "way/54363815"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "From the Peachman Way roundabout east to the Broadland Way roundabout: 20 of 21 recorded tests (s1). s2 names it too, but may be the same publisher (counted once)."
+  },
+  {
+   "name": "Broadland Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.634885,
+    "lon": 1.376314,
+    "osm": "way/55579164"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "19 of 21 recorded tests (s1): the Broadland Way and Cranley Road roundabout, and Broadland Way south past the Poppy Way roundabout to Yarmouth Road. Named in s2 (counted once with s1)."
+  },
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.635239,
+    "lon": 1.376453,
+    "osm": "way/54363857"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "18 of 21 recorded tests (s1), north from the Broadland Way roundabout. Named in s2 (counted once with s1)."
+  },
+  {
+   "name": "Green Lane North",
+   "kind": "road",
+   "map": {
+    "lat": 52.64157,
+    "lon": 1.37297,
+    "osm": "way/46510883"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "18 of 21 recorded tests (s1), north to Plumstead Road East; a rural road, the crossroads with Middle Road on the way. Named in s2 (counted once)."
+  },
+  {
+   "name": "Plumstead Road East",
+   "kind": "road",
+   "map": {
+    "lat": 52.646907,
+    "lon": 1.361631,
+    "osm": "way/608040263"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "16 of 21 recorded tests (s1), west from Green Lane North; s4 (the old centre's route list) uses it further west, towards Heartsease: a road further out, allowed from a source before the move."
+  },
+  {
+   "name": "Salhouse Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.652896,
+    "lon": 1.352528,
+    "osm": "way/1087850241"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "11 of 21 recorded tests (s1), north of Plumstead Road; beyond the scenes."
+  },
+  {
+   "name": "Plumstead Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.649916,
+    "lon": 1.370738,
+    "osm": "way/46490416"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "9 of 21 recorded tests (s1); s4 (roads further out). West of the scenes."
+  },
+  {
+   "name": "Yarmouth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.628616,
+    "lon": 1.367132,
+    "osm": "way/55579152"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "9 of 21 recorded tests (s1) come back by it, east to Broadland Way. Named in s2 (counted once)."
+  },
+  {
+   "name": "Dussindale Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.637132,
+    "lon": 1.366497,
+    "osm": "way/27303123"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "7 of 21 recorded tests (s1), from Plumstead Road East south through Dussindale to Yarmouth Road."
+  },
+  {
+   "name": "Poppy Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.630668,
+    "lon": 1.378286,
+    "osm": "way/205938078"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "4 of 21 recorded tests (s1), between Broadland Way and Broadland Northway."
+  },
+  {
+   "name": "Smee Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.635001,
+    "lon": 1.376918,
+    "osm": "way/54363861"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The north-east arm of the Broadland Way roundabout: 16 of 21 recorded tests pass it (s1); the lane itself is driven by none."
+  },
+  {
+   "name": "Thunder Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.629556,
+    "lon": 1.345154,
+    "osm": "way/8128098"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "4 of 21 recorded tests (s1); s4 (roads further out). West of the scenes."
+  },
+  {
+   "name": "Peachman Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.634806,
+    "lon": 1.372967
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road meets it: every recorded test leaves and returns through it (s1). Arms: the centre's road (west), Brook Road (north), Cranley Road (east), Peachman Way (south)."
+  },
+  {
+   "name": "Broadland Way and Cranley Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.634914,
+    "lon": 1.376623
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Cranley Road, Green Lane, Smee Lane and Broadland Way: every recorded test goes through it (s1), most taking Green Lane."
+  },
+  {
+   "name": "Green Lane North and Middle Road crossroads",
+   "kind": "junction",
+   "map": {
+    "lat": 52.644059,
+    "lon": 1.372079
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Middle Road crosses Green Lane North, which has priority: passed by 18 of 21 recorded tests (s1)."
+  },
+  {
+   "name": "Green Lane North and Plumstead Road East junction",
+   "kind": "junction",
+   "map": {
+    "lat": 52.648047,
+    "lon": 1.365433
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Green Lane North ends at Plumstead Road East: 17 of 21 recorded tests come out here (s1), nearly all turning left."
+  },
+  {
+   "name": "Dussindale Drive signal crossing",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.633755,
+    "lon": 1.362517
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The signal-controlled crossing on Dussindale Drive by Roundhead Court: 5 of 21 recorded tests (s1)."
+  },
+  {
+   "name": "Dussindale Drive and Yarmouth Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.628913,
+    "lon": 1.359764
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The foot of Dussindale Drive: 4 of 21 recorded tests (s1)."
+  },
+  {
+   "name": "Poppy Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.630539,
+    "lon": 1.377852
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Broadland Way, Peachman Way, Poppy Way and the link to Broadland Northway: 15 of 21 recorded tests pass through it (s1)."
+  },
+  {
+   "name": "Broadland Way signal crossing",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.630126,
+    "lon": 1.377955
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The toucan crossing on Broadland Way south of the Poppy Way roundabout (s1: tests returning from Yarmouth Road cross it)."
+  },
+  {
+   "name": "Yarmouth Road and Broadland Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.627036,
+    "lon": 1.378414
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where tests coming back along Yarmouth Road turn north into Broadland Way (s1)."
+  },
+  {
+   "name": "Old Chapel Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.627674,
+    "lon": 1.373648
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On Yarmouth Road: 3 of 21 recorded tests (s1)."
+  },
+  {
+   "name": "Northside roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.628473,
+    "lon": 1.367106
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On Yarmouth Road: 3 of 21 recorded tests (s1)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Current site settled (gov.uk address, OpenStreetMap building, every recorded trace starts there). 4 confirmed and 9 likely roads, 1 confirmed and 10 likely junctions, nearly all from routepov.com's 21 traces (s1). Two routes meeting the overlap rule look possible: one north by Cranley Road, the Broadland Way roundabout, Green Lane North and Plumstead Road East, back by Dussindale Drive, Yarmouth Road and Broadland Way; one round Peachman Way and Poppy Way and back by Smee Lane and Cranley Road."
+}
