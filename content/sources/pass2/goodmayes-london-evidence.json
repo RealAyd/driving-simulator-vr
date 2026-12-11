@@ -1,0 +1,713 @@
+{
+ "centre": "Goodmayes (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.563757,
+  "lon": 0.109954
+ },
+ "address_checked": "2026-12-11 (gov.uk)",
+ "address": "98 Goodmayes Road, Ilford, Goodmayes IG3 9UZ",
+ "address_note": "gov.uk's Find a driving test centre (searched for IG3 9UZ on 11 December 2026) lists Goodmayes (London) at 98 Goodmayes Road, Ilford, Goodmayes IG3 9UZ, for car, ADI part 2 and ADI part 3 tests, with a map pin at 51.563757, 0.109954, the position given (51.5637, 0.10998). routepov.com gives the same address and starts and ends all 15 recorded test traces on Goodmayes Road outside it (51.56362, 0.110243). OpenStreetMap does not tag the centre; the pin falls on the small buildings behind the shops on the west side of Goodmayes Road, 50 m north of the Green Lane lights, beside a car park reached by an unnamed service lane off Goodmayes Road (way 430265942, meeting Goodmayes Road at 51.563455, 0.110229) and a parking aisle (way 673004857); a second unnamed way (1149812223) runs into the same block from Kildowan Road. Satellite imagery (Esri World Imagery, viewed, not kept) shows the car park behind the shops with the lane out to Goodmayes Road between the buildings. The recorded traces leave and come back by Goodmayes Road at that lane (south ones pass 51.56345, 0.11023 first; the ones from the north pass the end of Kildowan Road without turning into it), so the routes use the Goodmayes Road lane. Departure: the lane's end on Goodmayes Road, 51.563455, 0.110229; return: the same lane, in from Goodmayes Road. drivingtesttips.biz's older lists start and finish every route on Kildowan Road instead (an older way in, or the lists' shorthand): used for roads further out only. Which door, and the lane as the way in and out, are to confirm on site.",
+ "moved_note": "Not moved: gov.uk, routepov.com (November 2026), passrates.uk and the pass 1 pages give 98 Goodmayes Road, IG3 9UZ.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "routepov.com/centres/goodmayes and its 15 route pages (the GPS traces)",
+  "fskdriving.co.uk/test-routes/goodmayes (no such page)",
+  "YouTube: \"goodmayes driving test route\" (the results page: titles, chapters, descriptions)",
+  "drivingtesttips.biz Goodmayes routes 1-3, 4-6, 7-9 and 10-14"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): 98 Goodmayes Road. Names no route.",
+   "names": [
+    "Goodmayes Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "learner",
+   "author": "routepov.com (GPS traces recorded on real tests)",
+   "url": "https://routepov.com/centres/goodmayes",
+   "published": "2026-11-13",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "15 traces of real tests from the centre, 5.4 to 9.4 miles, all starting and finishing on Goodmayes Road at the centre. The page's own count: Goodmayes Road 15, Green Lane 11, Barley Lane 9, High Road 9, Eastern Avenue 8, Whalebone Lane North 6, Whalebone Lane South 6, Winston Way 6. Matched to OpenStreetMap here (the trace points of each route page): Goodmayes Lane 4, Longbridge Road 4, Ley Street 4, Wood Lane 4, the Eastern Roundabout 5, Bennett's Castle Lane 3, Hainault Road 3; junctions: the Goodmayes crossroads (Goodmayes Road, Green Lane, Goodmayes Lane) 12 of 15, the High Road and Barley Lane lights 10, the Water Lane and Seven Kings Road lights on Green Lane 7, Barley Lane and Percy Road 8 (2 turning), the Goodmayes Lane and Breamore Road mini-roundabout 4, the High Road, Green Lane and Winston Way roundabout at Ilford 4 (from Winston Way on to Green Lane). The commonest way back is Green Lane east and left into Goodmayes Road (9 of 15).",
+   "names": [
+    "Goodmayes Road",
+    "Green Lane",
+    "Barley Lane",
+    "High Road",
+    "Eastern Avenue",
+    "Whalebone Lane North",
+    "Whalebone Lane South",
+    "Winston Way",
+    "Goodmayes Lane",
+    "Longbridge Road",
+    "Eastern Roundabout"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Goodmayes routes 1 to 14)",
+   "url": "https://www.drivingtesttips.biz/goodmayes-driving-test-routes.html",
+   "published": "undated (lists from when DVSA published routes; 10-14 marked new)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Fourteen turn lists. Every one leaves and returns by Kildowan Road, unlike the recorded tests (s1): counted for roads further out only, never for leaving and returning. Roads named include Goodmayes Road, Green Lane, High Road, Barley Lane, Goodmayes Lane, Water Lane, Breamore Road, Seven Kings Road, Felbrigge Road, Granton Road, Percy Road, Meads Lane, Aldborough Road South, Cameron Road, Ley Street, Winston Way, Eastern Avenue, Longbridge Road, Bennett's Castle Lane, Wood Lane, Whalebone Lane North, Chadwell Heath Lane and Hainault Road; junctions: the High Road lights from Goodmayes Road (left, right and ahead into Barley Lane), Goodmayes Lane's second right into Breamore Road, Breamore Road to Water Lane, Water Lane to Green Lane, High Road into Seven Kings Road, Green Lane to Winston Way at the Ilford roundabout.",
+   "names": [
+    "Goodmayes Road",
+    "Green Lane",
+    "High Road",
+    "Barley Lane",
+    "Goodmayes Lane",
+    "Water Lane",
+    "Breamore Road",
+    "Seven Kings Road",
+    "Percy Road",
+    "Meads Lane",
+    "Winston Way",
+    "Eastern Avenue",
+    "Longbridge Road"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Excel Driving School London, \"Goodmayes Driving Test Route | Part 01\" (YouTube, about 2021)",
+   "url": "https://www.youtube.com/watch?v=oXwBpHLoJ-w",
+   "published": "about 2021",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title, description and chapters only (the video itself could not be played here: YouTube's bot check). Chapters: 0:10 Longbridge Road, 0:39 Goodmayes Lane, 2:53 Green Lane, 3:17 Granton Road, 3:56 Kildowan Road, 4:58 Granton Road, 5:30 Green Lane, 6:10 Goodmayes Lane, 8:31 Longbridge Road.",
+   "names": [
+    "Longbridge Road",
+    "Goodmayes Lane",
+    "Green Lane",
+    "Granton Road",
+    "Kildowan Road"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "SMA Driving School, \"Goodmayes Real Driving Test (13 October 2026)\" (YouTube)",
+   "url": "https://www.youtube.com/watch?v=QQ2Cdohsr7o",
+   "published": "2026-10",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Description, as shown in the search results: the route starts test centre, Goodmayes Road, Green Lane (the rest is cut off). The video could not be played here.",
+   "names": [
+    "Goodmayes Road",
+    "Green Lane"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Pass Class, Goodmayes test route videos (YouTube, 2025 to 2026)",
+   "url": "https://www.youtube.com/results?search_query=goodmayes+driving+test+route",
+   "published": "2025-2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and chapter headings only, no road names: \"Goodmayes Test Route 11:11AM\" (approaching traffic lights 8:20, zebra crossing and yellow box 11:28, mini roundabout 14:29, a difficult right turn 18:38, a traffic light filter lane 22:34), \"Goodmayes Test Route 09.37AM\" (roundabouts 10:14, dual carriageways 13:03, pedestrian crossings and signals 19:03), \"Goodmayes Test Route - Newbury Park New Version - Roundabout & Dual Carriageway\".",
+   "names": []
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Comendrive, \"Goodmayes test route: Ilford and Newbury Park roundabout\" (YouTube, about 2022)",
+   "url": "https://www.youtube.com/watch?v=xwZKR9ncXaM",
+   "published": "about 2022",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title and description only (\"talk-through for the Ilford and Newbury Park roundabout\"): which Ilford roundabout is not said.",
+   "names": [
+    "an Ilford roundabout"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Blue Driving School, \"Goodmayes Driving Test Route | Passed | Morning Test at 9.37am | Via: A12 and Painters Road\" (YouTube, about 2025)",
+   "url": "https://www.youtube.com/watch?v=vGPp2ePNQVI",
+   "published": "about 2025",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title only: the A12 (Eastern Avenue) and Painters Road, north of the centre.",
+   "names": [
+    "Eastern Avenue (A12)",
+    "Painters Road"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/goodmayes",
+   "why": "No such page (404): FSK Driving's test-route pages cover Greater Manchester centres only."
+  },
+  {
+   "url": "https://goodmayesdrivingtestcentreuk.blogspot.com/2025/11/goodmayes-driving-test-centre-complete.html",
+   "why": "General text, names no road or junction."
+  },
+  {
+   "url": "https://payhip.com/b/m9MTY",
+   "why": "Paid."
+  },
+  {
+   "why": "YouTube watch pages (descriptions in full, the videos themselves): blocked to automated reading by YouTube's bot check; only the search results' titles, chapters and description snippets were read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Goodmayes Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5644703,
+    "lon": 0.1102967,
+    "osm": "way/620207823"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road: every recorded test (s1, 15 of 15) leaves and returns along it. North to the High Road lights and Barley Lane, south to the Goodmayes crossroads."
+  },
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5620833,
+    "lon": 0.1045302,
+    "osm": "way/4263372"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "East-west through the Goodmayes crossroads, west to Ilford (the High Road and Winston Way roundabout): 11 of 15 recorded tests; the commonest way back (9 of 15)."
+  },
+  {
+   "name": "High Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5651846,
+    "lon": 0.1029755,
+    "osm": "way/1069958109"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A118, west to Seven Kings and Ilford and east to Chadwell Heath: 9 of 15 recorded tests."
+  },
+  {
+   "name": "Barley Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5698501,
+    "lon": 0.1115779,
+    "osm": "way/1069958100"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "North from the High Road lights to Eastern Avenue: 9 of 15."
+  },
+  {
+   "name": "Goodmayes Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5604192,
+    "lon": 0.1095046,
+    "osm": "way/131724645"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "South from the Goodmayes crossroads to Longbridge Road: 4 of 15 recorded tests."
+  },
+  {
+   "name": "Water Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5596497,
+    "lon": 0.099062,
+    "osm": "way/4342618"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "South from the Green Lane lights at Seven Kings Road; s1 once, s2 in four lists."
+  },
+  {
+   "name": "Breamore Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.559724,
+    "lon": 0.1042774,
+    "osm": "way/155098230"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the Goodmayes Lane mini-roundabout west to Water Lane (s2, four lists)."
+  },
+  {
+   "name": "Seven Kings Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5628637,
+    "lon": 0.0983431,
+    "osm": "way/4263371"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the Green Lane lights north to the High Road lights at Cameron Road (s2)."
+  },
+  {
+   "name": "Percy Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5710642,
+    "lon": 0.1085886,
+    "osm": "way/155241191"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "West off Barley Lane to Meads Lane: s1 twice, s2."
+  },
+  {
+   "name": "Meads Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5707645,
+    "lon": 0.101498,
+    "osm": "way/303542200"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "West from Percy Road, five mini-roundabouts: s1 twice, s2."
+  },
+  {
+   "name": "Cameron Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5644909,
+    "lon": 0.0959281,
+    "osm": "way/99365514"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "North-west from the High Road lights: s1 twice, s2."
+  },
+  {
+   "name": "Aldborough Road South",
+   "kind": "road",
+   "map": {
+    "lat": 51.5693245,
+    "lon": 0.0951376,
+    "osm": "way/155098042"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "s1 twice, s2. Beyond the routes here."
+  },
+  {
+   "name": "Granton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5632673,
+    "lon": 0.1080313,
+    "osm": "way/17704981"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Off Green Lane west of the crossroads: in s2's lists to and from Kildowan Road, and s3. Not on the recorded tests."
+  },
+  {
+   "name": "Kildowan Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5641253,
+    "lon": 0.1097381,
+    "osm": "way/17705031"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "s2's way in and out (older); s3. Not on the recorded tests."
+  },
+  {
+   "name": "Eastern Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.5813574,
+    "lon": 0.130426,
+    "osm": "way/315328577"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A12, 1.8 km north: 8 of 15. Beyond the routes here."
+  },
+  {
+   "name": "Whalebone Lane North",
+   "kind": "road",
+   "map": {
+    "lat": 51.5759528,
+    "lon": 0.1408744,
+    "osm": "way/1580284820"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "6 of 15. Beyond the routes here."
+  },
+  {
+   "name": "Whalebone Lane South",
+   "kind": "road",
+   "map": {
+    "lat": 51.5660537,
+    "lon": 0.1455084,
+    "osm": "way/998224030"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "6 of 15. Beyond the routes here."
+  },
+  {
+   "name": "Winston Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.5580601,
+    "lon": 0.0760467,
+    "osm": "way/4342843"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "6 of 15, from the Ilford roundabouts. Beyond the routes here, but for its roundabout."
+  },
+  {
+   "name": "Longbridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5519817,
+    "lon": 0.1073222,
+    "osm": "way/430265928"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "4 of 15. Beyond the routes here."
+  },
+  {
+   "name": "Bennett's Castle Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5555943,
+    "lon": 0.1271712,
+    "osm": "way/229692008"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "3 of 15. Beyond the routes here."
+  },
+  {
+   "name": "Ley Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.5700277,
+    "lon": 0.0837464,
+    "osm": "way/1072275819"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "4 of 15. Beyond the routes here."
+  },
+  {
+   "name": "Chadwell Heath Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5770994,
+    "lon": 0.1218504,
+    "osm": "way/48563314"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Beyond the routes here."
+  },
+  {
+   "name": "Hainault Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5897939,
+    "lon": 0.1173993,
+    "osm": "way/48714714"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Beyond the routes here."
+  },
+  {
+   "name": "Wood Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5529029,
+    "lon": 0.1371204,
+    "osm": "way/122887938"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Beyond the routes here."
+  },
+  {
+   "name": "Goodmayes crossroads (Goodmayes Road, Green Lane and Goodmayes Lane lights)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.5631,
+    "lon": 0.10985
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "Traffic lights with signal crossings on each arm, by the clock tower, 40 m south of the centre's lane: 12 of 15 recorded tests pass through; 9 come back east along Green Lane and turn left into Goodmayes Road."
+  },
+  {
+   "name": "High Road, Goodmayes Road and Barley Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.56676,
+    "lon": 0.11057
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Crossroads at lights 400 m north of the centre: 10 of 15 (4 ahead into Barley Lane, 4 back from it, 4 turning on to High Road). s2: left, right and ahead here."
+  },
+  {
+   "name": "Green Lane, Water Lane and Seven Kings Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.561,
+    "lon": 0.09939
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Crossroads at lights 830 m west of the Goodmayes crossroads: 7 of 15 pass along Green Lane; s2 turns between Water Lane and Green Lane."
+  },
+  {
+   "name": "High Road, Cameron Road and Seven Kings Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.5641,
+    "lon": 0.0976
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Crossroads at lights on High Road at Seven Kings: s1 twice (High Road into Cameron Road); s2 (High Road, Seven Kings Road, Cameron Road)."
+  },
+  {
+   "name": "Goodmayes Lane and Breamore Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.5607551,
+    "lon": 0.1095077,
+    "osm": "node/178944852"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The mini-roundabout 260 m south of the crossroads: 4 of 15 pass through it; s2 turns right into Breamore Road here."
+  },
+  {
+   "name": "Breamore Road and Water Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 51.5585807,
+    "lon": 0.0985164
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The end of Breamore Road at Water Lane's bend (s2)."
+  },
+  {
+   "name": "High Road, Green Lane and Winston Way roundabout (Ilford)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.56022,
+    "lon": 0.08134
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The roundabout where High Road meets Green Lane and Winston Way, 2 km west: s1, 4 of 15 (from Winston Way round on to Green Lane), and once from Green Lane to Winston Way; s2 (Green Lane, roundabout, Winston Way); s6 names an Ilford roundabout."
+  },
+  {
+   "name": "Eastern Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.55935,
+    "lon": 0.0791
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The large roundabout at the west end of Winston Way: 5 of 15. Beyond the routes here."
+  },
+  {
+   "name": "Barley Lane and Percy Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.57068,
+    "lon": 0.11171
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "s1: 2 of 15 turn left here; s2."
+  },
+  {
+   "name": "Goodmayes Road zebra crossing by Goodmayes station",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.56573,
+    "lon": 0.11043,
+    "osm": "node/256233560"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On the way north to the High Road lights: 10 of 15 pass over it."
+  },
+  {
+   "name": "High Road zebra crossing at Seven Kings",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.56545,
+    "lon": 0.10423,
+    "osm": "node/9385058594"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On High Road 450 m west of the Goodmayes Road lights: s1 twice."
+  },
+  {
+   "name": "Green Lane and Sunnyside Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.55921,
+    "lon": 0.08228,
+    "osm": "node/26447494"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On Green Lane 60 m east of the Ilford roundabout: 6 of 15 pass over it."
+  }
+ ],
+ "summary": "Confirmed roads 21, likely 3; junctions: 8 confirmed, 4 likely (from 15 recorded test traces, fourteen older turn lists and four instructors' video titles). Two routes meeting the overlap rule look possible: the recorded tests' commonest roads (Goodmayes Road, Green Lane, High Road, Barley Lane, Goodmayes Lane) are all within 2 km, with lights, zebras and mini-roundabouts on them; the nearest large roundabout the tests use is the High Road, Green Lane and Winston Way roundabout at Ilford, 2 km west."
+}
