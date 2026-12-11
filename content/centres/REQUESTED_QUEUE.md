@@ -33,7 +33,7 @@ with their requests counted there. Loughborough and West Wickham were asked for 
 | 2 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
 | 3 | Stafford | 1 | 1 | 3 | 3783 | built (9 December), live 10 December |
 | 4 | Tolworth (London) | 2 | 1 | 6 | 9241 | built (10 December), live 10 December |
-| 5 | Chadderton | 1 | 1 | 5 | 12454 | built (10 December) |
+| 5 | Chadderton | 1 | 1 | 5 | 12454 | built 10 Dec, reworked 11 Dec, on staging |
 | 6 | Aylesbury | 1 | 1 | 4 | 5864 | queued |
 | 7 | Chichester | 1 | 0 | 9 | 5295 | queued |
 | 8 | Kings Lynn | 1 | 0 | 8 | 7405 | queued |
