@@ -14,7 +14,10 @@
     "Derby Alvaston driving test route Raynesway roundabout tips instructor",
     "Derby Alvaston driving test reddit OR forum route",
     "Derby Alvaston mock test route youtube",
-    "(duckduckgo and bing returned no usable results from this machine; the pass 1 pages and driveJohnson's Derby pages were opened directly)"
+    "(duckduckgo and bing returned no usable results from this machine; the pass 1 pages and driveJohnson's Derby pages were opened directly)",
+    "routepov.com/centres/derby (the centre's page; read 2026-12-11)",
+    "fskdriving.co.uk/test-routes/: no page for Derby (the site lists Greater Manchester centres only)",
+    "YouTube search 'derby alvaston driving test route' (the listing read; every video page answered with YouTube's bot check)"
   ],
   "sources": [
     {
@@ -126,6 +129,88 @@
       "before_centre_moved": false,
       "names": [],
       "note": "Address only; silent on routes."
+    },
+    {
+      "id": "s4",
+      "kind": "route-list",
+      "author": "routepov.com (recorded test traces, centre page)",
+      "url": "https://routepov.com/centres/derby",
+      "published": "routes last updated 26 June 2026",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Fifteen GPS traces recorded on real tests from the Belmore Way centre (5.4 to 13 miles, 13 to 33 minutes), all starting and finishing at the centre. The centre page counts the roads they use: Belmore Way 15 of 15, Raynesway 15, London Road 14, Shardlow Road 8, Derby Road 7, Osmaston Road 7, Harvey Road 6, Nottingham Road 6. The individual route pages (/routes/) are closed to automated reading by the site's robots file and were not read; the counts are from the centre page only. Names no junction.",
+      "names": [
+        "Belmore Way",
+        "Raynesway",
+        "London Road",
+        "Shardlow Road",
+        "Derby Road",
+        "Osmaston Road",
+        "Harvey Road",
+        "Nottingham Road"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "video",
+      "author": "MD Driving (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=Wz03bpo8C30",
+      "published": "about 10 months before reading (YouTube search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Shardlow Rd Roundabouts X3, Towards Elvaston Castle, Into Borrowash | Derby Driving Test Route Tips' (3:56), from YouTube's search listing. The video page, description and chapters could not be read (YouTube answers this machine with its bot check). Our reading of the title: the three roundabouts on Shardlow Road south-east of Blue Peter Island (the Keldholme Lane roundabout, Snelsmoor Island and Thulston Island, where the A6 meets it), on the way towards Elvaston Castle and Borrowash. No timestamps recorded.",
+      "names": [
+        "Shardlow Road",
+        "Shardlow Road roundabouts (three)",
+        "Elvaston Castle (towards)",
+        "Borrowash"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "video",
+      "author": "MD Driving (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=7qIIBE8B7tg",
+      "published": "about 10 months before reading (YouTube search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Derby Driving Test Tip | Borrowash STOP Junction | Alvaston to Elvaston Castle to Ockbrook Route' (1:28), from YouTube's search listing; page not readable (bot check). Same publisher as s5 and s7: counted once with them. The Borrowash stop junction is 4 km east of the centre, outside any scene here.",
+      "names": [
+        "Borrowash stop junction",
+        "Elvaston Castle",
+        "Ockbrook"
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "video",
+      "author": "MD Driving (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=nvrcYDAGiOY",
+      "published": "about 9 years before reading (YouTube search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": true,
+      "note": "Title 'Blue Peter Roundabouts Heading Back to Test Centre | Derby Driving Test Tips & Advice' (2:04); page not readable (bot check). Nine years old: from before the move to Belmore Way, so not used for how routes return; it names Blue Peter Island as a test-route junction. Same publisher as s5.",
+      "names": [
+        "Blue Peter Island"
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "video",
+      "author": "YouTube search, other channels (titles only)",
+      "url": "https://www.youtube.com/results?search_query=derby+alvaston+driving+test+route",
+      "published": "listing read 2026-12-11",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Titles found and not readable beyond the listing (bot check on every video page): 'Derby Test Route 1 - recorded 7th August 2026' (Falcon Driving Tuition Derby, 29:15); 'Derby Driving Test Centre Test Routes 1', '... 2', '... 3', 'Derby 4', 'Passing route 5 at Derby test centre' (ProTeach Driving School); 'Starting your test from Derby Alvaston driving test centre (full guide)' (MD Driving, 2:49); 'Derby Test Routes - 18. Elvaston Castle Route.' (Stepping Stones Driving School); 'Alvaston driving test route 1' (Driving with taz; YouTube's auto chapters only: 'Initial roundabout', 'Following the A50', 'Leaving the dual carriageway'); 'Derby test Route 2 Alvaston' and 'DERBY Actual Test route 8' (driving l experts). No roads or timestamps could be read; the Stepping Stones title adds Elvaston Castle as a destination tests head towards.",
+      "names": [
+        "Elvaston Castle"
+      ]
     }
   ],
   "not_used": [
@@ -433,9 +518,10 @@
         "osm": "way/457945702"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Hillsway",
@@ -511,9 +597,10 @@
         "osm": "way/1456977000"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Manor Road",
@@ -602,9 +689,10 @@
         "osm": "way/113807590"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Pastures Hill",
@@ -628,9 +716,10 @@
         "osm": "way/220769511"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Shardlow Road",
@@ -641,9 +730,11 @@
         "osm": "way/457945704"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Sinfin Avenue",
@@ -851,9 +942,10 @@
         "osm": "way/183348578 (ring)"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s7"
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "note": "Roundabout where Shardlow Road, Harvey Road, Elvaston Lane and Beech Avenue meet; the lists turn between the A6 and Harvey Road here."
     },
     {
@@ -883,6 +975,91 @@
       ],
       "confidence": "likely",
       "note": "Signal junction on Harvey Road 1.3 km south-west of the centre; three lists turn into Coleman Street and back on to Harvey Road."
+    },
+    {
+      "name": "Belmore Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.90175,
+        "lon": -1.42885,
+        "osm": "way/208353132"
+      },
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "confidence": "confirmed",
+      "note": "The centre's own road: gov.uk's address ('Off Belmore Way') and 15 of 15 recorded tests."
+    },
+    {
+      "name": "Derby Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.91585,
+        "lon": -1.4056,
+        "osm": "way/151466949"
+      },
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "7 of 15 recorded tests. Placed at the A6005 Derby Road through Spondon, east of the Spondon Roundabout, the nearest Derby Road to the centre on a through route (our reading: the centre page does not say which)."
+    },
+    {
+      "name": "Nottingham Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.9192,
+        "lon": -1.4205,
+        "osm": "way/4685065"
+      },
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "6 of 15 recorded tests. The A6005 west of the Spondon Roundabout."
+    },
+    {
+      "name": "Keldholme Lane roundabout (Shardlow Road)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.888334,
+        "lon": -1.414634,
+        "osm": "way/377195834 (ring)"
+      },
+      "sources": [
+        "s5"
+      ],
+      "confidence": "likely",
+      "note": "The first of the three Shardlow Road roundabouts in s5's title (our reading). The scene's engine does not read this small roundabout as a ring (its pieces form an irregular loop), so no challenge is put here; the car is driven through it."
+    },
+    {
+      "name": "Snelsmoor Island (Shardlow Road / Snelsmoor Lane)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.885372,
+        "lon": -1.407091,
+        "osm": "way/4009119 (ring)"
+      },
+      "sources": [
+        "s5"
+      ],
+      "confidence": "likely",
+      "note": "The second of the three Shardlow Road roundabouts in s5's title (our reading)."
+    },
+    {
+      "name": "Thulston Island (Shardlow Road / A6)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.884589,
+        "lon": -1.403907,
+        "osm": "way/4009117 (ring)"
+      },
+      "sources": [
+        "s5"
+      ],
+      "confidence": "likely",
+      "note": "The third of the three Shardlow Road roundabouts in s5's title (our reading), where the A6 Alvaston Bypass meets Shardlow Road and the B5010 towards Elvaston Castle; 230 m from Snelsmoor Island."
     }
   ],
   "unmatched": [
@@ -904,6 +1081,6 @@
     "Parkway (s1, Chellaston; only Volkswagen Parkway on Pride Park matched, another road)",
     "Findern (s1: a village on the A38, over 6 km away; not a road)"
   ],
-  "summary": "0 confirmed and 51 likely roads plus 5 likely junctions, all from one route-list publisher whose lists start from the old centre on Sinfin Lane (pre-move), with one weaker lessons page; nothing first-hand. Near the Belmore Way site the lists name Raynesway and its roundabouts, Shardlow Road, Harvey Road, Boulton Lane, Crayford Road and Holbrook Road, so one route meeting the overlap rule (most of its length on named roads, 3 known junctions) looks possible; a second would have to share the only way out (Belmore Way and the Raynesway roundabouts) and use London Road or Harvey Road.",
+  "summary": "0 confirmed and 51 likely roads plus 5 likely junctions, all from one route-list publisher whose lists start from the old centre on Sinfin Lane (pre-move), with one weaker lessons page; nothing first-hand. Near the Belmore Way site the lists name Raynesway and its roundabouts, Shardlow Road, Harvey Road, Boulton Lane, Crayford Road and Holbrook Road, so one route meeting the overlap rule (most of its length on named roads, 3 known junctions) looks possible; a second would have to share the only way out (Belmore Way and the Raynesway roundabouts) and use London Road or Harvey Road. Routes 3 and 4 pass (11 December 2026): routepov.com's 15 recorded tests from Belmore Way confirm Raynesway, London Road, Shardlow Road, Harvey Road and Osmaston Road and add Belmore Way, Derby Road and Nottingham Road; MD Driving's video titles name the three Shardlow Road roundabouts towards Elvaston Castle and the Blue Peter roundabouts.",
   "to_confirm": "Where tests leave and return (which gate off Belmore Way); a first-hand source for the Alvaston site."
 }
