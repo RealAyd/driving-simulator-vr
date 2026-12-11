@@ -89,6 +89,7 @@ and cut to length. Things to know here:
 | Route 2, with traffic (pattern 4): cars coming down Broadway held the car up for 60 s waiting to turn right at the Whitegate Lane lights | Kept clear until the car is in Whitegate Lane (`quietUntil` on challenge 2) |
 | Route 2, with traffic (pattern 14), once that was kept clear: a car coming on to Broadway by Gorse Street touched the car | Broadway by Gorse Street kept clear too (challenge 2's `quiet`) |
 | Route 2, with traffic (pattern 4 and Skip ahead): a car stood at the Broadway stop line inside the Eaves Lane crossing's circle as the scene stopped | That circle made smaller, round the crossroads itself |
+| Route 1: the black car coming round the Broadgate roundabout from Gateway Crescent set off through a car parked at that road's kerb | Its first 25 m moved 1.8 m out, round the parked car |
 
 ## Still to do
 

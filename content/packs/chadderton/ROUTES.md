@@ -163,7 +163,7 @@ one rule not met: 2 of 8 at known junctions (above).
 ### Drives
 
 `CENTRE=chadderton ROUTES=chadderton-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-DRIVES2
+6 of 6 passed (11 December, 814 s): the rules; the path and every actor clear of the parked cars; driven with the right answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Examiner sentences
 
