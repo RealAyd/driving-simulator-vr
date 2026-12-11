@@ -1,0 +1,707 @@
+{
+ "centre": "Hull",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.768823,
+  "lon": -0.334294
+ },
+ "address_checked": "2026-12-11 (gov.uk)",
+ "address": "Reservoir Road, Off Clough Rd, Kingston upon Hull, Hull HU6 7PY",
+ "address_note": "gov.uk's Find a driving test centre (searched for HU6 7PY on 11 December 2026) lists Hull at Reservoir Road, Off Clough Rd, Kingston upon Hull, HU6 7PY, for car, motorcycle module 1 and 2 and ADI part 2 and 3 tests, with its map pin at 53.767706, -0.335592. postcodes.io puts HU6 7PY at 53.767909, -0.335255, the position given (53.76791, -0.33526): gov.uk's pin is near that postcode point, on the Starbucks and Greggs plot at 293 Clough Road (both tagged HU6 7PY on OpenStreetMap), not the centre itself. OpenStreetMap has no DVSA tag here. The centre (our reading of satellite imagery, Esri World Imagery, viewed, not kept): the small building with a solar-panelled roof and its marked car park on the west side of Reservoir Road at its bend, about 130 m north of Clough Road, reached by the access road (way 750468933) that meets Reservoir Road at node 7017156465 (53.768484, -0.333681), with a motorcycle manoeuvring area (mapped as driver training, way 1587537331) beside it, as a centre with module 1 tests has. routepov.com gives the same address and all twenty recorded tests use Reservoir Road; every drivingtesttips.biz route leaves 'DTC, Reservoir Rd, left Clough Rd'. Departure: the access road on to Reservoir Road, 53.768484, -0.333681, turning right for Clough Road. Return: from Reservoir Road into the access road at the same point, 53.768484, -0.333681; the drive ends in the car park (aisle way 750468934), about 53.76874, -0.33406. To confirm on site: no street-level imagery or instructor footage could be viewed here.",
+ "moved_note": "Not moved. Pass 1 noted an address at Ennerdale, Bransholme HU7 4JQ from one page as well: no DVSA centre is listed there on gov.uk today, and no 2025 or 2026 source uses it; gov.uk, routepov.com (updated August 2026) and every route list give Reservoir Road, HU6 7PY.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "gov.uk Find a driving test centre, HU6 7PY",
+  "routepov.com/centres/hull and fskdriving.co.uk/test-routes/hull (the latter has no Hull page: FSK teaches in Greater Manchester)",
+  "YouTube: \"hull driving test route\", \"hull driving test route reservoir road\", \"hull driving test centre clough road\", and three narrower searches for chapter lines",
+  "drivingtesttips.biz Hull routes 1-5, 6-10 (11-15 not found)"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Hull, Reservoir Road, Off Clough Rd, Kingston upon Hull, HU6 7PY; car, motorcycle module 1 and 2, ADI part 2 and 3 tests. Map pin 53.767706, -0.335592 (the postcode point). Names no route.",
+   "names": [
+    "Reservoir Road",
+    "Clough Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hull",
+   "published": "routes last updated 17 August 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Twenty GPS traces recorded on real tests from the centre (5.8 to 8.3 miles, 14 to 21 minutes), with the current address. The centre page counts the roads they use: Clough Road 20 of 20, Reservoir Road 20 of 20, Ferry Lane 17, Stoneferry Road 16, Beverley Road 13, Cottingham Road 10, Leads Road 10, Holderness Road 9. The individual route pages (/routes/) are closed to automated reading by the site's robots file and were not read; the counts are from the centre page only.",
+   "names": [
+    "Clough Road",
+    "Reservoir Road",
+    "Ferry Lane",
+    "Stoneferry Road",
+    "Beverley Road",
+    "Cottingham Road",
+    "Leads Road",
+    "Holderness Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Hull test routes 1 to 10)",
+   "url": "https://www.drivingtesttips.biz/hull-driving-test-routes.html",
+   "also": [
+    "https://drivingtesttips.biz/hull-driving-test-routes-6-10.html"
+   ],
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Ten free route lists, credible: every one leaves by Reservoir Road and turns left on to Clough Road, and comes back along Clough Road turning right (or, from Beverley Road, left) into Reservoir Road, matching the current site. Roads and junctions named across them (our reading): the Clough Road roundabout with Bank Side, Bank Side, the Air Street and Wincolmlee roundabout, Air Street and Sculcoates Lane to the Beverley Road lights, Beverley Road, the lights at Cottingham Road, Ferry Lane and its roundabout with Stoneferry Road, Stoneferry Road and its roundabouts, Chamberlain Road, Laburnum Avenue, James Reckitt Avenue, Holderness Road, Cleveland Street, Wincolmlee, West Carr Lane, Sutton Road and its roundabout with Holwell Road, Holwell Road. Used as evidence of roads only; no route copied.",
+   "names": [
+    "Reservoir Road",
+    "Clough Road",
+    "Bank Side",
+    "Bankside roundabout",
+    "Air Street",
+    "Sculcoates Lane",
+    "Beverley Road",
+    "Cottingham Road",
+    "Ferry Lane",
+    "Stoneferry Road",
+    "Chamberlain Road",
+    "Laburnum Avenue",
+    "James Reckitt Avenue",
+    "Holderness Road",
+    "Cleveland Street",
+    "Wincolmlee",
+    "West Carr Lane",
+    "Sutton Road",
+    "Holwell Road"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "How2Drive (YouTube, a Hull instructor's channel; titles and listing text only)",
+   "url": "https://www.youtube.com/results?search_query=hull+driving+test+route",
+   "videos": [
+    "Hull Driving Test Routes Clough Rd/Bankside Roundabout. (Jw46HYKNMRA, 4 years ago)",
+    "Hull Driving Test Routes. Turning Right from Sutton Road to Holwell Road. (UJucB51sNTM, 4 years ago; 'a common part of a route back toward test centre')",
+    "Hull Test Routes. Double Mini Roundabouts. James Reckitt Ave, Laburnum Ave and Chamberlain Road (TRV6Rym_y50, 2 years ago)",
+    "Following Signs To the A1033 (Hull Bev Rd) To Test Centre (1ek0Ms_Yr1Y, 2 years ago)",
+    "Hull Driving Test Route Num 1 Part 1 and Part 2, Route Number 2 (QA6HxxmGiZQ, udFQQCPdNg4, Pn0VuO7bFNk, 8 to 9 months ago) and Hull (Complete) Test Routes 1 to 8 (2 to 3 years ago): no roads in their titles"
+   ],
+   "published": "2022 to 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The watch pages answer this machine with YouTube's bot check, so only the titles and the listing's opening lines (YouTube search results) were read; no timestamps could be read. The titles name the Clough Road and Bank Side roundabout, the right turn from Sutton Road into Holwell Road at the Sutton Road roundabout, and the double mini-roundabouts at James Reckitt Avenue, Laburnum Avenue and Chamberlain Road.",
+   "names": [
+    "Clough Road",
+    "Bankside roundabout",
+    "Sutton Road roundabout",
+    "Sutton Road",
+    "Holwell Road",
+    "James Reckitt Avenue",
+    "Laburnum Avenue",
+    "Chamberlain Road",
+    "double mini-roundabouts (Chamberlain Road)",
+    "Beverley Road (A1033 signs)"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "AllDrivingUK (YouTube; titles and listing text only)",
+   "url": "https://www.youtube.com/results?search_query=hull+driving+test+route",
+   "videos": [
+    "Hull Driving Test - Stoneferry Corridor (including B&Q roundabout). FULL VIDEO of all 4 roundabouts (UUyy4KDYQ7w, 3 years ago; after the 2022 upgrades)",
+    "Hull Driving Test Centre - driving there from B&Q roundabout (zkmyLpRPAL4, 3 years ago; over the bridges to the centre off Clough Road)",
+    "Hull Driving Test Route: example route A, B and C (WEBQmyNXpi8, gFcAEYryCMY, cyRrfF5GdHU; 'a considered representation', no roads in the titles)"
+   ],
+   "published": "2023 to 2025",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Bot check on the watch pages: titles and listing lines only. Names the Stoneferry corridor's four roundabouts (Ferry Lane, Chamberlain Road, Holwell Road and the B&Q roundabout, our reading of the corridor) and the centre off Clough Road.",
+   "names": [
+    "Stoneferry Road roundabouts",
+    "Ferry Lane roundabout",
+    "Clough Road"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "U2pass (YouTube; titles and listing text only)",
+   "url": "https://www.youtube.com/results?search_query=hull+driving+test+route",
+   "videos": [
+    "Hull Driving Test Route 01, 02 and 03 (EU7ylJt-m-Y, DTLdTF216Is, tbrLgwBVVks, 1 year ago; route 02 'taking in Summergangs Road', route 03 following signs to Beverley and York)",
+    "Passed Driving Test Hull September 26 (6AQeb9KC7GU, 2 months ago; 'the Roebank roundabout, Kingswood')",
+    "Mock Driving Test Hull Test Centre (plExLhy9pkY, 1 year ago)"
+   ],
+   "published": "2025 to 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Bot check on the watch pages: titles and listing lines only. Summergangs Road is east of the scenes; the Roebank roundabout in Kingswood is about 4 km north, outside both scenes.",
+   "names": [
+    "Summergangs Road",
+    "Roebank roundabout (Kingswood)"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Testroute (YouTube, 4K POV videos with chapters; listing text only)",
+   "url": "https://www.youtube.com/@TestrouteUK",
+   "videos": [
+    "Hull Driving Test Route: Northern Kingston (B2am1MYakg4): chapters 0:00 Clough Road, 0:11 Ferry Lane roundabout, 1:50 a KEEP CLEAR marking",
+    "Hull Driving Test Route: Summergangs (Fuw-x2piwQY): 0:00 Reservoir Road, 0:31 Clough Road, 1:04 Ferry Lane",
+    "Hull Driving Test Route: Bransholme (e2Etc1nftjg): 0:00 Reservoir Road, 0:31 Clough Road, 1:28 Stoneferry Road",
+    "Hull Driving Test Route: Holderness (WO80abJD-xU): 0:00 Reservoir Road, 0:52 Ferry Lane bridge, 1:30 Stoneferry Road",
+    "Hull Driving Test Route: Garrison Side (Mu1GF1p9gvs): no chapters in the listing"
+   ],
+   "published": "December 2026 (4 to 5 days before reading)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Filmed from the centre (HU6 7PY), each about 2.5 minutes. The chapter lines were read from YouTube's search listing (the watch pages answer with the bot check). Possibly from the same recorded traces as routepov.com: counted once with s1.",
+   "names": [
+    "Reservoir Road",
+    "Clough Road",
+    "Ferry Lane roundabout",
+    "Ferry Lane",
+    "Stoneferry Road"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "steerclear (YouTube; title and listing text only)",
+   "url": "https://www.youtube.com/watch?v=ue8yyA6ZfFM",
+   "published": "December 2026 (7 days before reading)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "'Hull Test Routes: 3 Roundabouts and Which Lane to Use': the roundabouts most likely on Hull's test routes, the first named Clough Road / Ferry Lane, the second on the A1033 (the listing is cut off there).",
+   "names": [
+    "Ferry Lane roundabout",
+    "Clough Road",
+    "A1033"
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "Phil Harrison Driver Training (YouTube; title and listing text only)",
+   "url": "https://www.youtube.com/watch?v=lVBEjQgKCiU",
+   "published": "November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'HULL TEST ROUTE - SUTTON RD ROUNDABOUT - RIGHT 3rd EXIT': the lanes for turning right at the Sutton Road roundabout, heading back towards the test centre.",
+   "names": [
+    "Sutton Road roundabout"
+   ]
+  },
+  {
+   "id": "s9",
+   "kind": "video",
+   "author": "Wright Drive (YouTube; titles and listing text only)",
+   "url": "https://www.youtube.com/watch?v=iJEF4qz_yYs",
+   "also": [
+    "https://www.youtube.com/watch?v=xqNavA0Mk84"
+   ],
+   "published": "2022 to 2023",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Hull Test Centre Roundabouts 1': the new roundabouts round the Stoneferry corridor; 'Hull Test centre roundabouts Spiral': the spiral roundabout near Buzz bingo and Aldi (not placed: no source names its road).",
+   "names": [
+    "Stoneferry Road roundabouts",
+    "spiral roundabout near Buzz bingo and Aldi"
+   ]
+  },
+  {
+   "id": "s10",
+   "kind": "template",
+   "author": "passmefast.co.uk and myfourwheels.co.uk (centre pages)",
+   "url": "https://www.passmefast.co.uk/test-centres/practical/east-yorkshire/hull",
+   "also": [
+    "https://www.myfourwheels.co.uk/locations/newington/mock-driving-test"
+   ],
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "passmefast answers automated reading with 403 (not read). myfourwheels is a generated mock-test page naming no road (it gives the centre as Hull HU5 1NE, a slip). Not used.",
+   "names": []
+  }
+ ],
+ "places": [
+  {
+   "name": "Reservoir Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.768484,
+    "lon": -0.333681,
+    "osm": "way/24995374"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "20 of 20 recorded tests (s1); every s2 route leaves and returns by it."
+  },
+  {
+   "name": "Clough Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.767263,
+    "lon": -0.333467,
+    "osm": "way/8056824"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "20 of 20 recorded tests (s1)."
+  },
+  {
+   "name": "Ferry Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.767542,
+    "lon": -0.33099,
+    "osm": "way/8056827"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "17 of 20 (s1)."
+  },
+  {
+   "name": "Stoneferry Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.768788,
+    "lon": -0.327654,
+    "osm": "way/8056637"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s4",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "16 of 20 (s1)."
+  },
+  {
+   "name": "Beverley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.763055,
+    "lon": -0.351073,
+    "osm": "way/83912501"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "13 of 20 (s1)."
+  },
+  {
+   "name": "Cottingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.768542,
+    "lon": -0.356342,
+    "osm": "way/8056648"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "10 of 20 (s1)."
+  },
+  {
+   "name": "Leads Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.770878,
+    "lon": -0.327373,
+    "osm": "way/8064163"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "10 of 20 (s1); no other source names it."
+  },
+  {
+   "name": "Holderness Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.755517,
+    "lon": -0.310857,
+    "osm": "way/683346784"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "9 of 20 (s1); outside both scenes."
+  },
+  {
+   "name": "Bank Side",
+   "kind": "road",
+   "map": {
+    "lat": 53.767028,
+    "lon": -0.331769,
+    "osm": "way/11385660"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Air Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.760757,
+    "lon": -0.336941,
+    "osm": "way/25114925"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sculcoates Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.761889,
+    "lon": -0.342079,
+    "osm": "way/83912500"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chamberlain Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.76485,
+    "lon": -0.326454,
+    "osm": "way/11385667"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Laburnum Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.763591,
+    "lon": -0.315381,
+    "osm": "way/9650325"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "James Reckitt Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.762222,
+    "lon": -0.317208,
+    "osm": "way/679783412"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Sutton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.777973,
+    "lon": -0.32854,
+    "osm": "way/8064169"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s8"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Holwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.771426,
+    "lon": -0.328486,
+    "osm": "way/8056325"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "West Carr Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.77056,
+    "lon": -0.329038,
+    "osm": "way/23736809"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wincolmlee",
+   "kind": "road",
+   "map": {
+    "lat": 53.760377,
+    "lon": -0.336544,
+    "osm": "way/11406619"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cleveland Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.757681,
+    "lon": -0.327478,
+    "osm": "way/43644422"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Reservoir Road and Clough Road junction (left out, right back in)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.767314,
+    "lon": -0.333852,
+    "osm": "node/271729432"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "Every s2 route turns left here on to Clough Road and comes back turning right in from Clough Road (or left, from Beverley Road); the s6 chapters go Reservoir Road then Clough Road."
+  },
+  {
+   "name": "The test centre's way in and out off Reservoir Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.768482,
+    "lon": -0.333685,
+    "osm": "node/7017156465"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The car park's access road (way 750468933) meets Reservoir Road at its bend (node 7017156465): every test leaves and returns here."
+  },
+  {
+   "name": "Clough Road and Bank Side roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.767287,
+    "lon": -0.331724,
+    "osm": "way/8056823"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "s3's video title; s2 'Clough Rd roundabout right Bankside' and back 'Bankside roundabout left Clough Rd'."
+  },
+  {
+   "name": "Ferry Lane roundabout (Ferry Lane and Stoneferry Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.767655,
+    "lon": -0.327439,
+    "osm": "way/8054734"
+   },
+   "sources": [
+    "s2",
+    "s4",
+    "s6",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "s6 chapter 'Ferry Lane roundabout'; s7's first named roundabout; s2 on most routes; s4 one of the corridor's four."
+  },
+  {
+   "name": "Stoneferry Road and Chamberlain Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.764897,
+    "lon": -0.326937,
+    "osm": "way/8056638"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "s2 'Stoneferry Rd roundabout left Chamberlain Rd'; s3 names Chamberlain Road; s4's corridor."
+  },
+  {
+   "name": "Holwell Road, Leads Road and West Carr Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.770664,
+    "lon": -0.328001,
+    "osm": "way/8056324"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "s2 'Holwell Rd roundabout ahead Stoneferry'; one of s4's corridor roundabouts by our reading (s4's title names only the B&Q one): counted likely."
+  },
+  {
+   "name": "Sutton Road and Holwell Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.7783,
+    "lon": -0.329217,
+    "osm": "way/8054733"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s8"
+   ],
+   "confidence": "confirmed",
+   "note": "s3 'Turning right from Sutton Road to Holwell Road' (a common way back to the centre); s8 'Sutton Rd roundabout, right 3rd exit, back toward the test centre'; s2 route 1."
+  },
+  {
+   "name": "Chamberlain Road, James Reckitt Avenue and Laburnum Avenue double mini-roundabouts",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.764089,
+    "lon": -0.316617,
+    "osm": "node/75420073"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "s3's title; s2 'Double mini roundabout'."
+  },
+  {
+   "name": "Bank Side, Air Street and Wincolmlee mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.76072,
+    "lon": -0.336284,
+    "osm": "node/75408218"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2 'Wincolmlee roundabout ahead Bankside' and 'Sculcoates Lane / Air St roundabout left Bankside': mapped as a mini-roundabout."
+  },
+  {
+   "name": "Sculcoates Lane lights at Beverley Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.761627,
+    "lon": -0.350145,
+    "osm": "node/75408268"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2 'Air St / Sculcoates Lane T/L right Beverley Rd'."
+  },
+  {
+   "name": "Beverley Road, Clough Road and Cottingham Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.768428,
+    "lon": -0.353777,
+    "osm": "node/48763497"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "s2 'Beverley Rd T/L left Cottingham Rd' and 'Beverley Rd left T/L Clough Rd'; s3 following the A1033 (Beverley Road) signs back to the centre."
+  }
+ ],
+ "unmatched": [
+  "spiral roundabout near Buzz bingo and Aldi (s9: no road named)",
+  "Roebank roundabout, Kingswood (s5: about 4 km north, outside the scenes)",
+  "Summergangs Road (s5: east of the scenes)",
+  "Garrison Side (s6: south-east, outside the scenes)"
+ ],
+ "summary": "14 confirmed and 5 likely roads; 6 confirmed and 4 likely junctions. The recorded tests leave by Reservoir Road and Clough Road and use Ferry Lane, Stoneferry Road and Beverley Road most: two routes meeting the overlap rule look possible, one east and north over the Stoneferry corridor and one west by Bank Side and Beverley Road."
+}
