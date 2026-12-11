@@ -1,0 +1,497 @@
+{
+ "centre": "Bristol (Avonmouth)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.516635,
+  "lon": -2.679166
+ },
+ "address_checked": "2026-12-11 (gov.uk); site checked on satellite imagery 2026-12-11",
+ "address": "Unit M6, Cabot Park, Merebank Road, Avonmouth, BS11 8AQ",
+ "address_note": "gov.uk's Find a driving test centre (searched for BS11 8AQ on 11 December 2026) lists Bristol (Avonmouth) at Unit M6, Cabot Park, Merebank Road, Avonmouth, BS11 8AQ, for car and ADI part 3 tests, with its map pin at 51.516477, -2.683203. Matched by routepov.com, Veygo, intensivelessons.co.uk, drivingtesttips.biz and 2nd2none's centre page (Merebank Road, BS11 8AQ). postcodes.io puts BS11 8AQ at 51.516372, -2.681255, the position given. On satellite imagery (Esri World Imagery, viewed, not kept) gov.uk's pin falls on trees west of Merebank Road and the postcode point on a storage yard's warehouse; the DVSA site is the one 180 m north-east of the postcode point, on the north-west side of Merebank Road: a large building with lorry test lanes, a marked yard with a painted turning circle, a curved office building, and a car park south of it, inside a one-way system with arrows and stop markings, which matches 2nd2none's warning about the stop signs on the one-way system inside the test centre (s2). OpenStreetMap does not tag the centre; its ways there are unnamed service roads: the two-way way in and out off Merebank Road (way 549393298), the one-way way in to the yard's circle (way 549393300), the circle (way 549393299), the one-way loop round the large building back out (ways 549393301, 549393302), and the road down the west side of the office to the car park (way 549393303, parking aisles 549393304 and 549393305). Departure and return: where way 549393298 meets Merebank Road, 51.516633, -2.679166. Cars are taken to start in the car park south of the office (our reading: candidates' cars; to confirm on site). No street-level imagery could be viewed; the YouTube videos could not be watched.",
+ "moved_note": "Not moved. 2nd2none notes that the site is shared with DVSA's vehicle testing and took over car tests from the closed Southmead centre; Southmead's old route lists (drivingtesttips.biz) are about the old site and are not used.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Avonmouth driving test centre routes Kings Weston Lane Long Cross roundabout tips\" (web search)",
+  "\"Avonmouth driving test route\" (YouTube search: titles and snippets)",
+  "routepov.com/centres/bristol-avonmouth",
+  "fskdriving.co.uk/test-routes (the list of FSK's centres)"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Unit M6, Cabot Park, Merebank Road. Names no route.",
+   "names": [
+    "Merebank Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bristol-avonmouth",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "25 GPS traces recorded on real tests from the centre (6.6 to 16 miles, 17 to 40 minutes). The centre page counts the roads they use: Kings Weston Lane 25 of 25, Kings Weston Road 25, Merebank Road 25, Long Cross 16, Shirehampton Road 15, Henbury Road 13, Lower High Street 13, High Street 12. The route pages (/routes/) are closed to automated reading by the site's robots file and were not read; the counts are from the centre page only.",
+   "names": [
+    "Kings Weston Lane",
+    "Kings Weston Road",
+    "Merebank Road",
+    "Long Cross",
+    "Shirehampton Road",
+    "Henbury Road",
+    "Lower High Street",
+    "High Street"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "2nd2none Driving School (centre page)",
+   "url": "https://2nd2nonedrivingschool.co.uk/avonmouth-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The current address (Merebank Road, BS11 8AQ). Test routes take in the larger roundabouts at Avonmouth, 'St Andrews Way', St Brendans and Portway, and some the busy roundabout at Henbury and Crow Lane. Warns of the stop markings on the test centre's one-way system on the way out. 'St Andrews Way' is read as the St Andrews roundabout on Saint Andrews Road (no road of that name on the map; our reading).",
+   "names": [
+    "St Andrews roundabout",
+    "St Brendans Roundabout",
+    "Portway Roundabout",
+    "Avonmouth roundabouts",
+    "Henbury, Crow Lane roundabout",
+    "the test centre's one-way system"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "template",
+   "author": "drivingtesttips.biz (centre guide)",
+   "url": "https://www.drivingtesttips.biz/driving-test-centres/avonmouth-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "The current address. General: busy multi-lane roundabouts, dual carriageway, crossroads; no route lists for Avonmouth. A learner's review on the page: tests come in on 40 mph roads and leave by a similar way where the limit is 30 mph (Merebank Road is 30 mph; Kings Weston Lane 40 mph on the map). Weaker: names count as likely at most.",
+   "names": [
+    "multi-lane roundabouts"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "Drive53 (a driving school's channel)",
+   "url": "https://www.youtube.com/watch?v=YLHHqmL88Fs",
+   "published": "about 2 years before reading",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'St Andrews Roundabout Tips and Tricks! (Avonmouth Driving Test)' and its search snippet (YouTube search results). The video page, description and chapters could not be read: YouTube answered this machine with 'too many requests'. No timestamps recorded; not watched.",
+   "names": [
+    "St Andrews roundabout"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Top Hat Driving School (channel)",
+   "url": "https://www.youtube.com/watch?v=mnHYrJTeVFY",
+   "published": "about 4 years before reading",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Driving the Avonmouth roundabouts'; snippet: an instructor drives three major roundabouts commonly used on test routes from the Avonmouth centre. Which three is cut off in the snippet; the page could not be read (too many requests). No timestamps.",
+   "names": [
+    "Avonmouth roundabouts"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Navigator Driver Training (channel)",
+   "url": "https://www.youtube.com/watch?v=ffRcBoVtduk",
+   "published": "about 6 months before reading",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Avonmouth Driving Test Route EXPOSED (Shirehampton)': a test route through Shirehampton. Page not readable (too many requests); no road names beyond the title, no timestamps.",
+   "names": [
+    "Shirehampton"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Eversafe Driving School and A&M School of Motoring (channels)",
+   "url": "https://www.youtube.com/results?search_query=Avonmouth+driving+test+route",
+   "published": "2024 to 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles only: Eversafe's 'Avonmouth Driving Test Route' series (routes 1, 2, 3, 7 and 8 and a full dashcam test, 10 to 23 minutes each) and A&M's 'Avonmouth Bristol Driving Test Route 2025' (34 minutes). Their snippets name no road; pages not readable (too many requests). Recorded so the owner can check them by eye.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/bristol-avonmouth",
+   "why": "no such page (404): FSK Driving's practice routes are all round Greater Manchester centres"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/bristol/bristol-avonmouth",
+   "why": "refuses automated reading (empty page)"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Bristol/Bristol-Avonmouth",
+   "why": "a route page with no routes listed; its centre page gives Merebank Road"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/bristol-avonmouth/",
+   "why": "the current address only, no roads"
+  },
+  {
+   "url": "https://just-drive.co.uk/?p=21972",
+   "why": "no roads"
+  },
+  {
+   "url": "https://payhip.com/b/ouACy",
+   "why": "paid route list: never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/bristol-avonmouth-driving-test-routes",
+   "why": "paid route list: never used"
+  },
+  {
+   "url": "https://drivingtesttips.biz/bristol-southmead-driving-test-routes-5-8.html",
+   "why": "routes from the closed Southmead centre: another site"
+  }
+ ],
+ "places": [
+  {
+   "name": "Merebank Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5166333,
+    "lon": -2.6791656,
+    "osm": "way/22649791"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road (30 mph): every recorded test (s1, 25 of 25) uses it. South-west to its T junction with Kings Weston Lane, north-east to the Cabot Park roundabout (Poplar Way)."
+  },
+  {
+   "name": "Kings Weston Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5144093,
+    "lon": -2.6855012,
+    "osm": "way/1508570668"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "25 of 25 recorded tests (s1), one source. 40 mph: west from Merebank Road to the Saint Andrews Road lights, south-east under the M5 and M49 to the Long Cross roundabout in Lawrence Weston, and on to Kings Weston Road."
+  },
+  {
+   "name": "Kings Weston Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.4922082,
+    "lon": -2.6571306,
+    "osm": "way/154493737"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "B4057: 25 of 25 recorded tests (s1). Kings Weston Lane ends on it; it runs north-east towards Henbury and south to Shirehampton Road."
+  },
+  {
+   "name": "Long Cross",
+   "kind": "road",
+   "map": {
+    "lat": 51.4953062,
+    "lon": -2.6722448,
+    "osm": "way/4355554"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "16 of 25 recorded tests (s1). Through Lawrence Weston, across Kings Weston Lane at the Long Cross roundabout; its south-west end runs into Kings Weston Avenue to the Shirehampton lights."
+  },
+  {
+   "name": "Shirehampton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.4907624,
+    "lon": -2.6656859,
+    "osm": "way/105728411"
+   },
+   "sources": [
+    "s1",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "B4054: 15 of 25 recorded tests (s1); s6's route is through Shirehampton. From Kings Weston Road west as Park Hill to Shirehampton."
+  },
+  {
+   "name": "Henbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5061561,
+    "lon": -2.6341805,
+    "osm": "way/366048023"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "13 of 25 (s1), with s2's Henbury and Crow Lane roundabout. About 3 km east: beyond these routes."
+  },
+  {
+   "name": "Lower High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.4944972,
+    "lon": -2.6823206,
+    "osm": "way/4355555"
+   },
+   "sources": [
+    "s1",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "B4054 in Shirehampton: 13 of 25 (s1); s6 (Shirehampton). The lights where it meets Kings Weston Avenue and Meadow Grove are on it."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.4897373,
+    "lon": -2.6775135,
+    "osm": "way/267305023"
+   },
+   "sources": [
+    "s1",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "Shirehampton's High Street (B4054, 20 mph, a zebra crossing): 12 of 25 (s1); s6."
+  },
+  {
+   "name": "Park Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.4892326,
+    "lon": -2.6698066,
+    "osm": "way/356854171"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The B4054 between Shirehampton Road and High Street: Shirehampton Road and High Street are on 12 to 15 recorded tests and the only way between them is this one (our reading, s1)."
+  },
+  {
+   "name": "Portway",
+   "kind": "road",
+   "map": {
+    "lat": 51.4967845,
+    "lon": -2.6898739,
+    "osm": "way/4002780"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "A4: s2 names its roundabout (the Portway Roundabout)."
+  },
+  {
+   "name": "Saint Andrews Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5020992,
+    "lon": -2.6978968,
+    "osm": "way/98635254"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The St Andrews roundabout is on it (s2 'St Andrews Way', s4); Kings Weston Lane's west end meets it at lights."
+  },
+  {
+   "name": "Avonmouth Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.5024493,
+    "lon": -2.6831707,
+    "osm": "way/27377350"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the St Brendans Roundabout (s2) east to Kings Weston Lane."
+  },
+  {
+   "name": "Kings Weston Lane and Saint Andrews Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.51546,
+    "lon": -2.693375,
+    "osm": "node/11649234980"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Kings Weston Lane's west end at lights, with signal crossings. On Kings Weston Lane (25 of 25, s1); whether tests use this end is our reading."
+  },
+  {
+   "name": "Merebank Road and Kings Weston Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 51.514218,
+    "lon": -2.683612
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Merebank Road's T junction with Kings Weston Lane (split by an island): every recorded test uses both roads (s1), so every test turns here."
+  },
+  {
+   "name": "Long Cross roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.498933,
+    "lon": -2.664976,
+    "osm": "way/4067427"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Kings Weston Lane crosses Long Cross at a roundabout: on Kings Weston Lane (25 of 25) and Long Cross (16 of 25), s1 (our reading)."
+  },
+  {
+   "name": "Kings Weston Lane and Kings Weston Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.49255,
+    "lon": -2.65745
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Kings Weston Lane's south end on Kings Weston Road: both roads on 25 of 25 recorded tests (s1)."
+  },
+  {
+   "name": "Shirehampton lights (Lower High Street, Kings Weston Avenue, Meadow Grove)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.493882,
+    "lon": -2.681814,
+    "osm": "node/2804948801"
+   },
+   "sources": [
+    "s1",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "Lights with signal crossings where Long Cross's line (Kings Weston Avenue) meets Lower High Street: Lower High Street on 13 of 25 (s1), Shirehampton (s6)."
+  },
+  {
+   "name": "High Street zebra crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.489649,
+    "lon": -2.677353,
+    "osm": "node/1217529228"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A zebra crossing on Shirehampton's High Street (12 of 25, s1)."
+  },
+  {
+   "name": "St Andrews roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.50356,
+    "lon": -2.698,
+    "osm": "way/3730660"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "A small signal-controlled gyratory where Saint Andrews Road, King Road Avenue, McLaren Road and Crowley Way meet."
+  },
+  {
+   "name": "St Brendans Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.502119,
+    "lon": -2.6921,
+    "osm": "way/3730645"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Signal-controlled, where Avonmouth Way, Crowley Way and Bristow Broadway (A4) meet."
+  },
+  {
+   "name": "Portway Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.498084,
+    "lon": -2.6904,
+    "osm": "way/3730644"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Signal-controlled, at the M5's junction 18 with the Portway (A4) and Avonmouth Road."
+  },
+  {
+   "name": "Henbury and Crow Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.5082159,
+    "lon": -2.6237943,
+    "osm": "way/1384055537"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2's 'busy roundabout at Henbury Crow Lane': about 4 km east, beyond these routes."
+  }
+ ],
+ "unmatched": [
+  "'St Andrews Way' (s2; no road by that name: read as the St Andrews roundabout on Saint Andrews Road)",
+  "'Avonmouth' roundabouts (s2, s5; which ones is not said: Avonmouth has the St Andrews, St Brendans and Portway roundabouts, all named separately by s2)"
+ ],
+ "summary": "routepov.com's 25 recorded test traces (Kings Weston Lane, Kings Weston Road and Merebank Road 25 of 25, Long Cross 16, Shirehampton Road 15, Henbury Road 13, Lower High Street 13, High Street 12) and 2nd2none's instructor page (the St Andrews, St Brendans, Portway and Henbury roundabouts; the stop markings on the way out) are the main evidence; the YouTube videos could be listed by title only. 5 confirmed and 7 likely roads, 2 confirmed and 7 likely junctions. Two routes meeting the overlap rule look possible: one south-east by Kings Weston Lane, the Long Cross roundabout, Kings Weston Road, Shirehampton Road and Shirehampton's High Street, back by Long Cross; one west by Kings Weston Lane's Saint Andrews Road end and the Avonmouth roundabouts, back by Avonmouth Way."
+}
