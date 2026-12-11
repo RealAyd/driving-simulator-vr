@@ -1,0 +1,368 @@
+{
+ "centre": "Camborne",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.223359,
+  "lon": -5.267892
+ },
+ "address_checked": "2026-12-11 (gov.uk)",
+ "address": "Carn Brea Hubb, Carn Brea, Station Road, Pool, Redruth, Cornwall TR15 3QS (car tests); the main centre, Wilson Way, Redruth TR15 3RP, keeps motorcycle module 1 and 2 tests",
+ "address_note": "gov.uk's Find a driving test centre (searched for TR15 3QS on 11 December 2026) lists Camborne at Carn Brea Hubb, Carn Brea, Station Road, Pool, Redruth, Cornwall TR15 3QS, for car, motorcycle, lorry and bus and ADI tests, with a map pin at 50.224012, -5.267046 (postcodes.io puts TR15 3QS at 50.224086, -5.267034: the pin is the postcode point, on Carn Brea Leisure Centre). Its note: all car, LGV, ADI and standard check tests are taken from Carn Brea Hubb; motorcycle module 1 and 2 tests are still taken from the main centre, Camborne Driving Test Centre, Wilson Way, Redruth TR15 3RP; candidates are to park on the road opposite Carn Brea Hubb, not in the leisure centre car park or outside the Hubb. The position given (50.22409, -5.26703) is the same postcode point. OpenStreetMap has 'The Hub Club' (way 1544216475, building, office) on the east side of Station Road at 50.223622, -5.267675, with a mapper's note that it is currently used for driving tests and that test cars park outside EFGI Church (Pool Market), on the west side of Station Road. Satellite imagery (Esri World Imagery, viewed, not kept) shows the small building by the leisure centre's car park on the east side of Station Road, and cars parked along the unnamed road in front of Pool Market (way 36992051), which meets Station Road opposite that car park's entrance. Departure and return are taken as that road: the car starts parked on it outside Pool Market (50.223180, -5.268950) and leaves on to Station Road at 50.223360, -5.267892; it comes back in from Station Road the same way. No street-level imagery or instructor footage could be viewed here (YouTube's video pages answer this machine with a bot check), so where tests wait to leave is to confirm on site.",
+ "moved_note": "Car tests moved from the main centre on Wilson Way (OpenStreetMap: 'DVSA Driving Test & Enforcement Centre', node 14046339201, TR15 3RP, 50.226993, -5.266097) to Carn Brea Hubb, 410 m south-west, Wilson Way staying for motorcycles. gov.uk does not date the change. Pass 1 noted a Trevenson Road, Camborne TR14 0PT address from one page: no current source gives it, and gov.uk does not. The drivingtesttips.biz route lists (and intensivelessons.co.uk's copy) start and finish at the Wilson Way centre and describe a road layout older than today's Wilson Way link road and the signals at the Trevenson Road junction: they count for roads and junctions further out, not for how routes leave and return. routepov.com's traces (recorded February and September 2026) are from the Hubb.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "gov.uk Find a driving test centre, TR15 3QS",
+  "routepov.com/centres/camborne (the owner's standard, point 1)",
+  "fskdriving.co.uk/test-routes (the owner's standard, point 1)",
+  "YouTube search: camborne driving test route"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): car tests from Carn Brea Hubb, Station Road, Pool; motorcycle tests from Wilson Way; candidates park on the road opposite the Hubb. Names no route.",
+   "names": [
+    "Station Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/camborne",
+   "published": "routes last updated 12 September 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "29 GPS traces recorded on real tests from the centre (5.3 to 15 miles, 13 to 38 minutes). The centre page counts the roads they use: Wilson Way 29 of 29, Agar Road 25, Fore Street 25, Barncoose Terrace 20, Dudnance Lane 20, Church Road 18, Pendarves Street 18, Kerrier Way 17. The individual route pages (/routes/) are closed to automated reading by the site's robots file: not used; the counts are from the centre page only.",
+   "names": [
+    "Wilson Way",
+    "Agar Road",
+    "Fore Street",
+    "Barncoose Terrace",
+    "Dudnance Lane",
+    "Church Road",
+    "Pendarves Street",
+    "Kerrier Way"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (route lists 1 to 10, and two 'new' routes dated 2016)",
+   "url": "https://drivingtesttips.biz/camborne-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/camborne-driving-test-routes-6-10.html",
+    "https://drivingtesttips.biz/driving-test-routes/camborne-driving-test-routes-new.html",
+    "https://intensivelessons.co.uk/driving-test-routes/Cornwall/Camborne"
+   ],
+   "published": "undated lists, two added 2016",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Old DVSA route lists from the Wilson Way centre, on a layout older than today's (Wilson Way to Barncoose was then a different road; the Trevenson Road junction was a roundabout). intensivelessons.co.uk repeats the same lists word for word: counted once. Near the Hubb they name: Carn Brea Lane and its roundabout, the Carn Brea Avenue mini-roundabout into Station Road, Station Road and Dudnance Lane, the Pool mini-roundabouts (Fore Street, Trevenson Road, Church Road), Agar Road and Barncoose Terrace with the lights there and the roundabout beyond, the crossroads into Druid's Road and its lights at Agar Road, Trevenson Road to the junction with East Hill and Pendarves Street, Chapel Road, Highburrow Lane. Further out: Redruth, Camborne town, Tolvaddon, the A30 and Avers roundabout. Read for names only; no route is copied.",
+   "names": [
+    "Wilson Way",
+    "Carn Brea Lane",
+    "Station Road",
+    "Dudnance Lane",
+    "Agar Road",
+    "Barncoose Terrace",
+    "Druid's Road",
+    "Fore Street",
+    "Trevenson Road",
+    "Church Road",
+    "East Hill",
+    "Pendarves Street",
+    "Chapel Road",
+    "Highburrow Lane",
+    "Carn Brea Lane roundabout",
+    "Carn Brea Avenue mini-roundabout",
+    "Pool mini-roundabouts",
+    "Druid's Road crossroads",
+    "Agar Road lights (Druid's Road)",
+    "Barncoose Terrace lights",
+    "Barncoose roundabout",
+    "Trevenson Road and East Hill junction"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Different Point Of View (an instructor's channel, @LeewilliamsADI)",
+   "url": "https://www.youtube.com/watch?v=YFWSfrCat7k",
+   "also": [
+    "https://www.youtube.com/watch?v=za7XeLFCBdk",
+    "https://www.youtube.com/watch?v=s8TxAQq6Jg4"
+   ],
+   "published": "about a year before reading",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles 'Camborne test route 1' (39:41), 'Camborne test route 2' (49:53) and 'Camborne test centre' (13:02), from YouTube's search results and oEmbed. The search result's line for route 1 names the A3047, Illogan, the A30, Avers and Redruth town centre; route 2's says bicycles and slip roads. The video pages, descriptions and chapters could not be read (YouTube's bot check): no timestamps recorded, the videos were not watched.",
+   "names": [
+    "A3047",
+    "Illogan",
+    "A30",
+    "Avers roundabout",
+    "Redruth town centre"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "map",
+   "author": "OpenStreetMap (a mapper's note on 'The Hub Club', way 1544216475)",
+   "url": "https://www.openstreetmap.org/way/1544216475",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "The building on the east side of Station Road is noted as currently used for driving tests, with test cars parking outside EFGI Church (Pool Market), across Station Road. Used, with gov.uk's parking note and satellite imagery, for where the drive starts and finishes.",
+   "names": [
+    "Station Road",
+    "Pool Market"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/camborne",
+   "why": "no Camborne page (404): FSK Driving's practice routes cover Greater Manchester centres only"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Cornwall/Camborne",
+   "why": "the centre page gives the old Wilson Way address only; its route page is a copy of s2"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/camborne/mock-driving-test",
+   "why": "mock test advert: no road named"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/camborne",
+   "why": "page not found (404)"
+  },
+  {
+   "url": "https://routepov.com/routes/",
+   "why": "the individual route pages are closed to automated reading by the site's robots file"
+  },
+  {
+   "url": "https://payhip.com/b/oX3sa",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {"lat": 50.223738, "lon": -5.267961, "osm": "way/149817851"},
+   "sources": ["s0", "s2", "s4"],
+   "confidence": "confirmed",
+   "note": "The centre's road, Pool's main street from the Pool mini-roundabouts south to the Dudnance Lane lights. The Hubb is on its east side, the road where test cars park on its west."
+  },
+  {
+   "name": "Wilson Way",
+   "kind": "road",
+   "map": {"lat": 50.227417, "lon": -5.255348, "osm": "way/39216313"},
+   "sources": ["s1", "s2", "s3"],
+   "confidence": "confirmed",
+   "note": "The A3047 from the Carn Brea Lane roundabout east past the Druid's Road lights to the Barncoose roundabout (s3 names the A3047). s1: on 29 of 29 recorded tests. The old Wilson Way, past the main centre north to Agar Road, keeps the name."
+  },
+  {
+   "name": "Agar Road",
+   "kind": "road",
+   "map": {"lat": 50.228426, "lon": -5.263621, "osm": "way/86700826"},
+   "sources": ["s1", "s2"],
+   "confidence": "confirmed",
+   "note": "From Fore Street east past the Druid's Road lights to Barncoose Terrace. s1: 25 of 29."
+  },
+  {
+   "name": "Fore Street",
+   "kind": "road",
+   "map": {"lat": 50.22782, "lon": -5.267674, "osm": "way/86700819"},
+   "sources": ["s1", "s2"],
+   "confidence": "confirmed",
+   "note": "Pool's Fore Street, from the Pool mini-roundabouts east to Agar Road (the nearest Fore Street; Redruth and Camborne have one each, further out). s1: 25 of 29."
+  },
+  {
+   "name": "Barncoose Terrace",
+   "kind": "road",
+   "map": {"lat": 50.230201, "lon": -5.250062, "osm": "way/86700782"},
+   "sources": ["s1", "s2"],
+   "confidence": "confirmed",
+   "note": "Agar Road's continuation east to the Barncoose lights, and the A3047 on towards Redruth. s1: 20 of 29."
+  },
+  {
+   "name": "Dudnance Lane",
+   "kind": "road",
+   "map": {"lat": 50.222916, "lon": -5.264116, "osm": "way/337004234"},
+   "sources": ["s1", "s2", "s3"],
+   "confidence": "confirmed",
+   "note": "The A3047 from the Carn Brea Lane roundabout south-west to the Station Road lights, then north-west past the Kerrier Way lights to the Trevenson Road junction. s1: 20 of 29."
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {"lat": 50.228283, "lon": -5.270079, "osm": "way/132354973"},
+   "sources": ["s1", "s2"],
+   "confidence": "confirmed",
+   "note": "North-west from the Pool mini-roundabouts towards Illogan. s1: 18 of 29."
+  },
+  {
+   "name": "Pendarves Street",
+   "kind": "road",
+   "map": {"lat": 50.221587, "lon": -5.284046, "osm": "way/109063061"},
+   "sources": ["s1", "s2"],
+   "confidence": "confirmed",
+   "note": "East Hill's continuation south-west through Tuckingmill towards Camborne. s1: 18 of 29."
+  },
+  {
+   "name": "Kerrier Way",
+   "kind": "road",
+   "map": {"lat": 50.222065, "lon": -5.27794, "osm": "way/387509911"},
+   "sources": ["s1", "s3"],
+   "confidence": "confirmed",
+   "note": "The A3047 from the Dudnance Lane lights south-west to the Dolcoath roundabout and Camborne (s3 names the A3047). s1: 17 of 29."
+  },
+  {
+   "name": "Trevenson Road",
+   "kind": "road",
+   "map": {"lat": 50.226812, "lon": -5.272615, "osm": "way/25712820"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "From the Pool mini-roundabouts west to the junction with Tolvaddon Road, Dudnance Lane and East Hill."
+  },
+  {
+   "name": "East Hill",
+   "kind": "road",
+   "map": {"lat": 50.223951, "lon": -5.28053, "osm": "way/149817860"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "From the Trevenson Road junction south-west into Pendarves Street (s2 names them together)."
+  },
+  {
+   "name": "Carn Brea Lane",
+   "kind": "road",
+   "map": {"lat": 50.225862, "lon": -5.266589, "osm": "way/1513140497"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "From the Carn Brea Avenue mini-roundabout on Station Road north-east to the Carn Brea Lane roundabout."
+  },
+  {
+   "name": "Druid's Road",
+   "kind": "road",
+   "map": {"lat": 50.227708, "lon": -5.256702, "osm": "way/86700775"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Links Wilson Way and Agar Road, with lights at each end."
+  },
+  {
+   "name": "Chapel Road",
+   "kind": "road",
+   "map": {"lat": 50.219266, "lon": -5.279315, "osm": "way/864217988"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Tuckingmill's Chapel Road, from Pendarves Street south across Kerrier Way to Dolcoath Road."
+  },
+  {
+   "name": "Barncoose Avenue",
+   "kind": "road",
+   "map": {"lat": 50.22964, "lon": -5.247302, "osm": "way/512989493"},
+   "sources": ["s3"],
+   "confidence": "likely",
+   "note": "The A3047's short link from the Barncoose roundabout north to the Barncoose lights (s3 names the A3047)."
+  },
+  {
+   "name": "Highburrow Lane",
+   "kind": "road",
+   "map": {"lat": 50.224719, "lon": -5.260972, "osm": "way/59202918"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Off Wilson Way east of the Carn Brea Lane roundabout. Not on these routes."
+  },
+  {
+   "name": "Carn Brea Lane roundabout",
+   "kind": "roundabout",
+   "map": {"lat": 50.22539, "lon": -5.26377, "osm": "way/92445750"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Wilson Way (east and north), Dudnance Lane and Carn Brea Lane. s2's lists go round it between Dudnance Lane and Carn Brea Lane."
+  },
+  {
+   "name": "Carn Brea Avenue mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {"lat": 50.224271, "lon": -5.268013, "osm": "node/458445702"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Station Road and Carn Brea Avenue, 100 m north of the centre (s2: 'mini roundabout' between Carn Brea Lane and Station Road)."
+  },
+  {
+   "name": "Pool mini-roundabouts",
+   "kind": "mini-roundabout",
+   "map": {"lat": 50.227325, "lon": -5.26861, "osm": "node/280355835"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "A pair: Station Road, Fore Street and Trevenson Road at the first (node 280355835), Church Road at the second (node 1456098919). s2: 'mini roundabouts ahead / right / left' between Station Road, Fore Street, Trevenson Road and Church Road. Fore Street and Church Road are on 25 and 18 of s1's traces."
+  },
+  {
+   "name": "Druid's Road crossroads (Wilson Way lights)",
+   "kind": "traffic-lights",
+   "map": {"lat": 50.22721, "lon": -5.256101, "osm": "node/8033116376"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Wilson Way and Druid's Road at signals, with signal crossings on each arm. s2: 'Wilson Way, crossroads left, Druid's Road'."
+  },
+  {
+   "name": "Agar Road lights (Druid's Road and Wheal Fortune Lane)",
+   "kind": "traffic-lights",
+   "map": {"lat": 50.228832, "lon": -5.257295, "osm": "node/282329213"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "s2: 'Druid's Road, T/L right, Agar Road' and the reverse."
+  },
+  {
+   "name": "Barncoose Terrace lights",
+   "kind": "traffic-lights",
+   "map": {"lat": 50.230461, "lon": -5.246788, "osm": "node/7884258000"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Barncoose Terrace, Barncoose Avenue and Lower Barncoose at signals. s2: 'Barncoose Terrace / Agar Road, T/L ahead'."
+  },
+  {
+   "name": "Barncoose roundabout",
+   "kind": "roundabout",
+   "map": {"lat": 50.22896, "lon": -5.24764, "osm": "way/39216304"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Wilson Way, Barncoose Avenue and the hospital's road. s2: 'T/L ahead, roundabout ahead' from Barncoose Terrace."
+  },
+  {
+   "name": "Trevenson Road and East Hill junction",
+   "kind": "traffic-lights",
+   "map": {"lat": 50.225342, "lon": -5.277182, "osm": "node/6799995970"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Trevenson Road, Tolvaddon Road, Dudnance Lane and East Hill, now at signals with signal crossings on each arm. s2's lists ('roundabout ahead' from Trevenson Road to East Hill and Pendarves Street) are from when it was a roundabout: the place is the same, the layout has changed."
+  },
+  {
+   "name": "Dudnance Lane and Station Road lights",
+   "kind": "traffic-lights",
+   "map": {"lat": 50.221072, "lon": -5.268787, "osm": "node/8944860824"},
+   "sources": ["s2"],
+   "confidence": "likely",
+   "note": "Dudnance Lane, Station Road and Tincroft Road at signals, with a signal crossing on Dudnance Lane's west arm. s2's lists run 'Station Road / Dudnance Lane' through it (our reading)."
+  }
+ ],
+ "unmatched": [
+  "Trevenson Lane (s2; a misspelling of Trevenson Road, or the road towards the A30 at Tolvaddon; read as Trevenson Road)",
+  "Redruth By-Pass, Mount Ambrose, Sandy Lane, School Lane, Blowinghouse Hill, Station Hill (s2; Redruth, 2 to 4 km east, beyond these routes)",
+  "Avers roundabout, A30 (s2, s3; 3 km and more north-east and north, beyond these routes)",
+  "Illogan, Tolvaddon, Tehidy Road, Weeth Road, South Terrace (s2, s3; north and west, beyond these routes)"
+ ],
+ "summary": "Checked 11 December 2026. Car tests are taken from Carn Brea Hubb on Station Road, Pool (gov.uk), 410 m from the Wilson Way centre, which keeps motorcycle tests; cars park on the road outside Pool Market opposite the Hubb. routepov.com's 29 recorded traces count Wilson Way 29/29, Agar Road and Fore Street 25, Barncoose Terrace and Dudnance Lane 20, Church Road and Pendarves Street 18, Kerrier Way 17; drivingtesttips.biz's older lists (from Wilson Way, an older layout) name the junctions near the Hubb. 9 confirmed and 7 likely roads, 9 likely junctions. Two routes meeting the overlap rule are possible: one east by Dudnance Lane, Wilson Way, Barncoose and Agar Road; one west by Trevenson Road, East Hill, Chapel Road, Kerrier Way and Dudnance Lane."
+}

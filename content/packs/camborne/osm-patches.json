@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 36992051,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The unnamed road in front of Pool Market and EFGI Church on the west side of Station Road (way 36992051), opposite Carn Brea Hubb: gov.uk tells candidates to park on the road opposite the Hubb, and OpenStreetMap's note on the Hub Club (way 1544216475) says test cars park outside EFGI Church (Pool Market). Named so the planner can turn into it and the car can start and finish there (the owner's decision, 21 November 2026). It runs on south-west to Dudnance Lane; no route drives that far along it."
+ }
+]
