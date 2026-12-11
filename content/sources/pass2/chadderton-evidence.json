@@ -5,16 +5,17 @@
   "lat": 53.530377,
   "lon": -2.168512
  },
- "address_checked": "2026-12-10",
+ "address_checked": "2026-12-10 (gov.uk); site rechecked 2026-12-11",
  "address": "9 Broadgate, Broadway Business Park, Chadderton, Oldham OL9 9XA",
- "address_note": "gov.uk's Find a driving test centre (searched for OL9 9XA on 10 December 2026) lists Chadderton at 9 Broadgate, Broadway Business Park, Chadderton, Oldham OL9 9XA, for car and ADI part 3 tests, with a map pin at 53.532263, -2.169110. Matched by drivingtesttips.biz's centre page, intensivelessons.co.uk's centre page, Drive Johnson's Chadderton page and Total Drive's Chadderton page. postcodes.io puts OL9 9XA at 53.532183, -2.168839, the position given (53.53218, -2.16884): gov.uk's pin is that postcode point, on a unit 25 m west of Broadgate. OpenStreetMap has the centre itself (node 13321618148, 'Chadderton Test Centre', DVSA, addr:street Broadgate, OL9 9XA, mapped November 2025) about 210 m south-south-east of the pin, on the west side of Broadgate, with its car park and a one-way loop in and out off Broadgate (way 167003769). Both points are on Broadgate in Broadway Business Park, 200 m apart; the mapped building is used as the centre position (our reading, to confirm).",
+ "address_note": "gov.uk's Find a driving test centre (searched for OL9 9XA on 10 December 2026) lists Chadderton at 9 Broadgate, Broadway Business Park, Chadderton, Oldham OL9 9XA, for car and ADI part 3 tests, with a map pin at 53.532263, -2.169110. Matched by drivingtesttips.biz's centre page, intensivelessons.co.uk's centre page, Drive Johnson's Chadderton page and Total Drive's Chadderton page. postcodes.io puts OL9 9XA at 53.532183, -2.168839, the position given (53.53218, -2.16884): gov.uk's pin is that postcode point, on a unit 25 m west of Broadgate. OpenStreetMap has the centre itself (node 13321618148, 'Chadderton Test Centre', DVSA, addr:street Broadgate, OL9 9XA, mapped November 2025) about 210 m south-south-east of the pin, on the west side of Broadgate, with its car park and a one-way loop in and out off Broadgate (way 167003769). Both points are on Broadgate in Broadway Business Park, 200 m apart; the mapped building is used as the centre position (our reading, to confirm). Rechecked on 11 December 2026 against satellite imagery (Esri World Imagery, viewed, not kept): gov.uk's pin falls on a haulage yard with lorry trailers (dark-roofed unit on the west side of Broadgate); the OpenStreetMap node falls on the large building 210 m south-south-east with a marked bay and lane yard to its west and its own one-way loop in and out off Broadgate, which matches a DVSA site. FSK Driving's practice route sets off from 'the Broadway Business Park end of Broadgate', and routepov.com's ten recorded test traces all start and finish at the centre. Departure: the loop's way out on to Broadgate, 53.530724, -2.167720. Return: the loop's way in off Broadgate, 53.530562, -2.167524; the drive ends on the car park aisle (way 167003770). No street-level imagery or instructor footage could be viewed here (the YouTube videos are blocked to automated reading), so the building is to confirm on site.",
  "moved_note": "Not moved. Pass 1 noted OL9 0HX, from passrates.uk: its pages give OL9 9XA as the address too, and OL9 0HX (postcodes.io: 53.545921, -2.138001, about 3 km north-east, towards Oldham) appears only as the page's location line, a geocoding slip. gov.uk, DVSA's address on every other page, and OpenStreetMap all give 9 Broadgate, OL9 9XA.",
  "searches": [
   "pass 1's searches for the centre (15 November 2026, not re-run)",
   "\"Chadderton driving test routes Broadway roads roundabout\"",
   "\"\\\"Chadderton\\\" driving test centre tips Broadway Business Park instructor\"",
   "\"Chadderton driving test route video Broadway Foxdenton Lane Middleton Road\"",
-  "\"Chadderton driving test reddit OR forum passed failed roundabout\""
+  "\"Chadderton driving test reddit OR forum passed failed roundabout\"",
+  "owner-supplied sources (11 December 2026): routepov.com/centres/chadderton, fskdriving.co.uk/test-routes/chadderton, two YouTube videos"
  ],
  "sources": [
   {
@@ -103,6 +104,84 @@
     "Hollinwood junctions",
     "roundabouts on the A627"
    ]
+  },
+  {
+   "id": "s5",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/chadderton",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Ten GPS traces recorded on real tests from the centre (7.3 to 11 miles, 18 to 27 minutes), all starting and finishing at the centre. The centre page counts the roads they use: Greengate 10 of 10, Greengate Roundabout 8 of 10, Grimshaw Lane 8 of 10, Middleton Road 5, Broadway 4, Hollinwood Avenue 4, Oldham Road 4, Foxdenton Lane 3. The individual route pages (/routes/) are closed to automated reading by the site's robots file and were not read; the counts are from the centre page only.",
+   "names": [
+    "Greengate",
+    "Greengate Roundabout",
+    "Grimshaw Lane",
+    "Middleton Road",
+    "Broadway",
+    "Hollinwood Avenue",
+    "Oldham Road",
+    "Foxdenton Lane"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "instructor-page",
+   "author": "FSK Driving (a driving school's practice route round the centre)",
+   "url": "https://www.fskdriving.co.uk/test-routes/chadderton",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "A practice route the school drives with learners (not a DVSA route): from the Broadway Business Park end of Broadgate straight on as it becomes Grimshaw Lane, left on to Greengate, right into Mainway East, the Mainway and Kingsway roundabouts, Hardfield Road, Boardman Fold Road, Moss Lane, Duffield Road and Mossway, Manchester New Road and Oldham Road (A664) through the Middleton Way roundabouts, Townley Street, Grimshaw Lane, Butterworth Street, Andrew Street and Haslam Street, and back on to Broadgate. Also a tutorial on lane choice at the Greengate Roundabout. Read for names only; the route is not copied.",
+   "names": [
+    "Broadgate",
+    "Grimshaw Lane",
+    "Greengate",
+    "Mainway East",
+    "Mainway roundabout",
+    "Kingsway roundabout",
+    "Kingsway",
+    "Hardfield Road",
+    "Boardman Fold Road",
+    "Moss Lane",
+    "Duffield Road",
+    "Mossway",
+    "Manchester New Road",
+    "Oldham Road (A664)",
+    "Middleton Way roundabouts",
+    "Townley Street",
+    "Butterworth Street",
+    "Andrew Street",
+    "Haslam Street",
+    "Greengate Roundabout"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "MDS (a driving school's channel)",
+   "url": "https://www.youtube.com/watch?v=QayWjueKG2I",
+   "published": "title dated 17/09/25",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Chadderton Driving Test Route - 17/09/25' (from YouTube's oEmbed). The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road names or timestamps recorded; the video was not watched.",
+   "names": []
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "ADT - Driving Tuition (a driving school's channel)",
+   "url": "https://www.youtube.com/watch?v=PFy8Qy_YW2U",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'New Chadderton Test Route | Chadderton Test Centre | Route For Chadderton Driving Test Centre | ADT' (from YouTube's oEmbed). Page, description and chapters could not be read (bot check, rate limited). No road names or timestamps recorded.",
+   "names": []
   }
  ],
  "not_used": [
@@ -165,10 +244,12 @@
     "osm": "way/63223368"
    },
    "sources": [
-    "s0"
+    "s0",
+    "s5",
+    "s6"
    ],
-   "confidence": "likely",
-   "note": "The centre's road (rank A, the address on gov.uk): the centre's only way in and out is off Broadgate, so every test leaves and returns along it. Broadgate runs north to Grimshaw Lane and Springs Road, and south-east to its roundabout by the M60 and on to junction 21, where Broadway starts. No source names its route."
+   "confidence": "confirmed",
+   "note": "The centre's road: every recorded test (s5) starts and finishes at the centre on it, and s6 sets off along it. Broadgate runs north to its bend into Grimshaw Lane, and south-east to its roundabout by the M60 and on to junction 21."
   },
   {
    "name": "Broadway",
@@ -180,10 +261,11 @@
    },
    "sources": [
     "s1",
-    "s2"
+    "s2",
+    "s5"
    ],
    "confidence": "confirmed",
-   "note": "The A663, from the M60 at junction 21 north past the Whitegate Lane, Eaves Lane and Lydia Becker Way lights to Middleton Road: dual carriageway in stretches, 40 mph. s1 names the A663's dual carriageways, s2 Broadway's junctions."
+   "note": "The A663, from the M60 at junction 21 north past the Whitegate Lane, Eaves Lane and Lydia Becker Way lights to Middleton Road: dual carriageway in stretches, 40 mph. s1 names the A663's dual carriageways, s2 Broadway's junctions. s5: on 4 of 10 recorded tests."
   },
   {
    "name": "Chadderton Way",
@@ -209,10 +291,11 @@
     "osm": "way/986658206"
    },
    "sources": [
-    "s4"
+    "s4",
+    "s5"
    ],
-   "confidence": "likely",
-   "note": "The A669 (s4 calls it Oldham Road): Broadway's north end meets it at the lights about 2 km north-east of the centre."
+   "confidence": "confirmed",
+   "note": "The A669: 5 of 10 recorded tests (s5); s4 as the A669. Broadway's north end meets it about 2 km north-east."
   },
   {
    "name": "Rochdale Road",
@@ -328,13 +411,190 @@
    ],
    "confidence": "likely",
    "note": "s2 names the roundabouts round Chadderton Way; s4 (generated, weaker) roundabouts on the A627. About 3.4 km away: beyond the routes."
+  },
+  {
+   "name": "Greengate",
+   "kind": "road",
+   "map": {
+    "lat": 53.532584,
+    "lon": -2.17482,
+    "osm": "way/1089323313"
+   },
+   "sources": [
+    "s5",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The B6393 from Grimshaw Lane south past Mainway East and Moston Road, under the M60, to the Greengate Roundabout: on all 10 recorded tests (s5); s6 turns left on to it from Grimshaw Lane."
+  },
+  {
+   "name": "Grimshaw Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.540247,
+    "lon": -2.169466,
+    "osm": "way/30802418"
+   },
+   "sources": [
+    "s5",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The B6189: Broadgate becomes Grimshaw Lane at its north end; west to Greengate. 8 of 10 recorded tests (s5); s6 drives it out and back."
+  },
+  {
+   "name": "Hollinwood Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.524449,
+    "lon": -2.172784,
+    "osm": "way/82291098"
+   },
+   "sources": [
+    "s5",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The A6104 from the Greengate Roundabout east to Hollinwood and junction 21: 4 of 10 recorded tests (s5); s4 (generated, weaker) names Hollinwood's junctions."
+  },
+  {
+   "name": "Foxdenton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.5371935,
+    "lon": -2.1581265,
+    "osm": "way/156958849"
+   },
+   "sources": [
+    "s5"
+   ],
+   "confidence": "likely",
+   "note": "From Grimshaw Lane east to Broadway at the Eaves Lane lights: 3 of 10 recorded tests (s5)."
+  },
+  {
+   "name": "Mainway East",
+   "kind": "road",
+   "map": {
+    "lat": 53.538434,
+    "lon": -2.177553,
+    "osm": "way/171940046"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "West off Greengate to the Mainway roundabout (s6)."
+  },
+  {
+   "name": "Oldham Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.551172,
+    "lon": -2.173702,
+    "osm": "way/157053546"
+   },
+   "sources": [
+    "s5",
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "The A664 Oldham Road in Middleton, 2 km north: s5's count (4 of 10) does not say which Oldham Road; s6 drives the A664. Beyond these routes."
+  },
+  {
+   "name": "Kingsway",
+   "kind": "road",
+   "map": {
+    "lat": 53.539931,
+    "lon": -2.183536,
+    "osm": "way/171940056"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "North-west from the Mainway roundabout (s6)."
+  },
+  {
+   "name": "Hardfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.536148,
+    "lon": -2.188182,
+    "osm": "way/174137207"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "s6, beyond these routes."
+  },
+  {
+   "name": "Greengate Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.525203,
+    "lon": -2.17599,
+    "osm": "way/697214220"
+   },
+   "sources": [
+    "s5",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The signal-controlled roundabout at the south end of Greengate (Greengate, Greengate East, Hollinwood Avenue, Lightbowne Road, Moston Lane, Victoria Avenue East): 8 of 10 recorded tests (s5); s6's lane-choice tutorial is about it."
+  },
+  {
+   "name": "Greengate and Mainway East junction",
+   "kind": "junction",
+   "map": {
+    "lat": 53.539051,
+    "lon": -2.175259,
+    "osm": "node/1659432602"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "s6 turns right off Greengate into Mainway East (our position: the junction node)."
+  },
+  {
+   "name": "Mainway roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.537495,
+    "lon": -2.181253,
+    "osm": "way/153233136"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "The roundabout at the west end of Mainway East (Mainway East, Kingsway, Andover Avenue): s6's 'Mainway roundabout'."
+  },
+  {
+   "name": "Broadgate and Grimshaw Lane bend",
+   "kind": "junction",
+   "map": {
+    "lat": 53.540193,
+    "lon": -2.170101,
+    "osm": "node/13706812997"
+   },
+   "sources": [
+    "s5",
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "Where Broadgate bends into Grimshaw Lane west (the arm east to Foxdenton Lane gives way): s6 goes straight on through it; s5's Grimshaw Lane count (8 of 10) means most tests pass it. Our reading."
   }
  ],
  "unmatched": [
   "Werneth (s2; a district of Oldham about 3.5 km east, not a road)",
   "A62 (s2; Oldham Road through Failsworth and Hollinwood, 2 to 3 km south-east, not on the routes)",
   "A627(M) (s2; north of Chadderton Way, beyond the test area's near roads)",
-  "Hollinwood junctions (s4; generated wording, no junction named)"
+  "Hollinwood junctions (s4; generated wording, no junction named)",
+  "Townley Street (s6; not found within 6 km by that name)",
+  "Middleton Way roundabouts (s6; in Middleton, about 2.5 km north-west, beyond these routes)",
+  "Boardman Fold Road, Moss Lane, Duffield Road, Mossway, Manchester New Road (s6; matched, 1.7 to 2.5 km west, beyond these routes)"
  ],
- "summary": "2 confirmed roads (Broadway, the A663; Chadderton Way, the A627) and 6 likely (Broadgate, the centre's road, among them), 0 confirmed and 5 likely junctions; no route lists exist for Chadderton, so the evidence is two school publishers' general naming and a generated guide. Two routes meeting the overlap rule look possible only by both using Broadway (the confirmed road next to the centre) with Broadgate: one north by Springs Road and Lydia Becker Way, one south by junction 21 and Whitegate Lane; known junctions are Broadway's lights, by our reading."
+ "summary": "Rechecked 11 December 2026 with the owner's sources: routepov.com's ten recorded test traces (Greengate 10/10, Greengate Roundabout 8/10, Grimshaw Lane 8/10, Middleton Road 5, Broadway 4, Hollinwood Avenue 4, Oldham Road 4, Foxdenton Lane 3) and FSK Driving's practice route (Broadgate, Grimshaw Lane, Greengate, Mainway East and the Mainway and Kingsway roundabouts). 7 confirmed and 9 likely roads, 1 confirmed and 9 likely junctions. The two YouTube videos could not be read (bot check). Two routes meeting the overlap rule are possible: one west by Grimshaw Lane, Greengate, Mainway East and the Greengate Roundabout, back by Hollinwood Avenue; one east by junction 21, Broadway, Eaves Lane and Foxdenton Lane, back by Grimshaw Lane."
 }

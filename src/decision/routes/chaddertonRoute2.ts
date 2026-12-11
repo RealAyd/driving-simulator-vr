@@ -3,13 +3,13 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BROADGATE_CAR,CYCLIST,FOX_CAR,MINI_CAR,ONCOMING_CAR,RING_CAR} from './chaddertonRoute2Paths';
+import {BEND_CAR,BROADGATE_CAR,CYCLIST,MINI_CAR,ONCOMING_CAR,RING_CAR} from './chaddertonRoute2Paths';
 
 /**
  * Chadderton, Whitegate Lane and Foxdenton Lane: eight challenges from the test centre at 9 Broadgate, Broadway Business
  * Park: right out of the test centre on to Broadgate, ahead at the Broadgate roundabout towards junction 21, left at
  * the Eaves Lane mini-roundabout, the signal crossing on Eaves Lane at the Broadway lights, pulling up and moving off on
- * Foxdenton Lane, left out of Foxdenton Lane at Lydia Becker Way, and right into the test centre across oncoming
+ * Foxdenton Lane, left at the bend on to Broadgate from Grimshaw Lane's arm, and right into the test centre across oncoming
  * traffic. Chosen from the map and the published evidence (content/packs/chadderton/ROUTES.md). Scene
  * chadderton-route-2 (OpenStreetMap). A practice route, not a confirmed test route.
  */
@@ -33,17 +33,17 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the fence and the units on the corner hide Broadgate to the right until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-513.5,355.5)},when:{actor:'broadgate-car',at:p(-490,378.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the way out of the test centre, at the edge of Broadgate.'}},
-  // (At the line: the island's planting hides the traffic coming round from junction 21 until there.)
-  'broadgate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-267.3,577.4)},when:{actor:'ring-car',at:p(-253.7,605.3)},frame:{yaw:-50,pitch:40,shift:-4},
+  // (At the line: the island's planting hides the traffic coming off the M60 slip road until there.)
+  'broadgate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-267.3,577.4)},when:{actor:'ring-car',at:p(-253,601.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Broadgate roundabout.'}},
   // (At the line: the houses on the corner hide Thompson Lane until there.)
   'eaves-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(654.1,237.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'eaves-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(534.8,-2.3)},lights:'red',when:{actor:'eaves-pedestrian',at:p(507.5,-10.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Eaves Lane, the crossing at the Broadway lights just ahead, at red.'}},
-  // (At the line: the hedges on the corner hide Lydia Becker Way to the right until there.)
-  'foxdenton-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-172.7,-728.2)},when:{actor:'fox-car',at:p(-141.2,-758.7)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of Foxdenton Lane, at Lydia Becker Way.'}},
+  // (At the line: the buildings on the corner hide Grimshaw Lane to the right until there.)
+  'bend-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-660,-704.7)},when:{actor:'bend-car',at:p(-690.6,-720)},frame:{yaw:-30,pitch:40,shift:-4},
+    state:'At the give way line at the bend, Broadgate on the left.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-508.7,346.7)},when:{actor:'oncoming-car',at:p(-478.1,393.4)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Broadgate to turn right into the test centre.'}}
@@ -73,7 +73,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'eaves-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[507.6,-8.8],[507.5,-10.6],[507.3,-13.1],[507.1,-15.6],[507,-17.5]])},
     // Along Foxdenton Lane from behind the car at the kerb, past it, and on north-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'fox-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(FOX_CAR)},
+    {id:'bend-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(BEND_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:10,path:pts(ONCOMING_CAR)}
   ],
   challenges:[
@@ -156,13 +156,13 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Kept to until the car is in Whitegate Lane: with traffic, cars coming down Broadway held the car up for 60 s
       // waiting to turn right at the Whitegate Lane lights, and a car coming on to Broadway by Gorse Street touched it.)
       quietUntil:p(486,236.6),
-      // The entry, the roundabout's south and west sides, where the black car comes round from junction 21, the way in
-      // from junction 21, Gateway Crescent, where the black car goes, and the car's way out towards junction 21; and the
+      // The entry, the roundabout's south and west sides, where the black car comes round off the M60 slip road, the slip
+      // road's way in, Gateway Crescent, where the black car goes, and the car's way out towards junction 21; and the
       // stretch of Broadway by Gorse Street and the Whitegate Lane lights.
-      quiet:[{x:220,z:485,radius:22},{x:440,z:245,radius:28},{x:462,z:232,radius:18},{x:-266,z:579,radius:14},{x:-250,z:605,radius:18},{x:-235,z:630,radius:18},{x:-200,z:632,radius:18},{x:-185,z:590,radius:16},{x:-172,z:620,radius:16}],
+      quiet:[{x:220,z:485,radius:22},{x:440,z:245,radius:28},{x:462,z:232,radius:18},{x:-266,z:579,radius:14},{x:-250,z:605,radius:18},{x:-262,z:616,radius:16},{x:-300,z:621,radius:20},{x:-185,z:590,radius:16},{x:-172,z:620,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-277.3,567.6)},frame:{yaw:0,pitch:22},state:'On Broadgate, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-267.3,577.4)},when:{actor:'ring-car',at:p(-253.7,605.3)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-267.3,577.4)},when:{actor:'ring-car',at:p(-253,601.5)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-267.3,577.4)},when:{actor:'ring-car',at:p(-206.7,587.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -190,15 +190,15 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
+              message:'Look right first: at a roundabout you give way to traffic coming round from the right, here off the M60 slip road too.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming round the roundabout from junction 21, on your right, was close, crossing your way in. The examiner had to stop the car.'}},
+              message:'The black car coming round the roundabout off the M60 slip road, on your right, was close, crossing your way in. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
               message:'The view right was already clear: creeping forward only puts the front of the car into the black car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming round from junction 21, on your right, was close.'
+          explain:'Give way: the black car coming round off the M60 slip road, on your right, was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -461,21 +461,21 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'foxdenton-emerge',
+      id:'bend-emerge',
       turn:'left',
       title:'Emerging, left turn',
-      where:'The end of Foxdenton Lane, left at Lydia Becker Way on to Foxdenton Lane west',
+      where:'The end of Grimshaw Lane\'s arm from Foxdenton Lane, left at the bend on to Broadgate',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-130.5,-692.7),
-      // (Set going as the car comes along Foxdenton Lane, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'fox-car',at:p(-130.5,-692.7),delay:0}],
-      endAt:p(-220.1,-719.1),
-      // The junction, Lydia Becker Way to the right, where the blue car comes from, and Foxdenton Lane west, where it goes.
-      quiet:[{x:-175,z:-735,radius:16},{x:-145,z:-760,radius:26},{x:-215,z:-720,radius:24}],
+      instructAt:p(-596.3,-701.8),
+      // (Set going as the car comes along Grimshaw Lane, so it is there whatever traffic held the car up on the way.)
+      starts:[{actor:'bend-car',at:p(-596.3,-701.8),delay:0}],
+      endAt:p(-644.6,-669.5),
+      // The bend, Grimshaw Lane west, where the blue car comes from, and Broadgate, where it and the car go.
+      quiet:[{x:-664,z:-701,radius:16},{x:-700,z:-721,radius:26},{x:-648,z:-675,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-155.1,-709.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Foxdenton Lane.'},
-        line:{pause:{kind:'stop',at:p(-172.7,-728.2)},when:{actor:'fox-car',at:p(-141.2,-758.7)},frame:{yaw:-70,pitch:26},state:'At the end of Foxdenton Lane.'},
-        clear:{pause:{kind:'stop',at:p(-172.7,-728.2)},when:{actor:'fox-car',at:p(-226.7,-717)},frame:{yaw:-20,pitch:26},state:'Still at the end of Foxdenton Lane.'}
+        approach:{pause:{kind:'moving',at:p(-635.5,-709.8)},frame:{yaw:0,pitch:22},state:'Approaching the bend at the end of Broadgate.'},
+        line:{pause:{kind:'stop',at:p(-660,-704.7)},when:{actor:'bend-car',at:p(-690.6,-720)},frame:{yaw:-30,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-660,-704.7)},when:{actor:'bend-car',at:p(-648.2,-674.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -485,7 +485,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Lydia Becker Way know where you are going.'}},
+              message:'Signal left as you come to the end, so the drivers on Broadgate and Grimshaw Lane know where you are going.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -498,15 +498,15 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming down Lydia Becker Way into the lane you join comes from the right.'}},
+              message:'Look right first: Broadgate and Grimshaw Lane are the main road, and the traffic coming round the bend from Grimshaw Lane into the lane you join comes from your right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming down Lydia Becker Way from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The blue car coming round the bend from Grimshaw Lane, on your right, was close, turning into the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming down Lydia Becker Way from the right was close, in the lane you join.'
+          explain:'Give way: the blue car coming round the bend from Grimshaw Lane, on your right, was close, going into the lane you join.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -515,7 +515,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: traffic coming along Foxdenton Lane may be turning in, and someone may be crossing.'}},
+              message:'Look left too before you go: up Broadgate, for traffic coming round the bend towards you, and anyone crossing.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The blue car had gone by and the road was clear both ways: this was the time to go.'}}
           ],
