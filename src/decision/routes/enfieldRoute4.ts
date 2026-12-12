@@ -62,7 +62,12 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     [71.5,744],[-385.5,600],[-555,355],[-316,270],[132,268],[549,324],[576,-79],[601,-331],[378,-347],[-150,-458],[-160,-752],
     [377,-1018],[1185,-953],[1416,-1346],[1300,-1398],[1246,-1563],[1298,-1739]]),
   // Pulled in to the kerb on Carterhatch Road, between The Hatch and The Sunny Road (no cars parked along this stretch).
-  shifts:[{from:p(-5.2,264.6),to:p(19.8,264.3),left:.6}],
+  shifts:[{from:p(-5.2,264.6),to:p(19.8,264.3),left:.6},
+    // Mollison Avenue southbound, where the slip lane forks right: on the slip lane (the scene joins its far end to
+    // the main carriageway as a side road, and the plan would cut across the island between them).
+    {from:p(657.1,650.9),to:p(657.1,650.9),left:-4.6},
+    // Innova Way westbound, before the left turn: clear of the car parked at the right-hand kerb.
+    {from:p(1280.1,-1401),to:p(1250.8,-1402.9),left:-.7}],
   actors:[
     {id:'leave-car',name:'white van',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
