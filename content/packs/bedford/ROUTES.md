@@ -160,7 +160,11 @@ spacing met; one note: no mini-roundabout (route 1 has it) or right turn.
 
 ### Drives
 
-@@DRIVES2@@
+`CENTRE=bedford ROUTES=bedford-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
+6 of 6 passed (12 December, 318 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. (The first run failed pattern 14 once: a car
+waiting at the red beside the car, in the roundabout entry's right-hand lane, was inside the entry's circle; the circle
+moved past the stop line.)
 
 ## Examiner sentences
 

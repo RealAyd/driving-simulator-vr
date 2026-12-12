@@ -76,6 +76,7 @@ out round it, pedestrians on straight lines.
 | Route 2: 280 m between moving off and the roundabout's instruction | The pull-up moved 80 m back along Manton Lane |
 | Route 2: leaving the test centre at the Brickhill Drive lights, the car stood for good at the first stop line, at the bend where the western arm meets Manton Lane: OpenStreetMap gives both junctions one set of signals, so holding the far lights red held the near ones red too | The first challenge became the way out on to Manton Lane (emerging right, a car from the right); the last moved to the Brickhill Drive stop line, the first of the set the car meets coming back, held green for the whole set once done (`lightsAll`) |
 | Route 2: round the Manton Lane roundabout coming back from Clapham Road, the car touched the chevron boards the scene stands on the island's edge facing Clapham Road and Shakespeare Road | The line moved 2 m out there (`shifts`), as at Derby's Raynesway Park roundabout |
+| Route 2, traffic pattern 14: a car waiting at the red beside the car, in the right-hand lane of the roundabout's entry, was inside the entry's quiet circle | The circle moved past the stop line, into the junction |
 
 ## Still to do
 
