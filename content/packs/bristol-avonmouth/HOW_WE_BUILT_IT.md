@@ -77,7 +77,7 @@ eased out round the car at the kerb.
 | Route 2: turning right out of Merebank Road's arm on to Kings Weston Lane, the car cut the corner over the island (a 0.8 m move right made it worse) | The line moved 1.2 m out (left) through the turn |
 | Route 1: with traffic, a car coming the other way stood face to face with the car in Kings Weston Lane's bend into Kings Weston Road, and a car waiting at The Green and Park Hill came 0.23 m from it | Both kept clear of traffic until the car is past them |
 | Route 2: with traffic, the car and a car waiting in Merebank Road's arm stood face to face at the right turn out of it on the way back, for good | The turn is kept clear of traffic until the car is round it |
-| Route 2: with traffic, 52 to 55 s at the St Andrews roundabout's lights after the Crowley crossing | Not fixed: the runner does not change lights for the car while a challenge with lights is in hand (engine) |
+| Route 2: with traffic, 52 to 55 s at the St Andrews roundabout's lights after the Crowley crossing | Fixed in the engine (12 December): past the challenge's own lights, other lights change for the car after 12 s |
 | Route 2: the yellow car's path on Avonmouth Road passed two parked cars | Its path cut to the stretch between them |
 | Route 2: where Avonmouth Road narrows to one lane east of Cook Street, the line kept to the left kerb and the car's wheels went over it | The line moved 1 m right there |
 
