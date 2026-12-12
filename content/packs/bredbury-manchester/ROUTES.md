@@ -112,17 +112,22 @@ junctions, spacing met; notes: no mini-roundabout and no crossing (route 2 has b
 
 2 of 6 drives pass. The other four (as authored, with traffic in patterns 4 and 14, and with Skip ahead) fail on one
 thing only, the first check the test makes: for about a quarter of a second the car's middle is over the tip of Ashton
-Road's central reservation as it turns right out of Stockport Road West (10 to 16 steps at (-160.2, 414.5)). The car
-passes, with no faults, nothing hit, and every pause as depicted. Because the test stops at this first check, the later
-traffic checks in those three runs were not reached.
+Road's central reservation as it turns right out of Stockport Road West (10 to 17 steps at (-160.2, 414.5)). Run on
+their own, past that check, all four pass: no faults, nothing hit, every pause as depicted, no background traffic met or
+in a picture. The closest background vehicle was 0.49 m (pattern 4), 0.54 m (pattern 14) and 0.50 m (Skip ahead, 4
+skips), and the longest stand was 32.9 s.
 
-**Not fixed: a scene limit.** In the generated scene the gap between the outer corner's pavement (about (-153, 414.7))
-and the reservation's tip is narrower than the car's line through a right turn: no line clears both. 1.7, 2.3 and 2.6 m
-out at the corner touch the tip 22, 18 and 16 steps. Wider lines cross the outer corner's pavement instead (95 and 1715
-steps). The tip is drawn to the junction node, and the planner rounds the corner about 6 m inside the node, across it.
-No width tag can honestly widen this junction (the generator sets lane widths by road class). The engine needs to stop
-the reservation short of the junction, or round right turns round its tip. The turn is kept because the recorded tests
-use Ashton Road.
+Fixed on the way: in traffic (pattern 4) the car and cars coming south stood face to face on the short stretch where
+Ashton Road is one carriageway below the Interchange, until the drive ran out. That stretch is now kept clear on the way
+back, from the Ashton Road lights until the car is round the Interchange's north roundabout.
+
+**Not fixed: a scene limit, and no way round it.** In the generated scene the gap between the outer corner's pavement
+(about (-153, 414.7)) and the reservation's tip is narrower than the car's line through a right turn: no line clears
+both. 1.7, 2.3 and 2.6 m out at the corner touch the tip 22, 18 and 16 steps. Wider lines cross the outer corner's
+pavement instead (95 and 1715 steps). The tip is drawn to the junction node, and the planner rounds the corner about 6 m
+inside the node, across it. No width tag can honestly widen this junction (the generator sets lane widths by road class).
+The rebuild could not avoid the turn (see Choices). The engine needs to stop the reservation short of the junction, or
+round right turns round its tip.
 
 ## Route 2: Brinnington (scene `bredbury-manchester-route-2`, 2.7 km)
 

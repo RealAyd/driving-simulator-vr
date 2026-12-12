@@ -82,6 +82,8 @@ at the kerb.
 | Route 2 rebuilt: the cyclist passed the car at the kerb on Brindale Road 0.6 m off | The cyclist's line 1.9 m out past it, the move-off's pauses on its new line |
 | Route 2 rebuilt, with traffic: a car coming down Essex Road met the car face to face (0.15 m); a car waiting to come out of Brindale Road stood 0.29 m from the car turning in | Both kept clear of traffic (Essex Road by the mini-roundabout's challenge, so Skip ahead is still offered on Brindale Road) |
 | Route 2 rebuilt, with traffic: the white car going on west met a bus at the Brinnington Road mini-roundabout; a car leading the car up Essex Road was still on the Essex Road mini-roundabout at the pause | The white car ends before the Brinnington Road mini-roundabout, and is set going 8 s later |
+| Route 1 rebuilt, with traffic: the car and cars coming south stood face to face where Ashton Road is one carriageway below the Interchange, until the drive ran out | That stretch kept clear on the way back, from the Ashton Road lights until the car is round the north roundabout |
+| Route 1 rebuilt: the cyclist past the car at the kerb on Stockport Road East | Its line 1.9 m out past the car, the move-off's pauses on that line (2.29 m between their middles) |
 
 ## Still to do
 
