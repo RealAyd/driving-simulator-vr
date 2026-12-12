@@ -295,6 +295,7 @@ export class DecisionRunner{
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
     else if(from)this.assist.placedAt(this.startS(from));
+    this.fromS=only?this.startS(only):from?this.startS(from):0;
     this.showWaiting();
     this.heldKey='-';this.holdLights();
     this.scene.setSignal('off');
@@ -303,6 +304,10 @@ export class DecisionRunner{
   }
 
   private carS():number{const c=this.scene.car();return this.assist.progress(c.x,c.z)}
+  /** Where the drive started (path metres: the route's start, or where a practised challenge starts). */
+  private fromS=0;
+  /** The car's path metres, and where the drive started and ends (for the screen: how far through it is). */
+  get along():{s:number;from:number;to:number}{return {s:this.carS(),from:this.fromS,to:this.endS()}}
 
   /** Where the drive ends (path metres): the route's end; practising one challenge, a little past it. */
   private endS():number{
