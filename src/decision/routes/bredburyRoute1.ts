@@ -62,7 +62,7 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // are parked at the kerb just behind. Moved 0.7 m right coming up to the Ashton Road lights on Stockport Road West,
   // then 2.3 m out (left) at the corner of the right turn into Ashton Road: the line cut over the tip of the central
   // reservation.
-  shifts:[{from:p(152.4,744.7),to:p(135.8,719.8),left:.2},{from:p(-150,411),to:p(-154,413.5),left:-.7},{from:p(-160.5,413.5),to:p(-162,410.5),left:2.3}],
+  shifts:[{from:p(152.4,744.7),to:p(135.8,719.8),left:.2}],
   actors:[
     {id:'lingard-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LINGARD_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
