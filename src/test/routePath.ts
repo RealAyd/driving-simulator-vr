@@ -281,6 +281,10 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     if(pts.length===0)continue;
     const start=pts[0]!,end=pts.at(-1)!,cutStart=cutAt[leg]!,cutEnd=cutAt[leg+1]??5;
     const kept=pts.filter(p=>(leg===0||Math.hypot(p.x-start.x,p.z-start.z)>cutStart)&&(leg===legs.length-1||Math.hypot(p.x-end.x,p.z-end.z)>cutEnd));
+    // (A leg shorter than its two corners' cuts keeps its middle point, so both corners are driven: without it the
+    // corner into it was skipped, and the next corner's curve, from the leg before, cut inside it over the pavement
+    // (Bredbury 1, Stockport Road West into Ashton Road: 9 m of Ashton Road between two joins).)
+    if(kept.length===0&&leg>0&&leg<legs.length-1&&pts.length>1)kept.push(pts[Math.floor(pts.length/2)]!);
     const prev=leg>0?lanePoints.filter(p=>p.leg===leg-1).at(-1):undefined;
     const from=out.at(-1),to=kept[0];
     if(prev&&from&&to){
