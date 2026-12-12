@@ -668,6 +668,46 @@
    "bend-emerge"
   ]
  },
+ "bristol-avonmouth-1": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "merebank-emerge",
+   "long-cross-roundabout",
+   "high-street-zebra",
+   "kings-weston-avenue-lights",
+   "merebank-right"
+  ]
+ },
+ "bristol-avonmouth-2": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "merebank-emerge",
+   "crowley-crossing",
+   "kwl-lights"
+  ]
+ },
+ "bredbury-manchester-1": {
+  "share": 0.71,
+  "known": 4,
+  "challenges": [
+   "lingard-lights",
+   "interchange-roundabout",
+   "lower-bents-lights",
+   "ashton-lights"
+  ]
+ },
+ "bredbury-manchester-2": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "essex-mini",
+   "brinnington-lights",
+   "northumberland-lights",
+   "middlesex-mini"
+  ]
+ },
  "leicester-wigston-1": {
   "share": 0.96,
   "known": 6,
