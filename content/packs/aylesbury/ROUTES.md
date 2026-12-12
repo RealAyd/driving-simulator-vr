@@ -53,8 +53,7 @@ confirm on site*: no street-level imagery or instructor footage could be viewed 
 
 12 confirmed and 4 likely roads; 9 junctions: 3 named by s2, 6 by our reading of the recorded tests' roads (each
 recorded in the evidence file with why). The roads most used by recorded tests, and on these routes: Smeaton Close,
-Brunel Road and Coldharbour Way (both routes), Bicester Road and Rabans Lane (route 1), Churchill Avenue's lights and
-Oxford Road (route 2). Weedon Road (16 of 21) and Stoke Road (13) are 1.5 and 2.8 km out, beyond a route of eight
+Brunel Road and Coldharbour Way (both routes), Bicester Road and Rabans Lane (route 1), Oxford Road (route 2). Weedon Road (16 of 21) and Stoke Road (13) are 1.5 and 2.8 km out, beyond a route of eight
 challenges round the centre.
 
 **Real layout** (point 3).
@@ -135,37 +134,36 @@ spacing met; one note: no emerging left or right turn across traffic (route 2 ha
 6 of 6 passed (12 December, 420 s): the rules; the path and every actor clear of the parked cars; driven with the right
 answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
-## Route 2: Coldharbour Way and Oxford Road (scene `aylesbury-route-2`, 7.1 km)
+## Route 2: Coldharbour Way and Oxford Road (scene `aylesbury-route-2`, 4.9 km)
 
 South, where route 1 goes north: out of the business park, right on to Smeaton Close and right into its arm, left on to
 Brunel Road, the Coldharbour Way roundabout (first exit), Coldharbour Way east through the Trenchard Street roundabout,
 the third exit at the Griffin Lane roundabout, Coldharbour Way south (pulling up and moving off) through the Keen
 Close, Great Meadow Way and Prestwold Way roundabouts to the Oxford Road roundabout, Oxford Road (the A418) north-east
-through the Thame Road South roundabout to the Fowler Road and Churchill Avenue lights, left into Fowler Road, round
-Rowland Way and back to Fowler Road, right on to Oxford Road at the lights, back to the Oxford Road roundabout (second
-exit), Coldharbour Way north all the way to Brunel Road, Brunel Road north-west, and right into Smeaton Close's arm.
+to the Thame Road South roundabout, all the way round it and back, the second exit at the Oxford Road roundabout,
+Coldharbour Way north, the first exit at the Griffin Lane roundabout, on to Brunel Road, Brunel Road north-west, and
+right into Smeaton Close's arm.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
 | 1 | Leaving the test centre: emerging, left turn | The end of Smeaton Close's arm, left on to Brunel Road (51.821309, -0.842656) | A white car coming down Brunel Road from the right | Mirrors, signal left; look right, give way; look right and left, go | s2's sample route: Smeaton Close, then Brunel Road; both 21/21 (s1) |
-| 2 | Roundabout, right turn (third exit) | Coldharbour Way at the Griffin Lane roundabout, right-hand lane (51.818639, -0.835876) | A yellow car coming round from Coldharbour Way south, on the right, into Griffin Lane | Right lane, mirrors, signal right; look right, give way; look right again, go | s2 names it (video chapter 2:24, its hardest); Coldharbour Way (s1) |
+| 2 | Roundabout, right turn (third exit) | Coldharbour Way at the Griffin Lane roundabout, right-hand lane (51.818639, -0.835876) | A yellow car pulling out from Coldharbour Way south, on the right, into Griffin Lane | Right lane, mirrors, signal right; look right, give way; look right again, go | s2 names it (video chapter 2:24, its hardest); Coldharbour Way (s1) |
 | 3 | Pulling up on the left | Coldharbour Way, between Queensgate and the Great Meadow Way roundabout (51.814809, -0.836983) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Coldharbour Way 21/21 (s1) |
 | 4 | Moving off | Coldharbour Way, from the side of the road | A white van coming from behind, pulling out to pass | Mirror and blind spot, wait; again, go | as 3 |
-| 5 | Traffic lights, left turn, pedestrian crossing | Oxford Road at the Fowler Road and Churchill Avenue lights, left lane (51.811864, -0.826999) | Red; a pedestrian crossing Oxford Road from the car's left | Mirrors, signal left, slow down; wait; on green, left mirror and look into Fowler Road, go | Churchill Avenue's end, 17/21 (s1); Oxford Road (s2, s5) (our reading) |
-| 6 | Traffic lights, right turn across oncoming traffic | Fowler Road at the same lights, right on to Oxford Road (51.812089, -0.826508, waiting in the crossroads) | A silver car coming across from Churchill Avenue into Fowler Road | Mirrors, signal right; wait in the crossroads; look along Oxford Road, go | as 5 |
-| 7 | Roundabout, right turn (second exit) | Oxford Road at the Coldharbour Way roundabout, right-hand lane (51.808083, -0.832848) | A black car coming round from Coldharbour Way, on the right, off towards Stone | Right lane, mirrors, signal right; look right, give way; look right again, go | Coldharbour Way's south end on the A418; s2's sample route goes from one to the other (our reading) |
-| 8 | Right turn across oncoming traffic | Brunel Road, right into Smeaton Close's arm (51.821157, -0.842571) | A red car coming down Brunel Road towards the car | Mirrors, signal right; wait; look into the arm, go | as 1 |
+| 5 | Roundabout, all the way round (fourth exit) | Oxford Road at the Thame Road South roundabout, right-hand lane (51.809150, -0.830845) | A green car pulling out from Ellen Road, on the right, off on Oxford Road north | Right lane, mirrors, signal right; look right, give way; look right again, go | Oxford Road (s2, s5) |
+| 6 | Roundabout, right turn (second exit) | Oxford Road at the Coldharbour Way roundabout, right-hand lane (51.808088, -0.832843) | A black car coming round from Coldharbour Way, on the right, off towards Stone | Right lane, mirrors, signal right; look right, give way; look right again, go | Coldharbour Way's south end on the A418; s2's sample route goes from one to the other (our reading) |
+| 7 | Roundabout, left turn (first exit) | Coldharbour Way at the Griffin Lane roundabout, from the south (51.818364, -0.835617) | A blue car pulling out from Griffin Lane, on the right, along Coldharbour Way ahead of the car | Mirrors, signal left; look right, give way; look right again, go | s2 names it; Coldharbour Way (s1) |
+| 8 | Right turn across oncoming traffic | Brunel Road, right into Smeaton Close's arm (51.821165, -0.842587) | A red car coming down Brunel Road towards the car | Mirrors, signal right; wait; look into the arm, go | as 1 |
 
-**The mix** (rule 4): traffic lights with a pedestrian crossing (5) and with a right turn (6), large roundabouts (2,
-7), emerging left (1), right turns across oncoming traffic (6, 8) and the pull-up and move-off pair (3, 4). Not on route
-2: a mini-roundabout and emerging right; route 1 has both.
+**The mix** (rule 4): large roundabouts (2, 5, 6, 7), emerging left (1), a right turn across oncoming traffic (8) and
+the pull-up and move-off pair (3, 4). Not on route 2: traffic lights with a pedestrian crossing, a mini-roundabout and
+emerging right; route 1 has all three.
 
-**Known junctions** (rule 3): 6 of 8: the Smeaton Close and Brunel Road junction (1, 8), the Griffin Lane roundabout
-(2), the Fowler Road and Churchill Avenue lights (5, 6) and the Oxford Road roundabout (7). Met.
+**Known junctions** (rule 3): 5 of 8: the Smeaton Close and Brunel Road junction (1, 8), the Griffin Lane roundabout
+from two sides (2, 7) and the Oxford Road roundabout (6). Met.
 
-**Overlap** (rule 3): 75% of 7.1 km on confirmed or likely roads (Coldharbour Way 3.44 km, Oxford Road 1.29 km, Smeaton
-Close 0.30 km, Brunel Road 0.28 km). Not named by any source: Rowland Way (0.81 km) and Fowler Road (0.45 km), the
-loop that turns the route round, and the service way.
+**Overlap** (rule 3): 90% of 4.9 km on confirmed or likely roads (Coldharbour Way 3.44 km, Oxford Road 0.42 km, Smeaton
+Close 0.30 km, Brunel Road 0.28 km). Not named by any source: the service way and the roundabouts' own rings.
 
 **Different from route 1** (the owner's rule on shared roads).
 - **Smeaton Close's arm**: both routes leave and come back by it (Smeaton Close's main stretch, to the Trenchard Street
@@ -174,43 +172,45 @@ loop that turns the route round, and the service way.
   right into it across oncoming traffic (challenge 8); route 1 drives that turn through.
 - **Coldharbour Way from the Griffin Lane roundabout west to Brunel Road**: both routes come back this way, in the same
   direction (Coldharbour Way and Brunel Road are on every recorded test, and this is the way back to the arm). The
-  decisions differ: route 1's is the Brunel Road roundabout (challenge 8, traffic coming round from Arncott Way); route
-  2's are the Griffin Lane roundabout going out (challenge 2) and the right turn into the arm (challenge 8), and it
-  drives the Brunel Road roundabout through. Route 2 also drives this stretch east, going out.
+  decisions differ: route 1's is the Brunel Road roundabout (challenge 8, traffic coming round from Arncott Way), which
+  route 2 drives through; route 2's are the Griffin Lane roundabout from the south (challenge 7, the first exit) and
+  the right turn into the arm (challenge 8). Route 2 also drives this stretch east, going out.
 - **The Griffin Lane roundabout**: route 1 comes off Griffin Lane and takes the second exit, with no decision; route 2
-  comes from Coldharbour Way west and takes the third exit (challenge 2), and coming back from the south takes the
-  first, with no decision.
+  takes the third exit from Coldharbour Way west going out (challenge 2) and the first exit from the south coming back
+  (challenge 7), with traffic from Coldharbour Way south and from Griffin Lane respectively.
 - Everything else is route 1's or route 2's alone: Rabans Lane, Bicester Road and Griffin Lane (route 1); Coldharbour
-  Way south of the Griffin Lane roundabout, Oxford Road, Fowler Road and Rowland Way (route 2).
+  Way south of the Griffin Lane roundabout and Oxford Road (route 2).
 
 ### Checker
 
-`node tools/centres/check_route.mjs aylesbury-2`: 7.1 km, 75% on confirmed or likely roads, 6 of 8 at known junctions,
-spacing met; one note: no mini-roundabout or emerging right (route 1 has them).
+`node tools/centres/check_route.mjs aylesbury-2`: 4.9 km, 90% on confirmed or likely roads, 5 of 8 at known junctions,
+spacing met; one note: no lights, crossing, mini-roundabout or emerging right (route 1 has them).
 
 ### Choices
 
 - **Why this route.** Coldharbour Way is on every recorded test (s1) and s2's three roundabouts are on it or at its
-  ends; Churchill Avenue (17 of 21) meets Oxford Road at the Fowler Road lights. Route 2 drives Coldharbour Way from end
-  to end, south and back, with Oxford Road between.
-- **The Fowler Road and Rowland Way loop.** The planner never drives straight back into a street it has just left, so
-  the route cannot go into Churchill Avenue and come back out; turning round by Fowler Road and Rowland Way (residential,
-  20 mph roads) brings the car back to the same lights from the other side, which gives the right turn across oncoming
-  traffic at lights (6). The Fowler Road mini-roundabout (150 m from the lights) and the Rowland Way end are driven
-  through.
+  ends. Route 2 drives Coldharbour Way from end to end, south and back, with Oxford Road between.
+- **Turning round at the Thame Road South roundabout.** The planner never drives straight back into a street it has
+  just left, so the route turns round by going all the way round a roundabout on Oxford Road (exits: Oxford Road north
+  first, Thame Road South second, Ellen Road third, Oxford Road back fourth). The first build turned round at the
+  Churchill Avenue lights by Fowler Road and Rowland Way, residential roads no source names, which left only 75% of the
+  route on the evidence's roads; the bar is 80% (the owner's review, 12 December 2026). Without the lights, route 2 has
+  no traffic lights; route 1 has them.
 - **The pull-up** is on Coldharbour Way 75 m past Queensgate and 125 m before the Great Meadow Way roundabout, with no
   side road between. **Left unshifted** (engine limit, `../ROUTE2_BUILD_BRIEF.md`): route 2 drives Coldharbour Way the
   other way too, so the stop is in the lane, not moved to the kerb, and the van pulls out to pass.
-- **The Oxford Road roundabout** is a decision only on the way back (7): going out, its bus-only exit comes between
+- **The Oxford Road roundabout** is a decision only on the way back (6): going out, its bus-only exit comes between
   Coldharbour Way and Oxford Road, and counting it is uncertain; coming back from Oxford Road it comes after the car's
   exit.
+- **The cars pulling out at roundabouts** (2, 5, 7) are shown waiting at their own give way lines and pull out as the
+  car reaches its line: set going on the move, held-up learners found them already past.
 - **The right turn back into the arm** waits in the road at the arm's mouth, on the stretch the route drives out on
   too; the stop is on the return line itself, not shifted towards the kerb.
 
 ### Drives
 
 `CENTRE=aylesbury ROUTES=aylesbury-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1200000`:
-6 of 6 passed (12 December, 871 s): the rules; the path and every actor clear of the parked cars; driven with the right
+6 of 6 passed (12 December, 643 s): the rules; the path and every actor clear of the parked cars; driven with the right
 answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Examiner sentences
@@ -220,6 +220,6 @@ ready, drive out of the test centre and turn right, please.", "At the mini-round
 "Follow the road ahead, please.", "At the roundabout, take the fourth exit, that's to the right.", "Pull up on the left
 at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the third exit,
 please." Route 2: "At the end of the road, turn left, please.", "At the roundabout, take the third exit, please.",
-"Pull up on the left at a convenient place, please.", "Move off when you're ready, please.", "At the traffic lights,
-turn left, please.", "At the traffic lights, turn right, please.", "At the roundabout, take the second exit, please.",
-"Take the next road on the right, please."
+"Pull up on the left at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take
+the fourth exit, that's to the right.", "At the roundabout, take the second exit, please.", "At the roundabout, take the
+first exit, please.", "Take the next road on the right, please."
