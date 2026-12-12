@@ -1,8 +1,8 @@
 import {expect,test,type Page} from '@playwright/test';
 
 // A Scenarios drive shows what is coming up on the route (with the lights' colour as it is), how far through the
-// drive it is, and the speed beside the limit; none of it covers the examiner's words or the mirrors, and it is put
-// away while a decision is asked. Pause has the view, day, dusk or night, and End drive.
+// drive it is, and the speed beside the limit, bottom right; none of it covers the examiner's words, the mirrors or the
+// street photo, and it is put away while a decision is asked. Pause has the view, day, dusk or night, and End drive.
 test.use({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 const CHIP=/^(Mini roundabout|Roundabout|Traffic lights|Pedestrian crossing|Zebra crossing|Junction) (\d+0 m|now)$/;
@@ -33,6 +33,10 @@ test('G56: coming up, % done and the speed by the limit on a Scenarios drive; th
   await expect(page.locator('#hud-speed')).toBeVisible();
   await expect(page.locator('#hud-gear')).toBeHidden();
   // Clear of the examiner's words.
+  // Bottom right: the street photo (its button on the left, its panel bottom left) and the skip button left clear.
+  const own=(await page.locator('#hud-left').boundingBox())!;
+  expect(own.x).toBeGreaterThan(844/2+120);
+  for(const id of ['hud-photo','street-photo','skip-ahead']){const b=await page.locator('#'+id).boundingBox();if(b)expect(overlaps(own,b),`covers #${id}`).toBe(false)}
   const task=await page.locator('#hud-task').boundingBox();
   if(task)expect(overlaps((await page.locator('#hud-left').boundingBox())!,task)).toBe(false);
   // From the driver's seat: clear of every mirror on screen.

@@ -413,7 +413,9 @@ body:not(.steer-buttons) #steer-buttons{display:none}
 #touch-controls{right:var(--sr);bottom:var(--sb);display:flex;gap:6px;align-items:stretch}
 /* Decision mock test: the car drives itself (no pedals, steering, views or signal buttons); a panel at each decision. */
 body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-centre,body.deciding #hud-behind,body.decision #hud-view-label,body.decision #hud-controls,body.decision #hud-controls-toggle,body.deciding #hud-left,body.decision #hud-place,body.decision #hud-telltales,body.decision #hud-gear{display:none!important}
-/* A Scenarios drive: what is coming up and how far through the drive, with the speed and the limit. */
+/* A Scenarios drive: what is coming up and how far through the drive, with the speed and the limit (bottom right:
+   the street photo opens bottom left). */
+body.decision #hud-left{left:auto;right:var(--sr)}
 .hud-chip{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08)}
 .hud-chip[hidden]{display:none}
 #hud-ahead-far{font-variant-numeric:tabular-nums;color:#fbbf24}
