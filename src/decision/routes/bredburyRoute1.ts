@@ -453,9 +453,14 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'srw-car',at:p(-8,356),delay:0}],
       lights:p(-145.8,409.2),lightsAll:true,
       endAt:p(-174.1,359.7),
+      // (And Ashton Road north to the Bredbury Interchange, kept clear until the car is round its north roundabout: in
+      // traffic, the car and cars coming south stood face to face on the short stretch where Ashton Road is one
+      // carriageway, until the drive ran out.)
+      quietUntil:p(-183.1,-173.2),
       // The junction, Stockport Road West ahead, where the red car comes from, Stockport Road West behind the car, where it
-      // goes, and Ashton Road.
-      quiet:[{x:-160,z:410,radius:22},{x:-195,z:430,radius:30},{x:-130,z:395,radius:26},{x:-172,z:375,radius:20}],
+      // goes, and Ashton Road; then Ashton Road's single-carriageway stretch below the Interchange.
+      quiet:[{x:-160,z:410,radius:22},{x:-195,z:430,radius:30},{x:-130,z:395,radius:26},{x:-172,z:375,radius:20},
+        {x:-180,z:5,radius:25},{x:-179,z:-35,radius:25},{x:-186,z:-80,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-103.6,385)},frame:{yaw:0,pitch:20},state:'Approaching the Ashton Road lights on green.'},
         centre:{pause:{kind:'stop',at:p(-154.2,413.2)},when:{actor:'srw-car',at:p(-181.6,423.2)},frame:{yaw:0,pitch:32},
