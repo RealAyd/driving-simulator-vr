@@ -1,19 +1,37 @@
 {
   "centre": "Chichester",
   "status": "ok",
-  "address_checked": "2026-11-15",
-  "address": "York House, City Fields Business Park, City Fields Way, Tangmere, PO20 2FR (DVSA bulletin on the 2019 move from Wyman House, Shopwhyke Road; gov.uk find-a-centre tool not readable by script)",
-  "address_matches_position": true,
   "centre_position": {
-    "lat": 50.85303,
-    "lon": -0.711
+    "lat": 50.85304,
+    "lon": -0.71101
   },
+  "address_checked": "2026-12-11 (gov.uk)",
+  "address": "York House, City Fields Business Park, City Fields Way, Chichester (Tangmere) PO20 2FR",
+  "address_note": "gov.uk's Find a driving test centre (searched for PO20 2FR on 11 December 2026) lists Chichester at York House, City Fields Business Park, City Fields Way, PO20 2FR, for car and ADI part 2 and 3 tests, map pin 50.85304074, -0.7110125: the position given (test-centres.json, 50.85303, -0.711). Matched by routepov.com and drivingtesttips.biz's centre page; routepov shows 6,672 car tests in 2025-26, so it is open. On the map the pin falls on the middle of three office buildings on the south side of City Fields Way (way 330204788; Sage House, 110-130, PO20 2FP, is the building to its west), with parking in front and behind, reached by two short service ways off City Fields Way either side of it (ways 848762639 and 848762640, the second running on round the back). Satellite imagery (Esri World Imagery, viewed, not kept) matches. Departure: out of the service way east of York House on to City Fields Way, 50.85332, -0.71058. Return: in by the service way west of York House, 50.85330, -0.71129, finishing on the aisle behind, 50.85281, -0.71200. Which bays tests use is to confirm on site.",
+  "moved_note": "Moved in 2019 from Wyman House, Shopwhyke Road (DVSA bulletin): the free route lists (s1) are about the old site and count only for roads and junctions further out.",
   "searches": [
     "Chichester driving test centre City Fields Way Tangmere PO20 2FR gov.uk",
     "Chichester Tangmere driving test route roundabouts instructor tips City Fields",
-    "\"Chichester driving test\" route youtube Tangmere"
+    "\"Chichester driving test\" route youtube Tangmere",
+    "\"Chichester driving test Tangmere route roundabout tips instructor\" (12 December 2026)",
+    "\"Chichester\" driving test centre Tangmere Portfield OR Westhampnett OR Meadow Way roundabout learner (12 December 2026)",
+    "owner's standard: routepov.com/centres/chichester, fskdriving.co.uk/test-routes, YouTube search 'chichester driving test route'"
   ],
   "sources": [
+    {
+      "id": "s0",
+      "kind": "dvsa",
+      "author": "gov.uk, Find a driving test centre",
+      "url": "https://www.gov.uk/find-driving-test-centre",
+      "published": "live",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Searched for PO20 2FR: Chichester, York House, City Fields Business Park, City Fields Way, Chichester PO20 2FR; car, ADI part 2 and part 3 tests; no wheelchair access. Map pin 50.85304, -0.71101. Names no route.",
+      "names": [
+        "City Fields Way"
+      ]
+    },
     {
       "id": "s1",
       "kind": "route-list",
@@ -75,8 +93,107 @@
         "Worcester Road",
         "Fordwater Road",
         "Pook Lane",
-        "Highland Road"
+        "Highland Road",
+        "Portfield Roundabout (A27 Bypass roundabout)",
+        "Bognor Road roundabout",
+        "Westhampnett Road roundabouts",
+        "St James' Road mini-roundabout",
+        "Spitalfield Lane mini-roundabout",
+        "Florence Road and Oving Road mini-roundabout",
+        "Oving Road lights (A27)"
+      ],
+      "note": "Routes 1 to 14, written for the old Wyman House centre on Shopwhyke Road (before the 2019 move to City Fields): used only for roads and junctions further out, never for leaving or returning. Besides roads, the lists name the A27 Bypass roundabouts (Portfield, Bognor Road), the Westhampnett Road roundabouts (Portfield Way, Barnfield Drive, the Resort Hotel roundabout with Stane Street), the Westhampnett Road mini-roundabouts at St James' Road and at Spitalfield Lane and St Pancras, the Florence Road and Oving Road mini-roundabout ('St James Rd, mini roundabout left, Oving Rd'), and the Oving Road lights on the A27 ('Oving Rd T/L'). Route 14 also names the Meadow Way roundabout on the A27 (not used: it is on the way out of the current centre)."
+    },
+    {
+      "id": "s2",
+      "kind": "route-list",
+      "author": "routepov.com (recorded test traces, centre page)",
+      "url": "https://routepov.com/centres/chichester",
+      "published": "routes last updated 7 July 2026",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Fifteen GPS traces recorded on real tests from the centre at York House, City Fields Way (7.9 to 15 miles, 20 to 38 minutes). The centre page counts the roads they use (road names from OpenStreetMap): Meadow Way 15 of 15, Portfield Roundabout 15, Tangmere Road 15, Westhampnett Road 15, Chichester Bypass 14, Longacres Way 14, Shopwhyke Road 14, Spitalfield Lane 14. The route pages (/routes/) are closed to automated reading by the site's robots file and were not read.",
+      "names": [
+        "Meadow Way",
+        "Portfield Roundabout",
+        "Tangmere Road",
+        "Westhampnett Road",
+        "Chichester Bypass",
+        "Longacres Way",
+        "Shopwhyke Road",
+        "Spitalfield Lane"
       ]
+    },
+    {
+      "id": "s3",
+      "kind": "video",
+      "author": "Driving Test Routes UK (YouTube channel; the channel also sells sat nav routes, which were not used)",
+      "url": "https://www.youtube.com/watch?v=KrCatiRicoo",
+      "published": "27 April 2026",
+      "read_on": "2026-12-11",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "'Chichester Driving Test Route 2 - UPDATED Real Test Route 2026': the description's route overview names the A27, Northgate, Chichester College, Eastgate and Shopwhyke. Title and description only; the video was not watched. A route seller's free video: names count as likely at most.",
+      "names": [
+        "A27",
+        "Northgate",
+        "Chichester College",
+        "Eastgate",
+        "Shopwhyke Road"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "video",
+      "author": "YouTube video (channel not readable here)",
+      "url": "https://www.youtube.com/watch?v=2dwlpMqkYJY",
+      "published": "unknown",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title only (from YouTube's search results): 'Portfield Roundabout from Chichester taking 3rd exit to Portsmouth A27(W) Driving Test Route Help'. The video page answered this machine with YouTube's bot check: no description or timestamps read.",
+      "names": [
+        "Portfield Roundabout"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "video",
+      "author": "OJ KENNY (a learner's own test video)",
+      "url": "https://www.youtube.com/watch?v=fbFVx7bQyjU",
+      "published": "15 May 2026",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "'DRIVING TEST @ CHICHESTER DTC EP1 || 25MAR2026': chapters list a reverse park, three pull-up exercises and 'New Park Road - learn your position on this intersection' (in Chichester's centre, outside both routes' scenes). Title and chapters only.",
+      "names": [
+        "New Park Road"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "video",
+      "author": "YouTube videos (titles only)",
+      "url": "https://www.youtube.com/results?search_query=chichester+driving+test+route",
+      "published": "various",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Titles seen in YouTube's search results, pages not readable (bot check): 'DVSA driving test centre Tangmere Chichester' (46R4SZ3qpiE), 'DVSA practical driving test centre Tangmere (Chichester) towards Footwell roundabout' (PuefBuPLAcY; Fontwell is about 7 km east, outside the scenes), 'Chichester Driving Test Route: Westhampnett | 4K POV with Tips' (bTTBsiPr0yw), 'Chichester Driving Test Route: East Lavant | 4K POV with Tips' (XUAOjgAicEg), Driving Test Routes UK's routes 1 to 4 (2024 and 2026). No roads or timestamps recorded from them.",
+      "names": []
+    },
+    {
+      "id": "s7",
+      "kind": "instructor-page",
+      "author": "FSK Driving",
+      "url": "https://www.fskdriving.co.uk/test-routes",
+      "published": "live",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "FSK Driving's test-route pages cover Greater Manchester centres only: no Chichester page (fskdriving.co.uk/test-routes/chichester answers 404).",
+      "names": []
     }
   ],
   "skipped": [
@@ -111,6 +228,10 @@
     {
       "url": "https://rhubarb-whale-39k8.squarespace.com/chichester-driving-test-routes",
       "why": "paid"
+    },
+    {
+      "url": "https://www.passmefast.co.uk/areas/west-sussex/chichester",
+      "why": "behind Cloudflare's bot check: not read (a search snippet suggests it mentions the A27 roundabout by the centre; unverified, not used)"
     }
   ],
   "places": [
@@ -123,9 +244,11 @@
         "osm": "way/4697403"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed",
+      "note": "14 of 15 recorded tests (s2), by its OpenStreetMap name: the A27 south of the Portfield Roundabout and the old bypass road north of it to the Resort Hotel roundabout."
     },
     {
       "name": "Bognor Road",
@@ -227,9 +350,10 @@
         "osm": "way/1217399920"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Spitalfield Lane",
@@ -240,9 +364,10 @@
         "osm": "way/102033868"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Melbourne Road",
@@ -630,9 +755,11 @@
         "osm": "way/4768227"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed",
+      "note": "15 of 15 recorded tests (s2). The road from the A27 roundabout past City Fields Way to Tangmere Road."
     },
     {
       "name": "Tangmere Road",
@@ -643,10 +770,11 @@
         "osm": "way/503465909"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "confidence": "likely",
-      "note": "near the old Wyman House centre; not used for leaving or returning"
+      "confidence": "confirmed",
+      "note": "15 of 15 recorded tests (s2)."
     },
     {
       "name": "Shopwhyke Road",
@@ -657,10 +785,12 @@
         "osm": "way/71850257"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s2",
+        "s3"
       ],
-      "confidence": "likely",
-      "note": "near the old Wyman House centre; not used for leaving or returning"
+      "confidence": "confirmed",
+      "note": "14 of 15 recorded tests (s2)."
     },
     {
       "name": "Oving Road",
@@ -740,6 +870,178 @@
         "s1"
       ],
       "confidence": "likely"
+    },
+    {
+      "name": "Longacres Way",
+      "kind": "road",
+      "map": {
+        "lat": 50.841935,
+        "lon": -0.749469,
+        "osm": "way/842781822"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "14 of 15 recorded tests (s2)."
+    },
+    {
+      "name": "Arundel Road",
+      "kind": "road",
+      "map": {
+        "lat": 50.850578,
+        "lon": -0.733555,
+        "osm": "way/3173935"
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "note": "The A27 dual carriageway east of the Portfield Roundabout (OpenStreetMap's name): 'A27 Bypass' in s1, 'A27' in s3."
+    },
+    {
+      "name": "Arundel Road",
+      "kind": "road",
+      "map": {
+        "lat": 50.848689,
+        "lon": -0.735971,
+        "osm": "way/3173936"
+      },
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "note": "The A27's other carriageway."
+    },
+    {
+      "name": "Portfield Roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 50.84195,
+        "lon": -0.75492,
+        "osm": "way/3173770"
+      },
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "confidence": "confirmed",
+      "note": "15 of 15 recorded tests (s2); a video titled for its third exit on to the A27 west (s4); the A27 Bypass roundabout in s1."
+    },
+    {
+      "name": "Resort Hotel Roundabout (Westhampnett Road, Stane Street, Chichester Bypass)",
+      "kind": "roundabout",
+      "map": {
+        "lat": 50.84634,
+        "lon": -0.75579,
+        "osm": "way/4487706"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 routes 1 and 4: on to Westhampnett Road from the old bypass road, and ahead to Stane Street. Further out from the old centre."
+    },
+    {
+      "name": "Westhampnett Road roundabout at Portfield Way",
+      "kind": "roundabout",
+      "map": {
+        "lat": 50.84339,
+        "lon": -0.75836,
+        "osm": "way/3173776"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 routes 1, 2 and 4 (the Westhampnett Road roundabouts). Westhampnett Road itself: 15 of 15 recorded tests (s2)."
+    },
+    {
+      "name": "Westhampnett Road roundabout at Barnfield Drive",
+      "kind": "roundabout",
+      "map": {
+        "lat": 50.84527,
+        "lon": -0.75751,
+        "osm": "way/4431737"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 routes 1 and 4."
+    },
+    {
+      "name": "Westhampnett Road mini-roundabout at St James' Road",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 50.8410019,
+        "lon": -0.7635773,
+        "osm": "node/26746305"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 routes 1, 4, 12, 13 and 14 (ahead, or right into St James' Road)."
+    },
+    {
+      "name": "Westhampnett Road mini-roundabout at Spitalfield Lane and St Pancras",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 50.840553,
+        "lon": -0.7647126,
+        "osm": "node/27186358"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 routes 1, 4, 12 and 13. Spitalfield Lane: 14 of 15 recorded tests (s2)."
+    },
+    {
+      "name": "Florence Road and Oving Road mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 50.8369474,
+        "lon": -0.7615498,
+        "osm": "node/300339623"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 routes 12, 13 and 14: left from St James' Road on to Oving Road."
+    },
+    {
+      "name": "Oving Road lights on the A27",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 50.8378054,
+        "lon": -0.7550858,
+        "osm": "node/9643022582"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 'Oving Rd T/L' on most routes. The junction has changed since: on today's map Oving Road meets the A27 northbound only, by a left turn in and out at the lights, and Shopwhyke Road no longer crosses."
+    },
+    {
+      "name": "Bognor Road roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 50.83009,
+        "lon": -0.75448,
+        "osm": "way/3173767"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "s1 routes 2, 3 and 11 (the A27 Bypass roundabout with Bognor Road)."
     }
   ],
   "unmatched": [
@@ -751,5 +1053,5 @@
     "St Pauls Road",
     "Westhampnett Lane"
   ],
-  "summary": "0 confirmed and 48 likely roads, 0 named junctions: every free source is one route list (copied on a second site) written for the old Wyman House centre about 3 km west, so it counts only for roads further out (Chichester city ring, Whyke, Summersdale, Bognor Road, A27 bypass). Two routes with more than half their length on likely roads look possible via Tangmere Road and the A27, but the 3-of-8 known-junction requirement is not met yet because no source names junctions for the City Fields site."
+  "summary": "9 confirmed and 41 likely roads; 1 confirmed and 8 likely junctions. Current sources: routepov.com's 15 recorded tests (Meadow Way, the Portfield Roundabout, Tangmere Road and Westhampnett Road on all 15) and YouTube (titles and two descriptions). The junctions further out are named only by the old-site route lists. Two routes meeting the 80% and 4-of-8 bar are possible, each through the Portfield Roundabout and the Westhampnett Road junctions: one west by the A27 and back by Western Road, Longacres Way and Tangmere Road, one west by Tangmere Road and Longacres Way, round by the St James' Road and Oving Road mini-roundabouts and the Oving Road lights, back by the A27."
 }
