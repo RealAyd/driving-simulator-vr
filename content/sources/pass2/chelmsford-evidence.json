@@ -1,0 +1,1419 @@
+{
+ "centre": "Chelmsford",
+ "status": "evidence for routes 3 and 4 (12 December 2026); routes 1 and 2 are the owner's (November 2026)",
+ "centre_position": {
+  "lat": 51.728878,
+  "lon": 0.45824,
+  "note": "Where all 16 recorded traces start and finish: Cromar Way outside the units, 10 m from where routes 1 and 2 start (51.728792, 0.458195)."
+ },
+ "address_checked": "2026-12-12",
+ "address": "Unit 12, Cromar Way, Chelmsford, CM1 2GL",
+ "address_note": "The address the app uses (content/packs/chelmsford/ROUTES.md); routepov's traces give '2 Cromar Way, Chelmsford CM1 2QE' for the same kerb.",
+ "moved_note": "Car tests moved from Hanbury Road to Cromar Way on 5 October 2026 (routes 1 and 2's source). Every trace here was recorded on 7 December 2026, from Cromar Way.",
+ "searches": [
+  "routepov.com/centres/chelmsford-witham (16 traces from Cromar Way)",
+  "fskdriving.co.uk/test-routes/chelmsford (route not found)",
+  "YouTube search: 'chelmsford driving test route', 'chelmsford cromar way driving test route' (titles only: pages answer with a bot check)"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "routepov.com's route pages, the start address of each recorded trace",
+   "url": "https://routepov.com/centres/chelmsford-witham",
+   "published": "traces recorded 7 December 2026",
+   "read_on": "2026-12-12",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Every trace starts and finishes at '2 Cromar Way, Chelmsford CM1 2QE' (51.728878, 0.45824), on Cromar Way outside the units: the centre on Cromar Way the app already uses for routes 1 and 2 (Unit 12, CM1 2GL; car tests there from 5 October 2026). gov.uk's centre finder was not read from here.",
+   "names": [
+    "Cromar Way"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, the centre page and the 16 route pages)",
+   "url": "https://routepov.com/centres/chelmsford-witham",
+   "published": "traces recorded 7 December 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Sixteen GPS traces of tests from Cromar Way (7.2 to 10.8 miles), all after the move. Every one leaves and comes back by Cromar Way and Waterhouse Lane; 11 go north by Rainsford Lane and Parkway, 5 south by Westway or Writtle Road. The traces were read from each route page and matched to the map here: road counts are traces using a road within 3 km of the centre; junction counts are traces passing within 18 m (40 m at the big roundabouts). Most used: Waterhouse Lane and Cromar Way 16, Parkway 14, Rainsford Lane 13, Odeon Roundabout 12, Writtle Road 10, Springfield Road 9, Kings Meadow Roundabout 8, High Bridge Road 8, Westway 8, Britvic Roundabout 8, London Road 8, Army & Navy Roundabout 8.",
+   "names": [
+    "Waterhouse Lane",
+    "Cromar Way",
+    "Parkway",
+    "Rainsford Lane",
+    "Odeon Roundabout",
+    "Writtle Road",
+    "Springfield Road",
+    "Kings Meadow Roundabout",
+    "High Bridge Road",
+    "Westway",
+    "Britvic Roundabout",
+    "London Road",
+    "Army & Navy Roundabout",
+    "Miami Roundabout",
+    "Elm Road",
+    "New London Road",
+    "Broomfield Road",
+    "Market Roundabout",
+    "Widford Viaduct",
+    "Roxwell Road",
+    "Rainsford Road",
+    "Rectory Lane",
+    "Widford Roundabout",
+    "Margaretting Road Roundabout",
+    "Princes Road Roundabout",
+    "Van Dieman's Road",
+    "Princes Road",
+    "Lawn Lane",
+    "Church Lane",
+    "Moulsham Street",
+    "Chelmer Valley Road",
+    "Wood Street",
+    "Galleywood Road",
+    "The Green",
+    "Writtle Bridge",
+    "Bridge Street",
+    "Chelmsford Road",
+    "Chelmer Road",
+    "Chelmer Road Roundabout",
+    "Chignal Road",
+    "Stump Lane",
+    "Duke Street",
+    "Victoria Road South",
+    "Baddow Road",
+    "Victoria Road",
+    "Lodge Road",
+    "Margaretting Road",
+    "Three Mile Hill",
+    "Greenbury Way",
+    "Lordship Road",
+    "Primrose Hill",
+    "Avon Road",
+    "Beehive Lane",
+    "Coval Lane",
+    "Arbour Lane",
+    "Sandford Road",
+    "New Street Roundabout",
+    "New Street",
+    "Ongar Road",
+    "Patching Hall Lane",
+    "Oliver Way",
+    "St Nazaire Road",
+    "Melbourne Avenue",
+    "Chelmer Village Way",
+    "Mill Vue Road",
+    "Essex Yeomanry Way"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "FSK Driving (test-routes pages)",
+   "url": "https://www.fskdriving.co.uk/test-routes/chelmsford",
+   "published": "undated",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Route not found': no page for Chelmsford (the site covers Greater Manchester centres). Nothing used.",
+   "names": []
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "BETMY",
+   "url": "https://www.youtube.com/watch?v=I488rBpJHyc",
+   "published": "1 mo ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'New Chelmsford Driving Test Route' (19:55), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "BETMY",
+   "url": "https://www.youtube.com/watch?v=mnqf0MNd_cc",
+   "published": "11 days ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Chelmsford Driving Test Route 12:38 A12/ Galleywood' (19:18), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "Galleywood Road"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "BETMY",
+   "url": "https://www.youtube.com/watch?v=amUEczWwDGk",
+   "published": "2 wk ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Chelmsford Driving Test Route 7am Through Army and Navy' (17:06), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "Army & Navy Roundabout"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "BETMY",
+   "url": "https://www.youtube.com/watch?v=Y6T499IJWro",
+   "published": "1 mo ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'New Chelmsford Driving Test Route Cromer Way' (17:39), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "Cromar Way"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Dean @ KLS Driver Training ",
+   "url": "https://www.youtube.com/watch?v=uQYz8nu8Uuk",
+   "published": "2 mo ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'NEW Chelmsford Driving Test Route |  Series 2 Route 1 | 12 Cromar Way CM1 2GL | Updated October 2026' (48:06), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "Cromar Way"
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "Dean @ KLS Driver Training ",
+   "url": "https://www.youtube.com/watch?v=U0OyOmn1MBo",
+   "published": "1 mo ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'NEW Chelmsford Driving Test Route 2 | Series 2 | Updated October 2026' (35:08), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s9",
+   "kind": "video",
+   "author": "Dean @ KLS Driver Training ",
+   "url": "https://www.youtube.com/watch?v=krS1CGIpDPc",
+   "published": "3 wk ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Chelmsford Driving Test Route 3 | Series 2 | Can You Judge These Right Turns?' (38:23), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s10",
+   "kind": "video",
+   "author": "BETMY",
+   "url": "https://www.youtube.com/watch?v=B0QMr4vo0yY",
+   "published": "1 mo ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'New Chelmsford Test Route' (19:41), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s11",
+   "kind": "video",
+   "author": "BETMY",
+   "url": "https://www.youtube.com/watch?v=BWwLd5kEEfw",
+   "published": "1 mo ago",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'New Chelmsford Driving Test Route in the Rain' (16:42), from YouTube's search results; the title or its date puts it after the move to Cromar Way. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/chelmsford",
+   "why": "No page for this centre"
+  },
+  {
+   "url": "YouTube videos titled 'Temporary Test Centre', 'Witham' or '[ARCHIVE]'",
+   "why": "Before the move to Cromar Way"
+  }
+ ],
+ "places": [
+  {
+   "name": "Waterhouse Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.730493,
+    "lon": 0.454086
+   }
+  },
+  {
+   "name": "Cromar Way",
+   "kind": "road",
+   "sources": [
+    "s0",
+    "s1",
+    "s6",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "On 16 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.728878,
+    "lon": 0.45824
+   }
+  },
+  {
+   "name": "Parkway",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.729405,
+    "lon": 0.475702
+   }
+  },
+  {
+   "name": "Rainsford Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.733954,
+    "lon": 0.457722
+   }
+  },
+  {
+   "name": "Odeon Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.729675,
+    "lon": 0.476576
+   }
+  },
+  {
+   "name": "Writtle Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.725381,
+    "lon": 0.461948
+   }
+  },
+  {
+   "name": "Springfield Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.739958,
+    "lon": 0.489667
+   }
+  },
+  {
+   "name": "Kings Meadow Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.732824,
+    "lon": 0.477684
+   }
+  },
+  {
+   "name": "High Bridge Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.732946,
+    "lon": 0.477888
+   }
+  },
+  {
+   "name": "Westway",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.720574,
+    "lon": 0.452238
+   }
+  },
+  {
+   "name": "Britvic Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.720707,
+    "lon": 0.45314
+   }
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.721705,
+    "lon": 0.459811
+   }
+  },
+  {
+   "name": "Army & Navy Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.726995,
+    "lon": 0.481501
+   }
+  },
+  {
+   "name": "Miami Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.721681,
+    "lon": 0.460449
+   }
+  },
+  {
+   "name": "Elm Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.72476,
+    "lon": 0.464083
+   }
+  },
+  {
+   "name": "New London Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.730988,
+    "lon": 0.471803
+   }
+  },
+  {
+   "name": "Broomfield Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.739338,
+    "lon": 0.466475
+   }
+  },
+  {
+   "name": "Market Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.73281,
+    "lon": 0.46899
+   }
+  },
+  {
+   "name": "Widford Viaduct",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.721881,
+    "lon": 0.457987
+   }
+  },
+  {
+   "name": "Roxwell Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.740432,
+    "lon": 0.453392
+   }
+  },
+  {
+   "name": "Rainsford Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.739394,
+    "lon": 0.458478
+   }
+  },
+  {
+   "name": "Rectory Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.740535,
+    "lon": 0.467143
+   }
+  },
+  {
+   "name": "Widford Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.719241,
+    "lon": 0.452328
+   }
+  },
+  {
+   "name": "Margaretting Road Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.723008,
+    "lon": 0.423216
+   }
+  },
+  {
+   "name": "Princes Road Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.723631,
+    "lon": 0.477866
+   }
+  },
+  {
+   "name": "Van Dieman's Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.726407,
+    "lon": 0.481408
+   }
+  },
+  {
+   "name": "Princes Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.724843,
+    "lon": 0.479945
+   }
+  },
+  {
+   "name": "Lawn Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.745776,
+    "lon": 0.486316
+   }
+  },
+  {
+   "name": "Church Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.744048,
+    "lon": 0.487538
+   }
+  },
+  {
+   "name": "Moulsham Street",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.730502,
+    "lon": 0.473462
+   }
+  },
+  {
+   "name": "Chelmer Valley Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.740563,
+    "lon": 0.467654
+   }
+  },
+  {
+   "name": "Wood Street",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.715005,
+    "lon": 0.46376
+   }
+  },
+  {
+   "name": "Galleywood Road",
+   "kind": "road",
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.704832,
+    "lon": 0.463062
+   }
+  },
+  {
+   "name": "The Green",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.730052,
+    "lon": 0.430059
+   }
+  },
+  {
+   "name": "Writtle Bridge",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.730052,
+    "lon": 0.430059
+   }
+  },
+  {
+   "name": "Chelmsford Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.729416,
+    "lon": 0.433843
+   }
+  },
+  {
+   "name": "Chelmer Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.734402,
+    "lon": 0.494897
+   }
+  },
+  {
+   "name": "Chelmer Road Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.731631,
+    "lon": 0.492877
+   }
+  },
+  {
+   "name": "Chignal Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.740777,
+    "lon": 0.445241
+   }
+  },
+  {
+   "name": "Stump Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.743902,
+    "lon": 0.488608
+   }
+  },
+  {
+   "name": "Duke Street",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.735789,
+    "lon": 0.4697
+   }
+  },
+  {
+   "name": "Victoria Road South",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.733389,
+    "lon": 0.468755
+   }
+  },
+  {
+   "name": "Baddow Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.726399,
+    "lon": 0.481812
+   }
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.735974,
+    "lon": 0.469406
+   }
+  },
+  {
+   "name": "Lodge Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.72661,
+    "lon": 0.424946
+   }
+  },
+  {
+   "name": "Margaretting Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.720015,
+    "lon": 0.421845
+   }
+  },
+  {
+   "name": "Three Mile Hill",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.718926,
+    "lon": 0.452303
+   }
+  },
+  {
+   "name": "Greenbury Way",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.723329,
+    "lon": 0.420172
+   }
+  },
+  {
+   "name": "Lordship Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.741585,
+    "lon": 0.43051
+   }
+  },
+  {
+   "name": "Primrose Hill",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.738024,
+    "lon": 0.462367
+   }
+  },
+  {
+   "name": "Avon Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.742867,
+    "lon": 0.444744
+   }
+  },
+  {
+   "name": "Beehive Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.722188,
+    "lon": 0.488406
+   }
+  },
+  {
+   "name": "Coval Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.737129,
+    "lon": 0.465373
+   }
+  },
+  {
+   "name": "Arbour Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.743837,
+    "lon": 0.483647
+   }
+  },
+  {
+   "name": "Sandford Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.737406,
+    "lon": 0.484911
+   }
+  },
+  {
+   "name": "New Street Roundabout",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "New Street",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.737033,
+    "lon": 0.473656
+   }
+  },
+  {
+   "name": "Ongar Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.731871,
+    "lon": 0.425551
+   }
+  },
+  {
+   "name": "Patching Hall Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.752975,
+    "lon": 0.462581
+   }
+  },
+  {
+   "name": "Oliver Way",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.751534,
+    "lon": 0.453913
+   }
+  },
+  {
+   "name": "St Nazaire Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.749231,
+    "lon": 0.454406
+   }
+  },
+  {
+   "name": "Melbourne Avenue",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.747912,
+    "lon": 0.442538
+   }
+  },
+  {
+   "name": "Chelmer Village Way",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.731757,
+    "lon": 0.496889
+   }
+  },
+  {
+   "name": "Mill Vue Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Essex Yeomanry Way",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 16 recorded traces (s1).",
+   "map": {
+    "lat": 51.726729,
+    "lon": 0.482126
+   }
+  },
+  {
+   "name": "Waterhouse Lane signal crossing, south of Beeches Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.732615,
+    "lon": 0.45642
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 13 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Rainsford Lane and Andrews Place",
+   "kind": "junction",
+   "map": {
+    "lat": 51.73572,
+    "lon": 0.460048
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 13 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Rainsford Lane signal crossing, north of Andrews Place",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.736656,
+    "lon": 0.461173
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 13 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Victoria Road mini-roundabout (Duke Street)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.735974,
+    "lon": 0.469406
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 2 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Duke Street mini-roundabout (Victoria Road South)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.735789,
+    "lon": 0.4697
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 2 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Victoria Road signal crossing by Regina Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.736439,
+    "lon": 0.47898
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 1 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Odeon Roundabout (the junction)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.729504,
+    "lon": 0.476166
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 12 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "High Bridge Road zebra crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.730096,
+    "lon": 0.476464
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 8 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Market Roundabout (the junction)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.733101,
+    "lon": 0.468885
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 6 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Kings Meadow roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.732943,
+    "lon": 0.477755
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 8 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "New London Road signal crossing by Queen Street",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.727881,
+    "lon": 0.465733
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 4 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Waterhouse Lane signal crossing by Forest Drive",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.730043,
+    "lon": 0.453624
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 16 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Cromar Way and Waterhouse Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.730473,
+    "lon": 0.454243
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 16 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Writtle Road and Waterhouse Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.726493,
+    "lon": 0.452328
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 16 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "New London Road and Writtle Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.725424,
+    "lon": 0.462003
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 7 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Victoria Road and Springfield Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.735189,
+    "lon": 0.481047
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 8 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Writtle Road and Crompton Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.726416,
+    "lon": 0.455468
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 7 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "New London Road signal crossing by Southborough Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.726685,
+    "lon": 0.463515
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 4 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Van Dieman's Road signal crossing, south of the Army & Navy",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.726116,
+    "lon": 0.480886
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 4 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Princes Road signal crossing by Moulsham Drive",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.721412,
+    "lon": 0.471362
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 4 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Army & Navy Roundabout (the junction)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.726691,
+    "lon": 0.481622
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "Passed by 8 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Princes Road Roundabout (the junction)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.723598,
+    "lon": 0.477575
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 4 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Miami Roundabout (the junction)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.721865,
+    "lon": 0.460146
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 7 of the 16 recorded traces (s1)."
+  },
+  {
+   "name": "Britvic Roundabout (the junction)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.72062,
+    "lon": 0.452696
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 8 of the 16 recorded traces (s1)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "3 confirmed and 63 likely roads, 24 junctions and crossings, from the 16 recorded traces (a road or junction on one trace counts as named by one source: likely)."
+}
