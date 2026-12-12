@@ -689,12 +689,12 @@
   ]
  },
  "bredbury-manchester-1": {
-  "share": 0.71,
+  "share": 0.82,
   "known": 4,
   "challenges": [
    "lingard-lights",
    "interchange-roundabout",
-   "lower-bents-lights",
+   "lower-bents-ahead",
    "ashton-lights"
   ]
  },
