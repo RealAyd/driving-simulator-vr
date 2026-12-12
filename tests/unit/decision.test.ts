@@ -157,7 +157,7 @@ describe('turn buttons',()=>{
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
       'bristol-avonmouth-1:long-cross-roundabout','bristol-avonmouth-1:high-street-zebra','bristol-avonmouth-2:crowley-crossing',
-      'bredbury-manchester-2:essex-mini','bredbury-manchester-2:brinnington-lights','bredbury-manchester-2:brinnington-crossing',
+      'bredbury-manchester-1:lower-bents-ahead','bredbury-manchester-2:essex-mini','bredbury-manchester-2:brinnington-lights','bredbury-manchester-2:brinnington-crossing',
       'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
       'bedford-1:brickhill-lights','bedford-2:a600-roundabout','bedford-2:manton-crossing',
