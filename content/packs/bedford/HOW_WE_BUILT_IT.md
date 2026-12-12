@@ -25,24 +25,25 @@ site (further-out roads only).
 - **Route 1** goes north-east: right at the way-out lights, Brickhill Drive to the Kestrel Road mini-roundabout, round
   by Kestrel Road and Curlew Crescent, back down Brickhill Drive into the Gainsborough Rise estate and out by Turner Way to
   Manton Lane (3.4 km, 51% on the evidence's roads).
-- **Route 2** goes south-west: right out of the way out on to Manton Lane, right at the lights (Testroute's right turn at
-  the lights) and on through the Brickhill Drive lights, Manton Lane to
-  its roundabout with Clapham Road and Shakespeare Road, a loop by Byron Crescent, Cowper Road, Warwick Avenue and Linden
-  Road, and back by Clapham Road and Manton Lane (2.7 km, 67%).
+- **Route 2** (rebuilt on 12 December to the evidence bar, the owner's option (a)) goes south-west: right at the lights
+  at the end of the western arm (Testroute's right turn at the lights, as route 1) and on through the Brickhill Drive
+  lights, Manton Lane to its roundabout, the first exit on to Clapham Road, right into Linden Road, Warwick Avenue, right
+  out on to Shakespeare Road and round the roundabout back to Manton Lane (2.3 km, 83%, 4 of 8 at known junctions). It
+  was first built going the other way round a longer loop by Byron Crescent and Cowper Road (2.7 km, 67%, 3 of 8).
 
 What the map changed:
 
 - **Two sets of lights 45 m apart** (the bend where the western arm meets Manton Lane, and the Brickhill Drive junction,
   one set on the map, so a challenge holding one red holds both): a challenge can hold red only the first the car meets.
-  Route 1 has the bend going out and the Brickhill Drive junction coming back (ahead); route 2 has the way out of the car
-  park going out and the Brickhill Drive junction coming back (left).
+  Both routes have the bend going out; route 1 the Brickhill Drive junction coming back ahead, route 2 left.
 - **Brickhill Drive's features are close together** (the Kestrel Road mini-roundabout, a signal crossing 20 m past it,
   the Linnet Way mini-roundabout 170 m on): route 1 takes the first only.
 - **Curlew Crescent runs north of the first scene**: route 1's scene is centred north of the centre to take it in.
 - **The planner does not take Manton Lane straight on past Turner Way, nor Cowper Road straight on past Byron Crescent**,
   and does not go all the way round the Clapham Bypass roundabout (no U-turns). Route 1 therefore comes back up Manton Lane
-  from Turner Way, route 2 loops through the estate south of Clapham Road, and route 2's car on Cowper Road is its planned
-  path joined to the car's own lane past Byron Crescent.
+  from Turner Way, and route 2 turns round by the shortest link between Clapham Road and Shakespeare Road (Linden Road
+  and Warwick Avenue). It takes no way straight down Shakespeare Road either: route 2's car there runs on the road's
+  left lane, offset from its centre line.
 
 ## 3. Build the scenes
 
@@ -81,6 +82,8 @@ out round it, pedestrians on straight lines.
 | Route 2: leaving the test centre at the Brickhill Drive lights, the car stood for good at the first stop line, at the bend where the western arm meets Manton Lane: OpenStreetMap gives both junctions one set of signals, so holding the far lights red held the near ones red too | The first challenge became the way out on to Manton Lane (emerging right, a car from the right); the last moved to the Brickhill Drive stop line, the first of the set the car meets coming back, held green for the whole set once done (`lightsAll`) |
 | Route 2: round the Manton Lane roundabout coming back from Clapham Road, the car touched the chevron boards the scene stands on the island's edge facing Clapham Road and Shakespeare Road | The line moved 2 m out there (`shifts`), as at Derby's Raynesway Park roundabout |
 | Route 2, traffic pattern 14: a car waiting at the red beside the car, in the right-hand lane of the roundabout's entry, was inside the entry's quiet circle | The circle moved past the stop line, into the junction |
+| Route 2 rebuilt: the car stood for good at the Brickhill Drive lights after the first challenge, held green only for the western arm's approach until the challenge's end, just past them | The whole set held green once the first challenge is done (`lightsAll`), its end moved past the Brickhill Drive junction |
+| Route 2 rebuilt: 262 m between moving off and the roundabout's instruction; the pull-up's instruction then counted at the Brickhill Drive lights (within 60 m) | The pull-up moved 40 m back towards the centre, its instruction 20 m on, clear of the lights |
 
 ## Still to do
 
