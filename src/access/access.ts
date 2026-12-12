@@ -10,7 +10,7 @@ type Pack={id:string;label:string;price:string;description:string;sessions:numbe
   preview?:boolean;
   deal?:string;sticker?:string;
   unlimited?:{days?:number;monthly?:boolean};saleEnds?:string};
-type Config={gate:boolean;googleClientId:string|null;mapsKey?:string|null;appleServicesId:string|null;appleRedirect:string;packs:Pack[];devCheckout:boolean;signInFirst?:boolean;leaderboard?:boolean;
+type Config={gate:boolean;googleClientId:string|null;mapsKey?:string|null;appleServicesId:string|null;appleRedirect:string;packs:Pack[];devCheckout:boolean;signInFirst?:boolean;leaderboard?:boolean;streetPhotos?:boolean;
   /** Practical Premium (Release 2), only where it is on: the scenarios open first to it. */
   practicalPremium?:{premiumFirst:string[]}};
 /** The learner's Practical link and what Practical says now ('unconfirmed': it could not be asked). */
@@ -187,6 +187,8 @@ export class Access{
 
   /** Whether the leaderboards are on here (the service's LEADERBOARD switch). */
   get boardOn():boolean{return !!this.config?.leaderboard}
+  /** Street photos: the server has a Mapillary token. */
+  get streetPhotosOn():boolean{return !!this.config?.streetPhotos}
   /** Whether Practical Premium is on here. */
   get premiumOn():boolean{return !!this.config?.practicalPremium}
   /** The Google Maps browser key for the 3D place preview, where the service has one. */
