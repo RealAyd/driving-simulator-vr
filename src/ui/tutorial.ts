@@ -66,9 +66,10 @@ export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-evidence',title:'Known test junction',text:'This junction is used on real driving tests at this centre. Before you start, the route shows how much of it is on known test roads.'}
 ];
 
-/** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice. */
+/** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice; what is coming up. */
 export const SCENARIO_VIEW_TOUR:readonly TourStep[]=[
-  {target:'#hud-behind',title:'Your view',text:'Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'}
+  {target:'#hud-behind',title:'Your view',text:'Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'},
+  {target:'#hud-left',title:'Coming up',text:'The next roundabout, traffic lights, crossing or junction on the route and how far off it is, counting down to now. Lights show their colour as it is. Below: your speed beside the limit, and how much of the route is done. Pause has the view, day, dusk or night, and End drive.'}
 ];
 
 const visible=(el:Element|null):el is HTMLElement=>{

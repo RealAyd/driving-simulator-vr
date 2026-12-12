@@ -29,7 +29,7 @@ import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
 import {BusStopBoarding} from '../world/boarding';
-import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions} from '../world/weather';
+import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions,type TimeOfDay} from '../world/weather';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {layoutSignage,type SignPlan} from '../world/signage';
@@ -92,7 +92,7 @@ import {TILT_SENSITIVITY,TiltSteering,isLandscape,type TiltPermission} from '../
 import {ScenarioRunner,type Outcome} from '../scenarios/scenarioRunner';
 import {ZoneTracker} from '../scenarios/zones';
 import {openAttemptStore} from '../storage/attempts';
-import {Hud} from '../ui/hud';
+import {Hud,setText} from '../ui/hud';
 import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
@@ -151,6 +151,7 @@ import {decisionReport} from '../decision/report';
 import {challengeEvidence,evidenceLine} from '../decision/evidence';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
+import {distanceText,featureAhead,featureLabel,featureSources,percentDone,routeFeatures,type RouteFeature} from '../decision/lookAhead';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
@@ -347,6 +348,12 @@ export async function boot():Promise<void>{
   let streetLamps:readonly Lamp[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{if(conditionsCar)weather.apply(conditions,streetLamps,conditionsCar)};
+  /** The driver's choice of conditions (Settings, or the light on the Pause menu), kept on this device. */
+  const chooseConditions=(name:string)=>{
+    conditions=conditionsFromName(name);
+    try{localStorage.setItem(CONDITIONS_KEY,name)}catch{/* this visit only */}
+    applyConditions();showConditions();showCredit();
+  };
   /** By day; rain from the forecast for this hour there (dry when it cannot be had). */
   const followWeather=async(at:{lat:number;lon:number})=>{
     weatherAt=at;
@@ -560,6 +567,8 @@ export async function boot():Promise<void>{
    * scene is held still for a decision, and how it went once finished. */
   /** The junctions of the place a decision test drives (the car gives way at each it drives through). */
   let decisionJunctions:Array<{x:number;z:number;radius:number}>=[];
+  /** What the drive comes to along its way (roundabouts, lights, crossings, junctions), for the Coming up chip. */
+  let aheadFeatures:RouteFeature[]=[];
   let decision:{route:DecisionRoute;scenarioId:string;runner:DecisionRunner;practice:number|null;frozen:boolean;result:DecisionRunResult|null}|null=null;
   let steeringMode:SteeringMode=quality.id==='phone'?'assist':'buttons';
   const tilt=new TiltSteering();
@@ -2021,9 +2030,7 @@ export async function boot():Promise<void>{
       try{localStorage.removeItem(CONDITIONS_KEY)}catch{/* nothing kept */}
       void followWeather(weatherAt);return;
     }
-    conditions=conditionsFromName(r.value);
-    try{localStorage.setItem(CONDITIONS_KEY,r.value)}catch{/* this visit only */}
-    applyConditions();showCredit();
+    chooseConditions(r.value);
   });
   showConditions();
   // Choosing tilt only shows the panel; access is asked by the Enable tilt button.
@@ -2702,6 +2709,7 @@ export async function boot():Promise<void>{
     if(asked)decisionJunctions=junctionDiscs(place);
     runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
     decision=asked&&path?{route:asked,scenarioId:scenario.id,runner:new DecisionRunner(asked,path,vehicle.params,decisionScene),practice:null,frozen:false,result:null}:null;
+    aheadFeatures=decision&&path?routeFeatures(path,featureSources(place,path,runtime.trafficSignals?.stops??[])):[];
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
@@ -2773,6 +2781,7 @@ export async function boot():Promise<void>{
     if(!session.to('paused'))return;
     // (Staging admins: Start at, on a Scenarios run only.)
     byId('pause-from').hidden=!(decision&&runtime?.scenario.id===decision.scenarioId&&document.body.classList.contains('staging-admin')&&byId('pause-from').childElementCount);
+    showPauseDrive();
     examinerVoice.stop();
     controlsPanel.open(false);
     clock.pause();
@@ -2988,10 +2997,44 @@ export async function boot():Promise<void>{
   // drive goes back to the view chosen.
   const DECISION_VIEW_KEY='dp-decision-view';
   let decisionBehind=(()=>{try{return localStorage.getItem(DECISION_VIEW_KEY)!=='seat'}catch{return true}})();
+  const keepDecisionView=(on:boolean)=>{decisionBehind=on;try{localStorage.setItem(DECISION_VIEW_KEY,on?'behind':'seat')}catch{/* this visit only */}};
   const toggleView=()=>{
     if(decision?.frozen)return;
     setBehind(!behind);
-    if(decision){decisionBehind=behind;try{localStorage.setItem(DECISION_VIEW_KEY,behind?'behind':'seat')}catch{/* this visit only */}}
+    if(decision)keepDecisionView(behind);
+  };
+  // ---- The Pause menu on a Scenarios drive: the view (the camera button's choice) and the light (Settings' conditions) ----
+  const onDecisionDrive=()=>!!decision&&runtime?.scenario.id===decision.scenarioId;
+  const showPauseDrive=()=>{
+    const on=onDecisionDrive();
+    byId('pause-drive').hidden=!on;
+    setText(byId('end-button'),on?'End drive':'Exit exercise');
+    if(!on)return;
+    for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-seat]'))b.setAttribute('aria-pressed',String((b.dataset.seat==='behind')===decisionBehind));
+    for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-light]'))b.setAttribute('aria-pressed',String(b.dataset.light===conditions.time));
+  };
+  for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-seat]'))b.addEventListener('click',()=>{
+    if(!onDecisionDrive())return;
+    const on=b.dataset.seat==='behind';
+    keepDecisionView(on);
+    // (At a decision its own picture stays: the view chosen comes back when the drive goes on.)
+    if(!decision?.frozen&&!viewer.active&&behind!==on)setBehind(on);
+    showPauseDrive();
+  });
+  for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-light]'))b.addEventListener('click',()=>{
+    const time=b.dataset.light as TimeOfDay;
+    // (Rain kept by day or night; there is no dusk in the rain.)
+    chooseConditions(conditionsName({time,rain:time!=='dusk'&&conditions.rain}));
+    showPauseDrive();
+  });
+  /** The Coming up chip and how far through the drive, on a Scenarios drive (every frame: the page changes only when they do). */
+  const showAhead=()=>{
+    if(!decision||!onDecisionDrive()){hud.setAhead(null);hud.setProgress(null);return}
+    const at=decision.runner.along;
+    hud.setProgress(percentDone(at.s,at.from,at.to));
+    const next=featureAhead(aheadFeatures,at.s),stop=next?.feature.stop;
+    const light=stop?runtime?.trafficSignals?.stops.find(st=>st.id===stop)?.state??null:null;
+    hud.setAhead(next?featureLabel(next.feature.kind):null,next?distanceText(next.metres):'',light);
   };
   behindButton.addEventListener('click',()=>{if(session.state==='running'&&!viewer.active)toggleView()});
   const raisedView=()=>{if(!viewer.active&&!xr.active)setBehind(true)};
@@ -3540,6 +3583,7 @@ export async function boot():Promise<void>{
         {x:pose.position.x,z:pose.position.z,heading:pose.heading},vehicle.indicators.isLit(clock.time));
     }
     hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,vehicle.indicators.isLit(clock.time),engine.getFps());
+    showAhead();
     // Phones: as sharp a picture as the phone can draw at a steady frame rate (renderScale.ts).
     if(sharpness&&session.state==='running'&&!viewer.active){const level=sharpness.update(dt,engine.getFps());if(level!==null)setSharpness(level)}
     if(viewerSharpness&&viewer.active){const level=viewerSharpness.update(dt,engine.getFps());if(level!==null){setSharpness(level);viewer.layout()}}
@@ -3592,6 +3636,14 @@ export async function boot():Promise<void>{
     /** Diagnostics (scenario captures): open a scene built in advance (public/scenes/<id>.json.gz, named `label`). */
     /** A decision test route (src/decision/routes), opened ready to start; and how it is going. */
     openDecision:(id:string)=>{const r=DECISION_ROUTES.find(x=>x.id===id);return r?openDecision(r):Promise.resolve()},
+    /** On a Scenarios drive: what is coming up (as the chip shows it, with the stop line whose light it shows), how
+     * far through the drive, and every feature found along its way. */
+    ahead:()=>{
+      if(!decision)return null;
+      const at=decision.runner.along,next=featureAhead(aheadFeatures,at.s);
+      return {s:at.s,from:at.from,to:at.to,next:next?{kind:next.feature.kind,stop:next.feature.stop??null,metres:next.metres}:null,
+        features:aheadFeatures.map(f=>({kind:f.kind,s:Math.round(f.s),stop:f.stop??null}))};
+    },
     /** Diagnostics: one challenge of the decision test being driven, practised on its own from a little before it
      * (choosing its camera, or checking it, without driving the route to it). */
     /** One challenge on its own, by its place in the route or its id ("wilsons-corner"). */
