@@ -3,16 +3,17 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {LEAVE_CAR,MINI_CAR,MOVE_OFF_CAR,ONCOMING_CAR,RETURN_RING_CAR,RING_CAR} from './derbyAlvastonRoute4Paths';
+import {EMERGE_CAR,LEAVE_CAR,MOVE_OFF_CAR,RETURN_RING_CAR,RING_CAR} from './derbyAlvastonRoute4Paths';
 
 /**
- * Derby (Alvaston), Spondon and Chapel Street: eight challenges from the test centre off Belmore Way, right out of the
+ * Derby (Alvaston), Spondon and Nottingham Road: eight challenges from the test centre off Belmore Way, right out of the
  * way out on to Belmore Way, the third exit at the Raynesway Park roundabout on to Raynesway north, Derby Road and the
- * Spondon Roundabout, the signal crossing on Nottingham Road, left up Willowcroft Road (pulling up and moving off), Sitwell
- * Street and Church Street, right into Chapel Street, right at the Sitwell Street mini-roundabout, and back by Willowcroft
- * Road, Nottingham Road and Derby Road to the roundabout at the north end of Raynesway, Raynesway south and Belmore Way.
- * Chosen from the map and the published evidence (content/packs/derby-alvaston/ROUTES.md). Scene derby-alvaston-route-4
- * (OpenStreetMap). A practice route, not a confirmed test route.
+ * Spondon Roundabout, the signal crossing on Nottingham Road, round by Cambridge Street, Craddock Avenue and Borrowfield
+ * Road, right out of Silver Hill Road back on to Nottingham Road, pulling up and moving off on Nottingham Road, back by
+ * Derby Road to the roundabout at the north end of Raynesway, Raynesway south, and the lights and crossing into the
+ * Raynesway Park roundabout, second exit on to Belmore Way. Chosen from the map and the published evidence
+ * (content/packs/derby-alvaston/ROUTES.md). Scene derby-alvaston-route-4 (OpenStreetMap). A practice route, not a
+ * confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
 const p=(x:number,z:number):Vec2=>({x,z});
@@ -27,6 +28,8 @@ const WRONG_RIGHT:Fault={level:'serious',heading:'Signals - correctly',title:'Si
   message:'You are turning right: a left signal tells everyone you are going the other way.'};
 const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a pedestrian',
   message:'Never sound the horn at someone crossing: it can startle them in the road.'};
+const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+  message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'};
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
@@ -36,41 +39,37 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Raynesway Park roundabout.'}},
   'nottingham-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(475.6,-396.2)},lights:'red',when:{actor:'nottingham-pedestrian',at:p(497.4,-384.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Nottingham Road, the crossing just ahead, at red.'}},
-  // (In the road: the oncoming car, not the map, sets when the car gets there.)
-  'chapel-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(535.4,-1213.8)},when:{actor:'oncoming-car',at:p(573.1,-1243.5)},frame:{yaw:0,pitch:40,shift:-4},
-    state:'Waiting on Church Street to turn right into Chapel Street.'}},
-  // (At the line: the buildings on the corner hide Sitwell Street until there.)
-  'moor-street-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(872.6,-1090.6)},when:{actor:'mini-car',at:p(850.6,-1052.8)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the mini-roundabout, at the end of Chapel Street.'}},
+  // (At the line: the houses on the corner hide Nottingham Road to the right until there.)
+  'silver-hill-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1067.3,-92.3)},when:{actor:'emerge-car',at:p(1036.4,-79.7)},frame:{yaw:-70,pitch:40,shift:-4},
+    state:'At the end of Silver Hill Road.'}},
   // (At the line: the island hides the traffic coming round from Derby Road until there.)
   'raynesway-north-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-384.2,-816.6)},when:{actor:'return-ring-car',at:p(-417.6,-837.7)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the roundabout at the north end of Raynesway.'}}
+    state:'At the give way line of the roundabout at the north end of Raynesway.'}},
+  'raynesway-park-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-696.6,1181.9)},lights:'red',when:{actor:'raynesway-pedestrian',at:p(-670.3,1210.8)},frame:{yaw:0,pitch:52,shift:-6},
+    state:'On Raynesway, the lights and crossing at the Raynesway Park roundabout just ahead, at red.'}}
 };
 
 export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'derby-alvaston-4',
-  title:'Derby (Alvaston): Spondon and Chapel Street',
+  title:'Derby (Alvaston): Spondon and Nottingham Road',
   scene:'derby-alvaston-route-4',
-  briefing:'Derby (Alvaston), Spondon and Chapel Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Derby (Alvaston), Spondon and Nottingham Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-902.8,z:970,headingDeg:59.51},
   // The test centre's way out, Belmore Way, the Raynesway Park roundabout (all the way round to Raynesway north),
   // Raynesway north, the roundabout at its north end, Derby Road, the Spondon Roundabout, Derby Road, the Derwent Road
-  // roundabout, Nottingham Road, Willowcroft Road, Sitwell Street, Church Hill, Church Street, Chapel Street, the
-  // Sitwell Street mini-roundabout, Sitwell Street, Willowcroft Road, Nottingham Road, Derby Road, the Spondon
-  // Roundabout, Derby Road, the roundabout at the north end of Raynesway, Raynesway south, the Raynesway Park roundabout
-  // and Belmore Way back towards the test centre. (Points on the roads' own lines: Willowcroft Road bows east over the
-  // A52.)
-  through:pts([[-808.2,1090.5],[-762,1085],[-944,255],[-504,-281],[-428,-692],[-134.9,-733.6],[383.3,-440.8],[459,-407],[636,-458],[760,-747],
-    [617.6,-858.3],[498,-1092],[738,-1149],[798,-979],[636,-458],[459,-407],[-134.9,-733.6],[-420,-631],[-932,263],[-811.2,1110.5],[-828.2,1010.5]]),
+  // roundabout, Nottingham Road east, Cambridge Street, Arnhem Terrace, Grayburn Avenue, Craddock Avenue, Langley Road,
+  // Borrowfield Road, Silver Hill Road, Nottingham Road west, Derby Road, the Spondon Roundabout, Derby Road, the
+  // roundabout at the north end of Raynesway, Raynesway south, the Raynesway Park roundabout and Belmore Way back towards
+  // the test centre.
+  through:pts([[-808.2,1090.5],[-762,1085],[-944,255],[-504,-281],[-428,-692],[-134.9,-733.6],[383.3,-440.8],[459,-407],[713,-267],[855,-330],
+    [975,-420],[1004,-296],[1072,-123],[900,-155],[713,-267],[459,-407],[-134.9,-733.6],[-420,-631],[-932,263],[-811.2,1110.5],[-828.2,1010.5]]),
   shifts:[
     // Past the cars parked on Belmore Way's bend: a little wider of the last of them (as route 1).
     {from:p(-806.1,1200.8),to:p(-799.1,1210.8),left:-.25},
     // Joining the Raynesway Park roundabout from Belmore Way: out from the chevron signs on the middle island (as route 1).
     {from:p(-696.6,1237),to:p(-691.1,1232.3),left:.4},
-    // Pulled in to the kerb on Willowcroft Road (no cars parked along this stretch).
-    {from:p(634.6,-458.3),to:p(641.4,-477.1),left:.6},
-    // Chapel Street's one lane up to the Sitwell Street mini-roundabout: kept in the middle of it (the lane path leans towards the two-lane end).
-    {from:p(845.1,-1103.9),to:p(876.7,-1088.9),left:.9},
+    // Pulled in to the kerb on Nottingham Road, coming back west (no cars parked along this stretch).
+    {from:p(663,-282.2),to:p(637.5,-290.8),left:.6},
     // Leaving the Raynesway Park roundabout for Belmore Way on the way back: wide of the street name sign (as route 1).
     {from:p(-685.6,1263.8),to:p(-697.1,1258.8),left:.3},
     // Round the Raynesway Park roundabout, both times: wide of the chevron signs on the middle island.
@@ -87,11 +86,13 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
     // On the crossing on Nottingham Road, from the left kerb across the car's lane, on the red.
     {id:'nottingham-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[498.7,-386.6],[497.4,-384.6],[495.7,-382],[494,-379.4],[492.7,-377.4]])},
-    // Behind the car up Willowcroft Road, past it at the kerb, and on.
+    {id:'emerge-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(EMERGE_CAR)},
+    // Behind the car along Nottingham Road, past it at the kerb, and on.
     {id:'move-off-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOVE_OFF_CAR)},
-    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
-    {id:'mini-car',name:'yellow car',colour:'#eab308',speed:8,path:pts(MINI_CAR)},
-    {id:'return-ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RETURN_RING_CAR)}
+    {id:'return-ring-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(RETURN_RING_CAR)},
+    // On the crossing at Raynesway's entry to the Raynesway Park roundabout, from the left kerb across the car's lane.
+    {id:'raynesway-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,
+      path:pts([[-668.2,1208.1],[-670.3,1210.8],[-672.5,1213.6],[-674.1,1215.7],[-675.1,1216.9]])}
   ],
   challenges:[
     {
@@ -282,21 +283,86 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       ]
     },
     {
-      id:'willowcroft-pull-up',
+      id:'silver-hill-emerge',
+      turn:'right',
+      title:'Emerging, right turn',
+      where:'The end of Silver Hill Road, right on to Nottingham Road',
+      instruction:'At the end of the road, turn right, please.',
+      instructAt:p(1077.5,-152.1),
+      // (Set going as the car turns into Silver Hill Road, so it is there whatever held the car up on the way.)
+      starts:[{actor:'emerge-car',at:p(1077.5,-152.1),delay:0}],
+      endAt:p(1049.1,-71.3),
+      // The junction, Nottingham Road to the right, where the red car comes from, and to the left, where it goes.
+      quiet:[{x:1064,z:-78,radius:16},{x:1036,z:-80,radius:24},{x:1092,z:-77,radius:20}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(1072.4,-120.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Silver Hill Road.'},
+        line:{pause:{kind:'stop',at:p(1067.3,-92.3)},when:{actor:'emerge-car',at:p(1036.4,-79.7)},frame:{yaw:-70,pitch:26},state:'At the end of Silver Hill Road.'},
+        clear:{pause:{kind:'stop',at:p(1067.3,-92.3)},when:{actor:'emerge-car',at:p(1090.2,-76.8)},frame:{yaw:-30,pitch:26},state:'Still at the end of Silver Hill Road.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach, so the traffic on Nottingham Road knows where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'line'},
+          explain:'Interior and right mirrors, then signal right.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: the traffic coming along Nottingham Road from the right is in the near lane, which you cross.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
+              message:'The red car coming along Nottingham Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the red car\'s way.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the red car coming along Nottingham Road from the right was close, in the lane you cross.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
+            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The red car had gone by and Nottingham Road was clear both ways: this was the time to go.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right and left again, then go: the red car had gone by and Nottingham Road was clear.'
+        }
+      ]
+    },
+    {
+      id:'nottingham-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Willowcroft Road, past the Nottingham Road lights',
+      where:'Nottingham Road, coming back west past Roston Court',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(634.6,-458.3),
+      instructAt:p(697,-270.7),
       // (The white car is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(641.4,-477.1),
+      endAt:p(637.5,-290.8),
       selfCancel:false,
       // The pull-up, and the signal crossing ahead.
-      quiet:[{x:641,z:-477,radius:30},{x:657,z:-515,radius:12}],
+      quiet:[{x:638,z:-291,radius:30},{x:604,z:-308,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(637,-464.9)},frame:{yaw:-15,pitch:28},state:'On Willowcroft Road, the crossing ahead.'},
-        stopped:{pause:{kind:'stop',at:p(641.4,-477.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(663,-282.2)},frame:{yaw:-15,pitch:28},state:'On Nottingham Road, the crossing ahead.'},
+        stopped:{pause:{kind:'stop',at:p(637.5,-290.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -340,20 +406,20 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
       ]
     },
     {
-      id:'willowcroft-move-off',
+      id:'nottingham-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Willowcroft Road, from the kerb',
+      where:'Nottingham Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(641.4,-477.1),
-      // (Set going as the car stops at the kerb, from the lights behind it.)
-      starts:[{actor:'move-off-car',at:p(641.4,-477.1),delay:0}],
-      endAt:p(648.9,-497.8),
-      quiet:[{x:641,z:-477,radius:36},{x:600,z:-360,radius:18},{x:657,z:-515,radius:14}],
+      instructAt:p(637.5,-290.8),
+      // (Set going as the car stops at the kerb, 50 m behind it.)
+      starts:[{actor:'move-off-car',at:p(637.5,-290.8),delay:0}],
+      endAt:p(620.8,-297.6),
+      quiet:[{x:638,z:-291,radius:36},{x:712,z:-269,radius:16},{x:604,z:-308,radius:14}],
       place:{
-        check:{pause:{kind:'stop',at:p(641.4,-477.1)},when:{actor:'move-off-car',at:p(628.7,-440.5)},frame:{yaw:-160,pitch:26},
+        check:{pause:{kind:'stop',at:p(637.5,-290.8)},when:{actor:'move-off-car',at:p(665.7,-282.2)},frame:{yaw:-160,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(641.4,-477.1)},when:{actor:'move-off-car',at:p(658.8,-524.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(637.5,-290.8)},when:{actor:'move-off-car',at:p(632.5,-295.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -365,7 +431,7 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['mirror-right','blind-spot-right'],any:true,fault:{level:'minor',heading:'Move off - safety',title:'Waited without looking',
               message:'Waiting was right, but check the mirror and blind spot first so you know what you are waiting for.'}},
             {kind:'unsafe',id:'pulled-into-car',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off into the white car',
-              message:'The white car coming up Willowcroft Road from the lights behind was close, about to pass you. Let it go by before you move off. The examiner had to stop the car.'}},
+              message:'The white car coming along Nottingham Road from behind was close, about to pass you. Let it go by before you move off. The examiner had to stop the car.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'You are moving off to the right, away from the kerb: a left signal misleads the driver behind.'}}
           ],
@@ -383,148 +449,11 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The white car had gone by, on up Willowcroft Road, and nothing else was coming: this was the time to move off.'}}
+              message:'The white car had gone by, on along Nottingham Road, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},
           explain:'Right mirror and blind spot again, then move off: the white car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'chapel-turn',
-      turn:'right',
-      title:'Right turn across oncoming traffic',
-      where:'Church Street, right into Chapel Street',
-      instruction:'Take the next road on the right, please.',
-      instructAt:p(509.9,-1143.5),
-      // (Set going as the car comes up Church Street, so it is there whatever held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(509.9,-1143.5),delay:0}],
-      endAt:p(573.7,-1211.8),
-      // The junction, Locko Road ahead, where the grey car comes from, the mouth of Chapel Street, and West Road's mouth
-      // on the left just before it.
-      quiet:[{x:545,z:-1221,radius:18},{x:585,z:-1258,radius:26},{x:562,z:-1218,radius:12},{x:528,z:-1208,radius:10}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(522.7,-1191.8)},frame:{yaw:0,pitch:20},state:'On Church Street at 30 mph.'},
-        centre:{pause:{kind:'stop',at:p(535.4,-1213.8)},when:{actor:'oncoming-car',at:p(573.1,-1243.5)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Chapel Street.'},
-        clear:{pause:{kind:'stop',at:p(535.4,-1213.8)},when:{actor:'oncoming-car',at:p(524.7,-1188.2)},frame:{yaw:40,pitch:32},
-          state:'Still waiting to turn right.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','position-right'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time, once you are past West Road on the left, so the drivers behind and coming the other way know you are turning.'}},
-            {kind:'required',id:'no-position',anyOf:['position-right'],fault:{level:'minor',heading:'Positioning - normal driving',title:'Not positioned for the right turn',
-              message:'Move to just left of the middle of the road to turn right: anyone behind can pass on your left.'}},
-            {kind:'before',id:'signal-before-position',action:'position-right',needs:['signal-right'],fault:{level:'minor',heading:'Signals - timed',title:'Moved over before signalling',
-              message:'Mirrors, signal, then position: signal before you move over.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
-        },
-        {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
-          rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car coming down from Locko Road towards you was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming towards you has priority over you turning right.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['mirror-right'],
-          rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Chapel Street',
-              message:'Before you turn, look into the road you are turning into (on your right): someone may be crossing its mouth.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and nothing more was coming: this was the time to turn.'}}
-          ],
-          accepted:[['look-left','look-right','go'],['look-right','look-left','go']],
-          next:{go:'done'},
-          explain:'Look ahead up Locko Road and into Chapel Street, then go: the grey car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'moor-street-mini',
-      turn:'right',
-      title:'Mini-roundabout, right turn',
-      where:'Chapel Street at the mini-roundabout with Moor Street, right on to Sitwell Street',
-      instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(832.6,-1108.9),
-      // (Set going as the car comes along Chapel Street, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'mini-car',at:p(832.6,-1108.9),delay:0}],
-      endAt:p(847.7,-1045.9),
-      // The mini-roundabout, Sitwell Street to the right, where the yellow car comes from and where the car goes, and Moor
-      // Street, where the yellow car goes.
-      quiet:[{x:882,z:-1076,radius:14},{x:840,z:-1045,radius:22},{x:910,z:-1088,radius:18},{x:860,z:-1094,radius:10}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(860,-1096.6)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at the end of Chapel Street.'},
-        line:{pause:{kind:'stop',at:p(872.6,-1090.6)},when:{actor:'mini-car',at:p(850.6,-1052.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(872.6,-1090.6)},when:{actor:'mini-car',at:p(911,-1086)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach, so everyone at the mini-roundabout knows you are going round on to Sitwell Street.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
-              message:'Slow down for a mini-roundabout: the yellow car was coming up Sitwell Street, on your right.'}}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the yellow car',
-              message:'The yellow car coming up Sitwell Street, on your right, was at the mini-roundabout, going on into Moor Street across your way. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the yellow car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the yellow car\'s way.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the yellow car coming up Sitwell Street, on your right, was there first.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the yellow car went across. Look right again, down Sitwell Street, just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too, along Moor Street: turning right, you go round past its way in.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The yellow car had gone on along Moor Street and nothing more was coming: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right and left again, then go: the yellow car had gone.'
         }
       ]
     },
@@ -592,6 +521,74 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look right again, then go: the blue car had gone off down Raynesway.'
+        }
+      ]
+    },
+    {
+      id:'raynesway-park-lights',
+      title:'Pedestrian crossing at the traffic lights: Raynesway Park roundabout, right (second exit)',
+      where:'Raynesway at the Raynesway Park roundabout, the signal crossing at its lights, second exit on to Belmore Way',
+      instruction:'At the roundabout, take the second exit, please.',
+      instructAt:p(-694.2,1106),
+      // (Set going as the car comes down Raynesway, so they are on it as the car arrives, whatever held it up.)
+      starts:[{actor:'raynesway-pedestrian',at:p(-694.2,1106),delay:0}],
+      // (The whole set held green but for the crossing's red: the ring's own lights are in the same set.)
+      lights:p(-671.2,1211.4),lightsAll:true,
+      endAt:p(-702.9,1257.4),
+      // The crossing, the approach to it, and the roundabout past it.
+      quiet:[{x:-671,z:1211,radius:14},{x:-688,z:1196,radius:16},{x:-675,z:1242,radius:26}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-696.6,1181.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the roundabout\'s lights at 30 mph.'},
+        line:{pause:{kind:'stop',at:p(-678,1208.8)},lights:'red',when:{actor:'raynesway-pedestrian',at:p(-670.3,1210.8)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-678,1208.8)},lights:'red',when:{actor:'raynesway-pedestrian',at:p(-675.1,1216.9)},frame:{yaw:0,pitch:30},
+          state:'Still at the crossing.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
+          neutral:['mirror-left','mirror-right'],
+          rules:[
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
+            {kind:'before',id:'mirror-before-stopping',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Stopped before the mirror',
+              message:'Check the interior mirror before you slow down to stop: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
+              message:'The lights at the roundabout\'s entry were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
+              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          next:{then:'line'},
+          explain:'Interior mirror, then slow down: the lights at the roundabout were red, with someone crossing.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
+          neutral:['look-right','look-left','mirror-interior'],
+          rules:[
+            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
+              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
+          rules:[
+            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
+              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
+              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across. Second exit, past 12 o\'clock: signal right on the way in, then left once you pass Raynesway south.'
         }
       ]
     }

@@ -217,3 +217,13 @@ What the map changed:
 **Road users.** As route 3. The green car on Belmore Way is route 2's van's path moved into this scene; the black car
 at the Raynesway Park roundabout starts on the bypass's way in just past its stop line, so a red does not hold it, and
 the car waits where route 1's does. The white car on Willowcroft Road is planned with the car pulled up as a parked car.
+
+**Route 4 re-routed (12 December 2026)** for the evidence bar for new routes: Willowcroft Road, Sitwell Street, Church
+Street and Chapel Street (2.3 km) are in no source. Same scene; the loop now turns round east of Spondon off Nottingham
+Road (Cambridge Street to Silver Hill Road, the shortest way round that keeps off them), through points probed, then
+`check_route.mjs`: 81%, 3 of 8 (below the bar's 4 by the owner's decision: no source names a junction north of the
+Raynesway Park roundabout). New: the emerge from Silver Hill Road (the red car planned on the scene's roads), the
+pull-up and move-off on Nottingham Road coming back (the white car planned with the car pulled up as a parked car), and
+the lights and crossing at Raynesway's entry to the Raynesway Park roundabout (the pedestrian a straight line across).
+The Chapel Street shift, the oncoming car and the mini-roundabout car went with the old loop.
+
