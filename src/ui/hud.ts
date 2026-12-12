@@ -64,6 +64,29 @@ export class Hud{
     this.limit.classList.toggle('over',mpsToMph(Math.abs(speedMps))>mph+1);
   }
 
+  private readonly ahead=$('hud-ahead');
+  private readonly aheadWhat=$('hud-ahead-what');
+  private readonly aheadFar=$('hud-ahead-far');
+  private readonly aheadLight=$('hud-ahead-light');
+  /** Coming up on a Scenarios drive: what (null hides it), how far ("80 m", "now"), and its lights' aspect where it has
+   * lights (red, amber, red-amber, green). */
+  setAhead(what:string|null,far='',light:string|null=null):void{
+    this.ahead.hidden=what===null;
+    if(what===null)return;
+    setText(this.aheadWhat,what);
+    setText(this.aheadFar,far);
+    this.aheadLight.hidden=light===null;
+    const cls=`sig-dot${light?` ${light}`:''}`;
+    if(this.aheadLight.className!==cls)this.aheadLight.className=cls;
+  }
+
+  private readonly progress=$('hud-progress');
+  /** How far through a Scenarios drive (whole percent; null hides it). */
+  setProgress(percent:number|null):void{
+    this.progress.hidden=percent===null;
+    if(percent!==null)setText(this.progress,`${percent}% done`);
+  }
+
   setStatus(text:string):void{
     this.status.textContent=text;
   }

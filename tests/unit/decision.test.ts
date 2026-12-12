@@ -157,7 +157,11 @@ describe('turn buttons',()=>{
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
       'derby-alvaston-3:raynesway-park-lights','derby-alvaston-4:nottingham-crossing',
-      'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing','durham-4:black-road-crossing','enfield-innova-3:bullsmoor-lights','enfield-innova-3:hertford-mini','enfield-innova-3:green-street-zebra','enfield-innova-4:goldsdown-mini','enfield-innova-4:carterhatch-mini']);
+      'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing','durham-4:black-road-crossing','enfield-innova-3:bullsmoor-lights','enfield-innova-3:hertford-mini','enfield-innova-3:green-street-zebra','enfield-innova-4:goldsdown-mini','enfield-innova-4:carterhatch-mini',
+      'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
+      'hull-1:sutton-crossing','hull-2:beverley-crossing',
+      'bedford-1:brickhill-lights','bedford-2:a600-roundabout','bedford-2:manton-crossing',
+      'aylesbury-1:bicester-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

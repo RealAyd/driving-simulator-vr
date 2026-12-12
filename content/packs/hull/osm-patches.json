@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 750468933,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The access road from the bend of Reservoir Road (node 7017156465) into the test centre's car park (way 750468933): unnamed on the map, named so the planner can turn into it and the car can start and finish there (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 750468934,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The aisle north from the access road into the test centre's car park (way 750468934): unnamed on the map, named so the drive can finish in the car park, clear of the stretch of the access road it starts on (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ }
+]
