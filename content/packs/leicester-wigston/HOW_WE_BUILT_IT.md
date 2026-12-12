@@ -29,7 +29,8 @@ Testroute). FSK Driving has no page for this centre. The video pages themselves 
 
 - **Route 1** takes the recorded tests' south-western roads: Saffron Road south, St Thomas Road and its signal crossing,
   Little Glen Road and its mini-roundabouts, Leicester Road and the Blaby Bypass roundabout (third exit, back north),
-  then Hillsborough Road and Sturdee Road back to Saffron Lane (6.7 km, 70% on the evidence's roads).
+  then back by Little Glen Road (6.1 km, 96% on the evidence's roads). Reworked on 12 December for the checker's new bar
+  (80%, 4 of 8): the first version came back by Hillsborough Road and Sturdee Road (70%), which no source names.
 - **Route 2** takes the old lists' northern streets: the Tigers Road mini-roundabout, Gloucester Crescent, Cumberland
   Road, Dorset Avenue, Glenborne Road, Stonesby Avenue and its signal crossing, Trenant Road and Saffron Lane (4.2 km,
   96%).
@@ -42,8 +43,9 @@ What the map changed:
   pull-up before it can be 300 m clear of the crossing.
 - **Little Glen Road meets Leicester Road at a T 340 m north of the Blaby Bypass roundabout**, not at it: the route turns
   left on to Leicester Road and round the roundabout back north.
-- **Hillsborough Road** is the only way back east from Leicester Road short of Glenhills Way (a dual carriageway 1.5 km
-  north): no source names it.
+- **Hillsborough Road** is the only way back east from Leicester Road other than Little Glen Road, short of Glenhills Way
+  (a dual carriageway 1.5 km north). No source names it, so route 1 comes back by Little Glen Road and drives it both
+  ways. Its pull-up is left unshifted (the known engine limit).
 - **Tigers Road's end is a mini-roundabout 110 m from the way out**: route 1's first decision is the way out, route 2's
   the mini-roundabout.
 - **Glenborne Road's 220 m** is too short for a pull-up 300 m clear of the decisions either end: route 2 pulls up on
@@ -90,6 +92,7 @@ Things to know here:
 |---|---|
 | Route 1's first scene (2.0 km square) ended 30 m short of the St Thomas Road lights: no way could be planned through them | Rebuilt 2.18 km square, centred 85 m further east |
 | Route 1, with traffic (pattern 4): a car waiting at the end of Little Glen Road came within 0.21 m as the car turned left on to Leicester Road | Kept clear until the car is on Leicester Road (`quietUntil` on challenge 5; a circle on challenge 6 came too late, its traffic kept clear only from 150 m before its direction) |
+| Route 1 reworked (back by Little Glen Road): 6 of 6 drives passed first time | - |
 | Route 2: the blue car on Dorset Avenue and the silver car on Tigers Road passed within 2.2 m of cars parked at the kerb | Both laid along the centreline, eased out past the parked cars; the silver car now comes out of the west service road, clear of those further along Tigers Road |
 | Route 2: the car touched the pavement on the inside corners leaving the way out and turning back on to the aisle (the same line passes in route 1's scene) | The line 0.7 m wide of both corners (`shifts`) |
 | Route 2, with traffic (patterns 4, 14 and Skip ahead): a car on the car park aisle waiting for the car came within 0.20 m as it turned on to it | The aisle kept clear to the end (`quietUntil` and a circle on challenge 8) |

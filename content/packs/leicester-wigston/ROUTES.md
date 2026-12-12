@@ -70,7 +70,7 @@ imagery or instructor footage could be viewed here (YouTube answers this machine
     (Racecourse Roundabout): beyond these routes.
 
 42 confirmed and 10 likely roads, 5 confirmed and 9 likely junctions. **The roads the recorded tests use most are in the
-routes**: Saffron Road (both), Tigers Road (both), Leicester Road (route 1), Saffron Lane (both), St Thomas Road (route
+routes**: Saffron Road (both), Tigers Road (both), Leicester Road (route 1), Saffron Lane (route 2), St Thomas Road (route
 1), Little Glen Road (route 1). Welford Road and Station Road (8 and 7 of 15) run into Wigston, 2 to 2.5 km east, beyond
 a scene the engine can build round the centre with these routes in it; the Pork Pie Roundabout (s3, s4, s6) is left out
 because its lights run round a multi-lane ring the engine does not model (our judgement).
@@ -78,75 +78,87 @@ because its lights run round a multi-lane ring the engine does not model (our ju
 **The junctions at the start and end.** Tigers Road's end on Saffron Road is a mini-roundabout, 110 m from the way out.
 Each route takes one of the two as its first challenge (spacing): route 1 the way out, route 2 the mini-roundabout.
 
-## Route 1: Little Glen Road and the Blaby Bypass (scene `leicester-wigston-route-1`, 6.7 km)
+## Route 1: Little Glen Road and the Blaby Bypass (scene `leicester-wigston-route-1`, 6.1 km)
 
-South and west: left out of the test centre on to Tigers Road, right at the mini-roundabout, Saffron Road south to the
-St Thomas Road lights, right on to St Thomas Road, west through its signal crossing and on as Little Glen Road (pulling
-up and moving off), ahead through the Bayswater Drive and Westminster Drive mini-roundabouts to Leicester Road, left on
-to Leicester Road, the Blaby Bypass roundabout (third exit, back north), Leicester Road north, right into Hillsborough
-Road, Hillsborough Road east and north to the Sturdee Road mini-roundabout, Sturdee Road to Saffron Lane, right on to
-Saffron Lane, Saffron Lane and Saffron Road south through the Dorset Avenue and Gloucester Crescent mini-roundabouts,
-right at the Tigers Road mini-roundabout, and right into the test centre by the west service road.
+South and west, and back the same way: left out of the test centre on to Tigers Road, right at the mini-roundabout,
+Saffron Road south to the St Thomas Road lights, right on to St Thomas Road, west through its signal crossing and on as
+Little Glen Road (pulling up and moving off), ahead through the Bayswater Drive and Westminster Drive mini-roundabouts to
+Leicester Road, left on to Leicester Road, the Blaby Bypass roundabout (third exit, back north), Leicester Road north,
+right back into Little Glen Road, Little Glen Road and St Thomas Road east, left at the lights up Saffron Road, left at
+the Tigers Road mini-roundabout, and right into the test centre by the west service road.
+
+**Reworked on 12 December 2026** for the checker's bar for new routes (at least 80% on confirmed or likely roads, at least
+4 of 8 at known junctions). The first route 1 came back by Hillsborough Road and Sturdee Road, which no source names (70%).
+It now comes back by Little Glen Road, the road the recorded tests and the lists use. Challenges 1 to 6 are unchanged.
+Challenge 7, the right turn across oncoming traffic, moved from Hillsborough Road to Little Glen Road. Challenge 8 moved
+from the end of Sturdee Road (emerging right) to the Tigers Road mini-roundabout (left from Saffron Road). Both are at
+junctions the lists name.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
 | 1 | Leaving the test centre: emerging, left turn | The way out, left on to Tigers Road (52.583634, -1.140257) | A white car coming along Tigers Road from the right | Mirrors, signal left; look right, give way; look right and left, go | gov.uk (the centre); s1: every recorded test starts here; s2: "DTC Tigers Rd" |
 | 2 | Pedestrian crossing at the traffic lights | St Thomas Road, the signal crossing 110 m west of the Saffron Road lights (52.579549, -1.137934) | Red; a pedestrian crossing from the car's left | Interior mirror, slow down; on green, check both ways, go | s1: St Thomas Road on 9 of 15 tests; s2: the Saffron Road and St Thomas Road junction |
-| 3 | Pulling up on the left | Little Glen Road, past Alderleigh Road (52.579718, -1.143356) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Little Glen Road: 6 of 15 tests (s1); s2, s3 |
-| 4 | Moving off | Little Glen Road, from the kerb (52.579718, -1.143356) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | Little Glen Road (s1, s2, s3) |
+| 3 | Pulling up on the left | Little Glen Road, past Alderleigh Road (52.579722, -1.143359) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Little Glen Road: 6 of 15 tests (s1); s2, s3 |
+| 4 | Moving off | Little Glen Road, from the stop (52.579722, -1.143359) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | Little Glen Road (s1, s2, s3) |
 | 5 | Mini-roundabout, ahead | Little Glen Road at the Westminster Drive mini-roundabout (52.578719, -1.150215) | A red car coming out of Westminster Drive, on the right, round the mini-roundabout ahead | Interior mirror, no signal; look right, give way; look right again, go | s2: "Little Glen Rd 2 x mini roundabout" |
 | 6 | Roundabout, right turn (third exit, back the way the car came) | Leicester Road at the Blaby Bypass roundabout (52.578778, -1.163759) | A green car coming round from the Blaby Bypass, on the right | Mirrors, signal right; look right, give way; look right again, go | s2: "Leicester Rd Roundabout"; s3: Blaby Bypass; s5: the lane to the Blaby Bypass from the centre; Leicester Road: 14 of 15 (s1) |
-| 7 | Right turn across oncoming traffic | Leicester Road, right into Hillsborough Road (52.585658, -1.161758) | A silver car coming down Leicester Road at 30 mph | Mirrors, signal right; wait; look into Hillsborough Road, go | Leicester Road (s1, s2, s3); Hillsborough Road named by no source |
-| 8 | Emerging, right turn | The end of Sturdee Road, right on to Saffron Lane (52.590089, -1.141243) | A blue car coming up Saffron Lane from the right | Mirrors, signal right; look right, give way; look right and left, go | Saffron Lane: 13 of 15 tests (s1); 60 m from the Dorset Avenue mini-roundabout (s2, s3) |
+| 7 | Right turn across oncoming traffic | Leicester Road, right into Little Glen Road (52.581559, -1.163197) | A silver car coming down Leicester Road at 40 mph | Mirrors, signal right; wait; look into Little Glen Road, go | s2: Little Glen Road and Leicester Road (routes 6, 8); s3 route 3; Leicester Road 14/15, Little Glen Road 6/15 (s1) |
+| 8 | Mini-roundabout, left turn | Saffron Road at the Tigers Road mini-roundabout, left into Tigers Road (52.583648, -1.138526) | A black car coming down Saffron Road, on the right, round the mini-roundabout into Tigers Road | Mirrors, signal left; look right, give way; look right again, go | s2: "Saffron Rd Mini roundabout left Tigers Rd"; s1: both roads 15 of 15 |
 
-**The mix** (rule 4), all of it: traffic lights with a pedestrian crossing (2), a large roundabout (6) and a
-mini-roundabout (5), emerging left (1) and right (8), a right turn across oncoming traffic (7) and the pull-up and
-move-off pair (3, 4).
+**The mix** (rule 4): traffic lights with a pedestrian crossing (2), a large roundabout (6) and mini-roundabouts (5, 8),
+emerging left (1), a right turn across oncoming traffic (7) and the pull-up and move-off pair (3, 4). No emerging right.
+Coming back east, neither Little Glen Road mini-roundabout has traffic from the right: Bayswater Drive and Westminster
+Drive both come in from the north. The only emerging right turn on the way back was off the evidence's roads (Sturdee
+Road). Route 2 has one (Cumberland Road on to Dorset Avenue).
 
-**Known junctions** (rule 3): the checker counts 5 of 8: the centre's way out (1), the Saffron Road and St Thomas Road
+**Known junctions** (rule 3): 6 of 8. The checker counts the centre's way out (1), the Saffron Road and St Thomas Road
 lights (2: the instruction is given at them; the crossing itself is 110 m on), the Westminster Drive mini-roundabout (5),
-the Blaby Bypass roundabout (6) and the Dorset Avenue mini-roundabout (8: 60 m on from the give way, which no source
-names). Counted strictly, at the junction where the decision is taken: 3 of 8 (1, 5, 6). Met either way.
+the Blaby Bypass roundabout (6), Little Glen Road's end on Leicester Road (7) and the Tigers Road mini-roundabout (8).
+Counted strictly, at the junction where the decision is taken: 5 of 8 (1, 5, 6, 7, 8).
 
-**Overlap** (rule 3): 70% of 6.7 km on confirmed or likely roads (Little Glen Road 1.61 km, Saffron Road 1.21 km,
-Leicester Road 1.09 km, Tigers Road 0.34 km, St Thomas Road 0.32 km). Not named by any source: Hillsborough Road (1.43
-km) and Sturdee Road (0.31 km), the way back from Leicester Road to Saffron Lane without driving Little Glen Road twice
-(the only other way back, Glenhills Way, is a dual carriageway 1.5 km north).
+**Overlap** (rule 3): 96% of 6.1 km on confirmed or likely roads (Little Glen Road 3.21 km, Saffron Road 1.00 km,
+Leicester Road 0.66 km, St Thomas Road 0.64 km, Tigers Road 0.34 km). Not named by any source: the centre's service roads
+and aisle, and the roundabout's own carriageway.
+
+**Shared roads within the route.** Little Glen Road, St Thomas Road and Leicester Road's 340 m from Little Glen Road to
+the roundabout are driven both ways. The decisions differ. Going west: the signal crossing, the pull-up and move-off,
+and the Westminster Drive mini-roundabout. Coming back east: the right turn into Little Glen Road, then nothing until the
+Tigers Road mini-roundabout. Each decision's points lie exactly on its own pass, 3 m or more from the other.
 
 ### Checker
 
-`node tools/centres/check_route.mjs leicester-wigston-1`: 6.7 km, 70% on confirmed or likely roads, 5 of 8 at known
-junctions, spacing met, the whole mix. Passes.
+`node tools/centres/check_route.mjs leicester-wigston-1` (the bar from 12 December 2026): 6.1 km, 96% on confirmed or
+likely roads, 6 of 8 at known junctions, spacing met. One note: no emerging right (route 2 has it). Passes.
 
 ### Choices
 
 - **Why this route.** Saffron Road, Tigers Road, Leicester Road, St Thomas Road and Little Glen Road are on 15, 15, 14, 9
-  and 6 of the 15 recorded tests; the published lists and Drive Wizard's drives take Little Glen Road's two
+  and 6 of the 15 recorded tests. The published lists and Drive Wizard's drives take Little Glen Road's two
   mini-roundabouts to Leicester Road and the Blaby Bypass, and Sama's & Ziims' lane guide is for that way out.
 - **The St Thomas Road junction** is lights now (the old lists have a mini-roundabout). Saffron Road ends at it 500 m from
-  the way out, so its own decision would come 190 m after a pull-up placed 300 m from the start: the challenge is the
-  signal crossing 110 m on, westbound, and the turn at the junction lights is driven through. "Follow the road ahead"
-  is said once the car is on St Thomas Road.
+  the way out, so its own decision would come 190 m after a pull-up placed 300 m from the start. The challenge is
+  therefore the signal crossing 110 m on, westbound, and the turn at the junction lights is driven through. "Follow the
+  road ahead" is said once the car is on St Thomas Road.
 - **The pull-up** is on Little Glen Road past Alderleigh Road: no side road on either side for 190 m (the prison is on
-  the north side, gardens on the south) and no car parked at either kerb.
-- **The Westminster Drive mini-roundabout** is the second of the two; the first, Bayswater Drive, is 270 m after the
+  the north side, gardens on the south) and no car parked at either kerb. **Left unshifted** (the known engine limit):
+  the route drives Little Glen Road both ways, so the car stops in its lane rather than pulled in to the kerb, and the
+  cyclist passes 2.4 m out.
+- **The Westminster Drive mini-roundabout** is the second of the two. The first, Bayswater Drive, is 270 m after the
   pull-up and would break the spacing rule. Little Glen Road goes on ahead and no road leaves on the left, so the
   instruction is "follow the road ahead" and no signal is asked.
 - **The Blaby Bypass roundabout** has three arms: Leicester Road north (the way in, two lanes), Leicester Road south into
-  Blaby (first exit) and the Blaby Bypass (second). Back north on Leicester Road is the third exit: the instruction is
-  the real exit number. The car drives Leicester Road's 340 m from Little Glen Road to the roundabout both ways; the
-  decisions there differ (going: none, the car turns on to it from Little Glen Road; coming back: the right turn into
-  Hillsborough Road 520 m on). No stop or pull-up on that stretch (the known engine limit).
-- **Hillsborough Road**: "the next road on the right" is said once the car has passed Glenville Avenue (on the left) and
-  the signal crossing is the only feature before the turn.
-- **Sturdee Road's end** is a give way 60 m before the Dorset Avenue mini-roundabout; the mini-roundabout itself is
-  driven through.
+  Blaby (first exit) and the Blaby Bypass (second). Back north on Leicester Road is the third exit, and the instruction
+  gives that real exit number.
+- **Little Glen Road from Leicester Road**: "the next road on the right" is said 150 m before it. New Bridge Road, between
+  them, is on the left.
+- **The Tigers Road mini-roundabout** from the south: Tigers Road is the first exit, a left turn. The black car from
+  Saffron Road north goes round past the south entry into Tigers Road, ahead of the car.
 
 ### Drives
 
 `CENTRE=leicester-wigston ROUTES=leicester-wigston-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-6 of 6 passed (12 December, 848 s): the rules; the path and every actor clear of the parked cars; driven with the right
-answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
+6 of 6 passed (12 December, after the rework, 745 s): the rules; the path and every actor clear of the parked cars;
+driven with the right answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Route 2: Dorset Avenue and Stonesby Avenue (scene `leicester-wigston-route-2`, 4.2 km)
 
@@ -184,10 +196,11 @@ Road 0.22 km). Not named: the centre's service road and aisle.
 **Different from route 1** (the owner's rule on shared roads). Both routes leave by Tigers Road and come back down
 Saffron Road and Tigers Road. Route 1's first decision is at the way out (emerging left on to Tigers Road), with the
 mini-roundabout driven through to the right; route 2's is at the mini-roundabout (left, with a car coming round from
-Saffron Road south), with the way out driven through. Coming back, route 1 drives through the Tigers Road mini-roundabout
-and turns in by the west service road without a decision; route 2's last decision is the right turn in by the service
-road it left by, with a car coming along Tigers Road. Saffron Road between Dorset Avenue and Tigers Road is driven
-southbound by both with no decision on it in either.
+Saffron Road south), with the way out driven through. Coming back, route 1's last decision is the Tigers Road
+mini-roundabout from Saffron Road south (left, a car coming down Saffron Road), and it turns in by the west service road
+without a decision; route 2's last decision is the right turn in by the service
+road it left by, with a car coming along Tigers Road. Route 1 drives Saffron Road from the St Thomas Road lights north to Tigers Road; route 2 drives it from Dorset Avenue
+south to Tigers Road. The Tigers Road mini-roundabout is entered from different arms with different traffic.
 
 ### Checker
 
