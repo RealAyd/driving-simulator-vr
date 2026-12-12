@@ -24,6 +24,7 @@ import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
 import {TOTTENHAM_ROUTE_2} from './tottenhamRoute2';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
 import {ENFIELD_ROUTE_2} from './enfieldRoute2';
+import {ENFIELD_ROUTE_3} from './enfieldRoute3';
 import {CHESTERFIELD_ROUTE_1} from './chesterfieldRoute1';
 import {CHESTERFIELD_ROUTE_2} from './chesterfieldRoute2';
 import {GARRETTS_GREEN_ROUTE_1} from './garrettsGreenRoute1';
@@ -94,7 +95,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   HENDON_ROUTE_1,HENDON_ROUTE_2,
   GRANTHAM_ROUTE_1,GRANTHAM_ROUTE_2,
   CHESTERFIELD_ROUTE_1,CHESTERFIELD_ROUTE_2,
-  ENFIELD_ROUTE_1,ENFIELD_ROUTE_2,
+  ENFIELD_ROUTE_1,ENFIELD_ROUTE_2,ENFIELD_ROUTE_3,
   GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,
   TOTTENHAM_ROUTE_1,TOTTENHAM_ROUTE_2,
   PEMBROKE_DOCK_ROUTE_1,PEMBROKE_DOCK_ROUTE_2,

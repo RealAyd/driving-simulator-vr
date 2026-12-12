@@ -111,3 +111,34 @@ By `../ROUTE2_BUILD_BRIEF.md`: every centre gets a second route, a different dri
 | The car on the kerb turning right at the Bullsmoor Lane lights on to Hertford Road north | The line 1 m left where the two halves join |
 | The car off the road past the Britannia Road lights: the eastbound carriageway narrows to one lane whose middle is up to 2 m north of the planned line | The line moved 1.2 m, then 2.8 m left along that lane |
 | Pattern 14: a car met the car head on at the corner into Berwick Close (narrow, cars parked) | The loop from the pull-up to Queen's Drive kept clear of background traffic (`quietUntil`) |
+
+## Route 3 (December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: a third route, different from routes 1 and 2.
+
+- **Choose.** routepov.com's centre page (s4) counts Mollison Avenue, Solar Way, Bullsmoor Lane, Hertford Road and Great
+  Cambridge Road on 15 or more of its 20 recorded tests, Carterhatch Lane on 9; Johnnies Driving School has a route
+  drive named for Hoe Lane (s5). Route 3 drives those, west by Bullsmoor Lane, south by the A10, east by Hoe Lane, south
+  by Hertford Road through the Carterhatch Lane mini-roundabout, and back by Green Street and Mollison Avenue. The A10
+  and Green Street are outside routes 1 and 2's scenes.
+- **Scene.** A larger download (half 3000 m, 8 x 8 tiles), the centre's fixes applied, and a scene 3.3 km square:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py enfield-big.osm 51.672 -0.035 3000 8
+  python3 -I tools/centres/patch_osm.py enfield-big.osm content/packs/enfield-innova/osm-patches.json enfield-p.osm
+  node tools/scenes/build_scene.mjs enfield-innova-route-3 "Enfield (Innova Business Park)" 51.6678 -0.0405 1650 enfield-p.osm 51.677902,-0.019901 51.677938,-0.020452 37760028
+  ```
+
+  (A first build centred at 51.6690 left the Goldsdown Road mini-roundabout on Green Street 10 m from the scene's edge:
+  rebuilt 134 m further south.)
+- **Line.** Planned through points on the scene's roads. Coming up Solar Way from Innova Way the planner will not turn
+  right into the service road, so the line comes back by Mollison Avenue to the Solar Way roundabout and down Solar Way,
+  left in, as routes 1 and 2.
+- **Road users.** Each planned on the scene's roads (`probe.mjs` actors); the car behind on Hoe Lane planned with the car
+  pulled up as a parked car. The white van at the start and the black car at the roundabout go down Solar Way, a single
+  way the planner leaves after 80 m, so their paths go on along Solar Way's centreline offset 1.6 m into its lane
+  (`tools/scenes/lane_path.py`).
+- **Checks.** `node tools/centres/check_route.mjs enfield-innova-3` (above, in `ROUTES.md`), the decision tests, the
+  voice clips (every instruction already recorded), and the drives:
+
+Drive results and any tuning: pending (see `ROUTES.md`).

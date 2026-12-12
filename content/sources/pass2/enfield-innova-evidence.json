@@ -132,6 +132,39 @@
         "Hertford Road",
         "Hertford Road double mini-roundabout"
       ]
+    },
+    {
+      "id": "s4",
+      "kind": "route-list",
+      "author": "routepov.com (recorded test traces, centre page)",
+      "url": "https://routepov.com/centres/enfield",
+      "published": "routes last updated 12 January 2025",
+      "read_on": "2026-12-12",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Twenty GPS traces recorded on real tests from the centre on Solar Way (Innova Park), 5.2 to 30 miles; 'All 20 recorded routes start and finish at the centre.' The centre page counts the roads they use: Mollison Avenue 20 of 20, Solar Way 19, Bullsmoor Lane 16, Hertford Road 16, Great Cambridge Road 15, Carterhatch Lane 9, Lea Valley Road 9, Southbury Road 8. Names no junction, roundabout or lights. The individual route pages (/routes/) are closed to automated reading by the site's robots file and were not read. FSK (fskdriving.co.uk/test-routes/enfield) answered 404."
+    },
+    {
+      "id": "s5",
+      "kind": "video",
+      "author": "Johnnies Driving School",
+      "url": "https://www.youtube.com/watch?v=R9n_1bE4Fo4",
+      "published": "about 5 years before reading (YouTube search listing)",
+      "read_on": "2026-12-12",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "'ENFIELD TEST ROUTE | HOE LANE | ENFIELD DRIVING TEST CENTRE (INNOVA BUSINESS PARK)' (14:55); title and snippet only, read from YouTube's search listing (the video page answered with YouTube's bot check; not watched). A school's route drive named for Hoe Lane."
+    },
+    {
+      "id": "s6",
+      "kind": "video",
+      "author": "YouTube search, other channels (titles only)",
+      "url": "https://www.youtube.com/results?search_query=enfield+driving+test+route+innova",
+      "published": "listing read 2026-12-12",
+      "read_on": "2026-12-12",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Titles found, not readable beyond the listing: Johnnies Driving School's 'ENFIELD TEST ROUTE | THEOBALDS LANE'; Mujtaba driving school's 'Enfield Driving Test Route Towards Cheshunt' and others; real-test recordings by Trainee Driving Academy, Driving Skills UK, Rock Driving School and Pimlico Driving School (no roads in their titles)."
     }
   ],
   "not_used": [
@@ -170,7 +203,8 @@
         "osm": "way/336455801"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
       "confidence": "likely"
     },
@@ -183,7 +217,8 @@
         "osm": "way/23089135"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
       "confidence": "likely"
     },
@@ -619,7 +654,8 @@
       },
       "sources": [
         "s1",
-        "s3"
+        "s3",
+        "s4"
       ],
       "confidence": "confirmed"
     },
@@ -698,7 +734,8 @@
         "osm": "way/320826806"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
       "confidence": "likely",
       "note": "the source’s A10"
@@ -712,7 +749,8 @@
         "osm": "way/4045182"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
       "confidence": "likely"
     },
@@ -855,7 +893,8 @@
         "osm": "way/4208591"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
       "confidence": "likely",
       "note": "spelt Hoc Lane in the source"
@@ -1142,7 +1181,8 @@
         "lon": -0.01985
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
       "confidence": "likely",
       "note": "Met going ahead on Mollison Avenue on the way back from Bullsmoor Lane in the lists; the business park’s way out to the north and west."
@@ -1275,6 +1315,20 @@
       ],
       "confidence": "likely",
       "note": "approximate"
+    },
+    {
+      "name": "Carterhatch Lane",
+      "kind": "road",
+      "map": {
+        "lat": 51.65972,
+        "lon": -0.04852,
+        "osm": "way/23727008"
+      },
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "9 of routepov's 20 recorded routes"
     }
   ],
   "unmatched": [],

@@ -18,6 +18,13 @@ Avenue roundabout, left into the service road. *To confirm: where tests start an
 its eight routes leaves and returns by Mollison Avenue, so it fits this site. Hertford Road and its double
 mini-roundabout are confirmed by a driving school's instructor tips (driveJohnson's); everything else is *likely*.
 
+Added for routes 3 and 4 (December 2026): routepov.com's centre page (s4), twenty GPS traces recorded on real tests
+from this centre, counts the roads they use: Mollison Avenue 20 of 20, Solar Way 19, Bullsmoor Lane 16, Hertford Road
+16, Great Cambridge Road 15, Carterhatch Lane 9, Lea Valley Road 9, Southbury Road 8. It names no junction, and its
+route pages are closed to automated reading. YouTube's listing has Johnnies Driving School's route drives named for
+Hoe Lane (s5) and Theobalds Lane, and a Mujtaba driving school route towards Cheshunt (s6; titles only, the video pages
+answer with a bot check). FSK has no Enfield page (404).
+
 ## Ordnance Road and Hertford Road (scene `enfield-innova-route-1`, 5.2 km)
 
 Out of the test centre, left on to Solar Way, the first exit at the Innova Way roundabout, Innova Way, right on to
@@ -161,6 +168,81 @@ is the A1010 further south.
 way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with Skip ahead). With
 traffic, pattern 14 first had a car meet the car head on at the corner into Berwick Close: the loop from the pull-up to
 Queen's Drive is kept clear of background traffic (`quietUntil`).
+
+## Bullsmoor Lane, Hoe Lane and Green Street (route 3, scene `enfield-innova-route-3`, 10.7 km)
+
+The roads routepov's traces use most, in a loop west and south: right out of the test centre on to Solar Way, the first
+exit at the Solar Way roundabout, Mollison Avenue west, ahead at the Hertford Road lights into Bullsmoor Lane, left at
+the A10 lights, the A10 (Great Cambridge Road) south, left into Hoe Lane, Hoe Lane east (pulling up and moving off),
+right on to Hertford Road, ahead at the Carterhatch Lane mini-roundabout, left at the Green Street lights, Green Street
+east over its zebra and through the Goldsdown Road mini-roundabout, left at the Mollison Avenue lights, Mollison Avenue
+north past the Ordnance Road lights, and the first exit at the Solar Way roundabout into Solar Way.
+
+**Departure**: the service road, as routes 1 and 2 (the car starts at 51.677840, -0.019180 and waits at the edge of
+Solar Way at 51.677846, -0.020651). **Return**: down Solar Way from the roundabout, left into the service road, as
+routes 1 and 2, ending at 51.677899, -0.019683.
+Route map: `content/sources/pass2/enfield-innova/enfield-innova-route-3.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Solar Way (51.677846, -0.020651) | A white van coming down Solar Way from the roundabout, on the right, in the near lane | Signal right, look right, give way; look right and left, go | s4: Solar Way 19 of 20 |
+| 2 | Traffic lights, ahead | Mollison Avenue at the Hertford Road lights, into Bullsmoor Lane (51.679786, -0.033736) | Red, then green | Interior mirror, slow, no signal; wait; on green, look both ways, go | s1 (known lights); s4: Bullsmoor Lane 16 of 20 |
+| 3 | Pulling up on the left | Hoe Lane, west of Mapleton Crescent (51.666381, -0.048827) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s1, s5 (Hoe Lane) |
+| 4 | Moving off | Hoe Lane, from the kerb (51.666381, -0.048827) | A silver car coming along from behind | Mirror and blind spot, wait; again, go | s1, s5 |
+| 5 | Emerging, right turn | Hoe Lane, right on to Hertford Road (51.666400, -0.043143) | A blue car coming up Hertford Road from the right | Mirrors, signal right; look right, give way; look right and left, go | s1, s4: Hertford Road 16 of 20 |
+| 6 | Mini-roundabout, ahead | Hertford Road at the Carterhatch Lane mini-roundabout (51.659970, -0.046664) | A red car coming along Carterhatch Lane, on the right, round on to Hertford Road south | Interior mirror, no signal; look right, give way; look right again, go | s3 (confirmed); s4: Carterhatch Lane 9 of 20 |
+| 7 | Zebra crossing | Green Street, by Mayfield Road (51.655935, -0.039380) | A pedestrian crossing from the car's left | Interior mirror, slow; wait; look both ways along it, go | s1 (Green Street) |
+| 8 | Roundabout, first exit | Mollison Avenue at the Solar Way roundabout, into Solar Way (51.679136, -0.019429) | A black car coming round from Mollison Avenue's west arm, on the right, and off into Solar Way | Mirrors, signal left; look right, give way; look right again, go | s1 (known roundabout), s4 |
+
+**The mix** (rule 4): traffic lights (2), a roundabout (8), a mini-roundabout (6), emerging right (1, 5), a zebra (7)
+and the pull-up and move-off pair (3, 4). Not on this route: emerging left (route 2's challenge 7) and a right turn
+across oncoming traffic (route 1's challenge 3, at the Ordnance Road lights).
+
+**Known junctions** (rule 3): 3 of 8: the Hertford Road / Bullsmoor Lane / Mollison Avenue lights (2), the Hertford Road
+double mini-roundabout (6: the map has only the Carterhatch Lane one of the pair) and the Mollison Avenue / Solar Way
+roundabout (8). Driven, not challenges: the A10 lights (left turn), the Green Street and Mollison Avenue lights (left
+turns), the Goldsdown Road mini-roundabout (ahead) and the Ordnance Road lights (ahead).
+
+**Overlap** (rule 3): 95% of 10.7 km on confirmed or likely roads (Mollison Avenue 3.8 km, the A10 1.6 km, Green Street
+1.3 km, Bullsmoor Lane 1.2 km, Hertford Road 1.1 km, Hoe Lane 1.0 km).
+
+**Different from routes 1 and 2** (the owner's rule on shared roads). Shared: Solar Way and its roundabout (every route,
+the only way in and out); route 3 leaves right with a van from the right (route 1 leaves left, route 2 right with a car
+from the left) and joins the roundabout from Mollison Avenue's south arm for the first exit (route 1 from the west arm for
+the second). Mollison Avenue west to the Hertford Road lights is route 2's way out too, in the same direction: route 2
+turns right at those lights on to Hertford Road, route 3 goes ahead into Bullsmoor Lane. Mollison Avenue past the
+Ordnance Road lights is route 1's road: route 1 turns right there, route 3 drives through northbound without a
+decision. Bullsmoor Lane, the A10, Hoe Lane, Hertford Road south of Hoe Lane and Green Street are route 3's alone.
+
+### Checker (route 3)
+
+`node tools/centres/check_route.mjs enfield-innova-3`: 10.7 km, 95% on confirmed or likely roads, 3 of 8 at known
+junctions, spacing met (the emerging right at Hertford Road is 308 m after the move-off); notes: no emerging left, no
+right turn (above).
+
+### Choices (route 3)
+
+- **A new scene.** Routes 1 and 2's scenes stop short of the A10 and Green Street, so route 3 has its own, 3.3 km square
+  centred at 51.6678, -0.0405 (`HOW_WE_BUILT_IT.md`).
+- **The way back in** is down Solar Way from the roundabout and left into the service road, as routes 1 and 2: coming up
+  Solar Way from Innova Way, the planner will not make the right turn into the service road.
+- **The pull-up** is on Hoe Lane between the last car parked on the left (70 m behind) and Mapleton Crescent (60 m
+  ahead).
+- **The mini-roundabout.** s3's "double mini-roundabout" on Hertford Road is mapped as one, at Carterhatch Lane; the
+  junction with Carterhatch Road 45 m north is a plain junction in the map. Route 3 goes ahead through the mapped one.
+- **The black car at the roundabout** comes the long way round from the west arm, as route 1's car goes, to pass the car's
+  entry; the way out to Solar Way is the next on the left.
+
+### Drives (route 3)
+
+*Pending: the headless drive (`CENTRE=enfield-innova ROUTES=enfield-innova-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`) has not finished yet; its result goes here.*
+
+### Examiner sentences (route 3)
+
+No new sentences: every instruction is already recorded. "When you're ready, drive out of the test centre and turn
+right, please.", "At the traffic lights, follow the road ahead, please.", "Pull up on the left at a convenient place,
+please.", "Move off when you're ready, please.", "At the end of the road, turn right, please.", "At the mini-roundabout,
+follow the road ahead, please.", "Follow the road ahead, please.", "At the roundabout, take the first exit, please."
 
 ## Open items
 
