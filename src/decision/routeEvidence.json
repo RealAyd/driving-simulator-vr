@@ -449,12 +449,13 @@
   ]
  },
  "derby-alvaston-3": {
-  "share": 0.74,
-  "known": 4,
+  "share": 0.92,
+  "known": 5,
   "challenges": [
    "leave-test-centre",
    "raynesway-island",
    "snelsmoor-roundabout",
+   "thulston-roundabout",
    "raynesway-park-lights"
   ]
  },
@@ -500,7 +501,7 @@
   ]
  },
  "durham-4": {
-  "share": 0.55,
+  "share": 0.84,
   "known": 4,
   "challenges": [
    "leave-test-centre",
