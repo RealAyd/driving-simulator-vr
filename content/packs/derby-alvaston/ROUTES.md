@@ -304,8 +304,8 @@ lights and crossing at Raynesway's entry to the Raynesway Park roundabout, secon
 Re-routed on 12 December 2026 for the evidence bar for new routes (OWNER_REVIEW_STANDARD.md point 7): the first version
 went round Spondon village by Willowcroft Road, Sitwell Street, Church Street and Chapel Street (2.3 km no source names;
 69% on evidenced roads, 1 of 8 at known junctions by the scene's places, 2 with the way out). It now turns round east of
-Spondon off Nottingham Road. **Below the bar, by the owner's decision (12 December 2026)**: 81% on evidenced roads (met)
-but 3 of 8 at known junctions, not 4. No source names any junction north of the Raynesway Park roundabout, and the
+Spondon off Nottingham Road. **Meets the bar** as the owner set it later that day (at least 50% on evidenced roads and
+2 of 8 at known junctions): 81% and 3 of 8. No source names any junction north of the Raynesway Park roundabout, and the
 named junctions south of it (Raynesway Island, Blue Peter Island, the Shardlow Road islands, the Harvey Road lights) are
 routes 1 to 3's, outside this scene and beyond the planner's 12 km reach from here.
 
@@ -346,7 +346,7 @@ the way out, the emerge, pull-up and move-off on the way back.
 ### Checker
 
 `node tools/centres/check_route.mjs derby-alvaston-4`: 10.1 km, 81% on confirmed or likely roads, 3 of 8 at known
-junctions (NOT MET: at least 4, the owner's decision above), spacing met (the closest pair, 4 and 5, 504 m apart; 5 and
+junctions (met: at least 2), spacing met (the closest pair, 4 and 5, 504 m apart; 5 and
 6 are the pull-up and move-off pair); note: no mini-roundabout, emerging left or right turn (route 1 has them).
 
 ### Choices

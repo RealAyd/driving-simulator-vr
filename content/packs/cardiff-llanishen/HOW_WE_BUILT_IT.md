@@ -109,3 +109,27 @@ Road after the move-off.
 The drives, then the app: every paused picture checked (camera angles are first choices), staging and the owner's drive.
 Shared changes (a button in `sim/index.html` if wanted, voice clips for any new directions, the sources in
 `public/legal/credits.html`) are listed in the build report.
+
+## Routes 3 and 4 (11 to 12 December 2026)
+
+Built to `../ROUTE34_BUILD_BRIEF.md` and `../OWNER_REVIEW_STANDARD.md`: routepov's 17 traces read from each route page
+and matched to the map (counts in the evidence file, source s8); one scene per route; the line probed for every stop line,
+crossing, mini-roundabout and ring by metres along it; the eight picked at least 300 m apart, at junctions the traces use.
+
+```
+python3 -I tools/centres/fetch_osm.py c3.osm 51.526093 -3.190786 700 4 --patches content/packs/cardiff-llanishen/osm-patches.json
+node tools/scenes/build_scene.mjs cardiff-llanishen-route-3 "Cardiff (Llanishen)" 51.526093 -3.190786 700 c3.osm 51.52250,-3.19259 51.52290,-3.19263
+python3 -I tools/centres/fetch_osm.py c4.osm 51.526542 -3.204856 1000 5 --patches content/packs/cardiff-llanishen/osm-patches.json
+node tools/scenes/build_scene.mjs cardiff-llanishen-route-4 "Cardiff (Llanishen)" 51.526542 -3.204856 1000 c4.osm 51.52250,-3.19259 51.52290,-3.19263
+```
+
+(Route 3's area has none of the patched ways: `patch_osm.py` stops with an error there and the download is used as it is.)
+
+What the map changed:
+
+- **Crystal Glen** is permit-only at its north end (Monday to Saturday, 07:00 to 19:00): the Fishguard Road and Crystal
+  Glen route the traces show cannot be driven in test hours as mapped, so route 4 went west instead.
+- **The Morrisons roundabout** is a ring about 16 m across: its stops were set back from the ring so the road users coming
+  round pass clear of the car.
+- **Road users on Parc Tŷ Glas, Tŷ Glas Avenue and Heol y Deri** are laid along the road's centreline in their lane
+  (the planner sends a path round the Parc Tŷ Glas loop).

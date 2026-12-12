@@ -216,7 +216,7 @@ decision. Bullsmoor Lane, the A10, Hoe Lane, Hertford Road south of Hoe Lane and
 
 ### Checker (route 3)
 
-`node tools/centres/check_route.mjs enfield-innova-3`: 10.7 km, 95% on confirmed or likely roads, 3 of 8 at known
+`node tools/centres/check_route.mjs enfield-innova-3`: 10.7 km, 99% on confirmed or likely roads, 4 of 8 at known
 junctions, spacing met (the emerging right at Hertford Road is 308 m after the move-off); notes: no emerging left, no
 right turn (above).
 
@@ -295,7 +295,7 @@ Brimsdown Avenue, Bell Lane and Eastfield Road are route 4's alone.
 
 ### Checker (route 4)
 
-`node tools/centres/check_route.mjs enfield-innova-4`: 11.0 km, 75% on confirmed or likely roads, 3 of 8 at known
+`node tools/centres/check_route.mjs enfield-innova-4`: 11.0 km, 81% on confirmed or likely roads, 4 of 8 at known
 junctions, spacing met; notes: no roundabout, no crossing (above).
 
 ### Choices (route 4)

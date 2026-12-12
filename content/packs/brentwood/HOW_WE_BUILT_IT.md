@@ -105,3 +105,37 @@ between challenges; signal phases and give way markings are taken from the map, 
 The engine, the rules and the checks carry over unchanged. Per centre: the owner's route spec, a map check, a
 scene, generated road user paths, the challenge data and screenshot review. The plan to automate the per-centre part
 (challenge templates and a route compiler) is in the discussion of 9 November; until it exists, follow steps 1 to 8.
+
+## Routes 3 and 4 (11 December 2026)
+
+Built to `../ROUTE34_BUILD_BRIEF.md` and `../OWNER_REVIEW_STANDARD.md`, the evidence first:
+
+1. **Evidence.** routepov.com's 12 recorded traces were read from each route page (the GPS points are in the page) and
+   matched to the OpenStreetMap roads, so each road and junction has a count of the tests that use it
+   (`content/sources/pass2/brentwood-evidence.json`). FSK Driving has no Brentwood page; the YouTube videos could be
+   found by search but not opened (bot check), so only their titles are recorded.
+2. **Start.** Every trace starts and ends on the kerb of Junction Road by Sanders Court; satellite imagery shows kerb
+   parking there and no driveway. Routes 3 and 4 start there (the scenes' start road) and come back into Junction Road.
+3. **Scenes.** One per route, built round the route:
+
+   ```
+   python3 -I tools/centres/fetch_osm.py r3.osm 51.616105 0.299584 860 4
+   node tools/scenes/build_scene.mjs brentwood-route-3 "Brentwood" 51.616105 0.299584 860 r3.osm 51.610338,0.296673 51.610607,0.296535
+   python3 -I tools/centres/fetch_osm.py r4.osm 51.605282 0.295277 860 4
+   node tools/scenes/build_scene.mjs brentwood-route-4 "Brentwood" 51.605282 0.295277 860 r4.osm 51.610338,0.296673 51.610086,0.296897
+   ```
+
+   The start's facing point sets which way the car pulls away (route 3 north-west, route 4 south-east).
+4. **Choosing the eight.** The line was planned through the routes' roads, then every stop line, crossing,
+   mini-roundabout and ring listed by metres along it; the eight were picked at least 300 m apart (by where the
+   instruction is said), at junctions the traces use wherever the map allowed.
+5. **Road users** were planned on the scene's roads; where the planner turned off early (Eagle Way west of Clive Road,
+   Warley Road south of Warley Gap) they were laid along the road's centreline in its lane instead.
+
+What the map changed:
+
+- **The Warley Hill / Pastoral Way roundabout** is a ring of one-way stubs about 10 m across: the scene builds it as
+  plain junctions (no ring), and the planner cannot leave Pastoral Way through it. Not used as a challenge.
+- **The William Hunter Way roundabout** by Ongar Road has only William Hunter Way's two carriageways on it (a turning
+  ring): no decision worth testing, so route 3's roundabout is the Queen's Road one, from the north.
+- **Warley Hill south of Junction Road** ran off the edge of the first route 3 scene: the scene was moved 60 m south.

@@ -1,4 +1,48 @@
 {
+ "brentwood-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "station-crossing",
+   "queens-road-roundabout",
+   "high-street-lights"
+  ]
+ },
+ "brentwood-2": {
+  "share": 0.84,
+  "known": 3,
+  "challenges": [
+   "eagle-way-crossroads",
+   "the-drive-mini",
+   "test-centre-entry"
+  ]
+ },
+ "brentwood-3": {
+  "share": 0.85,
+  "known": 8,
+  "challenges": [
+   "crescent-emerge",
+   "western-mini",
+   "north-road-pull-up",
+   "north-road-move-off",
+   "hunter-zebra",
+   "weald-crossing",
+   "queens-roundabout",
+   "junction-road-right"
+  ]
+ },
+ "brentwood-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "warley-hill-emerge",
+   "drive-mini",
+   "eagle-way-left",
+   "clive-road-right",
+   "warley-road-emerge",
+   "junction-road-left"
+  ]
+ },
  "salisbury-1": {
   "share": 0.32,
   "known": 1,
@@ -71,14 +115,26 @@
   ]
  },
  "gillingham-1": {
-  "share": 0.78,
+  "share": 0.9,
+  "known": 1,
+  "challenges": [
+   "will-adams-roundabout"
+  ]
+ },
+ "gillingham-2": {
+  "share": 0.83,
   "known": 0,
   "challenges": []
  },
- "gillingham-2": {
-  "share": 0.7,
-  "known": 0,
-  "challenges": []
+ "gillingham-3": {
+  "share": 0.86,
+  "known": 4,
+  "challenges": [
+   "bowaters-out",
+   "hoath-roundabout-out",
+   "hoath-roundabout-back",
+   "bowaters-back"
+  ]
  },
  "hendon-london-1": {
   "share": 0.8,
@@ -192,6 +248,27 @@
    "granby-right"
   ]
  },
+ "birmingham-garretts-green-3": {
+  "share": 0.93,
+  "known": 4,
+  "challenges": [
+   "lea-village-roundabout",
+   "kitts-green-lights",
+   "cooks-lights",
+   "meadway-roundabout"
+  ]
+ },
+ "birmingham-garretts-green-4": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "granby-emerge",
+   "mickleton-mini-south",
+   "sheldon-roundabout-out",
+   "sheldon-roundabout-back",
+   "mickleton-mini-north"
+  ]
+ },
  "tottenham-1": {
   "share": 0.37,
   "known": 0,
@@ -289,9 +366,10 @@
   ]
  },
  "cardiff-llanishen-1": {
-  "share": 0.59,
-  "known": 5,
+  "share": 0.99,
+  "known": 6,
   "challenges": [
+   "leave-test-centre",
    "morrisons-roundabout",
    "birchgrove-lights",
    "heathwood-move-off",
@@ -300,11 +378,40 @@
   ]
  },
  "cardiff-llanishen-2": {
-  "share": 0.33,
-  "known": 2,
+  "share": 0.99,
+  "known": 5,
   "challenges": [
+   "leave-test-centre",
+   "tyglas-crossing",
+   "fidlas-mini",
    "heathway-turn",
    "st-isan-emerge"
+  ]
+ },
+ "cardiff-llanishen-3": {
+  "share": 0.99,
+  "known": 8,
+  "challenges": [
+   "lambourne-emerge",
+   "avenue-emerge",
+   "heol-hir-roundabout",
+   "fidlas-pull-up",
+   "fidlas-move-off",
+   "avenue-crossing",
+   "parc-left",
+   "lambourne-left"
+  ]
+ },
+ "cardiff-llanishen-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "lambourne-emerge",
+   "morrisons-roundabout",
+   "thornhill-zebra",
+   "deri-emerge",
+   "beulah-roundabout",
+   "lambourne-right"
   ]
  },
  "upton-1": {
@@ -460,11 +567,12 @@
   ]
  },
  "derby-alvaston-4": {
-  "share": 0.69,
-  "known": 2,
+  "share": 0.81,
+  "known": 3,
   "challenges": [
    "leave-test-centre",
-   "raynesway-park-roundabout"
+   "raynesway-park-roundabout",
+   "raynesway-park-lights"
   ]
  },
  "durham-1": {
@@ -790,9 +898,10 @@
   ]
  },
  "bedford-2": {
-  "share": 0.67,
-  "known": 3,
+  "share": 0.83,
+  "known": 4,
   "challenges": [
+   "leave-test-centre",
    "a600-roundabout",
    "manton-crossing",
    "test-centre-lights"

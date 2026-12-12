@@ -253,7 +253,7 @@ alone; route 3 leaves right with a van from the right (route 1 leaves right with
 
 ### Checker
 
-`node tools/centres/check_route.mjs durham-3`: 11.9 km, 87% on confirmed or likely roads, 3 of 8 at known junctions,
+`node tools/centres/check_route.mjs durham-3`: 11.9 km, 94% on confirmed or likely roads, 4 of 8 at known junctions,
 spacing met; notes: no mini-roundabout, no emerging left (above).
 
 ### Choices
