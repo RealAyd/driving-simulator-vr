@@ -157,7 +157,7 @@ describe('turn buttons',()=>{
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
       'derby-alvaston-3:raynesway-park-lights','derby-alvaston-4:nottingham-crossing',
-      'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing']);
+      'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing','durham-4:black-road-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
