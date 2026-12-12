@@ -343,8 +343,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-433,z:-1004,radius:16},{x:-393,z:-1006,radius:18},{x:-477,z:-1023,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-392.9,-1006.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queen Mary Road lights at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-422.8,-1000.9)},lights:'red',when:{actor:'lynn-pedestrian',at:p(-433.9,-1002.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-422.8,-1000.9)},lights:'red',when:{actor:'lynn-pedestrian',at:p(-431.4,-1010.0)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-420.9,-1000.5)},lights:'red',when:{actor:'lynn-pedestrian',at:p(-433.9,-1002.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-420.9,-1000.5)},lights:'red',when:{actor:'lynn-pedestrian',at:p(-431.4,-1010.0)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {
@@ -409,8 +409,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1031,z:-991,radius:16},{x:-989,z:-1013,radius:18},{x:-1030,z:-1012,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-1017.7,-1009.9)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1017.7,-1009.9)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1036.5,-991.3)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

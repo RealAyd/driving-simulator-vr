@@ -149,8 +149,8 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-913,z:562,radius:16},{x:-900,z:597,radius:18},{x:-917,z:520,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-898.2,602.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing\'s lights at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-910.7,568.4)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-914.0,562.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-910.7,568.4)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-907.1,561.0)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-910.1,570.3)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-914.0,562.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-910.1,570.3)},lights:'red',when:{actor:'longacres-pedestrian',at:p(-907.1,561.0)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {
@@ -402,8 +402,8 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1200,z:854,radius:16},{x:-1234,z:861,radius:18},{x:-1202,z:808,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1238.6,861.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the A27 lights on Oving Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-1202.3,858.7)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1200.3,851.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-1202.3,858.7)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1194.7,853.7)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        line:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1200.3,851.5)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-1204.0,860.5)},lights:'red',when:{actor:'oving-pedestrian',at:p(-1194.7,853.7)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

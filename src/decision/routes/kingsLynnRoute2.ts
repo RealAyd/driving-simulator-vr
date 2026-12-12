@@ -140,7 +140,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-1042.2,736.0),
       // (Set going as the car comes down Hansa Road, so they are on the crossing as the car arrives, whatever held it up.)
       starts:[{actor:'hansa-pedestrian',at:p(-1042.2,736.0),delay:0}],
-      lights:p(-1050.6,837.2),lightsAll:true,
+      lights:p(-1060.3,854.4),lightsAll:true,
       endAt:p(-1084.2,852.8),
       quiet:[{x:-1054,z:844,radius:16},{x:-1037,z:809,radius:18},{x:-1075,z:856,radius:20}],
       place:{
