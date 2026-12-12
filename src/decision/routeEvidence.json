@@ -859,5 +859,31 @@
    "griffin-return",
    "smeaton-right"
   ]
+ },
+ "chelmsford-3": {
+  "share": 0.99,
+  "known": 8,
+  "challenges": [
+   "waterhouse-crossing",
+   "rainsford-pull-up",
+   "rainsford-move-off",
+   "victoria-mini",
+   "victoria-crossing",
+   "odeon-roundabout",
+   "london-road-crossing",
+   "forest-crossing"
+  ]
+ },
+ "chelmsford-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "southborough-crossing",
+   "odeon-roundabout",
+   "van-diemans-crossing",
+   "princes-roundabout",
+   "princes-crossing",
+   "britvic-roundabout"
+  ]
  }
 }

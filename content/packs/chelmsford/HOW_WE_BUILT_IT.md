@@ -57,3 +57,13 @@ Both routes passed on their first full drive. Tuning that followed, for any rout
 
 Played in the app and every paused picture screenshotted and checked, then staging and the owner's drive. Open items
 are in `ROUTES.md`.
+
+## Routes 3 and 4 (December 2026)
+
+As routes 1 and 2, with the recorded test routes first: routepov.com's 16 traces from Cromar Way were read from the route
+pages, matched to the map, and the roads and junctions most of them use chosen (`content/sources/pass2/chelmsford-evidence.json`).
+Route 3's scene (`chelmsford-route-3`) is 2.1 km square, set 120 m east of the centre so the Springfield Road lights at
+Victoria Road's east end are inside it. Road users' paths: lane paths planned on the scene's roads; the cyclist's the
+car's own line on Rainsford Lane, eased out round the car pulled up. Route 4's scene (`chelmsford-route-4`) is 2.3 km
+square, centred south-east of the centre to take in the Army & Navy and the Britvic Roundabout; first set 60 m further
+east, it clipped Westway's bend at its west edge and the plan could not reach Waterhouse Lane.
