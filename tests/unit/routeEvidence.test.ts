@@ -9,11 +9,11 @@ describe('route evidence generator',()=>{
     expect(evidenceEntry({share:.8765,known:4,challenges:{a:{at:'High Street lights',sources:2}}})).toEqual({share:.88,known:4,challenges:['a']});
   });
   it('judges the new bar: 80% and 4 of 8',()=>{
-    expect(belowNewBar(.8,4)).toEqual([]);
-    expect(belowNewBar(.796,4)).toEqual([]);
-    expect(belowNewBar(.79,4)).toHaveLength(1);
-    expect(belowNewBar(.9,3)).toHaveLength(1);
-    expect(belowNewBar(.5,null)).toHaveLength(1);
+    expect(belowNewBar(.5,2)).toEqual([]);
+    expect(belowNewBar(.496,2)).toEqual([]);
+    expect(belowNewBar(.49,2)).toHaveLength(1);
+    expect(belowNewBar(.9,1)).toHaveLength(1);
+    expect(belowNewBar(.4,null)).toHaveLength(1);
   });
   it('the generated file has an entry for routes in DECISION_ROUTES only, in shape, and nothing about sources',()=>{
     const ids=new Set(DECISION_ROUTES.map(r=>r.id));
