@@ -93,8 +93,9 @@ Avenue 0.48 km, Park Hill 0.32 km, Lower High Street 0.28 km). Not named by any 
   challenge.
 - **Merebank Road's end** is split by an island into two one-way arms: the car leaves by the south-west arm (left turn)
   and comes back in by the north-west arm (right turn). The car's line is eased 0.4 m left through that right turn (its
-  wheels ran over the island's kerb), 0.8 m right through the one-lane pinch on Kings Weston Lane, and out round the small
-  Long Cross roundabout (1.2 m going, 0.6 m coming back), where the planned line met the splitter bollards (drives).
+  wheels ran over the island's kerb), 0.8 m right through the one-lane pinch on Kings Weston Lane, and round the small Long
+  Cross roundabout (0.8 m out going; coming back 1.4 m left past the Long Cross bollard, 1 m right into the ring, 0.3 m
+  right on the way out), where the planned line met the splitter bollards or the kerb (drives).
 
 ### Checker
 
@@ -159,6 +160,9 @@ challenge. The other decisions on route 2 (Saint Andrews Road, the Avonmouth rou
 - **The Cabot Park roundabout's exits** are counted as on the road: Poplar Way West, Moorend Farm Avenue, Poplar Way East,
   then Merebank Road (the fourth).
 - **The mini-roundabout at Avonmouth Road** has a zebra just past it, on Avonmouth Road; it is driven, not a challenge.
+- **The car's line** is pulled in 0.5 m on Saint Andrews Road for the pull-up, moved 1.2 m out (left) through the right
+  turn from Merebank Road's arm on to Kings Weston Lane (it cut over the island), and 1 m right where Avonmouth Road
+  narrows to one lane east of Cook Street (it kept to the left kerb) (drives).
 
 ### Checker
 

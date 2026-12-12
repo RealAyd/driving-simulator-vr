@@ -89,6 +89,10 @@ Road and Vernon Road (0.3 km), the site's roads.
   north, driven, not a challenge.
 - **The right turn back in.** The car waits on Lingard Lane just past the way out's mouth on the return line (engine
   limit: a stop on a stretch driven twice can land on the other pass; the wait is on the return pass's own line).
+- **The car's line** is pulled in only 0.2 m at the pull-up on The Broadway (two cars are parked at the kerb just
+  behind), and at the right turn from Stockport Road West into Ashton Road moved 1 m right on the approach, then 2.6 m out
+  at the corner (the planned line cut over the central reservation's tip). The grey car on Stockport Road East comes
+  0.6 m further over in its lane past the car waiting in the Lower Bents Lane junction (drives).
 
 ### Checker
 
@@ -143,6 +147,8 @@ shared.
 - **Brinnington Road's two carriageways** north of the lights run so close that a stop there would land on the other
   pass (the engine limit): the pull-up is south of the lights, where the route passes once.
 - **The route is short** (2.2 km): eight challenges 300 m apart fill it.
+- **The Essex Road car** keeps 0.5 m further into its lane coming out of the mini-roundabout: background traffic leading
+  the car into the junction waits just inside it (drives).
 
 ### Checker
 

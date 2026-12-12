@@ -63,7 +63,13 @@ at the kerb.
 `CENTRE=bredbury-manchester ROUTES=bredbury-manchester-N npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1800000`
 (results in `ROUTES.md`). Tuning from the runs:
 
-TUNING
+| Found | Fix |
+|---|---|
+| Route 1: the planned line pulled in at The Broadway came within a car's width of two cars parked at the kerb just behind the pull-up | Pulled in 0.2 m instead of 0.5 m |
+| Route 1: the grey car on Stockport Road East passed 1.9 m from the car waiting in the Lower Bents Lane junction to turn right | Its path 0.6 m further over in its lane through the junction |
+| Routes 1 and 2: the right-answers drive never finished: at the Lingard Lane lights (route 1) and the Brinnington Road lights (route 2) the car stopped at the real stop line, 1.3 to 1.9 m short of where the pause was set, so the pause never came and the lights stayed red | The pause set where the car stops |
+| Route 1: turning right from Stockport Road West into Ashton Road at the lights, the planned line rounds the corner across the tip of the central reservation between Ashton Road's two carriageways | Moved 1 m right on the approach and 2.6 m out at the corner; the line still touches the tip (see below) |
+| Route 2: with traffic, a car leading the learner into the Essex Road mini-roundabout waits just inside it and the Essex Road car coming out grazed it | The Essex Road car's path 0.5 m further into its lane there |
 
 ## Still to do
 
