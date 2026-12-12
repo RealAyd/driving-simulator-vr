@@ -464,7 +464,9 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-134.6,-577),
       // (Set going as the car comes along Sutton Road, so it comes round whatever held the car up on the way.)
       starts:[{actor:'sutton-ring-car',at:p(-134.6,-577),delay:0}],
-      endAt:p(-253.7,-545.1),
+      // (Done as the car leaves the roundabout; traffic kept out on to Holwell Road as before.)
+      endAt:p(-245.8,-559.6),
+      quietUntil:p(-253.7,-545.1),
       // The entry, the roundabout's east side, where the black car comes round from Holwell Road north, that way in, and
       // the roundabout's south side and Holwell Road south, where the black car and the car go.
       quiet:[{x:-193,z:-592,radius:14},{x:-195,z:-612,radius:18},{x:-205,z:-650,radius:22},{x:-225,z:-577,radius:20},{x:-252,z:-550,radius:18}],
