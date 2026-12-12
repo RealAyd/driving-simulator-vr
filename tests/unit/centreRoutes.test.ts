@@ -1,7 +1,9 @@
 // public/integrations/centre-routes.json (tools/centres/centre_routes.mjs) is what the Driving Practice app lists for
 // learners to say which routes their test used: it must offer every route the app offers, under its centre's DVSA name.
 import {describe,expect,it} from 'vitest';
-import fs from 'node:fs';
+// (Node's fs without its types: the app's tsconfig has none, as in assistPathOnRoad.test.ts.)
+const node=(m:string)=>import(/* @vite-ignore */ m);
+const fs:any=await node('node:fs');
 import {DECISION_ROUTES} from '../../src/decision/routes';
 import {ROUTE_CENTRE} from '../../src/decision/routeCentres';
 
