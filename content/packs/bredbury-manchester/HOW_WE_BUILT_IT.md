@@ -23,6 +23,9 @@ lists. The YouTube videos could be listed by title only.
 
 - **Route 1** (4.6 km, 71%): Lingard Lane, Ashton Road through the Bredbury Interchange's north roundabout, Stockport Road
   West and its lights, a loop by Lower Bents Lane and The Broadway, and back.
+  Rebuilt on 12 December for the new evidence bar: the loop is now Stockport Road East, George Lane, Berrycroft Lane,
+  Higher Bents Lane and Lower Bents Lane, with the pull-up on Stockport Road East (6.5 km, 82%, 4 of 8). Its scene was
+  built again at 1300 m round the same point to take in George Lane.
 - **Route 2** (2.2 km, 68%): west into Brinnington by the Essex Road mini-roundabout and Brinnington Road, as FSK and
   intensivelessons.co.uk come back.
 
@@ -47,8 +50,8 @@ One OpenStreetMap download round each scene with the fixes in `osm-patches.json`
 outside the repository):
 
 ```
-python3 -I tools/centres/fetch_osm.py r1.osm 53.4250 -2.1190 800 3 --patches content/packs/bredbury-manchester/osm-patches.json
-node tools/scenes/build_scene.mjs bredbury-manchester-route-1 "Bredbury (Manchester)" 53.4250 -2.1190 800 r1.osm 53.430380,-2.125110 53.430200,-2.125060 95706975,867756303,867756302
+python3 -I tools/centres/fetch_osm.py wide.osm 53.4250 -2.1190 1300 3 --patches content/packs/bredbury-manchester/osm-patches.json
+node tools/scenes/build_scene.mjs bredbury-manchester-route-1 "Bredbury (Manchester)" 53.4250 -2.1190 1300 wide.osm 53.430380,-2.125110 53.430200,-2.125060 95706975,867756303,867756302
 python3 -I tools/centres/fetch_osm.py r2.osm 53.4265 -2.1300 760 3 --patches content/packs/bredbury-manchester/osm-patches.json
 node tools/scenes/build_scene.mjs bredbury-manchester-route-2 "Bredbury (Manchester)" 53.4265 -2.1300 760 r2.osm 53.430380,-2.125110 53.430200,-2.125060 95706975,867756303,867756302
 ```

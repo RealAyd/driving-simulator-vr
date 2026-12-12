@@ -46,63 +46,66 @@ site.*
 
 13 confirmed and 1 likely roads, 5 confirmed and 4 likely junctions.
 
-## Route 1: Ashton Road and Stockport Road West (scene `bredbury-manchester-route-1`, 4.6 km)
+## Route 1: Ashton Road, Stockport Road East and George Lane (scene `bredbury-manchester-route-1`, 6.5 km)
 
-**Evidence bar (from 12 December 2026): not met, 71% on confirmed or likely roads (at least 80%).** 4 of 8
-challenges are at known junctions. What is not on evidence: The Broadway, Kingsway and Vernon Road, the quiet streets
-chosen for the pull-up (946 m), and the test centre's own site roads (262 m). No source names them. Meeting the bar would
-mean moving the pull-up on to a confirmed road (Stockport Road West or George Lane) and rebuilding the route. The owner
-decides.
+**Evidence bar (from 12 December 2026): met, 82% on confirmed or likely roads and 4 of 8 challenges at known
+junctions.** Rebuilt on 12 December: the pull-up moved from The Broadway to Stockport Road East, and the loop by Kingsway,
+Highfield Park Road and Vernon Road became the one FSK Driving and intensivelessons.co.uk drive, by George Lane. Not
+named by any source: Higher Bents Lane (0.54 km), Berrycroft Lane (0.23 km), the site's roads (0.26 km).
 
 East and south: left out of the test centre on to Lingard Lane, right at the Ashton Road lights, south through the
 Bredbury Interchange's north roundabout (first exit), left at the Stockport Road West lights, east along Stockport Road
-West, right at the Lower Bents Lane lights, Lower Bents Lane, Kingsway, Highfield Park Road and Vernon Road, north up The
-Broadway, left at its lights on to Stockport Road West, right at the Ashton Road lights, north through the roundabout,
-left at the Lingard Lane lights and right into the test centre.
+West, ahead at the Lower Bents Lane lights on to Stockport Road East, pulling up and moving off, right at the Hyde Road
+lights on to George Lane, south down George Lane, right on to Berrycroft Lane, Higher Bents Lane and Lower Bents Lane
+back to the Lower Bents Lane lights, left on to Stockport Road West, right at the Ashton Road lights, north through the
+roundabout, left at the Lingard Lane lights and right into the test centre.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
-| 1 | Leaving the test centre: emerging, left turn | The way out, left on to Lingard Lane (53.428929, -2.124287) | A white car coming along Lingard Lane from the right | Mirrors, signal left; look right, give way; look right and left, go | gov.uk; s1 (15 of 15); s2, s3: every list leaves left |
-| 2 | Traffic lights, emerging right | Lingard Lane, right at the Ashton Road lights (53.429120, -2.120974) | Red; Ashton Road's traffic crossing | Mirrors, signal right; stop; on green, look both ways, go | s3: "traffic lights right"; s2: right on to Ashton Road |
-| 3 | Roundabout, left turn (first exit) | Ashton Road at the Bredbury Interchange's north roundabout (53.426510, -2.121390) | A black car coming round off the M60 link road, on the right | Mirrors, signal left; look right, give way; look right again, go | s1: Bredbury Interchange 10 of 15; s2, s3: ahead at the roundabout |
-| 4 | Traffic lights, right turn | Stockport Road West, right at the Lower Bents Lane lights (53.422589, -2.114257) | A grey car coming along Stockport Road East on its green | Mirrors, signal right; wait in the junction; look into Lower Bents Lane, go | s3 (route 2: Lower Bents Lane); s1: Stockport Road West 12 of 15 |
-| 5 | Pulling up on the left | The Broadway (53.418534, -2.116953) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | (a residential street off Stockport Road West) |
-| 6 | Moving off | The Broadway, from the kerb (53.418534, -2.116953) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | (as 5) |
+| 1 | Leaving the test centre: emerging, left turn | The way out, left on to Lingard Lane (53.428928, -2.124287) | A white car coming along Lingard Lane from the right | Mirrors, signal left; look right, give way; look right and left, go | gov.uk; s1 (15 of 15); s2, s3: every list leaves left |
+| 2 | Traffic lights, emerging right | Lingard Lane, right at the Ashton Road lights (53.429092, -2.121287) | Red; Ashton Road's traffic crossing | Mirrors, signal right; stop; on green, look both ways, go | s3: "traffic lights right"; s2: right on to Ashton Road |
+| 3 | Roundabout, left turn (first exit) | Ashton Road at the Bredbury Interchange's north roundabout (53.426510, -2.121389) | A black car coming round off the M60 link road, on the right | Mirrors, signal left; look right, give way; look right again, go | s1: Bredbury Interchange 10 of 15; s2, s3: ahead at the roundabout |
+| 4 | Traffic lights, ahead | Stockport Road West at the Lower Bents Lane lights, ahead on to Stockport Road East (53.422459, -2.115115) | Red; Lower Bents Lane's traffic | Interior mirror, slow down; stop; on green, look both ways, go | s1: Stockport Road West 12 of 15; s2, s3: Stockport Road East |
+| 5 | Pulling up on the left | Stockport Road East (53.423901, -2.108794) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s2, s3: Stockport Road East |
+| 6 | Moving off | Stockport Road East, from the kerb (53.424017, -2.108066) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | s2, s3 |
 | 7 | Traffic lights, right turn | Stockport Road West, right at the Ashton Road lights (53.421288, -2.121325) | A red car coming along Stockport Road West (B6104) on its green | Mirrors, signal right; wait in the junction; look into Ashton Road, go | s2, s3: the Ashton Road lights; s1 |
 | 8 | Right turn across oncoming traffic | Lingard Lane, right into the test centre (53.428823, -2.124059) | A silver car coming along Lingard Lane towards the car | Mirrors, signal right; wait; look into the way in, go | s1, s2, s3: every route comes back along Lingard Lane |
 
 **The mix** (rule 4): traffic lights (2, 4, 7), a roundabout (3), emerging left (1) and right (2), a right turn across
-oncoming traffic (4, 7, 8) and the pull-up and move-off pair (5, 6). Not on route 1: a mini-roundabout and a pedestrian
-crossing (route 2 has both: the Essex Road and Brinnington Road mini-roundabouts, the crossing at the Northumberland Road
-lights).
+oncoming traffic (7, 8) and the pull-up and move-off pair (5, 6). Not on route 1: a mini-roundabout and a pedestrian
+crossing (route 2 has both).
 
-**Known junctions** (rule 3): 4 of 8: the Lingard Lane and Ashton Road lights (2), the Bredbury Interchange roundabout
-(3), the Stockport Road West and Lower Bents Lane lights (4) and the Ashton Road and Stockport Road West lights (7). Met.
+**Known junctions**: 4 of 8: the Lingard Lane and Ashton Road lights (2), the Bredbury Interchange roundabout (3), the
+Stockport Road West and Lower Bents Lane lights (4) and the Ashton Road and Stockport Road West lights (7).
 
-**Overlap** (rule 3): 71% of 4.6 km on confirmed or likely roads (Ashton Road 1.71 km, Stockport Road West 0.68 km,
-Lingard Lane 0.46 km, Lower Bents Lane 0.30 km). Not named by any source: The Broadway (0.66 km), Kingsway, Highfield Park
-Road and Vernon Road (0.3 km), the site's roads.
+**Overlap**: 82% of 6.5 km on confirmed or likely roads (Ashton Road 1.71 km, George Lane 1.00 km, Stockport Road West
+0.95 km, Stockport Road East 0.70 km, Lingard Lane 0.46 km, Lower Bents Lane 0.40 km).
 
 ### Choices
 
-- **Why this route.** It drives the roads every recorded test uses (Lingard Lane, Ashton Road) and Stockport Road West and
-  the Bredbury Interchange (12 and 10 of 15), with the lights the lists name.
-- **The loop through The Broadway.** On the map The Broadway's mouth at Stockport Road West is one-way out at its lights,
-  so the loop goes right at Lower Bents Lane and comes back up The Broadway (Vernon Road, Kingsway), giving the pull-up on
-  a residential street.
+- **Why this route.** It drives the roads every recorded test uses (Lingard Lane, Ashton Road), Stockport Road West and the
+  Bredbury Interchange (12 and 10 of 15), and the loop FSK Driving and intensivelessons.co.uk drive east of them
+  (Stockport Road East, George Lane).
+- **The scene** was built again on 12 December at 1300 m round the same point (it was 800 m), to take in George Lane.
+  The roads already in it kept their places.
 - **The Bredbury Interchange.** Ashton Road runs through its small north roundabout: going south its first exit is Ashton
   Road (the M60 link road comes in from the big roundabout on the west); coming north the car goes round it to Ashton Road
   north, driven, not a challenge.
+- **The right turn from Stockport Road West into Ashton Road** (challenge 7) is kept, and cannot be avoided. Every way
+  back to Ashton Road northbound from the east crosses the reservation's tip there. The alternatives: the slip from
+  Stockport Road West's south-western arm (only reachable by a hairpin), or Crookilley Way from the Interchange (1.9 km
+  west, beyond the scene). Hyde Road heads north-east, away from Ashton Road, and Bredbury Park Way only joins Ashton
+  Road. See Drives.
+- **The pull-up** is on Stockport Road East, 120 m past Weybourne Drive (no side roads along that stretch). The car is
+  pulled in 0.5 m. The cyclist keeps 1.9 m out past it.
 - **The right turn back in.** The car waits on Lingard Lane just past the way out's mouth on the return line (engine
   limit: a stop on a stretch driven twice can land on the other pass; the wait is on the return pass's own line).
-- **The car's line** is pulled in only 0.2 m at the pull-up on The Broadway (two cars are parked at the kerb just
-  behind), and at the right turn from Stockport Road West into Ashton Road moved 1 m right on the approach, then 2.6 m out
-  at the corner (the planned line cut over the central reservation's tip). The grey car on Stockport Road East comes
-  0.6 m further over in its lane past the car waiting in the Lower Bents Lane junction (drives).
+- **The car's line** at the right turn from Stockport Road West into Ashton Road is moved 1 m right on the approach, then
+  2.6 m out at the corner (the planned line cut over the central reservation's tip).
 
 ### Checker
 
-`node tools/centres/check_route.mjs bredbury-manchester-1`: 4.6 km, 71% on confirmed or likely roads, 4 of 8 at known
+`node tools/centres/check_route.mjs bredbury-manchester-1`: 6.5 km, 82% on confirmed or likely roads, 4 of 8 at known
 junctions, spacing met; notes: no mini-roundabout and no crossing (route 2 has both).
 
 ### Drives
@@ -202,7 +205,7 @@ Fixed on the way:
 
 Every instruction on both routes is already said on another route: no new voice clips are needed. Route 1: "When you're
 ready, drive out of the test centre and turn left, please.", "At the traffic lights, turn right, please.", "At the
-roundabout, take the first exit, please.", "At the traffic lights, turn right, please.", "Pull up on the left at a
+roundabout, take the first exit, please.", "At the traffic lights, follow the road ahead, please.", "Pull up on the left at a
 convenient place, please.", "Move off when you're ready, please.", "At the traffic lights, turn right, please.", "Turn
 right into the test centre, please." Route 2: "When you're ready, drive out of the test centre and turn right, please.",
 "At the mini-roundabout, follow the road ahead, please.", "At the traffic lights, follow the road ahead, please.", "Follow
