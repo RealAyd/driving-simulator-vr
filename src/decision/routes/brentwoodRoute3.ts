@@ -446,8 +446,9 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down Kings Road, so it comes round whatever held the car up on the way.)
       starts:[{actor:'ring-car',at:p(-10.4,-76.3),delay:0}],
       endAt:p(7.6,52.9),
-      // The entry, the roundabout, Kings Road south, where the black car comes from, and Queen's Road, where it goes.
-      quiet:[{x:15,z:17,radius:14},{x:7,z:52,radius:16},{x:38,z:-2,radius:16},{x:4,z:-15,radius:14}],
+      // The entry, the roundabout, Kings Road south, where the black car comes from, and Queen's Road, where it goes; and
+      // Westbury Road's mouth on Kings Road on the way down (in traffic a car pulling out stopped across the car's lane).
+      quiet:[{x:15,z:17,radius:14},{x:7,z:52,radius:16},{x:38,z:-2,radius:16},{x:4,z:-15,radius:14},{x:-46,z:-149,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(2.5,-12.8)},frame:{yaw:0,pitch:22},state:'On Kings Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(13.9,5.7)},when:{actor:'ring-car',at:p(8.8,20.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
