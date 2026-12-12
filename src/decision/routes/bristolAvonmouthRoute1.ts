@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'merebank-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1049.2,-1240.5)},when:{actor:'kwl-car',at:p(-1072.2,-1242.8)},frame:{yaw:-75,pitch:40,shift:-4},
     state:'At the end of Merebank Road.'}},
   // (At the line: the island hides the traffic coming round from Long Cross until there.)
-  'long-cross-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(223,433)},when:{actor:'ring-car',at:p(226.5,452.6)},frame:{yaw:-50,pitch:40,shift:-4},
+  'long-cross-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(218.8,428.7)},when:{actor:'ring-car',at:p(226.5,452.6)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Long Cross roundabout.'}},
   'high-street-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-579.6,1510.8)},when:{actor:'zebra-pedestrian',at:p(-614.5,1487.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Shirehampton\'s High Street, the zebra crossing just ahead.'}},
@@ -63,9 +63,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     [-678.9,911.8],[-238.3,843.8],[91.6,569.7],[22.2,260.6],[-727.6,-890.6],[-866.2,-1413.8],[-754.6,-1535.1],[-800.3,-1508.4]]),
   // Pulled in to the kerb on Shirehampton Road by the golf course (no side roads or driveways along this stretch, and
   // room for the cyclist to pass).
-  // Moved 1 m left into the tight entry of the Long Cross roundabout, and through the right turn into Merebank Road's
+  // Moved 0.8 m left through the right turn into Merebank Road's
   // slip past its island: on the planned line the car's outside wheels ran over the kerb.
-  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(224.3,434.5),to:p(244,446.3),left:.6},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.8}],
+  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.8}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'kwl-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(KWL_CAR)},
@@ -224,8 +224,8 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:222,z:432,radius:12},{x:226,z:452,radius:12},{x:205,z:470,radius:18},{x:243,z:446,radius:12},{x:258,z:430,radius:14},{x:262,z:466,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(205.6,416.5)},frame:{yaw:0,pitch:22},state:'On Kings Weston Lane, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(223,433)},when:{actor:'ring-car',at:p(226.5,452.6)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(223,433)},when:{actor:'ring-car',at:p(250.2,434.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(218.8,428.7)},when:{actor:'ring-car',at:p(226.5,452.6)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(218.8,428.7)},when:{actor:'ring-car',at:p(250.2,434.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
