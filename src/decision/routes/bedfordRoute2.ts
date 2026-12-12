@@ -263,8 +263,9 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-13.3,181.6),lightsAll:true,
       endAt:p(-70.8,235.2),
-      // The entry, the circulating carriageway to the right, Clapham Road's way in from the town, and Shakespeare Road, where the car goes.
-      quiet:[{x:-15,z:183,radius:16},{x:-44,z:198,radius:22},{x:-8,z:230,radius:18},{x:-66,z:228,radius:14}],
+      // The entry (past the stop line: a car waiting at the red beside the car, in the right-hand lane, is no hazard), the
+      // circulating carriageway to the right, Clapham Road's way in from the town, and Shakespeare Road, where the car goes.
+      quiet:[{x:-20,z:188,radius:10},{x:-44,z:198,radius:22},{x:-8,z:230,radius:18},{x:-66,z:228,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(9.2,164.8)},lights:'red',frame:{yaw:0,pitch:22},state:'On Manton Lane, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-7.4,180.7)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
