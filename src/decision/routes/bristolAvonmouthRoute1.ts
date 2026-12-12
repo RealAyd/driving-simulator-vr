@@ -68,7 +68,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   // coming back (3.2 m wide), where the left wheels touched the kerb. Moved out (left) round the small Long Cross
   // roundabout, 1.2 m going (the planned line kept to the inside of the ring and met the bollard at the Kings Weston
   // Lane exit's splitter) and 0.6 m coming back in from Long Cross (it met the bollard at the Long Cross arm's splitter).
-  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(232.3,441.1),to:p(244.4,448.2),left:1.2},{from:p(222.3,459.5),to:p(223.8,447.6),left:.6}],
+  shifts:[{from:p(463.2,1325.8),to:p(433.5,1329.6),left:.5},{from:p(-1049.7,-1227.8),to:p(-1051,-1249.4),left:.4},{from:p(123.4,354.3),to:p(107.5,342.2),left:-.8},{from:p(222.3,459.5),to:p(223.8,447.6),left:.6}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'kwl-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(KWL_CAR)},

@@ -218,8 +218,8 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-160,z:-45,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-137.4,-95.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-151,-61.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-151,-61.5)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-150.2,-63.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-150.2,-63.4)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
