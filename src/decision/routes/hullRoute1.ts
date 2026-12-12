@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the roundabout's planting hides the traffic coming round from Stoneferry Road until there.)
   'ferry-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-136.5,546.4)},when:{actor:'ring-car',at:p(-128.1,560)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Ferry Lane roundabout.'}},
-  'sutton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(544.3,-336.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'sutton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(522.6,-316.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Sutton Road lights. They are red.'}},
   'sutton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(218.8,-467.6)},lights:'red',when:{actor:'sutton-pedestrian',at:p(175.6,-480.3)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Sutton Road. The lights are red.'}},
@@ -331,12 +331,12 @@ export const HULL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(508,-302.5),
       starts:[],
-      lights:p(565.5,-354.8),
+      lights:p(565.5,-354.8),lightsAll:true,
       endAt:p(544.2,-369),
       // The junction, Sutton Road both ways from it, and Leads Road beyond it.
       quiet:[{x:566,z:-360,radius:22},{x:544,z:-369,radius:20},{x:590,z:-370,radius:20},{x:585,z:-378,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(544.3,-336.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Sutton Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(522.6,-316.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Sutton Road lights at 30 mph.'},
         line:{pause:{kind:'stop',at:p(561,-352.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(561,-352.5)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
