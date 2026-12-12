@@ -32,6 +32,7 @@ const {DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts'
 const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
 const {roundaboutRings}=await vite.ssrLoadModule('/src/world/roundabouts.ts');
+const {placeRoutePoints}=await vite.ssrLoadModule('/src/decision/routePoints.ts');
 // (Kept open to the end: the drive harness loads node modules as it goes.)
 if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)));
 
@@ -41,18 +42,6 @@ const MIX=['lights','roundabout','mini-roundabout','emerging-left','emerging-rig
 const norm=s=>s.toLowerCase().replace(/\(.*?\)/g,'').replace(/\b[abm]\d+[a-z]?\b/g,'').replace(/\bdyke\b/g,'dike').replace(/[’']/g,'').replace(/\b(the|road|rd|avenue|ave|street|st|lane|ln|drive|dr|close|way|hill|gardens|crescent)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 
-/** Distance along a path of the point closest to p, and how far off it is. */
-function along(path,p){
-  let best={s:0,d:Infinity},acc=0;
-  for(let i=1;i<path.length;i++){
-    const a=path[i-1],b=path[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1e-9;
-    const t=Math.max(0,Math.min(l,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));
-    const d=Math.hypot(a.x+dx/l*t-p.x,a.z+dz/l*t-p.z);
-    if(d<best.d)best={s:acc+t,d};
-    acc+=l;
-  }
-  return best;
-}
 /** The road a point of the path is on: the nearest centreline. */
 function roadAt(roads,p){
   let best=null,bd=Infinity;
@@ -143,8 +132,9 @@ for(const id of args){
   let lastS=null,lastType=null,known=0;
   const atKnown={};
   const types=[];
+  const placed=placeRoutePoints(route,path);
   route.challenges.forEach((c,i)=>{
-    const s=along(path,c.instructAt).s,kinds=typesOf(c),type=kinds.join('+')||'other';types.push(...kinds);
+    const s=placed.get(c.instructAt),kinds=typesOf(c),type=kinds.join('+')||'other';types.push(...kinds);
     const k=junctionsKnown?.map(j=>({j,d:Math.min(dist(j,c.instructAt),dist(j,c.endAt),...Object.values(c.place).filter(sp=>sp?.pause?.at).map(sp=>dist(j,sp.pause.at)))})).sort((a,b)=>a.d-b.d)[0];
     const at=k&&k.d<KNOWN_NEAR?k.j:null;
     if(at){known++;usedKnown.set(at.name,(usedKnown.get(at.name)??[]).concat(id));
