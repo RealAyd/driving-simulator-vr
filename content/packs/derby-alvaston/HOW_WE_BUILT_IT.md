@@ -185,3 +185,27 @@ scene's roads (the silver car on Elvaston Lane with the car pulled up as a parke
 route 1's orange car's path moved into this scene and eased 0.9 m nearer the kerb. The pedestrian walks a straight line
 across the bypass's crossing. Each give way stop is far enough back that its road user passes at least 5.5 m from the
 car's nose.
+
+### Route 4
+
+**Choose.** North, where no route went: routepov.com's counts (Derby Road 7 of 15, Nottingham Road 6 of 15) and the
+only way there, Raynesway. Spondon's Willowcroft Road, Church Street and Chapel Street (one-way eastbound) make the loop.
+
+```
+node tools/scenes/build_scene.mjs derby-alvaston-route-4 "Derby (Alvaston)" 52.9112 -1.4165 1420 derby-p.osm 52.902425,-1.430086 52.902658,-1.429446 609498722,609498725
+```
+
+What the map changed:
+
+- **Lodge Lane North is one-way northbound** where it meets the A52, so the loop cannot come back that way; it comes
+  back by Willowcroft Road and Nottingham Road, and the route is 10.9 km.
+- **Belmore Way joins the Raynesway Park roundabout just after the exit for Raynesway north**: Raynesway north is the
+  third exit, all the way round.
+- **Southbound Raynesway reaches the Raynesway Park roundabout only by the business park roundabout to its east**: the
+  car goes round it on the way back (no challenge there).
+- **Willowcroft Road bows east over the A52**: a route point placed between its ends was 35 m off it, and the planner
+  gave up; the points are now on its own line.
+
+**Road users.** As route 3. The green car on Belmore Way is route 2's van's path moved into this scene; the black car
+at the Raynesway Park roundabout starts on the bypass's way in just past its stop line, so a red does not hold it, and
+the car waits where route 1's does. The white car on Willowcroft Road is planned with the car pulled up as a parked car.

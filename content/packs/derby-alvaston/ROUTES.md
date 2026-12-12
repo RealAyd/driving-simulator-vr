@@ -284,6 +284,91 @@ centre and turn right, please.", "At the roundabout, take the first exit, please
 convenient place, please.", "Move off when you're ready, please.", "Take the next road on the right, please.", "At the
 end of the road, turn left, please.", "At the roundabout, take the second exit, please."
 
+## Route 4: Spondon and Chapel Street (scene `derby-alvaston-route-4`, 10.9 km)
+
+North, where no other route goes, on the roads routepov.com's recorded tests use there: right out of the test centre on
+to Belmore Way, the third exit at the Raynesway Park roundabout on to Raynesway north, Raynesway to the roundabout at its
+north end, Derby Road east to the Spondon Roundabout and on, the Derwent Road roundabout, the signal crossing on
+Nottingham Road, left at the Willowcroft Road lights, Willowcroft Road north over the A52 (pulling up and moving off),
+Sitwell Street, Church Hill and Church Street, right into Chapel Street, right at its mini-roundabout with Moor Street on
+to Sitwell Street, and back by Willowcroft Road, Nottingham Road, Derby Road and the Spondon Roundabout to the
+roundabout at the north end of Raynesway (first exit), Raynesway south, round the business park roundabout (the map's
+only way from southbound Raynesway to the Raynesway Park roundabout) and Belmore Way.
+
+**Departure**: the way out off Belmore Way, as the other routes (waiting at the edge of Belmore Way at 52.902626,
+-1.429573). **Return**: from the Raynesway Park roundabout along Belmore Way, ending at 52.900424, -1.428545.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Belmore Way (52.902626, -1.429573) | A green car coming along Belmore Way from the left, from the units at its dead end | Look both ways, signal right, give way; look right and left, go | s3; s4: Belmore Way on 15 of 15 tests |
+| 2 | Roundabout, right turn (third exit) | Belmore Way at the Raynesway Park roundabout, on to Raynesway north (52.900056, -1.427006) | A black car coming off the Alvaston Bypass and round, on the right | Mirrors, signal right; look right, give way; look right again, go | s1 (Raynesway Park); s4: Raynesway 15 of 15 |
+| 3 | Pedestrian crossing at the traffic lights | Nottingham Road, the signal crossing short of Willowcroft Road (52.914670, -1.409174) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, check the crossing, go | s4: Nottingham Road 6 of 15, Derby Road 7 of 15 |
+| 4 | Pulling up on the left | Willowcroft Road, past the Nottingham Road lights (52.915486, -1.406946) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Map only (Willowcroft Road is named by no source) |
+| 5 | Moving off | Willowcroft Road, from the kerb (52.915486, -1.406946) | A white car coming up from the lights behind | Mirror and blind spot, wait; again, go | Map only |
+| 6 | Right turn across oncoming traffic | Church Street, right into Chapel Street (52.922104, -1.408525) | A grey car coming down from Locko Road towards the car | Mirrors, signal right; wait; look into Chapel Street, go | Map only |
+| 7 | Mini-roundabout, right turn | Chapel Street at the mini-roundabout with Moor Street, on to Sitwell Street (52.920984, -1.403497) | A yellow car coming up Sitwell Street, on the right, on into Moor Street | Mirrors, signal right; look right, give way; look right and left, go | Map only |
+| 8 | Roundabout, first exit | Derby Road at the roundabout at the north end of Raynesway, on to Raynesway south (52.918536, -1.422223) | A blue car coming round from the old Derby Road, on the right | Mirrors, signal left; look right, give way; look right again, go | s4: Derby Road 7, Raynesway 15 of 15 |
+
+**The mix** (rule 4): traffic lights with a pedestrian crossing (3), large roundabouts (2, 8), a mini-roundabout (7),
+emerging right (1), a right turn across oncoming traffic (6) and the pull-up and move-off pair (4, 5). Not on this
+route: emerging left (routes 1 and 3 have it). The way north has none that fits: Spondon's side streets off Willowcroft
+Road and Sitwell Street come out on to them within 300 m of the pull-up or the mini-roundabouts, and the junction where
+Church Hill meets Sitwell Street and Lodge Lane North is a bend of the main road, turned through, not emerged from.
+
+**Known junctions** (rule 3): 1 of 8, the Raynesway Park roundabout (2). Not met, and why: the sources were assessed
+first (s1 to s8). Every junction they name is south or east of the centre (Raynesway Island, Blue Peter Island, the
+Coleman Street lights, the Crayford Road junction, the three Shardlow Road roundabouts, the Borrowash stop junction 4 km
+east), and routes 1 to 3 use those within reach. routepov.com's tests show that the north is used (Derby Road 7 of 15,
+Nottingham Road 6 of 15), but its page names roads, not junctions, and its traces could not be read. Route 4 is built on
+those roads (68% of its length on confirmed or likely roads) with its challenges at the junctions they give.
+
+**Overlap** (rule 3): 68% of 10.9 km on confirmed or likely roads (Raynesway 5.06 km, both ways; Derby Road 1.51 km,
+Belmore Way 0.54 km, Nottingham Road). Not named by any source: Willowcroft Road (1.15 km, both ways), Sitwell Street,
+Chapel Street, Church Street, Church Hill and the roundabouts' rings.
+
+**Length.** 10.9 km, the longest route here: Raynesway is the only way north from the centre and the only way back
+(Lodge Lane North, the other way to the A52, is one-way northbound at the junction), so it is driven both ways, 2.5 km
+each. routepov.com's recorded tests here are 5.4 to 13 miles.
+
+**Different from routes 1 to 3** (the owner's rule on shared roads). Shared with the other routes: Belmore Way and the
+Raynesway Park roundabout only. There, route 4 takes the third exit (route 1 the second, with traffic from Raynesway;
+route 4 with traffic off the bypass) and leaves with a car from the left (route 2 has a van from the left; the
+decision here is the same, with the junction's other side clear). Everything north of the Raynesway Park roundabout is
+route 4's alone. On its own roads, Willowcroft Road and Nottingham Road are driven both ways: the challenges on them
+(the crossing, the pull-up and move-off) are on the way out only.
+
+### Checker
+
+`node tools/centres/check_route.mjs derby-alvaston-4`: 10.9 km, 68% on confirmed or likely roads, spacing met; one rule
+not met: 1 of 8 at known junctions (above). Note: no emerging left (routes 1 and 3 have it).
+
+### Choices
+
+- **Why this route.** routepov.com's counts put Derby Road and Nottingham Road on half the recorded tests, and the
+  only way to them is Raynesway north. Spondon's Willowcroft Road, Church Street and Chapel Street make a loop with the
+  pull-up, a right turn and a mini-roundabout, back to Nottingham Road.
+- **The Raynesway Park roundabout.** Belmore Way joins it just after the exit for Raynesway north, so on the map
+  Raynesway north is the third exit, all the way round.
+- **The pull-up** is on Willowcroft Road 160 m past the lights and 45 m short of a signal crossing: no cars parked
+  along it. North of the A52 there is no room between the bridge, South Avenue and the mini-roundabout.
+- **The right turn into Chapel Street** waits short of the turn, at the mouth of West Road on the left, so the grey car
+  passes 2.6 m from the car's middle (the limit is 2.2 m).
+- **The roundabout at the north end of Raynesway** on the way back: the first exit, Raynesway south; the traffic that
+  crosses the Derby Road entry comes from the old Derby Road and Acorn Way, on the right.
+
+### Drives
+
+*Pending: the headless drive (`CENTRE=derby-alvaston ROUTES=derby-alvaston-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`) has not finished yet; its result goes here.*
+
+### Examiner sentences
+
+No new sentences. One has no recorded clip: "At the roundabout, take the third exit, please." (2); it is used on ten
+other routes (Bletchley, Chadderton, Chertsey, Gillingham, Hendon and others) and is spoken by the device's voice until
+it is recorded (`node tools/voice/make_voice.mjs`). The rest are recorded: "When you're ready, drive out of the test
+centre and turn right, please.", "Follow the road ahead, please.", "Pull up on the left at a convenient place,
+please.", "Move off when you're ready, please.", "Take the next road on the right, please.", "At the mini-roundabout,
+turn right, please.", "At the roundabout, take the first exit, please."
+
 ## Open items
 
 - Which gate tests leave and return by (the service road off Belmore Way is the map's best fit for "Off Belmore Way").
