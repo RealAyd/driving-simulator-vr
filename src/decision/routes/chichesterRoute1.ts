@@ -399,7 +399,7 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes off the A27 into Western Road, so it is there whatever traffic held the car up.)
       starts:[{actor:'longacres-car',at:p(-1450.6,705.2),delay:0}],
       endAt:p(-1179.8,738.6),
-      quiet:[{x:-1214,z:719,radius:14},{x:-1196,z:732,radius:24},{x:-1222,z:697,radius:22}],
+      quiet:[{x:-1468,z:703,radius:22},{x:-1214,z:719,radius:14},{x:-1196,z:732,radius:24},{x:-1222,z:697,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1251.5,729.0)},frame:{yaw:0,pitch:22},state:'Approaching the end of Western Road.'},
         line:{pause:{kind:'stop',at:p(-1217.4,718.4)},when:{actor:'longacres-car',at:p(-1198.0,729.3)},frame:{yaw:-70,pitch:28},state:'At the end of Western Road.'},
