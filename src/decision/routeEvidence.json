@@ -170,6 +170,16 @@
    "granby-right"
   ]
  },
+ "birmingham-garretts-green-3": {
+  "share": 0.93,
+  "known": 4,
+  "challenges": [
+   "lea-village-roundabout",
+   "kitts-green-lights",
+   "cooks-lights",
+   "meadway-roundabout"
+  ]
+ },
  "tottenham-1": {
   "share": 0.37,
   "known": 0,

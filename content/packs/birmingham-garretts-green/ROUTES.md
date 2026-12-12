@@ -184,3 +184,98 @@ cars parked along one side (`HOW_WE_BUILT_IT.md`).
 - Played in the app and every paused picture checked; then staging and the owner's drive.
 - Route 2: Cockshut Hill is not named in the evidence; a first-hand source for the Queens Road and Sedgemere Road part
   of the loop.
+
+## Route 3 (December 2026)
+
+The owner's decision of 11 December 2026: two more routes per centre (`../ROUTE34_BUILD_BRIEF.md`), each a different
+drive from every route before it, to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`) and the bar for new
+routes (at least 80% on confirmed or likely roads, at least 4 of 8 challenges at known junctions).
+
+**Evidence, assessed for these routes (11 December 2026).**
+
+- **routepov.com** (`s5`, centre page, routes last updated 3 October 2026): 38 GPS traces of real tests from the centre,
+  5.7 to 19 miles. The page counts the roads they use: Garretts Green Lane 38 of 38, Granby Avenue 38, Meadway 36, East
+  Meadway 20, Chester Road 18, Station Road 17, Cooks Lane 16, Sheldon Heath Road 16. With drivingtesttips.biz these
+  seven roads are now *confirmed*. Station Road is not placed: there is one in Stechford and one in Marston Green, and the
+  page does not say which. The route pages are closed to automated reading by the site's robots file and were not read.
+- **fskdriving.co.uk**: no page for this centre (FSK is a Greater Manchester school; its index lists Bury, Chadderton,
+  Cheetham Hill, Rochdale, Sale, West Didsbury, Bolton, Atherton and Bredbury only).
+- **YouTube** (`s6` on): ten test-route videos found (M J Learners, Just Pass School of Motoring, Drive View Global, A1
+  Training Services). Their pages could not be read here (YouTube answers this machine with its bot check), so only
+  titles and the search listing's generic key moments were recorded: the Shard End routes, Coventry Road via Church
+  Road, Coleshill Road, Timberley Lane, Chelmsley Wood, the Tile Cross roundabout, the Swan roundabout, the "spiral"
+  roundabout. No roads or timestamps beyond the titles.
+- The roads that come up most (Garretts Green Lane, Granby Avenue, Meadway, East Meadway, Cooks Lane, Sheldon Heath Road)
+  are in route 3: Meadway, East Meadway and the Cooks Lane lights. Chester Road (Castle Bromwich) and the Marston Green roads are further out than a
+  route of eight challenges reaches from Granby Avenue.
+
+**Start and finish (as routes 1 and 2).** The centre is on gov.uk's list at Granby Avenue, B33 0SD; OpenStreetMap has the
+DVSA building and its gated way in (way 849430648) off the south-east end of Granby Avenue, and every recorded test on
+routepov.com starts and ends at the centre. Departure: the way in, where it meets Granby Avenue, 52.472461, -1.772292
+(the car starts on it at 52.472889, -1.771669, facing Granby Avenue). Return: the same way in, off Granby Avenue from
+the north-west, 52.472488, -1.772244. *Where tests wait to leave within the site is to confirm on site.*
+
+### Route 3: Kitts Green Road and Cooks Lane (scene `birmingham-garretts-green-route-3`, 6.2 km)
+
+North and east: right out of the test centre on to Granby Avenue, right on to Garretts Green Lane, the Meadway
+roundabout (third exit) on to Meadway, left into Mirfield Road, the Lea Village roundabout (third exit) into Lea Village,
+Kitts Green Road over the Heynesfield Road mini-roundabout, left at the East Meadway lights, East Meadway over its signal
+crossing, right at the Cooks Lane lights into Tile Cross Road, right into Shirestone Road, right at its end on to St
+Giles Road, Mackadown Lane (pulling up and moving off), ahead at the Kitts Green Road lights on to Meadway, left (first
+exit) at the Meadway roundabout on to Garretts Green Lane, left into Granby Avenue and left into the test centre.
+Map: `content/sources/pass2/birmingham-garretts-green/birmingham-garretts-green-route-3.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Roundabout, right turn (third exit) | Mirfield Road at the Lea Village roundabout, into Lea Village (52.480331, -1.783071) | A black car coming round from Lea Village, on the right | Mirrors, signal right; look right, give way; look right again, go | s1: "Mirfield Road roundabout right into Lea Village" (a known junction) |
+| 2 | Traffic lights, left turn | Kitts Green Road at the East Meadway lights, into East Meadway (52.480522, -1.773837) | Red; a pedestrian crossing Kitts Green Road from the left | Mirrors, signal left, slow down; wait at the line; on green, left mirror and a look left, go | s1: the Meadway / Kitts Green Road / East Meadway / Mackadown Lane lights (known); East Meadway 20 of 38 tests (s5) |
+| 3 | Pedestrian crossing at the traffic lights | East Meadway, the signal crossing by Kyngsford Road (52.481066, -1.770231) | Red; a pedestrian crossing from the left | Interior mirror, slow down; wait; on green, check both ways, go | East Meadway (s1, s5) |
+| 4 | Traffic lights, right turn across oncoming traffic | East Meadway at the Cooks Lane lights, into Tile Cross Road (52.482480, -1.760874) | Green; a grey car coming down Cooks Lane, going ahead | Mirrors, signal right, position; wait in the junction; look into Tile Cross Road, go | s1: the East Meadway / Tile Cross Road / Cooks Lane / Gressel Lane lights (known); Cooks Lane 16 of 38 (s5) |
+| 5 | Emerging, right turn | The end of Shirestone Road, on to St Giles Road (52.478144, -1.767396) | A blue car coming along St Giles Road from the right | Mirrors, signal right; look right, give way; look right, left and right, go | Shirestone Road and St Giles Road (s1) |
+| 6 | Pulling up on the left | Mackadown Lane, west of St Giles Road (52.479496, -1.771241) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Mackadown Lane (s1) |
+| 7 | Moving off | Mackadown Lane, from the kerb (52.479496, -1.771241) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
+| 8 | Roundabout, left turn (first exit) | Meadway at the Meadway roundabout, on to Garretts Green Lane (52.478686, -1.781624) | A red car coming round from Lea Hall Road, on the right | Mirrors, signal left; look right, give way; look right again, go | s1: left back on to Garretts Green Lane (known); Meadway 36 of 38 (s5) |
+
+**Exits as on the road.** The Lea Village roundabout has four arms (Lea Village north-east, Mirfield Road, Lea Village
+south, Folliott Road): from Mirfield Road, Lea Village north-east is the third exit. The Meadway roundabout has four
+(Meadway north-east, Garretts Green Lane, Meadway west, Lea Hall Road): from Meadway north-east, Garretts Green Lane is the
+first. The Heynesfield Road mini-roundabout (four arms) is driven through, second exit.
+
+**The mix** (rule 4): traffic lights (2, 4, and the crossing's in 3), large roundabouts (1, 8), emerging right (5), a
+right turn across oncoming traffic (4), a pedestrian crossing (3) and the pull-up and move-off pair (6, 7). Not on this
+route: a mini-roundabout and emerging left. The Heynesfield Road mini-roundabout is 200 m from the East Meadway lights
+and 285 m from the Lea Village zebra, too close for the spacing rule with the lights, a known junction; route 1 has a
+mini-roundabout and emerging left.
+
+**Known junctions** (the new bar): 4 of 8 (1, 2, 4, 8). Met.
+
+**Overlap**: 93% of 6.2 km on confirmed or likely roads (Granby Avenue 1.33 km, East Meadway 0.88, Meadway 0.72,
+Garretts Green Lane 0.60, Shirestone Road 0.54, Kitts Green Road 0.43, Lea Village 0.33, Tile Cross Road 0.25). Met.
+
+**Different from routes 1 and 2.** New roads: Mirfield Road, Lea Village, Kitts Green Road, East Meadway, Tile Cross Road,
+Shirestone Road, St Giles Road. Shared: Granby Avenue and its end (every route), Garretts Green Lane to the Meadway
+roundabout and the roundabout's third exit (route 1's challenge 2, driven here without a challenge), and Meadway between
+the roundabout and the Kitts Green Road lights, driven by route 1 north-east with its right turn into Mackadown Lane; route
+3 drives it both ways but its decisions there differ: left at the lights from Kitts Green Road, ahead through them from
+Mackadown Lane on the way back, and the Meadway roundabout's first exit from Meadway (route 1 and 2 enter it from Garretts
+Green Lane). Route 1 pulls up on Mackadown Lane south of the low bridge; route 3 on its short stretch by the lights.
+
+### Route 3: checker
+
+`node tools/centres/check_route.mjs birmingham-garretts-green-3`: 6.2 km, 93% on confirmed or likely roads, 4 of 8 at
+known junctions, spacing met; mix note: no mini-roundabout or emerging left (above).
+
+### Route 3: drives
+
+`ROUTES=birmingham-garretts-green-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed (12 December,
+755 s): the rules; the path and every actor clear of the parked cars; driven with the right answers with no traffic,
+with traffic patterns 4 and 14, and with Skip ahead.
+
+### Route 3: examiner sentences
+
+Route 3: "At the roundabout, take the third exit, please.", "At the traffic lights, turn left, please.", "Follow the road
+ahead, please.", "At the traffic lights, turn right, please.", "At the end of the road, turn right, please.", "Pull up on
+the left at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the first exit,
+please." All are said on other routes already; one has no
+recorded clip yet ("At the roundabout, take the third exit, please.") and is spoken by the device until
+`tools/voice/make_voice.mjs` is run.
