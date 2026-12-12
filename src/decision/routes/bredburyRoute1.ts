@@ -154,8 +154,8 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-120,z:-458,radius:24},{x:-118,z:-500,radius:22},{x:-118,z:-425,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-151.7,-455.5)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Lingard Lane.'},
-        line:{pause:{kind:'stop',at:p(-130.9,-458.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-130.9,-458.6)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-133.4,-458.3)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-133.4,-458.3)},lights:'red',frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
