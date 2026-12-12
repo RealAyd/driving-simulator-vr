@@ -58,10 +58,8 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // George Lane, George Lane south, Berrycroft Lane west, Higher Bents Lane and Lower Bents Lane north-west, Stockport Road
   // West west, Ashton Road north through the roundabout, Lingard Lane west and back up the service road.
   through:pts([[-232.2,-445.3],[-185.7,-55.7],[-165.8,334.0],[-33.2,356.2],[199.0,311.7],[611.4,141.4],[881.4,74.5],[1107.7,259.2],[1212.2,648.4],[1035.4,1009.5],[878.0,927.5],[822.1,749.2],[520,491],[-99.5,378.5],[-186,40],[-119.4,-334.0],[-265.3,-434.1],[-396.0,-562.2]]),
-  // Pulled in 0.5 m on Stockport Road East (no side roads along this stretch, and room for the cyclist to pass). Moved 1 m
-  // right coming up to the Ashton Road lights on Stockport Road West,
-  // then 2.6 m out (left) at the corner of the right turn into Ashton Road: the line cut over the tip of the central
-  // reservation.
+  // Pulled in 0.5 m on Stockport Road East (no side roads along this stretch, and room for the cyclist to pass), and eased
+  // 0.6 m right at the left turn off Lingard Lane into the service road: the line cut the corner's kerb.
   shifts:[{from:p(696.3,117.1),to:p(725.3,109.4),left:.5},{from:p(-119.8,-450),to:p(-126.6,-456),left:-.6}],
   actors:[
     {id:'lingard-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LINGARD_CAR)},
@@ -458,8 +456,9 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // carriageway, until the drive ran out.)
       quietUntil:p(-183.1,-173.2),
       // The junction, Stockport Road West ahead, where the red car comes from, Stockport Road West behind the car, where it
-      // goes, and Ashton Road; then Ashton Road's single-carriageway stretch below the Interchange.
-      quiet:[{x:-160,z:410,radius:22},{x:-195,z:430,radius:30},{x:-130,z:395,radius:26},{x:-172,z:375,radius:20},
+      // goes (past the reservation tip, where its way and the way west meet on one point), and Ashton Road; then Ashton
+      // Road's single-carriageway stretch below the Interchange.
+      quiet:[{x:-160,z:410,radius:22},{x:-195,z:430,radius:30},{x:-130,z:395,radius:26},{x:-97,z:382,radius:14},{x:-172,z:375,radius:20},
         {x:-180,z:5,radius:25},{x:-179,z:-35,radius:25},{x:-186,z:-80,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-103.6,385)},frame:{yaw:0,pitch:20},state:'Approaching the Ashton Road lights on green.'},
