@@ -57,7 +57,7 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[874.9,1420.7],[718.6,1218.9],[675.6,848.9],[1152.5,152.9],[1387,-669],[662,-809],[-217,-1152],[-1119,-1636],[-1394,-1642],
     [-1434,-717],[-6,-103],[639,32],[845,104],[675.6,848.9],[718.6,1218.9],[874.9,1420.7]]),
   // Pulled in to the kerb on Broom Lane, at the start of the 30 mph stretch (no side roads, no cars parked).
-  shifts:[{from:p(421.3,-845.7),to:p(402.1,-851.4),left:.6}],
+  shifts:[{from:p(421.3,-845.7),to:p(402.1,-851.4),left:.6},{from:p(1581.1,-498.5),to:p(1561.2,-557.9),left:.9}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'green car',colour:'#166534',speed:8,path:pts(RING_CAR)},
