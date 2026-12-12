@@ -330,9 +330,12 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // (Set going as the car comes along Little Glen Road, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'westminster-car',at:p(57.6,660.6),delay:0}],
       endAt:p(-26.9,614.7),
+      // (Kept to until the car is on Leicester Road: with traffic, pattern 4, a car waiting at the end of Little Glen Road
+      // came within 0.21 m as the car turned left on to Leicester Road.)
+      quietUntil:p(-874.2,344.5),
       // The mini-roundabout, Westminster Drive, where the red car comes from, and Little Glen Road west, where it and the
-      // car go.
-      quiet:[{x:-4,z:628,radius:14},{x:10,z:598,radius:24},{x:-38,z:606,radius:20}],
+      // car go; and the end of Little Glen Road on Leicester Road.
+      quiet:[{x:-868,z:305,radius:22},{x:-4,z:628,radius:14},{x:10,z:598,radius:24},{x:-38,z:606,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(28.9,652.6)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
         line:{pause:{kind:'stop',at:p(4.7,636.8)},when:{actor:'westminster-car',at:p(2.6,621.6)},frame:{yaw:-40,pitch:34},
@@ -400,9 +403,8 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       starts:[{actor:'ring-car',at:p(-907.6,557.6),delay:0}],
       endAt:p(-919.9,604),
       // The entry, the roundabout's north side, where the green car comes round from the Blaby Bypass, the Bypass's way in,
-      // and Leicester Road into Blaby, where it goes; and the end of Little Glen Road on the way to it (with traffic, pattern
-      // 4, a car waiting there came within 0.21 m as the car turned left on to Leicester Road).
-      quiet:[{x:-868,z:305,radius:22},{x:-912,z:632,radius:12},{x:-925,z:630,radius:12},{x:-945,z:643,radius:18},{x:-905,z:656,radius:18},{x:-924,z:640,radius:14}],
+      // and Leicester Road into Blaby, where it goes.
+      quiet:[{x:-912,z:632,radius:12},{x:-925,z:630,radius:12},{x:-945,z:643,radius:18},{x:-905,z:656,radius:18},{x:-924,z:640,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-907.1,602.6)},frame:{yaw:0,pitch:22},state:'On Leicester Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
