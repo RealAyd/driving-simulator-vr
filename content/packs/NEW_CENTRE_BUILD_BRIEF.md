@@ -44,7 +44,7 @@ Owner's Scenarios rules every route keeps (the decision tests check these):
 - No position-right on one-lane roads.
 - Mixed hazards along the route.
 
-Known engine limit: see "Known engine limit" in `content/packs/ROUTE2_BUILD_BRIEF.md`.
+Route points on a road driven both ways: see that section in `content/packs/ROUTE2_BUILD_BRIEF.md` (fixed 12 December 2026).
 
 Done for each route: `node tools/centres/check_route.mjs <slug>-N` passes (or each unmet rule is one the area cannot
 meet, explained in ROUTES.md); `npx tsc --noEmit -p .` passes; `npx vitest run tests/unit/decision.test.ts` passes;
