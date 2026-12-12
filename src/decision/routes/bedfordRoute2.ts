@@ -3,15 +3,15 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CLAPHAM_CAR,COWPER_CAR,CYCLIST,EXIT_CAR} from './bedfordRoute2Paths';
+import {CYCLIST,LINDEN_CAR,SHAKESPEARE_CAR} from './bedfordRoute2Paths';
 
 /**
  * Bedford, Manton Lane and Clapham Road: eight challenges from the test centre at Bedford Heights, Manton Lane: right
- * out of the test centre's way out on to Manton Lane, pulling up and moving off on Manton Lane, the second exit at
- * the Manton Lane roundabout on to Shakespeare Road, left out of Byron Crescent on to Cowper Road, left out of Linden Road
- * on to Clapham Road, the signal crossing on Manton Lane, and left at the Brickhill Drive lights back to the test
- * centre. Chosen from the map and the published evidence (content/packs/bedford/ROUTES.md). Scene bedford-route-2
- * (OpenStreetMap). A practice route, not a confirmed test route.
+ * at the lights at the end of Manton Lane's western arm, pulling up and moving off on Manton Lane, the first exit at the
+ * Manton Lane roundabout on to Clapham Road, right into Linden Road across oncoming traffic, right out of Warwick Avenue
+ * on to Shakespeare Road and round the roundabout, the signal crossing on Manton Lane, and left at the Brickhill Drive
+ * lights back to the test centre. Chosen from the map and the published evidence (content/packs/bedford/ROUTES.md).
+ * Scene bedford-route-2 (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
 const p=(x:number,z:number):Vec2=>({x,z});
@@ -32,21 +32,19 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  // (At the line, where Manton Lane is in view both ways.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(230.4,-147)},when:{actor:'exit-car',at:p(251.3,-160.3)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of the test centre\'s way out.'}},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(328.2,-204.2)},lights:'red',frame:{yaw:0,pitch:40,shift:-3},
+    state:'Driving out of the test centre, the Manton Lane lights ahead on red.'}},
   'a600-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.2,164.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Manton Lane roundabout. The lights are red.'}},
-  // (At the line: the houses on the corner hide Cowper Road to the right until there.)
-  'cowper-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-211.4,448.1)},when:{actor:'cowper-car',at:p(-232.7,464.1)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Byron Crescent.'}},
-  // (At the line: the houses on the corner hide Clapham Road to the right until there.)
-  'clapham-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(145.5,398.5)},when:{actor:'clapham-car',at:p(172.9,408.8)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Linden Road.'}},
   'manton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(73.8,114.5)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Manton Lane. The lights are red.'}},
   'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(338,-128.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'On Manton Lane, the Brickhill Drive lights ahead. They are red.'}}
+    state:'On Manton Lane, the Brickhill Drive lights ahead. They are red.'}},
+  'linden-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(143.7,380.7)},when:{actor:'linden-car',at:p(170.5,407)},frame:{yaw:0,pitch:32,shift:-4},
+    state:'Waiting on Clapham Road to turn right into Linden Road.'}},
+  // (At the line, where Shakespeare Road is in view.)
+  'shakespeare-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-38.4,418)},when:{actor:'shakespeare-car',at:p(-52.6,378.2)},frame:{yaw:-70,pitch:40,shift:-4},
+    state:'At the end of Warwick Avenue.'}}
 };
 
 export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -56,23 +54,21 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Bedford, Manton Lane and Clapham Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the car park at the centre's map pin, on its one-way aisle, facing the way out.
   start:{x:278,z:-163,headingDeg:243},
-  // Along the car park's aisle, out to Manton Lane's western arm, the Manton Lane lights, the Brickhill Drive lights,
-  // Manton Lane south-west over its signal crossing to its roundabout, Shakespeare Road, Byron Crescent, Cowper Road,
-  // Warwick Avenue, Linden Road, Clapham Road north-west to the roundabout, Manton Lane north-east through the Brickhill
-  // Drive lights, the Manton Lane lights, and back into the car park.
-  through:pts([[231,-146],[300,-188],[368,-190],[250,-50],[30,148],[-74,270],[-160,300],[-230,400],[-120,438],[30,408],[120,430],[153,391],[60,313],
-    [-10,240],[-25,192],[0,168],[60,128],[250,-46],[367,-185],[300,-187],[231,-146],[238,-129]]),
+  // Along the car park's aisle, out to Manton Lane's western arm, right at its lights and at the Brickhill Drive lights,
+  // Manton Lane south-west over its signal crossing to its roundabout, Clapham Road towards the town, Linden Road, Warwick
+  // Avenue, Shakespeare Road north, round the roundabout, Manton Lane north-east through the Brickhill Drive lights, the
+  // western arm's lights, and back into the car park.
+  through:pts([[231,-146],[300,-188],[368,-190],[250,-50],[30,148],[64,313],[140,395],[110,445],[30,415],[-30,421],[-45,380],
+    [-80,225],[0,168],[60,128],[250,-46],[367,-185],[300,-187],[231,-146],[238,-129]]),
   // Pulled in to the kerb on Manton Lane (no side roads on the left along this stretch, and room for the cyclist to pass).
-  // Round the Manton Lane roundabout, coming back from Clapham Road: the scene puts the chevron boards facing the ends of
-  // Shakespeare Road and Clapham Road at the edge of the island, close by the car's line: the line moved 2 m out past them.
-  shifts:[{from:p(282.9,-72.6),to:p(265.9,-57.1),left:.5},{from:p(-44,214.6),to:p(-58,204.5),left:2}],
+  shifts:[{from:p(312.6,-99.4),to:p(295.6,-83.9),left:.5}],
   actors:[
     // Along Manton Lane from behind the car at the kerb, past it, and on south-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    // Along Manton Lane's western arm from the lights, past the end of the test centre's way out.
-    {id:'exit-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(EXIT_CAR)},
-    {id:'cowper-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(COWPER_CAR)},
-    {id:'clapham-car',name:'green car',colour:'#15803d',speed:10,path:pts(CLAPHAM_CAR)},
+    // Along Clapham Road towards the roundabout, past the end of Linden Road.
+    {id:'linden-car',name:'grey car',colour:'#9ca3af',speed:10,path:pts(LINDEN_CAR)},
+    // Down Shakespeare Road and right into Cowper Road.
+    {id:'shakespeare-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SHAKESPEARE_CAR)},
     // On the signal crossing on Manton Lane, from the pavement on the car's left across to the island.
     {id:'manton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[96.6,84.7],[97.7,85.9],[98.8,87.1],[99.9,88.4],[101,89.7],[102.1,90.9],[103.2,92.1]])}
@@ -81,66 +77,64 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'leave-test-centre',
       turn:'right',
-      title:'Leaving the test centre: emerging, right turn',
-      where:'The test centre\'s way out, right on to Manton Lane',
-      instruction:'When you\'re ready, drive out of the test centre and turn right, then turn right at the traffic lights, please.',
+      title:'Leaving the test centre, right at the traffic lights',
+      where:'The way out of the test centre at the Manton Lane lights, right on to Manton Lane',
+      instruction:'When you\'re ready, drive out of the test centre and turn right, then turn right at the traffic lights, and right again at the next lights, please.',
       instructAt:p(278.1,-162.9),
-      // (Set going as the car comes down the aisle, so it comes along Manton Lane as the car reaches the end.)
-      starts:[{actor:'exit-car',at:p(242.8,-143.9),delay:0}],
-      endAt:p(261.9,-169.6),
-      // The end of the way out, Manton Lane to the right, where the red car comes from, and to the left, where it goes.
-      quiet:[{x:230,z:-153,radius:12},{x:262,z:-167,radius:22},{x:208,z:-152,radius:16}],
+      starts:[],
+      // (Held green for the whole set once done, so the car goes on through the Brickhill Drive lights, 45 m on and one
+      // set with these on the map.)
+      lights:p(352.3,-206.1),lightsAll:true,
+      endAt:p(358.6,-145.4),
+      // The junction, Manton Lane north, and Manton Lane south to the Brickhill Drive lights.
+      quiet:[{x:362,z:-206,radius:16},{x:358,z:-235,radius:20},{x:368,z:-185,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(247.3,-146.3)},frame:{yaw:0,pitch:22},state:'On the test centre\'s way out, Manton Lane ahead.'},
-        line:{pause:{kind:'stop',at:p(230.4,-147)},when:{actor:'exit-car',at:p(251.3,-160.3)},frame:{yaw:-70,pitch:26},state:'At the end of the way out, Manton Lane ahead.'},
-        clear:{pause:{kind:'stop',at:p(230.4,-147)},when:{actor:'exit-car',at:p(211.2,-150.6)},frame:{yaw:-20,pitch:26},state:'Still at the end of the way out.'}
+        approach:{pause:{kind:'moving',at:p(328.2,-204.2)},lights:'red',frame:{yaw:0,pitch:22},state:'Driving out of the test centre, the Manton Lane lights ahead on red.'},
+        line:{pause:{kind:'stop',at:p(348,-207)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(348,-207)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
           neutral:['mirror-left'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Manton Lane know where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+              message:'Signal right on the approach to the lights, so the drivers behind know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
+              message:'The lights were red. Slow down to stop at the line.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior and right mirrors, then signal right, ready to stop at the red light.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','look-right','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane of Manton Lane, which you cross, comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Manton Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
+            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
+              message:'The lights were red. The examiner had to stop the car.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Manton Lane from the right was close, in the lane you cross.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-left','look-right','mirror-right','mirror-interior','give-way','go'],
+          neutral:['look-right','look-left','mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
-            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and Manton Lane was clear both ways: this was the time to go.'}}
+            {kind:'required',id:'mirror-right',anyOf:['mirror-right'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No right mirror before turning',
+              message:'Check the right mirror just before you turn: a motorcyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
+              message:'The lights were green and Manton Lane was clear: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['mirror-right','go'],['look-right','mirror-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone by and Manton Lane was clear both ways.'
+          explain:'Right mirror, then go: the lights were green and the way was clear.'
         }
       ]
     },
@@ -150,16 +144,16 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Manton Lane, south-west of Turner Way',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(323.7,-109.5),
+      instructAt:p(329.4,-115.1),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(266.2,-56.7),
+      endAt:p(295.9,-83.5),
       selfCancel:false,
       // The pull-up, and the stretch of Manton Lane behind it.
-      quiet:[{x:266,z:-57,radius:34},{x:285,z:-75,radius:30}],
+      quiet:[{x:296,z:-84,radius:34},{x:315,z:-102,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(282.9,-72.6)},frame:{yaw:-15,pitch:28},state:'On Manton Lane.'},
-        stopped:{pause:{kind:'stop',at:p(266.2,-56.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(312.6,-99.4)},frame:{yaw:-15,pitch:28},state:'On Manton Lane.'},
+        stopped:{pause:{kind:'stop',at:p(295.9,-83.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -208,15 +202,15 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Manton Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(266.2,-56.7),
+      instructAt:p(295.9,-83.5),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(266.2,-56.7),delay:0}],
-      endAt:p(245.7,-39.3),
-      quiet:[{x:266,z:-57,radius:40},{x:285,z:-75,radius:30}],
+      starts:[{actor:'cyclist',at:p(295.9,-83.5),delay:0}],
+      endAt:p(275.4,-66.1),
+      quiet:[{x:296,z:-84,radius:40},{x:315,z:-102,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(266.2,-56.7)},when:{actor:'cyclist',at:p(268.2,-63.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(295.9,-83.5)},when:{actor:'cyclist',at:p(297.9,-90.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(266.2,-56.7)},when:{actor:'cyclist',at:p(243.5,-37.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(295.9,-83.5)},when:{actor:'cyclist',at:p(273.2,-64.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -256,16 +250,17 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'a600-roundabout',
-      title:'Roundabout with traffic lights',
-      where:'Manton Lane at its roundabout with Clapham Road, second exit on to Shakespeare Road',
-      instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(33.8,147.9),
+      turn:'left',
+      title:'Roundabout with traffic lights, left turn (first exit)',
+      where:'Manton Lane at its roundabout with Clapham Road, first exit on to Clapham Road towards the town',
+      instruction:'At the roundabout, take the first exit, please.',
+      instructAt:p(74,118.2),
       starts:[],
       lights:p(-13.3,181.6),lightsAll:true,
-      endAt:p(-70.8,235.2),
+      endAt:p(-1.4,239.8),
       // The entry (past the stop line: a car waiting at the red beside the car, in the right-hand lane, is no hazard), the
-      // circulating carriageway to the right, Clapham Road's way in from the town, and Shakespeare Road, where the car goes.
-      quiet:[{x:-20,z:188,radius:10},{x:-44,z:198,radius:22},{x:-8,z:230,radius:18},{x:-66,z:228,radius:14}],
+      // circulating carriageway to the right, and Clapham Road towards the town, where the car goes.
+      quiet:[{x:-20,z:188,radius:10},{x:-44,z:198,radius:22},{x:-8,z:230,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(9.2,164.8)},lights:'red',frame:{yaw:0,pitch:22},state:'On Manton Lane, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-7.4,180.7)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
@@ -275,22 +270,21 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','slow-down','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
+              message:'Signal left on the approach for the first exit, so the drivers behind and at the other entries know where you are going.'}},
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signalled left too early',
-              message:'For the second exit, on to Shakespeare Road, give no signal on the approach: signal left only once you pass the exit before yours, Clapham Road towards the town.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A right signal says you are going round past Shakespeare Road, to Clapham Road north: the traffic at the other entries would be misled.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
               message:'The lights were red. Speeding up to get through puts the traffic coming round the roundabout at risk.'}}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down for the red light. No signal: the second exit is ahead.'
+          explain:'Interior and left mirrors, signal left, then slow down for the red light.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -310,7 +304,7 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right before going',
-              message:'Green means go only if the way is clear. Look right round the roundabout for anyone late through their red light from Clapham Road before you go.'}},
+              message:'Green means go only if the way is clear. Look right round the roundabout for anyone late through their red light from Shakespeare Road or Clapham Road before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
               message:'The lights were green and the roundabout was clear: this was the time to go.'}}
           ],
@@ -321,101 +315,104 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'cowper-emerge',
-      turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Byron Crescent, left on to Cowper Road',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-233.8,353.8),
-      // (Set going as the car comes to the junction, so it comes along Cowper Road as the car reaches the end.)
-      starts:[{actor:'cowper-car',at:p(-233.8,353.8),delay:0}],
-      endAt:p(-175.2,450.3),
-      // The junction, Cowper Road to the right, where the white car comes from, and to the left, where it and the car go.
-      quiet:[{x:-210,z:457,radius:14},{x:-235,z:465,radius:22},{x:-180,z:451,radius:18}],
+      id:'linden-right',
+      turn:'right',
+      title:'Right turn across oncoming traffic',
+      where:'Clapham Road, right into Linden Road',
+      instruction:'Take the next road on the right, please.',
+      instructAt:p(88,333.5),
+      // (Set going as the car comes along Clapham Road, so it is there whatever held the car up on the way.)
+      starts:[{actor:'linden-car',at:p(110.9,353),delay:0}],
+      endAt:p(136.7,414),
+      // The junction, Clapham Road beyond it, where the grey car comes from, Linden Road, and Clapham Road behind the car,
+      // where the grey car goes.
+      quiet:[{x:150,z:388,radius:12},{x:178,z:412,radius:22},{x:142,z:405,radius:12},{x:128,z:372,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-218,421.9)},frame:{yaw:0,pitch:22},state:'On Byron Crescent, Cowper Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-211.4,448.1)},when:{actor:'cowper-car',at:p(-232.7,464.1)},frame:{yaw:-60,pitch:26},state:'At the give way line, Cowper Road ahead.'},
-        clear:{pause:{kind:'stop',at:p(-211.4,448.1)},when:{actor:'cowper-car',at:p(-145.6,441.9)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(122.4,362.6)},frame:{yaw:0,pitch:20},state:'On Clapham Road, Linden Road ahead on the right.'},
+        centre:{pause:{kind:'stop',at:p(143.7,380.7)},when:{actor:'linden-car',at:p(170.5,407)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Linden Road.'},
+        clear:{pause:{kind:'stop',at:p(143.7,380.7)},when:{actor:'linden-car',at:p(131.7,375.1)},frame:{yaw:-40,pitch:32},
+          state:'Still waiting to turn right.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','position-right'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Cowper Road know where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right in good time so the drivers behind and coming the other way know you are turning.'}},
+            {kind:'before',id:'signal-before-position',action:'position-right',needs:['signal-right'],fault:{level:'minor',heading:'Signals - timed',title:'Moved over before signalling',
+              message:'Mirrors, signal, then position: signal before you move over.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'centre'},
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the near lane of Cowper Road, and its traffic comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Cowper Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The grey car coming along Clapham Road towards you was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Cowper Road from the right was close, in the lane you join.'
+          explain:'Wait: the grey car coming along Clapham Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: a vehicle coming the other way may be overtaking, or turning in across you.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Linden Road',
+              message:'Before you turn, look into Linden Road (on your right): someone may be walking across its mouth, or a car coming out.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Cowper Road was clear: this was the time to go.'}}
+              message:'The grey car had gone by and nothing more was coming: this was the time to turn.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go'],['look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by.'
+          explain:'Look into Linden Road, then go: the grey car had gone by.'
         }
       ]
     },
     {
-      id:'clapham-emerge',
-      turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Linden Road, left on to Clapham Road',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(104,452.3),
-      // (Set going as the car comes to the junction, so it comes along Clapham Road as the car reaches the end.)
-      starts:[{actor:'clapham-car',at:p(104,452.3),delay:0}],
-      endAt:p(125.2,369.6),
-      // The junction, Clapham Road to the right, where the green car comes from, and to the left, where it and the car go.
-      quiet:[{x:151,z:392,radius:14},{x:175,z:410,radius:22},{x:125,z:370,radius:18}],
+      id:'shakespeare-emerge',
+      turn:'right',
+      title:'Emerging, right turn',
+      where:'The end of Warwick Avenue, right on to Shakespeare Road',
+      instruction:'At the end of the road, turn right, then at the roundabout take the second exit, please.',
+      instructAt:p(-8.7,409.6),
+      // (Set going as the car comes along Warwick Avenue, so it comes down Shakespeare Road as the car reaches the end.)
+      starts:[{actor:'shakespeare-car',at:p(58.8,442.4),delay:0}],
+      endAt:p(-52.7,392.3),
+      // The end of Warwick Avenue, Shakespeare Road to the right, where the blue car comes from, and Cowper Road to the left,
+      // where it goes.
+      quiet:[{x:-45,z:418,radius:10},{x:-55,z:375,radius:24},{x:-85,z:428,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(128.2,420.4)},frame:{yaw:0,pitch:22},state:'On Linden Road, Clapham Road ahead.'},
-        line:{pause:{kind:'stop',at:p(145.5,398.5)},when:{actor:'clapham-car',at:p(172.9,408.8)},frame:{yaw:-60,pitch:26},state:'At the give way line, Clapham Road ahead.'},
-        clear:{pause:{kind:'stop',at:p(145.5,398.5)},when:{actor:'clapham-car',at:p(112.8,359.1)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-23,413.9)},frame:{yaw:0,pitch:22},state:'On Warwick Avenue, Shakespeare Road ahead.'},
+        line:{pause:{kind:'stop',at:p(-38.4,418)},when:{actor:'shakespeare-car',at:p(-52.6,378.2)},frame:{yaw:-70,pitch:26},state:'At the give way line, Shakespeare Road ahead.'},
+        clear:{pause:{kind:'stop',at:p(-38.4,418)},when:{actor:'shakespeare-car',at:p(-89.9,430.6)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Clapham Road know where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right as you come to the end, so the drivers on Shakespeare Road know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -423,30 +420,31 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the near lane of Clapham Road, and its traffic comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the green car',
-              message:'The green car coming along Clapham Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the green car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the green car\'s way.'}}
+              message:'Look right first: the traffic in the near lane of Shakespeare Road, which you cross, comes from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
+              message:'The blue car coming along Shakespeare Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the green car coming along Clapham Road from the right was close, in the lane you join.'
+          explain:'Give way: the blue car coming along Shakespeare Road from the right was close, in the lane you cross.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the green car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: a vehicle coming the other way may be overtaking, or turning in across you.'}},
+              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
+            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too: turning right, you cross Cowper Road\'s way in, and its traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The green car had gone by and Clapham Road was clear: this was the time to go.'}}
+              message:'The blue car had gone by and Shakespeare Road was clear both ways: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the green car had gone by.'
+          explain:'Look right and left again, then go: the blue car had gone by and Shakespeare Road was clear both ways.'
         }
       ]
     },
