@@ -210,7 +210,8 @@ spacing met; one note: no mini-roundabout or emerging right (route 1 has them).
 ### Drives
 
 `CENTRE=aylesbury ROUTES=aylesbury-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1200000`:
-RESULT_R2
+6 of 6 passed (12 December, 871 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Examiner sentences
 

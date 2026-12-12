@@ -555,7 +555,11 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'brunel-oncoming',at:p(-583.7,-643.5),delay:0}],
       endAt:p(-633.5,-706.5),
       // The mouth of the arm, Brunel Road ahead, where the red car comes from, and behind the car, where it goes.
-      quiet:[{x:-640,z:-690,radius:16},{x:-668,z:-708,radius:24},{x:-612,z:-662,radius:22}],
+      // (Kept to until the end: with traffic, a car went into the dead end of Smeaton Close and stood in the car's way.)
+      quietUntil:p(-673.2,-769.6),
+      // The mouth of the arm, Brunel Road ahead, where the red car comes from, and behind the car, where it goes; and the
+      // arm and Smeaton Close to its end.
+      quiet:[{x:-640,z:-690,radius:16},{x:-668,z:-708,radius:24},{x:-612,z:-662,radius:22},{x:-621.3,z:-728.3,radius:20},{x:-605.5,z:-753.8,radius:20},{x:-604.7,z:-777.7,radius:20},{x:-627.8,z:-796.8,radius:20},{x:-651.5,z:-790.2,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-612.5,-663.4)},frame:{yaw:0,pitch:20},state:'On Brunel Road, Smeaton Close ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-631.1,-677.0)},when:{actor:'brunel-oncoming',at:p(-659.1,-701.1)},frame:{yaw:0,pitch:32},

@@ -94,6 +94,7 @@ and cut to length. Things to know here:
 | Route 2, with traffic (pattern 14): held up on Coldharbour Way, the car reached the Griffin Lane roundabout after the yellow car had passed its point | The yellow car shown waiting at Coldharbour Way south's give way line and pulling out, paced to the car (`waits`), and the roundabout's approaches kept clearer |
 | Route 2, with traffic (pattern 14): a car standing by the Keen Close roundabout touched the car going by | Coldharbour Way through the Keen Close roundabout kept clear until the pull-up (challenge 2's `quiet` and `quietUntil`) |
 | Route 2, with traffic (pattern 14): coming back, a bus and the car each waited for the other for 46 s west of the Griffin Lane roundabout | Coldharbour Way from there to the Trenchard Street roundabout kept clear until the last direction (challenge 7's `quiet` and `quietUntil`) |
+| Route 2, with traffic (pattern 4): a car went into the dead end of Smeaton Close and stood in the car's way 46 m from the end | The arm and Smeaton Close kept clear to the end (challenge 8's `quiet` and `quietUntil`) |
 
 ## Still to do
 
