@@ -532,8 +532,12 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // (Set going as the car comes along Tigers Road, so it is there whatever held the car up on the way.)
       starts:[{actor:'oncoming-car',at:p(-337,655.1),delay:0}],
       endAt:p(-415.9,640.9),
-      // The way in, Tigers Road ahead, where the silver car comes from, and behind the car, where it goes.
-      quiet:[{x:-410,z:662,radius:14},{x:-435,z:666,radius:24},{x:-380,z:659,radius:20}],
+      // (Kept to until the car is along the car park aisle: with traffic, patterns 4 and 14 and Skip ahead, a car on the aisle
+      // waiting for the car came within 0.20 m as it turned on to it.)
+      quietUntil:p(-480.6,640.9),
+      // The way in, Tigers Road ahead, where the silver car comes from, and behind the car, where it goes; and the car park
+      // aisle.
+      quiet:[{x:-440,z:633,radius:30},{x:-410,z:662,radius:14},{x:-435,z:666,radius:24},{x:-380,z:659,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-371.7,659.6)},frame:{yaw:0,pitch:20},state:'On Tigers Road, the test centre ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-402.5,663.7)},when:{actor:'oncoming-car',at:p(-429.6,664.8)},frame:{yaw:0,pitch:32},
