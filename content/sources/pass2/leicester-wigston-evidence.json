@@ -1212,7 +1212,7 @@
    "note": "The end of Saffron Road at St Thomas Road (lights now; s2's older lists have a mini-roundabout here: 'Saffron Rd Mini roundabout right Little Glen Rd'). s1: St Thomas Road on 9 of 15 tests."
   },
   {
-   "name": "Little Glen Road mini-roundabouts (Bayswater Drive, Westminster Drive)",
+   "name": "Little Glen Road mini-roundabout (Bayswater Drive)",
    "kind": "mini-roundabout",
    "map": {
     "lat": 52.5785569,
@@ -1223,7 +1223,21 @@
     "s2"
    ],
    "confidence": "likely",
-   "note": "'Little Glen Rd 2 x mini roundabout' (s2, routes 3, 6, 8, 10). Placed at the first, Bayswater Drive (node 462738014); the second is Westminster Drive (node 26501844), 255 m on."
+   "note": "The first of 'Little Glen Rd 2 x mini roundabout' (s2, routes 3, 6, 8, 10) going west from St Thomas Road; s3 drives Little Glen Road on routes 2, 3 and 12."
+  },
+  {
+   "name": "Little Glen Road mini-roundabout (Westminster Drive)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5788,
+    "lon": -1.15034,
+    "osm": "node/26501844"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The second of 'Little Glen Rd 2 x mini roundabout' (s2), 255 m west of the first, where Westminster Drive comes in from the north."
   },
   {
    "name": "Little Glen Road and Leicester Road (end of Little Glen Road)",
@@ -1271,20 +1285,6 @@
    ],
    "confidence": "confirmed",
    "note": "The large signal-controlled roundabout at the north end of Saffron Lane, about 1.45 km north: R Drive's 'regularly features in the Wigston driving test area' (s4), Drive Wizard's thirty directions (s3), Leicester north's '5th exits' (s6). Not used: its approaches and lights need lanes and signal phases the engine does not model round a ring (our judgement)."
-  },
-  {
-   "name": "St Thomas Road pelican crossing",
-   "kind": "pedestrian-crossing",
-   "map": {
-    "lat": 52.5795482,
-    "lon": -1.1379307,
-    "osm": "node/248893772"
-   },
-   "sources": [
-    "s1"
-   ],
-   "confidence": "likely",
-   "note": "The signal crossing on St Thomas Road 110 m west of the Saffron Road lights, on the road s1 counts on 9 of 15 tests. No source names the crossing itself."
   }
  ],
  "unmatched": [
