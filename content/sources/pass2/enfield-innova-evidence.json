@@ -1329,6 +1329,52 @@
       ],
       "confidence": "likely",
       "note": "9 of routepov's 20 recorded routes"
+    },
+    {
+      "name": "The test centre's way out on to Solar Way",
+      "kind": "junction",
+      "map": {
+        "lat": 51.677846,
+        "lon": -0.020651
+      },
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "The centre's access road (way 37760028) meets Solar Way here. 'All 20 recorded routes start and finish at the centre', Solar Way on 19 of 20 (s4); every s1 list leaves and returns by Mollison Avenue, reached only by Solar Way."
+    },
+    {
+      "name": "The test centre's access road",
+      "kind": "road",
+      "map": {
+        "lat": 51.6777,
+        "lon": -0.0198,
+        "osm": "way/37760028"
+      },
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "Unnamed service road from the centre's car park to Solar Way: every recorded test starts and finishes on it (s4)."
+    },
+    {
+      "name": "Solar Way",
+      "kind": "road",
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "19 of 20 recorded tests (s4)."
+    },
+    {
+      "name": "Southbury Road",
+      "kind": "road",
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "8 of 20 recorded tests (s4)."
     }
   ],
   "unmatched": [],

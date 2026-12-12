@@ -1585,6 +1585,53 @@
       ],
       "confidence": "likely",
       "note": "Our reading of s4's chapters: the test goes from St Johns Road (0:13) on to the A690 (3:10), which it can only do here, St. John's Road's north end; and back by Stonebridge to the test centre (31:37). s3 counts St. John's Road on 29 of 30 tests."
+    },
+    {
+      "name": "The test centre's way out: Whitfield Court on to St. John's Road",
+      "kind": "junction",
+      "map": {
+        "lat": 54.746727,
+        "lon": -1.610869
+      },
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "The centre is on Whitfield Court off St John's Road (s2's address). Whitfield Court is on 21 of 30 recorded tests and St. John's Road on 29 (s3); s4's test starts from the centre. Every route leaves and returns by this junction."
+    },
+    {
+      "name": "Whitfield Court",
+      "kind": "road",
+      "map": {
+        "lat": 54.74685,
+        "lon": -1.61135,
+        "osm": "way/96238267"
+      },
+      "sources": [
+        "s3"
+      ],
+      "confidence": "likely",
+      "note": "The centre's own road: 21 of 30 recorded tests (s3)."
+    },
+    {
+      "name": "Cock o' the North",
+      "kind": "road",
+      "sources": [
+        "s3"
+      ],
+      "confidence": "likely",
+      "note": "The map's name for the ring of the Cock o' the North roundabout: 15 of 30 recorded tests (s3)."
+    },
+    {
+      "name": "Quarry Heads Lane",
+      "kind": "road",
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "The map's spelling of Quarryheads Lane (s1) on its other ways."
     }
   ],
   "unmatched": [

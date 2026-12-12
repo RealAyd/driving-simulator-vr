@@ -1060,6 +1060,35 @@
       ],
       "confidence": "likely",
       "note": "The third of the three Shardlow Road roundabouts in s5's title (our reading), where the A6 Alvaston Bypass meets Shardlow Road and the B5010 towards Elvaston Castle; 230 m from Snelsmoor Island."
+    },
+    {
+      "name": "The test centre's way out on to Belmore Way",
+      "kind": "junction",
+      "map": {
+        "lat": 52.902626,
+        "lon": -1.429572
+      },
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "The centre's access road (way 609498722) meets Belmore Way here: gov.uk's address 'Off Belmore Way' (s3); Belmore Way on 15 of 15 recorded tests, all starting and finishing at the centre (s4)."
+    },
+    {
+      "name": "The test centre's access road",
+      "kind": "road",
+      "map": {
+        "lat": 52.90255,
+        "lon": -1.4299,
+        "osm": "way/609498722"
+      },
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "Unnamed service road from the centre to Belmore Way: every recorded test starts and finishes on it (s4)."
     }
   ],
   "unmatched": [
