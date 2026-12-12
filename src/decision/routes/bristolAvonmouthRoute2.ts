@@ -400,9 +400,12 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       // (Set going as the car comes down Saint Andrews Road, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'mini-car',at:p(-739.4,714.3),delay:0}],
       endAt:p(-595.9,955.4),
+      // (And the St Andrews roundabout's lights on Crowley Way, kept clear until the next direction: in traffic, the car
+      // queued there behind a background car and then waited out a whole red, 55 s.)
+      quietUntil:p(-564.9,540.1),
       // The mini-roundabout, Avonmouth Road to the right, where the yellow car comes from, and Avonmouth Road to the left,
-      // where it and the car go.
-      quiet:[{x:-634,z:932,radius:16},{x:-660,z:925,radius:22},{x:-605,z:950,radius:22}],
+      // where it and the car go; then Crowley Way at the St Andrews roundabout's lights.
+      quiet:[{x:-634,z:932,radius:16},{x:-660,z:925,radius:22},{x:-605,z:950,radius:22},{x:-718,z:514,radius:18},{x:-740,z:510,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-654.7,872.3)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-633.9,924.8)},when:{actor:'mini-car',at:p(-647.5,930.9)},frame:{yaw:-40,pitch:34},
@@ -536,9 +539,12 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       starts:[{actor:'sta-car',at:p(-502.5,-653.9),delay:0}],
       lights:p(-465.9,-815.7),lightsAll:true,
       endAt:p(-378.9,-818.3),
+      // (And the right turn from Merebank Road's arm on the way back, kept clear until the car is round it: in traffic,
+      // the car and a car waiting in the arm stood face to face there for good.)
+      quietUntil:p(230.4,-691.7),
       // The junction, Saint Andrews Road ahead, where the grey car comes from, Saint Andrews Road behind the car, where it
-      // goes, and Kings Weston Lane.
-      quiet:[{x:-460,z:-832,radius:22},{x:-452,z:-875,radius:30},{x:-472,z:-790,radius:26},{x:-425,z:-828,radius:20}],
+      // goes, and Kings Weston Lane; then the right turn from Merebank Road's arm.
+      quiet:[{x:-460,z:-832,radius:22},{x:-452,z:-875,radius:30},{x:-472,z:-790,radius:26},{x:-425,z:-828,radius:20},{x:222,z:-679,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-475.3,-781.1)},frame:{yaw:0,pitch:20},state:'Approaching the Kings Weston Lane lights on green.'},
         centre:{pause:{kind:'stop',at:p(-465.2,-826.9)},when:{actor:'sta-car',at:p(-453.9,-858.9)},frame:{yaw:0,pitch:32},
