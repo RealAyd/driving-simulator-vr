@@ -409,12 +409,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car stops at the kerb, about 90 m behind it.)
       starts:[{actor:'cyclist',at:p(-209.5,456.6),delay:0}],
       endAt:p(-193.4,462.1),
-      // (And Essex Road, narrow with cars parked along it, kept clear until the next direction: in traffic, a car coming
-      // down it met the car face to face, 0.15 m off.)
-      quietUntil:p(70.4,-89.8),
-      // The kerb, the stretch of Brindale Road behind it, and Essex Road all the way up.
-      quiet:[{x:-209,z:457,radius:30},{x:-240,z:446,radius:24},{x:-76,z:285,radius:30},{x:-60,z:215,radius:30},{x:-35,z:155,radius:30},
-        {x:-10,z:98,radius:30},{x:15,z:40,radius:30},{x:40,z:-15,radius:30},{x:60,z:-62,radius:30}],
+      quiet:[{x:-209,z:457,radius:30},{x:-240,z:446,radius:24}],
       place:{
         check:{pause:{kind:'stop',at:p(-209.5,456.6)},when:{actor:'cyclist',at:p(-232.7,449.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -467,8 +462,10 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'lingard-west-car',at:p(84.6,-121.8),delay:3}],
       endAt:p(110.5,-216.8),
       // The mini-roundabout, Lingard Lane to the right, where the white car comes from, Lingard Lane to the left, where it
-      // goes, and the end of Essex Road.
-      quiet:[{x:96,z:-207,radius:16},{x:125,z:-218,radius:22},{x:66,z:-207,radius:18},{x:98,z:-182,radius:14}],
+      // goes, and Essex Road up to it (narrow, with cars parked along it: in traffic, a car coming down met the car face
+      // to face, 0.15 m off).
+      quiet:[{x:96,z:-207,radius:16},{x:125,z:-218,radius:22},{x:66,z:-207,radius:18},{x:98,z:-182,radius:14},
+        {x:15,z:40,radius:30},{x:40,z:-15,radius:30},{x:60,z:-62,radius:30},{x:80,z:-105,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(97.6,-169.7)},frame:{yaw:0,pitch:22},state:'Coming up Essex Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(97.5,-194.5)},when:{actor:'lingard-west-car',at:p(113.3,-214.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
