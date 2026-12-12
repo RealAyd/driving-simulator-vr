@@ -62,7 +62,8 @@ the Parkway lights; North Avenue is a one-way pair with small roundabouts.
 
 Two more routes (the owner's decision, 11 December 2026), each a different drive from routes 1 and 2, built to
 `../OWNER_REVIEW_STANDARD.md` and the bar for new routes (at least 80% on confirmed or likely roads, at least 4 of 8 at
-known junctions). Route maps: `content/sources/pass2/chelmsford/chelmsford-route-3.png`.
+known junctions). Route maps: `content/sources/pass2/chelmsford/chelmsford-route-3.png` and
+`chelmsford-route-4.png`.
 
 **Evidence.** routepov.com has 16 GPS traces of real tests from Cromar Way, all recorded on 7 December 2026, after the
 move (7.2 to 10.8 miles). They were read from the 16 route pages and matched to the map here
@@ -120,3 +121,47 @@ from the speed limit post on the corner), 0.8 m out from the Odeon Roundabout's 
 the chevron posts on the island's edge), and 0.8 m right on Parkway past Coval Lane (with traffic, the car closed to 0.2 m
 on a cyclist at the kerb there).
 
+## Route 4: Princes Road and the Britvic Roundabout (scene `chelmsford-route-4`, 7.9 km)
+
+South and east: left out of Cromar Way at the lights, Waterhouse Lane south, left at the lights on to Writtle Road east
+(pulling up and moving off), left at the lights on to New London Road, Parkway (round the Market Roundabout, as the traces
+do), left (first exit) at the Odeon Roundabout, Parkway to the Army & Navy, Van Dieman's Road, Princes Road, ahead
+(second exit) at the Princes Road roundabout, Princes Road west to the Miami Roundabout, London Road and the Widford
+Viaduct, right (second exit) at the Britvic Roundabout on to Westway, Waterhouse Lane and right into Cromar Way.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Pulling up on the left | Writtle Road, between Crompton Street and Cherry Garden Lane (51.726091, 0.457753) | None close | Choose past Crompton Street, mirrors, signal; handbrake, neutral, cancel signal | Writtle Road 10 of 16; 7 pass Crompton Street |
+| 2 | Moving off | Writtle Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 1 |
+| 3 | Pedestrian crossing at the traffic lights | New London Road, the signal crossing by Southborough Road, northbound (51.726641, 0.463400) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 4 of 16 |
+| 4 | Roundabout, left turn (first exit) | Parkway at the Odeon Roundabout, from the west, on along Parkway east (51.729760, 0.475797) | A grey car from Parkway east round to High Bridge Road | Mirrors, signal left; look right, give way; look right again, go | 12 of 16 |
+| 5 | Pedestrian crossing at the traffic lights | Van Dieman's Road, the signal crossing south of the Army & Navy, southbound (51.726183, 0.480900) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 4 of 16 |
+| 6 | Roundabout, ahead (second exit) | Princes Road at the Princes Road roundabout, from the north-east (51.723692, 0.477887) | A white car from Fortinbras Way round to Waterson Vale | Interior mirror, no signal; look right, give way; look right again, go | 4 of 16 |
+| 7 | Pedestrian crossing at the traffic lights | Princes Road, the signal crossing by Moulsham Drive, westbound (51.721455, 0.471501) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 4 of 16 |
+| 8 | Roundabout, right turn (second exit) | London Road at the Britvic Roundabout, from the east, on to Westway (51.720830, 0.453123) | An orange car from Westway round to London Road south | Mirrors, signal right; look right, give way; look right again, go | 8 of 16 |
+
+**The mix**: roundabouts (4, 6, 8), traffic lights with a pedestrian crossing (3, 5, 7) and the pull-up and move-off
+pair (1, 2). **Not on this route: a mini-roundabout, emerging and a right turn across oncoming traffic.** As on route 3,
+every junction where the loop turns or comes out is controlled by lights or a roundabout (the Army & Navy and the Miami
+Roundabout have lights on their entries); route 3 has the mini-roundabout, routes 1 and 2 emerging and the right turns.
+
+**Checker**: `node tools/centres/check_route.mjs chelmsford-4`: 7.9 km, 99% on confirmed or likely roads, 6 of 8 at known
+junctions, spacing met. Meets the bar.
+
+**Different from routes 1 to 3.** Route 1 goes out by Westway, the Britvic Roundabout, London Road and the Miami
+Roundabout and comes back by Writtle Road; route 4 drives those the other way round, and is scored at the Britvic
+Roundabout from London Road (route 1: from Westway, first exit) and on Writtle Road eastbound (route 1 has no challenge
+there). Route 3 comes back down New London Road (scored at the Queen Street crossing); route 4 goes up it (scored at the
+Southborough Road crossing). Route 3 takes the Odeon Roundabout from High Bridge Road; route 4 from Parkway west. Its own
+roads: Parkway east of the Odeon Roundabout, the Army & Navy, Van Dieman's Road, Princes Road and the Princes Road
+roundabout.
+
+**Examiner sentences** (all already said on other routes): "Pull up on the left at a convenient place, please.", "Move
+off when you're ready, please.", "Follow the road ahead, please." (3, 5, 7), "At the roundabout, turn left, the first exit,
+please.", "At the roundabout, take the second exit, please.", "At the roundabout, turn right, the second exit, please."
+
+**Drives**: `CENTRE=chelmsford ROUTES=chelmsford-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6
+passed (12 December). Tuning from the runs: the orange car's path laid along the Britvic Roundabout's own roads (the
+planner had sent it off along London Road and back, through the car's give way line); the line 1.6 m left round the small
+roundabout at Parkinson Drive on Writtle Road (it cut over the corner of the island) and 1.8 m out from the Army & Navy's
+island (in the right-hand lane it ran over the chevron posts on the island's edge).

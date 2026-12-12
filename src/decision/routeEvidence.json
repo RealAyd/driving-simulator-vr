@@ -840,5 +840,17 @@
    "london-road-crossing",
    "forest-crossing"
   ]
+ },
+ "chelmsford-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "southborough-crossing",
+   "odeon-roundabout",
+   "van-diemans-crossing",
+   "princes-roundabout",
+   "princes-crossing",
+   "britvic-roundabout"
+  ]
  }
 }
