@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 193910669,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The aisle along the test centre's car park, east of Parkway Court (way 193910669), beside the centre (node 2044158541, 'Glasgow Baillieston Driving Test Centre', 341 Springhill Parkway, G69 6GA): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 82494380,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park aisle that crosses Parkway Court and joins the centre's aisle (way 82494380): the way in and out of the centre's car park from Parkway Court. Unnamed on the map, named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 193910683,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The north-south aisle of the test centre's car park (way 193910683) that links the aisle from Parkway Court (way 82494380) with the aisle beside the centre (way 193910669): unnamed on the map, named so the planner can take it (the owner's decision, 21 November 2026)."
+ }
+]
