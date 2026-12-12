@@ -699,13 +699,12 @@
   ]
  },
  "bredbury-manchester-2": {
-  "share": 0.68,
-  "known": 4,
+  "share": 0.9,
+  "known": 3,
   "challenges": [
    "essex-mini",
    "brinnington-lights",
-   "northumberland-lights",
-   "middlesex-mini"
+   "essex-return"
   ]
  },
  "leicester-wigston-1": {
