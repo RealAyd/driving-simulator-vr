@@ -438,6 +438,8 @@ body.app-drives #live-controls{display:flex}
 @keyframes live-blink{50%{opacity:.2}}
 @keyframes live-check{0%{background:rgba(34,197,94,.55)}100%{}}
 body.app-drives #skip-ahead{bottom:calc(var(--sb) + 64px)}
+/* (The street photo, open, sits above Signal left and Mirrors rather than over them.) */
+body.app-drives #street-photo{bottom:calc(var(--sb) + 68px)}
 #live-toast{position:absolute;left:50%;bottom:calc(var(--sb) + 64px);transform:translateX(-50%);z-index:7;max-width:min(440px,calc(100vw - 2 * var(--sr) - 20px));padding:10px 16px;border-radius:14px;background:rgba(10,15,28,.86);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:700;text-align:center;pointer-events:none}
 #live-toast.good{border-color:rgba(34,197,94,.7)}
 #live-toast.miss{border-color:rgba(245,158,11,.8)}
