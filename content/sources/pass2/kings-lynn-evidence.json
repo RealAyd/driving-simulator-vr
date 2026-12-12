@@ -1,0 +1,791 @@
+{
+  "centre": "Kings Lynn",
+  "status": "ok",
+  "centre_position": {
+    "lat": 52.74692,
+    "lon": 0.42097
+  },
+  "address_checked": "2026-12-12 (gov.uk)",
+  "address": "Rollesby Road, Hardwick Industrial Estate, Kings Lynn PE30 4LS",
+  "address_note": "gov.uk's Find a driving test centre (searched for PE30 4LS on 12 December 2026) lists Kings Lynn at Rollesby Road, Hardwick Industrial Estate, PE30 4LS, map pin 52.74691573, 0.42097087: the position given (test-centres.json, 52.7471, 0.42067), 25 m away. Matched by routepov.com and drivingtesttips.biz's centre page; routepov shows 6,694 car tests in 2025-26, so it is open. OpenStreetMap marks the 'Driving Test Centre' building (way 493917259) on the north side of Rollesby Road at its corner with Oldmedow Road, with its car park (way 903873239) and an aisle (way 903873240) running north-east beside it and out on to Rollesby Road; satellite imagery (Esri World Imagery, viewed, not kept) matches. Departure and return: the aisle's mouth on Rollesby Road, 52.74699, 0.42107.",
+  "moved_note": "Pass 1's Saddlebow Road (PE30 5JA) comes from one pass-rate page only; gov.uk and every other source give Rollesby Road. The free route lists (s2) start from Bergen Way in North Lynn, an older site: they count only for roads further out.",
+  "searches": [
+    "pass 1's searches (15 November 2026)",
+    "\"Kings Lynn driving test routes Hardwick roundabout Rollesby Road tips\" (12 December 2026)",
+    "owner's standard: routepov.com/centres/kings-lynn, fskdriving.co.uk/test-routes, YouTube search 'kings lynn driving test route'"
+  ],
+  "sources": [
+    {
+      "id": "s0",
+      "kind": "dvsa",
+      "author": "gov.uk, Find a driving test centre",
+      "url": "https://www.gov.uk/find-driving-test-centre",
+      "published": "live",
+      "read_on": "2026-12-12",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Searched for PE30 4LS: Kings Lynn, Rollesby Road, Hardwick Industrial Estate, Kings Lynn PE30 4LS; car, motorcycle modules 1 and 2, ADI part 3. Map pin 52.74692, 0.42097. Names no route.",
+      "names": [
+        "Rollesby Road"
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "route-list",
+      "author": "routepov.com (recorded test traces, centre page)",
+      "url": "https://routepov.com/centres/kings-lynn",
+      "published": "routes last updated 17 August 2026",
+      "read_on": "2026-12-12",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Ten GPS traces recorded on real tests from the centre at Rollesby Road (5.2 to 11 miles). The centre page counts the roads they use (OpenStreetMap names): Hardwick Road 10 of 10, Oldmedow Road 10, Scania Way 10, Lynn Road 7, Gaywood Road 6, Hansa Road 6, Queen Elizabeth Way 6, Gayton Road 5. The route pages (/routes/) are closed to automated reading by the site's robots file and were not read.",
+      "names": [
+        "Hardwick Road",
+        "Oldmedow Road",
+        "Scania Way",
+        "Lynn Road",
+        "Gaywood Road",
+        "Hansa Road",
+        "Queen Elizabeth Way",
+        "Gayton Road"
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "route-list",
+      "author": "drivingtesttips.biz (routes 1 to 14; intensivelessons.co.uk carries the same lists and counts once)",
+      "url": "https://www.drivingtesttips.biz/kings-lynn-driving-test-routes.html",
+      "also": [
+        "https://www.drivingtesttips.biz/kings-lynn-driving-test-routes-6-10.html",
+        "https://www.drivingtesttips.biz/driving-test-routes/kings-lynn-driving-test-routes-11-14.html",
+        "https://intensivelessons.co.uk/driving-test-routes/Norfolk/Kings-Lynn"
+      ],
+      "published": "undated",
+      "read_on": "2026-12-12",
+      "first_hand": false,
+      "before_centre_moved": true,
+      "note": "Every route starts and ends at a centre on Bergen Way (North Lynn industrial estate), not the current site at Rollesby Road: used only for roads and junctions further out, never for leaving or returning. Names the Gayton Road mini-roundabouts, the A149 (Queen Elizabeth Way) roundabouts, the Gaywood Road and Lynn Road lights, the Goodwins Road mini-roundabout, the Vancouver Avenue (South Gates) roundabout, the Hardwick Road lights and roundabout, Nar Ouse Way's roundabouts and the Southern Bypass (A47).",
+      "names": [
+        "Gayton Road",
+        "Queen Elizabeth Way (A149)",
+        "Gaywood Road",
+        "Lynn Road",
+        "Wootton Road",
+        "Tennyson Avenue",
+        "Tennyson Road",
+        "Goodwins Road",
+        "Vancouver Avenue",
+        "Nar Ouse Way",
+        "Hardwick Road",
+        "London Road",
+        "Windsor Road",
+        "Queen Mary Road",
+        "Bagge Road",
+        "Parkway",
+        "Gloucester Road",
+        "Rosebery Avenue",
+        "Kensington Road",
+        "Queensway",
+        "Jermyn Road",
+        "Loke Road",
+        "Clenchwarton Road",
+        "Wisbech Road"
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "video",
+      "author": "UK Test Routes (YouTube channel)",
+      "url": "https://www.youtube.com/watch?v=7620QT7jaVs",
+      "published": "unknown",
+      "read_on": "2026-12-12",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Titles only (YouTube's oEmbed; the pages answered with YouTube's bot check): 'Wisbech road, King's Lynn' (7620QT7jaVs), 'Pullover Roundabout King's Lynn' (YsEXKwWOFJQ), and 'King's Lynn Driving Test Route 1 to 4 and 6 | Complete Test Route' (umDdQzoSQ1g, XFPfqgeofes, JG_j0TqKegc, ARGxFODuhiY, 9YUo1LED-O4). No roads or timestamps read beyond the titles.",
+      "names": [
+        "Wisbech Road",
+        "Pullover Roundabout"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "video",
+      "author": "lucie boulter (YouTube; title only)",
+      "url": "https://www.youtube.com/watch?v=mIAiS8eps7c",
+      "published": "unknown",
+      "read_on": "2026-12-12",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title (YouTube's oEmbed): 'Jubilee roundabout Kings Lynn, 2nd exit, towards the Downham Market'. Page not readable (bot check).",
+      "names": [
+        "Jubilee Roundabout"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "video",
+      "author": "UK Test Routes (YouTube channel; same author as s3)",
+      "url": "https://www.youtube.com/watch?v=YsEXKwWOFJQ",
+      "published": "unknown",
+      "read_on": "2026-12-12",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "Title only: 'Pullover Roundabout King's Lynn'. Same author as s3: counted once with it.",
+      "names": [
+        "Pullover Roundabout"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "video",
+      "author": "Iain McLaughlan (YouTube; title only)",
+      "url": "https://www.youtube.com/watch?v=H0_3Ss0YTbE",
+      "published": "unknown",
+      "read_on": "2026-12-12",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title only: 'King's Lynn Driving Test routes 2 1 of 5'. No roads read.",
+      "names": []
+    },
+    {
+      "id": "s7",
+      "kind": "instructor-page",
+      "author": "FSK Driving",
+      "url": "https://www.fskdriving.co.uk/test-routes",
+      "published": "live",
+      "read_on": "2026-12-12",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Greater Manchester centres only: no Kings Lynn page (fskdriving.co.uk/test-routes/kings-lynn answers 404).",
+      "names": []
+    }
+  ],
+  "places": [
+    {
+      "name": "Rollesby Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.746803,
+        "lon": 0.421175,
+        "osm": "way/1163918886"
+      },
+      "sources": [
+        "s0",
+        "s1"
+      ],
+      "confidence": "confirmed",
+      "note": "The centre's road: gov.uk's address (s0); every recorded test (s1) starts and finishes at the centre on it."
+    },
+    {
+      "name": "Oldmedow Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.743549,
+        "lon": 0.418792,
+        "osm": "way/28512835"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "10 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Scania Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.74227,
+        "lon": 0.416663,
+        "osm": "way/1163918887"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "10 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Hardwick Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.739287,
+        "lon": 0.413444,
+        "osm": "way/533687760"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "10 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Hansa Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.743266,
+        "lon": 0.411759,
+        "osm": "way/202938548"
+      },
+      "sources": [
+        "s1"
+      ],
+      "confidence": "likely",
+      "note": "6 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Queen Elizabeth Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.741161,
+        "lon": 0.426898,
+        "osm": "way/192555101"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "6 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Gayton Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.757113,
+        "lon": 0.422835,
+        "osm": "way/363648557"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "5 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Gaywood Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.757285,
+        "lon": 0.416066,
+        "osm": "way/1014013836"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "6 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Lynn Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.757002,
+        "lon": 0.420427,
+        "osm": "way/654007749"
+      },
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "7 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Greenyard Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.742815,
+        "lon": 0.422288,
+        "osm": "way/192741921"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Wisbech Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.744838,
+        "lon": 0.401258,
+        "osm": "way/216513328"
+      },
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "confidence": "confirmed",
+      "note": ""
+    },
+    {
+      "name": "Saddlebow Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.742466,
+        "lon": 0.39753,
+        "osm": "way/52524946"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Tennyson Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.754756,
+        "lon": 0.410892,
+        "osm": "way/37004533"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Tennyson Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.750607,
+        "lon": 0.409903,
+        "osm": "way/673108308"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Goodwins Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.747447,
+        "lon": 0.408639,
+        "osm": "way/37885326"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Vancouver Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.746556,
+        "lon": 0.407282,
+        "osm": "way/37885329"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Nar Ouse Way",
+      "kind": "road",
+      "map": {
+        "lat": 52.744528,
+        "lon": 0.401561,
+        "osm": "way/180852253"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Winston Churchill Drive",
+      "kind": "road",
+      "map": {
+        "lat": 52.751138,
+        "lon": 0.433234,
+        "osm": "way/9037512"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Wootton Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.757293,
+        "lon": 0.420946,
+        "osm": "way/1253192537"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Queen Mary Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.752628,
+        "lon": 0.418714,
+        "osm": "way/461902415"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Parkway",
+      "kind": "road",
+      "map": {
+        "lat": 52.750112,
+        "lon": 0.423847,
+        "osm": "way/462147491"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Windsor Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.748263,
+        "lon": 0.404331,
+        "osm": "way/28513655"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Bagge Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.752389,
+        "lon": 0.420728,
+        "osm": "way/28495507"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Gloucester Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.758578,
+        "lon": 0.426725,
+        "osm": "way/28496591"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Rosebery Avenue",
+      "kind": "road",
+      "map": {
+        "lat": 52.75941,
+        "lon": 0.425386,
+        "osm": "way/28507229"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Kensington Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.759344,
+        "lon": 0.428452,
+        "osm": "way/28507244"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Queensway",
+      "kind": "road",
+      "map": {
+        "lat": 52.758011,
+        "lon": 0.432397,
+        "osm": "way/28496564"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Jermyn Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.758428,
+        "lon": 0.428367,
+        "osm": "way/28496617"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Clenchwarton Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.741254,
+        "lon": 0.385787,
+        "osm": "way/363646760"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "London Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.747732,
+        "lon": 0.402739,
+        "osm": "way/286859498"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Loke Road",
+      "kind": "road",
+      "map": {
+        "lat": 52.757964,
+        "lon": 0.407691,
+        "osm": "way/28513900"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "Named by the old-site route lists (s2), further out from the old centre."
+    },
+    {
+      "name": "Jubilee Roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.74141,
+        "lon": 0.42749,
+        "osm": "way/192555103"
+      },
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "A driving instructor's video titled for its second exit towards Downham Market (s4), current. Queen Elizabeth Way: 6 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Queen Elizabeth Way roundabout with Gayton Road and Lynn Road",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.75417,
+        "lon": 0.44852,
+        "osm": "way/28497066"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 routes 7, 8, 12 and 14: from Gayton Road, 'roundabout left A149'. Gayton Road 5 of 10 and Queen Elizabeth Way 6 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Gayton Road mini-roundabout at Winston Churchill Drive",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 52.754555,
+        "lon": 0.4458711,
+        "osm": "node/66484170"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2's 'Gayton Rd 3 x mini roundabouts' (routes 6, 7, 8, 12, 14)."
+    },
+    {
+      "name": "Gayton Road mini-roundabout by the hospital",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 52.7547979,
+        "lon": 0.444729,
+        "osm": "node/32431243"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2's 'Gayton Rd 3 x mini roundabouts'."
+    },
+    {
+      "name": "Gayton Road mini-roundabout at Elvington",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 52.7553148,
+        "lon": 0.4409228,
+        "osm": "node/313056552"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2's 'Gayton Rd 3 x mini roundabouts'."
+    },
+    {
+      "name": "Gaywood Road lights at Tennyson Avenue",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 52.757102,
+        "lon": 0.41121,
+        "osm": "node/1691803861"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 routes 4 and 13: 'Gaywood Rd T/L right Tennyson Ave'."
+    },
+    {
+      "name": "Lynn Road lights at Queen Mary Road",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 52.757189,
+        "lon": 0.419813,
+        "osm": "node/313045481"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 routes 9 and 12: 'Lynn Rd T/L right Queen Mary Rd'."
+    },
+    {
+      "name": "Goodwins Road and Vancouver Avenue mini-roundabout",
+      "kind": "mini-roundabout",
+      "map": {
+        "lat": 52.7469144,
+        "lon": 0.408291,
+        "osm": "node/313211170"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 routes 2, 4, 9 and 13 ('Goodwins Rd mini roundabout ... Vancouver Ave')."
+    },
+    {
+      "name": "South Gates Roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.74477,
+        "lon": 0.4016,
+        "osm": "way/440112419"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 routes 2, 9 and 13: the Vancouver Avenue roundabout, on to Nar Ouse Way or Hardwick Road."
+    },
+    {
+      "name": "Hardwick Road lights at Hansa Road",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 52.740266,
+        "lon": 0.410682,
+        "osm": "node/5052011376"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 route 13: 'Hardwick Rd T/L ahead'. Hardwick Road 10 of 10 and Hansa Road 6 of 10 recorded tests (s1)."
+    },
+    {
+      "name": "Hardwick Roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.736,
+        "lon": 0.4174,
+        "osm": "way/601853842"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 route 4: from the Southern Bypass (A47), 'roundabout left Hardwick Rd'."
+    },
+    {
+      "name": "Saddlebow Interchange",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.7365,
+        "lon": 0.3947,
+        "osm": "way/35825408"
+      },
+      "sources": [
+        "s2"
+      ],
+      "confidence": "likely",
+      "note": "s2 routes 2 and 4: Nar Ouse Way's roundabouts to the Southern Bypass (A47)."
+    },
+    {
+      "name": "Pullover Roundabout",
+      "kind": "roundabout",
+      "map": {
+        "lat": 52.7423,
+        "lon": 0.37969,
+        "osm": "way/4211846"
+      },
+      "sources": [
+        "s2",
+        "s5"
+      ],
+      "confidence": "confirmed",
+      "note": "s5's video title; s2 route 2 (the A47 roundabout, third exit to Clenchwarton Road). About 2.8 km west of the centre, over the river: outside both routes' scenes."
+    }
+  ],
+  "unmatched": [],
+  "summary": "Current sources: routepov.com's 10 recorded tests (Hardwick Road, Oldmedow Road and Scania Way on all 10; Lynn Road 7, Gaywood Road, Hansa Road and Queen Elizabeth Way 6, Gayton Road 5) and YouTube titles (the Jubilee Roundabout, Wisbech Road, the Pullover Roundabout). Junctions further out are named by the old-site route lists. Two routes meeting the 80% and 4-of-8 bar look possible: one east by the Jubilee Roundabout, Queen Elizabeth Way, Gayton Road's mini-roundabouts and Gaywood, back by Goodwins Road and Hardwick Road; one west by Hardwick Road, the South Gates Roundabout, Wisbech Road and Saddlebow Road, back by the A47 and the Hardwick Roundabout."
+}
