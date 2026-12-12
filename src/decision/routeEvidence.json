@@ -751,5 +751,19 @@
    "griffin-return",
    "smeaton-right"
   ]
+ },
+ "brentwood-3": {
+  "share": 0.85,
+  "known": 8,
+  "challenges": [
+   "crescent-emerge",
+   "western-mini",
+   "north-road-pull-up",
+   "north-road-move-off",
+   "hunter-zebra",
+   "weald-crossing",
+   "queens-roundabout",
+   "junction-road-right"
+  ]
  }
 }
