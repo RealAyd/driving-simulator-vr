@@ -254,7 +254,8 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, left turn',
       where:'Brickhill Drive at the Kestrel Road mini-roundabout, left into Kestrel Road',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(316.3,-210.6),
+      // (Given 170 m out, so Kestrel Road is kept clear of other traffic in good time.)
+      instructAt:p(236.9,-185.9),
       // (Set going as the car comes along Whitegate Lane, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'mini-car',at:p(287.2,-203.5),delay:0}],
       endAt:p(393.1,-273.8),
