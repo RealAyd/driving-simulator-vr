@@ -61,6 +61,7 @@ import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
 import {placeToGeo,type Geo} from '../preview/geo';
+import {initStreetPhoto} from '../ui/streetPhoto';
 import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
 import {chapterPage,deepLinkPath,focusOf,nextRoute,resolveDeepLink,type DeepLink} from './deepLink';
 import {showRecentToast} from '../access/recent';
@@ -1335,6 +1336,7 @@ export async function boot():Promise<void>{
   // Paid access (where hosted with the accounts service): each drive started uses one session.
   setUpTheme(byId<HTMLButtonElement>('theme-toggle'));
   const paidAccess=new Access();
+  const refreshStreetPhoto=initStreetPhoto({on:()=>paidAccess.streetPhotosOn,where:()=>{const o=placeOrigin.get(place.id);if(!o||!vehicle)return null;const p=vehicle.pose,g=placeToGeo(o,p.position.x,p.position.z);return {...g,heading:p.heading}}});
   paidAccess.onSignIn=()=>visits.signedIn();
   /** The drive whose session is in use (its result is reported when it ends). */
   let paidDrive:PaidDrive|null=null;
@@ -2675,7 +2677,7 @@ export async function boot():Promise<void>{
       // (A prebuilt scene gives its origin in its description.)
       const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
       const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin)}
+      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
       events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
       areaStatus.textContent='';
       showExercise(l.id);
