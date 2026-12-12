@@ -72,6 +72,7 @@ out round it, pedestrians on straight lines.
 |---|---|
 | Route 1: the car stopped at the way-out lights 3 m short of the stop pause, and waited there for good | The stop pause moved back to where the car stops |
 | Route 1: the car started facing across the one-way aisle and ran on to its edge | The start turned to the aisle's own direction |
+| Route 1: moving off from the kerb on Brickhill Drive north-east of Gainsborough Rise, the car followed the way back down the other side of the road (the runner finds the car's place on the whole route), turned round and passed the next two challenges where it stood | The pull-up moved to the stretch before Gainsborough Rise, driven only once |
 | Route 1: the car-park lap left 49% of the route on named roads | The start moved along the aisle, shortening the lap: 51% |
 | Route 2: 280 m between moving off and the roundabout's instruction | The pull-up moved 80 m back along Manton Lane |
 | Route 2: leaving the test centre at the Brickhill Drive lights, the car stood for good at the first stop line, at the bend where the western arm meets Manton Lane: OpenStreetMap gives both junctions one set of signals, so holding the far lights red held the near ones red too | The first challenge became the way out on to Manton Lane (emerging right, a car from the right); the last moved to the Brickhill Drive stop line, the first of the set the car meets coming back, held green for the whole set once done (`lightsAll`) |

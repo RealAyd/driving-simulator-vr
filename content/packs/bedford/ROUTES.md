@@ -62,8 +62,8 @@ bend and back into the car park.
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
 | 1 | Leaving the test centre: traffic lights, right turn | The western arm at the Manton Lane lights, right on to Manton Lane (52.149525, -0.476062) | Red, then green | Mirrors, signal right; wait at red; on green, right mirror, go | s0 (the centre); s1: Manton Lane on 15 of 15; s3 Testroute "Great Denham": right turn at the lights at 0:33 |
-| 2 | Pulling up on the left | Brickhill Drive, north-east of Gainsborough Rise (52.151112, -0.472053) | None close | Choose the place, mirrors, signal; handbrake, neutral, cancel signal | s1: Brickhill Drive on 10 of 15; s3 Testroute "Woodside": Brickhill Drive at 0:43 |
-| 3 | Moving off | Brickhill Drive, from the kerb (52.151112, -0.472053) | A cyclist coming up from behind | Mirror and blind spot, wait; again, go | s1, s3 |
+| 2 | Pulling up on the left | Brickhill Drive, south-west of Gainsborough Rise (52.150337, -0.473449) | None close | Choose the place, mirrors, signal; handbrake, neutral, cancel signal | s1: Brickhill Drive on 10 of 15; s3 Testroute "Woodside": Brickhill Drive at 0:43 |
+| 3 | Moving off | Brickhill Drive, from the kerb (52.150337, -0.473449) | A cyclist coming up from behind | Mirror and blind spot, wait; again, go | s1, s3 |
 | 4 | Mini-roundabout, left turn | Brickhill Drive at the Kestrel Road mini-roundabout, left into Kestrel Road (52.154027, -0.466206) | A yellow car coming to the mini-roundabout from the right | Mirrors, signal left, slow; look right, give way; look right again, go | s3 Testroute "Woodside": a Brickhill Drive mini-roundabout at 1:52; s1 |
 | 5 | Emerging, right turn | The end of Curlew Crescent, right on to Brickhill Drive (52.153469, -0.469361) | A blue car on Brickhill Drive from the right | Mirrors, signal right; look right, give way; look right and left, go | s1: Brickhill Drive |
 | 6 | Left turn, someone crossing the side road | Brickhill Drive, left into Gainsborough Rise (52.150738, -0.472655) | A pedestrian crossing the end of Gainsborough Rise | Mirrors, signal left; look left, give way; look left again, go | s1: Brickhill Drive (Gainsborough Rise not named) |
@@ -95,7 +95,9 @@ spacing met; one note: no large roundabout, emerging left, right turn or crossin
   mini-roundabout: route 1 takes Brickhill Drive to the Kestrel Road mini-roundabout and comes back down it.
 - **The two sets of lights by the centre** are one set on the map (a challenge holding one red holds both), so route 1
   has the first the car meets on the way out (the bend) and the first it meets coming back (the Brickhill Drive junction).
-- **The pull-up** is on Brickhill Drive north-east of Gainsborough Rise, on a straight with room for the cyclist to pass.
+- **The pull-up** is on Brickhill Drive 50 m short of Gainsborough Rise, on a straight with room for the cyclist to pass:
+  the stretch the car drives only once. Further on, it comes back down the other side of the road, and moving off there
+  the car took the way back for its own and turned round.
 - **Shared with route 2**: the car park, the western arm and the 45 m between the two sets of lights. Route 1 turns right
   at the bend lights and goes ahead at the Brickhill Drive lights from Brickhill Drive's direction; route 2's challenges
   there are the way out of the car park (emerging right, traffic from the right) and the left turn at the Brickhill Drive
