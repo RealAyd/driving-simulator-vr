@@ -765,5 +765,17 @@
    "queens-roundabout",
    "junction-road-right"
   ]
+ },
+ "brentwood-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "warley-hill-emerge",
+   "drive-mini",
+   "eagle-way-left",
+   "clive-road-right",
+   "warley-road-emerge",
+   "junction-road-left"
+  ]
  }
 }
