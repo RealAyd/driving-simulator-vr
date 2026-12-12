@@ -26,6 +26,11 @@ lists. The YouTube videos could be listed by title only.
 - **Route 2** (2.2 km, 68%): west into Brinnington by the Essex Road mini-roundabout and Brinnington Road, as FSK and
   intensivelessons.co.uk come back.
 
+**Rebuilt on 12 December for the new evidence bar** (at least 80% on confirmed or likely roads, 4 of 8 at known
+junctions): route 2 now comes back the way FSK and intensivelessons.co.uk do, by Brindale Road and Essex Road (2.7 km, 90%,
+3 of 8; the fourth is not to be had at 300 m spacing: see ROUTES.md). Essex Road northwards plans since the engine change
+of 12 December that places route points in route order.
+
 What the map changed:
 
 - **The Broadway's mouth** at Stockport Road West is one-way out: route 1's loop goes right at Lower Bents Lane and comes
@@ -71,6 +76,9 @@ at the kerb.
 | Route 1: turning right from Stockport Road West into Ashton Road at the lights, the planned line rounds the corner across the tip of the central reservation between Ashton Road's two carriageways | Moved 1 m right on the approach and 2.6 m out at the corner; the line still touches the tip (see below) |
 | Route 2: with traffic, a car leading the learner into the Essex Road mini-roundabout waits just inside it and the Essex Road car coming out grazed it | The Essex Road car's path 0.5 m further into its lane there |
 | Route 2: with traffic, a bus waiting at the Essex Road mini-roundabout's give way line met the white car (Middlesex Road) coming through it | The white car starts just west of that mini-roundabout, 14 s after it is set going, so it arrives as before |
+| Route 2 rebuilt: the cyclist passed the car at the kerb on Brindale Road 0.6 m off | The cyclist's line 1.9 m out past it, the move-off's pauses on its new line |
+| Route 2 rebuilt, with traffic: a car coming down Essex Road met the car face to face (0.15 m); a car waiting to come out of Brindale Road stood 0.29 m from the car turning in | Both kept clear of traffic (Essex Road by the mini-roundabout's challenge, so Skip ahead is still offered on Brindale Road) |
+| Route 2 rebuilt, with traffic: the white car going on west met a bus at the Brinnington Road mini-roundabout; a car leading the car up Essex Road was still on the Essex Road mini-roundabout at the pause | The white car ends before the Brinnington Road mini-roundabout, and is set going 8 s later |
 
 ## Still to do
 

@@ -121,40 +121,42 @@ No width tag can honestly widen this junction (the generator sets lane widths by
 the reservation short of the junction, or round right turns round its tip. The turn is kept because the recorded tests
 use Ashton Road.
 
-## Route 2: Brinnington (scene `bredbury-manchester-route-2`, 2.2 km)
+## Route 2: Brinnington (scene `bredbury-manchester-route-2`, 2.7 km)
 
-**Evidence bar (from 12 December 2026): not met, 68% on confirmed or likely roads (at least 80%).** 4 of 8
-challenges are at known junctions. What is not on evidence: Exeter Road, Truro Avenue and Northumberland Road, the
-Brinnington estate streets for the pull-up and the Northumberland Road lights (424 m), and the test centre's own site
-roads (261 m). No source names them. Meeting the bar would mean moving the pull-up on to Brindale Road or Carrington Road
-(confirmed) and rebuilding the route. The owner decides.
+**Evidence bar (from 12 December 2026): 90% on confirmed or likely roads (met); 3 of 8 challenges at known junctions
+(at least 4: not met).** Rebuilt on 12 December so every road is one a source names, apart from the test centre's own
+(261 m). The fourth known junction cannot be had without breaking the 300 m spacing: the route's only named junctions are
+the Essex Road and Brinnington Road mini-roundabouts (70 m apart, so one challenge between them) and the Northumberland
+Road lights. The old route met 4 by taking those lights twice, coming back along Northumberland Road and the Brinnington
+estate streets, which no source names. The owner decides.
 
 West, where route 1 goes east: right out of the test centre on to Lingard Lane, west over the M60, ahead at the Essex
 Road mini-roundabout, the Brinnington Road mini-roundabout (first exit), south down Brinnington Road, ahead at the
-Northumberland Road lights, past the signal crossing, pulling up and moving off, Truro Avenue, Exeter Road and Dawlish
-Avenue to Northumberland Road, left at the lights over its crossing, north up Brinnington Road, ahead at the mini-roundabout
-on to Lingard Lane, east over the Essex Road mini-roundabout and left into the test centre.
+Northumberland Road lights and over both signal crossings, left into Brindale Road, pulling up and moving off there,
+round on to Essex Road, north up Essex Road, right at its mini-roundabout on to Lingard Lane and left into the test centre.
+This is the way FSK Driving and intensivelessons.co.uk bring their routes back: Brinnington Road, Brindale Road, Essex
+Road and right at the end on to Lingard Lane.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
-| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Lingard Lane (53.428928, -2.124287) | A white car coming along Lingard Lane from the right | Mirrors, signal right; look right, give way; look right and left, go | gov.uk; s1 |
-| 2 | Mini-roundabout, ahead | Lingard Lane at the Essex Road mini-roundabout (53.428402, -2.128383) | A red car from Essex Road already on the mini-roundabout, turning right | Interior mirror, no signal; look both ways, give way; look again, go | s2, s3: the Essex Road roundabout (confirmed) |
-| 3 | Traffic lights, ahead | Brinnington Road at the Northumberland Road lights (53.427053, -2.132276) | Red; Northumberland Road's traffic | Interior mirror, slow down; stop; on green, look both ways, go | s2, s3, s4: Brinnington Road |
-| 4 | Pulling up on the left | Brinnington Road south of the lights (53.425478, -2.133488) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s2, s3, s4 |
-| 5 | Moving off | Brinnington Road, from the kerb (53.425478, -2.133488) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | s2, s3, s4 |
-| 6 | Traffic lights and pedestrian crossing, left turn | Northumberland Road, left at the Brinnington Road lights (53.426927, -2.132781) | Red; a pedestrian on the crossing in front | Mirrors, signal left; stop; on green, left mirror, look both ways, go | the Brinnington Road lights (our reading of s2, s3) |
-| 7 | Mini-roundabout, ahead (second exit) | Brinnington Road at the Lingard Lane and Middlesex Road mini-roundabout (53.428326, -2.129781) | A white car from Lingard Lane going round into Brinnington Road | Interior mirror, no signal; look right, give way; look right again, go | s2, s3, s4 (our reading) |
+| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Lingard Lane (53.428928, -2.124286) | A white car coming along Lingard Lane from the right | Mirrors, signal right; look right, give way; look right and left, go | gov.uk; s1 |
+| 2 | Mini-roundabout, ahead | Lingard Lane at the Essex Road mini-roundabout (53.428402, -2.128382) | A red car from Essex Road already on the mini-roundabout, turning right | Interior mirror, no signal; look both ways, give way; look again, go | s2, s3: the Essex Road roundabout (confirmed) |
+| 3 | Traffic lights, ahead | Brinnington Road at the Northumberland Road lights (53.427361, -2.132071) | Red; Northumberland Road's traffic | Interior mirror, slow down; stop; on green, look both ways, go | s2, s3, s4: Brinnington Road |
+| 4 | Pedestrian crossing at the traffic lights | Brinnington Road, the signal crossing south of the lights (53.425357, -2.133591) | Red; a pedestrian stepping on to the crossing | Interior mirror, slow down; stop; on green, look both ways, go | s2, s3, s4: Brinnington Road |
+| 5 | Pulling up on the left | Brindale Road (53.422494, -2.133660) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s2, s3: Brindale Road |
+| 6 | Moving off | Brindale Road, from the kerb (53.422398, -2.133158) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | s2, s3 |
+| 7 | Mini-roundabout, turn right | Essex Road at its mini-roundabout, right on to Lingard Lane (53.428247, -2.128530) | A white car coming along Lingard Lane from the right, going round | Mirrors, signal right; look right, give way; look right again, go | s2, s3: the Essex Road roundabout (confirmed); s2: right at the end on to Lingard Lane |
 | 8 | Turning left into the test centre | Lingard Lane, left into the service road (53.428804, -2.124589) | A pedestrian walking across the way in | Mirrors, signal left; look left, give way; look left again, go | s2: left into the test centre |
 
-**The mix** (rule 4): traffic lights (3, 6), mini-roundabouts (2, 7), emerging right (1) and left (6, at the lights), a
-pedestrian crossing (6) and the pull-up and move-off pair (4, 5). Not on route 2: a large roundabout and a right turn
-across oncoming traffic (route 1 has them).
+**The mix** (rule 4): traffic lights (3), mini-roundabouts (2, 7), emerging right (1), a pedestrian crossing (4), and the
+pull-up and move-off pair (5, 6). Not on route 2: a large roundabout, emerging left and a right turn across oncoming
+traffic (route 1 has them).
 
-**Known junctions** (rule 3): 4 of 8 by the checker: the Essex Road mini-roundabout (2), the Brinnington Road and
-Northumberland Road lights (3, 6) and the Brinnington Road mini-roundabout (7). Met.
+**Known junctions**: 3 of 8 by the checker: the Essex Road mini-roundabout (2, 7) and the Brinnington Road and
+Northumberland Road lights (3). Below the new bar of 4 (see above).
 
-**Overlap** (rule 3): 68% of 2.2 km on confirmed or likely roads (Brinnington Road 0.74 km, Lingard Lane 0.72 km). Not named
-by any source: Exeter Road (0.20 km), Truro Avenue (0.12 km), Northumberland Road (0.11 km), the site's roads.
+**Overlap**: 90% of 2.7 km on confirmed or likely roads (Brinnington Road 0.68 km, Lingard Lane 0.66 km, Brindale Road
+0.57 km, Essex Road 0.50 km). The only road no source names is the test centre's own.
 
 **Different from route 1.** Both leave and come back by the service road and Lingard Lane by the centre: route 1 leaves
 left and comes back with the right turn in; route 2 leaves right and comes back with the left turn in. Nothing else is
@@ -162,31 +164,39 @@ shared.
 
 ### Choices
 
-- **Why this route.** FSK Driving and intensivelessons.co.uk both bring their routes back through Brinnington, by
-  Brinnington Road, Brindale Road, Essex Road and the Essex Road mini-roundabout. In the scene the planner would not take
-  Essex Road northwards (from Brindale Road to Lingard Lane; the cause was not found, the map's tags are plain), so route
-  2 stays on Brinnington Road both ways, with the short loop by Truro Avenue, Exeter Road and Northumberland Road to turn
-  round, and keeps the Essex Road mini-roundabout going out.
-- **The Essex Road mini-roundabout** is 70 m from the Brinnington Road one: only one of them is a challenge each way.
-- **Brinnington Road's two carriageways** north of the lights run so close that a stop there would land on the other
-  pass (the engine limit): the pull-up is south of the lights, where the route passes once.
-- **The route is short** (2.2 km): eight challenges 300 m apart fill it.
+- **Rebuilt (12 December).** The first route 2 turned round by Truro Avenue, Exeter Road and Northumberland Road (68% on
+  evidence). Brindale Road and Essex Road, which the instructors' routes use, now take it back. The planner takes Essex
+  Road northwards since the engine change of 12 December (route points placed in route order); the first build could not.
+- **The Essex Road mini-roundabout** is 70 m from the Brinnington Road one: only one of them is a challenge going out.
+- **The pull-up** is on Brindale Road, 110 m past Mayorlowe Avenue (no side roads along that stretch). The car is pulled
+  in 0.5 m. The cyclist keeps 1.9 m out past it (2.4 m between their middles; the first line passed 0.6 m off).
+- **The crossing** is the second signal crossing down Brinnington Road. The first, 145 m earlier, comes too soon after
+  the lights for the 300 m spacing, and no challenge holds its lights.
 - **The Essex Road car** keeps 0.5 m further into its lane coming out of the mini-roundabout: background traffic leading
   the car into the junction waits just inside it (drives).
+- **The white car (challenge 7)** comes along Lingard Lane from the east and goes on west, ending before the Brinnington
+  Road mini-roundabout. It is set going 8 s after the car passes a point 100 m short of it on Essex Road, so a car leading the car up
+  Essex Road is round the mini-roundabout before it.
 
 ### Checker
 
-`node tools/centres/check_route.mjs bredbury-manchester-2`: 2.2 km, 68% on confirmed or likely roads, 4 of 8 at known
-junctions, spacing met; notes: no large roundabout and no right turn across traffic (route 1 has both).
+`node tools/centres/check_route.mjs bredbury-manchester-2`: 2.7 km, 90% on confirmed or likely roads, 3 of 8 at known
+junctions (NOT MET: the new bar's 4), spacing met; notes: no large roundabout, emerging left or right turn across
+traffic (route 1 has them).
 
 ### Drives
 
 All 6 drives pass: as authored, with traffic (patterns 4 and 14), and with Skip ahead pressed whenever offered.
 
-The first full runs failed in traffic only, twice at the Essex Road mini-roundabout: a background car leading the car
-waited just inside it and the Essex Road car grazed it (the Essex Road car now keeps 0.5 m further into its lane), then a
-bus waiting at its give way line met the white car coming through it. The white car now starts just west of that
-mini-roundabout, 14 s after the direction at Middlesex Road, so it reaches the car at the same moment.
+Fixed on the way:
+- The cyclist passed the car at the kerb 0.6 m off; it now keeps out, and the move-off's pauses use points on its new
+  line.
+- In traffic, a car coming down Essex Road met the car face to face (0.15 m), and a car waiting to come out of Brindale
+  Road stood 0.29 m from the car turning in. Essex Road and the mouth of Brindale Road are now kept clear (Essex Road by
+  challenge 7, so Brindale Road still offers Skip ahead).
+- In traffic, the white car met a bus waiting at the Brinnington Road mini-roundabout: it now ends before it.
+- In traffic, a car leading the car up Essex Road was still on the mini-roundabout at the pause: the white car is set
+  going later.
 
 ## Examiner sentences
 
@@ -195,6 +205,6 @@ ready, drive out of the test centre and turn left, please.", "At the traffic lig
 roundabout, take the first exit, please.", "At the traffic lights, turn right, please.", "Pull up on the left at a
 convenient place, please.", "Move off when you're ready, please.", "At the traffic lights, turn right, please.", "Turn
 right into the test centre, please." Route 2: "When you're ready, drive out of the test centre and turn right, please.",
-"At the mini-roundabout, follow the road ahead, please.", "At the traffic lights, follow the road ahead, please.", "Pull
-up on the left at a convenient place, please.", "Move off when you're ready, please.", "At the traffic lights, turn left,
-please.", "At the mini-roundabout, follow the road ahead, please.", "Turn left into the test centre, please."
+"At the mini-roundabout, follow the road ahead, please.", "At the traffic lights, follow the road ahead, please.", "Follow
+the road ahead, please.", "Pull up on the left at a convenient place, please.", "Move off when you're ready, please.", "At
+the mini-roundabout, turn right, please.", "Turn left into the test centre, please."
