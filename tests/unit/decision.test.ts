@@ -160,7 +160,7 @@ describe('turn buttons',()=>{
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
       'bedford-1:brickhill-lights','bedford-2:a600-roundabout','bedford-2:manton-crossing',
       'aylesbury-1:bicester-crossing',
-      'birmingham-garretts-green-3:east-meadway-crossing']);
+      'birmingham-garretts-green-3:east-meadway-crossing','birmingham-garretts-green-4:mickleton-mini-south']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

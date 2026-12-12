@@ -180,6 +180,17 @@
    "meadway-roundabout"
   ]
  },
+ "birmingham-garretts-green-4": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "granby-emerge",
+   "mickleton-mini-south",
+   "sheldon-roundabout-out",
+   "sheldon-roundabout-back",
+   "mickleton-mini-north"
+  ]
+ },
  "tottenham-1": {
   "share": 0.37,
   "known": 0,
