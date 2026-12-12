@@ -12,7 +12,10 @@
   "searches": [
     "Durham driving test centre Meadowfield St Johns Road test route roads roundabout tips instructor",
     "Durham driving test centre moved Meadowfield Enna House Hallgarth Street closed",
-    "\"Meadowfield\" driving test Durham reddit OR forum passed failed \"Langley Moor\" OR \"Brandon\" OR \"Neville's Cross\""
+    "\"Meadowfield\" driving test Durham reddit OR forum passed failed \"Langley Moor\" OR \"Brandon\" OR \"Neville's Cross\"",
+    "routepov.com/centres/durham-meadowfield (read 2026-12-11)",
+    "fskdriving.co.uk/test-routes/: no Durham page",
+    "YouTube search 'durham meadowfield driving test route' (the listing read; video pages answered with the bot check)"
   ],
   "sources": [
     {
@@ -85,6 +88,79 @@
       "before_centre_moved": false,
       "names": [],
       "note": "Address only; silent on routes."
+    },
+    {
+      "id": "s3",
+      "kind": "route-list",
+      "author": "routepov.com (recorded test traces, centre page)",
+      "url": "https://routepov.com/centres/durham-meadowfield",
+      "published": "routes last updated 3 August 2026",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Thirty GPS traces recorded on real tests from the Meadowfield centre. The centre page counts the roads they use: Browney Lane 29 of 30, St. John's Road 29, High Street 25, Whitfield Court 21, Grove Terrace 19, Neville's Cross Bank 19, Cock o' the North 15, Newcastle Road 12. The individual route pages (/routes/) are closed to automated reading by the site's robots file and were not read. Names no junction (Cock o' the North is the roundabout's own name on the map, counted as a road).",
+      "names": [
+        "Browney Lane",
+        "St. John's Road",
+        "High Street",
+        "Whitfield Court",
+        "Grove Terrace",
+        "Neville's Cross Bank",
+        "Cock o' the North",
+        "Newcastle Road"
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "video",
+      "author": "Only Automatic Video Productions (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=d02xEKOQQYs",
+      "published": "about a year before reading (YouTube search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "'Durham Driving Test Route Friday 1238 REAL TIME Full' (39:15): 'a recording of a Durham driving test conducted on a Friday at 12:38 PM. The route starts from the test centre...'. Its chapters, read from YouTube's search listing (the video page itself answered with YouTube's bot check; the video was not watched): 0:13 St Johns Road; 3:10 A690 to Nevilles Cross Junction; 9:28 Nevilles Cross Junction to Southfield Way; 15:24 Southfield Way to A690; 18:38 A690 to A177; 20:33 A177 to Elvet Hill Road; 24:31 Elvet Hill Road; 25:44 Potters Bank to Lowes Barn Bank; 29:31 Lowes Barn Bank to Stonebridge; 30:12 Pull Over On the Right; 31:37 Stonebridge back to the Test Centre.",
+      "names": [
+        "St. John's Road",
+        "A690",
+        "Neville's Cross junction",
+        "Southfield Way",
+        "A177 (South Road)",
+        "Elvet Hill Road",
+        "Potters Bank",
+        "Lowes Barn Bank",
+        "Stone Bridge roundabout"
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "video",
+      "author": "steerclear (a channel's Durham test-route roundabouts guide)",
+      "url": "https://www.youtube.com/watch?v=_rtXMGRv3pg",
+      "published": "9 days before reading (YouTube search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": false,
+      "before_centre_moved": false,
+      "note": "'Durham Test Routes: How to Take Every Exit on 3 Roundabouts' (4:54); listing snippet and chapters only (page not readable): 'the roundabouts you're most likely to meet on the test routes (B6300 / A167, South Road ...'; chapters 0:52 B6300 / A167, 1:45 South Road / A167, 2:39 Milburngate roundabout. Weaker (a guide, not a recorded test). B6300 is Browney Lane: the B6300 / A167 roundabout is the Browney Lane roundabout; South Road / A167 is Cock o' the North.",
+      "names": [
+        "Browney Lane roundabout (B6300 / A167)",
+        "Cock o' the North (South Road / A167)",
+        "Milburngate roundabout"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "video",
+      "author": "YouTube search, other channels (titles only)",
+      "url": "https://www.youtube.com/results?search_query=durham+meadowfield+driving+test+route",
+      "published": "listing read 2026-12-11",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Titles found, not readable beyond the listing: Only Automatic Video Productions' 'Durham Driving Test Route Wednesday 1422', 'Durham Test Route A/B/C 2026'; OJ KENNY's 'DRIVING TEST@ DURHAM DTC 29TH SEPT 2023'; Bradleys Driving School's 'Shreya' Driving Test Route' and 'New driving test route no 26'; luckylearnersunlimited's 'Thinford roundabout, Durham test route' (Thinford is 6 km south, out of reach here); 'Driving Round Durham City -- Meadowfield, Test Centre and Brandon'. No roads or timestamps could be read from them.",
+      "names": [
+        "Thinford roundabout"
+      ]
     }
   ],
   "not_used": [
@@ -143,9 +219,10 @@
         "osm": "way/27507788"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s3"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Sawmill Lane",
@@ -287,9 +364,10 @@
         "osm": "way/33477085"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s3"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Lowes Barn Bank",
@@ -300,9 +378,10 @@
         "osm": "way/4020591"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Broom Lane",
@@ -326,9 +405,10 @@
         "osm": "way/24080379"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "South Road",
@@ -443,9 +523,10 @@
         "osm": "way/27687167"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s3"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "A690 (Grove Terrace, way 27687163)",
@@ -456,9 +537,10 @@
         "osm": "way/27687163"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s3"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "A690 (unnamed stretch, way 35166863)",
@@ -534,9 +616,10 @@
         "osm": "way/1071755979"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s3"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "A690 (Neville's Cross Bank, way 4020592)",
@@ -1210,9 +1293,10 @@
         "osm": "way/1505898900"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Quarryheads Lane",
@@ -1368,9 +1452,10 @@
         "osm": "way/4018160"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s4"
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "note": "The lists write Stonebridge Roundabout."
     },
     {
@@ -1408,9 +1493,11 @@
         "osm": "way/921736786"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s3",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Browney Lane / A167 junction (Burnigill Road in the lists; a roundabout on the map since 2015)",
@@ -1421,9 +1508,83 @@
         "osm": "way/921736787"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
+    },
+    {
+      "name": "St. John's Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.7467,
+        "lon": -1.6103,
+        "osm": "way/27470728"
+      },
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "confidence": "confirmed",
+      "note": "The centre's own road: gov.uk's address, 29 of 30 recorded tests (s3) and the first chapter of s4."
+    },
+    {
+      "name": "South Road (A177)",
+      "kind": "road",
+      "map": {
+        "lat": 54.761,
+        "lon": -1.5812,
+        "osm": "way/422092229"
+      },
+      "sources": [
+        "s4",
+        "s5"
+      ],
+      "confidence": "confirmed",
+      "note": "s4: 'A690 to A177', 'A177 to Elvet Hill Road'; s5: the South Road / A167 roundabout."
+    },
+    {
+      "name": "Newcastle Road",
+      "kind": "road",
+      "map": {
+        "lat": 54.773,
+        "lon": -1.596,
+        "osm": "way/1302089042"
+      },
+      "sources": [
+        "s3"
+      ],
+      "confidence": "likely",
+      "note": "12 of 30 recorded tests: the A167 north of Neville's Cross."
+    },
+    {
+      "name": "Neville's Cross junction (A690 / A167 lights)",
+      "kind": "traffic-lights",
+      "map": {
+        "lat": 54.771874,
+        "lon": -1.594751,
+        "osm": "node (the stop line on Neville's Cross Bank)"
+      },
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "s4's chapters 'A690 to Nevilles Cross Junction' and 'Nevilles Cross Junction to Southfield Way'. Placed at the stop line on Neville's Cross Bank, where a signal crossing meets it."
+    },
+    {
+      "name": "St. John's Road / A690 junction (Meadowfield)",
+      "kind": "junction",
+      "map": {
+        "lat": 54.753236,
+        "lon": -1.616281,
+        "osm": "way/27470728 (St. John's Road's north end)"
+      },
+      "sources": [
+        "s4"
+      ],
+      "confidence": "likely",
+      "note": "Our reading of s4's chapters: the test goes from St Johns Road (0:13) on to the A690 (3:10), which it can only do here, St. John's Road's north end; and back by Stonebridge to the test centre (31:37). s3 counts St. John's Road on 29 of 30 tests."
     }
   ],
   "unmatched": [
@@ -1435,5 +1596,5 @@
     "Oakridge Road, Whitehouse Lane, Cook Avenue, Colliery Road, Whitehouse Court, School Road, Woodland Terrace (Ushaw Moor and Bearpark, about 4 km north-west): Nominatim was refusing requests from this machine (HTTP 629) when they were tried, twice; not checked, not used"
   ],
   "matching_note": "Names within 2 km of the centre were matched on an OpenStreetMap API download of the area (the one the scene is built from), and the further ones with Nominatim, which limited requests from this shared machine.",
-  "summary": "0 confirmed and 88 likely roads (the A690 and A167 counted by stretch) plus 11 likely junctions, all from one route-list publisher whose lists start from the old city centre site (pre-move); nothing first-hand was found. Near Meadowfield the lists name Browney Lane, the A690 through Meadowfield and Langley Moor, Sawmill Lane, Brandon Lane, Black Road and the Brandon estate roads, so one route meeting the overlap rule (most of its length on named roads, 3 known junctions) looks possible as a loop by Langley Moor and Brandon; a second could go north to the Stone Bridge roundabout and the A167."
+  "summary": "0 confirmed and 88 likely roads (the A690 and A167 counted by stretch) plus 11 likely junctions, all from one route-list publisher whose lists start from the old city centre site (pre-move); nothing first-hand was found. Near Meadowfield the lists name Browney Lane, the A690 through Meadowfield and Langley Moor, Sawmill Lane, Brandon Lane, Black Road and the Brandon estate roads, so one route meeting the overlap rule (most of its length on named roads, 3 known junctions) looks possible as a loop by Langley Moor and Brandon; a second could go north to the Stone Bridge roundabout and the A167. Routes 3 and 4 pass (11 December 2026): routepov.com's 30 recorded tests from Meadowfield, a recorded test's chapters (Only Automatic Video Productions) and steerclear's roundabout guide confirm Browney Lane, Neville's Cross Bank, the A690 through Langley Moor, Cock o' the North, the Stone Bridge and Browney Lane roundabouts, Potters Bank, Lowes Barn Bank and Elvet Hill Road, and add St. John's Road, South Road (A177), Newcastle Road and the Neville's Cross junction."
 }

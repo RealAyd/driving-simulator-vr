@@ -132,3 +132,59 @@ node tools/scenes/build_scene.mjs durham-route-2 "Durham" 54.7518 -1.60181 1880 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`) are listed
 in the build report; every direction used already has a voice clip on another route.
+
+## Routes 3 and 4 (11 December 2026)
+
+The owner's decision: every centre gets two more routes, each a different drive from every route already there
+(`../ROUTE34_BUILD_BRIEF.md`), to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`).
+
+**Evidence.** routepov.com's centre page (30 recorded tests), the chapters of a recorded test on YouTube and a
+roundabout guide were read from YouTube's search listing (s3 to s6; `ROUTES.md` says what each shows). FSK Driving has
+no Durham page; every YouTube video page answered with the bot check.
+
+**One larger download** for both new routes (the centre's map fixes applied, with three more), then the scene for each:
+
+```
+python3 -I tools/centres/fetch_osm.py durham-big.osm 54.764 -1.595 3600 8 --patches content/packs/durham/osm-patches.json
+node tools/scenes/build_scene.mjs durham-route-3 "Durham" 54.7555 -1.5935 2300 durham-big.osm 54.746765,-1.609902 54.746753,-1.610447 96238267
+```
+
+### Route 3
+
+**Choose.** Routes 1 and 2 go west (Langley Moor, Brandon) and round by the A167 and Lowes Barn Bank. Route 3 goes the
+way s4's recorded test goes: the A690 to Neville's Cross, the city's south side, the A177, and back by the A167 and
+Browney Lane.
+
+What the map changed:
+
+- **The Neville's Cross junction is a dual junction of short unnamed links**: the planner turned back at it, and went
+  round by Lowes Barn Bank. Three links on the eastbound way (ways 1302089039, 1302089041, 502115325) are named A690 in
+  `osm-patches.json`, as route 2's links were.
+- **The Quarryheads Lane and South Road junction** has signal crossings but no junction lights on the map: an emerging
+  turn.
+- **Whitfield Court cannot be turned into from the south** (a short dead end the planner will not take): the route ends
+  on St. John's Road, as route 1 does.
+
+**Road users.** As route 2: paths planned on the scene's roads, the car behind on Quarry Heads Lane with the car pulled
+up as a parked car. The grey car on Browney Lane is the road's own line offset 1.5 m into its lane: planned, a road user
+that never leaves one road wanders off at the first junction (nothing forces its way). The pedestrian walks a straight
+line across the crossing at Neville's Cross.
+
+### Route 4
+
+**Choose.** West, the one side of the centre no route used: the A690 to Stone Bridge, Broom Lane (in the old lists)
+through Bearpark to Ushaw Moor, south to Braunespath, and Sleetburn Lane back to Langley Moor.
+
+```
+node tools/scenes/build_scene.mjs durham-route-4 "Durham" 54.7623 -1.6250 1800 durham-big.osm 54.746765,-1.609902 54.746753,-1.610447 96238267
+```
+
+What the map changed:
+
+- **A 17 m unnamed link** (way 683235704) between Station Road and the road south to Braunespath: the planner would not
+  take it. Named Station Road in `osm-patches.json` (the same council road, C18).
+- **Whitfield Court cannot be turned into from the north side either**: the drive ends on St. John's Road.
+
+**Road users.** The cyclist leaving is route 1's orange car's path moved into this scene and eased 0.9 m nearer the
+kerb; the green car at Stone Bridge is route 3's black car's path moved into this scene; the others are planned on the
+scene's roads. The pedestrians walk straight lines.

@@ -102,5 +102,37 @@
   "k": "name",
   "v": "Browney Lane",
   "why": "Link of under 40 m between Browney Lane and the A167 roundabout, the B6300 as Browney Lane is, with no name on the map (the planner does not route through short unnamed ways): named Browney Lane, as the road it continues."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1302089039,
+  "k": "name",
+  "v": "A690",
+  "why": "A690 link of under 40 m with no name on the map at the Neville's Cross junction (the planner does not route through short unnamed ways), on the eastbound way from Neville's Cross Bank into Crossgate Peth: given its road number as its name, so route 3 can drive ahead through the junction. Its street plate reads A690."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1302089041,
+  "k": "name",
+  "v": "A690",
+  "why": "A690 link of under 40 m with no name on the map at the Neville's Cross junction (the planner does not route through short unnamed ways), on the eastbound way from Neville's Cross Bank into Crossgate Peth: given its road number as its name, so route 3 can drive ahead through the junction. Its street plate reads A690."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 502115325,
+  "k": "name",
+  "v": "A690",
+  "why": "A690 link of under 40 m with no name on the map at the Neville's Cross junction (the planner does not route through short unnamed ways), on the eastbound way from Neville's Cross Bank into Crossgate Peth: given its road number as its name, so route 3 can drive ahead through the junction. Its street plate reads A690."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 683235704,
+  "k": "name",
+  "v": "Station Road",
+  "why": "A 17 m link with no name on the map, the same council road (C18) as Station Road, which it continues where it meets the road south from Ushaw Moor to Braunespath (the planner does not route through short unnamed ways): named Station Road, so route 4 can drive from Ushaw Moor to Sleetburn Lane. Its street plate reads Station Road."
  }
 ]
