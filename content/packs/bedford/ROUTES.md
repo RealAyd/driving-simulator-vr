@@ -105,7 +105,13 @@ spacing met; one note: no large roundabout, emerging left, right turn or crossin
 
 ### Drives
 
-@@DRIVES1@@
+`CENTRE=bedford ROUTES=bedford-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
+6 of 6 passed (12 December, 294 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Earlier runs failed on: the car taking the
+way back for its own after moving off (the pull-up moved); the drive ending on the car park's footway (the end moved
+along the aisle); a car waiting in the middle of the Curlew Crescent junction for the blue car (the circle there kept to
+the mouth of Curlew Crescent); and traffic meeting the car face to face, locked, on Kestrel Road, Curlew Crescent and
+Turner Way, all narrow with cars parked along them (kept clear of other traffic while the car is on them, `quietUntil`).
 
 ## Route 2: Manton Lane and Clapham Road (scene `bedford-route-2`, 2.7 km)
 
