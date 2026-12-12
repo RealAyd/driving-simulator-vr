@@ -104,7 +104,15 @@ junctions, spacing met; one note: no mini-roundabout (route 2 has it).
 
 ### Drives
 
-DRIVES1
+All 6 drives pass: as authored, with traffic (patterns 4 and 14), and with Skip ahead pressed whenever offered.
+
+The first full runs failed in traffic only:
+- In pattern 14, a car coming the other way stood face to face with the car in Kings Weston Lane's bend into Kings
+  Weston Road, until the drive ran out.
+- In pattern 4, a car waiting to turn at The Green and Park Hill came 0.23 m from the car.
+
+Both places are now kept clear of traffic until the car is past them (`quietUntil` on the Long Cross roundabout and on
+moving off in Shirehampton).
 
 ## Route 2: Saint Andrews Road and the Avonmouth roundabouts (scene `bristol-avonmouth-route-2`, 7.9 km)
 
