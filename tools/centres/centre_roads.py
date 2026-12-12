@@ -17,13 +17,10 @@ ENDPOINTS = ['https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https:/
 MAIN = 'motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified'
 LIMIT = 300_000
 
-def centre_position(key, routes):
+def centre_position(key):
     ev = os.path.join(ROOT, 'content', 'sources', 'pass2', f'{key}-evidence.json')
-    if os.path.exists(ev):
-        p = json.load(open(ev)).get('centre_position')
-        if p and p.get('lat'): return p['lat'], p['lon']
-    pts = [r['polyline'][0] for r in routes if r.get('polyline')]
-    return (pts[0][0], pts[0][1]) if pts else None
+    p = json.load(open(ev)).get('centre_position') if os.path.exists(ev) else None
+    return (p['lat'], p['lon']) if p and p.get('lat') else None
 
 def query(lat, lon):
     q = (f'[out:json][timeout:120];('
@@ -59,7 +56,7 @@ def simplify(pts, n, kx):
     return out
 
 def build(c):
-    pos = centre_position(c['key'], c['routes'])
+    pos = centre_position(c['key'])
     if not pos:
         print(f"{c['key']}: no position, skipped"); return
     lat, lon = pos

@@ -669,14 +669,15 @@
   ]
  },
  "leicester-wigston-1": {
-  "share": 0.7,
-  "known": 5,
+  "share": 0.96,
+  "known": 6,
   "challenges": [
    "leave-test-centre",
    "thomas-crossing",
    "westminster-mini",
    "blaby-roundabout",
-   "sturdee-emerge"
+   "glen-right",
+   "tigers-mini"
   ]
  },
  "leicester-wigston-2": {
@@ -689,6 +690,66 @@
    "stonesby-crossing",
    "trenant-mini",
    "centre-right"
+  ]
+ },
+ "hull-1": {
+  "share": 0.87,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "ferry-lane-roundabout",
+   "reservoir-right"
+  ]
+ },
+ "hull-2": {
+  "share": 0.95,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "air-street-mini",
+   "sculcoates-lights",
+   "clough-lights",
+   "reservoir-left"
+  ]
+ },
+ "bedford-1": {
+  "share": 0.5,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "kestrel-mini",
+   "brickhill-lights"
+  ]
+ },
+ "bedford-2": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "a600-roundabout",
+   "manton-crossing",
+   "test-centre-lights"
+  ]
+ },
+ "aylesbury-1": {
+  "share": 0.98,
+  "known": 4,
+  "challenges": [
+   "rabans-mini",
+   "bicester-mini",
+   "haydon-roundabout",
+   "brunel-roundabout"
+  ]
+ },
+ "aylesbury-2": {
+  "share": 0.75,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "griffin-roundabout",
+   "fowler-lights",
+   "fowler-right",
+   "oxford-roundabout",
+   "smeaton-right"
   ]
  }
 }
