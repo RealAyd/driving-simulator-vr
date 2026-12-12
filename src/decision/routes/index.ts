@@ -2,6 +2,8 @@ import type {DecisionRoute} from '../route';
 import {withOwnerRules} from '../ownerRules';
 import {BRENTWOOD_ROUTE_1} from './brentwoodRoute1';
 import {BRENTWOOD_ROUTE_2} from './brentwoodRoute2';
+import {BRENTWOOD_ROUTE_3} from './brentwoodRoute3';
+import {BRENTWOOD_ROUTE_4} from './brentwoodRoute4';
 import {CHELMSFORD_ROUTE_1} from './chelmsfordRoute1';
 import {CHELMSFORD_ROUTE_2} from './chelmsfordRoute2';
 import {SALISBURY_ROUTE_1} from './salisburyRoute1';
@@ -38,6 +40,8 @@ import {KETTERING_ROUTE_1} from './ketteringRoute1';
 import {KETTERING_ROUTE_2} from './ketteringRoute2';
 import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
 import {CARDIFF_LLANISHEN_ROUTE_2} from './cardiffLlanishenRoute2';
+import {CARDIFF_LLANISHEN_ROUTE_3} from './cardiffLlanishenRoute3';
+import {CARDIFF_LLANISHEN_ROUTE_4} from './cardiffLlanishenRoute4';
 import {UPTON_ROUTE_1} from './uptonRoute1';
 import {UPTON_ROUTE_2} from './uptonRoute2';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
@@ -87,7 +91,7 @@ import {AYLESBURY_ROUTE_1} from './aylesburyRoute1';
 import {AYLESBURY_ROUTE_2} from './aylesburyRoute2';
 
 /** The decision mock test routes, as offered on the home screen. */
-export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,
+export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
   CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,
   MORDEN_ROUTE_1,MORDEN_ROUTE_2,
@@ -105,7 +109,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   SOUTH_YARDLEY_ROUTE_1,SOUTH_YARDLEY_ROUTE_2,
   WOOD_GREEN_ROUTE_1,WOOD_GREEN_ROUTE_2,
   KETTERING_ROUTE_1,KETTERING_ROUTE_2,
-  CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,
+  CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,CARDIFF_LLANISHEN_ROUTE_3,CARDIFF_LLANISHEN_ROUTE_4,
   UPTON_ROUTE_1,UPTON_ROUTE_2,
   BLETCHLEY_ROUTE_1,BLETCHLEY_ROUTE_2,
   CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,

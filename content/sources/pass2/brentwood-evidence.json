@@ -1,0 +1,1211 @@
+{
+ "centre": "Brentwood",
+ "status": "evidence for routes 3 and 4 (11 December 2026); routes 1 and 2 are the owner's (November 2026)",
+ "centre_position": {
+  "lat": 51.610338,
+  "lon": 0.296673,
+  "note": "Where all 12 recorded traces start and finish: the kerb on Junction Road by Sanders Court. Routes 1 and 2 leave from the service road and car park off Warley Hill (51.6104, 0.2980), 90 m east; which is the centre's own way out is to confirm on site."
+ },
+ "address_checked": "2026-12-11",
+ "address": "89 Warley Hill, Brentwood, CM14 5JN",
+ "address_note": "From routepov's centre page; postcodes.io puts CM14 5JN at 51.610538, 0.29693, between Junction Road and Warley Hill.",
+ "moved_note": "No move found.",
+ "searches": [
+  "routepov.com/centres/brentwood",
+  "fskdriving.co.uk/test-routes/brentwood (404)",
+  "YouTube search: 'brentwood driving test route', 'brentwood test centre driving test route warley'"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "routepov.com's centre page, quoting the centre's address",
+   "url": "https://routepov.com/centres/brentwood",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "The centre's address as listed: 89 Warley Hill, Brentwood, CM14 5JN (the address the app already uses for routes 1 and 2). gov.uk's centre finder was not read from here.",
+   "names": [
+    "Warley Hill"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page and the 12 route pages)",
+   "url": "https://routepov.com/centres/brentwood",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Twelve GPS traces recorded on real tests from the centre (6.0 to 12 miles, 15 to 29 minutes). Every trace starts and ends at the same point on Junction Road (51.610338, 0.296673, by Sanders Court): 8 leave north-west along Junction Road, 4 south-east to Warley Hill; 11 come back off Warley Hill into Junction Road. The centre page counts the roads: Warley Hill 12, Junction Road 11, Kings Road 10, Crescent Road 8, Brook Street 7, Warley Road 7, Ingrave Road 6, Queen's Road 5. The traces themselves (read from each route page) were matched to the map here: the junction counts in this file are how many of the 12 pass within 18 m of each junction.",
+   "names": [
+    "Warley Hill",
+    "Junction Road",
+    "Kings Road",
+    "Crescent Road",
+    "Warley Road",
+    "Brook Street",
+    "Ingrave Road",
+    "Queen's Road",
+    "London Road",
+    "Weald Road",
+    "Brentwood Road",
+    "Wigley Bush Lane",
+    "Mascalls Lane",
+    "Warley Gap",
+    "ref A12",
+    "Brook Street Roundabout",
+    "Kavanaghs Road",
+    "Great Warley Street",
+    "Seven Arches Road",
+    "Hartswood Road",
+    "Shenfield Road",
+    "Western Road",
+    "Ongar Road",
+    "Bird Lane",
+    "Eagle Way",
+    "Clive Road",
+    "Nag's Head Lane",
+    "High Street",
+    "Nags Head Lane",
+    "Pastoral Way",
+    "Vaughan Williams Way",
+    "Woodman Road",
+    "Running Waters",
+    "Pondfield Lane",
+    "William Hunter Way",
+    "Hanging Hill Lane",
+    "Dark Lane",
+    "The Drive",
+    "Wilson's Corner",
+    "Brentwood Bypass",
+    "Childerditch Lane",
+    "Home Farm Road",
+    "Magpie Lane",
+    "The Avenue",
+    "Weald Park Way",
+    "Western Avenue",
+    "Sandpit Lane",
+    "Doddinghurst Road",
+    "Honeypot Lane"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "FSK Driving (test-routes pages)",
+   "url": "https://www.fskdriving.co.uk/test-routes",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "No page for Brentwood: /test-routes/brentwood answers 404, and the index lists ten Greater Manchester centres only. Nothing used.",
+   "names": []
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Driving School TV",
+   "url": "https://www.youtube.com/watch?v=5mtXrDOhVEU",
+   "published": "1 yr ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Centre: Pass Difficulty & Honest Review!' (15:18), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "Pass Pro Driving",
+   "url": "https://www.youtube.com/watch?v=WGoLda8rPlI",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Routes 01 : Mini Roundabouts & Country Lanes!' (49:32), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Red Routes Driving School",
+   "url": "https://www.youtube.com/watch?v=NdETw6JCY_k",
+   "published": "9 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route |Brentwood Test area ' (33:33), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Red Routes Driving School",
+   "url": "https://www.youtube.com/watch?v=cUjrAIBSZMk",
+   "published": "4 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route ' (11:21), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Daily Driving School",
+   "url": "https://www.youtube.com/watch?v=amLMlpxlilo",
+   "published": "8 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title '🚨Brentwood Driving Test Route 2026| Allan| Learn to Drive-:Driving test tips.⏰🚨' (44:54), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=H-1ci40fFG8",
+   "published": "1 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route 1:33 PM 🚗 | One-Way System Explained | Watch Before Your Test!' (32:44), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s9",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=qxG60ZUuO0w",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route 🚗 | Brook Street Roundabout 2nd Exit A12W | Lane Position' (36:54), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "Brook Street Roundabout"
+   ]
+  },
+  {
+   "id": "s10",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=ND0n471e2fs",
+   "published": "3 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route' (37:29), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s11",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=d9a_-L9WhKE",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Test Route' (24:46), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s12",
+   "kind": "video",
+   "author": "Emran Khan - Learn with me",
+   "url": "https://www.youtube.com/watch?v=OHzV9c5N2gE",
+   "published": "3 yr ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood driving test - Major hotspot for failing - Norman Crescent' (1:43), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "Norman Crescent"
+   ]
+  },
+  {
+   "id": "s13",
+   "kind": "video",
+   "author": "Drive Instead",
+   "url": "https://www.youtube.com/watch?v=wxCzgtDBvps",
+   "published": "1 yr ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood exam route Full' (24:06), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s14",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=hf26SSn2CWA",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title '🚗 Brentwood Driving Test Route 2026 | Latest 7:13 AM Morning Drive | AAli Auto Lessons' (33:39), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s15",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=lTVFCiS_fyk",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title '🚗 Brentwood Driving Test Route | Brook Street Roundabout 4th Exit A12 East' (34:06), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "Brook Street Roundabout"
+   ]
+  },
+  {
+   "id": "s16",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=2MxUJ678jPc",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route 2026 🚗 | Watch Before Your Driving Test' (25:53), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s17",
+   "kind": "video",
+   "author": "ALFIE'S DRIVING SCHOOL",
+   "url": "https://www.youtube.com/watch?v=468TcJhZ0yU",
+   "published": "5 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Driving Lessons in Brentwood – Local Test Route Tips' (1:40), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s18",
+   "kind": "video",
+   "author": "Trainee Driving Academy",
+   "url": "https://www.youtube.com/watch?v=bcYsulZMBk8",
+   "published": "7 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Official UK Driving Test at Brentwood Driving Test Centre' (35:45), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s19",
+   "kind": "video",
+   "author": "Flex Driving School",
+   "url": "https://www.youtube.com/watch?v=Bdi_YGA7NpU",
+   "published": "4 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route - A127 - Full Mock Exam with Instructor #drivingtesttips #Brentwooc #uk' (47:08), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. Road names from the title only; no timestamps.",
+   "names": [
+    "A127"
+   ]
+  },
+  {
+   "id": "s20",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=2VyLnutfOno",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title '🚗 Brentwood Driving Test Route | Watch This Before Your Driving Test!' (27:28), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s21",
+   "kind": "video",
+   "author": "Flex Driving School",
+   "url": "https://www.youtube.com/watch?v=y5agq-Pawcg",
+   "published": "1 yr ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route – Full Mock Exam with Instructor  #drivingtesttips #Brentwood #uk' (40:06), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s22",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=zliFKU47bW8",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route in the Dark 🌙 | Be Prepared for Your Test' (29:30), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s23",
+   "kind": "video",
+   "author": "AAli Auto Lessons | Learn • Drive • Pass with AAli",
+   "url": "https://www.youtube.com/watch?v=-MWIbz2cseI",
+   "published": "2 mo ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Brentwood Driving Test Route - Narrow Roads and Countryside ' (28:31), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s24",
+   "kind": "video",
+   "author": "Emran Khan - Learn with me",
+   "url": "https://www.youtube.com/watch?v=leGdnRfkjTs",
+   "published": "3 yr ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Barry 2 serious faults at Brentwood test centre' (1:12), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  },
+  {
+   "id": "s25",
+   "kind": "video",
+   "author": "D2D DRIVING SCHOOL",
+   "url": "https://www.youtube.com/watch?v=s_ae2A9EkAQ",
+   "published": "4 yr ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Mock driving test in the UK,(Brentwood).' (39:47), from YouTube's search results. The video page, description and chapters could not be read: YouTube answers this machine with its bot check. No road named in the title; no timestamps.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/brentwood",
+   "why": "404: no page for this centre"
+  }
+ ],
+ "places": [
+  {
+   "name": "Warley Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.612987,
+    "lon": 0.298991
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Junction Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.610338,
+    "lon": 0.296673
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Kings Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.613807,
+    "lon": 0.299247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Crescent Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.611878,
+    "lon": 0.295903
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Warley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.592823,
+    "lon": 0.284423
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Brook Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.611094,
+    "lon": 0.271734
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Ingrave Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.610315,
+    "lon": 0.324477
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Queen's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.61599,
+    "lon": 0.299923
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.61224,
+    "lon": 0.275651
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Weald Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.619296,
+    "lon": 0.29783
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Brentwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.610026,
+    "lon": 0.325732
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Wigley Bush Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.621118,
+    "lon": 0.268115
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Mascalls Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.612211,
+    "lon": 0.275557
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Warley Gap",
+   "kind": "road",
+   "map": {
+    "lat": 51.590502,
+    "lon": 0.299839
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "ref A12",
+   "kind": "road",
+   "map": {
+    "lat": 51.61094,
+    "lon": 0.266462
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Brook Street Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.60824,
+    "lon": 0.264076
+   },
+   "sources": [
+    "s1",
+    "s9",
+    "s15"
+   ],
+   "confidence": "confirmed",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Kavanaghs Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.615616,
+    "lon": 0.285994
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Great Warley Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.592902,
+    "lon": 0.284586
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Seven Arches Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.618221,
+    "lon": 0.309761
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Hartswood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.613068,
+    "lon": 0.31095
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Shenfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.621392,
+    "lon": 0.305794
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Western Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.619762,
+    "lon": 0.29741
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Ongar Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.621935,
+    "lon": 0.305101
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Bird Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.586269,
+    "lon": 0.300559
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Eagle Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.600111,
+    "lon": 0.298373
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Clive Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.598451,
+    "lon": 0.298447
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Nag's Head Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.603634,
+    "lon": 0.267713
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.617945,
+    "lon": 0.292956
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Nags Head Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.600545,
+    "lon": 0.261028
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Pastoral Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.608251,
+    "lon": 0.291017
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Vaughan Williams Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.60413,
+    "lon": 0.28515
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Norman Crescent",
+   "kind": "road",
+   "sources": [
+    "s12"
+   ],
+   "confidence": "likely",
+   "note": "Named in a video title only; not on the 12 recorded traces near the centre."
+  },
+  {
+   "name": "A127",
+   "kind": "road",
+   "sources": [
+    "s19"
+   ],
+   "confidence": "likely",
+   "note": "Named in a video title only; not on the 12 recorded traces near the centre."
+  },
+  {
+   "name": "Junction Road and Crescent Road crossroads",
+   "kind": "junction",
+   "map": {
+    "lat": 51.611878,
+    "lon": 0.295903
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 8 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Weald Road and Western Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.619762,
+    "lon": 0.29741
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "High Street lights (Kings Road, High Street and Weald Road)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.619294,
+    "lon": 0.297877
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 5 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Queen's Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.615939,
+    "lon": 0.299824
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 10 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Warley Hill and Junction Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.609693,
+    "lon": 0.29856
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 11 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "The Drive mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.605503,
+    "lon": 0.296112
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 8 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Warley Hill, Warley Road, Eagle Way and Mascalls Lane crossroads",
+   "kind": "junction",
+   "map": {
+    "lat": 51.601258,
+    "lon": 0.292355
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 7 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Eagle Way and Clive Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.600108,
+    "lon": 0.298372
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 2 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Clive Road and Warley Gap",
+   "kind": "junction",
+   "map": {
+    "lat": 51.59859,
+    "lon": 0.298097
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 3 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Warley Gap and Warley Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.599587,
+    "lon": 0.290301
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 7 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Woodman Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.609247,
+    "lon": 0.310809
+   }
+  },
+  {
+   "name": "Running Waters",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.610883,
+    "lon": 0.327933
+   }
+  },
+  {
+   "name": "Pondfield Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.613902,
+    "lon": 0.334147
+   }
+  },
+  {
+   "name": "William Hunter Way",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.62064,
+    "lon": 0.298553
+   }
+  },
+  {
+   "name": "Hanging Hill Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.615082,
+    "lon": 0.33502
+   }
+  },
+  {
+   "name": "Dark Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.606784,
+    "lon": 0.279486
+   }
+  },
+  {
+   "name": "The Drive",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.600006,
+    "lon": 0.300064
+   }
+  },
+  {
+   "name": "Wilson's Corner",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "Brentwood Bypass",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.634224,
+    "lon": 0.304016
+   }
+  },
+  {
+   "name": "Childerditch Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.600076,
+    "lon": 0.310989
+   }
+  },
+  {
+   "name": "Home Farm Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.594061,
+    "lon": 0.314562
+   }
+  },
+  {
+   "name": "Magpie Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.59094,
+    "lon": 0.311946
+   }
+  },
+  {
+   "name": "The Avenue",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.610315,
+    "lon": 0.324477
+   }
+  },
+  {
+   "name": "Weald Park Way",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.622539,
+    "lon": 0.272245
+   }
+  },
+  {
+   "name": "Western Avenue",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.622813,
+    "lon": 0.30017
+   }
+  },
+  {
+   "name": "Sandpit Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.632056,
+    "lon": 0.279117
+   }
+  },
+  {
+   "name": "Doddinghurst Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.626116,
+    "lon": 0.299549
+   }
+  },
+  {
+   "name": "Honeypot Lane",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 12 recorded traces (s1).",
+   "map": {
+    "lat": 51.615794,
+    "lon": 0.286566
+   }
+  },
+  {
+   "name": "Western Road, North Road and Western Avenue mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.622813,
+    "lon": 0.30017
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 1 of the 12 recorded traces (s1)."
+  },
+  {
+   "name": "William Hunter Way zebra crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.620964,
+    "lon": 0.301912
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 1 of the 12 recorded traces (s1)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "1 confirmed and 50 likely roads, 12 likely junctions and crossings, from the 12 recorded traces (a road or junction on one trace counts as named by one source: likely)."
+}

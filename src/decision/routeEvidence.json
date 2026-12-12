@@ -752,5 +752,57 @@
    "griffin-return",
    "smeaton-right"
   ]
+ },
+ "brentwood-3": {
+  "share": 0.85,
+  "known": 8,
+  "challenges": [
+   "crescent-emerge",
+   "western-mini",
+   "north-road-pull-up",
+   "north-road-move-off",
+   "hunter-zebra",
+   "weald-crossing",
+   "queens-roundabout",
+   "junction-road-right"
+  ]
+ },
+ "brentwood-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "warley-hill-emerge",
+   "drive-mini",
+   "eagle-way-left",
+   "clive-road-right",
+   "warley-road-emerge",
+   "junction-road-left"
+  ]
+ },
+ "cardiff-llanishen-3": {
+  "share": 0.99,
+  "known": 8,
+  "challenges": [
+   "lambourne-emerge",
+   "avenue-emerge",
+   "heol-hir-roundabout",
+   "fidlas-pull-up",
+   "fidlas-move-off",
+   "avenue-crossing",
+   "parc-left",
+   "lambourne-left"
+  ]
+ },
+ "cardiff-llanishen-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "lambourne-emerge",
+   "morrisons-roundabout",
+   "thornhill-zebra",
+   "deri-emerge",
+   "beulah-roundabout",
+   "lambourne-right"
+  ]
  }
 }
