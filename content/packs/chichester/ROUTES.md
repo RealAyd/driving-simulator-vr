@@ -110,7 +110,9 @@ spacing met; mix note: no lights, crossing, mini-roundabout, emerging left or ri
 
 ### Drives
 
-DRIVES-1
+`CENTRE=chichester ROUTES=chichester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1800000`:
+6 of 6 passed (12 December, 1275 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Route 2: Westhampnett Road and Oving Road (scene `chichester-route-2`, 11.3 km)
 

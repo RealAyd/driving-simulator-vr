@@ -73,7 +73,20 @@ engine draws. Things to know here:
 `CENTRE=chichester ROUTES=chichester-N npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1800000`
 (results in `ROUTES.md`).
 
-TUNING
+What the drives changed on route 1 (each a fix to the route's own file, none to the engine):
+
+- **The start** is the scene's spawn point on the east service way: a start a few metres off it began on the pavement.
+- **The service way's mouth**: the line is moved 1.2 m right over its last 30 m, or the car's corner crossed the kerb.
+- **The Barnfield Drive roundabout** on Westhampnett Road is small (ring radius 9 m): the line is moved 0.8 m right at its
+  exit, between the outer kerb and the bollard on the splitter island's nose.
+- **Portfield Way**: the planned line moves to the right-hand lane for the third exit while still on the single-lane
+  approach; six staggered 0.5 m moves to the left keep it in that lane until the road widens.
+- **The green car at Portfield** (challenge 5) is set going as the car leaves the Westhampnett Road roundabout, so it is
+  at its mark with or without Skip ahead.
+- **The A27 slip node at Western Road**: the off-slip, the on-slip and Western Road meet at one point; with background
+  traffic a car heading for the on-slip met the learner there face to face. Challenge 6 keeps traffic out of a 22 m
+  circle round that point.
+- **Route 1's pull-up** is moved 0.5 m to the kerb over its last 20 m.
 
 ## Still to do
 
