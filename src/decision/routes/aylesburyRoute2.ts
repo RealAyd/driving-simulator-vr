@@ -64,7 +64,8 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-607.0,-748.6],[-618.8,-729.5],[-626.2,-670.7],[-468.7,-512.2],[-259.6,-419.8],[-144.7,-289.8],[-219.6,-19.8],[-119.7,570.2],[120.0,700.2],[359.8,288.2],[229.9,210.2],[-119.7,570.2],[-219.6,-19.8],[-259.6,-419.8],[-468.7,-512.2],[-581.9,-643.9],[-618.8,-729.5],[-666.8,-774.2]]),
   actors:[
     {id:'brunel-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BRUNEL_CAR)},
-    {id:'griffin-car',name:'yellow car',colour:'#eab308',speed:8,path:pts(GRIFFIN_CAR)},
+    // (Shown waiting at Coldharbour Way south's give way line, then pulling out round the roundabout.)
+    {id:'griffin-car',name:'yellow car',colour:'#eab308',speed:8,waits:true,path:pts(GRIFFIN_CAR)},
     // Along Coldharbour Way from behind the car at the kerb, out round it, and on south.
     {id:'van',name:'white van',colour:'#f3f4f6',speed:9,path:pts(VAN)},
     // On the crossing over Oxford Road at the Fowler Road lights, from the pavement on the car's left to the island.
@@ -148,12 +149,17 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Coldharbour Way at the Griffin Lane roundabout, third exit, Coldharbour Way south',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-229.5,-401.8),
-      // (Set going as the car comes along Coldharbour Way, so it comes round whatever held the car up on the way.)
+      // (Set going at the direction, waiting at its give way line and paced to pull out as the car reaches its own: set
+      // going on the move from further back, it was past its point when the car, held up by traffic, reached the line.)
       starts:[{actor:'griffin-car',at:p(-229.5,-401.8),delay:0}],
       endAt:p(-143.2,-358.6),
-      // The entry, the roundabout's south and west sides, where the yellow car comes round from Coldharbour Way south,
-      // that way in, and Griffin Lane, where it goes.
-      quiet:[{x:-150,z:-388,radius:24},{x:-138,z:-330,radius:24},{x:-110,z:-396,radius:16}],
+      // The entry, the roundabout, Coldharbour Way south, where the yellow car comes from (and its way in), and Griffin
+      // Lane, where it goes.
+      // (Kept to until the pull-up's direction: with traffic, a car standing by the Keen Close roundabout touched the
+      // car going by.)
+      quietUntil:p(-176.2,-97.1),
+      // And Coldharbour Way on south through the Keen Close roundabout.
+      quiet:[{x:-150,z:-388,radius:27},{x:-138,z:-330,radius:26},{x:-136,z:-298,radius:20},{x:-110,z:-396,radius:16},{x:-139,z:-196,radius:26},{x:-150,z:-155,radius:22},{x:-165,z:-120,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-193.5,-393.1)},frame:{yaw:0,pitch:22},state:'On Coldharbour Way, the roundabout ahead, in the right-hand lane.'},
         line:{pause:{kind:'stop',at:p(-170.4,-396.7)},when:{actor:'griffin-car',at:p(-160.9,-377.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
@@ -331,8 +337,11 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (The whole set held green but for the crossing's red: the crossing is mapped as part of the junction's set.)
       lights:p(444.4,356.3),lightsAll:true,
       endAt:p(449.5,325.1),
-      // The crossing, the approach to it, and Fowler Road past the lights.
-      quiet:[{x:448,z:353,radius:18},{x:425,z:370,radius:18},{x:452,z:328,radius:18}],
+      // (Kept to until the car is back on Fowler Road: with traffic, cars met it face to face on Rowland Way, a narrow
+      // residential loop, and touched it.)
+      quietUntil:p(397.1,308.4),
+      // The crossing, the approach to it, and Fowler Road past the lights; and Rowland Way all the way round.
+      quiet:[{x:448,z:353,radius:18},{x:425,z:370,radius:18},{x:452,z:328,radius:18},{x:279.0,z:255.5,radius:45},{x:217.9,z:204.1,radius:45},{x:158.2,z:178.3,radius:45},{x:104.1,z:237.1,radius:45},{x:53.7,z:299.1,radius:45},{x:9.7,z:364.8,radius:45},{x:18.1,z:443.1,radius:45},{x:63.5,z:506.7,radius:45},{x:141.2,z:514.8,radius:45},{x:197.0,z:459.8,radius:45},{x:256.8,z:407.5,radius:45},{x:328.9,z:374.1,radius:45},{x:374.9,z:310.1,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(418.8,375.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph, in the left-hand lane.'},
         line:{pause:{kind:'stop',at:p(439.3,358.4)},lights:'red',when:{actor:'oxford-pedestrian',at:p(447.2,351.1)},frame:{yaw:0,pitch:30},
@@ -403,8 +412,12 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'churchill-car',at:p(397.1,308.4),delay:0}],
       lights:p(459.7,322.1),
       endAt:p(460.5,356.2),
-      // The crossroads, Churchill Avenue, where the silver car comes from, and Fowler Road, where it goes.
-      quiet:[{x:470,z:338,radius:22},{x:512,z:370,radius:26},{x:440,z:318,radius:16}],
+      // (Kept to until the car is near the Oxford Road roundabout: with traffic, a car backing up for the car on Oxford
+      // Road held it up for 36 s before the Thame Road South roundabout.)
+      quietUntil:p(72.3,738.2),
+      // The crossroads, Churchill Avenue, where the silver car comes from, and Fowler Road, where it goes; and Oxford
+      // Road back to the Coldharbour Way roundabout.
+      quiet:[{x:470,z:338,radius:22},{x:512,z:370,radius:26},{x:440,z:318,radius:16},{x:435.6,z:372.8,radius:35},{x:360.7,z:422.4,radius:35},{x:285.8,z:472.4,radius:35},{x:212.9,z:524.8,radius:35},{x:179.6,z:604.5,radius:35},{x:223.3,z:669.0,radius:35},{x:138.6,z:693.5,radius:35},{x:64.3,z:744.1,radius:35},{x:206,z:654,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(426.6,313.6)},frame:{yaw:0,pitch:20},state:'On Fowler Road, the lights ahead at green.'},
         centre:{pause:{kind:'stop',at:p(474.3,332.4)},when:{actor:'churchill-car',at:p(498.4,363.2)},frame:{yaw:0,pitch:32},
@@ -471,7 +484,11 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-12.5,783.1),
       // The entry, the roundabout's north and east sides, where the black car comes round from Coldharbour Way, that way
       // in, and Oxford Road south-west, where it goes.
-      quiet:[{x:11,z:792,radius:32},{x:-20,z:735,radius:26},{x:-35,z:842,radius:18}],
+      // (Kept to until the last direction: with traffic, a bus and the car each waited for the other for 46 s on
+      // Coldharbour Way west of the Griffin Lane roundabout.)
+      quietUntil:p(-583.7,-643.5),
+      // And Coldharbour Way from the Griffin Lane roundabout west to the Trenchard Street roundabout.
+      quiet:[{x:11,z:792,radius:32},{x:-20,z:735,radius:26},{x:-35,z:842,radius:18},{x:-150,z:-388,radius:28},{x:-200,z:-395,radius:24},{x:-260,z:-412,radius:24},{x:-320,z:-428,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(51.2,759.1)},frame:{yaw:0,pitch:22},state:'On Oxford Road, the roundabout ahead, in the right-hand lane.'},
         line:{pause:{kind:'stop',at:p(38.0,778.3)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},

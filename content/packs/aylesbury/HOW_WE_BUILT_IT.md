@@ -89,6 +89,11 @@ and cut to length. Things to know here:
 | Route 1: at the crossing on Bicester Road the car stopped at the red light 1.4 m short of the stop point set for it, so the drive waited there for good | The stop point moved back to where the car stops (5.5 m before the stop line); the same on route 2's lights |
 | Route 1 (first build): out of the Trenchard Street roundabout into Smeaton Close the car clipped the bollard on the island at Smeaton Close's mouth; moved left, it touched the kerb on the other side; moved right, the bollard again | The route comes back by the Brunel Road roundabout and Smeaton Close's arm instead (challenge 8 now there) |
 | Route 1 (first build): the blue car coming round the Trenchard Street roundabout passed 1.8 m from the car waiting at the line | Gone with that challenge |
+| Route 2, with traffic (patterns 4 and 14): cars met the car face to face on Rowland Way, a narrow residential loop, and touched it | Rowland Way kept clear of traffic until the car is back on Fowler Road (challenge 5's `quiet` and `quietUntil`) |
+| Route 2, with traffic: a car backing up for the car on Oxford Road held it up for 36 s before the Thame Road South roundabout | Oxford Road back to the Coldharbour Way roundabout kept clear (challenge 6's `quiet` and `quietUntil`) |
+| Route 2, with traffic (pattern 14): held up on Coldharbour Way, the car reached the Griffin Lane roundabout after the yellow car had passed its point | The yellow car shown waiting at Coldharbour Way south's give way line and pulling out, paced to the car (`waits`), and the roundabout's approaches kept clearer |
+| Route 2, with traffic (pattern 14): a car standing by the Keen Close roundabout touched the car going by | Coldharbour Way through the Keen Close roundabout kept clear until the pull-up (challenge 2's `quiet` and `quietUntil`) |
+| Route 2, with traffic (pattern 14): coming back, a bus and the car each waited for the other for 46 s west of the Griffin Lane roundabout | Coldharbour Way from there to the Trenchard Street roundabout kept clear until the last direction (challenge 7's `quiet` and `quietUntil`) |
 
 ## Still to do
 
