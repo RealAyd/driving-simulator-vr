@@ -67,9 +67,13 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     // the main carriageway as a side road, and the plan would cut across the island between them).
     {from:p(657.1,650.9),to:p(657.1,650.9),left:-4.6},
     // Innova Way westbound, before the left turn: out round the car parked at the left-hand kerb.
-    {from:p(1280.1,-1401),to:p(1250.8,-1402.9),left:-.7},
-    // Right from Innova Way into the road down to Solar Way: wider of the inside corner's kerb.
-    {from:p(1216.7,-1416),to:p(1225.5,-1423.4),left:-.6}],
+    {from:p(1280.1,-1401),to:p(1259.5,-1402.9),left:-.7},
+    // Innova Way at Solar Way: clear of the splitter island's bollard on Innova Way.
+    {from:p(1248,-1403),to:p(1240,-1404),left:.4},
+    // Right into Solar Way, between the corner's kerb and the bollard on Solar Way's splitter island, then kept to the
+    // left of its lane past the bollard.
+    {from:p(1216.7,-1416),to:p(1221.6,-1418),left:-.8},
+    {from:p(1225.6,-1421.1),to:p(1225.7,-1432),left:.8}],
   actors:[
     {id:'leave-car',name:'white van',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
