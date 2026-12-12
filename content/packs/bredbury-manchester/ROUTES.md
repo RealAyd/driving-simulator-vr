@@ -48,6 +48,12 @@ site.*
 
 ## Route 1: Ashton Road and Stockport Road West (scene `bredbury-manchester-route-1`, 4.6 km)
 
+**Evidence bar (from 12 December 2026): not met, 71% on confirmed or likely roads (at least 80%).** 4 of 8
+challenges are at known junctions. What is not on evidence: The Broadway, Kingsway and Vernon Road, the quiet streets
+chosen for the pull-up (946 m), and the test centre's own site roads (262 m). No source names them. Meeting the bar would
+mean moving the pull-up on to a confirmed road (Stockport Road West or George Lane) and rebuilding the route. The owner
+decides.
+
 East and south: left out of the test centre on to Lingard Lane, right at the Ashton Road lights, south through the
 Bredbury Interchange's north roundabout (first exit), left at the Stockport Road West lights, east along Stockport Road
 West, right at the Lower Bents Lane lights, Lower Bents Lane, Kingsway, Highfield Park Road and Vernon Road, north up The
@@ -116,6 +122,12 @@ the reservation short of the junction, or round right turns round its tip. The t
 use Ashton Road.
 
 ## Route 2: Brinnington (scene `bredbury-manchester-route-2`, 2.2 km)
+
+**Evidence bar (from 12 December 2026): not met, 68% on confirmed or likely roads (at least 80%).** 4 of 8
+challenges are at known junctions. What is not on evidence: Exeter Road, Truro Avenue and Northumberland Road, the
+Brinnington estate streets for the pull-up and the Northumberland Road lights (424 m), and the test centre's own site
+roads (261 m). No source names them. Meeting the bar would mean moving the pull-up on to Brindale Road or Carrington Road
+(confirmed) and rebuilding the route. The owner decides.
 
 West, where route 1 goes east: right out of the test centre on to Lingard Lane, west over the M60, ahead at the Essex
 Road mini-roundabout, the Brinnington Road mini-roundabout (first exit), south down Brinnington Road, ahead at the

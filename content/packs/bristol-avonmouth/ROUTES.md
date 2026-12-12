@@ -116,6 +116,12 @@ moving off in Shirehampton).
 
 ## Route 2: Saint Andrews Road and the Avonmouth roundabouts (scene `bristol-avonmouth-route-2`, 7.9 km)
 
+**Evidence bar (from 12 December 2026): not met, 3 of 8 challenges at known junctions (at least 4).** 80% of the
+length is on confirmed or likely roads. The Cabot Park roundabout, the Avonmouth Road mini-roundabout, the pull-up and
+moving off are at junctions no source names. The sources in point 1 were assessed again: the instructor pages and video
+titles name the St Andrews, St Brendans and Portway roundabouts and Merebank Road, but no other junction on this route.
+The owner decides whether it stays.
+
 North-east, then west and south: left out of the test centre on to Merebank Road, all the way round the Cabot Park
 roundabout (fourth exit) and back down Merebank Road, right on to Kings Weston Lane, west to the Saint Andrews Road lights,
 left and south down Saint Andrews Road, through the St Andrews roundabout and McLaren Road, left at the Avonmouth Road
