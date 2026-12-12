@@ -46,7 +46,7 @@ with their requests counted there. Loughborough and West Wickham were asked for 
 | 15 | Wolverhampton | 1 | 0 | 5 | 11719 | queued |
 | 16 | Knaresborough | 1 | 0 | 5 | 5305 | queued |
 | 17 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
-| 18 | Swindon | 1 | 0 | 3.5 | 9470 | queued |
+| 18 | Swindon | 1 | 0 | 3.5 | 9470 | built (11 December) |
 | 19 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | queued |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
