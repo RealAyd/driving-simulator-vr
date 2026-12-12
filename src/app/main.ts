@@ -29,7 +29,7 @@ import {Visits} from './visits';
 import {PeopleRenderer} from '../world/peopleMesh';
 import {AnimatedPeople} from '../world/animatedPeople';
 import {BusStopBoarding} from '../world/boarding';
-import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions} from '../world/weather';
+import {Weather,conditionsFrom,conditionsFromName,conditionsName,type Conditions,type TimeOfDay} from '../world/weather';
 import type {Lamp} from '../world/streetscape';
 import {junctionMouths,mouthPoint} from '../world/junctionControls';
 import {layoutSignage,type SignPlan} from '../world/signage';
@@ -61,6 +61,7 @@ import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
 import {placeToGeo,type Geo} from '../preview/geo';
+import {initStreetPhoto} from '../ui/streetPhoto';
 import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
 import {chapterPage,deepLinkPath,focusOf,nextRoute,resolveDeepLink,type DeepLink} from './deepLink';
 import {showRecentToast} from '../access/recent';
@@ -91,7 +92,7 @@ import {TILT_SENSITIVITY,TiltSteering,isLandscape,type TiltPermission} from '../
 import {ScenarioRunner,type Outcome} from '../scenarios/scenarioRunner';
 import {ZoneTracker} from '../scenarios/zones';
 import {openAttemptStore} from '../storage/attempts';
-import {Hud} from '../ui/hud';
+import {Hud,setText} from '../ui/hud';
 import {renderResults} from '../ui/results';
 import {applyTextSize,loadTextSize,openGlossary} from '../ui/glossary';
 import {inApp} from './inApp';
@@ -147,8 +148,10 @@ import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFu
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
+import {challengeEvidence,evidenceLine} from '../decision/evidence';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
+import {distanceText,featureAhead,featureLabel,featureSources,percentDone,routeFeatures,type RouteFeature} from '../decision/lookAhead';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
 
@@ -345,6 +348,12 @@ export async function boot():Promise<void>{
   let streetLamps:readonly Lamp[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{if(conditionsCar)weather.apply(conditions,streetLamps,conditionsCar)};
+  /** The driver's choice of conditions (Settings, or the light on the Pause menu), kept on this device. */
+  const chooseConditions=(name:string)=>{
+    conditions=conditionsFromName(name);
+    try{localStorage.setItem(CONDITIONS_KEY,name)}catch{/* this visit only */}
+    applyConditions();showConditions();showCredit();
+  };
   /** By day; rain from the forecast for this hour there (dry when it cannot be had). */
   const followWeather=async(at:{lat:number;lon:number})=>{
     weatherAt=at;
@@ -558,6 +567,8 @@ export async function boot():Promise<void>{
    * scene is held still for a decision, and how it went once finished. */
   /** The junctions of the place a decision test drives (the car gives way at each it drives through). */
   let decisionJunctions:Array<{x:number;z:number;radius:number}>=[];
+  /** What the drive comes to along its way (roundabouts, lights, crossings, junctions), for the Coming up chip. */
+  let aheadFeatures:RouteFeature[]=[];
   let decision:{route:DecisionRoute;scenarioId:string;runner:DecisionRunner;practice:number|null;frozen:boolean;result:DecisionRunResult|null}|null=null;
   let steeringMode:SteeringMode=quality.id==='phone'?'assist':'buttons';
   const tilt=new TiltSteering();
@@ -1330,6 +1341,7 @@ export async function boot():Promise<void>{
   // Paid access (where hosted with the accounts service): each drive started uses one session.
   setUpTheme(byId<HTMLButtonElement>('theme-toggle'));
   const paidAccess=new Access();
+  const refreshStreetPhoto=initStreetPhoto({on:()=>paidAccess.streetPhotosOn,where:()=>{const o=placeOrigin.get(place.id);if(!o||!vehicle)return null;const p=vehicle.pose,g=placeToGeo(o,p.position.x,p.position.z);return {...g,heading:p.heading}}});
   paidAccess.onSignIn=()=>visits.signedIn();
   /** The drive whose session is in use (its result is reported when it ends). */
   let paidDrive:PaidDrive|null=null;
@@ -2018,9 +2030,7 @@ export async function boot():Promise<void>{
       try{localStorage.removeItem(CONDITIONS_KEY)}catch{/* nothing kept */}
       void followWeather(weatherAt);return;
     }
-    conditions=conditionsFromName(r.value);
-    try{localStorage.setItem(CONDITIONS_KEY,r.value)}catch{/* this visit only */}
-    applyConditions();showCredit();
+    chooseConditions(r.value);
   });
   showConditions();
   // Choosing tilt only shows the panel; access is asked by the Enable tilt button.
@@ -2180,9 +2190,6 @@ export async function boot():Promise<void>{
     t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ME_ICON[icon]}</svg>`;
     return t;
   };
-  /** Where learners review Driving Practice (the owner's store pages). */
-  const REVIEW={ios:'https://apps.apple.com/gb/app/driving-practice/id6785455287?action=write-review',
-    android:'https://play.google.com/store/apps/details?id=live.drivingpractice.app&showAllReviews=true'};
   let shareNote='';
   const shareApp=async()=>{
     const url=`${location.origin}${location.pathname}`;
@@ -2204,11 +2211,8 @@ export async function boot():Promise<void>{
     if(gate&&paidAccess.boardOn)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
     if(gate)add('invite','#34d399','Invite a friend','You both get 2 free drives',()=>paidAccess.invite(),'me-invite');
     add('share','#f472b6','Share Driving Practice',shareNote,()=>void shareApp(),'me-share');
-    // Leave a review: the store for this phone; on a computer, both.
-    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
-    const open=(url:string)=>()=>window.open(url,'_blank','noopener');
-    if(ios||!android)add('review','#facc15',android||ios?'Leave a review':'Review on the App Store','',open(REVIEW.ios),'me-review-ios');
-    if(android||!ios)add('review','#facc15',android||ios?'Leave a review':'Review on Google Play','',open(REVIEW.android),'me-review-android');
+    // Leave a review: thumbs up goes on to the store, thumbs down asks what is lacking (rate.html).
+    add('review','#facc15','Leave a review','',()=>window.open('rate.html?from=me','_blank','noopener'),'me-review');
     add('feedback','#fbbf24','Send feedback','',()=>window.open('support.html?category=suggestion','_blank','noopener'),'me-feedback');
     byId('me-rows').replaceChildren(...rows);
   }
@@ -2293,7 +2297,7 @@ export async function boot():Promise<void>{
     byId('exercise-detail').hidden=!chosen;
     const lessons=!!chosen&&!!entry?.lesson&&chosen.scenario===entry.lesson;
     lessonList.hidden=!lessons;lessonBack.hidden=true;byId('exercise-briefing').hidden=false;
-    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('exercise-back').textContent='← All exercises';
+    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('route-evidence').hidden=true;byId('exercise-back').textContent='← All exercises';
     // Ready to start: a sheet over the scene. What to drive here, where a place has more than one (lesson, free, test).
     byId('screen-start').classList.toggle('sheet',!!chosen);
     byId('exercise-briefing').classList.remove('open');
@@ -2676,7 +2680,7 @@ export async function boot():Promise<void>{
       // (A prebuilt scene gives its origin in its description.)
       const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
       const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin)}
+      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
       events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
       areaStatus.textContent='';
       showExercise(l.id);
@@ -2705,6 +2709,7 @@ export async function boot():Promise<void>{
     if(asked)decisionJunctions=junctionDiscs(place);
     runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
     decision=asked&&path?{route:asked,scenarioId:scenario.id,runner:new DecisionRunner(asked,path,vehicle.params,decisionScene),practice:null,frozen:false,result:null}:null;
+    aheadFeatures=decision&&path?routeFeatures(path,featureSources(place,path,runtime.trafficSignals?.stops??[])):[];
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)
@@ -2776,6 +2781,7 @@ export async function boot():Promise<void>{
     if(!session.to('paused'))return;
     // (Staging admins: Start at, on a Scenarios run only.)
     byId('pause-from').hidden=!(decision&&runtime?.scenario.id===decision.scenarioId&&document.body.classList.contains('staging-admin')&&byId('pause-from').childElementCount);
+    showPauseDrive();
     examinerVoice.stop();
     controlsPanel.open(false);
     clock.pause();
@@ -2991,10 +2997,44 @@ export async function boot():Promise<void>{
   // drive goes back to the view chosen.
   const DECISION_VIEW_KEY='dp-decision-view';
   let decisionBehind=(()=>{try{return localStorage.getItem(DECISION_VIEW_KEY)!=='seat'}catch{return true}})();
+  const keepDecisionView=(on:boolean)=>{decisionBehind=on;try{localStorage.setItem(DECISION_VIEW_KEY,on?'behind':'seat')}catch{/* this visit only */}};
   const toggleView=()=>{
     if(decision?.frozen)return;
     setBehind(!behind);
-    if(decision){decisionBehind=behind;try{localStorage.setItem(DECISION_VIEW_KEY,behind?'behind':'seat')}catch{/* this visit only */}}
+    if(decision)keepDecisionView(behind);
+  };
+  // ---- The Pause menu on a Scenarios drive: the view (the camera button's choice) and the light (Settings' conditions) ----
+  const onDecisionDrive=()=>!!decision&&runtime?.scenario.id===decision.scenarioId;
+  const showPauseDrive=()=>{
+    const on=onDecisionDrive();
+    byId('pause-drive').hidden=!on;
+    setText(byId('end-button'),on?'End drive':'Exit exercise');
+    if(!on)return;
+    for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-seat]'))b.setAttribute('aria-pressed',String((b.dataset.seat==='behind')===decisionBehind));
+    for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-light]'))b.setAttribute('aria-pressed',String(b.dataset.light===conditions.time));
+  };
+  for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-seat]'))b.addEventListener('click',()=>{
+    if(!onDecisionDrive())return;
+    const on=b.dataset.seat==='behind';
+    keepDecisionView(on);
+    // (At a decision its own picture stays: the view chosen comes back when the drive goes on.)
+    if(!decision?.frozen&&!viewer.active&&behind!==on)setBehind(on);
+    showPauseDrive();
+  });
+  for(const b of document.querySelectorAll<HTMLElement>('#pause-drive [data-light]'))b.addEventListener('click',()=>{
+    const time=b.dataset.light as TimeOfDay;
+    // (Rain kept by day or night; there is no dusk in the rain.)
+    chooseConditions(conditionsName({time,rain:time!=='dusk'&&conditions.rain}));
+    showPauseDrive();
+  });
+  /** The Coming up chip and how far through the drive, on a Scenarios drive (every frame: the page changes only when they do). */
+  const showAhead=()=>{
+    if(!decision||!onDecisionDrive()){hud.setAhead(null);hud.setProgress(null);return}
+    const at=decision.runner.along;
+    hud.setProgress(percentDone(at.s,at.from,at.to));
+    const next=featureAhead(aheadFeatures,at.s),stop=next?.feature.stop;
+    const light=stop?runtime?.trafficSignals?.stops.find(st=>st.id===stop)?.state??null:null;
+    hud.setAhead(next?featureLabel(next.feature.kind):null,next?distanceText(next.metres):'',light);
   };
   behindButton.addEventListener('click',()=>{if(session.state==='running'&&!viewer.active)toggleView()});
   const raisedView=()=>{if(!viewer.active&&!xr.active)setBehind(true)};
@@ -3180,7 +3220,7 @@ export async function boot():Promise<void>{
       if(at){
         decisionFrame=at.place.frame;
         showFrame(at.place.frame);
-        decisionPanel.show(at,decision?.practice!==null);
+        decisionPanel.show(at,decision?.practice!==null,decision?challengeEvidence(decision.route.id,at.challenge.id):null);
         // (The lane and signal are chosen looking down on the approach; the stage's own picture comes after.)
         if(decisionPanel.asked)showFrame(COMMIT_FRAME);
         // (The first decision: a short tour of the panel and the picture.)
@@ -3213,6 +3253,12 @@ export async function boot():Promise<void>{
     });
     startFromRow.replaceChildren(...buttons(i=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()}));
     pauseFromRow.replaceChildren(...buttons(i=>{if(!decision)return;startFrom=i;decision.practice=null;byId<HTMLButtonElement>('restart-button').click()}));
+  };
+  /** On the start sheet: how much of the route is on known test roads (nothing for a route without an evidence file). */
+  const showEvidence=(route:DecisionRoute|null)=>{
+    const line=route?evidenceLine(route.id,route.challenges.length):null;
+    byId('route-evidence').hidden=!line;
+    byId('route-evidence-line').textContent=line??'';
   };
   /** The car where the test (or the challenge practised) starts, and the runner going. */
   const beginDecision=()=>{
@@ -3297,7 +3343,7 @@ export async function boot():Promise<void>{
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
     if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    showStartFrom(id?route:null);
+    showStartFrom(id?route:null);showEvidence(id?route:null);
     if(id&&tilesWanted)void startBackdrop(route);
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{
@@ -3537,6 +3583,7 @@ export async function boot():Promise<void>{
         {x:pose.position.x,z:pose.position.z,heading:pose.heading},vehicle.indicators.isLit(clock.time));
     }
     hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,vehicle.indicators.isLit(clock.time),engine.getFps());
+    showAhead();
     // Phones: as sharp a picture as the phone can draw at a steady frame rate (renderScale.ts).
     if(sharpness&&session.state==='running'&&!viewer.active){const level=sharpness.update(dt,engine.getFps());if(level!==null)setSharpness(level)}
     if(viewerSharpness&&viewer.active){const level=viewerSharpness.update(dt,engine.getFps());if(level!==null){setSharpness(level);viewer.layout()}}
@@ -3589,6 +3636,14 @@ export async function boot():Promise<void>{
     /** Diagnostics (scenario captures): open a scene built in advance (public/scenes/<id>.json.gz, named `label`). */
     /** A decision test route (src/decision/routes), opened ready to start; and how it is going. */
     openDecision:(id:string)=>{const r=DECISION_ROUTES.find(x=>x.id===id);return r?openDecision(r):Promise.resolve()},
+    /** On a Scenarios drive: what is coming up (as the chip shows it, with the stop line whose light it shows), how
+     * far through the drive, and every feature found along its way. */
+    ahead:()=>{
+      if(!decision)return null;
+      const at=decision.runner.along,next=featureAhead(aheadFeatures,at.s);
+      return {s:at.s,from:at.from,to:at.to,next:next?{kind:next.feature.kind,stop:next.feature.stop??null,metres:next.metres}:null,
+        features:aheadFeatures.map(f=>({kind:f.kind,s:Math.round(f.s),stop:f.stop??null}))};
+    },
     /** Diagnostics: one challenge of the decision test being driven, practised on its own from a little before it
      * (choosing its camera, or checking it, without driving the route to it). */
     /** One challenge on its own, by its place in the route or its id ("wilsons-corner"). */

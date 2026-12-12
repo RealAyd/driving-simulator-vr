@@ -1,0 +1,1299 @@
+{
+ "centre": "Leicester (Wigston)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.583734,
+  "lon": -1.140518
+ },
+ "address_checked": "2026-12-12 (gov.uk); site checked on satellite imagery 2026-12-12",
+ "address": "Tigers Road, off Saffron Road, South Wigston, Leicester LE18 4WS",
+ "address_note": "gov.uk's Find a driving test centre (searched for LE18 4WS on 12 December 2026) lists Leicester (Wigston) at Tigers Road, off Saffron Road, South Wigston, Leicester LE18 4WS, for car, motorcycle module 1 and 2, ADI part 2 and part 3 tests, with wheelchair access, and a map pin at 52.583734, -1.140518. routepov.com's centre page gives the same address. postcodes.io puts LE18 4WS at 52.583956, -1.141193, the position given (52.58396, -1.14119): 50 m north-west of gov.uk's pin, on the same site. OpenStreetMap does not tag the centre; Tigers Road (way 204280649) runs west from the Saffron Road mini-roundabout (node 2142946143) past business units. gov.uk's pin falls on a car park on the north side of Tigers Road, beside the service road into it (way 204280642, off Tigers Road at node 2142946506, 52.583557, -1.140256), with a long building on its north side (satellite imagery, Esri World Imagery, viewed, not kept). Every published list (s2) starts 'DTC Tigers Rd ... Saffron Rd' and ends 'Tigers Rd Right DTC': coming in from Saffron Road the centre is on the right, the north side, which matches the pin. Departure: the service road out on to Tigers Road, 52.583557, -1.140256, turning left (east) to the mini-roundabout, 110 m. Return: Tigers Road from the mini-roundabout, right into the same service road. Which door, and where the cars wait, are to confirm on site: no street-level imagery could be viewed here, and the instructor videos (s3, s4) are behind YouTube's bot check.",
+ "moved_note": "Not moved: gov.uk, routepov.com and every published list give Tigers Road. myfourwheels.co.uk's Wigston page points learners at Leicester (Cannock Street), a template slip (not used).",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "routepov.com/centres/leicester-wigston (the owner's standard, point 1)",
+  "fskdriving.co.uk/test-routes/leicester-wigston and /wigston (404: no page for this centre)",
+  "YouTube: \"wigston driving test route\"",
+  "YouTube: \"south wigston driving test centre\"",
+  "YouTube: \"leicester wigston test route saffron road\""
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Leicester (Wigston), Tigers Road, off Saffron Road, South Wigston, Leicester LE18 4WS; car, motorcycle module 1 and 2, ADI part 2 and 3 tests; wheelchair access. Map pin 52.583734, -1.140518. Names no route.",
+   "names": [
+    "Tigers Road",
+    "Saffron Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/leicester-wigston",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Fifteen GPS traces recorded on real tests from the centre (5.6 to 11 miles, 14 to 27 minutes), all starting and finishing at the centre, at the current address. The centre page counts the roads they use: Saffron Road 15 of 15, Tigers Road 15, Leicester Road 14, Saffron Lane 13, St Thomas Road 9, Welford Road 8, Station Road 7, Little Glen Road 6. The individual route pages were not read (counts from the centre page only). 'Leicester Road' and 'Welford Road' are names carried by roads in both Wigston and Glen Parva/Blaby; the page does not say which.",
+   "names": [
+    "Saffron Road",
+    "Tigers Road",
+    "Leicester Road",
+    "Saffron Lane",
+    "St Thomas Road",
+    "Welford Road",
+    "Station Road",
+    "Little Glen Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk route page (the same fifteen lists are on drivingtesttips.biz: copied, counted once)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Leicestershire/Leicester-Wigston",
+   "also": [
+    "https://drivingtesttips.biz/leicester-wigston-driving-test-routes.html"
+   ],
+   "published": "undated (the lists DVSA once published, routes 1 to 15)",
+   "read_on": "2026-12-12",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Fifteen direction lists from 'DTC Tigers Rd': out to Saffron Road at its end (later lists: the mini-roundabout); north by Gloucester Crescent, Cumberland Road, Dorset Avenue, Stonesby Avenue, Trenant Road, Saffron Lane, The Fairway, Windley Road, Asquith Way and Welford Road/Leicester Road into Wigston; south and west by St Thomas Road, Little Glen Road ('2 x mini roundabout'), Leicester Road, the Blaby Bypass roundabouts, Lutterworth Road, Glenhills Way, Countesthorpe Road, Canal Street, Blaby Road and Station Road; back by Saffron Road, 'Mini roundabout left/right Tigers Rd', 'Right DTC'. Old (DVSA stopped publishing routes) but every list starts and ends at Tigers Road, the current address. Read for names and junctions only; no list copied.",
+   "names": [
+    "Tigers Road",
+    "Saffron Road",
+    "Gloucester Crescent",
+    "Cumberland Road",
+    "Dorset Avenue",
+    "Stonesby Avenue",
+    "Trenant Road",
+    "Saffron Lane",
+    "Glenbourne Road",
+    "St Thomas Road",
+    "Little Glen Road",
+    "Leicester Road",
+    "Blaby Bypass",
+    "Lutterworth Road",
+    "Glenhills Way",
+    "Countesthorpe Road",
+    "Canal Street",
+    "Blaby Road",
+    "Station Road",
+    "Welford Road",
+    "Asquith Way",
+    "Windley Road",
+    "Shackerdale Road",
+    "Aylestone Lane",
+    "Wakes Road",
+    "Long Street",
+    "Moat Street",
+    "Horsewell Lane",
+    "Launceston Road",
+    "Clifford Street",
+    "Kirkdale Road",
+    "Timber Street",
+    "Hospital Lane",
+    "Winchester Road",
+    "Western Drive",
+    "Grove Road",
+    "Brook Street",
+    "Attfield Drive",
+    "Aylestone Drive",
+    "Eastwood Road",
+    "Cheriton Road",
+    "Burnaston Road",
+    "Glenville Avenue",
+    "Cork Lane",
+    "Westview Avenue",
+    "Wigston Lane"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Drive Wizard (instructor), 'South Wigston Driving Test Routes 1 of 15' to '15 of 15', YouTube",
+   "url": "https://www.youtube.com/results?search_query=south+wigston+driving+test+routes+drive+wizard",
+   "published": "about 2020 (YouTube: '6 yr ago'); and 'Real Driving Test 2024, South Wigston, Dashcam Footage' (28 August 2024)",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "An instructor driving the fifteen published routes with commentary; titles and chapter lists read from YouTube's search page (the videos themselves are behind YouTube's bot check here). 1 of 15 (eMXc8UI_dSw): leaving the test centre 0:00, Dorset Avenue 1:33, a 'Stokes Avenue' junction 3:48, Asquith Way right turn 7:07, Welford Road 8:40, roundabout 11:51, Wigston town centre 14:02, Horsewell Lane 17:38, Station Road and South Wigston 21:31, return 26:21. 2 of 15 (txmGqYWZpTw): Saffron Road 0:29, Countesthorpe Road 2:34, Timber Street, Canal Street, Foston Road, Rosebank Road, Skye Way, Scotland Way, Church Street, Station Road, Winchester Road, Western Drive, Lutterworth Road 17:20, Blaby Bypass 19:08, Grove Road, Leicester Road 22:22, Little Glen Road 25:10, Tigers Road 29:35. 3 of 15 (r-2rWLmqKdw): Little Glen Road 2:58, Leicester Road 6:24, Glenville Avenue, Cork Lane, Westview Avenue, Lutterworth Road, Glenhills Way 13:06, Aylestone Drive, Cheriton Road, Eastwood Road, Burnaston Road, Saffron Lane 18:55, The Fairway, Windley Road, Glenbourne Road 24:09, Gloucester Crescent 24:43, Saffron Road 27:04. 12 of 15 (-2W0xQzSB_I): Saffron Road, Clifford Street, Kirkdale Road, Station Road, Canal Street, Countesthorpe Road, Foston Road, Rosebank Road, Skye Way, Scotland Way, Hospital Lane, Western Drive, Lutterworth Road, Blaby Bypass 18:34, Leicester Road 20:58, Glenhills Way 25:00, Tigers Road 29:47. The same channel's 'Pork Pie Roundabout Leicester - all 30 directions' covers Stonesby Avenue, Saffron Lane, Wigston Lane and Glenhills Way at that roundabout. Separate author from s2, though it drives the published lists.",
+   "names": [
+    "Tigers Road",
+    "Saffron Road",
+    "Dorset Avenue",
+    "Asquith Way",
+    "Welford Road",
+    "Horsewell Lane",
+    "Station Road",
+    "Countesthorpe Road",
+    "Timber Street",
+    "Canal Street",
+    "Lutterworth Road",
+    "Blaby Bypass",
+    "Leicester Road",
+    "Little Glen Road",
+    "Glenhills Way",
+    "Saffron Lane",
+    "Glenbourne Road",
+    "Gloucester Crescent",
+    "Clifford Street",
+    "Kirkdale Road",
+    "Hospital Lane",
+    "Western Drive",
+    "Grove Road",
+    "Winchester Road",
+    "Church Street",
+    "Aylestone Drive",
+    "Eastwood Road",
+    "Cheriton Road",
+    "Burnaston Road",
+    "Glenville Avenue",
+    "Cork Lane",
+    "Westview Avenue",
+    "Stonesby Avenue",
+    "Wigston Lane",
+    "Pork Pie Roundabout"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "R Drive School of Motoring (instructor videos), YouTube",
+   "url": "https://www.youtube.com/results?search_query=r+drive+wigston+test+route",
+   "published": "2024 to October 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles, descriptions and chapters only (the videos are behind YouTube's bot check here). 'WIGSTON DRIVING TEST ROUTE - FULL COMMENTARY DRIVE' (j-GCYIKyy84, about January 2026): Navigating Saffron Road 1:03, rural road 3:24, junctions and roundabouts 7:27, Brook Street and Attfield 18:04, bypass and roundabouts 23:16, traffic lights 24:59, returning to the test centre 28:32. 'Wigston Test Route | Full lesson with Richard and Izzy' (lAspmdklSn0): a typical test route from the centre through Blaby and Whetstone. 'Pork Pie Roundabout - Fully Explained | Wigston Test Area' (k5-SDSjpDDg): it regularly features in the Wigston test area. 'Driving Test Area in Wigston with Belle: Pork Pie Roundabout, Saffron Lane & Aylestone Road' (2WSljqDYZOo). 'COMMON FAILS AT WIGSTON JUNCTIONS!' (iDaVf2P5rF4), 'REAL WIGSTON DRIVING TEST' (0T9CPF3chFA: roundabouts, pulling up, traffic lights and boxes, dual carriageway, bypass) and 'Wigston Driving Test Route | FULL Driving Instructor Commentary' (TkISiZqDtyE, 31 October 2026): no roads named in what could be read.",
+   "names": [
+    "Saffron Road",
+    "Brook Street",
+    "Attfield Drive",
+    "Blaby",
+    "Whetstone",
+    "Pork Pie Roundabout",
+    "Saffron Lane",
+    "Aylestone Road",
+    "Blaby Bypass"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Sama's & Ziims Driving Academy, YouTube",
+   "url": "https://www.youtube.com/watch?v=lKt_WKWiqi0",
+   "also": [
+    "https://www.youtube.com/watch?v=y0yxPLN6WQU"
+   ],
+   "published": "2024",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Wigston Test centre test route Blabybypass': a guide to the correct lane from the South Wigston test centre going towards the Blaby Bypass. 'South Wigston Test Route Leicester Wigston test centre': a test-route drive, no roads named in the title.",
+   "names": [
+    "Blaby Bypass"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Leicester north Driving school, YouTube",
+   "url": "https://www.youtube.com/results?search_query=leicester+north+driving+school+wigston",
+   "published": "2021 to 2024",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles only: 'WIGSTON SHACKERDALE ROAD ROUTE', 'WIGSTON COUNTESTHORPE ROUTE', 'WIGSTON FOSSE PARK ROUTE' (an Enderby route from the test centre), 'WIGSTON PORK PIE ROUNDABOUT 5th EXITS CITY CENTER'.",
+   "names": [
+    "Shackerdale Road",
+    "Countesthorpe",
+    "Fosse Park",
+    "Pork Pie Roundabout"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Testroute, YouTube",
+   "url": "https://www.youtube.com/watch?v=9RnyYILegmY",
+   "also": [
+    "https://www.youtube.com/watch?v=nkl-_C9zWvs"
+   ],
+   "published": "November 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Wigston Driving Test Route (Leicester): Blaby' and '...: Wigston', 4K drives from the centre with the sat nav on screen. Titles only: a Blaby route and a Wigston route.",
+   "names": [
+    "Blaby",
+    "Wigston"
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "Kevbobster, YouTube",
+   "url": "https://www.youtube.com/watch?v=HJSdV5i-ya4",
+   "published": "22 March 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Practical driving test route in South Wigston, Leicester, 11:01 22/03/26': a real test (passed), no audio. No roads named in what could be read.",
+   "names": []
+  },
+  {
+   "id": "s9",
+   "kind": "video",
+   "author": "Drive With ROW and Sapphire Driving School, YouTube (short clips)",
+   "url": "https://www.youtube.com/watch?v=ngvrA_2HlYk",
+   "also": [
+    "https://www.youtube.com/watch?v=C_MUt6zZfvI"
+   ],
+   "published": "2025 to 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'How to Turn Right to Knighton Lane East from Saffron Lane Correctly - Leicester Wigston Test Center' (the lights, about 2.5 km north) and 'Racecourse Roundabout right 3rd exit towards M1 - Wigston Test Centre Route' (in Oadby, beyond these routes).",
+   "names": [
+    "Knighton Lane East",
+    "Saffron Lane",
+    "Racecourse Roundabout"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/leicester-wigston",
+   "why": "no FSK Driving page for this centre (404; /wigston also 404, and the site's route index lists no Leicester centre)"
+  },
+  {
+   "url": "https://passmefast.co.uk/test-centres/practical/leicestershire/leicester-wigston",
+   "why": "no content returned to a plain request"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/wigston/mock-driving-test",
+   "why": "mock test advert; names no road, and points to Leicester (Cannock Street)"
+  },
+  {
+   "url": "https://payhip.com/b/kVmny",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=j-GCYIKyy84",
+   "why": "video pages answer with YouTube's sign-in and bot check: only titles, descriptions and chapters from the search page were read"
+  }
+ ],
+ "places": [
+  {
+   "name": "Tigers Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5835782,
+    "lon": -1.1399554,
+    "osm": "way/204280649"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road: every recorded test (s1, 15 of 15) and every list (s2) starts and ends on it. Runs west from the Saffron Road mini-roundabout past the business units; the centre's way in and out is on its north side."
+  },
+  {
+   "name": "Saffron Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5861931,
+    "lon": -1.1398727,
+    "osm": "way/5105411"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The B5366, north from the St Thomas Road lights past Tigers Road (mini-roundabout), Gloucester Crescent (mini-roundabout), the signal crossing and Dorset Avenue (mini-roundabout) to become Saffron Lane. On 15 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Saffron Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5937109,
+    "lon": -1.1408426,
+    "osm": "way/30586577"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "Saffron Road's continuation north from Dorset Avenue past Trenant Road (mini-roundabout) to the Pork Pie Roundabout. 13 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Leicester Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.586843,
+    "lon": -1.1614813,
+    "osm": "way/19076148"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "s1 counts it on 14 of 15 tests without saying which: Glen Parva's (the A426 from Lutterworth Road north to Glenhills Way; Little Glen Road meets it, and the Blaby Bypass roundabout is on it) or Wigston's (the A5199 into Wigston). s2 and s3 drive both. Placed here at Glen Parva's."
+  },
+  {
+   "name": "St Thomas Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5795946,
+    "lon": -1.1385724,
+    "osm": "way/223877464"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The B582 either side of the Saffron Road lights: west to the pelican crossing and on as Little Glen Road; east to the Countesthorpe Road lights. 9 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Little Glen Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5799253,
+    "lon": -1.1537176,
+    "osm": "way/4351157"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "St Thomas Road's continuation west past the Bayswater Drive and Westminster Drive mini-roundabouts ('2 x mini roundabout', s2) to Leicester Road. 6 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Welford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5711534,
+    "lon": -1.1612458,
+    "osm": "way/8162424"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "8 of 15 recorded tests (s1); in Wigston (the A5199 north of Leicester Road; s2, s3) and also a name in Blaby. Beyond these routes."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5825973,
+    "lon": -1.1162316,
+    "osm": "way/197112178"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "7 of 15 recorded tests (s1): from the Blaby Road roundabout in South Wigston north-east into Wigston (s2, s3). Beyond these routes."
+  },
+  {
+   "name": "Blaby Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 52.5784705,
+    "lon": -1.1646245,
+    "osm": "way/1479053287"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The A426 bypass west of Glen Parva; its roundabout with Leicester Road is about 1.7 km west-south-west. s5 is a lane guide for it from the centre; s4's 'bypass and roundabouts'."
+  },
+  {
+   "name": "Lutterworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5720914,
+    "lon": -1.1650752,
+    "osm": "way/4726922"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The A426 south of the Blaby Bypass roundabout, and north towards Glenhills Way. Beyond these routes."
+  },
+  {
+   "name": "Glenhills Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.5954818,
+    "lon": -1.1529968,
+    "osm": "way/23637592"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The A563 ring road, north of the area. Beyond these routes."
+  },
+  {
+   "name": "Gloucester Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 52.5872351,
+    "lon": -1.1286525,
+    "osm": "way/27921070"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Off Saffron Road at its mini-roundabout, east and round to the north as Glenborne Road."
+  },
+  {
+   "name": "Dorset Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.5890972,
+    "lon": -1.1353647,
+    "osm": "way/23658305"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "From the Saffron Road mini-roundabout east to Gloucester Crescent ('Dorset Ave EOR left Gloucester Crescent', s2; s3: 'Dorset Avenue' at 1:33 on route 1)."
+  },
+  {
+   "name": "Glenbourne Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5921442,
+    "lon": -1.1283623,
+    "osm": "way/23637337"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "On the map 'Glenborne Road': Gloucester Crescent's continuation north to Stonesby Avenue (s2 'Glenbourne Rd'; s3 'Glenboume Road' at 24:09 on route 3)."
+  },
+  {
+   "name": "Stonesby Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.5934227,
+    "lon": -1.1298002,
+    "osm": "way/491907595"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The B5418 from the Pork Pie Roundabout south-east past the Trenant Road mini-roundabouts and Glenborne Road towards Wigston ('EOR right Stonesby Ave', s2)."
+  },
+  {
+   "name": "Cumberland Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5886876,
+    "lon": -1.1387864,
+    "osm": "way/27795488"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From Gloucester Crescent north to Dorset Avenue ('Left Cumberland Rd EOR right Dorset Ave', s2, routes 1 and 11)."
+  },
+  {
+   "name": "Trenant Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5937399,
+    "lon": -1.1378726,
+    "osm": "way/8410967"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the Saffron Lane mini-roundabout east to the Stonesby Avenue mini-roundabout (s2: 'Trenent Rd', routes 4 and 14)."
+  },
+  {
+   "name": "Countesthorpe Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5695834,
+    "lon": -1.1325779,
+    "osm": "way/5105421"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "South from the Countesthorpe Road lights at the east end of St Thomas Road towards Countesthorpe. Beyond these routes."
+  },
+  {
+   "name": "Canal Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.5778914,
+    "lon": -1.1318935,
+    "osm": "way/846380532"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "South Wigston, from the Blaby Road mini-roundabout south-west. Beyond these routes."
+  },
+  {
+   "name": "Blaby Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5800715,
+    "lon": -1.1305186,
+    "osm": "way/4726964"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "East from the Countesthorpe Road lights through South Wigston. Beyond these routes."
+  },
+  {
+   "name": "Clifford Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.5800163,
+    "lon": -1.1351833,
+    "osm": "way/163846680"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "South Wigston. Beyond these routes."
+  },
+  {
+   "name": "Kirkdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5818642,
+    "lon": -1.130846,
+    "osm": "way/163846682"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "South Wigston. Beyond these routes."
+  },
+  {
+   "name": "Timber Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.5784894,
+    "lon": -1.1326975,
+    "osm": "way/163853937"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "South Wigston. Beyond these routes."
+  },
+  {
+   "name": "Hospital Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5700156,
+    "lon": -1.1593136,
+    "osm": "way/52350347"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Blaby. Beyond these routes."
+  },
+  {
+   "name": "Asquith Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.5973026,
+    "lon": -1.1243369,
+    "osm": "way/133724652"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "North-east, by the Windley Road roundabout. Beyond these routes."
+  },
+  {
+   "name": "Windley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5954785,
+    "lon": -1.1286717,
+    "osm": "way/23562008"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "North-east. Beyond these routes."
+  },
+  {
+   "name": "Aylestone Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.5976745,
+    "lon": -1.1490238,
+    "osm": "way/491907594"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "North of Glenhills Way. Beyond these routes."
+  },
+  {
+   "name": "Eastwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5973851,
+    "lon": -1.1474728,
+    "osm": "way/38488497"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "North of Glenhills Way. Beyond these routes."
+  },
+  {
+   "name": "Cheriton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5966863,
+    "lon": -1.1465824,
+    "osm": "way/38488496"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "North of Glenhills Way. Beyond these routes."
+  },
+  {
+   "name": "Burnaston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.6008848,
+    "lon": -1.1433463,
+    "osm": "way/37691596"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Aylestone, about 1.9 km north. Beyond these routes."
+  },
+  {
+   "name": "Glenville Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.5849991,
+    "lon": -1.1642659,
+    "osm": "way/27742267"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Glen Parva, off Leicester Road. Beyond these routes."
+  },
+  {
+   "name": "Cork Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5870623,
+    "lon": -1.1667875,
+    "osm": "way/311274521"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Glen Parva. Beyond these routes."
+  },
+  {
+   "name": "Westview Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.5877467,
+    "lon": -1.1655461,
+    "osm": "node/562719486"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Glen Parva (on the map 'West View Avenue'). Beyond these routes."
+  },
+  {
+   "name": "Wigston Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5983061,
+    "lon": -1.1447382,
+    "osm": "way/491907593"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Aylestone, at the Pork Pie Roundabout. Beyond these routes."
+  },
+  {
+   "name": "Grove Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5696708,
+    "lon": -1.1693483,
+    "osm": "way/43085015"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Blaby, about 2.3 km south-west. Beyond these routes."
+  },
+  {
+   "name": "Winchester Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5657146,
+    "lon": -1.1592639,
+    "osm": "way/1479047479"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Blaby. Beyond these routes."
+  },
+  {
+   "name": "Western Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.5695392,
+    "lon": -1.1633654,
+    "osm": "way/5408124"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Blaby. Beyond these routes."
+  },
+  {
+   "name": "Horsewell Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5780622,
+    "lon": -1.1057702,
+    "osm": "way/171238577"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Wigston, about 2.5 km east. Beyond these routes."
+  },
+  {
+   "name": "Shackerdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5967087,
+    "lon": -1.1212678,
+    "osm": "way/23177027"
+   },
+   "sources": [
+    "s2",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "Wigston, about 2 km north-east. Beyond these routes."
+  },
+  {
+   "name": "Brook Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.5685727,
+    "lon": -1.1781261,
+    "osm": "way/5408291"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "Whetstone, about 2.9 km south-west. Beyond these routes."
+  },
+  {
+   "name": "Attfield Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.5700487,
+    "lon": -1.1759205,
+    "osm": "way/27762483"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "Whetstone. Beyond these routes."
+  },
+  {
+   "name": "Foston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.553205,
+    "lon": -1.1158538,
+    "osm": "way/22945180"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Countesthorpe, about 3.5 km south. Beyond these routes."
+  },
+  {
+   "name": "Scotland Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.5528784,
+    "lon": -1.1349989,
+    "osm": "way/171141052"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Countesthorpe. Beyond these routes."
+  },
+  {
+   "name": "Rosebank Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5540052,
+    "lon": -1.1319248,
+    "osm": "way/171141054"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Countesthorpe. Beyond these routes."
+  },
+  {
+   "name": "Skye Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.5535328,
+    "lon": -1.1335745,
+    "osm": "way/54852841"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Countesthorpe. Beyond these routes."
+  },
+  {
+   "name": "Launceston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5782977,
+    "lon": -1.1127786,
+    "osm": "way/171242223"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Wigston. Beyond these routes."
+  },
+  {
+   "name": "Wakes Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.588229,
+    "lon": -1.1045433,
+    "osm": "way/4430942"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Wigston. Beyond these routes."
+  },
+  {
+   "name": "Long Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.5838085,
+    "lon": -1.1081662,
+    "osm": "way/4799968"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Wigston. Beyond these routes."
+  },
+  {
+   "name": "Moat Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.5819566,
+    "lon": -1.106905,
+    "osm": "way/4351165"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Wigston. Beyond these routes."
+  },
+  {
+   "name": "Bull Head Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.5899954,
+    "lon": -1.1047171,
+    "osm": "way/147860619"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Wigston. Beyond these routes."
+  },
+  {
+   "name": "Aylestone Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5867246,
+    "lon": -1.1119553,
+    "osm": "way/193801484"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Wigston. Beyond these routes."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.575356,
+    "lon": -1.1596317,
+    "osm": "way/5105600"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "Countesthorpe (s3, route 2). Beyond these routes."
+  },
+  {
+   "name": "The centre's way in and out, Tigers Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.583557,
+    "lon": -1.1402561,
+    "osm": "node/2142946506"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The service road off the north side of Tigers Road by the centre's car park (way 204280642), beside gov.uk's map pin: 'DTC Tigers Rd' (s2, every list), 'Tigers Rd Right DTC' coming back; every recorded test starts and ends at the centre (s1)."
+  },
+  {
+   "name": "Tigers Road mini-roundabout (Saffron Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5837367,
+    "lon": -1.1386157,
+    "osm": "node/2142946143"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The end of Tigers Road on Saffron Road: 'DTC Mini roundabout left/right Saffron Rd' and back 'Saffron Rd Mini roundabout left/right Tigers Rd' (s2, routes 11 to 15); s1: both roads on 15 of 15 tests; s3: Saffron Road and Tigers Road at the start and end of every drive."
+  },
+  {
+   "name": "Gloucester Crescent mini-roundabout (Saffron Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5861931,
+    "lon": -1.1398727,
+    "osm": "node/256326264"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "'Saffron Rd Mini roundabout right Gloucester Crescent' and back 'Gloucester Crescent Mini roundabout right Saffron Rd' (s2); s3 route 3 ends Gloucester Crescent, Saffron Road."
+  },
+  {
+   "name": "Cumberland Road and Dorset Avenue (end of Cumberland Road)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.5891409,
+    "lon": -1.1385343,
+    "osm": "node/10568591010"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Cumberland Rd EOR right Dorset Ave' (s2, routes 1 and 11)."
+  },
+  {
+   "name": "Dorset Avenue and Gloucester Crescent (end of Dorset Avenue)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.5904958,
+    "lon": -1.1292475,
+    "osm": "node/256070726"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Dorset Ave EOR left Gloucester Crescent' (s2, routes 1 and 11)."
+  },
+  {
+   "name": "Dorset Avenue mini-roundabout (Saffron Road, Saffron Lane, Sturdee Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.589544,
+    "lon": -1.1410285,
+    "osm": "node/256070531"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "Where Saffron Road becomes Saffron Lane; Dorset Avenue east, Sturdee Road's way in west. s3 drives Dorset Avenue at 1:33 on route 1 (our reading: from this mini-roundabout)."
+  },
+  {
+   "name": "Trenant Road mini-roundabout (Saffron Lane)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5933313,
+    "lon": -1.1403796,
+    "osm": "node/27185948"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Saffron Rd Right Trenent Rd' and '3rd mini roundabout right Trenant Rd' (s2, routes 4 and 14)."
+  },
+  {
+   "name": "Trenant Road and Stonesby Avenue mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5951425,
+    "lon": -1.1362893,
+    "osm": "node/27185954"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Trenent Rd EOR left Stonesby Ave' (s2, route 4), 'Mini roundabout left Stonesby Avenue' (route 14)."
+  },
+  {
+   "name": "Saffron Road and St Thomas Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.5795174,
+    "lon": -1.1362979,
+    "osm": "node/4813977927"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The end of Saffron Road at St Thomas Road (lights now; s2's older lists have a mini-roundabout here: 'Saffron Rd Mini roundabout right Little Glen Rd'). s1: St Thomas Road on 9 of 15 tests."
+  },
+  {
+   "name": "Little Glen Road mini-roundabout (Bayswater Drive)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5785569,
+    "lon": -1.1465947,
+    "osm": "node/462738014"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The first of 'Little Glen Rd 2 x mini roundabout' (s2, routes 3, 6, 8, 10) going west from St Thomas Road; s3 drives Little Glen Road on routes 2, 3 and 12."
+  },
+  {
+   "name": "Little Glen Road mini-roundabout (Westminster Drive)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5788,
+    "lon": -1.15034,
+    "osm": "node/26501844"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The second of 'Little Glen Rd 2 x mini roundabout' (s2), 255 m west of the first, where Westminster Drive comes in from the north."
+  },
+  {
+   "name": "Little Glen Road and Leicester Road (end of Little Glen Road)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.5816863,
+    "lon": -1.1631317,
+    "osm": "node/26501830"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "'Little Glen Rd ... left Leicester Rd' (s2, routes 6 and 8); s3 route 3: Little Glen Road then Leicester Road."
+  },
+  {
+   "name": "Blaby Bypass roundabout (Leicester Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.5787938,
+    "lon": -1.1639549,
+    "osm": "node/27186632"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The A426 roundabout south of Little Glen Road where Leicester Road, the Blaby Bypass and Leicester Road into Blaby meet ('Leicester Rd Roundabout', s2; s3 Blaby Bypass; s5's lane guide from the centre to the Blaby Bypass)."
+  },
+  {
+   "name": "Pork Pie Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.5969465,
+    "lon": -1.1411854,
+    "osm": "node/1028004881"
+   },
+   "sources": [
+    "s3",
+    "s4",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The large signal-controlled roundabout at the north end of Saffron Lane, about 1.45 km north: R Drive's 'regularly features in the Wigston driving test area' (s4), Drive Wizard's thirty directions (s3), Leicester north's '5th exits' (s6). Not used: its approaches and lights need lanes and signal phases the engine does not model round a ring (our judgement)."
+  }
+ ],
+ "unmatched": [
+  "The Fairway (s2, s3: off Saffron Lane north of Glenhills Way; Nominatim's only bounded match is in Oadby, 4 km north-east: not matched)",
+  "'Stokes Avenue junction' (s3 route 1 chapter, auto-generated: no such road within 6 km; our reading, Stonesby Avenue)",
+  "Aylestone Road (s4: north of the Pork Pie Roundabout, beyond these routes)",
+  "Knighton Lane East (s9: about 2.5 km north, beyond these routes)",
+  "Racecourse Roundabout (s9: Oadby, beyond these routes)",
+  "Fosse Park, Enderby, Blaby, Whetstone, Countesthorpe (s4, s6, s7: places, not roads)"
+ ],
+ "summary": "routepov.com's fifteen recorded tests (Saffron Road 15/15, Tigers Road 15, Leicester Road 14, Saffron Lane 13, St Thomas Road 9, Welford Road 8, Station Road 7, Little Glen Road 6), the fifteen published lists (copied on two sites, counted once), Drive Wizard's drives of them and R Drive's, Sama's & Ziims', Leicester north's, Testroute's and others' videos (titles and chapters). FSK Driving has no page for the centre. 42 confirmed and 10 likely roads, 5 confirmed and 9 likely junctions. Two routes meeting the overlap rule look possible: one south and west by St Thomas Road, Little Glen Road and its mini-roundabouts, Leicester Road and the Blaby Bypass roundabout; one north and east by Gloucester Crescent, Cumberland Road, Dorset Avenue, Glenborne Road, Stonesby Avenue, Trenant Road and Saffron Lane."
+}

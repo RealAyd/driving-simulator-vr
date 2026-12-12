@@ -62,12 +62,14 @@ export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-instruction',title:'The examiner',text:'As in the Driving Practice app: the examiner gives the instruction. Replay says it again.'},
   {target:'#decision-buttons',title:'One step at a time',text:'Choose what you would do first, then next, then your decision. Tapping a mirror or a look shows you that view. Undo takes the last one back. The scene stays still while you decide: time spent thinking never counts against you.'},
   {target:'#decision-minimise',title:'See the whole road',text:'Hide the buttons to study the scene. The tab at the side brings them back.'},
-  {target:'#decision-drag-hint',title:'Look around',text:'Drag anywhere on the picture to swing the camera round the car, and up or down, to spot every hazard.'}
+  {target:'#decision-drag-hint',title:'Look around',text:'Drag anywhere on the picture to swing the camera round the car, and up or down, to spot every hazard.'},
+  {target:'#decision-evidence',title:'Known test junction',text:'This junction is used on real driving tests at this centre. Before you start, the route shows how much of it is on known test roads.'}
 ];
 
-/** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice. */
+/** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice; what is coming up. */
 export const SCENARIO_VIEW_TOUR:readonly TourStep[]=[
-  {target:'#hud-behind',title:'Your view',text:'Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'}
+  {target:'#hud-behind',title:'Your view',text:'Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'},
+  {target:'#hud-left',title:'Coming up',text:'The next roundabout, traffic lights, crossing or junction on the route and how far off it is, counting down to now. Lights show their colour as it is. Below: your speed beside the limit, and how much of the route is done. Pause has the view, day, dusk or night, and End drive.'}
 ];
 
 const visible=(el:Element|null):el is HTMLElement=>{
