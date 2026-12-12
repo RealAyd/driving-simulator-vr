@@ -258,8 +258,12 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes along Whitegate Lane, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'mini-car',at:p(287.2,-203.5),delay:0}],
       endAt:p(393.1,-273.8),
-      // The mini-roundabout, Brickhill Drive east, where the yellow car comes from, and Kestrel Road, where it and the car go.
-      quiet:[{x:394,z:-218,radius:14},{x:420,z:-214,radius:22},{x:394,z:-250,radius:20}],
+      // (Kept to the end of Kestrel Road: traffic meeting at its T-junction with Curlew Crescent locked there, the car
+      // standing in it for good.)
+      quietUntil:p(365.9,-480.1),
+      // The mini-roundabout, Brickhill Drive east, where the yellow car comes from, and Kestrel Road, where it and the car
+      // go; and the end of Kestrel Road at Curlew Crescent.
+      quiet:[{x:394,z:-218,radius:14},{x:420,z:-214,radius:22},{x:394,z:-250,radius:20},{x:384,z:-470,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(365.8,-217.1)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
         line:{pause:{kind:'stop',at:p(383.8,-218.5)},when:{actor:'mini-car',at:p(410.5,-214.6)},frame:{yaw:-40,pitch:34},
@@ -455,8 +459,12 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes to the junction, so it comes along Turner Way as the car reaches the end.)
       starts:[{actor:'turner-car',at:p(-78.6,429.8),delay:0}],
       endAt:p(-171.6,513.4),
-      // The junction, Turner Way to the right, where the red car comes from, and to the left, where it goes.
-      quiet:[{x:-132,z:510,radius:14},{x:-175,z:515,radius:24},{x:-110,z:516,radius:20}],
+      // (Kept along Turner Way to Manton Lane: met face to face on its bend, the car and a cyclist stood for good.)
+      quietUntil:p(-295,440.9),
+      // The junction, Turner Way to the right, where the red car comes from, and to the left, where it goes; and Turner
+      // Way on to Manton Lane.
+      quiet:[{x:-132,z:510,radius:14},{x:-175,z:515,radius:24},{x:-110,z:516,radius:20},{x:-230,z:526,radius:24},
+        {x:-270,z:512,radius:20},{x:-293,z:485,radius:22},{x:-297,z:455,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-125.5,480.6)},frame:{yaw:0,pitch:22},state:'On Gainsborough Rise, Turner Way ahead.'},
         line:{pause:{kind:'stop',at:p(-129.7,502)},when:{actor:'turner-car',at:p(-178.5,515.7)},frame:{yaw:-70,pitch:26},state:'At the give way line, Turner Way ahead.'},
