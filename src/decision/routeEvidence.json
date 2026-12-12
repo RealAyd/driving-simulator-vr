@@ -1,0 +1,1690 @@
+{
+ "salisbury-1": {
+  "share": 0.32,
+  "known": null,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {}
+ },
+ "salisbury-2": {
+  "share": 0.32,
+  "known": null,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {}
+ },
+ "morden-london-1": {
+  "share": 0.5,
+  "known": null,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {}
+ },
+ "morden-london-2": {
+  "share": 0.83,
+  "known": null,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {}
+ },
+ "sheffield-middlewood-road-1": {
+  "share": 0.97,
+  "known": null,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 3,
+  "challenges": {}
+ },
+ "sheffield-middlewood-road-2": {
+  "share": 0.82,
+  "known": null,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 3,
+  "challenges": {}
+ },
+ "loughborough-1": {
+  "share": 0.73,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "park-roundabout": {
+    "at": "Park Road roundabout",
+    "sources": 2
+   },
+   "beacon-roundabout": {
+    "at": "Beacon Road roundabout",
+    "sources": 2
+   },
+   "forest-roundabout": {
+    "at": "Epinal Way roundabouts",
+    "sources": 2
+   }
+  }
+ },
+ "loughborough-2": {
+  "share": 0.64,
+  "known": 0,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 2,
+  "challenges": {}
+ },
+ "isleworth-fleming-way-1": {
+  "share": 0.86,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "twickenham-lights": {
+    "at": "Worton Road / Twickenham Road lights",
+    "sources": 1
+   },
+   "mogden-roundabout": {
+    "at": "Whitton Dene / Rugby Road roundabout",
+    "sources": 1
+   },
+   "hall-road-mini": {
+    "at": "Hall Road / Whitton Dene mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "isleworth-fleming-way-2": {
+  "share": 0.71,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "bridge-road-mini": {
+    "at": "Worton Road / Bridge Road mini-roundabout",
+    "sources": 1
+   },
+   "london-road-lights": {
+    "at": "London Road / Bridge Road lights",
+    "sources": 1
+   },
+   "worton-right": {
+    "at": "Worton Road / Twickenham Road lights",
+    "sources": 1
+   }
+  }
+ },
+ "gillingham-1": {
+  "share": 0.78,
+  "known": 0,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 3,
+  "challenges": {}
+ },
+ "gillingham-2": {
+  "share": 0.7,
+  "known": 0,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {}
+ },
+ "hendon-london-1": {
+  "share": 0.8,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "aerodrome-lights": {
+    "at": "Aerodrome Road and Watford Way lights",
+    "sources": 1
+   },
+   "aerodrome-left": {
+    "at": "Aerodrome Road and Watford Way lights",
+    "sources": 1
+   },
+   "gpw-roundabout": {
+    "at": "Aerodrome Road and Grahame Park Way roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "hendon-london-2": {
+  "share": 0.73,
+  "known": 2,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "heywood-mini": {
+    "at": "Lanacre Avenue mini-roundabout",
+    "sources": 1
+   },
+   "gpw-roundabout": {
+    "at": "Aerodrome Road and Grahame Park Way roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "grantham-somerby-1": {
+  "share": 0.83,
+  "known": 1,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "somerby-move-off": {
+    "at": "Hill starts and stops on gradients near the centre",
+    "sources": 1
+   }
+  }
+ },
+ "grantham-somerby-2": {
+  "share": 0.8,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "wharf-road-lights": {
+    "at": "Wharf Road roundabout",
+    "sources": 1
+   },
+   "somerby-pull-up": {
+    "at": "Hill starts and stops on gradients near the centre",
+    "sources": 1
+   },
+   "somerby-move-off": {
+    "at": "Hill starts and stops on gradients near the centre",
+    "sources": 1
+   }
+  }
+ },
+ "chesterfield-1": {
+  "share": 0.96,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Approach Road on to Sheffield Road (the way out of and into the test centre)",
+    "sources": 2
+   },
+   "sheffield-roundabout": {
+    "at": "Sheffield Road / Peveril Road / Lockoford Lane roundabout",
+    "sources": 1
+   },
+   "newbold-mini": {
+    "at": "Highfield Lane / Newbold Road mini-roundabout",
+    "sources": 1
+   },
+   "tapton-emerge": {
+    "at": "Tapton View Road on to Sheffield Road",
+    "sources": 1
+   },
+   "approach-turn": {
+    "at": "Approach Road on to Sheffield Road (the way out of and into the test centre)",
+    "sources": 2
+   }
+  }
+ },
+ "chesterfield-2": {
+  "share": 0.84,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Approach Road on to Sheffield Road (the way out of and into the test centre)",
+    "sources": 2
+   },
+   "holywell-mini": {
+    "at": "Holywell Cross mini-roundabout (Sheffield Road / Newbold Road / Holywell Street)",
+    "sources": 2
+   },
+   "approach-road-turn": {
+    "at": "Approach Road on to Sheffield Road (the way out of and into the test centre)",
+    "sources": 2
+   }
+  }
+ },
+ "enfield-innova-1": {
+  "share": 0.8,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "ordnance-lights": {
+    "at": "Ordnance Road / Mollison Avenue lights",
+    "sources": 1
+   },
+   "mandeville-emerge": {
+    "at": "Mandeville Road / Hertford Road junction (end of Mandeville Road)",
+    "sources": 1
+   },
+   "mollison-roundabout": {
+    "at": "Mollison Avenue / Solar Way roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "enfield-innova-2": {
+  "share": 0.72,
+  "known": 2,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "bullsmoor-lights": {
+    "at": "Hertford Road / Bullsmoor Lane / Mollison Avenue lights",
+    "sources": 1
+   },
+   "monarchs-roundabout": {
+    "at": "Monarchs Way roundabout (Waltham Cross)",
+    "sources": 1
+   }
+  }
+ },
+ "birmingham-garretts-green-1": {
+  "share": 0.95,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on Granby Avenue",
+    "sources": 1
+   },
+   "meadway-roundabout": {
+    "at": "Garretts Green Lane / Meadway / Lea Hall Road roundabout",
+    "sources": 1
+   },
+   "mackadown-lights": {
+    "at": "Meadway / Kitts Green Road / East Meadway / Mackadown Lane lights",
+    "sources": 1
+   },
+   "kenmure-emerge": {
+    "at": "Kenmure Road / Admington Road junction",
+    "sources": 1
+   },
+   "mickleton-mini": {
+    "at": "Garretts Green Lane / Mickleton Avenue mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "birmingham-garretts-green-2": {
+  "share": 0.86,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "granby-emerge": {
+    "at": "Granby Avenue / Garretts Green Lane junction",
+    "sources": 1
+   },
+   "sheldon-roundabout": {
+    "at": "Sheldon Heath Road / Garretts Green Lane / Hengham Road roundabout",
+    "sources": 1
+   },
+   "granby-right": {
+    "at": "Granby Avenue / Garretts Green Lane junction",
+    "sources": 1
+   }
+  }
+ },
+ "tottenham-1": {
+  "share": 0.37,
+  "known": 0,
+  "sourceKinds": [
+   "Test route lists",
+   "DVSA"
+  ],
+  "sourceCount": 2,
+  "challenges": {}
+ },
+ "tottenham-2": {
+  "share": 0.12,
+  "known": 0,
+  "sourceKinds": [
+   "Test route lists",
+   "DVSA"
+  ],
+  "sourceCount": 2,
+  "challenges": {}
+ },
+ "pembroke-dock-1": {
+  "share": 0.81,
+  "known": 6,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Admiralty Way / Melville Terrace / Meyrick Owen Way / Whites Farm Way mini-roundabout",
+    "sources": 1
+   },
+   "market-emerge": {
+    "at": "Market Street / Melville Street mini-roundabout",
+    "sources": 1
+   },
+   "ferry-lights": {
+    "at": "London Road / Ferry Lane lights",
+    "sources": 1
+   },
+   "pier-roundabout": {
+    "at": "Pier Road / Western Way / London Road / Water Street roundabout",
+    "sources": 1
+   },
+   "dimond-right": {
+    "at": "Water Street / Dimond Street crossroads",
+    "sources": 1
+   },
+   "queen-emerge": {
+    "at": "Queen Street / Commercial Row end of road",
+    "sources": 1
+   }
+  }
+ },
+ "pembroke-dock-2": {
+  "share": 0.8,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Admiralty Way / Melville Terrace / Meyrick Owen Way / Whites Farm Way mini-roundabout",
+    "sources": 1
+   },
+   "western-crossing": {
+    "at": "Pier Road / Western Way / London Road / Water Street roundabout",
+    "sources": 1
+   },
+   "tremeyrick-mini": {
+    "at": "Essex Road / Tremeyrick Street mini-roundabout",
+    "sources": 1
+   },
+   "ferry-roundabout": {
+    "at": "Pembroke Ferry / Waterloo Road roundabout",
+    "sources": 1
+   },
+   "admiralty-mini": {
+    "at": "Admiralty Way / Melville Terrace / Meyrick Owen Way / Whites Farm Way mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "birmingham-south-yardley-1": {
+  "share": 0.98,
+  "known": 6,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on Clay Lane",
+    "sources": 1
+   },
+   "gilbertstone-lights": {
+    "at": "Gilbertstone Avenue / Coventry Road (A45) lights",
+    "sources": 1
+   },
+   "richmond-right": {
+    "at": "Barn Lane / Richmond Road / Wagon Lane junction",
+    "sources": 1
+   },
+   "pierce-right": {
+    "at": "Pierce Avenue / Richmond Road junction",
+    "sources": 1
+   },
+   "pierce-emerge": {
+    "at": "Pierce Avenue / Lincoln Road North junction",
+    "sources": 1
+   },
+   "vineries-mini": {
+    "at": "Clay Lane / The Vineries mini-roundabout (Woodcock Lane North)",
+    "sources": 1
+   }
+  }
+ },
+ "birmingham-south-yardley-2": {
+  "share": 0.85,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on Clay Lane",
+    "sources": 1
+   },
+   "ulleries-mini": {
+    "at": "Lyndon Road / Ulleries Road mini-roundabout",
+    "sources": 1
+   },
+   "barn-emerge": {
+    "at": "Barn Lane / Richmond Road / Wagon Lane junction",
+    "sources": 1
+   }
+  }
+ },
+ "wood-green-london-1": {
+  "share": 0.89,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Learners"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on Lordship Lane",
+    "sources": 2
+   },
+   "lordship-pull-up": {
+    "at": "Lordship Lane / Turnant Road junction",
+    "sources": 1
+   },
+   "awlfield-mini": {
+    "at": "Awlfield Avenue / Tower Gardens Road mini-roundabout",
+    "sources": 1
+   },
+   "risley-roundabout": {
+    "at": "Risley Avenue / Waltheof Avenue roundabout",
+    "sources": 1
+   },
+   "centre-right": {
+    "at": "Test centre way out on Lordship Lane",
+    "sources": 2
+   }
+  }
+ },
+ "wood-green-london-2": {
+  "share": 0.88,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists",
+   "Learners"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on Lordship Lane",
+    "sources": 2
+   },
+   "lordship-lights": {
+    "at": "High Road / Lordship Lane lights",
+    "sources": 1
+   },
+   "park-mini": {
+    "at": "Station Road mini-roundabouts (Mayes Road, Park Avenue)",
+    "sources": 1
+   }
+  }
+ },
+ "kettering-1": {
+  "share": 0.94,
+  "known": 6,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "pytchley-roundabout": {
+    "at": "Orion Way / Pytchley Lane roundabout",
+    "sources": 1
+   },
+   "pytchley-crossing": {
+    "at": "Pytchley Lane on to Pytchley Road",
+    "sources": 1
+   },
+   "patrick-turn": {
+    "at": "Patrick Road / Pytchley Road junction",
+    "sources": 1
+   },
+   "sussex-emerge": {
+    "at": "Northumberland Road / Sussex Road junction",
+    "sources": 1
+   },
+   "patrick-emerge": {
+    "at": "Patrick Road / Pytchley Road junction",
+    "sources": 1
+   },
+   "pytchley-move-off": {
+    "at": "Pytchley Lane on to Pytchley Road",
+    "sources": 1
+   }
+  }
+ },
+ "kettering-2": {
+  "share": 0.95,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "pytchley-lane-emerge": {
+    "at": "Pytchley Lane on to Pytchley Road",
+    "sources": 1
+   },
+   "barton-mini": {
+    "at": "Pytchley Road / Barton Road / London Road mini-roundabout",
+    "sources": 1
+   },
+   "windmill-lights": {
+    "at": "Barton Road / Windmill Avenue traffic lights",
+    "sources": 1
+   },
+   "a509-roundabout": {
+    "at": "Pytchley Road / Orion Way / Kettering Road roundabout (A509)",
+    "sources": 1
+   }
+  }
+ },
+ "cardiff-llanishen-1": {
+  "share": 0.59,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Test videos"
+  ],
+  "sourceCount": 3,
+  "challenges": {
+   "morrisons-roundabout": {
+    "at": "Morrisons roundabout (Caerphilly Road / Thornhill Road / Tŷ Glas Road / Beulah Road)",
+    "sources": 1
+   },
+   "birchgrove-lights": {
+    "at": "Heathwood Road / Caerphilly Road / Birchgrove Road / North Road lights (Birchgrove)",
+    "sources": 1
+   },
+   "heathwood-move-off": {
+    "at": "Heathway / Heathwood Road junction",
+    "sources": 1
+   },
+   "cefn-carnau-emerge": {
+    "at": "Cefn Carnau Road / St Isan Road end of road",
+    "sources": 1
+   },
+   "st-isan-emerge": {
+    "at": "St Isan Road / Heathway end of road",
+    "sources": 1
+   }
+  }
+ },
+ "cardiff-llanishen-2": {
+  "share": 0.33,
+  "known": 2,
+  "sourceKinds": [
+   "Test route lists",
+   "Test videos"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "heathway-turn": {
+    "at": "Heathway / Heathwood Road junction",
+    "sources": 1
+   },
+   "st-isan-emerge": {
+    "at": "Cefn Carnau Road / St Isan Road end of road",
+    "sources": 1
+   }
+  }
+ },
+ "upton-1": {
+  "share": 0.69,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 3,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on to Arrowe Park Road",
+    "sources": 1
+   },
+   "greasby-roundabout": {
+    "at": "Greasby Road roundabout (Upton Bypass / Greasby Road / Old Greasby Road), the roundabout between Greasby and Upton",
+    "sources": 2
+   },
+   "ford-road-lights": {
+    "at": "Arrowe Park Road / Ford Road / Moreton Road / Old Greasby Road lights",
+    "sources": 1
+   },
+   "upton-roundabout": {
+    "at": "Sainsbury's roundabout (the Upton roundabout: Arrowe Park Road / Upton Bypass / Upton Road)",
+    "sources": 2
+   },
+   "leeswood-emerge": {
+    "at": "Test centre way out on to Arrowe Park Road",
+    "sources": 1
+   }
+  }
+ },
+ "upton-2": {
+  "share": 0.93,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 3,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on to Arrowe Park Road",
+    "sources": 1
+   },
+   "ford-road-lights": {
+    "at": "Arrowe Park Road / Ford Road / Moreton Road / Old Greasby Road lights",
+    "sources": 1
+   },
+   "upton-roundabout": {
+    "at": "Sainsbury's roundabout (the Upton roundabout: Arrowe Park Road / Upton Bypass / Upton Road)",
+    "sources": 2
+   }
+  }
+ },
+ "bletchley-1": {
+  "share": 0.97,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on to Wilton Avenue (narrow, with a mirror on the corner)",
+    "sources": 2
+   },
+   "rickley-mini": {
+    "at": "Church Green Road / Rickley Lane mini-roundabout",
+    "sources": 1
+   },
+   "sherwood-turn": {
+    "at": "Whalley Drive / Sherwood Drive",
+    "sources": 1
+   },
+   "sherwood-roundabout": {
+    "at": "Buckingham Road / Sherwood Drive / Water Eaton Road roundabout",
+    "sources": 1
+   },
+   "cottingham-emerge": {
+    "at": "Cottingham Grove / Buckingham Road (east end)",
+    "sources": 1
+   }
+  }
+ },
+ "bletchley-2": {
+  "share": 0.9,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "church-green-emerge": {
+    "at": "Church Green Road / Buckingham Road",
+    "sources": 1
+   },
+   "princes-way-roundabout": {
+    "at": "Princes Way Roundabout",
+    "sources": 1
+   },
+   "queensway-mini": {
+    "at": "Princes Way / Queensway / Findlay Way mini-roundabout",
+    "sources": 1
+   },
+   "church-green-turn": {
+    "at": "Church Green Road / Buckingham Road",
+    "sources": 1
+   }
+  }
+ },
+ "chertsey-london-1": {
+  "share": 0.88,
+  "known": 6,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out (Hanworth Lane business park, to The Knoll)",
+    "sources": 1
+   },
+   "pyrcroft-roundabout": {
+    "at": "Bell Bridge Road / Pyrcroft Road roundabout (A320 / A317)",
+    "sources": 1
+   },
+   "curfew-mini": {
+    "at": "Guildford Street / Curfew Bell Road mini-roundabout",
+    "sources": 1
+   },
+   "pound-turn": {
+    "at": "London Street / Bridge Road / Pound Road / Abbey Road junction",
+    "sources": 1
+   },
+   "free-prae-pull-up": {
+    "at": "Pound Road / Stepgates / Free Prae Road crossroads",
+    "sources": 1
+   },
+   "slip-emerge": {
+    "at": "The Knoll / Guildford Road / Bell Bridge Road roundabout (A320)",
+    "sources": 1
+   }
+  }
+ },
+ "chertsey-london-2": {
+  "share": 0.89,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "bell-bridge-crossing": {
+    "at": "Test centre way out (Hanworth Lane business park, to The Knoll)",
+    "sources": 1
+   },
+   "pyrcroft-slip": {
+    "at": "Bell Bridge Road / Pyrcroft Road roundabout (A320 / A317)",
+    "sources": 1
+   },
+   "abbots-lights": {
+    "at": "Pyrcroft Road traffic lights (Abbots Way, Fox Lane North, Guildford Street, Eastworth Road)",
+    "sources": 1
+   },
+   "knoll-roundabout": {
+    "at": "The Knoll / Guildford Road / Bell Bridge Road roundabout (A320)",
+    "sources": 1
+   }
+  }
+ },
+ "northampton-1": {
+  "share": 0.95,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Heathfield Way / Gladstone Road junction (the test centre's way out)",
+    "sources": 1
+   },
+   "mill-lane-roundabout": {
+    "at": "Mill Lane roundabout (Gladstone Road, Mill Lane, Park Drive)",
+    "sources": 2
+   },
+   "harlestone-roundabout": {
+    "at": "Harlestone Road roundabout (Mill Lane, Harlestone Road, Bants Lane)",
+    "sources": 1
+   },
+   "warren-emerge": {
+    "at": "Warren Road / Dallington Road junction",
+    "sources": 1
+   },
+   "heathfield-turn": {
+    "at": "Heathfield Way / Gladstone Road junction (the test centre's way out)",
+    "sources": 1
+   }
+  }
+ },
+ "northampton-2": {
+  "share": 0.94,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Heathfield Way / Gladstone Road junction (the test centre's way out)",
+    "sources": 1
+   },
+   "gladstone-pull-up": {
+    "at": "Gladstone Road / Merthyr Road / Pembroke Road roundabout",
+    "sources": 1
+   },
+   "spencer-bridge-lights": {
+    "at": "Spencer Bridge Road / Gladstone Road traffic lights",
+    "sources": 1
+   },
+   "merthyr-turn": {
+    "at": "Dallington Road / Merthyr Road junction",
+    "sources": 1
+   },
+   "merthyr-roundabout": {
+    "at": "Gladstone Road / Merthyr Road / Pembroke Road roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "preston-1": {
+  "share": 0.96,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "navigation-roundabout": {
+    "at": "Chain Caul Way / Navigation Way junction",
+    "sources": 1
+   },
+   "egerton-turn": {
+    "at": "Pedders Lane / Egerton Road junction",
+    "sources": 1
+   },
+   "egerton-emerge": {
+    "at": "Egerton Road / Tulketh Road junction",
+    "sources": 1
+   },
+   "tulketh-lights": {
+    "at": "Tulketh Road / Blackpool Road traffic lights",
+    "sources": 1
+   },
+   "larches-move-off": {
+    "at": "Larches Lane / Larches Avenue junction",
+    "sources": 1
+   }
+  }
+ },
+ "preston-2": {
+  "share": 0.95,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "nelson-roundabout": {
+    "at": "Chain Caul Way / Nelson Way roundabout",
+    "sources": 1
+   },
+   "pedders-crossing": {
+    "at": "Pedders Way / Riversway / Watery Lane / Pedders Lane traffic lights",
+    "sources": 1
+   },
+   "port-way-lights": {
+    "at": "Riversway / Port Way traffic lights",
+    "sources": 1
+   },
+   "chain-caul-turn": {
+    "at": "Chain Caul Way / Navigation Way junction",
+    "sources": 1
+   }
+  }
+ },
+ "west-wickham-london-1": {
+  "share": 0.81,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "glebe-roundabout": {
+    "at": "Glebe Way roundabout (Glebe Way, Croydon Road and Addington Road)",
+    "sources": 2
+   },
+   "addington-crossing": {
+    "at": "Corkscrew Hill roundabout (Corkscrew Hill, Addington Road, Kent Gate Way and Layhams Road)",
+    "sources": 2
+   },
+   "glebe-lights": {
+    "at": "Glebe Way, High Street, Station Road and Wickham Court Road lights",
+    "sources": 2
+   }
+  }
+ },
+ "west-wickham-london-2": {
+  "share": 0.51,
+  "known": 1,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "station-crossing": {
+    "at": "Glebe Way, High Street, Station Road and Wickham Court Road lights",
+    "sources": 2
+   }
+  }
+ },
+ "derby-alvaston-1": {
+  "share": 0.65,
+  "known": 2,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "raynesway-roundabout": {
+    "at": "Raynesway / Alvaston Bypass roundabout (Raynesway Park)",
+    "sources": 1
+   },
+   "shardlow-crossing": {
+    "at": "Shardlow Road / Harvey Road roundabout (Blue Peter Island)",
+    "sources": 1
+   }
+  }
+ },
+ "derby-alvaston-2": {
+  "share": 0.56,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "raynesway-island": {
+    "at": "Raynesway / London Road roundabout (Raynesway Island)",
+    "sources": 1
+   },
+   "coleman-lights": {
+    "at": "Harvey Road / Coleman Street lights",
+    "sources": 1
+   },
+   "blue-peter-crossing": {
+    "at": "Shardlow Road / Harvey Road roundabout (Blue Peter Island)",
+    "sources": 1
+   }
+  }
+ },
+ "durham-1": {
+  "share": 0.78,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "langley-crossing": {
+    "at": "A690 / Black Road junction (Langley Moor)",
+    "sources": 1
+   },
+   "sawmill-emerge": {
+    "at": "A690 / Sawmill Lane junction (Brandon)",
+    "sources": 1
+   },
+   "browney-turn": {
+    "at": "A690 / Browney Lane junction (Meadowfield)",
+    "sources": 1
+   }
+  }
+ },
+ "durham-2": {
+  "share": 0.83,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "browney-roundabout": {
+    "at": "Browney Lane / A167 junction (Burnigill Road in the lists; a roundabout on the map since 2015)",
+    "sources": 1
+   },
+   "cock-roundabout": {
+    "at": "Cock o' the North roundabout (A167 / South Road)",
+    "sources": 1
+   },
+   "lowes-barn-lights": {
+    "at": "A167 / Lowes Barn Bank / Potters Bank traffic lights",
+    "sources": 1
+   },
+   "stone-roundabout": {
+    "at": "Stone Bridge roundabout (A690 / Broom Lane / Neville's Cross Bank)",
+    "sources": 1
+   }
+  }
+ },
+ "herne-bay-1": {
+  "share": 0.81,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "flyover-roundabout": {
+    "at": "Margate Road flyover, south roundabout (Margate Road / the flyover / Willow Farm Way)",
+    "sources": 1
+   },
+   "kingsfield-turn": {
+    "at": "Kingsfield Road / Hunters Forstal Road junction",
+    "sources": 1
+   },
+   "mill-emerge": {
+    "at": "Kingsfield Road / Mill Lane junction",
+    "sources": 1
+   },
+   "hunters-mini": {
+    "at": "Margate Road / Hunters Forstal Road mini-roundabout",
+    "sources": 1
+   },
+   "boulevard-roundabout": {
+    "at": "Margate Road flyover, north roundabout (Margate Road / A299 slip roads / the flyover / the way to Altira Park)",
+    "sources": 1
+   }
+  }
+ },
+ "herne-bay-2": {
+  "share": 0.77,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "kea-turn": {
+    "at": "King Edward Avenue / Mickleburgh Hill junction",
+    "sources": 1
+   },
+   "reculver-emerge": {
+    "at": "Mickleburgh Hill / Reculver Road / Margate Road junction",
+    "sources": 1
+   },
+   "flyover-roundabout": {
+    "at": "Margate Road flyover, north roundabout (Margate Road / A299 slip roads / the flyover / the way to Altira Park)",
+    "sources": 1
+   }
+  }
+ },
+ "pontefract-1": {
+  "share": 0.38,
+  "known": 2,
+  "sourceKinds": [
+   "Instructors"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "colorado-roundabout": {
+    "at": "Colorado Way / Whistler Drive roundabout (A639 / A6196)",
+    "sources": 1
+   },
+   "whistler-roundabout": {
+    "at": "Colorado Way / Whistler Drive roundabout (A639 / A6196)",
+    "sources": 1
+   }
+  }
+ },
+ "sidcup-london-1": {
+  "share": 0.94,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "ruxley-roundabout": {
+    "at": "Ruxley Corner roundabout (Maidstone Road / Edgington Way / Sandy Lane / North Cray Road)",
+    "sources": 1
+   },
+   "palm-emerge": {
+    "at": "Palm Avenue / Maidstone Road junction",
+    "sources": 1
+   },
+   "foots-cray-lights": {
+    "at": "Foots Cray lights (Sidcup Hill / Cray Road / Foots Cray High Street / Rectory Lane)",
+    "sources": 1
+   },
+   "knoll-mini": {
+    "at": "Rectory Lane / Knoll Road / The Drive mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "sidcup-london-2": {
+  "share": 0.75,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists",
+   "DVSA"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "foots-cray-lights": {
+    "at": "Foots Cray lights (Sidcup Hill / Cray Road / Foots Cray High Street / Rectory Lane)",
+    "sources": 1
+   },
+   "ruxley-roundabout": {
+    "at": "Ruxley Corner roundabout (Maidstone Road / Edgington Way / Sandy Lane / North Cray Road)",
+    "sources": 1
+   },
+   "centre-right": {
+    "at": "Palm Avenue / Maidstone Road junction",
+    "sources": 1
+   }
+  }
+ },
+ "bodmin-1": {
+  "share": 0.96,
+  "known": 6,
+  "sourceKinds": [
+   "Test route lists",
+   "Learners"
+  ],
+  "sourceCount": 3,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on to Beatrice Road",
+    "sources": 1
+   },
+   "omaha-emerge": {
+    "at": "Omaha Road / Castle Canyke Road junction",
+    "sources": 1
+   },
+   "castle-canyke-emerge": {
+    "at": "Castle Canyke Road / St Nicholas Street / Lostwithiel Road junction",
+    "sources": 2
+   },
+   "priory-crossing": {
+    "at": "Turf Street mini-roundabout (Turf Street / Priory Road)",
+    "sources": 2
+   },
+   "carminow-roundabout": {
+    "at": "Carminow Cross roundabout (A38 / A30 / Carminow Road)",
+    "sources": 2
+   },
+   "normandy-turn": {
+    "at": "Carminow Road / Normandy Way junction",
+    "sources": 1
+   }
+  }
+ },
+ "bodmin-2": {
+  "share": 0.96,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Learners"
+  ],
+  "sourceCount": 3,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on to Beatrice Road",
+    "sources": 1
+   },
+   "carminow-emerge": {
+    "at": "Carminow Road / Normandy Way junction",
+    "sources": 1
+   },
+   "carminow-cross": {
+    "at": "Carminow Cross roundabout (A38 / A30 / Carminow Road)",
+    "sources": 2
+   },
+   "gilbert-roundabout": {
+    "at": "Gilbert Road roundabout on Priory Road",
+    "sources": 1
+   },
+   "turf-mini": {
+    "at": "Turf Street mini-roundabout (Turf Street / Priory Road)",
+    "sources": 2
+   }
+  }
+ },
+ "colchester-1": {
+  "share": 0.74,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 3,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "The test centre's way out on to Grange Way",
+    "sources": 1
+   },
+   "old-heath-zebra": {
+    "at": "Whitehall Road / Old Heath Road mini-roundabout",
+    "sources": 2
+   },
+   "old-heath-lights": {
+    "at": "Old Heath Road / Military Road / Bourne Road / Wimpole Road traffic lights",
+    "sources": 1
+   },
+   "haven-roundabout": {
+    "at": "Haven Road / Colne Causeway / Hythe Quay roundabout",
+    "sources": 1
+   },
+   "haven-mini": {
+    "at": "Haven Road / Whitehall Road mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "colchester-2": {
+  "share": 0.71,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 3,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "The test centre's way out on to Grange Way",
+    "sources": 1
+   },
+   "whitehall-mini": {
+    "at": "Whitehall Road / Old Heath Road mini-roundabout",
+    "sources": 2
+   },
+   "mersea-zebra": {
+    "at": "Mersea Road / Stansted Road mini-roundabout",
+    "sources": 1
+   },
+   "abbots-mini": {
+    "at": "Abbot's Road / Mersea Road mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "leeds-old-fire-station-1": {
+  "share": 0.95,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "oakwood-mini": {
+    "at": "Wykebeck Valley Road / Oakwood Lane mini-roundabout",
+    "sources": 1
+   },
+   "oakwood-roundabout": {
+    "at": "Oakwood Lane / Foundry Lane / Amberton Road roundabout",
+    "sources": 1
+   },
+   "coldcotes-emerge": {
+    "at": "Coldcotes Drive / Oakwood Lane junction (the end of Coldcotes Drive)",
+    "sources": 1
+   },
+   "gipton-turn": {
+    "at": "Gipton Approach / Wykebeck Valley Road junction (the end of Gipton Approach)",
+    "sources": 1
+   }
+  }
+ },
+ "leeds-old-fire-station-2": {
+  "share": 0.92,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "valley-emerge": {
+    "at": "Gipton Approach / Wykebeck Valley Road junction (the end of Gipton Approach)",
+    "sources": 1
+   },
+   "york-emerge": {
+    "at": "Wykebeck Valley Road / York Road junction (the end of Wykebeck Valley Road)",
+    "sources": 1
+   },
+   "selby-crossing": {
+    "at": "Wykebeck Valley Road / York Road junction (the end of Wykebeck Valley Road)",
+    "sources": 1
+   },
+   "gipton-turn": {
+    "at": "York Road / Gipton Approach traffic lights",
+    "sources": 1
+   }
+  }
+ },
+ "warrington-1": {
+  "share": 0.93,
+  "known": 2,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on to Capesthorne Road",
+    "sources": 2
+   },
+   "padgate-mini": {
+    "at": "Padgate Lane / Station Road / Green Lane mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "warrington-2": {
+  "share": 0.68,
+  "known": 1,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Test centre way out on to Capesthorne Road",
+    "sources": 2
+   }
+  }
+ },
+ "belvedere-london-1": {
+  "share": 0.92,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Woolwich Road mini-roundabout (Woolwich Road / Heron Hill / Albert Road)",
+    "sources": 1
+   },
+   "knee-hill-lights": {
+    "at": "Knee Hill lights (Woolwich Road / Knee Hill / Brampton Road / Bostall Hill)",
+    "sources": 1
+   },
+   "knee-hill-roundabout": {
+    "at": "Knee Hill roundabouts (Knee Hill / Harrow Manorway / McLeod Road)",
+    "sources": 1
+   },
+   "picardy-mini": {
+    "at": "Picardy Road mini-roundabout (Picardy Road / Erith Road / Nuxley Road)",
+    "sources": 1
+   }
+  }
+ },
+ "belvedere-london-2": {
+  "share": 0.99,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Woolwich Road mini-roundabout (Woolwich Road / Heron Hill / Albert Road)",
+    "sources": 1
+   },
+   "picardy-mini": {
+    "at": "Picardy Road mini-roundabout (Picardy Road / Erith Road / Nuxley Road)",
+    "sources": 1
+   },
+   "centre-left": {
+    "at": "Woolwich Road mini-roundabout (Woolwich Road / Heron Hill / Albert Road)",
+    "sources": 1
+   }
+  }
+ },
+ "worksop-1": {
+  "share": 0.87,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "claylands-roundabout": {
+    "at": "A57 roundabout at Shireoaks Common and Claylands Avenue",
+    "sources": 1
+   },
+   "babbage-crossing": {
+    "at": "Gateford Road lights at Babbage Way and Sandy Lane",
+    "sources": 1
+   },
+   "gateford-mini": {
+    "at": "Gateford Road mini-roundabout at Sandy Lane",
+    "sources": 1
+   },
+   "sandy-lane-emerge": {
+    "at": "Sandy Lane where its two arms meet (Sandy Lane / Babbage Way)",
+    "sources": 1
+   }
+  }
+ },
+ "worksop-2": {
+  "share": 0.6,
+  "known": 3,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "a57-roundabout": {
+    "at": "A57 roundabout at Shireoaks Common and Claylands Avenue",
+    "sources": 1
+   },
+   "claylands-turn": {
+    "at": "Gateford Road at Claylands Avenue",
+    "sources": 1
+   },
+   "claylands-roundabout": {
+    "at": "A57 roundabout at Shireoaks Common and Claylands Avenue",
+    "sources": 1
+   }
+  }
+ },
+ "stafford-1": {
+  "share": 0.82,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors"
+  ],
+  "sourceCount": 2,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Greyfriars Place at Greyfriars (the way on to the A34)",
+    "sources": 2
+   },
+   "north-avenue-crossing": {
+    "at": "Stone Road, North Avenue and Holmcroft Road lights",
+    "sources": 1
+   },
+   "beaconside-roundabout": {
+    "at": "Stone Road roundabout at Beaconside (the A34)",
+    "sources": 1
+   },
+   "browning-mini": {
+    "at": "Browning Street, Sandon Road and Gaol Road mini-roundabout",
+    "sources": 1
+   }
+  }
+ },
+ "stafford-2": {
+  "share": 0.6,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "The end of Greyfriars Way at Greyfriars Place",
+    "sources": 1
+   },
+   "pans-crossing": {
+    "at": "Foregate Street lights at Pans Road",
+    "sources": 1
+   },
+   "broad-eye-roundabout": {
+    "at": "Tenterbanks roundabout (Chell Road, Broad Eye)",
+    "sources": 1
+   },
+   "doxey-roundabout": {
+    "at": "Doxey Road roundabout (Doxey Road, Pans Road, Unicorn Way side)",
+    "sources": 1
+   },
+   "greyfriars-way-emerge": {
+    "at": "The end of Greyfriars Way at Greyfriars Place",
+    "sources": 1
+   }
+  }
+ },
+ "tolworth-london-1": {
+  "share": 0.97,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Douglas Road at Ewell Road (the test centre's corner)",
+    "sources": 1
+   },
+   "raeburn-mini": {
+    "at": "Ewell Road roundabout at Raeburn Avenue and Warren Drive North",
+    "sources": 1
+   },
+   "raeburn-move-off": {
+    "at": "Raeburn Avenue at Elgar Avenue",
+    "sources": 1
+   },
+   "hollyfield-emerge": {
+    "at": "Ewell Road at Hollyfield Road",
+    "sources": 1
+   },
+   "centre-right": {
+    "at": "Douglas Road at Ewell Road (the test centre's corner)",
+    "sources": 1
+   }
+  }
+ },
+ "tolworth-london-2": {
+  "share": 0.97,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists"
+  ],
+  "sourceCount": 1,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Douglas Road at Ewell Road (the test centre's corner)",
+    "sources": 1
+   },
+   "kingsdowne-roundabout": {
+    "at": "Upper Brighton Road roundabout (Kingsdowne Road, Langley Avenue, Langley Road)",
+    "sources": 1
+   },
+   "brighton-crossing": {
+    "at": "Hook Road, Upper Brighton Road and Ditton Road (Southborough Road)",
+    "sources": 1
+   },
+   "red-lion-mini": {
+    "at": "Red Lion Road mini-roundabout at Thornhill Road",
+    "sources": 1
+   },
+   "ewell-zebra": {
+    "at": "Douglas Road at Ewell Road (the test centre's corner)",
+    "sources": 1
+   }
+  }
+ },
+ "chadderton-1": {
+  "share": 0.88,
+  "known": 4,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors",
+   "DVSA"
+  ],
+  "sourceCount": 6,
+  "challenges": {
+   "mainway-right": {
+    "at": "Greengate and Mainway East junction",
+    "sources": 1
+   },
+   "mainway-roundabout": {
+    "at": "Mainway roundabout",
+    "sources": 1
+   },
+   "mainway-emerge": {
+    "at": "Greengate and Mainway East junction",
+    "sources": 1
+   },
+   "greengate-crossing": {
+    "at": "Greengate Roundabout",
+    "sources": 2
+   }
+  }
+ },
+ "chadderton-2": {
+  "share": 0.85,
+  "known": 2,
+  "sourceKinds": [
+   "Test route lists",
+   "Instructors",
+   "DVSA"
+  ],
+  "sourceCount": 6,
+  "challenges": {
+   "eaves-crossing": {
+    "at": "Broadway, Eaves Lane and Foxdenton Lane lights",
+    "sources": 2
+   },
+   "bend-emerge": {
+    "at": "Broadgate and Grimshaw Lane bend",
+    "sources": 2
+   }
+  }
+ }
+}

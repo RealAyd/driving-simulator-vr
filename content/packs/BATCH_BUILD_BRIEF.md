@@ -29,7 +29,9 @@ came out of them. Read first, in this order:
 ## Done means
 
 - `node tools/centres/check_route.mjs <slug>-1` passes, or each rule it reports is one the area cannot meet,
-  explained in ROUTES.md.
+  explained in ROUTES.md. The evidence bar for routes built from 12 December 2026 is not one of those: at least 80% of
+  the length on confirmed or likely roads and at least 4 of 8 challenges at known junctions (OWNER_REVIEW_STANDARD.md
+  point 7). Below it, stop and report why; the owner decides.
 - `npx vitest run tests/unit/decision.test.ts` passes (add your straight-ahead challenges, keyed `<route-id>:<id>`,
   to its lists if needed; that file may be edited for this only).
 - `CENTRE=<slug> npx vitest run tests/unit/decisionDrive.centre.test.ts` passes. Drives take 10 to 40 minutes each on
