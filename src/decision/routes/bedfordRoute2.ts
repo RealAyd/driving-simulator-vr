@@ -61,7 +61,9 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[231,-146],[300,-188],[368,-190],[250,-50],[30,148],[64,313],[140,395],[110,445],[30,415],[-30,421],[-45,380],
     [-80,225],[0,168],[60,128],[250,-46],[367,-185],[300,-187],[231,-146],[238,-129]]),
   // Pulled in to the kerb on Manton Lane (no side roads on the left along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(312.6,-99.4),to:p(295.6,-83.9),left:.5}],
+  // And into the Manton Lane roundabout from Shakespeare Road: the scene stands the chevron board facing that way in on
+  // the car's line, at the island's edge; the line moved 2 m out past it.
+  shifts:[{from:p(312.6,-99.4),to:p(295.6,-83.9),left:.5},{from:p(-61.2,211.8),to:p(-60,200.3),left:2}],
   actors:[
     // Along Manton Lane from behind the car at the kerb, past it, and on south-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -82,10 +84,11 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'When you\'re ready, drive out of the test centre and turn right, then turn right at the traffic lights, and right again at the next lights, please.',
       instructAt:p(278.1,-162.9),
       starts:[],
-      // (Held green for the whole set once done, so the car goes on through the Brickhill Drive lights, 45 m on and one
-      // set with these on the map.)
-      lights:p(352.3,-206.1),lightsAll:true,
-      endAt:p(358.6,-145.4),
+      // (Done before the Brickhill Drive lights, 45 m on and one set with these on the map: from there they work as lights
+      // do, and change for the car after a short wait. Held green for the whole set instead, traffic crossing the junction
+      // met the car in it.)
+      lights:p(352.3,-206.1),
+      endAt:p(367.9,-187.5),
       // The junction, Manton Lane north, and Manton Lane south to the Brickhill Drive lights.
       quiet:[{x:362,z:-206,radius:16},{x:358,z:-235,radius:20},{x:368,z:-185,radius:16}],
       place:{
