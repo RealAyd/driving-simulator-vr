@@ -186,6 +186,14 @@ route 1's orange car's path moved into this scene and eased 0.9 m nearer the ker
 across the bypass's crossing. Each give way stop is far enough back that its road user passes at least 5.5 m from the
 car's nose.
 
+**Re-routed (12 December 2026)** to meet the evidence bar for new routes: Elvaston Lane and Lindon Drive (1.1 km) are in
+no source, and the named roads round them are routes 1 and 2's. Same scene; the car now stays on Shardlow Road (through
+points moved off Elvaston Lane, probed, then `check_route.mjs`: 92%, 5 of 8). New: the signal crossing on Shardlow Road
+(its pedestrian a straight line across), the pull-up past Petersham Drive (the silver car planned with the car pulled up
+as a parked car) and Thulston Island (the green car drawn on the ring's own centrelines from the B5010: the planner
+takes no unnamed way). The Keldholme Lane roundabout was tried and left as a drive-through: the car's way round it is
+the map's separate one-way pieces, not the small ring the engine finds there.
+
 ### Route 4
 
 **Choose.** North, where no route went: routepov.com's counts (Derby Road 7 of 15, Nottingham Road 6 of 15) and the

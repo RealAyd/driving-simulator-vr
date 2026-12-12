@@ -205,14 +205,19 @@ passing the car pulled up, 3.4 m from its middle. With traffic, single drives me
 at 0.85 m and 0.93 m (patterns 4 and 14, cars going the other way on Radford Street) and the longest stand 16 s. The
 first test run passed 5 of 6 (Skip ahead: a bus out of Bower Street met the car); fixed as in `HOW_WE_BUILT_IT.md`.
 
-## Route 3: Elvaston Lane and the Alvaston Bypass (scene `derby-alvaston-route-3`, 6.1 km)
+## Route 3: Shardlow Road and the Alvaston Bypass (scene `derby-alvaston-route-3`, 5.7 km)
 
-South-east, by the roads s5's title names, and back up the A6: right out of the test centre on to Belmore Way, the
-Raynesway Park roundabout, Raynesway, the first exit at Raynesway Island (traffic lights) on to Shardlow Road, through
-Blue Peter Island, left into Elvaston Lane (pulling up and moving off), right into Lindon Drive, left out of it on to
-Shardlow Road, through the Keldholme Lane roundabout, the first exit at Snelsmoor Island, round Thulston Island on to
-the Alvaston Bypass northbound, and the bypass's lights and crossing into the Raynesway Park roundabout, second exit on
-to Belmore Way.
+South-east down the A6 by the roads s5's title names, and back up the bypass: right out of the test centre on to
+Belmore Way, the Raynesway Park roundabout, Raynesway, the first exit at Raynesway Island (traffic lights) on to Shardlow
+Road, through Blue Peter Island, the signal crossing past Elvaston Lane, pulling up and moving off past Petersham Drive,
+through the Keldholme Lane roundabout, the first exit at Snelsmoor Island, the first exit at Thulston Island on to the
+Alvaston Bypass northbound, and the bypass's lights and crossing into the Raynesway Park roundabout, second exit on to
+Belmore Way.
+
+Re-routed on 12 December 2026 to meet the evidence bar for new routes (OWNER_REVIEW_STANDARD.md point 7): the first
+version turned off Shardlow Road into Elvaston Lane and Lindon Drive (1.1 km no source names, 74% on evidenced roads).
+The roads round them that sources do name (Boulton Lane, Holbrook Road, Harvey Road, Coleman Street) are routes 1 and 2's,
+so the route now stays on Shardlow Road (confirmed) and takes Thulston Island, s5's third roundabout, as a challenge.
 
 **Departure**: the way out off Belmore Way, as routes 1 and 2 (the car starts at 52.902486, -1.429949; it waits at the
 edge of Belmore Way at 52.902626, -1.429572). **Return**: from the Raynesway Park roundabout along Belmore Way, ending at
@@ -220,69 +225,70 @@ edge of Belmore Way at 52.902626, -1.429572). **Return**: from the Raynesway Par
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
-| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Belmore Way (52.902626, -1.429572) | A cyclist coming along Belmore Way from the right, close to the kerb | Mirrors, signal right; look right, give way; look right and left, go | s3 (the address); s4: Belmore Way on 15 of 15 tests, every test starts here |
+| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Belmore Way (52.902626, -1.429572) | A cyclist coming along Belmore Way from the right, close to the kerb | Mirrors, signal right; look right, give way; look right and left, go | The test centre's way out (s3, s4) |
 | 2 | Roundabout with traffic lights, first exit | Raynesway at Raynesway Island, on to Shardlow Road (52.897552, -1.428293) | Red | Interior and left mirrors, signal left in the left-hand lane, slow down, stop; on green, look right round the roundabout and left, go | s1 (Raynesway Island); s4: Raynesway 15 of 15, Shardlow Road 8 |
-| 3 | Pulling up on the left | Elvaston Lane, past Shardlow Road (52.895206, -1.425942) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Map only (Elvaston Lane is named by no source) |
-| 4 | Moving off | Elvaston Lane, from the kerb (52.895206, -1.425942) | A silver car coming along from behind | Mirror and blind spot, wait; again, go | Map only |
-| 5 | Right turn across oncoming traffic | Elvaston Lane, right into Lindon Drive (52.894600, -1.418206) | A red car coming along Elvaston Lane towards the car | Mirrors, signal right; wait; look into Lindon Drive, go | Map only |
-| 6 | Emerging, left turn | Lindon Drive, left on to Shardlow Road (52.890318, -1.419750) | A blue car coming along Shardlow Road from the right | Mirrors, signal left; look right, give way; look right and left, go | s4: Shardlow Road 8 of 15; s5 drives this stretch |
-| 7 | Roundabout, first exit | Shardlow Road at Snelsmoor Island, towards Thulston Island (52.885629, -1.407428) | A black car coming up Snelsmoor Lane and round, on the right | Mirrors, signal left; look right, give way; look right again, go | s5: the Shardlow Road roundabouts (our reading of the title) |
+| 3 | Pedestrian crossing at the traffic lights | Shardlow Road, the signal crossing past Elvaston Lane (52.893064, -1.424806) | Red; a pedestrian crossing from the car's left | Interior mirror, slow down, stop; on green, check the crossing, go | s1, s4, s5: Shardlow Road (confirmed) |
+| 4 | Pulling up on the left | Shardlow Road, past Petersham Drive (52.890641, -1.420581) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s1, s4, s5: Shardlow Road |
+| 5 | Moving off | Shardlow Road, from the kerb (52.890641, -1.420581) | A silver car coming along from behind | Mirror and blind spot, wait; again, go | s1, s4, s5: Shardlow Road |
+| 6 | Roundabout, first exit | Shardlow Road at Snelsmoor Island, towards Thulston Island (52.885629, -1.407428) | A black car coming up Snelsmoor Lane and round, on the right | Mirrors, signal left; look right, give way; look right again, go | s5: the Shardlow Road roundabouts (our reading of the title) |
+| 7 | Roundabout, first exit | The link from Snelsmoor Island at Thulston Island, on to the Alvaston Bypass (52.884768, -1.404744) | A green car coming round from the B5010, on the right | Mirrors, signal left; look right, give way; look right again, go | s5 (Thulston Island, our reading of the title); s1: the Alvaston Bypass |
 | 8 | Pedestrian crossing at the traffic lights: Raynesway Park roundabout, ahead (second exit) | The Alvaston Bypass's entry to the Raynesway Park roundabout, on to Belmore Way (52.900305, -1.426044) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, check the crossing, go | s1 (Raynesway Park); s1: the Alvaston Bypass; s4: Belmore Way |
 
-**The mix** (rule 4): traffic lights (2, 8), a pedestrian crossing (8), large roundabouts (2, 7, 8), emerging left (6)
-and right (1), a right turn across oncoming traffic (5) and the pull-up and move-off pair (3, 4). Not on this route: a
-mini-roundabout (route 1 has the Brackens Lane one; none lies on route 3's roads).
+**The mix** (rule 4): traffic lights (2, 3, 8), pedestrian crossings (3, 8), large roundabouts (2, 6, 7, 8), emerging
+right (1) and the pull-up and move-off pair (4, 5). Not on this route: a mini-roundabout, emerging left and a right turn
+across oncoming traffic (route 1 has all three: the Brackens Lane mini-roundabout, the right turn into Nunsfield Drive
+and the emerge from it; none of the side roads off this stretch of Shardlow Road is on a named road).
 
-**Known junctions** (rule 3): 3 of 8: Raynesway Island (2), Snelsmoor Island (7) and the Raynesway Park roundabout (8).
-Thulston Island and the Keldholme Lane roundabout (s5's other two) are driven through: Thulston Island is 230 m past
-Snelsmoor Island, under the spacing rule, and the engine does not read the small Keldholme Lane roundabout as a ring
-(its OpenStreetMap pieces make an irregular loop), so a give way there would not be drawn as it is. Blue Peter Island
-(confirmed) is driven through 80 m after the lights at Raynesway Island.
+**Known junctions** (rule 3 and the bar): 5 of 8: the test centre's way out (1), Raynesway Island (2), Snelsmoor Island
+(6), Thulston Island (7) and the Raynesway Park roundabout (8). Blue Peter Island (confirmed) is driven through 150 m
+after Raynesway Island, under the spacing rule; the Keldholme Lane roundabout is driven through as before (the engine
+does not read its OpenStreetMap pieces as one ring, so a give way there would not be drawn as it is). Snelsmoor Island's
+instruction comes 200 m before its line so that Thulston Island's is 305 m after it.
 
-**Overlap** (rule 3): 74% of 6.1 km on confirmed or likely roads (the Alvaston Bypass 2.46 km, Shardlow Road 1.17 km,
-Belmore Way 0.54 km, Raynesway 0.35 km). Not named by any source: Elvaston Lane (0.62 km), Lindon Drive (0.49 km), the
-link from Snelsmoor Island to Thulston Island and the roundabouts' rings.
+**Overlap** (rule 3 and the bar): 92% of 5.7 km on confirmed or likely roads (the Alvaston Bypass 2.46 km, Shardlow Road
+1.90 km, Belmore Way 0.54 km, Raynesway 0.35 km). Not named by any source: the link from Snelsmoor Island to Thulston
+Island (0.17 km) and the roundabouts' rings.
 
 **Different from routes 1 and 2** (the owner's rule on shared roads). Every route here leaves by Belmore Way and the
-Raynesway Park roundabout; route 3 shares with route 1 Raynesway and Raynesway Island to Blue Peter Island, the same way
-(no challenge of route 1's is on that stretch: route 1 has the Raynesway Park roundabout from Belmore Way and its right
-turn into Nunsfield Drive, 120 m past where route 3 leaves Shardlow Road). The decisions differ: leaving, a cyclist
-close to the kerb rather than a car; at Raynesway Island the first exit in the left-hand lane, where route 2 takes the
-second in the right-hand lane; and the Raynesway Park roundabout entered from the bypass at its lights and crossing,
-where route 1 gives way from Belmore Way. Elvaston Lane, Lindon Drive, Shardlow Road beyond Nunsfield Drive, Snelsmoor
-and Thulston Islands and the bypass are on no other route.
+Raynesway Park roundabout; route 3 shares with route 1 Raynesway, Raynesway Island and Shardlow Road as far as Nunsfield
+Drive, the same way, and with route 2 Raynesway Island. The decisions differ: leaving, a cyclist close to the kerb
+rather than a car; at Raynesway Island the first exit in the left-hand lane, where route 2 takes the second in the
+right-hand lane; route 1 turns right into Nunsfield Drive, where route 3 goes on to the signal crossing 120 m further;
+and the Raynesway Park roundabout entered from the bypass at its lights and crossing, where route 1 gives way from
+Belmore Way. Shardlow Road beyond Nunsfield Drive, Snelsmoor and Thulston Islands and the bypass are on no other route.
 
 ### Checker
 
-`node tools/centres/check_route.mjs derby-alvaston-3`: 6.1 km, 74% on confirmed or likely roads, 3 of 8 at known
-junctions, spacing met; one note: no mini-roundabout (route 1 has it).
+`node tools/centres/check_route.mjs derby-alvaston-3`: 5.7 km, 92% on confirmed or likely roads, 5 of 8 at known
+junctions, spacing met (the closest pair, 6 and 7, 305 m apart; 4 and 5 are the pull-up and move-off pair); note: no
+mini-roundabout, emerging left or right turn (above).
 
 ### Choices
 
-- **Why this route.** s5's title names the three Shardlow Road roundabouts on the way towards Elvaston Castle, and the
-  A6 back is the Alvaston Bypass (s1). Elvaston Lane and Lindon Drive make the loop that gives the pull-up, the right
-  turn and the emerging left on the way there, on quiet residential roads.
-- **The pull-up** is on Elvaston Lane between Shardlow Road (65 m behind) and Ellastone Gardens (75 m ahead): no cars
-  parked along this stretch. Lindon Drive, the first choice, has cars parked along most of its left kerb and too little
-  room between its two junctions for a pull-up and two turns 300 m apart.
-- **Snelsmoor Island**: from Shardlow Road the first exit is the link to Thulston Island; the only traffic that crosses
-  the car's entry is coming from Snelsmoor Lane's way in, so the black car comes up Snelsmoor Lane.
+- **Why this route.** s5's title names the three Shardlow Road roundabouts on the way towards Elvaston Castle (Keldholme
+  Lane, Snelsmoor and Thulston Islands), and the A6 back is the Alvaston Bypass (s1); Shardlow Road itself is confirmed
+  (s1, s4, s5). All of it is on named roads but the short link between the last two islands.
+- **The signal crossing** on Shardlow Road is 200 m past Elvaston Lane: the first of the two on this stretch (the second,
+  by Lindon Drive, is too close to the pull-up for the spacing rule).
+- **The pull-up** is on Shardlow Road 45 m past Petersham Drive and 200 m before the next crossing: no side road on the
+  left within 40 m, no cars parked along this stretch.
+- **Thulston Island**: from the link the first exit is the bypass northbound; the traffic that crosses the car's entry
+  comes round from the B5010 and the A6 to the south-east. The green car's path is drawn on the ring's own lines (the
+  planner takes no unnamed way, and the B5010 is unnamed in the map).
 - **The Raynesway Park roundabout from the bypass**: its entry has lights with a signal crossing 5 m past the stop line;
   the ring's own lights belong to the same set and are held green with it. Raynesway is the first exit, Belmore Way the
   second.
 
 ### Drives
 
-`CENTRE=derby-alvaston ROUTES=derby-alvaston-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1800000`:
-6 of 6 passed on the first run (11 December, 674 s): the rules; the path and every actor clear of the parked cars; driven
-with the right answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
+*Pending: the headless drive (`CENTRE=derby-alvaston ROUTES=derby-alvaston-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`) of the re-routed version has not finished yet; its result goes here. (The first version passed 6 of 6 on 11 December.)*
 
 ### Examiner sentences
 
 No new sentences: every instruction is already recorded for another route. "When you're ready, drive out of the test
-centre and turn right, please.", "At the roundabout, take the first exit, please." (2 and 7), "Pull up on the left at a
-convenient place, please.", "Move off when you're ready, please.", "Take the next road on the right, please.", "At the
-end of the road, turn left, please.", "At the roundabout, take the second exit, please."
+centre and turn right, please.", "At the roundabout, take the first exit, please." (2, 6 and 7), "Follow the road ahead,
+please.", "Pull up on the left at a convenient place, please.", "Move off when you're ready, please.", "At the
+roundabout, take the second exit, please."
 
 ## Route 4: Spondon and Chapel Street (scene `derby-alvaston-route-4`, 10.9 km)
 

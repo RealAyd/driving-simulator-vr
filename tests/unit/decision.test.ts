@@ -156,7 +156,7 @@ describe('turn buttons',()=>{
       'tolworth-london-1:ewell-toucan','tolworth-london-2:brighton-crossing','tolworth-london-2:red-lion-zebra','tolworth-london-2:ewell-zebra',
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
-      'derby-alvaston-3:raynesway-park-lights','derby-alvaston-4:nottingham-crossing',
+      'derby-alvaston-3:raynesway-park-lights','derby-alvaston-3:shardlow-crossing','derby-alvaston-4:nottingham-crossing',
       'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing','durham-4:black-road-crossing','enfield-innova-3:bullsmoor-lights','enfield-innova-3:hertford-mini','enfield-innova-3:green-street-zebra','enfield-innova-4:goldsdown-mini','enfield-innova-4:carterhatch-mini',
       'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
