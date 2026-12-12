@@ -158,10 +158,17 @@ describe('turn buttons',()=>{
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
       'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
-      'bedford-1:brickhill-lights','bedford-2:a600-roundabout','bedford-2:manton-crossing',
+      'bedford-1:brickhill-lights','bedford-2:manton-crossing',
       'aylesbury-1:bicester-crossing',
+      'brentwood-3:hunter-zebra','brentwood-3:weald-crossing','brentwood-3:queens-roundabout','brentwood-4:drive-mini',
+      'cardiff-llanishen-3:heol-hir-roundabout','cardiff-llanishen-3:avenue-crossing',
+      'cardiff-llanishen-4:thornhill-zebra','cardiff-llanishen-4:beulah-roundabout',
+      'birmingham-garretts-green-3:east-meadway-crossing','birmingham-garretts-green-4:mickleton-mini-south',
+      'gillingham-3:hempstead-mini',
+      'chelmsford-3:waterhouse-crossing','chelmsford-3:victoria-crossing','chelmsford-3:london-road-crossing','chelmsford-3:forest-crossing',
+      'chelmsford-4:southborough-crossing','chelmsford-4:van-diemans-crossing','chelmsford-4:princes-roundabout','chelmsford-4:princes-crossing',
       'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',
-      'kings-lynn-1:elvington-mini','kings-lynn-1:lynn-road-crossing',
+      'kings-lynn-1:elvington-mini','kings-lynn-1:gayton-road-crossing',
       'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();

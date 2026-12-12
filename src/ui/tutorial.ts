@@ -66,16 +66,9 @@ export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-evidence',title:'Known test junction',text:'This junction is used on real driving tests at this centre. Before you start, the route shows how much of it is on known test roads.'}
 ];
 
-/** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice; what is coming up. */
+/** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice. */
 export const SCENARIO_VIEW_TOUR:readonly TourStep[]=[
-  {target:'#hud-behind',title:'Your view',text:'Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'},
-  {target:'#hud-left',title:'Coming up',text:'The next roundabout, traffic lights, crossing or junction on the route and how far off it is, counting down to now. Lights show their colour as it is. Below: your speed beside the limit, and how much of the route is done. Pause has the view, day, dusk or night, and End drive.'}
-];
-
-/** A Scenarios route in App drives, the first time: the learner's part is the signals and the mirrors. */
-export const APP_DRIVES_TOUR:readonly TourStep[]=[
-  {target:'#live-controls [data-live=mirrors]',title:'App drives',text:'The car drives the route and takes each decision; you do the signals and the mirrors. Check your mirrors before you signal, before every turn and roundabout. (I decide, on the start sheet, stops at each scenario for you to choose every step.)'},
-  {target:'#live-controls [data-live=left],#live-controls [data-live=right]',title:'Signals',text:'Signal in good time for each turn, and tap again to cancel. At a roundabout: left for the first exit, right for one past 12 o\'clock, none for straight ahead, then left after the exit before yours. Each junction is judged as you reach it, and the faults go in your review.'}
+  {target:'#hud-behind',title:'Your view',text:'Scenarios start behind the car. Tap the camera to drive from the driver\'s seat instead, and again to come back. Your choice is kept, and the marking is the same.'}
 ];
 
 const visible=(el:Element|null):el is HTMLElement=>{

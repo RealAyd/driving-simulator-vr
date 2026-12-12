@@ -412,18 +412,7 @@ body:not(.steer-buttons) #steer-buttons{display:none}
 .signal.lit .ind{color:#fbbf24;text-shadow:0 0 8px #fbbf24}
 #touch-controls{right:var(--sr);bottom:var(--sb);display:flex;gap:6px;align-items:stretch}
 /* Decision mock test: the car drives itself (no pedals, steering, views or signal buttons); a panel at each decision. */
-body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-centre,body.deciding #hud-behind,body.decision #hud-view-label,body.decision #hud-controls,body.decision #hud-controls-toggle,body.deciding #hud-left,body.decision #hud-place,body.decision #hud-telltales,body.decision #hud-gear{display:none!important}
-/* A Scenarios drive: what is coming up and how far through the drive, with the speed and the limit (bottom right:
-   the street photo opens bottom left). */
-body.decision #hud-left{left:auto;right:var(--sr)}
-.hud-chip{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08)}
-.hud-chip[hidden]{display:none}
-#hud-ahead-far{font-variant-numeric:tabular-nums;color:#fbbf24}
-#hud-progress{font-size:11.5px;font-weight:600;color:#cbd5e1;font-variant-numeric:tabular-nums}
-.sig-dot{width:10px;height:10px;border-radius:50%;background:#64748b;flex:none}
-.sig-dot[hidden]{display:none}
-.sig-dot.red{background:#ef4444;box-shadow:0 0 6px #ef4444}.sig-dot.amber{background:#f59e0b;box-shadow:0 0 6px #f59e0b}
-.sig-dot.green{background:#22c55e;box-shadow:0 0 6px #22c55e}.sig-dot.red-amber{background:linear-gradient(#ef4444 50%,#f59e0b 50%)}
+body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-centre,body.deciding #hud-behind,body.decision #hud-view-label,body.decision #hud-controls,body.decision #hud-controls-toggle,body.decision #hud-left{display:none!important}
 /* On the left: traffic to give way to comes from the right, which stays in view. */
 #decision-panel{left:var(--sl);top:var(--st);bottom:var(--sb);width:min(36vw,330px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;font-size:13px}
 #decision-panel p{margin:0}
@@ -436,32 +425,8 @@ body.decision #hud-left{left:auto;right:var(--sr)}
 #start-from::before,#pause-from::before{content:'Start at';align-self:center;font-size:13px;opacity:.75;margin-right:4px}
 #start-from button,#pause-from button{min-width:36px;padding:6px 10px;border-radius:8px}
 #pause-from{justify-content:center;margin:4px 0 8px}
-#pause-drive{display:grid;gap:8px;margin-top:10px}#pause-drive[hidden]{display:none}
-.pause-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.pause-seg button{padding:8px 6px;font-size:14px}
-.pause-seg button[aria-pressed=true]{background:#0d9488;border-color:#2dd4bf;color:#fff;font-weight:700}
 #skip-ahead,#watch-bar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5}
 #skip-ahead,#watch-bar .hud-panel{padding:14px 26px;border-radius:999px;font-size:18px;font-weight:800;cursor:pointer}
-/* App drives: Signal left and Mirrors bottom left, Signal right bottom right (Skip ahead between them); the toast above, clear of the mirrors. */
-#live-controls{display:none;position:absolute;left:var(--sl);right:var(--sr);bottom:var(--sb);z-index:6;gap:8px;align-items:flex-end;pointer-events:none}
-body.app-drives #live-controls{display:flex}
-#live-controls .hud-panel{position:static;pointer-events:auto;min-height:52px;padding:10px 18px;border-radius:16px;font-size:16px;font-weight:800;cursor:pointer}
-#live-controls [data-live=right]{margin-left:auto}
-#live-controls [aria-pressed=true]{border-color:#f59e0b;color:#fbbf24}
-#live-controls [aria-pressed=true] .ind{animation:live-blink .8s steps(1) infinite}
-#live-controls .checked{animation:live-check .6s ease}
-@keyframes live-blink{50%{opacity:.2}}
-@keyframes live-check{0%{background:rgba(34,197,94,.55)}100%{}}
-body.app-drives #skip-ahead{bottom:calc(var(--sb) + 64px)}
-/* (The street photo, open, sits above Signal left and Mirrors rather than over them.) */
-body.app-drives #street-photo{bottom:calc(var(--sb) + 68px)}
-/* (And the coming up and speed panel, bottom right, above Signal right.) */
-body.app-drives #hud-left{bottom:calc(var(--sb) + 64px)}
-#live-toast{position:absolute;left:50%;bottom:calc(var(--sb) + 64px);transform:translateX(-50%);z-index:7;max-width:min(440px,calc(100vw - 2 * var(--sr) - 20px));padding:10px 16px;border-radius:14px;background:rgba(10,15,28,.86);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:700;text-align:center;pointer-events:none}
-#live-toast.good{border-color:rgba(34,197,94,.7)}
-#live-toast.miss{border-color:rgba(245,158,11,.8)}
-body.app-drives #skip-ahead:not([hidden])~#live-toast{bottom:calc(var(--sb) + 128px)}
-@media (max-width:560px){#live-controls .hud-panel{font-size:14px;padding:10px 12px}}
-@media (prefers-reduced-motion:reduce){#live-controls [aria-pressed=true] .ind,#live-controls .checked{animation:none}}
 #watch-bar{display:flex;gap:10px}#watch-bar[hidden]{display:none}#watch-bar .hud-panel{position:static}
 #watch-speed{font-variant-numeric:tabular-nums}#watch-speed[aria-pressed="true"]{background:#0f766e;border-color:var(--accent)}
 #skip-fade{position:absolute;inset:0;background:#05070d;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}#skip-fade.on{opacity:1}
@@ -744,7 +709,7 @@ body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-b
 #screen-start.sheet #exercise-back{order:1;align-self:flex-start}#screen-start.sheet #exercise-title{order:2;margin:0!important}
 #screen-start.sheet #lesson-list,#screen-start.sheet #lesson-back{order:3}
 #screen-start.sheet #route-evidence{order:3;margin:0}
-#screen-start.sheet #run-modes,#screen-start.sheet #decide-modes{order:4}#screen-start.sheet #start-practice,#screen-start.sheet #start-watch{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
+#screen-start.sheet #run-modes{order:4}#screen-start.sheet #start-practice,#screen-start.sheet #start-watch{order:5}#screen-start.sheet #session-note,#screen-start.sheet #pad-screen-status{order:6}
 #screen-start.sheet #intro-option,#screen-start.sheet #see-place{order:7}#screen-start.sheet #exercise-briefing{order:8}#screen-start.sheet .brief-links{order:9}
 #screen-start.sheet #drive-settings{order:10}
 .brief-links{display:flex;flex-wrap:wrap;gap:4px 20px}
@@ -1041,8 +1006,12 @@ start();
       <div class="choices">
         <button class="choice" type="button" data-decision-route="brentwood-1" style="--c:#f59e0b"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Brentwood route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="brentwood-2" style="--c:#38bdf8"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Brentwood route 2</b></span></button>
+        <button class="choice" type="button" data-decision-route="brentwood-3" style="--c:#a78bfa"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Brentwood route 3</b></span></button>
+        <button class="choice" type="button" data-decision-route="brentwood-4" style="--c:#34d399"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Brentwood route 4</b></span></button>
         <button class="choice" type="button" data-decision-route="chelmsford-1" style="--c:#a3e635"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Chelmsford route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="chelmsford-2" style="--c:#f472b6"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Chelmsford route 2</b></span></button>
+        <button class="choice" type="button" data-decision-route="chelmsford-3" style="--c:#38bdf8"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Chelmsford route 3</b></span></button>
+        <button class="choice" type="button" data-decision-route="chelmsford-4" style="--c:#fb923c"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Chelmsford route 4</b></span></button>
         <button class="choice" type="button" data-decision-route="salisbury-1" style="--c:#fb923c"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Salisbury route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="salisbury-2" style="--c:#22d3ee"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Salisbury route 2</b></span></button>
         <button class="choice" type="button" data-decision-route="morden-london-1" style="--c:#c084fc"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Morden route 1</b></span></button>
@@ -1050,6 +1019,7 @@ start();
         <button class="choice" type="button" data-decision-route="sheffield-middlewood-road-1" style="--c:#facc15"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Sheffield route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="gillingham-1" style="--c:#2dd4bf"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Gillingham route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="gillingham-2" style="--c:#f472b6"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Gillingham route 2</b></span></button>
+        <button class="choice" type="button" data-decision-route="gillingham-3" style="--c:#34d399"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Gillingham route 3</b></span></button>
         <button class="choice" type="button" data-decision-route="hendon-london-1" style="--c:#f97316"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Hendon route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="hendon-london-2" style="--c:#a78bfa"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Hendon route 2</b></span></button>
         <button class="choice" type="button" data-decision-route="isleworth-fleming-way-1" style="--c:#a78bfa"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Isleworth route 1</b></span></button>
@@ -1060,6 +1030,8 @@ start();
         <button class="choice" type="button" data-decision-route="grantham-somerby-2" style="--c:#f472b6"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Grantham route 2</b></span></button>
         <button class="choice" type="button" data-decision-route="birmingham-garretts-green-1" style="--c:#60a5fa"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Birmingham (Garretts Green) route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="birmingham-garretts-green-2" style="--c:#fb923c"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Birmingham (Garretts Green) route 2</b></span></button>
+        <button class="choice" type="button" data-decision-route="birmingham-garretts-green-3" style="--c:#34d399"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Birmingham (Garretts Green) route 3</b></span></button>
+        <button class="choice" type="button" data-decision-route="birmingham-garretts-green-4" style="--c:#f472b6"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Birmingham (Garretts Green) route 4</b></span></button>
         <button class="choice" type="button" data-decision-route="chesterfield-1" style="--c:#f59e0b"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Chesterfield route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="chesterfield-2" style="--c:#38bdf8"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Chesterfield route 2</b></span></button>
         <button class="choice" type="button" data-decision-route="enfield-innova-1" style="--c:#22d3ee"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Enfield route 1</b></span></button>
@@ -1076,6 +1048,8 @@ start();
         <button class="choice" type="button" data-decision-route="kettering-2" style="--c:#f472b6"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Kettering route 2</b></span></button>
         <button class="choice" type="button" data-decision-route="cardiff-llanishen-1" style="--c:#fb923c"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Cardiff (Llanishen) route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="cardiff-llanishen-2" style="--c:#4ade80"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Cardiff (Llanishen) route 2</b></span></button>
+        <button class="choice" type="button" data-decision-route="cardiff-llanishen-3" style="--c:#38bdf8"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Cardiff (Llanishen) route 3</b></span></button>
+        <button class="choice" type="button" data-decision-route="cardiff-llanishen-4" style="--c:#f472b6"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Cardiff (Llanishen) route 4</b></span></button>
         <button class="choice" type="button" data-decision-route="bletchley-1" style="--c:#f97316"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Bletchley route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="bletchley-2" style="--c:#34d399"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Bletchley route 2</b></span></button>
         <button class="choice" type="button" data-decision-route="upton-1" style="--c:#38bdf8"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Upton route 1</b></span></button>
@@ -1153,7 +1127,6 @@ start();
         </div>
         <div class="detail-side">
       <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
-          <div id="decide-modes" class="mode-switch run-modes" role="group" aria-label="Who decides" hidden><button type="button" data-decide="me" aria-pressed="true">I decide</button><button type="button" data-decide="app" aria-pressed="false">App drives</button></div>
           <div id="route-evidence" class="route-evidence" hidden><p id="route-evidence-line"></p></div>
           <button id="start-practice" class="primary" type="button">Start practice</button>
           <div id="start-from" class="start-from" role="group" aria-label="Start at scenario" hidden></div>
@@ -1355,10 +1328,6 @@ start();
 <section id="screen-paused" class="screen" hidden>
   <div class="card"><h1>Paused</h1><p id="paused-title" class="objective"></p>
     <button id="resume-button" class="primary" type="button">Resume</button>
-    <div id="pause-drive" hidden>
-      <div class="pause-seg" role="group" aria-label="View"><button type="button" data-seat="seat" aria-pressed="false">Driver's seat</button><button type="button" data-seat="behind" aria-pressed="false">Behind the car</button></div>
-      <div class="pause-seg" role="group" aria-label="Light"><button type="button" data-light="day" aria-pressed="false">Day</button><button type="button" data-light="dusk" aria-pressed="false">Dusk</button><button type="button" data-light="night" aria-pressed="false">Night</button></div>
-    </div>
     <button id="restart-button" type="button" class="wide">Restart</button>
     <div id="pause-from" role="group" aria-label="Restart at scenario" hidden></div>
     <button id="end-button" type="button" class="wide">Exit exercise</button>
@@ -1469,10 +1438,8 @@ start();
   </div>
   <div id="hud-left" class="hud-panel">
     <div id="hud-place"></div>
-    <div id="hud-ahead" class="hud-chip" hidden><span id="hud-ahead-light" class="sig-dot" hidden></span><span id="hud-ahead-what"></span> <b id="hud-ahead-far"></b></div>
     <div id="hud-speedbox"><span id="hud-limit" class="limit-sign" role="img" hidden></span><span id="hud-gear" class="gear-readout" aria-label="Gear">D</span><span id="hud-speed">0</span><span class="unit">mph</span></div>
     <div id="hud-telltales" aria-label="Warning lights"></div>
-    <div id="hud-progress" class="hud-chip" hidden></div>
     <div id="steer-buttons">
       <button type="button" data-hold="left" aria-label="Steer left">◀<small>Steer</small></button>
       <button type="button" data-hold="right" aria-label="Steer right">▶<small>Steer</small></button>
@@ -1516,13 +1483,6 @@ start();
   <div id="decision-drag-hint" aria-hidden="true" hidden><svg viewBox="0 0 64 40" width="64" height="40"><path d="M10 20h44M10 20l7-6M10 20l7 6M54 20l-7-6M54 20l-7 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="6" fill="currentColor"/></svg></div>
   <!-- The challenge hidden to see the whole road: this tab brings it back. -->
   <button id="decision-expand" class="hud-panel" type="button" aria-label="Show the scenario" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scenario</span></button>
-  <!-- App drives (a Scenarios route): the learner's signals and mirror checks, and the feedback at each junction. -->
-  <div id="live-toast" role="status" aria-live="polite" hidden></div>
-  <div id="live-controls" role="group" aria-label="Signals and mirrors">
-    <button type="button" data-live="left" class="hud-panel" aria-pressed="false"><span class="ind" aria-hidden="true">◀</span> Signal left</button>
-    <button type="button" data-live="mirrors" class="hud-panel">Mirrors</button>
-    <button type="button" data-live="right" class="hud-panel" aria-pressed="false">Signal right <span class="ind" aria-hidden="true">▶</span></button>
-  </div>
   <div id="touch-controls" class="hud-panel">
     <button id="gear-toggle" type="button" class="gear" aria-pressed="false" aria-label="Gear: drive. Tap for reverse"><span class="gear-d">D</span><span class="gear-r">R</span></button>
     <button type="button" data-hold="brake" aria-label="Brake">Brake</button>

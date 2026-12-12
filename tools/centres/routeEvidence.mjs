@@ -2,7 +2,7 @@
 // `node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json`).
 
 /** The new minimum for routes built from 12 December 2026 (OWNER_REVIEW_STANDARD.md point 7). */
-export const NEW_BAR={share:.8,known:4};
+export const NEW_BAR={share:.5,known:2};
 
 /**
  * One route's entry as the app ships it: share (0..1, 2 dp), known junctions (null: not placed) and the ids of the

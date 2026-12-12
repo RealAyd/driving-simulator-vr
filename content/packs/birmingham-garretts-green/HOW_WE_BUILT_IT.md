@@ -129,3 +129,70 @@ Avenue, 2.52 m.
 
 `CENTRE=birmingham-garretts-green ROUTES=birmingham-garretts-green-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`:
 all 6 pass.
+
+## Routes 3 and 4 (December 2026)
+
+The owner's decision of 11 December 2026: two more routes per centre (`../ROUTE34_BUILD_BRIEF.md`), each a different
+drive from every route before it, to the owner's review standard and the bar for new routes (80% on the evidence's
+roads, 4 of 8 at known junctions).
+
+**Evidence.** routepov.com's centre page (38 recorded test traces; road counts) was read and added as `s5`; with
+drivingtesttips.biz it confirms Garretts Green Lane, Granby Avenue, Meadway, East Meadway, Chester Road, Cooks Lane and
+Sheldon Heath Road. FSK Driving has no page for this centre. Ten YouTube test-route videos were found but could be read
+by title only (bot check); they are recorded as `s6` on with no roads. Details in `ROUTES.md`.
+
+**Choosing.** Granby Avenue is still the only way in and out. Route 1 takes Meadway east and The Radleys, route 2 Meadway
+west and Queens Road. Route 3 goes north and east on the roads the recorded tests use most after Meadway (East Meadway,
+Cooks Lane's lights) by Mirfield Road, the Lea Village roundabout and Kitts Green Road, and back by Shirestone Road, St
+Giles Road and the Meadway roundabout. Route 4 is the first to leave Granby Avenue left: south on Garretts Green Lane, a
+loop of Hengham Road, Billingsley Road and Averill Road (all on the route lists) from the Sheldon Heath Road roundabout,
+and back. Route 3's first version had the Heynesfield Road mini-roundabout as challenge 2 (3 of 8 at known junctions);
+it was swapped for the East Meadway lights, a known junction 200 m on, to meet the new bar.
+
+**The scenes.** One download, larger than the first (half 2600 m), with the centre's fixes; two new scenes. Route 3's is
+2.5 km square, 600 m north of route 1's; route 4's 2.1 km square, 680 m south-west of it (a first build centred further
+south left the end of Granby Avenue outside the scene). No new map fixes were needed.
+
+```
+python3 -I tools/centres/fetch_osm.py gg.osm 52.47262 -1.7713 2600 6 --patches content/packs/birmingham-garretts-green/osm-patches.json
+node tools/scenes/build_scene.mjs birmingham-garretts-green-route-3 "Birmingham (Garretts Green)" 52.47801 -1.7713 1250 gg.osm 52.472889,-1.771669 52.472458,-1.772259 849430648
+node tools/scenes/build_scene.mjs birmingham-garretts-green-route-4 "Birmingham (Garretts Green)" 52.46723 -1.78089 1060 gg.osm 52.472889,-1.771669 52.472458,-1.772259 849430648
+```
+
+**Plan, probe, script.** As routes 1 and 2. Things learned:
+
+- **Through points within 20 m of a road.** The planner counts a point as passed only within 20 m of the road; points
+  put by eye from the map were snapped to the nearest centreline first.
+- **The Lea Village roundabout from Lea Hall Road** could not be planned (its south arm); route 3 reaches it by Meadway
+  and Mirfield Road, as the source's turn ("Mirfield Road roundabout right into Lea Village") does.
+- **A road user whose points all lie on its first road** turns off at random: its plan is given a point on a road past
+  a later junction and then cut (the car along St Giles Road, given a point on Bell Lane; Hengham Road's car, which
+  went into Billingsley Road, given a point on Milstead Road).
+- **Route 4's right turn into Billingsley Road was dropped**: the oncoming car on Hengham Road, eased out round the cars
+  parked on its side, came within 1.3 m of where the car would wait. The Sheldon Heath Road roundabout's fourth exit is the
+  challenge instead.
+
+**Drives (route 3).**
+
+| Found | Fix |
+|---|---|
+| The car touched the splitter-island bollards on the way in to the Meadway roundabout from Garretts Green Lane (as routes 1 and 2), into the Lea Village roundabout from Mirfield Road and into the Kitts Green Road roundabout from Lea Village | Kept 0.8 m left on each way in (`shifts`) |
+| Leaving the Lea Village roundabout on to Lea Village, the line ran between the kerb at the corner and the splitter's bollard with too little room either side: the car went on the pavement, or, moved over, touched the bollard | Moved 0.6 m right coming off the ring and 0.5 m left once past the corner, the two kept apart (`shifts`) |
+| The car stood for good just past the East Meadway lights: their line on East Meadway is mapped both ways, so leaving the junction it met a red that only the whole set's green clears | The whole set held green once the pedestrian is across (`lightsAll`) |
+| Pattern 4: the car went on the pavement for a moment leaving the Meadway roundabout on to Garretts Green Lane (moving the line either way put it on the kerb or into the splitter's bollard) | The way out kept clear of traffic (a quiet circle on the challenge at that roundabout), the line left as planned |
+
+`ROUTES=birmingham-garretts-green-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 pass.
+
+**Drives (route 4).**
+
+| Found | Fix |
+|---|---|
+| The car went on the pavement leaving the Sheldon Heath Road roundabout into Hengham Road (0.8 m right put it on the splitter's bollard) | Moved 0.4 m right off the ring (`shifts`) |
+| The same leaving it on to Garretts Green Lane south-west, on the way back (moving left made it worse) | Moved 0.4 m right (`shifts`) |
+| Pattern 14: the red car coming round the roundabout on the way back was held up by background traffic on Garretts Green Lane south-west and came 3.3 m from where it was to be | That arm kept clear of traffic while the challenge is in hand (quiet circles) |
+| Pattern 4: the car stood 118 s on Hengham Road on the way back: parked cars down one side leave room for one way at a time, and traffic came the other way | Hengham Road kept clear of traffic from the end of Averill Road to the roundabout (`quietUntil` and quiet circles on challenge 6) |
+| Patterns 4 and 14, and Skip ahead: the red car of challenge 7, paced from Garretts Green Lane south-west through traffic, was 3.6 to 6 m past its point when the moment came | Set going as the car comes to the line, 21 m short of its point, at 5 m/s (a car on the ring); Hengham Road's last 100 m kept clear of traffic |
+| Skip ahead: the green car of challenge 2, set going from the Sheldon Heath Road roundabout, passed traffic queued at its entry | Its path starts 90 m up Garretts Green Lane; that stretch kept clear while the challenge is in hand |
+| Skip ahead: the grey car of challenge 8, from the far end of its path in Mickleton Avenue, met traffic crossing there | Its path starts 45 m further on (cut 75 m on, the moment came with traffic on the mini-roundabout) |
+
+`CENTRE=birmingham-garretts-green ROUTES=birmingham-garretts-green-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 pass.
