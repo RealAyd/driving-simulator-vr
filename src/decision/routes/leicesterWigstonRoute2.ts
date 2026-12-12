@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'trenant-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-405.7,-426)},when:{actor:'trenant-car',at:p(-424.6,-448.3)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Trenant Road mini-roundabout.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-402.5,663.7)},when:{actor:'oncoming-car',at:p(-429.7,664.6)},frame:{yaw:0,pitch:32,shift:-4},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-402.5,663.7)},when:{actor:'oncoming-car',at:p(-429.6,664.8)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Tigers Road to turn right into the test centre.'}}
 };
 
@@ -64,7 +64,10 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
     [-142,-627],[-419,-425],[-462,-3],[-385,372],[-299,643],[-380,656],[-413,645],[-470,636]]),
   // Pulled in to the kerb on Dorset Avenue between Northumberland Road and Cheshire Drive (no side roads along this
   // stretch, no car parked at either kerb for 50 m behind and ahead, and room for the cyclist to pass).
-  shifts:[{from:p(4.2,30.1),to:p(34.8,24.8),left:.5}],
+  // Pulled in to the kerb on Dorset Avenue (as above); and the line kept 0.7 m wide of the inside corners turning left out
+  // of the way out on to Tigers Road and, coming back, left from the service road on to the car park aisle (the car
+  // touched the pavement at both).
+  shifts:[{from:p(4.2,30.1),to:p(34.8,24.8),left:.5},{from:p(-410.8,654.4),to:p(-404.9,661),left:-.7},{from:p(-416.9,634.9),to:p(-422.1,631.3),left:-.7}],
   actors:[
     {id:'saffron-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SAFFRON_CAR)},
     {id:'dorset-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(DORSET_CAR)},
@@ -533,7 +536,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-410,z:662,radius:14},{x:-435,z:666,radius:24},{x:-380,z:659,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-371.7,659.6)},frame:{yaw:0,pitch:20},state:'On Tigers Road, the test centre ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(-402.5,663.7)},when:{actor:'oncoming-car',at:p(-429.7,664.6)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-402.5,663.7)},when:{actor:'oncoming-car',at:p(-429.6,664.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
         clear:{pause:{kind:'stop',at:p(-402.5,663.7)},when:{actor:'oncoming-car',at:p(-374.7,658.8)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
