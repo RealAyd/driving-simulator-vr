@@ -8,7 +8,7 @@ Practical's daily list has been read, every centre's Premium count is taken as 0
 Name matching: "Garrets Green" and "Garretts Green" are Birmingham (Garretts Green); "Yardley Test Centre" and "South
 Yardley" are Birmingham (South Yardley); "Pembroke Dock" and "Pembrokedock" one; "Enovia" and "Enfield" are Enfield (Innova
 Business Park), the car test centre (Brancroft Way is the small one); "Cold Water" is Grimsby Coldwater; "Peachman Way" is
-Norwich (Peachman Way); "Manton Lane" is Bedford; "Castleford Pontefract" is Pontefract; "Alvaston" is Derby (Alvaston); "Hull Driving Test Center" is Hull. "Crown Court.6" matches no centre:
+Norwich (Peachman Way); "Manton Lane" is Bedford; "Castleford Pontefract" is Pontefract; "Alvaston" is Derby (Alvaston); "Hull Driving Test Center" is Hull; "Liverpool (Norris Green)" is Norris Green (Liverpool); "St Helens" is St Helens (Liverpool); "Greenford" is Greenford (Horsenden Lane); "Gillingham test centre" is Gillingham (built). "Crown Court.6" matches no centre:
 left out.
 
 ## Added from Practical's list (7 to 10 December 2026)
@@ -44,15 +44,19 @@ Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the 
 | 12 | Guildford | 1 | 0 | 7 | 5032 | building (11 December) |
 | 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
 | 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
-| 15 | Plymouth | 1 | 0 | 6 | 9867 | queued |
-| 16 | Tilbury | 1 | 0 | 6 | 4185 | building (11 December) |
-| 17 | Clacton-on-Sea | 1 | 0 | 6 | 2867 | queued |
-| 18 | Wolverhampton | 1 | 0 | 5 | 11719 | building (11 December) |
-| 19 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
-| 20 | Knaresborough | 1 | 0 | 5 | 5305 | building (11 December) |
-| 21 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
-| 22 | Swindon | 1 | 0 | 3.5 | 9470 | building (11 December) |
-| 23 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
+| 15 | Tilbury | 1 | 0 | 6 | 4185 | building (11 December) |
+| 16 | Wolverhampton | 1 | 0 | 5 | 11719 | building (11 December) |
+| 17 | Knaresborough | 1 | 0 | 5 | 5305 | building (11 December) |
+| 18 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
+| 19 | Swindon | 1 | 0 | 3.5 | 9470 | building (11 December) |
+| 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
+| 21 | Farnborough | 2 | 1 | – | 8041 | queued (requested 12 December) |
+| 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | queued (requested 12 December) |
+| 23 | Plymouth | 1 | 0 | 6 | 9867 | queued |
+| 24 | Clacton-on-Sea | 1 | 0 | 6 | 2867 | queued |
+| 25 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
+| 26 | Greenford (Horsenden Lane) | 1 | 0 | – | 7106 | queued (requested 12 December) |
+| 27 | Birmingham (Sutton Coldfield) | 1 | 0 | – | 0 | queued (requested 12 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 

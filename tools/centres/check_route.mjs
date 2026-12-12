@@ -9,8 +9,8 @@
 // Exits 1 when a rule is not met, so it can gate a build; the challenge types are worked out from the scene and
 // printed, for the author to check.
 //
-// The new bar (routes built from 12 December 2026): at least 80% on confirmed or likely roads and at least 4 of 8
-// challenges at known junctions. NOT MET for a route not in EXISTING_ROUTES; for those it is a warning.
+// The bar (the owner's decision, 12 December 2026): at least 50% on confirmed or likely roads and at least 2 of 8
+// challenges at known junctions, with a varied mix of challenge types rotated across the centre's routes. NOT MET for a route not in EXISTING_ROUTES; for those it is a warning.
 // --all checks every route in DECISION_ROUTES; --json <file> also writes what the app shows of each route's evidence
 // (tools/centres/routeEvidence.mjs): routes without an evidence file are left out.
 import fs from 'node:fs';
@@ -93,7 +93,7 @@ for(const id of args){
   }
   const share=total?onEvidence/total:0;
   console.log(`\n${id} (${route.title}): ${(total/1000).toFixed(1)} km`);
-  if(ev){console.log(`  On confirmed or likely roads: ${Math.round(share*100)}%`);if(share<=.5)problems.push('half or less of the length is on confirmed or likely roads')}
+  if(ev){console.log(`  On confirmed or likely roads: ${Math.round(share*100)}%`);if(Math.round(share*100)<50)problems.push('under half of the length is on confirmed or likely roads')}
   else console.log(`  No evidence file (${evFile}): map-only, to be reviewed by a person`);
   console.log('  Roads: '+[...byName].sort((x,y)=>y[1]-x[1]).slice(0,8).map(([n,l])=>`${n} ${Math.round(l)} m`).join(', '));
 
@@ -146,7 +146,7 @@ for(const id of args){
     lastS=s;lastType=type;
   });
   if(route.challenges.length!==8)problems.push(`${route.challenges.length} challenges, not 8`);
-  if(junctionsKnown){console.log(`  At known junctions: ${known} of ${route.challenges.length}`);if(known<3)problems.push(`${known} of 8 at known junctions (at least 3)`)}
+  if(junctionsKnown){console.log(`  At known junctions: ${known} of ${route.challenges.length}`);if(known<2)problems.push(`${known} of 8 at known junctions (at least 2)`)}
   const missing=MIX.filter(m=>!types.includes(m));
   if(missing.length)console.log(`  Mix: not on this route: ${missing.join(', ')} (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)`);
   // The new bar: for routes built from 12 December 2026 (a warning for the routes already built).

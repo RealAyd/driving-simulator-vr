@@ -9,11 +9,11 @@ describe('route evidence generator',()=>{
     expect(evidenceEntry({share:.8765,known:4,challenges:{a:{at:'High Street lights',sources:2}}})).toEqual({share:.88,known:4,challenges:['a']});
   });
   it('judges the new bar: 80% and 4 of 8',()=>{
-    expect(belowNewBar(.8,4)).toEqual([]);
-    expect(belowNewBar(.796,4)).toEqual([]);
-    expect(belowNewBar(.79,4)).toHaveLength(1);
-    expect(belowNewBar(.9,3)).toHaveLength(1);
-    expect(belowNewBar(.5,null)).toHaveLength(1);
+    expect(belowNewBar(.5,2)).toEqual([]);
+    expect(belowNewBar(.496,2)).toEqual([]);
+    expect(belowNewBar(.49,2)).toHaveLength(1);
+    expect(belowNewBar(.9,1)).toHaveLength(1);
+    expect(belowNewBar(.4,null)).toHaveLength(1);
   });
   it('the generated file has an entry for routes in DECISION_ROUTES only, in shape, and nothing about sources',()=>{
     const ids=new Set(DECISION_ROUTES.map(r=>r.id));
@@ -34,7 +34,7 @@ describe('route evidence generator',()=>{
     const s=routeEvidence('stafford-1')!;
     expect(evidenceLine('stafford-1',8)).toBe(`${Math.round(s.share*100)}% on known test roads · ${s.known} of 8 at known test junctions`);
     expect(challengeEvidence('stafford-1',s.challenges[0]!)).toBe('Known test junction');
-    expect(evidenceLine('brentwood-1',8)).toBeNull();
+    expect(evidenceLine('chelmsford-1',8)).toBeNull();
     expect(challengeEvidence('stafford-1','no-such')).toBeNull();
     for(const r of DECISION_ROUTES){const l=evidenceLine(r.id,8);if(l)expect(l).not.toMatch(/—/)}
   });

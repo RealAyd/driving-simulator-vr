@@ -11,9 +11,9 @@ const dir='public/integrations/centre-roads';
 
 describe('centre-roads files for the Driving Practice app',()=>{
   it('has one per centre (python3 -I tools/centres/centre_roads.py <key> after adding a centre)',()=>{
-    // (Brentwood and Chelmsford were built before scenes kept their place on the Earth and have no evidence file:
-    // no position to draw round until they are rebuilt.)
-    const unplaced=new Set(['brentwood','chelmsford']);
+    // (Chelmsford was built before scenes kept their place on the Earth and has no evidence file:
+    // no position to draw round until it is rebuilt.)
+    const unplaced=new Set(['chelmsford']);
     for(const c of routes.centres)expect(fs.existsSync(`${dir}/${c.key}.json`),c.key).toBe(!unplaced.has(c.key));
   });
   it('keeps the agreed shape and size',()=>{

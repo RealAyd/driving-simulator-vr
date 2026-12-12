@@ -48,8 +48,8 @@ site.*
 
 ## Route 1: Ashton Road, Stockport Road East and George Lane (scene `bredbury-manchester-route-1`, 6.5 km)
 
-**Evidence bar (from 12 December 2026): met, 82% on confirmed or likely roads and 4 of 8 challenges at known
-junctions.** Rebuilt on 12 December: the pull-up moved from The Broadway to Stockport Road East, and the loop by Kingsway,
+**Evidence bar (12 December 2026: at least 50% on confirmed or likely roads, 2 of 8 at known junctions): met, 82% and 4
+of 8.** Rebuilt on 12 December: the pull-up moved from The Broadway to Stockport Road East, and the loop by Kingsway,
 Highfield Park Road and Vernon Road became the one FSK Driving and intensivelessons.co.uk drive, by George Lane. Not
 named by any source: Higher Bents Lane (0.54 km), Berrycroft Lane (0.23 km), the site's roads (0.26 km).
 
@@ -95,13 +95,13 @@ Stockport Road West and Lower Bents Lane lights (4) and the Ashton Road and Stoc
   back to Ashton Road northbound from the east crosses the reservation's tip there. The alternatives: the slip from
   Stockport Road West's south-western arm (only reachable by a hairpin), or Crookilley Way from the Interchange (1.9 km
   west, beyond the scene). Hyde Road heads north-east, away from Ashton Road, and Bredbury Park Way only joins Ashton
-  Road. See Drives.
+  Road.
 - **The pull-up** is on Stockport Road East, 120 m past Weybourne Drive (no side roads along that stretch). The car is
   pulled in 0.5 m. The cyclist keeps 1.9 m out past it.
 - **The right turn back in.** The car waits on Lingard Lane just past the way out's mouth on the return line (engine
   limit: a stop on a stretch driven twice can land on the other pass; the wait is on the return pass's own line).
-- **The car's line** at the right turn from Stockport Road West into Ashton Road is moved 1 m right on the approach, then
-  2.6 m out at the corner (the planned line cut over the central reservation's tip).
+- **The car's line** is eased 0.6 m right at the left turn off Lingard Lane into the service road (it cut the corner's
+  kerb). The right turn into Ashton Road needs no easing since the lane-path change of 12 December (see Drives).
 
 ### Checker
 
@@ -110,33 +110,31 @@ junctions, spacing met; notes: no mini-roundabout and no crossing (route 2 has b
 
 ### Drives
 
-2 of 6 drives pass. The other four (as authored, with traffic in patterns 4 and 14, and with Skip ahead) fail on one
-thing only, the first check the test makes: for about a quarter of a second the car's middle is over the tip of Ashton
-Road's central reservation as it turns right out of Stockport Road West (10 to 17 steps at (-160.2, 414.5)). Run on
-their own, past that check, all four pass: no faults, nothing hit, every pause as depicted, no background traffic met or
-in a picture. The closest background vehicle was 0.49 m (pattern 4), 0.54 m (pattern 14) and 0.50 m (Skip ahead, 4
-skips), and the longest stand was 32.9 s.
+All 6 drives pass: as authored, with traffic (patterns 4 and 14), and with Skip ahead pressed whenever offered (4
+skips). No faults, nothing hit, every pause as depicted, no background traffic met or in a picture. The closest
+background vehicle was 0.46 m (pattern 4) and 0.47 m (pattern 14); the longest stand was 25.6 s.
 
-Fixed on the way: in traffic (pattern 4) the car and cars coming south stood face to face on the short stretch where
-Ashton Road is one carriageway below the Interchange, until the drive ran out. That stretch is now kept clear on the way
-back, from the Ashton Road lights until the car is round the Interchange's north roundabout.
-
-**Not fixed: a scene limit, and no way round it.** In the generated scene the gap between the outer corner's pavement
-(about (-153, 414.7)) and the reservation's tip is narrower than the car's line through a right turn: no line clears
-both. 1.7, 2.3 and 2.6 m out at the corner touch the tip 22, 18 and 16 steps. Wider lines cross the outer corner's
-pavement instead (95 and 1715 steps). The tip is drawn to the junction node, and the planner rounds the corner about 6 m
-inside the node, across it. No width tag can honestly widen this junction (the generator sets lane widths by road class).
-The rebuild could not avoid the turn (see Choices). The engine needs to stop the reservation short of the junction, or
-round right turns round its tip.
+Fixed on the way:
+- The right turn from Stockport Road West into Ashton Road put the car's middle over the tip of the central reservation
+  (10 to 17 steps). Stockport Road West's last 9 m before the junction is its own short road, and the lane planner cut
+  both corners of it away, so the next corner's curve ran over the tip. The engine now keeps a short road's middle point
+  (`src/test/routePath.ts`, with a unit test), and the line goes round the tip. The 1 m and 2.6 m shifts there are gone.
+- In traffic (pattern 4) the car and cars coming south stood face to face on the short stretch where Ashton Road is one
+  carriageway below the Interchange, until the drive ran out. That stretch is now kept clear on the way back, from the
+  Ashton Road lights until the car is round the Interchange's north roundabout.
+- With Skip ahead, a background bus met the red car where Stockport Road West's two carriageways join east of the
+  junction: kept clear while the red car passes. In traffic (pattern 14) a car waiting in the junction at the east end
+  of Stockport Road West met the red car where its path ended: the path now ends 30 m short of it.
 
 ## Route 2: Brinnington (scene `bredbury-manchester-route-2`, 2.7 km)
 
-**Evidence bar (from 12 December 2026): 90% on confirmed or likely roads (met); 3 of 8 challenges at known junctions
-(at least 4: not met).** Rebuilt on 12 December so every road is one a source names, apart from the test centre's own
-(261 m). The fourth known junction cannot be had without breaking the 300 m spacing: the route's only named junctions are
+**Evidence bar (12 December 2026: at least 50% on confirmed or likely roads, 2 of 8 at known junctions): met, 90% and 3
+of 8.** Rebuilt on 12 December so every road is one a source names, apart from the test centre's own
+(261 m). (Under the earlier bar of 80% and 4 of 8 it fell one junction short: a fourth cannot be had without breaking the
+300 m spacing: the route's only named junctions are
 the Essex Road and Brinnington Road mini-roundabouts (70 m apart, so one challenge between them) and the Northumberland
 Road lights. The old route met 4 by taking those lights twice, coming back along Northumberland Road and the Brinnington
-estate streets, which no source names. The owner decides.
+estate streets, which no source names.)
 
 West, where route 1 goes east: right out of the test centre on to Lingard Lane, west over the M60, ahead at the Essex
 Road mini-roundabout, the Brinnington Road mini-roundabout (first exit), south down Brinnington Road, ahead at the
@@ -189,7 +187,7 @@ shared.
 ### Checker
 
 `node tools/centres/check_route.mjs bredbury-manchester-2`: 2.7 km, 90% on confirmed or likely roads, 3 of 8 at known
-junctions (NOT MET: the new bar's 4), spacing met; notes: no large roundabout, emerging left or right turn across
+junctions, spacing met; notes: no large roundabout, emerging left or right turn across
 traffic (route 1 has them).
 
 ### Drives
