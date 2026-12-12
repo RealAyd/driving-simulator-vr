@@ -162,7 +162,9 @@ describe('turn buttons',()=>{
       'aylesbury-1:bicester-crossing',
       'brentwood-3:hunter-zebra','brentwood-3:weald-crossing','brentwood-3:queens-roundabout','brentwood-4:drive-mini',
       'cardiff-llanishen-3:heol-hir-roundabout','cardiff-llanishen-3:avenue-crossing',
-      'cardiff-llanishen-4:thornhill-zebra','cardiff-llanishen-4:beulah-roundabout']);
+      'cardiff-llanishen-4:thornhill-zebra','cardiff-llanishen-4:beulah-roundabout',
+      'birmingham-garretts-green-3:east-meadway-crossing','birmingham-garretts-green-4:mickleton-mini-south',
+      'gillingham-3:hempstead-mini']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
