@@ -75,6 +75,8 @@ eased out round the car at the kerb.
 | Route 1: turning right into Merebank Road's north-west arm, the car crossed the island's kerb; past it, a lamp | The line eased 0.4 m left through that turn |
 | Route 1: the left wheels touched the kerb in the one-lane pinch on Kings Weston Lane by Campbell Farm Drive (3.2 m) | The line moved 0.8 m right through the pinch |
 | Route 2: turning right out of Merebank Road's arm on to Kings Weston Lane, the car cut the corner over the island (a 0.8 m move right made it worse) | The line moved 1.2 m out (left) through the turn |
+| Route 2: with traffic, the car and a car waiting in Merebank Road's arm stood face to face at the right turn out of it on the way back, for good | The turn is kept clear of traffic until the car is round it |
+| Route 2: with traffic, 52 to 55 s at the St Andrews roundabout's lights after the Crowley crossing | Not fixed: the runner does not change lights for the car while a challenge with lights is in hand (engine) |
 | Route 2: the yellow car's path on Avonmouth Road passed two parked cars | Its path cut to the stretch between them |
 | Route 2: where Avonmouth Road narrows to one lane east of Cook Street, the line kept to the left kerb and the car's wheels went over it | The line moved 1 m right there |
 

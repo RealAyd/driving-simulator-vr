@@ -171,7 +171,22 @@ junctions, spacing met, the whole mix.
 
 ### Drives
 
-DRIVES2
+4 of 6 drives pass: as authored, with traffic (pattern 4), and two more. With traffic in pattern 14, and with Skip ahead,
+the car stands 55.4 s and 51.6 s at the St Andrews roundabout's lights on Crowley Way, over the 47 s the test allows. It
+waits out a whole red with nothing to decide. Otherwise both runs pass: no faults, nothing hit or met, every pause as
+depicted.
+
+**Not fixed: an engine limit.** The runner changes red lights for the car after 12 s when no challenge is about them
+(`src/decision/runner.ts`, the lights hold). Here the Crowley crossing challenge is still in hand, because it holds the
+crossing's lights and runs until the car is through the roundabout, so the roundabout's own lights never change for it.
+Fix needed in the engine: let a red the car has stood at for 12 s change when the challenge in hand is about other
+lights, or is already past them. Ending the challenge before the roundabout would cancel the signal for the third exit
+before the car reaches it.
+
+Fixed on the way. In traffic (pattern 14) the car and a car waiting in Merebank Road's arm stood face to face at the
+right turn out of it on the way back, until the drive ran out. That turn is now kept clear of traffic from the Kings
+Weston Lane lights until the car is round it (`quietUntil`). The Crowley Way approach to the roundabout is also kept
+clear from the Avonmouth Road mini-roundabout on, so the car does not queue there behind traffic.
 
 ## Examiner sentences
 
