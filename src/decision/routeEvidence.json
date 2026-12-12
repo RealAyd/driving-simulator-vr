@@ -43,6 +43,48 @@
    "junction-road-left"
   ]
  },
+ "chelmsford-1": {
+  "share": 0.85,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "westway-lights",
+   "britvic-roundabout"
+  ]
+ },
+ "chelmsford-2": {
+  "share": 0.82,
+  "known": 1,
+  "challenges": [
+   "leave-test-centre"
+  ]
+ },
+ "chelmsford-3": {
+  "share": 0.99,
+  "known": 8,
+  "challenges": [
+   "waterhouse-crossing",
+   "rainsford-pull-up",
+   "rainsford-move-off",
+   "victoria-mini",
+   "victoria-crossing",
+   "odeon-roundabout",
+   "london-road-crossing",
+   "forest-crossing"
+  ]
+ },
+ "chelmsford-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "southborough-crossing",
+   "odeon-roundabout",
+   "van-diemans-crossing",
+   "princes-roundabout",
+   "princes-crossing",
+   "britvic-roundabout"
+  ]
+ },
  "salisbury-1": {
   "share": 0.32,
   "known": 1,
@@ -858,32 +900,6 @@
    "oxford-roundabout",
    "griffin-return",
    "smeaton-right"
-  ]
- },
- "chelmsford-3": {
-  "share": 0.99,
-  "known": 8,
-  "challenges": [
-   "waterhouse-crossing",
-   "rainsford-pull-up",
-   "rainsford-move-off",
-   "victoria-mini",
-   "victoria-crossing",
-   "odeon-roundabout",
-   "london-road-crossing",
-   "forest-crossing"
-  ]
- },
- "chelmsford-4": {
-  "share": 0.99,
-  "known": 6,
-  "challenges": [
-   "southborough-crossing",
-   "odeon-roundabout",
-   "van-diemans-crossing",
-   "princes-roundabout",
-   "princes-crossing",
-   "britvic-roundabout"
   ]
  }
 }
