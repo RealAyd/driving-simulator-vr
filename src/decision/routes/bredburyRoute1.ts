@@ -3,13 +3,14 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,LINGARD_CAR,RING_CAR,SRE_CAR,SRW_CAR} from './bredburyRoute1Paths';
+import {CYCLIST,LINGARD_CAR,RING_CAR,SRW_CAR} from './bredburyRoute1Paths';
 
 /**
  * Bredbury (Manchester), Ashton Road and Stockport Road West: eight challenges from the test centre on Lingard Lane:
  * left out of the test centre on to Lingard Lane, right at the Ashton Road lights, the first exit at the Bredbury
- * Interchange's north roundabout, right at the Lower Bents Lane lights, pulling up and moving off on The Broadway, right
- * at the Ashton Road and Stockport Road West lights, and right back into the test centre. Chosen from the map and the
+ * Interchange's north roundabout, ahead at the Lower Bents Lane lights, pulling up and moving off on Stockport Road East,
+ * round by George Lane, Berrycroft Lane, Higher Bents Lane and Lower Bents Lane, right at the Ashton Road and Stockport
+ * Road West lights, and right back into the test centre. Chosen from the map and the
  * published evidence (content/packs/bredbury-manchester/ROUTES.md). Scene bredbury-manchester-route-1 (OpenStreetMap). A
  * practice route, not a confirmed test route.
  */
@@ -36,9 +37,8 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island hides the traffic coming round off the M60 link road until there.)
   'interchange-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-158.5,-168.1)},when:{actor:'ring-car',at:p(-174.6,-164.9)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Bredbury Interchange\'s north roundabout.'}},
-  // (In the junction: waiting to turn, with the oncoming car in view.)
-  'lower-bents-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(314.6,268.4)},when:{actor:'sre-car',at:p(338.2,260.8)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the junction to turn right into Lower Bents Lane. The lights are green.'}},
+  'lower-bents-ahead':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(257.7,282.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the Lower Bents Lane lights. They are red.'}},
   // (In the junction: waiting to turn, with the oncoming car in view.)
   'ashton-lights':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-154.2,413.2)},when:{actor:'srw-car',at:p(-181.6,423.2)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting in the junction to turn right on to Ashton Road. The lights are green.'}},
@@ -54,20 +54,19 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Bredbury (Manchester), Ashton Road and Stockport Road West: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-405.3,z:-598.9,headingDeg:170},
   // The car park and the test centre's service road, Lingard Lane east, Ashton Road south through the Bredbury
-  // Interchange's north roundabout, Stockport Road West east, Lower Bents Lane, Kingsway, Highfield Park Road and Vernon
-  // Road, The Broadway north, Stockport Road West west, Ashton Road north through the roundabout, Lingard Lane west and
-  // back up the service road.
-  through:pts([[-232.2,-445.3],[-185.7,-55.7],[-165.8,334.0],[-33.2,356.2],[199.0,311.7],[441,427],[400.9,620.8],[92.9,556.6],[-99.5,378.5],[-186,40],[-119.4,-334.0],[-265.3,-434.1],[-396.0,-562.2]]),
-  // Pulled in on The Broadway (no side roads along this stretch, and room for the cyclist to pass), 0.2 m only: two cars
-  // are parked at the kerb just behind. Moved 1 m right coming up to the Ashton Road lights on Stockport Road West,
+  // Interchange's north roundabout, Stockport Road West and Stockport Road East east, right at the Hyde Road lights on to
+  // George Lane, George Lane south, Berrycroft Lane west, Higher Bents Lane and Lower Bents Lane north-west, Stockport Road
+  // West west, Ashton Road north through the roundabout, Lingard Lane west and back up the service road.
+  through:pts([[-232.2,-445.3],[-185.7,-55.7],[-165.8,334.0],[-33.2,356.2],[199.0,311.7],[611.4,141.4],[881.4,74.5],[1107.7,259.2],[1212.2,648.4],[1035.4,1009.5],[878.0,927.5],[822.1,749.2],[520,491],[-99.5,378.5],[-186,40],[-119.4,-334.0],[-265.3,-434.1],[-396.0,-562.2]]),
+  // Pulled in 0.5 m on Stockport Road East (no side roads along this stretch, and room for the cyclist to pass). Moved 1 m
+  // right coming up to the Ashton Road lights on Stockport Road West,
   // then 2.6 m out (left) at the corner of the right turn into Ashton Road: the line cut over the tip of the central
   // reservation.
-  shifts:[{from:p(152.4,744.7),to:p(135.8,719.8),left:.2},{from:p(-150,411),to:p(-155,414),left:-1},{from:p(-159.5,413),to:p(-161.5,411),left:2.6}],
+  shifts:[{from:p(696.3,117.1),to:p(725.3,109.4),left:.5},{from:p(-150,411),to:p(-155,414),left:-1},{from:p(-159.5,413),to:p(-161.5,411),left:2.6}],
   actors:[
     {id:'lingard-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LINGARD_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
-    {id:'sre-car',name:'grey car',colour:'#6b7280',speed:9,path:pts(SRE_CAR)},
-    // Along The Broadway from behind the car at the kerb, past it, and on north.
+    // Along Stockport Road East from behind the car at the kerb, out round it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'srw-car',name:'red car',colour:'#dc2626',speed:9,path:pts(SRW_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(LINGARD_CAR)}
@@ -270,89 +269,85 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'lower-bents-lights',
-      turn:'right',
-      title:'Traffic lights, right turn',
-      where:'Stockport Road West at the Lower Bents Lane lights, right into Lower Bents Lane',
-      instruction:'At the traffic lights, turn right, please.',
+      id:'lower-bents-ahead',
+      title:'Traffic lights, ahead',
+      where:'Stockport Road West at the Lower Bents Lane lights, ahead on to Stockport Road East',
+      instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(161.3,309.7),
-      // (Set going as the car comes up to the lights, so it comes over the junction as the car waits to turn.)
-      starts:[{actor:'sre-car',at:p(161.3,309.7),delay:0}],
-      lights:p(305.6,271.3),lightsAll:true,
-      endAt:p(341.5,298.8),
-      // The junction, Stockport Road East ahead, where the grey car comes from, Stockport Road West behind the car, where it
-      // goes, and Lower Bents Lane.
-      quiet:[{x:315,z:270,radius:22},{x:350,z:255,radius:30},{x:285,z:280,radius:26},{x:330,z:290,radius:18}],
+      starts:[],
+      lights:p(305.6,271.3),
+      endAt:p(343.1,254.9),
+      // The junction, Stockport Road East ahead, and Lower Bents Lane, whose traffic crosses in front.
+      quiet:[{x:315,z:270,radius:22},{x:350,z:255,radius:24},{x:330,z:290,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(257.6,282.9)},frame:{yaw:0,pitch:20},state:'Approaching the Lower Bents Lane lights on green.'},
-        centre:{pause:{kind:'stop',at:p(314.6,268.4)},when:{actor:'sre-car',at:p(338.2,260.8)},frame:{yaw:0,pitch:32},
-          state:'Waiting in the junction to turn right.'},
-        clear:{pause:{kind:'stop',at:p(314.6,268.4)},when:{actor:'sre-car',at:p(281.4,279.9)},frame:{yaw:30,pitch:32},
-          state:'Still waiting in the junction. The lights are green.'}
+        approach:{pause:{kind:'moving',at:p(257.7,282.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph.'},
+        line:{pause:{kind:'stop',at:p(301,270.8)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(301,270.8)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','position-right'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','signal-right','horn'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time so the drivers behind and coming the other way know you are turning.'}},
-            {kind:'before',id:'signal-before-position',action:'position-right',needs:['signal-right'],fault:{level:'minor',heading:'Signals - timed',title:'Moved over before signalling',
-              message:'Mirrors, signal, then position: signal before you move over.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
+              message:'The lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
+              message:'The lights were red. Speeding up to get through puts the traffic coming out of Lower Bents Lane, and anyone crossing, at risk.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'You are going ahead: a right signal says you are turning into Lower Bents Lane.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, then signal right.'
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          next:{then:'line'},
+          explain:'Interior mirror, then slow down: the lights were red.'
         },
         {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-right','look-left','mirror-interior'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car coming along Stockport Road East opposite, going straight over on its green, was a few seconds away, and it has priority over you turning right. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
+            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
+              message:'The lights were red. The examiner had to stop the car.'}}
           ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
+          accepted:[['give-way'],['mirror-interior','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming along Stockport Road East opposite was going straight over, and it has priority over you turning right.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Lower Bents Lane',
-              message:'Before you turn, look into the road you are turning into (on your right): someone may be on its crossing.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'Nothing more was coming along Stockport Road East and the lights were still green: this was the time to turn.'}}
+            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
+              message:'Green means go only if the way is clear. Look across the junction for anyone late through the lights, or still crossing, before you go.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
+              message:'The lights were green and the junction was clear: this was the time to go.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Lower Bents Lane is clear to turn into, then go: nothing more was coming the other way.'
+          explain:'Look across the junction both ways, then go: the lights were green and the way was clear.'
         }
       ]
     },
     {
-      id:'broadway-pull-up',
+      id:'sre-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'The Broadway',
+      where:'Stockport Road East',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(226.5,827.8),
+      instructAt:p(609.3,140.2),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(135.8,719.8),
+      endAt:p(725.3,109.4),
       selfCancel:false,
-      // The pull-up, and the stretch of The Broadway behind it.
-      quiet:[{x:136,z:720,radius:34},{x:155,z:748,radius:30}],
+      // The pull-up, and the stretch of Stockport Road East behind it.
+      quiet:[{x:725,z:109,radius:34},{x:690,z:119,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(152.4,744.7)},frame:{yaw:-15,pitch:28},state:'On The Broadway.'},
-        stopped:{pause:{kind:'stop',at:p(135.8,719.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(677,122.3)},frame:{yaw:-15,pitch:28},state:'On Stockport Road East.'},
+        stopped:{pause:{kind:'stop',at:p(725.3,109.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -396,20 +391,20 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'broadway-move-off',
+      id:'sre-move-off',
       turn:'right',
       title:'Moving off',
-      where:'The Broadway, from the kerb',
+      where:'Stockport Road East, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(135.8,719.8),
-      // (Set going as the car stops at the kerb, about 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(135.8,719.8),delay:0}],
-      endAt:p(120.8,672.8),
-      quiet:[{x:136,z:720,radius:40},{x:155,z:748,radius:30}],
+      instructAt:p(725.3,109.4),
+      // (Set going as the car stops at the kerb, about 110 m behind it.)
+      starts:[{actor:'cyclist',at:p(725.3,109.4),delay:0}],
+      endAt:p(739.9,105.8),
+      quiet:[{x:725,z:109,radius:40},{x:690,z:119,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(135.8,719.8)},when:{actor:'cyclist',at:p(146.4,730.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(725.3,109.4)},when:{actor:'cyclist',at:p(702.9,115.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(135.8,719.8)},when:{actor:'cyclist',at:p(129.1,700.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(725.3,109.4)},when:{actor:'cyclist',at:p(740.9,107.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -439,7 +434,7 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The cyclist had gone by, on up The Broadway, and nothing else was coming: this was the time to move off.'}}
+              message:'The cyclist had gone by, on along Stockport Road East, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},
