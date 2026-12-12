@@ -206,12 +206,14 @@ junctions, spacing met; one note: no large roundabout (route 1 has it).
   exit) is driven through after it.
 - **Glenborne Road's end on Stonesby Avenue** (a left turn) is 315 m after the Dorset Avenue decision and is driven
   through: a pull-up on Glenborne Road's 220 m would be within 300 m of both.
-- **Tigers Road** is 6 m wide with cars parked on its north side: the silver car comes along its own side, 1.6 m from the
-  middle, past the car waiting to turn, and eases out round the parked cars only once past.
+- **Tigers Road** is 6 m wide with cars parked on its north side: the silver car comes out of the west service road,
+  eases out round the parked cars, keeps to its own side, 1.6 m from the middle, past the car waiting to turn, and eases
+  out again round the parked cars past it.
 - **The car drives Tigers Road and the service road both ways** (out and back in by the same way, as the lists have it).
   No stop or pull-up is shifted towards a kerb there (the known engine limit).
 
 ### Drives
 
 `CENTRE=leicester-wigston ROUTES=leicester-wigston-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-RESULT_R2
+6 of 6 passed (12 December, 359 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.

@@ -76,8 +76,8 @@ Things to know here:
   Dorset Avenue's centreline instead, eased out past the cars parked at its south kerb and back into its lane before the
   end of Cumberland Road.
 - **Tigers Road eastbound**: the planned lane path runs close to the middle past the way in, 2 m from the car waiting
-  to turn right. The silver car is laid 1.6 m off the centreline on its own side, eased out round the cars parked on the
-  north side only once it is past.
+  to turn right. The silver car comes out of the west service road on the planned path, then is laid along the
+  centreline: eased out round the parked cars, 1.6 m off the middle on its own side past the way in, and out again.
 - **The cyclists** are the car's own line, eased 3.2 m out round the car at the kerb and back in, where no car is parked
   on the far side.
 
@@ -90,7 +90,9 @@ Things to know here:
 |---|---|
 | Route 1's first scene (2.0 km square) ended 30 m short of the St Thomas Road lights: no way could be planned through them | Rebuilt 2.18 km square, centred 85 m further east |
 | Route 1, with traffic (pattern 4): a car waiting at the end of Little Glen Road came within 0.21 m as the car turned left on to Leicester Road | Kept clear until the car is on Leicester Road (`quietUntil` on challenge 5; a circle on challenge 6 came too late, its traffic kept clear only from 150 m before its direction) |
-TUNING2
+| Route 2: the blue car on Dorset Avenue and the silver car on Tigers Road passed within 2.2 m of cars parked at the kerb | Both laid along the centreline, eased out past the parked cars; the silver car now comes out of the west service road, clear of those further along Tigers Road |
+| Route 2: the car touched the pavement on the inside corners leaving the way out and turning back on to the aisle (the same line passes in route 1's scene) | The line 0.7 m wide of both corners (`shifts`) |
+| Route 2, with traffic (patterns 4, 14 and Skip ahead): a car on the car park aisle waiting for the car came within 0.20 m as it turned on to it | The aisle kept clear to the end (`quietUntil` and a circle on challenge 8) |
 
 ## Still to do
 
