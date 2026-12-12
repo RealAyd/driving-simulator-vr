@@ -74,13 +74,13 @@ export const DERBY_ALVASTON_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
     // Leaving the Raynesway Park roundabout for Belmore Way on the way back: wide of the street name sign (as route 1).
     {from:p(-685.6,1263.8),to:p(-697.1,1258.8),left:.3},
     // Round the Raynesway Park roundabout, both times: wide of the chevron signs on the middle island.
-    {from:p(-672.9,1224.9),to:p(-657.1,1251.5),left:.6},
+    {from:p(-672.9,1224.9),to:p(-657.1,1251.5),left:.85},
     {from:p(-669.4,1216),to:p(-658.3,1253.2),left:.4},
     // Past the bollards on the splitter islands of Derby Road (both ways) and at Nottingham Road (both ways).
     {from:p(-388.8,-828.8),to:p(-368,-814.1),left:.4},
     {from:p(-377.1,-814.3),to:p(-399.8,-803.3),left:.7},
     {from:p(411.5,-427.8),to:p(443.8,-423.8),left:.8},
-    {from:p(469.2,-396.9),to:p(407.8,-427),left:.5}],
+    {from:p(469.2,-396.9),to:p(407.8,-427),left:.3}],
   actors:[
     {id:'leave-car',name:'green car',colour:'#15803d',speed:8,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
