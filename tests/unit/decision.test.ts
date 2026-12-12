@@ -156,10 +156,13 @@ describe('turn buttons',()=>{
       'tolworth-london-1:ewell-toucan','tolworth-london-2:brighton-crossing','tolworth-london-2:red-lion-zebra','tolworth-london-2:ewell-zebra',
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
+      'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
+      'hull-1:sutton-crossing','hull-2:beverley-crossing',
+      'bedford-1:brickhill-lights','bedford-2:a600-roundabout','bedford-2:manton-crossing',
+      'aylesbury-1:bicester-crossing',
       'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',
       'kings-lynn-1:elvington-mini','kings-lynn-1:lynn-road-crossing',
-      'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini',
-      'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing']);
+      'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

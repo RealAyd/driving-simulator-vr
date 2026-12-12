@@ -1,4 +1,4 @@
-import type {FaultLevel,RecordedFault} from './assess';
+import type {Fault,FaultLevel,RecordedFault} from './assess';
 import {gapLine} from './gap';
 import {COMMIT_STAGE,type DecisionRunResult} from './runner';
 
@@ -9,6 +9,9 @@ export interface DecisionReport{
   /** One challenge practised from the results (not the whole test). */
   practice:boolean;
   passed:boolean;minor:number;serious:number;dangerous:number;interventions:number;
+  /** App drives: the faults at the junctions between scenarios (signals and mirrors), as notes beside the decisions
+   * (not counted in their marking). Absent when the learner decided. */
+  along?:Fault[];
   challenges:Array<{
     id:string;title:string;where:string;instruction:string;
     /** Where in the route (0-based), for practising it again. */

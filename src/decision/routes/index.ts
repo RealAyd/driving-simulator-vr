@@ -79,6 +79,12 @@ import {CHADDERTON_ROUTE_1} from './chaddertonRoute1';
 import {CHADDERTON_ROUTE_2} from './chaddertonRoute2';
 import {LEICESTER_WIGSTON_ROUTE_1} from './leicesterWigstonRoute1';
 import {LEICESTER_WIGSTON_ROUTE_2} from './leicesterWigstonRoute2';
+import {HULL_ROUTE_1} from './hullRoute1';
+import {HULL_ROUTE_2} from './hullRoute2';
+import {BEDFORD_ROUTE_1} from './bedfordRoute1';
+import {BEDFORD_ROUTE_2} from './bedfordRoute2';
+import {AYLESBURY_ROUTE_1} from './aylesburyRoute1';
+import {AYLESBURY_ROUTE_2} from './aylesburyRoute2';
 import {CHICHESTER_ROUTE_1} from './chichesterRoute1';
 import {CHICHESTER_ROUTE_2} from './chichesterRoute2';
 import {KINGS_LYNN_ROUTE_1} from './kingsLynnRoute1';
@@ -125,5 +131,8 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   TOLWORTH_ROUTE_1,TOLWORTH_ROUTE_2,
   CHADDERTON_ROUTE_1,CHADDERTON_ROUTE_2,
   LEICESTER_WIGSTON_ROUTE_1,LEICESTER_WIGSTON_ROUTE_2,
+  HULL_ROUTE_1,HULL_ROUTE_2,
+  BEDFORD_ROUTE_1,BEDFORD_ROUTE_2,
+  AYLESBURY_ROUTE_1,AYLESBURY_ROUTE_2,
   CHICHESTER_ROUTE_1,CHICHESTER_ROUTE_2,
   KINGS_LYNN_ROUTE_1,KINGS_LYNN_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);

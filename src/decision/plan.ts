@@ -1,5 +1,5 @@
 import type {Block,Location,Vec2} from '../contracts';
-import {RoadNetwork} from '../test/route';
+import {RoadNetwork,type RouteStep} from '../test/route';
 import {routeLanePath} from '../test/routePath';
 import {surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
@@ -17,8 +17,13 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   const planned=start&&net.planThrough(start,route.through,20,PLAN_REACH);
   if(!planned)return null;
   const lane=routeLanePath(planned.legs,[...parked,...routeParking(route)],drivingView(place).junctions,(x,z)=>surfaceAt(place,x,z)?.kind==='carriageway');
-  return shifted(lane,route.shifts??[]);
+  const path=shifted(lane,route.shifts??[]);
+  directions.set(path,planned.steps);
+  return path;
 }
+/** The directions given along each path decisionPath planned (the junctions, roundabouts and lights turned at). */
+const directions=new WeakMap<Vec2[],RouteStep[]>();
+export function pathDirections(path:Vec2[]):readonly RouteStep[]{return directions.get(path)??[]}
 
 /** The road a route starts on (a test centre's way out, or the estate road it is on) and the rest of that road by name,
  * end to end: background traffic keeps off it (on a dead-end estate road, a car meeting the learner's face to face has

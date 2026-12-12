@@ -26,7 +26,7 @@ describe('centre-routes.json for the Driving Practice app',()=>{
         expect(r.name).toMatch(/\S/);
         expect(r.main_roads.length).toBeGreaterThan(0);
         expect(r.length_km).toBeGreaterThan(1);
-        if(r.polyline)for(const [lat,lon] of r.polyline){expect(lat).toBeGreaterThan(49);expect(lat).toBeLessThan(61);expect(lon).toBeGreaterThan(-8);expect(lon).toBeLessThan(2)}
+        expect(Object.keys(r).sort()).toEqual(['length_km','main_roads','name','retired','route_id','title']);
       }
     }
   });

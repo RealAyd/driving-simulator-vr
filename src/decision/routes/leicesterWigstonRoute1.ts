@@ -9,7 +9,7 @@ import {CYCLIST,LEICESTER_CAR,RING_CAR,SAFFRON_CAR,TIGERS_CAR,WESTMINSTER_CAR} f
  * Leicester (Wigston), Little Glen Road and the Blaby Bypass: eight challenges from the test centre on Tigers Road, South
  * Wigston: left out of the test centre on to Tigers Road, the signal crossing on St Thomas Road, pulling up and moving
  * off on Little Glen Road, ahead at the Westminster Drive mini-roundabout, the third exit at the Blaby Bypass roundabout,
- * right off Leicester Road into Hillsborough Road, and right out of Sturdee Road on to Saffron Lane on the way back.
+ * right off Leicester Road back into Little Glen Road, and left at the Tigers Road mini-roundabout on the way back.
  * Chosen from the map and the published evidence (content/packs/leicester-wigston/ROUTES.md). Scene
  * leicester-wigston-route-1 (OpenStreetMap). A practice route, not a confirmed test route.
  */
@@ -42,11 +42,11 @@ const BEFORE:Record<string,BeforeMerge>={
   'blaby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-911.4,630.2)},when:{actor:'ring-car',at:p(-924.4,630.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Blaby Bypass roundabout.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'hillsborough-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-776.1,-135.7)},when:{actor:'oncoming-car',at:p(-769.4,-165.9)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting on Leicester Road to turn right into Hillsborough Road.'}},
-  // (At the line: the houses on the corner hide Saffron Lane to the right until there.)
-  'sturdee-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(611.5,-629)},when:{actor:'emerge-car',at:p(618.1,-602.8)},frame:{yaw:-75,pitch:40,shift:-4},
-    state:'At the end of Sturdee Road.'}}
+  'glen-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32,shift:-4},
+    state:'Waiting on Leicester Road to turn right into Little Glen Road.'}},
+  // (At the line: the units on the corner hide Saffron Road to the right until there.)
+  'tigers-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(795.3,88)},when:{actor:'tigers-mini-car',at:p(784.7,52.2)},frame:{yaw:-40,pitch:40,shift:-4},
+    state:'At the give way line of the Tigers Road mini-roundabout.'}}
 };
 
 export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -57,14 +57,12 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   start:{x:641.66,z:67.82,headingDeg:80.35},
   // The car park aisle, the way out, Tigers Road east to the mini-roundabout, Saffron Road south to the St Thomas Road
   // lights, St Thomas Road and Little Glen Road west through the Bayswater Drive and Westminster Drive mini-roundabouts to
-  // Leicester Road, Leicester Road south to the Blaby Bypass roundabout and round it back north, Hillsborough Road east to
-  // the Sturdee Road mini-roundabout, Sturdee Road to Saffron Lane, Saffron Lane and Saffron Road south through the Dorset
-  // Avenue and Gloucester Crescent mini-roundabouts to Tigers Road, Tigers Road west, and the way back in to the car park.
-  through:pts([[678,90],[789,78],[915,460],[835,544],[249,655],[-4,628],[-869,306],[-911,610],[-930,650],[-920,590],[-865,260],
-    [-773,-146],[-470,-148],[250,-450],[600,-629],[626,-568],[704,-195],[789,78],[615,105],[557,115],[553,84],[607,74]]),
-  // Pulled in to the kerb on Little Glen Road past Alderleigh Road (no side roads on either side along this stretch, and
-  // room for the cyclist to pass).
-  shifts:[{from:p(492.5,518.4),to:p(466,526),left:.5}],
+  // Leicester Road, Leicester Road south to the Blaby Bypass roundabout and round it back north, Little Glen Road and St
+  // Thomas Road back east, Saffron Road north to Tigers Road, Tigers Road west, and the way back in to the car park.
+  through:pts([[678,90],[789,78],[915,460],[835,544],[249,655],[-4,628],[-869,306],[-911,610],[-930,650],[-920,590],[-880,330],
+    [-800,330],[-4,628],[249,655],[835,548],[960,545],[930,460],[789,78],[615,105],[557,115],[553,84],[607,74]]),
+  // (No pull-in to the kerb for the stop on Little Glen Road: the route drives it both ways, and a stop shifted towards the
+  // kerb could be placed on the other pass, the known engine limit. The car stops in its lane.)
   actors:[
     {id:'tigers-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(TIGERS_CAR)},
     // On the signal crossing over St Thomas Road, from the pavement on the car's left across to the far one.
@@ -74,7 +72,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     {id:'westminster-car',name:'red car',colour:'#dc2626',speed:7,path:pts(WESTMINSTER_CAR)},
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:11,path:pts(LEICESTER_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(SAFFRON_CAR)}
+    {id:'tigers-mini-car',name:'black car',colour:'#1f2328',speed:8,path:pts(SAFFRON_CAR)}
   ],
   challenges:[
     {
@@ -220,13 +218,13 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(522.1,513.7),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(468.6,525.5),
+      endAt:p(468.4,525.1),
       selfCancel:false,
       // The pull-up, and the stretch of Little Glen Road behind it.
       quiet:[{x:468,z:525,radius:34},{x:500,z:517,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(492.5,518.4)},frame:{yaw:-15,pitch:28},state:'On Little Glen Road, past Alderleigh Road.'},
-        stopped:{pause:{kind:'stop',at:p(468.6,525.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(468.4,525.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -275,15 +273,15 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Moving off',
       where:'Little Glen Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(468.6,525.5),
+      instructAt:p(468.4,525.1),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(468.6,525.5),delay:0}],
+      starts:[{actor:'cyclist',at:p(468.4,525.1),delay:0}],
       endAt:p(437,537.8),
       quiet:[{x:468,z:525,radius:40},{x:500,z:517,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(468.6,525.5)},when:{actor:'cyclist',at:p(483,517.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(468.4,525.1)},when:{actor:'cyclist',at:p(483.2,518.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(468.6,525.5)},when:{actor:'cyclist',at:p(441.1,534.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(468.4,525.1)},when:{actor:'cyclist',at:p(441.2,535.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -461,23 +459,23 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       ]
     },
     {
-      id:'hillsborough-right',
+      id:'glen-right',
       turn:'right',
       title:'Right turn across oncoming traffic',
-      where:'Leicester Road, right into Hillsborough Road',
+      where:'Leicester Road, right into Little Glen Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-785,-75.5),
+      instructAt:p(-887.9,395.8),
       // (Set going as the car comes up Leicester Road, so it is there whatever held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(-785,-75.5),delay:0}],
-      endAt:p(-739.8,-146.2),
-      // The junction, Leicester Road ahead, where the silver car comes from, behind the car, where it goes, and Hillsborough
+      starts:[{actor:'oncoming-car',at:p(-887.9,395.8),delay:0}],
+      endAt:p(-848.2,309.3),
+      // The junction, Leicester Road ahead, where the silver car comes from, behind the car, where it goes, and Little Glen
       // Road.
-      quiet:[{x:-774,z:-142,radius:16},{x:-768,z:-175,radius:24},{x:-780,z:-105,radius:20},{x:-745,z:-146,radius:18}],
+      quiet:[{x:-870,z:312,radius:16},{x:-862,z:280,radius:24},{x:-878,z:350,radius:20},{x:-850,z:309,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-779.4,-109.9)},frame:{yaw:0,pitch:20},state:'On Leicester Road at 30 mph.'},
-        centre:{pause:{kind:'stop',at:p(-776.1,-135.7)},when:{actor:'oncoming-car',at:p(-769.4,-165.9)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Hillsborough Road.'},
-        clear:{pause:{kind:'stop',at:p(-776.1,-135.7)},when:{actor:'oncoming-car',at:p(-779,-88.7)},frame:{yaw:-40,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-879.8,355.4)},frame:{yaw:0,pitch:20},state:'On Leicester Road at 40 mph.'},
+        centre:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-864.6,289.6)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Little Glen Road.'},
+        clear:{pause:{kind:'stop',at:p(-873.4,320.6)},when:{actor:'oncoming-car',at:p(-877,359.2)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -516,80 +514,80 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
           buttons:['look-left','look-right','mirror-right','give-way','go'],
           neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Hillsborough Road',
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Little Glen Road',
               message:'Before you turn, look into the road you are turning into (on your right): someone may be crossing its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The silver car had gone by and nothing more was coming down Leicester Road: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go'],['look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look into Hillsborough Road, then go: the silver car had gone by.'
+          explain:'Look into Little Glen Road, then go: the silver car had gone by.'
         }
       ]
     },
     {
-      id:'sturdee-emerge',
-      turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Sturdee Road, right on to Saffron Lane',
-      instruction:'At the end of the road, turn right, please.',
-      instructAt:p(538.4,-640.7),
-      // (Set going as the car comes along Sturdee Road, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'emerge-car',at:p(538.4,-640.7),delay:0}],
-      endAt:p(621.1,-591),
-      // The junction, Saffron Lane to the right, where the blue car comes from, and to the left, where it goes.
-      quiet:[{x:618,z:-628,radius:14},{x:619,z:-605,radius:22},{x:624,z:-650,radius:22}],
+      id:'tigers-mini',
+      turn:'left',
+      title:'Mini-roundabout, left turn',
+      where:'Saffron Road at the Tigers Road mini-roundabout, left into Tigers Road',
+      instruction:'At the mini-roundabout, turn left, please.',
+      instructAt:p(838.7,185.8),
+      // (Set going as the car comes up Saffron Road, so it comes down Saffron Road whatever held the car up on the way.)
+      starts:[{actor:'tigers-mini-car',at:p(838.7,185.8),delay:0}],
+      endAt:p(761.1,88.4),
+      // The mini-roundabout, Saffron Road to the right, where the black car comes from, and Tigers Road, where it and the
+      // car go.
+      quiet:[{x:789,z:78,radius:14},{x:780,z:45,radius:24},{x:750,z:90,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(587.8,-632.9)},frame:{yaw:0,pitch:22},state:'Approaching the end of Sturdee Road.'},
-        line:{pause:{kind:'stop',at:p(611.5,-629)},when:{actor:'emerge-car',at:p(618.1,-602.8)},frame:{yaw:-75,pitch:28},state:'At the end of Sturdee Road.'},
-        clear:{pause:{kind:'stop',at:p(611.5,-629)},when:{actor:'emerge-car',at:p(626.4,-664.4)},frame:{yaw:-10,pitch:28},state:'Still at the end of Sturdee Road.'}
+        approach:{pause:{kind:'moving',at:p(805.6,109.5)},frame:{yaw:0,pitch:20},state:'On Saffron Road, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(795.3,88)},when:{actor:'tigers-mini-car',at:p(784.7,52.2)},frame:{yaw:-40,pitch:34},
+          state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(795.3,88)},when:{actor:'tigers-mini-car',at:p(743.4,91.4)},frame:{yaw:10,pitch:36},
+          state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Saffron Lane know where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach to turn left at a mini-roundabout.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior and left mirrors, then signal left for Tigers Road.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
+          buttons:['look-right','look-left','give-way','go','horn'],
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane of Saffron Lane, which you cross, comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming up Saffron Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+              message:'Look right first: at a mini-roundabout you give way to traffic from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
+              message:'The black car coming down Saffron Road, on your right, was going round the mini-roundabout into Tigers Road, across your way. Give way to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['look-right','look-left','give-way'],['look-right','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming up Saffron Lane from the right was close, in the lane you cross.'
+          explain:'Give way: the black car coming down Saffron Road, on your right, was coming round the mini-roundabout into Tigers Road.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
+          buttons:['look-right','look-left','give-way','go','horn'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
-            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
+            {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the black car went round. Look right again, up Saffron Road, just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and Saffron Lane was clear both ways: this was the time to go.'}}
+              message:'The black car had gone on along Tigers Road and nothing more was coming: this was the time to go.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by and Saffron Lane was clear both ways.'
+          explain:'Look right again, then go: the black car had gone on along Tigers Road ahead of you.'
         }
       ]
     }

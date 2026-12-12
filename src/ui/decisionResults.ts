@@ -1,4 +1,5 @@
 import {actionLabel} from '../decision/actions';
+import {worse,type FaultLevel} from '../decision/assess';
 import type {DecisionReport} from '../decision/report';
 import {challengeEvidence} from '../decision/evidence';
 
@@ -20,6 +21,23 @@ export function renderDecisionResults(target:HTMLElement,report:DecisionReport,p
   target.replaceChildren();
   target.hidden=false;
   target.append(el('p','The app\'s assessment of your decisions, not a DVSA result.','decision-disclaimer'));
+  if(report.along){
+    const worst=report.along.reduce<FaultLevel|null>((w,f)=>worse(w,f.level),null);
+    const card=el('section',undefined,`decision-result worst-${worst??'none'}`);
+    const head=el('div',undefined,'decision-result-head');
+    head.append(el('h3','Along the route'),el('span',STATUS[worst??'none'],'decision-status'));
+    card.append(head);
+    if(report.along.length){
+      const faults=el('ul',undefined,'decision-faults');
+      for(const f of report.along){
+        const li=el('li',undefined,`sev-${f.level}`);
+        li.append(el('b',`${LEVEL[f.level]}: ${f.title}`),el('span',` (${f.heading}). `,'decision-heading'),f.message);
+        faults.append(li);
+      }
+      card.append(faults);
+    }
+    target.append(card);
+  }
   for(const c of report.challenges){
     const card=el('section',undefined,`decision-result worst-${c.worst??'none'}`);
     const head=el('div',undefined,'decision-result-head');
