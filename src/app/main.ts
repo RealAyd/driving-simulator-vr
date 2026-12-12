@@ -2180,9 +2180,6 @@ export async function boot():Promise<void>{
     t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ME_ICON[icon]}</svg>`;
     return t;
   };
-  /** Where learners review Driving Practice (the owner's store pages). */
-  const REVIEW={ios:'https://apps.apple.com/gb/app/driving-practice/id6785455287?action=write-review',
-    android:'https://play.google.com/store/apps/details?id=live.drivingpractice.app&showAllReviews=true'};
   let shareNote='';
   const shareApp=async()=>{
     const url=`${location.origin}${location.pathname}`;
@@ -2204,11 +2201,8 @@ export async function boot():Promise<void>{
     if(gate&&paidAccess.boardOn)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
     if(gate)add('invite','#34d399','Invite a friend','You both get 2 free drives',()=>paidAccess.invite(),'me-invite');
     add('share','#f472b6','Share Driving Practice',shareNote,()=>void shareApp(),'me-share');
-    // Leave a review: the store for this phone; on a computer, both.
-    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
-    const open=(url:string)=>()=>window.open(url,'_blank','noopener');
-    if(ios||!android)add('review','#facc15',android||ios?'Leave a review':'Review on the App Store','',open(REVIEW.ios),'me-review-ios');
-    if(android||!ios)add('review','#facc15',android||ios?'Leave a review':'Review on Google Play','',open(REVIEW.android),'me-review-android');
+    // Leave a review: thumbs up goes on to the store, thumbs down asks what is lacking (rate.html).
+    add('review','#facc15','Leave a review','',()=>window.open('rate.html?from=me','_blank','noopener'),'me-review');
     add('feedback','#fbbf24','Send feedback','',()=>window.open('support.html?category=suggestion','_blank','noopener'),'me-feedback');
     byId('me-rows').replaceChildren(...rows);
   }
