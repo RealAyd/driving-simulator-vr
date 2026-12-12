@@ -62,7 +62,8 @@ export const DECISION_TOUR:readonly TourStep[]=[
   {target:'#decision-instruction',title:'The examiner',text:'As in the Driving Practice app: the examiner gives the instruction. Replay says it again.'},
   {target:'#decision-buttons',title:'One step at a time',text:'Choose what you would do first, then next, then your decision. Tapping a mirror or a look shows you that view. Undo takes the last one back. The scene stays still while you decide: time spent thinking never counts against you.'},
   {target:'#decision-minimise',title:'See the whole road',text:'Hide the buttons to study the scene. The tab at the side brings them back.'},
-  {target:'#decision-drag-hint',title:'Look around',text:'Drag anywhere on the picture to swing the camera round the car, and up or down, to spot every hazard.'}
+  {target:'#decision-drag-hint',title:'Look around',text:'Drag anywhere on the picture to swing the camera round the car, and up or down, to spot every hazard.'},
+  {target:'#decision-evidence',title:'From real test reports',text:'This junction is named in test route lists, instructors, learners or test videos for this centre. Before you start, the route shows how much of it is on reported test roads and where that comes from.'}
 ];
 
 /** The first Scenarios drive: it is seen from behind the car; the driver's seat is the learner's choice. */

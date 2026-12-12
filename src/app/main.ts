@@ -61,6 +61,7 @@ import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
 import {placeToGeo,type Geo} from '../preview/geo';
+import {initStreetPhoto} from '../ui/streetPhoto';
 import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
 import {chapterPage,deepLinkPath,focusOf,nextRoute,resolveDeepLink,type DeepLink} from './deepLink';
 import {showRecentToast} from '../access/recent';
@@ -147,6 +148,7 @@ import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFu
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
+import {challengeEvidence,evidenceLine,routeEvidence} from '../decision/evidence';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {gapLabel,type JudgedGap} from '../decision/gap';
@@ -1330,6 +1332,7 @@ export async function boot():Promise<void>{
   // Paid access (where hosted with the accounts service): each drive started uses one session.
   setUpTheme(byId<HTMLButtonElement>('theme-toggle'));
   const paidAccess=new Access();
+  const refreshStreetPhoto=initStreetPhoto({on:()=>paidAccess.streetPhotosOn,where:()=>{const o=placeOrigin.get(place.id);if(!o||!vehicle)return null;const p=vehicle.pose,g=placeToGeo(o,p.position.x,p.position.z);return {...g,heading:p.heading}}});
   paidAccess.onSignIn=()=>visits.signedIn();
   /** The drive whose session is in use (its result is reported when it ends). */
   let paidDrive:PaidDrive|null=null;
@@ -2180,9 +2183,6 @@ export async function boot():Promise<void>{
     t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ME_ICON[icon]}</svg>`;
     return t;
   };
-  /** Where learners review Driving Practice (the owner's store pages). */
-  const REVIEW={ios:'https://apps.apple.com/gb/app/driving-practice/id6785455287?action=write-review',
-    android:'https://play.google.com/store/apps/details?id=live.drivingpractice.app&showAllReviews=true'};
   let shareNote='';
   const shareApp=async()=>{
     const url=`${location.origin}${location.pathname}`;
@@ -2204,11 +2204,8 @@ export async function boot():Promise<void>{
     if(gate&&paidAccess.boardOn)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
     if(gate)add('invite','#34d399','Invite a friend','You both get 2 free drives',()=>paidAccess.invite(),'me-invite');
     add('share','#f472b6','Share Driving Practice',shareNote,()=>void shareApp(),'me-share');
-    // Leave a review: the store for this phone; on a computer, both.
-    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
-    const open=(url:string)=>()=>window.open(url,'_blank','noopener');
-    if(ios||!android)add('review','#facc15',android||ios?'Leave a review':'Review on the App Store','',open(REVIEW.ios),'me-review-ios');
-    if(android||!ios)add('review','#facc15',android||ios?'Leave a review':'Review on Google Play','',open(REVIEW.android),'me-review-android');
+    // Leave a review: thumbs up goes on to the store, thumbs down asks what is lacking (rate.html).
+    add('review','#facc15','Leave a review','',()=>window.open('rate.html?from=me','_blank','noopener'),'me-review');
     add('feedback','#fbbf24','Send feedback','',()=>window.open('support.html?category=suggestion','_blank','noopener'),'me-feedback');
     byId('me-rows').replaceChildren(...rows);
   }
@@ -2293,7 +2290,7 @@ export async function boot():Promise<void>{
     byId('exercise-detail').hidden=!chosen;
     const lessons=!!chosen&&!!entry?.lesson&&chosen.scenario===entry.lesson;
     lessonList.hidden=!lessons;lessonBack.hidden=true;byId('exercise-briefing').hidden=false;
-    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('exercise-back').textContent='← All exercises';
+    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('route-evidence').hidden=true;byId('exercise-back').textContent='← All exercises';
     // Ready to start: a sheet over the scene. What to drive here, where a place has more than one (lesson, free, test).
     byId('screen-start').classList.toggle('sheet',!!chosen);
     byId('exercise-briefing').classList.remove('open');
@@ -2676,7 +2673,7 @@ export async function boot():Promise<void>{
       // (A prebuilt scene gives its origin in its description.)
       const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
       const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin)}
+      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
       events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
       areaStatus.textContent='';
       showExercise(l.id);
@@ -3180,7 +3177,7 @@ export async function boot():Promise<void>{
       if(at){
         decisionFrame=at.place.frame;
         showFrame(at.place.frame);
-        decisionPanel.show(at,decision?.practice!==null);
+        decisionPanel.show(at,decision?.practice!==null,decision?challengeEvidence(decision.route.id,at.challenge.id):null);
         // (The lane and signal are chosen looking down on the approach; the stage's own picture comes after.)
         if(decisionPanel.asked)showFrame(COMMIT_FRAME);
         // (The first decision: a short tour of the panel and the picture.)
@@ -3213,6 +3210,15 @@ export async function boot():Promise<void>{
     });
     startFromRow.replaceChildren(...buttons(i=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()}));
     pauseFromRow.replaceChildren(...buttons(i=>{if(!decision)return;startFrom=i;decision.practice=null;byId<HTMLButtonElement>('restart-button').click()}));
+  };
+  /** On the start sheet: where the route's evidence comes from (nothing for a route without an evidence file). */
+  const showEvidence=(route:DecisionRoute|null)=>{
+    const line=route?evidenceLine(route.id,route.challenges.length):null;
+    byId('route-evidence').hidden=!line;
+    byId('route-evidence-line').textContent=line??'';
+    byId('route-evidence-chips').replaceChildren(...(line&&route?routeEvidence(route.id)!.sourceKinds:[]).map(k=>{
+      const c=document.createElement('span');c.className='chip';c.textContent=k;return c;
+    }));
   };
   /** The car where the test (or the challenge practised) starts, and the runner going. */
   const beginDecision=()=>{
@@ -3297,7 +3303,7 @@ export async function boot():Promise<void>{
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
     if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    showStartFrom(id?route:null);
+    showStartFrom(id?route:null);showEvidence(id?route:null);
     if(id&&tilesWanted)void startBackdrop(route);
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{
