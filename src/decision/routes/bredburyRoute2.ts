@@ -451,8 +451,9 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Brinnington Road at the Lingard Lane and Middlesex Road mini-roundabout, second exit, ahead on to Lingard Lane',
       instruction:'At the mini-roundabout, follow the road ahead, please.',
       instructAt:p(-30.1,-197.2),
-      // (Set going as the car comes up Brinnington Road, so it is there whatever traffic held the car up on the way.)
-      starts:[{actor:'lingard-west-car',at:p(-30.1,-197.2),delay:0}],
+      // (Set going as the car comes up Brinnington Road, so it is there whatever traffic held the car up on the way. It
+      // starts just west of the Essex Road mini-roundabout, not through it: in traffic, a bus waiting there met it.)
+      starts:[{actor:'lingard-west-car',at:p(-30.1,-197.2),delay:14}],
       endAt:p(63.2,-210.3),
       // The mini-roundabout, Lingard Lane ahead, where the white car comes from, and Brinnington Road, where it goes.
       quiet:[{x:26,z:-207,radius:16},{x:50,z:-206,radius:22},{x:2,z:-199,radius:20},{x:22,z:-230,radius:16}],

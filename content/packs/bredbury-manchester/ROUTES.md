@@ -157,7 +157,12 @@ junctions, spacing met; notes: no large roundabout and no right turn across traf
 
 ### Drives
 
-DRIVES2
+All 6 drives pass: as authored, with traffic (patterns 4 and 14), and with Skip ahead pressed whenever offered.
+
+The first full runs failed in traffic only, twice at the Essex Road mini-roundabout: a background car leading the car
+waited just inside it and the Essex Road car grazed it (the Essex Road car now keeps 0.5 m further into its lane), then a
+bus waiting at its give way line met the white car coming through it. The white car now starts just west of that
+mini-roundabout, 14 s after the direction at Middlesex Road, so it reaches the car at the same moment.
 
 ## Examiner sentences
 

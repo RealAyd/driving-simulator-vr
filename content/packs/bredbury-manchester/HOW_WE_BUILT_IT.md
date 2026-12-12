@@ -70,6 +70,7 @@ at the kerb.
 | Routes 1 and 2: the right-answers drive never finished: at the Lingard Lane lights (route 1) and the Brinnington Road lights (route 2) the car stopped at the real stop line, 1.3 to 1.9 m short of where the pause was set, so the pause never came and the lights stayed red | The pause set where the car stops |
 | Route 1: turning right from Stockport Road West into Ashton Road at the lights, the planned line rounds the corner across the tip of the central reservation between Ashton Road's two carriageways | Moved 1 m right on the approach and 2.6 m out at the corner; the line still touches the tip (see below) |
 | Route 2: with traffic, a car leading the learner into the Essex Road mini-roundabout waits just inside it and the Essex Road car coming out grazed it | The Essex Road car's path 0.5 m further into its lane there |
+| Route 2: with traffic, a bus waiting at the Essex Road mini-roundabout's give way line met the white car (Middlesex Road) coming through it | The white car starts just west of that mini-roundabout, 14 s after it is set going, so it arrives as before |
 
 ## Still to do
 
