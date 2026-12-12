@@ -208,3 +208,50 @@ on the left, please." (7, 8).
 keep-left bollard at the island's nose) and 1.8 m left through the Station Road / Fidlas Road junction (as planned it
 crossed the island in its middle); the Fidlas Road mini-roundabout kept clear of traffic until the car is through (with
 traffic, a car crept past 0.25 m off while the car waited there).
+
+## Route 4: Thornhill Road and Heol y Deri (scene `cardiff-llanishen-route-4`, 5.5 km)
+
+West: left out of Lambourne Crescent, up the west side of Parc Tŷ Glas, right at the lights on to Tŷ Glas Avenue, Tŷ
+Glas Road west, right (third exit) at the Morrisons roundabout on to Thornhill Road, north over the zebra, left on to Heol
+Llanishen Fach, left on to Heol y Deri (pulling up and moving off), left at the lights on to Beulah Road, ahead (second
+exit) at the Morrisons roundabout on to Tŷ Glas Road, Ashbourn Way, Malvern Drive, Parc Tŷ Glas and right into Lambourne
+Crescent.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, left turn | The end of Lambourne Crescent, left on to Parc Tŷ Glas (51.522893, -3.192655) | A white car coming along Parc Tŷ Glas from the right | Mirrors, signal left; look right, give way; look right and left, go | 12 of 17 traces |
+| 2 | Roundabout, right turn (third exit) | Tŷ Glas Road at the Morrisons roundabout, on to Thornhill Road (51.525426, -3.202474) | A black car from Thornhill Road round to Caerphilly Road | Mirrors, signal right; look right, give way; look right again, go | 11 of 17; Thornhill Road 12 |
+| 3 | Zebra crossing | Thornhill Road, north of the roundabout (51.528459, -3.202537) | A pedestrian stepping on from the left | Interior mirror, slow down; wait; look both ways, go | 4 of 17 |
+| 4 | Emerging, left turn | The end of Heol Llanishen Fach, left on to Heol y Deri (51.527201, -3.217353) | A blue car coming down Heol y Deri from the right | Mirrors, signal left; look right, give way; look right and left, go | 4 of 17; Heol y Deri 5 |
+| 5 | Pulling up on the left | Heol y Deri, between the zebra and Maes y Deri (51.524410, -3.214168) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Heol y Deri 5 of 17 |
+| 6 | Moving off | Heol y Deri, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 5 |
+| 7 | Roundabout, ahead (second exit) | Beulah Road at the Morrisons roundabout, on to Tŷ Glas Road (51.525409, -3.202790) | A grey car from Caerphilly Road round to Thornhill Road | Interior mirror, no signal; look right, give way; look right again, go | 11 of 17; Beulah Road 4 |
+| 8 | Right turn across oncoming traffic | Parc Tŷ Glas, right into Lambourne Crescent (51.522982, -3.192733) | A silver car coming along Parc Tŷ Glas | Mirrors, signal right; wait; look into Lambourne Crescent, go | 12 of 17 |
+
+**The mix**: roundabouts (2, 7), a zebra (3), emerging left (1, 4), the pull-up and move-off pair (5, 6) and a right turn
+across oncoming traffic (8). **Not on this route: traffic lights, a mini-roundabout and emerging right.** The lights on
+the way (Parc Tŷ Glas, the Tŷ Glas Avenue / Tŷ Glas Road lights, Heol y Deri at Beulah Road) are all turns, and a turn at
+red then green has no template that keeps the owner's red-light rule; route 3 has lights, route 2 the mini-roundabout,
+route 3 emerging right.
+
+**Checker**: `node tools/centres/check_route.mjs cardiff-llanishen-4`: 5.5 km, 99% on confirmed or likely roads, 6 of 8 at
+known junctions, spacing met. Meets the bar.
+
+**Different from routes 1 to 3.** Route 1 also takes Tŷ Glas Road to the Morrisons roundabout, but takes its first exit
+(Caerphilly Road) with traffic from Thornhill Road; route 4 takes the third exit (Thornhill Road) and later comes back
+into the roundabout from Beulah Road. Route 1 comes home the same way (Tŷ Glas Road, Ashbourn Way, Malvern Drive), with no
+challenge on it; route 4's only challenge there is the right turn into Lambourne Crescent at the end. Its own roads:
+Thornhill Road, Heol Llanishen Fach, Heol y Deri and Beulah Road. Route 3 turns right out of Lambourne Crescent at the
+start and left into it at the end; route 4 the other way round.
+
+**Examiner sentences** (all already said on other routes): "At the end of the road, turn left, please." (1, 4), "At the
+roundabout, turn right, the third exit, please.", "Follow the road ahead, please.", "Pull up on the left at a convenient
+place, please.", "Move off when you're ready, please.", "At the roundabout, take the second exit, please.", "Take the next
+road on the right, please."
+
+**Drives**: `CENTRE=cardiff-llanishen ROUTES=cardiff-llanishen-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`:
+6 of 6 passed (12 December). Tuning from the runs: the line 1 m left into the Morrisons roundabout from Tŷ Glas Road (it
+ran over the keep-left bollard at the island's nose); the oncoming car at the end kept 0.5 m nearer its kerb (it passed
+2.1 m from the car waiting to turn); and background traffic kept off Caerphilly Road where the black car leaves the
+roundabout and off Parc Tŷ Glas west of Lambourne Crescent, where the silver car goes (with traffic, a bus and a car met
+them there).

@@ -119,6 +119,8 @@ crossing, mini-roundabout and ring by metres along it; the eight picked at least
 ```
 python3 -I tools/centres/fetch_osm.py c3.osm 51.526093 -3.190786 700 4 --patches content/packs/cardiff-llanishen/osm-patches.json
 node tools/scenes/build_scene.mjs cardiff-llanishen-route-3 "Cardiff (Llanishen)" 51.526093 -3.190786 700 c3.osm 51.52250,-3.19259 51.52290,-3.19263
+python3 -I tools/centres/fetch_osm.py c4.osm 51.526542 -3.204856 1000 5 --patches content/packs/cardiff-llanishen/osm-patches.json
+node tools/scenes/build_scene.mjs cardiff-llanishen-route-4 "Cardiff (Llanishen)" 51.526542 -3.204856 1000 c4.osm 51.52250,-3.19259 51.52290,-3.19263
 ```
 
 (Route 3's area has none of the patched ways: `patch_osm.py` stops with an error there and the download is used as it is.)

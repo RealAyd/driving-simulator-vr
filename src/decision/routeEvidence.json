@@ -791,5 +791,17 @@
    "parc-left",
    "lambourne-left"
   ]
+ },
+ "cardiff-llanishen-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "lambourne-emerge",
+   "morrisons-roundabout",
+   "thornhill-zebra",
+   "deri-emerge",
+   "beulah-roundabout",
+   "lambourne-right"
+  ]
  }
 }
