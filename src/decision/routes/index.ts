@@ -6,6 +6,7 @@ import {BRENTWOOD_ROUTE_3} from './brentwoodRoute3';
 import {BRENTWOOD_ROUTE_4} from './brentwoodRoute4';
 import {CHELMSFORD_ROUTE_1} from './chelmsfordRoute1';
 import {CHELMSFORD_ROUTE_2} from './chelmsfordRoute2';
+import {CHELMSFORD_ROUTE_3} from './chelmsfordRoute3';
 import {SALISBURY_ROUTE_1} from './salisburyRoute1';
 import {SALISBURY_ROUTE_2} from './salisburyRoute2';
 import {MORDEN_ROUTE_1} from './mordenRoute1';
@@ -92,7 +93,7 @@ import {AYLESBURY_ROUTE_2} from './aylesburyRoute2';
 
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
-  CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,
+  CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,CHELMSFORD_ROUTE_3,
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,
   MORDEN_ROUTE_1,MORDEN_ROUTE_2,
   SHEFFIELD_MIDDLEWOOD_ROUTE_1,SHEFFIELD_MIDDLEWOOD_ROUTE_2,

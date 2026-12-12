@@ -57,3 +57,66 @@ the Parkway lights; North Avenue is a one-way pair with small roundabouts.
 - The test centre's own way in and out (Unit 12 has no gate in the map).
 - Signal phases, give way markings and the exact crossing positions are taken from the map, not surveyed.
 - The app's free-drive centre list still names "Chelmsford (Hanbury Road)": a data job (`content/centres/`).
+
+## Routes 3 and 4 (built 12 December 2026)
+
+Two more routes (the owner's decision, 11 December 2026), each a different drive from routes 1 and 2, built to
+`../OWNER_REVIEW_STANDARD.md` and the bar for new routes (at least 80% on confirmed or likely roads, at least 4 of 8 at
+known junctions). Route maps: `content/sources/pass2/chelmsford/chelmsford-route-3.png`.
+
+**Evidence.** routepov.com has 16 GPS traces of real tests from Cromar Way, all recorded on 7 December 2026, after the
+move (7.2 to 10.8 miles). They were read from the 16 route pages and matched to the map here
+(`content/sources/pass2/chelmsford-evidence.json`, source s1). Roads: Waterhouse Lane and Cromar Way 16 of 16, Parkway
+14, Rainsford Lane 13, Odeon Roundabout 12, Writtle Road 10, Springfield Road 9, Kings Meadow Roundabout, High Bridge
+Road, Westway, the Britvic Roundabout, London Road and the Army & Navy Roundabout 8. FSK Driving has no page for this
+centre. YouTube: the search finds videos from after the move (BETMY, Dean @ KLS Driver Training); their pages could not be
+read here (bot check), so only the roads in their titles are used (Cromar Way, Galleywood Road, the Army & Navy).
+
+**Start and finish.** Every trace starts and finishes on Cromar Way at 51.728878, 0.45824, 10 m from where routes 1 and
+2 start; routes 3 and 4 start there too.
+
+## Route 3: Victoria Road and the Odeon Roundabout (scene `chelmsford-route-3`, 6.9 km)
+
+North and east: right out of Cromar Way at the lights, Waterhouse Lane and Rainsford Lane north (pulling up and moving
+off), Rainsford Road, Coval Lane, Parkway east to the Market Roundabout, Victoria Road South, Duke Street, right at the
+mini-roundabout on to Victoria Road, east to the Springfield Road lights, Springfield Road, the Kings Meadow roundabout,
+High Bridge Road, right (third exit) at the Odeon Roundabout on to Parkway, New London Road, Writtle Road, Waterhouse
+Lane and right into Cromar Way.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Pedestrian crossing at the traffic lights | Waterhouse Lane, the signal crossing south of Beeches Road, northbound (51.732530, 0.456310) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 13 of 16 traces |
+| 2 | Pulling up on the left | Rainsford Lane, between Andrews Place and the signal crossing (51.736178, 0.460562) | None close | Choose past Andrews Place, mirrors, signal; handbrake, neutral, cancel signal | 13 of 16 pass Andrews Place |
+| 3 | Moving off | Rainsford Lane, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 2 |
+| 4 | Mini-roundabout, right turn | Duke Street at the Victoria Road mini-roundabout, on to Victoria Road (51.736018, 0.469409) | A yellow car coming down Victoria Road and round into Duke Street | Mirrors, signal right; look right, give way; look right again, go | 2 of 16; Victoria Road 2 |
+| 5 | Pedestrian crossing at the traffic lights | Victoria Road, the signal crossing by Regina Road, eastbound (51.736511, 0.478886) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 1 of 16 |
+| 6 | Roundabout, right turn (third exit) | High Bridge Road at the Odeon Roundabout, on to Parkway west (51.729771, 0.476483) | A black car from Parkway west round to Parkway east | Mirrors, signal right; look right, give way; look right again, go | 12 of 16 |
+| 7 | Pedestrian crossing at the traffic lights | New London Road, the signal crossing by Queen Street, southbound (51.727916, 0.465838) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 4 of 16 |
+| 8 | Pedestrian crossing at the traffic lights | Waterhouse Lane, the signal crossing by Forest Drive, northbound (51.729977, 0.453544) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 16 of 16 |
+
+**The mix**: a roundabout (6), a mini-roundabout (4), traffic lights with a pedestrian crossing (1, 5, 7, 8) and the
+pull-up and move-off pair (2, 3). **Not on this route: emerging and a right turn across oncoming traffic.** Every
+junction where this loop turns or comes out is controlled by lights or a roundabout (the Cromar Way, Coval Lane,
+Springfield Road, Writtle Road and Waterhouse Lane lights; the Market and Kings Meadow roundabouts), and a turn at red then
+green has no template that keeps the owner's red-light rule; routes 1 and 2 have emerging and the right turns. The High
+Bridge Road zebra is 35 m before the Odeon Roundabout, too close to score both; the roundabout is scored.
+
+**Checker**: `node tools/centres/check_route.mjs chelmsford-3`: 6.9 km, 99% on confirmed or likely roads, 8 of 8 at known
+junctions, spacing met. Meets the bar.
+
+**Different from routes 1 and 2.** Route 2 also leaves by Rainsford Lane, but goes straight over the Parkway lights into
+Primrose Hill; route 3 turns off on to Rainsford Road and takes Parkway east. Route 1 also comes back by New London Road
+and Writtle Road, with no challenge on them; route 3 is scored at the Queen Street crossing on New London Road. Its own
+roads: Coval Lane, Parkway east, Victoria Road South, Duke Street, Victoria Road, Springfield Road, High Bridge Road and
+the Odeon Roundabout.
+
+**Examiner sentences** (all already said on other routes): "Follow the road ahead, please." (1, 5, 7, 8), "Pull up on the
+left at a convenient place, please.", "Move off when you're ready, please.", "At the mini-roundabout, turn right,
+please.", "At the roundabout, turn right, the third exit, please."
+
+**Drives**: `CENTRE=chelmsford ROUTES=chelmsford-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6
+passed (12 December). Tuning from the runs: the line 1 m right out of the Victoria Road mini-roundabout (it passed 0.9 m
+from the speed limit post on the corner), 0.8 m out from the Odeon Roundabout's island (in the right-hand lane it ran over
+the chevron posts on the island's edge), and 0.8 m right on Parkway past Coval Lane (with traffic, the car closed to 0.2 m
+on a cyclist at the kerb there).
+
