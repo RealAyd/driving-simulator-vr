@@ -75,8 +75,10 @@ export class DecisionPanel{
     (on?byId('decision-expand'):byId('decision-minimise')).focus();
   }
 
-  show(at:PausedAt,practice:boolean):void{
+  /** evidence: the challenge's junction as named in test reports ("Named in 2 test reports"), where it is. */
+  show(at:PausedAt,practice:boolean,evidence:string|null=null):void{
     this.at=at;this.practice=practice;this.sequence=[];this.counts=[];
+    const named=byId('decision-evidence');named.textContent=evidence??'';named.hidden=!evidence;
     byId('decision-step').textContent=practice?'Practice':`Scenario ${at.index+1} of ${at.of}`;
     byId('decision-instruction').textContent=`“${at.challenge.instruction}”`;
     byId('decision-state').textContent=at.place.state;
