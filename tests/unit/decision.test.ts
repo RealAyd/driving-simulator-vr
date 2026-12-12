@@ -157,7 +157,7 @@ describe('turn buttons',()=>{
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
-      'bedford-1:brickhill-lights']);
+      'bedford-1:brickhill-lights','bedford-2:a600-roundabout','bedford-2:manton-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
