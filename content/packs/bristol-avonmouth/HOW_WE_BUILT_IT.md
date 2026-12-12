@@ -70,8 +70,11 @@ eased out round the car at the kerb.
 | Found | Fix |
 |---|---|
 | Route 1: the white car's path on Merebank Road ran through the cars parked in its north-west lane | The white car comes down Merebank Road from the left instead, in the lane the car joins (the challenge reworded: look both ways) |
-| Route 1: entering the Long Cross roundabout from a standstill, the car's outside wheels crossed the kerb on its tight entry | The line eased 0.6 m left from the give way line to the ring's far side (`shifts`); 1 m from further back put the car on the kerb at the line, and 0.8 m on to the exit's kerb |
-| Route 1, with Skip ahead: the car crossed the island's kerb turning right into Merebank Road's north-west arm | The line eased 0.8 m left through that turn |
+| Route 1: entering the Long Cross roundabout from a standstill, the car's wheels crossed the kerb at its tight entry | The stop moved back to the give way line's approach (no move on the way in) |
+| Route 1: round the Long Cross roundabout (9.5 m ring, 3.2 m lanes) the planned line kept to the inside of the ring and met the bollards the scene puts on each arm's splitter, going out at the Kings Weston Lane exit and coming back at the Long Cross entry and the Kings Weston Lane exit | The line moved out (left) round the ring, 1.2 m going and 0.6 m coming back (`shifts`), checked against the car's outline before driving |
+| Route 1: turning right into Merebank Road's north-west arm, the car crossed the island's kerb; past it, a lamp | The line eased 0.4 m left through that turn |
+| Route 1: the left wheels touched the kerb in the one-lane pinch on Kings Weston Lane by Campbell Farm Drive (3.2 m) | The line moved 0.8 m right through the pinch |
+| Route 2: turning right out of Merebank Road's arm on to Kings Weston Lane, the car cut the corner over the island (a 0.8 m move right made it worse) | The line moved 1.2 m out (left) through the turn |
 | Route 2: the yellow car's path on Avonmouth Road passed two parked cars | Its path cut to the stretch between them |
 
 ## Still to do

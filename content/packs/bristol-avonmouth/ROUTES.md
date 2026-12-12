@@ -92,8 +92,9 @@ Avenue 0.48 km, Park Hill 0.32 km, Lower High Street 0.28 km). Not named by any 
 - **Kings Weston Road to Shirehampton Road** is a sharp right at the B4057 and B4054 junction; it is driven, not a
   challenge.
 - **Merebank Road's end** is split by an island into two one-way arms: the car leaves by the south-west arm (left turn)
-  and comes back in by the north-west arm (right turn). The car's line is eased 0.8 m left through that right turn, and
-  0.6 m into the Long Cross roundabout's entry: on the planned line the car's wheels ran over the kerb (drives).
+  and comes back in by the north-west arm (right turn). The car's line is eased 0.4 m left through that right turn (its
+  wheels ran over the island's kerb), 0.8 m right through the one-lane pinch on Kings Weston Lane, and out round the small
+  Long Cross roundabout (1.2 m going, 0.6 m coming back), where the planned line met the splitter bollards (drives).
 
 ### Checker
 
