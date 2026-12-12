@@ -59,7 +59,7 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // back up the service road.
   through:pts([[-232.2,-445.3],[-185.7,-55.7],[-165.8,334.0],[-33.2,356.2],[199.0,311.7],[441,427],[400.9,620.8],[92.9,556.6],[-99.5,378.5],[-186,40],[-119.4,-334.0],[-265.3,-434.1],[-396.0,-562.2]]),
   // Pulled in to the kerb on The Broadway (no side roads along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(152.4,744.7),to:p(135.8,719.8),left:.5}],
+  shifts:[{from:p(152.4,744.7),to:p(135.8,719.8),left:.2}],
   actors:[
     {id:'lingard-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LINGARD_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},

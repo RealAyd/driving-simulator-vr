@@ -63,7 +63,9 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   through:pts([[706.7,-1113.2],[471.1,-890.6],[-186.4,-761.4],[-586.2,-231.5],[-726.1,388.5],[-754.5,649],[-486.4,1014.1],[-281,960],
     [-673,519],[-650,50],[-200,-780],[415.7,-857.2],[527.3,-978.5],[481.5,-951.8]]),
   // Pulled in to the kerb on Saint Andrews Road (no side roads along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(-601.1,-160.2),to:p(-607.4,-130.8),left:.5}],
+  // Moved 1.2 m out (left) through the right turn out of Merebank Road's arm on to Kings Weston Lane: the planned line
+  // cut the corner over the island's kerb.
+  shifts:[{from:p(-601.1,-160.2),to:p(-607.4,-130.8),left:.5},{from:p(232,-681.3),to:p(224.3,-678.4),left:1.2}],
   actors:[
     {id:'merebank-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEREBANK_CAR)},
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,path:pts(RING_CAR)},
