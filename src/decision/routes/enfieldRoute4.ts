@@ -66,7 +66,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Mollison Avenue southbound, where the slip lane forks right: on the slip lane (the scene joins its far end to
     // the main carriageway as a side road, and the plan would cut across the island between them).
     {from:p(657.1,650.9),to:p(657.1,650.9),left:-4.6},
-    // Innova Way westbound, before the left turn: clear of the car parked at the right-hand kerb.
+    // Innova Way westbound, before the left turn: out round the car parked at the left-hand kerb.
     {from:p(1280.1,-1401),to:p(1250.8,-1402.9),left:-.7}],
   actors:[
     {id:'leave-car',name:'white van',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
