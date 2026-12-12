@@ -62,7 +62,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Brickhill Drive south-west, Gainsborough Rise, Turner Way west, Manton Lane north-east through the Brickhill Drive
   // lights, the Manton Lane lights, and back into the car park.
   through:pts([[-409,345],[-341,302],[-275,292],[-15,110],[394,-210],[387,-390],[284,-521],[137,-437],[125,-312],[149,-191],[61,-6],
-    [-30,330],[-98,445],[-292,440],[-290,350],[-272,308],[-341,302],[-409,345],[-402,361]]),
+    [-30,330],[-98,445],[-292,440],[-290,350],[-272,308],[-341,302],[-409,345],[-402,361],[-386,359]]),
   // Pulled in to the kerb on Brickhill Drive (no side roads on the left along this stretch, and room for the cyclist to pass).
   shifts:[{from:p(-129.4,208.8),to:p(-110.6,191.6),left:.5}],
   actors:[
@@ -319,12 +319,14 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Curlew Crescent, right on to Brickhill Drive',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(145.7,-198.5),
+      // (Given 120 m out, so the junction is kept clear of other traffic in good time.)
+      instructAt:p(128.4,-269.6),
       // (Set going as the car comes to the junction, so it comes along Brickhill Drive as the car reaches the end.)
       starts:[{actor:'brickhill-car',at:p(132.7,-246.7),delay:0}],
       endAt:p(140.8,-120.4),
-      // The junction, Brickhill Drive to the right, where the blue car comes from, and to the left, where it goes.
-      quiet:[{x:170,z:-148,radius:14},{x:142,z:-124,radius:24},{x:200,z:-168,radius:22}],
+      // The mouth of Curlew Crescent, Brickhill Drive to the right, where the blue car comes from, and to the left, where it
+      // goes. (Not the middle of the junction: a car waiting there to turn into Curlew Crescent waits for the blue car.)
+      quiet:[{x:170,z:-152,radius:5},{x:142,z:-124,radius:24},{x:200,z:-168,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(158.4,-171.4)},frame:{yaw:0,pitch:22},state:'On Curlew Crescent, Brickhill Drive ahead.'},
         line:{pause:{kind:'stop',at:p(168.3,-156.4)},when:{actor:'brickhill-car',at:p(142.2,-125.4)},frame:{yaw:-70,pitch:26},state:'At the give way line, Brickhill Drive ahead.'},
