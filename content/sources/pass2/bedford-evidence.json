@@ -1,0 +1,347 @@
+{
+ "centre": "Bedford",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.14895,
+  "lon": -0.4776
+ },
+ "address_checked": "2026-12-11 (gov.uk)",
+ "address": "Bedford Heights, Manton Lane, Bedford MK41 7NY",
+ "address_note": "gov.uk's Find a driving test centre (searched for MK41 7NY on 11 December 2026) lists Bedford at Bedford Heights, Manton Lane, Bedford, MK41 7NY, for car, motorcycle module 1 and 2 and ADI part 2 and 3 tests, with its map pin at 52.149131, -0.476827. postcodes.io puts MK41 7NY at 52.148236, -0.476541; the position given was 52.14824, -0.47654 (the postcode point). routepov.com gives the same address. OpenStreetMap does not tag the centre. gov.uk's pin falls on the large marked car park south of Manton Lane's western arm (way 3122738), 100 m west of the lights where that arm meets Manton Lane (node 14905060); on satellite imagery (Esri World Imagery, viewed, not kept) the car park has marked bays and walkways. The routes start on that car park's one-way aisle (way 918700763), reached by a short way (231425105) off the western arm. Departure: the western arm at the Manton Lane lights, 52.149522, -0.475893, turning right. Return: through the same lights from Manton Lane, left into the western arm and back into the car park (52.14895, -0.47760). Which building and which bays the centre uses is to confirm on site: no street-level imagery or instructor footage could be viewed here.",
+ "moved_note": "Bedford Heights, Manton Lane is the current site (gov.uk, routepov.com updated October 2026, Testroute filmed December 2026). Pass 1 noted Ampthill Road MK42 9AB from one page, and drivingtesttips.biz's route lists start at Bushmead Avenue: both are older sites. Those lists are used only for roads further out.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "gov.uk Find a driving test centre, MK41 7NY",
+  "routepov.com/centres/bedford and fskdriving.co.uk/test-routes/bedford (the latter has no Bedford page)",
+  "YouTube: \"bedford driving test route\", \"bedford driving test centre manton lane\", \"Testroute Bedford driving test route chapters Manton Lane\"",
+  "drivingtesttips.biz Bedford routes 1-4 (5-8 not found); intensivelessons.co.uk"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Bedford, Bedford Heights, Manton Lane, Bedford MK41 7NY; car, motorcycle module 1 and 2, ADI part 2 and 3 tests. Map pin 52.149131, -0.476827. Names no route.",
+   "names": [
+    "Manton Lane"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bedford",
+   "published": "routes last updated 26 October 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Fifteen GPS traces recorded on real tests from the centre (5.7 to 12 miles), with the current address. The centre page counts the roads they use: Manton Lane 15 of 15, Clapham Road 11, Brickhill Drive 10, Kimbolton Road 9, Cauldwell Street 8, Midland Road 8, Prebend Street 8, Shakespeare Road 8. The route pages (/routes/) are closed to automated reading by the site's robots file and were not read.",
+   "names": [
+    "Manton Lane",
+    "Clapham Road",
+    "Brickhill Drive",
+    "Kimbolton Road",
+    "Cauldwell Street",
+    "Midland Road",
+    "Prebend Street",
+    "Shakespeare Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Bedford test routes 1 to 4), repeated word for word by intensivelessons.co.uk",
+   "url": "https://www.drivingtesttips.biz/bedford-driving-test-routes.html",
+   "also": [
+    "https://intensivelessons.co.uk/driving-test-routes/Bedfordshire/Bedford"
+   ],
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Every list starts and ends at 'DTC Bushmead Ave', the centre's old site in the east of the town, not Manton Lane: used for roads further out only (EVIDENCE_PLAN section 3), never for leaving or returning. Roads named include Goldington Road, Kimbolton Road, Shakespeare Road, Midland Road, Prebend Street, Ashburnham Road and its double mini-roundabout, Bromham Road, Cardington Road and The Embankment. The pages 5-8 and 9-13 were not found (404).",
+   "names": [
+    "Kimbolton Road",
+    "Shakespeare Road",
+    "Midland Road",
+    "Prebend Street",
+    "Ashburnham Road",
+    "Goldington Road",
+    "Bromham Road",
+    "Cardington Road",
+    "The Embankment"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Testroute (YouTube, 4K POV videos with chapters; listing text only)",
+   "url": "https://www.youtube.com/results?search_query=bedford+driving+test+route",
+   "videos": [
+    "Bedford Driving Test Route: Woodside (dR4AOObnEQI): chapters 0:00 Manton Lane, 0:43 Brickhill Drive, 1:52 a Brickhill Drive mini-roundabout (the listing is cut off there)",
+    "Great Denham (Zk_OtfTesqQ): 0:00 Manton Lane, 0:33 right turn at the lights",
+    "Brickhill (nrhzetas1VQ): 0:00 Manton Lane, 2:04 Clapham Road",
+    "Longholme Island (Y4M5RvU6G1w): 0:00 Manton Lane, 1:50 Clapham Road",
+    "Queens Park (I0XM0DFly3g): 0:00 Manton Lane, 2:22 Clapham Road"
+   ],
+   "published": "December 2026 (a day before reading)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Filmed from the centre (MK41 7NY). The watch pages answer this machine with YouTube's bot check: chapter lines read from YouTube's search listing only. Possibly from the same recorded traces as routepov.com: counted once with s1.",
+   "names": [
+    "Manton Lane",
+    "Brickhill Drive",
+    "Brickhill Drive mini-roundabout",
+    "right turn at the lights (after Manton Lane)",
+    "Clapham Road"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "Marcin Driving Skills (YouTube; titles only)",
+   "url": "https://www.youtube.com/watch?v=v943g57-kwc",
+   "also": [
+    "https://www.youtube.com/watch?v=xhXxgI8ZEhY"
+   ],
+   "published": "2023",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Bedford Manton Lane roundabouts drive around' and 'Driving Test Route No 1, Bedford - Manton Lane': the roundabouts on Manton Lane (our reading: the signal-controlled junction with Clapham Road and Shakespeare Road, and the Clapham Bypass roundabout beyond it).",
+   "names": [
+    "Manton Lane",
+    "Manton Lane roundabouts"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Mk Driving Academy (YouTube; titles and listing lines only)",
+   "url": "https://www.youtube.com/watch?v=9osShS4toAo",
+   "also": [
+    "https://www.youtube.com/watch?v=71A8byMjAYk"
+   ],
+   "published": "2024 to 2025",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Bedford Driving Test Route 2 | Clapham & Oakley Village Test Route' and 'Route 1 | Full Town Centre Driving Test Route'.",
+   "names": [
+    "Clapham (Clapham Road)",
+    "Oakley"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "SARdrivingschool, Wilko's Wheels Driver Training, MA Driving School, Driving School TV and Driving Test Routes (YouTube; titles only)",
+   "url": "https://www.youtube.com/results?search_query=bedford+driving+test+route",
+   "published": "2023 to 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Route 1 to 4 (2026 update) and a Bromham, Stagsden and Bedfordshire Golf Club countryside route (SARdrivingschool), and single route videos from the others: no roads near the centre in their titles. Bromham and Stagsden are 4 to 6 km west, outside the scenes.",
+   "names": [
+    "Bromham",
+    "Stagsden"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Manton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.149302,
+    "lon": -0.475811,
+    "osm": "way/3122446"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "15 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Clapham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.145705,
+    "lon": -0.481425,
+    "osm": "way/697019372"
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "11 of 15 (s1); s3's chapters; s5's Clapham route."
+  },
+  {
+   "name": "Brickhill Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.151333,
+    "lon": -0.471644,
+    "osm": "way/190584362"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "10 of 15 (s1); s3's chapters are counted with s1."
+  },
+  {
+   "name": "Kimbolton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.141738,
+    "lon": -0.461021,
+    "osm": "way/70329992"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "9 of 15 (s1); outside the scenes."
+  },
+  {
+   "name": "Shakespeare Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.145785,
+    "lon": -0.48206,
+    "osm": "way/697842213"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "8 of 15 (s1)."
+  },
+  {
+   "name": "Midland Road",
+   "kind": "road",
+   "map": {},
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "8 of 15 (s1); in the town centre, outside the scenes. Not matched to a way: outside the scenes."
+  },
+  {
+   "name": "Prebend Street",
+   "kind": "road",
+   "map": {},
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "8 of 15 (s1); outside the scenes. Not matched to a way: outside the scenes."
+  },
+  {
+   "name": "Cauldwell Street",
+   "kind": "road",
+   "map": {},
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "8 of 15 (s1); outside the scenes. Not matched to a way: outside the scenes."
+  },
+  {
+   "name": "The test centre's way out: the Manton Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.149522,
+    "lon": -0.475892,
+    "osm": "node/14905060"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Manton Lane's western arm (way 3122738) meets Manton Lane at lights (node 14905060): every recorded test (s1) and every s3 video starts on Manton Lane."
+  },
+  {
+   "name": "Manton Lane and Brickhill Drive lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.149145,
+    "lon": -0.475687,
+    "osm": "node/356736"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s3 Great Denham: 'Manton Lane, then the right turn at the lights' (our reading: this junction, the first lights after the way out)."
+  },
+  {
+   "name": "Brickhill Drive and Kestrel Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.154023,
+    "lon": -0.466054,
+    "osm": "node/356727"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s3 Woodside: 'Brickhill Drive mini-roundabout' (the listing is cut off; the first mini on Brickhill Drive from Manton Lane, our reading)."
+  },
+  {
+   "name": "Manton Lane, Clapham Road and Shakespeare Road junction",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.145911,
+    "lon": -0.481778,
+    "osm": "way/3466436"
+   },
+   "sources": [
+    "s4",
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s4's 'Manton Lane roundabouts' (our reading); the signal-controlled gyratory where Manton Lane, Clapham Road (11 of 15) and Shakespeare Road (8 of 15) meet."
+  },
+  {
+   "name": "Clapham Bypass roundabout (Clapham Road, The Great Ouse Way, Paula Radcliffe Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.147753,
+    "lon": -0.485584,
+    "osm": "way/623313"
+   },
+   "sources": [
+    "s4",
+    "s5"
+   ],
+   "confidence": "likely",
+   "note": "s4's Manton Lane roundabouts and s5's Clapham route pass it (our reading)."
+  }
+ ],
+ "unmatched": [
+  "Bushmead Avenue (s2: the old centre's road, not used)",
+  "Bromham, Stagsden, Bedfordshire Golf Club (s6: 4 to 6 km west, outside the scenes)",
+  "Oakley (s5: north-west, outside the scenes)"
+ ],
+ "summary": "6 confirmed and 2 likely roads; 1 confirmed and 4 likely junctions. Every recorded test uses Manton Lane, most Clapham Road and Brickhill Drive: two routes meeting the overlap rule look possible, one north-east over Brickhill Drive and one south-west by Manton Lane and Clapham Road."
+}
