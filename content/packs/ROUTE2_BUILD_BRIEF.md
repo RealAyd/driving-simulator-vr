@@ -16,7 +16,7 @@ Also for each centre (these shared files you may touch, only to add route 2):
 - src/decision/routes/index.ts: the import and the list entry, next to route 1.
 - sim/index.html: a Scenarios button `data-decision-route="<slug>-2"` right after the route 1 button, same markup, a different --c colour (see brentwood-2 and morden-london-2).
 - tests/unit/decision.test.ts: straight-ahead challenge keys `<slug>-2:<id>` only if needed.
-- public/legal/credits.html: add any new sources under the centre's heading.
+- Do not list sources in public/legal/credits.html or anywhere public (the owner's decision, 12 December 2026).
 - If src/decision/routeCentres.ts or its test needs the route-2 id, add it.
 
 Owner's Scenarios rules every route must keep (the decision tests check these):
