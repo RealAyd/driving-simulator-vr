@@ -55,7 +55,7 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:1613.06,z:-724.15,headingDeg:352.38},
   // Out of the car park on to City Fields Way, Meadow Way north, the A27 west from the Meadow Way roundabout to the Portfield Roundabout, north to the Resort Hotel roundabout, Westhampnett Road south, Portfield Way, the A27 south, Western Road, Longacres Way, Shopwhyke Road, Tangmere Road back through Tangmere, Meadow Way, City Fields Way, the way in and the aisle behind York House.
   through:pts([[1611,-759],[1515,-854],[1157,-943],[358,-746],[217,-660],[-1289,410],[-1540,240],[-1644,90],[-1714,226],[-1682,415],[-1480,600],[-1490,691],[-1339,735],[-1137,789],[-942,887],[533,360],[1162,-210],[1382,-481],[1492,-730],[1563,-735],[1520,-704]]),
-  shifts:[{from:p(1611.2,-742.1),to:p(1594.3,-756.2),left:-1.2},{from:p(-830.4,857.3),to:p(-811.3,851.6),left:0.5}],
+  shifts:[{from:p(1611.2,-742.1),to:p(1594.3,-756.2),left:-1.2},{from:p(-1679.0,144.2),to:p(-1685.0,149.4),left:-0.8},{from:p(-1648.9,438.7),to:p(-1605.6,470.8),left:0.5},{from:p(-1642.6,443.6),to:p(-1605.6,470.8),left:0.5},{from:p(-1636.3,448.5),to:p(-1605.6,470.8),left:0.5},{from:p(-1629.9,453.4),to:p(-1605.6,470.8),left:0.5},{from:p(-1623.7,458.4),to:p(-1605.6,470.8),left:0.5},{from:p(-1617.4,463.3),to:p(-1605.6,470.8),left:0.5},{from:p(-830.4,857.3),to:p(-811.3,851.6),left:0.5}],
   actors:[
     {id:'meadow-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MEADOW_CAR)},
     {id:'portfield-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(PORTFIELD_CAR)},
@@ -331,8 +331,8 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Portfield Way at the Portfield Roundabout, third exit, on to the A27 south',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-1623.7,458.4),
-      // (Set going as the car comes along Portfield Way, so it comes round whatever held the car up.)
-      starts:[{actor:'bypass-car',at:p(-1623.7,458.4),delay:0}],
+      // (Set going as the car leaves the Westhampnett Road roundabout, so it comes round whatever held the car up; no Skip ahead over this short stretch.)
+      starts:[{actor:'bypass-car',at:p(-1717.5,378.3),delay:0}],
       endAt:p(-1467.9,548.5),
       quiet:[{x:-1541,z:484,radius:12},{x:-1532,z:505,radius:16},{x:-1520,z:535,radius:18},{x:-1495,z:560,radius:18}],
       place:{

@@ -306,13 +306,13 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming round from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car from Elvington, on your left, was already on the mini-roundabout, coming round in front of you to turn right along Gayton Road. The examiner had to stop the car.'}},
+              message:'The blue car coming out of Elvington, on your right, was already on the mini-roundabout, going round to turn left along Gayton Road. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The blue car was already at the mini-roundabout: creeping forward only puts the front of the car into its way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car from Elvington was already on the mini-roundabout, coming round in front of you.'
+          explain:'Give way: the blue car from Elvington, on your right, was already on the mini-roundabout.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -326,7 +326,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone round and off along Gayton Road.'
+          explain:'Look right again, then go: the blue car had gone round and off along Gayton Road behind you.'
         }
       ]
     },
