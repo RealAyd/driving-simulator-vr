@@ -34,7 +34,7 @@ describe('route evidence generator',()=>{
     const s=routeEvidence('stafford-1')!;
     expect(evidenceLine('stafford-1',8)).toBe(`${Math.round(s.share*100)}% on known test roads · ${s.known} of 8 at known test junctions`);
     expect(challengeEvidence('stafford-1',s.challenges[0]!)).toBe('Known test junction');
-    expect(evidenceLine('brentwood-1',8)).toBeNull();
+    expect(evidenceLine('chelmsford-1',8)).toBeNull();
     expect(challengeEvidence('stafford-1','no-such')).toBeNull();
     for(const r of DECISION_ROUTES){const l=evidenceLine(r.id,8);if(l)expect(l).not.toMatch(/—/)}
   });
