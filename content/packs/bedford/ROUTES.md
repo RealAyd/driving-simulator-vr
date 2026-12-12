@@ -169,7 +169,12 @@ spacing met; one note: no mini-roundabout (route 1 has it) or emerging left.
 
 ### Drives
 
-@@DRIVES2@@
+`CENTRE=bedford ROUTES=bedford-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
+6 of 6 passed (12 December, 166 s, the rebuilt route): the rules; the path and every actor clear of the parked cars;
+driven with the right answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. (The first run of the
+rebuild failed with traffic: holding the whole signal set green after the first challenge let traffic crossing the
+Brickhill Drive junction meet the car in it, and the car touched the chevron board facing Shakespeare Road's way into the
+roundabout. The first challenge now ends before the Brickhill Drive lights, and the line moves 2 m out past the board.)
 
 ## Below the evidence bar (owner's decision)
 
