@@ -3,15 +3,15 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CLAPHAM_CAR,COWPER_CAR,CYCLIST} from './bedfordRoute2Paths';
+import {CLAPHAM_CAR,COWPER_CAR,CYCLIST,EXIT_CAR} from './bedfordRoute2Paths';
 
 /**
- * Bedford, Manton Lane and Clapham Road: eight challenges from the test centre at Bedford Heights, Manton Lane: out of
- * the test centre and right at the Brickhill Drive lights, pulling up and moving off on Manton Lane, the second exit at
+ * Bedford, Manton Lane and Clapham Road: eight challenges from the test centre at Bedford Heights, Manton Lane: right
+ * out of the test centre's way out on to Manton Lane, pulling up and moving off on Manton Lane, the second exit at
  * the Manton Lane roundabout on to Shakespeare Road, left out of Byron Crescent on to Cowper Road, left out of Linden Road
- * on to Clapham Road, the signal crossing on Manton Lane, and left at the lights back to the test centre. Chosen from the
- * map and the published evidence (content/packs/bedford/ROUTES.md). Scene bedford-route-2 (OpenStreetMap). A practice
- * route, not a confirmed test route.
+ * on to Clapham Road, the signal crossing on Manton Lane, and left at the Brickhill Drive lights back to the test
+ * centre. Chosen from the map and the published evidence (content/packs/bedford/ROUTES.md). Scene bedford-route-2
+ * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
 const p=(x:number,z:number):Vec2=>({x,z});
@@ -32,8 +32,9 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), the first on the move unless
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(366.9,-192.4)},lights:'red',frame:{yaw:0,pitch:40,shift:-3},
-    state:'On Manton Lane, the Brickhill Drive lights ahead on red.'}},
+  // (At the line, where Manton Lane is in view both ways.)
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(230.4,-147)},when:{actor:'exit-car',at:p(251.3,-160.3)},frame:{yaw:-70,pitch:40,shift:-4},
+    state:'At the end of the test centre\'s way out.'}},
   'a600-roundabout':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(9.2,164.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Manton Lane roundabout. The lights are red.'}},
   // (At the line: the houses on the corner hide Cowper Road to the right until there.)
@@ -44,8 +45,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Linden Road.'}},
   'manton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(73.8,114.5)},lights:'red',when:{actor:'manton-pedestrian',at:p(98.8,87.1)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Manton Lane. The lights are red.'}},
-  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(370.3,-178.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Past the Brickhill Drive lights, the next lights just ahead. They are red.'}}
+  'test-centre-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(338,-128.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+    state:'On Manton Lane, the Brickhill Drive lights ahead. They are red.'}}
 };
 
 export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -54,7 +55,7 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'bedford-route-2',
   briefing:'Bedford, Manton Lane and Clapham Road: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the car park at the centre's map pin, on its one-way aisle, facing the way out.
-  start:{x:278,z:-163,headingDeg:297},
+  start:{x:278,z:-163,headingDeg:243},
   // Along the car park's aisle, out to Manton Lane's western arm, the Manton Lane lights, the Brickhill Drive lights,
   // Manton Lane south-west over its signal crossing to its roundabout, Shakespeare Road, Byron Crescent, Cowper Road,
   // Warwick Avenue, Linden Road, Clapham Road north-west to the roundabout, Manton Lane north-east through the Brickhill
@@ -62,10 +63,14 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[231,-146],[300,-188],[368,-190],[250,-50],[30,148],[-74,270],[-160,300],[-230,400],[-120,438],[30,408],[120,430],[153,391],[60,313],
     [-10,240],[-25,192],[0,168],[60,128],[250,-46],[367,-185],[300,-187],[231,-146],[238,-129]]),
   // Pulled in to the kerb on Manton Lane (no side roads on the left along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(282.9,-72.6),to:p(265.9,-57.1),left:.5}],
+  // Round the Manton Lane roundabout, coming back from Clapham Road: the scene puts the chevron boards facing the ends of
+  // Shakespeare Road and Clapham Road at the edge of the island, close by the car's line: the line moved 2 m out past them.
+  shifts:[{from:p(282.9,-72.6),to:p(265.9,-57.1),left:.5},{from:p(-44,214.6),to:p(-58,204.5),left:2}],
   actors:[
     // Along Manton Lane from behind the car at the kerb, past it, and on south-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
+    // Along Manton Lane's western arm from the lights, past the end of the test centre's way out.
+    {id:'exit-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(EXIT_CAR)},
     {id:'cowper-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(COWPER_CAR)},
     {id:'clapham-car',name:'green car',colour:'#15803d',speed:10,path:pts(CLAPHAM_CAR)},
     // On the signal crossing on Manton Lane, from the pavement on the car's left across to the island.
@@ -76,62 +81,66 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'leave-test-centre',
       turn:'right',
-      title:'Leaving the test centre: traffic lights, right turn',
-      where:'Manton Lane at the Brickhill Drive lights, right on to Manton Lane south-west',
+      title:'Leaving the test centre: emerging, right turn',
+      where:'The test centre\'s way out, right on to Manton Lane',
       instruction:'When you\'re ready, drive out of the test centre and turn right, then turn right at the traffic lights, please.',
       instructAt:p(278.1,-162.9),
-      starts:[],
-      lights:p(370.8,-174),
-      endAt:p(358.6,-145.4),
-      // The junction, Brickhill Drive to the left, and Manton Lane south-west, where the car goes.
-      quiet:[{x:373,z:-166,radius:18},{x:358,z:-145,radius:20},{x:392,z:-180,radius:18}],
+      // (Set going as the car comes down the aisle, so it comes along Manton Lane as the car reaches the end.)
+      starts:[{actor:'exit-car',at:p(242.8,-143.9),delay:0}],
+      endAt:p(261.9,-169.6),
+      // The end of the way out, Manton Lane to the right, where the red car comes from, and to the left, where it goes.
+      quiet:[{x:230,z:-153,radius:12},{x:262,z:-167,radius:22},{x:208,z:-152,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(366.9,-192.4)},lights:'red',frame:{yaw:0,pitch:22},state:'On Manton Lane, the Brickhill Drive lights ahead on red.'},
-        line:{pause:{kind:'stop',at:p(369.3,-181.7)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(369.3,-181.7)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(247.3,-146.3)},frame:{yaw:0,pitch:22},state:'On the test centre\'s way out, Manton Lane ahead.'},
+        line:{pause:{kind:'stop',at:p(230.4,-147)},when:{actor:'exit-car',at:p(251.3,-160.3)},frame:{yaw:-70,pitch:26},state:'At the end of the way out, Manton Lane ahead.'},
+        clear:{pause:{kind:'stop',at:p(230.4,-147)},when:{actor:'exit-car',at:p(211.2,-150.6)},frame:{yaw:-20,pitch:26},state:'Still at the end of the way out.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
           neutral:['mirror-left'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach to the lights, so the drivers behind know where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}}
+              message:'Signal right as you come to the end, so the drivers on Manton Lane know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right, ready to stop at the red light.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','look-right','mirror-right'],
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
           rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red. The examiner had to stop the car.'}}
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: the traffic in the near lane of Manton Lane, which you cross, comes from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
+              message:'The red car coming along Manton Lane from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
-          accepted:[['give-way'],['mirror-right','give-way']],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
+          explain:'Give way: the red car coming along Manton Lane from the right was close, in the lane you cross.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','mirror-interior','give-way','go'],
-          neutral:['look-right','look-left','mirror-interior'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'mirror-right',anyOf:['mirror-right'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No right mirror before turning',
-              message:'Check the right mirror just before you turn: a motorcyclist may have come up beside you while you waited.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and Manton Lane was clear: this was the time to go.'}}
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
+            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The red car had gone by and Manton Lane was clear both ways: this was the time to go.'}}
           ],
-          accepted:[['mirror-right','go'],['look-right','mirror-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Right mirror, then go: the lights were green and the way was clear.'
+          explain:'Look right and left again, then go: the red car had gone by and Manton Lane was clear both ways.'
         }
       ]
     },
@@ -511,18 +520,18 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'test-centre-lights',
       turn:'left',
       title:'Traffic lights, left turn',
-      where:'Manton Lane at the lights, left into Manton Lane\'s western arm, back to the test centre',
-      instruction:'Follow the road ahead, and at the next traffic lights turn left, please.',
+      where:'Manton Lane at the Brickhill Drive lights, left towards the test centre',
+      instruction:'At the traffic lights, turn left, please.',
       instructAt:p(309.3,-100.6),
       starts:[],
-      lights:p(364.3,-197.5),lightsAll:true,
-      endAt:p(335,-202.6),
-      // The junction, the western arm, and Manton Lane north.
-      quiet:[{x:362,z:-204,radius:16},{x:340,z:-203,radius:16},{x:358,z:-226,radius:16}],
+      lights:p(368.7,-158.2),lightsAll:true,
+      endAt:p(370.1,-178.9),
+      // The junction, Brickhill Drive, and Manton Lane north of it, where the car goes.
+      quiet:[{x:373,z:-164,radius:16},{x:392,z:-178,radius:18},{x:369,z:-182,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(370.3,-178.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Past the Brickhill Drive lights, the next lights just ahead.'},
-        line:{pause:{kind:'stop',at:p(365.7,-192.4)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(365.7,-192.4)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(338,-128.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Manton Lane, the Brickhill Drive lights ahead.'},
+        line:{pause:{kind:'stop',at:p(363.5,-153.9)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(363.5,-153.9)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -532,12 +541,12 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach, so the drivers behind know you are turning into the western arm.'}},
+              message:'Signal left on the approach, so the drivers behind know you are turning off towards the test centre.'}},
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Speeding up to get through puts the traffic coming down Manton Lane at risk.'}},
+              message:'The lights were red. Speeding up to get through puts the traffic on Brickhill Drive at risk.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
@@ -562,13 +571,13 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Look along Manton Lane both ways for anyone late through the lights, and into the western arm for anyone crossing its mouth, before you turn.'}},
+              message:'Green means go only if the way is clear. Look along Brickhill Drive and Manton Lane for anyone late through the lights, and into the road you turn into for anyone crossing it, before you turn.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
               message:'The lights were green and the way was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look along Manton Lane both ways, then go: the lights were green and the way was clear.'
+          explain:'Look along Brickhill Drive and Manton Lane, then go: the lights were green and the way was clear.'
         }
       ]
     }

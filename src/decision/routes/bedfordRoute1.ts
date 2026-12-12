@@ -56,7 +56,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'bedford-route-1',
   briefing:'Bedford, Brickhill Drive and Turner Way: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the car park at the centre's map pin, on its one-way aisle, facing the way out.
-  start:{x:-362,z:327,headingDeg:299},
+  start:{x:-359,z:325.5,headingDeg:243},
   // Along the car park's aisle, out to Manton Lane's western arm, the Manton Lane lights, the Brickhill Drive lights,
   // Brickhill Drive north-east to the Kestrel Road mini-roundabout, Kestrel Road north, Curlew Crescent west and south,
   // Brickhill Drive south-west, Gainsborough Rise, Turner Way west, Manton Lane north-east through the Brickhill Drive
@@ -82,7 +82,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Leaving the test centre, right at the traffic lights',
       where:'The way out of the test centre at the Manton Lane lights, right on to Manton Lane',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
-      instructAt:p(-362,327),
+      instructAt:p(-359,325.5),
       starts:[],
       lights:p(-284,282.1),
       endAt:p(-271.7,302.7),
@@ -90,8 +90,8 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-278,z:284,radius:16},{x:-283,z:255,radius:20},{x:-272,z:305,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-311.2,285.6)},lights:'red',frame:{yaw:0,pitch:22},state:'Driving out of the test centre, the Manton Lane lights ahead on red.'},
-        line:{pause:{kind:'stop',at:p(-289.4,282.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-289.4,282.6)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(-292.6,283)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-292.6,283)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

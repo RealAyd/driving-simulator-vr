@@ -1,0 +1,83 @@
+# How the Bedford routes were built
+
+A requested centre ("Manton Lane", 12 December 2026), by `../NEW_CENTRE_BUILD_BRIEF.md`, `../BATCH_BUILD_BRIEF.md` and
+the steps in `tools/centres/README.md`, to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`), on the model of
+Chadderton and Hull (`../hull/HOW_WE_BUILT_IT.md`). Judgement first (`../EVIDENCE_PLAN.md` section 7): the evidence
+pointed to Manton Lane both ways from the centre, Brickhill Drive to the north-east and Clapham Road to the south-west;
+each route was chosen for what it teaches and for what the engine can drive as depicted.
+
+## 1. Find the centre as it is now: Bedford Heights, Manton Lane
+
+- **Bedford**: Bedford Heights, Manton Lane, Bedford MK41 7NY, for car, motorcycle and ADI tests: gov.uk's Find a
+  driving test centre (searched for MK41 7NY, 11 December 2026), matched by routepov.com (October 2026) and Testroute
+  (December 2026). Older sources give Bushmead Avenue (drivingtesttips.biz) and Ampthill Road (one page in pass 1).
+- **Which car park**: gov.uk's pin falls on the marked car park south of Manton Lane's western arm (way 3122738), 100 m
+  from the lights where the arm meets Manton Lane. OpenStreetMap does not tag the centre. `osm-patches.json` names the
+  car park's one-way aisle (way 918700763) and the short way into it (231425105) "Driving Test Centre". To confirm on site.
+
+## 2. Read the evidence, then choose
+
+`content/sources/pass2/bedford-evidence.json`: routepov.com's fifteen recorded tests (Manton Lane 15 of 15, Clapham Road
+11, Brickhill Drive 10), Testroute's chapter lines (Manton Lane, Brickhill Drive and its mini-roundabout, the right turn
+at the lights, Clapham Road), Marcin Driving Skills' Manton Lane roundabouts, and drivingtesttips.biz's lists for the old
+site (further-out roads only).
+
+- **Route 1** goes north-east: right at the way-out lights, Brickhill Drive to the Kestrel Road mini-roundabout, round
+  by Kestrel Road and Curlew Crescent, back down Brickhill Drive into the Gainsborough Rise estate and out by Turner Way to
+  Manton Lane (3.4 km, 51% on the evidence's roads).
+- **Route 2** goes south-west: right out of the way out on to Manton Lane, right at the lights (Testroute's right turn at
+  the lights) and on through the Brickhill Drive lights, Manton Lane to
+  its roundabout with Clapham Road and Shakespeare Road, a loop by Byron Crescent, Cowper Road, Warwick Avenue and Linden
+  Road, and back by Clapham Road and Manton Lane (2.7 km, 67%).
+
+What the map changed:
+
+- **Two sets of lights 45 m apart** (the bend where the western arm meets Manton Lane, and the Brickhill Drive junction,
+  one set on the map, so a challenge holding one red holds both): a challenge can hold red only the first the car meets.
+  Route 1 has the bend going out and the Brickhill Drive junction coming back (ahead); route 2 has the way out of the car
+  park going out and the Brickhill Drive junction coming back (left).
+- **Brickhill Drive's features are close together** (the Kestrel Road mini-roundabout, a signal crossing 20 m past it,
+  the Linnet Way mini-roundabout 170 m on): route 1 takes the first only.
+- **Curlew Crescent runs north of the first scene**: route 1's scene is centred north of the centre to take it in.
+- **The planner does not take Manton Lane straight on past Turner Way, nor Cowper Road straight on past Byron Crescent**,
+  and does not go all the way round the Clapham Bypass roundabout (no U-turns). Route 1 therefore comes back up Manton Lane
+  from Turner Way, route 2 loops through the estate south of Clapham Road, and route 2's car on Cowper Road is its planned
+  path joined to the car's own lane past Byron Crescent.
+
+## 3. Build the scenes
+
+```
+python3 -I tools/centres/fetch_osm.py r1.osm 52.152064 -0.471825 560 4 --patches content/packs/bedford/osm-patches.json
+node tools/scenes/build_scene.mjs bedford-route-1 "Bedford" 52.152064 -0.471825 560 r1.osm 52.148950,-0.477600 52.148990,-0.477770 918700763,231425105
+python3 -I tools/centres/fetch_osm.py r2.osm 52.147663 -0.481190 470 3 --patches content/packs/bedford/osm-patches.json
+node tools/scenes/build_scene.mjs bedford-route-2 "Bedford" 52.147663 -0.481190 470 r2.osm 52.148950,-0.477600 52.148990,-0.477770 918700763,231425105
+```
+
+(Route 2's download was patched with `tools/centres/patch_osm.py` after `fetch_osm.py`; the result is the same.) Route
+1's scene is 1.12 km square, north-east of the centre; route 2's 0.94 km square, south-west. Route maps:
+`content/sources/pass2/bedford/bedford-route-1.png` and `bedford-route-2.png`.
+
+## 4. Plan the line, probe it, script the road users
+
+As Hull: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings, roundabouts
+and parked cars by metres along it, each road user's path planned and cut to length, cyclists on the car's own line eased
+out round it, pedestrians on straight lines.
+
+## 5. Drive it headless
+
+`CENTRE=bedford ROUTES=bedford-N npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000` (results in
+`ROUTES.md`). Tuning from the runs:
+
+| Found | Fix |
+|---|---|
+| Route 1: the car stopped at the way-out lights 3 m short of the stop pause, and waited there for good | The stop pause moved back to where the car stops |
+| Route 1: the car started facing across the one-way aisle and ran on to its edge | The start turned to the aisle's own direction |
+| Route 1: the car-park lap left 49% of the route on named roads | The start moved along the aisle, shortening the lap: 51% |
+| Route 2: 280 m between moving off and the roundabout's instruction | The pull-up moved 80 m back along Manton Lane |
+| Route 2: leaving the test centre at the Brickhill Drive lights, the car stood for good at the first stop line, at the bend where the western arm meets Manton Lane: OpenStreetMap gives both junctions one set of signals, so holding the far lights red held the near ones red too | The first challenge became the way out on to Manton Lane (emerging right, a car from the right); the last moved to the Brickhill Drive stop line, the first of the set the car meets coming back, held green for the whole set once done (`lightsAll`) |
+| Route 2: round the Manton Lane roundabout coming back from Clapham Road, the car touched the chevron boards the scene stands on the island's edge facing Clapham Road and Shakespeare Road | The line moved 2 m out there (`shifts`), as at Derby's Raynesway Park roundabout |
+
+## Still to do
+
+Played in the app and every paused picture checked (camera angles are first choices), the centre's car park confirmed on
+site, then staging and the owner's drive.
