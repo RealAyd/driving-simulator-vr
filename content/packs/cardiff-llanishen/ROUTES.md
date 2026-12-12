@@ -140,3 +140,71 @@ Fixes after the first drives, all `shifts` on the car's line (no change to the s
   and Gabalfa); the route lists' dates.
 - Signal phases, give way markings and crossing positions are taken from the map, not surveyed.
 - Played in the app and every paused picture checked (camera angles are first choices); then staging and the owner's drive.
+
+## Routes 3 and 4 (built 11 to 12 December 2026)
+
+Two more routes (the owner's decision, 11 December 2026), each a different drive from routes 1 and 2, built to
+`../OWNER_REVIEW_STANDARD.md` and the bar for new routes (at least 80% on confirmed or likely roads, at least 4 of 8 at
+known junctions). Route maps: `content/sources/pass2/cardiff-llanishen/cardiff-llanishen-route-3.png` and
+`cardiff-llanishen-route-4.png`.
+
+**New evidence.** routepov.com has 17 GPS traces of real tests from the centre (9 to 15 miles). They were read from the
+17 route pages and matched to the map here (`content/sources/pass2/cardiff-llanishen-evidence.json`, source s8). Roads:
+Tŷ Glas Avenue 15 of 17, Parc Tŷ Glas 15, Tŷ Glas Road 14, Thornhill Road 12, Heathwood Road 11, Pantbach Road 9, Fidlas
+Road 9, Birchgrove Road 8, Cyncoed Road 8, Lisvane Road 7, Station Road 7, Rhyd-Y-Penau Road 7. FSK Driving has no page
+for this centre (404). YouTube: the search finds Roads & Eyes' and Navigator Driver Training's Llanishen videos (already
+s5, s6) and others; their pages, descriptions and chapters could not be read here (bot check), so no new roads or
+timestamps came from them.
+
+**Start and finish.** The 17 traces start and finish on Lambourne Crescent at 51.52299, -3.19228, 55 m north of the
+start routes 1 and 2 use (51.52250, -3.19259), and pull away east or west along Lambourne Crescent to Parc Tŷ Glas. Routes
+3 and 4 start where 1 and 2 do and come back into Lambourne Crescent, finishing at 51.52236, -3.19240.
+
+**Not used, and why.** Fishguard Road and Crystal Glen (6 of 17 traces each) were the first choice for route 4, but
+OpenStreetMap now marks Crystal Glen's north end a permit-only road (no motor vehicles Monday to Saturday 07:00 to 19:00),
+so a test cannot drive from Fishguard Road into Crystal Glen. East of Fidlas Road, route 2 already drives Heathwood Road,
+the Rhydypenau roundabout and Fidlas Road north; Lisvane Road and Cyncoed Road are 1.5 to 2 km out. So route 3 goes north
+(Station Road) and route 4 west (Thornhill Road).
+
+## Route 3: Tŷ Glas Road and Station Road (scene `cardiff-llanishen-route-3`, 3.2 km)
+
+North: right out of Lambourne Crescent, up the east side of Parc Tŷ Glas, left on to Tŷ Glas Avenue, through the Parc Tŷ
+Glas lights, right on to Tŷ Glas Road at the Tŷ Glas Avenue lights, the second exit at the Heol Hir roundabout on to
+Station Road, right into Fidlas Road (pulling up and moving off), right at the Fidlas Road mini-roundabout on to Tŷ Glas
+Avenue, west over the signal crossings, left into Parc Tŷ Glas and left into Lambourne Crescent.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The end of Lambourne Crescent, right on to Parc Tŷ Glas (51.522912, -3.192647) | A white car coming down Parc Tŷ Glas from the right | Mirrors, signal right; look right, give way; look right and left, go | 12 of 17 traces |
+| 2 | Emerging, left turn | The end of Parc Tŷ Glas (east side), left on to Tŷ Glas Avenue (51.526793, -3.191661) | A blue car coming along Tŷ Glas Avenue from the right | Mirrors, signal left; look right, give way; look right and left, go | 14 of 17 |
+| 3 | Roundabout, ahead (second exit) | Tŷ Glas Road at the Heol Hir roundabout, on to Station Road (51.529199, -3.189735) | A black car from Station Road round to Heol Hir | Interior mirror, no signal; look right, give way; look right again, go | 5 of 17 |
+| 4 | Pulling up on the left | Fidlas Road, south of Station Road (51.529438, -3.185790) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Fidlas Road 9 of 17; 7 pass the Station Road junction behind |
+| 5 | Moving off | Fidlas Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 4 |
+| 6 | Pedestrian crossing at the traffic lights | Tŷ Glas Avenue, the signal crossing by Fishguard Road, westbound (51.527402, -3.184541) | Red; a pedestrian crossing from the left | Interior mirror, stop; on green, interior mirror, go | 11 of 17 |
+| 7 | Turning left into a side road | Tŷ Glas Avenue, left into Parc Tŷ Glas (51.526866, -3.191567) | Someone walking across the mouth of Parc Tŷ Glas | Mirrors, signal left; look into Parc Tŷ Glas, give way; look again, go | 14 of 17 |
+| 8 | Turning left into a side road | Parc Tŷ Glas, left into Lambourne Crescent (51.522968, -3.192550) | Someone walking across the mouth of Lambourne Crescent | Mirrors, signal left; look in, give way; look again, go | 12 of 17 |
+
+**The mix**: a roundabout (3), traffic lights with a pedestrian crossing (6), emerging right (1) and left (2), the
+pull-up and move-off pair (4, 5), and two left turns into side roads with someone crossing (7, 8). **Not on this route:
+a mini-roundabout and a right turn across oncoming traffic** (route 2 has the Fidlas Road mini-roundabout, routes 1, 2
+and 4 the right turns; route 3 goes through the Fidlas Road mini-roundabout from the north arm, not scored, 300 m from the
+crossing).
+
+**Checker**: `node tools/centres/check_route.mjs cardiff-llanishen-3`: 3.2 km, 99% on confirmed or likely roads, 8 of 8 at
+known junctions (4 and 5 count by the Station Road junction 60 m behind the pull-up), spacing met. Meets the bar.
+
+**Different from routes 1 and 2.** Routes 1 and 2 leave by the west side of Parc Tŷ Glas and its lights; route 3 leaves
+by the east side and comes back by it. Its own roads: Tŷ Glas Road east of the Tŷ Glas Avenue lights, the Heol Hir
+roundabout, Station Road and Fidlas Road's north end. Route 2 crosses the Kimberley Terrace signal crossing eastbound
+(scored); route 3 passes it westbound with no challenge, and is scored at the Fishguard Road crossing instead.
+
+**Examiner sentences** (all already said on other routes): "At the end of the road, turn right, please.", "At the end
+of the road, turn left, please.", "At the roundabout, take the second exit, please.", "Pull up on the left at a
+convenient place, please.", "Move off when you're ready, please.", "Follow the road ahead, please.", "Take the next road
+on the left, please." (7, 8).
+
+**Drives**: `CENTRE=cardiff-llanishen ROUTES=cardiff-llanishen-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`:
+6 of 6 passed (12 December). Tuning from the runs: the line 1 m left into the Heol Hir roundabout (it touched the
+keep-left bollard at the island's nose) and 1.8 m left through the Station Road / Fidlas Road junction (as planned it
+crossed the island in its middle); the Fidlas Road mini-roundabout kept clear of traffic until the car is through (with
+traffic, a car crept past 0.25 m off while the car waited there).

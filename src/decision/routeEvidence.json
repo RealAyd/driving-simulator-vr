@@ -777,5 +777,19 @@
    "warley-road-emerge",
    "junction-road-left"
   ]
+ },
+ "cardiff-llanishen-3": {
+  "share": 0.99,
+  "known": 8,
+  "challenges": [
+   "lambourne-emerge",
+   "avenue-emerge",
+   "heol-hir-roundabout",
+   "fidlas-pull-up",
+   "fidlas-move-off",
+   "avenue-crossing",
+   "parc-left",
+   "lambourne-left"
+  ]
  }
 }
