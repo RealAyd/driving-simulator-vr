@@ -100,8 +100,8 @@ All four were built in batch 7 (5 December 2026). The Old Fire Station is a temp
 | 26 | Blackpool | 1 | 4.5 | 6271 | 9 |
 | 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 9 |
 | 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 9 |
-| 29 | Hull | 1 | 3 | 9439 | 9 |
-| 30 | Bedford | 1 | 3 | 8958 | 9 |
+| 29 | Hull | 1 | 3 | 9439 | 9, built (11 December) |
+| 30 | Bedford | 1 | 3 | 8958 | 9, built (12 December) |
 
 Batches 1 and 2 were the pilots and batch 2 (Gillingham, Hendon, Isleworth, Grantham, Loughborough). The owner's
 order: these next, before the rest of the 350.
