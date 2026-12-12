@@ -67,7 +67,9 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     // the main carriageway as a side road, and the plan would cut across the island between them).
     {from:p(657.1,650.9),to:p(657.1,650.9),left:-4.6},
     // Innova Way westbound, before the left turn: out round the car parked at the left-hand kerb.
-    {from:p(1280.1,-1401),to:p(1250.8,-1402.9),left:-.7}],
+    {from:p(1280.1,-1401),to:p(1250.8,-1402.9),left:-.7},
+    // Right from Innova Way into the road down to Solar Way: wider of the inside corner's kerb.
+    {from:p(1216.7,-1416),to:p(1225.5,-1423.4),left:-.6}],
   actors:[
     {id:'leave-car',name:'white van',colour:'#e5e7eb',speed:9,path:pts(LEAVE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
@@ -90,7 +92,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of the way out, Solar Way to the left, where the van comes from, and to the right, where it goes.
       quiet:[{x:1259,z:-1731,radius:16},{x:1252,z:-1690,radius:24},{x:1262,z:-1770,radius:24}],
       place:{
-        line:{pause:{kind:'stop',at:p(1266.7,-1731)},when:{actor:'leave-car',at:p(1254.3,-1693.5)},frame:{yaw:60,pitch:32},
+        line:{pause:{kind:'stop',at:p(1266.7,-1731)},when:{actor:'leave-car',at:p(1256.1,-1693.5)},frame:{yaw:60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Solar Way.'},
         clear:{pause:{kind:'stop',at:p(1266.7,-1731)},when:{actor:'leave-car',at:p(1260.6,-1764.7)},frame:{yaw:-30,pitch:32},
           state:'Still at the edge of Solar Way.'}
