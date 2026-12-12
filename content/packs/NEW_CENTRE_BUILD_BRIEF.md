@@ -31,7 +31,7 @@ Shared files you may touch, only to add your centres:
 - sim/index.html: two Scenarios buttons `data-decision-route="<slug>-1"` and `"<slug>-2"`, labelled "<Name> route 1" and
   "<Name> route 2", same markup as the others, --c colours different from the buttons next to them.
 - tests/unit/decision.test.ts: straight-ahead keys `<slug>-N:<id>` only if needed.
-- public/legal/credits.html: the sources under the centre's heading.
+- Do not list sources in public/legal/credits.html or anywhere public (the owner's decision, 12 December 2026).
 - content/centres/REQUESTED_QUEUE.md: the centre's status to "built (<date>)".
 
 Owner's Scenarios rules every route keeps (the decision tests check these):
