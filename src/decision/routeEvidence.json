@@ -43,6 +43,48 @@
    "junction-road-left"
   ]
  },
+ "chelmsford-1": {
+  "share": 0.85,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "westway-lights",
+   "britvic-roundabout"
+  ]
+ },
+ "chelmsford-2": {
+  "share": 0.82,
+  "known": 1,
+  "challenges": [
+   "leave-test-centre"
+  ]
+ },
+ "chelmsford-3": {
+  "share": 0.99,
+  "known": 8,
+  "challenges": [
+   "waterhouse-crossing",
+   "rainsford-pull-up",
+   "rainsford-move-off",
+   "victoria-mini",
+   "victoria-crossing",
+   "odeon-roundabout",
+   "london-road-crossing",
+   "forest-crossing"
+  ]
+ },
+ "chelmsford-4": {
+  "share": 0.99,
+  "known": 6,
+  "challenges": [
+   "southborough-crossing",
+   "odeon-roundabout",
+   "van-diemans-crossing",
+   "princes-roundabout",
+   "princes-crossing",
+   "britvic-roundabout"
+  ]
+ },
  "salisbury-1": {
   "share": 0.32,
   "known": 1,
@@ -115,14 +157,26 @@
   ]
  },
  "gillingham-1": {
-  "share": 0.78,
+  "share": 0.9,
+  "known": 1,
+  "challenges": [
+   "will-adams-roundabout"
+  ]
+ },
+ "gillingham-2": {
+  "share": 0.83,
   "known": 0,
   "challenges": []
  },
- "gillingham-2": {
-  "share": 0.7,
-  "known": 0,
-  "challenges": []
+ "gillingham-3": {
+  "share": 0.86,
+  "known": 4,
+  "challenges": [
+   "bowaters-out",
+   "hoath-roundabout-out",
+   "hoath-roundabout-back",
+   "bowaters-back"
+  ]
  },
  "hendon-london-1": {
   "share": 0.8,
@@ -212,6 +266,27 @@
    "granby-emerge",
    "sheldon-roundabout",
    "granby-right"
+  ]
+ },
+ "birmingham-garretts-green-3": {
+  "share": 0.93,
+  "known": 4,
+  "challenges": [
+   "lea-village-roundabout",
+   "kitts-green-lights",
+   "cooks-lights",
+   "meadway-roundabout"
+  ]
+ },
+ "birmingham-garretts-green-4": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "granby-emerge",
+   "mickleton-mini-south",
+   "sheldon-roundabout-out",
+   "sheldon-roundabout-back",
+   "mickleton-mini-north"
   ]
  },
  "tottenham-1": {

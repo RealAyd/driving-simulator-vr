@@ -6,6 +6,8 @@ import {BRENTWOOD_ROUTE_3} from './brentwoodRoute3';
 import {BRENTWOOD_ROUTE_4} from './brentwoodRoute4';
 import {CHELMSFORD_ROUTE_1} from './chelmsfordRoute1';
 import {CHELMSFORD_ROUTE_2} from './chelmsfordRoute2';
+import {CHELMSFORD_ROUTE_3} from './chelmsfordRoute3';
+import {CHELMSFORD_ROUTE_4} from './chelmsfordRoute4';
 import {SALISBURY_ROUTE_1} from './salisburyRoute1';
 import {SALISBURY_ROUTE_2} from './salisburyRoute2';
 import {MORDEN_ROUTE_1} from './mordenRoute1';
@@ -20,6 +22,7 @@ import {LOUGHBOROUGH_ROUTE_1} from './loughboroughRoute1';
 import {LOUGHBOROUGH_ROUTE_2} from './loughboroughRoute2';
 import {GILLINGHAM_ROUTE_1} from './gillinghamRoute1';
 import {GILLINGHAM_ROUTE_2} from './gillinghamRoute2';
+import {GILLINGHAM_ROUTE_3} from './gillinghamRoute3';
 import {GRANTHAM_ROUTE_1} from './granthamRoute1';
 import {GRANTHAM_ROUTE_2} from './granthamRoute2';
 import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
@@ -30,6 +33,8 @@ import {CHESTERFIELD_ROUTE_1} from './chesterfieldRoute1';
 import {CHESTERFIELD_ROUTE_2} from './chesterfieldRoute2';
 import {GARRETTS_GREEN_ROUTE_1} from './garrettsGreenRoute1';
 import {GARRETTS_GREEN_ROUTE_2} from './garrettsGreenRoute2';
+import {GARRETTS_GREEN_ROUTE_3} from './garrettsGreenRoute3';
+import {GARRETTS_GREEN_ROUTE_4} from './garrettsGreenRoute4';
 import {PEMBROKE_DOCK_ROUTE_1} from './pembrokeDockRoute1';
 import {PEMBROKE_DOCK_ROUTE_2} from './pembrokeDockRoute2';
 import {SOUTH_YARDLEY_ROUTE_1} from './southYardleyRoute1';
@@ -92,18 +97,18 @@ import {AYLESBURY_ROUTE_2} from './aylesburyRoute2';
 
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
-  CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,
+  CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,CHELMSFORD_ROUTE_3,CHELMSFORD_ROUTE_4,
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,
   MORDEN_ROUTE_1,MORDEN_ROUTE_2,
   SHEFFIELD_MIDDLEWOOD_ROUTE_1,SHEFFIELD_MIDDLEWOOD_ROUTE_2,
   LOUGHBOROUGH_ROUTE_1,LOUGHBOROUGH_ROUTE_2,
   ISLEWORTH_ROUTE_1,ISLEWORTH_ROUTE_2,
-  GILLINGHAM_ROUTE_1,GILLINGHAM_ROUTE_2,
+  GILLINGHAM_ROUTE_1,GILLINGHAM_ROUTE_2,GILLINGHAM_ROUTE_3,
   HENDON_ROUTE_1,HENDON_ROUTE_2,
   GRANTHAM_ROUTE_1,GRANTHAM_ROUTE_2,
   CHESTERFIELD_ROUTE_1,CHESTERFIELD_ROUTE_2,
   ENFIELD_ROUTE_1,ENFIELD_ROUTE_2,
-  GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,
+  GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,GARRETTS_GREEN_ROUTE_3,GARRETTS_GREEN_ROUTE_4,
   TOTTENHAM_ROUTE_1,TOTTENHAM_ROUTE_2,
   PEMBROKE_DOCK_ROUTE_1,PEMBROKE_DOCK_ROUTE_2,
   SOUTH_YARDLEY_ROUTE_1,SOUTH_YARDLEY_ROUTE_2,

@@ -51,12 +51,13 @@ tests use.**
    Road lights"), each saved with where it is and who named it.
 3. **Overlap rule** *(agreed)*. A route is published only if:
    - it stays inside the test area;
-   - **more than half of its length** is on roads that are confirmed or likely;
-   - **at least 3 of its 8 scenarios** are at known junctions;
+   - **at least half of its length** is on roads that are confirmed or likely;
+   - **at least 2 of its 8 scenarios** are at known junctions;
+   - the scenarios are a **varied mix**, rotated across the centre's routes (for example two mini-roundabouts, two
+     junctions, one or two main roundabouts, a pull-up where there is a place for one);
    - and the centre's route (or routes) use **most of the known junctions that suit a scenario**.
-   - *(From 12 December 2026, for new routes)* the bar is higher: at least 80% of the length on confirmed or likely
-     roads and at least 4 of 8 scenarios at known junctions (OWNER_REVIEW_STANDARD.md point 7).
-   - *(The owner's decision)* A route the area cannot bring to 3 known junctions (the evidence is about an old site,
+   - *(The owner's decision, 12 December 2026, replacing the 80% and 4-of-8 bar set earlier that day.)*
+   - *(The owner's decision)* A route the area cannot bring to 2 known junctions (the evidence is about an old site,
      or names junctions out of reach) is **published**, with the reason in its private `ROUTES.md` (never shown in the app).
 4. **A centre with no public information** is built from the map alone, marked *map-only* in its file, and reviewed
    by a person before release. It is rebuilt when information arrives.
