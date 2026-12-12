@@ -47,7 +47,7 @@ import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {SHOW_ME,TELL_ME,pick,tellMeChoices,type ShowMeQuestion,type TellMeQuestion} from '../test/vehicleChecks';
 import {CAR_CONTROLS,CarControls,type CarControlId} from '../vehicle/carControls';
 import {CarControlsPanel,askTellMe,hideQuestion} from '../ui/carControlsPanel';
-import {DRIVE_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
+import {APP_DRIVES_TOUR,DRIVE_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
 import {nextTip,type ControllerNames,type TipInput} from '../ui/controlTips';
 import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
 import {Instructor} from '../lessons/instructor';
@@ -141,7 +141,7 @@ import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
 import {reloadWhenStale} from './staleBuild';
 import {AdaptiveScale} from '../engine/renderScale';
-import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
+import {DecisionRunner,type DecisionRunResult,type PausedAt,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {DECISION_ROUTES} from '../decision/routes';
 import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
@@ -154,6 +154,8 @@ import {DecisionPanel} from '../ui/decisionPanel';
 import {distanceText,featureAhead,featureLabel,featureSources,percentDone,routeFeatures,type RouteFeature} from '../decision/lookAhead';
 import {gapLabel,type JudgedGap} from '../decision/gap';
 import {renderDecisionResults} from '../ui/decisionResults';
+import {LiveDrive} from '../ui/liveDrive';
+import {metresAlong,routeJunctions} from '../decision/live';
 
 const LOOK_SENSITIVITY=.004;
 const SIM_STEP=1/60;
@@ -1145,7 +1147,7 @@ export async function boot():Promise<void>{
     vehicle.fixedUpdate(dt);
     runtime.afterVehicleStep(before);
     for(const m of runtime.modules)m.fixedUpdate?.(dt,time);
-    if(decision&&runtime.scenario.id===decision.scenarioId)decision.runner.update();
+    if(decision&&runtime.scenario.id===decision.scenarioId){decision.runner.update();if(liveDrive.active)liveDrive.update(decision.runner.assist.progress(vehicle.state.position.x,vehicle.state.position.z))}
   };
 
   // ---- Lifecycle ----
@@ -1215,6 +1217,8 @@ export async function boot():Promise<void>{
       clearDecisionPanel();
       const result=runtime!.finish(outcome);
       const decided=decision?.result?decisionReport(decision.result):null;
+      if(decided&&liveDrive.active)decided.along=liveDrive.notes();
+      liveDrive.stop();
       if(decided){
         result.decision=decided;result.findings=[];result.notes=[];
         result.mockTest={passed:decided.passed,driving:decided.minor,serious:decided.serious,dangerous:decided.dangerous,finished:true};
@@ -2297,7 +2301,7 @@ export async function boot():Promise<void>{
     byId('exercise-detail').hidden=!chosen;
     const lessons=!!chosen&&!!entry?.lesson&&chosen.scenario===entry.lesson;
     lessonList.hidden=!lessons;lessonBack.hidden=true;byId('exercise-briefing').hidden=false;
-    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('route-evidence').hidden=true;byId('exercise-back').textContent='← All exercises';
+    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('route-evidence').hidden=true;byId('decide-modes').hidden=true;byId('exercise-back').textContent='← All exercises';
     // Ready to start: a sheet over the scene. What to drive here, where a place has more than one (lesson, free, test).
     byId('screen-start').classList.toggle('sheet',!!chosen);
     byId('exercise-briefing').classList.remove('open');
@@ -2699,7 +2703,7 @@ export async function boot():Promise<void>{
     if(session.state!=='ready')return;
     runtime?.dispose();
     // (Nothing left over from a decision test left mid-decision: its panel and its picture.)
-    clearDecisionPanel();
+    clearDecisionPanel();liveDrive.stop();
     const scenario=scenarios.get(scenarioId)!;
     useLocation(scenario.locationId);
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
@@ -3174,17 +3178,19 @@ export async function boot():Promise<void>{
     gapLabelEl.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`;
     gapLabelEl.hidden=false;
   };
+  /** The lane and signal asked before a challenge's first decision, where it has one. */
+  const commitAt=(at:PausedAt)=>{
+    if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
+    const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
+    return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first));
+  };
   const decisionPanel=new DecisionPanel({
     look:decisionLook,
     replay:instruction=>examinerVoice.say(instruction,true),
     submit:sequence=>decision?decision.runner.submit(sequence):null,
     gap:()=>decision?.runner.lastGap??null,
     continue:()=>decision?.runner.continue(),
-    commitFor:at=>{
-      if(!decision||at.challenge.stages[0]?.id!==at.stage.id)return null;
-      const first=at.challenge.place[at.challenge.stages[0]!.id]!.pause.at;
-      return commitFor(at.challenge.title,at.challenge.turn,at.challenge.lanes??approachLanes(place,decision.runner.path,first));
-    },
+    commitFor:at=>commitAt(at),
     commit:(c,answer)=>{
       // (The plan only: the signal goes on when it is chosen among the stage's actions, after the mirrors.)
       if(decisionFrame)showFrame(decisionFrame);
@@ -3209,7 +3215,7 @@ export async function boot():Promise<void>{
       if(side==='off'){if(now!=='off')vehicle.toggleIndicator(now,clock.time)}
       else if(now!==side)vehicle.toggleIndicator(side,clock.time);
     },
-    say:text=>{examinerVoice.say(text,true);hud.setTask(text)},
+    say:text=>{examinerVoice.say(text,true);hud.setTask(text);liveDrive.said()},
     freeze:on=>{
       if(!decision)return;
       decision.frozen=on;document.body.classList.toggle('deciding',on);
@@ -3217,6 +3223,8 @@ export async function boot():Promise<void>{
     },
     paused:at=>{
       clearTimeout(lookTimer);
+      // (App drives: answered for the learner from their signals and mirror checks; no panel.)
+      if(at&&liveDrive.active){liveDrive.answer(at);return}
       if(at){
         decisionFrame=at.place.frame;
         showFrame(at.place.frame);
@@ -3237,6 +3245,16 @@ export async function boot():Promise<void>{
       runtime?.runner.finish('completed');
     }
   };
+  /** App drives (chosen on a Scenarios route's start sheet): the learner's signals and mirrors, judged at each junction. */
+  const liveDrive=new LiveDrive({
+    now:()=>clock.time,
+    indicator:()=>vehicle.indicators.state,
+    setSignal:side=>decisionScene.setSignal(side),
+    commitFor:at=>commitAt(at),
+    commit:(c,answer)=>decision?decision.runner.commit(c,answer):null,
+    submit:sequence=>decision?.runner.state==='paused'?decision.runner.submit(sequence):null,
+    continue:()=>decision?.runner.continue()
+  });
   /** Staging, for the admins: the scenario the next Scenarios run starts at (0: the first). */
   let startFrom=0;
   const startFromRow=byId('start-from');
@@ -3271,6 +3289,13 @@ export async function boot():Promise<void>{
     decision.result=null;decision.frozen=false;
     decisionPanel.reset();
     decision.runner.begin(decision.practice,from);
+    // App drives (the whole route, not one scenario practised from the results): each junction between the scenarios
+    // judged as the car gets there; the scenarios' own are marked by their rules.
+    if(liveDrive.mode==='app'&&decision.practice===null){
+      const path=decision.runner.path,spans=decision.route.challenges.map(c=>[metresAlong(path,c.instructAt)-10,metresAlong(path,c.endAt)+10] as const);
+      liveDrive.start(routeJunctions(path,decisionJunctions,drivingView(place).roads),s=>spans.some(([a,b])=>s>=a&&s<=b),metresAlong(path,p));
+      setTimeout(()=>{if(liveDrive.active&&!decision?.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('app-drives',APP_DRIVES_TOUR)},4000);
+    }else liveDrive.stop();
     // (The first Scenarios drive: the camera button, and that the driver's seat is there for the choosing.)
     setTimeout(()=>{if(decision&&!decision.frozen&&session.state==='running'&&!tutorial.active)tutorial.startOnce('scenario-view',SCENARIO_VIEW_TOUR)},1500);
     // (Background traffic brought in again round where the car now starts, clear of the junctions in hand.)
@@ -3291,6 +3316,7 @@ export async function boot():Promise<void>{
         vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
         vehicle.reset();
         decision.runner.skipped();
+        liveDrive.placedAt(metresAlong(decision.runner.path,p));
         runtime?.traffic?.reset();
         driveView();
       }
@@ -3343,7 +3369,7 @@ export async function boot():Promise<void>{
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
     if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    showStartFrom(id?route:null);showEvidence(id?route:null);
+    showStartFrom(id?route:null);showEvidence(id?route:null);byId('decide-modes').hidden=!id;
     if(id&&tilesWanted)void startBackdrop(route);
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{

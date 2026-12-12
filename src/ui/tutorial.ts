@@ -72,6 +72,12 @@ export const SCENARIO_VIEW_TOUR:readonly TourStep[]=[
   {target:'#hud-left',title:'Coming up',text:'The next roundabout, traffic lights, crossing or junction on the route and how far off it is, counting down to now. Lights show their colour as it is. Below: your speed beside the limit, and how much of the route is done. Pause has the view, day, dusk or night, and End drive.'}
 ];
 
+/** A Scenarios route in App drives, the first time: the learner's part is the signals and the mirrors. */
+export const APP_DRIVES_TOUR:readonly TourStep[]=[
+  {target:'#live-controls [data-live=mirrors]',title:'App drives',text:'The car drives the route and takes each decision; you do the signals and the mirrors. Check your mirrors before you signal, before every turn and roundabout. (I decide, on the start sheet, stops at each scenario for you to choose every step.)'},
+  {target:'#live-controls [data-live=left],#live-controls [data-live=right]',title:'Signals',text:'Signal in good time for each turn, and tap again to cancel. At a roundabout: left for the first exit, right for one past 12 o\'clock, none for straight ahead, then left after the exit before yours. Each junction is judged as you reach it, and the faults go in your review.'}
+];
+
 const visible=(el:Element|null):el is HTMLElement=>{
   if(!(el instanceof HTMLElement))return false;
   const r=el.getBoundingClientRect();
