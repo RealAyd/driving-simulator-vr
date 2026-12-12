@@ -258,12 +258,13 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes along Whitegate Lane, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'mini-car',at:p(287.2,-203.5),delay:0}],
       endAt:p(393.1,-273.8),
-      // (Kept to the end of Kestrel Road: traffic meeting at its T-junction with Curlew Crescent locked there, the car
-      // standing in it for good.)
+      // (Kept along Kestrel Road to its end: traffic meeting the car face to face at the side road half way along, and at
+      // its T-junction with Curlew Crescent, locked there, the car standing in it for good.)
       quietUntil:p(365.9,-480.1),
       // The mini-roundabout, Brickhill Drive east, where the yellow car comes from, and Kestrel Road, where it and the car
-      // go; and the end of Kestrel Road at Curlew Crescent.
-      quiet:[{x:394,z:-218,radius:14},{x:420,z:-214,radius:22},{x:394,z:-250,radius:20},{x:384,z:-470,radius:18}],
+      // go; and Kestrel Road on to its end at Curlew Crescent.
+      quiet:[{x:394,z:-218,radius:14},{x:420,z:-214,radius:22},{x:394,z:-250,radius:20},{x:388,z:-300,radius:30},
+        {x:385,z:-355,radius:30},{x:384,z:-405,radius:24},{x:384,z:-440,radius:18},{x:384,z:-470,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(365.8,-217.1)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
         line:{pause:{kind:'stop',at:p(383.8,-218.5)},when:{actor:'mini-car',at:p(410.5,-214.6)},frame:{yaw:-40,pitch:34},
@@ -330,7 +331,9 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(140.8,-120.4),
       // The mouth of Curlew Crescent, Brickhill Drive to the right, where the blue car comes from, and to the left, where it
       // goes. (Not the middle of the junction: a car waiting there to turn into Curlew Crescent waits for the blue car.)
-      quiet:[{x:170,z:-152,radius:5},{x:142,z:-124,radius:24},{x:200,z:-168,radius:22}],
+      // And Curlew Crescent down to the end, narrow with cars parked along it: traffic met there stood face to face.
+      quiet:[{x:170,z:-152,radius:5},{x:142,z:-124,radius:24},{x:200,z:-168,radius:22},{x:127,z:-300,radius:22},
+        {x:129,z:-262,radius:20},{x:140,z:-228,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(158.4,-171.4)},frame:{yaw:0,pitch:22},state:'On Curlew Crescent, Brickhill Drive ahead.'},
         line:{pause:{kind:'stop',at:p(168.3,-156.4)},when:{actor:'brickhill-car',at:p(142.2,-125.4)},frame:{yaw:-70,pitch:26},state:'At the give way line, Brickhill Drive ahead.'},
