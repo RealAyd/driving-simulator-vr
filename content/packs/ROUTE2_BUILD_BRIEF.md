@@ -16,7 +16,7 @@ Also for each centre (these shared files you may touch, only to add route 2):
 - src/decision/routes/index.ts: the import and the list entry, next to route 1.
 - sim/index.html: a Scenarios button `data-decision-route="<slug>-2"` right after the route 1 button, same markup, a different --c colour (see brentwood-2 and morden-london-2).
 - tests/unit/decision.test.ts: straight-ahead challenge keys `<slug>-2:<id>` only if needed.
-- public/legal/credits.html: add any new sources under the centre's heading.
+- Do not list sources in public/legal/credits.html or anywhere public (the owner's decision, 12 December 2026).
 - If src/decision/routeCentres.ts or its test needs the route-2 id, add it.
 
 Owner's Scenarios rules every route must keep (the decision tests check these):
@@ -41,10 +41,9 @@ Rules:
 
 When all are done (or skipped), report briefly, per centre: the commit SHA; route 2 (start, main roads, the challenges in order, length); the checker, decision-test and drive-test results with failures quoted; anything the owner should confirm (for example an unnamed road). Send that report to the session that started you with send_message if you can, and also end your turn with it.
 
-## Known engine limit (until fixed)
+## Route points on a road driven both ways (fixed 12 December 2026)
 
-The runner places a route point (a stop, a pause, where an instruction is said) at the nearest point on the WHOLE
-path (`along()` in `src/decision/runner.ts`; `tools/centres/check_route.mjs` does the same). On a road the route drives
-both ways, a stop shifted towards the kerb can land nearer the other pass, and the car is then held there for good.
-Until the fix lands: don't shift a stop or pull-up towards the kerb on a road the route also drives the other way;
-say in ROUTES.md where you left one unshifted because of this. (Found on Grantham route 2, 9 December 2026.)
+The runner and `tools/centres/check_route.mjs` place route points with `placeRoutePoints` (`src/decision/routePoints.ts`):
+a point nearly midway between two passes of the path (less than 2 m nearer one) goes on the pass its challenge comes to,
+in route order (pauses after the instruction, the end after the last pause). A stop may be shifted to the kerb on a
+road the route also drives the other way; keep it in the near half of its own lane.
