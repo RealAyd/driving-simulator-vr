@@ -3,14 +3,14 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,EMERGE_LEFT_CAR,EMERGE_RIGHT_CAR,MOVE_OFF_CAR,RING_CAR} from './durhamRoute4Paths';
+import {CYCLIST,BROOM_LANE_EAST,MOVE_OFF_CAR,RING_CAR} from './durhamRoute4Paths';
 
 /**
- * Durham route 4, Broom Lane and Sleetburn Lane: eight challenges from the test centre at Whitfield Court, Meadowfield:
+ * Durham route 4, Broom Lane and Ushaw Moor: eight challenges from the test centre at Whitfield Court, Meadowfield:
  * right out of Whitfield Court on to St. John's Road, the A690 north-east through Langley Moor, the first exit at the
- * Stone Bridge roundabout on to Broom Lane (pulling up and moving off), left at the end of Broom Lane in Ushaw Moor,
- * Station Road and the road south to Sleetburn Lane, Sleetburn Lane east, right on to the A690, the signal crossing by
- * Black Road, and left into St. John's Road towards the test centre. Chosen from the map and the published evidence
+ * Stone Bridge roundabout on to Broom Lane (pulling up and moving off), right into Valley View in Ushaw Moor, round
+ * the estate and left out of Valley View back on to Broom Lane, Broom Lane east, the Stone Bridge roundabout again on to
+ * the A690, the signal crossing by Black Road, and left into St. John's Road towards the test centre. Chosen from the map and the published evidence
  * (content/packs/durham/ROUTES.md). Scene durham-route-4 (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -33,12 +33,12 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the island's planting hides the traffic coming round from Neville's Cross Bank until there.)
   'stone-bridge-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1588.5,-517.9)},when:{actor:'ring-car',at:p(1607.8,-547.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stone Bridge roundabout.'}},
-  // (At the line: the houses on the corner hide Whitehouse Lane until there.)
-  'ushaw-moor-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1321.5,-1743.1)},when:{actor:'emerge-left-car',at:p(-1320.9,-1764.1)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of Broom Lane, in Ushaw Moor.'}},
-  // (At the line: the wall on the corner hides High Street to the right until there.)
-  'sleetburn-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1111.9,215.5)},when:{actor:'emerge-right-car',at:p(1096.8,255.1)},frame:{yaw:-70,pitch:40,shift:-4},
-    state:'At the end of Sleetburn Lane.'}},
+  // (In the road: the oncoming car, not the map, sets when the car gets there.)
+  'valley-view-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-554,-1331.5)},when:{actor:'oncoming-car',at:p(-616,-1368.4)},frame:{yaw:0,pitch:40,shift:-4},
+    state:'Waiting to turn right into Valley View.'}},
+  // (At the line: the houses on the corner hide Broom Lane to the right until there.)
+  'valley-view-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-565.6,-1352)},when:{actor:'valley-emerge-car',at:p(-608,-1364.3)},frame:{yaw:-70,pitch:40,shift:-4},
+    state:'At the end of Valley View.'}},
   'black-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1025.6,369.6)},lights:'red',when:{actor:'black-road-pedestrian',at:p(994.5,419.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On High Street, the crossing by Black Road just ahead, at red.'}},
   'st-johns-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(582.1,979.9)},when:{actor:'st-johns-pedestrian',at:p(564,1012)},frame:{yaw:30,pitch:44,shift:4},
@@ -47,15 +47,17 @@ const BEFORE:Record<string,BeforeMerge>={
 
 export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'durham-4',
-  title:'Durham route 4: Broom Lane and Sleetburn Lane',
+  title:'Durham route 4: Broom Lane and Ushaw Moor',
   scene:'durham-route-4',
   briefing:'Durham route 4: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:963.4,z:1731.5,headingDeg:266.97},
   // Whitfield Court, St. John's Road north, the A690 north-east through Meadowfield and Langley Moor (High Street), the
-  // Stone Bridge roundabout, Broom Lane west through Bearpark to Ushaw Moor, Station Road, the road south over Deerness
-  // Bridge, Sleetburn Lane east, High Street (the A690) south-west, and St. John's Road towards the test centre.
-  through:pts([[874.9,1420.7],[718.6,1218.9],[675.6,848.9],[1152.5,152.9],[1387,-669],[662,-809],[-217,-1152],[-1119,-1636],[-1394,-1642],
-    [-1434,-717],[-6,-103],[639,32],[845,104],[675.6,848.9],[718.6,1218.9],[874.9,1420.7]]),
+  // Stone Bridge roundabout, Broom Lane west through Bearpark to Ushaw Moor, right into Valley View, round Broom Crescent,
+  // Oakridge Road and Breckon Hill, back out of Valley View, Broom Lane east, the Stone Bridge roundabout again, High
+  // Street (the A690) south-west, and St. John's Road towards the test centre.
+  through:pts([[874.9,1420.7],[718.6,1218.9],[675.6,848.9],[1152.5,152.9],[1387,-669],[662,-809],[-217,-1152],[-548,-1385],[-735,-1566],
+    [-850,-1640],[-760,-1508],[-648,-1458],[-540,-1415],[-217,-1152],[662,-809],[1387,-669],[1152.5,152.9],[675.6,848.9],[718.6,1218.9],
+    [874.9,1420.7]]),
   // Pulled in to the kerb on Broom Lane, at the start of the 30 mph stretch (no side roads, no cars parked).
   shifts:[{from:p(421.3,-845.7),to:p(402.1,-851.4),left:.6},{from:p(1581.1,-498.5),to:p(1561.2,-557.9),left:.9}],
   actors:[
@@ -63,8 +65,10 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'green car',colour:'#166534',speed:8,path:pts(RING_CAR)},
     // Behind the car along Broom Lane, past it at the kerb, and on.
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
-    {id:'emerge-left-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(EMERGE_LEFT_CAR)},
-    {id:'emerge-right-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(EMERGE_RIGHT_CAR)},
+    // East along Broom Lane past the mouth of Valley View: towards the car waiting to turn right, then (the red car) from
+    // the right of the car at the end of Valley View.
+    {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:11,path:pts(BROOM_LANE_EAST)},
+    {id:'valley-emerge-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(BROOM_LANE_EAST)},
     // On the crossing by Black Road, from the left kerb across the car's lane, on the red.
     {id:'black-road-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[996.2,420.7],[994.5,419.6],[992,418],[989.5,416.4],[987.8,415.3]])},
@@ -303,22 +307,89 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'ushaw-moor-emerge',
+      id:'valley-view-turn',
+      turn:'right',
+      title:'Right turn across oncoming traffic',
+      where:'Broom Lane in Ushaw Moor, right into Valley View',
+      instruction:'Take the next road on the right, please.',
+      instructAt:p(-438.5,-1269),
+      // (Set going as the car comes along Broom Lane, so it is there whatever held the car up on the way.)
+      starts:[{actor:'oncoming-car',at:p(-438.5,-1269),delay:0}],
+      endAt:p(-551.2,-1382.4),
+      // The junction, Broom Lane ahead, where the grey car comes from, and the mouth of Valley View.
+      quiet:[{x:-570,z:-1343,radius:14},{x:-612,z:-1366,radius:26},{x:-560,z:-1366,radius:12}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-493.7,-1298.9)},frame:{yaw:0,pitch:20},state:'On Broom Lane, Ushaw Moor.'},
+        centre:{pause:{kind:'stop',at:p(-554,-1331.5)},when:{actor:'oncoming-car',at:p(-616,-1368.4)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Valley View.'},
+        clear:{pause:{kind:'stop',at:p(-554,-1331.5)},when:{actor:'oncoming-car',at:p(-519,-1316.3)},frame:{yaw:40,pitch:32},
+          state:'Still waiting to turn right.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','position-right'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right in good time so the drivers behind and coming the other way know you are turning.'}},
+            {kind:'required',id:'no-position',anyOf:['position-right'],fault:{level:'minor',heading:'Positioning - normal driving',title:'Not positioned for the right turn',
+              message:'Move to just left of the middle of the road to turn right: anyone behind can pass on your left.'}},
+            {kind:'before',id:'signal-before-position',action:'position-right',needs:['signal-right'],fault:{level:'minor',heading:'Signals - timed',title:'Moved over before signalling',
+              message:'Mirrors, signal, then position: signal before you move over.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right','position-right'],['mirror-right','mirror-interior','signal-right','position-right']],
+          next:{then:'centre'},
+          explain:'Interior and right mirrors, signal right, then position just left of the middle of the road.'
+        },
+        {
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
+          rules:[
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The grey car coming along Broom Lane towards you was a few seconds away, and turning right you give way to it. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
+          ],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the grey car coming along Broom Lane towards you has priority over you turning right.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['mirror-right'],
+          rules:[
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Valley View',
+              message:'Before you turn, look into the road you are turning into (on your right): someone may be crossing its mouth.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The grey car had gone by and nothing more was coming: this was the time to turn.'}}
+          ],
+          accepted:[['look-left','look-right','go'],['look-right','look-left','go']],
+          next:{go:'done'},
+          explain:'Look along Broom Lane and into Valley View, then go: the grey car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'valley-view-emerge',
       turn:'left',
       title:'Emerging, left turn',
-      where:'The end of Broom Lane in Ushaw Moor, left on to Station Road',
+      where:'The end of Valley View, left on to Broom Lane',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-1253.9,-1706.3),
-      // (Set going as the car comes along Broom Lane, so it is there whatever held the car up on the way.)
-      starts:[{actor:'emerge-left-car',at:p(-1253.9,-1706.3),delay:0}],
-      endAt:p(-1351.4,-1705.8),
-      // The junction, Whitehouse Lane to the right, where the red car comes from, and Station Road to the left, where it
-      // goes.
-      quiet:[{x:-1327,z:-1747,radius:14},{x:-1318,z:-1778,radius:24},{x:-1352,z:-1705,radius:20}],
+      instructAt:p(-524.9,-1428.9),
+      // (Set going as the car comes back down Valley View, so it is there whatever held the car up in the estate.)
+      starts:[{actor:'valley-emerge-car',at:p(-524.9,-1428.9),delay:0}],
+      endAt:p(-529,-1321.7),
+      // The junction, Broom Lane to the right, where the red car comes from, and to the left, where it goes.
+      quiet:[{x:-570,z:-1343,radius:14},{x:-608,z:-1364,radius:24},{x:-527,z:-1320,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1306.6,-1735)},frame:{yaw:0,pitch:22},state:'Approaching the end of Broom Lane.'},
-        line:{pause:{kind:'stop',at:p(-1321.5,-1743.1)},when:{actor:'emerge-left-car',at:p(-1320.9,-1764.1)},frame:{yaw:-70,pitch:26},state:'At the end of Broom Lane.'},
-        clear:{pause:{kind:'stop',at:p(-1321.5,-1743.1)},when:{actor:'emerge-left-car',at:p(-1357.2,-1697.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Broom Lane.'}
+        approach:{pause:{kind:'moving',at:p(-545.9,-1389.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Valley View.'},
+        line:{pause:{kind:'stop',at:p(-565.6,-1352)},when:{actor:'valley-emerge-car',at:p(-608,-1364.3)},frame:{yaw:-70,pitch:26},state:'At the end of Valley View.'},
+        clear:{pause:{kind:'stop',at:p(-565.6,-1352)},when:{actor:'valley-emerge-car',at:p(-526.8,-1320.5)},frame:{yaw:-30,pitch:26},state:'Still at the end of Valley View.'}
       },
       stages:[
         {
@@ -341,15 +412,15 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the near lane of Station Road, and its traffic comes down Whitehouse Lane from the right.'}},
+              message:'Look right first: turning left, you join the near lane of Broom Lane, and its traffic comes from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming down Whitehouse Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+              message:'The red car coming along Broom Lane from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
               message:'The view right was already clear: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming down from the right was close, in the lane you join.'
+          explain:'Give way: the red car coming along Broom Lane from the right was close, in the lane you join.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -358,78 +429,13 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the red car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: someone may be overtaking towards you up Station Road, or crossing the end of Broom Lane.'}},
+              message:'Look left too before you go: someone may be overtaking towards you along Broom Lane, or crossing the end of Valley View.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The red car had gone by and the road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look right and left again, then go: the red car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'sleetburn-emerge',
-      turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Sleetburn Lane, right on to High Street (the A690)',
-      instruction:'At the end of the road, turn right, please.',
-      instructAt:p(1032.7,184.8),
-      // (Set going as the car comes along Sleetburn Lane, so it is there whatever held the car up on the way.)
-      starts:[{actor:'emerge-right-car',at:p(1032.7,184.8),delay:0}],
-      endAt:p(1097.2,261.1),
-      // The junction, High Street to the right, where the blue car comes from, and to the left, where it goes.
-      quiet:[{x:1118,z:220,radius:16},{x:1095,z:258,radius:24},{x:1138,z:178,radius:20}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(1088.7,206.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Sleetburn Lane.'},
-        line:{pause:{kind:'stop',at:p(1111.9,215.5)},when:{actor:'emerge-right-car',at:p(1096.8,255.1)},frame:{yaw:-70,pitch:26},state:'At the end of Sleetburn Lane.'},
-        clear:{pause:{kind:'stop',at:p(1111.9,215.5)},when:{actor:'emerge-right-car',at:p(1140.6,173)},frame:{yaw:-30,pitch:26},state:'Still at the end of Sleetburn Lane.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach, so the traffic on High Street knows where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic coming along High Street from the right is in the near lane, which you cross.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along High Street from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the blue car\'s way.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along High Street from the right was close, in the lane you cross.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and High Street was clear both ways: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by and High Street was clear.'
         }
       ]
     },

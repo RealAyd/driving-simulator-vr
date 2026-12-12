@@ -188,3 +188,11 @@ What the map changed:
 **Road users.** The cyclist leaving is route 1's orange car's path moved into this scene and eased 0.9 m nearer the
 kerb; the green car at Stone Bridge is route 3's black car's path moved into this scene; the others are planned on the
 scene's roads. The pedestrians walk straight lines.
+
+**Re-routed (12 December 2026)** to meet the evidence bar for new routes: Sleetburn Lane (3.1 km) is in no source and is
+the only road from Ushaw Moor back to Langley Moor, so the route now turns round in the Ushaw Moor estate the old lists
+name (right into Valley View, round Broom Crescent, Oakridge Road and Breckon Hill, left out of Valley View) and comes
+back along Broom Lane and the A690 (the through points probed with the planner, then `check_route.mjs`: 84%, 4 of 8). Same scene;
+the grey and red cars are one path east along Broom Lane past Valley View, planned on the scene's roads. The two
+Sleetburn Lane challenges (emerging left at the end of Broom Lane, emerging right on to High Street) are replaced by the
+right turn into Valley View and the emerge out of it.

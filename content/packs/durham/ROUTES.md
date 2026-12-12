@@ -285,13 +285,18 @@ right, please.", "At the roundabout, take the second exit, please.", "Follow the
 left at a convenient place, please.", "Move off when you're ready, please.", "At the end of the road, turn right,
 please.", "At the roundabout, take the first exit, please.", "Take the next road on the right, please."
 
-## Route 4: Broom Lane and Sleetburn Lane (scene `durham-route-4`, 11.4 km)
+## Route 4: Broom Lane and Ushaw Moor (scene `durham-route-4`, 10.8 km)
 
-West, round the Deerness valley where no route went: right out of Whitfield Court on to St. John's Road, the A690
+North-west, out along Broom Lane, where no other route goes: right out of Whitfield Court on to St. John's Road, the A690
 north-east through Meadowfield and Langley Moor, the first exit at the Stone Bridge roundabout on to Broom Lane, west
-through Bearpark (pulling up and moving off) to Ushaw Moor, left at the end of Broom Lane on to Station Road, south over
-Deerness Bridge to Braunespath, Sleetburn Lane east, right on to High Street (the A690), over the signal crossing by
-Black Road, and left into St. John's Road towards the test centre.
+through Bearpark (pulling up and moving off) to Ushaw Moor, right into Valley View, round Broom Crescent, Oakridge Road
+and Breckon Hill, left out of Valley View back on to Broom Lane, east to the Stone Bridge roundabout again, the A690
+south-west over the signal crossing by Black Road, and left into St. John's Road towards the test centre.
+
+Re-routed on 12 December 2026 to meet the evidence bar for new routes (OWNER_REVIEW_STANDARD.md point 7): the first
+version went on from Ushaw Moor over Deerness Bridge and along Sleetburn Lane (3.1 km no source names, 55% on evidenced
+roads). Sleetburn Lane is the only road from Ushaw Moor to Langley Moor, so the route now turns round in the estate the
+old lists name (Valley View, Broom Crescent) and comes back along Broom Lane.
 
 **Departure**: Whitfield Court, as the other routes (waiting at the edge of St. John's Road at 54.746727, -1.610871).
 **Return**: down the A690 and left into St. John's Road, ending at 54.752763, -1.615345, about 700 m short of Whitfield
@@ -300,52 +305,55 @@ as route 3 found).
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
-| 1 | Leaving the test centre: emerging, right turn | Whitfield Court, right on to St. John's Road (54.746727, -1.610871) | A cyclist coming up St. John's Road from the left, in the lane the car joins | Look both ways, signal right, give way; look right and left, go | s2; s3: St. John's Road 29 of 30 |
+| 1 | Leaving the test centre: emerging, right turn | Whitfield Court, right on to St. John's Road (54.746727, -1.610871) | A cyclist coming up St. John's Road from the left, in the lane the car joins | Look both ways, signal right, give way; look right and left, go | The test centre's way out (s2, s3, s4) |
 | 2 | Roundabout, first exit | The A690 at the Stone Bridge roundabout, on to Broom Lane (54.766952, -1.600268) | A green car coming down Neville's Cross Bank and round, on the right | Mirrors, signal left; look right, give way; look right again, go | s1, s4 (Stonebridge): confirmed; s1: Broom Lane |
 | 3 | Pulling up on the left | Broom Lane, at the start of the 30 mph stretch in Bearpark (54.769948, -1.618740) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s1: Broom Lane |
 | 4 | Moving off | Broom Lane, from the kerb (54.769948, -1.618740) | A silver car coming along from behind | Mirror and blind spot, wait; again, go | s1: Broom Lane |
-| 5 | Emerging, left turn | The end of Broom Lane in Ushaw Moor, on to Station Road (54.777958, -1.645575) | A red car coming down Whitehouse Lane from the right | Mirrors, signal left; look right, give way; look right and left, go | s1: Broom Lane (likely) |
-| 6 | Emerging, right turn | The end of Sleetburn Lane, on to High Street (54.760364, -1.607688) | A blue car coming along High Street from the right | Mirrors, signal right; look right, give way; look right and left, go | s3: High Street 25 of 30 |
+| 5 | Right turn across oncoming traffic | Broom Lane in Ushaw Moor, right into Valley View (54.774261, -1.633625) | A grey car coming along Broom Lane towards the car | Mirrors, signal right, position; wait; look along Broom Lane and into Valley View, go | s1: Broom Lane, Valley View |
+| 6 | Emerging, left turn | The end of Valley View, on to Broom Lane (54.774445, -1.633806) | A red car coming along Broom Lane from the right | Mirrors, signal left; look right, give way; look right and left, go | s1: Valley View, Broom Lane |
 | 7 | Pedestrian crossing at the traffic lights | High Street, the signal crossing by Black Road (54.758621, -1.609446) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, check the crossing, go | s1 (the A690 / Black Road junction); s3 |
 | 8 | Left turn, someone crossing the road turned into | The A690, left into St. John's Road (54.753312, -1.616158) | A pedestrian crossing the mouth of St. John's Road | Mirrors, signal left; wait for the pedestrian; look into St. John's Road, go | s4 (our reading: St Johns Road to the A690 here); s3 |
 
-**The mix** (rule 4): a large roundabout (2), traffic lights with a pedestrian crossing (7), emerging left (5) and right
-(1, 6), the pull-up and move-off pair (3, 4), and a left turn with someone crossing the road turned into (8). Not on this
-route: a right turn across oncoming traffic (routes 1 and 3 have it) and a mini-roundabout (none in reach). Sleetburn
-Lane's junctions are side roads off it and the loop turns left at its corners, so none gives a right turn of that kind.
+**The mix** (rule 4): a large roundabout (2), traffic lights with a pedestrian crossing (7), emerging left (6) and right
+(1), a right turn across oncoming traffic (5), the pull-up and move-off pair (3, 4), and a left turn with someone
+crossing the road turned into (8). Not on this route: a mini-roundabout (none in reach).
 
-**Known junctions** (rule 3): 3 of 8: the Stone Bridge roundabout (2), the A690 / Black Road junction by the crossing
-(7) and the St. John's Road / A690 junction (8; our reading of s4's chapters, recorded as likely in the evidence file).
-No source names a junction on Broom Lane, in Ushaw Moor or on Sleetburn Lane.
+**Known junctions** (rule 3 and the bar): 4 of 8: the test centre's way out (1), the Stone Bridge roundabout (2), the
+A690 / Black Road junction by the crossing (7) and the St. John's Road / A690 junction (8; our reading of s4's chapters,
+recorded as likely in the evidence file). No source names a junction on Broom Lane or in Ushaw Moor.
 
-**Overlap** (rule 3): 54% of 11.4 km on confirmed or likely roads (Broom Lane 2.42 km, High Street 1.58 km, St. John's
-Road 0.94 km and the A690). Not named by any source: Sleetburn Lane (3.13 km, the old lists named only its east end,
-by route 1's reading), Station Road and the road from Ushaw Moor to Braunespath (0.9 km).
+**Overlap** (rule 3 and the bar): 84% of 10.8 km on confirmed or likely roads (Broom Lane 3.58 km both ways, High Street
+1.63 km, St. John's Road 0.94 km, the A690, Broom Crescent). Not named by any source: Front Street through Bearpark
+(0.66 km, the planner's way past the village green both ways), Oakridge Road and Breckon Hill (0.5 km, the estate's
+loop) and two short A690 links.
 
 **Different from routes 1 to 3** (the owner's rule on shared roads). Shared, the same way: St. John's Road north and the
-A690 to Stone Bridge (route 1 as far as Sleetburn Lane, route 3 all of it), and the A690 from Sleetburn Lane back to St.
-John's Road (route 2's way home, from Stone Bridge). The decisions differ: route 4 leaves right with a cyclist from the
-left, takes Stone Bridge's first exit (route 3 its second), comes out of Sleetburn Lane on to High Street (route 1 turns
-into it), crosses the Black Road crossing south-west (route 1's challenge is the same crossing north-east) and turns
-into St. John's Road from the A690 with someone crossing its mouth (no other route has that turn as a challenge; route 2
-turns into Whitfield Court). Broom Lane, Ushaw Moor and Sleetburn Lane west of Brandon Lane are route 4's alone.
+A690 to Stone Bridge (route 1 as far as Sleetburn Lane, route 3 all of it), and the A690 from Stone Bridge back to St.
+John's Road (route 2's way home). The decisions differ: route 4 leaves right with a cyclist from the left, takes Stone
+Bridge's first exit (route 3 its second), crosses the Black Road crossing south-west (route 1's challenge is the same
+crossing north-east) and turns into St. John's Road from the A690 with someone crossing its mouth (no other route has
+that turn as a challenge; route 2 turns into Whitfield Court). Broom Lane and Ushaw Moor are route 4's alone. Broom Lane
+is driven both ways within this route: west with the pull-up, the move-off and the right turn, east with no challenge.
 
 ### Checker
 
-`node tools/centres/check_route.mjs durham-4`: 11.4 km, 54% on confirmed or likely roads, 3 of 8 at known junctions,
-spacing met (the closest pair, 6 and 7, 302 m apart); notes: no mini-roundabout, no right turn (above).
+`node tools/centres/check_route.mjs durham-4`: 10.8 km, 84% on confirmed or likely roads, 4 of 8 at known junctions,
+spacing met (the closest pair, 7 and 8, 698 m apart; 3 and 4 are the pull-up and move-off pair); note: no
+mini-roundabout (above).
 
 ### Choices
 
-- **Why this route.** The old lists name Broom Lane and the Stone Bridge roundabout, and s4's recorded test passes Stone
-  Bridge twice; with Sleetburn Lane they make the loop round the valley west of the A690, the only side of the centre no
-  route used.
-- **The way from Ushaw Moor to Sleetburn Lane** starts with a 17 m link the map leaves unnamed: named Station Road in
-  `osm-patches.json`, as the road it continues (the same council road).
+- **Why this route.** The old lists name Broom Lane, the Stone Bridge roundabout and the Ushaw Moor estate's Valley View
+  and Broom Crescent (routes 4 and 11), and s4's recorded test passes Stone Bridge twice: out along Broom Lane and back
+  is the side of the centre no other route uses, all of it on named roads but for the estate's loop.
+- **Turning round.** The estate off Valley View has one way in; Broom Crescent, Oakridge Road and Breckon Hill make a
+  loop inside it, so the car turns round without a manoeuvre and comes out the way it went in.
 - **The pull-up** is at the start of Broom Lane's 30 mph stretch into Bearpark: no side roads within 40 m, no cars
   parked.
 - **Ending.** Whitfield Court cannot be turned into from this side, so the drive ends on St. John's Road after the left
   turn.
+- **Left over from the first version**: the 17 m link named Station Road in `osm-patches.json` (south of Ushaw Moor) is
+  no longer on the route; the patch stays (it is correct, and harmless).
 
 ### Drives
 
@@ -355,8 +363,8 @@ spacing met (the closest pair, 6 and 7, 302 m apart); notes: no mini-roundabout,
 
 No new sentences: every instruction is already recorded. "When you're ready, drive out of the test centre and turn
 right, please.", "At the roundabout, take the first exit, please.", "Pull up on the left at a convenient place,
-please.", "Move off when you're ready, please.", "At the end of the road, turn left, please.", "At the end of the road,
-turn right, please.", "Follow the road ahead, please.", "Take the next road on the left, please."
+please.", "Move off when you're ready, please.", "Take the next road on the right, please.", "At the end of the road,
+turn left, please.", "Follow the road ahead, please.", "Take the next road on the left, please."
 
 ## Open items
 
