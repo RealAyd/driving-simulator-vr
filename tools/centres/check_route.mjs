@@ -73,8 +73,10 @@ for(const id of args){
   const evFile=`content/sources/pass2/${slug}-evidence.json`;
   const ev=fs.existsSync(evFile)?JSON.parse(fs.readFileSync(evFile,'utf8')):null;
   const pack=JSON.parse(zlib.gunzipSync(fs.readFileSync(`public/scenes/${route.scene}.json.gz`)).toString());
-  const origin=originArg?(([lat,lon])=>({lat,lon}))(originArg.split(',').map(Number)):pack.origin??null;
   const {place,keepClear}=await loadScene(route);
+  // (Older scenes keep their origin only in the place's description, as the app reads it.)
+  const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(place.description??'');
+  const origin=originArg?(([lat,lon])=>({lat,lon}))(originArg.split(',').map(Number)):pack.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
   const path=decisionPath(place,route,keepClear);
   if(!path){console.log(`${id}: the route cannot be planned`);failed=true;continue}
   const problems=[];

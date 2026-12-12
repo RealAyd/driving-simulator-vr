@@ -1,17 +1,22 @@
 {
  "salisbury-1": {
   "share": 0.32,
-  "known": null,
+  "known": 1,
   "sourceKinds": [
    "Test route lists",
    "Instructors"
   ],
   "sourceCount": 2,
-  "challenges": {}
+  "challenges": {
+   "bishopdown-mini": {
+    "at": "Denison Rise mini roundabout",
+    "sources": 1
+   }
+  }
  },
  "salisbury-2": {
   "share": 0.32,
-  "known": null,
+  "known": 0,
   "sourceKinds": [
    "Test route lists",
    "Instructors"
@@ -21,26 +26,48 @@
  },
  "morden-london-1": {
   "share": 0.5,
-  "known": null,
+  "known": 3,
   "sourceKinds": [
    "Test route lists",
    "Instructors"
   ],
   "sourceCount": 2,
-  "challenges": {}
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Tudor Drive / Epsom Road lights",
+    "sources": 1
+   },
+   "forest-road-mini": {
+    "at": "Forest Road mini-roundabouts",
+    "sources": 1
+   },
+   "centre-right": {
+    "at": "Tudor Drive / Epsom Road lights",
+    "sources": 1
+   }
+  }
  },
  "morden-london-2": {
   "share": 0.83,
-  "known": null,
+  "known": 2,
   "sourceKinds": [
    "Test route lists"
   ],
   "sourceCount": 1,
-  "challenges": {}
+  "challenges": {
+   "leave-test-centre": {
+    "at": "Tudor Drive / Epsom Road lights",
+    "sources": 1
+   },
+   "beverley-roundabout": {
+    "at": "Beverley roundabout",
+    "sources": 1
+   }
+  }
  },
  "sheffield-middlewood-road-1": {
   "share": 0.97,
-  "known": null,
+  "known": 0,
   "sourceKinds": [
    "Test route lists",
    "Instructors"
@@ -50,7 +77,7 @@
  },
  "sheffield-middlewood-road-2": {
   "share": 0.82,
-  "known": null,
+  "known": 0,
   "sourceKinds": [
    "Test route lists",
    "Instructors"
@@ -1684,6 +1711,74 @@
    "bend-emerge": {
     "at": "Broadgate and Grimshaw Lane bend",
     "sources": 2
+   }
+  }
+ },
+ "leicester-wigston-1": {
+  "share": 0.7,
+  "known": 5,
+  "sourceKinds": [
+   "Test route lists",
+   "Test videos",
+   "DVSA"
+  ],
+  "sourceCount": 7,
+  "challenges": {
+   "leave-test-centre": {
+    "at": "The centre's way in and out, Tigers Road",
+    "sources": 3
+   },
+   "thomas-crossing": {
+    "at": "Saffron Road and St Thomas Road lights",
+    "sources": 2
+   },
+   "westminster-mini": {
+    "at": "Little Glen Road mini-roundabout (Westminster Drive)",
+    "sources": 1
+   },
+   "blaby-roundabout": {
+    "at": "Blaby Bypass roundabout (Leicester Road)",
+    "sources": 3
+   },
+   "sturdee-emerge": {
+    "at": "Dorset Avenue mini-roundabout (Saffron Road, Saffron Lane, Sturdee Road)",
+    "sources": 2
+   }
+  }
+ },
+ "leicester-wigston-2": {
+  "share": 0.96,
+  "known": 6,
+  "sourceKinds": [
+   "Test route lists",
+   "Test videos",
+   "DVSA"
+  ],
+  "sourceCount": 5,
+  "challenges": {
+   "tigers-mini": {
+    "at": "The centre's way in and out, Tigers Road",
+    "sources": 3
+   },
+   "cumberland-emerge": {
+    "at": "Cumberland Road and Dorset Avenue (end of Cumberland Road)",
+    "sources": 1
+   },
+   "dorset-emerge": {
+    "at": "Dorset Avenue and Gloucester Crescent (end of Dorset Avenue)",
+    "sources": 1
+   },
+   "stonesby-crossing": {
+    "at": "Trenant Road and Stonesby Avenue mini-roundabout",
+    "sources": 1
+   },
+   "trenant-mini": {
+    "at": "Trenant Road mini-roundabout (Saffron Lane)",
+    "sources": 1
+   },
+   "centre-right": {
+    "at": "The centre's way in and out, Tigers Road",
+    "sources": 3
    }
   }
  }
