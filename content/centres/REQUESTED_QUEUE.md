@@ -36,7 +36,7 @@ Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the 
 | 4 | Chadderton | 1 | 1 | 5 | 12454 | built 10 Dec, reworked 11 Dec, on staging |
 | 5 | Stafford | 1 | 1 | 3 | 3783 | built (9 December), live 10 December |
 | 6 | Leicester (Wigston) | 1 | 1 | 4 | 16361 | built (12 December 2026) |
-| 7 | Aylesbury | 1 | 1 | 4 | 5864 | building (11 December) |
+| 7 | Aylesbury | 1 | 1 | 4 | 5864 | built (11 December 2026) |
 | 8 | Chichester | 1 | 0 | 9 | 5295 | building (11 December) |
 | 9 | Kings Lynn | 1 | 0 | 8 | 7405 | building (11 December) |
 | 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | building (11 December) |
