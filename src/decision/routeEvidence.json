@@ -762,9 +762,10 @@
   ]
  },
  "bedford-2": {
-  "share": 0.67,
-  "known": 3,
+  "share": 0.83,
+  "known": 4,
   "challenges": [
+   "leave-test-centre",
    "a600-roundabout",
    "manton-crossing",
    "test-centre-lights"

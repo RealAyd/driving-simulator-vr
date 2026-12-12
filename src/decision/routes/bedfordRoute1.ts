@@ -56,7 +56,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'bedford-route-1',
   briefing:'Bedford, Brickhill Drive and Turner Way: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   // In the car park at the centre's map pin, on its one-way aisle, facing the way out.
-  start:{x:-359,z:325.5,headingDeg:243},
+  start:{x:-372.4,z:332.3,headingDeg:243},
   // Along the car park's aisle, out to Manton Lane's western arm, the Manton Lane lights, the Brickhill Drive lights,
   // Brickhill Drive north-east to the Kestrel Road mini-roundabout, Kestrel Road north, Curlew Crescent west and south,
   // Brickhill Drive south-west, Gainsborough Rise, Turner Way west, Manton Lane north-east through the Brickhill Drive
@@ -82,7 +82,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Leaving the test centre, right at the traffic lights',
       where:'The way out of the test centre at the Manton Lane lights, right on to Manton Lane',
       instruction:'When you\'re ready, drive out of the test centre and turn right, please.',
-      instructAt:p(-359,325.5),
+      instructAt:p(-372.4,332.3),
       starts:[],
       lights:p(-284,282.1),
       endAt:p(-271.7,302.7),
@@ -254,7 +254,8 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, left turn',
       where:'Brickhill Drive at the Kestrel Road mini-roundabout, left into Kestrel Road',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(316.3,-210.6),
+      // (Given 170 m out, so Kestrel Road is kept clear of other traffic in good time.)
+      instructAt:p(236.9,-185.9),
       // (Set going as the car comes along Whitegate Lane, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'mini-car',at:p(287.2,-203.5),delay:0}],
       endAt:p(393.1,-273.8),
