@@ -78,6 +78,7 @@ import {TOLWORTH_ROUTE_2} from './tolworthRoute2';
 import {CHADDERTON_ROUTE_1} from './chaddertonRoute1';
 import {CHADDERTON_ROUTE_2} from './chaddertonRoute2';
 import {HULL_ROUTE_1} from './hullRoute1';
+import {HULL_ROUTE_2} from './hullRoute2';
 
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,
@@ -119,4 +120,4 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   STAFFORD_ROUTE_1,STAFFORD_ROUTE_2,
   TOLWORTH_ROUTE_1,TOLWORTH_ROUTE_2,
   CHADDERTON_ROUTE_1,CHADDERTON_ROUTE_2,
-  HULL_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);
+  HULL_ROUTE_1,HULL_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
