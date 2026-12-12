@@ -174,7 +174,9 @@ spacing met; mix note: no emerging right or pull-up and move-off (route 1 has th
 
 ### Drives
 
-DRIVES-2
+`CENTRE=chichester ROUTES=chichester-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=3600000`:
+6 of 6 passed (12 December, 2234 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Examiner sentences
 

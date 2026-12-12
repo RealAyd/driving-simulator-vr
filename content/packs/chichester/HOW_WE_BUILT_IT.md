@@ -88,6 +88,13 @@ What the drives changed on route 1 (each a fix to the route's own file, none to 
   circle round that point.
 - **Route 1's pull-up** is moved 0.5 m to the kerb over its last 20 m.
 
+What the drives changed on route 2:
+
+- **The crossings' pauses** (Longacres Way, the Oving Road lights) are 5 m short of the signal stop line, where the car
+  stands at red; a pause past that point was never reached and the drive ran out of time.
+- **The silver car at the test centre turn** (challenge 8) eases 0.7 m towards its kerb over its last 70 m, so it passes
+  the car waiting to turn right with room; eased only there, its start stays clear of a parked car.
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), which bays tests use confirmed on
