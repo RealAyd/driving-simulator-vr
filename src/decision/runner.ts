@@ -3,6 +3,7 @@ import type {Controls,VehicleParams} from '../vehicle/kinematics';
 import {SteeringAssist} from '../vehicle/steeringAssist';
 import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
+import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
@@ -224,9 +225,10 @@ export class DecisionRunner{
 
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene){
     this.assist=new SteeringAssist(path,params);
+    for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
   }
 
-  /** Path metres of a route point (cached). */
+  /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
   private s(p:Vec2):number{let v=this.at.get(p);if(v===undefined){v=along(this.path,p);this.at.set(p,v)}return v}
 
   get state(){return this.phase}
