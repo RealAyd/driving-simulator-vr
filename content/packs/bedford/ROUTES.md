@@ -79,14 +79,14 @@ challenge (route 2 drives one, from Shakespeare Road into Byron Crescent): *to a
 **Known junctions** (rule 3): 3 of 8 by the checker: the lights on the way out (1), the Kestrel Road mini-roundabout (4)
 and the Brickhill Drive lights (8).
 
-**Overlap** (rule 3): 51% of 3.4 km on confirmed or likely roads (Brickhill Drive 1.27 km, Manton Lane 0.44 km). Not named
+**Overlap** (rule 3): 50% (just over half) of 3.4 km on confirmed or likely roads (Brickhill Drive 1.27 km, Manton Lane 0.44 km). Not named
 by any source: Curlew Crescent 0.61 km, Gainsborough Rise 0.40 km, Turner Way 0.30 km, Kestrel Road 0.24 km, the car park.
 The estate roads are the only way to turn round and come back for emerging and side-road challenges near the centre: the
 planner does not take Manton Lane straight on past Turner Way.
 
 ### Checker
 
-`node tools/centres/check_route.mjs bedford-1`: 3.4 km, 51% on confirmed or likely roads, 3 of 8 at known junctions,
+`node tools/centres/check_route.mjs bedford-1`: 3.4 km, 50% on confirmed or likely roads (just over half), 3 of 8 at known junctions,
 spacing met; one note: no large roundabout, emerging left, right turn or crossing (route 2 has all but the right turn).
 
 ### Choices
@@ -107,7 +107,7 @@ spacing met; one note: no large roundabout, emerging left, right turn or crossin
 ### Drives
 
 `CENTRE=bedford ROUTES=bedford-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-6 of 6 passed (12 December, 294 s): the rules; the path and every actor clear of the parked cars; driven with the right
+6 of 6 passed (12 December, 294 s; again at 183 s after the start moved 15 m along the aisle and the mini-roundabout's instruction came 80 m earlier): the rules; the path and every actor clear of the parked cars; driven with the right
 answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Earlier runs failed on: the car taking the
 way back for its own after moving off (the pull-up moved); the drive ending on the car park's footway (the end moved
 along the aisle); a car waiting in the middle of the Curlew Crescent junction for the blue car (the circle there kept to
