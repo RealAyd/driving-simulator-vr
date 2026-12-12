@@ -3,15 +3,15 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BRUNEL_CAR,CHURCHILL_CAR,GRIFFIN_CAR,OXFORD_CAR,VAN} from './aylesburyRoute2Paths';
+import {BRUNEL_CAR,GRIFFIN_CAR,GRIFFIN_RET_CAR,OXFORD_CAR,THAME_CAR,VAN} from './aylesburyRoute2Paths';
 
 /**
  * Aylesbury, Coldharbour Way and Oxford Road: eight challenges from the test centre at Bell Business Park, Smeaton Close:
  * left out of Smeaton Close's arm on to Brunel Road, the third exit at the Griffin Lane roundabout, pulling up and moving
- * off on Coldharbour Way, left into Fowler Road at the Oxford Road lights with someone crossing, right on to Oxford Road at
- * the same lights from Fowler Road across oncoming traffic, the second exit at the Oxford Road roundabout back on to
- * Coldharbour Way, and right from Brunel Road into Smeaton Close's arm. Chosen from the map and the published evidence
- * (content/packs/aylesbury/ROUTES.md). Scene aylesbury-route-2 (OpenStreetMap). A practice route, not a confirmed test route.
+ * off on Coldharbour Way, all the way round the Thame Road South roundabout on Oxford Road, the second exit at the Oxford
+ * Road roundabout back on to Coldharbour Way, the first exit at the Griffin Lane roundabout coming back, and right from
+ * Brunel Road into Smeaton Close's arm. Chosen from the map and the published evidence (content/packs/aylesbury/ROUTES.md).
+ * Scene aylesbury-route-2 (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
 const p=(x:number,z:number):Vec2=>({x,z});
@@ -36,16 +36,17 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the planting on the island hides the traffic coming round from Coldharbour Way south until there.)
   'griffin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-170.4,-396.7)},when:{actor:'griffin-car',at:p(-160.9,-377.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Griffin Lane roundabout, in the right-hand lane.'}},
-  'fowler-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(418.8,375.2)},lights:'red',when:{actor:'oxford-pedestrian',at:p(447.2,351.1)},frame:{yaw:0,pitch:52,shift:-6},
-    state:'On Oxford Road, the lights ahead at red, in the left-hand lane.'}},
-  // (Where the car waits: in the middle of the crossroads, with the oncoming car in view.)
-  'fowler-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(474.3,332.4)},when:{actor:'churchill-car',at:p(498.4,363.2)},frame:{yaw:0,pitch:32,shift:-4},
-    state:'Waiting in the middle of the crossroads to turn right on to Oxford Road.'}},
+  // (At the line: the planting on the island hides the traffic coming round from Ellen Road until there.)
+  'thame-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(175.8,659.6)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:40,shift:-4},
+    state:'At the give way line of the Thame Road South roundabout, in the right-hand lane.'}},
   // (At the line: the planting on the island hides the traffic coming round from Coldharbour Way until there.)
-  'oxford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(38.0,778.3)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:40,shift:-4},
+  'oxford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(38.3,777.8)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Oxford Road roundabout, in the right-hand lane.'}},
+  // (At the line: the planting on the island hides the traffic coming round from Griffin Lane until there.)
+  'griffin-return':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-152.6,-366.1)},when:{actor:'griffin-ret-car',at:p(-140,-373.7)},frame:{yaw:-50,pitch:40,shift:-4},
+    state:'At the give way line of the Griffin Lane roundabout.'}},
   // (In the road: waiting to turn, with the oncoming car in view.)
-  'smeaton-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-631.1,-677.0)},when:{actor:'brunel-oncoming',at:p(-659.1,-701.1)},frame:{yaw:0,pitch:32,shift:-4},
+  'smeaton-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-632.2,-677.9)},when:{actor:'brunel-oncoming',at:p(-659.1,-701.1)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Brunel Road to turn right into Smeaton Close.'}}
 };
 
@@ -58,20 +59,20 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // The business park's service way, Smeaton Close to its arm, the arm to Brunel Road, Brunel Road south-east to the
   // Coldharbour Way roundabout, Coldharbour Way east and south through the Trenchard Street, Griffin Lane, Keen Close,
   // Great Meadow Way and Prestwold Way roundabouts to the Oxford Road roundabout, Oxford Road (the A418) north-east to
-  // the Fowler Road lights, Fowler Road west, Rowland Way round and back to Fowler Road, across the lights and right on
-  // to Oxford Road, back to the Oxford Road roundabout, Coldharbour Way north to Brunel Road, Brunel Road north-west,
-  // the arm into Smeaton Close, and the service way.
-  through:pts([[-607.0,-748.6],[-618.8,-729.5],[-626.2,-670.7],[-468.7,-512.2],[-259.6,-419.8],[-144.7,-289.8],[-219.6,-19.8],[-119.7,570.2],[120.0,700.2],[359.8,288.2],[229.9,210.2],[-119.7,570.2],[-219.6,-19.8],[-259.6,-419.8],[-468.7,-512.2],[-581.9,-643.9],[-618.8,-729.5],[-666.8,-774.2]]),
+  // the Thame Road South roundabout, all the way round it and back, Coldharbour Way north to Brunel Road, Brunel Road
+  // north-west, the arm into Smeaton Close, and the service way.
+  through:pts([[-607.0,-748.6],[-618.8,-729.5],[-626.2,-670.7],[-468.7,-512.2],[-259.6,-419.8],[-144.7,-289.8],[-219.6,-19.8],[-119.7,570.2],[120.0,700.2],[185.8,659.6],[-119.7,570.2],[-219.6,-19.8],[-259.6,-419.8],[-468.7,-512.2],[-581.9,-643.9],[-618.8,-729.5],[-666.8,-774.2]]),
   actors:[
     {id:'brunel-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BRUNEL_CAR)},
     // (Shown waiting at Coldharbour Way south's give way line, then pulling out round the roundabout.)
     {id:'griffin-car',name:'yellow car',colour:'#eab308',speed:8,waits:true,path:pts(GRIFFIN_CAR)},
     // Along Coldharbour Way from behind the car at the kerb, out round it, and on south.
     {id:'van',name:'white van',colour:'#f3f4f6',speed:9,path:pts(VAN)},
-    // On the crossing over Oxford Road at the Fowler Road lights, from the pavement on the car's left to the island.
-    {id:'oxford-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[445.3,348.7],[446.5,350.3],[447.2,351.1],[448.4,352.6],[449.7,354.2],[450.6,355.3],[451.5,356.5]])},
-    {id:'churchill-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(CHURCHILL_CAR)},
+    // (Shown waiting at Ellen Road's give way line, then pulling out round the roundabout.)
+    {id:'thame-car',name:'green car',colour:'#16a34a',speed:8,waits:true,path:pts(THAME_CAR)},
     {id:'oxford-car',name:'black car',colour:'#1f2328',speed:9,path:pts(OXFORD_CAR)},
+    // (Shown waiting at Griffin Lane's give way line, then pulling out round the roundabout.)
+    {id:'griffin-ret-car',name:'blue car',colour:'#2563eb',speed:8,waits:true,path:pts(GRIFFIN_RET_CAR)},
     {id:'brunel-oncoming',name:'red car',colour:'#dc2626',speed:9,path:pts(BRUNEL_CAR)}
   ],
   challenges:[
@@ -326,149 +327,69 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'fowler-lights',
-      turn:'left',
-      title:'Traffic lights, left turn, pedestrian crossing',
-      where:'Oxford Road at the Fowler Road and Churchill Avenue lights, left into Fowler Road',
-      instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(358.6,419.5),
-      // (Set going as the car comes close, so they step out as it arrives, whatever held it up on the way.)
-      starts:[{actor:'oxford-pedestrian',at:p(418.8,375.2),delay:0}],
-      // (The whole set held green but for the crossing's red: the crossing is mapped as part of the junction's set.)
-      lights:p(444.4,356.3),lightsAll:true,
-      endAt:p(449.5,325.1),
-      // (Kept to until the car is back on Fowler Road: with traffic, cars met it face to face on Rowland Way, a narrow
-      // residential loop, and touched it.)
-      quietUntil:p(397.1,308.4),
-      // The crossing, the approach to it, and Fowler Road past the lights; and Rowland Way all the way round.
-      quiet:[{x:448,z:353,radius:18},{x:425,z:370,radius:18},{x:452,z:328,radius:18},{x:279.0,z:255.5,radius:45},{x:217.9,z:204.1,radius:45},{x:158.2,z:178.3,radius:45},{x:104.1,z:237.1,radius:45},{x:53.7,z:299.1,radius:45},{x:9.7,z:364.8,radius:45},{x:18.1,z:443.1,radius:45},{x:63.5,z:506.7,radius:45},{x:141.2,z:514.8,radius:45},{x:197.0,z:459.8,radius:45},{x:256.8,z:407.5,radius:45},{x:328.9,z:374.1,radius:45},{x:374.9,z:310.1,radius:45}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(418.8,375.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 30 mph, in the left-hand lane.'},
-        line:{pause:{kind:'stop',at:p(439.3,358.4)},lights:'red',when:{actor:'oxford-pedestrian',at:p(447.2,351.1)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(439.3,358.4)},lights:'red',when:{actor:'oxford-pedestrian',at:p(451.5,356.5)},frame:{yaw:-10,pitch:30},
-          state:'Still at the lights.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','slow-down','speed-up'],
-          neutral:['mirror-right'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach, so the drivers behind and the people waiting to cross know where you are going.'}},
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
-          ],
-          accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, signal left, then slow down: the lights were red, with someone crossing.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
-          neutral:['look-right','look-left','mirror-interior'],
-          rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','mirror-left','give-way','go'],
-          neutral:['mirror-interior','look-right'],
-          rules:[
-            {kind:'required',id:'check-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look into Fowler Road',
-              message:'Green means go only if the way is clear. Look left, into Fowler Road and its crossing, for anyone still crossing before you turn.'}},
-            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
-              message:'Check the left mirror before you turn: a cyclist can come up on your left at the lights.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossings were clear: this was the time to go.'}}
-          ],
-          accepted:[['mirror-left','look-left','go'],['look-left','mirror-left','go'],['look-right','mirror-left','look-left','go']],
-          next:{go:'done'},
-          explain:'Left mirror and a look into Fowler Road, then go: the lights were green and the pedestrian was across.'
-        }
-      ]
-    },
-    {
-      id:'fowler-right',
+      id:'thame-roundabout',
       turn:'right',
-      title:'Traffic lights, right turn across oncoming traffic',
-      where:'Fowler Road at the Oxford Road lights, right on to Oxford Road',
-      instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(397.1,308.4),
-      // (Set going as the car comes along Fowler Road, so it is there whatever held the car up on the way.)
-      starts:[{actor:'churchill-car',at:p(397.1,308.4),delay:0}],
-      lights:p(459.7,322.1),
-      endAt:p(460.5,356.2),
-      // (Kept to until the car is near the Oxford Road roundabout: with traffic, a car backing up for the car on Oxford
-      // Road held it up for 36 s before the Thame Road South roundabout.)
-      quietUntil:p(72.3,738.2),
-      // The crossroads, Churchill Avenue, where the silver car comes from, and Fowler Road, where it goes; and Oxford
-      // Road back to the Coldharbour Way roundabout.
-      quiet:[{x:470,z:338,radius:22},{x:512,z:370,radius:26},{x:440,z:318,radius:16},{x:435.6,z:372.8,radius:35},{x:360.7,z:422.4,radius:35},{x:285.8,z:472.4,radius:35},{x:212.9,z:524.8,radius:35},{x:179.6,z:604.5,radius:35},{x:223.3,z:669.0,radius:35},{x:138.6,z:693.5,radius:35},{x:64.3,z:744.1,radius:35},{x:206,z:654,radius:30}],
+      title:'Roundabout, all the way round (fourth exit)',
+      where:'Oxford Road at the Thame Road South roundabout, fourth exit, back along Oxford Road',
+      instruction:'At the roundabout, take the fourth exit, that\'s to the right.',
+      instructAt:p(120.3,702.7),
+      // (Set going at the direction, waiting at its give way line and paced to pull out as the car reaches its own.)
+      starts:[{actor:'thame-car',at:p(120.3,702.7),delay:0}],
+      endAt:p(179.8,680.5),
+      // The entry, the roundabout, Ellen Road, where the green car comes from, and Oxford Road north, where it goes.
+      quiet:[{x:206,z:654,radius:32},{x:240,z:700,radius:24},{x:180,z:610,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(426.6,313.6)},frame:{yaw:0,pitch:20},state:'On Fowler Road, the lights ahead at green.'},
-        centre:{pause:{kind:'stop',at:p(474.3,332.4)},when:{actor:'churchill-car',at:p(498.4,363.2)},frame:{yaw:0,pitch:32},
-          state:'Waiting in the middle of the crossroads to turn right.'},
-        clear:{pause:{kind:'stop',at:p(474.3,332.4)},when:{actor:'churchill-car',at:p(437,317)},frame:{yaw:-40,pitch:32},
-          state:'Still waiting to turn right.'}
+        approach:{pause:{kind:'moving',at:p(158.6,675.5)},frame:{yaw:0,pitch:22},state:'On Oxford Road, the roundabout ahead, in the right-hand lane.'},
+        line:{pause:{kind:'stop',at:p(175.8,659.6)},when:{actor:'thame-car',at:p(199.4,676)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(175.8,659.6)},when:{actor:'thame-car',at:p(182.4,641.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','position-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
           neutral:['mirror-left'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time so the drivers behind and coming the other way know you are turning.'}},
-            {kind:'before',id:'signal-before-position',action:'position-right',needs:['signal-right'],fault:{level:'minor',heading:'Signals - timed',title:'Moved over before signalling',
-              message:'Mirrors, signal, then position: signal before you move over.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the fourth exit',
+              message:'Signal right on the way in: going all the way round, your exit is well past 12 o\'clock.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A left signal says you are taking the first exit, Oxford Road north: everyone round you would be misled.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, then signal right.'
+          next:{then:'line'},
+          explain:'Interior and right mirrors, then signal right: going all the way round, the fourth exit is past 12 o\'clock.'
         },
         {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
           rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The silver car coming across from Churchill Avenue towards you had the same green light, and turning right you give way to it. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights means only "I am here". Others may read it as an invitation, and nobody should act on it.'}}
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the green car',
+              message:'The green car coming round the roundabout from Ellen Road, on your right, was close, crossing your way in. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the green car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the green car\'s way.'}}
           ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the silver car coming across from Churchill Avenue has priority over you turning right.'
+          explain:'Give way: the green car coming round from Ellen Road, on your right, was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['mirror-right'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Oxford Road',
-              message:'Before you turn, look right along Oxford Road, the way you are turning into: someone may be crossing it at the lights.'}},
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the green car went by. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The silver car had gone by into Fowler Road and nothing more was coming: this was the time to turn.'}}
+              message:'The green car had gone off on Oxford Road north and nothing more was coming round: this was the time to go.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go'],['look-right','look-left','go']],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right along Oxford Road, then go: the silver car had gone by.'
+          explain:'Look right again, then go: the green car had gone off on Oxford Road north. Keep the right signal on until you pass Ellen Road, the exit before yours.'
         }
       ]
     },
@@ -478,21 +399,17 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, right turn (second exit)',
       where:'Oxford Road at the Coldharbour Way roundabout, second exit, Coldharbour Way',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(72.3,738.2),
+      instructAt:p(72.8,737.8),
       // (Set going as the car comes down Oxford Road, so it comes round whatever held the car up on the way.)
-      starts:[{actor:'oxford-car',at:p(72.3,738.2),delay:0}],
+      starts:[{actor:'oxford-car',at:p(72.8,737.8),delay:0}],
       endAt:p(-12.5,783.1),
       // The entry, the roundabout's north and east sides, where the black car comes round from Coldharbour Way, that way
       // in, and Oxford Road south-west, where it goes.
-      // (Kept to until the last direction: with traffic, a bus and the car each waited for the other for 46 s on
-      // Coldharbour Way west of the Griffin Lane roundabout.)
-      quietUntil:p(-583.7,-643.5),
-      // And Coldharbour Way from the Griffin Lane roundabout west to the Trenchard Street roundabout.
-      quiet:[{x:11,z:792,radius:32},{x:-20,z:735,radius:26},{x:-35,z:842,radius:18},{x:-150,z:-388,radius:28},{x:-200,z:-395,radius:24},{x:-260,z:-412,radius:24},{x:-320,z:-428,radius:22}],
+      quiet:[{x:11,z:792,radius:32},{x:-20,z:735,radius:26},{x:-35,z:842,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(51.2,759.1)},frame:{yaw:0,pitch:22},state:'On Oxford Road, the roundabout ahead, in the right-hand lane.'},
-        line:{pause:{kind:'stop',at:p(38.0,778.3)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(38.0,778.3)},when:{actor:'oxford-car',at:p(-34.6,842.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(51.6,758.7)},frame:{yaw:0,pitch:22},state:'On Oxford Road, the roundabout ahead, in the right-hand lane.'},
+        line:{pause:{kind:'stop',at:p(38.3,777.8)},when:{actor:'oxford-car',at:p(22,771.2)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(38.3,777.8)},when:{actor:'oxford-car',at:p(-34.6,842.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -545,15 +462,85 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
+      id:'griffin-return',
+      turn:'left',
+      title:'Roundabout, left turn (first exit)',
+      where:'Coldharbour Way at the Griffin Lane roundabout, from the south, first exit, Coldharbour Way west',
+      instruction:'At the roundabout, take the first exit, please.',
+      instructAt:p(-134.9,-298.5),
+      // (Set going at the direction, waiting at its give way line and paced to pull out as the car reaches its own.)
+      starts:[{actor:'griffin-ret-car',at:p(-134.9,-298.5),delay:0}],
+      endAt:p(-182.0,-387.2),
+      // (Kept to until the last direction: with traffic, a bus and the car each waited for the other for 46 s on
+      // Coldharbour Way west of the Griffin Lane roundabout.)
+      quietUntil:p(-584.9,-644.3),
+      // The entry, the roundabout, Griffin Lane, where the blue car comes from, and Coldharbour Way west, where it and the
+      // car go, to the Trenchard Street roundabout.
+      quiet:[{x:-150,z:-388,radius:28},{x:-112,z:-395,radius:20},{x:-200,z:-395,radius:24},{x:-260,z:-412,radius:24},{x:-320,z:-428,radius:22}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-143.1,-344.8)},frame:{yaw:0,pitch:22},state:'On Coldharbour Way, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-152.6,-366.1)},when:{actor:'griffin-ret-car',at:p(-140,-373.7)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-152.6,-366.1)},when:{actor:'griffin-ret-car',at:p(-173,-382.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-right'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
+              message:'Signal left on the way in: you are taking the first exit, Coldharbour Way west.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
+          ],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'line'},
+          explain:'Interior and left mirrors, then signal left: the first exit.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
+              message:'The blue car coming round the roundabout from Griffin Lane, on your right, was close, crossing your way in. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
+              message:'The view right was already clear: creeping forward only puts the front of the car into the blue car\'s way.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the blue car coming round from Griffin Lane, on your right, was close.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The blue car had gone off along Coldharbour Way ahead of you and nothing more was coming round: this was the time to go.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go: the blue car had gone off along Coldharbour Way ahead of you.'
+        }
+      ]
+    },
+    {
       id:'smeaton-right',
       turn:'right',
       title:'Right turn across oncoming traffic',
       where:'Brunel Road, right into Smeaton Close\'s arm',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-583.7,-643.5),
+      instructAt:p(-584.9,-644.3),
       // (Set going as the car comes up Brunel Road, so it is there whatever held the car up on the way.)
-      starts:[{actor:'brunel-oncoming',at:p(-583.7,-643.5),delay:0}],
-      endAt:p(-633.5,-706.5),
+      starts:[{actor:'brunel-oncoming',at:p(-584.9,-644.3),delay:0}],
+      endAt:p(-632.8,-707.7),
       // The mouth of the arm, Brunel Road ahead, where the red car comes from, and behind the car, where it goes.
       // (Kept to until the end: with traffic, a car went into the dead end of Smeaton Close and stood in the car's way.)
       quietUntil:p(-673.2,-769.6),
@@ -561,10 +548,10 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // arm and Smeaton Close to its end.
       quiet:[{x:-640,z:-690,radius:16},{x:-668,z:-708,radius:24},{x:-612,z:-662,radius:22},{x:-621.3,z:-728.3,radius:20},{x:-605.5,z:-753.8,radius:20},{x:-604.7,z:-777.7,radius:20},{x:-627.8,z:-796.8,radius:20},{x:-651.5,z:-790.2,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-612.5,-663.4)},frame:{yaw:0,pitch:20},state:'On Brunel Road, Smeaton Close ahead on the right.'},
-        centre:{pause:{kind:'stop',at:p(-631.1,-677.0)},when:{actor:'brunel-oncoming',at:p(-659.1,-701.1)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-613.7,-664.3)},frame:{yaw:0,pitch:20},state:'On Brunel Road, Smeaton Close ahead on the right.'},
+        centre:{pause:{kind:'stop',at:p(-632.2,-677.9)},when:{actor:'brunel-oncoming',at:p(-659.1,-701.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Smeaton Close.'},
-        clear:{pause:{kind:'stop',at:p(-631.1,-677.0)},when:{actor:'brunel-oncoming',at:p(-608.9,-664.4)},frame:{yaw:-40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-632.2,-677.9)},when:{actor:'brunel-oncoming',at:p(-608.9,-664.4)},frame:{yaw:-40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
