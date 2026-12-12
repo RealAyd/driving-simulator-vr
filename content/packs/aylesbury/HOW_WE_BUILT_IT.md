@@ -29,8 +29,10 @@ only.
 - **Route 1** goes north and east on the roads the recorded tests use most: Brunel Road, Rabans Lane and the A41 to the
   Haydon Road roundabout, round it, and back by Griffin Lane, Coldharbour Way and the Brunel Road roundabout (3.9 km, 98%
   on the evidence's roads, 4 of 8 at known junctions).
-- **Route 2** goes south down Coldharbour Way, end to end, to Oxford Road and the Churchill Avenue lights, turns round by
-  Fowler Road and Rowland Way, and comes back up Coldharbour Way (7.1 km, 75%, 6 of 8).
+- **Route 2** goes south down Coldharbour Way, end to end, to Oxford Road, turns round by going all the way round the
+  Thame Road South roundabout, and comes back up Coldharbour Way (4.9 km, 90%, 5 of 8). The first build (7.1 km) went on
+  to the Churchill Avenue lights and turned round by Fowler Road and Rowland Way, roads no source names: 75%, under the
+  80% the owner asked for on 12 December, so it was reworked.
 
 What the map changed:
 
@@ -40,8 +42,8 @@ What the map changed:
   southbound piece into the Coldharbour Way roundabout (way 46625001) and the A418, Oxford Road (40 short one-way pieces,
   mapped by number only), are named in `osm-patches.json`, each with its reason. Without them nothing could go south down
   Brunel Road into the roundabout, and the A418 could not be driven at all.
-- **The planner never drives straight back into a street it has just left**, so route 2 cannot go into Churchill Avenue
-  and come out again; it turns round by Fowler Road and Rowland Way and comes back to the same lights.
+- **The planner never drives straight back into a street it has just left**, so route 2 cannot go out and back on one
+  street; it turns round by going all the way round a roundabout on Oxford Road, which keeps it on the same road.
 - **The Haydon Road roundabout's left slip** (Gatehouse Road to Bicester Road west) and **the Oxford Road roundabout's
   bus exit** are on the map and not driven; exits are counted as on the road (`ROUTES.md`).
 
@@ -89,11 +91,10 @@ and cut to length. Things to know here:
 | Route 1: at the crossing on Bicester Road the car stopped at the red light 1.4 m short of the stop point set for it, so the drive waited there for good | The stop point moved back to where the car stops (5.5 m before the stop line); the same on route 2's lights |
 | Route 1 (first build): out of the Trenchard Street roundabout into Smeaton Close the car clipped the bollard on the island at Smeaton Close's mouth; moved left, it touched the kerb on the other side; moved right, the bollard again | The route comes back by the Brunel Road roundabout and Smeaton Close's arm instead (challenge 8 now there) |
 | Route 1 (first build): the blue car coming round the Trenchard Street roundabout passed 1.8 m from the car waiting at the line | Gone with that challenge |
-| Route 2, with traffic (patterns 4 and 14): cars met the car face to face on Rowland Way, a narrow residential loop, and touched it | Rowland Way kept clear of traffic until the car is back on Fowler Road (challenge 5's `quiet` and `quietUntil`) |
-| Route 2, with traffic: a car backing up for the car on Oxford Road held it up for 36 s before the Thame Road South roundabout | Oxford Road back to the Coldharbour Way roundabout kept clear (challenge 6's `quiet` and `quietUntil`) |
-| Route 2, with traffic (pattern 14): held up on Coldharbour Way, the car reached the Griffin Lane roundabout after the yellow car had passed its point | The yellow car shown waiting at Coldharbour Way south's give way line and pulling out, paced to the car (`waits`), and the roundabout's approaches kept clearer |
+| Route 2 (first build), with traffic (patterns 4 and 14): cars met the car face to face on Rowland Way, a narrow residential loop, and touched it; a car backing up on Oxford Road held it up for 36 s | Rowland Way and Oxford Road kept clear; gone with the rework (the turn round is now the Thame Road South roundabout) |
+| Route 2, with traffic (pattern 14): held up on Coldharbour Way, the car reached the Griffin Lane roundabout after the yellow car had passed its point | The yellow car shown waiting at Coldharbour Way south's give way line and pulling out, paced to the car (`waits`), and the roundabout's approaches kept clearer; the cars at the Thame Road South roundabout and coming back at the Griffin Lane roundabout the same |
 | Route 2, with traffic (pattern 14): a car standing by the Keen Close roundabout touched the car going by | Coldharbour Way through the Keen Close roundabout kept clear until the pull-up (challenge 2's `quiet` and `quietUntil`) |
-| Route 2, with traffic (pattern 14): coming back, a bus and the car each waited for the other for 46 s west of the Griffin Lane roundabout | Coldharbour Way from there to the Trenchard Street roundabout kept clear until the last direction (challenge 7's `quiet` and `quietUntil`) |
+| Route 2, with traffic (pattern 14): coming back, a bus and the car each waited for the other for 46 s west of the Griffin Lane roundabout | Coldharbour Way from there to the Trenchard Street roundabout kept clear until the last direction (the Griffin Lane roundabout challenge's `quiet` and `quietUntil`) |
 | Route 2, with traffic (pattern 4): a car went into the dead end of Smeaton Close and stood in the car's way 46 m from the end | The arm and Smeaton Close kept clear to the end (challenge 8's `quiet` and `quietUntil`) |
 
 ## Still to do
