@@ -89,9 +89,10 @@ right turn across oncoming traffic (8) and the pull-up and move-off pair (3, 4).
 emerging left, which route 2 has (the Air Street mini-roundabout; left out of Reservoir Road on to Clough Road). None of
 the minis named (Bank Side and Innovation Drive, Laburnum Avenue) lies on route 1's roads.
 
-**Known junctions** (rule 3): 3 of 8 by the checker: the way out of the centre (1), the Ferry Lane roundabout (2) and
-the Reservoir Road and Clough Road junction (8). The Sutton Road roundabout (7) is named by three sources too, but it is
-large (65 m reach) and the checker measures 60 m from its middle, so it does not count it: 4 of 8 by our reading.
+**Known junctions** (rule 3): 4 of 8 by the checker: the way out of the centre (1), the Ferry Lane roundabout (2), the
+Sutton Road roundabout (7) and the Reservoir Road and Clough Road junction (8). The Sutton Road roundabout is large (65 m
+reach) and the checker measures 60 m from its middle: challenge 7 now ends as the car leaves the roundabout (58 m from
+its middle), with other traffic kept out on to Holwell Road as before (`quietUntil`).
 
 **Overlap** (rule 3): 87% of 4.6 km on confirmed or likely roads (Leads Road 0.89 km, Sutton Road 0.81 km, Holwell Road
 0.79 km, Stoneferry Road 0.60 km, Ferry Lane 0.43 km, Reservoir Road 0.26 km, Clough Road 0.25 km). Not named by any
@@ -99,7 +100,7 @@ source: the roundabouts' own pieces and the centre's access road.
 
 ### Checker
 
-`node tools/centres/check_route.mjs hull-1`: 4.6 km, 87% on confirmed or likely roads, 3 of 8 at known junctions, spacing
+`node tools/centres/check_route.mjs hull-1`: 4.6 km, 87% on confirmed or likely roads, 4 of 8 at known junctions, spacing
 met; one note: no mini-roundabout or emerging left (route 2 has both).
 
 ### Choices
@@ -124,7 +125,7 @@ met; one note: no mini-roundabout or emerging left (route 2 has both).
 ### Drives
 
 `CENTRE=hull ROUTES=hull-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-6 of 6 passed (11 December, 290 s): the rules; the path and every actor clear of the parked cars; driven with the right
+6 of 6 passed (11 December, 290 s; again on 12 December, 290 s, with challenge 7 ending as the car leaves the roundabout): the rules; the path and every actor clear of the parked cars; driven with the right
 answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. (The first run failed pattern 14 once: a car
 in the Sutton Road junction at the approach pause; the approach decision was moved 35 m back and the set held green.)
 

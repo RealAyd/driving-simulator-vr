@@ -174,6 +174,34 @@ answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. (T
 waiting at the red beside the car, in the roundabout entry's right-hand lane, was inside the entry's circle; the circle
 moved past the stop line.)
 
+## Below the evidence bar (owner's decision)
+
+The bar for routes built from 12 December 2026 (owner's review standard, point 7) is 80% of the length on confirmed or
+likely roads and 4 of 8 challenges at known junctions. Both Bedford routes are below it: route 1 50% and 3 of 8, route 2
+67% and 3 of 8. The sources were assessed again on 12 December: routepov.com names eight roads (Manton Lane, Clapham
+Road, Brickhill Drive, Kimbolton Road, Cauldwell Street, Midland Road, Prebend Street, Shakespeare Road), the only route
+lists online are the old Bushmead Avenue site's, fskdriving has no Bedford page, and YouTube gives titles and chapter
+lines only. Near the centre, that leaves four named roads (Manton Lane, Brickhill Drive, Clapham Road, Shakespeare Road)
+and five named junctions (the lights at the western arm, the Brickhill Drive lights, the Kestrel Road mini-roundabout, the
+Manton Lane roundabout, the Clapham Bypass roundabout).
+
+Why the bar cannot be met as things stand:
+
+- **Turning round.** The planner makes no U-turns, so a route goes out along one road and comes back by another. Along
+  Brickhill Drive every way back uses at least 650 m of roads no source names: Goldcrest Way and Eagle Gardens are dead
+  ends, the nearest loop is Mallard Hill and Robin Hill, and the one beyond is Kestrel Road, Plover Way and Curlew
+  Crescent (1.2 km). A route out along Brickhill Drive and back reaches about 72%; out to Kimbolton Road and back by Park
+  Avenue and Clapham Road, about 74%. Beyond the Manton Lane roundabout, Shakespeare Road and Clapham Road are joined by
+  a 250 m link (Cowper Road, Warwick Avenue and an unnamed road): route 2 rebuilt round that loop would reach about 85%.
+- **Known junctions.** The two sets of lights by the centre are one set on the map, and the Manton Lane signal crossing
+  is 150 m from the roundabout: with 300 m between challenges, a route can use at most three of the four named junctions
+  near Manton Lane unless it starts at the lights at the western arm, which route 1 already does (right turn). Route 2
+  could reach 4 of 8 only by starting with that same decision.
+
+Options for the owner: (a) rebuild route 2 round the Shakespeare Road and Clapham Road loop, starting with the right turn
+at the western arm's lights (about 85%, 4 of 8), and leave route 1 below the bar; (b) keep one Bedford route only (route
+2 rebuilt); (c) keep both routes as they are, below the bar.
+
 ## Examiner sentences
 
 New sentences (not yet recorded: the device speaks them until `node tools/voice/make_voice.mjs` is run with the speech

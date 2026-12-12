@@ -668,6 +668,45 @@
    "bend-emerge"
   ]
  },
+ "hull-1": {
+  "share": 0.87,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "ferry-lane-roundabout",
+   "sutton-roundabout",
+   "reservoir-right"
+  ]
+ },
+ "hull-2": {
+  "share": 0.95,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "air-street-mini",
+   "sculcoates-lights",
+   "clough-lights",
+   "reservoir-left"
+  ]
+ },
+ "bedford-1": {
+  "share": 0.5,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "kestrel-mini",
+   "brickhill-lights"
+  ]
+ },
+ "bedford-2": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "a600-roundabout",
+   "manton-crossing",
+   "test-centre-lights"
+  ]
+ },
  "leicester-wigston-1": {
   "share": 0.96,
   "known": 6,
