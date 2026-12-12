@@ -224,9 +224,14 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // (Set going as the car comes down Kings Weston Lane, so it comes round whatever held the car up on the way.)
       starts:[{actor:'ring-car',at:p(119.2,348.6),delay:0}],
       endAt:p(277.7,481.8),
+      // (And Kings Weston Lane's bend into Kings Weston Road, kept quiet until the car is round it: in traffic, a car
+      // coming the other way stood in the bend face to face with the car.)
+      quietUntil:p(768,1155.7),
       // The entry, the roundabout's west and north sides, where the green car comes round from Long Cross, Long Cross's
-      // way in from the south-west, Long Cross north-east, where it goes, and the car's way out along Kings Weston Lane.
-      quiet:[{x:222,z:432,radius:12},{x:226,z:452,radius:12},{x:205,z:470,radius:18},{x:243,z:446,radius:12},{x:258,z:430,radius:14},{x:262,z:466,radius:16}],
+      // way in from the south-west, Long Cross north-east, where it goes, and the car's way out along Kings Weston Lane;
+      // then the bend into Kings Weston Road.
+      quiet:[{x:222,z:432,radius:12},{x:226,z:452,radius:12},{x:205,z:470,radius:18},{x:243,z:446,radius:12},{x:258,z:430,radius:14},{x:262,z:466,radius:16},
+        {x:780,z:1122,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(205.6,416.5)},frame:{yaw:0,pitch:22},state:'On Kings Weston Lane, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(218.8,428.7)},when:{actor:'ring-car',at:p(226.5,452.6)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},
@@ -351,7 +356,10 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // (Set going as the car stops at the kerb, about 110 m behind it.)
       starts:[{actor:'cyclist',at:p(433.5,1329.6),delay:0}],
       endAt:p(393.7,1334.3),
-      quiet:[{x:433,z:1330,radius:40},{x:475,z:1324,radius:30}],
+      // (And The Green at Park Hill, kept quiet until the car is past it: in traffic, cars waiting to turn there stood
+      // across the car's way, one 0.23 m from it.)
+      quietUntil:p(-383.6,1585),
+      quiet:[{x:433,z:1330,radius:40},{x:475,z:1324,radius:30},{x:-344,z:1588,radius:20}],
       place:{
         check:{pause:{kind:'stop',at:p(433.5,1329.6)},when:{actor:'cyclist',at:p(450.1,1325.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
