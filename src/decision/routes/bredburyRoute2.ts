@@ -280,8 +280,11 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'crossing-pedestrian',at:p(-224.6,100.4),delay:0}],
       lights:p(-254.6,157),
       endAt:p(-270.3,189.3),
-      // The crossing, the approach to it, and Brinnington Road just past it.
-      quiet:[{x:-256,z:160,radius:26},{x:-236,z:122,radius:20},{x:-268,z:186,radius:14}],
+      // (And the left turn into Brindale Road, kept clear until the car is in it: in traffic, a car waiting to come out
+      // stood 0.29 m from the car turning in.)
+      quietUntil:p(-327,358.6),
+      // The crossing, the approach to it, and Brinnington Road just past it; then the mouth of Brindale Road.
+      quiet:[{x:-256,z:160,radius:26},{x:-236,z:122,radius:20},{x:-268,z:186,radius:14},{x:-370,z:316,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-238.2,127.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-251.4,154.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-254.4,160.2)},frame:{yaw:0,pitch:30},
@@ -406,11 +409,16 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car stops at the kerb, about 90 m behind it.)
       starts:[{actor:'cyclist',at:p(-209.5,456.6),delay:0}],
       endAt:p(-193.4,462.1),
-      quiet:[{x:-209,z:457,radius:30},{x:-240,z:446,radius:24}],
+      // (And Essex Road, narrow with cars parked along it, kept clear until the next direction: in traffic, a car coming
+      // down it met the car face to face, 0.15 m off.)
+      quietUntil:p(70.4,-89.8),
+      // The kerb, the stretch of Brindale Road behind it, and Essex Road all the way up.
+      quiet:[{x:-209,z:457,radius:30},{x:-240,z:446,radius:24},{x:-76,z:285,radius:30},{x:-60,z:215,radius:30},{x:-35,z:155,radius:30},
+        {x:-10,z:98,radius:30},{x:15,z:40,radius:30},{x:40,z:-15,radius:30},{x:60,z:-62,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-209.5,456.6)},when:{actor:'cyclist',at:p(-232.3,448.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-209.5,456.6)},when:{actor:'cyclist',at:p(-232.7,449.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-209.5,456.6)},when:{actor:'cyclist',at:p(-192.4,461)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-209.5,456.6)},when:{actor:'cyclist',at:p(-193.1,463.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
