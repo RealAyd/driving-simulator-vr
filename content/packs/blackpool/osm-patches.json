@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1314614851,
+  "k": "highway",
+  "v": "tertiary",
+  "why": "Amy Johnson Way between Sir Frank Whittle Way and its roundabout (way 1314614851, unclassified, lanes=2): the map gives it two lanes, but the scene builder draws no centre line on an unclassified road and parks cars along one kerb, which pushed the car's line to the crown of the road on the stretch every route drives both ways, out of and back into the business park. Built as a two-lane road with a centre line, as its lanes tag says. The class changes nothing else in the scene (speed limits are not mapped here)."
+ }
+]

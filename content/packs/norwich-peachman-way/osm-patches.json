@@ -1,0 +1,42 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 148687775,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The road from the Peachman Way roundabout west to the test centre's car park (way 148687775), next to the centre (way 616359306, 'DVSA Norwich Test Centre', 16a Peachman Way, NR7 0WE): unnamed on the map, named so the planner can turn into it and the car can start and finish there (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 54363831,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way way out from the test centre's road into the Peachman Way roundabout (way 54363831): unnamed on the map, named with the road it belongs to (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 54363830,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way way in from the Peachman Way roundabout to the test centre's road (way 54363830): unnamed on the map, named with the road it belongs to (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 233178190,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The aisle along the front of the test centre's car park (way 233178190), where the car starts: unnamed on the map, named so the planner can use it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1422406894,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The aisle at the west end of the test centre's car park (way 1422406894), where the drive finishes, clear of the aisle it starts on: unnamed on the map, named so the planner can take it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ }
+]

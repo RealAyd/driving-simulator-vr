@@ -1,0 +1,478 @@
+{
+ "centre": "Blackpool",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.77714,
+  "lon": -3.03477
+ },
+ "address_checked": "2026-12-11 (gov.uk)",
+ "address": "Unit 8, The Pavilions, Avroe Crescent, Blackpool FY4 2DP",
+ "address_note": "gov.uk's Find a driving test centre (searched for FY4 2DP on 11 December 2026) lists Blackpool at Unit 8, The Pavilions, Avroe Crescent, Blackpool FY4 2DP, for car, motorcycle module 2 and ADI part 3 tests, with a note that tests have been conducted from there since Wednesday 15 April 2026, and a map pin at 53.777230, -3.034648 (the position given, 53.77715, -3.03504, is 26 m away). OpenStreetMap does not name the unit; it maps The Pavilions (ways 303243255 and 303243209), the cul-de-sac off Avroe Crescent and Sir Frank Whittle Way on which the pin falls. routepov.com's 15 recorded test traces all start and finish on The Pavilions 13 m south-west of the pin (53.77714, -3.03477), between its bends into Avroe Crescent and Sir Frank Whittle Way: the routes start and finish there. Departure: north along The Pavilions into Avroe Crescent; return: Sir Frank Whittle Way and The Pavilions south. No street-level imagery could be viewed here; which unit, and where tests wait to leave, are to confirm on site.",
+ "moved_note": "Moved, before this build: MSA GB's post (13 April 2026) and gov.uk give the first day of testing at The Pavilions as 15 April 2026, after a temporary site at South Shore Lawn Tennis Club; the older permanent site was off Warbreck Hill Road (FY2 0XE), with Rigby Road (FY1 5DE) in some pages. The route lists on intensivelessons.co.uk and drivingtesttips.biz are for the Warbreck Hill Road site (s3): roads further out only, all north of the scenes, so none is used here.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Blackpool driving test centre Avroe Crescent test routes roads Squires Gate Lane\"",
+  "YouTube: \"Blackpool driving test route 2026\", \"Blackpool test centre Avroe Crescent driving test\", \"Blackpool Driving Test Route 4K POV with Tips\", \"steerclear Blackpool roundabouts\", \"Blackpool driving test route Squires Gate\"",
+  "owner's standard sources (11 December 2026): routepov.com/centres/blackpool, fskdriving.co.uk/test-routes/blackpool"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Unit 8, The Pavilions, Avroe Crescent; tests there from 15 April 2026. Names no route.",
+   "names": [
+    "The Pavilions",
+    "Avroe Crescent"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page and route pages)",
+   "url": "https://routepov.com/centres/blackpool",
+   "published": "read 11 December 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "15 GPS traces recorded on real tests from the centre (5.9 to 12 miles), all starting and finishing on The Pavilions. The centre page counts the roads: Amy Johnson Way 15 of 15, Avroe Crescent 15, Squires Gate Lane 15, The Pavilions 13, Midgeland Road 10, Progress Way 9, Common Edge Road 6, School Road 6. The route pages' points were read to count, in our own words, the roads and junctions each passes (St Annes Road 15, Lytham Road 11, Highfield Road 7; junctions under places); nothing is kept or reproduced.",
+   "names": [
+    "Amy Johnson Way",
+    "Avroe Crescent",
+    "Squires Gate Lane",
+    "The Pavilions",
+    "Midgeland Road",
+    "Progress Way",
+    "Common Edge Road",
+    "School Road",
+    "St Annes Road",
+    "Lytham Road",
+    "Highfield Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "news",
+   "author": "MSA GB (the Motor Schools Association), post on goroadie.com",
+   "url": "https://www.goroadie.com/associations/msagb/posts/724",
+   "published": "13 April 2026",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "The move: first day of testing at The Pavilions, Avroe Crescent, 15 April 2026; last day at South Shore Lawn Tennis Club 14 April. Names no route.",
+   "names": [
+    "The Pavilions",
+    "Avroe Crescent"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk route list (drivingtesttips.biz has the same: counted once)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Lancashire/Blackpool",
+   "also": [
+    "https://drivingtesttips.biz/blackpool-driving-test-routes.html"
+   ],
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "For the Warbreck Hill Road site, in north Blackpool: Warbreck Hill Road, Devonshire Road, Bispham Road, Warren Drive, Poulton Road and others. Before the move, and all north of the scenes: not used.",
+   "names": [
+    "Warbreck Hill Road",
+    "Devonshire Road",
+    "Bispham Road",
+    "Warren Drive",
+    "Poulton Road"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "steerclear, JFM Driving Tuition, Emma Bird (YouTube)",
+   "url": "https://www.youtube.com/results?search_query=Blackpool+driving+test+route+2026",
+   "published": "7 days to 7 years before 11 December 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": true,
+   "note": "Titles and search snippets only (the videos are blocked to automated reading): 'Blackpool Test Routes: the 3 Hardest Roundabouts, Ranked (Every Exit Explained)' (steerclear, 7 days ago; its snippet names #3 Devonshire Road, in the old test area), 'WARBRECK HILL ROUNDABOUT BLACKPOOL' (JFM Driving Tuition, 4 years ago), 'How To: Bispham Roundabout' (Emma Bird, 7 years ago). All about the old area to the north: not used. No video from the current centre was found.",
+   "names": [
+    "Devonshire Road roundabout",
+    "Warbreck Hill roundabout",
+    "Bispham roundabout"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/blackpool",
+   "why": "no page (404): FSK Driving covers Greater Manchester centres only"
+  },
+  {
+   "url": "https://passrates.uk/centres/blackpool",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/lancashire/blackpool",
+   "why": "template centre page (pass 1)"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/blackpool/mock-driving-test",
+   "why": "mock test advert (pass 1)"
+  },
+  {
+   "url": "https://payhip.com/b/oyQZs",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "The Pavilions",
+   "kind": "road",
+   "map": {
+    "lat": 53.776902,
+    "lon": -3.03464,
+    "osm": "way/303243255"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road (s0: Unit 8, The Pavilions): every recorded test (s1) starts and finishes on it."
+  },
+  {
+   "name": "Avroe Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.777649,
+    "lon": -3.034528,
+    "osm": "way/622853572"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's address (s0, s2); 15 of 15 recorded tests (s1) leave along it to Amy Johnson Way."
+  },
+  {
+   "name": "Amy Johnson Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.778737,
+    "lon": -3.032903,
+    "osm": "way/1314614851"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "15 of 15 recorded tests (s1): north through its roundabout to the Squires Gate Lane lights; 3 also use its bend east past Sir Frank Whittle Way."
+  },
+  {
+   "name": "Squires Gate Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.780018,
+    "lon": -3.037245,
+    "osm": "way/49415220"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "15 of 15 recorded tests (s1): west to Lytham Road and Starr Gate, or east to Common Edge Road."
+  },
+  {
+   "name": "St Annes Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.780497,
+    "lon": -3.033763,
+    "osm": "way/1362954240"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Every recorded test crosses or drives it at the Squires Gate Lane lights (s1); 7 come down it from Highfield Road."
+  },
+  {
+   "name": "Lytham Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.778469,
+    "lon": -3.045259,
+    "osm": "way/4265923"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "11 of 15 recorded tests (s1), north from Squires Gate Lane."
+  },
+  {
+   "name": "Highfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.786185,
+    "lon": -3.042239,
+    "osm": "way/49481267"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "7 of 15 recorded tests (s1), between Lytham Road and St Annes Road."
+  },
+  {
+   "name": "Common Edge Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.782619,
+    "lon": -3.02189,
+    "osm": "way/379067113"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "6 of 15 on routepov.com's count, 12 by the traces (s1): north from Squires Gate Lane, and from Vickers Way."
+  },
+  {
+   "name": "Midgeland Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.784614,
+    "lon": -3.011874,
+    "osm": "way/1101585701"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "10 of 15 recorded tests (s1); east of the scenes."
+  },
+  {
+   "name": "Progress Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.782971,
+    "lon": -3.021665,
+    "osm": "way/175143853"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "9 of 15 recorded tests (s1); east of the scenes."
+  },
+  {
+   "name": "School Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.777824,
+    "lon": -3.017185,
+    "osm": "way/1466428602"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "6 of 15 recorded tests (s1); east of the scenes."
+  },
+  {
+   "name": "Sir Frank Whittle Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.77686,
+    "lon": -3.034319,
+    "osm": "way/303243210"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "3 of 15 recorded tests leave by it (s1), east to Amy Johnson Way."
+  },
+  {
+   "name": "Vickers Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.776733,
+    "lon": -3.024779,
+    "osm": "way/1511929212"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "3 of 15 recorded tests (s1), from Amy Johnson Way to Common Edge Road."
+  },
+  {
+   "name": "Avroe Crescent and Amy Johnson Way junction",
+   "kind": "junction",
+   "map": {
+    "lat": 53.778146,
+    "lon": -3.032581
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "15 of 15 recorded tests come out here (s1), turning left."
+  },
+  {
+   "name": "Amy Johnson Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.779368,
+    "lon": -3.033189
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "15 of 15 recorded tests pass it (s1)."
+  },
+  {
+   "name": "Squires Gate Lane, St Annes Road and Amy Johnson Way lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.780509,
+    "lon": -3.033934
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The crossroads at lights: 15 of 15 recorded tests (s1), out and back."
+  },
+  {
+   "name": "Squires Gate Lane and Lytham Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.778488,
+    "lon": -3.045487
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "11 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Lytham Road and Highfield Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.785207,
+    "lon": -3.047265
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "4 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Highfield Road and St Annes Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.787129,
+    "lon": -3.037095
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "7 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "St Annes Road zebra crossing",
+   "kind": "zebra",
+   "map": {
+    "lat": 53.785135,
+    "lon": -3.036107
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "By Lostock Gardens: 6 of 15 recorded tests pass it (s1)."
+  },
+  {
+   "name": "Lytham Road zebra crossing",
+   "kind": "zebra",
+   "map": {
+    "lat": 53.781317,
+    "lon": -3.046399
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "4 of 15 recorded tests pass it (s1)."
+  },
+  {
+   "name": "Sir Frank Whittle Way and Amy Johnson Way junction",
+   "kind": "junction",
+   "map": {
+    "lat": 53.777356,
+    "lon": -3.032185
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "3 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Common Edge Road and Squires Gate Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.782979,
+    "lon": -3.022061
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "With Progress Way: 9 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Squires Gate Industrial Estate lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.781048,
+    "lon": -3.030544
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On Squires Gate Lane: 9 of 15 recorded tests pass them (s1)."
+  },
+  {
+   "name": "Common Edge Road and Vickers Way junction",
+   "kind": "junction",
+   "map": {
+    "lat": 53.776197,
+    "lon": -3.016968
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "5 of 15 recorded tests (s1)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Current site settled (gov.uk address, tests there since 15 April 2026, every recorded trace starts there). 2 confirmed and 11 likely roads, 12 likely junctions, all on the current site from routepov.com's 15 traces; the older route lists are for the Warbreck Hill Road site and are not used. Two routes meeting the overlap rule look possible: one west by Squires Gate Lane, Lytham Road, Highfield Road and St Annes Road, one east by Sir Frank Whittle Way, Vickers Way, Common Edge Road and Squires Gate Lane."
+}
