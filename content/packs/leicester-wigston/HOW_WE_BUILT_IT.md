@@ -86,7 +86,11 @@ Things to know here:
 `CENTRE=leicester-wigston ROUTES=leicester-wigston-N npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`
 (results in `ROUTES.md`). Tuning from the runs:
 
-TUNING
+| Found | Fix |
+|---|---|
+| Route 1's first scene (2.0 km square) ended 30 m short of the St Thomas Road lights: no way could be planned through them | Rebuilt 2.18 km square, centred 85 m further east |
+| Route 1, with traffic (pattern 4): a car waiting at the end of Little Glen Road came within 0.21 m as the car turned left on to Leicester Road | Kept clear until the car is on Leicester Road (`quietUntil` on challenge 5; a circle on challenge 6 came too late, its traffic kept clear only from 150 m before its direction) |
+TUNING2
 
 ## Still to do
 

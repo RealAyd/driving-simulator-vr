@@ -145,7 +145,8 @@ junctions, spacing met, the whole mix. Passes.
 ### Drives
 
 `CENTRE=leicester-wigston ROUTES=leicester-wigston-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-RESULT_R1
+6 of 6 passed (12 December, 848 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Route 2: Dorset Avenue and Stonesby Avenue (scene `leicester-wigston-route-2`, 4.2 km)
 
