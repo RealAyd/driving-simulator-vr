@@ -142,3 +142,24 @@ By `../ROUTE34_BUILD_BRIEF.md`: a third route, different from routes 1 and 2.
   voice clips (every instruction already recorded), and the drives:
 
 Drive results and any tuning: pending (see `ROUTES.md`).
+
+## Route 4 (December 2026)
+
+- **Choose.** South to the two mini-roundabouts in the evidence (Green Street at Goldsdown Road, and Hertford Road at
+  Carterhatch Lane), with Carterhatch Road for the pull-up and an emerging left at Brimsdown Avenue, and back by Ordnance
+  Road and the Mollison Avenue lights. A first line out to Southbury Road and the A10 (8 and 15 of routepov's 20 tests)
+  came to 12.3 km, past the 12 km the planner looks ahead, and was dropped; the Lea Valley Road roundabout is a large
+  gyratory at the edge of any scene that also holds the centre.
+- **Scene.** Its own download and a scene 4.1 km square:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py enfield-r4.osm 51.6622 -0.039 2100 7
+  python3 -I tools/centres/patch_osm.py enfield-r4.osm patches.json enfield-r4-p.osm
+  node tools/scenes/build_scene.mjs enfield-innova-route-4 "Enfield (Innova Business Park)" 51.6623 -0.039 2050 enfield-r4-p.osm 51.677902,-0.019901 51.677938,-0.020452 37760028
+  ```
+
+  (`patches.json` is `osm-patches.json` without route 2's Hertford Road fix, whose way is outside this download.)
+- **Line.** Planned through points, found by halving the list until the planner's refusal was found: Brimsdown Avenue
+  dead-ends at Bell Lane; Bell Lane's west end is a dead end in the map, so the line leaves it by Eastfield Road.
+- **Road users.** Planned on the scene's roads; the white van at the start goes up Solar Way on its centreline offset
+  1.6 m into its lane. Drive results and any tuning: pending (see `ROUTES.md`).
