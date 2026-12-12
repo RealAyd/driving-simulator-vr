@@ -1,0 +1,50 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 549393298,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The two-way way in and out of the test centre off the north-west side of Merebank Road (way 549393298), inside the DVSA site at Unit M6, Cabot Park, Merebank Road (BS11 8AQ; satellite imagery shows the lorry lanes, the yard and the office): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 549393300,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way way in from that entrance to the yard's turning circle (way 549393300), inside the DVSA site at Unit M6, Cabot Park, Merebank Road (BS11 8AQ; satellite imagery shows the lorry lanes, the yard and the office): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 549393299,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way turning circle in the test centre's yard (way 549393299), inside the DVSA site at Unit M6, Cabot Park, Merebank Road (BS11 8AQ; satellite imagery shows the lorry lanes, the yard and the office): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 549393301,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way loop from the turning circle round the large building, past the car park road (way 549393301), inside the DVSA site at Unit M6, Cabot Park, Merebank Road (BS11 8AQ; satellite imagery shows the lorry lanes, the yard and the office): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 549393302,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way way out from the loop down to the entrance (way 549393302), inside the DVSA site at Unit M6, Cabot Park, Merebank Road (BS11 8AQ; satellite imagery shows the lorry lanes, the yard and the office): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 549393303,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The road down the west side of the office to the car park (way 549393303), inside the DVSA site at Unit M6, Cabot Park, Merebank Road (BS11 8AQ; satellite imagery shows the lorry lanes, the yard and the office): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ }
+]
