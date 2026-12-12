@@ -9,7 +9,7 @@ import {ELVINGTON_CAR,GAYTON_CAR,JUBILEE_CAR,ROLLESBY_CAR,SOUTH_GATES_CAR,VANCOU
  * Kings Lynn, Queen Elizabeth Way and Gaywood: eight challenges from the test centre on Rollesby Road, Hardwick Industrial
  * Estate: right out of the test centre on to Rollesby Road, the first exits at the Jubilee Roundabout and at Queen
  * Elizabeth Way's roundabout with Gayton Road, ahead at the Elvington mini-roundabout, the signal crossing at the Queen
- * Mary Road lights on Lynn Road, left at the Tennyson Avenue lights over a crossing, right at the Goodwins Road and
+ * * Mary Road lights on Gayton Road, left at the Tennyson Avenue lights over a crossing, right at the Goodwins Road and
  * Vancouver Avenue mini-roundabout, and the first exit at the South Gates Roundabout. Chosen from the map and the
  * published evidence (content/packs/kings-lynn/ROUTES.md). Scene kings-lynn-route-1 (OpenStreetMap). A practice route,
  * not a confirmed test route.
@@ -42,8 +42,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Gayton Road roundabout.'}},
   'elvington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(974.9,-821.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Elvington mini-roundabout.'}},
-  'lynn-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-400.2,-1002.8)},lights:'red',when:{actor:'lynn-pedestrian',at:p(-434.9,-999.3)},frame:{yaw:0,pitch:52,shift:-6},
-    state:'On Lynn Road, the crossing at the Queen Mary Road lights just ahead, at red.'}},
+  'gayton-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.6,-1021.0)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-366.2,-1017.9)},frame:{yaw:0,pitch:52,shift:-6},
+    state:'On Gayton Road, the crossing at the Queen Mary Road lights just ahead, at red.'}},
   'tennyson-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-993.9,-1012.4)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1028.3,-990.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Gaywood Road, the Tennyson Avenue lights just ahead, at red.'}},
   'goodwins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1231.8,124.7)},frame:{yaw:-40,pitch:40,shift:-4},
@@ -65,7 +65,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'jubilee-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(JUBILEE_CAR)},
     {id:'gayton-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(GAYTON_CAR)},
     {id:'elvington-car',name:'blue car',colour:'#2563eb',speed:6,path:pts(ELVINGTON_CAR)},
-    {id:'lynn-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-435.4,-997.6],[-434.9,-999.3],[-433.9,-1002.4],[-433.0,-1005.2],[-432.0,-1008.3],[-431.4,-1010.0]])},
+    {id:'gayton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-366.4,-1016.1],[-366.2,-1017.9],[-366.0,-1019.1],[-365.6,-1022.0],[-365.1,-1025.7],[-364.9,-1027.5]])},
     {id:'tennyson-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-1026.5,-990.3],[-1028.3,-990.5],[-1030.0,-990.7],[-1033.0,-991.0],[-1034.7,-991.1],[-1036.5,-991.3]])},
     {id:'vancouver-car',name:'orange car',colour:'#ea580c',speed:7,path:pts(VANCOUVER_CAR)},
     {id:'south-gates-car',name:'green car',colour:'#16a34a',speed:8,path:pts(SOUTH_GATES_CAR)}
@@ -331,20 +331,20 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'lynn-road-crossing',
+      id:'gayton-road-crossing',
       title:'Pedestrian crossing at the traffic lights',
-      where:'Lynn Road, the signal crossing at the Queen Mary Road lights',
+      where:'Gayton Road, the signal crossing at the Queen Mary Road lights',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-261.9,-1014.8),
+      instructAt:p(-192.6,-1004.7),
       // (Set going as the car comes along Gayton Road, so they are on it as the car arrives, whatever held it up.)
-      starts:[{actor:'lynn-pedestrian',at:p(-261.9,-1014.8),delay:0}],
-      lights:p(-426.0,-1001.6),lightsAll:true,
-      endAt:p(-459.5,-1014.0),
-      quiet:[{x:-433,z:-1004,radius:16},{x:-393,z:-1006,radius:18},{x:-477,z:-1023,radius:20}],
+      starts:[{actor:'gayton-pedestrian',at:p(-192.6,-1004.7),delay:0}],
+      lights:p(-362.8,-1020.3),lightsAll:true,
+      endAt:p(-389.8,-1008.6),
+      quiet:[{x:-366,z:-1021,radius:16},{x:-329,z:-1020,radius:18},{x:-402,z:-1002,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-392.9,-1006.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queen Mary Road lights at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-420.9,-1000.5)},lights:'red',when:{actor:'lynn-pedestrian',at:p(-433.9,-1002.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-420.9,-1000.5)},lights:'red',when:{actor:'lynn-pedestrian',at:p(-431.4,-1010.0)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(-328.6,-1020.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Queen Mary Road lights at 30 mph.'},
+        line:{pause:{kind:'stop',at:p(-357.8,-1020.1)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-366.0,-1019.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-357.8,-1020.1)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-364.9,-1027.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {

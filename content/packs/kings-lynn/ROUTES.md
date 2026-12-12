@@ -66,7 +66,7 @@ Road north, Oldmedow Road, Rollesby Road and back in.
 | 2 | Roundabout, left turn (first exit) | Greenyard Way at the Jubilee Roundabout, on to Queen Elizabeth Way north (52.741625, 0.427243) | A grey car coming round from Queen Elizabeth Way south, on the right | Mirrors, signal left; look right, give way; look right again, go | YouTube title (the Jubilee Roundabout); Queen Elizabeth Way 6 of 10 |
 | 3 | Roundabout, left turn (first exit) | Queen Elizabeth Way at its roundabout with Gayton Road and Lynn Road, on to Gayton Road (52.753961, 0.448251) | A red car coming round from Lynn Road, on the right | Mirrors, signal left; look right, give way; look right again, go | Old lists (routes 7, 8, 12, 14); Gayton Road 5 of 10, Queen Elizabeth Way 6 of 10 |
 | 4 | Mini-roundabout, ahead | Gayton Road at the Elvington mini-roundabout (52.755270, 0.441135) | A blue car out of Elvington, on the right, already on the mini-roundabout | Interior mirror, no signal; look right, give way; look right again, go | Old lists ("Gayton Rd 3 x mini roundabouts"); Gayton Road 5 of 10 |
-| 5 | Pedestrian crossing at the traffic lights | Lynn Road, the signal crossing at the Queen Mary Road lights (52.756991, 0.420225) | Red; a pedestrian crossing | Interior mirror, slow down, stop; on green, look both ways, go | Old lists (Lynn Road lights); Lynn Road 7 of 10 |
+| 5 | Pedestrian crossing at the traffic lights | Gayton Road, the signal crossing on the way in to the Queen Mary Road lights (52.757181, 0.421116) | Red; a pedestrian crossing | Interior mirror, slow down, stop; on green, look both ways, go | Old lists (Lynn Road lights at Queen Mary Road); Lynn Road 7 of 10 |
 | 6 | Pedestrian crossing at the lights, left turn | Gaywood Road at the Tennyson Avenue lights, left into Tennyson Avenue (52.757072, 0.411397) | Red; a pedestrian crossing Tennyson Avenue | Mirrors, signal left, slow down, stop; on green, look both ways, go | Old lists (Gaywood Road lights); Gaywood Road 6 of 10 |
 | 7 | Mini-roundabout, right turn | Goodwins Road at the Vancouver Avenue mini-roundabout, into Vancouver Avenue (52.747006, 0.408458) | An orange car coming along Vancouver Avenue, on the right | Mirrors, signal right; look right, give way; look right again, go | Old lists (routes 2, 4, 9, 13) |
 | 8 | Roundabout, left turn (first exit) | Vancouver Avenue at the South Gates Roundabout, on to Hardwick Road (52.744911, 0.402008) | A green car coming round from the town side, on the right | Mirrors, signal left; look right, give way; look right again, go | Old lists (the Vancouver Avenue roundabout); Hardwick Road 10 of 10 |
@@ -74,9 +74,11 @@ Road north, Oldmedow Road, Rollesby Road and back in.
 **The mix** (rule 4): large roundabouts (2, 3, 8), mini-roundabouts (4, 7), traffic lights with pedestrian crossings (5,
 6) and emerging right (1). Route 2 has emerging left, a right turn at lights and the pull-up and move-off pair.
 
-**Known junctions** (rule 3 and the new bar): 7 of 8: the Jubilee Roundabout (2), the Gayton Road roundabout (3), the
-Elvington mini-roundabout (4), the Queen Mary Road lights (5), the Tennyson Avenue lights (6), the Goodwins Road
-mini-roundabout (7) and the South Gates Roundabout (8). Met.
+**Known junctions** (rule 3 and the new bar): 6 of 8: the Jubilee Roundabout (2), the Gayton Road roundabout (3), the
+Elvington mini-roundabout (4), the Tennyson Avenue lights (6), the Goodwins Road mini-roundabout (7) and the South Gates
+Roundabout (8). Met. The crossing (5) is at the Queen Mary Road lights the old lists name, on the Gayton Road side, where
+the car meets the junction's first stop line; that is more than 60 m from the junction's mapped point, so the checker
+does not count it.
 
 **Overlap**: 97% of 10.2 km on confirmed or likely roads (Queen Elizabeth Way 2.0 km, Gayton Road 1.8 km, Oldmedow Road
 1.7 km, Hardwick Road 0.8 km, Greenyard Way 0.7 km, Tennyson Road 0.5 km, Vancouver Avenue 0.5 km, Tennyson Avenue 0.5
@@ -84,7 +86,7 @@ km).
 
 ### Checker
 
-`node tools/centres/check_route.mjs kings-lynn-1`: 10.2 km, 97% on confirmed or likely roads, 7 of 8 at known junctions,
+`node tools/centres/check_route.mjs kings-lynn-1`: 10.2 km, 97% on confirmed or likely roads, 6 of 8 at known junctions,
 spacing met; mix note: no emerging left, right turn, pull-up or move-off (route 2 has them).
 
 ### Choices
