@@ -3,8 +3,9 @@
 // public/voice/, the examiner on mock tests (en-GB-RyanNeural) into public/voice/examiner/. Only new sentences are
 // recorded; clips for sentences no longer said are removed.
 //
-//   AZURE_SPEECH_KEY=… [AZURE_SPEECH_REGION=uksouth] [INSTRUCTOR_VOICE=…] [EXAMINER_VOICE=…] node tools/voice/make_voice.mjs
-//   (SPEECH_KEY and SPEECH_REGION, Azure's own names, are read too.)
+//   [AZURE_SPEECH_KEY=…] [AZURE_SPEECH_REGION=uksouth] [INSTRUCTOR_VOICE=…] [EXAMINER_VOICE=…] node tools/voice/make_voice.mjs
+//   (SPEECH_KEY and SPEECH_REGION, Azure's own names, are read too. In a cloud session the key for uksouth is a
+//   network secret the proxy puts in the request, so no key is set.)
 //
 // Needs a Speech resource in Azure (the free tier covers it; its limit of requests a minute is waited out).
 // Sentences not recorded are spoken by the device.
@@ -12,9 +13,9 @@ import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createServer} from 'vite';
 
-const key=process.env.AZURE_SPEECH_KEY??process.env.SPEECH_KEY;
+// No key: a placeholder the proxy replaces (Azure answers 401 if nothing does: then set AZURE_SPEECH_KEY).
+const key=process.env.AZURE_SPEECH_KEY??process.env.SPEECH_KEY??'proxy-injected';
 const region=process.env.AZURE_SPEECH_REGION??process.env.SPEECH_REGION??'uksouth';
-if(!key)throw new Error('Set AZURE_SPEECH_KEY (and AZURE_SPEECH_REGION if the resource is not in uksouth).');
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
 const {allPhrases,examinerPhrases,phraseFile}=await vite.ssrLoadModule('/src/audio/phrases.ts');
