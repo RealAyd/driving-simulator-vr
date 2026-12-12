@@ -156,6 +156,7 @@ describe('turn buttons',()=>{
       'tolworth-london-1:ewell-toucan','tolworth-london-2:brighton-crossing','tolworth-london-2:red-lion-zebra','tolworth-london-2:ewell-zebra',
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
+      'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'aylesbury-1:bicester-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();

@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 204280642,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The service road off the north side of Tigers Road (way 204280642, at node 2142946506) beside the car park where gov.uk's map pin for the centre falls (52.583734, -1.140518): unnamed on the map, named so the planner can take it and the drive can leave by it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1561325185,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The aisle along the north side of the same car park (way 1561325185), from the service road above west to way 204280659: unnamed on the map, named so the car can start on it and the drive can finish on it, clear of the way out (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 204280659,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The service road off the north side of Tigers Road 120 m west of the way out (way 204280659, at node 2142946512) into the west end of the car park aisle: unnamed on the map, named so the drive can come back in from Tigers Road ('Tigers Rd Right DTC' in the published lists) by a different way from the one it leaves by."
+ }
+]

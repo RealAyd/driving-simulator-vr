@@ -13,7 +13,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   northampton:'Northampton',preston:'Preston','west-wickham-london':'West Wickham (London)',
   'derby-alvaston':'Derby (Alvaston)',durham:'Durham','herne-bay':'Herne Bay',pontefract:'Pontefract','sidcup-london':'Sidcup (London)','belvedere-london':'Belvedere (London)',
   bodmin:'Bodmin',colchester:'Colchester','leeds-old-fire-station':'Leeds (The Old Fire Station)',warrington:'Warrington',worksop:'Worksop',stafford:'Stafford',
-  'tolworth-london':'Tolworth (London)',chadderton:'Chadderton',aylesbury:'Aylesbury'
+  'tolworth-london':'Tolworth (London)',chadderton:'Chadderton','leicester-wigston':'Leicester (Wigston)',aylesbury:'Aylesbury'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

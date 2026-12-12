@@ -26,28 +26,33 @@ Added 10 December: Kingston (Tolworth) is Tolworth (London); Chadderton, Aylesbu
 (Liverpool) and Guildford. Norwich (Peachman Way) and Hull were asked for again: they stay in the earlier list below (batches 8 and 9)
 with their requests counted there. Loughborough and West Wickham were asked for too: both are built. Later on 10 December: Tilbury added; Derby
 (Alvaston) had a second Premium request (built and live).
+Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the car test centre, not Plymouth LGV) and Southampton (Maybush). All the others are being built (the owner's decision, 11 December).
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
-| 1 | Belvedere (London) | 1 | 1 | 6 | 4337 | built (7 December), live 8 December |
-| 2 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
-| 3 | Stafford | 1 | 1 | 3 | 3783 | built (9 December), live 10 December |
-| 4 | Tolworth (London) | 2 | 1 | 6 | 9241 | built (10 December), live 10 December |
-| 5 | Chadderton | 1 | 1 | 5 | 12454 | built 10 Dec, reworked 11 Dec, on staging |
-| 6 | Aylesbury | 1 | 1 | 4 | 5864 | built (11 December 2026) |
-| 7 | Chichester | 1 | 0 | 9 | 5295 | queued |
-| 8 | Kings Lynn | 1 | 0 | 8 | 7405 | queued |
-| 9 | Goodmayes (London) | 1 | 0 | 7 | 21961 | queued |
-| 10 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | queued |
-| 11 | Guildford | 1 | 0 | 7 | 5032 | queued |
-| 12 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | queued |
-| 13 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | queued |
-| 14 | Tilbury | 1 | 0 | 6 | 4185 | queued |
-| 15 | Wolverhampton | 1 | 0 | 5 | 11719 | queued |
-| 16 | Knaresborough | 1 | 0 | 5 | 5305 | queued |
-| 17 | Aberdeen North | 1 | 0 | 5 | 1724 | queued |
-| 18 | Swindon | 1 | 0 | 3.5 | 9470 | queued |
-| 19 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | queued |
+| 1 | Tolworth (London) | 2 | 1 | 6 | 9241 | built (10 December), live 10 December |
+| 2 | Belvedere (London) | 1 | 1 | 6 | 4337 | built (7 December), live 8 December |
+| 3 | Worksop | 1 | 1 | 5.5 | 6022 | built (8 December), live 8 December |
+| 4 | Chadderton | 1 | 1 | 5 | 12454 | built 10 Dec, reworked 11 Dec, on staging |
+| 5 | Stafford | 1 | 1 | 3 | 3783 | built (9 December), live 10 December |
+| 6 | Leicester (Wigston) | 1 | 1 | 4 | 16361 | built (12 December 2026) |
+| 7 | Aylesbury | 1 | 1 | 4 | 5864 | built (11 December 2026) |
+| 8 | Chichester | 1 | 0 | 9 | 5295 | building (11 December) |
+| 9 | Kings Lynn | 1 | 0 | 8 | 7405 | building (11 December) |
+| 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | building (11 December) |
+| 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | building (11 December) |
+| 12 | Guildford | 1 | 0 | 7 | 5032 | building (11 December) |
+| 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
+| 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
+| 15 | Plymouth | 1 | 0 | 6 | 9867 | queued |
+| 16 | Tilbury | 1 | 0 | 6 | 4185 | building (11 December) |
+| 17 | Clacton-on-Sea | 1 | 0 | 6 | 2867 | queued |
+| 18 | Wolverhampton | 1 | 0 | 5 | 11719 | building (11 December) |
+| 19 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
+| 20 | Knaresborough | 1 | 0 | 5 | 5305 | building (11 December) |
+| 21 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
+| 22 | Swindon | 1 | 0 | 3.5 | 9470 | building (11 December) |
+| 23 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
