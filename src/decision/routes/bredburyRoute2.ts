@@ -7,9 +7,9 @@ import {CYCLIST,ESSEX_CAR,LINGARD_CAR,LINGARD_WEST_CAR} from './bredburyRoute2Pa
 
 /**
  * Bredbury (Manchester), Brinnington: eight challenges from the test centre on Lingard Lane: right out of the test
- * centre on to Lingard Lane, ahead at the Essex Road mini-roundabout, ahead at the Northumberland Road lights, pulling up
- * and moving off on Brinnington Road, left at the same lights coming back along Northumberland Road over the signal
- * crossing, ahead at the Brinnington Road mini-roundabout back on to Lingard Lane, and left into the test centre. Chosen
+ * centre on to Lingard Lane, ahead at the Essex Road mini-roundabout, ahead at the Northumberland Road lights, ahead at
+ * the signal crossing further down Brinnington Road, pulling up and moving off on Brindale Road, right at the Essex Road
+ * mini-roundabout coming back up Essex Road, and left into the test centre. Chosen
  * from the map and the published evidence (content/packs/bredbury-manchester/ROUTES.md). Scene bredbury-manchester-route-2
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
@@ -38,11 +38,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Essex Road mini-roundabout.'}},
   'brinnington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-137.4,-95.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Northumberland Road lights. They are red.'}},
-  'northumberland-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-206.6,-56.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the Brinnington Road lights. They are red, with someone on the crossing.'}},
-  // (At the line: the houses on the corner hide Lingard Lane until there.)
-  'middlesex-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(14.5,-203.2)},when:{actor:'lingard-west-car',at:p(40.8,-205.1)},frame:{yaw:-20,pitch:40,shift:-4},
-    state:'At the give way line of the mini-roundabout.'}},
+  'brinnington-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-238.2,127.2)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-254.4,160.2)},frame:{yaw:0,pitch:52,shift:-6},
+    state:'Approaching the crossing. It is red, with someone stepping on to it.'}},
+  // (At the line: the houses on the corner hide Lingard Lane to the right until there.)
+  'essex-return':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(97.5,-194.5)},when:{actor:'lingard-west-car',at:p(113.3,-214.7)},frame:{yaw:-20,pitch:40,shift:-4},
+    state:'At the give way line of the Essex Road mini-roundabout.'}},
   'centre-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(358.9,-256.5)},when:{actor:'home-pedestrian',at:p(382,-266.4)},panel:'right',frame:{yaw:30,pitch:40,shift:4},
     state:'At the corner of the test centre\'s road.'}}
 };
@@ -54,19 +54,20 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Bredbury (Manchester), Brinnington: decisions only\n\nThe car drives itself. At each challenge the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:325.1,z:-431.9,headingDeg:170},
   // The car park and the test centre's service road, Lingard Lane west over the M60 and the Essex Road mini-roundabout,
-  // the Brinnington Road mini-roundabout, Brinnington Road south through the Northumberland Road lights and the crossing,
-  // Truro Avenue, Exeter Road and Dawlish Avenue, Northumberland Road, Brinnington Road north from its lights, the
-  // mini-roundabout, Lingard Lane east and back up the service road.
-  through:pts([[150,-220.7],[-100,-109.7],[-200,52],[-198,-55],[-97,-166],[200,-230.7],[334,-395.2]]),
-  // Pulled in to the kerb on Brinnington Road (no side roads along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(-217.9,87),to:p(-231.4,113.7),left:.5}],
+  // the Brinnington Road mini-roundabout, Brinnington Road south through the Northumberland Road lights and both signal
+  // crossings, left into Brindale Road and round on to Essex Road, Essex Road north to its mini-roundabout, Lingard Lane
+  // east and back up the service road. Every road on the way is one the recorded tests or the instructors name, apart
+  // from the test centre's own.
+  through:pts([[150,-220.7],[-100,-109.7],[-200,52],[-304,234],[-185,466],[-78,358],[-35,153],[36,-8],[200,-230.7],[334,-395.2]]),
+  // Pulled in to the kerb on Brindale Road (no side roads along this stretch, and room for the cyclist to pass).
+  shifts:[{from:p(-238,447.4),to:p(-209.5,456.6),left:.5}],
   actors:[
     {id:'lingard-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LINGARD_CAR)},
     {id:'essex-car',name:'red car',colour:'#dc2626',speed:6,path:pts(ESSEX_CAR)},
-    // Along Brinnington Road from behind the car at the kerb, past it, and on south.
+    // Along Brindale Road from behind the car at the kerb, past it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    // On the crossing over Northumberland Road at the lights, from the pavement on the car's left across to the far one.
-    {id:'northumberland-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-172.7,-48.3],[-173.3,-46.8],[-173.9,-45.3],[-174.5,-43.8],[-175.1,-42.3],[-175.7,-40.8],[-176.3,-39.3]])},
+    // On the signal crossing over Brinnington Road, from the pavement on the car's left across to the far one.
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-249.5,162.6],[-250.8,162.0],[-252.0,161.3],[-253.3,160.7],[-254.5,160.1],[-255.8,159.5],[-257.1,158.9],[-258.3,158.3],[-259.6,157.7],[-260.8,157.0],[-262.1,156.4]])},
     {id:'lingard-west-car',name:'white car',colour:'#f8fafc',speed:7,path:pts(LINGARD_WEST_CAR)},
     // Along the pavement of Lingard Lane, across the mouth of the test centre's road.
     {id:'home-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts([[392,-268],[387,-267.2],[382,-266.4],[377,-265.6],[372,-264.8],[367,-264]])}
@@ -270,21 +271,89 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'brinnington-pull-up',
+      id:'brinnington-crossing',
+      title:'Pedestrian crossing at the traffic lights',
+      where:'Brinnington Road, the signal crossing south of the Northumberland Road lights',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(-224.6,100.4),
+      // (Set going as the car comes up to the crossing, so they are on it as the car arrives, whatever held it up.)
+      starts:[{actor:'crossing-pedestrian',at:p(-224.6,100.4),delay:0}],
+      lights:p(-254.6,157),
+      endAt:p(-270.3,189.3),
+      // The crossing, the approach to it, and Brinnington Road just past it.
+      quiet:[{x:-256,z:160,radius:26},{x:-236,z:122,radius:20},{x:-268,z:186,radius:14}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-238.2,127.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        line:{pause:{kind:'stop',at:p(-251.4,154.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-254.4,160.2)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-251.4,154.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-259.4,157.7)},frame:{yaw:0,pitch:30},
+          state:'Still at the crossing.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
+          neutral:['mirror-left','mirror-right'],
+          rules:[
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'before',id:'mirror-before-stopping',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Stopped before the mirror',
+              message:'Check the interior mirror before you slow down to stop: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
+              message:'The crossing\'s lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
+              message:'The lights were red with someone stepping on to the crossing. Speeding up to get through would put them at risk.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          next:{then:'line'},
+          explain:'Interior mirror, then slow down: the crossing was at red, with someone crossing.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
+          neutral:['look-right','look-left','mirror-interior'],
+          rules:[
+            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
+              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
+          rules:[
+            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
+              message:'Green means go only if the way is clear. Check the crossing both ways for anyone late across before you move off.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
+              message:'The lights were green and the crossing was clear: this was the time to go.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Check the crossing both ways, then go: the lights were green and the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'brindale-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Brinnington Road',
+      where:'Brindale Road',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-208.8,69.1),
+      instructAt:p(-290.7,413),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(-231.4,113.7),
+      endAt:p(-209.5,456.6),
       selfCancel:false,
-      // The pull-up, and the stretch of Brinnington Road behind it.
-      quiet:[{x:-231,z:114,radius:30},{x:-218,z:88,radius:24}],
+      // The pull-up, and the stretch of Brindale Road behind it.
+      quiet:[{x:-209,z:457,radius:30},{x:-240,z:446,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-217.9,87)},frame:{yaw:-15,pitch:28},state:'On Brinnington Road.'},
-        stopped:{pause:{kind:'stop',at:p(-231.4,113.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-242.8,445.9)},frame:{yaw:-15,pitch:28},state:'On Brindale Road.'},
+        stopped:{pause:{kind:'stop',at:p(-209.5,456.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -328,20 +397,20 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'brinnington-move-off',
+      id:'brindale-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Brinnington Road, from the kerb',
+      where:'Brindale Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-231.4,113.7),
+      instructAt:p(-209.5,456.6),
       // (Set going as the car stops at the kerb, about 90 m behind it.)
-      starts:[{actor:'cyclist',at:p(-231.4,113.7),delay:0}],
-      endAt:p(-238.1,127.1),
-      quiet:[{x:-231,z:114,radius:30},{x:-218,z:88,radius:24}],
+      starts:[{actor:'cyclist',at:p(-209.5,456.6),delay:0}],
+      endAt:p(-193.4,462.1),
+      quiet:[{x:-209,z:457,radius:30},{x:-240,z:446,radius:24}],
       place:{
-        check:{pause:{kind:'stop',at:p(-231.4,113.7)},when:{actor:'cyclist',at:p(-222.5,91.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-209.5,456.6)},when:{actor:'cyclist',at:p(-232.3,448.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-231.4,113.7)},when:{actor:'cyclist',at:p(-242.9,131.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-209.5,456.6)},when:{actor:'cyclist',at:p(-192.4,461)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -371,7 +440,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
               message:'Check the right mirror as well as your blind spot before moving off.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The cyclist had gone by, on down Brinnington Road, and nothing else was coming: this was the time to move off.'}}
+              message:'The cyclist had gone by, on along Brindale Road, and nothing else was coming: this was the time to move off.'}}
           ],
           accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
           next:{go:'done'},
@@ -380,106 +449,39 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'northumberland-lights',
-      turn:'left',
-      title:'Traffic lights and pedestrian crossing, left turn',
-      where:'Northumberland Road, left at the Brinnington Road lights over the signal crossing',
-      instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(-247,-76.5),
-      // (Set going as the car comes along Northumberland Road, so they are on the crossing as the car arrives.)
-      starts:[{actor:'northumberland-pedestrian',at:p(-247,-76.5),delay:0}],
-      lights:p(-181.4,-46.6),lightsAll:true,
-      endAt:p(-150.1,-72.2),
-      // The crossing, the junction, and Brinnington Road both ways.
-      quiet:[{x:-175,z:-44,radius:14},{x:-165,z:-40,radius:18},{x:-170,z:-12,radius:20},{x:-150,z:-70,radius:20}],
+      id:'essex-return',
+      turn:'right',
+      title:'Mini-roundabout, turn right',
+      where:'Essex Road at its mini-roundabout, right on to Lingard Lane',
+      instruction:'At the mini-roundabout, turn right, please.',
+      instructAt:p(70.4,-89.8),
+      // (Set going as the car comes up Essex Road, so it is there whatever traffic held the car up on the way.)
+      starts:[{actor:'lingard-west-car',at:p(84.6,-121.8),delay:3}],
+      endAt:p(110.5,-216.8),
+      // The mini-roundabout, Lingard Lane to the right, where the white car comes from, Lingard Lane to the left, where it
+      // goes, and the end of Essex Road.
+      quiet:[{x:96,z:-207,radius:16},{x:125,z:-218,radius:22},{x:66,z:-207,radius:18},{x:98,z:-182,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-206.6,-56.7)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the lights at the end of Northumberland Road.'},
-        line:{pause:{kind:'stop',at:p(-184.5,-47.5)},lights:'red',when:{actor:'northumberland-pedestrian',at:p(-173.9,-45.3)},frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-184.5,-47.5)},lights:'red',when:{actor:'northumberland-pedestrian',at:p(-176.3,-39.3)},frame:{yaw:-20,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(97.6,-169.7)},frame:{yaw:0,pitch:22},state:'Coming up Essex Road, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(97.5,-194.5)},when:{actor:'lingard-west-car',at:p(113.3,-214.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(97.5,-194.5)},when:{actor:'lingard-west-car',at:p(70.6,-208.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach to the lights, so the traffic behind knows where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red, with someone on the crossing. Slow down to stop at the line.'}}
-          ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left, ready to stop at the red light.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-left','give-way','go','horn'],
-          neutral:['look-left','look-right','mirror-left'],
-          rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['give-way'],['mirror-left','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red and the pedestrian was crossing.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-left','give-way','go'],
-          neutral:['look-right'],
-          rules:[
-            {kind:'required',id:'check-junction',anyOf:['look-left','look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before turning',
-              message:'Green means go only if the way is clear. Check the crossing and Brinnington Road both ways for anyone late through, before you turn.'}},
-            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror',
-              message:'Check the left mirror before you turn: a cyclist can come up on your left while you wait.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the crossing was clear: this was the time to go.'}}
-          ],
-          accepted:[['mirror-left','look-left','look-right','go'],['look-right','look-left','mirror-left','go'],['look-left','look-right','mirror-left','go']],
-          next:{go:'done'},
-          explain:'Left mirror and look both ways, then turn left: the lights were green and the crossing was clear.'
-        }
-      ]
-    },
-    {
-      id:'middlesex-mini',
-      title:'Mini-roundabout, ahead',
-      where:'Brinnington Road at the Lingard Lane and Middlesex Road mini-roundabout, second exit, ahead on to Lingard Lane',
-      instruction:'At the mini-roundabout, follow the road ahead, please.',
-      instructAt:p(-30.1,-197.2),
-      // (Set going as the car comes up Brinnington Road, so it is there whatever traffic held the car up on the way. It
-      // starts just west of the Essex Road mini-roundabout, not through it: in traffic, a bus waiting there met it.)
-      starts:[{actor:'lingard-west-car',at:p(-30.1,-197.2),delay:14}],
-      endAt:p(63.2,-210.3),
-      // The mini-roundabout, Lingard Lane ahead, where the white car comes from, and Brinnington Road, where it goes.
-      quiet:[{x:26,z:-207,radius:16},{x:50,z:-206,radius:22},{x:2,z:-199,radius:20},{x:22,z:-230,radius:16}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-0.4,-201.3)},frame:{yaw:0,pitch:22},state:'Coming up Brinnington Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(14.5,-203.2)},when:{actor:'lingard-west-car',at:p(40.8,-205.1)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(14.5,-203.2)},when:{actor:'lingard-west-car',at:p(-8.6,-197)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
-          rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signalled left too early',
-              message:'For the second exit, going ahead, give no signal on the approach: signal left only once you pass the exit before yours, Middlesex Road.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A right signal says you are going on round past your exit: the drivers waiting in Middlesex Road would be misled.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are turning right at the mini-roundabout, on to Lingard Lane.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
               message:'Slow down for a mini-roundabout: the white car was coming along Lingard Lane on to it.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead, the second exit.'
+          explain:'Interior and right mirrors, then signal right: you were turning right on to Lingard Lane.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -489,7 +491,7 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Lingard Lane was on the mini-roundabout, going round across your way into Brinnington Road. The examiner had to stop the car.'}},
+              message:'The white car coming along Lingard Lane from your right was on the mini-roundabout, going round across your way. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
               message:'The view right was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
@@ -505,11 +507,11 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the white car went round. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone off down Brinnington Road and nothing more was coming: this was the time to go.'}}
+              message:'The white car had gone off along Lingard Lane and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone off down Brinnington Road.'
+          explain:'Look right again, then go: the white car had gone off along Lingard Lane.'
         }
       ]
     },
