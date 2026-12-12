@@ -21,7 +21,8 @@ way (way 4626394), which meets the end of Smeaton Close 25 m north of the pin. E
 
 - **Departure**: along the service way to the end of Smeaton Close, 51.822297, -0.842685 (the car starts on the service
   way at 51.822141, -0.842943, by the car park), then right on to Smeaton Close.
-- **Return**: Smeaton Close back to its end and left into the service way, finishing at 51.821988, -0.843183.
+- **Return**: right from Brunel Road into Smeaton Close's arm (51.821256, -0.842747), along to the end of Smeaton Close and
+  left into the service way, finishing at 51.821988, -0.843183.
 
 Which bays DVSA uses (its notice: "park only in the bays indicated for DVSA use") and where the examiners wait are *to
 confirm on site*: no street-level imagery or instructor footage could be viewed from here.
@@ -78,8 +79,9 @@ North and east, then back from the south: out of the business park and right on 
 and right on to Brunel Road, right at the Rabans Lane mini-roundabout, Rabans Lane north-east, right at the Bicester Road
 mini-roundabout on to the A41, through the Meadowcroft and Broadfields roundabouts and the crossings, the Griffin Lane
 mini-roundabout, all the way round the Haydon Road roundabout, back to the Griffin Lane mini-roundabout and left into
-Griffin Lane, Griffin Lane south-west to the Griffin Lane roundabout (second exit), Coldharbour Way west, the third
-exit at the Trenchard Street roundabout into Smeaton Close, and back to the business park.
+Griffin Lane, Griffin Lane south-west to the Griffin Lane roundabout (second exit), Coldharbour Way west through the
+Trenchard Street roundabout, the third exit at the Brunel Road roundabout, Brunel Road north-west, right into Smeaton
+Close's arm, and back to the business park.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
@@ -90,17 +92,17 @@ exit at the Trenchard Street roundabout into Smeaton Close, and back to the busi
 | 5 | Roundabout, all the way round (fourth exit) | Bicester Road at the Haydon Road roundabout, right-hand lane (51.823026, -0.825766) | A green car coming round from Gatehouse Road, on the right, into Haydon Road | Right lane, mirrors, signal right; look right, give way; look right again, go | s2 names it (video chapter 1:33); Bicester Road (s1) |
 | 6 | Pulling up on the left | Griffin Lane, between Goldswain End and Gatehouse Way (51.821295, -0.830938) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Griffin Lane (s2's roundabout) |
 | 7 | Moving off | Griffin Lane, from the kerb | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | as 6 |
-| 8 | Roundabout, right turn (third exit) | Coldharbour Way at the Trenchard Street roundabout, into Smeaton Close (51.818991, -0.838729) | A blue car coming round from Coldharbour Way west, on the right, into Trenchard Street | Mirrors, signal right; look right, give way; look right again, go | Smeaton Close and Coldharbour Way, both 21/21 (s1): where they meet (our reading) |
+| 8 | Roundabout, right turn (third exit) | Coldharbour Way at the Brunel Road roundabout, on to Brunel Road, right-hand lane (51.820144, -0.841288) | A blue car coming round from Arncott Way, on the right, into Pine Street | Right lane, mirrors, signal right; look right, give way; look right again, go | s2 names it (video chapter 0:52); Brunel Road and Coldharbour Way 21/21 (s1) |
 
 **The mix** (rule 4): traffic lights with a pedestrian crossing (4), large roundabouts (5, 8), mini-roundabouts (2, 3),
 emerging right (1) and the pull-up and move-off pair (6, 7). Not on route 1: emerging left and a right turn across
 oncoming traffic; route 2 has both.
 
 **Known junctions** (rule 3): 4 of 8: the two mini-roundabouts (2, 3), the Haydon Road roundabout (5) and the
-Trenchard Street roundabout (8). Met.
+Brunel Road roundabout (8). Met.
 
-**Overlap** (rule 3): 98% of 3.9 km on confirmed or likely roads (Bicester Road 1.28 km, Griffin Lane 0.74 km, Smeaton
-Close 0.65 km, Rabans Lane 0.59 km, Coldharbour Way 0.31 km, Brunel Road 0.24 km). Not named by any source: the
+**Overlap** (rule 3): 98% of 3.9 km on confirmed or likely roads (Bicester Road 1.28 km, Griffin Lane 0.74 km, Rabans
+Lane 0.59 km, Coldharbour Way 0.54 km, Brunel Road 0.38 km, Smeaton Close 0.30 km). Not named by any source: the
 business park's service way.
 
 ### Checker
@@ -112,7 +114,7 @@ spacing met; one note: no emerging left or right turn across traffic (route 2 ha
 
 - **Why this route.** The recorded tests nearly all use Brunel Road, Rabans Lane and Bicester Road (s1), and s2's
   sample route comes back by Bicester Road and Rabans Lane. Route 1 takes them outward, then s2's Haydon Road roundabout
-  and its Griffin Lane roundabout, and comes back by Coldharbour Way and Smeaton Close.
+  and its Griffin Lane roundabout, and comes back by Coldharbour Way and s2's Brunel Road roundabout.
 - **All the way round the Haydon Road roundabout** brings the route back to Griffin Lane: the A41 is the only way there,
   and the planner never makes a U-turn. The instruction is the real exit number, "the fourth exit, that's to the right".
 - **The crossing** is the one 300 m before the Haydon Road roundabout; the one just after the Broadfields roundabout is
@@ -120,13 +122,18 @@ spacing met; one note: no emerging left or right turn across traffic (route 2 ha
 - **Two mini-roundabouts**: both are where the most-used roads meet, with different traffic (a cyclist; a car on the
   A41). The Meadowcroft and Broadfields roundabouts between them are driven through (within 300 m of challenge 3).
 - **The pull-up** is on Griffin Lane, 155 m from Goldswain End and 160 m from Gatehouse Way, 30 mph, driven once.
-- **The Trenchard Street roundabout** brings the car back into Smeaton Close: Trenchard Street first, Coldharbour Way
-  west second, Smeaton Close third.
+- **The Brunel Road roundabout** brings the car back: from Coldharbour Way, Pine Street first, Arncott Way second,
+  Brunel Road third. The first build came back by the Trenchard Street roundabout's third exit into Smeaton Close's
+  main stretch; driven headless, the car clipped the bollard on the island at Smeaton Close's mouth, and the kerb on
+  the other side when the line was moved off it (the gap between them is about the car's width as drawn), so the
+  route was changed to come back by Brunel Road. The right turn from Brunel Road into the arm, 140 m on, is driven
+  through (route 2's challenge 8 is that turn).
 
 ### Drives
 
 `CENTRE=aylesbury ROUTES=aylesbury-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1200000`:
-RESULT_R1
+6 of 6 passed (12 December, 420 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Route 2: Coldharbour Way and Oxford Road (scene `aylesbury-route-2`, 7.1 km)
 
@@ -161,15 +168,20 @@ Close 0.30 km, Brunel Road 0.28 km). Not named by any source: Rowland Way (0.81 
 loop that turns the route round, and the service way.
 
 **Different from route 1** (the owner's rule on shared roads).
-- **Smeaton Close's arm**: route 1 drives it out and turns right at its end, with no decision there; route 2 drives it
-  out and turns left at its end (challenge 1, traffic from the right in the lane it joins), and comes back into it
-  across oncoming traffic (challenge 8).
-- **Coldharbour Way between the Griffin Lane and Trenchard Street roundabouts**: route 1 drives it west and takes the
-  third exit into Smeaton Close (its challenge 8); route 2 drives it east and west, straight through the Trenchard Street
-  roundabout both ways.
+- **Smeaton Close's arm**: both routes leave and come back by it (Smeaton Close's main stretch, to the Trenchard Street
+  roundabout, is driven by neither: see route 1's choices). Going out, route 1 turns right at its end with no decision
+  there; route 2 turns left (challenge 1, traffic from the right in the lane it joins). Coming back, route 2 turns
+  right into it across oncoming traffic (challenge 8); route 1 drives that turn through.
+- **Coldharbour Way from the Griffin Lane roundabout west to Brunel Road**: both routes come back this way, in the same
+  direction (Coldharbour Way and Brunel Road are on every recorded test, and this is the way back to the arm). The
+  decisions differ: route 1's is the Brunel Road roundabout (challenge 8, traffic coming round from Arncott Way); route
+  2's are the Griffin Lane roundabout going out (challenge 2) and the right turn into the arm (challenge 8), and it
+  drives the Brunel Road roundabout through. Route 2 also drives this stretch east, going out.
 - **The Griffin Lane roundabout**: route 1 comes off Griffin Lane and takes the second exit, with no decision; route 2
-  comes from Coldharbour Way west and takes the third exit (challenge 2).
-- **Smeaton Close's main stretch** is route 1's only (back into the centre).
+  comes from Coldharbour Way west and takes the third exit (challenge 2), and coming back from the south takes the
+  first, with no decision.
+- Everything else is route 1's or route 2's alone: Rabans Lane, Bicester Road and Griffin Lane (route 1); Coldharbour
+  Way south of the Griffin Lane roundabout, Oxford Road, Fowler Road and Rowland Way (route 2).
 
 ### Checker
 
