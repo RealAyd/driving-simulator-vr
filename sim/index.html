@@ -419,7 +419,7 @@ body.decision #touch-controls,body.decision #steer-buttons,body.decision #hud-ce
 
 .dp-head{padding-right:34px}
 #hud #decision-panel .dp-minimise{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px}
-.route-evidence{margin:0 0 10px;font-size:13px;color:var(--soft)}.route-evidence p{margin:0 0 6px}.route-evidence .chips{display:flex;flex-wrap:wrap;gap:6px}.route-evidence .chip{padding:3px 9px;border-radius:999px;background:rgba(127,127,127,.18);font-size:12px;font-weight:700;color:var(--ink)}
+.route-evidence{margin:0 0 10px;font-size:13px;color:var(--soft)}.route-evidence p{margin:0}
 .dp-evidence{margin:4px 0 0;font-size:13px;color:var(--soft);grid-column:1/-1}.decision-evidence{margin:0 0 6px;font-size:13px;opacity:.8}
 #start-from,#pause-from{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #start-from::before,#pause-from::before{content:'Start at';align-self:center;font-size:13px;opacity:.75;margin-right:4px}
@@ -1108,7 +1108,7 @@ start();
         </div>
         <div class="detail-side">
       <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
-          <div id="route-evidence" class="route-evidence" hidden><p id="route-evidence-line"></p><div id="route-evidence-chips" class="chips"></div></div>
+          <div id="route-evidence" class="route-evidence" hidden><p id="route-evidence-line"></p></div>
           <button id="start-practice" class="primary" type="button">Start practice</button>
           <div id="start-from" class="start-from" role="group" aria-label="Start at scenario" hidden></div>
           <button id="start-watch" type="button" class="wide" hidden>Watch first</button>

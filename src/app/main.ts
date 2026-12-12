@@ -148,7 +148,7 @@ import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFu
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
-import {challengeEvidence,evidenceLine,routeEvidence} from '../decision/evidence';
+import {challengeEvidence,evidenceLine} from '../decision/evidence';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {gapLabel,type JudgedGap} from '../decision/gap';
@@ -3211,14 +3211,11 @@ export async function boot():Promise<void>{
     startFromRow.replaceChildren(...buttons(i=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()}));
     pauseFromRow.replaceChildren(...buttons(i=>{if(!decision)return;startFrom=i;decision.practice=null;byId<HTMLButtonElement>('restart-button').click()}));
   };
-  /** On the start sheet: where the route's evidence comes from (nothing for a route without an evidence file). */
+  /** On the start sheet: how much of the route is on known test roads (nothing for a route without an evidence file). */
   const showEvidence=(route:DecisionRoute|null)=>{
     const line=route?evidenceLine(route.id,route.challenges.length):null;
     byId('route-evidence').hidden=!line;
     byId('route-evidence-line').textContent=line??'';
-    byId('route-evidence-chips').replaceChildren(...(line&&route?routeEvidence(route.id)!.sourceKinds:[]).map(k=>{
-      const c=document.createElement('span');c.className='chip';c.textContent=k;return c;
-    }));
   };
   /** The car where the test (or the challenge practised) starts, and the runner going. */
   const beginDecision=()=>{
