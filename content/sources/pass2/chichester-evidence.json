@@ -236,6 +236,21 @@
   ],
   "places": [
     {
+      "name": "City Fields Way",
+      "kind": "road",
+      "map": {
+        "lat": 50.853303,
+        "lon": -0.71118,
+        "osm": "way/28754227"
+      },
+      "sources": [
+        "s0",
+        "s2"
+      ],
+      "confidence": "confirmed",
+      "note": "The centre's road: gov.uk's address (s0); every recorded test (s2) starts and finishes at the centre on it. Only its west end, from the centre to Meadow Way, is driven."
+    },
+    {
       "name": "Chichester Bypass",
       "kind": "road",
       "map": {
@@ -1053,5 +1068,5 @@
     "St Pauls Road",
     "Westhampnett Lane"
   ],
-  "summary": "9 confirmed and 41 likely roads; 1 confirmed and 8 likely junctions. Current sources: routepov.com's 15 recorded tests (Meadow Way, the Portfield Roundabout, Tangmere Road and Westhampnett Road on all 15) and YouTube (titles and two descriptions). The junctions further out are named only by the old-site route lists. Two routes meeting the 80% and 4-of-8 bar are possible, each through the Portfield Roundabout and the Westhampnett Road junctions: one west by the A27 and back by Western Road, Longacres Way and Tangmere Road, one west by Tangmere Road and Longacres Way, round by the St James' Road and Oving Road mini-roundabouts and the Oving Road lights, back by the A27."
+  "summary": "10 confirmed and 41 likely roads; 1 confirmed and 8 likely junctions. Current sources: routepov.com's 15 recorded tests (Meadow Way, the Portfield Roundabout, Tangmere Road and Westhampnett Road on all 15) and YouTube (titles and two descriptions). The junctions further out are named only by the old-site route lists. Two routes meeting the 80% and 4-of-8 bar are possible, each through the Portfield Roundabout and the Westhampnett Road junctions: one west by the A27 and back by Western Road, Longacres Way and Tangmere Road, one west by Tangmere Road and Longacres Way, round by the St James' Road and Oving Road mini-roundabouts and the Oving Road lights, back by the A27."
 }
