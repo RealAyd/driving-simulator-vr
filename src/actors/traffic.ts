@@ -1081,12 +1081,12 @@ export class Traffic implements SimModule{
         // (Except creeping on past it, the other way, while it is stopped (or getting nowhere) and there is room: frozen alongside with
         // centimetres to spare, the learner would clip it moving off.)
         // (Stood in the way a long while, it is edged past with next to nothing to spare.)
-        // (Already alongside, the learner's middle behind its own: on out past it, which only takes it clear. Stopping there,
+        // (Already alongside at a crawl, the learner's middle behind its own: on out past it, which only takes it clear. Stopping there,
         // the two stood side by side with neither able to move: Leeds, route 3.)
         const learnerBox={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
         const creepPast=(Math.abs(learner.speed)<.3||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&(!boxesOverlap(
           {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},learnerBox)
-          ||along<0&&side>car.halfWidth);
+          ||along<0&&side>car.halfWidth&&car.speed<1);
         if(turning?learnerOnWay<car.halfLength+2.5:along>-1&&along<car.halfLength+3.2&&side<car.halfWidth+1.25){
           if(creepPast||d.creep){target=Math.min(target,1.5);why='learner (creeping past)'}
           else{target=0;car.speed=Math.min(car.speed,.5);why='learner'}
