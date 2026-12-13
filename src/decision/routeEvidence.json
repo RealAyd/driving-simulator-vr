@@ -1015,5 +1015,46 @@
    "qe-roundabout",
    "jubilee-roundabout"
   ]
+ },
+ "knaresborough-1": {
+  "share": 0.96,
+  "known": 4,
+  "challenges": [
+   "car-park-emerge",
+   "a59-roundabout",
+   "york-road-lights",
+   "car-park-right"
+  ]
+ },
+ "knaresborough-2": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "gcw-emerge",
+   "york-road-lights",
+   "bond-end-mini"
+  ]
+ },
+ "norris-green-liverpool-1": {
+  "share": 0.8,
+  "known": 6,
+  "challenges": [
+   "parthenon-emerge",
+   "east-lancs-lights",
+   "walton-hall-crossing",
+   "townsend-crossroads",
+   "utting-lights",
+   "fairmead-emerge"
+  ]
+ },
+ "norris-green-liverpool-2": {
+  "share": 0.54,
+  "known": 4,
+  "challenges": [
+   "townsend-crossroads",
+   "strawberry-emerge",
+   "broadway-roundabout",
+   "lorenzo-lights"
+  ]
  }
 }

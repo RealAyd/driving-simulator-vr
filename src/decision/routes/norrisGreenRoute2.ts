@@ -64,7 +64,9 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   through:pts([[27.3,-156.1],[-14.7,-245.1],[-165.7,-430.1],[-192.7,-301.1],[-119.5,-43.2],[-188.5,113.3],[-296.8,155.7],[-36.8,227.2],[233.2,240.7],[366,215],[277,105],[145.2,-56.3],[85.6,-123.2],[20.6,-153.2],[-10.4,-155.2]]),
   // Pulled in to the kerb on Strawberry Road (Fairfax Road 110 m behind, Malmesbury Road 75 m ahead, and room for the
   // cyclist to pass).
-  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5}],
+  // (And wide of the kerb's corner turning out of the test centre, of the island where Strawberry Road joins Townsend
+  // Avenue, and of the kerb on the Lorenzo Drive loop's way out.)
+  shifts:[{from:p(-202.5,-345.2),to:p(-195.1,-321.3),left:.5},{from:p(-1.4,-149.2),to:p(13.5,-149.7),left:-1.2},{from:p(-120.4,-128.4),to:p(-107.1,-121.8),left:1.5},{from:p(372.3,237),to:p(371.5,225.1),left:1.2}],
   actors:[
     {id:'townsend-car',name:'red car',colour:'#dc2626',speed:10,path:pts(TOWNSEND_CAR)},
     {id:'parthenon-car',name:'green car',colour:'#16a34a',speed:8,path:pts(PARTHENON_CAR)},

@@ -64,7 +64,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Sedgemoor Road, Sedgemoor, Abbotsford and Fairmead Roads, Parthenon Drive, Falklands Approach and back in.
   through:pts([[126.8,367.1],[84.8,278.1],[66.8,-77.9],[-33.2,-435.9],[-233.2,-157.9],[-66.2,93.1],[84.8,278.1],[200,420],[400,365],[120,370],[89,368]]),
   // Pulled in to the kerb on Parthenon Drive (no side road on the left along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(-209.3,-116.6),to:p(-198.1,-94.2),left:.5}],
+  shifts:[{from:p(-209.3,-116.6),to:p(-198.1,-94.2),left:.5},{from:p(97.8,373.7),to:p(111.7,374.6),left:-1.2}],
   actors:[
     {id:'parthenon-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARTHENON_CAR)},
     {id:'slip-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts(SLIP_PEDESTRIAN)},

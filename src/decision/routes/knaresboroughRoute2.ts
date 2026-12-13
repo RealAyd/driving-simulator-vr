@@ -353,9 +353,12 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       // (Set going close in: the silver car comes down Boroughbridge Road towards the car.)
       starts:[{actor:'boroughbridge-car',at:p(-800.2,-716.7),delay:0}],
       endAt:p(-761,-765),
+      // (Kept to until the car is on Stockwell Lane: with traffic, pattern 4, a car turning out of Stockwell Lane into
+      // Stockwell Road met the car turning in face to face and both waited for good.)
+      quietUntil:p(-429.1,-373.6),
       // The mouth of Stockwell Road, Boroughbridge Road ahead, where the silver car comes from, and behind the car, where
-      // it goes.
-      quiet:[{x:-777,z:-787,radius:14},{x:-772,z:-808,radius:22},{x:-788,z:-752,radius:16},{x:-765,z:-772,radius:14}],
+      // it goes; and the corner of Stockwell Road and Stockwell Lane.
+      quiet:[{x:-777,z:-787,radius:14},{x:-772,z:-808,radius:22},{x:-788,z:-752,radius:16},{x:-765,z:-772,radius:14},{x:-451,z:-360,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-794.6,-735.9)},frame:{yaw:0,pitch:20},state:'On Boroughbridge Road, Stockwell Road ahead on the right.'},
         centre:{pause:{kind:'stop',at:p(-783.5,-774.3)},when:{actor:'boroughbridge-car',at:p(-774.8,-792.9)},frame:{yaw:0,pitch:32},
