@@ -390,8 +390,9 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       starts:[{actor:'crossing-pedestrian',at:p(509.3,-156.4),delay:0}],
       lights:p(427.3,-146.6),
       endAt:p(402.7,-141.7),
-      // The crossing, and the approach to it.
-      quiet:[{x:423.3,z:-146.1,radius:16},{x:450.3,z:-148,radius:16}],
+      // The crossing, the approach to it, and where Tŷ Glas Avenue's two carriageways meet on one point as the car comes
+      // off the one-way stretch (in traffic a car waiting there to go the other way met it).
+      quiet:[{x:423.3,z:-146.1,radius:16},{x:450.3,z:-148,radius:16},{x:521,z:-160,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(452.3,-148.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
         line:{pause:{kind:'stop',at:p(432.5,-145.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(423.6,-143.4)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
