@@ -1,0 +1,860 @@
+{
+ "centre": "Norris Green (Liverpool)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.44411,
+  "lon": -2.93043
+ },
+ "address_checked": "2026-12-13 (gov.uk); site checked on the map 2026-12-13",
+ "address": "Falklands Approach, Parthenon Drive, Norris Green, Liverpool L11 5BR",
+ "address_note": "gov.uk's Find a driving test centre (searched for L11 5BR on 13 December 2026) lists Norris Green (Liverpool) at Falklands Approach, Parthenon Drive, Norris Green L11 5BR, for car, ADI part 2 and ADI part 3 tests, wheelchair accessible, with a map pin at 53.444053, -2.930239. routepov.com gives the same address. OpenStreetMap tags the building 'DVSA Driving Test Centre - Norris Green (Liverpool)' (way 899425801), whose middle is at 53.44411, -2.93043, the position given, 25 m north-west of gov.uk's pin. Its car park (way 1176028787) wraps round the north and east sides of the building; the way in and out is a short private service road (way 732951564) with a gate at 53.444112, -2.930009, joining Falklands Approach (way 218746460, a short unclassified road) at node 6863375721 (53.444058, -2.929932). Falklands Approach runs 70 m north-east from there to a T-junction with Parthenon Drive (way 32500991) at node 365404721 (53.444358, -2.929341); its south-west end is a dead end serving gated private yards. Departure: out of the car park through the gate, then left (north-east) along Falklands Approach to Parthenon Drive; from there right (south-east) to the Utting Avenue East and Lorenzo Drive lights (190 m), or left (north-west) to the Townsend Avenue crossroads (190 m). Return: the same way in reverse, right from Parthenon Drive into Falklands Approach and right into the car park. This matches the starts and finishes in s2 (every route begins and ends on Falklands Approach and Parthenon Drive) and s1's count (Parthenon Drive on 15 of 15 recorded tests). Satellite and street imagery were not viewed here; which bays tests use is to confirm.",
+ "moved_note": "Not moved. gov.uk, routepov.com (15 recorded tests, last updated August 2026), OpenStreetMap and the 2025 to 2026 instructor videos all place the centre on Falklands Approach off Parthenon Drive; s2's lists start and end there too.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "gov.uk Find a driving test centre: postcode L11 5BR",
+  "routepov.com/centres/norris-green-liverpool (the owner's standard, point 1; /centres/norris-green is 404)",
+  "fskdriving.co.uk/test-routes/norris-green, /norris-green-liverpool, /liverpool-norris-green (all 404) and its sitemap (Greater Manchester centres only)",
+  "YouTube: \"norris green driving test route\"",
+  "YouTube: \"norris green test centre roundabout\"",
+  "YouTube: \"norris green mock driving test\"",
+  "YouTube: \"norris green bulldog roundabout\"",
+  "YouTube: \"norris green muirhead roundabout\"",
+  "YouTube: \"norris green test route east lancs road\""
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Falklands Approach, Parthenon Drive, Norris Green L11 5BR; car, ADI part 2 and part 3 tests. Names no route.",
+   "names": [
+    "Falklands Approach",
+    "Parthenon Drive"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-traces",
+   "author": "routepov.com (GPS traces of recorded tests, centre page)",
+   "url": "https://routepov.com/centres/norris-green-liverpool",
+   "published": "routes last updated 25 August 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Fifteen GPS traces recorded on real tests from the current address (6.3 to 12 miles each). Its count of the roads the traces use: Parthenon Drive 15 of 15, Townsend Avenue 14, Utting Avenue East 12, East Lancashire Road 8, Long Lane 8, Stopgate Lane 8, Longmoor Lane 7, Queens Drive 7. Only the centre page was read: the site's robots file disallows /routes/, so the single traces were not opened.",
+   "names": [
+    "Parthenon Drive",
+    "Townsend Avenue",
+    "Utting Avenue East",
+    "East Lancashire Road",
+    "Long Lane",
+    "Stopgate Lane",
+    "Longmoor Lane",
+    "Queens Drive"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (Smart Bookings Ltd), free route-list page; drivingtesttips.biz's Norris Green route page repeats its first five lists and counts with it, not separately",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Merseyside/Norris-Green-Liverpool",
+   "also": [
+    "https://drivingtesttips.biz/norris-green-driving-test-routes.html"
+   ],
+   "published": "undated (drivingtesttips.biz's copy mentions 2019)",
+   "read_on": "2026-12-13",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Fifteen turn-by-turn lists, all starting and finishing on Falklands Approach and Parthenon Drive, so about the current address; credible because their roads and junctions match the map round the centre and s1's counts. Road and junction names only were taken; no route is copied. Junctions named: the Parthenon Drive lights with Utting Avenue East and Lorenzo Drive; the Parthenon Drive crossroads with Townsend Avenue; the pair of roundabouts where Utting Avenue East and Utting Avenue cross Townsend Avenue; the Townsend Avenue lights with East Lancashire Road; the East Lancashire Road, Walton Hall Avenue, Stopgate Lane and Parthenon Drive lights; a roundabout on Lorenzo Drive followed by lights to Almonds Green; the Utting Avenue East lights with Lower House Lane; the West Derby Road roundabout with Lisburn Lane and Muirhead Avenue. Further-out roads (Everton, Tuebrook, Walton, Croxteth, Knowsley, Old Swan) are listed under unmatched or left out.",
+   "names": [
+    "Falklands Approach",
+    "Parthenon Drive",
+    "Utting Avenue East",
+    "Utting Avenue",
+    "Townsend Avenue",
+    "Townsend Lane",
+    "East Lancashire Road",
+    "Walton Hall Avenue",
+    "Stopgate Lane",
+    "Long Lane",
+    "Longmoor Lane",
+    "Lower Lane",
+    "Lower House Lane",
+    "Queens Drive",
+    "Richard Kelly Drive",
+    "Lorenzo Drive",
+    "Almonds Green",
+    "Muirhead Avenue",
+    "Muirhead Avenue East",
+    "Mill Lane",
+    "Mill Bank",
+    "West Derby Road",
+    "Lisburn Lane",
+    "Maiden Lane",
+    "Dwerryhouse Lane",
+    "Oak Road",
+    "Rice Lane",
+    "Walton Vale",
+    "Townsend Avenue double roundabouts",
+    "Parthenon Drive and Utting Avenue East lights",
+    "Parthenon Drive and Townsend Avenue crossroads",
+    "Townsend Avenue and East Lancashire Road lights",
+    "East Lancashire Road and Stopgate Lane lights",
+    "Lorenzo Drive roundabout",
+    "Muirhead Avenue and Almonds Green lights",
+    "Utting Avenue East and Lower House Lane lights",
+    "West Derby Road and Lisburn Lane roundabout"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Chris Kelly Driving School (YouTube)",
+   "url": "https://www.youtube.com/watch?v=YvSJSgQ0uD4",
+   "also": [
+    "https://www.youtube.com/watch?v=5AklQVVUd9Q"
+   ],
+   "published": "about 2020",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search-result descriptions only (YouTube answers this machine's watch-page requests with 429, so descriptions, chapters and footage could not be read): a clip on the Broadway double roundabouts at Norris Green, and a sat-nav test route from the centre with the examiner's directions (no roads named in its title).",
+   "names": [
+    "Broadway double roundabouts"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "Peter Malone, instructor (YouTube)",
+   "url": "https://www.youtube.com/watch?v=9Ip5yhC8Jh4",
+   "also": [
+    "https://www.youtube.com/watch?v=8nx5fPuKl1M",
+    "https://www.youtube.com/watch?v=-7YzEO6d9R8",
+    "https://www.youtube.com/watch?v=zEpgfoANCos",
+    "https://www.youtube.com/watch?v=-gMXWOBCMuc",
+    "https://www.youtube.com/watch?v=bg4wv6liaeY",
+    "https://www.youtube.com/watch?v=zM7QMffNhDc",
+    "https://www.youtube.com/watch?v=EYVm8IdUAnw",
+    "https://www.youtube.com/watch?v=wPV7bTsg5QU"
+   ],
+   "published": "2022 to November 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search-result descriptions only (watch pages 429). Clips on the Norris Green double roundabouts a couple of minutes from the centre (two clips); the Muirhead roundabout on a test route, approached ahead from Queens Drive, and a clip on handling three roundabouts there; the hardest right turn on a roundabout (not named); junctions where pupils failed and four turns that fail tests (not named); a hardest route and a route talk-through (no roads in the titles).",
+   "names": [
+    "Norris Green double roundabouts",
+    "Muirhead roundabout",
+    "Queens Drive"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "EDSDrive (YouTube)",
+   "url": "https://www.youtube.com/watch?v=i_YTjJbMj1k",
+   "also": [
+    "https://www.youtube.com/watch?v=CQCFq24wIxE",
+    "https://www.youtube.com/watch?v=wO6lk4ibNYI",
+    "https://www.youtube.com/watch?v=TE8QWTJovMg",
+    "https://www.youtube.com/watch?v=yHY4i40DXPE",
+    "https://www.youtube.com/watch?v=rGpwSTunNa0"
+   ],
+   "published": "2024 to 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search-result descriptions only (watch pages 429): the Broadway double roundabouts at Norris Green with a sat nav; a short clip on a mistake at the Bulldog turn on a Norris Green route; full test and mock test routes (no roads in the titles).",
+   "names": [
+    "Broadway double roundabouts",
+    "Bulldog turn"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Danny's Driving School (YouTube)",
+   "url": "https://www.youtube.com/watch?v=stQZkQO5zlE",
+   "also": [
+    "https://www.youtube.com/watch?v=uKbBJ6jlO2M",
+    "https://www.youtube.com/watch?v=mdWlyZhAqfA",
+    "https://www.youtube.com/watch?v=GskkSltLZdM",
+    "https://www.youtube.com/watch?v=dpsGyFexL3Y",
+    "https://www.youtube.com/watch?v=7BQwg_EplxM",
+    "https://www.youtube.com/watch?v=60Fh0-cQ3Oo"
+   ],
+   "published": "2025 to 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search-result descriptions only (watch pages 429): a full 2025 test route with the Bulldog roundabout; a route through Newsham Park with the double roundabouts; tricky junctions on the test routes (not named); fails at the centre, mock tests (no roads named).",
+   "names": [
+    "Bulldog roundabout",
+    "Newsham Park",
+    "double roundabouts"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Anwar Driving Instructor (YouTube)",
+   "url": "https://www.youtube.com/watch?v=hnnjvIqV7kU",
+   "also": [
+    "https://www.youtube.com/watch?v=sr44xi5vEWM",
+    "https://www.youtube.com/watch?v=ouEXq8pkaLs",
+    "https://www.youtube.com/watch?v=fBZ8P-ay6jE"
+   ],
+   "published": "November to December 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Real tests filmed from the centre; titles and search-result descriptions only (watch pages 429): a 2026 route with the Bulldog junction and mini-roundabouts; a route through Newsham Park following the sat nav; independent drives following signs to the city centre, Southport and Anfield Cemetery, and to the city centre and Everton.",
+   "names": [
+    "Bulldog junction",
+    "mini-roundabouts",
+    "Newsham Park",
+    "signs to the city centre, Southport, Anfield Cemetery and Everton"
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "Road Mentor Academy (YouTube)",
+   "url": "https://www.youtube.com/watch?v=cdJD1zAF1xg",
+   "also": [
+    "https://www.youtube.com/watch?v=NevXjxvRhPU",
+    "https://www.youtube.com/watch?v=oH-96lZk9Hw",
+    "https://www.youtube.com/watch?v=QwP3vGwtqfE",
+    "https://www.youtube.com/watch?v=ns91h0882eo",
+    "https://www.youtube.com/watch?v=cZ36X34Wb4w"
+   ],
+   "published": "2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search-result descriptions only (watch pages 429): a guide to the Norris Green double roundabout; route analyses #1, #4, #6, #7 and #8 (no roads in the titles, recorded so they can be read later).",
+   "names": [
+    "Norris Green double roundabout"
+   ]
+  },
+  {
+   "id": "s9",
+   "kind": "video",
+   "author": "TOFU Driving School UK (YouTube)",
+   "url": "https://www.youtube.com/watch?v=XUJGnaLN2SA",
+   "also": [
+    "https://www.youtube.com/watch?v=Lb8aUdW5n1I"
+   ],
+   "published": "September to December 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search-result descriptions only (watch pages 429): 2026 routes from the centre through Mill Bank and Newsham Park, and by Sessions Road.",
+   "names": [
+    "Mill Bank",
+    "Newsham Park",
+    "Sessions Road"
+   ]
+  },
+  {
+   "id": "s10",
+   "kind": "video",
+   "author": "Other channels (YouTube): Testroute ('Old Swan' route, 4K POV), Learning To Drive Tips (the Tuebrook roundabout as used by the centre), Amnaya Driver Tuition (route 3, no roads), Ian Killington (a lesson clip on the Broadway roundabouts, about 2011)",
+   "url": "https://www.youtube.com/watch?v=sQT5k_k1AW8",
+   "also": [
+    "https://www.youtube.com/watch?v=kHAbtN5gv-s",
+    "https://www.youtube.com/watch?v=LClMiuPX2mQ",
+    "https://www.youtube.com/watch?v=HVN9u8Z0NoA"
+   ],
+   "published": "about 2011 to December 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search-result descriptions only (watch pages 429). Separate authors, but each names one place: Old Swan (an area about 3.5 km south), the Tuebrook roundabout (which roundabout is meant is not settled), and the Broadway roundabouts (a lesson clip, not a test: counts as likely at most on its own).",
+   "names": [
+    "Old Swan",
+    "Tuebrook roundabout",
+    "Broadway roundabouts"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/norris-green",
+   "why": "no such page (404, also for norris-green-liverpool and liverpool-norris-green): FSK Driving's route pages cover Greater Manchester centres only (its sitemap lists none for Liverpool)"
+  },
+  {
+   "url": "https://routepov.com/routes/",
+   "why": "single route traces: the site's robots file disallows /routes/, so only the centre page was read"
+  },
+  {
+   "url": "https://payhip.com/b/gyzC3",
+   "why": "paid route list: never used"
+  },
+  {
+   "url": "https://createdbyrinji.gumroad.com/l/DoubleRoundabout",
+   "why": "paid download: never used"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/merseyside/norris-green-liverpool",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/norris-green-liverpool/",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://passrates.uk/guide/norris-green-liverpool-driving-test-centre",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Merseyside/Norris-Green-Liverpool",
+   "why": "centre template, no roads"
+  },
+  {
+   "url": "https://www.drivingtesttips.biz/norris-green-driving-test-centre.html",
+   "why": "centre template (A roads and residential streets in general), no roads named"
+  },
+  {
+   "url": "https://wlzsysae.pages.dev/norris-green-driving-test-centre",
+   "why": "a page of other sites' search snippets, not a source of its own; it pointed to the YouTube clips recorded above"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=MncPbrO19s8",
+   "why": "a general clip on double roundabouts, not about Norris Green"
+  }
+ ],
+ "places": [
+  {
+   "name": "Parthenon Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.4443576,
+    "lon": -2.9293412,
+    "osm": "way/32500991"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The residential road the centre's approach opens on to, from the Utting Avenue East and Lorenzo Drive lights north-west to the Townsend Avenue crossroads; beyond Townsend Avenue it carries on north-west as the B5187 (way 38524495) to the East Lancashire Road lights. s1: on 15 of 15 recorded tests; s2: every list starts and ends on it."
+  },
+  {
+   "name": "Townsend Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.4441660,
+    "lon": -2.9314880,
+    "osm": "way/1436410331"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A580 dual carriageway 80 m west of the centre, from the Broadway double roundabouts north to the East Lancashire Road lights; south of the roundabouts it runs on to Townsend Lane. s1: 14 of 15 tests."
+  },
+  {
+   "name": "Utting Avenue East",
+   "kind": "road",
+   "map": {
+    "lat": 53.4430400,
+    "lon": -2.9294390,
+    "osm": "way/1436410330"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "From the north Broadway roundabout north-east past the Parthenon Drive lights to the Lower House Lane lights and on to Dwerryhouse Lane. s1: 12 of 15 tests."
+  },
+  {
+   "name": "East Lancashire Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.4522410,
+    "lon": -2.9291717,
+    "osm": "way/845341658"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A580 trunk dual carriageway, 0.8 to 1 km north, from the Walton Hall Avenue and Stopgate Lane lights east past the Townsend Avenue lights towards Knowsley. s1: 8 of 15 tests."
+  },
+  {
+   "name": "Stopgate Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.4506422,
+    "lon": -2.9363357,
+    "osm": "way/38524500"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The B5187 north-west from the East Lancashire Road lights (where it meets Parthenon Drive) to Long Lane. s1: 8 of 15 tests; s2 uses it to come back to Parthenon Drive."
+  },
+  {
+   "name": "Long Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.4607577,
+    "lon": -2.9506851,
+    "osm": "way/38563367"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The B5187 on from Stopgate Lane north-west through Orrell Park, about 2.3 km north-west. s1: 8 of 15 tests."
+  },
+  {
+   "name": "Longmoor Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.4685138,
+    "lon": -2.9417101,
+    "osm": "way/637023243"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Through Fazakerley and Orrell Park, about 2.7 km north; joins Long Lane at lights. s1: 7 of 15 tests. Beyond the scenes' reach."
+  },
+  {
+   "name": "Queens Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.4414055,
+    "lon": -2.9485844,
+    "osm": "way/546637439"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "Liverpool's ring road (A5058), nearest at Walton about 1.2 km west, and again about 2 km south at Mill Bank. s1: 7 of 15 tests; s4 approaches the Muirhead roundabout from it."
+  },
+  {
+   "name": "Falklands Approach",
+   "kind": "road",
+   "map": {
+    "lat": 53.4440582,
+    "lon": -2.9299316,
+    "osm": "way/218746460"
+   },
+   "sources": [
+    "s0",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The 70 m approach from the centre's car park to Parthenon Drive. s0 gives it as the address, s2 starts and ends every list on it; every test uses it (our reading)."
+  },
+  {
+   "name": "Lorenzo Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.4421480,
+    "lon": -2.9262259,
+    "osm": "way/32500425"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "South-east from the Parthenon Drive lights through the Broad Lane roundabout to the Muirhead Avenue and Almonds Green lights; used by seven of s2's lists."
+  },
+  {
+   "name": "Muirhead Avenue and Muirhead Avenue East",
+   "kind": "road",
+   "map": {
+    "lat": 53.4384344,
+    "lon": -2.9133055,
+    "osm": "way/11807628"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "Muirhead Avenue (A5049 at its south end) runs from the West Derby Road roundabout north-east to the Lorenzo Drive junction, where Muirhead Avenue East carries on north-east to Dwerryhouse Lane. s2 lists both; s4's Muirhead roundabout clips are on it (our reading)."
+  },
+  {
+   "name": "Walton Hall Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.4503345,
+    "lon": -2.9364623,
+    "osm": "way/688687928"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The A580 west of the Stopgate Lane lights towards Queens Drive and Walton."
+  },
+  {
+   "name": "Utting Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.4407660,
+    "lon": -2.9388120,
+    "osm": "way/1436464538"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "West from the south Broadway roundabout through Clubmoor towards Queens Drive and Anfield."
+  },
+  {
+   "name": "Almonds Green",
+   "kind": "road",
+   "map": {
+    "lat": 53.4362682,
+    "lon": -2.9179042,
+    "osm": "way/31435453"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "South-east from the Muirhead Avenue and Lorenzo Drive lights towards West Derby."
+  },
+  {
+   "name": "Lower House Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.4504905,
+    "lon": -2.9151972,
+    "osm": "way/32500712"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "North from the Utting Avenue East lights to the East Lancashire Road, about 1.3 km north-east."
+  },
+  {
+   "name": "Richard Kelly Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.4408916,
+    "lon": -2.9380756,
+    "osm": "way/27403907"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Residential road in Clubmoor, about 0.7 km south-west, between Utting Avenue and Townsend Avenue."
+  },
+  {
+   "name": "Townsend Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.4339273,
+    "lon": -2.9370648,
+    "osm": "way/1051173676"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Townsend Avenue's continuation south-west into Clubmoor, about 1.3 km south-west."
+  },
+  {
+   "name": "Mill Bank",
+   "kind": "road",
+   "map": {
+    "lat": 53.4270812,
+    "lon": -2.9183053,
+    "osm": "way/155472003"
+   },
+   "sources": [
+    "s2",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "At Stoneycroft, about 2 km south, between Queens Drive and the West Derby Road roundabout. Beyond the scenes' reach."
+  },
+  {
+   "name": "West Derby Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.4255561,
+    "lon": -2.9288639,
+    "osm": "way/895530201"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The A5049 through Stoneycroft and Tuebrook, about 2 km south. Beyond the scenes' reach."
+  },
+  {
+   "name": "Lisburn Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.4314255,
+    "lon": -2.9307293,
+    "osm": "way/49526296"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the West Derby Road roundabout north through Clubmoor, 1.4 to 2 km south."
+  },
+  {
+   "name": "Dwerryhouse Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.4447318,
+    "lon": -2.9077972,
+    "osm": "way/11808993"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the Muirhead Avenue East roundabout north to Lower House Lane, about 1.5 km east."
+  },
+  {
+   "name": "Newsham Park",
+   "kind": "area",
+   "map": {
+    "lat": 53.4187078,
+    "lon": -2.9389431,
+    "osm": "way/864868802"
+   },
+   "sources": [
+    "s6",
+    "s7",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "The park's roads, about 2.9 km south-south-west; three channels' 2025 to 2026 routes go through it. Beyond the scenes' reach."
+  },
+  {
+   "name": "Sessions Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.4338742,
+    "lon": -2.9785494,
+    "osm": "way/38664760"
+   },
+   "sources": [
+    "s9"
+   ],
+   "confidence": "likely",
+   "note": "In Kirkdale, about 3.4 km west-south-west. Beyond the scenes' reach."
+  },
+  {
+   "name": "The way out of the test centre car park",
+   "kind": "junction",
+   "map": {
+    "lat": 53.4440582,
+    "lon": -2.9299316,
+    "osm": "node/6863375721"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The car park's service road (way 732951564, gate at 53.444112, -2.930009) meets Falklands Approach here; s2's lists leave by turning left on to Falklands Approach and come back with a right turn into the centre."
+  },
+  {
+   "name": "Falklands Approach and Parthenon Drive junction",
+   "kind": "junction",
+   "map": {
+    "lat": 53.4443576,
+    "lon": -2.9293412,
+    "osm": "node/365404721"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "T-junction, emerging on to Parthenon Drive: right towards the Utting Avenue East lights, left towards Townsend Avenue. Every test passes it (our reading)."
+  },
+  {
+   "name": "Parthenon Drive, Utting Avenue East and Lorenzo Drive lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.4434733,
+    "lon": -2.9280805,
+    "osm": "node/365393982"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Crossroads at lights 190 m south-east of the centre: Parthenon Drive meets the Utting Avenue East dual carriageway, with Lorenzo Drive straight ahead. In most of s2's lists, leaving or returning."
+  },
+  {
+   "name": "Parthenon Drive and Townsend Avenue crossroads",
+   "kind": "junction",
+   "map": {
+    "lat": 53.4455281,
+    "lon": -2.9310755,
+    "osm": "node/365404723"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Parthenon Drive crosses the Townsend Avenue (A580) dual carriageway 190 m north-west of the centre; no signals mapped. s2 turns left and right here, and comes back by turning left off Townsend Avenue into Parthenon Drive."
+  },
+  {
+   "name": "Broadway double roundabouts, north (Utting Avenue East)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.4422970,
+    "lon": -2.9317230,
+    "osm": "way/32500096"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s8"
+   ],
+   "confidence": "confirmed",
+   "note": "The northern of the pair of small roundabouts on Townsend Avenue (A580) by the Broadway shops, 230 m south-south-west of the centre, where Utting Avenue East joins (Broadway joins Utting Avenue East just before it). Four instructors' channels have clips on the pair; s2 uses it in four lists; s6 names double roundabouts on a route."
+  },
+  {
+   "name": "Broadway double roundabouts, south (Utting Avenue)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.4418880,
+    "lon": -2.9328420,
+    "osm": "way/32500079"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s8"
+   ],
+   "confidence": "confirmed",
+   "note": "The southern roundabout of the pair, 50 m south-west of the northern one, where Utting Avenue leaves west; Townsend Avenue runs on south-west as Townsend Lane."
+  },
+  {
+   "name": "Townsend Avenue and East Lancashire Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.4522410,
+    "lon": -2.9291717,
+    "osm": "node/253006491"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Where Townsend Avenue meets the East Lancashire Road, 0.9 km north, with slip roads. s2 turns right here going out and left coming back; s1's counts for both roads fit it (our reading)."
+  },
+  {
+   "name": "East Lancashire Road, Walton Hall Avenue, Stopgate Lane and Parthenon Drive lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.4502098,
+    "lon": -2.9361350,
+    "osm": "node/253006496"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Large crossroads at lights 0.8 km north-north-west, where the A580 changes name and the B5187 crosses (Stopgate Lane to the north-west, Parthenon Drive to the south-east). s2 comes back through it from Long Lane and Stopgate Lane; s1's counts for East Lancashire Road and Stopgate Lane fit it (our reading)."
+  },
+  {
+   "name": "Lorenzo Drive roundabout (Broad Lane and Porchester Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.4404000,
+    "lon": -2.9239500,
+    "osm": "way/1436410327"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Small roundabout on Lorenzo Drive 0.6 km south-east, mapped as one-way pieces without a roundabout tag (ways 1436410325 to 1436410329, 1436464537, 1436464544, 1436464545). s2 turns right here (third exit) in several lists. It may be one of the three roundabouts in s4's Muirhead clip (our reading, not settled)."
+  },
+  {
+   "name": "Muirhead Avenue, Lorenzo Drive and Almonds Green junction (the Muirhead roundabout)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.4363775,
+    "lon": -2.9182088,
+    "osm": "node/350625024"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "1.2 km south-east. s4 calls it the Muirhead roundabout and s2 goes through it at lights; OpenStreetMap now maps it as a junction at lights (signal nodes 9923142162 to 9923142176) with no roundabout. The layout (signalled roundabout, rebuilt junction, or older roundabout) is to check on imagery before it is built."
+  },
+  {
+   "name": "Utting Avenue East and Lower House Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.4491815,
+    "lon": -2.9131219,
+    "osm": "node/365399675"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Crossroads at lights 1.3 km north-east where Utting Avenue East meets Lower House Lane and Storrington Avenue, with a slip road. s2 turns left here."
+  },
+  {
+   "name": "West Derby Road, Muirhead Avenue and Lisburn Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.4259000,
+    "lon": -2.9284000,
+    "osm": "way/11807619"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Roundabout on the A5049 at Stoneycroft, about 2 km south; s2 goes ahead and left here. Could be s10's 'Tuebrook roundabout' (Tuebrook's centre is 600 m west), not settled. Beyond the scenes' reach."
+  }
+ ],
+ "unmatched": [
+  "Bulldog roundabout / junction / turn (s5, s6, s7): three channels name it, so it is a real test hotspot, but no place called Bulldog is on OpenStreetMap near the centre (Nominatim found none) and the videos could not be opened. Candidates, our guess only: the Utting Avenue East and Lower House Lane lights (node 365399675) or the Lower House Lane, Dwerryhouse Lane and Carr Lane junction (node 105717942, 53.446957, -2.909985). Not placed; to settle from the footage.",
+  "Mini-roundabouts (s7): none mapped in the OpenStreetMap areas read round the centre (about 1.5 km north, east and south); which ones are meant is not known",
+  "Tuebrook roundabout (s10): see the West Derby Road roundabout; not settled",
+  "Old Swan (s10): an area about 3.5 km south, beyond reach",
+  "Signs to the city centre, Southport, Anfield Cemetery and Everton (s7): independent-drive destinations, not places",
+  "Rice Lane and Walton Vale (s2): A59 at Walton and Orrell Park, about 2.5 km north-west; beyond reach, not placed",
+  "Everton, Tuebrook, Croxteth, Knowsley and Old Swan streets in s2's longer lists (for example Walton Breck Road, Breck Road, Netherfield Road, Knowsley Lane, Bowring Park Road): more than 2.5 km out, not placed"
+ ],
+ "summary": "10 confirmed roads and areas (Parthenon Drive, Townsend Avenue, Utting Avenue East, East Lancashire Road, Stopgate Lane, Long Lane, Longmoor Lane, Queens Drive, Muirhead Avenue, Mill Bank; plus Newsham Park) and 12 likely roads, 3 confirmed junctions (the two Broadway double roundabouts, the Muirhead junction) and 9 likely (the car park way out, Falklands Approach junction, Parthenon Drive lights, Townsend Avenue crossroads, two East Lancashire Road lights, the Lorenzo Drive roundabout, the Lower House Lane lights, the West Derby Road roundabout); the Bulldog junction is confirmed by name but not placed. Two routes meeting the bar look possible within 2 km: one north (Parthenon Drive to Townsend Avenue, the East Lancashire Road lights, East Lancashire Road, back by Stopgate Lane and Parthenon Drive) and one south (Parthenon Drive lights, Utting Avenue East, the Broadway double roundabouts, Townsend Avenue, or Lorenzo Drive to the Muirhead junction and back)."
+}
