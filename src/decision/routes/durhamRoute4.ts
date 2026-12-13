@@ -59,7 +59,10 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     [-850,-1640],[-760,-1508],[-648,-1458],[-540,-1415],[-217,-1152],[662,-809],[1387,-669],[1152.5,152.9],[675.6,848.9],[718.6,1218.9],
     [874.9,1420.7]]),
   // Pulled in to the kerb on Broom Lane, at the start of the 30 mph stretch (no side roads, no cars parked).
-  shifts:[{from:p(421.3,-845.7),to:p(402.1,-851.4),left:.6},{from:p(1581.1,-498.5),to:p(1561.2,-557.9),left:.9}],
+  shifts:[{from:p(421.3,-845.7),to:p(402.1,-851.4),left:.6},{from:p(1581.1,-498.5),to:p(1561.2,-557.9),left:.9},
+    // Coming back through the Stone Bridge roundabout: on to it from Broom Lane and off it on to High Street, each clear
+    // of the bollard on the arm's splitter island.
+    {from:p(1580.3,-547.4),to:p(1580.3,-547.4),left:1.2},{from:p(1591.4,-520.6),to:p(1591.4,-520.6),left:.8}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'green car',colour:'#166534',speed:8,path:pts(RING_CAR)},
@@ -384,8 +387,10 @@ export const DURHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes back down Valley View, so it is there whatever held the car up in the estate.)
       starts:[{actor:'valley-emerge-car',at:p(-524.9,-1428.9),delay:0}],
       endAt:p(-529,-1321.7),
-      // The junction, Broom Lane to the right, where the red car comes from, and to the left, where it goes.
-      quiet:[{x:-570,z:-1343,radius:14},{x:-608,z:-1364,radius:24},{x:-527,z:-1320,radius:20}],
+      // The junction, Broom Lane to the right, where the red car comes from, and to the left, where it goes; and the corner
+      // from Broom Crescent into Valley View on the way to it, where the car turns sharp left across both lanes' mouths (a
+      // car met there face to face and the car each waited for the other).
+      quiet:[{x:-570,z:-1343,radius:14},{x:-608,z:-1364,radius:24},{x:-527,z:-1320,radius:20},{x:-519,z:-1447,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-545.9,-1389.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Valley View.'},
         line:{pause:{kind:'stop',at:p(-565.6,-1352)},when:{actor:'valley-emerge-car',at:p(-608,-1364.3)},frame:{yaw:-70,pitch:26},state:'At the end of Valley View.'},
