@@ -129,3 +129,134 @@ earlier test runs failed (4 of 6, then 3 of 6) and were fixed as in `HOW_WE_BUIL
 - The evidence's junction places carry road positions: worth placing at the junctions they name.
 - Played in the app and every paused picture screenshotted and checked; voice clips for the new directions; the home
   screen; then staging and the owner's drive.
+
+## Routes 3 and 4 (December 2026)
+
+The owner's decision of 11 December 2026: two more routes per centre (`../ROUTE34_BUILD_BRIEF.md`), each a different
+drive from every route before it, to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`) and the bar for new
+routes (the owner's decision of 12 December 2026: at least 50% on confirmed or likely roads, at least 2 of 8 challenges
+at known junctions, and a varied mix rotated across the centre's routes). Route 3 is built; route 4 follows.
+
+**Evidence, assessed for these routes (11 December 2026).**
+
+- **routepov.com** (`s5`, centre page, routes last updated 7 December 2026): GPS traces of real tests from the centre
+  (the page lists 15, 7.5 to 13 miles, but counts its key roads out of 26). The roads it counts: Bridge End Road 26 of
+  26, High Dike 26, Somerby Hill 26, Barrowby Road 18, Harrowby Lane 17, Somerby Roundabout 17, Harlaxton Road 16,
+  Springfield Road 13. With the route list (s1) Bridge End Road, Harrowby Lane, Harlaxton Road, Springfield Road and
+  Barrowby Road are now *confirmed*, and the Somerby Roundabout is recorded as a place. The route pages are closed to
+  automated reading by the site's robots file and were not read.
+- **fskdriving.co.uk**: no page for this centre (FSK is a Greater Manchester school).
+- **YouTube** (`s6` to `s15`): ten test-route videos (Elliotts Driving School Peterborough, D4Driving, Iain McLaughlan,
+  Grantham Driving School, CasualPOVs, Tom Ingram). Their pages could not be watched here (YouTube answers this machine
+  with its bot check): titles and the search listing only. Grantham Driving School's titles name two junctions, "Grantham
+  Springfield Road turning right into Harlaxton Road 'KFC'" and "Grantham ASDA Roundabout from Sankt Augustin Way to
+  Hospital" (about eight years old, likely from the old centre's routes); Tom Ingram's "Asda Roundabout in Grantham";
+  Iain McLaughlan's route 6 is "Barrowby Road". Both junctions are recorded as places (likely).
+- The roads that come up most and are not on routes 1 and 2 (Barrowby Road, Harlaxton Road's lights, Springfield Road)
+  are in route 3. High Dike and the Somerby Roundabout are east of the centre ("Found on the map").
+
+**Start and finish (as routes 1 and 2).** The airfield's road behind the old main gate (way 183635698), the car starting
+at 52.900233, -0.611820 facing the gate; out through the gate on to Somerby Hill, right. Return: Somerby Hill eastbound,
+left through the gate, ending on the airfield's road at 52.899874, -0.611820.
+
+### Route 3: Trent Road and Barrowby Road (scene `grantham-somerby-route-3`, 12.2 km)
+
+West: right out of the test centre down Somerby Hill and Bridge End Road, ahead at the London Road lights into
+Springfield Road, ahead at the Harlaxton Road lights ("KFC") into Trent Road, over its two mini-roundabouts, right at
+its end towards Barrowby Gate and left up Barrowby Gate (pulling up and moving off), the Barrowby Road roundabout's
+third exit, Barrowby Road over its signal crossing, the Asda roundabout's second exit, Barrowby Road, North Street, Broad
+Street, Brownlow Street and Brook Street (the one-way streets), ahead at the Watergate lights along Brook Street, up
+Manthorpe Road, right at the Belton Lane lights, and back by Hill Avenue, Sandon Road (ahead over Harrowby Road at the
+Sandon Road lights), St Catherine's Road, London Road, Bridge End Road and Somerby Hill.
+Map: `content/sources/pass2/grantham-somerby/grantham-somerby-route-3.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Traffic lights, ahead | Springfield Road at the Harlaxton Road lights ("KFC"), into Trent Road (52.901328, -0.651924) | Red | Interior mirror, slow down, no signal; wait at the line; on green, look both ways along Harlaxton Road, go | s12: the KFC lights (known); Springfield Road s1, s5 |
+| 2 | Emerging, right turn | The end of Trent Road, towards Barrowby Gate (52.909684, -0.668802) | A blue car coming along from the right (Dysart Road) | Mirrors, signal right; look right, give way; look right, left and right, go | Trent Road, Dysart Road, Barrowby Gate (s1) |
+| 3 | Pulling up on the left | Barrowby Gate (52.913441, -0.667378) | None close | Choose the straight, clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal | Barrowby Gate (s1) |
+| 4 | Moving off | Barrowby Gate, from the kerb (52.913441, -0.667378) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
+| 5 | Roundabout, right turn (third exit) | Barrowby Gate at the Barrowby Road roundabout, on to Barrowby Road (52.917046, -0.663466) | A black car coming round from Barrowby Road (east), on the right | Mirrors, signal right; look right, give way; look right again, go | Barrowby Road (s1, s5 18 of 26, s10) |
+| 6 | Pedestrian crossing (traffic lights) | Barrowby Road, the signal crossing by Winchester Road (52.916810, -0.658010) | Red; a pedestrian crossing from the left | Interior mirror, slow down; wait; on green, check both ways, go | s1: the "Barrowby Road roundabout" point is this crossing (known) |
+| 7 | Roundabout, ahead (second exit) | Barrowby Road at the Asda roundabout (52.915460, -0.647505) | A red car coming round from Sankt Augustin Way, on the right, going to Mount Street | Interior mirror, no signal; look right, give way; look right again, go | s11, s15: the Asda roundabout (known) |
+| 8 | Traffic lights, right turn across oncoming traffic | Manthorpe Road at the Belton Lane lights, into Belton Lane (52.918616, -0.640099) | Green; a grey car coming down Manthorpe Road, going ahead | Mirrors, signal right, position; wait in the junction; look into Belton Lane, go | s1: the Belton Lane / Manthorpe Road lights (known) |
+
+**Exits as on the road.** The Harlaxton Road lights are a crossroads: from Springfield Road, Trent Road is straight
+ahead. The Barrowby Road roundabout has four arms (Pennine Way north, Barrowby Road east, Barrowby Gate south, Barrowby
+Road west): from Barrowby Gate, Barrowby Road west is the first exit, Pennine Way the second and Barrowby Road east the
+third. The Asda roundabout has four (Mount Street north-west, Barrowby Road east, Sankt Augustin Way south, Barrowby Road
+west): from Barrowby Road west, Mount Street is the first exit and Barrowby Road east the second. The Belton Lane lights
+are a crossroads (Manthorpe Road, Belton Lane, Lodge Way): from Manthorpe Road northbound, Belton Lane is to the right.
+Trent Road's two
+mini-roundabouts (Swingbridge Road, and its bend by Heathfield Road) are driven through on the second exit without a
+challenge.
+
+**The mix** (rule 4): traffic lights (1, 6, 8), a right turn across oncoming traffic (8), large roundabouts (5, 7),
+emerging right (2), a pedestrian crossing at the lights (6) and the pull-up and move-off pair (3, 4). Not on this route:
+a mini-roundabout and emerging left; route 1 has both. Trent Road's mini-roundabouts are 400 to 900 m from the
+challenges either side but would push one of the known junctions out of the eight.
+
+**Known junctions** (the new bar): 4 of 8 (1, 6, 7, 8). Met.
+
+**Overlap**: 90% of 12.2 km on confirmed or likely roads (Somerby Hill 2.69 km, Trent Road 1.69, Barrowby Road 1.25,
+Springfield Road 1.14, Barrowby Gate 0.94, Bridge End Road 0.93, Sandon Road 0.71, London Road 0.53). Not named: North
+Street, Broad Street, Brownlow Street and Brook Street (the one-way streets), St Catherine's Road and the airfield's
+roads. Met.
+
+**Different from routes 1 and 2.** New roads: Springfield Road, Trent Road, Barrowby Gate, Barrowby Road, the one-way
+streets, Manthorpe Road, Belton Lane, Hill Avenue, Sandon Road and St Catherine's Road. Shared: Somerby Hill and Bridge
+End Road (every route); the London Road lights, driven through ahead here (route 2 turns right there into London Road);
+the Sandon Road lights, crossed ahead on Sandon Road here (route 1 comes up Harrowby Road and turns right there into
+Beacon Lane); London Road southbound from St Catherine's Road to Bridge End Road, which route 2 drives northbound and,
+for its last 280 m from Station Road East, southbound too: route 3 has no decision on it, and route 2's there (the
+Station Road East emerge, the Bridge End Road zebra) are not on route 3. Every challenge is new.
+
+### Route 3: found on the map
+
+- **The Asda roundabout from Sankt Augustin Way**: the map joins Sankt Augustin Way's carriageways to the ring, but the
+  scene's plan finds no way on to or off the roundabout from that side (only Barrowby Road west to east). Route 3
+  crosses it west to east; its red car's path is drawn on the ring's line. **Shared engine change needed** (build
+  report): roundabout rings made of two ways with carriageways joining mid-way.
+- **The turns between Dysart Road and Sankt Augustin Way** are banned on the map (no left from Dysart Road, only left
+  from Sankt Augustin Way): Dysart Road is not on the route.
+- **The one-way streets from North Street to Brook Street** are mapped as one roundabout 60 m across, so the scene puts
+  chevrons and splitter bollards round them; the line is kept clear of them (`shifts`, `HOW_WE_BUILT_IT.md`).
+- **Left from Brook Street into Watergate** (the route list's Watergate / Brook Street lights): where Brook Street
+  splits into its own arm and the one-lane B1174 link to Watergate, the scene's plan draws the car's line between the
+  two, over the pavement, and a shift large enough to reach the link loops on that tight corner. Route 3 goes ahead
+  there along Brook Street instead, and its last challenge is the Belton Lane lights. **Shared engine change needed**
+  (build report).
+- **The Belton Lane / Manthorpe Road lights** were recorded at a point on Belton Lane 225 m from the junction; the
+  evidence now places them at the junction (as the open item below asked).
+- **High Dike and the Somerby Roundabout** (routepov.com, on 26 and 17 of 26 tests) are east of the centre; the
+  roundabout is route 1's (all the way round). High Dike is the A52 north-east of it.
+
+### Route 3: checker
+
+`node tools/centres/check_route.mjs grantham-somerby-3`: 12.2 km, 90% on confirmed or likely roads, 4 of 8 at known
+junctions, spacing met; mix note: no mini-roundabout or emerging left (above).
+
+### Route 3: drives
+
+`CENTRE=grantham-somerby ROUTES=grantham-somerby-3 npx vitest run tests/unit/decisionDrive.centre.test.ts` (13 December
+2026): all 6 pass, 72 minutes (the authoring rules, the way clear of parked cars, and the drives without traffic, with
+traffic patterns 4 and 14, and with Skip ahead). Without traffic: a pass with no faults, every pause as depicted,
+nothing hit, nothing off the road, no red light run, back on the airfield's road. With traffic (pattern 4): longest
+stand 29 s, pulled up on Barrowby Gate while the cyclist goes by. Three earlier runs failed (3, then 1, then 1 of 6) and
+were fixed as in `HOW_WE_BUILT_IT.md`: the hairpin at Brownlow Street, a car crossing at the Hill Avenue crossroads on the
+way home, and a car leading the learner round the Asda roundabout at the moment.
+
+### Route 3: examiner sentences
+
+"At the traffic lights, follow the road ahead, please.", "At the end of the road, turn right, please.", "Pull up on
+the left at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the third
+exit, please.", "Follow the road ahead, please.", "At the roundabout, take the second exit, please.", "At the traffic
+lights, turn right, please." All are said on other routes already, and each has its recorded clip in both voices.
+
+### Evidence points placed at their junctions (December 2026)
+
+The route list's (s1) "Harrowby Road lights", "Harrowby Lane roundabout" and "Belton Lane / Manthorpe Road lights" were
+recorded at points along the roads (365 m, 510 m and 225 m from the junctions), as the open item below noted; the
+evidence file now places them at the junctions they name (the Sandon Road lights, the New Beacon Road mini-roundabout and
+the Manthorpe Road crossroads). With that, route 1's checker figure rises from 1 to 4 of 8 at known junctions (its
+challenges 4 and 5 were already at those junctions; the text above, written before, still says 1).

@@ -155,9 +155,12 @@
  },
  "grantham-somerby-1": {
   "share": 0.83,
-  "known": 1,
+  "known": 4,
   "challenges": [
-   "somerby-move-off"
+   "somerby-move-off",
+   "sandon-lights",
+   "harrowby-mini",
+   "somerby-roundabout"
   ]
  },
  "grantham-somerby-2": {
@@ -167,6 +170,16 @@
    "wharf-road-lights",
    "somerby-pull-up",
    "somerby-move-off"
+  ]
+ },
+ "grantham-somerby-3": {
+  "share": 0.9,
+  "known": 4,
+  "challenges": [
+   "kfc-lights",
+   "barrowby-crossing",
+   "asda-roundabout",
+   "belton-lane-lights"
   ]
  },
  "chesterfield-1": {
