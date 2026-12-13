@@ -1045,8 +1045,12 @@ export class Traffic implements SimModule{
         // at its lower speed, go on, speed up, choose to stop again, and so creep up to the line until the light was red.)
         // (Once it has chosen to go on at amber, too close to stop, it goes on over the line, at no less than its speed,
         // even as the light turns red: slowing for its turn beyond, one was a hand's width short of the line at red.)
-        if(d.amberGo===st.id){goFloor=Math.max(goFloor,car.speed);continue}
-        if(st.state==='amber'&&d.amberStop!==st.id){if(front<car.speed*car.speed/6+1){d.amberGo=st.id;goFloor=Math.max(goFloor,car.speed);continue}d.amberStop=st.id}
+        // (Not on a decision test's streets (careful): each route's challenges are checked against its traffic as it was.)
+        if(this.options.careful){if(st.state==='amber'&&front<car.speed*car.speed/6+1)continue}
+        else{
+          if(d.amberGo===st.id){goFloor=Math.max(goFloor,car.speed);continue}
+          if(st.state==='amber'&&d.amberStop!==st.id){if(front<car.speed*car.speed/6+1){d.amberGo=st.id;goFloor=Math.max(goFloor,car.speed);continue}d.amberStop=st.id}
+        }
         // (Its distance along the car's way, not through the strip ahead: on a bend the line is off to one side.)
         if(front-1.5+GAP<gap){gap=front-1.5+GAP;why='lights';leadSpeed=0;following=false}
         lightStop=Math.min(lightStop,front-1.5);
@@ -1085,11 +1089,12 @@ export class Traffic implements SimModule{
         // centimetres to spare, the learner would clip it moving off.)
         // (Stood in the way a long while, it is edged past with next to nothing to spare.)
         // (Already alongside at a crawl, the learner's middle behind its own: on out past it, which only takes it clear. Stopping there,
-        // the two stood side by side with neither able to move: Leeds, route 3.)
+        // the two stood side by side with neither able to move: Leeds, route 3. Not on a decision test's streets, whose
+        // routes are checked against their traffic as it was.)
         const learnerBox={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
         const creepPast=(Math.abs(learner.speed)<.3||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&(!boxesOverlap(
           {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},learnerBox)
-          ||along<0&&side>car.halfWidth&&car.speed<1);
+          ||!this.options.careful&&along<0&&side>car.halfWidth&&car.speed<1);
         if(turning?learnerOnWay<car.halfLength+2.5:along>-1&&along<car.halfLength+3.2&&side<car.halfWidth+1.25){
           if(creepPast||d.creep){target=Math.min(target,1.5);why='learner (creeping past)'}
           else{target=0;car.speed=Math.min(car.speed,.5);why='learner'}
