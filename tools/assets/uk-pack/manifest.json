@@ -1,0 +1,323 @@
+{
+  "pack": "Driving Practice \u2014 Original Procedural UK Streets v0.1",
+  "created": "2026-10-19",
+  "authoring_script": "build_uk_assets.py",
+  "licence": "Original geometry generated for this project; no third-party geometry or extracted map imagery",
+  "unit": "metres",
+  "axes": "Y up, right-handed source coordinates; front -Z",
+  "pivot": "ground centre",
+  "animation": "No embedded animations: all GLBs are static, use the existing scenario actor system for movement",
+  "placement": "Not placed. Building agent owns real-world site placement and integration",
+  "models": [
+    {
+      "id": "uk-shopfront-small",
+      "file": "models/uk-shopfront-small.glb",
+      "category": "building",
+      "dimensions_m": [
+        4.6,
+        9.05,
+        2.7
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Editable blank fascia: brand lettering added by builder; no real property placement asserted",
+      "sources": [],
+      "geometry_parts": 19,
+      "size_bytes": 13076
+    },
+    {
+      "id": "uk-shopfront-wide",
+      "file": "models/uk-shopfront-wide.glb",
+      "category": "building",
+      "dimensions_m": [
+        8.6,
+        9.05,
+        2.7
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Large town-centre retail frontage, not a Tesco Extra supermarket",
+      "sources": [],
+      "geometry_parts": 19,
+      "size_bytes": 13004
+    },
+    {
+      "id": "uk-single-decker-bus",
+      "file": "models/uk-single-decker-bus.glb",
+      "category": "vehicle",
+      "dimensions_m": [
+        2.5,
+        3.25,
+        10.5
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Generic unbranded UK bus; left passenger door. Static GLB, wheel/door animation to be wired by builder",
+      "sources": [],
+      "geometry_parts": 20,
+      "size_bytes": 18096
+    },
+    {
+      "id": "uk-red-single-decker-bus",
+      "file": "models/uk-red-single-decker-bus.glb",
+      "category": "vehicle",
+      "dimensions_m": [
+        2.5,
+        3.25,
+        10.5
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Red colourway only; NOT a verified TfL route/operator",
+      "sources": [],
+      "geometry_parts": 20,
+      "size_bytes": 18252
+    },
+    {
+      "id": "uk-pedestrian-shopper",
+      "file": "models/uk-pedestrian-shopper.glb",
+      "category": "person",
+      "dimensions_m": [
+        0.95,
+        1.95,
+        0.45
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Rigless 3D standing pose with bag; builder can apply group/root walking path",
+      "sources": [],
+      "geometry_parts": 7,
+      "size_bytes": 8152
+    },
+    {
+      "id": "uk-pedestrian-waiting",
+      "file": "models/uk-pedestrian-waiting.glb",
+      "category": "person",
+      "dimensions_m": [
+        0.8,
+        1.95,
+        0.45
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Static waiting variant; no animations embedded",
+      "sources": [],
+      "geometry_parts": 6,
+      "size_bytes": 7356
+    },
+    {
+      "id": "uk-adult-pushchair",
+      "file": "models/uk-adult-pushchair.glb",
+      "category": "person",
+      "dimensions_m": [
+        1.0,
+        1.95,
+        2.0
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Adult and buggy combined static prop; must remain on pavements and not enter unassessed conflicts",
+      "sources": [],
+      "geometry_parts": 19,
+      "size_bytes": 19376
+    },
+    {
+      "id": "uk-cyclist",
+      "file": "models/uk-cyclist.glb",
+      "category": "person",
+      "dimensions_m": [
+        0.85,
+        2.3,
+        2.0
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Recognisable 3D bicycle and rider; static, no pedal animation tracks yet",
+      "sources": [],
+      "geometry_parts": 11,
+      "size_bytes": 13152
+    },
+    {
+      "id": "uk-delivery-cyclist",
+      "file": "models/uk-delivery-cyclist.glb",
+      "category": "person",
+      "dimensions_m": [
+        0.85,
+        2.3,
+        2.0
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Delivery bag unbranded; hazard movement must be scenario-connected",
+      "sources": [],
+      "geometry_parts": 12,
+      "size_bytes": 14124
+    },
+    {
+      "id": "uk-bus-shelter",
+      "file": "models/uk-bus-shelter.glb",
+      "category": "street-furniture",
+      "dimensions_m": [
+        3.6,
+        2.55,
+        1.42
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Generic UK glass shelter; only place where mapped/verified",
+      "sources": [],
+      "geometry_parts": 9,
+      "size_bytes": 6284
+    },
+    {
+      "id": "uk-bus-stop-flag",
+      "file": "models/uk-bus-stop-flag.glb",
+      "category": "street-furniture",
+      "dimensions_m": [
+        0.63,
+        3.1,
+        0.1
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Blank signage field, no route/stop labels invented",
+      "sources": [],
+      "geometry_parts": 3,
+      "size_bytes": 3864
+    },
+    {
+      "id": "uk-bollard",
+      "file": "models/uk-bollard.glb",
+      "category": "street-furniture",
+      "dimensions_m": [
+        0.2,
+        1.06,
+        0.2
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Generic dark UK pedestrian bollard",
+      "sources": [],
+      "geometry_parts": 2,
+      "size_bytes": 3064
+    },
+    {
+      "id": "uk-bench",
+      "file": "models/uk-bench.glb",
+      "category": "street-furniture",
+      "dimensions_m": [
+        2.05,
+        1.38,
+        0.5
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Generic bench; council design and placement unverified",
+      "sources": [],
+      "geometry_parts": 8,
+      "size_bytes": 5216
+    },
+    {
+      "id": "uk-litter-bin",
+      "file": "models/uk-litter-bin.glb",
+      "category": "street-furniture",
+      "dimensions_m": [
+        0.51,
+        1.13,
+        0.5
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Unbranded square British public litter bin",
+      "sources": [],
+      "geometry_parts": 3,
+      "size_bytes": 2768
+    },
+    {
+      "id": "uk-street-lamp",
+      "file": "models/uk-street-lamp.glb",
+      "category": "street-furniture",
+      "dimensions_m": [
+        1.1,
+        6.0,
+        0.3
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Representative lamp, do not treat as surveyed placement",
+      "sources": [],
+      "geometry_parts": 3,
+      "size_bytes": 3800
+    },
+    {
+      "id": "uk-motorbike-rider",
+      "file": "models/uk-motorbike-rider.glb",
+      "category": "vehicle",
+      "dimensions_m": [
+        0.85,
+        2.06,
+        2.2
+      ],
+      "orientation": "Y-up; front -Z",
+      "pivot": "ground-centre (except specified frontages: ground centre)",
+      "status": "created; not visually verified in Babylon",
+      "confidence": "representative",
+      "notes": "Generic unbranded 3D rider and motorcycle; static pose",
+      "sources": [],
+      "geometry_parts": 7,
+      "size_bytes": 8896
+    }
+  ],
+  "source_references": [
+    {
+      "name": "Boots Brentwood High Street",
+      "url": "https://www.boots.com/stores/72-brentwood-high-street-cm14-4rh",
+      "note": "51 High Street; verify within scene bounds before assigning business name"
+    },
+    {
+      "name": "M&S Brentwood",
+      "url": "https://www.marksandspencer.com/stores/brentwood-3256",
+      "note": "43-45 High Street; verify within scene bounds before assigning business name"
+    },
+    {
+      "name": "OpenStreetMap attribution",
+      "url": "https://www.openstreetmap.org/copyright",
+      "note": "location geometry evidence, not used to create geometry in this pack"
+    },
+    {
+      "name": "Brentwood council public realm proposal",
+      "url": "https://brentwood.moderngov.co.uk/ieIssueDetails.aspx?IId=13316&Opt=3",
+      "note": "Future benches/wayfinding proposal is not evidence of current street placement"
+    }
+  ]
+}
