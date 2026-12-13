@@ -1,0 +1,772 @@
+{
+ "centre": "Farnborough",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.274337,
+  "lon": -0.771914
+ },
+ "address_checked": "2026-12-12 (gov.uk); site checked on the map 2026-12-12",
+ "address": "35 Hercules Way, Aerospace Boulevard, Unit C1, Cirrus, Farnborough GU14 6UU",
+ "address_note": "gov.uk's Find a driving test centre (searched for GU14 6UU on 12 December 2026) lists Farnborough at 35 Hercules Way, Aerospace Boulevard, Unit C1, Cirrus, Farnborough GU14 6UU, for car, motorcycle module 1 (off-road) and 2 (on-road) and ADI part 3 tests, with a map pin at 51.274337, -0.771914. routepov.com, testroutes.uk, Drive Johnson's and intensivelessons.co.uk give the same address. postcodes.io puts GU14 6UU at 51.274302, -0.771922, the position given (51.27406, -0.77073 in test-centres.json, 80 m east): the same business park. OpenStreetMap maps a car park named 'Driving Test Centre Parking' (way 727832195) and a 'driver_training' area (way 1325487625, the motorcycle manoeuvring area, our reading) on the east side of Hercules Way, 30 to 60 m south-east of gov.uk's pin, with a service road (way 28048900) out to Hercules Way. Departure: the car park's aisle (way 1325487623) and that service road, left on to Hercules Way at 51.273836, -0.771392, then left at the end of Hercules Way on to Aerospace Boulevard. Return: right off Aerospace Boulevard into Hercules Way, right into the same service road, ending on the aisle. Which door the examiners use, and where the cars wait, are to confirm on site: no street-level imagery could be viewed here, and the instructor videos are behind YouTube's sign-in.",
+ "moved_note": "Not moved from Hercules Way: gov.uk, routepov.com (26 recorded tests) and testroutes.uk all start there. drivingtesttips.biz's lists start and end on Hawley Lane, about 4 km north (our reading: an older site), so they count only for roads further out.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "routepov.com/centres/farnborough (the owner's standard, point 1)",
+  "fskdriving.co.uk/test-routes/farnborough (404: no page for this centre)",
+  "YouTube: \"farnborough driving test route\"",
+  "YouTube: \"queens roundabout farnborough\"",
+  "YouTube: \"pinehurst roundabout farnborough\"",
+  "YouTube: \"farnborough driving test Alexandra Road St Albans roundabout\""
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): 35 Hercules Way, Aerospace Boulevard, Unit C1, Cirrus, Farnborough GU14 6UU; car, motorcycle module 1 and 2 and ADI part 3 tests. Names no route.",
+   "names": [
+    "Hercules Way",
+    "Aerospace Boulevard"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/farnborough",
+   "published": "routes last updated 3 August 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Twenty-six GPS traces recorded on real tests from the centre (8.2 to 18 miles), at the Hercules Way address. The centre page counts the roads they use: Aerospace Boulevard 26 of 26, Farnborough Road 26, Government House Road 26, Queen's Roundabout 23, Hercules Way 21, Pinehurst Roundabout 19, Elles Road 17, Meudon Avenue 16. The individual route pages were not read; the counts are from the centre page only.",
+   "names": [
+    "Aerospace Boulevard",
+    "Farnborough Road",
+    "Government House Road",
+    "Queen's Roundabout",
+    "Hercules Way",
+    "Pinehurst Roundabout",
+    "Elles Road",
+    "Meudon Avenue"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "testroutes.uk (practice routes, centre page) and its YouTube videos (steerclear, 'Farnborough Test Routes: How to Take Every Exit on 4 Roundabouts'; Testroute, 'Farnborough Driving Test Route: Aldershot', 'Rafborough' and 'North' 4K POV): one publisher, counted once",
+   "url": "https://www.testroutes.uk/farnborough",
+   "also": [
+    "https://www.youtube.com/watch?v=DFDVHxCjGUc",
+    "https://www.youtube.com/watch?v=4PWOnHZsbQc",
+    "https://www.youtube.com/watch?v=UA7JWctZPOc",
+    "https://www.youtube.com/watch?v=mWutlMZ4E3I"
+   ],
+   "published": "2026",
+   "read_on": "2026-12-12",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Ten practice routes from the Hercules Way address, about 12.6 roundabouts each. Roads on at least half of them: Hercules Way, Aerospace Boulevard, Farnborough Road, Meudon Avenue, Elles Road, Government House Road; on a few: Queens Gate Road and Meadow Gate Avenue. A sample route by Lynchford Road, Queens Road, Camp Road, Queen's Avenue, Farnborough Road and Government House Road. The video takes Queen's, Pinehurst, Meadowgate and Sulzers Roundabouts exit by exit ('eight of our 11 routes' use Pinehurst, its automatic captions), then traffic lights. The Testroute videos' chapters: Hercules Way, Aerospace Boulevard, Government House Road, 'Farnborough Road roundabout'. Video pages themselves answer this machine with a sign-in: titles, descriptions and chapters from the search page only.",
+   "names": [
+    "Hercules Way",
+    "Aerospace Boulevard",
+    "Farnborough Road",
+    "Meudon Avenue",
+    "Elles Road",
+    "Government House Road",
+    "Queens Gate Road",
+    "Meadow Gate Avenue",
+    "Lynchford Road",
+    "Queen's Avenue",
+    "Queen's Roundabout",
+    "Pinehurst Roundabout",
+    "Meadowgate Roundabout",
+    "Sulzers Roundabout"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "ClubDrive Driving, YouTube ('Farnborough Driving Test Route Help' clips)",
+   "url": "https://www.youtube.com/watch?v=ROeC7kOHCO4",
+   "also": [
+    "https://www.youtube.com/watch?v=Xs7VHH3f-zM",
+    "https://www.youtube.com/watch?v=Ta_fsnNuTcw",
+    "https://www.youtube.com/watch?v=_c__ScKNFzM",
+    "https://www.youtube.com/watch?v=fQj5HgiZbqE",
+    "https://www.youtube.com/watch?v=mmTo0cFol90",
+    "https://www.youtube.com/watch?v=ZzNowhGgLhg",
+    "https://www.youtube.com/watch?v=UFH6di2G8zE",
+    "https://www.youtube.com/watch?v=WJEyABv5pD8",
+    "https://www.youtube.com/watch?v=DVJRaRuz6lc",
+    "https://www.youtube.com/watch?v=tn5S_PF6gEg",
+    "https://www.youtube.com/watch?v=fcnmRngokxY",
+    "https://www.youtube.com/watch?v=lxpUfcpgDkE"
+   ],
+   "published": "2023 to 2025",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "An instructor's clips of single junctions for Farnborough tests (titles and descriptions): Queen's Roundabout from the A325 to Government House Road (third exit), from Government House Road to the A325 towards Farnham, from Lynchford Road to Government House Road (second exit); Pinehurst Roundabout from the A327 and from the A325; Sulzers Roundabout to and from Pinehurst Road; Victoria Road, Kingsmead and its zebra to Pinehurst Roundabout; St Albans Roundabout from Alexandra Road (third exit) towards Queen's Roundabout, from Queen's Avenue to Alexandra Road, from Lynchford Road to Queen's Avenue; the Clockhouse roundabouts on the A325 north.",
+   "names": [
+    "Queen's Roundabout",
+    "Government House Road",
+    "Farnborough Road",
+    "Lynchford Road",
+    "Pinehurst Roundabout",
+    "Sulzers Roundabout",
+    "Pinehurst Road",
+    "Elles Road",
+    "Victoria Road",
+    "Kingsmead",
+    "Kingsmead zebra",
+    "St Albans Roundabout",
+    "Alexandra Road",
+    "Queen's Avenue",
+    "Clockhouse Roundabout"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "Grow with TML, YouTube (an instructor's Farnborough route drives)",
+   "url": "https://www.youtube.com/watch?v=RmkvWPlK1tY",
+   "also": [
+    "https://www.youtube.com/watch?v=ZG05HSQ4Wmc",
+    "https://www.youtube.com/watch?v=jTBx73bMsMY",
+    "https://www.youtube.com/watch?v=Ante5BJDh4E",
+    "https://www.youtube.com/watch?v=ZFuXFDzjEMA",
+    "https://www.youtube.com/watch?v=TYJ_s9gPEyE"
+   ],
+   "published": "2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Chapters of 'Most Common Farnborough Driving Test Route (2026) Part I': leaving the test-centre area, Queens Roundabout (first exit), the bus lane and Pinehurst (first exit), Sulzers Roundabout (second exit), Meadowgate Roundabout (fourth exit), then a run of mini-roundabouts, bends and parked cars. Other titles: Route 9 and Pinehurst's bus lanes, Route 27 and Queens Roundabout, Queens Roundabout and the A331, Route 23 by Ively Road, Route 12 by 'Bradfords Roundabout'.",
+   "names": [
+    "Queen's Roundabout",
+    "Pinehurst Roundabout",
+    "Sulzers Roundabout",
+    "Meadowgate Roundabout",
+    "Ively Road",
+    "Bradfords Roundabout"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "instructor-page",
+   "author": "Drive Johnson's (Farnborough page, an instructor's tip)",
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/farnborough",
+   "published": "undated",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The current address. The instructor's tip: the Queens spiral roundabout comes in the first five minutes of the test and again in the last five, on the way back to the centre; lane control there is where many fail.",
+   "names": [
+    "Queen's Roundabout"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Other instructors on YouTube: Think Driving School, Road Savvy, GR8 Drivers, Smart Move Driving School, Gop's Learner Driving (titles and descriptions)",
+   "url": "https://www.youtube.com/watch?v=wShx7ISV3b4",
+   "also": [
+    "https://www.youtube.com/watch?v=RXBTuL8UfU8",
+    "https://www.youtube.com/watch?v=JPfpe4CQ73c",
+    "https://www.youtube.com/watch?v=NhYgrlqgZFc",
+    "https://www.youtube.com/watch?v=luDfDS_9drA",
+    "https://www.youtube.com/watch?v=JzaJNZS_TOs"
+   ],
+   "published": "2016 to 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Queen's Roundabout for Farnborough tests (Think Driving School, Road Savvy, GR8 Drivers turning right towards the test centre, Smart Move, Gop's from the centre towards Aldershot); Pinehurst Roundabout on the way back to the test area (Road Savvy). Several authors, counted as one further source here.",
+   "names": [
+    "Queen's Roundabout",
+    "Pinehurst Roundabout"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Farnborough route lists)",
+   "url": "https://drivingtesttips.biz/farnborough-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-12",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Lists that start and end on Hawley Lane, about 4 km north (our reading: an older site, before Hercules Way): used only for roads further out, never for leaving or returning. Farnborough Road, Lynchford Road, Alexandra Road, Victoria Road, Reading Road and Peabody Road among them.",
+   "names": [
+    "Farnborough Road",
+    "Lynchford Road",
+    "Alexandra Road",
+    "Victoria Road"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/farnborough",
+   "why": "no FSK Driving page for this centre (404)"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Hampshire/Farnborough",
+   "why": "the address only; names no road"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/farnborough/mock-driving-test",
+   "why": "mock test advert (pass 1 template); names no road"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=efnyWY4rDVk",
+   "why": "Driving Test Routes UK videos: an app's adverts with auto-generated chapters, no roads named"
+  },
+  {
+   "url": "https://payhip.com/b/5NeMb",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/farnborough-driving-test-routes",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Driving Test Centre",
+   "kind": "road",
+   "map": {
+    "lat": 51.2738563,
+    "lon": -0.7711418,
+    "osm": "way/28048900"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's car park and its way out to Hercules Way (ways 28048900, 1325487623 and 1325487624, named 'Driving Test Centre' in osm-patches.json): every recorded test starts and ends at the centre (s1)."
+  },
+  {
+   "name": "Hercules Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.2745224,
+    "lon": -0.7714942,
+    "osm": "way/28048894"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road: 21 of 26 recorded tests (s1); the first chapter of every Testroute video (s2)."
+  },
+  {
+   "name": "Aerospace Boulevard",
+   "kind": "road",
+   "map": {
+    "lat": 51.2741004,
+    "lon": -0.7651477,
+    "osm": "way/4440288"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "26 of 26 recorded tests (s1): from the end of Hercules Way east past its roundabout and zebra crossings to Government House Road."
+  },
+  {
+   "name": "Aerospace Boulevard (its roundabout)",
+   "kind": "road",
+   "map": {
+    "lat": 51.2735793,
+    "lon": -0.7673372,
+    "osm": "way/257573923"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The unnamed ring where Aerospace Boulevard becomes a dual carriageway: on the way of every recorded test (s1)."
+  },
+  {
+   "name": "Government House Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2740042,
+    "lon": -0.7610468,
+    "osm": "way/419555892"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "26 of 26 recorded tests (s1); from Aerospace Boulevard east through the Queens Gate Road lights to Queen's Roundabout."
+  },
+  {
+   "name": "Queen's Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.2738326,
+    "lon": -0.7573274,
+    "osm": "way/725183284"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The signal-controlled spiral roundabout where Government House Road, Farnborough Road (A325) and Lynchford Road (A3011) meet: 23 of 26 recorded tests (s1)."
+  },
+  {
+   "name": "Farnborough Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2832426,
+    "lon": -0.7528181,
+    "osm": "way/154333881"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A325 north from Queen's Roundabout to Pinehurst Roundabout: 26 of 26 recorded tests (s1)."
+  },
+  {
+   "name": "Lynchford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2742202,
+    "lon": -0.7507502,
+    "osm": "way/1535305971"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A3011 east from Queen's Roundabout to St Albans Roundabout (s2's sample route; s3: 'Lynchford Rd 2nd exit to Government House Rd')."
+  },
+  {
+   "name": "Lynchford Road (A3011, into Queen's Roundabout)",
+   "kind": "road",
+   "map": {
+    "lat": 51.2736882,
+    "lon": -0.7542471,
+    "osm": "way/154334655"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The unnamed A3011 carriageway from Lynchford Road into Queen's Roundabout."
+  },
+  {
+   "name": "Lynchford Road (A3011, Queen's Roundabout's way in)",
+   "kind": "road",
+   "map": {
+    "lat": 51.2733444,
+    "lon": -0.7556544,
+    "osm": "way/725181472"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The unnamed last stretch of the A3011 on to the ring."
+  },
+  {
+   "name": "Alexandra Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2838531,
+    "lon": -0.7508817,
+    "osm": "way/568579663"
+   },
+   "sources": [
+    "s3",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The B3403 south from Boundary Road to St Albans Roundabout (s3: 'St Albans Roundabout, Alexandra Rd, to Queens Roundabout')."
+  },
+  {
+   "name": "St Albans Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.2741423,
+    "lon": -0.7493568,
+    "osm": "way/154334670"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "Where Alexandra Road, Lynchford Road and Queen's Avenue meet (three clips by one instructor, s3)."
+  },
+  {
+   "name": "Queen's Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.2701918,
+    "lon": -0.7507739,
+    "osm": "way/50239501"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "South from St Albans Roundabout (s2's sample route; s3)."
+  },
+  {
+   "name": "Queens Gate Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2740676,
+    "lon": -0.7590649,
+    "osm": "way/325714047"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "North off Government House Road at the lights (s2: on a few routes)."
+  },
+  {
+   "name": "Meudon Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.2887053,
+    "lon": -0.7576895,
+    "osm": "way/154333086"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A327 west from Pinehurst Roundabout to Sulzers Roundabout: 16 of 26 recorded tests (s1)."
+  },
+  {
+   "name": "Pinehurst Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.2893501,
+    "lon": -0.7530959,
+    "osm": "way/154333092"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The A325 and A327 roundabout at the north end of Farnborough Road: 19 of 26 recorded tests (s1)."
+  },
+  {
+   "name": "Sulzers Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.2888067,
+    "lon": -0.7586756,
+    "osm": "way/154333088"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The A327 roundabout at the west end of Meudon Avenue."
+  },
+  {
+   "name": "Elles Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2881751,
+    "lon": -0.7605735,
+    "osm": "way/50160022"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The A327 south-west from Sulzers Roundabout to Meadowgate Roundabout: 17 of 26 recorded tests (s1)."
+  },
+  {
+   "name": "Meadowgate Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.2837928,
+    "lon": -0.7715979,
+    "osm": "way/77391912"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "Elles Road's roundabout with Cody Road, Ively Road and Templer Avenue (s4: fourth exit on the most common route)."
+  },
+  {
+   "name": "Pinehurst Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2882562,
+    "lon": -0.7591555,
+    "osm": "way/33695809"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "South-east off Sulzers Roundabout."
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2931386,
+    "lon": -0.7626196,
+    "osm": "way/74152457"
+   },
+   "sources": [
+    "s3",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "North of Pinehurst Roundabout, beyond these routes."
+  },
+  {
+   "name": "Kingsmead",
+   "kind": "road",
+   "map": {
+    "lat": 51.2921587,
+    "lon": -0.7539638,
+    "osm": "way/74316720"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "North of Pinehurst Roundabout, beyond these routes."
+  },
+  {
+   "name": "Ively Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.2842473,
+    "lon": -0.7809153,
+    "osm": "way/192640413"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "West from Meadowgate Roundabout, beyond these routes."
+  },
+  {
+   "name": "The centre's way out on to Hercules Way",
+   "kind": "junction",
+   "map": {
+    "lat": 51.2738361,
+    "lon": -0.7713916,
+    "osm": "node/307997893"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The service road out of the 'Driving Test Centre Parking' car park meets Hercules Way on its east side, 30 m south of gov.uk's pin; every recorded test starts and ends at the centre (s1)."
+  },
+  {
+   "name": "Hercules Way and Aerospace Boulevard",
+   "kind": "junction",
+   "map": {
+    "lat": 51.2732168,
+    "lon": -0.771286,
+    "osm": "node/307997801"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The end of Hercules Way on Aerospace Boulevard: Hercules Way then Aerospace Boulevard on 21 of 26 recorded tests (s1) and in that order in every Testroute video (s2)."
+  },
+  {
+   "name": "Government House Road and Queens Gate Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.2739357,
+    "lon": -0.7595386,
+    "osm": "node/3327770718"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The signal junction where Queens Gate Road leaves Government House Road, 320 m short of Queen's Roundabout (s2: Queens Gate Road on a few routes; the video's traffic-lights chapter). Our reading: every test passes it (s1: Government House Road 26 of 26)."
+  },
+  {
+   "name": "Queen's Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.2738326,
+    "lon": -0.7573274,
+    "osm": "way/725183284"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "Signal-controlled on every way in and round the ring: driven through, not a challenge (the engine runs ring lights it is not asked about; our judgement)."
+  },
+  {
+   "name": "Pinehurst Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.2893501,
+    "lon": -0.7530959,
+    "osm": "way/154333092"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "s4: the first exit from Farnborough Road, on to Meudon Avenue."
+  },
+  {
+   "name": "Pinehurst Roundabout, the way in from Farnborough Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.2887304,
+    "lon": -0.753445,
+    "osm": "node/1668781873"
+   },
+   "sources": [
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The give way line where Farnborough Road (A325) northbound meets Pinehurst Roundabout's ring, 60 m from the ring's middle: s4 takes the first exit from here on to Meudon Avenue; s3's clips approach the roundabout on the A325."
+  },
+  {
+   "name": "Sulzers Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.2888067,
+    "lon": -0.7586756,
+    "osm": "way/154333088"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "s4: the second exit from Meudon Avenue, on to Elles Road."
+  },
+  {
+   "name": "Meadowgate Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.2837928,
+    "lon": -0.7715979,
+    "osm": "way/77391912"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "s4: the fourth exit from Elles Road."
+  },
+  {
+   "name": "St Albans Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.2741423,
+    "lon": -0.7493568,
+    "osm": "way/154334670"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s3: from Alexandra Road, the third exit, towards Queen's Roundabout."
+  },
+  {
+   "name": "Clockhouse Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.2940231,
+    "lon": -0.753328,
+    "osm": "way/154330571"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "On the A325 north of Pinehurst Roundabout, beyond these routes."
+  },
+  {
+   "name": "Kingsmead zebra crossing",
+   "kind": "zebra",
+   "map": {
+    "lat": 51.2904795,
+    "lon": -0.7545217,
+    "osm": "node/2279386020"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s3: Victoria Road to Kingsmead through its zebra, to Pinehurst Roundabout. Beyond these routes."
+  }
+ ],
+ "unmatched": [
+  "Meadow Gate Avenue (s2: no road of that name within 6 km on Nominatim; our reading, the roads round Meadowgate Roundabout)",
+  "Bradfords Roundabout (s4: no match within 6 km)",
+  "Hawley Lane (s7: about 4 km north, the older lists' start)",
+  "Reading Road and Peabody Road (s7: beyond these routes)"
+ ],
+ "summary": "routepov.com's twenty-six recorded tests (Aerospace Boulevard, Farnborough Road and Government House Road 26 of 26, Queen's Roundabout 23, Hercules Way 21, Pinehurst Roundabout 19, Elles Road 17, Meudon Avenue 16), testroutes.uk's ten practice routes and their videos, ClubDrive's junction clips, Grow with TML's drives and others' Queen's Roundabout videos. FSK Driving has no page for the centre. 18 confirmed and 5 likely roads, 7 confirmed and 4 likely junctions. Two routes meeting the overlap rule look possible: one north and east by Queen's Roundabout, Farnborough Road, Alexandra Road and St Albans Roundabout; one north and west by Pinehurst, Sulzers and Meadowgate Roundabouts, Meudon Avenue and Elles Road."
+}

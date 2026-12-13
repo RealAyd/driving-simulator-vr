@@ -1,0 +1,34 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 28048900,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The service road from the 'Driving Test Centre Parking' car park (way 727832195) west to Hercules Way (way 28048900, meeting it on its east side 30 m south of gov.uk's map pin, 51.273837, -0.771393): unnamed on the map, named so the planner can take it and the drive can leave by it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1325487623,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park aisle (way 1325487623) down the west side of the same car park to the service road above: unnamed on the map, named so the car can start on it and the drive can finish on it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1325487624,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park aisle (way 1325487624) along the south of the same car park, joining the aisle above: unnamed on the map, named with it so the car park's aisles are one way in and out."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 27465745,
+  "k": "lanes",
+  "v": "3",
+  "why": "Arrow Road's last 48 m into the small roundabout with Cody Road, Hazel Avenue and Marrowbrook Lane (way 27465745): mapped with 2 lanes, the engine built it 5.5 m wide, and the way off the roundabout into it (southbound) between its splitter island's bollard and the kerb corner was narrower than a car turning off the ring: the car left the carriageway at the corner or touched the bollard. Read as three lanes (the flared mouth of a roundabout arm), so the way off is clear of both. To confirm on the ground."
+ }
+]

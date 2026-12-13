@@ -931,5 +931,46 @@
    "griffin-return",
    "smeaton-right"
   ]
+ },
+ "farnborough-1": {
+  "share": 0.96,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "queens-gate-lights",
+   "st-albans-roundabout",
+   "hercules-right"
+  ]
+ },
+ "farnborough-2": {
+  "share": 0.88,
+  "known": 4,
+  "challenges": [
+   "hercules-emerge",
+   "pinehurst-roundabout",
+   "sulzers-roundabout",
+   "meadowgate-roundabout"
+  ]
+ },
+ "st-helens-liverpool-1": {
+  "share": 0.55,
+  "known": 4,
+  "challenges": [
+   "navigation-emerge",
+   "college-mini",
+   "peasley-roundabout",
+   "navigation-right"
+  ]
+ },
+ "st-helens-liverpool-2": {
+  "share": 0.77,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "linkway-crossing",
+   "cannington-roundabout",
+   "peasley-roundabout",
+   "parr-lights"
+  ]
  }
 }

@@ -50,8 +50,8 @@ Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the 
 | 18 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
 | 19 | Swindon | 1 | 0 | 3.5 | 9470 | building (11 December) |
 | 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
-| 21 | Farnborough | 2 | 1 | – | 8041 | queued (requested 12 December) |
-| 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | queued (requested 12 December) |
+| 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
+| 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | built (13 December) |
 | 23 | Plymouth | 1 | 0 | 6 | 9867 | queued |
 | 24 | Clacton-on-Sea | 1 | 0 | 6 | 2867 | queued |
 | 25 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
