@@ -1,0 +1,97 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 732951564,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way out (way 732951564), from its car park (way 1176028787) through the gate to Falklands Approach at 53.444058, -2.929932: unnamed on the map, named so the car can start on it and the drive can finish on it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "drop-tag",
+  "type": "way",
+  "id": 732951564,
+  "k": "access",
+  "why": "The same way out is tagged access=private (it is the test centre's own, behind a gate), and the engine leaves private ways out: dropped so the car can start on it. Background traffic is kept off it as the route's start road."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1436464537,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "The one-way loop where Lorenzo Drive meets Broad Lane (the 'Lorenzo Drive roundabout' the evidence names): its short ways are unnamed on the map, and the planner will not route through short unnamed ways. Named after the road it carries, so route 2 can go round it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1436410328,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "The one-way loop where Lorenzo Drive meets Broad Lane (the 'Lorenzo Drive roundabout' the evidence names): its short ways are unnamed on the map, and the planner will not route through short unnamed ways. Named after the road it carries, so route 2 can go round it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1436410327,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "The one-way loop where Lorenzo Drive meets Broad Lane (the 'Lorenzo Drive roundabout' the evidence names): its short ways are unnamed on the map, and the planner will not route through short unnamed ways. Named after the road it carries, so route 2 can go round it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1436410326,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "The one-way loop where Lorenzo Drive meets Broad Lane (the 'Lorenzo Drive roundabout' the evidence names): its short ways are unnamed on the map, and the planner will not route through short unnamed ways. Named after the road it carries, so route 2 can go round it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1436464544,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "The one-way loop where Lorenzo Drive meets Broad Lane (the 'Lorenzo Drive roundabout' the evidence names): its short ways are unnamed on the map, and the planner will not route through short unnamed ways. Named after the road it carries, so route 2 can go round it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 32499028,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "The one-way loop where Lorenzo Drive meets Broad Lane (the 'Lorenzo Drive roundabout' the evidence names): its short ways are unnamed on the map, and the planner will not route through short unnamed ways. Named after the road it carries, so route 2 can go round it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 32499072,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "One of the same loop's short unnamed links to Broad Lane and to Lorenzo Drive: named for the same reason."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1436464545,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "One of the same loop's short unnamed links to Broad Lane and to Lorenzo Drive: named for the same reason."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 32499074,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "One of the same loop's short unnamed links to Broad Lane and to Lorenzo Drive: named for the same reason."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1436410329,
+  "k": "name",
+  "v": "Lorenzo Drive",
+  "why": "One of the same loop's short unnamed links to Broad Lane and to Lorenzo Drive: named for the same reason."
+ }
+]

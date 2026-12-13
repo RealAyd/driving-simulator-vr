@@ -1,0 +1,40 @@
+[
+ {
+  "op": "move-node",
+  "id": 2657143874,
+  "lat": 54.0004314,
+  "lon": -1.4493145,
+  "why": "Grimbald Bridge (way 163973757, Wetherby Road over the Nidd) is a narrow bridge with shuttle traffic lights. The map has the signal on the middle of the bridge, so the engine put both stop lines there, on the bridge itself: moved to 2 m from the bridge's north end, where traffic coming south from the town waits."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 2657143874,
+  "k": "traffic_signals:direction",
+  "v": "forward",
+  "why": "With the signal moved to the bridge's north end (above), only traffic going south over the bridge (the way's direction) stops there; the north-going stop line at the bridge's south end has no node the engine can place it on, so north-going traffic has none."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 5968994631,
+  "k": "highway",
+  "v": "traffic_signals",
+  "why": "The lights where Wetherby Road and Chain Lane meet York Road: the map puts the signal on Chain Lane's end only, so Wetherby Road, which joins York Road 20 m west of Chain Lane, had no stop line. Added on Wetherby Road's node 8 m from York Road, where its traffic waits for the lights."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 5968994631,
+  "k": "traffic_signals:direction",
+  "v": "backward",
+  "why": "That stop line is for traffic coming up Wetherby Road to York Road (against the way's direction) only."
+ },
+ {
+  "op": "move-node",
+  "id": 36260059,
+  "lat": 54.0055613,
+  "lon": -1.4545358,
+  "why": "The lights where Wetherby Road and Chain Lane meet York Road: the signal is mapped on Chain Lane's end, 20 m east of Wetherby Road's, so the engine put York Road's east-going stop line between the two, in the middle of the junction, where its queue blocked the mouth of Wetherby Road. Chain Lane's end moved 9.5 m west, to 11 m from Wetherby Road's, so that stop line falls away (the engine needs 1 m of road before it); the junction stays staggered. York Road's east-going traffic then has no stop line here (no node on the way west of Wetherby Road can carry one without moving another road): neither route drives that way through it."
+ }
+]
