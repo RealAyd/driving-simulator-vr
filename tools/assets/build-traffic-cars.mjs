@@ -167,7 +167,9 @@ for(const dir of folders){
   };
   // The headlamps: the trim faces at the front inside this box (metres: |x| from, to; y from, to), read off a front
   // view of each car. The pack draws its lamps dark; the app gives "Light" its headlamp lens.
-  const LAMP={'car-01':[.52,.90,.68,.84],'car-02':[.45,.76,.65,.80],'car-05':[.40,.69,.60,.77],'car-06':[.68,.92,.72,1.05],'car-08':[.50,.76,.79,1.0],'car-10':[.46,.80,.65,.83],'car-12':[.36,.79,.68,.85],'car-13':[.40,.73,.80,1.03]}[key];
+  // (Fifth: 1 = an oval in the box, for round lamps. Sixth: 1 = the lamp's light grey reflector, which reads as paint,
+  // is lamp too.)
+  const LAMP={'car-01':[.52,.90,.68,.84,0,0],'car-02':[.45,.76,.65,.80,1,0],'car-05':[.40,.69,.60,.77,0,1],'car-06':[.68,.92,.72,1.05,0,0],'car-08':[.50,.76,.79,1.0,1,1],'car-10':[.46,.80,.65,.83,0,0],'car-12':[.37,.78,.69,.84,0,1],'car-13':[.41,.73,.80,1.02,1,1]}[key];
 
   /** Triangles of a part, split by class: {class: {pos,nrm,uv}} (non-indexed, glTF UV orientation). */
   const split=(g,fn)=>{
@@ -319,9 +321,10 @@ for(const dir of folders){
         let cls=classifyFace(r.uv,t*6,variant==='full'?.5:.3);
         // Tail lamps are at the back (+z: the car faces -z); a red patch on the front is a badge, not a lamp.
         if(cls==='red'&&cz<0)cls='parts';
-        if(cls==='parts'&&LAMP){
+        if((cls==='parts'||(cls==='paint'&&LAMP?.[5]))&&LAMP){
           const ax=Math.abs(r.pos[t*9]+r.pos[t*9+3]+r.pos[t*9+6])/3,cy=(r.pos[t*9+1]+r.pos[t*9+4]+r.pos[t*9+7])/3,nz=(r.nrm[t*9+2]+r.nrm[t*9+5]+r.nrm[t*9+8])/3;
-          if(cz<-size.z/2+.5&&nz<-.15&&ax>=LAMP[0]&&ax<=LAMP[1]&&cy>=LAMP[2]&&cy<=LAMP[3])cls='light';
+          const ex=(ax-(LAMP[0]+LAMP[1])/2)/((LAMP[1]-LAMP[0])/2),ey=(cy-(LAMP[2]+LAMP[3])/2)/((LAMP[3]-LAMP[2])/2);
+          if(cz<-size.z/2+.65&&nz<.35&&Math.abs(ex)<=1&&Math.abs(ey)<=1&&(!LAMP[4]||ex*ex+ey*ey<=1))cls='light';
         }
         const o=bodyParts[cls]??={pos:[],nrm:[],uv:[]};
         o.pos.push(...r.pos.slice(t*9,t*9+9));o.nrm.push(...r.nrm.slice(t*9,t*9+9));o.uv.push(...r.uv.slice(t*6,t*6+6));

@@ -1987,7 +1987,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 463848,
+        "bytes": 463016,
         "triangles": 24731
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2006,7 +2006,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 112516,
+        "bytes": 112172,
         "triangles": 6694
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2025,7 +2025,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 198896,
+        "bytes": 198416,
         "triangles": 6470
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2044,7 +2044,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 79696,
+        "bytes": 79152,
         "triangles": 5326
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2063,7 +2063,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 443328,
+        "bytes": 443072,
         "triangles": 26656
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2082,7 +2082,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 126044,
+        "bytes": 126640,
         "triangles": 6756
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2101,7 +2101,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 594400,
+        "bytes": 593080,
         "triangles": 25782
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2120,7 +2120,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 90064,
+        "bytes": 89736,
         "triangles": 7290
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2139,7 +2139,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 399156,
+        "bytes": 398176,
         "triangles": 23494
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2158,7 +2158,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 92860,
+        "bytes": 92464,
         "triangles": 6756
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2177,7 +2177,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 676752,
+        "bytes": 674040,
         "triangles": 24278
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2196,7 +2196,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 132384,
+        "bytes": 132748,
         "triangles": 7777
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2215,7 +2215,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 518832,
+        "bytes": 518680,
         "triangles": 24296
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2234,7 +2234,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 110892,
+        "bytes": 111036,
         "triangles": 7681
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2253,7 +2253,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 537976,
+        "bytes": 535936,
         "triangles": 23800
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2272,7 +2272,7 @@
         "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 112464,
+        "bytes": 112708,
         "triangles": 6755
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
