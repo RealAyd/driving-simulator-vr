@@ -81,7 +81,8 @@ right turn across oncoming traffic.
 ### Drives
 
 `CENTRE=norris-green-liverpool ROUTES=norris-green-liverpool-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`:
-DRIVES_NG1
+6 of 6 passed (13 December 2026). With background traffic: pattern 4, closest traffic 0.66 m, longest stand 18.8 s;
+pattern 14, closest traffic 0.30 m, longest stand 14.6 s.
 
 ## Route 2: the Broadway roundabouts and Lorenzo Drive (scene `norris-green-liverpool-route-2`, 2.8 km)
 
