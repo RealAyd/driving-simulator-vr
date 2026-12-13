@@ -17,7 +17,9 @@ import {
   INFO,degToRad,headingDelta,localDirectionToWorld,localToWorld,parseLocation,parseScenario,
   type AttemptConditions,type AttemptResult,type FollowingVehicleActorDef,type PassingVehicleActorDef,type PedestrianActorDef,type Pose,type Scenario
 } from '../contracts';
-import {busVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
+import {busVisual,deliveryCyclistVisual,motorbikeVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
+import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
+import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
@@ -521,6 +523,8 @@ export async function boot():Promise<void>{
   // Only the parked cars and street furniture are needed to lay out the first place; the home screen does not wait for
   // the rest (on a slow connection that was most of a minute): moving cars, buses and the learner's own car load
   // meanwhile and a drive waits for them (drivingModels). Animated people start once the home screen is up.
+  // (The surfaces' photos load alongside: the first place shows its drawn textures until they come.)
+  preloadPhotos(scene);
   const [loadedParked,loadedStreet]=await Promise.all([loadCarModels(scene),StreetModels.load(scene)]);
   let singleDecker:CarModel|null=null,doubleDecker:CarModel|null=null;
   // Red buses (asset Batch A): each deck falls back to the other, then to the drawn bus.
@@ -530,8 +534,12 @@ export async function boot():Promise<void>{
   // The learner's own car: its own model (the Peugeot 208), else the first road user's.
   let carModel:CarModel|null=null;
   const roadUserModel=(i:number)=>roadUserCars.length?roadUserCars[i%roadUserCars.length]!:null;
-  const drivingModels=Promise.all([Promise.all(roadUserCarModels().map(spec=>CarModel.load(scene,spec))),CarModel.load(scene,learnerCarModel()),CarModel.load(scene,BUS_MODELS.single),CarModel.load(scene,BUS_MODELS.double)])
-    .then(([roadUserModels,learnerModel,single,double])=>{
+  // The owner's UK pack (tools/assets/uk-pack): the motorbike, and the delivery cyclist (about one cyclist in four).
+  const packModels:{motorbike:RoadUserModel|null;deliveryCyclist:RoadUserModel|null}={motorbike:null,deliveryCyclist:null};
+  const drivingModels=Promise.all([Promise.all(roadUserCarModels().map(spec=>CarModel.load(scene,spec))),CarModel.load(scene,learnerCarModel()),CarModel.load(scene,BUS_MODELS.single),CarModel.load(scene,BUS_MODELS.double),
+    RoadUserModel.load(scene,ROAD_USER_MODELS.motorbike),RoadUserModel.load(scene,ROAD_USER_MODELS.deliveryCyclist)])
+    .then(([roadUserModels,learnerModel,single,double,motorbike,deliveryCyclist])=>{
+      packModels.motorbike=motorbike;packModels.deliveryCyclist=deliveryCyclist;
       singleDecker=single;doubleDecker=double;
       busModels.single=single??double;busModels.double=double??single;
       roadUserCars=roadUserModels.filter((m):m is CarModel=>m!==null);
@@ -884,7 +892,7 @@ export async function boot():Promise<void>{
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
-      oncoming:decisionStreets,careful:decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
+      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))}):null;
@@ -903,7 +911,8 @@ export async function boot():Promise<void>{
     const visuals=[
       ...(traffic?.cars.map((c,i)=>c.kind==='bus'
         ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
-        :c.kind==='cycle'?vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible)
+        :c.kind==='cycle'?(Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible,packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible))
+        :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible,packModels.motorbike)
         :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible,roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
@@ -3535,7 +3544,7 @@ export async function boot():Promise<void>{
       if(r.follower)users.push({id:r.follower.id,kind:'car',x:r.follower.pose.position.x,z:r.follower.pose.position.z,speed:r.follower.speed});
       for(const p of r.passers)if(p.started)users.push({id:p.id,kind:'car',x:p.pose.position.x,z:p.pose.position.z,speed:p.speed});
       for(const b of r.buses)if(b.visible)users.push({id:b.id,kind:'bus',x:b.pose.position.x,z:b.pose.position.z,speed:b.speed});
-      for(const c of r.traffic?.cars??[])if(c.visible&&c.kind!=='cycle')users.push({id:c.id,kind:c.kind,x:c.pose.position.x,z:c.pose.position.z,speed:c.speed});
+      for(const c of r.traffic?.cars??[])if(c.visible&&c.kind!=='cycle')users.push({id:c.id,kind:c.kind==='bus'?'bus':'car',x:c.pose.position.x,z:c.pose.position.z,speed:c.speed});
       sound.update({speed:vehicle.state.speed,throttle:lastControls.throttle,brake:lastControls.brake},users,
         {x:pose.position.x,z:pose.position.z,heading:pose.heading},vehicle.indicators.isLit(clock.time));
     }
@@ -3679,6 +3688,10 @@ gap:decision.runner.judged(),gapShown,
     carModel:()=>carModel?.spec.id??null,
     /** The bus models loaded (red buses, asset Batch A). */
     busModels:()=>[singleDecker,doubleDecker].filter(m=>m).map(m=>m!.spec.id),
+    /** Each ground and house material's textures (the photos in public/assets/textures, or the drawn fallback). */
+    surfaceTextures:()=>Object.fromEntries(['tarmac','pavement','kerb','grass','scenery-brick','scenery-roof'].map(n=>{const m=scene.getMaterialByName(n) as {diffuseTexture?:{name:string}|null;bumpTexture?:{name:string}|null}|null;return [n,{colour:m?.diffuseTexture?.name??null,normal:m?.bumpTexture?.name??null}]})),
+    /** The owner's UK pack road users that loaded, and what each traffic road user is drawn as. */
+    roadUsers:()=>({models:Object.values(packModels).filter(m=>m).map(m=>m!.spec.id),kinds:runtime?.traffic?.cars.map(c=>({id:c.id,kind:c.kind,drawn:scene.getTransformNodeByName(`actor-${c.id}`)?.getChildMeshes(false).map(m=>m.name).filter(n=>/uk-|cyclist|motorbike/.test(n))??[]}))??[]}),
     sceneryModels:()=>[...props.available],
     /** Sun shadows: on or off (off with software rendering unless ?shadows=1), map size and casters. */
     shadows:()=>({on:!!shadows,...(shadows?.stats??{})}),

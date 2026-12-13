@@ -3,6 +3,7 @@ import {Color3,CreateBox,Mesh,StandardMaterial,TransformNode,VertexData,type Sce
 import type {Appearance} from '../world/crowd';
 import type {Figure} from '../world/peopleMesh';
 import type {CarModel} from '../assets/models';
+import {release,type RoadUserModel} from '../assets/roadUserModels';
 import type {FollowingVehicle} from './followingVehicle';
 import type {Pedestrian} from './pedestrian';
 import {BrakeWatch,VehicleLights,findLamps,lampLayout,type Indicating,type LampOptions} from './vehicleLights';
@@ -224,25 +225,101 @@ function cyclistBody(paint:RGB):Shapes{
   return g;
 }
 
+/** Where a rider's legs go on a bicycle (in the model's own units): hips, bottom bracket, crank and leg bones. */
+interface LegRig{hip:V3;bb:V3;crank:number;thigh:number;shin:number;pedalX:number;kneeX:number;colour:RGB}
+const DRAWN_RIG:LegRig={hip:[.1,.97,.28],bb:BB,crank:CRANK,thigh:THIGH,shin:SHIN,pedalX:.13,kneeX:.11,colour:TIGHTS};
+/** The owner's delivery cyclist (ROAD_USER_MODELS.deliveryCyclist), in the pack's units: hips where its own static legs
+ * began, under the torso; the bottom bracket just below the wheels' middles. */
+const DELIVERY_RIG:LegRig={hip:[.14,1.15,.12],bb:[0,.4,.02],crank:.17,thigh:.5,shin:.48,pedalX:.16,kneeX:.14,colour:[.18,.19,.22]};
+
 /** Both legs, from the hips to the pedals at crank angle `a` (two-bone, knees forward). */
-function cyclistLegs(a:number):Shapes{
-  const g=new Shapes();
+function cyclistLegs(a:number,rig:LegRig=DRAWN_RIG):Shapes{
+  const g=new Shapes(),{bb,crank,thigh:THIGH,shin:SHIN}=rig;
   for(const [side,phase] of [[-1,0],[1,Math.PI]] as const){
     const t=a+phase;
-    const hip:V3=[side*.1,.97,.28];
-    const pedal:V3=[side*.13,BB[1]+Math.sin(t)*CRANK,BB[2]+Math.cos(t)*CRANK];
+    const hip:V3=[side*rig.hip[0],rig.hip[1],rig.hip[2]];
+    const pedal:V3=[side*rig.pedalX,bb[1]+Math.sin(t)*crank,bb[2]+Math.cos(t)*crank];
     const dy=pedal[1]-hip[1],dz=pedal[2]-hip[2],d=Math.min(THIGH+SHIN-.01,Math.hypot(dy,dz));
     // Knee: on the circle of radius THIGH about the hip, forward (−z) of the hip-pedal line.
     const along=(THIGH*THIGH-SHIN*SHIN+d*d)/(2*d),off=Math.sqrt(Math.max(0,THIGH*THIGH-along*along));
     const uy=dy/d,uz=dz/d;
-    const knee:V3=[side*.11,hip[1]+uy*along+uz*off,hip[2]+uz*along-uy*off];
+    const knee:V3=[side*rig.kneeX,hip[1]+uy*along+uz*off,hip[2]+uz*along-uy*off];
     if(knee[2]>hip[2]+uz*along){knee[1]=hip[1]+uy*along-uz*off;knee[2]=hip[2]+uz*along+uy*off}
-    g.tube(hip,knee,.075,TIGHTS,6);
-    g.tube(knee,pedal,.055,TIGHTS,6);
+    g.tube(hip,knee,.075,rig.colour,6);
+    g.tube(knee,pedal,.055,rig.colour,6);
     g.tube([pedal[0],pedal[1]-.02,pedal[2]+.06],[pedal[0],pedal[1]-.02,pedal[2]-.12],.04,SHOE,4);
-    g.tube([side*.05,BB[1],BB[2]],[side*.12,pedal[1],pedal[2]],.012,METAL,3);
+    g.tube([side*.05,bb[1],bb[2]],[side*(rig.pedalX-.01),pedal[1],pedal[2]],.012,METAL,3);
   }
   return g;
+}
+
+/** Legs that pedal (follow the cranks) as `pose` moves: one crank turn per 2.4 m travelled (about a mid gear). */
+function pedalling(scene:Scene,id:string,material:StandardMaterial,parent:TransformNode,pose:()=>import('../contracts').Pose,rig:LegRig=DRAWN_RIG){
+  let crank=0,last=pose().position;
+  const legs=cyclistLegs(0,rig).mesh(`${id}-cyclist-legs`,scene,material,parent,true);
+  return (shown:boolean)=>{
+    const p=pose().position;
+    crank+=Math.hypot(p.x-last.x,p.z-last.z)/2.4*Math.PI*2;
+    last=p;
+    if(!shown)return;
+    const g=cyclistLegs(crank,rig);
+    legs.updateVerticesData('position',g.positions);
+    legs.updateVerticesData('normal',g.normals);
+  };
+}
+
+/** Both sides drawn and lit (small one-off models: winding does not matter), colours from the vertices. */
+function vertexColoured(scene:Scene,name:string):StandardMaterial{
+  const m=mat(scene,name,new Color3(1,1,1));
+  m.backFaceCulling=false;
+  m.twoSidedLighting=true;
+  return m;
+}
+
+/**
+ * The owner's delivery cyclist (an instance of ROAD_USER_MODELS.deliveryCyclist) with the drawn cyclist's pedalling
+ * legs fitted to it; the drawn cyclist where the model did not load.
+ */
+export function deliveryCyclistVisual(scene:Scene,id:string,colour:string,pose:()=>import('../contracts').Pose,visible:()=>boolean,model:RoadUserModel|null){
+  if(!model)return vehicleVisual(scene,id,colour,pose,'cyclist',visible);
+  const root=new TransformNode(`actor-${id}`,scene);
+  const copy=model.instantiate(root,id);
+  const fitted=new TransformNode(`${id}-legs`,scene);
+  fitted.parent=root;
+  fitted.scaling.set(...model.scale);
+  const pedal=pedalling(scene,id,vertexColoured(scene,`${id}-cyclist`),fitted,pose,DELIVERY_RIG);
+  return {
+    update(){
+      const shown=visible();
+      root.setEnabled(shown);
+      applyPose(root,pose());
+      pedal(shown);
+    },
+    dispose:()=>{release(copy);root.dispose(false,true)}
+  };
+}
+
+/** A motorbike and rider (simple shapes, forward −z, 2.1 m long): drawn where the owner's model did not load. */
+function motorbikeBody():Shapes{
+  const g=new Shapes();
+  for(const z of [-.68,.68])g.box(0,0,z,.14,.62,.62,TYRE);
+  g.box(0,.5,0,.36,.36,1.2,[.14,.24,.31]);
+  g.box(0,.86,.15,.4,.1,.5,FRAME);
+  g.tube([0,.9,.12],[0,1.36,-.08],.18,JACKET,8);
+  g.ball([0,1.48,-.18],[.15,.15,.16],[.16,.18,.22]);
+  g.tube([-.34,.95,-.6],[.34,.95,-.6],.02,METAL,5);
+  return g;
+}
+
+/** A motorbike: an instance of the owner's model (ROAD_USER_MODELS.motorbike), or simple shapes where it did not load. */
+export function motorbikeVisual(scene:Scene,id:string,pose:()=>import('../contracts').Pose,visible:()=>boolean,model:RoadUserModel|null){
+  const root=new TransformNode(`actor-${id}`,scene);
+  const copy=model?.instantiate(root,id)??null;
+  if(!copy)motorbikeBody().mesh(`${id}-motorbike`,scene,vertexColoured(scene,`${id}-motorbike`),root);
+  return {
+    update(){root.setEnabled(visible());applyPose(root,pose())},
+    dispose:()=>{if(copy)release(copy);root.dispose(false,true)}
+  };
 }
 
 export type {Indicating} from './vehicleLights';
@@ -302,26 +379,15 @@ export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>impor
   if(shape==='cyclist'){
     // A bicycle with a rider pedalling (legs follow the cranks); jersey and helmet in the road user's colour.
     const c=Color3.FromHexString(colour);
-    const vertexColoured=mat(scene,`${id}-cyclist`,new Color3(1,1,1));
-    // Small one-off model: both faces drawn and lit, so winding does not matter.
-    vertexColoured.backFaceCulling=false;
-    vertexColoured.twoSidedLighting=true;
-    cyclistBody([c.r,c.g,c.b]).mesh(`${id}-cyclist-body`,scene,vertexColoured,root);
-    let crank=0,last=pose().position;
-    const legs=cyclistLegs(0).mesh(`${id}-cyclist-legs`,scene,vertexColoured,root,true);
+    const material=vertexColoured(scene,`${id}-cyclist`);
+    cyclistBody([c.r,c.g,c.b]).mesh(`${id}-cyclist-body`,scene,material,root);
+    const pedal=pedalling(scene,id,material,root,pose);
     return {
       update(){
-        root.setEnabled(visible());
-        const p=pose();
-        // One crank turn per 2.4 m travelled (about a mid gear).
-        crank+=Math.hypot(p.position.x-last.x,p.position.z-last.z)/2.4*Math.PI*2;
-        last=p.position;
-        applyPose(root,p);
-        if(visible()){
-          const g=cyclistLegs(crank);
-          legs.updateVerticesData('position',g.positions);
-          legs.updateVerticesData('normal',g.normals);
-        }
+        const shown=visible();
+        root.setEnabled(shown);
+        applyPose(root,pose());
+        pedal(shown);
       },
       dispose:()=>root.dispose(false,true)
     };

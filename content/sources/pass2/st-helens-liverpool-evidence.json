@@ -1,0 +1,548 @@
+{
+ "centre": "St Helens (Liverpool)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.456601,
+  "lon": -2.724412
+ },
+ "address_checked": "2026-12-12 (gov.uk); site checked on the map 2026-12-12",
+ "address": "1 Navigation Road, off Pocket Nook Street, St Helens, Liverpool WA9 1NS",
+ "address_note": "gov.uk's Find a driving test centre (searched for WA9 1NS on 12 December 2026) lists St Helens (Liverpool) at 1 Navigation Road, off Pocket Nook Street, St Helens, Liverpool WA9 1NS, for car, motorcycle module 1 and 2, ADI part 2 and part 3 tests, with a map pin at 53.458068, -2.723107, and a note: drive past the main fitness complex and use the last unit to the left. routepov.com gives the same address. postcodes.io puts WA9 1NS at 53.457158, -2.722391, 110 m south-east of the pin. OpenStreetMap tags a building 'DVSA Driving Test Centre - St Helens' (way 31567570, addr 2 Navigation Road, amenity driving_school) on the west side of Navigation Road at 53.456601, -2.724412, 170 m south-west of gov.uk's pin and 55 m north of Pocket Nook Street, with its car park (ways 1106462593 and 1106462592) out to Navigation Road; a CrossFit gym (Unit 10) is mapped near the pin. The mapped building is used as the centre position (our reading, to confirm: gov.uk's note reads as if the unit were further along Navigation Road, past the fitness complex). Departure: the car park's aisle and its way out, right on to Navigation Road at 53.456352, -2.723575, then Navigation Road south to Pocket Nook Street (53.455925, -2.724074). Return: Navigation Road north, left into the same way in, ending on the aisle. No street-level imagery could be viewed here, and the instructor videos are behind YouTube's sign-in.",
+ "moved_note": "Not moved from Navigation Road: gov.uk, routepov.com (ten recorded tests) and the 2025 to 2026 videos all start there. The published lists (s6) start from Atherton Street, Cooper Street and Cowley Hill Lane, north-west of the town centre, and Ashley Neal's videos are from 2013 to 2017 (our reading: an older site): they count only for roads further out.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "routepov.com/centres/st-helens-liverpool (the owner's standard, point 1)",
+  "fskdriving.co.uk/test-routes/st-helens and /st-helens-liverpool (404: no page for this centre)",
+  "testroutes.uk/st-helens-liverpool (404)",
+  "YouTube: \"st helens driving test route\"",
+  "YouTube: \"st helens driving test centre navigation road\"",
+  "YouTube: \"st helens test route linkway roundabout\"",
+  "YouTube: \"st helens driving test pocket nook\""
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): 1 Navigation Road, off Pocket Nook Street, St Helens, Liverpool WA9 1NS; car, motorcycle module 1 and 2, ADI part 2 and part 3 tests. Its note for candidates: drive past the main fitness complex and use the last unit to the left; park in the spaces closest to that unit. Names no route.",
+   "names": [
+    "Navigation Road",
+    "Pocket Nook Street"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/st-helens-liverpool",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Ten GPS traces recorded on real tests from the Navigation Road address (5.1 to 9.0 miles). The centre page counts the roads they use: Navigation Road 10 of 10, Parr Street 8, Linkway East 7, Atlas Street 6, College Street 6, Park Road 6, Peasley Cross 6, Pocket Nook Street 6. The individual route pages were not read.",
+   "names": [
+    "Navigation Road",
+    "Parr Street",
+    "Linkway East",
+    "Atlas Street",
+    "College Street",
+    "Park Road",
+    "Peasley Cross",
+    "Pocket Nook Street"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "video",
+   "author": "Testroute, YouTube ('St Helens Driving Test Route: Sutton', 'Rural', 'Newtown', 'Collins Green', 'Grange Park', 4K POV)",
+   "url": "https://www.youtube.com/watch?v=EwnhRgsVtMI",
+   "also": [
+    "https://www.youtube.com/watch?v=kMiK3B9djEA",
+    "https://www.youtube.com/watch?v=5-YACgaRh6o",
+    "https://www.youtube.com/watch?v=4j3P8W1WAbg",
+    "https://www.youtube.com/watch?v=W3WKn2MT_z0"
+   ],
+   "published": "November 2026",
+   "read_on": "2026-12-12",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Chapters (from the search page; the video pages need a sign-in here): Sutton, Pocket Nook Street then Standish Street; Rural, Navigation Road then Phoenix Brow; Newtown, Navigation Road; Collins Green and Grange Park, Navigation Road then Parr Street.",
+   "names": [
+    "Pocket Nook Street",
+    "Standish Street",
+    "Navigation Road",
+    "Phoenix Brow",
+    "Parr Street"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Driving Routes UK, YouTube ('St Helens Driving Test Routes - Full Guide')",
+   "url": "https://www.youtube.com/watch?v=LMQAcplKlOU",
+   "published": "about 2025",
+   "read_on": "2026-12-12",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "From the automatic captions shown on the search page (cut short): from the test centre turn right on Pocket Nook Street, turn left to College Street, then a roundabout.",
+   "names": [
+    "Pocket Nook Street",
+    "College Street",
+    "the roundabout after College Street"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "You Know me, YouTube ('Potential Test Route St Helens Liverpool')",
+   "url": "https://www.youtube.com/watch?v=6z2gNr_ZlgI",
+   "published": "about 2025",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Description: the centre on Navigation Road, near the A58 and Park Road.",
+   "names": [
+    "Navigation Road",
+    "Park Road",
+    "A58"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Other instructors on YouTube: TOFU Driving School, Martins Driving School, peter malone, Learn2drive-nw, Driving School TV (titles and descriptions)",
+   "url": "https://www.youtube.com/watch?v=oXQhbhe9mjg",
+   "also": [
+    "https://www.youtube.com/watch?v=cQpPDmn7dBQ",
+    "https://www.youtube.com/watch?v=q6O7UN6E_OM",
+    "https://www.youtube.com/watch?v=0Hf8BdZCD3o"
+   ],
+   "published": "2025 to 2026",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Whole test routes from the centre with auto-generated chapters (roadside stops, roundabouts, 'nine roundabouts'); the only roads named are Victoria Park and Moss Bank Road, north of the town, beyond these routes.",
+   "names": [
+    "Moss Bank Road"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk and drivingtesttips.biz (St Helens route lists; the same lists on both, counted once)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Merseyside/St-Helens-Liverpool",
+   "also": [
+    "https://drivingtesttips.biz/st-helens-driving-test-routes.html"
+   ],
+   "published": "undated",
+   "read_on": "2026-12-12",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Lists that start from Atherton Street, Cooper Street and Cowley Hill Lane, north-west of the town centre (our reading: an older site): used only for roads further out, never for leaving or returning. Linkway West, its roundabout and Linkway East, and St Helens Linkway among them.",
+   "names": [
+    "Linkway West",
+    "Linkway East",
+    "St Helens Linkway",
+    "Linkway roundabouts"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Ashley Neal, YouTube ('St Helens Linkway Roundabout 1' and '2', 'St Helens Test Route #4')",
+   "url": "https://www.youtube.com/watch?v=nseG49FgMg8",
+   "also": [
+    "https://www.youtube.com/watch?v=iCYtZ8L-ltU",
+    "https://www.youtube.com/watch?v=nMP2ykT4YvM"
+   ],
+   "published": "2013 to 2017",
+   "read_on": "2026-12-12",
+   "first_hand": true,
+   "before_centre_moved": true,
+   "note": "Roundabouts on the Linkway for St Helens tests, before the Navigation Road site (our reading): further out only.",
+   "names": [
+    "St Helens Linkway",
+    "Linkway roundabouts"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/st-helens-liverpool",
+   "why": "no FSK Driving page for this centre (404)"
+  },
+  {
+   "url": "https://inkl.com/news/st-helens-roads-that-can-stump-even-the-most-experienced-drivers",
+   "why": "pass 1's news item: refused to a plain request (403)"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/st-helens-liverpool/",
+   "why": "template centre page (pass 1); names no road"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/st-helens",
+   "why": "a driving school's area page; names no test road"
+  },
+  {
+   "url": "https://payhip.com/b/TB9E5",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/st-helens-liverpool-driving-test-routes",
+   "why": "paid route pack: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Driving Test Centre",
+   "kind": "road",
+   "map": {
+    "lat": 53.4563525,
+    "lon": -2.7235764,
+    "osm": "way/1106462592"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The car park round the building OpenStreetMap tags 'DVSA Driving Test Centre - St Helens' and its way out to Navigation Road (ways 1106462592 and 1106462593, named 'Driving Test Centre' in osm-patches.json): every recorded test starts and ends at the centre (s1)."
+  },
+  {
+   "name": "Navigation Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.4568727,
+    "lon": -2.7230738,
+    "osm": "way/211541710"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road, north from Pocket Nook Street: 10 of 10 recorded tests (s1)."
+  },
+  {
+   "name": "Pocket Nook Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.4555692,
+    "lon": -2.7221225,
+    "osm": "way/31565556"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "East and west from the end of Navigation Road: east to Park Road (the A58), west to the Atlas Street lights, where it becomes Standish Street."
+  },
+  {
+   "name": "Atlas Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.4546286,
+    "lon": -2.72458,
+    "osm": "way/31565547"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "South from the Pocket Nook Street lights to the Parr Street lights: 6 of 10 recorded tests (s1)."
+  },
+  {
+   "name": "Parr Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.4521859,
+    "lon": -2.7270399,
+    "osm": "way/153587543"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A58, east and west of Atlas Street, from Park Road to Peasley Cross: 8 of 10 recorded tests (s1)."
+  },
+  {
+   "name": "Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.4567799,
+    "lon": -2.7136217,
+    "osm": "way/25536568"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The A58 north from Parr Street past the end of Pocket Nook Street: 6 of 10 recorded tests (s1)."
+  },
+  {
+   "name": "Peasley Cross",
+   "kind": "road",
+   "map": {
+    "lat": 53.451945,
+    "lon": -2.727778,
+    "osm": "way/1413226988"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The roundabout where Parr Street, Linkway East, Peasley Cross Lane and Phoenix Brow meet (its ring is named Peasley Cross on the map): 6 of 10 recorded tests (s1)."
+  },
+  {
+   "name": "Linkway East",
+   "kind": "road",
+   "map": {
+    "lat": 53.4484706,
+    "lon": -2.730397,
+    "osm": "way/530012583"
+   },
+   "sources": [
+    "s1",
+    "s6",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A58 south-west from Peasley Cross to the Cannington roundabout: 7 of 10 recorded tests (s1)."
+  },
+  {
+   "name": "Cannington",
+   "kind": "road",
+   "map": {
+    "lat": 53.4476625,
+    "lon": -2.7330447,
+    "osm": "way/24514841"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "The roundabout at the south-west end of Linkway East, where Linkway West begins (s6: 'Linkway West, roundabout, Linkway East')."
+  },
+  {
+   "name": "Linkway West",
+   "kind": "road",
+   "map": {
+    "lat": 53.45168,
+    "lon": -2.7423039,
+    "osm": "way/339833493"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "North-west from the Cannington roundabout, beyond these routes."
+  },
+  {
+   "name": "College Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.4597239,
+    "lon": -2.7350029,
+    "osm": "way/1286862452"
+   },
+   "sources": [
+    "s1",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The A571 south from Standish Street to The Landings: 6 of 10 recorded tests (s1); s3 turns left on to it."
+  },
+  {
+   "name": "Standish Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.4575962,
+    "lon": -2.7331935,
+    "osm": "way/613361797"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Pocket Nook Street's continuation west of the Atlas Street lights, to College Street (s2: the Sutton route)."
+  },
+  {
+   "name": "Phoenix Brow",
+   "kind": "road",
+   "map": {
+    "lat": 53.4525115,
+    "lon": -2.7272197,
+    "osm": "way/26179468"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "North from Peasley Cross to Parr Street (s2: the Rural route)."
+  },
+  {
+   "name": "The Landings",
+   "kind": "road",
+   "map": {
+    "lat": 53.4554287,
+    "lon": -2.7391479,
+    "osm": "way/24514863"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The gyratory at the south end of College Street (s3: 'then a roundabout', our reading)."
+  },
+  {
+   "name": "The centre's way out on to Navigation Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.4563525,
+    "lon": -2.7235764,
+    "osm": "node/10125042064"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The car park's way out meets the west side of Navigation Road 55 m north of Pocket Nook Street; every recorded test starts and ends at the centre (s1)."
+  },
+  {
+   "name": "Navigation Road and Pocket Nook Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.4559251,
+    "lon": -2.7240739,
+    "osm": "node/2215317188"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The end of Navigation Road: s3, 'from the test centre turn right on Pocket Nook Street'; s2's Sutton route, Pocket Nook Street from the start."
+  },
+  {
+   "name": "Pocket Nook Street, Atlas Street and Standish Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.4560079,
+    "lon": -2.7250719,
+    "osm": "node/353201704"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The signal junction 70 m west of Navigation Road: s2's Sutton route goes from Pocket Nook Street on into Standish Street through it; s3 turns right on to Pocket Nook Street and on west through it (our reading of the order)."
+  },
+  {
+   "name": "Standish Street and College Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.4584367,
+    "lon": -2.7364768,
+    "osm": "node/286683778"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The west end of Standish Street on College Street (s3: 'turn left to College Street', our reading; s2: Standish Street)."
+  },
+  {
+   "name": "Parr Street and Atlas Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.4530521,
+    "lon": -2.7248717,
+    "osm": "node/9330132778"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The south end of Atlas Street on Parr Street (the A58): both roads on 6 and 8 of 10 recorded tests (s1); our reading: the tests using both cross here."
+  },
+  {
+   "name": "Pocket Nook Street and Park Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.4547932,
+    "lon": -2.7194193,
+    "osm": "node/1662387059"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "The east end of Pocket Nook Street on Park Road (the A58): both roads on 6 of 10 recorded tests (s1); s4: the centre near the A58 and Park Road. Our reading."
+  },
+  {
+   "name": "Peasley Cross roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.451945,
+    "lon": -2.727778,
+    "osm": "way/1413226988"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Its ring is named Peasley Cross on the map: 6 of 10 recorded tests (s1)."
+  },
+  {
+   "name": "Cannington roundabout (Linkway East and Linkway West)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.4476625,
+    "lon": -2.7330447,
+    "osm": "way/24514841"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "likely",
+   "note": "s6: from Linkway West on to Linkway East at its roundabout (further out, where the older lists count)."
+  },
+  {
+   "name": "The Landings",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.4554287,
+    "lon": -2.7391479,
+    "osm": "way/24514863"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s3: the roundabout after College Street (our reading)."
+  }
+ ],
+ "unmatched": [
+  "Victoria Park and Moss Bank Road (s5: north of the town, beyond these routes)",
+  "Atherton Street, Cooper Street and Cowley Hill Lane (s6: the older lists' start)",
+  "Dentons Green Lane, Boundary Road, Knowsley Road (s6: further out, beyond these routes)"
+ ],
+ "summary": "routepov.com's ten recorded tests (Navigation Road 10 of 10, Parr Street 8, Linkway East 7, Atlas Street, College Street, Park Road, Peasley Cross and Pocket Nook Street 6 each), Testroute's five route videos, Driving Routes UK's guide and other instructors' videos; the published lists are from an older site. FSK Driving has no page for the centre. 8 confirmed and 6 likely roads, 3 confirmed and 6 likely junctions. Two routes meeting the overlap rule look possible: one south-west by Pocket Nook Street, Park Road, Parr Street, Peasley Cross and Linkway East; one west by Standish Street, College Street, Parr Street and Atlas Street."
+}

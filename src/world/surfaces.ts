@@ -1,11 +1,13 @@
 import {Color3,CreateSphere,DynamicTexture,Mesh,StandardMaterial,Texture,type Scene} from '../engine/babylon';
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
 import {ImageProcessingConfiguration} from '@babylonjs/core/Materials/imageProcessingConfiguration';
+import {applyPhoto} from './photoTextures';
 
 /**
- * Ground surfaces and sky (project-owned, drawn procedurally): asphalt with aggregate, 600 mm paving
- * slabs, granite kerb blocks and grass as tiling textures, mapped in world space so every road piece
- * lines up; a gradient sky dome that meets the distance haze; filmic tone mapping.
+ * Ground surfaces and sky: asphalt, 600 mm paving slabs, kerb blocks and grass as tiling textures (CC0 photos:
+ * photoTextures.ts; drawn procedurally here until they load, or if they cannot), mapped in world space so every road
+ * piece lines up, with broad variation over them so the repeat does not show; a gradient sky dome that meets the
+ * distance haze; filmic tone mapping.
  */
 
 /** Metres covered by one repeat of each texture. */
@@ -147,9 +149,14 @@ function macroTexture(scene:Scene,kind:SurfaceKind):Texture{
   return t;
 }
 
-/** Puts a surface texture on a material: the texture carries the colour, the material only tints it. */
+/** Metres covered by one repeat of each surface's photo (photoTextures.ts): 600 mm paving slabs, three to a repeat;
+ * kerb blocks 0.9 m long, two to a repeat. */
+const PHOTO_METRES:Record<SurfaceKind,number>={asphalt:2.08,paving:1.8,kerb:1.8,grass:1.4};
+
+/** Puts a surface texture on a material: the texture carries the colour, the material only tints it. The photo
+ * (photoTextures.ts), with the procedural texture until it has loaded or if it cannot. */
 export function texture(material:StandardMaterial,kind:SurfaceKind,tint=new Color3(1,1,1)):void{
-  material.diffuseTexture=surfaceTexture(material.getScene(),kind);
+  applyPhoto(material,kind,SURFACE_REPEAT[kind]/PHOTO_METRES[kind],()=>surfaceTexture(material.getScene(),kind));
   // (The ambient texture multiplies the lit colour in the standard material: broad variation at no light cost.)
   material.ambientTexture=macroTexture(material.getScene(),kind);
   material.diffuseColor=tint;
