@@ -224,6 +224,15 @@
    "belton-lane-lights"
   ]
  },
+ "grantham-somerby-4": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "sandon-lights",
+   "new-beacon-mini",
+   "somerby-roundabout"
+  ]
+ },
  "chesterfield-1": {
   "share": 0.96,
   "known": 5,

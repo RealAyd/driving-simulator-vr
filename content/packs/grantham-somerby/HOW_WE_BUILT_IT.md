@@ -165,3 +165,33 @@ node tools/scenes/build_scene.mjs grantham-somerby-route-3 "Grantham (Somerby)" 
 **Drives.** All 6 pass (13 December 2026, 72 minutes); see `ROUTES.md`. The first full run failed 3 of 6 (off the road
 at the hairpin); the next two failed 1 of 6 each (traffic pattern 4, both at the Asda roundabout;
 the drive also showed the near miss at the Hill Avenue crossroads), each fixed as in the table.
+
+## Route 4 (December 2026)
+
+**Choosing it.** The owner's bar of 12 December asks for 2 named junctions, not 4, so route 4 is the shorter east route
+the coordinator asked for: Harrowby Lane (17 of 26 recorded tests) out to High Dike (26 of 26) and back by the Somerby
+Roundabout (17 of 26). Its named junctions are the Sandon Road lights and the New Beacon Road mini-roundabout (the route
+list's "Harrowby Road lights" and "Harrowby Lane roundabout", now placed at those junctions) and the Somerby Roundabout.
+Harrowby Lane meets High Dike at a bend in the map (the B6403 north of it is not in the download), so the second emerge
+is at Cold Harbour, out of High Dike on to the A52.
+
+**The scene.** A new download (52.9085, -0.6030, half 2300 m, 6 x 6 tiles) and a scene 4.1 km square north and east of
+the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py gr5.osm 52.9085 -0.6030 2300 6
+node tools/scenes/build_scene.mjs grantham-somerby-route-4 "Grantham (Somerby)" 52.9078 -0.6069 2050 gr5.osm 52.900143,-0.611852 52.899604,-0.611837 183635698,183635688,183635670
+```
+
+**Plan, probe, script, drive.** As routes 1 to 3. Found on the way:
+
+| Found | Fix |
+|---|---|
+| Harrowby Lane meets High Dike at a bend in the scene (the B6403 north is not in the download): no emerge there | The second emerge is at Cold Harbour, out of High Dike on to the A52 |
+| At the end of Signal Road the blue car passed 2.0 m from the car (the test asks more than 2.2) | The stop 1 m further back up Signal Road |
+| With traffic (pattern 14), leaving Hill Avenue on to Signal Road the car ran on the road's mapped centre, which is off to one side of the narrow carriageway: 0.16 m from a car waiting the other way | Kept 0.25 m left there (`shifts`; 0.4 m put the car's side over the kerb) |
+| With traffic (pattern 14), a car ahead of the learner on Harrowby Road met one coming the other way and the two stood nose to nose: the learner stood 163 s behind them | The Sandon Road lights keep traffic out of that stretch of Harrowby Road too (a circle on it) |
+
+**Drives.** All 6 pass (13 December 2026, 15 minutes); see `ROUTES.md`. The first full run failed 4 of 6, fixed as in
+the table.
+
