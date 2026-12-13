@@ -14,7 +14,7 @@ globalThis.document={createElementNS:()=>({addEventListener(){},removeEventListe
 import fs from 'node:fs';import path from 'node:path';
 import * as THREE from 'three';
 import {FBXLoader} from 'three/examples/jsm/loaders/FBXLoader.js';
-import {Document,NodeIO} from '@gltf-transform/core';
+import {Document,NodeIO,PropertyType} from '@gltf-transform/core';
 import {ALL_EXTENSIONS,EXTTextureWebP} from '@gltf-transform/extensions';
 import {weld,simplify,prune,dedup,meshopt} from '@gltf-transform/functions';
 import {MeshoptSimplifier,MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';
@@ -344,7 +344,8 @@ for(const dir of folders){
     }
     if(variant==='parked')spin.dispose();
     if(variant==='full'){doc.createExtension(EXTTextureWebP).setRequired(true)}
-    await doc.transform(weld(),dedup(),prune());
+    // (Meshes are not shared between nodes: the app's parked-car bake draws each mesh once, so a shared wheel went missing.)
+    await doc.transform(weld(),dedup({propertyTypes:[PropertyType.ACCESSOR,PropertyType.MATERIAL,PropertyType.TEXTURE]}),prune());
     const file=path.join(outDir,`traffic-${key}${variant==='parked'?'-parked':''}.glb`);
     await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium'}));// (decoded by the app: src/assets/models.ts)
     await io.write(file,doc);

@@ -2076,8 +2076,8 @@
         "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
       ],
       "stats": {
-        "bytes": 120188,
-        "triangles": 6628
+        "bytes": 120412,
+        "triangles": 6756
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2112,8 +2112,8 @@
         "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
       ],
       "stats": {
-        "bytes": 85980,
-        "triangles": 7226
+        "bytes": 86092,
+        "triangles": 7290
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2148,8 +2148,8 @@
         "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
       ],
       "stats": {
-        "bytes": 90576,
-        "triangles": 6628
+        "bytes": 90804,
+        "triangles": 6756
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
