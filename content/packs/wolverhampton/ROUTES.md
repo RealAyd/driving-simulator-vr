@@ -132,7 +132,14 @@ roundabouts and emerging right).
 
 ## Drive results
 
-DRIVE_RESULTS
+`CENTRE=wolverhampton ROUTES=wolverhampton-N npx vitest run tests/unit/decisionDrive.centre.test.ts`, 13 December 2026:
+six of six for each route (the authoring rules, the way clear of parked cars, the right answers to a pass, background
+traffic patterns 4 and 14, Skip ahead).
+
+| Route | Pattern 4: closest traffic, longest stand | Pattern 14: closest traffic, longest stand | Skip ahead |
+|---|---|---|---|
+| 1 | 1.53 m, 20.8 s (the Bilston roundabout) | 1.56 m, 21.0 s (the same) | 5 skips |
+| 2 | 1.50 m, 19.2 s (the Parkfield Road pull-up) | 1.53 m, 19.2 s (the same) | 4 skips |
 
 ## Not used, and why
 

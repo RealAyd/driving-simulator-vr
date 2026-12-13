@@ -1015,5 +1015,52 @@
    "qe-roundabout",
    "jubilee-roundabout"
   ]
+ },
+ "tilbury-1": {
+  "share": 0.92,
+  "known": 7,
+  "challenges": [
+   "dock-road-move-off",
+   "calcutta-mini",
+   "st-chads-lights",
+   "st-chads-mini",
+   "chadwell-hill-roundabout",
+   "thurrock-park-way-roundabout",
+   "russell-mini"
+  ]
+ },
+ "tilbury-2": {
+  "share": 0.87,
+  "known": 5,
+  "challenges": [
+   "dock-road-move-off",
+   "thurrock-park-way-roundabout",
+   "chadwell-hill-roundabout",
+   "st-chads-mini",
+   "st-chads-lights"
+  ]
+ },
+ "wolverhampton-1": {
+  "share": 0.93,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "rookery-lights",
+   "coseley-roundabout",
+   "bilston-roundabout",
+   "millfields-crossing",
+   "manor-road-lights"
+  ]
+ },
+ "wolverhampton-2": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "parkfield-lights",
+   "birmingham-new-road-lights",
+   "walton-lights",
+   "rookery-lights"
+  ]
  }
 }

@@ -148,7 +148,18 @@ spacing met; mix note: no emerging left or right.
 
 ## Drive results
 
-DRIVE_RESULTS
+`CENTRE=tilbury ROUTES=tilbury-N npx vitest run tests/unit/decisionDrive.centre.test.ts`, 13 December 2026: six of six
+for each route (the authoring rules, the way clear of parked cars, the right answers to a pass, background traffic
+patterns 4 and 14, Skip ahead).
+
+| Route | Pattern 4: closest traffic, longest stand | Pattern 14: closest traffic, longest stand | Skip ahead |
+|---|---|---|---|
+| 1 | 1.04 m, 18.4 s (at the start, waiting for the cyclist) | 0.84 m, 18.4 s (the same) | 5 skips |
+| 2 | 1.07 m, 27.3 s (Marshfoot Road, east of the A1089) | 1.27 m, 22.0 s (at the start, waiting for the van) | 5 skips |
+
+Route 1's first traffic drive stood 72 s where Marshfoot Road's link meets the A1089 slip roads (cars backing for each
+other): traffic is now kept off that junction while the Chadwell Hill challenge is in hand, until the car is on the slip
+road (`quietUntil`).
 
 ## Not used, and why
 

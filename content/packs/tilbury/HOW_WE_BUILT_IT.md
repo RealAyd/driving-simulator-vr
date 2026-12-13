@@ -72,7 +72,11 @@ What the drives taught:
   and 0.6 m right round and out.
 - **Route 1, the small roundabout on Dock Road** north of the centre: the line into it is eased 1 m right, off the
   footway.
+- **Route 1, the A1089 junction**: with traffic (pattern 4) the car stood 72 s where Marshfoot Road's link meets the
+  slip roads, in a knot of cars backing for each other. Traffic is kept off that junction (three circles) while the
+  Chadwell Hill challenge is in hand, until the car is on the slip road (`quietUntil`).
 - **Route 2, the same small roundabout southbound**: eased 0.5 m right round it.
+- **Route 2, the start**: the van and cyclist used to come from 90 m back; the van now starts 55 m behind.
 - **Route 2, Chadwell Hill**: the ring is small, and the blue car came round 2.25 m from the car's middle; the car now
   waits 8 m short of the ring.
 
