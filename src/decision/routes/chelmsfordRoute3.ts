@@ -54,9 +54,11 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Bridge Road, the Odeon Roundabout, Parkway west, New London Road, Writtle Road, Waterhouse Lane and Cromar Way.
   through:pts([[-773,-8],[-680,-165],[-528,-344],[-232,-548],[-180,-461],[-225,-317],[116,-240],[146,-367],[205,-486],[418,-505],[776,-448],[884,-339],[805,-159],[710,-55],[677,160],[620,314],[480,260],[315,165],[120,305],[-125,511],[-380,783],[-1047,674],[-1025,520],[-980,320],[-816,284],[-639,381]]),
   // Pulled in to the kerb on Rainsford Lane (room for the cyclist to pass); 0.8 m right on Parkway past Coval Lane (with traffic, the car closed to 0.2 m on a cyclist at the kerb there); 1 m right out of the Victoria Road mini-roundabout (as planned, the line passed 0.9 m from the speed limit post on the corner); and 0.8 m out from the Odeon Roundabout's island (as planned, the line in the right-hand lane ran over the chevron posts on the island's edge).
+  // 1.2 m left on High Bridge Road where its one-way and two-way stretches meet (in traffic, a car waiting at that
+  // point met the car);
   // 1 m left on Victoria Road South at the Market Road split, where its two-way stretch is 7.5 m long (with traffic,
   // the car's line there kept too near the middle for cars coming the other way).
-  shifts:[{from:p(113.6,-194),to:p(115,-207),left:1},{from:p(-500.9,-387.6),to:p(-484.3,-410.1),left:.5},{from:p(-217.4,-308.1),to:p(-163.5,-256.5),left:-0.8},{from:p(120.9,-385.4),to:p(127.8,-397.9),left:-1},{from:p(615.6,311.6),to:p(583.4,365.6),left:0.8}],
+  shifts:[{from:p(716.4,-25),to:p(717.5,0),left:1.2},{from:p(113.6,-194),to:p(115,-207),left:1},{from:p(-500.9,-387.6),to:p(-484.3,-410.1),left:.5},{from:p(-217.4,-308.1),to:p(-163.5,-256.5),left:-0.8},{from:p(120.9,-385.4),to:p(127.8,-397.9),left:-1},{from:p(615.6,311.6),to:p(583.4,365.6),left:0.8}],
   actors:[
     // On the crossing on Waterhouse Lane south of Beeches Road, from the pavement on the car's left across to the far one.
     {id:'waterhouse-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-774.6,-16.2],[-772.2,-14.8],[-769.9,-13.5],[-767.6,-12.2],[-765.2,-10.8]])},
@@ -206,7 +208,10 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car stops at the kerb, 70 m behind it.)
       starts:[{actor:'cyclist',at:p(-484.3,-410.1),delay:0}],
       endAt:p(-469.8,-429.2),
-      quiet:[{x:-484.3,z:-410.1,radius:40},{x:-507.5,z:-377.6,radius:30}],
+      // (And the Market Road split on Victoria Road South, kept clear from here until the car is through it: a car
+      // waiting there in view as the next challenge's quiet began stayed, and met the car.)
+      quietUntil:p(114.4,-213.4),
+      quiet:[{x:-484.3,z:-410.1,radius:40},{x:-507.5,z:-377.6,radius:30},{x:118,z:-199,radius:14}],
       place:{
         check:{pause:{kind:'stop',at:p(-484.3,-410.1)},when:{actor:'cyclist',at:p(-492.6,-396.3)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-484.3,-410.1)},when:{actor:'cyclist',at:p(-473,-422.8)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
