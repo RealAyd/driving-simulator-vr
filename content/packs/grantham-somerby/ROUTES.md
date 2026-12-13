@@ -135,7 +135,7 @@ earlier test runs failed (4 of 6, then 3 of 6) and were fixed as in `HOW_WE_BUIL
 The owner's decision of 11 December 2026: two more routes per centre (`../ROUTE34_BUILD_BRIEF.md`), each a different
 drive from every route before it, to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`) and the bar for new
 routes (the owner's decision of 12 December 2026: at least 50% on confirmed or likely roads, at least 2 of 8 challenges
-at known junctions, and a varied mix rotated across the centre's routes). Route 3 is built; route 4 follows.
+at known junctions, and a varied mix rotated across the centre's routes). Both are built.
 
 **Evidence, assessed for these routes (11 December 2026).**
 
@@ -252,6 +252,75 @@ way home, and a car leading the learner round the Asda roundabout at the moment.
 the left at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the third
 exit, please.", "Follow the road ahead, please.", "At the roundabout, take the second exit, please.", "At the traffic
 lights, turn right, please." All are said on other routes already, and each has its recorded clip in both voices.
+
+### Route 4: Harrowby Lane and High Dike (scene `grantham-somerby-route-4`, 11.5 km)
+
+North and east: right out of the test centre down Somerby Hill and Bridge End Road, up Harrowby Road, ahead at the Sandon
+Road lights on to Sandon Road, Gorse Rise, Hill Avenue and Signal Road, right out of Signal Road on to Harrowby Lane,
+ahead at the New Beacon Road mini-roundabout, over Harrowby Lane's zebra, pulling up and moving off on Harrowby Lane, east
+along it to High Dike (the B6403), south on High Dike, right on to the A52 at Cold Harbour, and the Somerby Roundabout's
+fourth exit back on to Somerby Hill and the test centre.
+Map: `content/sources/pass2/grantham-somerby/grantham-somerby-route-4.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Traffic lights, ahead | Harrowby Road at the Sandon Road lights, on to Sandon Road (52.911952, -0.632968) | Red | Interior mirror, slow down, no signal; wait at the line; on green, look right into Beacon Lane and left, go | s1: the "Harrowby Road lights" (known) |
+| 2 | Emerging, right turn | The end of Signal Road, on to Harrowby Lane (52.919768, -0.628145) | A blue car coming along Harrowby Lane from the right | Mirrors, signal right; look right, give way; look right, left and right, go | Signal Road (s1), Harrowby Lane (s1, s5 17 of 26) |
+| 3 | Mini-roundabout, ahead | Harrowby Lane at the New Beacon Road mini-roundabout (52.919434, -0.623566) | A green car coming out of New Beacon Road on the right, turning right round the disc | Interior mirror, no signal; look right, give way; look right and left, go | s1: the "Harrowby Lane roundabout" (known) |
+| 4 | Zebra crossing | Harrowby Lane, the zebra by Shelley Avenue (52.919753, -0.620060) | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go | Harrowby Lane (s1, s5) |
+| 5 | Pulling up on the left | Harrowby Lane (52.916391, -0.605756) | None close | Choose a place clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal | s1, s5 |
+| 6 | Moving off | Harrowby Lane, from the kerb (52.916391, -0.605756) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1, s5 |
+| 7 | Emerging, right turn | The end of High Dike at Cold Harbour, on to the A52 (52.902727, -0.587423) | A white car coming along the A52 from the right (from the Somerby Roundabout) | Mirrors, signal right; look right, give way; look right, left and right, go | High Dike (s5, 26 of 26) |
+| 8 | Roundabout, right turn (fourth exit) | The A52 at the Somerby Roundabout, on to Somerby Hill (52.896199, -0.592041) | A black car coming round from Somerby Hill, on the right | Mirrors, signal right; look right, give way; look right again, go | s5: the Somerby Roundabout, 17 of 26 (known) |
+
+**Exits as on the road.** The Sandon Road lights: Harrowby Road becomes Sandon Road straight ahead, Beacon Lane to the
+right. The New Beacon Road mini-roundabout has four arms (Harrowby Lane east and west, Uplands Drive, New Beacon Road):
+from Harrowby Lane west, Harrowby Lane east is straight ahead ("follow the road ahead"). The Somerby Roundabout has five
+(the A52 north-east, Grantham Road (B1176), High Dike south, the Grantham Southern Relief Road, Somerby Hill): from the
+A52, Somerby Hill is the fourth exit ("that's to the right"). Harrowby Lane bends into High Dike with no junction in the
+map (the B6403 north of it is outside the map download): driven without a challenge.
+
+**The mix** (rule 4, rotated): traffic lights (1), a mini-roundabout (3), a zebra (4), emerging right (2, 7), a large
+roundabout (8) and the pull-up and move-off pair (5, 6). Not on this route: emerging left and a right turn across
+oncoming traffic; route 3 has the right turn, routes 1 and 2 emerging left.
+
+**Known junctions**: 3 of 8 (1, 3, 8). Met (the bar is 2).
+
+**Overlap**: 73% of 11.5 km on confirmed or likely roads (Harrowby Lane 3.44 km, Somerby Hill 2.65, High Dike 2.35,
+Harrowby Road 0.78, Sandon Road 0.71, Signal Road 0.35, Bridge End Road 0.32, Hill Avenue 0.20). Not named: Gorse Rise,
+the A52's stretch named Bridge End Road at Cold Harbour, the Somerby Roundabout's ring and the airfield's roads. Met.
+
+**Different from routes 1 to 3.** New roads: Gorse Rise, Signal Road, Harrowby Lane east of Shelley Avenue, High Dike and
+the A52 to the Somerby Roundabout. Shared: Somerby Hill and Bridge End Road (every route); Harrowby Road northbound to the
+Sandon Road lights, route 1's way out too, where route 1 turns right into Beacon Lane and route 4 goes ahead; Sandon
+Road northbound, route 3's southbound way home (opposite directions; route 3 has no decision on it), and 200 m of
+Hill Avenue, which route 3 also drives;
+Harrowby Lane from the mini-roundabout to Shelley Avenue, which route 1 drives westbound; the New Beacon Road
+mini-roundabout, which route 1 takes from New Beacon Road (right into Uplands Drive, and back left into New Beacon
+Road) and route 4 from Harrowby Lane west, ahead; the Somerby Roundabout, which route 1 goes all the way round from Somerby
+Hill and route 4 enters from the A52. Somerby Hill westbound back to the test centre is route 1's last stretch too.
+
+### Route 4: checker
+
+`node tools/centres/check_route.mjs grantham-somerby-4`: 11.5 km, 73% on confirmed or likely roads, 3 of 8 at known
+junctions, spacing met; mix note: no emerging left or right turn (above).
+
+### Route 4: drives
+
+`CENTRE=grantham-somerby ROUTES=grantham-somerby-4 npx vitest run tests/unit/decisionDrive.centre.test.ts` (13 December
+2026): all 6 pass, 15 minutes (the authoring rules, the way clear of parked cars, and the drives without traffic, with
+traffic patterns 4 and 14, and with Skip ahead). Without traffic: a pass with no faults, every pause as depicted,
+nothing hit, nothing off the road, no red light run, back on the airfield's road. The first run failed 4 of 6 and was
+fixed as in `HOW_WE_BUILT_IT.md`: the blue car at the end of Signal Road came 2.0 m from the car (2.2 asked), and with
+traffic pattern 14 a car waiting on Signal Road came 0.16 m from it and a stand on Harrowby Road lasted 163 s.
+
+### Route 4: examiner sentences
+
+"At the traffic lights, follow the road ahead, please.", "At the end of the road, turn right, please.", "At the
+mini-roundabout, follow the road ahead, please.", "Follow the road ahead, please.", "Pull up on the left at a convenient
+place, please.", "Move off when you're ready, please.", "At the end of the road, turn right, please.", "At the
+roundabout, take the fourth exit, that's to the right." All are said on other routes already, and each has its
+recorded clip in both voices.
 
 ### Evidence points placed at their junctions (December 2026)
 
