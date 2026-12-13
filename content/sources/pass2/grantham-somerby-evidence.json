@@ -68,6 +68,174 @@
    "before_centre_moved": false,
    "names": [],
    "note": "near-identical to s3 per pass 1; counts once with s3"
+  },
+  {
+   "id": "s5",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/grantham",
+   "published": "routes last updated 7 December 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "GPS traces recorded on real tests from the centre (the page lists 15, 7.5 to 13 miles, but counts its key roads out of 26). The centre page counts the roads they use: Bridge End Road 26 of 26, High Dike 26, Somerby Hill 26, Barrowby Road 18, Harrowby Lane 17, Somerby Roundabout 17, Harlaxton Road 16, Springfield Road 13. The route pages (/routes/) are closed to automated reading by the site's robots file and were not read.",
+   "names": [
+    "Bridge End Road",
+    "High Dike",
+    "Somerby Hill",
+    "Barrowby Road",
+    "Harrowby Lane",
+    "Somerby Roundabout",
+    "Harlaxton Road",
+    "Springfield Road"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Elliotts Driving School Peterborough (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=R9mnQNB4jj8",
+   "published": "about 3 yr ago before 2026-12-11 (relative date from search listing)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Ben and Sally take a tour of Grantham. Taking in the trickiest bits of Grantham test Routes'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded. Its search-listing chapters are generic (mini-roundabouts, complex crossroads, one-way systems, ring road, town centre, hill, dual carriageway slip roads).",
+   "names": [
+    "Grantham ring road",
+    "town centre",
+    "one-way system",
+    "dual carriageway slip roads"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "D4Driving School of Motoring (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=RiA8y3onmWg",
+   "published": "about 7 mo ago before 2026-12-11 (relative date from search listing)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Learn the Grantham Test Route from a Pro'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Grantham"
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "Elliotts Driving School Peterborough (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=MY5SURq4GMI",
+   "published": "2020-10-08",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Driving test route Grantham with Elliotts Driving school Commentary'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Grantham"
+   ]
+  },
+  {
+   "id": "s9",
+   "kind": "video",
+   "author": "Elliotts Driving School Peterborough (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=2ORGeLuje8U",
+   "published": "2025-07-22",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Grantham driving test route 101'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Grantham"
+   ]
+  },
+  {
+   "id": "s10",
+   "kind": "video",
+   "author": "Iain McLaughlan (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=_S6XV21UvHQ",
+   "published": "about 7 yr ago before 2026-12-11 (relative date from search listing)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": true,
+   "note": "Title 'Grantham Driving Test route 6 5 of 10 Barrowby Road'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Barrowby Road"
+   ]
+  },
+  {
+   "id": "s11",
+   "kind": "video",
+   "author": "Grantham Driving School (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=u4oDxqE40WY",
+   "published": "about 8 yr ago before 2026-12-11 (relative date from search listing)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": true,
+   "note": "Title 'Grantham ASDA Roundabout from Sankt Augustin Way to Hospital'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Asda roundabout",
+    "Sankt Augustin Way",
+    "Hospital (Manthorpe Road)"
+   ]
+  },
+  {
+   "id": "s12",
+   "kind": "video",
+   "author": "Grantham Driving School (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=VI4IeRINuEc",
+   "published": "about 8 yr ago before 2026-12-11 (relative date from search listing)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": true,
+   "note": "Title 'Grantham Springfield Road turning right into Harlaxton Road 'KFC''. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Springfield Road",
+    "Harlaxton Road",
+    "KFC traffic lights"
+   ]
+  },
+  {
+   "id": "s13",
+   "kind": "video",
+   "author": "CasualPOVs (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=SVFE6RGK36A",
+   "published": "about 3 yr ago before 2026-12-11 (relative date from search listing)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Grantham Driving Test Route 2023'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Grantham"
+   ]
+  },
+  {
+   "id": "s14",
+   "kind": "video",
+   "author": "Elliotts Driving School Peterborough (a driving school's or instructor's channel)",
+   "url": "https://www.youtube.com/watch?v=sZBCiDVSdEY",
+   "published": "about 1 yr ago before 2026-12-11 (relative date from search listing)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title 'Grantham Driving Test Route 122A'. The video page could not be watched here (YouTube answers this machine with its bot check): only the title and the search listing were recorded.",
+   "names": [
+    "Grantham"
+   ]
+  },
+  {
+   "id": "s15",
+   "kind": "video",
+   "author": "Tom Ingram (YouTube search listing)",
+   "url": "https://www.youtube.com/watch?v=QaCijGwn7KQ",
+   "published": null,
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": null,
+   "note": "Title 'Asda Roundabout in Grantham', from the search listing only (the page was not read).",
+   "names": [
+    "Asda roundabout"
+   ]
   }
  ],
  "skipped": [
@@ -147,9 +315,10 @@
     "osm": "way/4543334"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s5"
    ],
-   "confidence": "likely"
+   "confidence": "confirmed"
   },
   {
    "name": "Harrowby Lane",
@@ -160,9 +329,10 @@
     "osm": "way/93800406"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s5"
    ],
-   "confidence": "likely"
+   "confidence": "confirmed"
   },
   {
    "name": "Harrowby Road",
@@ -394,9 +564,10 @@
     "osm": "way/388046308"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s5"
    ],
-   "confidence": "likely"
+   "confidence": "confirmed"
   },
   {
    "name": "Earlsfield Lane",
@@ -485,9 +656,11 @@
     "osm": "way/4543276"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s5",
+    "s10"
    ],
-   "confidence": "likely"
+   "confidence": "confirmed"
   },
   {
    "name": "Barrowby Gate",
@@ -537,9 +710,10 @@
     "osm": "way/388298193"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s5"
    ],
-   "confidence": "likely"
+   "confidence": "confirmed"
   },
   {
    "name": "Denton Avenue",
@@ -831,15 +1005,15 @@
    "name": "Harrowby Lane roundabout",
    "kind": "roundabout",
    "map": {
-    "lat": 52.91988,
-    "lon": -0.61612,
-    "osm": "way/93800406"
+    "lat": 52.919359,
+    "lon": -0.623332,
+    "osm": "node/1687392136"
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
-   "note": "position is the road's, not the junction's"
+   "note": "Placed at the junction it names (the New Beacon Road mini-roundabout, the only roundabout on Harrowby Lane), 12 December 2026; first recorded at a point on Harrowby Lane 510 m east."
   },
   {
    "name": "Wharf Road roundabout",
@@ -873,15 +1047,15 @@
    "name": "Belton Lane / Manthorpe Road lights",
    "kind": "traffic-lights",
    "map": {
-    "lat": 52.91887,
-    "lon": -0.63664,
-    "osm": "way/388298131"
+    "lat": 52.918738,
+    "lon": -0.639979,
+    "osm": "node/11674333733"
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
-   "note": "position is the road's, not the junction's"
+   "note": "Placed at the junction it names (the signal crossroads of Manthorpe Road, Belton Lane and Lodge Way), 12 December 2026; first recorded at a point on Belton Lane 225 m east."
   },
   {
    "name": "Watergate / Brook Street lights",
@@ -901,15 +1075,58 @@
    "name": "Harrowby Road lights",
    "kind": "traffic-lights",
    "map": {
-    "lat": 52.90886,
-    "lon": -0.63256,
-    "osm": "way/156497260"
+    "lat": 52.912121,
+    "lon": -0.633089,
+    "osm": "node/3915104182"
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
-   "note": "position is the road's, not the junction's"
+   "note": "Placed at the junction it names (the Sandon Road lights, the only lights on Harrowby Road: Harrowby Road, Sandon Road and Beacon Lane), 12 December 2026; first recorded at a point on Harrowby Road 365 m south."
+  },
+  {
+   "name": "Springfield Road / Harlaxton Road / Trent Road lights (\"KFC\")",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.901464,
+    "lon": -0.65223,
+    "osm": "node/3912624021"
+   },
+   "sources": [
+    "s12"
+   ],
+   "confidence": "likely",
+   "note": "The signal crossroads by the KFC on Harlaxton Road: an instructor's video title, 'Grantham Springfield Road turning right into Harlaxton Road \"KFC\"' (Grantham Driving School, title only)."
+  },
+  {
+   "name": "Asda roundabout (Sankt Augustin Way / Barrowby Road / Mount Street)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.915317,
+    "lon": -0.647114,
+    "osm": "way/5030138"
+   },
+   "sources": [
+    "s11",
+    "s15"
+   ],
+   "confidence": "likely",
+   "note": "Two video titles name it ('Grantham ASDA Roundabout from Sankt Augustin Way to Hospital', Grantham Driving School; 'Asda Roundabout in Grantham', Tom Ingram, from the search listing): titles only, the first about eight years old."
+  },
+  {
+   "name": "Somerby Roundabout (Somerby Hill / High Dike / Grantham Road / the Grantham Southern Relief Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.896,
+    "lon": -0.5923,
+    "osm": "way/1031701518"
+   },
+   "sources": [
+    "s5"
+   ],
+   "confidence": "likely",
+   "note": "routepov.com counts it on 17 of 26 recorded tests (by its map name)."
   }
  ],
  "unmatched": [
@@ -919,5 +1136,5 @@
   "Goodliffe Road",
   "Fifth Avenue (5th Avenue)"
  ],
- "summary": "Confirmed: 2 roads (A52 Somerby Hill, A1); likely: 53 roads and 7 junctions/features, almost all from one old-centre route list (s1). Two routes meeting the overlap rule look possible: the town roads are within 15 minutes via the A52, but most evidence is single-source, so routes rest on likely roads and judgement."
+ "summary": "Confirmed: 2 roads (A52 Somerby Hill, A1); likely: 53 roads and 7 junctions/features, almost all from one old-centre route list (s1). Two routes meeting the overlap rule look possible: the town roads are within 15 minutes via the A52, but most evidence is single-source, so routes rest on likely roads and judgement. 11 December 2026 (routes 3 and 4): routepov.com's recorded tests (s5) and instructors' YouTube titles (s6 on, titles and search-listing chapters only) add Bridge End Road, Harrowby Lane, Harlaxton Road, Springfield Road and Barrowby Road as confirmed roads, and the Harlaxton Road lights ('KFC'), the Asda roundabout and the Somerby Roundabout as places. FSK Driving has no page for this centre."
 }
