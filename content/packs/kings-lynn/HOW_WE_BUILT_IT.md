@@ -86,7 +86,13 @@ What the drives taught on route 1:
   roundabout, 22 m circles on Gaywood Road), so the car is not slowed in the last metres and the road user is where the
   picture shows.
 
-TUNING-2
+Route 2:
+
+- South Gates Roundabout: the road data draws the island tight, so the first line round the west side, from Hardwick Road
+  to the third exit, passed 0.09 m from a chevron post on the island edge. The line is eased 1.8 m outward round that
+  side, which keeps it on the circulating lane and clear of every post.
+- The Tennyson Avenue pull-up is eased 0.5 m to the kerb over its last 20 m, so the car stops close to the left as a
+  candidate would.
 
 ## Still to do
 
