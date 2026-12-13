@@ -1377,8 +1377,8 @@ export class Traffic implements SimModule{
           if(boxesOverlap(next,ob)&&!boxesOverlap(now,ob)){target=0;car.speed=Math.min(car.speed,1);why=`blocked by ${o.id}`;break}
         }
       }
-      // (Going on through amber: nothing else in its way, it keeps its speed to the line.)
-      if(goFloor>0&&why==='')target=Math.max(target,goFloor);
+      // (Going on through amber: nothing else in its way and the learner not near, it keeps its speed to the line.)
+      if(goFloor>0&&why===''&&Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)>25)target=Math.max(target,goFloor);
       if(following&&gap<Infinity&&target>=.05){
         // The Intelligent Driver Model: towards the speed wanted, keeping a gap that grows with speed and closing speed.
         const v=car.speed;
