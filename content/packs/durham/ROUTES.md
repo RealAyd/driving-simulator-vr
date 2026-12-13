@@ -360,7 +360,13 @@ mini-roundabout (above).
 
 ### Drives
 
-*Pending: the headless drive (`CENTRE=durham ROUTES=durham-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`) has not finished yet; its result goes here.*
+`CENTRE=durham ROUTES=durham-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **3 of 6** (13 December, last run
+before routes 3 and 4 were paused): the rules, the plan and Skip ahead (6 skips) pass. **Open:** (1) driven with no traffic
+and with patterns 4 and 14, the car leaves the Stone Bridge roundabout on to High Street over the pavement at (1594.3,
+-521.7) for 9 frames: the bump off the A690 arm's splitter bollard (left 0.8) is too much there (the run before it hit
+that bollard and the Broom Lane one); (2) long stands where Broom Crescent meets Oakridge Road (-622, -1497): 66 s
+(pattern 4, held by the bend) and 238 s (pattern 14, the car and a background car each waiting for the other), against
+47 s. The keep-clear circle at the Broom Crescent / Valley View corner (-519, -1447) cleared the stand there.
 
 ### Examiner sentences
 
