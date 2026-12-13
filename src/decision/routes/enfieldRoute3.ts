@@ -63,8 +63,9 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     [1405,-1229.6],[1366,-1143.6],[1395,-1120.6]]),
   // Pulled in to the kerb on Hoe Lane, west of Mapleton Crescent (no cars parked along this stretch).
   shifts:[{from:p(-600.6,166.1),to:p(-574.9,158),left:.6},
-    // Left from Hertford Road into Green Street: wider of the inside corner's kerb.
-    {from:p(-465.8,1189.5),to:p(-445.8,1210.4),left:-.7}],
+    // Left from Hertford Road into Green Street: out wide of the inside corner's kerb (the way planned on the scene's
+    // roads turns at the corner itself).
+    {from:p(-465.2,1206.2),to:p(-458.5,1209.2),left:-1.4},{from:p(-463.6,1207.6),to:p(-463.6,1207.6),left:-1.4}],
   actors:[
     {id:'leave-van',name:'white van',colour:'#e5e7eb',speed:9,path:pts(LEAVE_VAN)},
     // Behind the car along Hoe Lane, past it at the kerb, and on.
