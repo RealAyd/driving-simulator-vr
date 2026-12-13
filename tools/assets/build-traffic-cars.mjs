@@ -26,7 +26,7 @@ const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);
 fs.mkdirSync(outDir,{recursive:true});
 
 /** Triangles each part keeps: [traffic, parked]. */
-const BUDGET={body:[Number(process.env.BODYB??7500),2800],interior:[700,0],glass:[400,160],wheel:[420,110]};
+const BUDGET={body:[Number(process.env.BODYB??7500),2800],interior:[700,0],glass:[400,160],wheel:[Number(process.env.WHEELB??700),110]};
 const ATLAS=1024;
 
 
@@ -92,10 +92,19 @@ for(const dir of folders){
   const ao=sharp(path.join(texDir,'AO.png')).removeAlpha().resize(ATLAS,ATLAS,{fit:'fill'}).greyscale();
   const dRaw=await diffuse.raw().toBuffer(),aRaw=await ao.raw().toBuffer();
   const atlas=Buffer.alloc(ATLAS*ATLAS*3),paintMask=new Uint8Array(ATLAS*ATLAS);
+  // The paint is authored light grey: under the app's paint colour (multiplied over this texture) that reads nearly
+  // black. So the paint's texels are scaled until their usual value is near white, and take less of the occlusion.
+  const isPaint=i=>{const r=dRaw[i*3],g=dRaw[i*3+1],b=dRaw[i*3+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);return mn>=96&&(mx-mn)/mx<.22};
+  const hist=new Uint32Array(256);let paintTexels=0;
+  for(let i=0;i<ATLAS*ATLAS;i++)if(isPaint(i)){hist[Math.max(dRaw[i*3],dRaw[i*3+1],dRaw[i*3+2])]++;paintTexels++}
+  let median=255;for(let v=0,n=0;v<256;v++){n+=hist[v];if(n>=paintTexels/2){median=v;break}}
+  const paintGain=Math.max(1,238/median);
   for(let i=0;i<ATLAS*ATLAS;i++){
-    const k=.15+.85*aRaw[i]/255;// (a little of the occlusion even in the darkest places)
-    for(let j=0;j<3;j++)atlas[i*3+j]=Math.min(255,Math.round(dRaw[i*3+j]*Math.pow(k,.8)));
+    const paint=isPaint(i);
+    const k=paint?.5+.5*aRaw[i]/255:.15+.85*aRaw[i]/255;// (a little of the occlusion even in the darkest places)
+    for(let j=0;j<3;j++)atlas[i*3+j]=Math.min(255,Math.round(dRaw[i*3+j]*(paint?paintGain:1)*Math.pow(k,.8)));
   }
+  console.log(`  paint median ${median}, gain ${paintGain.toFixed(2)}`);
   const atlasWebp=await sharp(atlas,{raw:{width:ATLAS,height:ATLAS,channels:3}}).webp({quality:86}).toBuffer();
   /** The atlas's colour (sRGB 0..255, without the occlusion) at a UV (glTF orientation). */
   const texel=(u,v)=>{
@@ -188,7 +197,8 @@ for(const dir of folders){
       amber:mat('Amber',[.42,.19,.03]),
       interior:mat('Parts',[1,1,1],{textured:true}),
       glass:mat('Glass',[.03,.035,.04],{alpha:.5,rough:.05}),
-      wheel:mat('Parts',[1,1,1],{textured:true,rough:.6})
+      wheel:mat('Parts',[1,1,1],{textured:true,rough:.6}),
+      wheelFull:mat('Wheel',[1,1,1],{rough:.6})
     };
     // A primitive from raw triangles, welded and simplified to `budget` triangles. Parked: vertex colours baked from the atlas.
     const prim=async(d,material,budget,{normals=variant==='full',bakeColours=false,uvw=UV_WEIGHT,nrmw=.5,sloppy=false}={})=>{
@@ -227,6 +237,47 @@ for(const dir of folders){
       }
       return out;
     };
+    // A wheel for the traffic model: its points joined by place alone (the wheel's many texture seams stop a careful
+    // simplifier, and a loose one crumples it), simplified within 1.5% of its size, coloured at each point from the
+    // atlas (no texture), with normals smoothed across all but its sharp edges.
+    const wheelPrim=(d,budget)=>{
+      const ids=new Map(),vp=[],vc=[],vcount=[],idx=[];
+      for(let v=0;v<d.pos.length/3;v++){
+        const k=[0,1,2].map(a=>Math.round(d.pos[v*3+a]*2000)).join(',');
+        let id=ids.get(k);
+        if(id===undefined){id=vp.length/3;ids.set(k,id);vp.push(d.pos[v*3],d.pos[v*3+1],d.pos[v*3+2]);vc.push(0,0,0);vcount.push(0)}
+        const [r,g,b]=shaded(d.uv[v*2],d.uv[v*2+1]);
+        vc[id*3]+=Math.pow(r/255,2.2);vc[id*3+1]+=Math.pow(g/255,2.2);vc[id*3+2]+=Math.pow(b/255,2.2);vcount[id]++;
+        idx.push(id);
+      }
+      let tri=[];for(let t=0;t<idx.length;t+=3)if(idx[t]!==idx[t+1]&&idx[t+1]!==idx[t+2]&&idx[t]!==idx[t+2])tri.push(idx[t],idx[t+1],idx[t+2]);
+      let indices=new Uint32Array(tri);
+      if(indices.length/3>budget)[indices]=MeshoptSimplifier.simplify(indices,new Float32Array(vp),3,budget*3,Number(process.env.WERR??.015),[]);
+      const n=indices.length/3,fn=new Float32Array(n*3),at=new Map();
+      const P=i=>new THREE.Vector3(vp[i*3],vp[i*3+1],vp[i*3+2]);
+      for(let t=0;t<n;t++){
+        const [a,b,c]=[indices[t*3],indices[t*3+1],indices[t*3+2]],nn=P(b).sub(P(a)).cross(P(c).sub(P(a)));
+        fn.set([nn.x,nn.y,nn.z],t*3);
+        for(const i of [a,b,c]){let l=at.get(i);if(!l)at.set(i,l=[]);l.push(t)}
+      }
+      const pos=[],nrm=[],col=[];
+      for(let t=0;t<n;t++){
+        const f=new THREE.Vector3(fn[t*3],fn[t*3+1],fn[t*3+2]).normalize();
+        for(let k=0;k<3;k++){
+          const i=indices[t*3+k],sum=new THREE.Vector3();
+          for(const o of at.get(i)){const g=new THREE.Vector3(fn[o*3],fn[o*3+1],fn[o*3+2]);if(g.clone().normalize().dot(f)>.7)sum.add(g)}
+          sum.normalize();
+          pos.push(vp[i*3],vp[i*3+1],vp[i*3+2]);nrm.push(sum.x,sum.y,sum.z);
+          col.push(Math.max(.012,vc[i*3]/vcount[i]),Math.max(.012,vc[i*3+1]/vcount[i]),Math.max(.012,vc[i*3+2]/vcount[i]),1);
+        }
+      }
+      console.log(`  wheel ${d.pos.length/9} -> ${n} triangles`);
+      return doc.createPrimitive().setMaterial(mats.wheelFull)
+        .setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(new Float32Array(pos)).setBuffer(buffer))
+        .setAttribute('NORMAL',doc.createAccessor().setType('VEC3').setArray(new Float32Array(nrm)).setBuffer(buffer))
+        .setAttribute('COLOR_0',doc.createAccessor().setType('VEC4').setArray(new Float32Array(col)).setBuffer(buffer))
+        .setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(Array.from({length:n*3},(_,i)=>i))).setBuffer(buffer));
+    };
     const addMesh=(name,prims,parent,translate)=>{
       const list=prims.filter(Boolean);if(!list.length)return null;
       const mesh=doc.createMesh(name);for(const p of list)mesh.addPrimitive(p);
@@ -263,7 +314,7 @@ for(const dir of folders){
       let wp;
       if(variant==='full'){
         const d=dropSmall(Object.values(split(w.g,()=>'x'))[0],.05);
-        wp=await prim(d,mats.wheel,BUDGET.wheel[vi],{bakeColours:true,uvw:.6,nrmw:0,sloppy:true});
+        wp=wheelPrim(d,BUDGET.wheel[0]);
       }else{
         // Parked: a tyre (dark) with a lighter hub on its outer face, as plain faces (the axle is x).
         const sz=w.size,R=sz.y/2,hw=sz.x/2,out=Math.sign(c.x)||1,N=16,pos=[],col=[];
@@ -291,7 +342,7 @@ for(const dir of folders){
     }
     if(variant==='parked')spin.dispose();
     if(variant==='full'){doc.createExtension(EXTTextureWebP).setRequired(true)}
-    await doc.transform(dedup(),prune());
+    await doc.transform(weld(),dedup(),prune());
     const file=path.join(outDir,`traffic-${key}${variant==='parked'?'-parked':''}.glb`);
     await io.write(file,doc);
     manifest[key]??={};

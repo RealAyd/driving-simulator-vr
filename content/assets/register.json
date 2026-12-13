@@ -1981,12 +1981,12 @@
       "sourceFile": "Traffic Car 01/TRAFFIC_01.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 669320,
-        "triangles": 10356
+        "bytes": 657508,
+        "triangles": 11416
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2002,7 +2002,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 342924,
+        "bytes": 169252,
         "triangles": 4383
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2015,11 +2015,11 @@
       "sourceFile": "Traffic Car 02/TRAFFIC_02.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 398832,
+        "bytes": 361056,
         "triangles": 6438
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2036,7 +2036,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 182312,
+        "bytes": 87968,
         "triangles": 3215
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2049,12 +2049,12 @@
       "sourceFile": "Traffic Car 05/TRAFFIC_05.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 755552,
-        "triangles": 13792
+        "bytes": 666024,
+        "triangles": 12313
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2070,7 +2070,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 249388,
+        "bytes": 130312,
         "triangles": 3086
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2083,12 +2083,12 @@
       "sourceFile": "Traffic Car 06/TRAFFIC_06.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 781424,
-        "triangles": 11377
+        "bytes": 859500,
+        "triangles": 12917
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2104,7 +2104,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 523832,
+        "bytes": 153308,
         "triangles": 6376
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2117,12 +2117,12 @@
       "sourceFile": "Traffic Car 08/TRAFFIC_08.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 543928,
-        "triangles": 9579
+        "bytes": 545976,
+        "triangles": 10700
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2138,7 +2138,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 221708,
+        "bytes": 90948,
         "triangles": 3088
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2151,12 +2151,12 @@
       "sourceFile": "Traffic Car 10/TRAFFIC_10.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 1303428,
-        "triangles": 17595
+        "bytes": 1303004,
+        "triangles": 18813
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2172,7 +2172,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 441752,
+        "bytes": 162660,
         "triangles": 6125
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2185,12 +2185,12 @@
       "sourceFile": "Traffic Car 12/TRAFFIC_12.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 806944,
-        "triangles": 11892
+        "bytes": 809644,
+        "triangles": 12571
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2206,7 +2206,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 447152,
+        "bytes": 151068,
         "triangles": 6172
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2219,12 +2219,12 @@
       "sourceFile": "Traffic Car 13/TRAFFIC_13.fbx",
       "use": "Traffic and parked cars in the default car set",
       "modifications": [
-        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 694396,
-        "triangles": 9579
+        "bytes": 709588,
+        "triangles": 10699
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2240,7 +2240,7 @@
         "plates, interior of the parked copy and the loose small parts removed"
       ],
       "stats": {
-        "bytes": 382940,
+        "bytes": 169384,
         "triangles": 5981
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
