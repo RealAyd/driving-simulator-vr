@@ -186,4 +186,6 @@ junctions, spacing met. One note: no lights, emerging right or right turn (route
 ### Drives
 
 `CENTRE=farnborough ROUTES=farnborough-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-DRIVES-2
+6 of 6 passed (13 December 2026): the decision rules, the planned way clear of the cars parked at the kerbs, the right
+answers driven to a pass with every pause as depicted and nothing hit, with background traffic (patterns 4 and 14), and
+with Skip ahead pressed whenever offered.

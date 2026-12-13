@@ -71,6 +71,10 @@ roundabouts and parked cars by metres along it, each road user's path planned an
 | Route 1: 248 m between the move-off and the St Albans roundabout's instruction | The instruction moved back |
 | Route 2: pulling in to the kerb on Beverley Crescent's south side put the car on the footway, and the cyclist's path passed parked cars | The pull-up moved to the north side, without a pull-in shift, and the cyclist's path was planned again |
 | Route 2: the Pinehurst junction did not count as known (the ring's centre was over 60 m from the instruction) | The way in from Farnborough Road, named by two sources, was added to the evidence as a junction |
+| Route 1, traffic pattern 4: waiting at the Aerospace Boulevard roundabout's give way line on the way out, beside the splitter's bollard, the car touched it turning in from standstill | The first challenge keeps the roundabout clear until the car is through it (`quietUntil`) |
+| Route 2, with traffic: at the Aerospace Boulevard roundabout's give way line the car touched the splitter's bollard turning in from standstill (pattern 4), and cars coming out of Shoe Lane held it for good (pattern 14) | The first challenge keeps the roundabout and the end of Shoe Lane clear until the car is past them (`quietUntil`), as on route 1 |
+| Route 2, traffic pattern 14: queued at the Boundary Road lights beside a car in the other lane, the car stood with its front on the stop line, held by that car, and crept over the line on red when it moved | The approach to the Boundary Road lights kept clear while the first challenge is in hand, until the car is through them |
+| Route 2, Skip ahead with traffic: a car coming out of Beverley Crescent met the car face to face in its mouth (0.248 m) | The mini-roundabout's challenge keeps the mouth clear until the car is on Beverley Crescent |
 
 ## Still to do
 

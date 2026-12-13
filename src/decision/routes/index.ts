@@ -95,6 +95,7 @@ import {BEDFORD_ROUTE_2} from './bedfordRoute2';
 import {AYLESBURY_ROUTE_1} from './aylesburyRoute1';
 import {AYLESBURY_ROUTE_2} from './aylesburyRoute2';
 import {FARNBOROUGH_ROUTE_1} from './farnboroughRoute1';
+import {FARNBOROUGH_ROUTE_2} from './farnboroughRoute2';
 import {ST_HELENS_ROUTE_1} from './stHelensRoute1';
 import {ST_HELENS_ROUTE_2} from './stHelensRoute2';
 
@@ -142,4 +143,4 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   HULL_ROUTE_1,HULL_ROUTE_2,
   BEDFORD_ROUTE_1,BEDFORD_ROUTE_2,
   AYLESBURY_ROUTE_1,AYLESBURY_ROUTE_2,
-  FARNBOROUGH_ROUTE_1,ST_HELENS_ROUTE_1,ST_HELENS_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
+  FARNBOROUGH_ROUTE_1,FARNBOROUGH_ROUTE_2,ST_HELENS_ROUTE_1,ST_HELENS_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
