@@ -26,8 +26,8 @@ await MeshoptEncoder.ready;await MeshoptDecoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
 fs.mkdirSync(outDir,{recursive:true});
 
-/** Triangles each part keeps: [traffic, parked]. */
-const BUDGET={body:[Number(process.env.BODYB??20000),Number(process.env.PARKB??6000)],interior:[1500,0],glass:[1500,500],wheel:[Number(process.env.WHEELB??700),110]};
+/** Triangles each part keeps: [traffic, parked, traffic on a phone ("lite")]. */
+const BUDGET={body:[Number(process.env.BODYB??20000),Number(process.env.PARKB??6000),8000],interior:[1500,0,500],glass:[1500,500,500],wheel:[Number(process.env.WHEELB??700),110,320]};
 const ATLAS=1024;
 
 
@@ -107,6 +107,7 @@ for(const dir of folders){
   }
   console.log(`  paint median ${median}, gain ${paintGain.toFixed(2)}`);
   const atlasWebp=await sharp(atlas,{raw:{width:ATLAS,height:ATLAS,channels:3}}).webp({quality:86}).toBuffer();
+  const atlasLite=await sharp(atlas,{raw:{width:ATLAS,height:ATLAS,channels:3}}).resize(512,512).webp({quality:84}).toBuffer();
   /** The atlas's colour (sRGB 0..255, without the occlusion) at a UV (glTF orientation). */
   const texel=(u,v)=>{
     const x=Math.min(ATLAS-1,Math.max(0,Math.floor((((u%1)+1)%1)*ATLAS))),y=Math.min(ATLAS-1,Math.max(0,Math.floor((((v%1)+1)%1)*ATLAS))),i=(y*ATLAS+x)*3;
@@ -193,7 +194,7 @@ for(const dir of folders){
   const body=parts.find(p=>p.kind==='body');
   const bodyY=body.g.attributes.position;
   const bodySoup=split(body.g,(u,v,ids)=>ids.every(i=>bodyY.getY(i)<.15)?'cull':'all').all;
-  const bodyReduced={full:await reduce(dropSmall(bodySoup,.05),BUDGET.body[0]),parked:await reduce(dropSmall(bodySoup,.3),BUDGET.body[1],UV_WEIGHT,.02)};
+  const bodyReduced={full:await reduce(dropSmall(bodySoup,.05),BUDGET.body[0]),parked:await reduce(dropSmall(bodySoup,.3),BUDGET.body[1],UV_WEIGHT,.02),lite:await reduce(dropSmall(bodySoup,.12),BUDGET.body[2],UV_WEIGHT,.012)};
   const interior=parts.filter(p=>p.kind==='interior'&&!/^Plane/.test(p.name)).flatMap(p=>Object.values(split(p.g,()=>'x')));
   const glass=parts.filter(p=>p.kind==='glass').flatMap(p=>Object.values(split(p.g,()=>'x')));
 
@@ -203,12 +204,13 @@ for(const dir of folders){
     w.size=w.g.boundingBox.getSize(new THREE.Vector3());
     w.g.translate(-w.c.x,-w.c.y,-w.c.z);w.g.computeBoundingBox();
   }
-  for(const variant of ['full','parked']){
-    const vi=variant==='full'?0:1;
+  // (lite: the traffic model for phones: a third of the triangles and a 512 px texture.)
+  for(const kind of ['full','parked','lite']){
+    const variant=kind==='parked'?'parked':'full',vi=kind==='full'?0:kind==='parked'?1:2;
     const doc=new Document();const buffer=doc.createBuffer();
     const scene=doc.createScene(key);
     const car=doc.createNode(key);scene.addChild(car);
-    const tex=doc.createTexture('atlas').setImage(new Uint8Array(atlasWebp)).setMimeType('image/webp');
+    const tex=doc.createTexture('atlas').setImage(new Uint8Array(kind==='lite'?atlasLite:atlasWebp)).setMimeType('image/webp');
     const mat=(name,color,{textured=false,alpha=1,rough=.5,metal=0}={})=>{
       const m=doc.createMaterial(name).setBaseColorFactor([...color,alpha]).setRoughnessFactor(rough).setMetallicFactor(metal).setDoubleSided(alpha<1);
       if(textured&&variant==='full')m.setBaseColorTexture(tex);
@@ -315,7 +317,7 @@ for(const dir of folders){
     // Split what is left by what the atlas shows at each face.
     var bodyParts={};
     {
-      const r=bodyReduced[variant],tri=r.pos.length/9;
+      const r=bodyReduced[kind],tri=r.pos.length/9;
       for(let t=0;t<tri;t++){
         const u=(r.uv[t*6]+r.uv[t*6+2]+r.uv[t*6+4])/3,v=(r.uv[t*6+1]+r.uv[t*6+3]+r.uv[t*6+5])/3,cz=(r.pos[t*9+2]+r.pos[t*9+5]+r.pos[t*9+8])/3;
         let cls=classifyFace(r.uv,t*6,variant==='full'?.5:.3);
@@ -332,7 +334,7 @@ for(const dir of folders){
     }
     for(const [cls,d] of Object.entries(bodyParts))bodyPrims.push(await prim(d,mats[cls],Infinity,{bakeColours:cls!=='paint'&&cls!=='light'}));
     addMesh('Body',bodyPrims,car);
-    if(vi===0)addMesh('Interior',await Promise.all(interior.map(d=>prim(d,mats.interior,BUDGET.interior[vi]))),car);
+    if(vi!==1)addMesh('Interior',await Promise.all(interior.map(d=>prim(d,mats.interior,BUDGET.interior[vi]))),car);
     addMesh('Glass',await Promise.all(glass.map(d=>prim(d,mats.glass,BUDGET.glass[vi],{bakeColours:false}))),car);
 
     // Wheels: each its own node at its centre, spinning about its axle (x) in the full model.
@@ -346,7 +348,7 @@ for(const dir of folders){
       let wp;
       if(variant==='full'){
         const d=dropSmall(Object.values(split(w.g,()=>'x'))[0],.05);
-        wp=wheelPrim(d,BUDGET.wheel[0]);
+        wp=wheelPrim(d,BUDGET.wheel[vi]);
       }else{
         // Parked: a tyre (dark) with a lighter hub on its outer face, as plain faces (the axle is x).
         const sz=w.size,R=sz.y/2,hw=sz.x/2,out=Math.sign(c.x)||1,N=16,pos=[],col=[];
@@ -376,11 +378,11 @@ for(const dir of folders){
     if(variant==='full'){doc.createExtension(EXTTextureWebP).setRequired(true)}
     // (Meshes are not shared between nodes: the app's parked-car bake draws each mesh once, so a shared wheel went missing.)
     await doc.transform(weld(),dedup({propertyTypes:[PropertyType.ACCESSOR,PropertyType.MATERIAL,PropertyType.TEXTURE]}),prune());
-    const file=path.join(outDir,`traffic-${key}${variant==='parked'?'-parked':''}.glb`);
+    const file=path.join(outDir,`traffic-${key}${kind==='full'?'':'-'+kind}.glb`);
     await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium'}));// (decoded by the app: src/assets/models.ts)
     await io.write(file,doc);
     manifest[key]??={};
-    manifest[key][variant]={bytes:fs.statSync(file).size,tris:doc.getRoot().listMeshes().reduce((s,m)=>s+m.listPrimitives().reduce((t,p)=>t+(p.getIndices()?.getCount()??0)/3,0),0)};
+    manifest[key][kind]={bytes:fs.statSync(file).size,tris:doc.getRoot().listMeshes().reduce((s,m)=>s+m.listPrimitives().reduce((t,p)=>t+(p.getIndices()?.getCount()??0)/3,0),0)};
     manifest[key].length=+size.z.toFixed(2);manifest[key].width=+size.x.toFixed(2);manifest[key].height=+size.y.toFixed(2);manifest[key].wheelLoop=+(2*Math.PI*radius).toFixed(3);
   }
   const classes=Object.fromEntries(Object.entries(bodyParts).map(([k,v])=>[k,v.pos.length/9]));

@@ -5,6 +5,8 @@ export interface CarModelSpec{
   url?:string;
   /** Simplified model for static parked cars (about a quarter of the triangles, no normals: flat normals are rebuilt). */
   parkedUrl:string;
+  /** The traffic model for phones (fewer triangles, a smaller texture), where there is one. */
+  liteUrl?:string;
   /** Material that is the body paint, recoloured per car. */
   paintMaterial:string;
   /** A second body material painted the same (the compact hatchback's roof: left white, cars read as white). */
@@ -111,7 +113,7 @@ function aq<N extends string>(name:N,length:number,width:number,height:number):R
 /** A car of the Traffic Cars pack: its traffic and parked models (the model's own size; parked copies drawn at their real length). */
 function tc<N extends string>(name:N,file:string,length:number,width:number,height:number,wheelLoopMetres:number,parkedLength:number):Record<`tc-${N}`,CarModelSpec>{
   const id=`tc-${name}` as const;
-  return {[id]:{id,url:`assets/licensed/trafficcars/traffic-car-${file}.glb`,parkedUrl:`assets/licensed/trafficcars/traffic-car-${file}-parked.glb`,paintMaterial:'Body',yawOffset:0,wheelLoopMetres,length,width,height,parkedLength}} as Record<`tc-${N}`,CarModelSpec>;
+  return {[id]:{id,url:`assets/licensed/trafficcars/traffic-car-${file}.glb`,liteUrl:`assets/licensed/trafficcars/traffic-car-${file}-lite.glb`,parkedUrl:`assets/licensed/trafficcars/traffic-car-${file}-parked.glb`,paintMaterial:'Body',yawOffset:0,wheelLoopMetres,length,width,height,parkedLength}} as Record<`tc-${N}`,CarModelSpec>;
 }
 
 export type CarModelId=keyof typeof CAR_MODELS;

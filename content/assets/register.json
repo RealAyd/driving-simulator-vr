@@ -1993,6 +1993,26 @@
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
     {
+      "id": "tc-saloon-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-01-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 01/TRAFFIC_01.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 250096,
+        "triangles": 10526
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
       "id": "tc-saloon-parked",
       "file": "public/assets/licensed/trafficcars/traffic-car-01-parked.glb",
       "storage": "private",
@@ -2027,6 +2047,26 @@
       "stats": {
         "bytes": 198416,
         "triangles": 6470
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
+      "id": "tc-coupe-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-02-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 02/TRAFFIC_02.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 141344,
+        "triangles": 6434
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2069,6 +2109,26 @@
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
     {
+      "id": "tc-city-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-05-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 05/TRAFFIC_05.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 244372,
+        "triangles": 12525
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
       "id": "tc-city-parked",
       "file": "public/assets/licensed/trafficcars/traffic-car-05-parked.glb",
       "storage": "private",
@@ -2103,6 +2163,26 @@
       "stats": {
         "bytes": 593080,
         "triangles": 25782
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
+      "id": "tc-pickup-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-06-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 06/TRAFFIC_06.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 329120,
+        "triangles": 12790
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2145,6 +2225,26 @@
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
     {
+      "id": "tc-minivan-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-08-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 08/TRAFFIC_08.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 205504,
+        "triangles": 9780
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
       "id": "tc-minivan-parked",
       "file": "public/assets/licensed/trafficcars/traffic-car-08-parked.glb",
       "storage": "private",
@@ -2179,6 +2279,26 @@
       "stats": {
         "bytes": 674040,
         "triangles": 24278
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
+      "id": "tc-hatchback-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-10-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 10/TRAFFIC_10.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 503220,
+        "triangles": 18619
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
@@ -2221,6 +2341,26 @@
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },
     {
+      "id": "tc-hatchback-2-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-12-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 12/TRAFFIC_12.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 299096,
+        "triangles": 12273
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
       "id": "tc-hatchback-2-parked",
       "file": "public/assets/licensed/trafficcars/traffic-car-12-parked.glb",
       "storage": "private",
@@ -2255,6 +2395,26 @@
       "stats": {
         "bytes": 535936,
         "triangles": 23800
+      },
+      "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
+      "id": "tc-smart-lite",
+      "file": "public/assets/licensed/trafficcars/traffic-car-13-lite.glb",
+      "storage": "private",
+      "pack": "netminds-traffic-cars",
+      "sourceFile": "Traffic Car 13/TRAFFIC_13.fbx",
+      "use": "Traffic cars on a phone",
+      "modifications": [
+        "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
+        "plates, interior of the parked copy and the loose small parts removed",
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them",
+        "the lighter copy: about a third of the triangles, 512 px texture"
+      ],
+      "stats": {
+        "bytes": 265112,
+        "triangles": 9778
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
     },

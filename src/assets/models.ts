@@ -151,8 +151,9 @@ export class CarModel{
   private constructor(private readonly container:AssetContainer,readonly spec:CarModelSpec){}
 
   /** Loads the model, or resolves null (callers fall back to simple shapes). */
-  static async load(scene:Scene,spec:CarModelSpec,variant:'full'|'parked'='full'):Promise<CarModel|null>{
-    const url=variant==='parked'?spec.parkedUrl:spec.url;
+  static async load(scene:Scene,spec:CarModelSpec,variant:'full'|'parked'|'lite'='full'):Promise<CarModel|null>{
+    // (lite: the phone's traffic model, where the car has one; otherwise its full model.)
+    const url=variant==='parked'?spec.parkedUrl:variant==='lite'?spec.liteUrl??spec.url:spec.url;
     if(!url)return null;
     const container=await loadModel(scene,url,{...(spec.livery?{livery:spec.livery}:{})});
     return container?new CarModel(container,spec):null;

@@ -74,7 +74,9 @@ describe('vehicle sets',()=>{
     for(const id of new Set(ids))expect(parkedModelIds()).toContain(id);
     expect(learnerCarModel().id).toBe('v2-peugeot-208');
     for(const id of new Set(ids.filter(id=>id.startsWith('tc-')))){
-      const spec:{url?:string;parkedUrl:string;paintMaterial:string;wheelLoopMetres?:number}=CAR_MODELS[id as keyof typeof CAR_MODELS];
+      const spec:{url?:string;liteUrl?:string;parkedUrl:string;paintMaterial:string;wheelLoopMetres?:number}=CAR_MODELS[id as keyof typeof CAR_MODELS];
+      // A phone draws the lighter traffic model.
+      expect(spec.liteUrl,id).toMatch(/^assets\/licensed\/trafficcars\/.*-lite\.glb$/);
       expect(spec.paintMaterial).toBe('Body');
       expect(spec.wheelLoopMetres,id).toBeGreaterThan(1.5);
       for(const url of [spec.url,spec.parkedUrl].filter(Boolean))expect(url).toMatch(/^assets\/licensed\/trafficcars\//);

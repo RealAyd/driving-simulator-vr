@@ -536,7 +536,7 @@ export async function boot():Promise<void>{
   const roadUserModel=(i:number)=>roadUserCars.length?roadUserCars[i%roadUserCars.length]!:null;
   // The owner's UK pack (tools/assets/uk-pack): the motorbike, and the delivery cyclist (about one cyclist in four).
   const packModels:{motorbike:RoadUserModel|null;deliveryCyclist:RoadUserModel|null}={motorbike:null,deliveryCyclist:null};
-  const drivingModels=Promise.all([Promise.all(roadUserCarModels().map(spec=>CarModel.load(scene,spec))),CarModel.load(scene,learnerCarModel()),CarModel.load(scene,BUS_MODELS.single),CarModel.load(scene,BUS_MODELS.double),
+  const drivingModels=Promise.all([Promise.all(roadUserCarModels().map(spec=>CarModel.load(scene,spec,quality.id==='phone'?'lite':'full'))),CarModel.load(scene,learnerCarModel()),CarModel.load(scene,BUS_MODELS.single),CarModel.load(scene,BUS_MODELS.double),
     RoadUserModel.load(scene,ROAD_USER_MODELS.motorbike),RoadUserModel.load(scene,ROAD_USER_MODELS.deliveryCyclist)])
     .then(([roadUserModels,learnerModel,single,double,motorbike,deliveryCyclist])=>{
       packModels.motorbike=motorbike;packModels.deliveryCyclist=deliveryCyclist;
