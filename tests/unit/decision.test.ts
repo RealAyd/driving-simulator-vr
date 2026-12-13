@@ -175,7 +175,8 @@ describe('turn buttons',()=>{
       'st-helens-liverpool-1:higher-parr-crossing','st-helens-liverpool-2:phoenix-lights','st-helens-liverpool-2:linkway-crossing','st-helens-liverpool-2:parr-lights',
       'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',
       'kings-lynn-1:elvington-mini','kings-lynn-1:gayton-road-crossing',
-      'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini']);
+      'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini',
+      'clacton-on-sea-1:high-street-lights','clacton-on-sea-1:carnarvon-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
