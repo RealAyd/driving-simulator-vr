@@ -277,9 +277,7 @@ with traffic patterns 4 and 14, and with Skip ahead.
 Route 3: "At the roundabout, take the third exit, please.", "At the traffic lights, turn left, please.", "Follow the road
 ahead, please.", "At the traffic lights, turn right, please.", "At the end of the road, turn right, please.", "Pull up on
 the left at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the first exit,
-please." All are said on other routes already; one has no
-recorded clip yet ("At the roundabout, take the third exit, please.") and is spoken by the device until
-`tools/voice/make_voice.mjs` is run.
+please." All are said on other routes already, and each has its recorded clip in both voices.
 
 ### Route 4: Hengham Road and Billingsley Road (scene `birmingham-garretts-green-route-4`, 4.6 km)
 
@@ -346,7 +344,4 @@ fixed as in `HOW_WE_BUILT_IT.md`.
 "At the end of the road, turn left, please.", "At the mini-roundabout, take the second exit, please.", "At the
 roundabout, take the fourth exit, that's to the right.", "Pull up on the left at a convenient place, please.", "Move off
 when you're ready, please.", "At the end of the road, turn right, please.", "At the roundabout, take the third exit,
-please.", "At the mini-roundabout, take the first exit, please." All are said on other routes already; three have no
-recorded clip yet ("At the roundabout, take the third exit, please.", "At the mini-roundabout, take the second exit,
-please.", "At the mini-roundabout, take the first exit, please.") and are spoken by the device until
-`tools/voice/make_voice.mjs` is run.
+please.", "At the mini-roundabout, take the first exit, please." All are said on other routes already, and each has its recorded clip in both voices.

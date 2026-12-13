@@ -59,6 +59,8 @@ tests use.**
    - *(The owner's decision, 12 December 2026, replacing the 80% and 4-of-8 bar set earlier that day.)*
    - *(The owner's decision)* A route the area cannot bring to 2 known junctions (the evidence is about an old site,
      or names junctions out of reach) is **published**, with the reason in its private `ROUTES.md` (never shown in the app).
+   - *(The owner's decision, 12 December 2026)* A **Premium request is never held back** for too little test-route road:
+     build the best legal routes the area allows, publish them, and note the shortfall in the private `ROUTES.md`.
 4. **A centre with no public information** is built from the map alone, marked *map-only* in its file, and reviewed
    by a person before release. It is rebuilt when information arrives.
 

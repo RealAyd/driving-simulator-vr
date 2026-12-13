@@ -168,7 +168,8 @@ describe('turn buttons',()=>{
       'birmingham-garretts-green-3:east-meadway-crossing','birmingham-garretts-green-4:mickleton-mini-south',
       'gillingham-3:hempstead-mini',
       'chelmsford-3:waterhouse-crossing','chelmsford-3:victoria-crossing','chelmsford-3:london-road-crossing','chelmsford-3:forest-crossing',
-      'chelmsford-4:southborough-crossing','chelmsford-4:van-diemans-crossing','chelmsford-4:princes-roundabout','chelmsford-4:princes-crossing']);
+      'chelmsford-4:southborough-crossing','chelmsford-4:van-diemans-crossing','chelmsford-4:princes-roundabout','chelmsford-4:princes-crossing',
+      'grantham-somerby-3:kfc-lights','grantham-somerby-3:barrowby-crossing','grantham-somerby-3:asda-roundabout']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
