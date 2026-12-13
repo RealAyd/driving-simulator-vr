@@ -60,6 +60,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   start:{x:-376,z:105.9,headingDeg:117},
   // Out of the test centre on to Rollesby Road, Oldmedow Road and Scania Way south, Greenyard Way to the Jubilee Roundabout, Queen Elizabeth Way north to Gayton Road, Gayton Road west through Gaywood, Lynn Road, Gaywood Road, Tennyson Avenue and Tennyson Road south, Goodwins Road, Vancouver Avenue, the South Gates Roundabout, Hardwick Road east, Hansa Road, Oldmedow Road, Rollesby Road and back in.
   through:pts([[-366,116],[-528,409],[-660,650],[-640,710],[-359,603],[365,548],[1027,26],[1266,-742],[805,-845],[372,-931],[-202,-1008],[-562,-1040],[-910,-1040],[-1049,-779],[-1089,-403],[-1216,13],[-1299,162],[-1551,269],[-1582,401],[-1366,633],[-1061,684],[-856,683],[-528,409],[-378,124],[-366,112],[-345,70]]),
+  shifts:[{from:p(1445.7,-689.6),to:p(1411.5,-704.9),left:0.6},{from:p(-1104.0,837.6),to:p(-1037.0,797.8),left:1.5}],
   actors:[
     {id:'rollesby-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ROLLESBY_CAR)},
     {id:'jubilee-car',name:'grey car',colour:'#6b7280',speed:10,path:pts(JUBILEE_CAR)},
@@ -210,7 +211,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes up Queen Elizabeth Way, so it comes round whatever held the car up.)
       starts:[{actor:'gayton-car',at:p(1402.1,-517.3),delay:0}],
       endAt:p(1434.0,-697.2),
-      quiet:[{x:1465,z:-667,radius:12},{x:1500,z:-668,radius:18},{x:1540,z:-672,radius:20},{x:1450,z:-685,radius:16}],
+      quietUntil:p(1386.4,-711.4),
+      quiet:[{x:1465,z:-667,radius:12},{x:1500,z:-668,radius:18},{x:1540,z:-672,radius:20},{x:1450,z:-685,radius:16},{x:1425,z:-703,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(1463.5,-637.1)},frame:{yaw:0,pitch:22},state:'On Queen Elizabeth Way, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
