@@ -166,7 +166,7 @@ describe('turn buttons',()=>{
       'birmingham-garretts-green-3:east-meadway-crossing','birmingham-garretts-green-4:mickleton-mini-south',
       'gillingham-3:hempstead-mini','grantham-somerby-3:kfc-lights','grantham-somerby-3:barrowby-crossing',
       'grantham-somerby-3:asda-roundabout','grantham-somerby-4:sandon-lights','grantham-somerby-4:new-beacon-mini',
-      'grantham-somerby-4:harrowby-lane-zebra']);
+      'grantham-somerby-4:harrowby-lane-zebra','gillingham-4:london-road-crossing','gillingham-4:woodside-zebra']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
