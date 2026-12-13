@@ -235,7 +235,13 @@ right turn (above).
 
 ### Drives (route 3)
 
-*Pending: the headless drive (`CENTRE=enfield-innova ROUTES=enfield-innova-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`) has not finished yet; its result goes here.*
+`CENTRE=enfield-innova ROUTES=enfield-innova-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed
+(13 December, run in parts): the rules; the path and every actor clear of the parked cars; driven with the right answers
+with no traffic (780 s), with traffic patterns 4 (1363 s; closest 0.48 m, longest stand 13.2 s) and 14 (1378 s; closest
+0.41 m, longest stand 24.8 s), and with Skip ahead (7 skips). Fixed on the way: the left turn from Hertford Road into
+Green Street and the turn from Solar Way into the centre's service road taken wider of their inside kerbs (the planned
+way cut both corners' pavement), and Hoe Lane along the cars parked on the car's side kept clear of oncoming traffic
+while the emerge is in hand (one crept past the car 0.19 m away).
 
 ### Examiner sentences (route 3)
 
