@@ -473,7 +473,9 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       lights:p(219.8,439.5),lightsAll:true,
       endAt:p(253.8,433.7),
       // Where the pedestrian crosses Utting Avenue East, and Parthenon Drive behind the car.
-      quiet:[{x:240,z:441,radius:5},{x:198,z:412,radius:14},{x:221,z:442,radius:9}],
+      quiet:[{x:240,z:441,radius:5},{x:198,z:412,radius:14},{x:221,z:442,radius:9},{x:514,z:217,radius:14},{x:472,z:240,radius:16},{x:312,z:266,radius:14}],
+      // Kept clear along the narrow streets linking Sedgemoor and Abbotsford Roads: no room to meet traffic there.
+      quietUntil:p(300,266),
       place:{
         approach:{pause:{kind:'moving',at:p(182.3,392.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Parthenon Drive at 30 mph.'},
         line:{pause:{kind:'stop',at:p(216.6,434.2)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.5,441)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
@@ -543,7 +545,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       quietUntil:p(100.6,381.1),
       // The end of Fairmead Road, Parthenon Drive to the right, where the blue car comes from, and to the left, where it
       // goes; and Falklands Approach to the way in.
-      quiet:[{x:177,z:385,radius:12},{x:160,z:368,radius:16},{x:195,z:405,radius:16},{x:142,z:350,radius:10},{x:120,z:368,radius:14}],
+      quiet:[{x:232,z:326,radius:12},{x:177,z:385,radius:12},{x:160,z:368,radius:16},{x:195,z:405,radius:16},{x:142,z:350,radius:10},{x:120,z:368,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(213.8,357.8)},frame:{yaw:0,pitch:22},state:'On Fairmead Road, Parthenon Drive ahead.'},
         line:{pause:{kind:'stop',at:p(186.1,379.2)},when:{actor:'fairmead-car',at:p(164.1,373.1)},frame:{yaw:-70,pitch:26},state:'At the edge of Parthenon Drive.'},
