@@ -94,7 +94,9 @@ junctions, spacing met, every type in the mix. Passes.
 ### Drives
 
 `CENTRE=st-helens-liverpool ROUTES=st-helens-liverpool-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`:
-DRIVES-1
+6 of 6 passed (13 December 2026): the decision rules, the planned way clear of the cars parked at the kerbs, the right
+answers driven to a pass with every pause as depicted and nothing hit, with background traffic (patterns 4 and 14), and
+with Skip ahead pressed whenever offered.
 
 ## Route 2: Linkway East and Cannington (scene `st-helens-liverpool-routes`, 3.9 km)
 

@@ -66,6 +66,7 @@ line eased out round it, pedestrians on straight lines across the crossings.
 | Both routes: at the pull-ups, the car had stopped before the moment on the approach | The approach moment 45 to 60 m before the kerb, the instruction before it |
 | Route 1: the car touched the nose of King Street's island going round The Landings | The line moved 1 m away from it (`shifts`) |
 | Route 1, traffic pattern 14: turning left into Central Street, the car passed 0.2 m from a car waiting to come out | The first challenge keeps the mouth of Central Street clear until the car is in it (`quietUntil`) |
+| Route 1, traffic pattern 4: the car waiting at the end of Higher Parr Street and a cyclist coming into it from Park Road each waited for the other for good | The crossing challenge keeps the end of Higher Parr Street clear until the car is on Park Road (`quietUntil`) |
 | Route 2: the car stopped 2.5 m short of the stop moment at the Phoenix Brow lights, and waited there for good | The stop moments at the lights moved back to where the car stops |
 | Route 2: turning left out of Shaw Street on to Corporation Street, the line cut across the kerb's corner | The turn moved 2.6 m out (`shifts`) |
 | Route 2: the cyclist passing the car at the kerb on Hall Street came within 2.15 m of a car parked opposite | The pull-up moved 15 m back, between the cars parked opposite, and the cyclist eases out over a shorter stretch |
