@@ -116,6 +116,30 @@ node tools/scenes/build_scene.mjs gillingham-route-3 "Gillingham" 51.35817 0.577
 
 `CENTRE=gillingham ROUTES=gillingham-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 pass.
 
+## Route 4 (December 2026)
+
+**Choosing it.** Under the owner's bar of 12 December (50% on named roads, 2 named junctions, a varied mix) the east side
+opens up: London Road east to Rainham and Maidstone Road (17 of 37 recorded tests) are named roads, and the loop comes
+back to the Bowaters roundabout by Woodside, Hoath Lane and the Hoath Way roundabout. Asked to go all the way round the
+Hoath Way roundabout back to Hoath Lane, the plan found no way (points on the ring, between its arms, at its centre), so
+the loop leaves it by Hoath Way north (route 3's way home, see `ROUTES.md`).
+
+**The scene.** The route 3 download, and a scene 1.9 km square east of the centre:
+
+```
+node tools/scenes/build_scene.mjs gillingham-route-4 "Gillingham" 51.36041 0.592079 960 gi.osm 51.365064,0.579944 51.365088,0.579513 31241841
+```
+
+**Plan, probe, script, drive.** As routes 1 to 3; the Bowaters roundabout's challenge ends on the ring (as route 3's) so
+the checker counts it. Found on the way:
+
+| Found | Fix |
+|---|---|
+| All the way round the Hoath Way roundabout and back to Hoath Lane: no way in the plan | Off it by Hoath Way north (third exit) instead, route 3's way home |
+| The Bowaters roundabout challenge's end was off the ring, so the checker did not count the known junction | Its end placed on the ring (as route 3's) |
+
+**Drives.** All 6 pass at the first run (13 December 2026, 13 minutes); see `ROUTES.md`.
+
 ## Still to do
 
 Played in the app and every paused picture screenshotted and checked (camera angles are first choices), then staging
