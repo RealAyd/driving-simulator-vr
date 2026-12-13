@@ -149,8 +149,9 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (A junction of dual carriageways: its stop lines and crossings are one set, held together.)
       lights:p(658.8,657),lightsAll:true,
       endAt:p(609.7,692.8),
-      // The junction, and Green Street west of it.
-      quiet:[{x:650,z:670,radius:30},{x:612,z:692,radius:20}],
+      // The car's way across the junction, and Green Street west of it (not Mollison Avenue northbound beyond the car's
+      // way across, where its traffic waits at a light with no stop line, already past the car's way).
+      quiet:[{x:651,z:682,radius:13},{x:628,z:688,radius:10},{x:612,z:692,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(651.2,624.3)},lights:'red',frame:{yaw:0,pitch:22},state:'Approaching the Green Street lights.'},
         line:{pause:{kind:'stop',at:p(656.6,653.6)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
