@@ -212,7 +212,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'gayton-car',at:p(1402.1,-517.3),delay:0}],
       endAt:p(1434.0,-697.2),
       quietUntil:p(1386.4,-711.4),
-      quiet:[{x:1465,z:-667,radius:12},{x:1500,z:-668,radius:18},{x:1540,z:-672,radius:20},{x:1450,z:-685,radius:16},{x:1425,z:-703,radius:24}],
+      quiet:[{x:1465,z:-667,radius:12},{x:1500,z:-668,radius:18},{x:1540,z:-672,radius:20},{x:1450,z:-685,radius:16},{x:1425,z:-703,radius:24},{x:1470,z:-678,radius:30},{x:1459,z:-623,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(1463.5,-637.1)},frame:{yaw:0,pitch:22},state:'On Queen Elizabeth Way, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
@@ -408,7 +408,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'tennyson-pedestrian',at:p(-853.4,-1041.9),delay:0}],
       lights:p(-1020.5,-1010.0),lightsAll:true,
       endAt:p(-1033.6,-968.9),
-      quiet:[{x:-1031,z:-991,radius:16},{x:-989,z:-1013,radius:18},{x:-1030,z:-1012,radius:18}],
+      quiet:[{x:-1031,z:-991,radius:16},{x:-989,z:-1013,radius:18},{x:-1030,z:-1012,radius:18},{x:-923,z:-1036,radius:22},{x:-956,z:-1024,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-985.0,-1013.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Tennyson Avenue lights on Gaywood Road at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-1014.7,-1010.0)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1030.0,-990.7)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
