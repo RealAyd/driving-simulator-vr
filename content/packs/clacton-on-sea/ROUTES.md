@@ -151,7 +151,11 @@ junctions, spacing met (the closest pair 303 m apart). Passes.
 
 ### Drive results
 
-(See below.)
+`CENTRE=clacton-on-sea ROUTES=clacton-on-sea-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6.
+
+- Pattern 4: closest traffic 0.30 m (a car coming down Hayes Road past the car, between the cars parked there), longest
+  stand 19.9 s (at the Alton Park Road mini-roundabout, waiting for the blue car).
+- Pattern 14: closest traffic 0.66 m (Hayes Road again), longest stand 20.0 s (the same mini-roundabout).
 
 ## Still to do
 
