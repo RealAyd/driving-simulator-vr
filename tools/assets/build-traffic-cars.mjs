@@ -16,17 +16,18 @@ import * as THREE from 'three';
 import {FBXLoader} from 'three/examples/jsm/loaders/FBXLoader.js';
 import {Document,NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS,EXTTextureWebP} from '@gltf-transform/extensions';
-import {weld,simplify,prune,dedup} from '@gltf-transform/functions';
-import {MeshoptSimplifier} from 'meshoptimizer';
+import {weld,simplify,prune,dedup,meshopt} from '@gltf-transform/functions';
+import {MeshoptSimplifier,MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';
 import sharp from 'sharp';
 
 const [,,srcDir,outDir,...only]=process.argv;
 await MeshoptSimplifier.ready;MeshoptSimplifier.useExperimentalFeatures=true;
-const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);
+await MeshoptEncoder.ready;await MeshoptDecoder.ready;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
 fs.mkdirSync(outDir,{recursive:true});
 
 /** Triangles each part keeps: [traffic, parked]. */
-const BUDGET={body:[Number(process.env.BODYB??7500),2800],interior:[700,0],glass:[400,160],wheel:[Number(process.env.WHEELB??700),110]};
+const BUDGET={body:[Number(process.env.BODYB??20000),Number(process.env.PARKB??6000)],interior:[1500,0],glass:[1500,500],wheel:[Number(process.env.WHEELB??700),110]};
 const ATLAS=1024;
 
 
@@ -34,7 +35,7 @@ const ATLAS=1024;
  * Triangle soup {pos,nrm,uv} welded (points sharing position, normal and texture coordinate) and simplified to about
  * `budget` triangles, keeping texture coordinates and normals as they are (attribute-aware), as triangle soup again.
  */
-async function reduce(d,budget,uvWeight=UV_WEIGHT,error=Number(process.env.ERR??.015),nw=.5,sloppy=false){
+async function reduce(d,budget,uvWeight=UV_WEIGHT,error=Number(process.env.ERR??.005),nw=.5,sloppy=false){
   const tris=d.pos.length/9,key=new Map(),vp=[],vn=[],vu=[],idx=[];
   for(let v=0;v<tris*3;v++){
     const k=[...d.pos.slice(v*3,v*3+3).map(x=>Math.round(x*1e4)),...d.nrm.slice(v*3,v*3+3).map(x=>Math.round(x*50)),...d.uv.slice(v*2,v*2+2).map(x=>Math.round(x*4096))].join(',');
@@ -168,7 +169,7 @@ for(const dir of folders){
   const body=parts.find(p=>p.kind==='body');
   const bodyY=body.g.attributes.position;
   const bodySoup=split(body.g,(u,v,ids)=>ids.every(i=>bodyY.getY(i)<.15)?'cull':'all').all;
-  const bodyReduced={full:await reduce(dropSmall(bodySoup,.12),BUDGET.body[0]),parked:await reduce(dropSmall(bodySoup,.45),BUDGET.body[1])};
+  const bodyReduced={full:await reduce(dropSmall(bodySoup,.05),BUDGET.body[0]),parked:await reduce(dropSmall(bodySoup,.3),BUDGET.body[1],UV_WEIGHT,.02)};
   const interior=parts.filter(p=>p.kind==='interior'&&!/^Plane/.test(p.name)).flatMap(p=>Object.values(split(p.g,()=>'x')));
   const glass=parts.filter(p=>p.kind==='glass').flatMap(p=>Object.values(split(p.g,()=>'x')));
 
@@ -201,7 +202,7 @@ for(const dir of folders){
       wheelFull:mat('Wheel',[1,1,1],{rough:.6})
     };
     // A primitive from raw triangles, welded and simplified to `budget` triangles. Parked: vertex colours baked from the atlas.
-    const prim=async(d,material,budget,{normals=variant==='full',bakeColours=false,uvw=UV_WEIGHT,nrmw=.5,sloppy=false}={})=>{
+    const prim=async(d,material,budget,{normals=true,bakeColours=false,uvw=UV_WEIGHT,nrmw=.5,sloppy=false}={})=>{
       if(!d||!d.pos.length||budget<=0)return null;
       d=await reduce(d,budget,uvw,variant==='full'?.35:.4,nrmw,sloppy);
       if(variant==='parked'&&bakeColours){
@@ -214,6 +215,7 @@ for(const dir of folders){
         }
         return doc.createPrimitive().setMaterial(material)
           .setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(new Float32Array(d.pos)).setBuffer(buffer))
+          .setAttribute('NORMAL',doc.createAccessor().setType('VEC3').setArray(new Float32Array(d.nrm)).setBuffer(buffer))
           .setAttribute('COLOR_0',doc.createAccessor().setType('VEC4').setArray(c).setBuffer(buffer))
           .setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(Array.from({length:n*3},(_,i)=>i))).setBuffer(buffer));
       }
@@ -344,6 +346,7 @@ for(const dir of folders){
     if(variant==='full'){doc.createExtension(EXTTextureWebP).setRequired(true)}
     await doc.transform(weld(),dedup(),prune());
     const file=path.join(outDir,`traffic-${key}${variant==='parked'?'-parked':''}.glb`);
+    await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium'}));// (decoded by the app: src/assets/models.ts)
     await io.write(file,doc);
     manifest[key]??={};
     manifest[key][variant]={bytes:fs.statSync(file).size,tris:doc.getRoot().listMeshes().reduce((s,m)=>s+m.listPrimitives().reduce((t,p)=>t+(p.getIndices()?.getCount()??0)/3,0),0)};
