@@ -33,3 +33,14 @@ describe('lane path through a short stretch between two corners',()=>{
     expect(Math.min(...path.map(p=>toSegment(p,short.centreline[0]!,short.centreline[1]!)))).toBeLessThan(.5);
   });
 });
+
+describe('lane path past a stub the plan steps across',()=>{
+  // The same short stretch moved 7 m off, so it meets neither road (as a plan can step across a stub of the other
+  // carriageway): the line keeps to the two roads it joins.
+  const stub=oneway('stub',short.centreline.map(p=>({x:p.x+7,z:p.z})));
+  const path=routeLanePath([from,stub,into].map(r=>({road:r,dir:1 as const,from:0,to:len(r)})),[],[],onRoad);
+
+  it('does not go to it',()=>{
+    expect(Math.min(...path.map(p=>toSegment(p,stub.centreline[0]!,stub.centreline[1]!)))).toBeGreaterThan(.5);
+  });
+});
