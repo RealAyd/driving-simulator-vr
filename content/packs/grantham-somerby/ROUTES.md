@@ -155,9 +155,10 @@ at known junctions, and a varied mix rotated across the centre's routes). Route 
 - The roads that come up most and are not on routes 1 and 2 (Barrowby Road, Harlaxton Road's lights, Springfield Road)
   are in route 3. High Dike and the Somerby Roundabout are east of the centre ("Found on the map").
 
-**Start and finish (as routes 1 and 2).** The airfield's road behind the old main gate (way 183635698), the car starting
-at 52.900233, -0.611820 facing the gate; out through the gate on to Somerby Hill, right. Return: Somerby Hill eastbound,
-left through the gate, ending on the airfield's road at 52.899874, -0.611820.
+**Start and finish.** The start as routes 1 and 2: the airfield's road behind the old main gate (way 183635698), the
+car starting at 52.900233, -0.611820 facing the gate; out through the gate on to Somerby Hill, right. Return: Somerby Hill
+eastbound, left on to the way in (way 183635670), ending on it 55 m short of the gate. Past there the way in and the way
+out meet on one point, and in traffic (pattern 14 of the drives) a car going out met the car as the route ended.
 
 ### Route 3: Trent Road and Barrowby Road (scene `grantham-somerby-route-3`, 12.2 km)
 
