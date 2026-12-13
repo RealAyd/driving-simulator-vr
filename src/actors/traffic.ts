@@ -193,6 +193,9 @@ export interface TrafficOptions{
   /** Traffic heading down the learner's road towards it as often as anywhere (it keeps to its lane: a decision test),
    * rather than kept for junctions. */
   oncoming?:boolean;
+  /** Now and then a motorbike among the cars (MOTORBIKE_EVERY); true by default. Not on a decision test's streets: each
+   * route's challenges are checked against its traffic as it was (tests/unit/decisionDrive.centre.test.ts). */
+  motorbikes?:boolean;
   /** How far from the learner (metres) traffic is kept: a car further away comes back nearer, out of sight (320 m
    * by default; a decision test keeps its streets busier round the car). */
   range?:number;
@@ -625,7 +628,7 @@ export class Traffic implements SimModule{
   /** Buses first, then cyclists, then cars (now and then a motorbike among them). */
   private kindOf(i:number):TrafficCar['kind']{
     const buses=this.options.buses??0,cycles=this.options.cycles??0;
-    return i<buses?'bus':i<buses+cycles?'cycle':(i-buses-cycles)%MOTORBIKE_EVERY===MOTORBIKE_AT?'motorbike':'car';
+    return i<buses?'bus':i<buses+cycles?'cycle':this.options.motorbikes!==false&&(i-buses-cycles)%MOTORBIKE_EVERY===MOTORBIKE_AT?'motorbike':'car';
   }
 
   private newCar(i:number):TrafficCar{
