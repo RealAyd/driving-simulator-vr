@@ -489,6 +489,8 @@ export class DecisionRunner{
   private waved=false;
   private stuckWho='';
   private stuckTime=0;
+  /** Where along the way the car was when it began to stand for `stuckWho`. */
+  private stuckAt=0;
   /** Backing up to here (path metres) to make room, or null. */
   private backTo:number|null=null;
 
@@ -530,7 +532,10 @@ export class DecisionRunner{
       if(!by&&car0.speed>1)this.waved=false;
       // Stuck with it longer still (no room behind to back into either): as a last resort it turns off, rather than
       // the test standing still for good.
-      if(by){this.stuckTime=by===this.stuckWho?this.stuckTime+1/60:0;this.stuckWho=by}else if(car0.speed>1){this.stuckTime=0;this.stuckWho=''}
+      // (Not reset by the car driving back up after backing to make room: only once it has gone on past where it stood.
+      // Backing up and coming back again and again, it stood face to face for good: Wood Green 1, pattern 4.)
+      if(by){if(by!==this.stuckWho){this.stuckTime=0;this.stuckAt=this.carS()}else this.stuckTime+=1/60;this.stuckWho=by}
+      else if(car0.speed>1&&this.carS()>this.stuckAt+2){this.stuckTime=0;this.stuckWho=''}
       if(by&&this.stuckTime>RETIRE_AFTER){this.scene.retire?.(by);this.stuckTime=0}
       // (One itself waiting for one of the route's own road users, standing (a car waiting at a junction's mouth, for the
       // car): neither goes; it turns off too, as a last resort.)
