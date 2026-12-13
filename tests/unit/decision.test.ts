@@ -155,7 +155,27 @@ describe('turn buttons',()=>{
       'stafford-1:north-avenue-crossing',
       'tolworth-london-1:ewell-toucan','tolworth-london-2:brighton-crossing','tolworth-london-2:red-lion-zebra','tolworth-london-2:ewell-zebra',
       'chadderton-1:greengate-crossing',
-      'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing']);
+      'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
+      'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
+      'hull-1:sutton-crossing','hull-2:beverley-crossing',
+      'bedford-1:brickhill-lights','bedford-2:manton-crossing',
+      'aylesbury-1:bicester-crossing',
+      'brentwood-3:hunter-zebra','brentwood-3:weald-crossing','brentwood-3:queens-roundabout','brentwood-4:drive-mini',
+      'cardiff-llanishen-3:heol-hir-roundabout','cardiff-llanishen-3:avenue-crossing',
+      'cardiff-llanishen-4:thornhill-zebra','cardiff-llanishen-4:beulah-roundabout',
+      'birmingham-garretts-green-3:east-meadway-crossing','birmingham-garretts-green-4:mickleton-mini-south',
+      'gillingham-3:hempstead-mini',
+      'chelmsford-3:waterhouse-crossing','chelmsford-3:victoria-crossing','chelmsford-3:london-road-crossing','chelmsford-3:forest-crossing',
+      'chelmsford-4:southborough-crossing','chelmsford-4:van-diemans-crossing','chelmsford-4:princes-roundabout','chelmsford-4:princes-crossing',
+      'grantham-somerby-3:kfc-lights','grantham-somerby-3:barrowby-crossing','grantham-somerby-3:asda-roundabout',
+      'grantham-somerby-4:sandon-lights','grantham-somerby-4:new-beacon-mini','grantham-somerby-4:harrowby-lane-zebra',
+      'gillingham-4:london-road-crossing','gillingham-4:woodside-zebra',
+      'farnborough-1:aerospace-zebra','farnborough-1:queens-gate-lights',
+      'farnborough-2:sulzers-roundabout','farnborough-2:arrow-mini','farnborough-2:aerospace-zebra',
+      'st-helens-liverpool-1:higher-parr-crossing','st-helens-liverpool-2:phoenix-lights','st-helens-liverpool-2:linkway-crossing','st-helens-liverpool-2:parr-lights',
+      'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',
+      'kings-lynn-1:elvington-mini','kings-lynn-1:gayton-road-crossing',
+      'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

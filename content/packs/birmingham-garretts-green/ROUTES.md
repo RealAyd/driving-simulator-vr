@@ -184,3 +184,164 @@ cars parked along one side (`HOW_WE_BUILT_IT.md`).
 - Played in the app and every paused picture checked; then staging and the owner's drive.
 - Route 2: Cockshut Hill is not named in the evidence; a first-hand source for the Queens Road and Sedgemere Road part
   of the loop.
+
+## Routes 3 and 4 (December 2026)
+
+The owner's decision of 11 December 2026: two more routes per centre (`../ROUTE34_BUILD_BRIEF.md`), each a different
+drive from every route before it, to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`) and the bar for new
+routes (at least 80% on confirmed or likely roads, at least 4 of 8 challenges at known junctions).
+
+**Evidence, assessed for these routes (11 December 2026).**
+
+- **routepov.com** (`s5`, centre page, routes last updated 3 October 2026): 38 GPS traces of real tests from the centre,
+  5.7 to 19 miles. The page counts the roads they use: Garretts Green Lane 38 of 38, Granby Avenue 38, Meadway 36, East
+  Meadway 20, Chester Road 18, Station Road 17, Cooks Lane 16, Sheldon Heath Road 16. With drivingtesttips.biz these
+  seven roads are now *confirmed*. Station Road is not placed: there is one in Stechford and one in Marston Green, and the
+  page does not say which. The route pages are closed to automated reading by the site's robots file and were not read.
+- **fskdriving.co.uk**: no page for this centre (FSK is a Greater Manchester school; its index lists Bury, Chadderton,
+  Cheetham Hill, Rochdale, Sale, West Didsbury, Bolton, Atherton and Bredbury only).
+- **YouTube** (`s6` on): ten test-route videos found (M J Learners, Just Pass School of Motoring, Drive View Global, A1
+  Training Services). Their pages could not be read here (YouTube answers this machine with its bot check), so only
+  titles and the search listing's generic key moments were recorded: the Shard End routes, Coventry Road via Church
+  Road, Coleshill Road, Timberley Lane, Chelmsley Wood, the Tile Cross roundabout, the Swan roundabout, the "spiral"
+  roundabout. No roads or timestamps beyond the titles.
+- The roads that come up most (Garretts Green Lane, Granby Avenue, Meadway, East Meadway, Cooks Lane, Sheldon Heath Road)
+  are in the routes: route 3 takes Meadway, East Meadway and the Cooks Lane lights; route 4 Garretts Green Lane south and
+  the Sheldon Heath Road roundabout. Chester Road (Castle Bromwich) and the Marston Green roads are further out than a
+  route of eight challenges reaches from Granby Avenue.
+
+**Start and finish (all four routes).** The centre is on gov.uk's list at Granby Avenue, B33 0SD; OpenStreetMap has the
+DVSA building and its gated way in (way 849430648) off the south-east end of Granby Avenue, and every recorded test on
+routepov.com starts and ends at the centre. Departure: the way in, where it meets Granby Avenue, 52.472461, -1.772292
+(the car starts on it at 52.472889, -1.771669, facing Granby Avenue). Return: the same way in, off Granby Avenue from
+the north-west, 52.472488, -1.772244. *Where tests wait to leave within the site is to confirm on site.*
+
+### Route 3: Kitts Green Road and Cooks Lane (scene `birmingham-garretts-green-route-3`, 6.2 km)
+
+North and east: right out of the test centre on to Granby Avenue, right on to Garretts Green Lane, the Meadway
+roundabout (third exit) on to Meadway, left into Mirfield Road, the Lea Village roundabout (third exit) into Lea Village,
+Kitts Green Road over the Heynesfield Road mini-roundabout, left at the East Meadway lights, East Meadway over its signal
+crossing, right at the Cooks Lane lights into Tile Cross Road, right into Shirestone Road, right at its end on to St
+Giles Road, Mackadown Lane (pulling up and moving off), ahead at the Kitts Green Road lights on to Meadway, left (first
+exit) at the Meadway roundabout on to Garretts Green Lane, left into Granby Avenue and left into the test centre.
+Map: `content/sources/pass2/birmingham-garretts-green/birmingham-garretts-green-route-3.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Roundabout, right turn (third exit) | Mirfield Road at the Lea Village roundabout, into Lea Village (52.480331, -1.783071) | A black car coming round from Lea Village, on the right | Mirrors, signal right; look right, give way; look right again, go | s1: "Mirfield Road roundabout right into Lea Village" (a known junction) |
+| 2 | Traffic lights, left turn | Kitts Green Road at the East Meadway lights, into East Meadway (52.480522, -1.773837) | Red; a pedestrian crossing Kitts Green Road from the left | Mirrors, signal left, slow down; wait at the line; on green, left mirror and a look left, go | s1: the Meadway / Kitts Green Road / East Meadway / Mackadown Lane lights (known); East Meadway 20 of 38 tests (s5) |
+| 3 | Pedestrian crossing at the traffic lights | East Meadway, the signal crossing by Kyngsford Road (52.481066, -1.770231) | Red; a pedestrian crossing from the left | Interior mirror, slow down; wait; on green, check both ways, go | East Meadway (s1, s5) |
+| 4 | Traffic lights, right turn across oncoming traffic | East Meadway at the Cooks Lane lights, into Tile Cross Road (52.482480, -1.760874) | Green; a grey car coming down Cooks Lane, going ahead | Mirrors, signal right, position; wait in the junction; look into Tile Cross Road, go | s1: the East Meadway / Tile Cross Road / Cooks Lane / Gressel Lane lights (known); Cooks Lane 16 of 38 (s5) |
+| 5 | Emerging, right turn | The end of Shirestone Road, on to St Giles Road (52.478144, -1.767396) | A blue car coming along St Giles Road from the right | Mirrors, signal right; look right, give way; look right, left and right, go | Shirestone Road and St Giles Road (s1) |
+| 6 | Pulling up on the left | Mackadown Lane, west of St Giles Road (52.479496, -1.771241) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Mackadown Lane (s1) |
+| 7 | Moving off | Mackadown Lane, from the kerb (52.479496, -1.771241) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
+| 8 | Roundabout, left turn (first exit) | Meadway at the Meadway roundabout, on to Garretts Green Lane (52.478686, -1.781624) | A red car coming round from Lea Hall Road, on the right | Mirrors, signal left; look right, give way; look right again, go | s1: left back on to Garretts Green Lane (known); Meadway 36 of 38 (s5) |
+
+**Exits as on the road.** The Lea Village roundabout has four arms (Lea Village north-east, Mirfield Road, Lea Village
+south, Folliott Road): from Mirfield Road, Lea Village north-east is the third exit. The Meadway roundabout has four
+(Meadway north-east, Garretts Green Lane, Meadway west, Lea Hall Road): from Meadway north-east, Garretts Green Lane is the
+first. The Heynesfield Road mini-roundabout (four arms) is driven through, second exit.
+
+**The mix** (rule 4): traffic lights (2, 4, and the crossing's in 3), large roundabouts (1, 8), emerging right (5), a
+right turn across oncoming traffic (4), a pedestrian crossing (3) and the pull-up and move-off pair (6, 7). Not on this
+route: a mini-roundabout and emerging left. The Heynesfield Road mini-roundabout is 200 m from the East Meadway lights
+and 285 m from the Lea Village zebra, too close for the spacing rule with the lights, a known junction; route 4 has two
+mini-roundabouts and emerging left, route 1 a mini-roundabout too.
+
+**Known junctions** (the new bar): 4 of 8 (1, 2, 4, 8). Met.
+
+**Overlap**: 93% of 6.2 km on confirmed or likely roads (Granby Avenue 1.33 km, East Meadway 0.88, Meadway 0.72,
+Garretts Green Lane 0.60, Shirestone Road 0.54, Kitts Green Road 0.43, Lea Village 0.33, Tile Cross Road 0.25). Met.
+
+**Different from routes 1 and 2.** New roads: Mirfield Road, Lea Village, Kitts Green Road, East Meadway, Tile Cross Road,
+Shirestone Road, St Giles Road. Shared: Granby Avenue and its end (every route), Garretts Green Lane to the Meadway
+roundabout and the roundabout's third exit (route 1's challenge 2, driven here without a challenge), and Meadway between
+the roundabout and the Kitts Green Road lights, driven by route 1 north-east with its right turn into Mackadown Lane; route
+3 drives it both ways but its decisions there differ: left at the lights from Kitts Green Road, ahead through them from
+Mackadown Lane on the way back, and the Meadway roundabout's first exit from Meadway (route 1 and 2 enter it from Garretts
+Green Lane). Route 1 pulls up on Mackadown Lane south of the low bridge; route 3 on its short stretch by the lights.
+
+### Route 3: checker
+
+`node tools/centres/check_route.mjs birmingham-garretts-green-3`: 6.2 km, 93% on confirmed or likely roads, 4 of 8 at
+known junctions, spacing met; mix note: no mini-roundabout or emerging left (above).
+
+### Route 3: drives
+
+`ROUTES=birmingham-garretts-green-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed (12 December,
+755 s): the rules; the path and every actor clear of the parked cars; driven with the right answers with no traffic,
+with traffic patterns 4 and 14, and with Skip ahead.
+
+### Route 3: examiner sentences
+
+Route 3: "At the roundabout, take the third exit, please.", "At the traffic lights, turn left, please.", "Follow the road
+ahead, please.", "At the traffic lights, turn right, please.", "At the end of the road, turn right, please.", "Pull up on
+the left at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the first exit,
+please." All are said on other routes already, and each has its recorded clip in both voices.
+
+### Route 4: Hengham Road and Billingsley Road (scene `birmingham-garretts-green-route-4`, 4.6 km)
+
+South and west: right out of the test centre on to Granby Avenue, left at its end on to Garretts Green Lane, south over
+the Mickleton Avenue and Meon Grove mini-roundabouts, right (fourth exit) at the Sheldon Heath Road roundabout into
+Hengham Road, right into Billingsley Road (pulling up and moving off), right into Averill Road, right at its end on to
+Hengham Road, the Sheldon Heath Road roundabout (third exit) on to Garretts Green Lane, north over the two
+mini-roundabouts, right into Granby Avenue and left into the test centre.
+Map: `content/sources/pass2/birmingham-garretts-green/birmingham-garretts-green-route-4.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Emerging, left turn | The end of Granby Avenue, on to Garretts Green Lane (52.475909, -1.780110) | An orange car coming down Garretts Green Lane from the right | Mirrors, signal left; look right, give way; look right and left, go | s1: every listed route leaves by it, right or left (known); Granby Avenue and Garretts Green Lane 38 of 38 (s5) |
+| 2 | Mini-roundabout, ahead (second exit) | Garretts Green Lane at the Mickleton Avenue mini-roundabout, southbound (52.471621, -1.780139) | A green car coming up Garretts Green Lane, turning right into Mickleton Avenue round the disc | Interior mirror, no signal; look right, give way; look right and left, go | s1 (known) |
+| 3 | Roundabout, right turn (fourth exit) | Garretts Green Lane at the Sheldon Heath Road roundabout, into Hengham Road (52.470290, -1.783193) | A black car coming round from Sheldon Heath Road, on the right | Mirrors, signal right; look right, give way; look right again, go | s1: the six-arm roundabout (known); Sheldon Heath Road 16 of 38 (s5) |
+| 4 | Pulling up on the left | Billingsley Road (52.470037, -1.789569) | None close | Choose a place clear of the side roads and parked cars, mirrors, signal; handbrake, neutral, cancel signal | Billingsley Road (s1) |
+| 5 | Moving off | Billingsley Road, from the kerb (52.470037, -1.789569) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
+| 6 | Emerging, right turn | The end of Averill Road, on to Hengham Road (52.473145, -1.790643) | A blue car coming along Hengham Road from the right | Mirrors, signal right; look right, give way; look right, left and right, go | Averill Road and Hengham Road (s1) |
+| 7 | Roundabout, right turn (third exit) | Hengham Road at the Sheldon Heath Road roundabout, on to Garretts Green Lane (52.470324, -1.783950) | A red car coming round from Garretts Green Lane south-west, on the right | Mirrors, signal right; look right, give way; look right again, go | s1 (known); s5 |
+| 8 | Mini-roundabout, first exit | Garretts Green Lane at the Mickleton Avenue mini-roundabout, northbound (52.471510, -1.780442) | A grey car coming out of Mickleton Avenue, turning right round the disc | Mirrors, signal left; look right, give way; look right and left, go | s1 (known) |
+
+**Exits as on the road.** The Sheldon Heath Road roundabout has seven arms (clockwise from north: Hollyfaste Road,
+Garretts Green Lane north-east, Sheldon Heath Road south-east, Brinsley Road, Garretts Green Lane south-west, Hengham
+Road, Sheldon Heath Road north-west): from Garretts Green Lane north-east, Hengham Road is the fourth exit; from Hengham
+Road, Garretts Green Lane north-east is the third. The Mickleton Avenue mini-roundabout has three arms: southbound,
+Garretts Green Lane is the second exit (Mickleton Avenue the first); northbound it is the first exit, so the instruction
+is "take the first exit" and the signal is left.
+
+**The mix** (rule 4): a large roundabout (3, 7), mini-roundabouts (2, 8), emerging left (1) and right (6) and the pull-up
+and move-off pair (4, 5). Not on this route: traffic lights, a pedestrian crossing and a right turn across oncoming
+traffic. There are no lights or crossings on this side's evidence roads within the loop, and the one right turn across
+traffic, from Hengham Road into Billingsley Road, could not be staged: the cars parked along Hengham Road's other side
+bring oncoming traffic out across the middle of the road exactly where the car would wait (planned, the oncoming car
+passed 1.3 m from it), so it is driven without a challenge. Routes 1 and 3 have lights, crossings and right turns.
+
+**Known junctions** (the new bar): 5 of 8 (1, 2, 3, 7, 8). Met.
+
+**Overlap**: 94% of 4.6 km on confirmed or likely roads (Garretts Green Lane 1.51 km, Granby Avenue 1.33, Hengham Road
+0.68, Billingsley Road 0.60, Averill Road 0.20). Met.
+
+**Different from routes 1 to 3.** New roads: Hengham Road, Billingsley Road, Averill Road. Every challenge is new: route
+2 takes the Sheldon Heath Road roundabout from Garretts Green Lane south-west (fourth exit to Garretts Green Lane north)
+and route 4 from the north-east and from Hengham Road; route 1 comes out of Mickleton Avenue at the mini-roundabout and
+route 4 goes through it on Garretts Green Lane both ways, with traffic going into and coming out of Mickleton Avenue; routes 1
+to 3 leave Granby Avenue right, route 4 left. Shared: Granby Avenue (every route), Garretts Green Lane between Granby
+Avenue and the Sheldon Heath Road roundabout (route 2 north-bound with its right turn into Granby Avenue; route 1 from the
+mini-roundabout north). The two mini-roundabouts and the big roundabout each come twice on route 4, out and back, with
+traffic from a different arm each time.
+
+### Route 4: checker
+
+`node tools/centres/check_route.mjs birmingham-garretts-green-4`: 4.6 km, 94% on confirmed or likely roads, 5 of 8 at
+known junctions, spacing met; mix note: no lights, right turn or crossing (above).
+
+### Route 4: drives
+
+`CENTRE=birmingham-garretts-green ROUTES=birmingham-garretts-green-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`:
+6 of 6 passed (12 December, 382 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Earlier runs failed on traffic and were
+fixed as in `HOW_WE_BUILT_IT.md`.
+
+### Route 4: examiner sentences
+
+"At the end of the road, turn left, please.", "At the mini-roundabout, take the second exit, please.", "At the
+roundabout, take the fourth exit, that's to the right.", "Pull up on the left at a convenient place, please.", "Move off
+when you're ready, please.", "At the end of the road, turn right, please.", "At the roundabout, take the third exit,
+please.", "At the mini-roundabout, take the first exit, please." All are said on other routes already, and each has its recorded clip in both voices.

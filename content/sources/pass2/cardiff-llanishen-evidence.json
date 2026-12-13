@@ -15,7 +15,8 @@
   "\"Llanishen driving test route roads\" (Bing: no results returned to this machine)",
   "\"Llanishen driving test centre roundabout tips\" (Bing: no results returned)",
   "\"Cardiff Llanishen mock test route youtube\" (Bing: no results returned; DuckDuckGo: bot check)",
-  "\"llanishen driving test route\" (YouTube search: titles, descriptions and chapter lists read)"
+  "\"llanishen driving test route\" (YouTube search: titles, descriptions and chapter lists read)",
+  "routepov.com/centres/cardiff-llanishen (17 traces); fskdriving.co.uk/test-routes/cardiff-llanishen (404: no page); YouTube search 'llanishen driving test route' (titles only: pages answer with a bot check)"
  ],
  "sources": [
   {
@@ -224,6 +225,79 @@
    "before_centre_moved": false,
    "names": [],
    "note": "Shows the centre testing in 2025-26 (about 16,400 tests a year): open. Silent on routes."
+  },
+  {
+   "id": "s8",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page and the 17 route pages)",
+   "url": "https://routepov.com/centres/cardiff-llanishen",
+   "published": "read 11 December 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Seventeen GPS traces recorded on real tests from the centre (9 to 15 miles). All start and finish on Lambourne Crescent, 55 m north of the routes' start (51.52299, -3.19228), leaving east or west along it to Parc Tŷ Glas. The traces were read from each route page and matched to the map here: road counts are the traces using a road within 2.7 km of the centre; junction counts are traces passing within 18 m. Most used: Tŷ Glas Avenue 15, Parc Tŷ Glas 15, Tŷ Glas Road 14, Thornhill Road 12, Heathwood Road 11, Pantbach Road 9, Fidlas Road 9, Birchgrove Road 8, Cyncoed Road 8, Lisvane Road 7, Station Road 7, Rhyd-Y-Penau Road 7.",
+   "names": [
+    "Tŷ Glas Avenue",
+    "Parc Tŷ Glas",
+    "Tŷ Glas Road",
+    "Thornhill Road",
+    "Heathwood Road",
+    "Pantbach Road",
+    "Fidlas Road",
+    "Birchgrove Road",
+    "Cyncoed Road",
+    "Lisvane Road",
+    "Station Road",
+    "St. Mellons Road",
+    "Rhyd-Y-Penau Road",
+    "Crystal Glen",
+    "Fishguard Road",
+    "Tŷ Wern Road",
+    "Merthyr Road",
+    "College Road",
+    "Maes-y-coed Road",
+    "Ashbourn Way",
+    "Heol y Deri",
+    "Malvern Drive",
+    "The Philog",
+    "ref B4562",
+    "Heol Llanishen Fach",
+    "North Road",
+    "Caerphilly Road",
+    "Pentwyn Road",
+    "Gwernrhuddi Road",
+    "Beulah Road",
+    "Rhiwbina Hill",
+    "Lake Road West",
+    "Fairoak Road",
+    "Llandennis Road",
+    "Ty-Draw Road",
+    "Gabalfa Interchange",
+    "Park Road",
+    "Wenallt Road",
+    "Church Road",
+    "Heol Uchaf",
+    "Glyn Coed Road",
+    "Whitchurch Road",
+    "Heol Hir",
+    "Excalibur Drive",
+    "Tyn-Y-Parc Road",
+    "Capel Gwilym Road",
+    "Manor Way",
+    "Penlline Road",
+    "Pantmawr Road",
+    "Lambourne Crescent",
+    "Cleeve Drive",
+    "Old Church Road",
+    "Cherry Orchard Road",
+    "Caegwyn Road",
+    "Circle Way West",
+    "Kelston Road",
+    "Heol y Wern",
+    "Heol Aer",
+    "Heol Iscoed",
+    "Heol Tŷ'n y Coed"
+   ]
   }
  ],
  "not_used": [
@@ -500,10 +574,11 @@
    "sources": [
     "s1",
     "s3",
-    "s6"
+    "s6",
+    "s8"
    ],
    "confidence": "confirmed",
-   "note": "The A48 / A469 interchange, about 2 km south of the centre."
+   "note": "The A48 / A469 interchange, about 2 km south of the centre. On 3 of the 17 recorded traces (s8)."
   },
   {
    "name": "North Road",
@@ -514,10 +589,11 @@
     "osm": "way/24298794"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s8"
    ],
-   "confidence": "likely",
-   "note": "About 2.5 km from the centre: in reach of a route from Llanishen."
+   "confidence": "confirmed",
+   "note": "About 2.5 km from the centre: in reach of a route from Llanishen. On 4 of the 17 recorded traces (s8)."
   },
   {
    "name": "Merthyr Road",
@@ -528,10 +604,11 @@
     "osm": "way/122868921"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s8"
    ],
-   "confidence": "likely",
-   "note": "About 1.7 km from the centre: in reach of a route from Llanishen."
+   "confidence": "confirmed",
+   "note": "About 1.7 km from the centre: in reach of a route from Llanishen. On 6 of the 17 recorded traces (s8)."
   },
   {
    "name": "The Philog",
@@ -542,10 +619,11 @@
     "osm": "way/105804109"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s8"
    ],
-   "confidence": "likely",
-   "note": "About 1.7 km from the centre: in reach of a route from Llanishen."
+   "confidence": "confirmed",
+   "note": "About 1.7 km from the centre: in reach of a route from Llanishen. On 5 of the 17 recorded traces (s8)."
   },
   {
    "name": "Heol Penyfai",
@@ -1173,10 +1251,11 @@
     "osm": "way/419720586"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s8"
    ],
-   "confidence": "likely",
-   "note": "About 2.3 km from the centre: in reach of a route from Llanishen."
+   "confidence": "confirmed",
+   "note": "About 2.3 km from the centre: in reach of a route from Llanishen. On 2 of the 17 recorded traces (s8)."
   },
   {
    "name": "Allensbank Road",
@@ -1201,10 +1280,11 @@
     "osm": "way/4968823"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s8"
    ],
-   "confidence": "likely",
-   "note": "About 1.0 km from the centre: in reach of a route from Llanishen."
+   "confidence": "confirmed",
+   "note": "About 1.0 km from the centre: in reach of a route from Llanishen. On 11 of the 17 recorded traces (s8)."
   },
   {
    "name": "Cefn Carnau Road",
@@ -1272,10 +1352,11 @@
     "osm": "way/45735585"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s8"
    ],
-   "confidence": "likely",
-   "note": "The A469. Also named by number on s1's own centre page (same author, so it counts once)."
+   "confidence": "confirmed",
+   "note": "The A469. Also named by number on s1's own centre page (same author, so it counts once). On 4 of the 17 recorded traces (s8)."
   },
   {
    "name": "Gorse Place",
@@ -1412,10 +1493,11 @@
     "osm": "way/1095233048"
    },
    "sources": [
-    "s6"
+    "s6",
+    "s8"
    ],
-   "confidence": "likely",
-   "note": "An instructor's video names it as one of Cardiff's most feared roundabouts and turns left there on to Caerphilly Road; Morrisons Llanishen is beside it on Ashbourn Way. About 0.8 km west of the centre."
+   "confidence": "confirmed",
+   "note": "An instructor's video names it as one of Cardiff's most feared roundabouts and turns left there on to Caerphilly Road; Morrisons Llanishen is beside it on Ashbourn Way. About 0.8 km west of the centre. Passed by 11 of the 17 recorded traces (s8)."
   },
   {
    "name": "Heathwood Road / Caerphilly Road / Birchgrove Road / North Road lights (Birchgrove)",
@@ -1499,6 +1581,851 @@
     "s1"
    ],
    "confidence": "likely"
+  },
+  {
+   "name": "Tŷ Glas Avenue",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.526877,
+    "lon": -3.191664
+   }
+  },
+  {
+   "name": "Parc Tŷ Glas",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.52299,
+    "lon": -3.192281
+   }
+  },
+  {
+   "name": "Tŷ Glas Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.525456,
+    "lon": -3.202517
+   }
+  },
+  {
+   "name": "Thornhill Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.531254,
+    "lon": -3.204259
+   }
+  },
+  {
+   "name": "Pantbach Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.518641,
+    "lon": -3.208509
+   }
+  },
+  {
+   "name": "Fidlas Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.527742,
+    "lon": -3.182802
+   }
+  },
+  {
+   "name": "Birchgrove Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.510873,
+    "lon": -3.201376
+   }
+  },
+  {
+   "name": "Cyncoed Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.526189,
+    "lon": -3.166914
+   }
+  },
+  {
+   "name": "Lisvane Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.539882,
+    "lon": -3.166717
+   }
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.53227,
+    "lon": -3.181849
+   }
+  },
+  {
+   "name": "St. Mellons Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.540529,
+    "lon": -3.165443
+   }
+  },
+  {
+   "name": "Rhyd-Y-Penau Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.520043,
+    "lon": -3.178747
+   }
+  },
+  {
+   "name": "Crystal Glen",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.522469,
+    "lon": -3.184144
+   }
+  },
+  {
+   "name": "Fishguard Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.527431,
+    "lon": -3.184374
+   }
+  },
+  {
+   "name": "Tŷ Wern Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.51943,
+    "lon": -3.201285
+   }
+  },
+  {
+   "name": "College Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.510057,
+    "lon": -3.212687
+   }
+  },
+  {
+   "name": "Maes-y-coed Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.516802,
+    "lon": -3.18604
+   }
+  },
+  {
+   "name": "Ashbourn Way",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.526104,
+    "lon": -3.200948
+   }
+  },
+  {
+   "name": "Heol y Deri",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.528386,
+    "lon": -3.219175
+   }
+  },
+  {
+   "name": "Malvern Drive",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.522887,
+    "lon": -3.196448
+   }
+  },
+  {
+   "name": "ref B4562",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.529218,
+    "lon": -3.189676
+   }
+  },
+  {
+   "name": "Heol Llanishen Fach",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.529677,
+    "lon": -3.209211
+   }
+  },
+  {
+   "name": "Pentwyn Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.530801,
+    "lon": -3.155385
+   }
+  },
+  {
+   "name": "Gwernrhuddi Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.531235,
+    "lon": -3.159766
+   }
+  },
+  {
+   "name": "Beulah Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.522073,
+    "lon": -3.211864
+   }
+  },
+  {
+   "name": "Rhiwbina Hill",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.530982,
+    "lon": -3.224409
+   }
+  },
+  {
+   "name": "Lake Road West",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.516033,
+    "lon": -3.176052
+   }
+  },
+  {
+   "name": "Fairoak Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.502353,
+    "lon": -3.175813
+   }
+  },
+  {
+   "name": "Llandennis Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.519929,
+    "lon": -3.178677
+   }
+  },
+  {
+   "name": "Ty-Draw Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.502465,
+    "lon": -3.174493
+   }
+  },
+  {
+   "name": "Park Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.515899,
+    "lon": -3.224604
+   }
+  },
+  {
+   "name": "Wenallt Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.528326,
+    "lon": -3.219081
+   }
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.510458,
+    "lon": -3.225631
+   }
+  },
+  {
+   "name": "Heol Uchaf",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.532466,
+    "lon": -3.218295
+   }
+  },
+  {
+   "name": "Glyn Coed Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.521528,
+    "lon": -3.153814
+   }
+  },
+  {
+   "name": "Heol Hir",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.52927,
+    "lon": -3.189595
+   }
+  },
+  {
+   "name": "Excalibur Drive",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.538709,
+    "lon": -3.190442
+   }
+  },
+  {
+   "name": "Tyn-Y-Parc Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.516545,
+    "lon": -3.218391
+   }
+  },
+  {
+   "name": "Capel Gwilym Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.546716,
+    "lon": -3.196171
+   }
+  },
+  {
+   "name": "Manor Way",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.513437,
+    "lon": -3.209187
+   }
+  },
+  {
+   "name": "Penlline Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.51313,
+    "lon": -3.220261
+   }
+  },
+  {
+   "name": "Pantmawr Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.522562,
+    "lon": -3.23122
+   }
+  },
+  {
+   "name": "Lambourne Crescent",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.523059,
+    "lon": -3.190269
+   }
+  },
+  {
+   "name": "Cleeve Drive",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.523103,
+    "lon": -3.191678
+   }
+  },
+  {
+   "name": "Old Church Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.51313,
+    "lon": -3.220261
+   }
+  },
+  {
+   "name": "Cherry Orchard Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.544913,
+    "lon": -3.186858
+   }
+  },
+  {
+   "name": "Caegwyn Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.516641,
+    "lon": -3.207235
+   }
+  },
+  {
+   "name": "Circle Way West",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.518742,
+    "lon": -3.153963
+   }
+  },
+  {
+   "name": "Kelston Road",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.515721,
+    "lon": -3.224546
+   }
+  },
+  {
+   "name": "Heol y Wern",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.526367,
+    "lon": -3.206092
+   }
+  },
+  {
+   "name": "Heol Aer",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.52718,
+    "lon": -3.20613
+   }
+  },
+  {
+   "name": "Heol Iscoed",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.526314,
+    "lon": -3.202827
+   }
+  },
+  {
+   "name": "Heol Tŷ'n y Coed",
+   "kind": "road",
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of the 17 recorded traces (s8).",
+   "map": {
+    "lat": 51.527555,
+    "lon": -3.207675
+   }
+  },
+  {
+   "name": "Lambourne Crescent and Parc Tŷ Glas",
+   "kind": "junction",
+   "map": {
+    "lat": 51.522976,
+    "lon": -3.192649
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 12 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Parc Tŷ Glas (east side) and Tŷ Glas Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 51.526866,
+    "lon": -3.191681
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 14 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Heol Hir roundabout (Tŷ Glas Road, Heol Hir and Station Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.529172,
+    "lon": -3.189517
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 5 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Station Road and Fidlas Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.529776,
+    "lon": -3.186238
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 7 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Tŷ Glas Avenue signal crossing by Fishguard Road",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.527405,
+    "lon": -3.184678
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 11 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Fidlas Road mini-roundabout (Tŷ Glas Avenue)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.527746,
+    "lon": -3.182801
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 8 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Tŷ Glas Avenue and Tŷ Glas Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.528024,
+    "lon": -3.196345
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 12 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Parc Tŷ Glas lights (Tŷ Glas Avenue)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.526937,
+    "lon": -3.194598
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 11 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Tŷ Glas Avenue signal crossing by Kimberley Terrace",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.527108,
+    "lon": -3.18823
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 13 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Thornhill Road zebra crossing, north of the Morrisons roundabout",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.528507,
+    "lon": -3.202501
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 4 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Heol Llanishen Fach and Heol y Deri",
+   "kind": "junction",
+   "map": {
+    "lat": 51.527153,
+    "lon": -3.217475
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 4 of the 17 recorded traces (s8)."
+  },
+  {
+   "name": "Malvern Drive and Parc Tŷ Glas",
+   "kind": "junction",
+   "map": {
+    "lat": 51.522967,
+    "lon": -3.194518
+   },
+   "sources": [
+    "s8"
+   ],
+   "confidence": "likely",
+   "note": "Passed by 9 of the 17 recorded traces (s8)."
   }
  ],
  "unmatched": [
@@ -1512,5 +2439,5 @@
   "Coryton roundabout (M4 junction 32; no named match, about 3 km north-west)",
   "Newport Road (s3; 4.6 km south-east, beyond the area a Llanishen route reaches)"
  ],
- "summary": "3 confirmed and 78 likely roads plus 1 confirmed and 7 likely junctions. The route lists (drivingtesttips.biz, copied by intensivelessons.co.uk) all start on Norbury Road, the earlier Fairwater centre 5 km away, so most of their roads are out of reach; the ones near Llanishen are in Heath (Caerphilly Road, Heathwood Road, Cefn Carnau Road, St Isan Road, Heathway, St Brigid Road) with five named junctions there, and a 2023 Llanishen route video and an instructor's 2026 video add Heathway, the A48, Gabalfa and the Morrisons roundabout. One route meeting the overlap rule looks possible (Caerphilly Road, Heath and the Morrisons roundabout); a second leaving the other way would rest mostly on the map."
+ "summary": "3 confirmed and 78 likely roads plus 1 confirmed and 7 likely junctions. The route lists (drivingtesttips.biz, copied by intensivelessons.co.uk) all start on Norbury Road, the earlier Fairwater centre 5 km away, so most of their roads are out of reach; the ones near Llanishen are in Heath (Caerphilly Road, Heathwood Road, Cefn Carnau Road, St Isan Road, Heathway, St Brigid Road) with five named junctions there, and a 2023 Llanishen route video and an instructor's 2026 video add Heathway, the A48, Gabalfa and the Morrisons roundabout. One route meeting the overlap rule looks possible (Caerphilly Road, Heath and the Morrisons roundabout); a second leaving the other way would rest mostly on the map. Updated 11 December 2026 with routepov's 17 recorded traces (s8): now 9 confirmed and 125 likely roads."
 }

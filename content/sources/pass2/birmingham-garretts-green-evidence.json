@@ -163,6 +163,171 @@
       "before_centre_moved": false,
       "names": [],
       "note": "The centre is current; silent on routes."
+    },
+    {
+      "id": "s5",
+      "kind": "route-list",
+      "author": "routepov.com (recorded test traces, centre page)",
+      "url": "https://routepov.com/centres/garretts-green",
+      "also": [],
+      "published": "routes last updated 3 October 2026",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "38 GPS traces recorded on real tests from the centre (5.7 to 19 miles). The centre page counts the roads they use: Garretts Green Lane 38 of 38, Granby Avenue 38, Meadway 36, East Meadway 20, Chester Road 18, Station Road 17, Cooks Lane 16, Sheldon Heath Road 16. The route pages (/routes/) are closed to automated reading by the site's robots file and were not read. 'Station Road' is not mapped to a place here: both Station Road (Stechford) and Station Road (Marston Green) are in the area and the page does not say which.",
+      "names": [
+        "Garretts Green Lane",
+        "Granby Avenue",
+        "Meadway",
+        "East Meadway",
+        "Chester Road",
+        "Station Road",
+        "Cooks Lane",
+        "Sheldon Heath Road"
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=TZPdkmP0BOY",
+      "also": [],
+      "published": "about 1 yr ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Birmingham Garretts Green: Route 5 real test walkthrough'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s7",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=pBwPcQgg-Jk",
+      "also": [],
+      "published": "about 1 yr ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Garrett's Green spiral roundabout explained (test routes approaches)'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s8",
+      "kind": "video",
+      "author": "A1 Training Services (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=9WyN9j93NlA",
+      "also": [],
+      "published": "about 3 yr ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Mastering the Tile Cross Roundabout on Garretts Green Test Route - A Guide to HGV Maneuvering'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s9",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=7Ls-iCHSnWU",
+      "also": [],
+      "published": "about 3 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title '09:17am Garretts Green driving test route: swan roundabout '. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s10",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=xZpaTQz4xfY",
+      "also": [],
+      "published": "about 3 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Garretts Green Route 17 | Coventry Road via Church Road driving test Birmingham'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s11",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=LYC9f58wLYQ",
+      "also": [],
+      "published": "about 8 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Garretts Green Driving Test | 10:10AM (Coleshill Road Route)'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s12",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=cwvNg3Iqhcg",
+      "also": [],
+      "published": "about 7 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Garretts Green Route 13 | Shard End (Two R-abouts) mock driving test Birmingham'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s13",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=fTaiBR0i4m8",
+      "also": [],
+      "published": "about 6 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title '11:01 AM | Garretts Green Driving Test Birmingham | Timberley Lane Route'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s14",
+      "kind": "video",
+      "author": "M J Learners (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=nOljI64XtVY",
+      "also": [],
+      "published": "about 6 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title '10:24 AM | Garretts Green Driving Test Birmingham | Chelmsley Wood Route'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s15",
+      "kind": "video",
+      "author": "Just Pass School of Motoring Ltd. (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=NEi4iNQ0NUA",
+      "also": [],
+      "published": "about 6 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'Garretts Green Test Route Commentary | Roundabouts, Lanes & Key Hazards Explained'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
+    },
+    {
+      "id": "s16",
+      "kind": "video",
+      "author": "Drive View Global (a driving school's channel)",
+      "url": "https://www.youtube.com/watch?v=ihiUqSkYzIk",
+      "also": [],
+      "published": "about 10 mo ago before 2026-12-11 (relative date from search listing)",
+      "read_on": "2026-12-11",
+      "first_hand": true,
+      "before_centre_moved": false,
+      "note": "Title 'NEW 2026 Garretts Green Driving Test Route | UK | Real 4K POV (PASS)'. The video page, description and chapters could not be read here (YouTube answers this machine with its bot check); the title and the auto-generated key moments in the search listing were recorded, no roads beyond the title. Not watched.",
+      "names": []
     }
   ],
   "not_used": [
@@ -209,9 +374,10 @@
         "osm": "way/15124982"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "note": "Leaving and returning roads: the test centre has been on Granby Avenue throughout, so the source counts for them; still one author."
     },
     {
@@ -223,9 +389,10 @@
         "osm": "way/49195597"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely",
+      "confidence": "confirmed",
       "note": "Leaving and returning roads: the test centre has been on Granby Avenue throughout, so the source counts for them; still one author."
     },
     {
@@ -237,9 +404,10 @@
         "osm": "way/14448610"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Kitts Green Road",
@@ -302,9 +470,10 @@
         "osm": "way/48275827"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Forth Drive",
@@ -328,9 +497,10 @@
         "osm": "way/431184348"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Birmingham Road",
@@ -549,9 +719,10 @@
         "osm": "way/431181879"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Lanchester Way",
@@ -796,9 +967,10 @@
         "osm": "way/24595327"
       },
       "sources": [
-        "s1"
+        "s1",
+        "s5"
       ],
-      "confidence": "likely"
+      "confidence": "confirmed"
     },
     {
       "name": "Common Lane",
@@ -1611,5 +1783,5 @@
     "Bucklands End (a roundabout named only as a place; Bucklands End Lane matched)",
     "A452 (the source's name for Chester Road at Chelmsley Wood; recorded as Chester Road)"
   ],
-  "summary": "0 confirmed and 95 likely roads plus 13 likely junctions, all from one undated route-list author (drivingtesttips.biz, ten routes; intensivelessons.co.uk copies it word for word); the centre has not moved, so its leaving and returning roads count. Two routes meeting the overlap rule look possible: the lists cover every road round the centre (Meadway, Mackadown Lane, The Radleys, Sheldon Heath Road, Garretts Green Lane) with lights, large and mini-roundabouts, but nothing is confirmed by a second separate source."
+  "summary": "0 confirmed and 95 likely roads plus 13 likely junctions, all from one undated route-list author (drivingtesttips.biz, ten routes; intensivelessons.co.uk copies it word for word); the centre has not moved, so its leaving and returning roads count. Two routes meeting the overlap rule look possible: the lists cover every road round the centre (Meadway, Mackadown Lane, The Radleys, Sheldon Heath Road, Garretts Green Lane) with lights, large and mini-roundabouts, but nothing is confirmed by a second separate source. 11 December 2026 (routes 3 and 4): routepov.com's 38 recorded test traces (s5) name Garretts Green Lane, Granby Avenue, Meadway, East Meadway, Chester Road, Cooks Lane and Sheldon Heath Road, so those seven are now confirmed (two separate sources); Station Road is not placed (two in the area). YouTube test-route videos (s6 on) could be read by title only (bot check); FSK Driving has no page for this centre."
 }

@@ -16,8 +16,12 @@ From the owner's review of Chadderton. Every new route meets this before it is r
    section 4, `tools/centres/check_route.mjs`).
 6. **Shared roads** between a centre's routes are fine in opposite directions only when the decisions there are
    meaningfully different. Say how in ROUTES.md.
-7. **Known junctions.** Do not waive the rule (3 of 8 at junctions a source names) until the sources in point 1 have
-   been assessed; if still short, say exactly why.
+7. **Evidence bar (the owner's decision, 12 December 2026).** At least **50% of the length** on confirmed or likely
+   roads, at least **2 of 8 challenges** at junctions a source names, and a varied mix of challenge types, rotated across the centre's routes: for example two mini-roundabouts, two
+   junctions (emerging or turning), one or two main roundabouts, and a pull-up where there is a place for one. `tools/centres/check_route.mjs` reports either as
+   NOT MET (routes built before then get a BELOW THE NEW BAR warning). Do not report a route as done below the bar:
+   assess the sources in point 1 first; if still short, say exactly why and leave the decision to the owner. Then
+   regenerate what learners see: `node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json`.
 8. **Route map.** A PNG per route (OpenStreetMap roads, the route line, the eight challenges numbered) at
    `content/sources/pass2/<slug>/<slug>-route-N.png`, as for Chadderton.
 9. **Report** per route: the map path, each challenge with type and lat/lon, the evidence for each, the departure

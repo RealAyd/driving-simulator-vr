@@ -126,3 +126,134 @@ The same junction appears twice only where the approach or the answer differs (C
 - Queen's Road roundabout entry lanes and arrows (route 3 challenge 1).
 - Wilson's Corner lane markings.
 - Route 2's turn back towards Brentwood after Wigley Bush Lane.
+
+## Routes 3 and 4 (built 11 December 2026)
+
+Two more routes (the owner's decision, 11 December 2026), each a different drive from routes 1 and 2, built to
+`../OWNER_REVIEW_STANDARD.md`. They replace the draft routes 3 to 5 above, which were never built. Evidence in
+`content/sources/pass2/brentwood-evidence.json`; route maps `content/sources/pass2/brentwood/brentwood-route-3.png`
+and `brentwood-route-4.png`.
+
+**Evidence.** routepov.com has 12 GPS traces of real tests from the centre (6.0 to 12 miles, recorded up to 3 November
+2026). Its centre page counts Warley Hill 12, Junction Road 11, Kings Road 10, Crescent Road 8, Brook Street 7, Warley
+Road 7, Ingrave Road 6 and Queen's Road 5. The traces themselves were read from the 12 route pages and matched to the map
+here, junction by junction (counts below are traces passing within 18 m). FSK Driving has no Brentwood page (404; its
+index lists ten Greater Manchester centres). YouTube: 23 Brentwood test-route videos found by search (AAli Auto Lessons,
+Red Routes, Pass Pro, Flex Driving School, Daily Driving School and others, listed in the evidence file). Their pages,
+descriptions and chapters could not be read here (YouTube answers this machine with its bot check), so only titles were
+recorded: they name the Brook Street roundabout (2nd exit A12 west, 4th exit A12 east), Norman Crescent and the A127,
+none in reach of a route this length. No timestamps.
+
+**Start and finish (to confirm with the owner).** All 12 traces start and finish at the same point: the kerb on Junction
+Road by Sanders Court, **51.610338, 0.296673** (routepov's start address: Church House, Junction Road). 8 pull away
+north-west up Junction Road, 4 south-east to Warley Hill; 11 come back off Warley Hill into Junction Road. Satellite
+imagery (Esri World Imagery, viewed, not kept) shows parked cars along that kerb and no driveway there; the CM14 5JN
+postcode point (89 Warley Hill) is 30 m east, between Junction Road and Warley Hill. So routes 3 and 4 start from the
+kerb on Junction Road (route 3 facing north-west, route 4 south-east, as the traces split) and come back into Junction
+Road, finishing at 51.60985, 0.29743. **Routes 1 and 2 leave from the service road and car park off Warley Hill (51.6104,
+0.2980), 90 m east, which no trace uses: reported to the owner, not changed.**
+
+## Route 3: Weald Road and Western Road (scene `brentwood-route-3`, 3.9 km)
+
+North, then round by Western Road and William Hunter Way: Junction Road north-west, right on to Crescent Road, Warley
+Hill and Kings Road north, ahead at the High Street lights on to Weald Road, right at the Western Road mini-roundabout,
+Western Road north, North Road east (pulling up and moving off), Ongar Road south, William Hunter Way west, left at the
+Western Road mini-roundabout, left on to Weald Road, ahead at the High Street lights, Kings Road south through the Queen's
+Road roundabout, Warley Hill and right into Junction Road.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Emerging, right turn | The end of Junction Road, right on to Crescent Road (51.611809, 0.295934) | A white car coming along Crescent Road from the right | Mirrors, signal right; look right, give way; look right and left, go | 8 of 12 traces drive Junction Road on to Crescent Road |
+| 2 | Mini-roundabout, right turn | Weald Road at the Western Road mini-roundabout (51.619688, 0.297465) | A yellow car coming down Western Road, round on to Weald Road | Mirrors, signal right; look right, give way; look right again, go | 3 of 12 traces; Weald Road 4, Western Road 2 |
+| 3 | Pulling up on the left | North Road, east of the Western Road mini-roundabout, short of the parked cars (51.622839, 0.301026) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | North Road is on no trace (a quiet 20 mph street on the way); 60 m from the Western Road / North Road mini-roundabout (1 of 12 traces) |
+| 4 | Moving off | North Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 3 |
+| 5 | Zebra crossing | William Hunter Way, west of Ongar Road (51.620962, 0.301994) | A pedestrian stepping on from the left | Interior mirror, slow down; wait; look both ways, go | William Hunter Way and this zebra on 1 of 12 traces |
+| 6 | Pedestrian crossing at the traffic lights | Weald Road at the High Street lights, ahead into Kings Road (51.619425, 0.297755) | Red; a pedestrian crossing from the left | Interior mirror, stop; on green, interior mirror, go | 5 of 12 traces through these lights |
+| 7 | Roundabout, ahead (second exit) | Kings Road at the Queen's Road roundabout, from the north (51.616040, 0.299802) | A black car coming up Kings Road from the south, round into Queen's Road | Interior mirror, no signal; look right, give way; look right again, go | 10 of 12 traces |
+| 8 | Right turn across oncoming traffic | Warley Hill, right into Junction Road (51.609754, 0.298586) | A silver car coming up Warley Hill | Mirrors, signal right; wait; look into Junction Road, go | 11 of 12 traces return this way |
+
+**The mix**: traffic lights with a pedestrian crossing (6), a zebra (5), a roundabout (7) and a mini-roundabout (2),
+emerging right (1), a right turn across oncoming traffic (8), and the pull-up and move-off pair (3, 4). **Not on this
+route: emerging left** (routes 1, 2 have it; on this loop every give way is a right turn or at a mini-roundabout).
+
+**Known junctions**: 8 of 8 by the checker. Six are at junctions the traces pass (1, 2, 5, 6, 7, 8); the pull-up and
+move-off (3, 4) count because the car stops 60 m from the Western Road / North Road mini-roundabout, which one trace
+uses. **Overlap**: 85% of 3.9 km on confirmed or likely roads (a road on one trace counts as likely: named by one
+source). Not on any trace: North Road (0.22 km).
+
+**Different from routes 1 and 2.** Route 1 drives Kings Road too (north to the High Street lights, then right into the
+High Street, and back south from King Edward Road). Route 3 tests none of route 1's Kings Road junctions in route 1's
+way: at the High Street lights it goes ahead into Weald Road and comes back ahead out of it (route 1 turns right from
+Kings Road with an oncoming car); at the Queen's Road roundabout it comes from the north with traffic from Kings Road
+south (route 1 comes from the south, first exit). Its own roads are Weald Road, Western Road, North Road, Ongar Road and
+William Hunter Way. Route 2 drives Crescent Road west from Warley Hill; route 3 drives its east end the other way.
+
+**Examiner sentences** (all already said on other routes; no new voice clips): "At the end of the road, turn right,
+please.", "At the mini-roundabout, turn right, please.", "Pull up on the left at a convenient place, please.", "Move off
+when you're ready, please.", "Follow the road ahead, please." (5, 6), "At the roundabout, take the second exit,
+please.", "Take the next road on the right, please."
+
+**Drives**: `CENTRE=brentwood ROUTES=brentwood-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed
+(12 December): the rules; the path and every road user clear of the parked cars; driven with the right answers, with
+traffic patterns 4 and 14, and with Skip ahead. Tuning from the runs: the stop at the Weald Road crossing moved back to
+where the car stops at the red (it stood for good 2 m short of the pause); the stop at the Queen's Road roundabout set
+2 m back (the black car passed 1.4 m off); the line 1 m right turning out of Crescent Road (it crossed the pavement) and
+0.8 m right coming out of the Western Road mini-roundabout on to North Road (it touched the speed-limit post); the
+pull-up moved short of the cars parked on North Road; the zebra's quiet circle kept to the approach (traffic coming the
+other way queues on the far side).
+
+## Route 4: Eagle Way and Warley Gap (scene `brentwood-route-4`, 3.7 km)
+
+South: Junction Road south-east, right on to Warley Hill, ahead at The Drive mini-roundabout, left at the crossroads into
+Eagle Way, right into Clive Road, right on to Warley Gap (pulling up and moving off), right on to Warley Road, Warley Hill
+north and left into Junction Road.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Emerging, right turn | The end of Junction Road, right on to Warley Hill (51.609718, 0.298453) | A white car coming up Warley Hill from the right | Mirrors, signal right; look right, give way; look right and left, go | 4 of 12 traces leave this way; 11 pass this junction |
+| 2 | Mini-roundabout, ahead | Warley Hill at The Drive mini-roundabout, southbound (51.605569, 0.296188) | A yellow car coming up Warley Hill, round into The Drive | Interior mirror, no signal; look right, give way; look right again, go | 8 of 12 traces |
+| 3 | Turning left into a side road | Warley Hill at the Eagle Way crossroads, left into Eagle Way (51.601311, 0.292436) | Someone walking across the mouth of Eagle Way | Mirrors, signal left; look into Eagle Way, give way; look again, go | 7 of 12 traces through the crossroads |
+| 4 | Right turn across oncoming traffic | Eagle Way, right into Clive Road (51.600132, 0.298268) | A silver car coming along Eagle Way | Mirrors, signal right; wait; look into Clive Road, go | 2 of 12 traces |
+| 5 | Pulling up on the left | Warley Gap, west of Clive Road, short of the cars parked further on (51.598760, 0.296119) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Warley Gap on 3 of 12 traces |
+| 6 | Moving off | Warley Gap, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 5 |
+| 7 | Emerging, right turn | The end of Warley Gap, right on to Warley Road (51.599559, 0.290449) | A blue car coming down Warley Road from the right | Mirrors, signal right; look right, give way; look right and left, go | 7 of 12 traces pass this junction |
+| 8 | Turning left into a side road | Warley Hill, left into Junction Road (51.609566, 0.298491) | Someone walking across the mouth of Junction Road | Mirrors, signal left; look into Junction Road, give way; look again, go | 11 of 12 traces return this way |
+
+**The mix**: a mini-roundabout (2), emerging right (1, 7), a right turn across oncoming traffic (4), the pull-up and
+move-off pair (5, 6), and two left turns into side roads with someone crossing (3, 8). **Not on this route: traffic
+lights, a pedestrian crossing, a roundabout and emerging left.** South of the centre the map has no lights or marked
+crossing, and the Warley Hill / Pastoral Way "roundabout" is a ring of one-way stubs about 10 m across that the scene
+builds as plain junctions (and the planner cannot take from Pastoral Way), so it is not used; route 3 carries the lights,
+crossings and roundabout, routes 1 and 2 emerging left.
+
+**Known junctions**: 6 of 8 (1, 2, 3, 4, 7, 8). **Overlap**: 99% of 3.7 km on confirmed or likely roads.
+
+**Different from routes 1 to 3.** Route 2 comes up Warley Hill through The Drive mini-roundabout (ahead, northbound,
+nothing from The Drive) and leaves the Eagle Way crossroads from Mascalls Lane; route 4 goes through the mini-roundabout
+southbound, giving way to a car turning into The Drive, and at the crossroads turns left off Warley Hill into Eagle Way.
+Route 4 drives Warley Hill north from the crossroads to Junction Road the same way as route 2's last stretch, with no
+challenge on it. Route 3 turns right off Warley Hill into Junction Road at the end; route 4 pulls out of it at the start
+and turns left into it at the end. Its own roads: Eagle Way, Clive Road, Warley Gap and Warley Road.
+
+**Engine limit**: Junction Road's last 150 m is driven both ways (out at the start, back at the end). No stop on it is
+shifted towards the kerb, and challenge 8's wait is on Warley Hill, 20 m short of the turn, clear of the way out.
+
+**Examiner sentences** (all already said on other routes): "At the end of the road, turn right, please." (1, 7), "At
+the mini-roundabout, follow the road ahead, please.", "At the crossroads, turn left, please.", "Take the next road on
+the right, please.", "Pull up on the left at a convenient place, please.", "Move off when you're ready, please.", "Take
+the next road on the left, please."
+
+**Drives**: `CENTRE=brentwood ROUTES=brentwood-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed
+(12 December). Tuning from the runs: the pull-up moved east of the cars parked along Warley Gap, and the line 0.9 m left
+past the island in the small Warley Hill / Pastoral Way ring going north (the one-way piece there is 3 m wide, and the
+car's middle crossed the island's kerb).
+
+### Checker (routes 3 and 4)
+
+`node tools/centres/check_route.mjs brentwood-3`: 3.9 km, 85% on confirmed or likely roads, 8 of 8 at known junctions,
+spacing met; one note: no emerging left. Meets the bar for new routes (80%, 4 of 8).
+`node tools/centres/check_route.mjs brentwood-4`: 3.7 km, 99%, 6 of 8, spacing met; notes: no lights, roundabout,
+emerging left or crossing (above). Meets the bar for new routes.
+
+With the evidence file in place, the checker now also reads routes 1 and 2 against it (their results are the owner's
+routes', unchanged).

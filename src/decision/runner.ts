@@ -3,6 +3,7 @@ import type {Controls,VehicleParams} from '../vehicle/kinematics';
 import {SteeringAssist} from '../vehicle/steeringAssist';
 import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
+import {placeRoutePoints} from './routePoints';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
@@ -107,6 +108,8 @@ const ACTOR_KNOT=8;
 const LEAD_CLEAR=60;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
+/** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
+const PAST_OWN_LIGHTS=15;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
 /** Held by one standing background road user this long (seconds), whatever it waits for, it turns off. */
@@ -224,9 +227,10 @@ export class DecisionRunner{
 
   constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene){
     this.assist=new SteeringAssist(path,params);
+    for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
   }
 
-  /** Path metres of a route point (cached). */
+  /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
   private s(p:Vec2):number{let v=this.at.get(p);if(v===undefined){v=along(this.path,p);this.at.set(p,v)}return v}
 
   get state(){return this.phase}
@@ -769,16 +773,20 @@ export class DecisionRunner{
     // (Stood at red lights that no challenge is about, a while: they change for the car, rather than it standing through
     // a long cycle with nothing to decide (Cardiff's Ty Glas Road lights, 38 s). Held green until it is past them.)
     const car=this.scene.car();
-    if(!c&&!this.ending&&this.phase==='drive'){
+    // (Or past the lights of the challenge in hand, waiting at other lights it runs on to: Avonmouth 2, from the Crowley
+    // Way crossing on through the St Andrews roundabout's lights.)
+    const pastOwn=!!c&&s>this.s(c.lights!)+PAST_OWN_LIGHTS;
+    if((!c||pastOwn)&&!this.ending&&this.phase==='drive'){
       // (Or queued behind traffic waiting there: Salisbury 2, Sheffield 2.)
       const ahead=this.heldBy.match(/^traffic (\S+)$/)?.[1],queued=!!ahead&&/^(lights|behind )/.test((this.scene.traffic?.()??[]).find(q=>q.id===ahead)?.why??'');
       this.redWait=(this.heldBy==='lights'||queued)&&car.speed<.05?this.redWait+1/60:car.speed>1?0:this.redWait;
       if(this.redWait>RED_WAIT&&!this.greenAt)this.greenAt=this.stopAhead(RETURN_LIGHTS);
     }
     if(this.greenAt&&car.speed>1){const ahead=this.stopAhead(RETURN_LIGHTS);if(!ahead||ahead.x!==this.greenAt.x||ahead.z!==this.greenAt.z){this.greenAt=null;this.redWait=0}}
-    const at=c?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
-    const red=!!c&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
-    const aspect=red?'red':c?.lightsAll?'all-green':'green',key=at?`${at.x},${at.z},${aspect}`:'';
+    const own=pastOwn&&this.greenAt?null:c;
+    const at=own?.lights??(this.ending&&this.phase!=='finished'?this.stopAhead(RETURN_LIGHTS):this.greenAt);
+    const red=!!own&&c===this.route.challenges[this.challenge]&&!this.released&&this.redNow(c)&&!this.trafficBefore(c.lights!);
+    const aspect=red?'red':own?.lightsAll?'all-green':'green',key=at?`${at.x},${at.z},${aspect}`:'';
     if(key===this.heldKey)return;
     this.heldKey=key;
     this.scene.holdLights?.(at,aspect);

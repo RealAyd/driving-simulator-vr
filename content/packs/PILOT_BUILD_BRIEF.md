@@ -18,7 +18,7 @@ way Chelmsford was built. Read first, in this order:
   and merge, as Chelmsford did. Output: `public/scenes/<slug>-route-N.json.gz`.
 - Routes: `src/decision/routes/<camel>Route1.ts`, `<camel>Route1Paths.ts`, and the same for route 2. Ids
   `<slug>-1`, `<slug>-2`. 8 challenges each, the agreed mix (ROUTE_TEMPLATE_RULES section 4), at least 3 of 8 at
-  known junctions from the evidence file, more than half the length on confirmed/likely roads, routes leave in
+  known junctions from the evidence file, at least half the length on confirmed/likely roads, routes leave in
   different directions, no scenario repeated.
 - Docs: `content/packs/<slug>/ROUTES.md` and `HOW_WE_BUILT_IT.md` (as Chelmsford's), including the overlap numbers.
 - A test file of your own: `tests/unit/decisionDrive.<slug>.test.ts`, driving both routes headless with

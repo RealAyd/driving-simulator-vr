@@ -3,6 +3,7 @@ import type {Vec2} from '../contracts';
 import {BAY,EAVES,framePoint,type Frame,type House,type HouseUnit,type StreetLayout,type Strip} from './streetscape';
 import type {Obelisk,TownArea,TownBuilding} from './townscape';
 import {brickTexture,detailTexture,REGIONS,roofTexture,type Region} from './sceneryTextures';
+import {applyPhoto} from './photoTextures';
 import {shopDisplay,shopfrontVariant} from '../assets/ukShopfronts';
 import {CellStream,type StreamRange} from './cellStream';
 
@@ -624,7 +625,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     b.detail.flat([P(-w,-l),P(w,-l),P(w,l),P(-w,l)],COLOURS.shadow,[0,1,0]);
   });
 
-  const material=(name:string,texture:import('../engine/babylon').DynamicTexture)=>{
+  const material=(name:string,texture:import('../engine/babylon').DynamicTexture|null)=>{
     const m=new StandardMaterial(name,scene);
     m.diffuseTexture=texture;
     m.specularColor=new Color3(.04,.04,.04);
@@ -632,7 +633,12 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     m.freeze();
     return m;
   };
-  const materials=[material('scenery-brick',brickTexture(scene)),material('scenery-roof',roofTexture(scene)),material('scenery-detail',detailTexture(scene))];
+  const materials=[material('scenery-brick',null),material('scenery-roof',null),material('scenery-detail',detailTexture(scene))];
+  // Brick and roof slates: CC0 photos in light grey (photoTextures.ts), the drawn textures until they load. The brick
+  // photo has 6 bricks by 20 courses, the drawn brick's 0.9 m repeat 4 by 12; the slates' photo covers 1.5 m, the drawn
+  // roof's repeat 1 m.
+  applyPhoto(materials[0]!,'brick',[4/6,12/20],()=>brickTexture(scene),{anisotropy:4,ownsFallback:true});
+  applyPhoto(materials[1]!,'roof',1/1.5,()=>roofTexture(scene),{anisotropy:4,ownsFallback:true});
   const cells=new CellStream(CHUNK,work.keys(),function*(key){
     // (A step for each house or item, and one for each of the section's three meshes.)
     const b:Builders={brick:new Geometry(),roof:new Geometry(),detail:new Geometry()};
@@ -654,7 +660,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     built:key=>cells.has(key),
     dispose(){
       cells.dispose();
-      for(const m of materials){m.diffuseTexture?.dispose();m.dispose()}
+      for(const m of materials){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
     }
   };
 }

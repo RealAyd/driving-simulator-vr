@@ -9,6 +9,7 @@ import type {OutboxMailer} from './providers.js';
 import {DRIVE_OUTCOMES} from './store.js';
 import {parseVisitEvents,summariseVisits} from './analytics.js';
 import {WeatherLookup} from './weather.js';
+import {StreetPhotoLookup} from './streetPhoto.js';
 
 /** Visit posts from one address a minute (a phone sends one every 15 s or so; a school's shared connection, many). */
 const VISIT_POSTS_PER_MINUTE=240;
@@ -74,6 +75,7 @@ export function handler(service:Service,outbox:OutboxMailer|null){
   };
   const redirect=(res:ServerResponse,to:string)=>{res.writeHead(303,{Location:to,'Cache-Control':'no-store'});res.end()};
   const weather=new WeatherLookup(`DrivingPractice/1.0 ${config.appBaseUrl}`);
+  const streetPhotos=config.mapillaryToken?new StreetPhotoLookup(config.mapillaryToken):null;
   const ipOf=(req:IncomingMessage)=>String(req.headers['x-forwarded-for']??'').split(',')[0]!.trim()||req.socket.remoteAddress||'?';
 
   return async(req:IncomingMessage,res:ServerResponse)=>{
@@ -104,8 +106,17 @@ export function handler(service:Service,outbox:OutboxMailer|null){
         const now=await weather.at(lat,lon);
         return now?send(res,200,now):send(res,503,{error:'unavailable'});
       }
+      // A real street photo near the car, facing its way (public; only when a Mapillary token is set).
+      if(method==='GET'&&path==='/api/street-photo'){
+        if(!streetPhotos)return send(res,404,{error:'off'});
+        const lat=Number(url.searchParams.get('lat')),lon=Number(url.searchParams.get('lon')),h=url.searchParams.get('heading');
+        const heading=h===null||h===''?null:Number(h);
+        if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||(heading!==null&&!Number.isFinite(heading)))return send(res,400,{error:'place'});
+        const photo=await streetPhotos.at(lat,lon,heading);
+        return photo?send(res,200,photo):send(res,404,{error:'none'});
+      }
       if(method==='GET'&&path==='/api/config')return send(res,200,{
-        gate:true,googleClientId:config.googleClientId,appleServicesId:config.appleServicesId,mapsKey:config.mapsBrowserKey,packs:service.packs(),devCheckout:config.devFakes,signInFirst:config.signInFirst,leaderboard:config.leaderboard,
+        gate:true,googleClientId:config.googleClientId,appleServicesId:config.appleServicesId,mapsKey:config.mapsBrowserKey,packs:service.packs(),devCheckout:config.devFakes,signInFirst:config.signInFirst,leaderboard:config.leaderboard,streetPhotos:!!config.mapillaryToken,
         appleRedirect:`${config.appBaseUrl}/api/auth/apple/callback`,
         // (Practical Premium, only when on: the scenarios open first to it.)
         ...(service.premium?{practicalPremium:{premiumFirst:service.premium.premiumFirstList}}:{})});
