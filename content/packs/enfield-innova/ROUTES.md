@@ -318,7 +318,15 @@ junctions, spacing met; notes: no roundabout, no crossing (above).
 
 ### Drives (route 4)
 
-*Pending: the headless drive (`CENTRE=enfield-innova ROUTES=enfield-innova-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`) has not finished yet; its result goes here.*
+`CENTRE=enfield-innova ROUTES=enfield-innova-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed
+(13 December, run in parts): the rules; the path and every actor clear of the parked cars; driven with the right answers
+with no traffic (1451 s), with traffic patterns 4 (2670 s; closest 0.50 m, longest stand 24.8 s) and 14 (2761 s; closest
+0.51 m, longest stand 31.9 s), and with Skip ahead (6 skips, 658 s). **Run time:** each traffic pattern runs past the
+test's 2400 s budget on a 4-core container (the drive completes; a pattern run alone with the budget raised locally, as
+the owner's coordinator agreed). The route is 11.0 km and its scene, 4.1 km square, has 1,553 roads (routes 1 and 2: 324
+and 258), so each step costs more. Fixed on the way: the Mollison Avenue slip lane and the Innova Way and Solar Way
+corners (shifts), the white van out round the cars parked on Solar Way, and the Green Street lights kept clear on the
+car's way across rather than over Mollison Avenue northbound, where its traffic waits at a light with no stop line.
 
 ### Examiner sentences (route 4)
 
