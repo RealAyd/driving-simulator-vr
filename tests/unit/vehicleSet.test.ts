@@ -1,5 +1,5 @@
 import {afterEach,describe,expect,it} from 'vitest';
-import {CAR_MODELS,ROAD_USER_CAR_MODELS,activeVehicleSet,kerbCarModels,learnerCarModel,parkedModelIds,roadUserCarModels,useVehicleSet,vehicleCredit} from '../../src/assets/carSpecs';
+import {CAR_MODELS,ROAD_USER_CAR_MODELS,activeVehicleSet,driveCarModels,kerbCarModels,learnerCarModel,parkedModelIds,roadUserCarModels,useVehicleSet,vehicleCredit} from '../../src/assets/carSpecs';
 
 const shipped=import.meta.glob('/public/assets/models/vehicles/v2/*.glb');
 const isV2=(id:string)=>id.startsWith('v2-');
@@ -58,6 +58,33 @@ describe('vehicle sets',()=>{
       const spec:{url?:string;parkedUrl:string;paintMaterial:string}=CAR_MODELS[id as keyof typeof CAR_MODELS];
       expect(spec.paintMaterial).toBe('Body');
       for(const url of [spec.url,spec.parkedUrl].filter(Boolean))expect(url).toMatch(/^assets\/licensed\/aq3d\//);
+    }
+  });
+
+  it('?cars=traffic: the Traffic Cars pack with the two Batch B picks (licensed files, never in the repository); the learner keeps the Peugeot 208',()=>{
+    useVehicleSet('traffic');
+    const ids=[...roadUserCarModels().map(m=>m.id),...kerbCarModels(),...driveCarModels()];
+    expect(ids.every(id=>id.startsWith('tc-')||id.startsWith('batch-b-'))).toBe(true);
+    expect(ids.filter(id=>id.startsWith('tc-')).length).toBeGreaterThan(ids.length/2);
+    // Only the crumpled large saloon and pickup (drawn as the saloon) are gone from the drives.
+    expect(driveCarModels()).not.toContain('batch-b-large-saloon');
+    expect(driveCarModels()).not.toContain('batch-b-pickup');
+    // Traffic is drawn at one car's length: nothing much shorter or longer drives.
+    for(const spec of roadUserCarModels())expect(spec.length,spec.id).toBeGreaterThan(3.9);
+    for(const id of new Set(ids))expect(parkedModelIds()).toContain(id);
+    expect(learnerCarModel().id).toBe('v2-peugeot-208');
+    for(const id of new Set(ids.filter(id=>id.startsWith('tc-')))){
+      const spec:{url?:string;parkedUrl:string;paintMaterial:string;wheelLoopMetres?:number}=CAR_MODELS[id as keyof typeof CAR_MODELS];
+      expect(spec.paintMaterial).toBe('Body');
+      expect(spec.wheelLoopMetres,id).toBeGreaterThan(1.5);
+      for(const url of [spec.url,spec.parkedUrl].filter(Boolean))expect(url).toMatch(/^assets\/licensed\/trafficcars\//);
+    }
+  });
+
+  it('the house drives keep their cars in every other set',()=>{
+    for(const set of ['current','mixed','new','kenney','pack20'] as const){
+      useVehicleSet(set);
+      expect(driveCarModels()).toEqual(['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-large-saloon','batch-b-compact-hatchback','batch-b-saloon','batch-b-pickup']);
     }
   });
 });

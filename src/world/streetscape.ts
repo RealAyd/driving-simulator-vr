@@ -1,5 +1,5 @@
 import {headingFromDirection,type Block,type Frontage,type Location,type Road,type Vec2} from '../contracts';
-import {CAR_MODELS,PARKED_CAR_COLOURS,parkedSize,type CarModelId} from '../assets/carSpecs';
+import {CAR_MODELS,PARKED_CAR_COLOURS,driveCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
 import type {TownLayout} from './townscape';
 
@@ -249,7 +249,7 @@ export function layoutStreetscape(location:Location):StreetLayout|null{
           out.pads.push({kind:'drive',corners:[at(g0+.1,side,pavementBack),at(g1-.1,side,pavementBack),at(g1-.1,side,back+1.5),at(g0+.1,side,back+1.5)],y:ground+.006});
           openings.push({side,from:g0-.3,to:g1+.3});
           if(rand()<spec.carsOnDrives){
-            const model=pick(['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-large-saloon','batch-b-compact-hatchback','batch-b-saloon','batch-b-pickup'] as const);
+            const model=pick(driveCarModels());
             const car=parkedSize(CAR_MODELS[model]);
             const centre=at((g0+g1)/2,side,pavementBack+.6+car.length/2);
             // Driven in forwards: facing the house.

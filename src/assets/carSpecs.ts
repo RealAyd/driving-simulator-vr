@@ -77,6 +77,14 @@ export const CAR_MODELS={
   ...aq('saloon-modern',4.56,1.97,1.37),...aq('saloon-classic',5.05,2.27,1.49),...aq('suv',4.45,2.01,1.48),
   ...aq('estate-suv',4.84,2.2,1.65),...aq('crossover',4.64,2.1,1.63),...aq('people-carrier',5.24,2.4,1.89),
   ...aq('van',4.28,1.9,1.65),...aq('box-van',5.56,2.26,2.49),
+  // Traffic Cars (Netminds, Unity Asset Store; bought 2026-12-13), tried with ?cars=traffic (tools/assets/build-traffic-cars.mjs):
+  // everyday cars with a body painted by the app, wheels that turn, a tail lamp lens that lights as the car brakes, no
+  // plates. Licensed, not redistributable: built locally into public/assets/licensed/trafficcars (git-ignored), never
+  // committed; a build without them draws plain boxes for parked cars and simple shapes for traffic.
+  ...tc('saloon','01',5.37,2.16,1.91,2.288,4.75),...tc('coupe','02',4.74,2.18,1.46,2.229,4.3),
+  ...tc('city','05',3.61,1.76,1.44,1.839,3.6),...tc('pickup','06',5.94,2.38,1.91,2.554,5.4),
+  ...tc('minivan','08',4.13,2.06,1.84,1.987,3.7),...tc('hatchback','10',4.11,2.14,1.48,2.012,4.25),
+  ...tc('hatchback-2','12',4.56,2.16,1.63,2.257,4.0),...tc('smart','13',2.91,1.95,1.76,2.025,2.7),
   // (Parked only: traffic is drawn at one car's length.)
   'v2-sprinter-van':{id:'v2-sprinter-van',parkedUrl:'assets/models/vehicles/v2/v2-sprinter-van-parked.glb',paintMaterial:'(none)',yawOffset:0,length:5.92,width:2.24,height:2.48}
 } as const satisfies Record<string,CarModelSpec>;
@@ -98,6 +106,12 @@ function kenney<N extends string>(name:N,length:number,width:number,height:numbe
 function aq<N extends string>(name:N,length:number,width:number,height:number):Record<`aq-${N}`,CarModelSpec>{
   const id=`aq-${name}` as const;
   return {[id]:{id,url:`assets/licensed/aq3d/${id}.glb`,parkedUrl:`assets/licensed/aq3d/${id}-parked.glb`,paintMaterial:'Body',yawOffset:0,length,width,height}} as Record<`aq-${N}`,CarModelSpec>;
+}
+
+/** A car of the Traffic Cars pack: its traffic and parked models (the model's own size; parked copies drawn at their real length). */
+function tc<N extends string>(name:N,file:string,length:number,width:number,height:number,wheelLoopMetres:number,parkedLength:number):Record<`tc-${N}`,CarModelSpec>{
+  const id=`tc-${name}` as const;
+  return {[id]:{id,url:`assets/licensed/trafficcars/traffic-car-${file}.glb`,parkedUrl:`assets/licensed/trafficcars/traffic-car-${file}-parked.glb`,paintMaterial:'Body',yawOffset:0,wheelLoopMetres,length,width,height,parkedLength}} as Record<`tc-${N}`,CarModelSpec>;
 }
 
 export type CarModelId=keyof typeof CAR_MODELS;
@@ -153,7 +167,7 @@ export const BUS_MODELS={
  * and pickup, which read as one colour all over. 'new' (?cars=new): the whole new pack, kept for checking. Chosen
  * once at start (main.ts), before any street is laid out.
  */
-export type VehicleSet='current'|'new'|'mixed'|'kenney'|'pack20';
+export type VehicleSet='current'|'new'|'mixed'|'kenney'|'pack20'|'traffic';
 let vehicleSet:VehicleSet='current';
 export function useVehicleSet(set:VehicleSet):void{vehicleSet=set}
 export function activeVehicleSet():VehicleSet{return vehicleSet}
@@ -169,6 +183,10 @@ const SETS:Record<VehicleSet,{road:CarModelId[];kerb:CarModelId[]}>={
   // The 20-vehicle pack (?cars=pack20): its everyday cars; the older ones, the vans and the box van parked only.
   pack20:{road:['aq-hatchback','aq-saloon','aq-hatchback-low','aq-suv','aq-hatchback-sport','aq-saloon-modern','aq-crossover','aq-hatchback-tall','aq-estate-suv','aq-people-carrier'],
     kerb:['aq-hatchback','aq-hatchback','aq-hatchback-low','aq-hatchback-sport','aq-hatchback-tall','aq-hatchback-old','aq-saloon','aq-saloon','aq-saloon-modern','aq-saloon-classic','aq-suv','aq-estate-suv','aq-crossover','aq-people-carrier','aq-van','aq-box-van']},
+  // The Traffic Cars pack (?cars=traffic) with the owner's two Batch B picks: the learner's own car stays the Peugeot 208.
+  // Traffic is drawn at one length, so only cars of about that length drive; the small city cars and the pickup park.
+  traffic:{road:['tc-saloon','tc-hatchback','tc-hatchback-2','batch-b-compact-hatchback','tc-minivan','batch-b-saloon','tc-coupe'],
+    kerb:['tc-hatchback','tc-hatchback','tc-hatchback-2','tc-hatchback-2','tc-saloon','tc-city','tc-smart','tc-minivan','batch-b-compact-hatchback','batch-b-saloon','tc-coupe','tc-pickup']},
   // Everyday cars most, the pickup and the van now and then.
   new:{road:['v2-peugeot-208','v2-hatchback','v2-sedan','v2-compact','v2-wagon','v2-suv','v2-minivan','v2-coupe','v2-offroad','v2-pickup'],
     kerb:['v2-peugeot-208','v2-peugeot-208','v2-hatchback','v2-hatchback','v2-sedan','v2-sedan','v2-compact','v2-wagon','v2-suv','v2-minivan','v2-coupe','v2-offroad','v2-pickup','v2-sprinter-van']}
@@ -180,12 +198,18 @@ export function roadUserCarModels():CarModelSpec[]{return SETS[vehicleSet].road.
  * with glass of its own and the Batch B hatchback's turning wheels (tools/assets/refine-learner-car.mjs). */
 export const LEARNER_CAR:CarModelId='v2-peugeot-208';
 export function learnerCarModel():CarModelSpec{return CAR_MODELS[LEARNER_CAR]}
+/** Models for cars parked on house drives (drawn in proportion: some appear more than once). */
+export function driveCarModels():readonly CarModelId[]{
+  return vehicleSet==='traffic'
+    ?['tc-hatchback','tc-hatchback-2','tc-saloon','tc-minivan','tc-city','tc-hatchback','tc-smart','batch-b-compact-hatchback','tc-coupe']
+    :['batch-b-compact-hatchback','batch-b-compact-hatchback','batch-b-saloon','batch-b-large-saloon','batch-b-compact-hatchback','batch-b-saloon','batch-b-pickup'];
+}
 /** Models for cars parked at the kerb (drawn in proportion: some appear more than once). */
 export function kerbCarModels():readonly CarModelId[]{return SETS[vehicleSet].kerb}
 /** Parked models to load: every one of the earlier set's (hand-made places use them), and the new pack's that the set uses. */
 export function parkedModelIds():CarModelId[]{
   const used=new Set<CarModelId>([...SETS[vehicleSet].road,...SETS[vehicleSet].kerb]);
-  return (Object.keys(CAR_MODELS) as CarModelId[]).filter(id=>!(id.startsWith('v2-')||id.startsWith('kenney-')||id.startsWith('aq-'))||used.has(id));
+  return (Object.keys(CAR_MODELS) as CarModelId[]).filter(id=>!(id.startsWith('v2-')||id.startsWith('kenney-')||id.startsWith('aq-')||id.startsWith('tc-'))||used.has(id));
 }
 /**
  * The CC BY 4.0 credit for the new pack's models in use, the learner's car included (shown while they are on screen): the Peugeot 208 by muha692, the passenger car pack by Comrade1280, the Sprinter by Max (Sketchfab).
