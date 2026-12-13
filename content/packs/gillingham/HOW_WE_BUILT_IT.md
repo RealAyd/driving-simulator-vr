@@ -87,6 +87,59 @@ without traffic, with 30 background road users in two patterns (4 and 14), and w
 
 Results are in the build report.
 
+## Route 3 (December 2026)
+
+**Choosing it.** The sources found for routes 3 and 4 (`ROUTES.md`) name three junctions in reach: the Bowaters
+roundabout, the Hoath Way roundabout and the Will Adams Roundabout. Routes 1 and 2 leave Hoath Way alone, so route 3 takes
+it south from the Bowaters roundabout to the Hoath Way roundabout and on to Hempstead (Driving Ambition's "Hoath Way
+Roundabouts Gillingham Test Centre to Hempstead"), with each roundabout twice, out and back, from different arms. Why
+there is no route 4: `ROUTES.md`.
+
+**The scene.** A new download (51.3640, 0.5800, half 2000 m, with the centre's fixes) and a scene 2.5 km square south of
+the centre, holding the Bowaters roundabout at its north edge and Hempstead Valley Drive at its south:
+
+```
+python3 -I tools/centres/fetch_osm.py gi.osm 51.3640 0.5800 2000 5 --patches content/packs/gillingham/osm-patches.json
+node tools/scenes/build_scene.mjs gillingham-route-3 "Gillingham" 51.35817 0.57784 1230 gi.osm 51.365064,0.579944 51.365088,0.579513 31241841
+```
+
+**Plan, probe, script, drive.** As routes 1 and 2. Found on the way:
+
+| Found | Fix |
+|---|---|
+| Challenge 1 was not counted at the Bowaters roundabout: every point the checker reads lay more than 60 m from the ring's centre | Its end point put on the ring, past the Hoath Way exit |
+| The pauses of challenges 2 to 6 came at the wrong places: challenge 2's end point had been taken on the way back up Hoath Way, so the route's points were placed on the return pass | The end point taken on the way down |
+| The Bowaters roundabout's stop lines on the ring lie on the car's way off it after each challenge | The whole set held green once the pedestrian is across (`lightsAll`) |
+| The pull-up on Hempstead Valley Drive, where no cars are parked | Pulled in 0.5 m to the kerb (`shifts`) |
+| Pattern 4: the car touched the bollards of the splitter islands where Hempstead Road bends into Pine Grove, going by traffic there | That bend kept clear of traffic from the mini-roundabout on (`quietUntil` and quiet circles on challenge 3) |
+| Pattern 14: on Hempstead Road on the way back, too narrow there to pass, the car met a car coming down and stood 73 s while it backed off | Hempstead Road up to the Hoath Way roundabout kept clear of traffic while challenge 7 is in hand (quiet circles) |
+
+`CENTRE=gillingham ROUTES=gillingham-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 pass.
+
+## Route 4 (December 2026)
+
+**Choosing it.** Under the owner's bar of 12 December (50% on named roads, 2 named junctions, a varied mix) the east side
+opens up: London Road east to Rainham and Maidstone Road (17 of 37 recorded tests) are named roads, and the loop comes
+back to the Bowaters roundabout by Woodside, Hoath Lane and the Hoath Way roundabout. Asked to go all the way round the
+Hoath Way roundabout back to Hoath Lane, the plan found no way (points on the ring, between its arms, at its centre), so
+the loop leaves it by Hoath Way north (route 3's way home, see `ROUTES.md`).
+
+**The scene.** The route 3 download, and a scene 1.9 km square east of the centre:
+
+```
+node tools/scenes/build_scene.mjs gillingham-route-4 "Gillingham" 51.36041 0.592079 960 gi.osm 51.365064,0.579944 51.365088,0.579513 31241841
+```
+
+**Plan, probe, script, drive.** As routes 1 to 3; the Bowaters roundabout's challenge ends on the ring (as route 3's) so
+the checker counts it. Found on the way:
+
+| Found | Fix |
+|---|---|
+| All the way round the Hoath Way roundabout and back to Hoath Lane: no way in the plan | Off it by Hoath Way north (third exit) instead, route 3's way home |
+| The Bowaters roundabout challenge's end was off the ring, so the checker did not count the known junction | Its end placed on the ring (as route 3's) |
+
+**Drives.** All 6 pass at the first run (13 December 2026, 13 minutes); see `ROUTES.md`.
+
 ## Still to do
 
 Played in the app and every paused picture screenshotted and checked (camera angles are first choices), then staging

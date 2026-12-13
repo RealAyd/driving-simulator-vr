@@ -31,7 +31,9 @@ interface GltfMaterial{
  * phones and lit like the rest of the scene. A vehicle's parts (glass, tyres, rims, lamps: see vehiclePart) are drawn
  * in their shared clean look instead, and `livery` is the colour its baked-in red is drawn in.
  */
-export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}):Promise<AssetContainer|null>{
+export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string},options:{
+  /** Vertex colours stored as sRGB values (the owner's UK pack: tools/assets/uk-pack), not linear: left as they are. */
+  srgbColours?:boolean}={}):Promise<AssetContainer|null>{
   try{
     const [{LoadAssetContainerAsync}]=await Promise.all([
       import('@babylonjs/core/Loading/sceneLoader'),
@@ -54,7 +56,7 @@ export async function loadModel(scene:Scene,url:string,vehicle?:{livery?:string}
       done.add(geometry);
       const colours=mesh.getVerticesData(VertexBuffer.ColorKind);
       if(!colours)continue;
-      for(let i=0;i<colours.length;i++)if(i%4!==3)colours[i]=Math.pow(colours[i]!,1/2.2);
+      if(!options.srgbColours)for(let i=0;i<colours.length;i++)if(i%4!==3)colours[i]=Math.pow(colours[i]!,1/2.2);
       if(vehicle?.livery)deepenLivery(colours,Color3.FromHexString(vehicle.livery));
       (mesh as Mesh).setVerticesData(VertexBuffer.ColorKind,colours,false,4);
       // (Four-part colours that are all opaque: drawn as solid, not blended and sorted after everything solid, where

@@ -1,5 +1,6 @@
 import {actionLabel} from '../decision/actions';
 import type {DecisionReport} from '../decision/report';
+import {challengeEvidence} from '../decision/evidence';
 
 const LEVEL:Record<string,string>={minor:'Minor',serious:'Serious',dangerous:'Dangerous',feedback:'Note'};
 const STATUS:Record<string,string>={none:'Well judged',minor:'Minor faults',serious:'Serious fault',dangerous:'Dangerous fault',feedback:'Well judged'};
@@ -24,6 +25,8 @@ export function renderDecisionResults(target:HTMLElement,report:DecisionReport,p
     const head=el('div',undefined,'decision-result-head');
     head.append(el('h3',c.title),el('span',STATUS[c.worst??'none'],'decision-status'));
     card.append(head,el('p',`${c.where}. “${c.instruction}”`,'decision-where'));
+    const named=challengeEvidence(report.route,c.id);
+    if(named)card.append(el('p',named,'decision-evidence'));
     for(const d of c.decisions){
       const item=el('div',undefined,'decision-step');
       item.append(el('p',d.state,'decision-state'));

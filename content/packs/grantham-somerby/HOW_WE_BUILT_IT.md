@@ -128,3 +128,70 @@ walk straight lines across the crossings.
 | After the zebra the car stood for good, short of the pull-up | The pull-up's stop, moved 0.35 m to the kerb, lay nearer the way down Somerby Hill than the way up (the runner looks for a pause at the nearest point of the whole way): no shift, the stop on the way up's own line |
 | With traffic (pattern 14, first test run: 4 of 6 passed), the car stood on the bend of the narrow one-way link from Wharf Road into Station Road (3 m wide, a signal crossing on it) with its middle over the kerb | Its line kept 0.6 m left through the bend (a `shift`; a first try to the right made it worse, and ran the red at the link's stop line) |
 | With Skip ahead, a car from London Road was in the Bridge End Road junction beside the car as it waited to turn right: the whole set of lights had been held green | Only the car's own approach held green (and Springfield Road's, opposite, with it), and the junction's quiet circle made small enough to leave out the other ways' stop lines, where traffic waits at red |
+
+## Route 3 (December 2026)
+
+**Choosing it.** The sources found for routes 3 and 4 (`ROUTES.md`) put Barrowby Road, Harlaxton Road and Springfield
+Road on most recorded tests, and name four junctions on the west side of the town: the Harlaxton Road lights ("KFC"),
+the Barrowby Road signal crossing (the route list's "Barrowby Road roundabout" point), the Asda roundabout, the
+Watergate / Brook Street lights and the
+Belton Lane / Manthorpe Road lights. Route 3 links them in one loop out of Springfield Road and back through the town.
+Planned the other way round first (Harlaxton Road, Dysart Road, Sankt Augustin Way, the Asda roundabout): the map bans
+the turns between Dysart Road and Sankt Augustin Way, and the scene's plan cannot take Sankt Augustin Way on to the Asda
+roundabout ("Found on the map" in `ROUTES.md`), so the loop runs clockwise and crosses the Asda roundabout west to east.
+
+**The scene.** A new download (52.9100, -0.6400, half 3000 m, 6 x 6 tiles) and a scene 4.06 km square, the largest of
+the centre's (0.94 MB), to hold the airfield and the Barrowby Road roundabout 3.5 km west of it:
+
+```
+python3 -I tools/centres/fetch_osm.py gr.osm 52.9100 -0.6400 3000 6
+node tools/scenes/build_scene.mjs grantham-somerby-route-3 "Grantham (Somerby)" 52.9060 -0.6405 2030 gr.osm 52.900143,-0.611852 52.899604,-0.611837 183635698,183635688,183635670
+```
+
+**Plan, probe, script, drive.** As routes 1 and 2. Found on the way:
+
+| Found | Fix |
+|---|---|
+| The move-off and the Barrowby Road roundabout were 120 m apart (the rule asks 300) | The pull-up moved 200 m back down Barrowby Gate |
+| The Asda roundabout's red car could not be planned on the scene's roads (see above) | Its path drawn on the ring's line (radius 17 m), from Sankt Augustin Way's northbound carriageway round to Mount Street |
+| Leaving the Asda roundabout, the line ran 1 m from the splitter island: the car went on the pavement | Kept 1 m left (`shifts`) |
+| The one-way streets from North Street to Brook Street are mapped as one large roundabout (60 m across), and the scene puts chevrons and a bollard round it: the line ran over them at North Street | Kept 1.5 m left there (`shifts`) |
+| Turning left out of Brook Street into Watergate (the Watergate / Brook Street lights, the first choice for challenge 8) the car crossed the pavement: the plan's line ran between Brook Street's own arm and the one-lane link, and every shift large enough to reach the link looped on the tight corner | Ahead along Brook Street instead, up Manthorpe Road to the Belton Lane lights (a right turn across oncoming traffic), and home by Hill Avenue and Sandon Road; the Belton Lane lights placed at their junction in the evidence |
+| The car cut the hairpin round the tip of the loop's island at the Brownlow Street / Swine Gate corner (centre on the pavement for a moment), with a chevron post just beyond the apex | The line moved 0.9 m out before the apex and 1.2 m left after it (two `shifts`, found by measuring the clearance to both; one shift moved both legs together) |
+| The car came within 2.22 m of the cyclist after moving off | The cyclist's path kept 2.7 m out once past the car |
+| With traffic (pattern 4), a car that had led the learner along Barrowby Road (let into the kept-clear junction, as traffic leading the learner is) waited on the slip lane for the red car, then came round in front of the entry as the car stopped at the line | The red car set going 4 s after the direction is given, so that car is round and gone first; the red car still reaches its mark as the car stops |
+| With traffic (pattern 4), a car crossing at the Hill Avenue crossroads on the way home stood in the box 0.25 m from the car | The Belton Lane lights keep traffic out until past the crossroads (`quietUntil`, and a circle on it) |
+
+**Drives.** All 6 pass (13 December 2026, 72 minutes); see `ROUTES.md`. The first full run failed 3 of 6 (off the road
+at the hairpin); the next two failed 1 of 6 each (traffic pattern 4, both at the Asda roundabout;
+the drive also showed the near miss at the Hill Avenue crossroads), each fixed as in the table.
+
+## Route 4 (December 2026)
+
+**Choosing it.** The owner's bar of 12 December asks for 2 named junctions, not 4, so route 4 is the shorter east route
+the coordinator asked for: Harrowby Lane (17 of 26 recorded tests) out to High Dike (26 of 26) and back by the Somerby
+Roundabout (17 of 26). Its named junctions are the Sandon Road lights and the New Beacon Road mini-roundabout (the route
+list's "Harrowby Road lights" and "Harrowby Lane roundabout", now placed at those junctions) and the Somerby Roundabout.
+Harrowby Lane meets High Dike at a bend in the map (the B6403 north of it is not in the download), so the second emerge
+is at Cold Harbour, out of High Dike on to the A52.
+
+**The scene.** A new download (52.9085, -0.6030, half 2300 m, 6 x 6 tiles) and a scene 4.1 km square north and east of
+the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py gr5.osm 52.9085 -0.6030 2300 6
+node tools/scenes/build_scene.mjs grantham-somerby-route-4 "Grantham (Somerby)" 52.9078 -0.6069 2050 gr5.osm 52.900143,-0.611852 52.899604,-0.611837 183635698,183635688,183635670
+```
+
+**Plan, probe, script, drive.** As routes 1 to 3. Found on the way:
+
+| Found | Fix |
+|---|---|
+| Harrowby Lane meets High Dike at a bend in the scene (the B6403 north is not in the download): no emerge there | The second emerge is at Cold Harbour, out of High Dike on to the A52 |
+| At the end of Signal Road the blue car passed 2.0 m from the car (the test asks more than 2.2) | The stop 1 m further back up Signal Road |
+| With traffic (pattern 14), leaving Hill Avenue on to Signal Road the car ran on the road's mapped centre, which is off to one side of the narrow carriageway: 0.16 m from a car waiting the other way | Kept 0.25 m left there (`shifts`; 0.4 m put the car's side over the kerb) |
+| With traffic (pattern 14), a car ahead of the learner on Harrowby Road met one coming the other way and the two stood nose to nose: the learner stood 163 s behind them | The Sandon Road lights keep traffic out of that stretch of Harrowby Road too (a circle on it) |
+
+**Drives.** All 6 pass (13 December 2026, 15 minutes); see `ROUTES.md`. The first full run failed 4 of 6, fixed as in
+the table.
+

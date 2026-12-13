@@ -34,6 +34,8 @@ export interface Config{
   /** Google Maps browser key for the 3D place preview (Map Tiles API). A browser key, sent to the app at run time so it is
    * never built into files that are committed; Google's website and API restrictions on the key are what protect it. */
   mapsBrowserKey:string|null;
+  /** Mapillary token for street photos (server only); no photos without it. */
+  mapillaryToken:string|null;
   appleServicesId:string|null;
   adminEmails:string[];
   /** Every drive needs a signed-in account (no free try while signed out). On by default for staging.drivingpractice.live; SIGN_IN_FIRST=1 or 0 overrides. */
@@ -101,6 +103,7 @@ export function loadConfig(env:NodeJS.ProcessEnv=process.env):Config{
     emailReplyTo:env['EMAIL_REPLY_TO']??'support.drivingpractice@gmail.com',
     googleClientId:env['GOOGLE_CLIENT_ID']||null,
     mapsBrowserKey:env['GOOGLE_MAPS_BROWSER_KEY']||null,
+    mapillaryToken:env['MAPILLARY_TOKEN']||null,
     appleServicesId:env['APPLE_SERVICES_ID']||null,
     supportInbox:env['SUPPORT_INBOX']??env['EMAIL_REPLY_TO']??'support.drivingpractice@gmail.com',
     supportPushUrl:env['SUPPORT_PUSH_URL']||null,

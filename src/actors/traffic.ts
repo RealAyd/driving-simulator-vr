@@ -19,7 +19,8 @@ const roadLength=(road:Road)=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hy
  * Highway Code: out of a side road (give way or STOP lines, as marked) only into a safe gap in the main road's
  * traffic, after a full stop at a STOP line (rules 170–172); turning right off the main road, they wait for oncoming
  * traffic (rule 180). Following is the Intelligent Driver Model (Treiber, Hennecke and Helbing, 2000): smooth, with a
- * safe gap. Scenery: they are solid (the learner can hit them) but never assessed. Cyclists ride among them, near the
+ * safe gap. Scenery: they are solid (the learner can hit them) but never assessed. Now and then one is a motorbike
+ * (about 1 in 15: MOTORBIKE_EVERY), brisker, in a narrower box, otherwise driven as a car. Cyclists ride among them, near the
  * kerb; cars overtake them with 1.5 m to spare (rule 163) when the road ahead is clear. Traffic gathers at junctions
  * rather than along straight roads: cars come in near junctions and seldom head down the learner's road towards it,
  * and keep out of cul-de-sacs (one that turns into one parks at the end). Kept to the streets round the learner: a
@@ -27,7 +28,7 @@ const roadLength=(road:Road)=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hy
  * the learner's sight (never vanishing in view).
  */
 
-export interface TrafficCar{id:string;kind:'car'|'bus'|'cycle';pose:Pose;speed:number;colour:string;model:number;visible:boolean;halfLength:number;halfWidth:number;
+export interface TrafficCar{id:string;kind:'car'|'bus'|'cycle'|'motorbike';pose:Pose;speed:number;colour:string;model:number;visible:boolean;halfLength:number;halfWidth:number;
   /** Which way it is signalling: for a turn coming up (in good time), round a roundabout and off it. */
   indicating?:'left'|'right'|'off';
   /** Pulled in and parked at the end of a cul-de-sac (or behind one parked there): not traffic standing about. */
@@ -86,10 +87,15 @@ interface Driver{car:TrafficCar;leg:Leg;s:number;lat:number;next:Leg|null;
     extra?:number}|undefined;
   /** Tucked in, waiting for this one to come by (the learner, or a car's id) after backing up; and for how long. */
   yieldTo?:{for:string;waited:number;extra?:number}|undefined;
+  /** The traffic light (its stop's id) it has chosen to stop at on amber, or to go on through (too close to stop), until
+   * that light is green again. */
+  amberStop?:string|undefined;amberGo?:string|undefined;
   /** Diagnostics: what it slowed for last. */
   why?:string}
 
-const HALF_LENGTH=2.2,HALF_WIDTH=.95,BUS={halfLength:5.75,halfWidth:1.275},CYCLE={halfLength:.9,halfWidth:.35};
+const HALF_LENGTH=2.2,HALF_WIDTH=.95,BUS={halfLength:5.75,halfWidth:1.275},CYCLE={halfLength:.9,halfWidth:.35},MOTORBIKE={halfLength:1.05,halfWidth:.5};
+/** One of the cars in this many is a motorbike (the 9th, 24th, ...: none among the fewest cars). */
+const MOTORBIKE_EVERY=15,MOTORBIKE_AT=8;
 /** Riding this far in from the kerb (centre of the bicycle, metres). */
 const CYCLE_KERB=.85;
 /** Room left passing a cyclist (Highway Code rule 163: at least 1.5 m at up to 30 mph). */
@@ -187,6 +193,9 @@ export interface TrafficOptions{
   /** Traffic heading down the learner's road towards it as often as anywhere (it keeps to its lane: a decision test),
    * rather than kept for junctions. */
   oncoming?:boolean;
+  /** Now and then a motorbike among the cars (MOTORBIKE_EVERY); true by default. Not on a decision test's streets: each
+   * route's challenges are checked against its traffic as it was (tests/unit/decisionDrive.centre.test.ts). */
+  motorbikes?:boolean;
   /** How far from the learner (metres) traffic is kept: a car further away comes back nearer, out of sight (320 m
    * by default; a decision test keeps its streets busier round the car). */
   range?:number;
@@ -382,7 +391,8 @@ export class Traffic implements SimModule{
    * A road driven one way from `from` (metres along the road's own direction; its start by default), as points every
    * 3 m in the direction of travel. Now and then it turns off into a side road part-way along: the leg then ends there.
    */
-  private legOf(road:Road,dir:1|-1,from?:number,bus=false,cycle=false):Leg{
+  private legOf(road:Road,dir:1|-1,from?:number,kind:TrafficCar['kind']='car'):Leg{
+    const bus=kind==='bus',cycle=kind==='cycle';
     const len=roadLength(road);
     let a0=from??(dir>0?0:len);
     let a1=dir>0?len:0,exit:Leg['exit'];
@@ -434,7 +444,9 @@ export class Traffic implements SimModule{
       const out=pointAtAlong(exit.road,exit.dir>0?0:roadLength(exit.road)).direction,o={x:out.x*exit.dir,z:out.z*exit.dir};
       rightTurn=!road.oneway&&o.x*way.z-o.z*way.x<-.3;
     }
-    return {points,lengths,road,dir,cruise:cycle?mph(11+this.rand()*4):Math.min(limit,mph(30))*(.85+this.rand()*.12),lane,endNode:exit?-1:dir>0?nb:na,exit,endAlong:a1,rightTurn,
+    // (A motorbike rides nearer the limit than a car.)
+    const cruise=cycle?mph(11+this.rand()*4):Math.min(limit,mph(30))*(kind==='motorbike'?.93+this.rand()*.07:.85+this.rand()*.12);
+    return {points,lengths,road,dir,cruise,lane,endNode:exit?-1:dir>0?nb:na,exit,endAlong:a1,rightTurn,
       ...(splitStart!==undefined?{splitStart:splitStart/2}:{}),...(splitEnd!==undefined?{splitEnd:splitEnd/2}:{})};
   }
 
@@ -571,19 +583,19 @@ export class Traffic implements SimModule{
 
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */
   private waysOn(leg:Leg,kind:TrafficCar['kind']):Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>{
-    const bus=kind==='bus',cycle=kind==='cycle';
+    const bus=kind==='bus';
     if(!leg.road)return [];
-    if(leg.exit){const exit=leg.exit;return [{road:exit.road,dir:exit.dir,make:()=>this.legOf(exit.road,exit.dir,undefined,bus,cycle)}]}
+    if(leg.exit){const exit=leg.exit;return [{road:exit.road,dir:exit.dir,make:()=>this.legOf(exit.road,exit.dir,undefined,kind)}]}
     const end=leg.points.at(-1)!;
     let options:Array<{road:Road;dir:1|-1;at?:number;make:()=>Leg}>=[];
-    if(leg.endNode>=0)for(const e of this.ends[leg.endNode]!)if(e.road!==leg.road)options.push({road:e.road,dir:e.dir,make:()=>this.legOf(e.road,e.dir,undefined,bus,cycle)});
+    if(leg.endNode>=0)for(const e of this.ends[leg.endNode]!)if(e.road!==leg.road)options.push({road:e.road,dir:e.dir,make:()=>this.legOf(e.road,e.dir,undefined,kind)});
     // The end of a side road at a T-junction: on to the road it meets, either way (unless one way).
     for(const road of this.location.roads){
       if(road===leg.road||(leg.road&&road.level!==leg.road.level))continue;
       const at=sampleRoad(road,end.x,end.z);
       if(at.distance>7||at.along<3||at.along>roadLength(road)-3)continue;
-      options.push({road,dir:1,at:at.along,make:()=>this.legOf(road,1,at.along,bus,cycle)});
-      if(!road.oneway)options.push({road,dir:-1,at:at.along,make:()=>this.legOf(road,-1,at.along,bus,cycle)});
+      options.push({road,dir:1,at:at.along,make:()=>this.legOf(road,1,at.along,kind)});
+      if(!road.oneway)options.push({road,dir:-1,at:at.along,make:()=>this.legOf(road,-1,at.along,kind)});
     }
     // Never into a private way (a test centre's way in, built only for the drive that starts there).
     options=options.filter(o=>!this.privateWay(o.road));
@@ -613,14 +625,14 @@ export class Traffic implements SimModule{
     return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,dir:{x:(b.x-a.x)/seg,z:(b.z-a.z)/seg}};
   }
 
-  /** Buses first, then cyclists, then cars. */
+  /** Buses first, then cyclists, then cars (now and then a motorbike among them). */
   private kindOf(i:number):TrafficCar['kind']{
-    const buses=this.options.buses??0;
-    return i<buses?'bus':i<buses+(this.options.cycles??0)?'cycle':'car';
+    const buses=this.options.buses??0,cycles=this.options.cycles??0;
+    return i<buses?'bus':i<buses+cycles?'cycle':this.options.motorbikes!==false&&(i-buses-cycles)%MOTORBIKE_EVERY===MOTORBIKE_AT?'motorbike':'car';
   }
 
   private newCar(i:number):TrafficCar{
-    const kind=this.kindOf(i),size=kind==='bus'?BUS:kind==='cycle'?CYCLE:{halfLength:HALF_LENGTH,halfWidth:HALF_WIDTH};
+    const kind=this.kindOf(i),size=kind==='bus'?BUS:kind==='cycle'?CYCLE:kind==='motorbike'?MOTORBIKE:{halfLength:HALF_LENGTH,halfWidth:HALF_WIDTH};
     return {id:`traffic-${i}`,kind,pose:{position:{x:0,y:0,z:0},heading:0},speed:0,
       colour:kind==='bus'?'#c8102e':kind==='cycle'?JERSEYS[i%JERSEYS.length]!:COLOURS[i%COLOURS.length]!,model:i,visible:false,...size};
   }
@@ -664,7 +676,7 @@ export class Traffic implements SimModule{
     for(let tries=0;tries<80;tries++){
       const road=roads[Math.floor(this.rand()*roads.length)]!;
       const dir:1|-1=road.oneway||this.rand()<.5?1:-1;
-      const leg=this.legOf(road,dir,undefined,isBus,isCycle);
+      const leg=this.legOf(road,dir,undefined,kind);
       const s=10+this.rand()*(leg.lengths.at(-1)!-20);
       const p=this.at(leg,s);
       const dist=Math.hypot(p.x-learner.x,p.z-learner.z);
@@ -700,7 +712,7 @@ export class Traffic implements SimModule{
     }
     const car=d?.car??this.newCar(i);
     car.visible=false;
-    return {car,leg:this.legOf(roads[0]!,1,undefined,isBus,isCycle),s:0,lat:0,next:null,dwell:0,served:new Set(),waited:0};
+    return {car,leg:this.legOf(roads[0]!,1,undefined,kind),s:0,lat:0,next:null,dwell:0,served:new Set(),waited:0};
   }
 
   private place(d:Driver){
@@ -1021,14 +1033,24 @@ export class Traffic implements SimModule{
       // Traffic lights ahead in this lane: stop about 1.5 m short of the line at red (and red and amber), and at
       // amber unless too close to stop comfortably (3 m/s²). Seen from far enough off to stop for them, braking
       // steadily (lightStop: metres to where it stops).
-      let lightStop=Infinity;
+      let lightStop=Infinity,goFloor=0;
       for(const st of this.options.signals?.()??[]){
+        if(st.state==='green'&&(d.amberStop===st.id||d.amberGo===st.id))d.amberStop=d.amberGo=undefined;
         if(st.state==='green'||Math.cos(st.heading-car.pose.heading)<.8)continue;
         const dx=st.lane.x-pos.x,dz=st.lane.z-pos.z,along=dx*fwd.x+dz*fwd.z;
         const front=along-car.halfLength;
         // (Wider where the car keeps to one side of its carriageway, coming out of a split.)
         if(front<-.5||along>70||Math.abs(dx*fwd.z-dz*fwd.x)>2.5+Math.abs(d.lat-d.leg.lane))continue;
-        if(st.state==='amber'&&front<car.speed*car.speed/6+1)continue;
+        // (Once it has chosen to stop at amber it keeps to that: slowing, it would otherwise soon be "too close to stop"
+        // at its lower speed, go on, speed up, choose to stop again, and so creep up to the line until the light was red.)
+        // (Once it has chosen to go on at amber, too close to stop, it goes on over the line, at no less than its speed,
+        // even as the light turns red: slowing for its turn beyond, one was a hand's width short of the line at red.)
+        // (Not on a decision test's streets (careful): each route's challenges are checked against its traffic as it was.)
+        if(this.options.careful){if(st.state==='amber'&&front<car.speed*car.speed/6+1)continue}
+        else{
+          if(d.amberGo===st.id){goFloor=Math.max(goFloor,car.speed);continue}
+          if(st.state==='amber'&&d.amberStop!==st.id){if(front<car.speed*car.speed/6+1){d.amberGo=st.id;goFloor=Math.max(goFloor,car.speed);continue}d.amberStop=st.id}
+        }
         // (Its distance along the car's way, not through the strip ahead: on a bend the line is off to one side.)
         if(front-1.5+GAP<gap){gap=front-1.5+GAP;why='lights';leadSpeed=0;following=false}
         lightStop=Math.min(lightStop,front-1.5);
@@ -1066,9 +1088,13 @@ export class Traffic implements SimModule{
         // (Except creeping on past it, the other way, while it is stopped (or getting nowhere) and there is room: frozen alongside with
         // centimetres to spare, the learner would clip it moving off.)
         // (Stood in the way a long while, it is edged past with next to nothing to spare.)
-        const creepPast=(Math.abs(learner.speed)<.3||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&!boxesOverlap(
-          {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},
-          {id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15});
+        // (Already alongside at a crawl, the learner's middle behind its own: on out past it, which only takes it clear. Stopping there,
+        // the two stood side by side with neither able to move: Leeds, route 3. Not on a decision test's streets, whose
+        // routes are checked against their traffic as it was.)
+        const learnerBox={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
+        const creepPast=(Math.abs(learner.speed)<.3||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&(!boxesOverlap(
+          {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},learnerBox)
+          ||!this.options.careful&&along<0&&side>car.halfWidth&&car.speed<1);
         if(turning?learnerOnWay<car.halfLength+2.5:along>-1&&along<car.halfLength+3.2&&side<car.halfWidth+1.25){
           if(creepPast||d.creep){target=Math.min(target,1.5);why='learner (creeping past)'}
           else{target=0;car.speed=Math.min(car.speed,.5);why='learner'}
@@ -1356,6 +1382,8 @@ export class Traffic implements SimModule{
           if(boxesOverlap(next,ob)&&!boxesOverlap(now,ob)){target=0;car.speed=Math.min(car.speed,1);why=`blocked by ${o.id}`;break}
         }
       }
+      // (Going on through amber: nothing else in its way and the learner not near, it keeps its speed to the line.)
+      if(goFloor>0&&why===''&&Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)>25)target=Math.max(target,goFloor);
       if(following&&gap<Infinity&&target>=.05){
         // The Intelligent Driver Model: towards the speed wanted, keeping a gap that grows with speed and closing speed.
         const v=car.speed;
@@ -1681,6 +1709,7 @@ export class Traffic implements SimModule{
   /** Collision box of a car (for the learner's collisions). */
   static readonly size={halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH};
   static readonly busSize=BUS;
+  static readonly motorbikeSize=MOTORBIKE;
 
   /** New positions for every car (a new attempt). The car objects stay the same: visuals and collisions hold them. */
   reset():void{

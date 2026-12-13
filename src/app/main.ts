@@ -17,7 +17,9 @@ import {
   INFO,degToRad,headingDelta,localDirectionToWorld,localToWorld,parseLocation,parseScenario,
   type AttemptConditions,type AttemptResult,type FollowingVehicleActorDef,type PassingVehicleActorDef,type PedestrianActorDef,type Pose,type Scenario
 } from '../contracts';
-import {busVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
+import {busVisual,deliveryCyclistVisual,motorbikeVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
+import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
+import {preloadPhotos} from '../world/photoTextures';
 import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
@@ -61,6 +63,7 @@ import goodmayesLessonJson from '../../content/scenarios/goodmayes-lesson.json';
 import {DriverBody} from '../cockpit/driverBody';
 import {buildArea} from '../generator/area';
 import {placeToGeo,type Geo} from '../preview/geo';
+import {initStreetPhoto} from '../ui/streetPhoto';
 import {centreRequest,setUpAreaSearch,setUpCentreBrowser,TEST_CENTRES} from '../ui/areaSearch';
 import {chapterPage,deepLinkPath,focusOf,nextRoute,resolveDeepLink,type DeepLink} from './deepLink';
 import {showRecentToast} from '../access/recent';
@@ -147,6 +150,7 @@ import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFu
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
+import {challengeEvidence,evidenceLine} from '../decision/evidence';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {gapLabel,type JudgedGap} from '../decision/gap';
@@ -519,6 +523,8 @@ export async function boot():Promise<void>{
   // Only the parked cars and street furniture are needed to lay out the first place; the home screen does not wait for
   // the rest (on a slow connection that was most of a minute): moving cars, buses and the learner's own car load
   // meanwhile and a drive waits for them (drivingModels). Animated people start once the home screen is up.
+  // (The surfaces' photos load alongside: the first place shows its drawn textures until they come.)
+  preloadPhotos(scene);
   const [loadedParked,loadedStreet]=await Promise.all([loadCarModels(scene),StreetModels.load(scene)]);
   let singleDecker:CarModel|null=null,doubleDecker:CarModel|null=null;
   // Red buses (asset Batch A): each deck falls back to the other, then to the drawn bus.
@@ -528,8 +534,12 @@ export async function boot():Promise<void>{
   // The learner's own car: its own model (the Peugeot 208), else the first road user's.
   let carModel:CarModel|null=null;
   const roadUserModel=(i:number)=>roadUserCars.length?roadUserCars[i%roadUserCars.length]!:null;
-  const drivingModels=Promise.all([Promise.all(roadUserCarModels().map(spec=>CarModel.load(scene,spec))),CarModel.load(scene,learnerCarModel()),CarModel.load(scene,BUS_MODELS.single),CarModel.load(scene,BUS_MODELS.double)])
-    .then(([roadUserModels,learnerModel,single,double])=>{
+  // The owner's UK pack (tools/assets/uk-pack): the motorbike, and the delivery cyclist (about one cyclist in four).
+  const packModels:{motorbike:RoadUserModel|null;deliveryCyclist:RoadUserModel|null}={motorbike:null,deliveryCyclist:null};
+  const drivingModels=Promise.all([Promise.all(roadUserCarModels().map(spec=>CarModel.load(scene,spec))),CarModel.load(scene,learnerCarModel()),CarModel.load(scene,BUS_MODELS.single),CarModel.load(scene,BUS_MODELS.double),
+    RoadUserModel.load(scene,ROAD_USER_MODELS.motorbike),RoadUserModel.load(scene,ROAD_USER_MODELS.deliveryCyclist)])
+    .then(([roadUserModels,learnerModel,single,double,motorbike,deliveryCyclist])=>{
+      packModels.motorbike=motorbike;packModels.deliveryCyclist=deliveryCyclist;
       singleDecker=single;doubleDecker=double;
       busModels.single=single??double;busModels.double=double??single;
       roadUserCars=roadUserModels.filter((m):m is CarModel=>m!==null);
@@ -882,7 +892,7 @@ export async function boot():Promise<void>{
       // (A decision test keeps the junction in hand to its own road users; the exercise's road users are followed.)
       keepClear:()=>decision&&runtime?.scenario.id===decision.scenarioId?decision.runner.keepClear():[],
       // (Oncoming traffic down the learner's road too: the car keeps to its lane.)
-      oncoming:decisionStreets,careful:decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
+      oncoming:decisionStreets,careful:decisionStreets,motorbikes:!decisionStreets,...(decisionStreets?{range:DECISION_RANGE,offLimits:startRoads(place,decisionAsked!)}:{}),
       others:()=>passers.filter(p=>p.present).map(p=>({id:p.id,pose:p.pose,speed:p.started?p.speed:0,halfLength:p.size.halfLength,halfWidth:p.size.halfWidth,
       // (Its way ahead, for one on the move on wheels: about 5 s of it, at least 10 m: a bus pulling up at a mini-roundabout it is about to go round stops short of it.)
       ahead:()=>p.def.body==='pedestrian'||!p.started?[]:p.pathAhead(Math.max(10,p.speed*5))}))}):null;
@@ -901,7 +911,8 @@ export async function boot():Promise<void>{
     const visuals=[
       ...(traffic?.cars.map((c,i)=>c.kind==='bus'
         ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
-        :c.kind==='cycle'?vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible)
+        :c.kind==='cycle'?(Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible,packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible))
+        :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible,packModels.motorbike)
         :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible,roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
@@ -1330,6 +1341,7 @@ export async function boot():Promise<void>{
   // Paid access (where hosted with the accounts service): each drive started uses one session.
   setUpTheme(byId<HTMLButtonElement>('theme-toggle'));
   const paidAccess=new Access();
+  const refreshStreetPhoto=initStreetPhoto({on:()=>paidAccess.streetPhotosOn,where:()=>{const o=placeOrigin.get(place.id);if(!o||!vehicle)return null;const p=vehicle.pose,g=placeToGeo(o,p.position.x,p.position.z);return {...g,heading:p.heading}}});
   paidAccess.onSignIn=()=>visits.signedIn();
   /** The drive whose session is in use (its result is reported when it ends). */
   let paidDrive:PaidDrive|null=null;
@@ -2180,9 +2192,6 @@ export async function boot():Promise<void>{
     t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ME_ICON[icon]}</svg>`;
     return t;
   };
-  /** Where learners review Driving Practice (the owner's store pages). */
-  const REVIEW={ios:'https://apps.apple.com/gb/app/driving-practice/id6785455287?action=write-review',
-    android:'https://play.google.com/store/apps/details?id=live.drivingpractice.app&showAllReviews=true'};
   let shareNote='';
   const shareApp=async()=>{
     const url=`${location.origin}${location.pathname}`;
@@ -2204,11 +2213,8 @@ export async function boot():Promise<void>{
     if(gate&&paidAccess.boardOn)add('board','#f59e0b','Leaderboard','',()=>paidAccess.openBoard(),'me-board');
     if(gate)add('invite','#34d399','Invite a friend','You both get 2 free drives',()=>paidAccess.invite(),'me-invite');
     add('share','#f472b6','Share Driving Practice',shareNote,()=>void shareApp(),'me-share');
-    // Leave a review: the store for this phone; on a computer, both.
-    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
-    const open=(url:string)=>()=>window.open(url,'_blank','noopener');
-    if(ios||!android)add('review','#facc15',android||ios?'Leave a review':'Review on the App Store','',open(REVIEW.ios),'me-review-ios');
-    if(android||!ios)add('review','#facc15',android||ios?'Leave a review':'Review on Google Play','',open(REVIEW.android),'me-review-android');
+    // Leave a review: thumbs up goes on to the store, thumbs down asks what is lacking (rate.html).
+    add('review','#facc15','Leave a review','',()=>window.open('rate.html?from=me','_blank','noopener'),'me-review');
     add('feedback','#fbbf24','Send feedback','',()=>window.open('support.html?category=suggestion','_blank','noopener'),'me-feedback');
     byId('me-rows').replaceChildren(...rows);
   }
@@ -2293,7 +2299,7 @@ export async function boot():Promise<void>{
     byId('exercise-detail').hidden=!chosen;
     const lessons=!!chosen&&!!entry?.lesson&&chosen.scenario===entry.lesson;
     lessonList.hidden=!lessons;lessonBack.hidden=true;byId('exercise-briefing').hidden=false;
-    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('exercise-back').textContent='← All exercises';
+    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('route-evidence').hidden=true;byId('exercise-back').textContent='← All exercises';
     // Ready to start: a sheet over the scene. What to drive here, where a place has more than one (lesson, free, test).
     byId('screen-start').classList.toggle('sheet',!!chosen);
     byId('exercise-briefing').classList.remove('open');
@@ -2676,7 +2682,7 @@ export async function boot():Promise<void>{
       // (A prebuilt scene gives its origin in its description.)
       const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(l.description??'');
       const origin=built.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin)}
+      if(origin){placeOrigin.set(l.id,origin);placeGeo.set(l.id,begin?placeToGeo(origin,begin.x,begin.z):origin);refreshStreetPhoto()}
       events.emit('area.built',{locationId:l.id,label:request.label||l.name,lat:request.lat,lon:request.lon,summary:built.summary});
       areaStatus.textContent='';
       showExercise(l.id);
@@ -3180,7 +3186,7 @@ export async function boot():Promise<void>{
       if(at){
         decisionFrame=at.place.frame;
         showFrame(at.place.frame);
-        decisionPanel.show(at,decision?.practice!==null);
+        decisionPanel.show(at,decision?.practice!==null,decision?challengeEvidence(decision.route.id,at.challenge.id):null);
         // (The lane and signal are chosen looking down on the approach; the stage's own picture comes after.)
         if(decisionPanel.asked)showFrame(COMMIT_FRAME);
         // (The first decision: a short tour of the panel and the picture.)
@@ -3213,6 +3219,12 @@ export async function boot():Promise<void>{
     });
     startFromRow.replaceChildren(...buttons(i=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()}));
     pauseFromRow.replaceChildren(...buttons(i=>{if(!decision)return;startFrom=i;decision.practice=null;byId<HTMLButtonElement>('restart-button').click()}));
+  };
+  /** On the start sheet: how much of the route is on known test roads (nothing for a route without an evidence file). */
+  const showEvidence=(route:DecisionRoute|null)=>{
+    const line=route?evidenceLine(route.id,route.challenges.length):null;
+    byId('route-evidence').hidden=!line;
+    byId('route-evidence-line').textContent=line??'';
   };
   /** The car where the test (or the challenge practised) starts, and the runner going. */
   const beginDecision=()=>{
@@ -3297,7 +3309,7 @@ export async function boot():Promise<void>{
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
     if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
-    showStartFrom(id?route:null);
+    showStartFrom(id?route:null);showEvidence(id?route:null);
     if(id&&tilesWanted)void startBackdrop(route);
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{
@@ -3532,7 +3544,7 @@ export async function boot():Promise<void>{
       if(r.follower)users.push({id:r.follower.id,kind:'car',x:r.follower.pose.position.x,z:r.follower.pose.position.z,speed:r.follower.speed});
       for(const p of r.passers)if(p.started)users.push({id:p.id,kind:'car',x:p.pose.position.x,z:p.pose.position.z,speed:p.speed});
       for(const b of r.buses)if(b.visible)users.push({id:b.id,kind:'bus',x:b.pose.position.x,z:b.pose.position.z,speed:b.speed});
-      for(const c of r.traffic?.cars??[])if(c.visible&&c.kind!=='cycle')users.push({id:c.id,kind:c.kind,x:c.pose.position.x,z:c.pose.position.z,speed:c.speed});
+      for(const c of r.traffic?.cars??[])if(c.visible&&c.kind!=='cycle')users.push({id:c.id,kind:c.kind==='bus'?'bus':'car',x:c.pose.position.x,z:c.pose.position.z,speed:c.speed});
       sound.update({speed:vehicle.state.speed,throttle:lastControls.throttle,brake:lastControls.brake},users,
         {x:pose.position.x,z:pose.position.z,heading:pose.heading},vehicle.indicators.isLit(clock.time));
     }
@@ -3676,6 +3688,10 @@ gap:decision.runner.judged(),gapShown,
     carModel:()=>carModel?.spec.id??null,
     /** The bus models loaded (red buses, asset Batch A). */
     busModels:()=>[singleDecker,doubleDecker].filter(m=>m).map(m=>m!.spec.id),
+    /** Each ground and house material's textures (the photos in public/assets/textures, or the drawn fallback). */
+    surfaceTextures:()=>Object.fromEntries(['tarmac','pavement','kerb','grass','scenery-brick','scenery-roof'].map(n=>{const m=scene.getMaterialByName(n) as {diffuseTexture?:{name:string}|null;bumpTexture?:{name:string}|null}|null;return [n,{colour:m?.diffuseTexture?.name??null,normal:m?.bumpTexture?.name??null}]})),
+    /** The owner's UK pack road users that loaded, and what each traffic road user is drawn as. */
+    roadUsers:()=>({models:Object.values(packModels).filter(m=>m).map(m=>m!.spec.id),kinds:runtime?.traffic?.cars.map(c=>({id:c.id,kind:c.kind,drawn:scene.getTransformNodeByName(`actor-${c.id}`)?.getChildMeshes(false).map(m=>m.name).filter(n=>/uk-|cyclist|motorbike/.test(n))??[]}))??[]}),
     sceneryModels:()=>[...props.available],
     /** Sun shadows: on or off (off with software rendering unless ?shadows=1), map size and casters. */
     shadows:()=>({on:!!shadows,...(shadows?.stats??{})}),

@@ -1,0 +1,626 @@
+{
+ "centre": "Aylesbury",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.822083,
+  "lon": -0.842688
+ },
+ "address_checked": "2026-12-11 (gov.uk)",
+ "address": "Unit 9 Ground Floor, Bell Business Park, Aylesbury HP19 8JR",
+ "address_note": "gov.uk's Find a driving test centre (searched for HP19 8JR on 11 December 2026) lists Aylesbury at Unit 9 Ground Floor, Bell Business Park, Aylesbury HP19 8JR, for car and motorcycle module 2 tests, with a map pin at 51.822083, -0.842688. postcodes.io puts HP19 8JR at 51.822232, -0.843134, the position given (51.82223, -0.84313), 35 m west. routepov.com, intensivelessons.co.uk and DVSA's 2017 notice (s4) give the same address. OpenStreetMap has no DVSA node here; Bell Business Park is the group of slate-roofed office buildings at the north-west end of Smeaton Close (satellite imagery, Esri World Imagery, viewed, not kept, matches the map's outlines). gov.uk's pin falls in the car park between the business park's service way (way 4626394, along the south-east side of the largest building) and the two-storey offices south-east of it (way 1428332393), 25 m from where Smeaton Close ends (node 26852152). Departure: the car park's service way out to the end of Smeaton Close, 51.822303, -0.842675 (the car starts on the service way at 51.822141, -0.842943). Return: Smeaton Close back to its end and left into the service way. Which bays DVSA uses (s4: 'park only in the bays indicated for DVSA use') and where the examiners wait are to confirm on site: no street-level imagery or instructor footage could be viewed here.",
+ "moved_note": "Moved once: from Walton Grove to Bell Business Park on 11 September 2017 (s4). Pass 1's free route sheets (drivingtesttips.biz, intensivelessons.co.uk) all start and end at Walton Grove: they are the old site's, used only for roads further out. Not moved since: gov.uk gives Bell Business Park today.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Aylesbury driving test route video Bell Business Park\"",
+  "\"youtube \\\"Aylesbury driving test route\\\" Smeaton Close OR Rabans Lane OR Bicester Road\"",
+  "YouTube's search: aylesbury driving test route; aylesbury test centre smeaton close; aylesbury driving test route bicester road rabans lane",
+  "the owner's standard (11 December 2026): routepov.com/centres/aylesbury, fskdriving.co.uk/test-routes/aylesbury, YouTube"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Aylesbury, Unit 9 Ground Floor, Bell Business Park, Aylesbury HP19 8JR, for car and motorcycle module 2 tests, wheelchair access; map pin 51.822083, -0.842688. Names no route.",
+   "names": []
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/aylesbury",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "21 GPS traces recorded on real tests from the centre (6.4 to 19 miles), at Unit 9 Ground Floor, Bell Business Park, HP19 8JR. The centre page counts the roads they use: Brunel Road 21 of 21, Coldharbour Way 21, Smeaton Close 21, Bicester Road 20, Rabans Lane 18, Churchill Avenue 17, Weedon Road 16, Stoke Road 13. The individual route pages were not read; the counts are from the centre page only. Names no junction.",
+   "names": [
+    "Brunel Road",
+    "Coldharbour Way",
+    "Smeaton Close",
+    "Bicester Road",
+    "Rabans Lane",
+    "Churchill Avenue",
+    "Weedon Road",
+    "Stoke Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "testroutes.uk (centre page) and its video, steerclear on YouTube, \"Aylesbury Test Routes: the 3 Hardest Roundabouts, Ranked\" (one publisher: the video is the page's own and links to it)",
+   "url": "https://www.testroutes.uk/aylesbury/",
+   "also": [
+    "https://www.youtube.com/watch?v=vj3GcN2E2i4"
+   ],
+   "published": "updated 16 November 2026 (route data 10 September 2026); video about 1 December 2026",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Ten practice routes from a route app (not recorded tests). Counts: Brunel Road, Coldharbour Way, Bicester Road and Rabans Lane on 10 of 10; Gatehouse Road, Friarage Road, Walton Road and High Street on 6. A sample route, in order: Smeaton Close, Brunel Road, Coldharbour Way, Bishopstone Road, Oxford Road, Buckingham Street, Cambridge Street, Upper Hundreds Way, Vale Park Drive, New Street, Buckingham Road, Prince Rupert Drive, Martin Dalby Way, Paradise Orchard, Bicester Road, Rabans Lane. The video names three roundabouts, with chapters: Brunel Road / Coldharbour Way (0:52), Haydon Road / Bicester Road (1:33), Coldharbour Way / Griffin Lane (2:24). Video chapters from YouTube's search results; the video itself was not watched (YouTube answers this machine's video pages with its bot check). Read for names only; the sample route is not copied.",
+   "names": [
+    "Smeaton Close",
+    "Brunel Road",
+    "Coldharbour Way",
+    "Bicester Road",
+    "Rabans Lane",
+    "Gatehouse Road",
+    "Friarage Road",
+    "Walton Road",
+    "High Street",
+    "Oxford Road",
+    "Bishopstone Road",
+    "Buckingham Road",
+    "Brunel Road / Coldharbour Way roundabout",
+    "Haydon Road / Bicester Road roundabout",
+    "Coldharbour Way / Griffin Lane roundabout"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "instructor-page",
+   "author": "Drive Johnson's (Aylesbury page, an instructor's tips)",
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/aylesbury/",
+   "published": "undated (pass rates to 2025-26)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Lessons start in the industrial area on Smeaton Close, Rabans Close, Edison Road and Cavendish Way (for lessons, not named as test roads); later, the A418, the triple roundabouts on the A418 and the A41. No route.",
+   "names": [
+    "Smeaton Close (lessons)",
+    "A418",
+    "A41",
+    "the triple roundabouts"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "dvsa",
+   "author": "DVSA bulletin, \"Aylesbury driving test centre: relocation\"",
+   "url": "https://content.govdelivery.com/accounts/UKDVSA/bulletins/1aa7e74",
+   "published": "17 July 2017",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre moved from Walton Grove to Unit 9 Ground floor, Bell Business Park on 11 September 2017; candidates park only in the bays marked for DVSA. Sets which sources are about the old site.",
+   "names": []
+  },
+  {
+   "id": "s5",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (old DVSA route lists, routes 1 to 12 and extended routes; intensivelessons.co.uk reprints the same lists: counted once)",
+   "url": "https://www.drivingtesttips.biz/aylesbury-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/aylesbury-driving-test-routes-6-10.html",
+    "https://www.drivingtesttips.biz/driving-test-routes/aylesbury-driving-test-routes-11-12.html",
+    "https://www.drivingtesttips.biz/extended-driving-test/extended-driving-test-routes/aylesbury-extended-driving-test-routes.html",
+    "https://intensivelessons.co.uk/driving-test-routes/Buckinghamshire/Aylesbury"
+   ],
+   "published": "undated (before September 2017: every route starts and ends at Walton Grove)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Routes from the old centre at Walton Grove (before the 2017 move, s4): used only for roads further out, never for leaving and returning. Names Oxford Road and its roundabouts, Churchill Avenue (its roundabout), Stoke Road, Gatehouse Road, Thame Road, Buckingham Road, Friarage Road and Walton Road, among roads in the town.",
+   "names": [
+    "Oxford Road",
+    "Churchill Avenue",
+    "Stoke Road",
+    "Gatehouse Road",
+    "Thame Road",
+    "Buckingham Road",
+    "Friarage Road",
+    "Walton Road"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Martin Langley Driving School",
+   "url": "https://www.youtube.com/watch?v=XLRqMo8yDmM",
+   "published": "about 2025",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title \"Aylesbury's Triple Roundabouts ... Route Planning made SIMPLE\"; chapters (from YouTube's search results) include \"Turning right from Bicester\" and \"Straight over from Buckingham\". The triple roundabouts are in the town, out of these routes' reach. Not watched (bot check).",
+   "names": [
+    "the triple roundabouts"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "TOP GEAR DRIVING SCHOOL 1",
+   "url": "https://www.youtube.com/watch?v=Bug5EyplGAI",
+   "also": [
+    "https://www.youtube.com/watch?v=9aaPdXkLloY",
+    "https://www.youtube.com/watch?v=WuVbMUgA_eE"
+   ],
+   "published": "about 2023 to 2025",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles only: \"Aylesbury Practical Driving Test Route!\" (20:28), \"Aylesbury driving test centre, Practical driving test rout.\" (18:38), \"Aylesbury Driving test route - Triple round about\" (11:42; its description: the six ways the triple roundabout can come up on a test). The video pages could not be read (YouTube's bot check): no roads or timestamps recorded.",
+   "names": [
+    "the triple roundabouts"
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "My Test Routes (a channel of route drives)",
+   "url": "https://www.youtube.com/watch?v=jCoteB7cWyQ",
+   "published": "about 2025",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Titles only: \"Aylesbury—Driving Test Route\" 1 to 9, 11, 12 and 13 (26 to 42 minutes each). The video pages could not be read (YouTube's bot check): no roads or timestamps recorded.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://payhip.com/b/2ocFW",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/aylesbury-driving-test-routes",
+   "why": "a seller's page for a paid route app: never used"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/buckinghamshire/aylesbury",
+   "why": "refuses automated reading (403): left alone, so its Coldharbour Way roundabouts in a search snippet are not used"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/aylesbury/mock-driving-test",
+   "why": "mock test advert: town centre and country roads, none named"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Buckinghamshire/Aylesbury",
+   "why": "the current address and facilities (parking; wheelchair access at the rear), no roads"
+  },
+  {
+   "url": "https://drivingdata-uk.pages.dev/test-centres/aylesbury/",
+   "why": "pass rates only, no roads"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=XvmpkyWK0qI",
+   "why": "Steve's Driving School Thame, \"Aylesbury - Gyratory to Test Centre\", 13 years old: the Walton Grove centre"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=GUf_60cBIGM",
+   "why": "about the centre's reviews, not its roads"
+  },
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/aylesbury",
+   "why": "no Aylesbury page (FSK covers Greater Manchester)"
+  },
+  {
+   "url": "https://just-drive.co.uk/?p=21984",
+   "why": "page not found"
+  },
+  {
+   "url": "https://www.veygo.com/?p=37552",
+   "why": "no content returned to a plain request"
+  }
+ ],
+ "places": [
+  {
+   "name": "Smeaton Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.820335,
+    "lon": -0.838472,
+    "osm": "way/4575782"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road: Bell Business Park is at its north-west end. 21 of 21 recorded tests (s1); s2's sample route starts on it. Runs south-east to the Trenchard Street roundabout on Coldharbour Way, with an arm (way 4575783) south-west to Brunel Road."
+  },
+  {
+   "name": "Smeaton Close (the arm to Brunel Road)",
+   "kind": "road",
+   "map": {
+    "lat": 51.821628,
+    "lon": -0.842392,
+    "osm": "way/4575783"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The 100 m arm of Smeaton Close from the business park to Brunel Road."
+  },
+  {
+   "name": "Brunel Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.82204,
+    "lon": -0.844607,
+    "osm": "way/238588447"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "21 of 21 recorded tests (s1), 10 of 10 practice routes (s2). From the Rabans Lane mini-roundabout south-east past Smeaton Close to the Coldharbour Way roundabout."
+  },
+  {
+   "name": "Brunel Road (south of Smeaton Close)",
+   "kind": "road",
+   "map": {
+    "lat": 51.820859,
+    "lon": -0.841856,
+    "osm": "way/46828959"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Brunel Road from Smeaton Close to the Coldharbour Way roundabout."
+  },
+  {
+   "name": "Coldharbour Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.819676,
+    "lon": -0.84021,
+    "osm": "way/4626224"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "21 of 21 recorded tests (s1), 10 of 10 (s2). The distributor from Brunel Road south-east and south through the Trenchard Street, Griffin Lane, Keen Close, Great Meadow Way and Prestwold Way roundabouts to the Oxford Road (A418) roundabout."
+  },
+  {
+   "name": "Bicester Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.825638,
+    "lon": -0.837826,
+    "osm": "way/4626122"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A41: 20 of 21 recorded tests (s1), 10 of 10 (s2). North of the estate, from the Rabans Lane mini-roundabout east through the Meadowcroft and Broadfields roundabouts and the Griffin Lane mini-roundabout to the Haydon Road roundabout."
+  },
+  {
+   "name": "Rabans Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.824039,
+    "lon": -0.842662,
+    "osm": "way/5058226"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "18 of 21 (s1), 10 of 10 (s2). From the Brunel Road mini-roundabout north-east to the Bicester Road mini-roundabout."
+  },
+  {
+   "name": "Churchill Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.807856,
+    "lon": -0.82076,
+    "osm": "way/4380348"
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "17 of 21 recorded tests (s1); s5 (the old routes, a road further out). From the Oxford Road (A418) lights at Fowler Road south-east through the Prebendal Avenue roundabout towards Stoke Road."
+  },
+  {
+   "name": "Oxford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.80512,
+    "lon": -0.835988,
+    "osm": "way/900837629"
+   },
+   "sources": [
+    "s2",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The A418: s2's sample route; s5 (further out). Most of it is mapped by its number only (A418), from the Coldharbour Way roundabout north-east through the Thame Road South roundabout and the Fowler Road lights."
+  },
+  {
+   "name": "Gatehouse Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.822273,
+    "lon": -0.825893,
+    "osm": "way/4626241"
+   },
+   "sources": [
+    "s2",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The A41 south from the Haydon Road roundabout: 6 of 10 (s2); s5."
+  },
+  {
+   "name": "Weedon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.825553,
+    "lon": -0.822996,
+    "osm": "way/4266673"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A4157 north-east from the Haydon Road roundabout (by Haydon Road): 16 of 21 (s1)."
+  },
+  {
+   "name": "Haydon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.823444,
+    "lon": -0.825165,
+    "osm": "way/98056114"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The A4157 from the Haydon Road roundabout north to Weedon Road (s2 names the roundabout)."
+  },
+  {
+   "name": "Griffin Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.821449,
+    "lon": -0.830822,
+    "osm": "way/4386613"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the Coldharbour Way roundabout north-east to the Bicester Road mini-roundabout (s2 names the roundabout at its south end)."
+  },
+  {
+   "name": "Stoke Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.809937,
+    "lon": -0.806635,
+    "osm": "way/4626312"
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The A413 south: 13 of 21 (s1); s5. About 2.8 km south-east, beyond these routes."
+  },
+  {
+   "name": "Friarage Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.814032,
+    "lon": -0.811568,
+    "osm": "way/4626109"
+   },
+   "sources": [
+    "s2",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "In the town, about 2.3 km east: beyond these routes."
+  },
+  {
+   "name": "Walton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.811242,
+    "lon": -0.805613,
+    "osm": "way/1101020009"
+   },
+   "sources": [
+    "s2",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "In the town, about 2.8 km south-east (the old centre was off it): beyond these routes."
+  },
+  {
+   "name": "Brunel Road / Coldharbour Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.82023,
+    "lon": -0.841598,
+    "osm": "way/4626221"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Named by s2 (video chapter 0:52). Brunel Road, Coldharbour Way, Arncott Way and Pine Street; both main roads are on every recorded test (s1)."
+  },
+  {
+   "name": "Haydon Road / Bicester Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.822884,
+    "lon": -0.825559,
+    "osm": "way/4626129"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Named by s2 (video chapter 1:33). Bicester Road (A41) west, Haydon Road (A4157) north, Bicester Road east, Gatehouse Road (A41) south, with a left slip from Bicester Road to Gatehouse Road."
+  },
+  {
+   "name": "Coldharbour Way / Griffin Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.818567,
+    "lon": -0.835568,
+    "osm": "way/4446999"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Named by s2 (video chapter 2:24, its hardest). Coldharbour Way west and south, Griffin Lane north-east and a road into the estate north."
+  },
+  {
+   "name": "Smeaton Close and Brunel Road junction",
+   "kind": "give-way",
+   "map": {
+    "lat": 51.8212563,
+    "lon": -0.8427471,
+    "osm": "node/26852150"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: s2's sample route goes Smeaton Close, Brunel Road, Coldharbour Way in that order, which is this junction then the Brunel Road roundabout; both roads are on every recorded test (s1)."
+  },
+  {
+   "name": "Brunel Road and Rabans Lane mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.8225907,
+    "lon": -0.8455213,
+    "osm": "node/10615431"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Rabans Lane (18 of 21, s1; 10 of 10, s2) meets Brunel Road (21 of 21) only here; s2's sample route ends Bicester Road, Rabans Lane, back towards the centre through it."
+  },
+  {
+   "name": "Rabans Lane and Bicester Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.8258783,
+    "lon": -0.839006,
+    "osm": "node/29921457"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Rabans Lane's north end on the A41; s2's sample route turns from Bicester Road into Rabans Lane here."
+  },
+  {
+   "name": "Smeaton Close / Coldharbour Way roundabout (Trenchard Street)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.81911,
+    "lon": -0.838887,
+    "osm": "way/4626229"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Smeaton Close's south-east end, on Coldharbour Way; both on every recorded test (s1)."
+  },
+  {
+   "name": "Coldharbour Way / Oxford Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.807978,
+    "lon": -0.833258,
+    "osm": "way/4266687"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Coldharbour Way's south end on the A418; s2's sample route goes from Coldharbour Way towards Oxford Road (by Bishopstone Road)."
+  },
+  {
+   "name": "Oxford Road lights at Fowler Road and Churchill Avenue",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.8118741,
+    "lon": -0.8269421,
+    "osm": "node/8367270257"
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Churchill Avenue's north-west end, a crossroads at lights on the A418; Churchill Avenue is on 17 of 21 recorded tests (s1)."
+  }
+ ],
+ "unmatched": [
+  {
+   "name": "the triple roundabouts",
+   "sources": [
+    "s3",
+    "s6",
+    "s7"
+   ],
+   "note": "Named by three separate sources (confirmed), but none says where; by s6's chapters they join Bicester Road and Buckingham Road in the town, beyond these routes' reach (not settled on the map)."
+  },
+  {
+   "name": "Bishopstone Road",
+   "sources": [
+    "s2"
+   ],
+   "note": "Not found within 6 km by Nominatim (the A418 beyond the Coldharbour Way roundabout towards Stone, by our reading)."
+  },
+  {
+   "name": "Prince Rupert Drive, Martin Dalby Way, Paradise Orchard",
+   "sources": [
+    "s2"
+   ],
+   "note": "Not found by Nominatim in a bounded search; north-west, by Berryfields (our reading). Beyond these routes."
+  }
+ ],
+ "summary": "16 roads (12 confirmed, 4 likely; 7 confirmed within reach: Smeaton Close, Brunel Road, Coldharbour Way, Bicester Road, Rabans Lane, Churchill Avenue, Oxford Road) and 9 junctions (3 named by s2, 6 by our reading of the recorded tests' roads). Two routes meeting the overlap rule look possible: one north by Rabans Lane and Bicester Road to the Haydon Road roundabout, one south down Coldharbour Way to Oxford Road and Churchill Avenue."
+}

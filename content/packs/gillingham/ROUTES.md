@@ -135,3 +135,164 @@ Adding these two to the evidence file would put one challenge on each route at a
 - Signal phases, give way markings and crossing positions are taken from the map, not surveyed.
 - The evidence file: add the Bowaters roundabout (s4, s5) and the Courteney Road roundabout by Tesco (s6, to confirm).
 - Played in the app and every paused picture screenshotted and checked; then staging and the owner's drive.
+
+## Routes 3 and 4 (December 2026)
+
+The owner's decision of 11 December 2026: two more routes per centre (`../ROUTE34_BUILD_BRIEF.md`), each a different
+drive from every route before it, to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`) and the bar for new
+routes (the owner's decision of 12 December 2026: at least 50% on confirmed or likely roads, at least 2 of 8 challenges
+at known junctions, and a varied mix rotated across the centre's routes). Both are built. (Under the first bar, 80% and 4
+of 8, route 4 was not possible: no loop that is not a repeat reached 4 named junctions.)
+
+**Evidence, assessed for these routes (11 December 2026).**
+
+- **routepov.com** (`s7`, centre page): 37 GPS traces of real tests from the centre, 5.6 to 76 miles. The page counts
+  the roads they use: Courteney Road 37 of 37, Bowater Roundabout 36, Sovereign Boulevard 28, London Road 24, Hoath Way
+  18, Maidstone Road 17, Gads Hill 16, Ito Way 16. The route pages are closed to automated reading by the site's robots
+  file and were not read.
+- **fskdriving.co.uk**: no page for this centre (FSK is a Greater Manchester school).
+- **YouTube** (`s8` to `s17`): ten test-route videos (steerclear, Chimp On Cars, SheppeyDriving, Testroute, Driving
+  Ambition Tony Wells, Driving with taz). Their pages could not be read here (YouTube answers this machine with its bot
+  check), so only titles and the search listing's chapters were recorded. steerclear's chapters name the "Bowater
+  Roundabout", the "Will Adams Roundabout" and "Hoath Way / Hoath Lane"; Driving Ambition's title "Hoath Way Roundabouts
+  Gillingham Test Centre to Hempstead"; Chimp On Cars' titles the "Tesco Roundabout" with the Bowaters roundabout;
+  Testroute's chapters open on Hoath Way and Courteney Road.
+- Recorded from these: the Bowater Roundabout and the Hoath Way / Hoath Lane roundabout (two authors each) as confirmed
+  places, the Will Adams Roundabout (one) as likely, Courteney Road and Hoath Way as confirmed roads; London Road,
+  Maidstone Road, Sovereign Boulevard and Ito Way are now confirmed. Route 3 takes Courteney Road, the Bowaters
+  roundabout, Hoath Way and its roundabout to Hempstead.
+
+**Start and finish (as routes 1 and 2).** Departure: the centre's way out, facing Courteney Road, 51.365064, 0.579945
+(facing 51.365088, 0.579513), right on to Courteney Road. Return: Courteney Road southbound from the Bowaters roundabout,
+ending at 51.367243, 0.579998, short of the roundabout by Tesco as routes 1 and 2 (the engine cannot yet drive that
+ring's exit towards the centre, "Found on the map").
+
+### Route 3: Hoath Way and Hempstead Valley (scene `gillingham-route-3`, 5.9 km)
+
+South: right out of the test centre on to Courteney Road, ahead at the roundabout by Tesco, first exit at the Bowaters roundabout (traffic lights) on to
+Hoath Way southbound, the Hoath Way roundabout's third exit towards Hempstead Road, the Hempstead Valley Drive
+mini-roundabout (second exit, ahead on Hempstead Road), Hempstead Road and Pine Grove, left at the end of Pine Grove on
+to Hempstead Valley Drive (pulling up and moving off), back up Hempstead Road over the mini-roundabout, the Hoath Way
+roundabout's first exit on to Hoath Way northbound, and the Bowaters roundabout's fourth exit (traffic lights) on to
+Courteney Road.
+Map: `content/sources/pass2/gillingham/gillingham-route-3.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Roundabout at traffic lights, left turn (first exit) | Courteney Road at the Bowaters roundabout, on to Hoath Way (51.368064, 0.580638) | Red; a pedestrian crossing the way out on to Hoath Way | Mirrors, signal left, slow down; wait at the line; on green, left mirror and a look along the crossing, go | s7: 36 of 37 tests; s8, s9, s10, s11 (known) |
+| 2 | Roundabout, right turn (third exit) | Hoath Way at the Hoath Way roundabout, towards Hempstead Road (51.359378, 0.579112) | A black car coming round from Hempstead Road, on the right | Mirrors, signal right; look right, give way; look right again, go | s8, s16 (known); Hoath Way 18 of 37 (s7) |
+| 3 | Mini-roundabout, ahead (second exit) | Hempstead Road at the Hempstead Valley Drive mini-roundabout (51.353129, 0.573739) | A green car coming along Hempstead Road, going ahead into Hempstead Valley Drive round the disc | Interior mirror, no signal; look right, give way; look right and left, go | Hempstead Road, Hempstead Valley Drive (s1); s16's "to Hempstead" |
+| 4 | Emerging, left turn | The end of Pine Grove, on to Hempstead Valley Drive (51.349385, 0.575115) | An orange car coming up Hempstead Valley Drive from the right | Mirrors, signal left; look right, give way; look right and left, go | Hempstead Valley Drive (s1) |
+| 5 | Pulling up on the left | Hempstead Valley Drive (51.351912, 0.574921) | None close | Choose the straight, clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal | s1 |
+| 6 | Moving off | Hempstead Valley Drive, from the kerb (51.351912, 0.574921) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
+| 7 | Roundabout, left turn (first exit) | Hempstead Road at the Hoath Way roundabout, on to Hoath Way (51.359223, 0.578418) | A red car coming round from Hoath Way south, on the right | Mirrors, signal left; look right, give way; look right again, go | s8, s16 (known) |
+| 8 | Roundabout at traffic lights, pedestrian crossing, right (fourth exit) | Hoath Way at the Bowaters roundabout, on to Courteney Road (51.367982, 0.579514) | Red; a pedestrian on the crossing at the line | Mirrors, signal right, slow down; wait; on green, check the crossing both ways, go | s7, s8 to s11 (known) |
+
+**Exits as on the road.** The Bowaters roundabout has five arms: from Courteney Road, Hoath Way is the first exit,
+Sovereign Boulevard the second, Twydall Lane the third and London Road the fourth; from Hoath Way, Sovereign Boulevard is
+the first, Twydall Lane the second, London Road the third and Courteney Road the fourth ("that's to the right"). The Hoath
+Way roundabout has four: from Hoath Way north, Hoath Lane is the first exit, Hoath Way south the second and the link to
+Hempstead Road the third; from that link, Hoath Way north is the first. The Hempstead Valley Drive mini-roundabout has
+three arms: Hempstead Road on is the second exit.
+
+**The mix** (rule 4): traffic lights (1, 8), large roundabouts (1, 2, 7, 8), a mini-roundabout (3), emerging left (4),
+a pedestrian crossing at the lights (8) and the pull-up and move-off pair (5, 6). Not on this route: emerging right and a
+right turn across oncoming traffic; route 1 has both. The roads south of the Hoath Way roundabout are main roads with
+side roads off them to the left on the way down; the turns back are at roundabouts.
+
+**Known junctions** (the new bar): 4 of 8 (1, 2, 7, 8). Met.
+
+**Overlap**: 86% of 5.9 km on confirmed or likely roads (Hoath Way 2.10 km, Hempstead Road 1.95, Hempstead Valley Drive
+0.53, Courteney Road 0.50). Not named: Pine Grove (0.39 km, the way round to Hempstead Valley Drive) and the Hoath Way
+roundabout's link to Hempstead Road. Met.
+
+**Different from routes 1 and 2.** Every road past the Bowaters roundabout is new: neither route 1 nor route 2 uses Hoath
+Way, the Hoath Way roundabout, Hempstead Road or Hempstead Valley Drive. Shared: Courteney Road and the Bowaters
+roundabout (every route), at new exits (route 1 takes the second from Courteney Road, route 2 goes through on London Road;
+route 3 the first, and the fourth from Hoath Way). Route 3 drives Hoath Way and Hempstead Road both ways, with different
+decisions each way: the Hoath Way roundabout's third exit going south and its first coming back, the mini-roundabout
+with a challenge going south and without one coming back.
+
+### Route 3: checker
+
+`node tools/centres/check_route.mjs gillingham-3`: 5.9 km, 86% on confirmed or likely roads, 4 of 8 at known junctions,
+spacing met; mix note: no emerging right or right turn (above).
+
+### Route 3: drives
+
+`CENTRE=gillingham ROUTES=gillingham-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed (12
+December, 834 s): the rules; the path and every actor clear of the parked cars; driven with the right answers with no
+traffic, with traffic patterns 4 and 14, and with Skip ahead. Earlier runs failed on traffic and were fixed as in
+`HOW_WE_BUILT_IT.md`.
+
+### Route 3: examiner sentences
+
+"At the roundabout, take the first exit, please.", "At the roundabout, take the third exit, please.", "At the
+mini-roundabout, take the second exit, please.", "At the end of the road, turn left, please.", "Pull up on the left at a
+convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the first exit, please.", "At
+the roundabout, take the fourth exit, that's to the right." All are said on other routes already, and each has its recorded clip in both voices.
+
+### Route 4: London Road and Woodside (scene `gillingham-route-4`, 6.9 km)
+
+East and south: right out of the test centre on to Courteney Road, ahead at the roundabout by Tesco, right (fourth exit)
+at the Bowaters roundabout's lights on to London Road, east over its signal crossing to Rainham, right at the Rainham
+lights into Maidstone Road, south over its mini-roundabouts, right at the Woodside mini-roundabout, Woodside and its zebra,
+north up Hoath Lane (pulling up and moving off), the Hoath Way roundabout's third exit on to Hoath Way north, and the
+Bowaters roundabout's fourth exit back on to Courteney Road.
+Map: `content/sources/pass2/gillingham/gillingham-route-4.png`.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Roundabout at traffic lights, right turn (fourth exit) | Courteney Road at the Bowaters roundabout, on to London Road (51.368067, 0.580632) | Red; a pedestrian crossing in front at the line | Mirrors, signal right, slow down; wait; on green, check the crossing both ways, go | s7: 36 of 37 tests; s8 to s11 (known) |
+| 2 | Pedestrian crossing (traffic lights) | London Road, the signal crossing short of Marshall Road (51.367924, 0.585594) | Red; a pedestrian crossing from the left | Interior mirror, slow down; wait; on green, check both ways, go | London Road (s1, s7 24 of 37) |
+| 3 | Traffic lights, right turn across oncoming traffic | London Road at the Rainham lights, into Maidstone Road (51.365006, 0.602921) | Green; a grey car coming along High Street opposite, going ahead | Mirrors, signal right, position; wait in the junction; look into Maidstone Road, go | London Road, Maidstone Road (s1, s7) |
+| 4 | Mini-roundabout, right turn | Maidstone Road at the Woodside mini-roundabout, into Woodside (51.352452, 0.590822) | A green car coming out of Woodside on the right, signalling right round the disc | Mirrors, signal right; look right, give way; look right again, go | Maidstone Road (s1, s7 17 of 37) |
+| 5 | Zebra crossing | Woodside (51.352656, 0.586429) | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go | the map only |
+| 6 | Pulling up on the left | Hoath Lane (51.355196, 0.579688) | None close | Choose a place clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal | Hoath Lane (s1) |
+| 7 | Moving off | Hoath Lane, from the kerb (51.355196, 0.579688) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
+| 8 | Roundabout, right turn (third exit) | Hoath Lane at the Hoath Way roundabout, on to Hoath Way north (51.358961, 0.579448) | A black car coming round from Hoath Way (north), on the right | Mirrors, signal right; look right, give way; look right again, go | s8, s16 (known) |
+
+**Exits as on the road.** The Bowaters roundabout from Courteney Road: Hoath Way first, Sovereign Boulevard second,
+Twydall Lane third, London Road fourth ("that's to the right"). The Rainham lights: Maidstone Road to the right, High
+Street ahead. The Woodside mini-roundabout has three arms: from Maidstone Road north, Maidstone Road south is the first
+exit and Woodside, to the right, the second ("turn right"). The Hoath Way roundabout from Hoath Lane: Hoath Way south
+first, the link to Hempstead Road second, Hoath Way north third. Maidstone Road's other mini-roundabouts (by Kenilworth
+Drive and Deanwood Drive) and the one where Hoath Lane meets Courteney Road are driven through without a challenge.
+
+**The mix** (rule 4, rotated): traffic lights (1, 2, 3), a right turn across oncoming traffic (3), large roundabouts (1,
+8), a mini-roundabout (4), pedestrian crossings (2, at lights; 5, a zebra) and the pull-up and move-off pair (6, 7). Not
+on this route: emerging left and right; routes 1 to 3 have them.
+
+**Known junctions**: 2 of 8 (1, 8). Met.
+
+**Overlap**: 81% of 6.9 km on confirmed or likely roads (Maidstone Road 1.69 km, London Road 1.62, Hoath Way 1.03, Hoath
+Lane 0.73, Courteney Road 0.50, the Bowaters ring 0.37). Not named: Woodside (0.71 km) and the Hoath Way roundabout's
+link. Met.
+
+**Different from routes 1 to 3.** New roads: London Road east of Pump Lane, Rainham, Maidstone Road, Woodside and Hoath
+Lane. Shared: Courteney Road and the Bowaters roundabout (every route), at a new exit (the fourth, from Courteney Road);
+London Road eastbound from the Bowaters roundabout to Pump Lane, which route 2 drives westbound to finish (opposite
+directions; route 2's crossing challenge is by the roundabout, route 4's 300 m east): route 4 does not repeat route 2's
+London Road westbound finish. **One stretch is repeated in the same direction**: Hoath Way north from the Hoath Way
+roundabout and the Bowaters roundabout's fourth exit on to Courteney Road (1.3 km) are route 3's way home too; route 4
+has no decision on them. The loop cannot come back otherwise: the scene's plan will not take the Hoath Way roundabout all
+the way round back to Hoath Lane, and without the roundabout the route has only one named junction.
+
+### Route 4: checker
+
+`node tools/centres/check_route.mjs gillingham-4`: 6.9 km, 81% on confirmed or likely roads, 2 of 8 at known junctions,
+spacing met; mix note: no emerging left or right (above).
+
+### Route 4: drives
+
+`CENTRE=gillingham ROUTES=gillingham-4 npx vitest run tests/unit/decisionDrive.centre.test.ts` (13 December 2026): all
+6 pass at the first run, 13 minutes (the authoring rules, the way clear of parked cars, and the drives without traffic,
+with traffic patterns 4 and 14, and with Skip ahead). Without traffic: a pass with no faults, every pause as depicted,
+nothing hit, nothing off the road, no red light run, back at the centre.
+
+### Route 4: examiner sentences
+
+"At the roundabout, take the fourth exit, that's to the right.", "Follow the road ahead, please.", "At the traffic
+lights, turn right, please.", "At the mini-roundabout, turn right, please.", "Follow the road ahead, please.", "Pull up on
+the left at a convenient place, please.", "Move off when you're ready, please.", "At the roundabout, take the third exit,
+please." All are said on other routes already, and each has its recorded clip in both voices.

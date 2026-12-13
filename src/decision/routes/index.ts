@@ -2,8 +2,12 @@ import type {DecisionRoute} from '../route';
 import {withOwnerRules} from '../ownerRules';
 import {BRENTWOOD_ROUTE_1} from './brentwoodRoute1';
 import {BRENTWOOD_ROUTE_2} from './brentwoodRoute2';
+import {BRENTWOOD_ROUTE_3} from './brentwoodRoute3';
+import {BRENTWOOD_ROUTE_4} from './brentwoodRoute4';
 import {CHELMSFORD_ROUTE_1} from './chelmsfordRoute1';
 import {CHELMSFORD_ROUTE_2} from './chelmsfordRoute2';
+import {CHELMSFORD_ROUTE_3} from './chelmsfordRoute3';
+import {CHELMSFORD_ROUTE_4} from './chelmsfordRoute4';
 import {SALISBURY_ROUTE_1} from './salisburyRoute1';
 import {SALISBURY_ROUTE_2} from './salisburyRoute2';
 import {MORDEN_ROUTE_1} from './mordenRoute1';
@@ -18,8 +22,12 @@ import {LOUGHBOROUGH_ROUTE_1} from './loughboroughRoute1';
 import {LOUGHBOROUGH_ROUTE_2} from './loughboroughRoute2';
 import {GILLINGHAM_ROUTE_1} from './gillinghamRoute1';
 import {GILLINGHAM_ROUTE_2} from './gillinghamRoute2';
+import {GILLINGHAM_ROUTE_3} from './gillinghamRoute3';
+import {GILLINGHAM_ROUTE_4} from './gillinghamRoute4';
 import {GRANTHAM_ROUTE_1} from './granthamRoute1';
 import {GRANTHAM_ROUTE_2} from './granthamRoute2';
+import {GRANTHAM_ROUTE_3} from './granthamRoute3';
+import {GRANTHAM_ROUTE_4} from './granthamRoute4';
 import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
 import {TOTTENHAM_ROUTE_2} from './tottenhamRoute2';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
@@ -28,6 +36,8 @@ import {CHESTERFIELD_ROUTE_1} from './chesterfieldRoute1';
 import {CHESTERFIELD_ROUTE_2} from './chesterfieldRoute2';
 import {GARRETTS_GREEN_ROUTE_1} from './garrettsGreenRoute1';
 import {GARRETTS_GREEN_ROUTE_2} from './garrettsGreenRoute2';
+import {GARRETTS_GREEN_ROUTE_3} from './garrettsGreenRoute3';
+import {GARRETTS_GREEN_ROUTE_4} from './garrettsGreenRoute4';
 import {PEMBROKE_DOCK_ROUTE_1} from './pembrokeDockRoute1';
 import {PEMBROKE_DOCK_ROUTE_2} from './pembrokeDockRoute2';
 import {SOUTH_YARDLEY_ROUTE_1} from './southYardleyRoute1';
@@ -38,6 +48,8 @@ import {KETTERING_ROUTE_1} from './ketteringRoute1';
 import {KETTERING_ROUTE_2} from './ketteringRoute2';
 import {CARDIFF_LLANISHEN_ROUTE_1} from './cardiffLlanishenRoute1';
 import {CARDIFF_LLANISHEN_ROUTE_2} from './cardiffLlanishenRoute2';
+import {CARDIFF_LLANISHEN_ROUTE_3} from './cardiffLlanishenRoute3';
+import {CARDIFF_LLANISHEN_ROUTE_4} from './cardiffLlanishenRoute4';
 import {UPTON_ROUTE_1} from './uptonRoute1';
 import {UPTON_ROUTE_2} from './uptonRoute2';
 import {BLETCHLEY_ROUTE_1} from './bletchleyRoute1';
@@ -77,27 +89,43 @@ import {TOLWORTH_ROUTE_1} from './tolworthRoute1';
 import {TOLWORTH_ROUTE_2} from './tolworthRoute2';
 import {CHADDERTON_ROUTE_1} from './chaddertonRoute1';
 import {CHADDERTON_ROUTE_2} from './chaddertonRoute2';
+import {LEICESTER_WIGSTON_ROUTE_1} from './leicesterWigstonRoute1';
+import {LEICESTER_WIGSTON_ROUTE_2} from './leicesterWigstonRoute2';
+import {HULL_ROUTE_1} from './hullRoute1';
+import {HULL_ROUTE_2} from './hullRoute2';
+import {BEDFORD_ROUTE_1} from './bedfordRoute1';
+import {BEDFORD_ROUTE_2} from './bedfordRoute2';
+import {AYLESBURY_ROUTE_1} from './aylesburyRoute1';
+import {AYLESBURY_ROUTE_2} from './aylesburyRoute2';
+import {FARNBOROUGH_ROUTE_1} from './farnboroughRoute1';
+import {FARNBOROUGH_ROUTE_2} from './farnboroughRoute2';
+import {ST_HELENS_ROUTE_1} from './stHelensRoute1';
+import {ST_HELENS_ROUTE_2} from './stHelensRoute2';
+import {CHICHESTER_ROUTE_1} from './chichesterRoute1';
+import {CHICHESTER_ROUTE_2} from './chichesterRoute2';
+import {KINGS_LYNN_ROUTE_1} from './kingsLynnRoute1';
+import {KINGS_LYNN_ROUTE_2} from './kingsLynnRoute2';
 
 /** The decision mock test routes, as offered on the home screen. */
-export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,
-  CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,
+export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
+  CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,CHELMSFORD_ROUTE_3,CHELMSFORD_ROUTE_4,
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,
   MORDEN_ROUTE_1,MORDEN_ROUTE_2,
   SHEFFIELD_MIDDLEWOOD_ROUTE_1,SHEFFIELD_MIDDLEWOOD_ROUTE_2,
   LOUGHBOROUGH_ROUTE_1,LOUGHBOROUGH_ROUTE_2,
   ISLEWORTH_ROUTE_1,ISLEWORTH_ROUTE_2,
-  GILLINGHAM_ROUTE_1,GILLINGHAM_ROUTE_2,
+  GILLINGHAM_ROUTE_1,GILLINGHAM_ROUTE_2,GILLINGHAM_ROUTE_3,GILLINGHAM_ROUTE_4,
   HENDON_ROUTE_1,HENDON_ROUTE_2,
-  GRANTHAM_ROUTE_1,GRANTHAM_ROUTE_2,
+  GRANTHAM_ROUTE_1,GRANTHAM_ROUTE_2,GRANTHAM_ROUTE_3,GRANTHAM_ROUTE_4,
   CHESTERFIELD_ROUTE_1,CHESTERFIELD_ROUTE_2,
   ENFIELD_ROUTE_1,ENFIELD_ROUTE_2,
-  GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,
+  GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,GARRETTS_GREEN_ROUTE_3,GARRETTS_GREEN_ROUTE_4,
   TOTTENHAM_ROUTE_1,TOTTENHAM_ROUTE_2,
   PEMBROKE_DOCK_ROUTE_1,PEMBROKE_DOCK_ROUTE_2,
   SOUTH_YARDLEY_ROUTE_1,SOUTH_YARDLEY_ROUTE_2,
   WOOD_GREEN_ROUTE_1,WOOD_GREEN_ROUTE_2,
   KETTERING_ROUTE_1,KETTERING_ROUTE_2,
-  CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,
+  CARDIFF_LLANISHEN_ROUTE_1,CARDIFF_LLANISHEN_ROUTE_2,CARDIFF_LLANISHEN_ROUTE_3,CARDIFF_LLANISHEN_ROUTE_4,
   UPTON_ROUTE_1,UPTON_ROUTE_2,
   BLETCHLEY_ROUTE_1,BLETCHLEY_ROUTE_2,
   CHERTSEY_ROUTE_1,CHERTSEY_ROUTE_2,
@@ -117,4 +145,11 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   WORKSOP_ROUTE_1,WORKSOP_ROUTE_2,
   STAFFORD_ROUTE_1,STAFFORD_ROUTE_2,
   TOLWORTH_ROUTE_1,TOLWORTH_ROUTE_2,
-  CHADDERTON_ROUTE_1,CHADDERTON_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
+  CHADDERTON_ROUTE_1,CHADDERTON_ROUTE_2,
+  LEICESTER_WIGSTON_ROUTE_1,LEICESTER_WIGSTON_ROUTE_2,
+  HULL_ROUTE_1,HULL_ROUTE_2,
+  BEDFORD_ROUTE_1,BEDFORD_ROUTE_2,
+  AYLESBURY_ROUTE_1,AYLESBURY_ROUTE_2,
+  FARNBOROUGH_ROUTE_1,FARNBOROUGH_ROUTE_2,ST_HELENS_ROUTE_1,ST_HELENS_ROUTE_2,
+  CHICHESTER_ROUTE_1,CHICHESTER_ROUTE_2,
+  KINGS_LYNN_ROUTE_1,KINGS_LYNN_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
