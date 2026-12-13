@@ -54,7 +54,9 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Bridge Road, the Odeon Roundabout, Parkway west, New London Road, Writtle Road, Waterhouse Lane and Cromar Way.
   through:pts([[-773,-8],[-680,-165],[-528,-344],[-232,-548],[-180,-461],[-225,-317],[116,-240],[146,-367],[205,-486],[418,-505],[776,-448],[884,-339],[805,-159],[710,-55],[677,160],[620,314],[480,260],[315,165],[120,305],[-125,511],[-380,783],[-1047,674],[-1025,520],[-980,320],[-816,284],[-639,381]]),
   // Pulled in to the kerb on Rainsford Lane (room for the cyclist to pass); 0.8 m right on Parkway past Coval Lane (with traffic, the car closed to 0.2 m on a cyclist at the kerb there); 1 m right out of the Victoria Road mini-roundabout (as planned, the line passed 0.9 m from the speed limit post on the corner); and 0.8 m out from the Odeon Roundabout's island (as planned, the line in the right-hand lane ran over the chevron posts on the island's edge).
-  shifts:[{from:p(-500.9,-387.6),to:p(-484.3,-410.1),left:.5},{from:p(-217.4,-308.1),to:p(-163.5,-256.5),left:-0.8},{from:p(120.9,-385.4),to:p(127.8,-397.9),left:-1},{from:p(615.6,311.6),to:p(583.4,365.6),left:0.8}],
+  // 1 m left on Victoria Road South at the Market Road split, where its two-way stretch is 7.5 m long (with traffic,
+  // the car's line there kept too near the middle for cars coming the other way).
+  shifts:[{from:p(113.6,-194),to:p(115,-207),left:1},{from:p(-500.9,-387.6),to:p(-484.3,-410.1),left:.5},{from:p(-217.4,-308.1),to:p(-163.5,-256.5),left:-0.8},{from:p(120.9,-385.4),to:p(127.8,-397.9),left:-1},{from:p(615.6,311.6),to:p(583.4,365.6),left:0.8}],
   actors:[
     // On the crossing on Waterhouse Lane south of Beeches Road, from the pavement on the car's left across to the far one.
     {id:'waterhouse-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-774.6,-16.2],[-772.2,-14.8],[-769.9,-13.5],[-767.6,-12.2],[-765.2,-10.8]])},
