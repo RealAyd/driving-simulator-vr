@@ -61,7 +61,7 @@ describe('vehicle sets',()=>{
     }
   });
 
-  it('?cars=traffic: the Traffic Cars pack with the two Batch B picks (licensed files, never in the repository); the learner keeps the Peugeot 208',()=>{
+  it('the Traffic Cars pack (the default in the app) with the two Batch B picks (licensed files, in the private repository only); the learner keeps the Peugeot 208',()=>{
     useVehicleSet('traffic');
     const ids=[...roadUserCarModels().map(m=>m.id),...kerbCarModels(),...driveCarModels()];
     expect(ids.every(id=>id.startsWith('tc-')||id.startsWith('batch-b-'))).toBe(true);

@@ -56,7 +56,7 @@ test('G14: Brentwood scenery is dressed from every view with cleared assets; the
   const perf=await read(page,'perf()');
   const sum=(f:(u:string)=>boolean)=>downloads.filter(d=>f(d.url)).reduce((n,d)=>n+d.bytes,0);
   const loaded={total:sum(()=>true),models:sum(u=>u.endsWith('.glb'))};
-  expect(downloads.filter(d=>d.url.includes('/licensed/'))).toEqual([]);
+  expect(downloads.filter(d=>d.url.includes('/licensed/')&&!d.url.includes('/licensed/trafficcars/'))).toEqual([]);
   testInfo.annotations.push({type:'scene cost (software rendering, not an iPhone)',description:JSON.stringify({stats,perf,loaded})});
   console.log('SCENE',JSON.stringify({scenery,stats,perf,loaded}));
   expect(errors).toEqual([]);

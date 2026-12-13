@@ -358,7 +358,7 @@
       "title": "Traffic Cars",
       "author": "Netminds (Unity Asset Store)",
       "source": "https://assetstore.unity.com/ (Traffic Cars v1.11, 17 cars), bought by the owner 2026-12-13; the source package is not stored in this repository",
-      "licence": "Unity Asset Store End User Licence Agreement (Standard Asset Store EULA): use inside finished products; the model files themselves may not be shared or redistributed (so never committed to this public repository)",
+      "licence": "Unity Asset Store End User Licence Agreement (Standard Asset Store EULA): use inside finished products; the model files themselves may not be shared or redistributed (committed only while both repositories are private; never to a public repository)",
       "licenceUrl": "https://unity.com/legal/licenses/unity-asset-store-eula",
       "redistributionAllowed": false,
       "attributionRequired": false,
@@ -1979,7 +1979,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 01/TRAFFIC_01.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -1996,7 +1996,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 01/TRAFFIC_01.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2013,7 +2013,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 02/TRAFFIC_02.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2030,7 +2030,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 02/TRAFFIC_02.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2047,7 +2047,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 05/TRAFFIC_05.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2064,7 +2064,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 05/TRAFFIC_05.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2081,7 +2081,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 06/TRAFFIC_06.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2098,7 +2098,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 06/TRAFFIC_06.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2115,7 +2115,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 08/TRAFFIC_08.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2132,7 +2132,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 08/TRAFFIC_08.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2149,7 +2149,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 10/TRAFFIC_10.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2166,7 +2166,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 10/TRAFFIC_10.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2183,7 +2183,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 12/TRAFFIC_12.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2200,7 +2200,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 12/TRAFFIC_12.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2217,7 +2217,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 13/TRAFFIC_13.fbx",
-      "use": "Traffic and parked cars in the ?cars=traffic test set only",
+      "use": "Traffic and parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels turn (one turn per clip); texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed"
@@ -2234,7 +2234,7 @@
       "storage": "private",
       "pack": "netminds-traffic-cars",
       "sourceFile": "Traffic Car 13/TRAFFIC_13.fbx",
-      "use": "Parked cars in the ?cars=traffic test set only",
+      "use": "Parked cars in the default car set",
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed"

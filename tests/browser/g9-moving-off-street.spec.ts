@@ -55,7 +55,7 @@ test('G9: the Moving off street is dressed from every view; parked cars and scen
   const sum=(f:(u:string)=>boolean)=>downloads.filter(d=>f(d.url)).reduce((n,d)=>n+d.bytes,0);
   const loaded={total:sum(()=>true),models:sum(u=>u.endsWith('.glb')),scripts:sum(u=>u.endsWith('.js')),glb:downloads.filter(d=>d.url.endsWith('.glb')).map(d=>`${d.url.split('/').pop()} ${d.bytes}`)};
   // No private (licensed) files are requested by the public configuration.
-  expect(downloads.filter(d=>d.url.includes('/licensed/'))).toEqual([]);
+  expect(downloads.filter(d=>d.url.includes('/licensed/')&&!d.url.includes('/licensed/trafficcars/'))).toEqual([]);
   testInfo.annotations.push({type:'scene cost (software rendering in CI, not an iPhone)',description:JSON.stringify({...stats,perf,loaded})});
   console.log('SCENE',JSON.stringify({scenery,stats,perf,loaded}));
   expect(errors).toEqual([]);

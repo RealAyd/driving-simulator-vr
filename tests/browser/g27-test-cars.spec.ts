@@ -1,7 +1,7 @@
 import {expect,test,type Page} from '@playwright/test';
 import {pick} from './home';
 
-// The car set by default: the earlier set, the good-looking cars (hatchback, saloon, large saloon), and the learner's
+// The car set by default: the Traffic Cars pack with two of the earlier set's cars, and the learner's
 // Peugeot 208 (CC BY, credited); ?cars=mixed adds the new pack's Peugeot 208 and pickup (CC BY, credited on screen).
 test.use({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
@@ -15,7 +15,7 @@ const startGoodmayes=async(page:Page,url:string)=>{
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
 };
 
-test('G27: the default cars (the earlier set) load and drive, with no new-pack credit; ?cars=mixed adds the Peugeot 208 and pickup, credited',async({page},testInfo)=>{
+test('G27: the default cars (the Traffic Cars pack) load and drive, with no new-pack credit; ?cars=mixed adds the Peugeot 208 and pickup, credited',async({page},testInfo)=>{
   test.setTimeout(600_000);
   const errors:string[]=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -23,6 +23,7 @@ test('G27: the default cars (the earlier set) load and drive, with no new-pack c
   await startGoodmayes(page,'./');
   await expect.poll(async()=>(await read(page,'scenery()')).carModels.length,{timeout:60_000}).toBeGreaterThan(2);
   expect((await read(page,'scenery()')).carModels.some((id:string)=>id.startsWith('v2-'))).toBe(false);
+  expect((await read(page,'scenery()')).carModels.some((id:string)=>id.startsWith('tc-'))).toBe(true);
   // The learner drives the Peugeot 208 (its author credited); the pack's other cars are not used.
   await expect(page.locator('#hud-credit')).toContainText('cars: muha692 (Sketchfab, CC BY 4.0)');
   await expect(page.locator('#hud-credit')).not.toContainText('Comrade1280');

@@ -287,8 +287,8 @@ export async function boot():Promise<void>{
   // Inside the Practical app: nothing sold, no VR offered (the page is marked for its styles).
   inApp();
   hud.showOnly('loading');
-  // The earlier set (the good-looking cars); ?cars=mixed: with the new Peugeot 208 and pickup; ?cars=new: the new pack; ?cars=kenney: the Kenney Car Kit; ?cars=pack20: the 20-vehicle pack; ?cars=traffic: the Traffic Cars pack. Before any street is laid out.
-  {const cars=new URLSearchParams(location.search).get('cars');useVehicleSet(cars==='mixed'?'mixed':cars==='new'?'new':cars==='kenney'?'kenney':cars==='pack20'?'pack20':cars==='traffic'?'traffic':'current')}
+  // The Traffic Cars pack by default; ?cars=current: the earlier set; ?cars=mixed: with the new Peugeot 208 and pickup; ?cars=new: the new pack; ?cars=kenney: the Kenney Car Kit; ?cars=pack20: the 20-vehicle pack; ?cars=traffic: the Traffic Cars pack. Before any street is laid out.
+  {const cars=new URLSearchParams(location.search).get('cars');useVehicleSet(cars==='mixed'?'mixed':cars==='new'?'new':cars==='kenney'?'kenney':cars==='pack20'?'pack20':cars==='current'?'current':'traffic')}
   // A page from before an update: reload for the current version (not during a drive).
   reloadWhenStale(()=>session.state==='running');
   // Every failure is shown on screen rather than leaving a blank canvas.
