@@ -276,7 +276,10 @@ spacing met; notes: no mini-roundabout, no emerging left (above).
 
 ### Drives
 
-*Pending: the headless drive (`CENTRE=durham ROUTES=durham-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`) has not finished yet; its result goes here.*
+`CENTRE=durham ROUTES=durham-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed (13 December, run
+in parts): the rules; the path and every actor clear of the parked cars; driven with the right answers with no traffic
+(561 s), with traffic patterns 4 (1015 s; closest 0.44 m, longest stand 30.1 s) and 14 (1004 s; closest 0.45 m, longest
+stand 30.1 s), and with Skip ahead (6 skips).
 
 ### Examiner sentences
 
