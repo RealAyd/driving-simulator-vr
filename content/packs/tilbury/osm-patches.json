@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 721673718,
+  "k": "name",
+  "v": "Marshfoot Road",
+  "why": "The 20 m two-way link (trunk_link, unnamed on the map) between Marshfoot Road's link road from the small roundabout at the A1089 junction (way 4360465) and the A1089's southbound slip road on (way 721673717). Unnamed and this short, the planner takes it for a stub and will not drive it, so nothing could leave Marshfoot Road for Dock Approach Road southbound, the way the recorded tests go (Marshfoot Road 8 of 9, Dock Approach Road 9 of 9). Named as the road it continues."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 4360465,
+  "k": "name",
+  "v": "Marshfoot Road",
+  "why": "Marshfoot Road's link road west from the small roundabout at the A1089 junction to the slip roads (trunk_link, unnamed on the map), named with the 20 m piece after it (way 721673718) as the road it continues, so the street plate and the examiner's words are Marshfoot Road's."
+ }
+]
