@@ -972,5 +972,48 @@
    "peasley-roundabout",
    "parr-lights"
   ]
+ },
+ "chichester-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "portfield-roundabout",
+   "resort-roundabout",
+   "westhampnett-roundabout",
+   "portfield-third-exit"
+  ]
+ },
+ "chichester-2": {
+  "share": 0.86,
+  "known": 4,
+  "challenges": [
+   "portfield-roundabout",
+   "st-james-mini",
+   "oving-mini",
+   "oving-lights"
+  ]
+ },
+ "kings-lynn-1": {
+  "share": 0.97,
+  "known": 6,
+  "challenges": [
+   "jubilee-roundabout",
+   "gayton-roundabout",
+   "elvington-mini",
+   "tennyson-lights",
+   "goodwins-mini",
+   "south-gates-roundabout"
+  ]
+ },
+ "kings-lynn-2": {
+  "share": 0.95,
+  "known": 5,
+  "challenges": [
+   "hansa-lights",
+   "goodwins-mini",
+   "elvington-mini",
+   "qe-roundabout",
+   "jubilee-roundabout"
+  ]
  }
 }
