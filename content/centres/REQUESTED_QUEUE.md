@@ -44,8 +44,8 @@ Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the 
 | 12 | Guildford | 1 | 0 | 7 | 5032 | building (11 December) |
 | 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
 | 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
-| 15 | Tilbury | 1 | 0 | 6 | 4185 | building (11 December) |
-| 16 | Wolverhampton | 1 | 0 | 5 | 11719 | building (11 December) |
+| 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
+| 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
 | 17 | Knaresborough | 1 | 0 | 5 | 5305 | built (13 December) |
 | 18 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
 | 19 | Swindon | 1 | 0 | 3.5 | 9470 | building (11 December) |

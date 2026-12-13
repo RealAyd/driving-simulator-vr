@@ -262,20 +262,42 @@
   ]
  },
  "enfield-innova-1": {
-  "share": 0.8,
-  "known": 3,
+  "share": 0.93,
+  "known": 4,
   "challenges": [
+   "leave-test-centre",
    "ordnance-lights",
    "mandeville-emerge",
    "mollison-roundabout"
   ]
  },
  "enfield-innova-2": {
-  "share": 0.72,
-  "known": 2,
+  "share": 0.8,
+  "known": 3,
   "challenges": [
+   "leave-test-centre",
    "bullsmoor-lights",
    "monarchs-roundabout"
+  ]
+ },
+ "enfield-innova-3": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "bullsmoor-lights",
+   "hertford-mini",
+   "solar-roundabout"
+  ]
+ },
+ "enfield-innova-4": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "goldsdown-mini",
+   "carterhatch-mini",
+   "ordnance-lights"
   ]
  },
  "birmingham-garretts-green-1": {
@@ -587,39 +609,55 @@
   ]
  },
  "derby-alvaston-1": {
-  "share": 0.65,
-  "known": 2,
+  "share": 0.78,
+  "known": 3,
   "challenges": [
+   "leave-test-centre",
    "raynesway-roundabout",
    "shardlow-crossing"
   ]
  },
  "derby-alvaston-2": {
-  "share": 0.56,
-  "known": 3,
+  "share": 0.69,
+  "known": 4,
   "challenges": [
+   "leave-test-centre",
    "raynesway-island",
    "coleman-lights",
    "blue-peter-crossing"
   ]
  },
  "durham-1": {
-  "share": 0.78,
-  "known": 3,
+  "share": 0.94,
+  "known": 5,
   "challenges": [
+   "leave-test-centre",
+   "a690-emerge",
    "langley-crossing",
    "sawmill-emerge",
    "browney-turn"
   ]
  },
  "durham-2": {
-  "share": 0.83,
-  "known": 4,
+  "share": 0.99,
+  "known": 6,
   "challenges": [
+   "leave-test-centre",
    "browney-roundabout",
    "cock-roundabout",
    "lowes-barn-lights",
-   "stone-roundabout"
+   "stone-roundabout",
+   "whitfield-left"
+  ]
+ },
+ "durham-3": {
+  "share": 0.94,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "stone-bridge-roundabout",
+   "nevilles-cross-crossing",
+   "cock-roundabout"
   ]
  },
  "herne-bay-1": {
@@ -1014,6 +1052,53 @@
    "elvington-mini",
    "qe-roundabout",
    "jubilee-roundabout"
+  ]
+ },
+ "tilbury-1": {
+  "share": 0.92,
+  "known": 7,
+  "challenges": [
+   "dock-road-move-off",
+   "calcutta-mini",
+   "st-chads-lights",
+   "st-chads-mini",
+   "chadwell-hill-roundabout",
+   "thurrock-park-way-roundabout",
+   "russell-mini"
+  ]
+ },
+ "tilbury-2": {
+  "share": 0.87,
+  "known": 5,
+  "challenges": [
+   "dock-road-move-off",
+   "thurrock-park-way-roundabout",
+   "chadwell-hill-roundabout",
+   "st-chads-mini",
+   "st-chads-lights"
+  ]
+ },
+ "wolverhampton-1": {
+  "share": 0.93,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "rookery-lights",
+   "coseley-roundabout",
+   "bilston-roundabout",
+   "millfields-crossing",
+   "manor-road-lights"
+  ]
+ },
+ "wolverhampton-2": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "parkfield-lights",
+   "birmingham-new-road-lights",
+   "walton-lights",
+   "rookery-lights"
   ]
  },
  "knaresborough-1": {

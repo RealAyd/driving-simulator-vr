@@ -1,0 +1,579 @@
+{
+ "centre": "Tilbury",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.4643,
+  "lon": 0.35142
+ },
+ "address_checked": "2026-12-11 (gov.uk); site checked the same day on OpenStreetMap and satellite imagery",
+ "address": "Montana House, Russell Road, Tilbury RM18 7AE",
+ "address_note": "gov.uk's Find a driving test centre (searched for RM18 7AE on 11 December 2026) lists Tilbury at Montana House, Russell Road, Tilbury RM18 7AE, for car, ADI part 2 and ADI part 3 tests, with a map pin at 51.464037, 0.350988. postcodes.io puts RM18 7AE at 51.4643, 0.351418, the position given: matches. gov.uk's pin falls on the railway sidings south-west of Dock Road, 40 m from the postcode point, so it is not used. The Thurrock Gazette's report of the centre's opening (s5) puts it on the corner of Dock Road and Russell Road, with a small car park that leads out on to the mini-roundabout on Dock Road. On OpenStreetMap the mini-roundabout is node 253655819 (Dock Road and Russell Road); the building is not named on the map. On satellite imagery (Esri World Imagery, viewed, not kept) the postcode point falls on the building on the south-east corner of the junction, with a paved forecourt and yard between it and Dock Road, opening on to Dock Road 20 to 40 m south-east of the mini-roundabout; a service way (727664437) runs from that frontage behind the houses to Church Road, and is not joined to Dock Road on the map. The old route lists (s4) leave 'DTC right, Dock Rd, 2 x roundabouts ahead' or 'DTC left, Dock Rd, roundabout ahead, Calcutta Rd', and come back 'Dock Rd, roundabout ahead, left, DTC': the way in and out is on Dock Road south-east of the mini-roundabout, on its north-east side. Departure (to confirm on site): the forecourt's way on to Dock Road, about 51.46405, 0.35150, left (south-east) towards Calcutta Road or right (north-west) through the mini-roundabout. Return: the same way in, left off Dock Road just past the mini-roundabout. The forecourt's way out is not on the map, so the routes start and finish on Dock Road at the kerb beside it (content/packs/tilbury/ROUTES.md). No street-level imagery or instructor footage could be viewed here: which gate tests use is to confirm on site.",
+ "moved_note": "Not moved. Pass 1 noted one page saying Tilbury learners test at Basildon: that is a different centre (Paycocke Road, SS14 3JS, also on gov.uk's list). The Tilbury centre opened at Dock Road and Russell Road in June 2005 (s5), replacing the old Whitehall Lane centre in Grays, and gov.uk, routepov.com, drivingtesttips.biz and Drive Johnson's all give Montana House, Russell Road, RM18 7AE. The published route lists (s4) start and finish at this site ('DTC', Dock Rd, the roundabout outside), so they postdate the move and count for leaving and returning too.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Tilbury driving test route youtube\"",
+  "\"Tilbury driving test centre Russell Road tips Dock Road Marshfoot Road roundabout\"",
+  "YouTube search pages: 'tilbury driving test route', '... marshfoot road', '... dock road roundabout', '... daneholes roundabout', '... chadwell st mary'",
+  "owner's standard sources (11 December 2026): routepov.com/centres/tilbury, fskdriving.co.uk/test-routes/tilbury"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Montana House, Russell Road, RM18 7AE. Names no route.",
+   "names": [
+    "Russell Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/tilbury",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Nine GPS traces recorded on real tests from the centre (5.8 to 12 miles, 15 to 31 minutes). The centre page counts the roads they use: Calcutta Road 9 of 9, Dock Approach Road 9, Dock Road 9, Marshfoot Road 8, Daneholes Roundabout 6, Wood View 6, Chadwell Hill 5, St Chad's Road 5. The individual route pages (/routes/) are closed to automated reading by the site's robots file and were not read; the counts are from the centre page only.",
+   "names": [
+    "Calcutta Road",
+    "Dock Approach Road",
+    "Dock Road",
+    "Marshfoot Road",
+    "Daneholes Roundabout",
+    "Wood View",
+    "Chadwell Hill",
+    "St Chad's Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "video",
+   "author": "Automatic driving lessons (an instructor's YouTube channel: test recordings with voice-over and short junction clips)",
+   "url": "https://www.youtube.com/results?search_query=tilbury+driving+test+route",
+   "published": "1 to 4 years ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and the transcript lines YouTube shows on its search pages, read 11 December 2026; the videos themselves could not be watched here (YouTube answers this machine's video pages with its bot check), so there are no timestamps. Videos: 'Tilbury driving test routes (Real test recording) with voiceover' (RmOMUQu6kjU, 38:51, 1 year ago: the examiner asks for pull-ups several times; coming up to the St Chad's mini-roundabout), 'Tilbury driving test routes (blackshots, orsett' (-JWGznAkFfk, 20:13, 3 years: turning right out of the test centre, then a roundabout, second exit, straight on), 'Tilbury driving test route (Chadwell hill crossroad turning right via river view)' (qk3MABvl_6E, 2:41, 4 years), 'Tilbury driving test routes (Orsett round about 4th exit towards Chadwell st Mary via A13)' (MbojWw5oSJU, 1:32, 4 years: the slip road up to the Orsett roundabout), 'Tilbury driving test route (orsett round about 5th exit towards orsett hospital via A13)' (auiCPbxB_ZY, 2:11, 4 years: three lanes on the roundabout), 'Tilbury driving test route (Stiffords clay road roundabout 4th exit towards tilbury A13)' (n-O-wY7MimE, 2:17, 4 years), 'Tilbury Driving Test Route (Treacle Mine Roundabout 3rd Exit)' (wAp9bXCsj-s) and '(Approaching Treacle Mine Via Long Lane Taking 4th Exit)' (fJ8Vo4cfMfI), 4 years; and full test recordings without roads in their titles (Q0cUb0xnK_8, 0y-7EL7QRsI, 2bY2m9quW8I, vAVTjQ5sRHw, IU8-EjGT7J0: a zebra crossing by a car park, parked cars).",
+   "names": [
+    "St Chad's mini-roundabout",
+    "Chadwell Hill crossroads",
+    "River View",
+    "Orsett roundabout",
+    "A13",
+    "Stifford Clays Road roundabout",
+    "Treacle Mine roundabout",
+    "Long Lane",
+    "roundabout outside the test centre, second exit"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Other YouTube channels (instructors' mock tests and route guides, one learner's own test recording)",
+   "url": "https://www.youtube.com/results?search_query=tilbury+driving+test+route",
+   "published": "3 weeks to 1 year ago",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Titles only, no roads named in what YouTube shows: MY CAR Driving School, 'Tilbury Driving Test Route 9:17 AM' (2YOdibpkCME, 42:43, 1 month), '(11:21 AM)' (WSDierpPvrU, 35:22, 1 month) and '12:48 PM' (w3zemWUU9YQ, 44:52, 3 weeks); AAli Auto Lessons, 'Tilbury Test Centre - Latest Driving Test Route' (mQOOYLYstbk, 2 months), 'Tilbury Driving test route' (OiKMO4vQAto, 2 months), 'Tilbury latest test Route September 2026' (rFlbK2qFvnQ, 3 months); Prep2pass Driving, 'Real Tilbury Driving Test Route 1 (Mock Test)' (PT-YD4nu3Nk, 8 months); PB Driving School, two mock tests (k0ioVpriO1w, G85M75JA-lI, 1 year); Fanco, 'Tilbury driving test (real test recording)' (nVGLKwNBftI, 10 months, a learner's own test); Driving School TV, a mock test (hEqRsJi2iNQ, 1 year). Could not be watched here (bot check): recorded so the owner can check them.",
+   "names": []
+  },
+  {
+   "id": "s4",
+   "kind": "route-list",
+   "author": "Published Tilbury route lists (DVSA's former lists, copied by intensivelessons.co.uk and drivingtesttips.biz)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Essex/Tilbury",
+   "published": "undated (the lists DVSA published before it stopped, after the centre opened in 2005)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Ten routes in the same words on both sites (counted once): each leaves the centre right ('Dock Rd, 2 x roundabouts ahead', then the A1089) or left ('Dock Rd, roundabout ahead, Calcutta Rd', then St Chad's Road at the lights or Dunlop Road / Sydney Road), and each comes back 'Dock Rd, roundabout ahead, left, DTC'. Further out: Marshfoot Road, Chadwell Bypass, Old Dock Approach Road / Wood View, Brentwood Road, Lodge Lane, Blackshots Lane, Stifford Clays Road, Southend Road, Stanford Road, the A13 and Grays. Old lists, dated by nothing but the centre's site: they inform which roads, never the order.",
+   "names": [
+    "Dock Road",
+    "A1089 (Dock Approach Road)",
+    "slip road",
+    "Calcutta Road",
+    "St Chad's Road (at the lights)",
+    "Marshfoot Road",
+    "Chadwell Bypass",
+    "Old Dock Approach Road",
+    "Wood View",
+    "Feenan Highway",
+    "Brennan Road",
+    "Chadwell Hill",
+    "Lodge Lane",
+    "Blackshots Lane",
+    "Stifford Clays Road",
+    "Southend Road",
+    "Stanford Road",
+    "Brentwood Road",
+    "A13",
+    "Russell Road"
+   ],
+   "also": [
+    "https://drivingtesttips.biz/tilbury-driving-test-routes.html",
+    "https://www.drivingtesttips.biz/tilbury-driving-test-routes-6-10.html"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "news",
+   "author": "Thurrock Gazette (report of the centre's opening, June 2005)",
+   "url": "https://www.gazette-news.co.uk/news/5422930.safety-fears-over-site-for-test-centre/",
+   "published": "2005",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The new centre on the corner of Dock Road and Russell Road replaced the Whitehall Lane centre in Grays; local instructors worried that its small car park leads out on to the mini-roundabout on Dock Road, which traffic takes quickly. Names no route.",
+   "names": [
+    "Dock Road",
+    "Russell Road",
+    "the mini-roundabout on Dock Road outside the centre"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "instructor-page",
+   "author": "drivingtesttips.biz (centre page)",
+   "url": "https://www.drivingtesttips.biz/tilbury-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "The current address; tests often go towards Grays and Chadwell by the A1089 Dock Road dual carriageway, with rural roads too. Same publisher as one copy of s4: counted once with it.",
+   "names": [
+    "A1089 Dock Road dual carriageway",
+    "Grays",
+    "Chadwell"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/tilbury",
+   "why": "page not found (404): FSK Driving has no Tilbury page"
+  },
+  {
+   "url": "https://passmefast.co.uk/test-centres/practical/essex/tilbury",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/tilbury/",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://www.rateddriving.com/driving-lessons/essex/tilbury/",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://passrates.uk/centres/tilbury",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://tilburydrivingtestcentreusa.blogspot.com/2025/11/tilbury-driving-test-centre-complete.html",
+   "why": "generated text naming no road, comparing other centres"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/tilbury/",
+   "why": "lessons page: the current address, and a quiet street for first lessons; no test roads"
+  },
+  {
+   "url": "https://just-drive.co.uk/?p=22084",
+   "why": "page not found"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=...",
+   "why": "YouTube's video pages answer this machine with a bot check: titles and search-page lines only (s2, s3)"
+  },
+  {
+   "url": "https://payhip.com/b/KUx61",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/tilbury-driving-test-routes",
+   "why": "route seller: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Dock Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.4635,
+    "lon": 0.3525,
+    "osm": "way/32549255"
+   },
+   "sources": [
+    "s1",
+    "s4",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road: from the mini-roundabout outside it south-east to Tilbury Town station and the Calcutta Road mini-roundabout, and north-west to the Dock Road roundabout and the Thurrock Park Way Roundabout on the A1089. On all 9 recorded tests (s1); every listed route leaves and returns by it (s4)."
+  },
+  {
+   "name": "Russell Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.4655,
+    "lon": 0.3528,
+    "osm": "way/23423454"
+   },
+   "sources": [
+    "s0",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's address; it meets Dock Road at the mini-roundabout outside the centre."
+  },
+  {
+   "name": "Calcutta Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.461783,
+    "lon": 0.359748,
+    "osm": "way/23423642"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "From the Calcutta Road mini-roundabout east through Tilbury to the St Chad's Road lights. On all 9 recorded tests (s1)."
+  },
+  {
+   "name": "St Chad's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.466907,
+    "lon": 0.364007,
+    "osm": "way/50096474"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The A126 north from the Calcutta Road lights past the St Chad's mini-roundabout (South View Avenue) and the Feenan Highway fork to its roundabout and the Chadwell Hill roundabout. 5 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Dock Approach Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.479043,
+    "lon": 0.350993,
+    "osm": "way/4360438"
+   },
+   "sources": [
+    "s1",
+    "s4",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "The A1089 dual carriageway from the Thurrock Park Way Roundabout north to the Marshfoot Road interchange and on towards the A13. On all 9 recorded tests (s1)."
+  },
+  {
+   "name": "Marshfoot Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.47736,
+    "lon": 0.363208,
+    "osm": "way/826614297"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The A126 from the Chadwell Hill roundabout west over the A1089 at its interchange. 8 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Wood View",
+   "kind": "road",
+   "map": {
+    "lat": 51.484171,
+    "lon": 0.354367,
+    "osm": "way/1433641375"
+   },
+   "sources": [
+    "s1",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The B149 from Chadwell Road north-west to the Daneholes Roundabout, about 2.2 km north. 6 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Chadwell Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.479031,
+    "lon": 0.369084,
+    "osm": "way/4360509"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "North-east from the Chadwell Hill roundabout towards Chadwell St Mary. 5 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Old Dock Approach Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.4815,
+    "lon": 0.349,
+    "osm": "way/508048537"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "North from the Marshfoot Road interchange to Chadwell Road and Wood View."
+  },
+  {
+   "name": "Chadwell Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 51.479,
+    "lon": 0.364,
+    "osm": "way/508048534"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "The B149 from the Chadwell Hill roundabout north-west to Chadwell Road."
+  },
+  {
+   "name": "Feenan Highway",
+   "kind": "road",
+   "map": {
+    "lat": 51.468302,
+    "lon": 0.369932,
+    "osm": "way/8115669"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "East Tilbury's spine road, from Brennan Road north to St Chad's Road."
+  },
+  {
+   "name": "Brennan Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.4609,
+    "lon": 0.3683,
+    "osm": "way/8115670"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "East from Civic Square to Feenan Highway's mini-roundabouts."
+  },
+  {
+   "name": "Stanford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.490563,
+    "lon": 0.347505,
+    "osm": "way/147043317"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "Off the Daneholes Roundabout, about 2.9 km north."
+  },
+  {
+   "name": "Lodge Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.489326,
+    "lon": 0.340852,
+    "osm": "way/722708199"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "West from the Daneholes Roundabout, about 2.9 km north-west."
+  },
+  {
+   "name": "Blackshots Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.492199,
+    "lon": 0.340348,
+    "osm": "way/49940904"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "North from the Daneholes Roundabout, about 3.2 km north-west."
+  },
+  {
+   "name": "Southend Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.486289,
+    "lon": 0.335684,
+    "osm": "way/4414021"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "In Grays, about 2.9 km north-west."
+  },
+  {
+   "name": "Brentwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.48405,
+    "lon": 0.369184,
+    "osm": "way/49157377"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "North from Chadwell Hill through Chadwell St Mary, about 2.6 km north-east."
+  },
+  {
+   "name": "Dock Road and Russell Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.4643128,
+    "lon": 0.3511077,
+    "osm": "node/253655819"
+   },
+   "sources": [
+    "s4",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "Right outside the centre: s5 names it; every listed route passes it leaving right ('2 x roundabouts ahead') and on the way back ('roundabout ahead, left, DTC')."
+  },
+  {
+   "name": "Calcutta Road mini-roundabout (Dock Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.4621318,
+    "lon": 0.3558934,
+    "osm": "node/28968514"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "Dock Road meets Calcutta Road by Tilbury Town station: 'Dock Rd, roundabout ahead, Calcutta Rd' on the routes leaving left (s4); Calcutta Road on all 9 recorded tests (s1, the road only)."
+  },
+  {
+   "name": "St Chad's Road lights (Calcutta Road, Montreal Road)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.461637,
+    "lon": 0.363648,
+    "osm": "ways 23423642 and 50096474"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "The crossroads at lights where Calcutta Road meets St Chad's Road, Montreal Road and Dock Road east: 'T/L left, St Chads Rd' (s4), with signal crossings on its arms."
+  },
+  {
+   "name": "St Chad's mini-roundabout (South View Avenue)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.464717,
+    "lon": 0.36364,
+    "osm": "node/84634685"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The only mini-roundabout on St Chad's Road: the instructor's recording comes up to 'the St Chad's mini-roundabout' (s2)."
+  },
+  {
+   "name": "Chadwell Hill roundabout (Marshfoot Road, St Chad's Road, Chadwell Bypass, Chadwell Hill)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.476731,
+    "lon": 0.366943,
+    "osm": "ways 826614297, 50096474, 508048533, 4360509"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Where St Chad's Road, Marshfoot Road, Chadwell Bypass and Chadwell Hill meet: s2's 'Chadwell Hill crossroad' clip. On the map and imagery it is a four-arm roundabout with a planted island, signal crossings on its Marshfoot Road and Chadwell Bypass arms."
+  },
+  {
+   "name": "Thurrock Park Way Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.468595,
+    "lon": 0.348493,
+    "osm": "way/4360378"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "Where Dock Road meets the A1089 (Dock Approach Road and St Andrew's Road) and Thurrock Park Way: the routes leaving right take the A1089 from it (s4)."
+  },
+  {
+   "name": "Marshfoot Road interchange roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.4792,
+    "lon": 0.34964,
+    "osm": "A1089 junction with Marshfoot Road and Dock Road"
+   },
+   "sources": [
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "The A1089's junction with Marshfoot Road ('A1089, slip road, roundabout 1st exit' in s4)."
+  },
+  {
+   "name": "Daneholes Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.489507,
+    "lon": 0.343644,
+    "osm": "way/225586580"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2.9 km north-north-west: 6 of 9 recorded tests (s1). Beyond these routes' reach."
+  }
+ ],
+ "unmatched": [
+  "Orsett roundabout (s2; the A13 and A1089 at Orsett, about 4.5 km north: not looked up, beyond the test area's near roads)",
+  "Treacle Mine roundabout and Long Lane (s2; in Grays, about 4 km north-west: not looked up)",
+  "Stifford Clays Road roundabout and the A13 (s2, s4; beyond 4 km)",
+  "River View (s2; off Chadwell Bypass, not found by that spelling; 'River View' road sections on the map in Chadwell St Mary)",
+  "Whitehall Lane, Palmers Avenue, Orsett Road, Hathaway Road, Ward Avenue, Bradleigh Avenue, Tennyson Avenue, Whitmore Avenue, Heath Road, Long Lane, Linford Road and other Grays and Chadwell streets (s4; 3 to 5 km out, not looked up: beyond these routes)",
+  "Dunlop Road and Sydney Road (s4; matched on the map in Tilbury, not used by the routes)"
+ ],
+ "summary": "Address settled (gov.uk, 11 December 2026): Montana House, Russell Road, at the Dock Road mini-roundabout, not moved; the forecourt's way on to Dock Road is not on the map. routepov.com's nine recorded tests (Calcutta Road, Dock Approach Road and Dock Road 9 of 9, Marshfoot Road 8, Daneholes Roundabout 6, Wood View 6, Chadwell Hill 5, St Chad's Road 5), the old route lists, an instructor's YouTube clips (titles and search-page lines only) and the Gazette's report: 8 confirmed and 9 likely roads, 1 confirmed and 7 likely junctions. Two routes meeting the overlap rule are possible: one leaving left by Calcutta Road, the St Chad's Road lights and St Chad's Road to the Chadwell Hill roundabout, back by Marshfoot Road and the A1089; one leaving right through the mini-roundabout and the Thurrock Park Way Roundabout up the A1089, back through Chadwell and St Chad's Road."
+}

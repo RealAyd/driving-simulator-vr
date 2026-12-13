@@ -15,6 +15,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   bodmin:'Bodmin',colchester:'Colchester','leeds-old-fire-station':'Leeds (The Old Fire Station)',warrington:'Warrington',worksop:'Worksop',stafford:'Stafford',
   'tolworth-london':'Tolworth (London)',chadderton:'Chadderton','leicester-wigston':'Leicester (Wigston)',hull:'Hull',bedford:'Bedford',aylesbury:'Aylesbury',
   farnborough:'Farnborough','st-helens-liverpool':'St Helens (Liverpool)',chichester:'Chichester','kings-lynn':'Kings Lynn',
+  tilbury:'Tilbury',wolverhampton:'Wolverhampton',
   knaresborough:'Knaresborough','norris-green-liverpool':'Norris Green (Liverpool)'
 };
 

@@ -139,3 +139,91 @@ is eased 1 m further out past the car (3.4 m). The pedestrians walk straight lin
 |---|---|
 | At the Blue Peter Island crossing the car had all but stopped before the pedestrian reached their point (the "on the move" picture came at 1.3 m/s) | The pedestrian set going 50 m earlier, with the direction |
 | With Skip ahead and traffic (first test run: 5 of 6 passed), a bus coming out of Bower Street met the car turning in from Brighton Road (0.2 m) | Bower Street kept quiet from Raynesway Island until the car is through it (`quietUntil`), its circles clear of Brighton Road itself: a first circle over Brighton Road's mouth held traffic there, and the car stood 69 s behind it |
+
+## Routes 3 and 4 (11 December 2026)
+
+The owner's decision: every centre gets two more routes, each a different drive from every route already there
+(`../ROUTE34_BUILD_BRIEF.md`), to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`).
+
+**Evidence.** routepov.com's centre page (15 recorded tests) and YouTube's search listing were read and added to the
+evidence file (s4 to s8; `ROUTES.md` says what each shows). FSK Driving has no Derby page. Every YouTube video page
+answered with the bot check, so only titles were recorded. With routepov.com, Raynesway, London Road, Shardlow Road,
+Harvey Road and Osmaston Road became confirmed, and Belmore Way, Derby Road and Nottingham Road were added; MD Driving's
+titles add the three Shardlow Road roundabouts (our reading) and confirm Blue Peter Island.
+
+**One larger download** for both new routes, then the scene for each:
+
+```
+python3 -I tools/centres/fetch_osm.py derby-big.osm 52.902 -1.410 3200 8
+python3 -I tools/centres/patch_osm.py derby-big.osm content/packs/derby-alvaston/osm-patches.json derby-p.osm
+node tools/scenes/build_scene.mjs derby-alvaston-route-3 "Derby (Alvaston)" 52.8935 -1.4165 1150 derby-p.osm 52.902425,-1.430086 52.902658,-1.429446 609498722,609498725
+```
+
+### Route 3
+
+**Choose.** Routes 1 and 2 go south and west from Raynesway Island; route 3 goes south-east along Shardlow Road past
+Nunsfield Drive, the way s5's title goes ("Shardlow Rd Roundabouts X3, Towards Elvaston Castle"), and comes back up the
+Alvaston Bypass, the A6, to the Raynesway Park roundabout: the only route here to enter it from the bypass, at its
+lights. Elvaston Lane and Lindon Drive make the loop for the pull-up, the right turn and the emerging left.
+
+What the map changed:
+
+- **The bypass bows away from the houses beside it.** Points placed on a straight line between its ends fell on
+  Woodchester Drive, 50 m off, and the planner went round the estate; the route's points on the bypass are now points of
+  its own line.
+- **The Keldholme Lane roundabout** is not read as a ring by the engine (its OpenStreetMap pieces make an irregular
+  loop with flares), so it is driven through without a challenge.
+- **Snelsmoor Island and Thulston Island are 230 m apart**: one challenge between them. Snelsmoor Island has it, with
+  traffic from Snelsmoor Lane's way in, the only traffic that crosses the Shardlow Road entry.
+- **Lindon Drive has cars parked along most of its left kerb**, and its two ends are 490 m apart: too little room for the
+  right turn in, a pull-up and the emerging left out, 300 m apart. The pull-up moved to Elvaston Lane, which has no cars
+  parked between Shardlow Road and Ellastone Gardens.
+
+**Line, probe, road users.** As routes 1 and 2: the car's way planned through points on the scene's roads, a probe
+listing stop lines, crossings, roundabouts and parked cars by metres along it, and each road user's path planned on the
+scene's roads (the silver car on Elvaston Lane with the car pulled up as a parked car). The cyclist on Belmore Way is
+route 1's orange car's path moved into this scene and eased 0.9 m nearer the kerb. The pedestrian walks a straight line
+across the bypass's crossing. Each give way stop is far enough back that its road user passes at least 5.5 m from the
+car's nose.
+
+**Re-routed (12 December 2026)** to meet the evidence bar for new routes: Elvaston Lane and Lindon Drive (1.1 km) are in
+no source, and the named roads round them are routes 1 and 2's. Same scene; the car now stays on Shardlow Road (through
+points moved off Elvaston Lane, probed, then `check_route.mjs`: 92%, 5 of 8). New: the signal crossing on Shardlow Road
+(its pedestrian a straight line across), the pull-up past Petersham Drive (the silver car planned with the car pulled up
+as a parked car) and Thulston Island (the green car drawn on the ring's own centrelines from the B5010: the planner
+takes no unnamed way). The Keldholme Lane roundabout was tried and left as a drive-through: the car's way round it is
+the map's separate one-way pieces, not the small ring the engine finds there.
+
+### Route 4
+
+**Choose.** North, where no route went: routepov.com's counts (Derby Road 7 of 15, Nottingham Road 6 of 15) and the
+only way there, Raynesway. Spondon's Willowcroft Road, Church Street and Chapel Street (one-way eastbound) make the loop.
+
+```
+node tools/scenes/build_scene.mjs derby-alvaston-route-4 "Derby (Alvaston)" 52.9112 -1.4165 1420 derby-p.osm 52.902425,-1.430086 52.902658,-1.429446 609498722,609498725
+```
+
+What the map changed:
+
+- **Lodge Lane North is one-way northbound** where it meets the A52, so the loop cannot come back that way; it comes
+  back by Willowcroft Road and Nottingham Road, and the route is 10.9 km.
+- **Belmore Way joins the Raynesway Park roundabout just after the exit for Raynesway north**: Raynesway north is the
+  third exit, all the way round.
+- **Southbound Raynesway reaches the Raynesway Park roundabout only by the business park roundabout to its east**: the
+  car goes round it on the way back (no challenge there).
+- **Willowcroft Road bows east over the A52**: a route point placed between its ends was 35 m off it, and the planner
+  gave up; the points are now on its own line.
+
+**Road users.** As route 3. The green car on Belmore Way is route 2's van's path moved into this scene; the black car
+at the Raynesway Park roundabout starts on the bypass's way in just past its stop line, so a red does not hold it, and
+the car waits where route 1's does. The white car on Willowcroft Road is planned with the car pulled up as a parked car.
+
+**Route 4 re-routed (12 December 2026)** for the evidence bar for new routes: Willowcroft Road, Sitwell Street, Church
+Street and Chapel Street (2.3 km) are in no source. Same scene; the loop now turns round east of Spondon off Nottingham
+Road (Cambridge Street to Silver Hill Road, the shortest way round that keeps off them), through points probed, then
+`check_route.mjs`: 81%, 3 of 8 (below the bar's 4 by the owner's decision: no source names a junction north of the
+Raynesway Park roundabout). New: the emerge from Silver Hill Road (the red car planned on the scene's roads), the
+pull-up and move-off on Nottingham Road coming back (the white car planned with the car pulled up as a parked car), and
+the lights and crossing at Raynesway's entry to the Raynesway Park roundabout (the pedestrian a straight line across).
+The Chapel Street shift, the oncoming car and the mini-roundabout car went with the old loop.
+

@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 318277193,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The Spring Road Industrial Estate's own road (a service way, unnamed on the map) from the test centre's bays east to Spring Road: the way every test leaves and returns by. Named so the planner can use it and the car can start and finish on it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 318277194,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way loop round the island at the estate road's mouth on Spring Road (a service way, unnamed on the map): out by its north lane, in by its south lane. Named so the planner can use it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ }
+]

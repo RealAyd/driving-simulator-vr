@@ -1,0 +1,874 @@
+{
+ "centre": "Wolverhampton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.563973,
+  "lon": -2.103632
+ },
+ "address_checked": "2026-12-11 (gov.uk); site checked 2026-12-11 (OpenStreetMap, satellite imagery)",
+ "address": "Spring Road, Spring Road Industrial Estate, Ettingshall, Wolverhampton WV4 6JX",
+ "address_note": "gov.uk's Find a driving test centre (searched for WV4 6JX on 11 December 2026) lists Wolverhampton at Spring Road, Spring Road Industrial Estate, Ettingshall, Wolverhampton WV4 6JX, for car, motorcycle module 1 and 2, and ADI part 2 and 3 tests, with a map pin at 52.563499, -2.102296; postcodes.io puts WV4 6JX at 52.563665, -2.102242. Matched by routepov.com, intensivelessons.co.uk's centre page, Drive Johnson's and drivingtesttips.biz (which calls the estate Saturn Industrial Estate). Both points fall on the estate's own road (way/318277193), which leaves Spring Road (A4126) westwards at 52.56343, -2.10126 by a one-way loop with an island (way/318277194). OpenStreetMap has no DVSA building or tag here. Satellite imagery (Esri World Imagery, viewed, not kept) shows, 95 m west of the pin, a large dark tarmac manoeuvring yard about 50 m by 125 m (unmapped) with a small single-storey building on its east side at 52.563973, -2.103632 and a strip of marked bays between them and the estate road: the layout of a multi-purpose test centre, which the motorcycle module 1 tests here need. The Driving Test Coach page's embedded map pin (52.563992, -2.103631) is on that building. It is used as the centre position (our reading, to confirm on site). Cars leave the bays on to the estate road's north-south arm (the strip's way out is at its north end, about 52.56470, -2.10340, with a possible gap by the building at about 52.56409, -2.10351: to confirm), run south to the estate crossroads (node/3246752233, 52.5635109, -2.1033519) and east 220 m along the estate road (15 mph, Drive Johnson's) to Spring Road. Departure: the loop's north lane on to Spring Road, node/3246752231, 52.5634788, -2.1012546, a blind T-junction (s2). Return: the loop's south lane off Spring Road, node/3246752221, 52.5633832, -2.1012653, then back west along the estate road to the bays. To confirm on site: which building and yard are DVSA's, where the bay strip opens on to the estate road, and the loop's in and out lanes. No street-level imagery could be viewed here and the instructor videos could not be watched.",
+ "moved_note": "Not moved; one change is planned. The other addresses: (1) Spring Road WV4 6JT is the neighbouring postcode on Spring Road (OpenStreetMap tags the houses at the estate's mouth with it; postcodes.io 52.560951, -2.101336), and the 'Lanesfield, WV4 6JR', 'Saturn Industrial Estate' and '121 Spring Road' forms on other pages are the same site. (2) Wednesfield Way, WV11 1TZ (postcodes.io 52.596279, -2.09315, Heath Park, about 3.7 km north) and (3) Cannock Road, WV10 0LJ (postcodes.io 52.592089, -2.113836, Heath Town, about 3.2 km north) appear only on third-party directories (seen in search results), with figures that do not match DVSA's; gov.uk lists no centre at either, and neither could be traced to a DVSA site: treated as listing errors. (4) DVSA's old published route lists (s4) all start at Ashland Street, west of Wolverhampton city centre about 3 km north-west: the centre before Spring Road; when Spring Road opened was not found, so those lists are used only for roads further out. (5) DVSA has planning approval (applied January 2026, approved March 2026 per local news, s12) for a new centre in empty offices off Coxwell Avenue, University of Wolverhampton Science Park, about 4.4 km north. It is not on gov.uk on 11 December 2026 and is reported as extra capacity, not a replacement; recheck gov.uk before building, as routes from there would differ.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Wolverhampton driving test centre Wednesfield Way WV11 1TZ closed moved Spring Road\"",
+  "\"Wolverhampton multi-purpose test centre Spring Road Ettingshall opened DSA motorcycle\"",
+  "\"Wolverhampton driving test routes Bilston island Coseley Ettingshall Road Parkfield Road test route list\"",
+  "\"\\\"Cannock Road\\\" Wolverhampton driving test centre\"",
+  "\"Wolverhampton driving test centre Ashland Street closed moved Ettingshall\"",
+  "YouTube search pages (titles and snippets only): wolverhampton driving test route; wolverhampton driving test centre spring road; ettingshall driving test route; wolverhampton driving test birmingham new road; wolverhampton driving test coseley island; wolverhampton driving test millfields road bilston; wolverhampton driving test parkfield road; rio driving school wolverhampton test route; wolverhampton driving test tricky junctions; inclusive driving wolverhampton test centre; testroute wolverhampton driving test route 4k; wolverhampton driving test bilston island lanesfield; wolverhampton test route ettingshall road parkfield; wolverhampton driving test route manor road spring road; wolverhampton driving test diagonal traffic lights ettingshall; wolverhampton driving test route sedgley highfields green lanes; wolverhampton driving test black country route a463",
+  "owner's standard sources (11 December 2026): routepov.com/centres/wolverhampton, fskdriving.co.uk/test-routes/wolverhampton"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Spring Road, Spring Road Industrial Estate, Ettingshall, WV4 6JX, for car, motorcycle module 1 and 2, and ADI part 2 and 3 tests. Map pin 52.563499, -2.102296. Names no route.",
+   "names": [
+    "Spring Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wolverhampton",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Fifteen GPS traces recorded on real tests from the centre (5.9 to 9.6 miles, 15 to 24 minutes); the page gives the current address. The centre page counts the roads they use: Manor Road 15 of 15, Spring Road 15 of 15, Birmingham New Road 11, Millfields Road 9, Ettingshall Road 7, Parkfield Road 7, Oxford Street 6, Wolverhampton Street 6. The individual route pages (/routes/) are closed to automated reading by the site's robots file and were not read; the counts are from the centre page only. Which Ettingshall Road is meant is not said: the name is on the A4126 north of the centre's lights and also on a road in Woodcross, south of Birmingham New Road.",
+   "names": [
+    "Manor Road",
+    "Spring Road",
+    "Birmingham New Road",
+    "Millfields Road",
+    "Ettingshall Road",
+    "Parkfield Road",
+    "Oxford Street",
+    "Wolverhampton Street"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "Drive Johnson's (Wolverhampton page, an instructor's tip)",
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/wolverhampton",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre is on an industrial estate with a 15 mph limit; leaving it you meet a blind T-junction (turn left or right); turning left, the road narrows under a railway bridge about 200 yards on, where larger vehicles take both lanes. On the map: the estate road's mouth on Spring Road and the Spring Road railway bridge 150 to 180 m north. The page's list of nearby centres puts the Spring Road address against Featherstone, a listing slip; gov.uk settles it.",
+   "names": [
+    "estate exit T-junction on Spring Road",
+    "Spring Road railway bridge"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "instructor-page",
+   "author": "drivingtesttips.biz (centre guide)",
+   "url": "https://www.drivingtesttips.biz/wolverhampton-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "The current address (given as Spring Road, Saturn Industrial Estate, Ettingshall, WV4 6JX); car parking on site. A general description: close to the A463, dual carriageways leading to multi-lane roundabouts, crossroads, quieter residential streets. Not first-hand: names count as likely at most.",
+   "names": [
+    "A463 (Black Country Route)",
+    "multi-lane roundabouts"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "route-list",
+   "author": "DVSA's old published route lists (copied on drivingtesttips.biz and intensivelessons.co.uk; counted once)",
+   "url": "https://www.drivingtesttips.biz/wolverhampton-driving-test-routes.html",
+   "also": [
+    "https://intensivelessons.co.uk/driving-test-routes/West-Midlands/Wolverhampton"
+   ],
+   "published": "before 2010 (DVSA stopped publishing routes)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": true,
+   "note": "Route lists 1 to 8 that all start and end at Ashland Street, by Great Brickkiln Street and Merridale Road on the west side of Wolverhampton city centre, about 3 km north-west of Spring Road: the older centre, before the Spring Road site. Used only for roads further out, never for leaving and returning. Roads near today's routes that they use: Penn Road, Dudley Road, the ring road, Birches Barn Road, Lea Road; the rest (Merridale Road, Finchfield, Compton Road, Tettenhall Road, Trysull Road, Castlecroft Road and others) are 3 to 6 km west of the centre.",
+   "names": [
+    "Penn Road",
+    "Dudley Road",
+    "Ring Road",
+    "Birches Barn Road",
+    "Lea Road",
+    "Merridale Road",
+    "Finchfield Road",
+    "Compton Road",
+    "Tettenhall Road",
+    "Trysull Road"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "template",
+   "author": "Driving Test Coach (Google Sites page selling a route pack)",
+   "url": "https://sites.google.com/view/driving-test-routes/driving-test-centres/west-midlands/wolverhampton-driving-test-routes",
+   "published": "2026 (title)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "A generated guide: dual carriageways such as the A4123 Birmingham New Road, the A449 Stafford Road, the A454 Willenhall Road, the ring road and city-centre one-way streets. Weaker (not first-hand): names count as likely at most. Its embedded map pin (52.563992, -2.103631) falls on the single-storey building beside the manoeuvring yard, which supports that building as the centre. The paid pack it links to (payhip) was not opened.",
+   "names": [
+    "Birmingham New Road (A4123)",
+    "Stafford Road (A449)",
+    "Willenhall Road (A454)",
+    "Ring Road"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "Rio Driving School (a driving school's channel; routes 01 to 06)",
+   "url": "https://www.youtube.com/watch?v=1BGaNIPX1jM",
+   "also": [
+    "https://www.youtube.com/watch?v=omjznwqfg64",
+    "https://www.youtube.com/watch?v=qW-H36D_e70",
+    "https://www.youtube.com/watch?v=y4GTVMcMEDY",
+    "https://www.youtube.com/watch?v=AHQ-wHCP3p4",
+    "https://www.youtube.com/watch?v=FwuZqL1yUbg"
+   ],
+   "published": "about 1 month ago (November 2026)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Six videos titled 'Wolverhampton Driving Test Route 01' to '06', each 'Spring Road, Ettingshall', with full instructor commentary (25 to 31 minutes); the descriptions say each starts and finishes at the centre. Title and search-result snippets only: YouTube watch pages are blocked here and the videos were not watched; no other roads or timestamps could be read.",
+   "names": [
+    "Spring Road"
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "video",
+   "author": "Inclusive Driving (a driving school's channel; a series on the centre)",
+   "url": "https://www.youtube.com/watch?v=iVECCsbW88U",
+   "also": [
+    "https://www.youtube.com/watch?v=mEgkcH0lWOE",
+    "https://www.youtube.com/watch?v=ed0vx379qiA",
+    "https://www.youtube.com/watch?v=nZLh22cd7ko",
+    "https://www.youtube.com/watch?v=vp5rfM9U7gM",
+    "https://www.youtube.com/watch?v=-oNPEcd89zQ",
+    "https://www.youtube.com/watch?v=DO4VBccVSy8",
+    "https://www.youtube.com/watch?v=qheAjxWWplI",
+    "https://www.youtube.com/watch?v=EyYwZMDe7GQ",
+    "https://www.youtube.com/watch?v=N1TeBOFQv7Q",
+    "https://www.youtube.com/watch?v=KICHc-TUS7I"
+   ],
+   "published": "1 to 5 years ago (2021 to 2025)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and snippets only (videos not watched): a guide to the Bilston and Coseley roundabouts, which tests from the centre are likely to meet, close together; Coseley roundabout road markings (a snippet: Coseley Road island, turning right by the third exit on to the A463); 'Coseley Roundabout has changed' (about a year ago, lane guidance); 'Tricky Bits Part 1' (a snippet: the traffic lights from Bilston Road into Ettingshall Road); the A463 and A41 'Oxford Road' roundabout, a spiral roundabout; signal timing at an A454 and A463 roundabout; turning right at diagonal traffic lights used by the centre; a test via Dudley Road and Goldthorn Hill; the Penn Road roundabout; Sedgley tricky bits; a test via Coseley and Bradeley.",
+   "names": [
+    "Bilston roundabout",
+    "Coseley Road Island",
+    "Coseley Road",
+    "Black Country Route (A463)",
+    "Bilston Road",
+    "Ettingshall Road",
+    "A463 and A41 roundabout",
+    "A454 and A463 roundabout",
+    "diagonal traffic lights",
+    "Dudley Road",
+    "Goldthorn Hill",
+    "Penn Road roundabout",
+    "Sedgley",
+    "Coseley",
+    "Bradeley"
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "video",
+   "author": "Gillz Driving School (a driving school's channel)",
+   "url": "https://www.youtube.com/watch?v=8NQoAbRDc2Y",
+   "also": [
+    "https://www.youtube.com/watch?v=eDeQzSCsySU",
+    "https://www.youtube.com/watch?v=dKpP7Ry8AW0"
+   ],
+   "published": "about 7 months to 1 year ago (2025 to 2026)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and snippets only (videos not watched): the double roundabouts at Coseley Island, every exit, as used on the centre's routes; a Coseley-area test route; a Sedgley-area test route.",
+   "names": [
+    "Coseley Island double roundabouts",
+    "Coseley",
+    "Sedgley"
+   ]
+  },
+  {
+   "id": "s9",
+   "kind": "video",
+   "author": "Ikefam Driving School (a driving school's channel)",
+   "url": "https://www.youtube.com/watch?v=YA89qS9sWyU",
+   "also": [
+    "https://www.youtube.com/watch?v=X2IP1HCvZUU",
+    "https://www.youtube.com/watch?v=dTyQP_PGfB8",
+    "https://www.youtube.com/watch?v=e4YTwk2qfYs",
+    "https://www.youtube.com/watch?v=vPljcmyAyKw"
+   ],
+   "published": "about 4 months to 1 year ago (2025 to 2026)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles only (videos not watched): a 2026 guide to the Bilston and Coseley roundabout and an update on it; numbered 'real test route' videos (2, 3, 4, 9, 10, 11, 13, 15, 16; route 16 titled for its many roundabouts and lane discipline). The snippets are the channel's standard greeting and name no roads.",
+   "names": [
+    "Bilston roundabout",
+    "Coseley roundabout"
+   ]
+  },
+  {
+   "id": "s10",
+   "kind": "video",
+   "author": "Testroute (a channel of short 4K route videos with sat nav)",
+   "url": "https://www.youtube.com/watch?v=XUkxQeJCmaE",
+   "also": [
+    "https://www.youtube.com/watch?v=HHJYvr5FJVY",
+    "https://www.youtube.com/watch?v=Tdzam9hsZ-U",
+    "https://www.youtube.com/watch?v=_u60G0fnslo",
+    "https://www.youtube.com/watch?v=BbkmndS4O8U"
+   ],
+   "published": "about 1 month ago (November 2026)",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and snippets only (videos not watched): routes from the centre called Town Centre (its chapters: Spring Road, then Manor Road), Sedgley, Highfields, Greenleighs and Around Green Lanes. Area names except the two chapter roads; matched as our reading.",
+   "names": [
+    "Spring Road",
+    "Manor Road",
+    "Highfields",
+    "Greenleighs",
+    "Green Lanes",
+    "Sedgley"
+   ]
+  },
+  {
+   "id": "s11",
+   "kind": "video",
+   "author": "Other route videos with no roads in title or snippet",
+   "url": "https://www.youtube.com/watch?v=-pxT74VcsBM",
+   "also": [
+    "https://www.youtube.com/watch?v=dWD-7olF6FE",
+    "https://www.youtube.com/watch?v=uRpcj8uTq3Y",
+    "https://www.youtube.com/watch?v=ZHKpc9XD7ak",
+    "https://www.youtube.com/watch?v=ylflYlipsV8",
+    "https://www.youtube.com/watch?v=MjiQ2YDCeEc",
+    "https://www.youtube.com/watch?v=3og4C-s5YfI"
+   ],
+   "published": "3 months to 4 years ago",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "iDriveSafeUK routes 1 and 2 'with road names' (2023; the names are in the video, not readable here); Ranj Singh and DGN Driving (routes 3, 4, 6, 13 and two 'hardest route' videos); Quickpass driving school (a route following signs towards Walsall; snippets give only directions); RKJ Automatic Driving School, Driving School TV (on the low pass rate), Driving Routes UK. No roads recorded from them.",
+   "names": []
+  },
+  {
+   "id": "s12",
+   "kind": "news",
+   "author": "Hits Radio (local news, from a DVSA planning application)",
+   "url": "https://www.hellorayo.co.uk/hits-radio/shropshire/news/new-wolverhampton-driving-test-centre-could-ease-six-month-booking-delays",
+   "published": "January 2026",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "DVSA applied to turn empty offices off Coxwell Avenue, University of Wolverhampton Science Park, into a new driving test centre (50 to 100 tests a day), because existing provision in Wolverhampton cannot meet demand. Express and Star reported the plans approved in March 2026 (its pages refuse automated reading; seen only in search results). Not on gov.uk on 11 December 2026. Names no route.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/wolverhampton",
+   "why": "page not found (404): FSK Driving has no Wolverhampton practice route"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/West-Midlands/Wolverhampton",
+   "why": "centre page: the current address only, no roads"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/wolverhampton/mock-driving-test",
+   "why": "mock test advert: no roads named"
+  },
+  {
+   "url": "https://drivingdata-uk.pages.dev/test-centres/wolverhampton/",
+   "why": "pass rates only, no roads"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/west-midlands/wolverhampton",
+   "why": "refuses automated reading (403): left alone, so its A4123 and Parkfield mentions in search snippets are not used"
+  },
+  {
+   "url": "https://passrates.uk/centres/wolverhampton",
+   "why": "refuses automated reading (403): left alone, so its A449 Stafford Road, A41 Newport Road and ring road mentions in search snippets are not used",
+   "also": [
+    "https://passrates.uk/guide/passing-driving-test-wolverhampton"
+   ]
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/wolverhampton/",
+   "why": "refuses automated reading (403)"
+  },
+  {
+   "url": "https://www.expressandstar.com/news/local-hubs/wolverhampton/2026/03/12/new-driving-test-centre-approved-for-wolverhampton",
+   "why": "refuses automated reading (403); headline only, see s12"
+  },
+  {
+   "url": "https://just-drive.co.uk/?p=22491",
+   "why": "page not found"
+  },
+  {
+   "url": "https://drivingtestpass.pages.dev/centres/wolverhampton",
+   "why": "not opened; in search results it gives a Cannock Road, WV10 0LJ address with figures that do not match DVSA's (see moved_note)"
+  },
+  {
+   "url": "https://payhip.com/b/gmUtN",
+   "why": "paid route pack: never used"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=TDshS5kB4zw",
+   "why": "about the Vine Island in Fordhouses, a Featherstone centre route, not this centre"
+  }
+ ],
+ "places": [
+  {
+   "name": "Spring Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.563479,
+    "lon": -2.101255,
+    "osm": "way/106707297"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s6",
+    "s10"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road (A4126): every recorded test (s1, 15 of 15) and every Rio route (s6) starts and finishes on it. North of the estate it runs under the railway bridge to the Manor Road lights; south through Lanesfield to Manor Road and Birmingham New Road."
+  },
+  {
+   "name": "Manor Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.565564,
+    "lon": -2.101493,
+    "osm": "way/19378323"
+   },
+   "sources": [
+    "s1",
+    "s10"
+   ],
+   "confidence": "confirmed",
+   "note": "The A4126 between the railway bridge and the Millfields Road and Parkfield Road lights, 15 of 15 recorded tests (s1); s10's Town Centre route goes Spring Road then Manor Road. The name is also on the A4126 south of Lanesfield to Birmingham New Road (way/638579038)."
+  },
+  {
+   "name": "Birmingham New Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55947,
+    "lon": -2.110341,
+    "osm": "way/637984827"
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The A4123 dual carriageway 600 to 900 m west and south-west of the centre: 11 of 15 recorded tests (s1); s5 (generated, weaker) by name."
+  },
+  {
+   "name": "Millfields Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.565548,
+    "lon": -2.097669,
+    "osm": "way/148450676"
+   },
+   "sources": [
+    "s1",
+    "s7",
+    "s8",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "The A4039 east from the Manor Road lights to the Bilston roundabouts: 9 of 15 recorded tests (s1); the Bilston roundabout that s7, s8 and s9 name is at its east end."
+  },
+  {
+   "name": "Ettingshall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.570461,
+    "lon": -2.10217,
+    "osm": "way/23050830"
+   },
+   "sources": [
+    "s1",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A4126 north from the Manor Road lights to Bilston Road: 7 of 15 recorded tests (s1, which Ettingshall Road not said); s7 names the lights from Bilston Road into it. OpenStreetMap spells its first stretch north of the lights 'Etingshalll Road' (way/7982754), a typo."
+  },
+  {
+   "name": "Parkfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.566543,
+    "lon": -2.104073,
+    "osm": "way/22330051"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A4039 west from the Manor Road lights to Birmingham New Road and Goldthorn Hill: 7 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Oxford Street, Bilston",
+   "kind": "road",
+   "map": {
+    "lat": 52.564518,
+    "lon": -2.069757,
+    "osm": "way/407987184"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A41 through Bilston, about 2.1 to 2.5 km east: 6 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Wolverhampton Street, Bilston",
+   "kind": "road",
+   "map": {
+    "lat": 52.56626,
+    "lon": -2.085348,
+    "osm": "way/164107376"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The B4162 from the Bilston roundabouts north to the A41: 6 of 15 recorded tests (s1)."
+  },
+  {
+   "name": "Bilston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.574382,
+    "lon": -2.101527,
+    "osm": "way/148451525"
+   },
+   "sources": [
+    "s7"
+   ],
+   "confidence": "likely",
+   "note": "The A41 between Wolverhampton and Bilston, 1.1 km north: s7's lights from Bilston Road into Ettingshall Road."
+  },
+  {
+   "name": "Coseley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.562577,
+    "lon": -2.083347,
+    "osm": "way/638579044"
+   },
+   "sources": [
+    "s7",
+    "s8",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "The short road between the Bilston roundabouts and Coseley Road Island, and south to Broad Lanes; named through its island by s7, s8 and s9."
+  },
+  {
+   "name": "Black Country Route",
+   "kind": "road",
+   "map": {
+    "lat": 52.553558,
+    "lon": -2.093947,
+    "osm": "way/22330596"
+   },
+   "sources": [
+    "s3",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A463 dual carriageway 1.3 km south and east (Birmingham New Road junction, Spring Vale Island, Coseley Road Island, the A41): s3 (near the A463), s7 (the A463 at Coseley and at the A41)."
+  },
+  {
+   "name": "Dudley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.567165,
+    "lon": -2.122932,
+    "osm": "node/8074446010"
+   },
+   "sources": [
+    "s4",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A459 from the Parkfield Road and Goldthorn Hill lights north to the city, 1.3 km west and beyond: s7's test via Dudley Road and Goldthorn Hill; s4 (old lists, further out)."
+  },
+  {
+   "name": "Goldthorn Hill",
+   "kind": "road",
+   "map": {
+    "lat": 52.567864,
+    "lon": -2.136872,
+    "osm": "way/19222511"
+   },
+   "sources": [
+    "s7"
+   ],
+   "confidence": "likely",
+   "note": "West of the Dudley Road and Parkfield Road lights, 1.3 to 2.6 km west (Goldthorn Hill Road at the lights)."
+  },
+  {
+   "name": "Penn Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.576721,
+    "lon": -2.135265,
+    "osm": "way/677127914"
+   },
+   "sources": [
+    "s4",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A449 2.5 km and more west: s4 (old lists) and s7's Penn Road roundabout. Beyond the reach of these routes."
+  },
+  {
+   "name": "Willenhall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.583501,
+    "lon": -2.106,
+    "osm": "way/107081741"
+   },
+   "sources": [
+    "s5",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The A454, 2.2 km north and beyond: s5 by name, s7's A454 and A463 roundabout. Beyond the reach of these routes."
+  },
+  {
+   "name": "Ring Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.584164,
+    "lon": -2.134511,
+    "osm": "way/645732297"
+   },
+   "sources": [
+    "s4",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "Wolverhampton's ring road, 3 km north-west: s4 (old lists) and s5 (generated). Beyond the reach of these routes."
+  },
+  {
+   "name": "Highfields Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.554996,
+    "lon": -2.084438,
+    "osm": "way/23150262"
+   },
+   "sources": [
+    "s10"
+   ],
+   "confidence": "likely",
+   "note": "s10's 'Highfields' route (our reading: the Highfields Road and Broad Lanes area south of the Black Country Route, 1.6 km south-east)."
+  },
+  {
+   "name": "Green Lanes, Bilston",
+   "kind": "road",
+   "map": {
+    "lat": 52.571058,
+    "lon": -2.083575,
+    "osm": "way/638713863"
+   },
+   "sources": [
+    "s10"
+   ],
+   "confidence": "likely",
+   "note": "s10's 'Around Green Lanes' route (our reading: the Green Lanes area of Bilston, 1.4 km north-east)."
+  },
+  {
+   "name": "Greenleighs, Sedgley",
+   "kind": "road",
+   "map": {
+    "lat": 52.554536,
+    "lon": -2.125373,
+    "osm": "way/44005162"
+   },
+   "sources": [
+    "s10"
+   ],
+   "confidence": "likely",
+   "note": "s10's 'Greenleighs' route: a residential street in Sedgley, 1.8 km south-west."
+  },
+  {
+   "name": "Centre's estate exit on Spring Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.5634788,
+    "lon": -2.1012546,
+    "osm": "node/3246752231"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "Where the estate road (way/318277193) meets Spring Road through a one-way loop with an island (way/318277194): out by the north lane (this node), in by the south lane (node/3246752221, 52.5633832, -2.1012653). s2's blind T-junction; s1 and s6 start and finish every test here."
+  },
+  {
+   "name": "Spring Road railway bridge",
+   "kind": "feature",
+   "map": {
+    "lat": 52.564958,
+    "lon": -2.101443,
+    "osm": "way/157462105"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The main line crosses Spring Road 150 to 180 m north of the exit; the road narrows under it and large vehicles take both lanes (s2)."
+  },
+  {
+   "name": "Manor Road, Ettingshall Road, Millfields Road and Parkfield Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.566176,
+    "lon": -2.1014437,
+    "osm": "node/4376191735"
+   },
+   "sources": [
+    "s1",
+    "s10"
+   ],
+   "confidence": "confirmed",
+   "note": "A crossroads at signals 290 m north of the exit (signal nodes 4376191735 to 4376191739): Manor Road and Spring Road are on all 15 recorded tests and every other s1 road beyond Spring Road leads off it (our reading); s10 drives Spring Road into Manor Road."
+  },
+  {
+   "name": "Bilston Road and Ettingshall Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.574972,
+    "lon": -2.103891,
+    "osm": "node/18353401"
+   },
+   "sources": [
+    "s7"
+   ],
+   "confidence": "likely",
+   "note": "Where Ettingshall Road meets the A41 Bilston Road at signals, 1.2 km north: s7's 'Tricky Bits' number one."
+  },
+  {
+   "name": "Bilston roundabouts (Millfields Road, Coseley Road, Wolverhampton Street, High Street)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.563547,
+    "lon": -2.083674,
+    "osm": "way/638579042"
+   },
+   "sources": [
+    "s7",
+    "s8",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "A pair of roundabouts on the A4039 at the east end of Millfields Road, 1.35 km east (ways 638579042, 638579023, 638579032, 638579039, 638713860), 130 m north of Coseley Road Island: the 'Bilston' of s7 and s9 and the double roundabouts of s8 (our reading)."
+  },
+  {
+   "name": "Coseley Road Island",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.5623501,
+    "lon": -2.0832375,
+    "osm": "way/435507785"
+   },
+   "sources": [
+    "s7",
+    "s8",
+    "s9"
+   ],
+   "confidence": "confirmed",
+   "note": "The signal-controlled roundabout where Coseley Road crosses the A463 Black Country Route, 1.4 km east (also ways 638576675, 638576677, 78044245, 7982696, 78044244, 78044236). s7: the third exit for the A463 and a lane change a year ago; s8: every exit; s9: guide and update."
+  },
+  {
+   "name": "A463 and A41 junction, Oxford Street",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.564843,
+    "lon": -2.071178,
+    "osm": "node/916886690"
+   },
+   "sources": [
+    "s7"
+   ],
+   "confidence": "likely",
+   "note": "Where the A463 Black Country Route meets the A41 Oxford Street, 2.2 km east, at signals: s7's 'Oxford Road roundabout', a spiral roundabout where the A463 meets the A41 (our reading; OpenStreetMap has signals here, no roundabout way)."
+  },
+  {
+   "name": "Birmingham New Road and Parkfield Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.56667,
+    "lon": -2.115907,
+    "osm": "node/201470937"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Parkfield Road crosses the A4123 at signals, 880 m west; both roads on s1's list (our reading)."
+  },
+  {
+   "name": "Parkfield Road, Dudley Road and Goldthorn Hill Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.56693,
+    "lon": -2.122369,
+    "osm": "node/8074446009"
+   },
+   "sources": [
+    "s1",
+    "s7"
+   ],
+   "confidence": "confirmed",
+   "note": "The crossroads at signals with pedestrian crossings 1.3 km west where Parkfield Road meets Dudley Road and Goldthorn Hill Road: s1 (Parkfield Road, 7 of 15) and s7 (Dudley Road and Goldthorn Hill). Our reading of where they meet."
+  },
+  {
+   "name": "Birmingham New Road and Manor Road (Rookery Road) lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.555007,
+    "lon": -2.101038,
+    "osm": "node/20959225"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Manor Road (the A4126 south of Lanesfield) meets the A4123 at signals, 1 km south; both roads on s1's list (our reading)."
+  },
+  {
+   "name": "Birmingham New Road, Walton Road and Lawnswood Avenue lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.5619376,
+    "lon": -2.1128438,
+    "osm": "node/1626612748"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A crossroads at signals with a signal crossing (node/1626612759) on the A4123, 660 m west (our reading)."
+  },
+  {
+   "name": "Birmingham New Road and Black Country Route lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.552446,
+    "lon": -2.096964,
+    "osm": "node/540469927"
+   },
+   "sources": [
+    "s1",
+    "s3",
+    "s7"
+   ],
+   "confidence": "likely",
+   "note": "The large signal junction of the A4123 and A463, 1.36 km south-east: s1 (Birmingham New Road), s3 and s7 (the A463). Our reading that tests use it."
+  },
+  {
+   "name": "Millfields Road signal crossing",
+   "kind": "pedestrian-crossing",
+   "map": {
+    "lat": 52.5648421,
+    "lon": -2.0944906,
+    "osm": "node/8073988574"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A signal-controlled crossing on Millfields Road, 630 m east (our reading)."
+  },
+  {
+   "name": "Wolverhampton Street and A41 lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.570026,
+    "lon": -2.088827,
+    "osm": "node/1010904642"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Wolverhampton Street meets the A41 at signals in Bilston, 1.2 km north-east (our reading)."
+  },
+  {
+   "name": "Oxford Street, Hall Street and Lichfield Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5659886,
+    "lon": -2.073331,
+    "osm": "node/18353422"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A mini-roundabout on the A41 Oxford Street in Bilston, 2.06 km east: Oxford Street is on 6 of 15 recorded tests (our reading that they use this one)."
+  },
+  {
+   "name": "Broad Lanes, Highfields Road and Ladymoor Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.5549962,
+    "lon": -2.0851895,
+    "osm": "node/250086323"
+   },
+   "sources": [
+    "s10"
+   ],
+   "confidence": "likely",
+   "note": "1.6 km south-east, south of Coseley Road: s10's 'Highfields' route (our reading)."
+  }
+ ],
+ "unmatched": [
+  "A454 and A463 roundabout (s7; the two roads meet north-east of Bilston, beyond the area read and beyond these routes)",
+  "Penn Road roundabout (s7; which roundabout on the A449 is not said; 2.5 km or more west)",
+  "diagonal traffic lights (s7; no junction named)",
+  "Bradeley (s7; probably Bradley, a district of Bilston 2.7 km east; an area, not a road)",
+  "Sedgley and Coseley (s7, s8, s10; districts 2.5 to 2.7 km south-west and south-east, not roads)",
+  "Town Centre (s10; Bilston or Wolverhampton, not said)",
+  "Stafford Road (s5; the A449 north of the city, 4.4 to 5.9 km away; generated wording)",
+  "the old lists' roads round Ashland Street (s4; Merridale Road, Finchfield, Compton Road, Tettenhall Road, Trysull Road and others, 3 to 6 km north-west, about the old centre; not matched one by one)"
+ ],
+ "summary": "Checked 11 December 2026: not moved (a second centre at the Science Park is approved but not yet listed). routepov.com's 15 recorded test traces (Manor Road and Spring Road 15/15, Birmingham New Road 11, Millfields Road 9, Ettingshall Road 7, Parkfield Road 7, Oxford Street 6, Wolverhampton Street 6), Drive Johnson's exit tip, and instructor videos naming the Bilston and Coseley roundabouts (three channels), the Bilston Road and Ettingshall Road lights and Dudley Road; FSK Driving has no page (404) and no video could be watched. 11 confirmed and 8 likely roads, 5 confirmed and 11 likely junctions or features. Two routes meeting the overlap rule look possible: one north and east by Ettingshall Road, Bilston Road, Bilston, the Coseley roundabouts and back along Millfields Road; one south and west by Spring Road, Birmingham New Road, the Black Country Route and back by Parkfield Road."
+}

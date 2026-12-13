@@ -156,6 +156,8 @@ describe('turn buttons',()=>{
       'tolworth-london-1:ewell-toucan','tolworth-london-2:brighton-crossing','tolworth-london-2:red-lion-zebra','tolworth-london-2:ewell-zebra',
       'chadderton-1:greengate-crossing',
       'chadderton-2:broadgate-roundabout','chadderton-2:eaves-crossing',
+      
+      'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing','enfield-innova-3:bullsmoor-lights','enfield-innova-3:hertford-mini','enfield-innova-3:green-street-zebra','enfield-innova-4:goldsdown-mini','enfield-innova-4:carterhatch-mini',
       'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
       'bedford-1:brickhill-lights','bedford-2:manton-crossing',
@@ -176,6 +178,10 @@ describe('turn buttons',()=>{
       'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',
       'kings-lynn-1:elvington-mini','kings-lynn-1:gayton-road-crossing',
       'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini',
+      'tilbury-1:calcutta-mini','tilbury-1:st-chads-mini','tilbury-1:st-chads-zebra','tilbury-1:thurrock-park-way-roundabout','tilbury-1:russell-mini',
+      'wolverhampton-1:millfields-crossing',
+      'tilbury-2:st-chads-mini','tilbury-2:dock-road-zebra',
+      'wolverhampton-2:walton-lights','wolverhampton-2:birmingham-new-road-crossing',
       'knaresborough-1:grimbald-bridge-lights','knaresborough-2:king-james-crossing','knaresborough-2:chain-lane-mini',
       'norris-green-liverpool-1:townsend-crossroads','norris-green-liverpool-2:townsend-crossroads','norris-green-liverpool-2:broadway-roundabout',
       'norris-green-liverpool-2:lorenzo-lights']);

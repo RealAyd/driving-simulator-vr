@@ -32,6 +32,8 @@ import {TOTTENHAM_ROUTE_1} from './tottenhamRoute1';
 import {TOTTENHAM_ROUTE_2} from './tottenhamRoute2';
 import {ENFIELD_ROUTE_1} from './enfieldRoute1';
 import {ENFIELD_ROUTE_2} from './enfieldRoute2';
+import {ENFIELD_ROUTE_3} from './enfieldRoute3';
+import {ENFIELD_ROUTE_4} from './enfieldRoute4';
 import {CHESTERFIELD_ROUTE_1} from './chesterfieldRoute1';
 import {CHESTERFIELD_ROUTE_2} from './chesterfieldRoute2';
 import {GARRETTS_GREEN_ROUTE_1} from './garrettsGreenRoute1';
@@ -66,6 +68,7 @@ import {DERBY_ALVASTON_ROUTE_1} from './derbyAlvastonRoute1';
 import {DERBY_ALVASTON_ROUTE_2} from './derbyAlvastonRoute2';
 import {DURHAM_ROUTE_1} from './durhamRoute1';
 import {DURHAM_ROUTE_2} from './durhamRoute2';
+import {DURHAM_ROUTE_3} from './durhamRoute3';
 import {HERNE_BAY_ROUTE_1} from './herneBayRoute1';
 import {HERNE_BAY_ROUTE_2} from './herneBayRoute2';
 import {PONTEFRACT_ROUTE_1} from './pontefractRoute1';
@@ -105,6 +108,10 @@ import {CHICHESTER_ROUTE_1} from './chichesterRoute1';
 import {CHICHESTER_ROUTE_2} from './chichesterRoute2';
 import {KINGS_LYNN_ROUTE_1} from './kingsLynnRoute1';
 import {KINGS_LYNN_ROUTE_2} from './kingsLynnRoute2';
+import {TILBURY_ROUTE_1} from './tilburyRoute1';
+import {TILBURY_ROUTE_2} from './tilburyRoute2';
+import {WOLVERHAMPTON_ROUTE_1} from './wolverhamptonRoute1';
+import {WOLVERHAMPTON_ROUTE_2} from './wolverhamptonRoute2';
 import {KNARESBOROUGH_ROUTE_1} from './knaresboroughRoute1';
 import {KNARESBOROUGH_ROUTE_2} from './knaresboroughRoute2';
 import {NORRIS_GREEN_ROUTE_1} from './norrisGreenRoute1';
@@ -122,7 +129,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   HENDON_ROUTE_1,HENDON_ROUTE_2,
   GRANTHAM_ROUTE_1,GRANTHAM_ROUTE_2,GRANTHAM_ROUTE_3,GRANTHAM_ROUTE_4,
   CHESTERFIELD_ROUTE_1,CHESTERFIELD_ROUTE_2,
-  ENFIELD_ROUTE_1,ENFIELD_ROUTE_2,
+  ENFIELD_ROUTE_1,ENFIELD_ROUTE_2,ENFIELD_ROUTE_3,ENFIELD_ROUTE_4,
   GARRETTS_GREEN_ROUTE_1,GARRETTS_GREEN_ROUTE_2,GARRETTS_GREEN_ROUTE_3,GARRETTS_GREEN_ROUTE_4,
   TOTTENHAM_ROUTE_1,TOTTENHAM_ROUTE_2,
   PEMBROKE_DOCK_ROUTE_1,PEMBROKE_DOCK_ROUTE_2,
@@ -137,7 +144,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   PRESTON_ROUTE_1,PRESTON_ROUTE_2,
   WEST_WICKHAM_ROUTE_1,WEST_WICKHAM_ROUTE_2,
   DERBY_ALVASTON_ROUTE_1,DERBY_ALVASTON_ROUTE_2,
-  DURHAM_ROUTE_1,DURHAM_ROUTE_2,
+  DURHAM_ROUTE_1,DURHAM_ROUTE_2,DURHAM_ROUTE_3,
   HERNE_BAY_ROUTE_1,HERNE_BAY_ROUTE_2,
   PONTEFRACT_ROUTE_1,
   SIDCUP_ROUTE_1,SIDCUP_ROUTE_2,
@@ -157,5 +164,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   FARNBOROUGH_ROUTE_1,FARNBOROUGH_ROUTE_2,ST_HELENS_ROUTE_1,ST_HELENS_ROUTE_2,
   CHICHESTER_ROUTE_1,CHICHESTER_ROUTE_2,
   KINGS_LYNN_ROUTE_1,KINGS_LYNN_ROUTE_2,
+  TILBURY_ROUTE_1,TILBURY_ROUTE_2,
+  WOLVERHAMPTON_ROUTE_1,WOLVERHAMPTON_ROUTE_2,
   KNARESBOROUGH_ROUTE_1,KNARESBOROUGH_ROUTE_2,
   NORRIS_GREEN_ROUTE_1,NORRIS_GREEN_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
