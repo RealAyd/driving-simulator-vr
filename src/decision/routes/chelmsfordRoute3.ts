@@ -256,8 +256,10 @@ export const CHELMSFORD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes up Victoria Road South, so it is there whatever held the car up at the crossing on the way.)
       starts:[{actor:'mini-car',at:p(125.9,-312.7),delay:0}],
       endAt:p(129.1,-401.4),
-      // The mini-roundabout, Victoria Road, where the yellow car comes from, and Duke Street west, where it goes.
-      quiet:[{x:125.4,z:-387.4,radius:14},{x:160,z:-440,radius:22},{x:85,z:-405,radius:18}],
+      // The mini-roundabout, Victoria Road, where the yellow car comes from, and Duke Street west, where it goes; and the
+      // Market Road split on the way up, where Victoria Road South's carriageways and Market Road meet on one point (in
+      // traffic cars waiting there met the car).
+      quiet:[{x:125.4,z:-387.4,radius:14},{x:160,z:-440,radius:22},{x:85,z:-405,radius:18},{x:118,z:-199,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(140.9,-360.4)},frame:{yaw:0,pitch:20},state:'On Duke Street, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(130.9,-380.5)},when:{actor:'mini-car',at:p(130.3,-388.1)},frame:{yaw:30,pitch:34},state:'At the give way line.'},
