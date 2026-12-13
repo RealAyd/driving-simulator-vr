@@ -319,8 +319,9 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes along Hoe Lane, so it is there whatever held the car up on the way.)
       starts:[{actor:'emerge-car',at:p(-267.9,152.5),delay:0}],
       endAt:p(-192.8,201.9),
-      // The junction, Hertford Road to the right, where the blue car comes from, and to the left, where it goes.
-      quiet:[{x:-178,z:157,radius:16},{x:-195,z:200,radius:24},{x:-166,z:132,radius:20}],
+      // The junction, Hertford Road to the right, where the blue car comes from, and to the left, where it goes; and Hoe
+      // Lane along the cars parked on the car's side, with no room to pass one coming the other way.
+      quiet:[{x:-178,z:157,radius:16},{x:-195,z:200,radius:24},{x:-166,z:132,radius:20},{x:-240,z:152,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-208,152.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hoe Lane.'},
         line:{pause:{kind:'stop',at:p(-182.5,155.9)},when:{actor:'emerge-car',at:p(-192.2,192.4)},frame:{yaw:70,pitch:26},state:'At the end of Hoe Lane.'},
