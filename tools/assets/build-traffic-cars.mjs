@@ -147,6 +147,28 @@ for(const dir of folders){
     return 'parts';
   };
 
+  // Points across a triangle (barycentric): a face is classed, and coloured, by what the atlas shows across it, not at
+  // its centre alone (one texel at the centre made neighbouring faces flip between paint and trim: a patchy bumper).
+  const SAMPLES=[[1/3,1/3,1/3],[.6,.2,.2],[.2,.6,.2],[.2,.2,.6],[.8,.1,.1],[.1,.8,.1],[.1,.1,.8],[.45,.45,.1],[.45,.1,.45],[.1,.45,.45]];
+  const across=(uv,o)=>SAMPLES.map(([a,b,c])=>[uv[o]*a+uv[o+2]*b+uv[o+4]*c,uv[o+1]*a+uv[o+3]*b+uv[o+5]*c]);
+  // (`paintFrom`: the share of a face that must show paint for it to be paint. The parked model's faces are large: one
+  // that is partly paint is painted, or light grey patches show on the bumper.)
+  const classifyFace=(uv,o,paintFrom=.5)=>{
+    const votes={};let best=null;
+    for(const [u,v] of across(uv,o)){const c=classify(u,v);votes[c]=(votes[c]??0)+1;if(!best||votes[c]>votes[best])best=c}
+    if(best==='parts'&&(votes.paint??0)>=paintFrom*SAMPLES.length)return 'paint';
+    return best;
+  };
+  /** The mean colour across a face (linear 0..1, with the occlusion). */
+  const faceColour=(uv,o)=>{
+    const sum=[0,0,0],pts=across(uv,o);
+    for(const [u,v] of pts){const c=shaded(u,v);for(let j=0;j<3;j++)sum[j]+=Math.pow(c[j]/255,2.2)}
+    return sum.map(x=>Math.max(.012,x/pts.length));
+  };
+  // The headlamps: the trim faces at the front inside this box (metres: |x| from, to; y from, to), read off a front
+  // view of each car. The pack draws its lamps dark; the app gives "Light" its headlamp lens.
+  const LAMP={'car-01':[.52,.90,.68,.84],'car-02':[.45,.76,.65,.80],'car-05':[.40,.69,.60,.77],'car-06':[.68,.92,.72,1.05],'car-08':[.50,.76,.79,1.0],'car-10':[.46,.80,.65,.83],'car-12':[.36,.79,.68,.85],'car-13':[.40,.73,.80,1.03]}[key];
+
   /** Triangles of a part, split by class: {class: {pos,nrm,uv}} (non-indexed, glTF UV orientation). */
   const split=(g,fn)=>{
     const P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,I=g.index;
@@ -195,6 +217,7 @@ for(const dir of folders){
       paint:mat('Body',[1,1,1],{textured:true,rough:.35}),
       parts:mat('Parts',[1,1,1],{textured:true,rough:.55}),
       red:mat('Red light',[.5,.03,.03]),
+      light:mat('Light',[.85,.87,.9],{rough:.2}),
       amber:mat('Amber',[.42,.19,.03]),
       interior:mat('Parts',[1,1,1],{textured:true}),
       glass:mat('Glass',[.03,.035,.04],{alpha:.5,rough:.05}),
@@ -210,8 +233,8 @@ for(const dir of folders){
         // across the atlas's islands once the faces are large), the triangles kept apart.
         const n=d.pos.length/9,c=new Float32Array(n*3*4);
         for(let t=0;t<n;t++){
-          const u=(d.uv[t*6]+d.uv[t*6+2]+d.uv[t*6+4])/3,v=(d.uv[t*6+1]+d.uv[t*6+3]+d.uv[t*6+5])/3,[r,g,bb]=shaded(u,v);
-          for(let k=0;k<3;k++){c.set([Math.max(.012,Math.pow(r/255,2.2)),Math.max(.012,Math.pow(g/255,2.2)),Math.max(.012,Math.pow(bb/255,2.2)),1],(t*3+k)*4)}
+          const [r,g,bb]=faceColour(d.uv,t*6);
+          for(let k=0;k<3;k++){c.set([r,g,bb,1],(t*3+k)*4)}
         }
         return doc.createPrimitive().setMaterial(material)
           .setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(new Float32Array(d.pos)).setBuffer(buffer))
@@ -293,14 +316,18 @@ for(const dir of folders){
       const r=bodyReduced[variant],tri=r.pos.length/9;
       for(let t=0;t<tri;t++){
         const u=(r.uv[t*6]+r.uv[t*6+2]+r.uv[t*6+4])/3,v=(r.uv[t*6+1]+r.uv[t*6+3]+r.uv[t*6+5])/3,cz=(r.pos[t*9+2]+r.pos[t*9+5]+r.pos[t*9+8])/3;
-        let cls=classify(u,v);
+        let cls=classifyFace(r.uv,t*6,variant==='full'?.5:.3);
         // Tail lamps are at the back (+z: the car faces -z); a red patch on the front is a badge, not a lamp.
         if(cls==='red'&&cz<0)cls='parts';
+        if(cls==='parts'&&LAMP){
+          const ax=Math.abs(r.pos[t*9]+r.pos[t*9+3]+r.pos[t*9+6])/3,cy=(r.pos[t*9+1]+r.pos[t*9+4]+r.pos[t*9+7])/3,nz=(r.nrm[t*9+2]+r.nrm[t*9+5]+r.nrm[t*9+8])/3;
+          if(cz<-size.z/2+.5&&nz<-.15&&ax>=LAMP[0]&&ax<=LAMP[1]&&cy>=LAMP[2]&&cy<=LAMP[3])cls='light';
+        }
         const o=bodyParts[cls]??={pos:[],nrm:[],uv:[]};
         o.pos.push(...r.pos.slice(t*9,t*9+9));o.nrm.push(...r.nrm.slice(t*9,t*9+9));o.uv.push(...r.uv.slice(t*6,t*6+6));
       }
     }
-    for(const [cls,d] of Object.entries(bodyParts))bodyPrims.push(await prim(d,mats[cls],Infinity,{bakeColours:cls!=='paint'}));
+    for(const [cls,d] of Object.entries(bodyParts))bodyPrims.push(await prim(d,mats[cls],Infinity,{bakeColours:cls!=='paint'&&cls!=='light'}));
     addMesh('Body',bodyPrims,car);
     if(vi===0)addMesh('Interior',await Promise.all(interior.map(d=>prim(d,mats.interior,BUDGET.interior[vi]))),car);
     addMesh('Glass',await Promise.all(glass.map(d=>prim(d,mats.glass,BUDGET.glass[vi],{bakeColours:false}))),car);

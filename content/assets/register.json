@@ -1983,10 +1983,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 466332,
+        "bytes": 463848,
         "triangles": 24731
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2001,10 +2002,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 110828,
+        "bytes": 112516,
         "triangles": 6694
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2019,10 +2021,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 198508,
+        "bytes": 198896,
         "triangles": 6470
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2037,10 +2040,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 77736,
+        "bytes": 79696,
         "triangles": 5326
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2055,10 +2059,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 443052,
+        "bytes": 443328,
         "triangles": 26656
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2073,10 +2078,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 120412,
+        "bytes": 126044,
         "triangles": 6756
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2091,10 +2097,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 594224,
+        "bytes": 594400,
         "triangles": 25782
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2109,10 +2116,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 86092,
+        "bytes": 90064,
         "triangles": 7290
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2127,10 +2135,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 399848,
+        "bytes": 399156,
         "triangles": 23494
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2145,10 +2154,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 90804,
+        "bytes": 92860,
         "triangles": 6756
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2163,10 +2173,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 675472,
+        "bytes": 676752,
         "triangles": 24278
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2181,10 +2192,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 130428,
+        "bytes": 132384,
         "triangles": 7777
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2199,10 +2211,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 519456,
+        "bytes": 518832,
         "triangles": 24296
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2217,10 +2230,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 110848,
+        "bytes": 110892,
         "triangles": 7681
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2235,10 +2249,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels simplified and coloured per point, turning (one turn per clip); the paint lightened to near white under the app's colour; texture 1024 px WebP",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 538976,
+        "bytes": 537976,
         "triangles": 23800
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
@@ -2253,10 +2268,11 @@
       "modifications": [
         "tools/assets/build-traffic-cars.mjs (three.js, glTF-Transform 4.5.1, meshoptimizer): centimetres to metres, turned to face -Z, stood on the ground; body split into paint (painted by the app), tail lamp lens, amber and trim by what its texture shows; ambient occlusion multiplied into the texture; simplified; wheels as plain cylinders; textures baked into face colours",
         "plates, interior of the parked copy and the loose small parts removed",
-        "meshopt-compressed (EXT_meshopt_compression), decoded by the app"
+        "meshopt-compressed (EXT_meshopt_compression), decoded by the app",
+        "headlamp faces named \"Light\" (the app's lens); faces classed by what the texture shows across them"
       ],
       "stats": {
-        "bytes": 111656,
+        "bytes": 112464,
         "triangles": 6755
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
