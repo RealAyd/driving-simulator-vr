@@ -473,7 +473,7 @@ export const NORRIS_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       lights:p(219.8,439.5),lightsAll:true,
       endAt:p(253.8,433.7),
       // Where the pedestrian crosses Utting Avenue East, and Parthenon Drive behind the car.
-      quiet:[{x:240,z:441,radius:5},{x:198,z:412,radius:14}],
+      quiet:[{x:240,z:441,radius:5},{x:198,z:412,radius:14},{x:221,z:442,radius:9}],
       place:{
         approach:{pause:{kind:'moving',at:p(182.3,392.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Utting Avenue East lights on Parthenon Drive at 30 mph.'},
         line:{pause:{kind:'stop',at:p(216.6,434.2)},lights:'red',when:{actor:'utting-pedestrian',at:p(240.5,441)},frame:{yaw:-30,pitch:30},state:'Stopped at the lights.'},
