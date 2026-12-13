@@ -72,7 +72,21 @@ scene's roads from a start in its lane and cut to length. Things to know here:
 `CENTRE=kings-lynn ROUTES=kings-lynn-N npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1800000`
 (results in `ROUTES.md`).
 
-TUNING
+What the drives taught on route 1:
+
+- **The Queen Mary Road lights hold every stop line red at once.** Coming west, the car meets the junction's first stop
+  line on Gayton Road and stands there, so a crossing challenge on the far side (Lynn Road, 73 m on) never comes. The
+  crossing is the one on the Gayton Road side, its pause 5 m short of that stop line.
+- **The Gayton Road splitter**: the one-way exit from the Queen Elizabeth Way roundabout joins two-way Gayton Road on its
+  centre line. The car's line is eased 0.6 m left at the join, and the roundabout's quiet zone runs on 50 m past it, or a
+  bus coming the other way and the car hold each other up.
+- **Hardwick Road left into Hansa Road** (on the way back): the car's line is eased 1.5 m left through the turn, clear of
+  traffic waiting at the mouth.
+- **With traffic**, the Gayton Road roundabout and the Tennyson Avenue approach are kept clear (a 30 m circle on the
+  roundabout, 22 m circles on Gaywood Road), so the car is not slowed in the last metres and the road user is where the
+  picture shows.
+
+TUNING-2
 
 ## Still to do
 

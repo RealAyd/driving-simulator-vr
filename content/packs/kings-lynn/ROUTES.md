@@ -99,7 +99,11 @@ spacing met; mix note: no emerging left, right turn, pull-up or move-off (route 
 
 ### Drives
 
-DRIVES-1
+`CENTRE=kings-lynn ROUTES=kings-lynn-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=3600000`:
+6 of 6 passed (13 December; the rules, the path and the no-traffic and Skip ahead drives in one run, traffic patterns 4
+and 14 in the next, after the last tuning, which touched only where traffic is kept clear): the rules; the path and every
+actor clear of the parked cars; driven with the right answers with no traffic, with traffic patterns 4 and 14, and with
+Skip ahead.
 
 ## Route 2: Hardwick Road and Gayton Road (scene `kings-lynn-route-1`, shared, 10.4 km)
 
