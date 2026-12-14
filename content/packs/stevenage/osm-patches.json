@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 141257156,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The way in and out of the car park on the west side of Primett Road, 45 m south of Drapers Way (way 141257156, at node 1546323831): unnamed on the map, named so the planner can take it and the drive can leave and come back by it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 141257191,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way aisle round the same car park (way 141257191): unnamed on the map, named so the car can start on it and the drive can finish on it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1507927518,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The one-way link across the car park from its west aisle to the way out (way 1507927518): unnamed on the map, named so the car can drive from where it starts to the way out."
+ }
+]

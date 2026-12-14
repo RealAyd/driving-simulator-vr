@@ -1,0 +1,1283 @@
+{
+ "centre": "Stevenage",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.910868,
+  "lon": -0.208556
+ },
+ "address_checked": "2026-12-14 (gov.uk); site checked on satellite imagery 2026-12-14",
+ "address": "3 Drapers Way, Stevenage SG1 3DT",
+ "address_note": "gov.uk's Find a driving test centre (searched for SG1 3DT on 14 December 2026) lists Stevenage at 3 Drapers Way, Stevenage, SG1 3DT, for car tests, with a map pin at 51.910868, -0.208556. routepov.com's centre page gives the same address. postcodes.io puts SG1 3DT at 51.910984, -0.208446, the position given (51.91098, -0.20845): 15 m from gov.uk's pin, on Drapers Way. OpenStreetMap does not tag the centre. Drapers Way (way 4099445) is 70 m long, from Primett Road east to High Street; the pin falls on its south side, by a building on the corner of Primett Road. The published lists (s2) start 'DTC ... Primett Rd' and end 'Drapers Way EOR left Primett Rd, Right DTC' or, coming up from the underpass, 'Primett Rd Left DTC': the cars leave from and come back to the west side of Primett Road just south of Drapers Way, where the map has a public car park with a one-way aisle (way 141257191) and a way in and out on Primett Road (way 141257156, node 1546323831, 51.910431, -0.208840), 45 m south of Drapers Way (satellite imagery, Esri World Imagery, viewed, not kept: a marked car park there). Departure: the car park's way out on to Primett Road, 51.910431, -0.208840. Return: the same way in. Which bays the centre uses, and the door, are to confirm on site: no street-level imagery could be viewed here, and the videos (s3 to s6) name no roads in what could be read.",
+ "moved_note": "Not moved: gov.uk, routepov.com and the published lists all give Drapers Way and Primett Road. Pass 1 noted one aggregator giving Monkswood Way SG1 1HX (about 2 km south, in the new town): no DVSA source gives it, and it is not used.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "routepov.com/centres/stevenage (the owner's standard, point 1)",
+  "fskdriving.co.uk/test-routes/stevenage (the site could not be reached from this machine on 14 December 2026)",
+  "YouTube: \"stevenage driving test route\"",
+  "YouTube: \"stevenage test centre roundabout lytton way driving lesson\"",
+  "YouTube: \"stevenage driving test drapers way high street old town\""
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Stevenage, 3 Drapers Way, Stevenage, SG1 3DT; car tests. Map pin 51.910868, -0.208556. Names no route.",
+   "names": [
+    "Drapers Way"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/stevenage",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Nine GPS traces recorded on real tests from the centre (5.1 to 12 miles, 13 to 31 minutes), at the current address. The centre page counts the roads they use most: Drapers Way 9 of 9, High Street 9, Lytton Way 9, James Way 7, Hitchin Road 6, Almonds Lane 5, Letchmore Road 5, Stevenage Road 5. The individual route pages were not read (counts from the centre page only). 'Stevenage Road' is beyond Hitchin Road's far end, towards Little Wymondley, out of reach of these routes.",
+   "names": [
+    "Drapers Way",
+    "High Street",
+    "Lytton Way",
+    "James Way",
+    "Hitchin Road",
+    "Almonds Lane",
+    "Letchmore Road",
+    "Stevenage Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz route pages (the same ten lists are on intensivelessons.co.uk: copied, counted once)",
+   "url": "https://www.drivingtesttips.biz/stevenage-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/stevenage-driving-test-routes-6-10.html",
+    "https://intensivelessons.co.uk/driving-test-routes/Hertfordshire/Stevenage"
+   ],
+   "published": "undated (the lists DVSA once published, routes 1 to 10)",
+   "read_on": "2026-12-14",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Ten direction lists from 'DTC ... Primett Rd'. Out by Drapers Way to High Street (right to the Letchmore Road mini-roundabout, or left to the James Way mini-roundabout and the one-way system), or by Primett Road straight to Lytton Way. West by Bridge Road, Fairview Road, Torquay Crescent and Julians Road; north by Hitchin Road, North Road, Chancellors Road and Coreys Mill Lane to Martins Way; east by Letchmore Road, Haycroft Road, Barclay Crescent, Sish Lane, Walkern Road and Almonds Lane; and through the new town by Fairlands Way, Grace Way, Six Hills Way, Monkswood Way, Broadhall Way and Gunnels Wood Road. Back by 'High St Left Drapers Way EOR left Primett Rd Right DTC' or 'Underpass EOR left Primett Rd Left DTC'. Old, but every list starts and ends at the current site.",
+   "names": [
+    "Primett Road",
+    "Drapers Way",
+    "High Street",
+    "Letchmore Road",
+    "Trinity Road",
+    "Lytton Way",
+    "Bridge Road",
+    "Fairview Road",
+    "Torquay Crescent",
+    "Julian's Road",
+    "Hitchin Road",
+    "Martins Way",
+    "Grace Way",
+    "Fairlands Way",
+    "Bedwell Crescent",
+    "Cuttys Lane",
+    "Homestead Moat",
+    "Six Hills Way",
+    "Rockingham Way",
+    "Elder Way",
+    "Monkswood Way",
+    "Broadhall Way",
+    "Gunnels Wood Road",
+    "James Way",
+    "Fishers Green Road",
+    "Clovelly Way",
+    "Minehead Way",
+    "Brighton Way",
+    "St George's Way",
+    "Popple Way",
+    "Sish Lane",
+    "Barclay Crescent",
+    "Haycroft Road",
+    "Chequers Bridge Road",
+    "North Road",
+    "Chancellors Road",
+    "Granby Road",
+    "Coreys Mill Lane",
+    "Bridge Road West",
+    "Colestrete",
+    "Lonsdale Road",
+    "Webb Rise",
+    "Vardon Road",
+    "Canterbury Way",
+    "Great Ashby Way",
+    "St Albans Drive",
+    "Weston Road",
+    "Almonds Lane",
+    "Walkern Road",
+    "Hellards Road",
+    "Meredith Road",
+    "Jessop Road",
+    "Verity Way",
+    "Gresley Way",
+    "Cromwell Road",
+    "Marlborough Road",
+    "Hillcrest",
+    "Rectory Lane",
+    "Wisden Road",
+    "The Whiteway",
+    "Derby Way",
+    "Mildmay Road",
+    "Sefton Road",
+    "Ripon Road",
+    "Pilgrims Way"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Teamm0798 Driving School (instructor), 'Stevenage Real Driving Test and Route' episodes 1 to 19, YouTube",
+   "url": "https://www.youtube.com/results?search_query=stevenage+driving+test+route",
+   "published": "January to December 2026",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Recorded tests from the centre with commentary, each titled with its test time. Titles and descriptions read from YouTube's search page only: no road is named in what could be read, and the videos themselves were not opened.",
+   "names": []
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "My Test Routes, 'Stevenage Test Route 1' to '15', YouTube",
+   "url": "https://www.youtube.com/results?search_query=stevenage+driving+test+route",
+   "published": "about 2025",
+   "read_on": "2026-12-14",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Fifteen route videos. Titles and descriptions only: no road named in what could be read.",
+   "names": []
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Driving Test Routes, 'Stevenage Driving Test Route 1 - Actual Driving Test'; Trainee Driving Academy, 'Official UK Driving Test at Stevenage Driving Test Centre 25/5/26'; DTC Driving Tips for Life, 'Real UK Driving Test Pass at Stevenage'; YouTube",
+   "url": "https://www.youtube.com/results?search_query=stevenage+driving+test+route",
+   "published": "2017 to 2026",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Recordings of tests from the centre. Titles and descriptions only: no road named in what could be read.",
+   "names": []
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "DRIVING THEORY UK, 'The Challenge Of Stevenage Test Route Is Stop Looking At The Scenery', YouTube",
+   "url": "https://www.youtube.com/results?search_query=stevenage+driving+test+route",
+   "published": "about 2023",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "A guided drive of a test route. Title and description only: no road named in what could be read.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  "myfourwheels.co.uk and passmefast.co.uk (template pages: no roads of their own)",
+  "payhip.com, a squarespace route shop and totaldrive.co.uk (paid routes: never used)",
+  "fskdriving.co.uk (could not be reached)"
+ ],
+ "places": [
+  {
+   "name": "Primett Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9092353,
+    "lon": -0.2083558,
+    "osm": "way/4430008"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Behind the High Street, from Bridge Road south past Drapers Way and the centre's car park to its end on Lytton Way's southbound side; a second arm runs on south to Trinity Road. Every list starts and ends on it (s2)."
+  },
+  {
+   "name": "Drapers Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9108133,
+    "lon": -0.2089307,
+    "osm": "way/4099445"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's street (gov.uk: 3 Drapers Way), from Primett Road east to High Street. On 9 of 9 recorded tests (s1); in every list that leaves or returns by High Street (s2)."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.9108102,
+    "lon": -0.2078759,
+    "osm": "way/4073599"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The old town's main street: two-way from the Letchmore Road mini-roundabout north to the James Way mini-roundabout, with three zebra crossings; one-way southbound from North Road down to James Way (the one-way system), and one-way northbound from Trinity Road at its south end. 9 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Letchmore Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9116556,
+    "lon": -0.2028619,
+    "osm": "way/274456969"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "From Trinity Road and Sish Lane north through the High Street mini-roundabout, then north-east (20 mph) through the Haycroft Road mini-roundabout to Walkern Road. 5 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Trinity Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9078574,
+    "lon": -0.2056638,
+    "osm": "way/144764334"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lytton Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9098695,
+    "lon": -0.2094617,
+    "osm": "way/3396477"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A602: a dual carriageway from the Fairlands Way roundabout north past the Trinity Road roundabout and Bridge Road to the old town's one-way system, where it carries the northbound side. 9 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9117763,
+    "lon": -0.2104644,
+    "osm": "way/4620040"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fairview Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.913158,
+    "lon": -0.2145924,
+    "osm": "way/147622874"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Torquay Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.9116358,
+    "lon": -0.2174943,
+    "osm": "way/4799084"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Julian's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9149556,
+    "lon": -0.213007,
+    "osm": "way/114452517"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hitchin Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9160082,
+    "lon": -0.2108707,
+    "osm": "way/3396493"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A602 north-west from the one-way system to the Martins Way and Coreys Mill roundabouts. 6 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Martins Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9179781,
+    "lon": -0.2040684,
+    "osm": "way/4073605"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grace Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9110891,
+    "lon": -0.1928922,
+    "osm": "way/141409733"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fairlands Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9095551,
+    "lon": -0.180528,
+    "osm": "way/4085653"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bedwell Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.901684,
+    "lon": -0.1893311,
+    "osm": "way/3213897"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cuttys Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.9017688,
+    "lon": -0.197023,
+    "osm": "way/3213898"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Homestead Moat",
+   "kind": "road",
+   "map": {
+    "lat": 51.9010049,
+    "lon": -0.1930173,
+    "osm": "way/9538592"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Six Hills Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.8994124,
+    "lon": -0.1887941,
+    "osm": "way/3212569"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rockingham Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.8965156,
+    "lon": -0.1923729,
+    "osm": "way/24537536"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elder Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.8956498,
+    "lon": -0.194962,
+    "osm": "way/52118292"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Monkswood Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.8975314,
+    "lon": -0.1986302,
+    "osm": "way/1081287391"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Broadhall Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.8896479,
+    "lon": -0.1937405,
+    "osm": "way/51578931"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gunnels Wood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.908674,
+    "lon": -0.2176597,
+    "osm": "way/2318234"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "James Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9134413,
+    "lon": -0.2098567,
+    "osm": "way/51147026"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The one-way link west from the High Street mini-roundabout to Lytton Way, part of the old town's one-way system. 7 of 9 recorded tests (s1); 'High St Mini roundabout ahead, left James Way into Lytton Way' (s2)."
+  },
+  {
+   "name": "Fishers Green Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9165215,
+    "lon": -0.21618,
+    "osm": "way/1504777309"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Clovelly Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.912019,
+    "lon": -0.2242628,
+    "osm": "way/1455016195"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Minehead Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9135015,
+    "lon": -0.2252446,
+    "osm": "way/49842117"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brighton Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.915679,
+    "lon": -0.2264589,
+    "osm": "way/23979703"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St George's Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9022075,
+    "lon": -0.1993837,
+    "osm": "way/3215831"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Popple Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.90698,
+    "lon": -0.1967568,
+    "osm": "way/4585134"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sish Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.9081152,
+    "lon": -0.1988045,
+    "osm": "way/4073601"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Barclay Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.9099077,
+    "lon": -0.1939906,
+    "osm": "way/4585156"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Haycroft Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.910662,
+    "lon": -0.2003531,
+    "osm": "way/4099403"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chequers Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.906076,
+    "lon": -0.2114043,
+    "osm": "way/4431107"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "North Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9195968,
+    "lon": -0.2086288,
+    "osm": "way/1540932509"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chancellors Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9231648,
+    "lon": -0.205645,
+    "osm": "way/4906680"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Granby Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9255227,
+    "lon": -0.2075021,
+    "osm": "way/4906683"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Coreys Mill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.92309,
+    "lon": -0.2139638,
+    "osm": "way/139579874"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bridge Road West",
+   "kind": "road",
+   "map": {
+    "lat": 51.910205,
+    "lon": -0.2155846,
+    "osm": "way/1564645363"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Colestrete",
+   "kind": "road",
+   "map": {
+    "lat": 51.9011839,
+    "lon": -0.1851266,
+    "osm": "way/4430208"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lonsdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9110435,
+    "lon": -0.1894994,
+    "osm": "way/4585041"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Webb Rise",
+   "kind": "road",
+   "map": {
+    "lat": 51.9122418,
+    "lon": -0.1814581,
+    "osm": "way/4585110"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Vardon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9170154,
+    "lon": -0.1812974,
+    "osm": "way/32150631"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Canterbury Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9234491,
+    "lon": -0.1884204,
+    "osm": "way/1119696297"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Great Ashby Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9261831,
+    "lon": -0.1897469,
+    "osm": "way/48422427"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Albans Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.9222028,
+    "lon": -0.1923231,
+    "osm": "way/51569611"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Weston Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9225168,
+    "lon": -0.1927233,
+    "osm": "way/899192102"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Almonds Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.9143521,
+    "lon": -0.1942704,
+    "osm": "way/4073602"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "North from Walkern Road over Martins Way to Rectory Lane and Weston Road. 5 of 9 recorded tests (s1); s2 routes 5 and 9."
+  },
+  {
+   "name": "Walkern Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9139707,
+    "lon": -0.2043065,
+    "osm": "way/4429993"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hellards Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.912447,
+    "lon": -0.2005126,
+    "osm": "way/4585170"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Meredith Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9152822,
+    "lon": -0.1834856,
+    "osm": "way/4585111"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Jessop Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9199694,
+    "lon": -0.1830134,
+    "osm": "way/776272511"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Verity Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9160554,
+    "lon": -0.17554,
+    "osm": "way/4430181"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gresley Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.8845185,
+    "lon": -0.1631805,
+    "osm": "way/1119623950"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cromwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9007522,
+    "lon": -0.1647929,
+    "osm": "way/24597894"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marlborough Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9006478,
+    "lon": -0.1672097,
+    "osm": "way/51822975"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hillcrest",
+   "kind": "road",
+   "map": {
+    "lat": 51.904507,
+    "lon": -0.1883927,
+    "osm": "way/4799064"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rectory Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.9207438,
+    "lon": -0.2014775,
+    "osm": "way/52532137"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wisden Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9165646,
+    "lon": -0.188972,
+    "osm": "way/52604133"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Derby Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9165734,
+    "lon": -0.1732556,
+    "osm": "way/49430248"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mildmay Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9184782,
+    "lon": -0.1760162,
+    "osm": "way/44019332"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sefton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9203343,
+    "lon": -0.175217,
+    "osm": "way/49783185"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ripon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.9262132,
+    "lon": -0.1845234,
+    "osm": "way/1370510167"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Pilgrims Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.9213076,
+    "lon": -0.1772565,
+    "osm": "way/4429916"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The centre's way in and out, Primett Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9104312,
+    "lon": -0.2088395,
+    "osm": "node/1546323831"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The service road off the west side of Primett Road into the car park, 45 m south of Drapers Way (way 141257156): 'DTC ... Primett Rd' at the start of every list and 'Primett Rd Right DTC' (from Drapers Way) or 'Primett Rd Left DTC' (from the underpass) at the end (s2); every recorded test starts and ends at the centre (s1)."
+  },
+  {
+   "name": "Drapers Way and High Street (end of Drapers Way)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9110004,
+    "lon": -0.2079906,
+    "osm": "node/15506008"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "'Drapers Way EOR right High St' and 'EOR left High St' going out, 'High St Left Drapers Way' and 'right Drapers Way' coming back (s2); both roads on 9 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Drapers Way and Primett Road (end of Drapers Way)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9108028,
+    "lon": -0.2089847,
+    "osm": "node/21975066"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Drapers Way EOR left Primett Rd, Right DTC' (s2, eight of the ten lists)."
+  },
+  {
+   "name": "Primett Road and Lytton Way (end of Primett Road)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9086394,
+    "lon": -0.2089493,
+    "osm": "node/27178901"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'DTC Right Primett Rd EOR left Lytton Way' (s2, routes 7, 8 and 10): Primett Road's south end on the southbound side of Lytton Way."
+  },
+  {
+   "name": "High Street and Letchmore Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.9087906,
+    "lon": -0.2057053,
+    "osm": "node/15506011"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "'High St Mini roundabout left Letchmore Rd, Mini roundabout right Letchmore Rd/Trinity Rd' going out and 'Letchmore Rd 2nd mini roundabout right High St' coming back (s2); High Street 9 of 9 and Letchmore Road 5 of 9 recorded tests (s1). Four arms: High Street (west), Letchmore Road north-east, Pound Avenue and Letchmore Road south."
+  },
+  {
+   "name": "Letchmore Road and Haycroft Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.9101835,
+    "lon": -0.2040095,
+    "osm": "node/21973587"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "'Haycroft Mini roundabout left Letchmore Rd' and 'Letchmore Rd Mini roundabout left, mini roundabout right Haycroft Rd' (s2, routes 2, 3, 5 and 10); Letchmore Road 5 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Lytton Way and Trinity Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.907556,
+    "lon": -0.208425,
+    "osm": "way/60767998"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "'Trinity Rd Roundabout right 3rd exit Lytton Way' (s2, route 1), 'Lytton Way Roundabout left Trinity Rd' (routes 8 and 10), 'Lytton Way Roundabout right 3rd exit Trinity Rd' (routes 1 and 8); Lytton Way on 9 of 9 recorded tests (s1). Four arms: Lytton Way north and south, Trinity Road east, and Trinity Road west to Chequers Bridge Road."
+  },
+  {
+   "name": "Lytton Way and Bridge Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9118246,
+    "lon": -0.210232,
+    "osm": "node/29334335"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Lytton Way 2nd left Bridge Rd' (s2, route 1) and 'Bridge Rd EOR left Lytton Way' (route 4): Bridge Road leaves the northbound side of Lytton Way."
+  },
+  {
+   "name": "Bridge Road and Fairview Road (end of Bridge Road)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9109199,
+    "lon": -0.2143922,
+    "osm": "node/29334343"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Bridge Rd EOR right Fairview Rd' (s2, routes 1 and 3) and 'Fairview Rd Right Bridge Rd' (route 4)."
+  },
+  {
+   "name": "Fairview Road and Torquay Crescent mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.9126937,
+    "lon": -0.2146292,
+    "osm": "node/30794190"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Fairview Rd Mini roundabout left Torquay Crescent, Mini roundabout left Fairview Rd' (s2, routes 1 and 3)."
+  },
+  {
+   "name": "Fairview Road and Julian's Road mini-roundabout (Fishers Green Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.9155775,
+    "lon": -0.2154992,
+    "osm": "node/18345955"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Fairview Rd Mini roundabout right Julians Rd' (s2, routes 1 and 3) and 'Julians Rd Mini roundabout right Fishers Green Rd' (route 2)."
+  },
+  {
+   "name": "Julian's Road and the one-way system (Lytton Way)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9149562,
+    "lon": -0.2104534,
+    "osm": "node/1296530625"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Julians Rd EOR left Hitchin Rd' (s2, route 1), 'Julians Rd Ahead, follow round to right One Way System, Left High St' (route 3) and 'James Way into Lytton Way 1st left Julians Rd' (route 2)."
+  },
+  {
+   "name": "High Street and James Way mini-roundabout (Walkern Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.9130144,
+    "lon": -0.2087615,
+    "osm": "node/667533462"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "'High St Mini roundabout ahead, left James Way into Lytton Way' going north and 'Left High St, mini roundabout ahead, 2nd right Drapers Way' coming back (s2); High Street 9 of 9 and James Way 7 of 9 recorded tests (s1)."
+  },
+  {
+   "name": "Trinity Road and Sish Lane (Letchmore Road)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9079206,
+    "lon": -0.2055746,
+    "osm": "node/15506014"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Lytton Way Roundabout left Trinity Rd, Right Sish Lane' (s2, route 8) and 'Sish Lane EOR right Letchmore Rd' (route 5)."
+  },
+  {
+   "name": "Sish Lane and Barclay Crescent",
+   "kind": "junction",
+   "map": {
+    "lat": 51.9083249,
+    "lon": -0.1935494,
+    "osm": "node/29000945"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "'Sish Lane 2nd left Barclay Cres becomes Haycroft' (s2, routes 2 and 10) and 'Haycroft Rd becomes Barclay Crescent EOR left Sish Lane' (routes 3 and 5)."
+  },
+  {
+   "name": "Hitchin Road, Martins Way and Gunnels Wood Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.91779,
+    "lon": -0.21193,
+    "osm": "way/2318231"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "'Hitchin Rd Roundabout right 3rd exit Martins Way' (s2, routes 1, 4 and 7); Hitchin Road on 6 of 9 recorded tests (s1). Traffic lights on it. Beyond these routes."
+  }
+ ],
+ "unmatched": [
+  "Stevenage Road (s1, 5 of 9 recorded tests: the road from Hitchin Road's far end towards Little Wymondley and Hitchin, about 2.5 km north-west, beyond these routes; not placed)",
+  "The Whiteway (s2 route 9: no road of that name found within 6 km by Nominatim; the map has 'Whiteway' paths in the new town, not a road)",
+  "'Underpass' (s2: the unnamed one-way link from Lytton Way's northbound side under the dual carriageway to Primett Road, ways 4620033, 4620035 and 4620034; a way, not a name)",
+  "'One Way System' (s2: James Way, Lytton Way and High Street round the north end of the old town; the map tags it as a roundabout)",
+  "St Albans Way (s2 route 7: the map's St Albans Drive)",
+  "Poppleway, Webbs Rise, BRdhall Way, Primmett Rd (s2's spellings of Popple Way, Webb Rise, Broadhall Way and Primett Road)"
+ ],
+ "summary": "routepov.com's nine recorded tests (Drapers Way 9/9, High Street 9, Lytton Way 9, James Way 7, Hitchin Road 6, Almonds Lane 5, Letchmore Road 5, Stevenage Road 5) and the ten published lists (copied on two sites, counted once); the YouTube videos found (recorded tests and route drives) name no roads in what could be read, and FSK Driving could not be reached. 7 confirmed and 57 likely roads, 7 confirmed and 9 likely junctions. Two routes meeting the overlap rule look possible: one west by the Letchmore Road mini-roundabout, the Trinity Road roundabout, Lytton Way, Bridge Road, Fairview Road, Julian's Road and the one-way system back down High Street; one east by Primett Road, Lytton Way, the Trinity Road roundabout, Sish Lane, Barclay Crescent, Haycroft Road and Letchmore Road."
+}
