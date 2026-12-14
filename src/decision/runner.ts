@@ -198,8 +198,8 @@ function boxGap(a:Box,b:Box):number{
 const CLEARING=6;
 
 /** A stop at a roundabout's give way line is this far short of where the path comes on to the ring (metres: the car's
- * front half), and one placed up to LINE_REACH past there is taken as at the line. */
-const LINE_BACK=2.3,LINE_REACH=4;
+ * front half and half a metre), and one placed up to LINE_REACH past there is taken as at the line. */
+const LINE_BACK=2.65,LINE_REACH=4;
 /** The left signal stays on this far past where the car leaves a roundabout (metres). */
 const LEAVE_OFF=8;
 

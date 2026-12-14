@@ -3,7 +3,7 @@ import {RoadNetwork} from '../test/route';
 import {routeLanePath} from '../test/routePath';
 import {surfaceAt} from '../world/roadGeometry';
 import {drivingView} from '../world/roundabouts';
-import {leaveSignal,onRing,ringLanes} from '../world/roundaboutLanes';
+import {leaveSignal,onRing,project,ringLanes,stretchAt} from '../world/roundaboutLanes';
 import {CAR_MODELS,PANEL_VAN,parkedSize} from '../assets/carSpecs';
 import type {KerbFootprint} from '../world/townscape';
 import type {DecisionRoute} from './route';
@@ -20,7 +20,7 @@ export function decisionPath(place:Location,route:DecisionRoute,parked:ReadonlyA
   return shifted(lane,route.shifts??[]);
 }
 
-/** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it comes on to the
+/** The car's way round each roundabout bigger than a mini on its path (path metres): `on`, where it crosses on to the
  * ring's carriageway; `left`, from where it signals left to leave (just past the exit before its own; absent leaving
  * by the first exit, signalled on the approach); `off`, where it is off the ring. */
 export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;off:number;left?:number}>{
@@ -34,7 +34,12 @@ export function ringWays(place:Location,path:readonly Vec2[]):Array<{on:number;o
     let k=i;while(k+1<path.length&&onRing(r,path[k+1]!,.5))k++;
     if(k-i>2){
       const leave=leaveSignal(r,path,i,k);
-      out.push({on:s[i]!,off:s[k]!,...leave?{left:s[leave.from]!}:{}});
+      // (Where the path crosses the carriageway's outer edge, between the last point outside it and the first on it.)
+      const outside=(p:Vec2)=>{const q=project(r,p),w=stretchAt(r,q.along);return q.left-w.count*w.width/2};
+      let j=i;while(j>0&&s[i]!-s[j]!<8&&outside(path[j]!)<0)j--;
+      const a=outside(path[j]!),b=j<path.length-1?outside(path[j+1]!):a;
+      const edge=a>0&&b<a?s[j]!+(s[j+1]!-s[j]!)*Math.min(1,a/(a-b)):s[i]!;
+      out.push({on:edge,off:s[k]!,...leave?{left:s[leave.from]!}:{}});
     }
     i=k;
   }

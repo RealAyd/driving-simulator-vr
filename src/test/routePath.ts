@@ -105,6 +105,9 @@ function leaveMini(m:MiniRoundabout,round:Vec2[],to:Vec2|undefined,onRoad?:(x:nu
   return fits?[...round.slice(0,k+1),...eased]:round;
 }
 
+/** A roundabout shorter than this round its middle (metres; about 11 m radius) is driven in on the left lane. */
+const SMALL_RING=70;
+
 /** Turning right by more than this at the end of a leg (radians) takes the right-hand lane of a one-way road. */
 const RIGHT_TURN=.5;
 
@@ -123,7 +126,9 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
   // On to a roundabout bigger than a mini for its third exit or further round, or an exit to the right: the approach
   // in the lane it goes round in (the right-hand lane; roundaboutLanes.ts), not across to it at the give way line.
   const m=miniAt(minis,{x:(end.x+start.x)/2,z:(end.z+start.z)/2}),ring=m&&ringLanes(m);
-  if(ring){
+  // (A small roundabout keeps the left lane in: its lanes are too tight round the splitter islands for a car coming
+  // in on the right.)
+  if(ring&&ring.length>=SMALL_RING){
     // (The way out beside the way in, on its left: the first exit, not all the way round. A small roundabout's first
     // exit leaves within a few metres of the way on.)
     const beside=ringAhead(ring,project(ring,end).along,project(ring,start).along)<8&&(start.x-end.x)*az-(start.z-end.z)*ax>0;
@@ -306,7 +311,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
         // (The way out's direction where the car joins it, not further on where it may bend.)
         const i=pts.indexOf(next as typeof pts[number]),before=pts[i-1]&&i>0?pts[i-1]!:next,after=pts[i+1]??next;
         const dir=(p:Vec2,q:Vec2)=>{const l=Math.hypot(q.x-p.x,q.z-p.z)||1;return {x:(q.x-p.x)/l,z:(q.z-p.z)/l}};
-        out.push(...aroundRing(ring,a2,next,dir(from2,a2),before!==next?dir(before,next):dir(next,after),undefined,undefined,start).points.slice(1));
+        out.push(...aroundRing(ring,a2,next,dir(from2,a2),before!==next?dir(before,next):dir(next,after),undefined,undefined,ring.length>=SMALL_RING?start:undefined).points.slice(1));
         for(const p of kept)if(!onRing(ring,p,.5)&&p!==next)out.push({x:p.x,z:p.z});
         continue;
       }
