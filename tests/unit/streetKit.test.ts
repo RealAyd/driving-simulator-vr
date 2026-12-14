@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {KIT,kitUrl,planStreetKit,type KitId} from '../../src/world/streetKit';
+import {KIT,kitTileUrl,kitUrl,planStreetKit,type KitId} from '../../src/world/streetKit';
 import {hashOf} from '../../src/world/houseModels';
 import type {StreetLayout} from '../../src/world/streetscape';
 import type {TownBuilding,TownWall} from '../../src/world/townscape';
@@ -78,5 +78,7 @@ describe('the street kit: pub, restaurant, Victorian row and pavement furniture'
 
   it('every model, and its smaller copy for a phone, is in the private asset folder',()=>{
     for(const id of Object.keys(KIT) as KitId[])for(const lite of [false,true])expect(files.has(kitUrl(id,lite).split('/').pop()!),`${id} ${lite}`).toBe(true);
+    // (And the tiling pictures the full copies use.)
+    for(const tile of ['surface-london-stock','surface-slate','trim-stone'])expect(files.has(kitTileUrl(tile).split('/').pop()!),tile).toBe(true);
   });
 });

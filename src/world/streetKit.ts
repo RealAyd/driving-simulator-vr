@@ -1,5 +1,7 @@
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
+import {Texture} from '@babylonjs/core/Materials/Textures/texture';
+import {versioned} from '../assets/versioned';
 import type {Vec2} from '../contracts';
 import {loadModel} from '../assets/models';
 import type {StreetLayout} from './streetscape';
@@ -150,69 +152,102 @@ export function planStreetKit(layout:StreetLayout|null,ground:GroundAt=()=>null,
   return plan;
 }
 
-interface Shape{positions:ArrayLike<number>;normals:ArrayLike<number>;colours:ArrayLike<number>}
+/** A model's points that share one look: `tile` a tiling picture (brick, stone, slate), or '' for plain colour. */
+interface Shape{tile:string;positions:ArrayLike<number>;normals:ArrayLike<number>;colours:ArrayLike<number>;uvs:ArrayLike<number>|null}
+/** The pack's tiling pictures, beside the models. */
+export const kitTileUrl=(tile:string)=>`assets/licensed/london-starter/tile-${tile}.png`;
 
 export class StreetKit{
-  private constructor(private readonly scene:Scene,private readonly shapes:Map<KitId,Shape>,readonly lite:boolean){}
+  private constructor(private readonly scene:Scene,private readonly shapes:Map<KitId,Shape[]>,private readonly tiles:Map<string,Texture>,readonly lite:boolean){}
 
-  /** Loads the models (`lite`: a phone's simpler copies). All or none, so a place never shows half a kit. */
+  /** Loads the models (`lite`: a phone's simpler copies, plain colours only). All or none, so a place never shows half a kit. */
   static async load(scene:Scene,lite:boolean):Promise<StreetKit|null>{
     const ids=(Object.keys(KIT) as KitId[]).filter(id=>!lite||id!=='victorian-house');
     const loaded=await Promise.all(ids.map(async id=>{
       const container=await loadModel(scene,kitUrl(id,lite));
-      const mesh=container?.meshes.find(m=>m.getTotalVertices()>0) as Mesh|undefined;
-      const positions=mesh?.getVerticesData(VertexBuffer.PositionKind),normals=mesh?.getVerticesData(VertexBuffer.NormalKind),colours=mesh?.getVerticesData(VertexBuffer.ColorKind);
-      return positions&&normals&&colours?[id,{positions,normals,colours}] as const:null;
-    }));
-    return loaded.every(s=>s!==null)?new StreetKit(scene,new Map(loaded as Array<readonly [KitId,Shape]>),lite):null;
-  }
-
-  /** The plain material every kit mesh of one place is drawn with (the colours are in the points). */
-  material():StandardMaterial{
-    const m=new StandardMaterial('street-kit',this.scene);
-    // (Lifted a little: the kit's flat colours read dull beside the photographed brick of the houses around them.)
-    m.diffuseColor=new Color3(1.3,1.3,1.3);
-    m.specularColor=new Color3(.04,.04,.04);
-    m.backFaceCulling=true;
-    return m;
-  }
-
-  /** One mesh for these placements (a section of the street), under `parent`. */
-  build(name:string,placements:readonly KitPlacement[],parent:TransformNode,material:StandardMaterial):Mesh|null{
-    let points=0;
-    for(const p of placements)points+=this.shapes.get(p.model)!.positions.length/3;
-    if(points===0)return null;
-    const positions=new Float32Array(points*3),normals=new Float32Array(points*3),colours=new Float32Array(points*4),indices=new Uint32Array(points);
-    let base=0;
-    for(const p of placements){
-      const s=this.shapes.get(p.model)!,n=s.positions.length/3,stride=s.colours.length/n;
-      // The model's +Z along `out`, its +X to the left of that (a turn about the vertical; right-handed).
-      const c=p.out.z,sn=p.out.x;
-      for(let i=0;i<n;i++){
-        const x=s.positions[i*3]!*p.sx,y=s.positions[i*3+1]!*p.sy,z=s.positions[i*3+2]!*p.sz,o=(base+i)*3;
-        positions[o]=p.x+x*c+z*sn;positions[o+1]=p.y+y;positions[o+2]=p.z-x*sn+z*c;
-        let nx=s.normals[i*3]!/p.sx,ny=s.normals[i*3+1]!/p.sy,nz=s.normals[i*3+2]!/p.sz;
-        const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
-        normals[o]=nx*c+nz*sn;normals[o+1]=ny;normals[o+2]=-nx*sn+nz*c;
-        const k=(base+i)*4;
-        colours[k]=s.colours[i*stride]!;colours[k+1]=s.colours[i*stride+1]!;colours[k+2]=s.colours[i*stride+2]!;colours[k+3]=1;
+      const shapes:Shape[]=[];
+      for(const mesh of (container?.meshes??[]) as Mesh[]){
+        if(mesh.getTotalVertices()===0)continue;
+        const tile=/^kit:(.+)$/.exec(mesh.name)?.[1]??'';
+        const positions=mesh.getVerticesData(VertexBuffer.PositionKind),normals=mesh.getVerticesData(VertexBuffer.NormalKind),colours=mesh.getVerticesData(VertexBuffer.ColorKind),uvs=tile?mesh.getVerticesData(VertexBuffer.UVKind):null;
+        if(!positions||!normals||!colours||(tile&&!uvs))return null;
+        shapes.push({tile,positions,normals,colours,uvs});
       }
-      // (Triangle by triangle, corners in the opposite order: the scene's own meshes face the other way round from a
-      // loaded model's.)
-      for(let i=0;i<n;i+=3){indices[base+i]=base+i;indices[base+i+1]=base+i+2;indices[base+i+2]=base+i+1}
-      base+=n;
+      return shapes.length?[id,shapes] as const:null;
+    }));
+    if(!loaded.every(s=>s!==null))return null;
+    const shapes=new Map(loaded as Array<readonly [KitId,Shape[]]>);
+    // The tiling pictures, loaded as plain colours and not from inside a model (which decodes them for a different
+    // kind of material and draws them too dark); top row first, as the models' texture coordinates count.
+    const names=[...new Set([...shapes.values()].flat().map(s=>s.tile).filter(Boolean))];
+    const tiles=await Promise.all(names.map(name=>new Promise<Texture|null>(done=>{
+      const t:Texture=new Texture(versioned(kitTileUrl(name)),scene,false,false,Texture.TRILINEAR_SAMPLINGMODE,()=>done(t),()=>done(null));
+      t.anisotropicFilteringLevel=4;
+    })));
+    if(!tiles.every(t=>t!==null))return null;
+    return new StreetKit(scene,shapes,new Map(names.map((n,i)=>[n,tiles[i]!])),lite);
+  }
+
+  /**
+   * The materials one place's kit is drawn with, by look: '' the plain one (the colours are in the points), and one
+   * for each tiling picture, with its own copy of the picture (leaving a place frees its materials and pictures).
+   */
+  materials():Map<string,StandardMaterial>{
+    const make=(tile:string)=>{
+      const m=new StandardMaterial(`street-kit${tile?`-${tile}`:''}`,this.scene);
+      // (The plain colours lifted a little: flat, they read dull beside the photographed brick of the houses around.)
+      m.diffuseColor=tile?new Color3(1,1,1):new Color3(1.3,1.3,1.3);
+      if(tile)m.diffuseTexture=this.tiles.get(tile)!.clone();
+      m.specularColor=new Color3(.04,.04,.04);
+      m.backFaceCulling=true;
+      return m;
+    };
+    return new Map(['',...this.tiles.keys()].map(tile=>[tile,make(tile)]));
+  }
+
+  /** These placements (a section of the street) as one mesh for each look, under `parent`. */
+  build(name:string,placements:readonly KitPlacement[],parent:TransformNode,materials:Map<string,StandardMaterial>):Mesh[]{
+    const meshes:Mesh[]=[];
+    for(const [tile,material] of materials){
+      let points=0;
+      for(const p of placements)for(const s of this.shapes.get(p.model)!)if(s.tile===tile)points+=s.positions.length/3;
+      if(points===0)continue;
+      const positions=new Float32Array(points*3),normals=new Float32Array(points*3),colours=new Float32Array(points*4),indices=new Uint32Array(points),uvs=tile?new Float32Array(points*2):null;
+      let base=0;
+      for(const p of placements)for(const s of this.shapes.get(p.model)!){
+        if(s.tile!==tile)continue;
+        const n=s.positions.length/3,stride=s.colours.length/n;
+        // The model's +Z along `out`, its +X to the left of that (a turn about the vertical; right-handed).
+        const c=p.out.z,sn=p.out.x;
+        for(let i=0;i<n;i++){
+          const x=s.positions[i*3]!*p.sx,y=s.positions[i*3+1]!*p.sy,z=s.positions[i*3+2]!*p.sz,o=(base+i)*3;
+          positions[o]=p.x+x*c+z*sn;positions[o+1]=p.y+y;positions[o+2]=p.z-x*sn+z*c;
+          let nx=s.normals[i*3]!/p.sx,ny=s.normals[i*3+1]!/p.sy,nz=s.normals[i*3+2]!/p.sz;
+          const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+          normals[o]=nx*c+nz*sn;normals[o+1]=ny;normals[o+2]=-nx*sn+nz*c;
+          const k=(base+i)*4;
+          colours[k]=s.colours[i*stride]!;colours[k+1]=s.colours[i*stride+1]!;colours[k+2]=s.colours[i*stride+2]!;colours[k+3]=1;
+          if(uvs){uvs[(base+i)*2]=s.uvs![i*2]!;uvs[(base+i)*2+1]=s.uvs![i*2+1]!}
+        }
+        // (Triangle by triangle, corners in the opposite order: the scene's own meshes face the other way round from
+        // a loaded model's.)
+        for(let i=0;i<n;i+=3){indices[base+i]=base+i;indices[base+i+1]=base+i+2;indices[base+i+2]=base+i+1}
+        base+=n;
+      }
+      const mesh=new Mesh(tile?`${name}-${tile}`:name,this.scene);
+      const data=new VertexData();
+      data.positions=positions;data.normals=normals;data.colors=colours;data.indices=indices;
+      if(uvs)data.uvs=uvs;
+      data.applyToMesh(mesh,false);
+      mesh.material=material;
+      mesh.hasVertexAlpha=false;
+      mesh.parent=parent;
+      mesh.isPickable=false;
+      mesh.receiveShadows=true;
+      mesh.freezeWorldMatrix();
+      mesh.doNotSyncBoundingInfo=true;
+      meshes.push(mesh);
     }
-    const mesh=new Mesh(name,this.scene);
-    const data=new VertexData();
-    data.positions=positions;data.normals=normals;data.colors=colours;data.indices=indices;
-    data.applyToMesh(mesh,false);
-    mesh.material=material;
-    mesh.hasVertexAlpha=false;
-    mesh.parent=parent;
-    mesh.isPickable=false;
-    mesh.receiveShadows=true;
-    mesh.freezeWorldMatrix();
-    mesh.doNotSyncBoundingInfo=true;
-    return mesh;
+    return meshes;
   }
 }

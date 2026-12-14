@@ -2575,10 +2575,12 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for victorian-house-lite.glb, a phone's)",
       "use": "A Victorian row on about one home plot in thirty",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
-        "bytes": 990384,
+        "bytes": 1090220,
         "triangles": 8246,
         "liteBytes": 424464,
         "liteTriangles": 3530
@@ -2593,10 +2595,12 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for restaurant-lite.glb, a phone's)",
       "use": "Small shop plots (mapped places to eat by name, and some others)",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
-        "bytes": 901460,
+        "bytes": 965104,
         "triangles": 7505,
         "liteBytes": 365660,
         "liteTriangles": 3040
@@ -2611,10 +2615,12 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for corner-pub-lite.glb, a phone's)",
       "use": "Small shop plots (mapped pubs by name, and some others)",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
-        "bytes": 1947732,
+        "bytes": 2069948,
         "triangles": 16224,
         "liteBytes": 723732,
         "liteTriangles": 6024
@@ -2629,10 +2635,12 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for bench-lite.glb, a phone's)",
       "use": "Outside pubs and some shops, and in parks",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
-        "bytes": 89184,
+        "bytes": 106988,
         "triangles": 736,
         "liteBytes": 27736,
         "liteTriangles": 224
@@ -2647,7 +2655,9 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for planter-lite.glb, a phone's)",
       "use": "Either side of some shop fronts",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
         "bytes": 55580,
@@ -2665,7 +2675,9 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for a-board-lite.glb, a phone's)",
       "use": "Outside restaurants and some shops",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
         "bytes": 30616,
@@ -2683,7 +2695,9 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for cafe-table-lite.glb, a phone's)",
       "use": "Outside restaurants and some shops",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
         "bytes": 17656,
@@ -2701,7 +2715,9 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for cafe-chair-lite.glb, a phone's)",
       "use": "Outside restaurants and some shops",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
         "bytes": 36860,
@@ -2719,10 +2735,12 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for market-stall-lite.glb, a phone's)",
       "use": "Paved squares and some long shop fronts",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
-        "bytes": 26296,
+        "bytes": 29228,
         "triangles": 212,
         "liteBytes": 15256,
         "liteTriangles": 120
@@ -2737,10 +2755,12 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for swing-lite.glb, a phone's)",
       "use": "Every other park with the room",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
-        "bytes": 37816,
+        "bytes": 44548,
         "triangles": 308,
         "liteBytes": 24376,
         "liteTriangles": 196
@@ -2755,10 +2775,12 @@
       "sourceFile": "the pack's uncompressed medium detail copy (low detail for seesaw-lite.glb, a phone's)",
       "use": "Every other park with the room",
       "modifications": [
-        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened; surfaces with one of the pack's tiling pictures (brick, stone, slate, timber: 96 px, shipped beside the models as tile-<name>.png) keep it, in their own mesh; the rest coloured per point; glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out",
+        "a phone's copy (-lite): the pack's low detail level, coloured per point only (each picture's average colour)",
+        "normal maps not used"
       ],
       "stats": {
-        "bytes": 46936,
+        "bytes": 53384,
         "triangles": 384,
         "liteBytes": 18140,
         "liteTriangles": 144

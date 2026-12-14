@@ -595,7 +595,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   // The street kit first (streetKit.ts: a pub, a restaurant, the odd Victorian row, and furniture), then houses.
   const kitPlan=kit?planStreetKit(layout,models.ground,kit.lite):{placements:[],replaced:new Set<string>()};
   const kitPlaced=new Map<string,KitPlacement[]>();
-  let kitMaterial:StandardMaterial|null=null;
+  let kitMaterials:Map<string,StandardMaterial>|null=null;
   const modelled=planHouseModels(layout,houseModels?.count??0,kitPlan.replaced);
   const modelHouses=new Map<string,HousePlacement[]>();
   let houseMaterials:StandardMaterial[]|null=null;
@@ -682,7 +682,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     const placed=modelHouses.get(key);
     if(placed&&houseModels)meshes.push(...houseModels.build(`streetscape-houses-${key}`,placed,parent,houseMaterials??=houseModels.materials()));
     const kitHere=kitPlaced.get(key);
-    if(kitHere&&kit){const m=kit.build(`streetscape-kit-${key}`,kitHere,parent,kitMaterial??=kit.material());if(m)meshes.push(m)}
+    if(kitHere&&kit)meshes.push(...kit.build(`streetscape-kit-${key}`,kitHere,parent,kitMaterials??=kit.materials()));
     return meshes;
   },stream);
   return {
@@ -695,7 +695,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     built:key=>cells.has(key),
     dispose(){
       cells.dispose();
-      for(const m of [...materials,...houseMaterials??[],...kitMaterial?[kitMaterial]:[]]){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
+      for(const m of [...materials,...houseMaterials??[],...kitMaterials?.values()??[]]){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
     }
   };
 }

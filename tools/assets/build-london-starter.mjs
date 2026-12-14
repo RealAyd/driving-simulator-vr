@@ -7,6 +7,8 @@
 // Licensed (LICENCE.txt in the pack): may ship inside a finished app; the model files may not be redistributed.
 // Needs @gltf-transform/core, /extensions and sharp. Reads the pack's "-uncompressed" copies: medium detail for
 // "<id>.glb", low detail for "<id>-lite.glb" (a phone's).
+// The full copies keep the pack's tiling pictures (brick, stone, slate, 96 px) on the surfaces that have them, as
+// separate meshes ("kit:<tile>") with the pictures beside the models (tile-<name>.png); a phone's are coloured only.
 // Output: metres, standing on y=0, centred across its width. A building's front wall is at z=0, facing +Z, and what
 // stands on the ground in front of it (railings, a front yard, a cafe table) is left out: the app places those itself,
 // where there is room. A prop is centred on its footprint.
@@ -28,6 +30,8 @@ async function textureColour(t){
 }
 /** Glass is drawn solid and dark (see-through glass would show a model's empty inside). */
 const GLASS=[.03,.045,.06];
+/** The tiling pictures met (name -> PNG bytes): written beside the models as tile-<name>.png. */
+const tiles=new Map();
 async function soup(file){
   const doc=await io.read(file);const tris=[];
   for(const node of doc.getRoot().listNodes()){
@@ -39,11 +43,16 @@ async function soup(file){
       const base=mat?.getBaseColorFactor()??[1,1,1,1],tex=await textureColour(mat?.getBaseColorTexture());
       const glass=/glass|pane/.test(name)||(mat&&(mat.getAlphaMode()!=='OPAQUE'||base[3]<1));
       const colour=glass?GLASS:[base[0]*tex[0],base[1]*tex[1],base[2]*tex[2]];
+      // A surface with a tiling picture (brick, stone, slate): the picture is kept (its colour factor in the points).
+      const picture=glass?null:mat?.getBaseColorTexture()??null,uvs=prim.getAttribute('TEXCOORD_0');
+      const tile=picture&&uvs?picture.getName().replace(/-map$/,''):null;
+      if(tile&&!tiles.has(tile))tiles.set(tile,picture.getImage());
       const pos=prim.getAttribute('POSITION'),idx=prim.getIndices(),n=idx?idx.getCount():pos.getCount();
       for(let t=0;t<n;t+=3){
-        const v=[0,1,2].map(k=>P(pos.getElement(idx?idx.getScalar(t+k):t+k,[])));
-        if(flip)[v[1],v[2]]=[v[2],v[1]];
-        tris.push({v,colour,name});
+        const at=[0,1,2].map(k=>idx?idx.getScalar(t+k):t+k);
+        const v=at.map(i=>P(pos.getElement(i,[]))),uv=tile?at.map(i=>uvs.getElement(i,[])):null;
+        if(flip){[v[1],v[2]]=[v[2],v[1]];if(uv)[uv[1],uv[2]]=[uv[2],uv[1]]}
+        tris.push({v,colour,name,tile,uv,factor:[base[0],base[1],base[2]]});
       }
     }
   }
@@ -68,16 +77,28 @@ function settle(tris,building){
   for(const t of tris)for(const p of t.v)for(let k=0;k<3;k++)p[k]+=shift[k];
   return {tris,dims:{width:+(hi[0]-lo[0]).toFixed(2),height:+(hi[1]-lo[1]).toFixed(2),front:+(hi[2]+shift[2]).toFixed(2),back:+(lo[2]+shift[2]).toFixed(2)}};
 }
-async function write(file,tris){
-  const pos=[],nrm=[],col=[];
-  for(const t of tris){const {n}=normal(t);for(const p of t.v){pos.push(...p);nrm.push(...n);col.push(...t.colour,1)}}
-  const doc=new Document(),buf=doc.createBuffer();
-  const prim=doc.createPrimitive().setMaterial(doc.createMaterial('Kit').setRoughnessFactor(.9).setMetallicFactor(0))
-    .setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(new Float32Array(pos)).setBuffer(buf))
-    .setAttribute('NORMAL',doc.createAccessor().setType('VEC3').setArray(new Float32Array(nrm)).setBuffer(buf))
-    .setAttribute('COLOR_0',doc.createAccessor().setType('VEC4').setArray(new Float32Array(col)).setBuffer(buf));
-  doc.createScene().addChild(doc.createNode('kit').setMesh(doc.createMesh('kit').addPrimitive(prim)));
+/** `textured`: surfaces with a tiling picture go in their own mesh ("kit:<tile>", with texture coordinates); the rest,
+ * and everything in a phone's copy, in "kit", coloured per point. */
+async function write(file,tris,textured){
+  const groups=new Map();
+  for(const t of tris){
+    const key=textured&&t.tile?t.tile:'';
+    const g=groups.get(key)??groups.set(key,{pos:[],nrm:[],col:[],uv:[]}).get(key);
+    const {n}=normal(t);
+    t.v.forEach((p,i)=>{g.pos.push(...p);g.nrm.push(...n);g.col.push(...(key?t.factor:t.colour),1);if(key)g.uv.push(...t.uv[i])});
+  }
+  const doc=new Document(),buf=doc.createBuffer(),scene=doc.createScene(),material=doc.createMaterial('Kit').setRoughnessFactor(.9).setMetallicFactor(0);
+  for(const [key,g] of groups){
+    const prim=doc.createPrimitive().setMaterial(material)
+      .setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(new Float32Array(g.pos)).setBuffer(buf))
+      .setAttribute('NORMAL',doc.createAccessor().setType('VEC3').setArray(new Float32Array(g.nrm)).setBuffer(buf))
+      .setAttribute('COLOR_0',doc.createAccessor().setType('VEC4').setArray(new Float32Array(g.col)).setBuffer(buf));
+    if(key)prim.setAttribute('TEXCOORD_0',doc.createAccessor().setType('VEC2').setArray(new Float32Array(g.uv)).setBuffer(buf));
+    const name=key?`kit:${key}`:'kit';
+    scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
+  }
   await io.write(file,doc);
+  return [...groups.keys()].filter(Boolean);
 }
 const NAMES={'london-residential-benchmark':'victorian-house','london-shopfronts-restaurant':'restaurant','london-pubs-corner':'corner-pub',
   'parks-bench-metal':'bench','london-shopfronts-planter-box':'planter','london-shopfronts-a-board':'a-board','london-shopfronts-cafe-table':'cafe-table',
@@ -88,9 +109,10 @@ for(const kind of ['buildings','props'])for(const id of fs.readdirSync(path.join
   const name=NAMES[id];if(!name)continue;
   for(const [lod,suffix] of [['medium',''],['low','-lite']]){
     const {tris,dims}=settle(await soup(path.join(src,`${kind}-uncompressed`,id,`${lod}-${id}.glb`)),kind==='buildings');
-    await write(path.join(out,`${name}${suffix}.glb`),tris);
-    manifest[name+suffix]={...dims,triangles:tris.length,bytes:fs.statSync(path.join(out,`${name}${suffix}.glb`)).size};
+    const used=await write(path.join(out,`${name}${suffix}.glb`),tris,lod==='medium');
+    manifest[name+suffix]={...dims,tiles:used,triangles:tris.length,bytes:fs.statSync(path.join(out,`${name}${suffix}.glb`)).size};
   }
 }
+for(const [name,png] of tiles)fs.writeFileSync(path.join(out,`tile-${name}.png`),png);
 fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,1));
 for(const [k,v] of Object.entries(manifest))console.log(k,JSON.stringify(v));
