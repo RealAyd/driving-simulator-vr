@@ -60,7 +60,7 @@
   ]
  },
  "chelmsford-3": {
-  "share": 0.99,
+  "share": 0.98,
   "known": 8,
   "challenges": [
    "waterhouse-crossing",
@@ -157,14 +157,14 @@
   ]
  },
  "gillingham-1": {
-  "share": 0.9,
+  "share": 0.91,
   "known": 1,
   "challenges": [
    "will-adams-roundabout"
   ]
  },
  "gillingham-2": {
-  "share": 0.83,
+  "share": 0.84,
   "known": 0,
   "challenges": []
  },
@@ -364,7 +364,7 @@
   ]
  },
  "pembroke-dock-2": {
-  "share": 0.8,
+  "share": 0.81,
   "known": 5,
   "challenges": [
    "leave-test-centre",
@@ -428,7 +428,7 @@
   ]
  },
  "kettering-2": {
-  "share": 0.95,
+  "share": 0.96,
   "known": 4,
   "challenges": [
    "pytchley-lane-emerge",
@@ -498,7 +498,7 @@
   ]
  },
  "upton-2": {
-  "share": 0.93,
+  "share": 0.94,
   "known": 3,
   "challenges": [
    "leave-test-centre",
@@ -518,7 +518,7 @@
   ]
  },
  "bletchley-2": {
-  "share": 0.9,
+  "share": 0.91,
   "known": 4,
   "challenges": [
    "church-green-emerge",
@@ -583,7 +583,7 @@
   ]
  },
  "preston-2": {
-  "share": 0.95,
+  "share": 0.96,
   "known": 4,
   "challenges": [
    "nelson-roundabout",
@@ -909,6 +909,18 @@
    "centre-right"
   ]
  },
+ "burton-on-trent-1": {
+  "share": 0.95,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "park-lights",
+   "shobnall-roundabout",
+   "fourth-avenue-roundabout",
+   "wellington-roundabout",
+   "park-right"
+  ]
+ },
  "hull-1": {
   "share": 0.87,
   "known": 4,
@@ -940,7 +952,7 @@
   ]
  },
  "bedford-2": {
-  "share": 0.83,
+  "share": 0.84,
   "known": 4,
   "challenges": [
    "leave-test-centre",
@@ -950,7 +962,7 @@
   ]
  },
  "aylesbury-1": {
-  "share": 0.98,
+  "share": 0.97,
   "known": 4,
   "challenges": [
    "rabans-mini",
@@ -991,7 +1003,7 @@
   ]
  },
  "st-helens-liverpool-1": {
-  "share": 0.55,
+  "share": 0.56,
   "known": 4,
   "challenges": [
    "navigation-emerge",
@@ -1079,7 +1091,7 @@
   ]
  },
  "wolverhampton-1": {
-  "share": 0.93,
+  "share": 0.92,
   "known": 6,
   "challenges": [
    "leave-test-centre",
@@ -1133,7 +1145,7 @@
   ]
  },
  "norris-green-liverpool-2": {
-  "share": 0.54,
+  "share": 0.55,
   "known": 4,
   "challenges": [
    "townsend-crossroads",
