@@ -27,6 +27,7 @@ Added 10 December: Kingston (Tolworth) is Tolworth (London); Chadderton, Aylesbu
 with their requests counted there. Loughborough and West Wickham were asked for too: both are built. Later on 10 December: Tilbury added; Derby
 (Alvaston) had a second Premium request (built and live).
 Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the car test centre, not Plymouth LGV) and Southampton (Maybush). All the others are being built (the owner's decision, 11 December).
+Added 14 December: Burton on Trent and Stevenage (both Premium, promised within 72 hours: they go first, rows 28 and 29), Mitcham (London), Dudley, Reading, Oxford ("Oxford" is Oxford (Cowley), the one DVSA car test centre there) and East Kilbride. Guildford was asked for a second time. "Innova" and "INova" are Enfield (Innova Business Park), built.
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -41,7 +42,7 @@ Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the 
 | 9 | Kings Lynn | 1 | 0 | 8 | 7405 | built (13 December) |
 | 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | building (11 December) |
 | 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | built (13 December) |
-| 12 | Guildford | 1 | 0 | 7 | 5032 | building (11 December) |
+| 12 | Guildford | 2 | 0 | 7 | 5032 | building (11 December) |
 | 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
 | 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
@@ -57,6 +58,13 @@ Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the 
 | 25 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
 | 26 | Greenford (Horsenden Lane) | 1 | 0 | – | 7106 | queued (requested 12 December) |
 | 27 | Birmingham (Sutton Coldfield) | 1 | 0 | – | 0 | queued (requested 12 December) |
+| 28 | Burton on Trent | 1 | 1 | – | 6682 | building (14 December); Premium, promised by 15 December |
+| 29 | Stevenage | 1 | 1 | – | 4208 | building (14 December); Premium, promised by 16 December |
+| 30 | Mitcham (London) | 1 | 0 | – | 13825 | queued (requested 13 December) |
+| 31 | Dudley | 1 | 0 | – | 11354 | queued (requested 13 December) |
+| 32 | Reading | 1 | 0 | – | 6877 | queued (requested 13 December) |
+| 33 | Oxford (Cowley) | 1 | 0 | – | 6449 | queued (requested 12 December) |
+| 34 | East Kilbride | 1 | 0 | – | 2451 | queued (requested 13 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
