@@ -1,0 +1,50 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 922005199,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The service road from the north-east arm of the Wellington Park roundabout (node 266230012) up between the motorcycle manoeuvring area and the units to the test centre's yard (way 922005199, 160 m): unnamed on the map, named so the planner can take it and the drive can leave and come back by it (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 877420556,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The yard road at the top of that service road, east past the gate beside the building at DE14 2TG nearest gov.uk's pin (way 877420556, 55 m): unnamed on the map, named so the car can start on it, clear of the service road (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 28480586,
+  "k": "name",
+  "v": "Parkway",
+  "why": "Way 28480586, the first 16 m of Parkway's way in to the Shobnall Road roundabout, where its two directions part (from node 30770629): part of Parkway, unnamed on the map. The planner does not take an unnamed road this short, so no way could be planned from Parkway on to the roundabout: named Parkway, as the road it belongs to."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 49263439,
+  "k": "name",
+  "v": "Parkway",
+  "why": "Way 49263439, the next 24 m of Parkway's way in to the Shobnall Road roundabout (to the roundabout at node 30770584): part of Parkway, unnamed on the map. The planner does not take an unnamed road this short, so no way could be planned from Parkway on to the roundabout: named Parkway, as the road it belongs to."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 24385097,
+  "k": "name",
+  "v": "Eighth Avenue",
+  "why": "Way 24385097, the last 17 m of the southbound link from the Wellington Road and Parkway roundabout to the small roundabout at the end of Eighth Avenue: unnamed on the map. The planner does not take an unnamed road this short, so no way could be planned from the big roundabout to Eighth Avenue and Clays Lane: named Eighth Avenue, the road it leads into (the link's own name is not on the map: to confirm on site)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 241826864,
+  "k": "name",
+  "v": "Wellington Park",
+  "why": "Way 241826864, the 9 m across the middle of the test centre crossroads, from the end of Wellington Park over to Wellington Road's eastbound side (the two sides are mapped apart through the lights) and the private way in opposite: mapped as an unnamed driveway. Without it nothing can turn right out of Wellington Park or right into it from the west, the turn tests come back by. Kept in the scene and named Wellington Park, the road it carries across, so the planner can take it."
+ }
+]

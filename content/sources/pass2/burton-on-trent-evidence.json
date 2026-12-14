@@ -1,0 +1,326 @@
+{
+ "centre": "Burton on Trent",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.795825,
+  "lon": -1.656997
+ },
+ "address_checked": "2026-12-14 (gov.uk); site checked on satellite imagery 2026-12-14",
+ "address": "Wellington Park, Burton on Trent, Burton DE14 2TG",
+ "address_note": "gov.uk's Find a driving test centre (searched for DE14 2TG on 14 December 2026) lists Burton on Trent at Wellington Park, Burton on Trent, Burton, DE14 2TG: car, motorcycle module 1 and 2, ADI part 2 and 3; wheelchair access. Its map pin (52.795825, -1.656997) falls on a large unit beside the site; satellite imagery shows a motorcycle manoeuvring pad beside the service road off the north-east arm of the Wellington Park roundabout, with a small building and car park at its top (OpenStreetMap building way 718780778). That yard is taken as the centre. Which building is the centre's is to confirm on site.",
+ "moved_note": "Moved at some time: the old published lists (s2) all start at 'DTC Victoria Crescent', and one aggregator still lists Derby Road DE14 3JG. gov.uk and the recorded traces (s1) give Wellington Park. So the old lists are used only for roads further out, never for how routes leave and return.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "gov.uk Find a driving test centre, postcode DE14 2TG (14 December 2026)",
+  "routepov.com/centres/burton-on-trent (the owner's standard, point 1)",
+  "fskdriving.co.uk/test-routes/burton-on-trent (404: no page for this centre)",
+  "YouTube searches (titles and descriptions only): 'burton on trent driving test route', 'burton driving test centre wellington park', 'burton on trent test route branston roundabout', and by channel name",
+  "drivingtesttips.biz and intensivelessons.co.uk route pages for Burton on Trent",
+  "Nominatim and OpenStreetMap for each road and junction named"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Burton on Trent, Wellington Park, Burton on Trent, Burton, DE14 2TG.",
+   "names": [
+    "Wellington Park"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/burton-on-trent",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Six GPS traces recorded on real tests from the centre (7.0 to 10 miles, 17 to 25 minutes). The centre page counts the roads the traces use: Wellington Park 6 of 6, Wellington Road 6 of 6, Branston Road 5, Main Street 5, Shobnall Road 4, Wellington Street 4, Bridge Street 3, Caxton Court 3. The single traces are not read (the site's robots.txt disallows /routes/).",
+   "names": [
+    "Wellington Park",
+    "Wellington Road",
+    "Branston Road",
+    "Main Street",
+    "Shobnall Road",
+    "Wellington Street",
+    "Bridge Street",
+    "Caxton Court"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz route pages (the same lists are on intensivelessons.co.uk: copied, counted once)",
+   "url": "https://drivingtesttips.biz/burton-on-trent-driving-test-routes.html",
+   "also": [
+    "https://intensivelessons.co.uk/driving-test-routes/Staffordshire/Burton-on-Trent"
+   ],
+   "published": "undated (the lists DVSA once published; one page headed new 2016/2019)",
+   "read_on": "2026-12-14",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "note": "Direction lists from 'DTC Victoria Crescent', the centre's older site: used only for roads further out. They name Wellington Road, Wellington Street, Parkway ('Parkway roundabout right Wellington Rd', 'Parkway 3 x roundabouts ahead, roundabout left Shobnall Rd', 'Wellington Rd roundabout right Parkway'), Shobnall Road, Shobnall Street, Branston Road, Burton Road, St Peters Bridge, Evershed Way, Orchard Street, Derby Street and Horninglow Road.",
+   "names": [
+    "Wellington Road",
+    "Wellington Street",
+    "Parkway",
+    "Shobnall Road",
+    "Shobnall Street",
+    "Branston Road",
+    "Burton Road",
+    "St Peters Bridge",
+    "Evershed Way",
+    "Orchard Street",
+    "Derby Street",
+    "Horninglow Road"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "ProTeach Driving School (YouTube; titles and descriptions)",
+   "url": "https://www.youtube.com/watch?v=2UwIUnyro40",
+   "also": [
+    "https://www.youtube.com/watch?v=i--tjqD0vDE"
+   ],
+   "published": "about 2024 and 2026",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "A local instructor's clips. 'Test centre crossroads, turning right off Wellington road' towards the driving test centre: 'the last junction you will do'. 'Roundabout driving Burton on Trent Shobnall': the Shobnall roundabout near the tip. Others on the A38 Branston roundabout, the Asda and Tesco roundabouts and St Peters Bridge (further out, not on this route).",
+   "names": [
+    "Wellington Road",
+    "test centre crossroads",
+    "Shobnall roundabout"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "steerclear (YouTube; title and description)",
+   "url": "https://www.youtube.com/watch?v=c1s9GNUFsKg",
+   "published": "December 2026",
+   "read_on": "2026-12-14",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "'Burton on Trent Test Routes: the 3 Toughest Roundabouts, Ranked': number 3 is the A5121 and Wellington Road roundabout. One of a series made the same way for many centres: weak on its own.",
+   "names": [
+    "A5121 and Wellington Road roundabout"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Stepping Stones Driving School (YouTube; title)",
+   "url": "https://www.youtube.com/watch?v=MaKeyQzxEJs",
+   "published": "about 2023",
+   "read_on": "2026-12-14",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'Burton Test Route - 5. Right out of test centre down to main roundabout, turn right/ Branston': a route that leaves the centre and turns right, as this one does at the crossroads.",
+   "names": [
+    "test centre"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/burton-on-trent",
+   "why": "no FSK Driving page for this centre (404)"
+  },
+  {
+   "url": "https://passmefast.co.uk",
+   "why": "template page; names no road"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk",
+   "why": "template page; names no road"
+  },
+  {
+   "url": "https://rateddriving.com",
+   "why": "template page; names no road"
+  },
+  {
+   "url": "paid route packs and route apps",
+   "why": "never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Driving Test Centre",
+   "kind": "road",
+   "map": {
+    "lat": 52.794792,
+    "lon": -1.65774,
+    "osm": "way/922005199"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's own way: the service road from the north-east arm of the Wellington Park roundabout up to the yard (OpenStreetMap ways 922005199 and 877420556, unnamed on the map; named 'Driving Test Centre' in our patch). Every test starts and ends here (s0; s1, 6 of 6 on Wellington Park)."
+  },
+  {
+   "name": "Wellington Park",
+   "kind": "road",
+   "map": {
+    "lat": 52.794597,
+    "lon": -1.659526,
+    "osm": "way/24489810"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road (s0), from the signalled crossroads on Wellington Road to the small roundabout the centre's way leaves. 6 of 6 recorded tests (s1)."
+  },
+  {
+   "name": "Wellington Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.801592,
+    "lon": -1.652585,
+    "osm": "way/28480911"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The A5121. 6 of 6 recorded tests (s1); named in the old lists (s2) and by a local instructor (s3)."
+  },
+  {
+   "name": "Shobnall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.805078,
+    "lon": -1.649866,
+    "osm": "way/4795908"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "4 of 6 recorded tests (s1); the old lists (s2); a local instructor's Shobnall roundabout clip (s3)."
+  },
+  {
+   "name": "Parkway",
+   "kind": "road",
+   "map": {
+    "lat": 52.805419,
+    "lon": -1.654323,
+    "osm": "way/40594312"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Named in the old lists (s2: 'Parkway 3 x roundabouts ahead', 'roundabout left Shobnall Rd', 'roundabout right Wellington Rd'). From the older site, so it counts as a road further out, one source: likely."
+  },
+  {
+   "name": "Test centre crossroads (Wellington Road and Wellington Park lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.79543,
+    "lon": -1.660652
+   },
+   "sources": [
+    "s3",
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "The signalled crossroads where Wellington Park meets Wellington Road. s3: turning right off Wellington Road towards the test centre, 'the last junction you will do'; every recorded test passes it (s1: Wellington Park and Wellington Road 6 of 6); s5 turns right out of the centre."
+  },
+  {
+   "name": "Wellington Road and Parkway roundabout (A5121)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.795417,
+    "lon": -1.666889,
+    "osm": "way/4796220"
+   },
+   "sources": [
+    "s2",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "The five-arm roundabout where Parkway meets Wellington Road. s2: 'Parkway roundabout right Wellington Rd', 'Wellington Rd roundabout right Parkway'; s4 ranks the A5121 and Wellington Road roundabout among the three hardest."
+  },
+  {
+   "name": "Shobnall Road and Parkway roundabout",
+   "kind": "junction",
+   "map": {
+    "lat": 52.805248,
+    "lon": -1.650931,
+    "osm": "way/741288532"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s2: from Parkway, 'roundabout left Shobnall Rd'. s3's 'Shobnall roundabout near the tip' is this one or the next along Shobnall Road: likely."
+  },
+  {
+   "name": "Parkway and Fourth Avenue roundabout",
+   "kind": "junction",
+   "map": {
+    "lat": 52.80153,
+    "lon": -1.660096,
+    "osm": "way/4796205"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "One of the three Parkway roundabouts the old lists take ahead (s2: 'Parkway 3 x roundabouts ahead')."
+  },
+  {
+   "name": "Wellington Road, Shobnall Road and Wellington Street roundabout",
+   "kind": "junction",
+   "map": {
+    "lat": 52.804708,
+    "lon": -1.648609
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Where Wellington Road meets Shobnall Road and Wellington Street (all three in s1's counts; s2). Driven through on this route, not a challenge."
+  },
+  {
+   "name": "Wellington Park roundabout",
+   "kind": "junction",
+   "map": {
+    "lat": 52.794145,
+    "lon": -1.658518,
+    "osm": "way/24486809"
+   },
+   "sources": [
+    "s0",
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The small roundabout at the south-east end of Wellington Park that the centre's way leaves from: on the only way between the centre and Wellington Road, so every test uses it. No source names it."
+  }
+ ],
+ "unmatched": [
+  "Branston Road, Main Street, Bridge Street, Caxton Court, Wellington Street (s1): real roads south and east of these routes, not used by route 1",
+  "'the tip' (s3): the household waste site by Shobnall Road; which of the two Shobnall Road roundabouts the clip shows is not settled"
+ ],
+ "summary": "Route 1 is built on the roads every recorded test uses (Wellington Park, Wellington Road), Shobnall Road and Parkway, with challenges at the test centre crossroads (twice), the Shobnall Road and Parkway roundabout, the Fourth Avenue roundabout and the Wellington Road and Parkway roundabout. The published lists predate the centre's move and inform only the roads further out. A practice route chosen by judgement; not a confirmed test route, and no published route is copied."
+}
