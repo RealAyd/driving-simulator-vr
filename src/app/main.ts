@@ -312,8 +312,12 @@ export async function boot():Promise<void>{
   const quality=pickQualityProfile(location.search,matchMedia('(pointer: coarse)').matches,innerWidth);
   const tilesWanted=new URLSearchParams(location.search).get('tiles')!=='0';
   let backdrop:import('../experiments/tilesBackdrop').TilesBackdrop|null=null;
-  /** Seconds of slow frames (under 10 a second) with the 3D map tiles on, and whether a phone has given them up (kept off until the page is reloaded). */
-  let slowSeconds=0,tilesDropped=false;
+  /** A phone that is not keeping up (frames under 10 a second) sheds work a step at a time: `slowSeconds` of slow frames
+   * since the last step, `driveSeconds` into the drive (the first few, while everything loads, do not count), `shed` the
+   * steps taken (1: mirrors drawn half as often and coarser 3D map tiles; 2: the 3D map tiles given up for this route),
+   * and whether the last route's tiles were given up (the next route's start coarser). */
+  let slowSeconds=0,driveSeconds=0,shed=0,tilesDropped=false;
+  const SHED_SETTLE=8,SHED_AFTER=4;
   const hideTilesCredit=()=>{const box=document.getElementById('tiles-backdrop-credit')?.parentElement;if(box)box.style.display='none'};
   let engine:Engine;
   try{
@@ -3301,7 +3305,10 @@ export async function boot():Promise<void>{
     hideTilesCredit();
     const key=paidAccess.mapsKey,at=placeOrigin.get(place.id);
     const path=decisionPath(place,route,[...kerbCars,...furniture]);
-    if(!key||!at||!path||tilesDropped)return;
+    if(!key||!at||!path)return;
+    // (Each route starts afresh: one whose tiles a slow phone gave up does not cost the next route its real buildings.)
+    const coarse=tilesDropped;
+    tilesDropped=false;slowSeconds=0;driveSeconds=0;shed=coarse?1:0;
     let credit=document.getElementById('tiles-backdrop-credit');
     if(!credit){
       const box=document.createElement('div');
@@ -3319,6 +3326,7 @@ export async function boot():Promise<void>{
     // (Phones keep few tiles: a phone's browser reloads a page that takes too much memory (it then opens at the home
     // screen). A decoded tile with its texture is about a megabyte.)
     backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?120:1500,maxCachedMegabytes:quality.id==='phone'?96:400,every:quality.id==='phone'?3:1,credit});
+    if(coarse)backdrop.coarser();
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
   const openDecision=async(route:DecisionRoute)=>{
@@ -3541,7 +3549,7 @@ export async function boot():Promise<void>{
       mirror.update(pose);
       mirror.setActive(mirrorsOn&&!behind&&(allMirrorsLive||camera.isInFrustum(mirror.glass)));
       // The mirror being looked at updates every frame so approaching traffic stays readable.
-      mirror.setRefresh(allMirrorsLive||heldView===mirror.spec.id?1:quality.mirrorUpdateInterval);
+      mirror.setRefresh(allMirrorsLive||heldView===mirror.spec.id?1:quality.mirrorUpdateInterval*(shed?2:1));
       // (The others take turns, one a frame.)
       mirror.tick(frameNo,slot);
     });
@@ -3623,10 +3631,19 @@ export async function boot():Promise<void>{
     }
     shadows?.follow(pose.position.x,pose.position.z,dt,frameNo);
     backdrop?.update();
-    // A phone that cannot keep up with the 3D map tiles drives without them (the built world, whole, instead).
-    if(backdrop&&quality.id==='phone'&&session.state==='running'){
-      slowSeconds=engine.getDeltaTime()>100?slowSeconds+engine.getDeltaTime()/1000:Math.max(0,slowSeconds-engine.getDeltaTime()/500);
-      if(slowSeconds>5){backdrop.dispose();backdrop=null;hideTilesCredit();slowSeconds=0;tilesDropped=true}
+    // A phone that cannot keep up sheds work a step at a time (not in the first seconds of a drive, while the place
+    // and its tiles load): mirrors drawn half as often and coarser 3D map tiles first; then, still slow, without the
+    // tiles (the built world, whole, instead).
+    if(quality.id==='phone'){
+      if(session.state!=='running')driveSeconds=0;
+      else if((driveSeconds+=engine.getDeltaTime()/1000)>SHED_SETTLE){
+        slowSeconds=engine.getDeltaTime()>100?slowSeconds+engine.getDeltaTime()/1000:Math.max(0,slowSeconds-engine.getDeltaTime()/500);
+        if(slowSeconds>SHED_AFTER&&shed<2){
+          slowSeconds=0;shed++;
+          if(shed===1)backdrop?.coarser();
+          else if(backdrop){backdrop.dispose();backdrop=null;hideTilesCredit();tilesDropped=true}
+        }
+      }
     }
     scene.render();
     perfOverlay?.end();

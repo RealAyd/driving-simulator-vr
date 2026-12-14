@@ -124,6 +124,9 @@ export class TilesBackdrop{
   // (Detailed tiles only: a coarse tile is a flat slab that can be far from the real ground.)
   private isFineTile=(m:AbstractMesh)=>m.isEnabled()&&m.isDescendantOf(this.tiles.group)&&m.getBoundingInfo().boundingBox.extendSizeWorld.length()<(this.measured?400:1500);
 
+  /** Coarser tiles from now on (fewer, larger: less to load, hold and draw), for a phone that is not keeping up. */
+  coarser():void{this.tiles.errorTarget=Math.min(160,this.tiles.errorTarget*2)}
+
   /** Once a frame, before the scene is drawn. */
   update():void{
     if(this.disposed)return;
