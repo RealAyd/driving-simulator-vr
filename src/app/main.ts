@@ -146,6 +146,7 @@ import {AdaptiveScale} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {DECISION_ROUTES} from '../decision/routes';
+import {easeWheel} from '../cockpit/wheelSmoothing';
 import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
@@ -3312,6 +3313,16 @@ export async function boot():Promise<void>{
     showStartFrom(id?route:null);showEvidence(id?route:null);
     if(id&&tilesWanted)void startBackdrop(route);
   };
+  // Scenarios: the routes whose centre holds what is typed (any order of words), all of them when nothing is.
+  {const query=byId<HTMLInputElement>('decision-query'),none=byId('decision-none');
+    query.addEventListener('input',()=>{
+      const words=query.value.toLowerCase().split(/\s+/).filter(Boolean);let shown=0;
+      for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]')){
+        const label=(b.textContent??'').toLowerCase(),hit=words.every(w=>label.includes(w));
+        b.hidden=!hit;if(hit)shown++;
+      }
+      none.hidden=shown>0;
+    });}
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-decision-route]'))b.addEventListener('click',()=>{
     const route=DECISION_ROUTES.find(r=>r.id===b.dataset['decisionRoute']);
     if(route)void openDecision(route);
@@ -3403,6 +3414,7 @@ export async function boot():Promise<void>{
   const perfOverlay=perfOverlayWanted(location.search)?new PerfOverlay(engine,scene,()=>engine.getHardwareScalingLevel()*devicePixels):null;
   const hudPlace=byId('hud-place');
   let placeTimer=0,lastPlace:PlaceLabel|null=null,frameNo=0,shownWheelTurn='';
+  let drawnWheel={turn:0,movingBy:0};
   engine.runRenderLoop(()=>{
     perfOverlay?.begin();
     const dt=engine.getDeltaTime()/1000;
@@ -3520,7 +3532,8 @@ export async function boot():Promise<void>{
     const wheelTurn=`rotate(${Math.round((steeringMode==='tilt'?tiltSteer:vehicle.state.steerAngle/.6)*120)}deg)`;
     if(wheelTurn!==shownWheelTurn){shownWheelTurn=wheelTurn;hudWheel.style.transform=wheelTurn}
     // Turning right turns the wheel clockwise as the driver sees it.
-    cockpit.setWheel(vehicle.state.steerAngle*STEERING_RATIO);
+    drawnWheel=easeWheel(drawnWheel.turn,vehicle.state.steerAngle*STEERING_RATIO,dt,drawnWheel.movingBy);
+    cockpit.setWheel(drawnWheel.turn);
     if(driverBody&&!behind)driverBody.update(cockpit.grips());
     cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,vehicle.indicators.isLit(clock.time));
     // Wipers: a sweep up and back every 1.2 s while wiping, finishing the sweep to park.

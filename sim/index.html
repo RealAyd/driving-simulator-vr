@@ -700,7 +700,7 @@ body.watching #touch-controls,body.watching #steer-buttons,body.watching #view-b
 /* Drive: the learner's test centre, then what to drive there. */
 .centre-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:14px 16px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent)}
 .centre-txt{display:grid;gap:2px;min-width:0}.centre-txt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}.centre-txt b{font-size:18px}.centre-txt span{font-size:13px;color:var(--faint)}
-#drive-picker .search-row{margin:10px 0}
+#drive-picker .search-row,#decision-tests .search-row{margin:10px 0}
 /* Ready to start: a sheet over the live scene (the car at its start behind it), not a page. */
 #screen-start.sheet{place-items:end center;background:linear-gradient(180deg,transparent 0%,transparent 35%,rgba(4,8,18,.55) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
 #screen-start.sheet .card{max-height:min(64vh,640px);overflow-y:auto;border-radius:22px 22px 0 0;margin-bottom:calc(-6px - var(--sb));padding-bottom:calc(16px + var(--sb))}
@@ -1003,6 +1003,8 @@ start();
       </div>
       </div>
       <div id="decision-tests" hidden>
+      <div class="search-row"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="decision-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre" aria-label="Test centre"></div>
+      <p id="decision-none" class="unit" role="status" hidden>No test centre by that name yet</p>
       <div class="choices">
         <button class="choice" type="button" data-decision-route="aylesbury-1" style="--c:#facc15"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Aylesbury route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="aylesbury-2" style="--c:#facc15"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Aylesbury route 2</b></span></button>
