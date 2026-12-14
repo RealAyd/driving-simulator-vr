@@ -149,7 +149,7 @@ import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decisio
 import type {DecisionRoute} from '../decision/route';
 import {DECISION_ROUTES} from '../decision/routes';
 import {easeWheel} from '../cockpit/wheelSmoothing';
-import {approachLanes,decisionPath,junctionDiscs,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
+import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
@@ -2731,7 +2731,7 @@ export async function boot():Promise<void>{
     const path=asked?decisionPath(place,asked,[...kerbCars,...furniture]):null;
     if(asked)decisionJunctions=junctionDiscs(place);
     runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
-    decision=asked&&path?{route:asked,scenarioId:scenario.id,runner:new DecisionRunner(asked,path,vehicle.params,decisionScene),practice:null,frozen:false,result:null}:null;
+    decision=asked&&path?{route:asked,scenarioId:scenario.id,runner:new DecisionRunner(asked,path,vehicle.params,decisionScene,ringWays(place,path)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
     // (Background traffic ahead is followed too; and a road user at the end of its way turns off, out of the way.)

@@ -499,7 +499,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the red car had gone off up Queen Elizabeth Way north. Keep the right signal on until you pass Lynn Road, the exit before yours.'
+          explain:'Look right again, then go: the red car had gone off up Queen Elizabeth Way north. Keep the right signal on until you pass Lynn Road, the exit before yours, then signal left.'
         }
       ]
     },
@@ -564,7 +564,7 @@ export const KINGS_LYNN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the grey car had gone off along Queen Elizabeth Way west. Keep the right signal on until you pass it, the exit before yours.'
+          explain:'Look right again, then go: the grey car had gone off along Queen Elizabeth Way west. Keep the right signal on until you pass it, the exit before yours, then signal left.'
         }
       ]
     }

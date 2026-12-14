@@ -342,7 +342,8 @@ export class Instructor implements SimModule,ExaminerListener{
         if(lane){w.laneOk=w.allowed.includes(lane);if(!w.laneOk&&this.has('roundabout'))this.prompt('wrong-lane','That lane is not for our exit: stay in it, and go round again if you need to.')}
       }
       // Round a big roundabout, the exit next: signal left to leave (rule 186).
-      if(w.edge&&out<w.edge&&s.turn!=='left'){
+      // (On the ring in any of its lanes: the left lane, the outside, is beyond the ring's own radius.)
+      if(w.edge&&(w.lanes?onRing(w.lanes,{x:l.x,z:l.z},1):out<w.edge)&&s.turn!=='left'){
         if(l.indicator==='left')w.leftToLeave=true;
         else if(this.has('roundabout')){
           const e=s.to.road.centreline[s.to.dir>0?0:s.to.road.centreline.length-1]!;

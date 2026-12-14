@@ -192,7 +192,7 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the grey car had gone off on to the A27 south. Keep the right signal on until you pass Portfield Way, the exit before yours.'
+          explain:'Look right again, then go: the grey car had gone off on to the A27 south. Keep the right signal on until you pass Portfield Way, the exit before yours, then signal left.'
         }
       ]
     },
@@ -385,7 +385,7 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the green car had gone off north to the Resort Hotel roundabout. Keep the right signal on until you pass the A27 east, the exit before yours.'
+          explain:'Look right again, then go: the green car had gone off north to the Resort Hotel roundabout. Keep the right signal on until you pass the A27 east, the exit before yours, then signal left.'
         }
       ]
     },

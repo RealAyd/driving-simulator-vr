@@ -38,7 +38,7 @@ export function commitFor(title:string,turn:'left'|'right'|undefined,lanes:numbe
   if(!kind||/pedestrian crossing at a roundabout|^pulling up|^moving off/.test(t))return null;
   const direction:Direction|null=/\bahead\b/.test(t)?'ahead'
     :/\bleft\b|first exit/.test(t)?'left'
-    :/\bright\b|third exit|all the way round/.test(t)?'right'
+    :/\bright\b|(third|fourth|fifth|sixth) exit|all the way round/.test(t)?'right'
     :turn??null;
   return direction?{kind,direction,lanes:Math.max(1,Math.round(lanes))}:null;
 }

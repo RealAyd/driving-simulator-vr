@@ -212,7 +212,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the yellow car had gone off into Griffin Lane. Keep the right signal on until you pass Griffin Lane, the exit before yours.'
+          explain:'Look right again, then go: the yellow car had gone off into Griffin Lane. Keep the right signal on until you pass Griffin Lane, the exit before yours, then signal left.'
         }
       ]
     },
@@ -389,7 +389,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the green car had gone off on Oxford Road north. Keep the right signal on until you pass Ellen Road, the exit before yours.'
+          explain:'Look right again, then go: the green car had gone off on Oxford Road north. Keep the right signal on until you pass Ellen Road, the exit before yours, then signal left.'
         }
       ]
     },
@@ -457,7 +457,7 @@ export const AYLESBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off on Oxford Road towards Stone. Keep the right signal on until you pass Oxford Road, the exit before yours.'
+          explain:'Look right again, then go: the black car had gone off on Oxford Road towards Stone. Keep the right signal on until you pass Oxford Road, the exit before yours, then signal left.'
         }
       ]
     },

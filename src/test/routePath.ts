@@ -113,13 +113,20 @@ const RIGHT_TURN=.5;
  * left-hand lane, or the right-hand lane for a right turn at its end (Highway Code rule 186, and rule 177 for a
  * right turn off a one-way street).
  */
-function laneFor(leg:RouteLeg,next:RouteLeg|undefined):number{
+function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundabout[]=[]):number{
   const {count,width}=leg.road.lanes;
   if(!leg.road.oneway||count<2)return keepLeftOffset(leg.road,HALF_WIDTH);
   const outer=(count-1)*width/2;
   if(!next)return outer;
-  const a=pointAtAlong(leg.road,leg.to).direction,b=pointAtAlong(next.road,next.from).direction;
+  const end=pointAtAlong(leg.road,leg.to),start=pointAtAlong(next.road,next.from),a=end.direction,b=start.direction;
   const ax=a.x*leg.dir,az=a.z*leg.dir,bx=b.x*next.dir,bz=b.z*next.dir;
+  // On to a roundabout bigger than a mini for its third exit or further round, or an exit to the right: the approach
+  // in the lane it goes round in (the right-hand lane; roundaboutLanes.ts), not across to it at the give way line.
+  const m=miniAt(minis,{x:(end.x+start.x)/2,z:(end.z+start.z)/2}),ring=m&&ringLanes(m);
+  if(ring){
+    const way=aroundRing(ring,end,start,{x:ax,z:az},{x:bx,z:bz});
+    return way.exit>=3||way.turn==='right'?outer-(Math.min(count,way.lane)-1)*width:outer;
+  }
   // (Positive: to the right, clockwise.)
   const turn=Math.atan2(ax*bz-az*bx,ax*bx+az*bz);
   return turn>RIGHT_TURN?-outer:outer;
@@ -135,7 +142,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
   onRoad?:(x:number,z:number)=>boolean):Vec2[]{
   const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
   for(const [legIndex,leg] of legs.entries()){
-    const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),lane=laneFor(leg,legs[legIndex+1]);
+    const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),lane=laneFor(leg,legs[legIndex+1],minis);
     for(let k=0;k<=n;k++){
       const p=pointAtAlong(leg.road,leg.from+(leg.to-leg.from)*k/n),dx=p.direction.x*leg.dir,dz=p.direction.z*leg.dir;
       let hi=lane,lo=-Infinity;
@@ -295,7 +302,7 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
         // (The way out's direction where the car joins it, not further on where it may bend.)
         const i=pts.indexOf(next as typeof pts[number]),before=pts[i-1]&&i>0?pts[i-1]!:next,after=pts[i+1]??next;
         const dir=(p:Vec2,q:Vec2)=>{const l=Math.hypot(q.x-p.x,q.z-p.z)||1;return {x:(q.x-p.x)/l,z:(q.z-p.z)/l}};
-        out.push(...aroundRing(ring,a2,next,dir(from2,a2),before!==next?dir(before,next):dir(next,after)).points.slice(1));
+        out.push(...aroundRing(ring,a2,next,dir(from2,a2),before!==next?dir(before,next):dir(next,after),undefined,undefined,start).points.slice(1));
         for(const p of kept)if(!onRing(ring,p,.5)&&p!==next)out.push({x:p.x,z:p.z});
         continue;
       }

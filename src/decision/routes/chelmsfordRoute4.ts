@@ -574,7 +574,7 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the orange car had gone off down London Road. Keep the right signal on until you pass London Road towards Widford, the exit before yours.'
+          explain:'Look right again, then go: the orange car had gone off down London Road. Keep the right signal on until you pass London Road towards Widford, the exit before yours, then signal left.'
         }
       ]
     }

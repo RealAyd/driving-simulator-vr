@@ -7,7 +7,8 @@ import type {Vec2} from '../contracts';
  * Which lane, by the owner's rules (an approved driving instructor), checked against the Highway Code (rule 186):
  * - the first exit (or any exit to the left): the left lane, signalling left on the approach;
  * - the second exit, straight on: the second lane (the right lane on a two-lane roundabout, the middle of three);
- * - exits to the right and all the way round: the right lane, signalling right on the approach;
+ * - the third exit and any further round, whichever way it points, exits to the right and all the way round: the
+ *   right lane, signalling right on the approach, then left once past the exit before yours;
  * - the third exit of five or more on a three-lane roundabout (about twelve o'clock): the middle or the right lane;
  * - from a one-lane way in, on to the lane needed; then out one lane at a time as the exits before yours go by,
  *   checking the mirror on that side first, in the left lane by your exit (or leaving from the right lane where the
@@ -106,9 +107,13 @@ export type RingTurn='left'|'ahead'|'right';
 export function lanesFor(lanes:number,exit:number,exits:number,turn:RingTurn,marked?:readonly number[]):number[]{
   if(marked?.length)return [...marked];
   if(lanes<2)return [1];
-  if(exit<=1||turn==='left')return [1];
-  if(turn==='ahead')return [Math.min(2,lanes)];
+  if(exit<=1)return [1];
   if(lanes>=3&&exit===3&&exits>=5)return [lanes-1,lanes];
+  // (From the third exit on, the right lane, whichever way the exit points: all the way round to a road beside the
+  // way in reads as a left turn by its direction.)
+  if(exit>=3)return [lanes];
+  if(turn==='left')return [1];
+  if(turn==='ahead')return [Math.min(2,lanes)];
   return [lanes];
 }
 
@@ -132,13 +137,15 @@ export interface WayRound{points:Vec2[];
  * and `outDir` at b: on to the ring in its lane (`pick` chooses among the lanes allowed), round in it, out a lane at a
  * time past the exits before, and off. Points about every 1.5 m.
  */
-export function aroundRing(r:RingLanes,a:Vec2,b:Vec2,inDir:Vec2,outDir:Vec2,pick:(allowed:number[])=>number=l=>l[0]!,marked?:readonly number[]):WayRound{
+export function aroundRing(r:RingLanes,a:Vec2,b:Vec2,inDir:Vec2,outDir:Vec2,pick:(allowed:number[])=>number=l=>l[0]!,marked?:readonly number[],off?:Vec2):WayRound{
   const pa=project(r,a),pb=project(r,b);
   let span=ahead(r,pa.along,pb.along);
   // Back the way it came (a U-turn): all the way round.
   if(span<6)span+=r.length;
-  // The exits on the way (not the one it came in by, nor its own).
-  const between=r.exits.map(e=>ahead(r,pa.along,e)).filter(d=>d>4&&d<span-4).sort((x,y)=>x-y);
+  // The exits on the way (not the one it came in by, nor its own: where `b` is a point on the way out past the ring,
+  // `off` is where that way leaves it).
+  const own=off?Math.min(span,ahead(r,pa.along,project(r,off).along)):span;
+  const between=r.exits.map(e=>ahead(r,pa.along,e)).filter(d=>d>4&&d<(own>6?own:span)-4).sort((x,y)=>x-y);
   const exits=r.exits.filter(e=>{const d=ahead(r,pa.along,e);return d>4&&d<r.length-4}).length+(span>r.length-4?1:0);
   const exit=between.length+1,turn=span>r.length-4?'right':turnOf(inDir,outDir);
   const lane=pick(lanesFor(r.lanes,exit,Math.max(exit,exits),turn,marked));
@@ -167,6 +174,23 @@ export function aroundRing(r:RingLanes,a:Vec2,b:Vec2,inDir:Vec2,outDir:Vec2,pick
   // (Where the move out starts: the easing begins half its length before the lane changes.)
   const shifts=between.filter((d,i)=>laneAfter(lane,exit,i+1)<laneAfter(lane,exit,i)).map(d=>Math.max(0,d+3-7.5));
   return {points,exit,exits:Math.max(exit,exits),turn,lane,shifts};
+}
+
+/** Where a way that goes round the ring signals left to leave it: `from`, 3 m past the exit before its own, to `to`,
+ * where it leaves (indices into `path`). None for a way that leaves by the first exit (signalled on the approach). */
+export function leaveSignal(r:RingLanes,path:readonly Vec2[],first:number,last:number):{from:number;to:number}|null{
+  // (How far round each point is from the first, by the ring's centreline: a lane nearer the island is shorter.)
+  const at=[project(r,path[first]!).along],round=[0];
+  for(let i=first+1;i<=last;i++){
+    const s=project(r,path[i]!).along,d=ahead(r,at.at(-1)!,s);
+    at.push(s);round.push(round.at(-1)!+(d>r.length/2?0:d));
+  }
+  // (Its own exit: the last one it has reached by where it comes off the carriageway, a few metres past it.)
+  const span=round.at(-1)!,passed=r.exits.map(e=>ahead(r,at[0]!,e)).filter(d=>d>4&&d<=span+6).sort((x,y)=>x-y);
+  const before=passed.at(-2);
+  if(before===undefined)return null;
+  const k=round.findIndex(d=>d>=before+3);
+  return k<0?null:{from:first+k,to:last};
 }
 
 /** On the ring's carriageway (with `margin` metres more at each side). */

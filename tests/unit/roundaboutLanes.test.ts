@@ -2,6 +2,9 @@ import {describe,expect,it} from 'vitest';
 import {parseLocation} from '../../src/contracts';
 import {drivingView,prepareRoundabouts,roundaboutRings} from '../../src/world/roundabouts';
 import {aroundRing,laneAfter,laneAt,lanesFor,ringLanes,project} from '../../src/world/roundaboutLanes';
+import {decisionPath,ringWays} from '../../src/decision/plan';
+import {AYLESBURY_ROUTE_1} from '../../src/decision/routes/aylesburyRoute1';
+import {loadScene} from './decisionDrive';
 
 const node=(m:string)=>import(/* @vite-ignore */ m);
 
@@ -21,6 +24,11 @@ describe('roundabout lanes',()=>{
     expect(lanesFor(3,2,4,'ahead')).toEqual([2]);
     expect(lanesFor(3,3,5,'right')).toEqual([2,3]);
     expect(lanesFor(3,3,3,'right')).toEqual([3]);
+    // From the third exit on, the right lane, whichever way the exit points (all the way round to the road beside the
+    // way in reads as a left turn by its direction).
+    expect(lanesFor(2,4,4,'left')).toEqual([2]);
+    expect(lanesFor(2,3,4,'ahead')).toEqual([2]);
+    expect(lanesFor(2,2,4,'left')).toEqual([1]);
     // Lane arrows on the map decide.
     expect(lanesFor(2,2,3,'ahead',[1,2])).toEqual([1,2]);
     // Out a lane at a time as the exits before go by: the third exit from the right lane of three, the middle lane
@@ -57,4 +65,33 @@ describe('roundabout lanes',()=>{
     expect([...seen].some(s=>s==='1:1')).toBe(true);
     expect([...seen].some(s=>/^[3-9]:3$/.test(s))).toBe(true);
   });
+
+  it('Haydon Road roundabout, fourth exit: the right lane in and round, left signal past the exit before',async()=>{
+    const {place,keepClear}=await loadScene(AYLESBURY_ROUTE_1);
+    const path=decisionPath(place,AYLESBURY_ROUTE_1,keepClear)!;
+    const j=drivingView(place).junctions.filter(x=>ringLanes(x)).reduce((a,b)=>Math.hypot(a.position.x-684,a.position.z+78)<Math.hypot(b.position.x-684,b.position.z+78)?a:b),r=ringLanes(j)!;
+    const on=path.map((p,i)=>({p,i})).filter(({p})=>Math.hypot(p.x-684,p.z+78)<30&&laneAt(r,p)>0);
+    const first=on[0]!.i,last=on.at(-1)!.i;
+    // The approach along Bicester Road (one way, two lanes): right of its middle 20 m before the ring.
+    const road=place.roads.find(x=>x.id==='bicester-road-4626130')!,q=path[first-7]!;
+    let left=0,near=Infinity;
+    for(let k=1;k<road.centreline.length;k++){
+      const a=road.centreline[k-1]!,b=road.centreline[k]!,dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1;
+      const t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.z-a.z)*dz)/l/l)),d=Math.hypot(a.x+dx*t-q.x,a.z+dz*t-q.z);
+      if(d<near){near=d;left=(q.x-a.x)*dz/l-(q.z-a.z)*dx/l}
+    }
+    expect(left).toBeLessThan(-1);
+    // Round in the right lane past Haydon Road, Bicester Road east and Gatehouse Road; the left lane to leave.
+    const gatehouse=r.exits[1]!,lanes=on.map(({p})=>({lane:laneAt(r,p),along:project(r,p).along}));
+    for(const x of lanes.slice(3))if(x.along>95||x.along<gatehouse-2)expect(x.lane,`at ${x.along.toFixed(0)}`).toBe(2);
+    expect(lanes.at(-3)!.lane).toBe(1);
+    // The left signal: from just past Gatehouse Road until off the ring.
+    const s=[0];for(let i=1;i<path.length;i++)s.push(s[i-1]!+Math.hypot(path[i]!.x-path[i-1]!.x,path[i]!.z-path[i-1]!.z));
+    const way=ringWays(place,path).find(x=>x.on>s[first]!-3&&x.on<s[last]!)!;
+    expect(way?.left).toBeDefined();
+    const at=path[s.findIndex(c=>c>=way.left!)]!,round=project(r,at).along;
+    expect(round).toBeGreaterThan(gatehouse);
+    expect(round).toBeLessThan(gatehouse+8);
+    expect(Math.abs(way.off-s[last]!)).toBeLessThan(4);
+  },30000);
 });

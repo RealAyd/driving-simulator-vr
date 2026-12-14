@@ -5,7 +5,7 @@ import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinem
 import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {roundMinis} from '../../src/world/miniRoundabout';
 import {surfaceAt} from '../../src/world/roadGeometry';
-import {startRoads,decisionPath,junctionDiscs,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
+import {startRoads,decisionPath,junctionDiscs,ringWays,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
 import {layoutSignage} from '../../src/world/signage';
 import {StaticObstacles} from '../../src/world/obstacles';
 import {DecisionRunner,type DecisionRunResult,type PausedAt} from '../../src/decision/runner';
@@ -103,7 +103,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         quiet:inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`)});
     },
     finished:r=>{result=r}
-  });
+  },ringWays(place,path));
   const start=runner.startPose(only);
   car={position:{x:start.x,y:0,z:start.z},heading:start.heading,speed:0,steerAngle:0};
   for(const a of actors.values())a.reset();

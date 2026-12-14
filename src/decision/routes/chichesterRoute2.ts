@@ -517,7 +517,7 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone round ahead of you. Keep the right signal on until you pass the A27 east, the exit before yours.'
+          explain:'Look right again, then go: the blue car had gone round ahead of you. Keep the right signal on until you pass the A27 east, the exit before yours, then signal left.'
         }
       ]
     },

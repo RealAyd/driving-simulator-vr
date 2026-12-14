@@ -292,7 +292,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off on Broad Street. Keep the right signal on until you pass the exit before yours.'
+          explain:'Look right again, then go: the black car had gone off on Broad Street. Keep the right signal on until you pass the exit before yours, then signal left.'
         }
       ]
     },

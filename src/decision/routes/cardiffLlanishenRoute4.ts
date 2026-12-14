@@ -200,7 +200,7 @@ export const CARDIFF_LLANISHEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeA
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off down Caerphilly Road. Keep the right signal on until you pass Beulah Road, the exit before yours.'
+          explain:'Look right again, then go: the black car had gone off down Caerphilly Road. Keep the right signal on until you pass Beulah Road, the exit before yours, then signal left.'
         }
       ]
     },

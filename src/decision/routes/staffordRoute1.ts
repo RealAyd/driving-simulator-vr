@@ -392,7 +392,7 @@ export const STAFFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off on the A34. Keep the right signal on until you pass the exit before yours.'
+          explain:'Look right again, then go: the black car had gone off on the A34. Keep the right signal on until you pass the exit before yours, then signal left.'
         }
       ]
     },

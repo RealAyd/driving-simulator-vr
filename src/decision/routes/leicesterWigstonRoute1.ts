@@ -454,7 +454,7 @@ export const LEICESTER_WIGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the green car had gone off down Leicester Road into Blaby. Keep the right signal on until you pass the Blaby Bypass, the exit before yours.'
+          explain:'Look right again, then go: the green car had gone off down Leicester Road into Blaby. Keep the right signal on until you pass the Blaby Bypass, the exit before yours, then signal left.'
         }
       ]
     },

@@ -406,7 +406,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the green car had gone off into Haydon Road. Keep the right signal on until you pass Gatehouse Road, the exit before yours.'
+          explain:'Look right again, then go: the green car had gone off into Haydon Road. Keep the right signal on until you pass Gatehouse Road, the exit before yours, then signal left.'
         }
       ]
     },
@@ -584,7 +584,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone off into Pine Street. Keep the right signal on until you pass Arncott Way, the exit before yours.'
+          explain:'Look right again, then go: the blue car had gone off into Pine Street. Keep the right signal on until you pass Arncott Way, the exit before yours, then signal left.'
         }
       ]
     }

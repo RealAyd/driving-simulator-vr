@@ -382,7 +382,7 @@ export const CHADDERTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the green car had gone off into Andover Avenue. Keep the right signal on until you pass Kingsway, the exit before yours.'
+          explain:'Look right again, then go: the green car had gone off into Andover Avenue. Keep the right signal on until you pass Kingsway, the exit before yours, then signal left.'
         }
       ]
     },

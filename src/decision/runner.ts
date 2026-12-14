@@ -197,6 +197,12 @@ function boxGap(a:Box,b:Box):number{
 /** Longest wait at a line for background traffic ahead to clear the junction before the scene stops (seconds). */
 const CLEARING=6;
 
+/** A stop at a roundabout's give way line is this far short of where the path comes on to the ring (metres: the car's
+ * front half), and one placed up to LINE_REACH past there is taken as at the line. */
+const LINE_BACK=2.3,LINE_REACH=4;
+/** The left signal stays on this far past where the car leaves a roundabout (metres). */
+const LEAVE_OFF=8;
+
 const along=(path:readonly Vec2[],p:Vec2)=>{
   let best=Infinity,at=0,s=0;
   for(let i=1;i<path.length;i++){
@@ -225,9 +231,24 @@ export class DecisionRunner{
   private ending=false;
   private readonly at=new Map<object,number>();
 
-  constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene){
+  /** The stretch of a roundabout where the left signal to leave it is on (an index into `leaves`), -1 off one. */
+  private leaving=-1;
+
+  private readonly leaves:ReadonlyArray<{from:number;to:number}>;
+
+  /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
+  constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
+    rings:ReadonlyArray<{on:number;off:number;left?:number}>=[]){
     this.assist=new SteeringAssist(path,params);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
+    this.leaves=rings.flatMap(r=>r.left===undefined?[]:[{from:r.left,to:r.off}]);
+    // A stop at a roundabout's give way line: with the car's nose short of the ring's carriageway in whichever lane
+    // it comes in by (the line curves: the right-hand lane meets the ring sooner than the left).
+    for(const c of route.challenges)for(const place of Object.values(c.place)){
+      if(place.pause.kind!=='stop')continue;
+      const v=this.s(place.pause.at),ring=rings.find(r=>v>r.on-LINE_BACK&&v<r.on+LINE_REACH);
+      if(ring)this.at.set(place.pause.at,ring.on-LINE_BACK);
+    }
   }
 
   /** Path metres of a route point: placed in route order (placeRoutePoints), any other point by its nearest. */
@@ -294,7 +315,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
@@ -511,6 +532,14 @@ export class DecisionRunner{
   /** Once a simulation step (after the car and the road users have moved). */
   update():void{
     if(this.phase!=='drive')return;
+    // Round a roundabout: past the exit before its own the signal changes to the left, and goes off once the car has
+    // left (LEAVE_OFF metres on).
+    {
+      const s=this.carS(),k=this.leaves.findIndex(l=>s>=l.from&&s<l.to+LEAVE_OFF);
+      if(k>=0&&k!==this.leaving)this.scene.setSignal('left');
+      else if(k<0&&this.leaving>=0)this.scene.setSignal('off');
+      this.leaving=k;
+    }
     // (Standing: not 2 m from where it was, creeping to and fro or not.)
     for(const q of this.scene.traffic?.()??[]){
       const at=this.standAt.get(q.id);
