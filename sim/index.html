@@ -291,7 +291,7 @@ html[data-theme="light"] .board-join button{color:#fff}
 #screen-account[data-mode=paywall] .not-paywall{display:none}
 #screen-account:not([data-mode=paywall]) .only-paywall{display:none}
 /* Inside the Practical app: nothing sold or priced, no link or sign-in to Practical, no VR offered. */
-html.in-app :is(#view-passes,#offer-banner,#pack-list,#practical-box,.other-app,#xr-button,#viewer-details,#vr-prompt,#ways-home,#ways-paywall,.invite-box,.legal-links a[href$="refunds.html"]){display:none!important}
+html.in-app :is(#view-passes,#offer-banner,#pack-list,#pack-scope,#practical-box,.other-app,#xr-button,#viewer-details,#vr-prompt,#ways-home,#ways-paywall,.invite-box,.legal-links a[href$="refunds.html"]){display:none!important}
 html:not(.in-app) .inapp-only{display:none}
 .ways{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 .ways li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start;text-align:left}
@@ -807,6 +807,7 @@ html[data-theme="light"] .free-badge{color:#15803d}
 .review p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink);opacity:.88}
 .review figcaption{font-size:13px;font-weight:600;color:var(--soft)}
 /* The Driving Practice app (step-by-step scenarios), for those who prefer it. */
+.pack-scope{margin:12px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);font-size:14.5px;line-height:1.45;color:var(--ink)}.pack-scope a{color:inherit;font-weight:700}
 .other-app{margin:16px 0 0;padding:18px;border-radius:18px;border:1px solid var(--accent);background:var(--accent-soft)}
 .other-app h3{margin:0;font-size:clamp(18px,4.8vw,22px);font-weight:800;letter-spacing:-.01em;color:var(--ink)}
 .other-app p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
@@ -1258,6 +1259,7 @@ start();
         <li><span aria-hidden="true">💻</span><b>Computer</b><small>A bigger view.</small></li>
         <li><span aria-hidden="true">🥽</span><b>VR headset</b><small>The full experience. Turn your head to check mirrors and look over your shoulder.</small></li>
       </ul></div>
+      <p id="pack-scope" class="pack-scope">These passes are for this simulator only. They do not open the Driving Practice mobile app. For full access to the app and the simulator, <a href="https://app.drivingpractice.live/get-premium" target="_blank" rel="noopener">get Premium in the Practical app</a>.</p>
       <div id="pack-list" class="pack-list"></div>
       <div class="invite-box">
         <b>Invite a friend: you both get 2 free drives</b>

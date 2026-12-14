@@ -617,6 +617,8 @@ export class Access{
       return b;
     }));
     if(!packs.length)byId('pack-list').textContent='Passes are not on sale yet.';
+    // (What a pass covers, where passes are shown for sale.)
+    byId('pack-scope').hidden=!!until||premium||!packs.length;
     byId<HTMLInputElement>('invite-link').value=`${location.origin}${location.pathname}?ref=${me.referralCode}`;
     byId('admin-tools').hidden=!me.admin;
     byId('invite-stats').textContent=me.invited?`${me.invited} joined with your link · ${me.rewarded} free drive${me.rewarded===1?'':'s'} earned`:'';
