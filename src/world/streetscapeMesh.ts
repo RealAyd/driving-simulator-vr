@@ -7,6 +7,7 @@ import {applyPhoto} from './photoTextures';
 import {shopDisplay,shopfrontVariant} from '../assets/ukShopfronts';
 import {CellStream,type StreamRange} from './cellStream';
 import {planHouseModels,type HouseModels,type HousePlacement} from './houseModels';
+import {planStreetKit,type GroundAt,type KitPlacement,type StreetKit} from './streetKit';
 
 /**
  * Geometry for a streetscape layout. Everything static is drawn with three
@@ -563,6 +564,9 @@ export interface BuiltStreetscape{
   readonly timing:{cells:number;ms:number;slowestStep:number};
   /** The houses drawn as models (houseModels.ts), in place of drawn ones. */
   readonly modelHouses:readonly HousePlacement[];
+  /** The street kit's models (streetKit.ts), and the buildings its pubs, restaurants and Victorian rows stand in for. */
+  readonly kit:readonly KitPlacement[];
+  readonly kitBuildings:ReadonlySet<string>;
   /** Whether a section (`sectionKey`) is built now. */
   built(key:string):boolean;
   dispose():void;
@@ -577,7 +581,9 @@ export const sectionKey=(x:number,z:number)=>`${Math.floor(x/CHUNK)},${Math.floo
  * Builds the street's meshes under `parent`. `parked` adds a soft ground shadow under each parked car. With `stream`
  * (a large area), each section is built only while the car is near it.
  */
-export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:TransformNode,parked:ParkedFootprint[],vans:VanFootprint[]=[],stream:StreamRange|null=null,houseModels:HouseModels|null=null):BuiltStreetscape{
+export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:TransformNode,parked:ParkedFootprint[],vans:VanFootprint[]=[],stream:StreamRange|null=null,
+  models:{houses?:HouseModels|null;kit?:StreetKit|null;ground?:GroundAt}={}):BuiltStreetscape{
+  const houseModels=models.houses??null,kit=models.kit??null;
   // What goes in each section, drawn when the section is built.
   const work=new Map<string,Array<(b:Builders)=>void>>();
   const at=(x:number,z:number,draw:(b:Builders)=>void)=>{
@@ -586,7 +592,11 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   };
   const street=layout??{houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[]};
   // Homes the house models stand in for (houseModels.ts) are not drawn; each section builds its models' meshes.
-  const modelled=planHouseModels(layout,houseModels?.count??0);
+  // The street kit first (streetKit.ts: a pub, a restaurant, the odd Victorian row, and furniture), then houses.
+  const kitPlan=kit?planStreetKit(layout,models.ground,kit.lite):{placements:[],replaced:new Set<string>()};
+  const kitPlaced=new Map<string,KitPlacement[]>();
+  let kitMaterial:StandardMaterial|null=null;
+  const modelled=planHouseModels(layout,houseModels?.count??0,kitPlan.replaced);
   const modelHouses=new Map<string,HousePlacement[]>();
   let houseMaterials:StandardMaterial[]|null=null;
   for(const p of modelled.placements){
@@ -594,6 +604,12 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     (modelHouses.get(key)??modelHouses.set(key,[]).get(key)!).push(p);
     if(!work.has(key))work.set(key,[]);
   }
+  for(const p of kitPlan.placements){
+    const key=sectionKey(p.x,p.z);
+    (kitPlaced.get(key)??kitPlaced.set(key,[]).get(key)!).push(p);
+    if(!work.has(key))work.set(key,[]);
+  }
+  for(const id of kitPlan.replaced)modelled.replaced.add(id);
   for(const h of street.houses)if(!modelled.replaced.has(h.id))at(h.frame.ox,h.frame.oz,b=>house(b,h));
   for(const s of street.strips)at((s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2,b=>boundary(b,s));
   for(const p of street.pads)at(p.corners[0].x,p.corners[0].z,b=>{
@@ -665,6 +681,8 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     }
     const placed=modelHouses.get(key);
     if(placed&&houseModels)meshes.push(...houseModels.build(`streetscape-houses-${key}`,placed,parent,houseMaterials??=houseModels.materials()));
+    const kitHere=kitPlaced.get(key);
+    if(kitHere&&kit){const m=kit.build(`streetscape-kit-${key}`,kitHere,parent,kitMaterial??=kit.material());if(m)meshes.push(m)}
     return meshes;
   },stream);
   return {
@@ -672,10 +690,12 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     update:(x,z,until)=>cells.update(x,z,until),
     timing:cells.timing,
     modelHouses:modelled.placements,
+    kit:kitPlan.placements,
+    kitBuildings:kitPlan.replaced,
     built:key=>cells.has(key),
     dispose(){
       cells.dispose();
-      for(const m of [...materials,...houseMaterials??[]]){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
+      for(const m of [...materials,...houseMaterials??[],...kitMaterial?[kitMaterial]:[]]){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
     }
   };
 }

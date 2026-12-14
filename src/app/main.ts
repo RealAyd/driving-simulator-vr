@@ -128,6 +128,7 @@ import {TrafficSignals} from '../world/trafficSignals';
 import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
 import {HouseModels} from '../world/houseModels';
+import {StreetKit} from '../world/streetKit';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
 import {drape,terrainFor} from '../world/terrain';
 import {SeatedXr,detectXr} from '../xr/xrSession';
@@ -451,6 +452,8 @@ export async function boot():Promise<void>{
   let streetModels:StreetModels|null=null;
   /** Terraced house models (the owner's pack); null until loaded. `?houses=drawn` keeps the drawn houses. */
   let houseModels:HouseModels|null=null;
+  /** The London street kit (a pub, a restaurant, a Victorian house, street furniture); null until loaded, or with `?houses=drawn`. */
+  let streetKit:StreetKit|null=null;
   /**
    * A large area's houses and parked cars, built near the car only and freed far from it (all of a 3 km area at once
    * ran a phone's browser out of memory): updated as the car moves. Empty for a small area (all built at once).
@@ -479,7 +482,7 @@ export async function boot():Promise<void>{
     const modelTrees=!!layout&&!!streetModels?.has('tree');
     const large=!!world.roads,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,large?STREET_RANGE:null,houseModels):null;
+    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,large?STREET_RANGE:null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
     if(modelTrees)streetModels!.placeTrees(world.root,layout!.trees);
     yield [at(.55),'Parking cars'];
@@ -488,6 +491,9 @@ export async function boot():Promise<void>{
     if(!large)scenery=[];
     yield [at(.7),'Signs, bus stops and people'];
     signPlan=layoutSignage(place,layout);
+    // (A kit pub or restaurant has its own name on it: the drawn signs of the building it stands in for are left out.)
+    const kitBuildings=streets?.kitBuildings;
+    if(kitBuildings?.size)signPlan={...signPlan,panels:signPlan.panels.filter(p=>!kitBuildings.has(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??''))};
     // Modelled shelters replace the drawn ones (the plan, and so the colliders, are unchanged).
     const modelShelters=!!streetModels?.has('shelter');
     // Signs on a building are drawn with its section of the street (only while that is built: large areas).
@@ -529,8 +535,9 @@ export async function boot():Promise<void>{
   // meanwhile and a drive waits for them (drivingModels). Animated people start once the home screen is up.
   // (The surfaces' photos load alongside: the first place shows its drawn textures until they come.)
   preloadPhotos(scene);
-  const [loadedParked,loadedStreet,loadedHouses]=await Promise.all([loadCarModels(scene),StreetModels.load(scene),
-    new URLSearchParams(location.search).get('houses')==='drawn'?null:HouseModels.load(scene,quality.id==='phone')]);
+  const drawnHouses=new URLSearchParams(location.search).get('houses')==='drawn';
+  const [loadedParked,loadedStreet,loadedHouses,loadedKit]=await Promise.all([loadCarModels(scene),StreetModels.load(scene),
+    drawnHouses?null:HouseModels.load(scene,quality.id==='phone'),drawnHouses?null:StreetKit.load(scene,quality.id==='phone')]);
   let singleDecker:CarModel|null=null,doubleDecker:CarModel|null=null;
   // Red buses (asset Batch A): each deck falls back to the other, then to the drawn bus.
   const busModels:{single:CarModel|null;double:CarModel|null}={single:null,double:null};
@@ -556,6 +563,7 @@ export async function boot():Promise<void>{
   carModels=loadedParked;
   streetModels=loadedStreet;
   houseModels=loadedHouses;
+  streetKit=loadedKit;
   dressLocation();
 
   const clock=new FixedStepClock(SIM_STEP);
@@ -3719,6 +3727,8 @@ gap:decision.runner.judged(),gapShown,
     streetModels:()=>streetModels?.available??[],
     /** Houses drawn as models: how many, and where each stands (its front, and the way it faces). */
     houseModels:()=>(streets?.modelHouses??[]).map(p=>({model:p.model,x:p.x,z:p.z,out:p.out,width:p.sx*8})),
+    /** The street kit's models: which, and where each stands. */
+    streetKit:()=>(streets?.kit??[]).map(p=>({model:p.model,x:p.x,z:p.z,out:p.out})),
     /** Whether route guidance is painted on the road in this attempt. */
     guidanceShown:()=>!!scene.getTransformNodeByName('exercise-guide'),
     /** Phone viewer state, for tests and diagnostics. */

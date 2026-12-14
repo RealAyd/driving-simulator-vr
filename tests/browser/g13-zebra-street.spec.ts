@@ -55,7 +55,7 @@ test('G13: the zebra street is dressed from every view with cleared assets; the 
   const draws=await read(page,'countDrawCalls()');
   const sum=(f:(u:string)=>boolean)=>downloads.filter(d=>f(d.url)).reduce((n,d)=>n+d.bytes,0);
   const loaded={total:sum(()=>true),models:sum(u=>u.endsWith('.glb'))};
-  expect(downloads.filter(d=>d.url.includes('/licensed/')&&!/\/licensed\/(trafficcars|terraces)\//.test(d.url))).toEqual([]);
+  expect(downloads.filter(d=>d.url.includes('/licensed/')&&!/\/licensed\/(trafficcars|terraces|london-starter)\//.test(d.url))).toEqual([]);
   testInfo.annotations.push({type:'scene cost (software rendering, not an iPhone)',description:JSON.stringify({stats,perf,draws,loaded})});
   console.log('SCENE',JSON.stringify({scenery,stats,perf,draws,loaded}));
   // People are drawn at human height: the waiting pedestrian (1.72 m) and everyone animated, as skinned this frame.

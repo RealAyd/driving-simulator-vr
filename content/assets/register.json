@@ -26,7 +26,7 @@
       "id": "a3js-london-street-starter",
       "title": "London Street Starter (free sample)",
       "author": "Assets for three.js (Adapt Progress Evolve Limited); models by JSTOV",
-      "source": "london-street-starter.zip supplied by the project owner, received 2026-10-17",
+      "source": "london-street-starter.zip supplied by the project owner, received 2026-10-17; a later copy (with the corner pub, bench, market stall, swing and seesaw) given by the owner as an archive on 2026-12-14",
       "licence": "Assets for three.js Model Licence, version 2 (1 October 2026), LICENCE.txt in the pack: use and ship inside finished products (including websites that download the models to display them); may not share or give away the model files as assets, including in a public repository whose purpose is to redistribute them; no use for training 3D-generating systems",
       "licenceUrl": null,
       "redistributionAllowed": false,
@@ -41,8 +41,15 @@
         "Café chair",
         "A-board",
         "Planter",
+        "Corner pub",
+        "Bench",
+        "Market stall",
+        "Swing",
+        "Seesaw",
+        "Site cabin, work light (not used)",
         "Ground, example scene and catalogue files"
-      ]
+      ],
+      "notes": "The street kit (src/world/streetKit.ts) is committed under public/assets/licensed/london-starter only while both repositories are private; never to a public repository. Not placed: gate, railing, site cabin, work light."
     },
     {
       "id": "cadmando-street-pack",
@@ -2553,6 +2560,204 @@
         "triangles": 562
       },
       "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+    },
+    {
+      "id": "kit-victorian-house",
+      "file": "public/assets/licensed/london-starter/victorian-house.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for victorian-house-lite.glb, a phone's)",
+      "use": "A Victorian row on about one home plot in thirty",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 990384,
+        "triangles": 8246,
+        "liteBytes": 424464,
+        "liteTriangles": 3530
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-restaurant",
+      "file": "public/assets/licensed/london-starter/restaurant.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for restaurant-lite.glb, a phone's)",
+      "use": "Small shop plots (mapped places to eat by name, and some others)",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 901460,
+        "triangles": 7505,
+        "liteBytes": 365660,
+        "liteTriangles": 3040
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-corner-pub",
+      "file": "public/assets/licensed/london-starter/corner-pub.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for corner-pub-lite.glb, a phone's)",
+      "use": "Small shop plots (mapped pubs by name, and some others)",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 1947732,
+        "triangles": 16224,
+        "liteBytes": 723732,
+        "liteTriangles": 6024
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-bench",
+      "file": "public/assets/licensed/london-starter/bench.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for bench-lite.glb, a phone's)",
+      "use": "Outside pubs and some shops, and in parks",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 89184,
+        "triangles": 736,
+        "liteBytes": 27736,
+        "liteTriangles": 224
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-planter",
+      "file": "public/assets/licensed/london-starter/planter.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for planter-lite.glb, a phone's)",
+      "use": "Either side of some shop fronts",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 55580,
+        "triangles": 456,
+        "liteBytes": 25340,
+        "liteTriangles": 204
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-a-board",
+      "file": "public/assets/licensed/london-starter/a-board.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for a-board-lite.glb, a phone's)",
+      "use": "Outside restaurants and some shops",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 30616,
+        "triangles": 248,
+        "liteBytes": 19100,
+        "liteTriangles": 152
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-cafe-table",
+      "file": "public/assets/licensed/london-starter/cafe-table.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for cafe-table-lite.glb, a phone's)",
+      "use": "Outside restaurants and some shops",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 17656,
+        "triangles": 140,
+        "liteBytes": 12856,
+        "liteTriangles": 100
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-cafe-chair",
+      "file": "public/assets/licensed/london-starter/cafe-chair.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for cafe-chair-lite.glb, a phone's)",
+      "use": "Outside restaurants and some shops",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 36860,
+        "triangles": 300,
+        "liteBytes": 19580,
+        "liteTriangles": 156
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-market-stall",
+      "file": "public/assets/licensed/london-starter/market-stall.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for market-stall-lite.glb, a phone's)",
+      "use": "Paved squares and some long shop fronts",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 26296,
+        "triangles": 212,
+        "liteBytes": 15256,
+        "liteTriangles": 120
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-swing",
+      "file": "public/assets/licensed/london-starter/swing.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for swing-lite.glb, a phone's)",
+      "use": "Every other park with the room",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 37816,
+        "triangles": 308,
+        "liteBytes": 24376,
+        "liteTriangles": 196
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
+    },
+    {
+      "id": "kit-seesaw",
+      "file": "public/assets/licensed/london-starter/seesaw.glb",
+      "storage": "private",
+      "pack": "a3js-london-street-starter",
+      "sourceFile": "the pack's uncompressed medium detail copy (low detail for seesaw-lite.glb, a phone's)",
+      "use": "Every other park with the room",
+      "modifications": [
+        "tools/assets/build-london-starter.mjs (glTF-Transform, sharp): flattened to one mesh coloured per point (each material's colour times the average of its small tiling picture); glass drawn solid and dark; a building's front wall at z=0 and the ground items in front of it left out"
+      ],
+      "stats": {
+        "bytes": 46936,
+        "triangles": 384,
+        "liteBytes": 18140,
+        "liteTriangles": 144
+      },
+      "build": "node tools/assets/build-london-starter.mjs \"<pack>\" public/assets/licensed/london-starter"
     }
   ]
 }

@@ -65,11 +65,13 @@ const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCo
 const clamp=(v:number,[lo,hi]:readonly [number,number])=>Math.min(hi,Math.max(lo,v));
 const within=(v:number,[lo,hi]:readonly [number,number])=>v>=lo&&v<=hi;
 
-/** A mapped home's outline as a rectangle with its front wall, or null where it is any other shape. */
-function rectangle(t:TownBuilding):{a:Vec2;b:Vec2;out:Vec2;length:number;depth:number}|null{
-  if(t.use!=='residential'||t.ring.length!==4||t.walls.length!==4)return null;
-  const k=t.walls.findIndex(w=>w.front);
-  if(k<0)return null;
+export const hashOf=(s:string)=>hash(s);
+/**
+ * A mapped building's outline as a rectangle seen from its wall `k` (a home's front wall when not given), or null
+ * where it is any other shape.
+ */
+export function rectangle(t:TownBuilding,k=t.use==='residential'?t.walls.findIndex(w=>w.front):-1):{a:Vec2;b:Vec2;out:Vec2;length:number;depth:number}|null{
+  if(t.ring.length!==4||t.walls.length!==4||k<0)return null;
   const len=(i:number)=>{const w=t.walls[(i+4)%4]!;return Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z)};
   const dir=(i:number)=>{const w=t.walls[(i+4)%4]!,l=len(i);return {x:(w.b.x-w.a.x)/l,z:(w.b.z-w.a.z)/l}};
   // Square corners (within about 10 degrees) and opposite sides alike.
@@ -80,10 +82,11 @@ function rectangle(t:TownBuilding):{a:Vec2;b:Vec2;out:Vec2;length:number;depth:n
 }
 
 /**
- * Which houses the models stand in for, and where each goes. `models` is how many loaded (none: nothing replaced).
+ * Which houses the models stand in for, and where each goes. `models` is how many loaded (none: nothing replaced);
+ * `skip` are buildings something else already stands in for (streetKit.ts).
  * A row's houses share one model (as a real terrace does), in mirrored pairs so the doors sit side by side.
  */
-export function planHouseModels(layout:StreetLayout|null,models:number):HousePlan{
+export function planHouseModels(layout:StreetLayout|null,models:number,skip:ReadonlySet<string>=new Set()):HousePlan{
   const plan:HousePlan={placements:[],replaced:new Set()};
   if(!layout||models<=0)return plan;
   const place=(model:HouseModelSpec,index:number,mirrored:boolean,front:Vec2,y:number,out:Vec2,width:number,depth:number,eaves:number)=>
@@ -101,7 +104,7 @@ export function planHouseModels(layout:StreetLayout|null,models:number):HousePla
 
   // Mapped homes (real places): a rectangle's front is one house, or a row of them.
   for(const t of layout.town?.buildings??[]){
-    const r=rectangle(t);
+    const r=skip.has(t.id)||t.use!=='residential'?null:rectangle(t);
     if(!r||t.levels>3||!within(r.depth,FIT.depth))continue;
     const n=Math.max(1,Math.round(r.length/HOUSE_WIDTH)),width=r.length/n;
     if(!within(width,FIT.width))continue;
