@@ -116,4 +116,4 @@ spacing met (the closest pair 301 m apart). One note: no traffic lights (see the
 
 ### Drives
 
-`ROUTES=stevenage-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`: not yet passed (work in progress, 14 December 2026). First run: the plain drives passed; with traffic, pattern 4 failed (the green car 3.6 m past its point at the roundabout) and pattern 14 failed (a bus at the end of Bridge Road 0.2 m from the car). Both then changed (the green car waits; the end of Bridge Road kept quiet until the car is in it); the re-run was not finished. The route is not yet in `src/decision/routes/index.ts`.
+`ROUTES=stevenage-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`: 6 of 6 passed (15 December 2026): authoring rules, plan clear of parked cars, clean drive, traffic patterns 4 and 14, Skip ahead. The first run had failed both traffic patterns; the ring car at the Lytton Way roundabout now waits, and the bus has a quiet start at the end of Bridge Road.

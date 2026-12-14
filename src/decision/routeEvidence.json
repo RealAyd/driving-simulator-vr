@@ -921,6 +921,18 @@
    "park-right"
   ]
  },
+ "stevenage-1": {
+  "share": 0.98,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "letchmore-mini",
+   "lytton-roundabout",
+   "bridge-road-emerge",
+   "high-street-zebra",
+   "test-centre-right"
+  ]
+ },
  "hull-1": {
   "share": 0.87,
   "known": 4,

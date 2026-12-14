@@ -95,6 +95,7 @@ import {CHADDERTON_ROUTE_2} from './chaddertonRoute2';
 import {LEICESTER_WIGSTON_ROUTE_1} from './leicesterWigstonRoute1';
 import {LEICESTER_WIGSTON_ROUTE_2} from './leicesterWigstonRoute2';
 import {BURTON_ON_TRENT_ROUTE_1} from './burtonOnTrentRoute1';
+import {STEVENAGE_ROUTE_1} from './stevenageRoute1';
 import {HULL_ROUTE_1} from './hullRoute1';
 import {HULL_ROUTE_2} from './hullRoute2';
 import {BEDFORD_ROUTE_1} from './bedfordRoute1';
@@ -159,7 +160,7 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   TOLWORTH_ROUTE_1,TOLWORTH_ROUTE_2,
   CHADDERTON_ROUTE_1,CHADDERTON_ROUTE_2,
   LEICESTER_WIGSTON_ROUTE_1,LEICESTER_WIGSTON_ROUTE_2,
-  BURTON_ON_TRENT_ROUTE_1,
+  BURTON_ON_TRENT_ROUTE_1,STEVENAGE_ROUTE_1,
   HULL_ROUTE_1,HULL_ROUTE_2,
   BEDFORD_ROUTE_1,BEDFORD_ROUTE_2,
   AYLESBURY_ROUTE_1,AYLESBURY_ROUTE_2,
