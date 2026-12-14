@@ -319,12 +319,9 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
           if(along>0&&side+along*.1<bd){bd=side+along*.1;best=q}
         }
         if(!best)continue;
-        const width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
-        // (Further in where the way in meets the island at a slant, by as far as the board's end would reach back out
-        // towards the kerb: a post stood at the edge of the lane beside the island, and a car going round in it hit it.)
-        const c=island.centre,d=Math.hypot(best.x-c.x,best.z-c.z)||1,out=Math.abs(r.x*(best.x-c.x)+r.z*(best.z-c.z))/d*width/2;
-        const inset=Math.min(1.2+out,d*.4);
+        const c=island.centre,d=Math.hypot(best.x-c.x,best.z-c.z)||1,inset=Math.min(1.2,d*.3);
         const at={x:best.x+(c.x-best.x)/d*inset,z:best.z+(c.z-best.z)/d*inset};
+        const width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
         const posts=[-1,1].map(k=>({x:at.x+r.x*k*(width/2-.15),z:at.z+r.z*k*(width/2-.15),y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
         plan.panels.push({id:`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons`,face:{kind:'chevrons'},x:at.x,y:island.y+.12+CHEVRON_BOTTOM+CHEVRON_HEIGHT/2,z:at.z,
           normal:{x:-m.dir.x,z:-m.dir.z},width,height:CHEVRON_HEIGHT,twoSided:false,round:false,posts,

@@ -64,8 +64,8 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Higher Parr Street, Park Road north, Pocket Nook Street west, Navigation Road and the way back in.
   through:pts([[394,-384],[341,-341],[-75,-458],[-525,-405],[-620,-262],[-520,-210],[40,-45],[651,-174],[525,-270],[390,-377],[378,-399]]),
   // Pulled in to the kerb on Brynn Street (no side road on the left along this stretch, and room for the cyclist to pass).
-  // (And clear of the nose of King Street's island going round The Landings.)
-  shifts:[{from:p(-354.5,-272.4),to:p(-362.1,-249.9),left:.5},{from:p(-645.2,-222.4),to:p(-651.5,-229.5),left:1}],
+  // (And out from the chevron boards' posts going round The Landings in the right-hand lane: they stand in it.)
+  shifts:[{from:p(-354.5,-272.4),to:p(-362.1,-249.9),left:.5},{from:p(-649.0,-232.4),to:p(-649.6,-241.7),left:.6}],
   actors:[
     {id:'pocket-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(POCKET_CAR)},
     {id:'mini-car',name:'red car',colour:'#dc2626',speed:7,path:pts(MINI_CAR)},
