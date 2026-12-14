@@ -134,7 +134,7 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
     const beside=ringAhead(ring,project(ring,end).along,project(ring,start).along)<8&&(start.x-end.x)*az-(start.z-end.z)*ax>0;
     if(beside)return outer;
     const way=aroundRing(ring,end,start,{x:ax,z:az},{x:bx,z:bz});
-    return way.exit>=3||way.turn==='right'?outer-(Math.min(count,way.lane)-1)*width:outer;
+    if(way.exit>=3||way.turn==='right')return outer-(Math.min(count,way.lane)-1)*width;
   }
   // (Positive: to the right, clockwise.)
   const turn=Math.atan2(ax*bz-az*bx,ax*bx+az*bz);

@@ -132,6 +132,9 @@ export interface WayRound{points:Vec2[];
   /** Distance along `points` where each move out a lane begins. */
   shifts:number[]}
 
+/** The least way round from an exit to the car's own for a move out between them (metres). */
+const MOVE_ROOM=20;
+
 /**
  * The way round from `a` (where the way in meets the ring) to `b` (where the way out leaves it), going `inDir` at a
  * and `outDir` at b: on to the ring in its lane (`pick` chooses among the lanes allowed), round in it, out a lane at a
@@ -149,8 +152,11 @@ export function aroundRing(r:RingLanes,a:Vec2,b:Vec2,inDir:Vec2,outDir:Vec2,pick
   const exits=r.exits.filter(e=>{const d=ahead(r,pa.along,e);return d>4&&d<r.length-4}).length+(span>r.length-4?1:0);
   const exit=between.length+1,turn=span>r.length-4?'right':turnOf(inDir,outDir);
   const lane=pick(lanesFor(r.lanes,exit,Math.max(exit,exits),turn,marked));
-  // Each move out starts a few metres past the exit it follows.
-  const laneAtS=(s:number)=>laneAfter(lane,exit,between.filter(d=>s>d+3).length);
+  // Each move out starts a few metres past the exit it follows. (Not past one with its own exit within MOVE_ROOM of
+  // it: no room to change lane and line up with the way out, and the car clipped the corner between the two. It
+  // leaves from the lane it is in.)
+  const moves=off?between.filter(d=>own-d>=MOVE_ROOM):between;
+  const laneAtS=(s:number)=>laneAfter(lane,exit,moves.filter(d=>s>d+3).length);
   const step=1.5,n=Math.max(6,Math.ceil(span/step));
   const raw:number[]=[];
   for(let k=0;k<=n;k++)raw.push(laneOffset(r,laneAtS(span*k/n),pa.along+span*k/n));
@@ -172,7 +178,7 @@ export function aroundRing(r:RingLanes,a:Vec2,b:Vec2,inDir:Vec2,outDir:Vec2,pick
   }
   points[0]={x:a.x,z:a.z};points[n]={x:b.x,z:b.z};
   // (Where the move out starts: the easing begins half its length before the lane changes.)
-  const shifts=between.filter((d,i)=>laneAfter(lane,exit,i+1)<laneAfter(lane,exit,i)).map(d=>Math.max(0,d+3-7.5));
+  const shifts=moves.filter((d,i)=>laneAfter(lane,exit,i+1)<laneAfter(lane,exit,i)).map(d=>Math.max(0,d+3-7.5));
   return {points,exit,exits:Math.max(exit,exits),turn,lane,shifts};
 }
 
