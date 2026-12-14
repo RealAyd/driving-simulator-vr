@@ -1,6 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Vec2} from '../contracts';
 import {aroundMini,miniAt,roundMinis,type MiniRoundabout} from '../world/miniRoundabout';
-import {aroundRing,onRing,ringLanes} from '../world/roundaboutLanes';
+import {ahead as ringAhead,aroundRing,onRing,project,ringLanes} from '../world/roundaboutLanes';
 import {keepLeftOffset,pointAtAlong,roadHalfWidth} from '../world/roadGeometry';
 import type {KerbFootprint} from '../world/townscape';
 import type {RouteLeg} from './route';
@@ -124,6 +124,10 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
   // in the lane it goes round in (the right-hand lane; roundaboutLanes.ts), not across to it at the give way line.
   const m=miniAt(minis,{x:(end.x+start.x)/2,z:(end.z+start.z)/2}),ring=m&&ringLanes(m);
   if(ring){
+    // (The way out beside the way in, on its left: the first exit, not all the way round. A small roundabout's first
+    // exit leaves within a few metres of the way on.)
+    const beside=ringAhead(ring,project(ring,end).along,project(ring,start).along)<8&&(start.x-end.x)*az-(start.z-end.z)*ax>0;
+    if(beside)return outer;
     const way=aroundRing(ring,end,start,{x:ax,z:az},{x:bx,z:bz});
     return way.exit>=3||way.turn==='right'?outer-(Math.min(count,way.lane)-1)*width:outer;
   }
