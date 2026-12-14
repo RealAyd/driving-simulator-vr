@@ -152,10 +152,11 @@ export function aroundRing(r:RingLanes,a:Vec2,b:Vec2,inDir:Vec2,outDir:Vec2,pick
   const exits=r.exits.filter(e=>{const d=ahead(r,pa.along,e);return d>4&&d<r.length-4}).length+(span>r.length-4?1:0);
   const exit=between.length+1,turn=span>r.length-4?'right':turnOf(inDir,outDir);
   const lane=pick(lanesFor(r.lanes,exit,Math.max(exit,exits),turn,marked));
-  // Each move out starts a few metres past the exit it follows. (Not past one with its own exit within MOVE_ROOM of
-  // it: no room to change lane and line up with the way out, and the car clipped the corner between the two. It
-  // leaves from the lane it is in.)
-  const moves=off?between.filter(d=>own-d>=MOVE_ROOM):between;
+  // Each move out starts a few metres past the exit it follows. (On three lanes or more, not past one with its own
+  // exit within MOVE_ROOM of it: no room to change lane and line up with the way out, and the car clipped the corner
+  // between the two. It leaves from the lane it is in. On two lanes that is the lane beside the island, and leaving
+  // from there clips the splitter island at the way out.)
+  const moves=off&&r.lanes>=3?between.filter(d=>own-d>=MOVE_ROOM):between;
   const laneAtS=(s:number)=>laneAfter(lane,exit,moves.filter(d=>s>d+3).length);
   const step=1.5,n=Math.max(6,Math.ceil(span/step));
   const raw:number[]=[];
