@@ -3419,11 +3419,14 @@ export async function boot():Promise<void>{
   let previewTop=1;
   const framePreview=()=>{
     let top=1;
-    if(startCard&&!startScreen.hidden&&startScreen.classList.contains('sheet')&&window.innerHeight>window.innerWidth){
-      const f=startCard.getBoundingClientRect().top/window.innerHeight;
+    // (Never during a drive, and by the picture's own size: some phone browsers report the window's old size after a turn.)
+    const height=canvas.clientHeight||window.innerHeight;
+    if(startCard&&session.state!=='running'&&!startScreen.hidden&&startScreen.classList.contains('sheet')&&height>(canvas.clientWidth||window.innerWidth)){
+      const f=startCard.getBoundingClientRect().top/height;
       if(f>.2&&f<.9)top=f;
     }
-    if(Math.abs(top-previewTop)<.005)return;
+    // (Checked against the camera itself, not a remembered value: the full picture always comes back.)
+    if(Math.abs(top-previewTop)<.005&&Math.abs(camera.viewport.height-top)<.005)return;
     previewTop=top;
     camera.viewport=new Viewport(0,1-top,1,top);
   };

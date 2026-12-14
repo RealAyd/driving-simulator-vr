@@ -28,7 +28,7 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await expect(page.locator('#exercise-back')).toHaveText('← Drive');
   await page.click('#exercise-back');
   await expect(page.locator('#drive-centre-name')).toHaveText('Brentwood (London)');
-  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Brentwood route 1','Brentwood route 2','Scenarios']);
+  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Brentwood route 1','Brentwood route 2','Brentwood: Weald Road and Western Road','Brentwood: Eagle Way and Warley Gap','Scenarios']);
   await page.screenshot({path:testInfo.outputPath('g48-centre.png')});
   // Kept: still there after a reload.
   await page.reload();
