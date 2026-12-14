@@ -173,7 +173,7 @@ const LARGE_AREA=1000;
 const STREET_RANGE:StreamRange={near:450,far:600},PARKED_RANGE:StreamRange={near:220,far:320};
 /** A phone's: a whole town of houses and parked cars at once is several hundred megabytes, and a phone's browser
  * closes a page that takes that much. (Parked cars are not drawn past 160 m, a phone's mirrors past 150 m.) */
-const PHONE_STREET_RANGE:StreamRange={near:260,far:360},PHONE_PARKED_RANGE:StreamRange={near:180,far:250};
+const PHONE_STREET_RANGE:StreamRange={near:200,far:290},PHONE_PARKED_RANGE:StreamRange={near:180,far:250};
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
@@ -312,6 +312,8 @@ export async function boot():Promise<void>{
   const quality=pickQualityProfile(location.search,matchMedia('(pointer: coarse)').matches,innerWidth);
   const tilesWanted=new URLSearchParams(location.search).get('tiles')!=='0';
   let backdrop:import('../experiments/tilesBackdrop').TilesBackdrop|null=null;
+  /** Seconds of slow frames (under 10 a second) with the 3D map tiles on, and whether a phone has given them up (kept off until the page is reloaded). */
+  let slowSeconds=0,tilesDropped=false;
   const hideTilesCredit=()=>{const box=document.getElementById('tiles-backdrop-credit')?.parentElement;if(box)box.style.display='none'};
   let engine:Engine;
   try{
@@ -3299,7 +3301,7 @@ export async function boot():Promise<void>{
     hideTilesCredit();
     const key=paidAccess.mapsKey,at=placeOrigin.get(place.id);
     const path=decisionPath(place,route,[...kerbCars,...furniture]);
-    if(!key||!at||!path)return;
+    if(!key||!at||!path||tilesDropped)return;
     let credit=document.getElementById('tiles-backdrop-credit');
     if(!credit){
       const box=document.createElement('div');
@@ -3612,12 +3614,20 @@ export async function boot():Promise<void>{
     // (Round the car during a drive; before it, round where the drive will start: the car is still where the last
     // place's drive ended.)
     if(scenery.length){
-      const at=session.state==='running'?vehicle.state.position:spawnOf(place).position,until=performance.now()+STREAM_MS;
+      // (Building keeps a share of each frame's time: at a low frame rate a fixed few milliseconds a frame builds too
+      // little a second, and the car outruns its road and houses.)
+      const begun=session.state==='running'||session.state==='paused';
+      const at=begun?vehicle.state.position:spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(STREAM_MS,engine.getDeltaTime()*.3));
       for(const s of scenery)s.update(at.x,at.z,until);
       showBuildingSigns();
     }
     shadows?.follow(pose.position.x,pose.position.z,dt,frameNo);
     backdrop?.update();
+    // A phone that cannot keep up with the 3D map tiles drives without them (the built world, whole, instead).
+    if(backdrop&&quality.id==='phone'&&session.state==='running'){
+      slowSeconds=engine.getDeltaTime()>100?slowSeconds+engine.getDeltaTime()/1000:Math.max(0,slowSeconds-engine.getDeltaTime()/500);
+      if(slowSeconds>5){backdrop.dispose();backdrop=null;hideTilesCredit();slowSeconds=0;tilesDropped=true}
+    }
     scene.render();
     perfOverlay?.end();
   });
