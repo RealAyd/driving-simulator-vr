@@ -6,6 +6,7 @@ import {brickTexture,detailTexture,REGIONS,roofTexture,type Region} from './scen
 import {applyPhoto} from './photoTextures';
 import {shopDisplay,shopfrontVariant} from '../assets/ukShopfronts';
 import {CellStream,type StreamRange} from './cellStream';
+import {planHouseModels,type HouseModels,type HousePlacement} from './houseModels';
 
 /**
  * Geometry for a streetscape layout. Everything static is drawn with three
@@ -560,6 +561,8 @@ export interface BuiltStreetscape{
   update(x:number,z:number,until?:number):number;
   /** Diagnostics (CellStream.timing). */
   readonly timing:{cells:number;ms:number;slowestStep:number};
+  /** The houses drawn as models (houseModels.ts), in place of drawn ones. */
+  readonly modelHouses:readonly HousePlacement[];
   /** Whether a section (`sectionKey`) is built now. */
   built(key:string):boolean;
   dispose():void;
@@ -574,7 +577,7 @@ export const sectionKey=(x:number,z:number)=>`${Math.floor(x/CHUNK)},${Math.floo
  * Builds the street's meshes under `parent`. `parked` adds a soft ground shadow under each parked car. With `stream`
  * (a large area), each section is built only while the car is near it.
  */
-export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:TransformNode,parked:ParkedFootprint[],vans:VanFootprint[]=[],stream:StreamRange|null=null):BuiltStreetscape{
+export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:TransformNode,parked:ParkedFootprint[],vans:VanFootprint[]=[],stream:StreamRange|null=null,houseModels:HouseModels|null=null):BuiltStreetscape{
   // What goes in each section, drawn when the section is built.
   const work=new Map<string,Array<(b:Builders)=>void>>();
   const at=(x:number,z:number,draw:(b:Builders)=>void)=>{
@@ -582,7 +585,16 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
     (work.get(key)??work.set(key,[]).get(key)!).push(draw);
   };
   const street=layout??{houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[]};
-  for(const h of street.houses)at(h.frame.ox,h.frame.oz,b=>house(b,h));
+  // Homes the house models stand in for (houseModels.ts) are not drawn; each section builds its models' meshes.
+  const modelled=planHouseModels(layout,houseModels?.count??0);
+  const modelHouses=new Map<string,HousePlacement[]>();
+  let houseMaterials:StandardMaterial[]|null=null;
+  for(const p of modelled.placements){
+    const key=sectionKey(p.x,p.z);
+    (modelHouses.get(key)??modelHouses.set(key,[]).get(key)!).push(p);
+    if(!work.has(key))work.set(key,[]);
+  }
+  for(const h of street.houses)if(!modelled.replaced.has(h.id))at(h.frame.ox,h.frame.oz,b=>house(b,h));
   for(const s of street.strips)at((s.a.x+s.b.x)/2,(s.a.z+s.b.z)/2,b=>boundary(b,s));
   for(const p of street.pads)at(p.corners[0].x,p.corners[0].z,b=>{
     const y=p.y;
@@ -611,7 +623,7 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
   });
   for(const v of vans)at(v.x,v.z,b=>panelVan(b.detail,v));
   if(layout?.town){
-    for(const t of layout.town.buildings)at(t.ring[0]!.x,t.ring[0]!.z,b=>townBuilding(b,t));
+    for(const t of layout.town.buildings)if(!modelled.replaced.has(t.id))at(t.ring[0]!.x,t.ring[0]!.z,b=>townBuilding(b,t));
     // Ground areas just above the paving: grass and gardens, car parks, then access routes on top.
     const AREA={grass:{c:COLOURS.lawn,y:-.045},garden:{c:COLOURS.lawn,y:-.045},green:{c:COLOURS.lawn,y:-.045},parking:{c:COLOURS.carPark,y:-.035},access:{c:COLOURS.accessPath,y:-.025},street:{c:COLOURS.street,y:-.015}} as const;
     for(const a of layout.town.areas)at(a.polygon[0]!.x,a.polygon[0]!.z,b=>flatArea(b.detail,a.polygon,AREA[a.kind].y,AREA[a.kind].c));
@@ -651,16 +663,19 @@ export function buildStreetscape(scene:Scene,layout:StreetLayout|null,parent:Tra
       if(m){m.receiveShadows=true;meshes.push(m)}
       yield;
     }
+    const placed=modelHouses.get(key);
+    if(placed&&houseModels)meshes.push(...houseModels.build(`streetscape-houses-${key}`,placed,parent,houseMaterials??=houseModels.materials()));
     return meshes;
   },stream);
   return {
     get meshes(){return cells.meshes()},
     update:(x,z,until)=>cells.update(x,z,until),
     timing:cells.timing,
+    modelHouses:modelled.placements,
     built:key=>cells.has(key),
     dispose(){
       cells.dispose();
-      for(const m of materials){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
+      for(const m of [...materials,...houseMaterials??[]]){m.diffuseTexture?.dispose();m.bumpTexture?.dispose();m.dispose()}
     }
   };
 }

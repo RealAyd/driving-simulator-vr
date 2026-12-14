@@ -374,6 +374,21 @@
       ],
       "storage": "private",
       "notes": "Everyday cars only (the pack's concept and sports cars, the ambulance and the lorry are not used). Test set: used when the app is opened with ?cars=traffic, and only where the licensed files were built locally into public/assets/licensed/trafficcars (git-ignored); the default set is unchanged. The pack's licence plates (Italian) are left out. Neither the source package nor the converted models are stored in this repository."
+    },
+    {
+      "id": "low-poly-terraced-houses",
+      "title": "Low poly terraced houses (10 houses, 3 finishes each, mirrored copies)",
+      "author": "The pack's Readme gives only a contact address (not recorded here)",
+      "source": "Given to the project by the owner as an archive on 2026-12-14; the store it was bought from is not recorded yet. The source archive is not stored in this repository",
+      "licence": "Not recorded yet (to be confirmed by the owner). Treated as: use inside the finished product only; the model files may not be shared or redistributed (committed only while both repositories are private; never to a public repository)",
+      "licenceUrl": "",
+      "redistributionAllowed": false,
+      "attributionRequired": false,
+      "contents": [
+        "terraced1, 2, 3, 5, 6, 8 (shapes) with finishes 1a 1b 1c 2b 2c 3b 3c 5a 5b 5c 6a 8b"
+      ],
+      "storage": "private",
+      "notes": "Houses drawn in place of the app's own wherever a home's plot is a plain rectangle (src/world/houseModels.ts). Not used: terraced4 and 7, the two corner houses, the normal maps. A phone loads six finishes with 512 px pictures."
     }
   ],
   "models": [
@@ -2436,6 +2451,108 @@
         "triangles": 6755
       },
       "build": "node tools/assets/build-traffic-cars.mjs \"<Traffic Cars>/Source\" public/assets/licensed/trafficcars"
+    },
+    {
+      "id": "house-terrace-1",
+      "file": "public/assets/licensed/terraces/terrace-1.glb",
+      "storage": "private",
+      "pack": "low-poly-terraced-houses",
+      "sourceFile": "Models/terraced1a.FBX (and its mirrored copy)",
+      "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
+      "modifications": [
+        "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+      ],
+      "stats": {
+        "bytes": 62820,
+        "triangles": 518
+      },
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+    },
+    {
+      "id": "house-terrace-2",
+      "file": "public/assets/licensed/terraces/terrace-2.glb",
+      "storage": "private",
+      "pack": "low-poly-terraced-houses",
+      "sourceFile": "Models/terraced2a.FBX (and its mirrored copy)",
+      "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
+      "modifications": [
+        "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+      ],
+      "stats": {
+        "bytes": 57500,
+        "triangles": 464
+      },
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+    },
+    {
+      "id": "house-terrace-3",
+      "file": "public/assets/licensed/terraces/terrace-3.glb",
+      "storage": "private",
+      "pack": "low-poly-terraced-houses",
+      "sourceFile": "Models/terraced3a.FBX (and its mirrored copy)",
+      "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
+      "modifications": [
+        "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+      ],
+      "stats": {
+        "bytes": 71400,
+        "triangles": 577
+      },
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+    },
+    {
+      "id": "house-terrace-5",
+      "file": "public/assets/licensed/terraces/terrace-5.glb",
+      "storage": "private",
+      "pack": "low-poly-terraced-houses",
+      "sourceFile": "Models/terraced5a.FBX (and its mirrored copy)",
+      "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
+      "modifications": [
+        "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+      ],
+      "stats": {
+        "bytes": 57236,
+        "triangles": 506
+      },
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+    },
+    {
+      "id": "house-terrace-6",
+      "file": "public/assets/licensed/terraces/terrace-6.glb",
+      "storage": "private",
+      "pack": "low-poly-terraced-houses",
+      "sourceFile": "Models/terraced6a.FBX (and its mirrored copy)",
+      "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
+      "modifications": [
+        "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+      ],
+      "stats": {
+        "bytes": 66148,
+        "triangles": 550
+      },
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+    },
+    {
+      "id": "house-terrace-8",
+      "file": "public/assets/licensed/terraces/terrace-8.glb",
+      "storage": "private",
+      "pack": "low-poly-terraced-houses",
+      "sourceFile": "Models/terraced8a.FBX (and its mirrored copy)",
+      "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
+      "modifications": [
+        "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+      ],
+      "stats": {
+        "bytes": 67508,
+        "triangles": 562
+      },
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
     }
   ]
 }

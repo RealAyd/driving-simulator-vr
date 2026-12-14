@@ -7,6 +7,6 @@ playwright-report/
 assets-incoming/
 *.zip
 public/assets/licensed/
-# Exception, added by hand with `git add -f`: public/assets/licensed/trafficcars/ (bought pack; both repositories are private).
+# Exceptions, added by hand with `git add -f`: public/assets/licensed/trafficcars/ and public/assets/licensed/terraces/ (bought packs; both repositories are private).
 server/dist/
 assist-report.json

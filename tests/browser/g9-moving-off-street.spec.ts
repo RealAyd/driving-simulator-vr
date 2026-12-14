@@ -27,7 +27,8 @@ test('G9: the Moving off street is dressed from every view; parked cars and scen
   const scenery=await read(page,'scenery()');
   expect(scenery.houses).toBeGreaterThan(40);
   expect(scenery.parkedCars).toBeGreaterThanOrEqual(8);
-  expect(scenery.carModels).toEqual(['batch-b-compact-hatchback','batch-b-saloon','batch-b-large-saloon','batch-b-pickup']);
+  // (The default car set: the Batch B picks and the Traffic Cars pack.)
+  expect(scenery.carModels).toEqual(['batch-b-compact-hatchback','batch-b-saloon','batch-b-large-saloon','batch-b-pickup','tc-saloon','tc-coupe','tc-city','tc-pickup','tc-minivan','tc-hatchback','tc-hatchback-2','tc-smart']);
   // Only cleared assets: nothing from the private (git-ignored) folder.
   expect(await read(page,'sceneryModels()')).toEqual([]);
 
@@ -55,7 +56,7 @@ test('G9: the Moving off street is dressed from every view; parked cars and scen
   const sum=(f:(u:string)=>boolean)=>downloads.filter(d=>f(d.url)).reduce((n,d)=>n+d.bytes,0);
   const loaded={total:sum(()=>true),models:sum(u=>u.endsWith('.glb')),scripts:sum(u=>u.endsWith('.js')),glb:downloads.filter(d=>d.url.endsWith('.glb')).map(d=>`${d.url.split('/').pop()} ${d.bytes}`)};
   // No private (licensed) files are requested by the public configuration.
-  expect(downloads.filter(d=>d.url.includes('/licensed/')&&!d.url.includes('/licensed/trafficcars/'))).toEqual([]);
+  expect(downloads.filter(d=>d.url.includes('/licensed/')&&!/\/licensed\/(trafficcars|terraces)\//.test(d.url))).toEqual([]);
   testInfo.annotations.push({type:'scene cost (software rendering in CI, not an iPhone)',description:JSON.stringify({...stats,perf,loaded})});
   console.log('SCENE',JSON.stringify({scenery,stats,perf,loaded}));
   expect(errors).toEqual([]);

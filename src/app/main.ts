@@ -127,6 +127,7 @@ import {buildSignalHeads} from '../world/signals';
 import {TrafficSignals} from '../world/trafficSignals';
 import {buildSignalLights} from '../world/signalLights';
 import {StreetModels} from '../world/streetModels';
+import {HouseModels} from '../world/houseModels';
 import {SunShadows,rendererName,shadowsWanted} from '../world/shadows';
 import {drape,terrainFor} from '../world/terrain';
 import {SeatedXr,detectXr} from '../xr/xrSession';
@@ -448,6 +449,8 @@ export async function boot():Promise<void>{
   let animatedPeople:AnimatedPeople|null=null;
   /** Street furniture models (asset Batch A); null until loaded. */
   let streetModels:StreetModels|null=null;
+  /** Terraced house models (the owner's pack); null until loaded. `?houses=drawn` keeps the drawn houses. */
+  let houseModels:HouseModels|null=null;
   /**
    * A large area's houses and parked cars, built near the car only and freed far from it (all of a 3 km area at once
    * ran a phone's browser out of memory): updated as the car moves. Empty for a small area (all built at once).
@@ -476,7 +479,7 @@ export async function boot():Promise<void>{
     const modelTrees=!!layout&&!!streetModels?.has('tree');
     const large=!!world.roads,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,large?STREET_RANGE:null):null;
+    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,large?STREET_RANGE:null,houseModels):null;
     if(streets)scenery.push(streets);
     if(modelTrees)streetModels!.placeTrees(world.root,layout!.trees);
     yield [at(.55),'Parking cars'];
@@ -526,7 +529,8 @@ export async function boot():Promise<void>{
   // meanwhile and a drive waits for them (drivingModels). Animated people start once the home screen is up.
   // (The surfaces' photos load alongside: the first place shows its drawn textures until they come.)
   preloadPhotos(scene);
-  const [loadedParked,loadedStreet]=await Promise.all([loadCarModels(scene),StreetModels.load(scene)]);
+  const [loadedParked,loadedStreet,loadedHouses]=await Promise.all([loadCarModels(scene),StreetModels.load(scene),
+    new URLSearchParams(location.search).get('houses')==='drawn'?null:HouseModels.load(scene,quality.id==='phone')]);
   let singleDecker:CarModel|null=null,doubleDecker:CarModel|null=null;
   // Red buses (asset Batch A): each deck falls back to the other, then to the drawn bus.
   const busModels:{single:CarModel|null;double:CarModel|null}={single:null,double:null};
@@ -551,6 +555,7 @@ export async function boot():Promise<void>{
   let drivingModelsReady=false;
   carModels=loadedParked;
   streetModels=loadedStreet;
+  houseModels=loadedHouses;
   dressLocation();
 
   const clock=new FixedStepClock(SIM_STEP);
@@ -3712,6 +3717,8 @@ gap:decision.runner.judged(),gapShown,
     terrain:()=>({on:!!terrain,heightUnderCar:terrain?+terrain.heightAt(vehicle.state.position.x,vehicle.state.position.z).toFixed(2):0}),
     /** Street furniture models in use (asset Batch A). */
     streetModels:()=>streetModels?.available??[],
+    /** Houses drawn as models: how many, and where each stands (its front, and the way it faces). */
+    houseModels:()=>(streets?.modelHouses??[]).map(p=>({model:p.model,x:p.x,z:p.z,out:p.out,width:p.sx*8})),
     /** Whether route guidance is painted on the road in this attempt. */
     guidanceShown:()=>!!scene.getTransformNodeByName('exercise-guide'),
     /** Phone viewer state, for tests and diagnostics. */
