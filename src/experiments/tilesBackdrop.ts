@@ -23,7 +23,7 @@ export const TILES_LAYER=0x10000000;
 type AuthPlugin={fetchData(url:string,options?:RequestInit):Promise<Response>};
 const AuthBase=GoogleCloudAuthPlugin as unknown as new(options:{apiToken:string;autoRefreshToken?:boolean})=>AuthPlugin;
 interface Tiles{
-  group:TransformNode;errorTarget:number;lruCache:{maxSize:number;minSize:number};
+  group:TransformNode;errorTarget:number;lruCache:{maxSize:number;minSize:number;maxBytesSize:number;minBytesSize:number};
   stats:{visible:number;active:number;inCache:number;downloading:number;parsing:number;failed:number};
   update():void;dispose():void;registerPlugin(plugin:object):void;getAttributions():{type:string;value:unknown}[];
 }
@@ -60,6 +60,8 @@ export interface BackdropOptions{
   /** Screen-space error the tiles are refined to (pixels; larger is coarser and lighter). */
   errorTarget:number;
   maxCachedTiles:number;
+  /** The most megabytes of tiles kept (where the renderer counts them). */
+  maxCachedMegabytes:number;
   /** Frames between the tiles' own updates (1: every frame). */
   every:number;
   credit:HTMLElement;
@@ -92,6 +94,7 @@ export class TilesBackdrop{
     tiles.registerPlugin(this.auth);
     tiles.errorTarget=options.errorTarget;
     tiles.lruCache.maxSize=options.maxCachedTiles;tiles.lruCache.minSize=Math.round(options.maxCachedTiles*.75);
+    tiles.lruCache.maxBytesSize=options.maxCachedMegabytes*1e6;tiles.lruCache.minBytesSize=options.maxCachedMegabytes*.75e6;
     const g=tiles.group;
     g.parent=this.frame;
     g.rotationQuaternion??=g.rotation.toQuaternion();
