@@ -11,7 +11,7 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await page.click('[data-tab=drive]');
   await expect(page.locator('#drive-choose')).toBeVisible();
   const rows=page.locator('#drive-actions .learn-row b');
-  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Scenarios']);
+  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Test Route Scenarios']);
   await page.screenshot({path:testInfo.outputPath('g48-empty.png')});
   // Manoeuvres: each one on its own, opened ready to start; Back comes to Drive.
   await page.locator('#drive-actions .learn-row',{hasText:'Manoeuvres'}).click();
@@ -28,7 +28,7 @@ test('G48: Drive: choose a test centre once; its mock test, free drive and Scena
   await expect(page.locator('#exercise-back')).toHaveText('← Drive');
   await page.click('#exercise-back');
   await expect(page.locator('#drive-centre-name')).toHaveText('Brentwood (London)');
-  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Brentwood route 1','Brentwood route 2','Brentwood: Weald Road and Western Road','Brentwood: Eagle Way and Warley Gap','Scenarios']);
+  await expect(rows).toHaveText(['Mock test','Free drive','Manoeuvres','Brentwood route 1','Brentwood route 2','Brentwood: Weald Road and Western Road','Brentwood: Eagle Way and Warley Gap','Test Route Scenarios']);
   await page.screenshot({path:testInfo.outputPath('g48-centre.png')});
   // Kept: still there after a reload.
   await page.reload();

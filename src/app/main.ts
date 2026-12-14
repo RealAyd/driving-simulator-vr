@@ -2147,7 +2147,7 @@ export async function boot():Promise<void>{
   const showHome=(mode:typeof driveMode|null,scenarios=false)=>{
     if(mode)driveMode=mode;
     byId('home-main').hidden=mode!==null;byId('place-list').hidden=mode===null;
-    byId('place-title').textContent=scenarios?'Scenarios':mode?PLACE_TITLE[mode]:'';
+    byId('place-title').textContent=scenarios?'Test Route Scenarios':mode?PLACE_TITLE[mode]:'';
     byId('place-list').classList.toggle('scenarios',scenarios);byId('place-drive').hidden=scenarios;
     byId('drills').hidden=mode!=='lesson';
     byId('decision-tests').hidden=!scenarios;
@@ -2449,7 +2449,7 @@ export async function boot():Promise<void>{
       driveRow('Manoeuvres','Bay parking, parallel parking, pulling up on the right, emergency stop','#f472b6',DRIVE_ICON.park,()=>{
         byId('drive-pane').hidden=true;showChapter(manoeuvres,'drive')}),
       ...routes.map(r=>driveRow(r.title,'Real test route: stop and choose what to do','#10b981',DRIVE_ICON.route,()=>void openRoute(r))),
-      driveRow('Scenarios',`Real test routes: stop and choose what to do. ${DECISION_ROUTES.length} routes, ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
+      driveRow('Test Route Scenarios',`Real test routes: stop and choose what to do. ${DECISION_ROUTES.length} routes, ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
         byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true)}));
     byId('drive-more').replaceChildren(
       driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}),

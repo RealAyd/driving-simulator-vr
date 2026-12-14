@@ -49,7 +49,7 @@ for(const skip of [false,true])test(`G40: a decision test${skip?', skipping ahea
   await expect(page.locator('#decision-tests')).toBeHidden();
   await page.click('#place-back');
   await page.click('[data-scenarios]');
-  await expect(page.locator('#place-title')).toHaveText('Scenarios');
+  await expect(page.locator('#place-title')).toHaveText('Test Route Scenarios');
   await expect(page.locator('#place-drive')).toBeHidden();
   await page.click('[data-decision-route="brentwood-1"]');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:300_000});
