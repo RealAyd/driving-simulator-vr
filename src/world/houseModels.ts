@@ -1,6 +1,6 @@
 import {Color3,Mesh,StandardMaterial,VertexData,type Scene,type TransformNode} from '../engine/babylon';
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
-import {versioned} from '../assets/versioned';
+import {openSealedPack} from '../assets/sealedPack';
 import {VertexBuffer} from '@babylonjs/core/Buffers/buffer';
 import type {Vec2} from '../contracts';
 import {loadModel} from '../assets/models';
@@ -34,8 +34,11 @@ export const HOUSE_MODELS:readonly HouseModelSpec[]=[
 ];
 export const HOUSE_MODELS_ON_A_PHONE=6;
 /** A house's shape (shared by its finishes: "terrace-1a" is shape "terrace-1") and its picture. */
-export const houseShapeUrl=(id:string)=>`assets/licensed/terraces/${id.slice(0,-1)}.glb`;
-export const housePictureUrl=(id:string,lite:boolean)=>`assets/licensed/terraces/${id}${lite?'-lite':''}.webp`;
+/** The sealed pack the shapes and pictures come in (a phone's: six finishes, smaller pictures): never plain files. */
+export const housePackUrl=(lite:boolean)=>`assets/licensed/terraces/terraces${lite?'-lite':''}.pack`;
+/** Their names inside the pack. */
+export const houseShapeFile=(id:string)=>`${id.slice(0,-1)}.glb`;
+export const housePictureFile=(id:string,lite:boolean)=>`${id}${lite?'-lite':''}.webp`;
 
 /** The models' wall height to the eaves (metres, as made), which a home's own height is matched to. */
 const MODEL_EAVES=6.3;
@@ -129,8 +132,11 @@ export class HouseModels{
   static async load(scene:Scene,lite:boolean):Promise<HouseModels>{
     const specs=lite?HOUSE_MODELS.slice(0,HOUSE_MODELS_ON_A_PHONE):HOUSE_MODELS;
     const containers=new Map<string,ReturnType<typeof loadModel>>();
+    const pack=await openSealedPack(housePackUrl(lite));
+    if(!pack)return new HouseModels(scene,[]);
     const loaded=await Promise.all(specs.map(async spec=>{
-      const url=houseShapeUrl(spec.id);
+      const url=pack.url(houseShapeFile(spec.id)),pictureUrl=pack.url(housePictureFile(spec.id,lite));
+      if(!url||!pictureUrl)return null;
       const container=await (containers.get(url)??containers.set(url,loadModel(scene,url)).get(url)!);
       if(!container)return null;
       const shape=(name:string):Shape|null=>{
@@ -143,7 +149,7 @@ export class HouseModels{
       // The picture as plain colours, top row first (as the model's texture coordinates count). Loaded here and not
       // from inside the model: a model's own picture is decoded for a different kind of material and drew too dark.
       const picture=await new Promise<Texture|null>(done=>{
-        const t:Texture=new Texture(versioned(housePictureUrl(spec.id,lite)),scene,false,false,Texture.TRILINEAR_SAMPLINGMODE,()=>done(t),()=>done(null));
+        const t:Texture=new Texture(pictureUrl,scene,false,false,Texture.TRILINEAR_SAMPLINGMODE,()=>done(t),()=>done(null));
         t.anisotropicFilteringLevel=4;
       });
       if(!picture)return null;

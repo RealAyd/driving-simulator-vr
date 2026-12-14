@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
-import {HOUSE_MODELS,HOUSE_MODELS_ON_A_PHONE,housePictureUrl,houseShapeUrl,planHouseModels} from '../../src/world/houseModels';
+import {HOUSE_MODELS,HOUSE_MODELS_ON_A_PHONE,housePackUrl,housePictureFile,houseShapeFile,planHouseModels} from '../../src/world/houseModels';
+import {unseal} from '../../src/assets/sealedPack';
 import type {StreetLayout} from '../../src/world/streetscape';
 import type {TownBuilding,TownWall} from '../../src/world/townscape';
 
@@ -12,9 +13,15 @@ function home(id:string,length:number,depth:number,over:Partial<TownBuilding>={}
 }
 const layout=(buildings:TownBuilding[]):StreetLayout=>({houses:[],strips:[],pads:[],lamps:[],trees:[],bins:[],drains:[],cars:[],colliders:[],town:{buildings,areas:[],busStops:[],obelisks:[]}});
 
-/** The files in the private asset folder (names only). */
-const files=new Set(Object.keys(import.meta.glob('../../public/assets/licensed/terraces/*',{query:'?url'})).map(k=>k.split('/').pop()!));
-const existsSync=(path:string)=>files.has(path.split('/').pop()!);
+// The sealed packs, as data URLs (so they can be opened without Node APIs).
+const packs=import.meta.glob('/public/assets/licensed/terraces/*.pack',{query:'?inline',import:'default',eager:true}) as Record<string,string>;
+const filesIn=(url:string)=>{
+  const data=packs[`/public/${url}`];
+  if(!data)return null;
+  const raw=atob(data.slice(data.indexOf(',')+1)),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return unseal(bytes);
+};
 
 describe('house models in place of drawn homes',()=>{
   it('a mapped home that is a plain rectangle becomes one house, fitted to its plot and facing the street',()=>{
@@ -55,11 +62,22 @@ describe('house models in place of drawn homes',()=>{
     expect(a.placements).toEqual(b.placements);
   });
 
-  it('every model has its shape and pictures (a phone its smaller ones) in the private asset folder',()=>{
-    HOUSE_MODELS.forEach((m,i)=>{
-      expect(existsSync(`public/${houseShapeUrl(m.id)}`),m.id).toBe(true);
-      expect(existsSync(`public/${housePictureUrl(m.id,false)}`),m.id).toBe(true);
-      if(i<HOUSE_MODELS_ON_A_PHONE)expect(existsSync(`public/${housePictureUrl(m.id,true)}`),m.id).toBe(true);
-    });
+  it('every model has its shape and picture in the sealed pack (a phone its smaller ones): never as plain files',()=>{
+    for(const lite of [false,true]){
+      const files=filesIn(housePackUrl(lite));
+      expect(files,`pack ${lite}`).not.toBeNull();
+      const byName=new Map(files!.map(f=>[f.name,f]));
+      (lite?HOUSE_MODELS.slice(0,HOUSE_MODELS_ON_A_PHONE):HOUSE_MODELS).forEach(m=>{
+        const shape=byName.get(houseShapeFile(m.id)),picture=byName.get(housePictureFile(m.id,lite));
+        // (A GLB starts "glTF"; a WebP "RIFF".)
+        expect(String.fromCharCode(...(shape?.bytes.subarray(0,4)??[])),m.id).toBe('glTF');
+        expect(String.fromCharCode(...(picture?.bytes.subarray(0,4)??[])),m.id).toBe('RIFF');
+      });
+    }
+    // Nothing but the packs in the folder, and a pack is not readable as it is.
+    const all=Object.keys(import.meta.glob('/public/assets/licensed/terraces/*',{query:'?url'}));
+    expect(all.every(f=>f.endsWith('.pack')),all.join()).toBe(true);
+    const sealed=packs['/public/assets/licensed/terraces/terraces.pack']!;
+    expect(atob(sealed.slice(sealed.indexOf(',')+1,sealed.indexOf(',')+4001))).not.toMatch(/glTF|RIFF|terrace/);
   });
 });

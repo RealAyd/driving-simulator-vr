@@ -28,7 +28,7 @@
       "author": "Assets for three.js (Adapt Progress Evolve Limited); models by JSTOV",
       "source": "london-street-starter.zip supplied by the project owner, received 2026-10-17; a later copy (with the corner pub, bench, market stall, swing and seesaw) given by the owner as an archive on 2026-12-14",
       "licence": "Assets for three.js Model Licence, version 2 (1 October 2026), LICENCE.txt in the pack: use and ship inside finished products (including websites that download the models to display them); may not share or give away the model files as assets, including in a public repository whose purpose is to redistribute them; no use for training 3D-generating systems",
-      "licenceUrl": null,
+      "licenceUrl": "https://assetsforthreejs.com/licence/",
       "redistributionAllowed": false,
       "attributionRequired": false,
       "storage": "private",
@@ -384,18 +384,18 @@
     },
     {
       "id": "low-poly-terraced-houses",
-      "title": "Low poly terraced houses (10 houses, 3 finishes each, mirrored copies)",
-      "author": "The pack's Readme gives only a contact address (not recorded here)",
-      "source": "Given to the project by the owner as an archive on 2026-12-14; the store it was bought from is not recorded yet. The source archive is not stored in this repository",
-      "licence": "Not recorded yet (to be confirmed by the owner). Treated as: use inside the finished product only; the model files may not be shared or redistributed (committed only while both repositories are private; never to a public repository)",
-      "licenceUrl": "",
+      "title": "UK Terraced Houses (10 low poly terraced houses, 3 finishes each, mirrored copies)",
+      "author": "Rik4000",
+      "source": "Bought by the owner on GameDev Market; given to the project as an archive on 2026-12-14 (SHA-256 c896876b00313f83b489f71d3609f0ad2ed774a215c76c3a41f9e850d65b22e1). The source archive is not stored in this repository",
+      "licence": "GameDev Market Pro Licence: commercial use, modification and integration permitted; no royalties; standalone redistribution, or allowing users to extract and reuse the original assets, is prohibited (docs/assets/LICENSED-PACKS.md)",
+      "licenceUrl": "https://www.gamedevmarket.net/terms-conditions",
       "redistributionAllowed": false,
       "attributionRequired": false,
       "contents": [
         "terraced1, 2, 3, 5, 6, 8 (shapes) with finishes 1a 1b 1c 2b 2c 3b 3c 5a 5b 5c 6a 8b"
       ],
       "storage": "private",
-      "notes": "Houses drawn in place of the app's own wherever a home's plot is a plain rectangle (src/world/houseModels.ts). Not used: terraced4 and 7, the two corner houses, the normal maps. A phone loads six finishes with 512 px pictures."
+      "notes": "Houses drawn in place of the app's own wherever a home's plot is a plain rectangle (src/world/houseModels.ts). Not used: terraced4 and 7, the two corner houses, the normal maps. A phone loads six finishes with 512 px pictures. Shipped only inside sealed packs (terraces.pack, terraces-lite.pack): see docs/assets/LICENSED-PACKS.md."
     }
   ],
   "models": [
@@ -2461,105 +2461,111 @@
     },
     {
       "id": "house-terrace-1",
-      "file": "public/assets/licensed/terraces/terrace-1.glb",
+      "file": "public/assets/licensed/terraces/terraces.pack",
       "storage": "private",
       "pack": "low-poly-terraced-houses",
       "sourceFile": "Models/terraced1a.FBX (and its mirrored copy)",
       "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
       "modifications": [
         "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
-        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out",
+        "sealed with the other houses into one scrambled pack (tools/assets/seal-pack.mjs), opened in memory by the app: never served as a plain model or picture file"
       ],
       "stats": {
         "bytes": 62820,
         "triangles": 518
       },
-      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" <dir> (see the script's ONLY, TEX and SUFFIX), then node tools/assets/seal-pack.mjs public/assets/licensed/terraces/terraces.pack <dir>/*.glb <dir>/*.webp (terraces-lite.pack: the phone's five shapes and six -lite pictures)"
     },
     {
       "id": "house-terrace-2",
-      "file": "public/assets/licensed/terraces/terrace-2.glb",
+      "file": "public/assets/licensed/terraces/terraces.pack",
       "storage": "private",
       "pack": "low-poly-terraced-houses",
       "sourceFile": "Models/terraced2a.FBX (and its mirrored copy)",
       "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
       "modifications": [
         "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
-        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out",
+        "sealed with the other houses into one scrambled pack (tools/assets/seal-pack.mjs), opened in memory by the app: never served as a plain model or picture file"
       ],
       "stats": {
         "bytes": 57500,
         "triangles": 464
       },
-      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" <dir> (see the script's ONLY, TEX and SUFFIX), then node tools/assets/seal-pack.mjs public/assets/licensed/terraces/terraces.pack <dir>/*.glb <dir>/*.webp (terraces-lite.pack: the phone's five shapes and six -lite pictures)"
     },
     {
       "id": "house-terrace-3",
-      "file": "public/assets/licensed/terraces/terrace-3.glb",
+      "file": "public/assets/licensed/terraces/terraces.pack",
       "storage": "private",
       "pack": "low-poly-terraced-houses",
       "sourceFile": "Models/terraced3a.FBX (and its mirrored copy)",
       "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
       "modifications": [
         "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
-        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out",
+        "sealed with the other houses into one scrambled pack (tools/assets/seal-pack.mjs), opened in memory by the app: never served as a plain model or picture file"
       ],
       "stats": {
         "bytes": 71400,
         "triangles": 577
       },
-      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" <dir> (see the script's ONLY, TEX and SUFFIX), then node tools/assets/seal-pack.mjs public/assets/licensed/terraces/terraces.pack <dir>/*.glb <dir>/*.webp (terraces-lite.pack: the phone's five shapes and six -lite pictures)"
     },
     {
       "id": "house-terrace-5",
-      "file": "public/assets/licensed/terraces/terrace-5.glb",
+      "file": "public/assets/licensed/terraces/terraces.pack",
       "storage": "private",
       "pack": "low-poly-terraced-houses",
       "sourceFile": "Models/terraced5a.FBX (and its mirrored copy)",
       "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
       "modifications": [
         "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
-        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out",
+        "sealed with the other houses into one scrambled pack (tools/assets/seal-pack.mjs), opened in memory by the app: never served as a plain model or picture file"
       ],
       "stats": {
         "bytes": 57236,
         "triangles": 506
       },
-      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" <dir> (see the script's ONLY, TEX and SUFFIX), then node tools/assets/seal-pack.mjs public/assets/licensed/terraces/terraces.pack <dir>/*.glb <dir>/*.webp (terraces-lite.pack: the phone's five shapes and six -lite pictures)"
     },
     {
       "id": "house-terrace-6",
-      "file": "public/assets/licensed/terraces/terrace-6.glb",
+      "file": "public/assets/licensed/terraces/terraces.pack",
       "storage": "private",
       "pack": "low-poly-terraced-houses",
       "sourceFile": "Models/terraced6a.FBX (and its mirrored copy)",
       "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
       "modifications": [
         "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
-        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out",
+        "sealed with the other houses into one scrambled pack (tools/assets/seal-pack.mjs), opened in memory by the app: never served as a plain model or picture file"
       ],
       "stats": {
         "bytes": 66148,
         "triangles": 550
       },
-      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" <dir> (see the script's ONLY, TEX and SUFFIX), then node tools/assets/seal-pack.mjs public/assets/licensed/terraces/terraces.pack <dir>/*.glb <dir>/*.webp (terraces-lite.pack: the phone's five shapes and six -lite pictures)"
     },
     {
       "id": "house-terrace-8",
-      "file": "public/assets/licensed/terraces/terrace-8.glb",
+      "file": "public/assets/licensed/terraces/terraces.pack",
       "storage": "private",
       "pack": "low-poly-terraced-houses",
       "sourceFile": "Models/terraced8a.FBX (and its mirrored copy)",
       "use": "Homes on mapped and planned streets (its finishes are the .webp pictures beside it)",
       "modifications": [
         "tools/assets/build-terraces.mjs (three.js, glTF-Transform): centimetres to metres, centred across its width, stood on the ground; the house and its mirror image in one file, no picture inside",
-        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out"
+        "pictures: the pack's diffuse maps as 1024 px WebP (512 px for a phone); normal maps left out",
+        "sealed with the other houses into one scrambled pack (tools/assets/seal-pack.mjs), opened in memory by the app: never served as a plain model or picture file"
       ],
       "stats": {
         "bytes": 67508,
         "triangles": 562
       },
-      "build": "node tools/assets/build-terraces.mjs \"<pack>\" public/assets/licensed/terraces (see the script's ONLY, TEX and SUFFIX)"
+      "build": "node tools/assets/build-terraces.mjs \"<pack>\" <dir> (see the script's ONLY, TEX and SUFFIX), then node tools/assets/seal-pack.mjs public/assets/licensed/terraces/terraces.pack <dir>/*.glb <dir>/*.webp (terraces-lite.pack: the phone's five shapes and six -lite pictures)"
     },
     {
       "id": "kit-victorian-house",
