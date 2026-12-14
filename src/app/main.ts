@@ -171,6 +171,9 @@ const DECISION_RANGE=180;
 const LARGE_AREA=1000;
 /** How far round the car a large area's houses and street (fog closes in by 650 m), and parked cars (drawn to 160 m), are kept built. */
 const STREET_RANGE:StreamRange={near:450,far:600},PARKED_RANGE:StreamRange={near:220,far:320};
+/** A phone's: a whole town of houses and parked cars at once is several hundred megabytes, and a phone's browser
+ * closes a page that takes that much. (Parked cars are not drawn past 160 m, a phone's mirrors past 150 m.) */
+const PHONE_STREET_RANGE:StreamRange={near:260,far:360},PHONE_PARKED_RANGE:StreamRange={near:180,far:250};
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
@@ -480,15 +483,17 @@ export async function boot():Promise<void>{
     const vans=place.blocks.filter(b=>b.vehicleModel===PANEL_VAN.id).map(b=>({x:b.position.x,y:0,z:b.position.z,heading:degToRad(b.headingDeg),width:b.size.width,length:b.size.depth,height:b.size.height,colour:b.colour??VAN_PAINT}));
     // Modelled trees replace the drawn ones (positions and trunk colliders unchanged).
     const modelTrees=!!layout&&!!streetModels?.has('tree');
-    const large=!!world.roads,start=spawnOf(place).position;
+    // Houses, street furniture and parked cars are built near the car only wherever nothing is draped over terrain
+    // (a small street is all near: nothing changes there); the roads themselves only in a large area.
+    const phone=quality.id==='phone',near=!terrain,start=spawnOf(place).position;
     scenery=world.roads?[world.roads]:[];
-    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,large?STREET_RANGE:null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
+    streets=layout||vans.length>0?buildStreetscape(scene,modelTrees?{...layout!,trees:[]}:layout,world.root,parked.map(c=>({...c,width:CAR_MODELS[c.model].width,length:CAR_MODELS[c.model].length})),vans,near?(phone?PHONE_STREET_RANGE:STREET_RANGE):null,{houses:houseModels,kit:streetKit,ground:(x,z)=>surfaceAt(place,x,z)}):null;
     if(streets)scenery.push(streets);
     if(modelTrees)streetModels!.placeTrees(world.root,layout!.trees);
     yield [at(.55),'Parking cars'];
-    scenery.push(bakeParkedCars(scene,world.root,parked,carModels,large?PARKED_RANGE:null));
+    scenery.push(bakeParkedCars(scene,world.root,parked,carModels,near?(phone?PHONE_PARKED_RANGE:PARKED_RANGE):null));
     for(const s of scenery)s.update(start.x,start.z,Infinity);
-    if(!large)scenery=[];
+    if(!near)scenery=[];
     yield [at(.7),'Signs, bus stops and people'];
     signPlan=layoutSignage(place,layout);
     // (A kit pub or restaurant has its own name on it: the drawn signs of the building it stands in for are left out.)
@@ -499,7 +504,7 @@ export async function boot():Promise<void>{
     // Signs on a building are drawn with its section of the street (only while that is built: large areas).
     const sectionOfBuilding=new Map((layout?.town?.buildings??[]).map(t=>[t.id,sectionKey(t.ring[0]!.x,t.ring[0]!.z)]));
     signage=buildSignage(scene,modelShelters?{...signPlan,shelters:[]}:signPlan,world.root,
-      p=>large?sectionOfBuilding.get(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??'')??null:null);
+      p=>near?sectionOfBuilding.get(/^(?:fascia|board|cross|hanging)-(.+)$/.exec(p.id)?.[1]??'')??null:null);
     showBuildingSigns();
     if(modelShelters)streetModels!.placeShelters(world.root,signPlan.shelters);
     streetModels?.replaceBeacons(world.root,place);
@@ -3752,6 +3757,31 @@ gap:decision.runner.judged(),gapShown,
     /** Diagnostics: signs placed in this location (kind, text, position, how placed). */
     signage:()=>({sheet:signage?.sheet??null,shelters:signPlan.shelters.map(s=>({id:s.id,x:s.x,z:s.z})),
       panels:signPlan.panels.map(p=>({id:p.id,kind:p.face.kind,text:'text' in p.face?p.face.text:'name' in p.face?p.face.name:null,x:+p.x.toFixed(2),z:+p.z.toFixed(2),y:+p.y.toFixed(2),normal:p.normal,width:+p.width.toFixed(2),placement:p.placement}))}),
+    /** Diagnostics: megabytes held, by the start of each mesh's name: `gpu` in vertex and index buffers, `kept` the copies still held in page memory; and textures. */
+    memory:()=>{
+      const groups=new Map<string,{gpu:number;kept:number}>(),seen=new Set<unknown>();
+      for(const m of scene.meshes){
+        const g=(m as unknown as {geometry?:import("@babylonjs/core").Geometry|null}).geometry;
+        if(!g||seen.has(g))continue;
+        seen.add(g);
+        const key=m.name.replace(/[-_ ]?[-\d][\d,.-]*.*$/,'').slice(0,24)||m.name.slice(0,12);
+        const e=groups.get(key)??{gpu:0,kept:0};
+        for(const kind of g.getVerticesDataKinds()){
+          const vb=g.getVertexBuffer(kind)!;
+          const bytes=g.getTotalVertices()*vb.getSize()*4;
+          e.gpu+=bytes;
+          if(vb.getData())e.kept+=bytes;
+        }
+        const idx=g.getIndices();
+        e.gpu+=g.getTotalIndices()*4;if(idx&&idx.length)e.kept+=idx.length*4;
+        groups.set(key,e);
+      }
+      let textures=0;
+      for(const t of scene.textures){const z=t.getSize();textures+=z.width*z.height*4*(t.noMipmap?1:1.33)}
+      const mb=(n:number)=>Math.round(n/1e5)/10;
+      const rows=[...groups].map(([k,v])=>[k,mb(v.gpu),mb(v.kept)] as const).sort((a,b)=>b[1]-a[1]);
+      return {streamed:!!world.roads,parkedSections:scene.meshes.filter(m=>m.name.startsWith('parked-cars-')).length,parkedCars:parkedList.length,gpu:mb(rows.reduce((n,r)=>n+r[1]*1e6,0)),kept:mb(rows.reduce((n,r)=>n+r[2]*1e6,0)),textures:mb(textures),top:rows.slice(0,14)};
+    },
     sceneStats:()=>{
       const meshes=scene.meshes.filter(m=>m.isEnabled()&&m.isVisible&&m.getTotalVertices()>0);
       return {meshes:meshes.length,activeMeshes:scene.getActiveMeshes().length,vertices:scene.getTotalVertices(),triangles:meshes.reduce((n,m)=>n+(m.getTotalIndices()/3),0),drawCalls:instrumentation?.drawCallsCounter.current??null,materials:scene.materials.length,textures:scene.textures.length,
