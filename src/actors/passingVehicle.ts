@@ -291,6 +291,11 @@ export class PassingVehicle implements SimModule{
     this.pose=this.sample(this.s);
   }
 
+  /** Put it this far along its path (metres), going on as it was. */
+  skipTo(travelled:number):void{
+    this.s=Math.max(0,Math.min(this.length,travelled));this.pose=this.sample(this.s);
+  }
+
   /** Put it this far along its path (metres), standing: a decision test's last resort for one held up for good. */
   placeAt(travelled:number):void{
     this.s=Math.max(0,Math.min(this.length,travelled));this.speed=0;this.pose=this.sample(this.s);
