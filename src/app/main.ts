@@ -3305,10 +3305,10 @@ export async function boot():Promise<void>{
     hideTilesCredit();
     const key=paidAccess.mapsKey,at=placeOrigin.get(place.id);
     const path=decisionPath(place,route,[...kerbCars,...furniture]);
-    if(!key||!at||!path)return;
-    // (Each route starts afresh: one whose tiles a slow phone gave up does not cost the next route its real buildings.)
-    const coarse=tilesDropped;
-    tilesDropped=false;slowSeconds=0;driveSeconds=0;shed=coarse?1:0;
+    // (Once a slow phone has given the 3D map up, it stays off for the visit: loading it again on the next route ran
+    // the phone out of memory, and the page reloaded to the home screen.)
+    if(!key||!at||!path||tilesDropped)return;
+    slowSeconds=0;driveSeconds=0;shed=0;
     let credit=document.getElementById('tiles-backdrop-credit');
     if(!credit){
       const box=document.createElement('div');
@@ -3326,7 +3326,6 @@ export async function boot():Promise<void>{
     // (Phones keep few tiles: a phone's browser reloads a page that takes too much memory (it then opens at the home
     // screen). A decoded tile with its texture is about a megabyte.)
     backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?120:1500,maxCachedMegabytes:quality.id==='phone'?96:400,every:quality.id==='phone'?3:1,credit});
-    if(coarse)backdrop.coarser();
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
   const openDecision=async(route:DecisionRoute)=>{
