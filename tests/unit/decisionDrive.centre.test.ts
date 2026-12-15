@@ -3,6 +3,7 @@ import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
 import {TURN_BUTTONS} from '../../src/decision/turnButtons';
 import {DECISION_ROUTES} from '../../src/decision/routes';
+import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
 import {drive,loadScene,segDistance} from './decisionDrive';
@@ -21,7 +22,9 @@ import {drive,loadScene,segDistance} from './decisionDrive';
 const env=(k:string)=>(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env[k];
 const wanted=env('ROUTES')?.split(',').map(s=>s.trim()).filter(Boolean);
 const centre=env('CENTRE');
-const ROUTES:DecisionRoute[]=DECISION_ROUTES.filter(r=>wanted?wanted.includes(r.id):!!centre&&r.id.replace(/-\d+$/,'')===centre);
+// (PASSED=1: every give way whose traffic can have gone by driven that way, as the app sometimes has it.)
+const ROUTES:DecisionRoute[]=DECISION_ROUTES.filter(r=>wanted?wanted.includes(r.id):!!centre&&r.id.replace(/-\d+$/,'')===centre)
+  .map(r=>env('PASSED')==='1'?withPassedTraffic(r,()=>0):r);
 
 const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 type Run=Awaited<ReturnType<typeof drive>>;
