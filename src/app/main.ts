@@ -3322,10 +3322,10 @@ export async function boot():Promise<void>{
     const {TilesBackdrop}=await import('../experiments/tilesBackdrop');
     if(place!==here)return;
     const half=Number(new URLSearchParams(location.search).get('tilesStrip'))||45;
-    const error=Number(new URLSearchParams(location.search).get('tilesError'))||(quality.id==='phone'?48:20);
+    const error=Number(new URLSearchParams(location.search).get('tilesError'))||(quality.id==='phone'?64:20);
     // (Phones keep few tiles: a phone's browser reloads a page that takes too much memory (it then opens at the home
     // screen). A decoded tile with its texture is about a megabyte.)
-    backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?120:1500,maxCachedMegabytes:quality.id==='phone'?96:400,every:quality.id==='phone'?3:1,credit});
+    backdrop=new TilesBackdrop(scene,camera,{key,origin:at,path,halfWidth:half,builtRoot:world.root,errorTarget:error,maxCachedTiles:quality.id==='phone'?80:1500,maxCachedMegabytes:quality.id==='phone'?64:400,every:quality.id==='phone'?3:1,credit});
     (window as unknown as {__tilesBackdrop?:()=>unknown}).__tilesBackdrop=()=>backdrop?.stats()??null;
   };
   const openDecision=async(route:DecisionRoute)=>{
