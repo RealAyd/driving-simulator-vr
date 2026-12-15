@@ -7,8 +7,11 @@ describe('give ways whose traffic has sometimes already passed',()=>{
   it('Brentwood 4, The Drive mini-roundabout, is one',()=>{
     expect(passingStage(route.challenges.find(c=>c.id==='drive-mini')!)?.wait.id).toBe('approach');
   });
-  it('left as authored when the dice say so, and asked to go at the line otherwise',()=>{
-    expect(withPassedTraffic(route,()=>.9)).toBe(route);
+  it('waited for closer in when the dice say so, and asked to go at the line otherwise',()=>{
+    const waited=withPassedTraffic(route,()=>.9).challenges.find(x=>x.id==='drive-mini')!,authored=route.challenges.find(x=>x.id==='drive-mini')!;
+    expect(waited.stages).toEqual(authored.stages);
+    const was=authored.place['approach']!.when!.at,now=waited.place['approach']!.when!.at;
+    expect(Math.hypot(now.x-was.x,now.z-was.z)).toBeGreaterThan(3);
     const c=withPassedTraffic(route,()=>0).challenges.find(x=>x.id==='drive-mini')!;
     expect(c.stages.map(s=>s.id)).toEqual(['approach']);
     expect(c.stages[0]!.safe).toBe('go');

@@ -1,8 +1,34 @@
 import type {Stage} from './assess';
+import type {Vec2} from '../contracts';
 import type {ChallengeDef,DecisionRoute} from './route';
 
 /** How often a give way's traffic has already passed by the time the car reaches the line. */
 export const PASSED_CHANCE=1/3;
+
+/** How far on from where it was depicted the road user is when the car waits for it, of the way to where it has gone by. */
+export const SOONER=0.3;
+
+/** Metres along a path to the point on it nearest `q`. */
+function along(path:readonly Vec2[],q:Vec2):number{
+  let best=Infinity,at=0,run=0;
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1]!,b=path[i]!,dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)||1e-9;
+    const t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.z-a.z)*dz)/(len*len))),d=Math.hypot(a.x+dx*t-q.x,a.z+dz*t-q.z);
+    if(d<best){best=d;at=run+t*len}
+    run+=len;
+  }
+  return at;
+}
+
+/** The point `s` metres along a path. */
+function pointAt(path:readonly Vec2[],s:number):Vec2{
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1]!,b=path[i]!,len=Math.hypot(b.x-a.x,b.z-a.z);
+    if(s<=len){const t=len?s/len:0;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}}
+    s-=len;
+  }
+  return path[path.length-1]!;
+}
 
 /**
  * Where a give way waits for a road user that then goes by (a stage that asks to wait, followed by one that asks to
@@ -20,7 +46,7 @@ export function passingStage(c:ChallengeDef):{wait:Stage;clear:Stage}|null{
 }
 
 /**
- * The route as it is driven this time: at some give ways the road user has already gone by when the car reaches the
+ * The route as it is driven this time (where traffic is waited for, it is closer in than depicted, SOONER): at some give ways the road user has already gone by when the car reaches the
  * line (as on a real drive, traffic is not always there), and the right decision is to go, not to wait. The stage
  * that asked to wait is asked with the road user gone by: everything else in it (mirrors, signal, looks) as before,
  * going is now right and waiting is undue hesitation, as the stage after it (the road user gone by) has it.
@@ -29,7 +55,16 @@ export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.ran
   let changed=false;
   const challenges=route.challenges.map((c):ChallengeDef=>{
     const found=passingStage(c);
-    if(!found||!found.wait.go||!found.wait.wait||random()>=PASSED_CHANCE)return c;
+    if(!found||!found.wait.go||!found.wait.wait)return c;
+    if(random()>=PASSED_CHANCE){
+      // (Waited for: asked with the road user closer in, so waiting is plainly right, not undue hesitation.)
+      const w=c.place[found.wait.id]!.when!,g=c.place[found.clear.id]!.when!,path=route.actors.find(a=>a.id===w.actor)?.path;
+      if(!path)return c;
+      const from=along(path,w.at),to=along(path,g.at);
+      if(to<=from)return c;
+      changed=true;
+      return {...c,place:{...c.place,[found.wait.id]:{...c.place[found.wait.id]!,when:{...w,at:pointAt(path,from+(to-from)*SOONER)}}}};
+    }
     changed=true;
     const {wait,clear}=found,go=wait.go!,hold=wait.wait!;
     const to=(id:string)=>id===clear.id?wait.id:id;

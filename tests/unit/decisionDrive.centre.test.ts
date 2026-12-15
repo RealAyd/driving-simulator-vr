@@ -22,9 +22,9 @@ import {drive,loadScene,segDistance} from './decisionDrive';
 const env=(k:string)=>(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env[k];
 const wanted=env('ROUTES')?.split(',').map(s=>s.trim()).filter(Boolean);
 const centre=env('CENTRE');
-// (PASSED=1: every give way whose traffic can have gone by driven that way, as the app sometimes has it.)
+// (As the app drives them, traffic waited for closer in. PASSED=1: every give way whose traffic can have gone by driven that way, as the app sometimes has it.)
 const ROUTES:DecisionRoute[]=DECISION_ROUTES.filter(r=>wanted?wanted.includes(r.id):!!centre&&r.id.replace(/-\d+$/,'')===centre)
-  .map(r=>env('PASSED')==='1'?withPassedTraffic(r,()=>0):r);
+  .map(r=>withPassedTraffic(r,env('PASSED')==='1'?()=>0:()=>1));
 
 const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 type Run=Awaited<ReturnType<typeof drive>>;
