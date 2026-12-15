@@ -1,0 +1,191 @@
+{
+ "centre": "Glasgow (Baillieston)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.86076,
+  "lon": -4.11246
+ },
+ "address_checked": "2026-12-15 (routepov.com centre page and the app's centre list; gov.uk's finder not re-run)",
+ "address": "341 Springhill Parkway, Business Park, Glasgow G69 6GA",
+ "address_note": "routepov.com's centre page (read 15 December 2026) gives 341 Springhill Parkway, Business Park, Glasgow, G69 6GA, the postcode in content/centres/test-centres.json, whose position (55.86076, -4.11246) falls in the business park north of Springhill Parkway, 30 m east of Parkway Court. Parkway Court (way 82494352) is the business park's road off Springhill Parkway and is taken as the centre's way in and out. OpenStreetMap does not tag the centre.",
+ "moved_note": "Not moved: the address on routepov.com and the postcode in the centre list agree, and the recorded traces were updated 29 August 2026.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run): template and paid pages only",
+  "routepov.com/centres/glasgow-baillieston (the owner's standard, point 1)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/glasgow-baillieston",
+   "published": "routes last updated 29 August 2026",
+   "read_on": "2026-12-15",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Fifteen GPS traces recorded on real tests from the centre (5.1 to 9.3 miles, 13 to 23 minutes), at the current address. The centre page counts the roads they use most: Springhill Parkway 15 of 15, Easterhouse Road 14, Edinburgh Road 12, Westerhouse Road 9, Gartcosh Road 7, Auchinlea Road 6, Commonhead Road 6, Dungeonhill Road 6. The individual route pages were not read (counts from the centre page only). One source: every road is likely, none confirmed.",
+   "names": [
+    "Springhill Parkway",
+    "Easterhouse Road",
+    "Edinburgh Road",
+    "Westerhouse Road",
+    "Gartcosh Road",
+    "Auchinlea Road",
+    "Commonhead Road",
+    "Dungeonhill Road"
+   ]
+  }
+ ],
+ "not_used": [
+  "drivingdata-uk.pages.dev, passmefast.co.uk, rateddriving.com, passrates.uk, veygo.com and intensivelessons.co.uk (template pages: no roads of their own)",
+  "payhip.com and a squarespace route shop (paid routes: never used)"
+ ],
+ "places": [
+  {
+   "name": "Springhill Parkway",
+   "kind": "road",
+   "map": {
+    "lat": 55.8603858,
+    "lon": -4.1148618,
+    "osm": "way/62150245"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road, on all 15 traces (s1): west from the Easterhouse Road lights past Parkway Court to its roundabout with Springhill Drive North and South, then north-west to Edinburgh Road (way 412549692); a one-way pair and two roundabouts at its east end."
+  },
+  {
+   "name": "Easterhouse Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.8588224,
+    "lon": -4.1073688,
+    "osm": "way/26304102"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces (s1): from Edinburgh Road north past Rhindmuir Road and Brodie Drive, by Easterhouse station, to Springhill Parkway and over the M8 on the Jimmy Young Bridge."
+  },
+  {
+   "name": "Edinburgh Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.8545962,
+    "lon": -4.1121861,
+    "osm": "way/4856733"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces (s1): the A8, a 40 mph dual carriageway south of the business park, with lights at Barrachnie Road, Springcroft Drive and Easterhouse Road."
+  },
+  {
+   "name": "Westerhouse Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.867481,
+    "lon": -4.1263836,
+    "osm": "way/196221574"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces (s1): in Easterhouse, north of the M8, about 1 km north-west of the centre."
+  },
+  {
+   "name": "Auchinlea Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.8689678,
+    "lon": -4.1249514,
+    "osm": "way/247958714"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces (s1): north of Westerhouse Road, by the Fort shopping centre side of Easterhouse."
+  },
+  {
+   "name": "Parkway Court and Springhill Parkway, the centre's way in and out",
+   "kind": "junction",
+   "map": {
+    "lat": 55.8605176,
+    "lon": -4.1130313,
+    "osm": "node/960167144"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Parkway Court's end on Springhill Parkway: every trace starts and ends at the centre and uses Springhill Parkway (s1); Parkway Court is the business park's road to it (judgement from the map, not named by the source)."
+  },
+  {
+   "name": "Springhill Parkway at Edinburgh Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.8577712,
+    "lon": -4.1253516,
+    "osm": "node/31326793"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where Springhill Parkway ends on Edinburgh Road's eastbound side: the two of the three roads the traces use most that meet here (s1: 15 and 12 of 15). Which way the traces turn is not stated."
+  },
+  {
+   "name": "The Easterhouse Road lights on Edinburgh Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.8544537,
+    "lon": -4.1113265,
+    "osm": "node/13971382990"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The signal junction where Easterhouse Road meets Edinburgh Road (s1: 14 and 12 of 15 traces use the two roads)."
+  },
+  {
+   "name": "The signal crossing on Easterhouse Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.8570856,
+    "lon": -4.107506,
+    "osm": "node/9906409429"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The signal crossing just south of the Rhindmuir Road junction, on Easterhouse Road (s1: 14 of 15 traces); a feature on the road rather than a named one."
+  },
+  {
+   "name": "The Springhill Parkway lights on Easterhouse Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.8611077,
+    "lon": -4.107897,
+    "osm": "node/354950914"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where Springhill Parkway's one-way pair meets Easterhouse Road at lights, by the bridge over the M8 (s1: the two roads on 15 and 14 of 15 traces)."
+  }
+ ],
+ "unmatched": [
+  "Gartcosh Road (s1, 7 of 15: north of Easterhouse, beyond the map downloaded for route 1; not placed)",
+  "Commonhead Road (s1, 6 of 15: in Easterhouse, north of the M8; not placed, Nominatim not reachable on 15 December 2026)",
+  "Dungeonhill Road (s1, 6 of 15: as Commonhead Road; not placed)"
+ ],
+ "summary": "routepov.com's fifteen recorded tests (Springhill Parkway 15/15, Easterhouse Road 14, Edinburgh Road 12, Westerhouse Road 9, Gartcosh Road 7, Auchinlea Road 6, Commonhead Road 6, Dungeonhill Road 6); the other pages found are templates or paid. One source, so 0 confirmed and 5 likely roads placed, 0 confirmed and 5 likely junctions (where two of the traced roads meet, judged from the map). Two routes meeting the overlap rule look possible: one south by Edinburgh Road and Easterhouse Road (route 1), one north over the M8 by Westerhouse Road and Auchinlea Road."
+}

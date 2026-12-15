@@ -933,6 +933,17 @@
    "test-centre-right"
   ]
  },
+ "glasgow-baillieston-1": {
+  "share": 0.75,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "edinburgh-emerge",
+   "easterhouse-lights",
+   "easterhouse-crossing",
+   "test-centre-right"
+  ]
+ },
  "hull-1": {
   "share": 0.87,
   "known": 4,
