@@ -457,6 +457,7 @@ export class DecisionRunner{
    * of its speed, never stopped. Free again once the moment has come.
    */
   private paceFor(c:ChallengeDef,stage:string,s:number,speed:number):void{
+    if(c.passed)return;
     // (A stage with no road user to wait for, as an approach: the next stage's, already on its way.)
     const from=c.stages.findIndex(x=>x.id===stage);
     const place=c.stages.slice(Math.max(0,from)).map(x=>c.place[x.id]).find(q=>q?.when);

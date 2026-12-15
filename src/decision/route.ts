@@ -63,6 +63,8 @@ export interface ChallengeDef extends ChallengeLogic{
    * the challenge, with no room to meet traffic. */
   quietUntil?:Vec2;
   selfCancel?:false;
+  /** Its road user has already gone by when the car arrives (withPassedTraffic): never paced to meet the car. */
+  passed?:true;
   /** Traffic lights the car comes to here, held green for it while the challenge is in hand (the stop line's middle,
    * near enough): the decision is about who is still in the way, not the lights' timing. */
   lights?:Vec2;

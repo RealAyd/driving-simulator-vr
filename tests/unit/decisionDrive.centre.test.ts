@@ -77,6 +77,9 @@ function drivenRight(r:Run,route:DecisionRoute,end:{x:number;z:number}){
     if(p.at.place.pause.kind==='stop')expect(p.car.speed,key).toBeLessThan(.06);
     else expect(p.car.speed,key).toBeGreaterThan(1.5);
     const w=p.at.place.when;
+    // (Traffic already gone by: it came at its own speed, so it is past its point, not on it.)
+    const gone=p.at.challenge.passed;
+    if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);continue}
     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-w.at.z),`${key}: ${w.actor} at (${a.x.toFixed(1)}, ${a.z.toFixed(1)})`).toBeLessThan(2)}
   }
   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);

@@ -40,7 +40,8 @@ export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.ran
       accepted:wait.accepted.map(seq=>seq.map(a=>a===hold?go:a))};
     const stages=c.stages.filter(s=>s!==clear).map(s=>s===wait?asked:s);
     const place={...c.place,[wait.id]:{...c.place[wait.id]!,when:c.place[clear.id]!.when!}};delete place[clear.id];
-    return {...c,stages,place};
+    // (At its own speed, not paced to meet the car: gone by before the car is there.)
+    return {...c,stages,place,passed:true};
   });
   return changed?{...route,challenges}:route;
 }
