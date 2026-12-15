@@ -28,6 +28,7 @@ with their requests counted there. Loughborough and West Wickham were asked for 
 (Alvaston) had a second Premium request (built and live).
 Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the car test centre, not Plymouth LGV) and Southampton (Maybush). All the others are being built (the owner's decision, 11 December).
 Added 14 December: Burton on Trent and Stevenage (both Premium, promised within 72 hours: they go first, rows 28 and 29), Mitcham (London), Dudley, Reading, Oxford ("Oxford" is Oxford (Cowley), the one DVSA car test centre there) and East Kilbride. Guildford was asked for a second time. "Innova" and "INova" are Enfield (Innova Business Park), built. The owner's decision, 14 December: for now only Premium requests are built (route 1 first, route 2 when the usage limit allows); centres asked for by free users only stay queued until the owner says otherwise.
+Added 15 December: Glasgow (Baillieston), now a Premium request (also in the earlier list, batch 8).
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -65,6 +66,7 @@ Added 14 December: Burton on Trent and Stevenage (both Premium, promised within 
 | 32 | Reading | 1 | 0 | – | 6877 | queued (requested 13 December) |
 | 33 | Oxford (Cowley) | 1 | 0 | – | 6449 | queued (requested 12 December) |
 | 34 | East Kilbride | 1 | 0 | – | 2451 | queued (requested 13 December) |
+| 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
