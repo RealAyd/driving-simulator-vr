@@ -31,8 +31,6 @@ export interface RunnerActor{
   reset():void;
   /** Put it this far along its path (metres), at a standstill. */
   placeAt?(travelled:number):void;
-  /** Put it this far along its path (metres), going on at its speed. */
-  skipTo?(travelled:number):void;
   /** Its speed held to at most this now (m/s), or null: paced to meet the car at the moment depicted. */
   pace?:number|null;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
@@ -87,9 +85,6 @@ export interface DecisionRunResult extends DecisionResult{
   practice:boolean;
 }
 
-/** The car's speed to its line, at least (m/s), and the seconds it takes over that to stop and look: how long a road
- * user it will wait for has to reach its point (setOffNearer). Short of it, the road user is paced to meet it. */
-const SET_OFF_SPEED=7,SET_OFF_SLACK=2;
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 /** The car's way ahead a road user's is checked against for the gap (metres), and the longest gap shown (seconds). */
@@ -653,7 +648,7 @@ export class DecisionRunner{
         this.startBlocked.delete(key);
         this.started.add(key);
         const x=this.scene.actor(st.actor);
-        if(x){x.setTiming(st.delay);x.reset();this.setOffNearer(ch,st,x,s,car.speed)}
+        if(x){x.setTiming(st.delay);x.reset()}
       }
     }
     if(this.released){
@@ -724,20 +719,6 @@ export class DecisionRunner{
   }
   private clearing=0;
   private endWait=0;
-
-  /**
-   * A road user the car will wait for, set going from further back than the car will take to reach its line: it starts
-   * on from where it reaches its point as the car gets there, rather than the car standing at the line for it.
-   * (Out of sight at the start of its way; one seen waiting there goes from where it is.)
-   */
-  private setOffNearer(c:ChallengeDef,st:{actor:string;delay:number},x:RunnerActor,s:number,speed:number):void{
-    const place=c.stages.map(q=>c.place[q.id]).find(q=>q?.when?.actor===st.actor&&q.pause.kind==='stop');
-    const def=this.route.actors.find(a=>a.id===st.actor);
-    if(!place?.when||!def||def.kind==='pedestrian'||!x.skipTo||x.shownWaiting||c.passed)return;
-    const ahead=Math.max(0,this.s(place.pause.at)-s),time=ahead/Math.max(speed,SET_OFF_SPEED)+SET_OFF_SLACK+st.delay;
-    const from=this.actorAt(st.actor,place.when.at)-def.speed*time;
-    if(from>0)x.skipTo(from);
-  }
 
   private actorAt(id:string,p:Vec2):number{
     const key=`${id}@${p.x},${p.z}`;
