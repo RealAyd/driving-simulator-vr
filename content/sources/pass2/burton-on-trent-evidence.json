@@ -230,6 +230,20 @@
    "note": "Named in the old lists (s2: 'Parkway 3 x roundabouts ahead', 'roundabout left Shobnall Rd', 'roundabout right Wellington Rd'). From the older site, so it counts as a road further out, one source: likely."
   },
   {
+   "name": "Main Street (Branston)",
+   "kind": "road",
+   "map": {
+    "lat": 52.787768,
+    "lon": -1.668733,
+    "osm": "way/763204259"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The B5018 through Branston, from the end of Clays Lane to the A5121. 5 of 6 recorded tests use a Main Street (s1), with Branston Road 5 of 6: Branston's Main Street is the one Branston Road leads to. Route 2."
+  },
+  {
    "name": "Test centre crossroads (Wellington Road and Wellington Park lights)",
    "kind": "junction",
    "map": {
@@ -319,8 +333,8 @@
   }
  ],
  "unmatched": [
-  "Branston Road, Main Street, Bridge Street, Caxton Court, Wellington Street (s1): real roads south and east of these routes, not used by route 1",
+  "Branston Road, Bridge Street, Caxton Court, Wellington Street (s1): real roads south and east of these routes, not used by them",
   "'the tip' (s3): the household waste site by Shobnall Road; which of the two Shobnall Road roundabouts the clip shows is not settled"
  ],
- "summary": "Route 1 is built on the roads every recorded test uses (Wellington Park, Wellington Road), Shobnall Road and Parkway, with challenges at the test centre crossroads (twice), the Shobnall Road and Parkway roundabout, the Fourth Avenue roundabout and the Wellington Road and Parkway roundabout. The published lists predate the centre's move and inform only the roads further out. A practice route chosen by judgement; not a confirmed test route, and no published route is copied."
+ "summary": "Route 1 is built on the roads every recorded test uses (Wellington Park, Wellington Road), Shobnall Road and Parkway, with challenges at the test centre crossroads (twice), the Shobnall Road and Parkway roundabout, the Fourth Avenue roundabout and the Wellington Road and Parkway roundabout. The published lists predate the centre's move and inform only the roads further out. A practice route chosen by judgement; not a confirmed test route, and no published route is copied. Route 2 leaves the same way, turns left at the crossroads, and loops south by Eighth Avenue, Clays Lane and Main Street, Branston (s1's Main Street), back up the A5121 Wellington Road, with challenges at the Wellington Park roundabout, the test centre crossroads (twice) and new places: the Eighth Avenue mini-roundabout, Clays Lane, the end of Clays Lane and the First Avenue lights."
 }

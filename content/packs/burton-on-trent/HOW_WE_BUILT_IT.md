@@ -1,7 +1,7 @@
 # Burton on Trent: how the route was built
 
-Built on 14 December 2026 for a Premium request, to `../OWNER_REVIEW_STANDARD.md` and `../BATCH_BUILD_BRIEF.md`. Route 1
-only for now (the owner's decision); route 2 follows later.
+Built on 14 December 2026 for a Premium request, to `../OWNER_REVIEW_STANDARD.md` and `../BATCH_BUILD_BRIEF.md`. Route 2
+followed on 16 December 2026 (`../ROUTE2_BUILD_BRIEF.md`, section 6 here).
 
 ## 1. The centre
 
@@ -67,13 +67,33 @@ for the car's line (it ran over the pavement there).
 | With traffic (pattern 14), waiting to come back on to the Wellington Park roundabout, the car touched the Wellington Park splitter's bollard; 0.8 m and 0.4 m left put it on the pavement at the corner | 0.35 m left on the way in, eased off before the corner (`shift`) |
 | Turning right out of Wellington Park, and right into it on the way back, the line cut the corner of the middle island between the carriageways | The line kept 1.2 m left along the way across going out, and 1.1 m left round the corner coming back (`shifts`); the waiting point in the junction moved with it |
 
-## 6. Per-centre files
+## 6. Route 2
+
+The scene `burton-on-trent-route-2` was built with route 1 (section 3); no new map fixes. Route 2 starts where route 1
+does (the same point in this scene's metres: route 1's plus 460 m east and 890 m north) and keeps route 1's line fixes
+round the Wellington Park roundabout and into Wellington Park.
+
+Chosen to differ from route 1 (`ROUTES.md`, route 2): out left at the crossroads, a loop south through the Eighth Avenue
+mini-roundabout, Clays Lane and Main Street, Branston (the "Main Street" of 5 of 6 recorded tests, added to the evidence
+file as likely), and back up the A5121. The way back through the Wellington Park roundabout, Maple Way, was looked at
+for a different way out: it is a dead-end estate, so both routes share the crossroads, with different situations.
+
+| Problem | Fix |
+|---|---|
+| The grey car's way across the crossroads and up Wellington Park ran 1 to 2 m from the car's own line in the narrow mouth of Wellington Park (they came within 2.0 m) | Its line moved 1.1 m to its left once in Wellington Park |
+| Turning left out of the mini-roundabout, the car touched the bollard on Eighth Avenue's splitter island (the planned line takes the short link on to Eighth Avenue's start) | Its line kept 1 m left there (`shift`) |
+| At the First Avenue lights the car stops 2.4 m short of the stop point chosen | The stop point set where the car stops (-433.0, 14.7) |
+| The blue car going out round the car stopped on Clays Lane came too near the cars parked on the far side | The stop moved back to past Cotswold Road, where the far side is clear |
+| With traffic (patterns 4 and 14), the car and a car coming the other way met on Clays Lane by Bridgford Avenue, beside parked cars, and stood (up to 73 s) | Clays Lane kept clear of traffic until the car is past the parked cars (`quietUntil`) |
+
+## 7. Per-centre files
 
 - `content/sources/pass2/burton-on-trent-evidence.json`, `content/sources/pass2/burton-on-trent/burton-on-trent-route-1.png`
 - `content/packs/burton-on-trent/osm-patches.json`, `ROUTES.md`, this file
-- `public/scenes/burton-on-trent-route-1.json.gz` (and `-route-2.json.gz`, for the route to come)
-- `src/decision/routes/burtonOnTrentRoute1.ts`, `burtonOnTrentRoute1Paths.ts`; one entry in `src/decision/routes/index.ts`;
-  two straight-ahead keys in `tests/unit/decision.test.ts`
+- `public/scenes/burton-on-trent-route-1.json.gz`, `burton-on-trent-route-2.json.gz`
+- `src/decision/routes/burtonOnTrentRoute1.ts`, `burtonOnTrentRoute1Paths.ts`, `burtonOnTrentRoute2.ts`,
+  `burtonOnTrentRoute2Paths.ts`; their entries in `src/decision/routes/index.ts`; straight-ahead keys in
+  `tests/unit/decision.test.ts`; route 2's button in `sim/index.html`
 
 Left for the main session (shared files): the centre's buttons in `sim/index.html`, `src/decision/routeCentres.ts`,
 `src/decision/routeEvidence.json`, `public/integrations/centre-routes.json` and then
