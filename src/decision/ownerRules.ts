@@ -17,7 +17,7 @@ import type {ChallengeDef,DecisionRoute} from './route';
  *   minor fault.
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>moveOffAllRound(bothSides(noPositioning(redLightStop(c)))))};
+  return {...route,challenges:route.challenges.map(c=>automatic(moveOffAllRound(bothSides(noPositioning(redLightStop(c))))))};
 }
 
 const MIRRORS=['mirror-interior','mirror-left','mirror-right'];
@@ -94,11 +94,18 @@ function moveOffAllRound(c:ChallengeDef):ChallengeDef{
       fault:{level:'minor',heading:SAFETY,title:`No ${CHECK_NAME[n]} before moving off`,message:`Moving off takes every mirror and both blind spots: ${order}.`}}));
     // (The signal, where the model gives one, after the whole look round.)
     const signal=`signal-${c.turn}`;
-    const model=[...routine,...(st.accepted[0]?.includes(signal)?[signal]:[]),decision];
+    // (Drive is selected first, in the challenge's first stage; once is enough.)
+    const first=st===c.stages[0];
+    const model=[...(first?['drive']:[]),...routine,...(st.accepted[0]?.includes(signal)?[signal]:[]),decision];
+    const driveFirst:StageRule={kind:'before',id:'drive-first',action:routine[0]!,needs:['drive'],scope:'challenge',
+        fault:{level:'minor',heading:'Control - gears',title:'Drive not selected first',message:'Select Drive first, then look all round, then move off.'}};
+    const driveRules:StageRule[]=[...(first?[driveFirst]:[]),
+      {kind:'required',id:'drive',anyOf:['drive'],when:'go',scope:'challenge',
+        fault:{level:'serious',heading:'Control - gears',title:'Not in Drive',message:'Select Drive before you move off: in Park the car cannot go.'}}];
     const next:Stage={...st,
-      buttons:[...new Set([...routine,...st.buttons])],
-      neutral:[...new Set([...st.neutral??[],...routine])],
-      rules:[...st.rules,...orderRules,...missingRules],
+      buttons:[...new Set([...(first?['drive']:[]),...routine,...st.buttons])],
+      neutral:[...new Set([...st.neutral??[],...routine,'drive'])],
+      rules:[...st.rules,...orderRules,...missingRules,...driveRules],
       accepted:[model],
       explain:st.explain};
     // (Earlier safe answers that still hold under the full routine are kept after the model answer.)
@@ -106,4 +113,36 @@ function moveOffAllRound(c:ChallengeDef):ChallengeDef{
     return {...next,accepted:unique([model,...st.accepted.filter(holds)])};
   });
   return {...c,stages};
+}
+
+const CONTROLS=['handbrake','neutral'];
+
+/** An automatic: pulled up, Park and the signal cancelled; no handbrake or neutral (moving off selects Drive). */
+function automatic(c:ChallengeDef):ChallengeDef{
+  if(!c.stages.some(st=>st.buttons.some(b=>CONTROLS.includes(b))))return {...c,place:inPark(c.place)};
+  const unique=(seqs:readonly (readonly string[])[])=>[...new Map(seqs.map(q=>[q.join(),q])).values()];
+  const swap=(seq:readonly string[])=>{
+    const out:string[]=[];
+    for(const a of seq){if(!CONTROLS.includes(a))out.push(a);else if(!out.includes('park'))out.push('park')}
+    return out;
+  };
+  const mentions=(r:StageRule)=>('action' in r&&CONTROLS.includes(r.action))||('needs' in r&&r.needs.some(n=>CONTROLS.includes(n)))
+    ||(r.kind==='required'&&r.anyOf.some(n=>CONTROLS.includes(n)));
+  return {...c,place:inPark(c.place),stages:c.stages.map(st=>{
+    if(!st.buttons.some(b=>CONTROLS.includes(b)))return st;
+    const park:StageRule={kind:'required',id:'park',anyOf:['park'],fault:{level:'minor',heading:'Control - parking brake',title:'Not in Park',
+      message:'Select Park once you have stopped at the kerb, so the car cannot roll.'}};
+    return {...st,
+      buttons:swap(st.buttons),
+      ...(st.neutral?{neutral:st.neutral.filter(n=>!CONTROLS.includes(n))}:{}),
+      rules:[park,...st.rules.filter(r=>!mentions(r))],
+      accepted:unique(st.accepted.map(swap)),
+      explain:st.explain.replace(/Handbrake on, neutral, and cancel the signal\./,'Select Park and cancel the signal.')};
+  })};
+}
+
+/** "Handbrake on" in what a stopped picture says reads "in Park". */
+function inPark<T>(place:T):T{
+  if(!place)return place;
+  return JSON.parse(JSON.stringify(place).replace(/, handbrake on\./g,', in Park.').replace(/handbrake on/gi,'in Park')) as T;
 }

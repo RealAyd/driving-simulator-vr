@@ -31,12 +31,18 @@ describe('decision challenges as authored',()=>{
     const route=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!;
     const off=route.challenges.find(x=>x.id==='rose-valley-move-off')!;
     // (The owner, 16 December 2026: every mirror and both blind spots, across from the kerb side, then the signal.)
-    expect(off.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-left','blind-spot-left','blind-spot-right','mirror-right','signal-right','give-way']);
+    expect(off.stages[0]!.accepted[0]).toEqual(['drive','mirror-interior','mirror-left','blind-spot-left','blind-spot-right','mirror-right','signal-right','give-way']);
     for(const r of DECISION_ROUTES)for(const c of r.challenges)if(/move-off$/.test(c.id))expect(c.stages[0]!.accepted[0],`${r.id} ${c.id}`).toContain(`signal-${c.turn}`);
-    const unsignalled=new Map([['check',['mirror-interior','mirror-right','blind-spot-right','give-way']]]);
+    const unsignalled=new Map([['check',['drive','mirror-interior','mirror-right','blind-spot-right','give-way']]]);
     const allRound=['mirror-interior','mirror-left','blind-spot-left','blind-spot-right','mirror-right'];
     expect(assessStage(off,'clear',[...allRound,'go'],unsignalled).faults.map(f=>f.ruleId)).toEqual(['no-signal']);
     expect(assessStage(off,'clear',[...allRound,'signal-right','go'],unsignalled).faults).toEqual([]);
+    // Not in Drive: a serious fault. Pulled up: Park and cancel the signal (an automatic: no handbrake or neutral).
+    expect(assessStage(off,'clear',[...allRound,'signal-right','go']).faults.map(f=>f.ruleId)).toEqual(['drive']);
+    const stopped=route.challenges.find(x=>x.id==='rose-valley-pull-up')!.stages.find(st=>st.id==='stopped')!;
+    expect(stopped.buttons).not.toContain('handbrake');
+    expect(stopped.buttons).not.toContain('neutral');
+    expect(stopped.accepted[0]).toEqual(['park','signal-off']);
     // Missing the left side, or out of order: minor faults.
     expect(assessStage(off,'clear',['mirror-right','blind-spot-right','signal-right','go'],unsignalled).faults.map(f=>f.ruleId).sort())
       .toEqual(['all-round-blind-spot-left','all-round-mirror-interior','all-round-mirror-left','all-round-order-blind-spot-right','all-round-order-mirror-right'].sort());

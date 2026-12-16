@@ -26,6 +26,8 @@ export const ACTION_LABEL:Record<string,string>={
   'stop-at-bus-stop':'Stop at the bus stop',
   'stop-past-bus-stop':'Stop past the bus stop',
   'handbrake':'Handbrake on',
+  'park':'Select Park',
+  'drive':'Select Drive',
   'neutral':'Neutral',
   'signal-off':'Cancel signal',
   'hazards':'Hazard lights',
