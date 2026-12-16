@@ -170,7 +170,7 @@ describe('turn buttons',()=>{
       
       'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing','enfield-innova-3:bullsmoor-lights','enfield-innova-3:hertford-mini','enfield-innova-3:green-street-zebra','enfield-innova-4:goldsdown-mini','enfield-innova-4:carterhatch-mini',
       'burton-on-trent-1:shobnall-roundabout','stevenage-1:high-street-zebra','glasgow-baillieston-1:parkway-roundabout','glasgow-baillieston-1:easterhouse-crossing','burton-on-trent-1:fourth-avenue-roundabout',
-      'burton-on-trent-2:first-avenue-lights',
+      'burton-on-trent-2:first-avenue-lights','stevenage-2:sish-crossing','stevenage-2:high-street-zebra',
       'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
       'bedford-1:brickhill-lights','bedford-2:manton-crossing',

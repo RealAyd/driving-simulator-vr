@@ -1,6 +1,6 @@
 # Stevenage: how the route was built
 
-Built on 14 December 2026 (a requested centre, Premium). Route 1 only for now; route 2 follows later.
+Built on 14 December 2026 (a requested centre, Premium). Route 2 followed on 16 December 2026 (section 7).
 
 ## 1. Evidence
 
@@ -60,13 +60,28 @@ The cyclist's path is the car's own line on Fairview Road, eased 2.1 m out round
   is added to the list of challenges that go ahead (no turn).
 - `ROUTES=stevenage-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`: see `ROUTES.md`.
 
-## 7. Route 2 (designed, not built)
+## 7. Route 2
 
-An east loop of 3.1 km in its own scene (origin 51.909161, -0.201275, half 620 m), planned in the engine but with no
-challenges written: right out of the car park, Primett Road south to Lytton Way, the Trinity Road roundabout (first
-exit), right into Sish Lane and its signal crossing, Barclay Crescent (pull-up and move-off), Haycroft Road to its
-mini-roundabout (left), Letchmore Road to the Pound Avenue mini-roundabout (right, from the other arm), High Street,
-Drapers Way (emerging left at its end) and the car park. It would add traffic lights, the type route 1 lacks.
+Built on 16 December 2026 in its own scene, east of route 1's:
+
+```
+python3 -I tools/centres/fetch_osm.py r2.osm 51.909161 -0.201275 620 4 --patches content/packs/stevenage/osm-patches.json
+node tools/scenes/build_scene.mjs stevenage-route-2 "Stevenage" 51.909161 -0.201275 620 r2.osm 51.910240,-0.209130 51.910400,-0.209180 141257156,141257191,1507927518
+```
+
+`public/scenes/stevenage-route-2.json.gz`: 250 roads, 4 mini-roundabouts, 4 zebras, 2 signal crossings, 4 sets of
+traffic lights. The car starts where route 1's does (this scene's metres: route 1's less 640 m east and 255 m north).
+No new map fixes.
+
+The loop route 1's notes planned, with its challenges chosen to differ from route 1's (`ROUTES.md`, route 2). The car
+park's aisle lies within 20 m of Primett Road, so the way back is planned through a point on the aisle's far side,
+beyond that reach, to turn in rather than drive past.
+
+| What the drive showed | Change |
+|---|---|
+| The speed limit sign's post hit leaving the Pound Avenue mini-roundabout by the third exit, as on route 1 | The line 0.7 m tighter round the mini-roundabout there (a shift to the right) |
+| The cyclist's and the silver car's ways up Primett Road ran close by the car parked at the kerb by the car park's way in | Their lane paths planned clear of the parked cars, as the car's own is |
+| With traffic (pattern 14), a car coming along Sish Lane out round the cars parked on its far side met the car between the crossing and Barclay Crescent, and stood near the 45 s limit; another came into the Letchmore Road mini-roundabout as the car stopped there | Sish Lane kept clear of traffic from the crossing to Barclay Crescent (`quietUntil`); the mini-roundabout's instruction given 40 m earlier, and its south-west arm kept clear too |
 
 ## 8. Left for the main session
 
