@@ -7,6 +7,8 @@ export const PASSED_CHANCE=1/3;
 
 /** How far on from where it was depicted the road user is when the car waits for it, of the way to where it has gone by. */
 export const SOONER=0.3;
+/** How near the car's line (metres) the road user waited for can be put. */
+export const KEEP_CLEAR=12;
 
 /** Metres along a path to the point on it nearest `q`. */
 function along(path:readonly Vec2[],q:Vec2):number{
@@ -63,7 +65,13 @@ export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.ran
       const from=along(path,w.at),to=along(path,g.at);
       if(to<=from)return c;
       changed=true;
-      return {...c,place:{...c.place,[found.wait.id]:{...c.place[found.wait.id]!,when:{...w,at:pointAt(path,from+(to-from)*SOONER)}}}};
+      // (No nearer the car's line than KEEP_CLEAR, nor than it was: held short of its point for a car still coming, it
+      // would stand in the car's way, each waiting for the other.)
+      const line=c.place[found.wait.id]!.pause.at,off=(q:Vec2)=>Math.hypot(q.x-line.x,q.z-line.z),least=Math.min(KEEP_CLEAR,off(w.at));
+      let f=SOONER,at=pointAt(path,from+(to-from)*f);
+      while(f>0&&off(at)<least){f-=.05;at=pointAt(path,from+(to-from)*Math.max(0,f))}
+      if(f<=0)return c;
+      return {...c,place:{...c.place,[found.wait.id]:{...c.place[found.wait.id]!,when:{...w,at}}}};
     }
     changed=true;
     const {wait,clear}=found,go=wait.go!,hold=wait.wait!;
