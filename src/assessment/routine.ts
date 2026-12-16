@@ -53,24 +53,22 @@ export function judgeTurn(turn:'left'|'right',looks:readonly Look[],from:number,
 }
 
 export interface MoveOffJudgement{
-  /** Looked all round in the time before moving off: interior mirror, right mirror and over the right shoulder. */
+  /** Looked all round in the time before moving off: every mirror and both blind spots (the owner's rule). */
   allRound:boolean;
   /** Which of those were not looked at. */
   missing:string[];
   /** The last look to the right (mirror or shoulder) was recent enough when the car moved. */
   fresh:boolean;
-  /** The left side (mirror or over the shoulder) was looked at too. */
-  left:boolean;
 }
 
-const NAMES:Record<string,string>={interior:'the interior mirror','right-door':'the right mirror','right-shoulder':'over your right shoulder (the blind spot)'};
+const NAMES:Record<string,string>={interior:'the interior mirror','left-door':'the left mirror','left-shoulder':'over your left shoulder (the blind spot)',
+  'right-shoulder':'over your right shoulder (the blind spot)','right-door':'the right mirror'};
 
 /** Judges the observation before moving off at `movedAt` (from rest at the kerb, or after stopping). */
 export function judgeMoveOff(looks:readonly Look[],movedAt:number,since=-Infinity):MoveOffJudgement{
   const recent=looks.filter(l=>l.time<=movedAt+.05&&l.time>=Math.max(since,movedAt-MOVE_OFF_ALL_ROUND));
-  const needed=['interior','right-door','right-shoulder'];
+  const needed=['interior','left-door','left-shoulder','right-shoulder','right-door'];
   const missing=needed.filter(t=>!recent.some(l=>l.target===t)).map(t=>NAMES[t]!);
   const lastRight=recent.filter(l=>l.target==='right-door'||l.target==='right-shoulder').map(l=>l.time).sort((a,b)=>b-a)[0];
-  return {allRound:missing.length===0,missing,fresh:lastRight!==undefined&&movedAt-lastRight<=MOVE_OFF_FRESH,
-    left:recent.some(l=>l.target==='left-door'||l.target==='left-shoulder')};
+  return {allRound:missing.length===0,missing,fresh:lastRight!==undefined&&movedAt-lastRight<=MOVE_OFF_FRESH};
 }

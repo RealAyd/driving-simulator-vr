@@ -401,7 +401,7 @@ export class Instructor implements SimModule,ExaminerListener{
         if(this.stoppedFor>1.5){
           this.stops++;this.stopPhase='stopped';this.stoppedAt=now;this.input.pulledUp?.();
           const faults=judgePullUp(this.input.location,this.junctions,this.input.parked,l.x,l.z,l.heading);
-          if(faults.length===0){this.good.push(`Pull-up ${this.stops}: close to the kerb, in a safe place.`);this.input.say('Good stop. When you are ready, move off: mirrors, look over your right shoulder, and signal if it would help.')}
+          if(faults.length===0){this.good.push(`Pull-up ${this.stops}: close to the kerb, in a safe place.`);this.input.say('Good stop. When you are ready, move off safely.')}
           else{
             for(const f of faults)this.improve.push(`${IMPROVE}Pull-up ${this.stops}: ${f.text.replace(/^Normal stops: /,'')}`);
             this.input.say(`${faults[0]!.text.replace(/^Normal stops: /,'').replace(/ \(.*\)\.?$/,'.')} When you are ready, move off safely.`);
@@ -413,7 +413,7 @@ export class Instructor implements SimModule,ExaminerListener{
         const m=judgeMoveOff(this.looks,now,this.stoppedAt);
         if(m.allRound&&m.fresh)this.good.push(`Moving off after pull-up ${this.stops}: looked all round, and right again just before going.`);
         else if(m.allRound){this.improve.push(`${IMPROVE}Moving off after pull-up ${this.stops}: you looked all round, but a while before moving off. Things change: look right again (mirror and blind spot) just before you go.`);this.input.say('Look right again just before you move off: things change while you wait.')}
-        else{this.improve.push(`${IMPROVE}Moving off after pull-up ${this.stops}: look all round before moving off: ${m.missing.join(', ')}.`);this.input.say('Remember to look over your right shoulder before moving off.')}
+        else{this.improve.push(`${IMPROVE}Moving off after pull-up ${this.stops}: look all round before moving off: ${m.missing.join(', ')}.`);this.input.say('Next time, look all round, both blind spots too, before you move off.')}
       }
     }
   }

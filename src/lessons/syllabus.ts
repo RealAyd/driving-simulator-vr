@@ -67,7 +67,7 @@ export const LESSONS:readonly Lesson[]=[
     objective:'Move off safely from the side of the road and pull up again close to the kerb in a safe, legal place.',
     briefing:[
       'In this lesson we\'ll practise moving off and stopping. Before you move off: look all round (mirrors and both blind spots), then look right again just before you go, as things keep changing. Signal only if it would help someone. When I ask you to pull up, check your mirrors, signal left if it helps others, and stop close to the kerb.',
-      'Moving off: prepare the car, then observe all round (mirrors and the blind spot over your right shoulder), and move off only when it is safe, without making anyone change speed or direction.',
+      'Moving off: prepare the car, then observe all round (every mirror and both blind spots), and move off only when it is safe, without making anyone change speed or direction.',
       'Pulling up: choose a safe, legal place. Not within 10 metres of a junction, not on the zig-zags of a crossing, not at a bus stop, and not tight behind a parked car. Stop parallel to and close to the kerb, about a drain\'s width away.'
     ],
     rules:'Highway Code rules 159–161 (moving off, once moving, mirrors), 239–243 (waiting and parking).',

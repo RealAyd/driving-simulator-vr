@@ -375,7 +375,6 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       const m=judgeMoveOff(this.looks,now);
       if(!m.allRound)this.fault('moving-off-safety','moving-off','minor',`Moving off – safety: before moving off, no look at ${m.missing.join(', ')}.`);
       else if(!m.fresh)this.fault('moving-off-safety','moving-off','minor',`Moving off – safety: you looked all round, but not again just before moving off (more than ${MOVE_OFF_FRESH} s before). Things change: look right again (mirror and blind spot) just before you go.`);
-      if(!m.left)this.advice.push(`${IMPROVE}Moving off: look to the left too (mirror and over the left shoulder) for cyclists and people on the pavement.`);
     }
 
     // The show me question: the control asked for within 30 s.

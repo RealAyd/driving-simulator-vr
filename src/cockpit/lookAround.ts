@@ -31,10 +31,10 @@ export function sweepFor(m:SweepMoment):ViewTarget[]{
   if(m.reversing)return ['left-shoulder','left-door','interior','right-door','right-shoulder'];
   // The side: the signal given, else the turn coming, else the right (moving off, or out round something).
   const side=m.indicator==='left'||m.indicator==='right'?m.indicator:m.turn??'right';
-  // Moving off from parked: all round, the owner's 360 check. The interior mirror, then the other side (blind spot,
-  // mirror), then the side the car is going (blind spot, and last its mirror).
+  // Moving off from parked: all round, the owner's 360 check. The interior mirror, then across from the kerb side:
+  // its mirror and blind spot, then the side the car is going (blind spot, and last its mirror).
   const other=side==='right'?'left':'right';
-  if(m.parked&&m.speed<STANDING)return ['interior',`${other}-shoulder`,`${other}-door`,`${side}-shoulder`,`${side}-door`];
+  if(m.parked&&m.speed<STANDING)return ['interior',`${other}-door`,`${other}-shoulder`,`${side}-shoulder`,`${side}-door`];
   // On the move, or stopped in traffic (before a signal or a change of speed or direction): interior, then that side's mirror.
   return ['interior',`${side}-door`];
 }

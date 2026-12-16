@@ -30,11 +30,16 @@ describe('decision challenges as authored',()=>{
   it('moving off is always signalled, after the mirrors; pulling up, a signal before the place is chosen is no fault',()=>{
     const route=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!;
     const off=route.challenges.find(x=>x.id==='rose-valley-move-off')!;
-    expect(off.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-right','signal-right','blind-spot-right','give-way']);
+    // (The owner, 16 December 2026: every mirror and both blind spots, across from the kerb side, then the signal.)
+    expect(off.stages[0]!.accepted[0]).toEqual(['mirror-interior','mirror-left','blind-spot-left','blind-spot-right','mirror-right','signal-right','give-way']);
     for(const r of DECISION_ROUTES)for(const c of r.challenges)if(/move-off$/.test(c.id))expect(c.stages[0]!.accepted[0],`${r.id} ${c.id}`).toContain(`signal-${c.turn}`);
     const unsignalled=new Map([['check',['mirror-interior','mirror-right','blind-spot-right','give-way']]]);
-    expect(assessStage(off,'clear',['mirror-right','blind-spot-right','go'],unsignalled).faults.map(f=>f.ruleId)).toEqual(['no-signal']);
-    expect(assessStage(off,'clear',['mirror-right','blind-spot-right','signal-right','go'],unsignalled).faults).toEqual([]);
+    const allRound=['mirror-interior','mirror-left','blind-spot-left','blind-spot-right','mirror-right'];
+    expect(assessStage(off,'clear',[...allRound,'go'],unsignalled).faults.map(f=>f.ruleId)).toEqual(['no-signal']);
+    expect(assessStage(off,'clear',[...allRound,'signal-right','go'],unsignalled).faults).toEqual([]);
+    // Missing the left side, or out of order: minor faults.
+    expect(assessStage(off,'clear',['mirror-right','blind-spot-right','signal-right','go'],unsignalled).faults.map(f=>f.ruleId).sort())
+      .toEqual(['all-round-blind-spot-left','all-round-mirror-interior','all-round-mirror-left','all-round-order-blind-spot-right','all-round-order-mirror-right'].sort());
     const up=route.challenges.find(x=>x.id==='rose-valley-pull-up')!;
     const v=assessStage(up,'approach',['mirror-interior','mirror-left','signal-left','stop-past-junction']);
     expect(v.faults.every(f=>f.level==='feedback')).toBe(true);

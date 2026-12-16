@@ -9,6 +9,7 @@ export const ACTION_LABEL:Record<string,string>={
   'mirror-interior':'Interior mirror',
   'mirror-left':'Left mirror',
   'mirror-right':'Right mirror',
+  'blind-spot-left':'Left blind spot',
   'blind-spot-right':'Right blind spot',
   'signal-left':'Signal left',
   'signal-right':'Signal right',
@@ -37,9 +38,9 @@ export const ACTION_LABEL:Record<string,string>={
 };
 
 /** What an observation shows (the camera turns there for a moment while the scene is paused). */
-export type Look='right'|'left'|'interior'|'left-door'|'right-door'|'right-shoulder';
+export type Look='right'|'left'|'interior'|'left-door'|'right-door'|'left-shoulder'|'right-shoulder';
 export const ACTION_LOOK:Partial<Record<string,Look>>={
-  'look-right':'right','look-left':'left','mirror-interior':'interior','mirror-left':'left-door','mirror-right':'right-door','blind-spot-right':'right-shoulder'
+  'look-right':'right','look-left':'left','mirror-interior':'interior','mirror-left':'left-door','mirror-right':'right-door','blind-spot-left':'left-shoulder','blind-spot-right':'right-shoulder'
 };
 
 /** The indicator an action switches on (or off). */

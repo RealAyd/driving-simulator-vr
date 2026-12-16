@@ -1,4 +1,4 @@
-import type {Stage,StageRule} from './assess';
+import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
 
 /**
@@ -11,9 +11,13 @@ import type {ChallengeDef,DecisionRoute} from './route';
  * - "Look both ways" looks both ways, even where only one side matters: the other side is never a fault.
  * - No "position to the right" asked for a right turn: on a road with one lane each way there is nowhere to move
  *   over to. It stays harmless; moving over before the signal is still marked.
+ * - Moving off always takes every mirror and both blind spots, across from the kerb side after the interior mirror
+ *   (the owner, 16 December 2026). From the left kerb: interior mirror, left mirror, left blind spot, right blind spot,
+ *   right mirror; from the right, the other way round. Missing one before going, or taking them out of order, is a
+ *   minor fault.
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>bothSides(noPositioning(redLightStop(c))))};
+  return {...route,challenges:route.challenges.map(c=>moveOffAllRound(bothSides(noPositioning(redLightStop(c)))))};
 }
 
 const MIRRORS=['mirror-interior','mirror-left','mirror-right'];
@@ -63,4 +67,43 @@ function noPositioning(c:ChallengeDef):ChallengeDef{
       neutral:[...new Set([...st.neutral??[],'position-right'])],
       accepted:unique(st.accepted.map(q=>q.filter(a=>a!=='position-right')))};
   })};
+}
+
+const SAFETY='Move off - safety';
+const CHECK_NAME:Record<string,string>={'mirror-interior':'interior mirror','mirror-left':'left mirror','mirror-right':'right mirror',
+  'blind-spot-left':'left blind spot','blind-spot-right':'right blind spot'};
+
+/** The checks before moving off, in order, for a car pulling away to `turn` (away from the kerb on the other side). */
+export function moveOffRoutine(turn:'left'|'right'):string[]{
+  const kerb=turn==='right'?'left':'right';
+  return ['mirror-interior',`mirror-${kerb}`,`blind-spot-${kerb}`,`blind-spot-${turn}`,`mirror-${turn}`];
+}
+
+function moveOffAllRound(c:ChallengeDef):ChallengeDef{
+  if(!/-move-off$/.test(c.id)||(c.turn!=='left'&&c.turn!=='right'))return c;
+  const routine=moveOffRoutine(c.turn);
+  const order=routine.map(n=>CHECK_NAME[n]).join(', ');
+  const unique=(seqs:readonly (readonly string[])[])=>[...new Map(seqs.map(q=>[q.join(),q])).values()];
+  const stages=c.stages.map(st=>{
+    const decision=st.safe==='go'?st.go:st.safe==='wait'?st.wait:undefined;
+    if(!decision)return st;
+    const orderRules:StageRule[]=routine.slice(1).map((n,i)=>({kind:'before',id:`all-round-order-${n}`,action:n,needs:[routine[i]!],
+      fault:{level:'minor',heading:SAFETY,title:'Checks out of order',message:`Look all round in order before moving off: ${order}.`}}));
+    const alreadyRequired=(n:string)=>st.rules.some(r=>r.kind==='required'&&r.when!=='wait'&&r.anyOf.length===1&&r.anyOf[0]===n);
+    const missingRules:StageRule[]=routine.filter(n=>!alreadyRequired(n)).map(n=>({kind:'required',id:`all-round-${n}`,anyOf:[n],when:'go',
+      fault:{level:'minor',heading:SAFETY,title:`No ${CHECK_NAME[n]} before moving off`,message:`Moving off takes every mirror and both blind spots: ${order}.`}}));
+    // (The signal, where the model gives one, after the whole look round.)
+    const signal=`signal-${c.turn}`;
+    const model=[...routine,...(st.accepted[0]?.includes(signal)?[signal]:[]),decision];
+    const next:Stage={...st,
+      buttons:[...new Set([...routine,...st.buttons])],
+      neutral:[...new Set([...st.neutral??[],...routine])],
+      rules:[...st.rules,...orderRules,...missingRules],
+      accepted:[model],
+      explain:st.explain};
+    // (Earlier safe answers that still hold under the full routine are kept after the model answer.)
+    const holds=(q:readonly string[])=>assessStage({id:c.id,stages:[next]},st.id,q).faults.every(f=>f.level==='feedback');
+    return {...next,accepted:unique([model,...st.accepted.filter(holds)])};
+  });
+  return {...c,stages};
 }
