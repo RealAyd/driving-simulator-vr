@@ -820,6 +820,8 @@ export async function boot():Promise<void>{
   const TURN_FRESH=30;
   // ---- 360° observation: one press turns the head through the moment's checks, holding on anyone there ----
   let sweepTimer=0,sweeping=false;
+  /** Still where it was parked: the drive's start or a pull-up, not yet moved off (blind spots are checked only then). */
+  let carParked=true;
   const lookButton=byId<HTMLButtonElement>('look-around');
   const endSweep=(forward:boolean)=>{
     clearTimeout(sweepTimer);
@@ -847,7 +849,8 @@ export async function boot():Promise<void>{
     // (The turn coming: the examiner's last direction, said in the last half minute.)
     const said=[...events.events].reverse().find(e=>e.type==='examiner.direction'&&clock.time-e.time<TURN_FRESH);
     const turn=said?.payload['turn']==='left'||said?.payload['turn']==='right'?said.payload['turn'] as 'left'|'right':null;
-    const views=sweepFor({speed:Math.abs(vehicle.state.speed),reversing:input.reverse,indicator:vehicle.indicators.state,turn});
+    const views=sweepFor({speed:Math.abs(vehicle.state.speed),reversing:input.reverse,indicator:vehicle.indicators.state,turn,
+      parked:carParked||runtime?.examiner?.phase==='manoeuvre'});
     const seen:string[]=[];
     sweeping=true;lookButton.classList.add('selected');lookButton.setAttribute('aria-pressed','true');
     const step=(i:number)=>{
@@ -990,12 +993,12 @@ export async function boot():Promise<void>{
       signals:()=>trafficSignals?.stops??[],parked:kerbCars,
       say:text=>{examinerVoice.say(text,true);hud.setTask(text)},show:text=>hud.setTask(text),
       unsay:text=>{examinerVoice.unsay(text);if(byId('hud-task').textContent===text)hud.setTask(runtime?.examiner?.lastSaid??examiner?.lastSaid??'',false)},
-      reminders:level.reminders}):null;
+      reminders:level.reminders,pulledUp:()=>{carParked=true}}):null;
     // The examiner tells the marking and the instructor about each direction.
     const listeners:ExaminerListener[]=[mockAssessor,instructor].filter((x):x is NonNullable<typeof x>=>!!x);
     const listener:ExaminerListener={
       direction:step=>{for(const l of listeners)l.direction?.(step)},done:(step,ok)=>{for(const l of listeners)l.done?.(step,ok)},
-      pullUp:()=>{for(const l of listeners)l.pullUp?.()},pulledUp:()=>{for(const l of listeners)l.pulledUp?.()},
+      pullUp:()=>{for(const l of listeners)l.pullUp?.()},pulledUp:()=>{carParked=true;for(const l of listeners)l.pulledUp?.()},
       tellMe:(q,ok,a)=>{for(const l of listeners)l.tellMe?.(q,ok,a)},showMe:q=>{for(const l of listeners)l.showMe?.(q);viewerShowMe={q,until:clock.time+60}},
       manoeuvreStart:k=>{for(const l of listeners)l.manoeuvreStart?.(k)},manoeuvreDone:(k,f,n)=>{for(const l of listeners)l.manoeuvreDone?.(k,f,n)}};
     const lessonScore=(r:import('../test/route').Route)=>lesson?r.steps.reduce((n,st)=>n+lesson.score(st),0)+(lesson.routeScore?.(r,place)??0):0;
@@ -1093,7 +1096,7 @@ export async function boot():Promise<void>{
       learner:()=>({pose:vehicle.pose,speed:vehicle.state.speed,halfWidth:vehicle.halfWidth,halfLength:vehicle.halfLength,indicator:vehicle.indicators.state}),
       roadUsers:passers,now:()=>clock.time
     },movingOffRubric,events):null;
-    const practice=assessor||route||movingOff?null:new ViewPracticeSummary(passers,()=>vehicle.pose,()=>events.events,()=>clock.time);
+    const practice=assessor||route||movingOff?null:new ViewPracticeSummary(()=>events.events);
 
     // The car's controls: off at the start of each attempt (and any question card closed).
     const controlsModule:SimModule={id:'car-controls',fixedUpdate:dt=>carControls.update(dt),
@@ -1129,7 +1132,7 @@ export async function boot():Promise<void>{
         const base=mockAssessor?lessonResult(mockAssessor.finish(scenario.id,outcome,runner.elapsed)):assessor?assessor.finish(scenario.id,outcome,runner.elapsed)
           :movingOff?movingOff.finish(scenario.id,outcome,runner.elapsed):{
           scenarioId:scenario.id,rubricVersion:'none (practice)',outcome,findings:[],
-          notes:route?route.notes():practice!.notes(names),durationSeconds:runner.elapsed,finishedAt:new Date().toISOString()
+          notes:route?route.notes():practice!.notes(),durationSeconds:runner.elapsed,finishedAt:new Date().toISOString()
         };
         const steering=steeringNow();
         if(steering==='assist'&&assist)base.notes.push('Steering assistance was on: it kept the car on the lane path while you controlled speed and observations.');
@@ -1167,6 +1170,7 @@ export async function boot():Promise<void>{
     if(!runtime)return;
     // (Watch's driver each step, as the car's own controls are read: the same at any frame rate or speed.)
     driveWatch();
+    if(Math.abs(vehicle.state.speed)>.5)carParked=false;
     const before=events.events.length;
     vehicle.fixedUpdate(dt);
     runtime.afterVehicleStep(before);
@@ -1197,6 +1201,7 @@ export async function boot():Promise<void>{
       runtime.chooseVariant(forcedVariant);
     }
     vehicle.reset();
+    carParked=true;
     setGear(false);
     for(const m of runtime?.modules??[])m.reset();
     // After dark the drive starts with dipped headlights on (switched off and on with Controls).

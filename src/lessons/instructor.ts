@@ -43,6 +43,8 @@ export interface InstructorInput{
   show?:(text:string)=>void;
   /** Reminders before junctions (mirrors, signal, lights, crossings…); off at the hardest level: feedback only. */
   reminders?:boolean;
+  /** Told when the learner has pulled up on the left as asked (the next move off is from parked). */
+  pulledUp?:()=>void;
 }
 
 interface Watch{
@@ -397,7 +399,7 @@ export class Instructor implements SimModule,ExaminerListener{
         const place=stopPlace(this.input.location,l.x,l.z,l.heading);
         this.stoppedFor=l.speed<.3&&place&&place.kerbGap<1.6?this.stoppedFor+dt:0;
         if(this.stoppedFor>1.5){
-          this.stops++;this.stopPhase='stopped';this.stoppedAt=now;
+          this.stops++;this.stopPhase='stopped';this.stoppedAt=now;this.input.pulledUp?.();
           const faults=judgePullUp(this.input.location,this.junctions,this.input.parked,l.x,l.z,l.heading);
           if(faults.length===0){this.good.push(`Pull-up ${this.stops}: close to the kerb, in a safe place.`);this.input.say('Good stop. When you are ready, move off: mirrors, look over your right shoulder, and signal if it would help.')}
           else{

@@ -1,5 +1,4 @@
-import {IMPROVE,worldToLocal,type Pose,type Seconds,type SimEvent,type SimModule} from '../contracts';
-import type {PassingVehicle} from '../actors/passingVehicle';
+import {IMPROVE,worldToLocal,type Pose,type SimEvent,type SimModule} from '../contracts';
 
 /**
  * Beside the learner, outside door-mirror coverage (vehicle-local metres,
@@ -23,45 +22,18 @@ const VIEW_NAMES:Record<string,string>={
 };
 
 /**
- * Practice notes for the mirror and blind-spot check. Not scored: it reports
- * which views were used (and how they were selected) and whether a shoulder
- * check happened while each passing road user was in a blind spot.
+ * Practice notes for the mirrors: which views were used and how they were selected. Not scored. Passing traffic in a
+ * blind spot is not noted: over the shoulder is only for moving off from parked and manoeuvres (the owner's rule).
  */
 export class ViewPracticeSummary implements SimModule{
   readonly id='view-practice';
-  private readonly visits=new Map<string,{side:'left'|'right';checked:boolean}[]>();
-  private readonly current=new Map<string,{side:'left'|'right';checked:boolean}|null>();
 
-  constructor(
-    private readonly passers:PassingVehicle[],
-    private readonly learner:()=>Pose,
-    private readonly events:()=>readonly SimEvent[],
-    private readonly now:()=>Seconds
-  ){}
+  constructor(private readonly events:()=>readonly SimEvent[]){}
 
-  fixedUpdate():void{
-    const pose=this.learner();
-    const recent=this.events().filter(e=>e.type==='observation.dwell'&&this.now()-e.time<.05);
-    for(const p of this.passers){
-      const side=blindSpotSide(pose,p.pose);
-      let visit=this.current.get(p.id)??null;
-      if(side&&!visit){
-        visit={side,checked:false};
-        this.current.set(p.id,visit);
-        const list=this.visits.get(p.id)??[];
-        list.push(visit);
-        this.visits.set(p.id,list);
-      }else if(!side&&visit){
-        this.current.set(p.id,null);
-        visit=null;
-      }
-      if(visit&&recent.some(e=>e.payload['target']===`${visit!.side}-shoulder`))visit.checked=true;
-    }
-  }
+  fixedUpdate():void{}
 
   /** Plain-language notes for the results screen. */
-  notes(names:Record<string,string>):string[]{
-    const out:string[]=[];
+  notes():string[]{
     const used=new Map<string,Set<string>>();
     for(const e of this.events())if(e.type==='observation.dwell'){
       const key=VIEW_NAMES[String(e.payload['target'])]??String(e.payload['target']);
@@ -69,24 +41,15 @@ export class ViewPracticeSummary implements SimModule{
       set.add(String(e.payload['source']));
       used.set(key,set);
     }
-    out.push(used.size
-      ?'Views used: '+[...used].map(([v,s])=>`${v} (${[...s].join(', ')})`).join('; ')+'.'
-      :IMPROVE+'No mirror or shoulder views were used.');
-    for(const [id,list] of this.visits){
-      for(const v of list){
-        out.push(v.checked
-          ?`You checked over your ${v.side} shoulder while the ${names[id]??id} was in your ${v.side} blind spot.`
-          :IMPROVE+`The ${names[id]??id} passed through your ${v.side} blind spot without a ${v.side} shoulder check.`);
-      }
-    }
-    out.push('Looking at a mirror shows where you pointed the view, not what you noticed.');
-    return out;
+    return [
+      used.size
+        ?'Views used: '+[...used].map(([v,s])=>`${v} (${[...s].join(', ')})`).join('; ')+'.'
+        :IMPROVE+'No mirror or shoulder views were used.',
+      'Looking at a mirror shows where you pointed the view, not what you noticed.'
+    ];
   }
 
-  reset():void{
-    this.visits.clear();
-    this.current.clear();
-  }
+  reset():void{}
 
   dispose():void{}
 }

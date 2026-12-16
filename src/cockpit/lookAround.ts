@@ -14,6 +14,9 @@ export interface SweepMoment{
   /** The way the examiner last said to turn, if a turn is coming (the mirrors come before the signal, so the
    * indicator is often still off when the learner looks). */
   turn?:'left'|'right'|null;
+  /** Moving off from where it was parked (the start, a pull-up) or in a manoeuvre: the only times the blind spots
+   * are checked (the owner's rule). Stopped in traffic, at a junction or at lights it is the mirrors only. */
+  parked:boolean;
 }
 
 /** Slower than this the car is taken as standing (m/s). */
@@ -28,11 +31,11 @@ export function sweepFor(m:SweepMoment):ViewTarget[]{
   if(m.reversing)return ['left-shoulder','left-door','interior','right-door','right-shoulder'];
   // The side: the signal given, else the turn coming, else the right (moving off, or out round something).
   const side=m.indicator==='left'||m.indicator==='right'?m.indicator:m.turn??'right';
-  // Standing (moving off, or waiting to turn): all round, the owner's 360 check. The interior mirror, then the other
-  // side (blind spot, mirror), then the side the car is going (blind spot, and last its mirror).
+  // Moving off from parked: all round, the owner's 360 check. The interior mirror, then the other side (blind spot,
+  // mirror), then the side the car is going (blind spot, and last its mirror).
   const other=side==='right'?'left':'right';
-  if(m.speed<STANDING)return ['interior',`${other}-shoulder`,`${other}-door`,`${side}-shoulder`,`${side}-door`];
-  // On the move (before a signal or a change of speed or direction): interior, then that side's mirror.
+  if(m.parked&&m.speed<STANDING)return ['interior',`${other}-shoulder`,`${other}-door`,`${side}-shoulder`,`${side}-door`];
+  // On the move, or stopped in traffic (before a signal or a change of speed or direction): interior, then that side's mirror.
   return ['interior',`${side}-door`];
 }
 
