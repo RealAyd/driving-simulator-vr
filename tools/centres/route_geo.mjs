@@ -3,11 +3,15 @@
 // checks. Private by default: written outside public/ (the drawn path is ours; see centre_routes.mjs).
 //
 //   node tools/centres/route_geo.mjs <out-dir> [route-id ...]     (no ids: every route offered in sim/index.html)
+//   JOBS=4 node tools/centres/route_geo.mjs <out-dir>               (the routes split across 4 processes, then merged:
+//                                                                   each takes 5 to 12 s, mostly building its scene)
 //
 // Scene metres to the Earth as the scenes are built (check_route.mjs): x = (lon - lon0) * 111320 cos(lat0),
 // z = -(lat - lat0) * 111320, from the scene's origin.
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 
 const [outDir,...only]=process.argv.slice(2);
@@ -18,6 +22,30 @@ const {ROUTE_CENTRE}=await vite.ssrLoadModule('/src/decision/routeCentres.ts');
 const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
 const {drivingView}=await vite.ssrLoadModule('/src/world/roundabouts.ts');
+
+// In parallel (JOBS): each process exports its share into a part folder; the parts are merged here, in route order.
+const JOBS=Math.max(1,Number(process.env.JOBS)||1);
+if(JOBS>1&&!process.env.ROUTE_GEO_PART){
+  await vite.close();
+  const order=DECISION_ROUTES.map(r=>r.id),ids=only.length?order.filter(id=>only.includes(id)):order;
+  const shares=Array.from({length:JOBS},(_,k)=>ids.filter((_,i)=>i%JOBS===k)).filter(x=>x.length);
+  const parts=shares.map((_,k)=>`${outDir}/.part-${k}`);
+  const codes=await Promise.all(shares.map((share,k)=>new Promise(done=>{
+    const child=spawn(process.execPath,[fileURLToPath(import.meta.url),parts[k],...share],{stdio:'inherit',env:{...process.env,ROUTE_GEO_PART:'1'}});
+    child.on('exit',code=>done(code))})));
+  if(codes.some(c=>c!==0)){console.error('route_geo: a part failed',codes);process.exit(1)}
+  const manifests=parts.map(d=>JSON.parse(fs.readFileSync(`${d}/manifest.json`,'utf8')));
+  for(const d of parts)for(const f of fs.readdirSync(d))if(f!=='manifest.json')fs.renameSync(`${d}/${f}`,`${outDir}/${f}`);
+  const rank=id=>order.indexOf(id),centres=new Map();
+  for(const c of manifests.flatMap(m=>m.centres)){const was=centres.get(c.key);if(was)was.routes.push(...c.routes);else centres.set(c.key,{...c,routes:[...c.routes]})}
+  for(const c of centres.values())c.routes.sort((a,b)=>rank(a.route_id)-rank(b.route_id));
+  // (Each part lists every route; a route's entry is from the part that exported it.)
+  const inventory=order.map(id=>{const k=shares.findIndex(x=>x.includes(id));return (manifests[k]??manifests[0]).inventory.find(e=>e.route_id===id)});
+  const merged={...manifests[0],centres:[...centres.values()].sort((a,b)=>rank(a.routes[0].route_id)-rank(b.routes[0].route_id)),inventory};
+  fs.writeFileSync(`${outDir}/manifest.json`,JSON.stringify(merged,null,1));
+  for(const d of parts)fs.rmSync(d,{recursive:true,force:true});
+  process.exit(0);
+}
 
 const html=fs.readFileSync('sim/index.html','utf8');
 const label=id=>html.match(new RegExp(`data-decision-route="${id}"[^>]*>[\\s\\S]*?<b>([^<]+)</b>`))?.[1]?.trim()??null;
