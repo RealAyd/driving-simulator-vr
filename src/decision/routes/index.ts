@@ -123,6 +123,7 @@ import {KNARESBOROUGH_ROUTE_1} from './knaresboroughRoute1';
 import {KNARESBOROUGH_ROUTE_2} from './knaresboroughRoute2';
 import {NORRIS_GREEN_ROUTE_1} from './norrisGreenRoute1';
 import {NORRIS_GREEN_ROUTE_2} from './norrisGreenRoute2';
+import {BIRMINGHAM_KINGSTANDING_ROUTE_1} from './birminghamKingstandingRoute1';
 
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -175,4 +176,5 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   TILBURY_ROUTE_1,TILBURY_ROUTE_2,
   WOLVERHAMPTON_ROUTE_1,WOLVERHAMPTON_ROUTE_2,
   KNARESBOROUGH_ROUTE_1,KNARESBOROUGH_ROUTE_2,
-  NORRIS_GREEN_ROUTE_1,NORRIS_GREEN_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
+  NORRIS_GREEN_ROUTE_1,NORRIS_GREEN_ROUTE_2,
+  BIRMINGHAM_KINGSTANDING_ROUTE_1] as DecisionRoute[]).map(withOwnerRules);

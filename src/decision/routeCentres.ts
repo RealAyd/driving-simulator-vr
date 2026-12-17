@@ -16,7 +16,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'tolworth-london':'Tolworth (London)',chadderton:'Chadderton','leicester-wigston':'Leicester (Wigston)','burton-on-trent':'Burton on Trent',stevenage:'Stevenage','glasgow-baillieston':'Glasgow (Baillieston)',hull:'Hull',bedford:'Bedford',aylesbury:'Aylesbury',
   farnborough:'Farnborough','st-helens-liverpool':'St Helens (Liverpool)',chichester:'Chichester','kings-lynn':'Kings Lynn',
   tilbury:'Tilbury',wolverhampton:'Wolverhampton',
-  knaresborough:'Knaresborough','norris-green-liverpool':'Norris Green (Liverpool)'
+  knaresborough:'Knaresborough','norris-green-liverpool':'Norris Green (Liverpool)','birmingham-kingstanding':'Birmingham (Kingstanding)'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 8105754,
+  "k": "name",
+  "v": "Hawthorn Road",
+  "why": "The lights at Dyas Road and Kingstanding Road: the 13 m link from Dyas Road across the southbound carriageway to Hawthorn Road has no name, and the planner takes no turn on to a short unnamed road, so going ahead from Dyas Road into Hawthorn Road could not be planned. Named as the road it carries traffic into."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 8105755,
+  "k": "name",
+  "v": "Dyas Road",
+  "why": "The same lights the other way: the 14 m link from Hawthorn Road across the northbound carriageway to Dyas Road has no name; named as the road it carries traffic into."
+ }
+]

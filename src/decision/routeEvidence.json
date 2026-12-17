@@ -1176,5 +1176,16 @@
    "broadway-roundabout",
    "lorenzo-lights"
   ]
+ },
+ "birmingham-kingstanding-1": {
+  "share": 0.71,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "dyas-crossing",
+   "warren-farm-mini",
+   "warren-farm-lights",
+   "birdbrook-roundabout"
+  ]
  }
 }
