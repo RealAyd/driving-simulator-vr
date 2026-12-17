@@ -30,12 +30,24 @@ function roadAt(roads,p){let best=null,bd=Infinity;
 
 fs.mkdirSync(outDir,{recursive:true});
 const manifest={version:1,generatedAt:new Date().toISOString(),
-  note:'Driving practice routes built from OpenStreetMap data, not official DVSA routes.',centres:[]};
+  note:'Driving practice routes built from OpenStreetMap data, not official DVSA routes.',
+  method:{
+    geometry:'The planned path the simulator car drives (decisionPath, as the app plans it), converted with each scene\'s own projection from its origin: lon = lon0 + x / (111320 cos lat0), lat = lat0 - z / 111320.',
+    duration_minutes:'Each stretch of the line at 70% of its road\'s speed limit (20 mph where a minor road has none, 30 mph otherwise), plus 12 s for each roundabout and turn driven through; rounded to the minute. Normal road driving, not the simulator\'s playback speed.',
+    roundabouts:'Each time the line passes inside a roundabout or mini-roundabout ring (roundabouts); the number of different ones (roundabouts_distinct).',
+    turns:'The heading changes by more than 50 degrees over 30 m, at least 35 m from a roundabout.',
+    centre_marker:'The test centre position checked in the centre\'s evidence file (gov.uk address, recorded traces), kept apart from route start and finish.',
+    launch_link:'Opens the route in the simulator, ready to start; live only where the route is on production (on_production).'},
+  centres:[]};
+const LIVE=process.env.LIVE_ROUTES?new Set(fs.readFileSync(process.env.LIVE_ROUTES,'utf8').split(/\s+/).filter(Boolean)):null;
+const evidence=key=>{try{return JSON.parse(fs.readFileSync(`content/sources/pass2/${key}-evidence.json`,'utf8'))}catch{return null}};
+const PROD='https://vr.drivingpractice.live';
 const centres=new Map(),inventory=[];
 for(const route of DECISION_ROUTES){
   const key=route.id.replace(/-\d+$/,''),centre=ROUTE_CENTRE[key]??null,name=label(route.id);
   inventory.push({route_id:route.id,centre,offered:!!name});
-  if(only.length?!only.includes(route.id):!name)continue;
+  if(only.length&&!only.includes(route.id))continue;
+  const ev=evidence(key),cp=ev?.centre_position??null;
   const pack=JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${route.scene}.json.gz`)).toString());
   // (An older scene gives its origin in its description, as the app reads it.)
   const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(pack.location?.description??'');
@@ -46,7 +58,7 @@ for(const route of DECISION_ROUTES){
   const back=([lon,lat])=>({x:(lon-o.lon)*KX,z:-(lat-o.lat)*KY});
   const {place,keepClear}=await loadScene(route);
   const path=decisionPath(place,route,keepClear);
-  if(!path){console.log(`skipped ${route.id}: cannot be planned`);continue}
+  if(!path){console.log(`skipped ${route.id}: cannot be planned`);inventory.at(-1).exported=false;inventory.at(-1).reason='cannot be planned';continue}
   const coords=path.map(geo);
 
   // Distance and a normal driving time: each stretch at 70% of its limit (traffic, bends), plus time at junctions.
@@ -77,7 +89,10 @@ for(const route of DECISION_ROUTES){
     const h0=headingAt(idxAt(s-15)),h1=headingAt(idxAt(s+15));let d=(h1-h0)*180/Math.PI;d=((d+540)%360)-180;
     if(Math.abs(d)>50)turns.push({s,dir:d>0?'right':'left',at:geo(path[idxAt(s)])});
   }
-  const challenges=route.challenges.map((c,n)=>{const first=c.place[c.stages[0].id].pause.at,at=sAt(first);
+  // (Each challenge found along the line after the one before: a road driven twice has it twice.)
+  let from=0;const sAfter=p=>{let best=from,bd=Infinity;for(let i=from;i<path.length;i++){const d=dist(path[i],p);if(d<bd-0.5||(d<bd&&i===from)){bd=d;best=i}}
+    if(bd>15){const any=sAt(p);return any}from=best;return {s:cum[best],d:bd}};
+  const challenges=route.challenges.map((c,n)=>{const first=c.place[c.stages[0].id].pause.at,at=sAfter(first);
     return {n:n+1,id:c.id,title:c.title,where:c.where??'',s:at.s,at:geo(first)}});
 
   // Checks: the conversion goes back to the same metres, no gaps in the line, ends back at the centre,
@@ -92,14 +107,42 @@ for(const route of DECISION_ROUTES){
   if(endGap>150)flags.push(`ends ${endGap.toFixed(0)} m from the start`);
   if(!inOrder)flags.push('challenges out of order along the line');
   if(offLine>15)flags.push(`a challenge ${offLine.toFixed(0)} m off the line`);
+  if(!name)flags.push('not offered in the app (no button)');
+  // The verified centre marker against where the route starts and ends.
+  const marker=cp?[cp.lon,cp.lat]:null,mk=marker?back(marker):null;
+  const fromStart=mk?dist(mk,path[0]):null,fromFinish=mk?dist(mk,path.at(-1)):null;
+  if(!marker)flags.push('no verified centre position');
+  else if(Math.min(fromStart,fromFinish)>400)flags.push(`starts ${fromStart.toFixed(0)} m and ends ${fromFinish.toFixed(0)} m from the verified centre`);
+  if(ev?.moved_note&&/moved (here|from|in|once|at)|car tests moved/i.test(ev.moved_note)&&!/not moved/i.test(ev.moved_note))flags.push('centre has moved before: '+ev.moved_note.slice(0,140));
+  // The line on the map's roads: a point more than 12 m from any road centreline.
+  // (Every road segment, boxed: a long straight segment counts wherever along it the point is.)
+  const segs=place.roads.flatMap(r=>r.centreline.slice(1).map((q,k)=>{const a=r.centreline[k];return {a,b:q,x0:Math.min(a.x,q.x),x1:Math.max(a.x,q.x),z0:Math.min(a.z,q.z),z1:Math.max(a.z,q.z)}}));
+  let offRoad=0;
+  for(let i=0;i<path.length;i+=3){const p=path[i];let bd=Infinity;
+    for(const s of segs){if(p.x<s.x0-bd||p.x>s.x1+bd||p.z<s.z0-bd||p.z>s.z1+bd)continue;
+      const dx=s.b.x-s.a.x,dz=s.b.z-s.a.z,l2=dx*dx+dz*dz||1e-9,t=Math.max(0,Math.min(1,((p.x-s.a.x)*dx+(p.z-s.a.z)*dz)/l2));bd=Math.min(bd,Math.hypot(s.a.x+dx*t-p.x,s.a.z+dz*t-p.z))}
+    offRoad=Math.max(offRoad,bd)}
+  if(offRoad>12)flags.push(`the line runs ${offRoad.toFixed(0)} m from the nearest mapped road`);
+  // Pull-up and move-off: the move-off starts where the pull-up stopped.
+  const pairs=[];
+  for(const c of route.challenges){if(!/-pull-up$/.test(c.id))continue;
+    const m=route.challenges.find(x=>x.id===c.id.replace(/-pull-up$/,'-move-off'));
+    if(!m){pairs.push({pull_up:c.id,move_off:null,gap_m:null});flags.push(`${c.id} has no move-off`);continue}
+    const stop=m.place[m.stages[0].id].pause.at,gap=Math.max(dist(c.endAt,m.instructAt??c.endAt),dist(c.endAt,stop));
+    pairs.push({pull_up:c.id,move_off:m.id,gap_m:+gap.toFixed(1)});
+    if(gap>3)flags.push(`${m.id} starts ${gap.toFixed(1)} m from where ${c.id} stopped`)}
 
   const props={route_id:route.id,centre,name,number:+route.id.match(/-(\d+)$/)[1],title:route.title,
     main_roads:[...byRoad].sort((x,y)=>y[1]-x[1]).slice(0,3).map(([n])=>n),
     distance_miles:+(metres/M_PER_MILE).toFixed(1),duration_minutes:Math.round((seconds+12*(rounds.length+turns.length))/60),
-    roundabouts:rounds.length,roundabouts_distinct:new Set(rounds.map(r=>r.id)).size,turns:turns.length,start:geo(path[0]),finish:geo(path.at(-1)),centre_at:geo(route.start),
+    simulator_route_id:route.id,launch_link:`${PROD}/scenario/${route.id}`,on_production:LIVE?LIVE.has(route.id):null,offered:!!name,
+    centre_marker:marker,centre_marker_source:cp?(ev.address_checked??'evidence file'):null,start_from_centre_m:fromStart===null?null:Math.round(fromStart),finish_from_centre_m:fromFinish===null?null:Math.round(fromFinish),
+    pull_up_move_off:pairs,
+    roundabouts:rounds.length,roundabouts_distinct:new Set(rounds.map(r=>r.id)).size,turns:turns.length,start:geo(path[0]),finish:geo(path.at(-1)),
     status:flags.length?'check':'ok',flags,version:pack.date,
     note:'Driving practice route built from OpenStreetMap data, not an official DVSA route.'};
   const fc={type:'FeatureCollection',features:[
+    ...(marker?[{type:'Feature',properties:{kind:'test-centre',centre},geometry:{type:'Point',coordinates:marker}}]:[]),
     {type:'Feature',properties:props,geometry:{type:'LineString',coordinates:coords}},
     ...rounds.map((r,i)=>({type:'Feature',properties:{kind:r.kind,order:i+1},geometry:{type:'Point',coordinates:r.at}})),
     ...turns.map((t,i)=>({type:'Feature',properties:{kind:'turn',dir:t.dir,order:i+1},geometry:{type:'Point',coordinates:t.at}})),
@@ -110,7 +153,7 @@ for(const route of DECISION_ROUTES){
   const streets=place.roads.filter(r=>r.centreline.some(p=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1))
     .map(r=>({w:+(r.lanes.count*r.lanes.width).toFixed(1),c:r.centreline.map(p=>geo(p).map(v=>+v.toFixed(6)))}));
   fs.writeFileSync(`${outDir}/${route.id}.streets.json`,JSON.stringify(streets));
-  if(!centres.has(centre))centres.set(centre,{centre,key,routes:[]});
+  if(!centres.has(centre))centres.set(centre,{centre,key,centre_marker:marker,centre_address:ev?.address??null,address_checked:ev?.address_checked??null,moved_note:ev?.moved_note??null,routes:[]});
   centres.get(centre).routes.push({...props,file:`${route.id}.geojson`});
   console.log(`${route.id}: ${props.distance_miles} mi, ${props.duration_minutes} min, ${rounds.length} roundabouts, ${turns.length} turns, ${props.status}${flags.length?' ('+flags.join('; ')+')':''}`);
 }
