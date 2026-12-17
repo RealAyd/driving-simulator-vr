@@ -4,6 +4,7 @@ import {SteeringAssist} from '../vehicle/steeringAssist';
 import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
 import {placeRoutePoints} from './routePoints';
+import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
@@ -31,6 +32,8 @@ export interface RunnerActor{
   reset():void;
   /** Put it this far along its path (metres), at a standstill. */
   placeAt?(travelled:number):void;
+  /** Set off from this far along its path (metres), at its speed (after reset). */
+  startFrom?(travelled:number):void;
   /** Its speed held to at most this now (m/s), or null: paced to meet the car at the moment depicted. */
   pace?:number|null;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
@@ -87,6 +90,11 @@ export interface DecisionRunResult extends DecisionResult{
 
 /** Cruising speed between challenges (m/s, 25 mph), sideways acceleration round bends and braking (m/s²). */
 const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
+/** A road user started nearer (startNearer): due at its point this long after the car's estimated arrival (pacing
+ * holds it back if early), and never started nearer than START_LEAD_S of its travel, at most START_LEAD_M metres; the
+ * car, more than START_FAR metres off, taken to come at about its cruising speed; no background traffic within
+ * NEARER_CLEAR metres of where it is set down. */
+const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=30;
 /** The car's way ahead a road user's is checked against for the gap (metres), and the longest gap shown (seconds). */
 const GAP_AHEAD=35,GAP_SHOWN=20;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
@@ -573,9 +581,11 @@ export class DecisionRunner{
       else if(this.actorStuckWho&&held===this.actorStuckWho)this.actorStuck+=1/60;
       if(car0.speed>1){this.actorStuck=0;this.actorStuckWho=''}
       if(this.actorStuckWho&&this.actorStuck>RETIRE_AFTER){this.scene.retire?.(this.actorStuckWho);this.actorStuck=0;this.actorStuckWho=''}
-      // (Held by one background road user, standing, a long while whatever it waits for (a jam of traffic at a junction
-      // ahead): it turns off as a last resort, rather than the test standing still for good.)
-      if(held&&car0.speed<.1){this.jamTime=held===this.jamWho?this.jamTime+1/60:0;this.jamWho=held}else if(car0.speed>1){this.jamTime=0;this.jamWho=''}
+      // (Held by background traffic, standing, a long while whatever it waits for (a jam of traffic at a junction ahead):
+      // the one holding it turns off as a last resort, rather than the test standing still for good. Counted from when
+      // the car stopped, whoever holds it: two in a knot, holding it by turns, otherwise restarted the count, and the car
+      // stood on past it: Avonmouth 2, pattern 14.)
+      if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(car0.speed>1){this.jamTime=0;this.jamWho=''}
       if(this.jamWho&&this.jamTime>JAM_AFTER){this.scene.retire?.(this.jamWho);this.jamTime=0;this.jamWho=''}
       // (Held standing by traffic, whoever holds it from one moment to the next: counted until the car moves on.)
       this.streamTime=held&&car0.speed<.1?this.streamTime+1/60:car0.speed>1?0:this.streamTime;
@@ -648,7 +658,7 @@ export class DecisionRunner{
         this.startBlocked.delete(key);
         this.started.add(key);
         const x=this.scene.actor(st.actor);
-        if(x){x.setTiming(st.delay);x.reset()}
+        if(x){x.setTiming(st.delay);x.reset();this.startNearer(ch,st.actor,st.delay,s)}
       }
     }
     if(this.released){
@@ -719,6 +729,29 @@ export class DecisionRunner{
   }
   private clearing=0;
   private endWait=0;
+
+  /**
+   * A road user set going too far off to reach its moment before the car does (pacing only ever slows it): started
+   * further along its way, so it comes about as the car reaches its line rather than the car standing there for it
+   * (Bredbury 1 and 2: 12 to 24 s at a line). Still at least START_LEAD of its own travel short of its point.
+   */
+  private startNearer(c:ChallengeDef,id:string,delay:number,s:number):void{
+    const x=this.scene.actor(id),def=this.route.actors.find(a=>a.id===id);
+    const place=c.stages.map(st=>c.place[st.id]).find(q=>q?.when?.actor===id);
+    if(!x?.startFrom||!def||!place?.when||def.waits)return;
+    // (When the car is there, as paceFor has it, braking to a line: at its speed now, at least a crawl; or, a way off
+    // (setting off from the test centre), at about its cruising speed.)
+    const d=Math.max(0,this.s(place.pause.at)-s),v=Math.max(this.scene.car().speed,d>START_FAR?CRUISE*.8:2),brake=v*v/(2*BRAKING);
+    const eta=place.pause.kind==='moving'?d/v:d<=brake?2*d/v:(d-brake)/v+v/BRAKING;
+    const mark=this.actorAt(id,place.when.at),lead=Math.max(def.speed*(eta+START_SLACK-delay),Math.min(START_LEAD_M,def.speed*START_LEAD_S));
+    // (Not set down by background traffic: started nearer only where its way there is clear, stepping back towards the
+    // start of its path until it is. Put down beside one, the two met.)
+    const traffic=this.scene.traffic?.()??[];
+    for(let at=mark-lead;at>1;at-=10){
+      const q=pointAt(x.path,at);
+      if(traffic.every(o=>Math.hypot(o.x-q.x,o.z-q.z)>NEARER_CLEAR)){x.startFrom(at);return}
+    }
+  }
 
   private actorAt(id:string,p:Vec2):number{
     const key=`${id}@${p.x},${p.z}`;

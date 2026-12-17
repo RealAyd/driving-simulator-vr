@@ -23,7 +23,7 @@ function along(path:readonly Vec2[],q:Vec2):number{
 }
 
 /** The point `s` metres along a path. */
-function pointAt(path:readonly Vec2[],s:number):Vec2{
+export function pointAt(path:readonly Vec2[],s:number):Vec2{
   for(let i=1;i<path.length;i++){
     const a=path[i-1]!,b=path[i]!,len=Math.hypot(b.x-a.x,b.z-a.z);
     if(s<=len){const t=len?s/len:0;return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}}

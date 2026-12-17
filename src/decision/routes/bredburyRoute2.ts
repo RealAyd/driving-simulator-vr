@@ -528,8 +528,9 @@ export const BREDBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Lingard Lane, left into the test centre\'s service road',
       instruction:'Turn left into the test centre, please.',
       instructAt:p(266.0,-242.1),
-      // (Set going as the car comes along Lingard Lane, so they are crossing as it gets there.)
-      starts:[{actor:'home-pedestrian',at:p(342.2,-253.7),delay:0}],
+      // (Set going as the car comes along Lingard Lane, about 8 s out, so they are crossing as it gets there rather than the car
+      // standing at the corner for them.)
+      starts:[{actor:'home-pedestrian',at:p(280.6,-244.1),delay:0}],
       endAt:p(371.4,-287.3),
       quiet:[{x:380,z:-266,radius:16},{x:362,z:-257,radius:14}],
       place:{

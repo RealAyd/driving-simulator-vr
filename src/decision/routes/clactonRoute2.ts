@@ -498,7 +498,8 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'The end of Hayes Road, left on to Carnarvon Road',
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-1.6,-170.1),
-      starts:[{actor:'carnarvon-car',at:p(-1.6,-170.1),delay:0}],
+      // (Its way now starts past the lights, about 4 s from Hayes Road: set off a little after the instruction.)
+      starts:[{actor:'carnarvon-car',at:p(-1.6,-170.1),delay:7}],
       endAt:p(44,-254.2),
       quiet:[{x:53,z:-240,radius:14},{x:71,z:-215,radius:18},{x:39,z:-262,radius:16}],
       place:{
