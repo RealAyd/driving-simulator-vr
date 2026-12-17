@@ -4,6 +4,7 @@ import type {ChallengeDef,DecisionRoute} from './route';
 /**
  * The owner's rules for how a decision is asked, applied to every route (tests/unit/decision.test.ts walks them all):
  *
+ * - At traffic lights: "Stop" and "Continue" (lightsWording), not "Give way" and "Go".
  * - A red light at a pedestrian crossing, going straight on: the interior mirror, then stop. Stopping is the giving
  *   way, to the light and to whoever crosses, so the wait reads "Stop" and slowing down first is not asked. On green:
  *   the interior mirror, then go (the owner, 6 December 2026). The door mirrors too are fine. From the seat the whole
@@ -17,7 +18,24 @@ import type {ChallengeDef,DecisionRoute} from './route';
  *   minor fault.
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>automatic(moveOffAllRound(bothSides(noPositioning(redLightStop(c))))))};
+  return {...route,challenges:route.challenges.map(c=>automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(redLightStop(c)))))))};
+}
+
+/**
+ * At traffic lights the choice reads "Stop" or "Continue", not "Give way" or "Go" (the owner, 17 December 2026): the
+ * car stops for the lights. Wherever they are red for it, and wherever the moment is the lights alone (no road user to
+ * wait for). Waiting in the junction on green to turn right, for an oncoming car, stays a give way: that is one.
+ */
+function lightsWording(c:ChallengeDef):ChallengeDef{
+  if(!c.lights)return c;
+  let changed=false;
+  const stages=c.stages.map(st=>{
+    const place=c.place[st.id];
+    if(!st.wait||!st.go||!place||(place.lights!=='red'&&place.when))return st;
+    changed=true;
+    return {...st,labels:{[st.wait]:'Stop',[st.go]:'Continue',...st.labels}};
+  });
+  return changed?{...c,stages}:c;
 }
 
 const MIRRORS=['mirror-interior','mirror-left','mirror-right'];

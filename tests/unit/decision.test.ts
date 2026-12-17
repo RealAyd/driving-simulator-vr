@@ -23,6 +23,14 @@ describe('decision challenges as authored',()=>{
     expect(assessStage(c,green!.id,['mirror-interior','mirror-left','mirror-right','go']).faults).toEqual([]);
     expect(assessStage(c,green!.id,['go']).faults.map(f=>f.ruleId)).toContain('check-crossing');
   });
+  it('at traffic lights the choice is Stop or Continue; waiting in the junction on green for an oncoming car stays Give way',()=>{
+    const c=(id:string)=>DECISION_ROUTES.find(r=>r.id==='bredbury-manchester-1')!.challenges.find(x=>x.id===id)!;
+    for(const st of c('lingard-lights').stages)expect([st.labels?.[st.wait!],st.labels?.[st.go!]],st.id).toEqual(['Stop','Continue']);
+    for(const st of c('ashton-lights').stages.filter(x=>c('ashton-lights').place[x.id]?.when&&x.wait))expect(st.labels?.[st.wait!],st.id).toBeUndefined();
+    // (Every route: wherever the lights are red for the car, the wait reads Stop.)
+    for(const r of DECISION_ROUTES)for(const x of r.challenges)for(const st of x.stages)
+      if(x.lights&&st.wait&&x.place[st.id]?.lights==='red')expect(st.labels?.[st.wait],`${r.id} ${x.id}/${st.id}`).toBe('Stop');
+  });
   it('a right turn never asks to position to the right, on any route',()=>{
     for(const r of DECISION_ROUTES)for(const c of r.challenges)for(const st of c.stages)
       expect(st.accepted[0],`${r.id} ${c.id}/${st.id}`).not.toContain('position-right');

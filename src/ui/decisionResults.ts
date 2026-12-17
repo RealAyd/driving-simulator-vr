@@ -1,6 +1,7 @@
 import {actionLabel} from '../decision/actions';
 import type {DecisionReport} from '../decision/report';
 import {challengeEvidence} from '../decision/evidence';
+import {DECISION_ROUTES} from '../decision/routes';
 
 const LEVEL:Record<string,string>={minor:'Minor',serious:'Serious',dangerous:'Dangerous',feedback:'Note'};
 const STATUS:Record<string,string>={none:'Well judged',minor:'Minor faults',serious:'Serious fault',dangerous:'Dangerous fault',feedback:'Well judged'};
@@ -31,7 +32,9 @@ export function renderDecisionResults(target:HTMLElement,report:DecisionReport,p
       const item=el('div',undefined,'decision-step');
       item.append(el('p',d.state,'decision-state'));
       const chose=el('ol',undefined,'decision-chosen');
-      d.sequence.forEach((a,i)=>chose.append(el('li',`${i+1}. ${actionLabel(a)}`)));
+      // (In the words the buttons had: Stop at traffic lights, not Give way.)
+      const labels=DECISION_ROUTES.find(r=>r.id===report.route)?.challenges.find(x=>x.id===c.id)?.stages.find(s=>s.id===d.stageId)?.labels;
+      d.sequence.forEach((a,i)=>chose.append(el('li',`${i+1}. ${labels?.[a]??actionLabel(a)}`)));
       if(d.sequence.length===0)chose.append(el('li','Nothing chosen'));
       item.append(chose);
       if(d.intervened)item.append(el('p','The examiner took control and stopped the car.','decision-intervened'));
