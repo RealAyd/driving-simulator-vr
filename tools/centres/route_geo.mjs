@@ -5,6 +5,9 @@
 //   node tools/centres/route_geo.mjs <out-dir> [route-id ...]     (no ids: every route offered in sim/index.html)
 //   JOBS=4 node tools/centres/route_geo.mjs <out-dir>               (the routes split across 4 processes, then merged:
 //                                                                   each takes 5 to 12 s, mostly building its scene)
+//   ROUTE_GEO_CACHE=<dir> ...                                       (a route is rebuilt only when something its map
+//                                                                   depends on changed: the path-planning and scene code,
+//                                                                   its route data, scene, evidence, label, live state)
 //
 // Scene metres to the Earth as the scenes are built (check_route.mjs): x = (lon - lon0) * 111320 cos(lat0),
 // z = -(lat - lat0) * 111320, from the scene's origin.
@@ -12,6 +15,7 @@ import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
 
 const [outDir,...only]=process.argv.slice(2);
@@ -22,6 +26,24 @@ const {ROUTE_CENTRE}=await vite.ssrLoadModule('/src/decision/routeCentres.ts');
 const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
 const {drivingView}=await vite.ssrLoadModule('/src/world/roundabouts.ts');
+const CACHE=process.env.ROUTE_GEO_CACHE||null;
+
+// The cache: a route's files and manifest entries, kept under a fingerprint of everything they come from. (Route
+// wording, the stages' text and labels, is left out: the map does not show it.)
+const sha=x=>createHash('sha256').update(x).digest('hex');
+function codeHash(){
+  const roots=['/src/decision/plan.ts','/src/world/roundabouts.ts','/src/decision/routeCentres.ts','/tests/unit/decisionDrive.ts'];
+  const seen=new Set(),files=[],walk=m=>{if(!m?.file||seen.has(m.file))return;seen.add(m.file);
+    if(/\/src\/decision\/routes\/|\/node_modules\//.test(m.file))return;files.push(m.file);for(const d of m.ssrImportedModules??m.importedModules)walk(d)};
+  for(const r of roots)for(const m of vite.moduleGraph.getModulesByFile(process.cwd()+r)??[])walk(m);
+  files.sort();
+  return sha([fileURLToPath(import.meta.url),...files].map(f=>f+'\n'+fs.readFileSync(f,'utf8')).join('\n'));
+}
+function prune(used){
+  const keep=new Set(used);let n=0;
+  for(const f of fs.readdirSync(CACHE))if(!keep.has(f)){fs.rmSync(`${CACHE}/${f}`,{recursive:true,force:true});n++}
+  if(n)console.log(`route_geo: ${n} old cache entries removed`);
+}
 
 // In parallel (JOBS): each process exports its share into a part folder; the parts are merged here, in route order.
 const JOBS=Math.max(1,Number(process.env.JOBS)||1);
@@ -35,7 +57,8 @@ if(JOBS>1&&!process.env.ROUTE_GEO_PART){
     child.on('exit',code=>done(code))})));
   if(codes.some(c=>c!==0)){console.error('route_geo: a part failed',codes);process.exit(1)}
   const manifests=parts.map(d=>JSON.parse(fs.readFileSync(`${d}/manifest.json`,'utf8')));
-  for(const d of parts)for(const f of fs.readdirSync(d))if(f!=='manifest.json')fs.renameSync(`${d}/${f}`,`${outDir}/${f}`);
+  const used=parts.flatMap(d=>{try{return JSON.parse(fs.readFileSync(`${d}/.cache-used.json`,'utf8'))}catch{return []}});
+  for(const d of parts)for(const f of fs.readdirSync(d))if(f!=='manifest.json'&&f!=='.cache-used.json')fs.renameSync(`${d}/${f}`,`${outDir}/${f}`);
   const rank=id=>order.indexOf(id),centres=new Map();
   for(const c of manifests.flatMap(m=>m.centres)){const was=centres.get(c.key);if(was)was.routes.push(...c.routes);else centres.set(c.key,{...c,routes:[...c.routes]})}
   for(const c of centres.values())c.routes.sort((a,b)=>rank(a.route_id)-rank(b.route_id));
@@ -44,6 +67,7 @@ if(JOBS>1&&!process.env.ROUTE_GEO_PART){
   const merged={...manifests[0],centres:[...centres.values()].sort((a,b)=>rank(a.routes[0].route_id)-rank(b.routes[0].route_id)),inventory};
   fs.writeFileSync(`${outDir}/manifest.json`,JSON.stringify(merged,null,1));
   for(const d of parts)fs.rmSync(d,{recursive:true,force:true});
+  if(CACHE&&!only.length)prune(used);
   process.exit(0);
 }
 
@@ -71,22 +95,40 @@ const LIVE=process.env.LIVE_ROUTES?new Set(fs.readFileSync(process.env.LIVE_ROUT
 const evidence=key=>{try{return JSON.parse(fs.readFileSync(`content/sources/pass2/${key}-evidence.json`,'utf8'))}catch{return null}};
 const PROD='https://vr.drivingpractice.live';
 const centres=new Map(),inventory=[];
+const CODE=CACHE?codeHash():null,used=[];let hits=0;
+const fileOr=f=>{try{return fs.readFileSync(f)}catch{return ''}};
+const withoutWording=route=>({...route,challenges:route.challenges.map(({stages,...c})=>({...c,first:stages[0]?.id}))});
+if(CACHE)fs.mkdirSync(CACHE,{recursive:true});
 for(const route of DECISION_ROUTES){
   const key=route.id.replace(/-\d+$/,''),centre=ROUTE_CENTRE[key]??null,name=label(route.id);
   inventory.push({route_id:route.id,centre,offered:!!name});
   if(only.length&&!only.includes(route.id))continue;
+  const fp=CACHE?sha([CODE,JSON.stringify(withoutWording(route)),sha(fileOr(`public/scenes/${route.scene}.json.gz`)),
+    sha(fileOr(`content/sources/pass2/${key}-evidence.json`)),String(name),String(LIVE?LIVE.has(route.id):null),String(centre)].join('|')).slice(0,32):null;
+  const hit=fp?`${CACHE}/${route.id}-${fp}`:null;
+  if(hit)used.push(`${route.id}-${fp}`);
+  if(hit&&fs.existsSync(`${hit}/entry.json`)){
+    const e=JSON.parse(fs.readFileSync(`${hit}/entry.json`,'utf8'));
+    Object.assign(inventory.at(-1),e.inventory);
+    for(const f of e.files)fs.copyFileSync(`${hit}/${f}`,`${outDir}/${f}`);
+    if(e.centre){if(!centres.has(centre))centres.set(centre,{...e.centre,routes:[]});centres.get(centre).routes.push(e.route)}
+    hits++;console.log(e.log);continue}
+  const save=(e)=>{if(!hit)return;fs.mkdirSync(hit,{recursive:true});
+    for(const f of e.files)fs.copyFileSync(`${outDir}/${f}`,`${hit}/${f}`);
+    fs.writeFileSync(`${hit}/entry.json`,JSON.stringify({inventory:{},files:[],...e}))};
   const ev=evidence(key),cp=ev?.centre_position??null;
   const pack=JSON.parse(gunzipSync(fs.readFileSync(`public/scenes/${route.scene}.json.gz`)).toString());
   // (An older scene gives its origin in its description, as the app reads it.)
   const written=/\((-?\d+\.\d+), (-?\d+\.\d+)\)/.exec(pack.location?.description??'');
   const o=pack.origin??(written?{lat:Number(written[1]),lon:Number(written[2])}:null);
-  if(!o){console.log(`skipped ${route.id}: scene has no origin`);continue}
+  if(!o){const log=`skipped ${route.id}: scene has no origin`;save({log});console.log(log);continue}
   const KX=111320*Math.cos(o.lat*Math.PI/180),KY=111320;
   const geo=p=>[+(o.lon+p.x/KX).toFixed(7),+(o.lat-p.z/KY).toFixed(7)];
   const back=([lon,lat])=>({x:(lon-o.lon)*KX,z:-(lat-o.lat)*KY});
   const {place,keepClear}=await loadScene(route);
   const path=decisionPath(place,route,keepClear);
-  if(!path){console.log(`skipped ${route.id}: cannot be planned`);inventory.at(-1).exported=false;inventory.at(-1).reason='cannot be planned';continue}
+  if(!path){const log=`skipped ${route.id}: cannot be planned`;inventory.at(-1).exported=false;inventory.at(-1).reason='cannot be planned';
+    save({log,inventory:{exported:false,reason:'cannot be planned'}});console.log(log);continue}
   const coords=path.map(geo);
 
   // Distance and a normal driving time: each stretch at 70% of its limit (traffic, bends), plus time at junctions.
@@ -181,10 +223,15 @@ for(const route of DECISION_ROUTES){
   const streets=place.roads.filter(r=>r.centreline.some(p=>p.x>x0&&p.x<x1&&p.z>z0&&p.z<z1))
     .map(r=>({w:+(r.lanes.count*r.lanes.width).toFixed(1),c:r.centreline.map(p=>geo(p).map(v=>+v.toFixed(6)))}));
   fs.writeFileSync(`${outDir}/${route.id}.streets.json`,JSON.stringify(streets));
-  if(!centres.has(centre))centres.set(centre,{centre,key,centre_marker:marker,centre_address:ev?.address??null,address_checked:ev?.address_checked??null,moved_note:ev?.moved_note??null,routes:[]});
+  const head={centre,key,centre_marker:marker,centre_address:ev?.address??null,address_checked:ev?.address_checked??null,moved_note:ev?.moved_note??null};
+  if(!centres.has(centre))centres.set(centre,{...head,routes:[]});
   centres.get(centre).routes.push({...props,file:`${route.id}.geojson`});
-  console.log(`${route.id}: ${props.distance_miles} mi, ${props.duration_minutes} min, ${rounds.length} roundabouts, ${turns.length} turns, ${props.status}${flags.length?' ('+flags.join('; ')+')':''}`);
+  const log=`${route.id}: ${props.distance_miles} mi, ${props.duration_minutes} min, ${rounds.length} roundabouts, ${turns.length} turns, ${props.status}${flags.length?' ('+flags.join('; ')+')':''}`;
+  save({log,centre:head,route:{...props,file:`${route.id}.geojson`},files:[`${route.id}.geojson`,`${route.id}.streets.json`]});
+  console.log(log);
 }
+if(CACHE){console.log(`route_geo: ${hits} from the cache, ${used.length-hits} built`);
+  if(process.env.ROUTE_GEO_PART)fs.writeFileSync(`${outDir}/.cache-used.json`,JSON.stringify(used));else if(!only.length)prune(used)}
 manifest.centres=[...centres.values()];
 manifest.inventory=inventory;
 fs.writeFileSync(`${outDir}/manifest.json`,JSON.stringify(manifest,null,1));
