@@ -17,6 +17,9 @@ const ALONGSIDE=4;
 const TIGHTEST_TURN=4.7;
 /** Kept this far from the left kerb, eased over for something on the right (metres). */
 const KERB_ROOM=.3;
+/** How near a leg's ends must come to the legs either side for it to count as joining them (metres; lane points
+ * either side of a shared join sit a lane or two apart). */
+const JOINED=4;
 
 /** Out past a parked car and back in: the most the path moves across per metre along. 1 in 16 turns it by under
  * 0.07 radians, which the bend braking (SteeringAssist.brakeFor) takes for a bend no sharper than 30 mph allows. */
@@ -297,6 +300,14 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
     if(pts.length===0)continue;
     const start=pts[0]!,end=pts.at(-1)!,cutStart=cutAt[leg]!,cutEnd=cutAt[leg+1]??5;
     const kept=pts.filter(p=>(leg===0||Math.hypot(p.x-start.x,p.z-start.z)>cutStart)&&(leg===legs.length-1||Math.hypot(p.x-end.x,p.z-end.z)>cutEnd));
+    // (A leg shorter than its two corners' cuts keeps its middle point, so both corners are driven: without it the
+    // corner into it was skipped, and the next corner's curve, from the leg before, cut inside it over the pavement
+    // (Bredbury 1, Stockport Road West into Ashton Road: 9 m of Ashton Road between two joins). Only where it joins the
+    // legs either side: a plan can step across a stub of the other carriageway that meets neither (Chelmsford 4, on
+    // Parkway), and a point on it pulled the line over the pavement.)
+    const joins=(a:Vec2|undefined,b:Vec2|undefined)=>!!a&&!!b&&Math.hypot(a.x-b.x,a.z-b.z)<JOINED;
+    if(kept.length===0&&leg>0&&leg<legs.length-1&&pts.length>1&&joins(byLeg[leg-1]?.at(-1),start)&&joins(end,byLeg[leg+1]?.[0]))
+      kept.push(pts[Math.floor(pts.length/2)]!);
     const prev=leg>0?lanePoints.filter(p=>p.leg===leg-1).at(-1):undefined;
     const from=out.at(-1),to=kept[0];
     if(prev&&from&&to){

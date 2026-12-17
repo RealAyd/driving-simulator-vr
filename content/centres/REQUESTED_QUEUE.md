@@ -51,7 +51,7 @@ Added 16 December: Birmingham (Kingstanding), a Premium request (route 1 first).
 | 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
 | 17 | Knaresborough | 1 | 0 | 5 | 5305 | built (13 December) |
 | 18 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
-| 19 | Swindon | 1 | 0 | 3.5 | 9470 | building (11 December) |
+| 19 | Swindon | 1 | 0 | 3.5 | 9470 | built (11 December) |
 | 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
 | 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
 | 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | built (13 December) |
@@ -114,8 +114,8 @@ All four were built in batch 7 (5 December 2026). The Old Fire Station is a temp
 | 24 | Aberdeen North | 1 | 5 | 1724 | 8 |
 | 25 | Norwich (Peachman Way) | 1 | 4.5 | 11012 | 8 |
 | 26 | Blackpool | 1 | 4.5 | 6271 | 9 |
-| 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 9 |
-| 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 9 |
+| 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 9, built (12 December) |
+| 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 9, built (12 December) |
 | 29 | Hull | 1 | 3 | 9439 | 9, built (11 December) |
 | 30 | Bedford | 1 | 3 | 8958 | 9, built (12 December) |
 

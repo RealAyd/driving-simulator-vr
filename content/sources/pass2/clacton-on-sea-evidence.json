@@ -1,0 +1,703 @@
+{
+ "centre": "Clacton-on-Sea",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.79424,
+  "lon": 1.15229
+ },
+ "address_checked": "2026-12-13 (gov.uk); site checked on the map 2026-12-13",
+ "address": "103 - 105 Carnarvon Road, Clacton-on-Sea, CO15 6QA",
+ "address_note": "gov.uk's Find a driving test centre (searched for CO15 6QA on 13 December 2026) lists Clacton-on-Sea at 103 - 105 Carnarvon Road, Clacton-on-Sea, CO15 6QA, for car and ADI part 3 tests, map pin 51.794124, 1.152802: the position given (test-centres.json, 51.79404, 1.15265), 15 m away. routepov.com gives the same address. OpenStreetMap tags the building 'DSA' (way 85641596, office=government, 103-105 Carnarvon Road) at 51.79424, 1.15229, on the south side of the Carnarvon Road roundabout, between Carnarvon Road and Wellesley Road. No car park is mapped. The published lists (s2) leave by the roundabout and Pier Avenue and come back by Hayes Road and Carnarvon Road, so the drives start and end on Wellesley Road behind the building, just south of the roundabout (51.79395, 1.15178): our reading, to confirm on site. No street-level imagery could be viewed here, and the instructor videos are behind YouTube's sign-in.",
+ "moved_note": "Pass 1 found pages disagreeing on the address (103-105 Carnarvon Road or Centenary Way). gov.uk, routepov.com (30 recorded tests, updated August 2026) and the published lists all give Carnarvon Road: not moved.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "routepov.com/centres/clacton-on-sea (the owner's standard, point 1)",
+  "fskdriving.co.uk/test-routes/clacton-on-sea (404: no page for this centre)",
+  "YouTube: \"clacton driving test route\"",
+  "YouTube: \"clacton on sea driving test\"",
+  "YouTube: \"Olisdrivingschool clacton driving test route\""
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): 103 - 105 Carnarvon Road, Clacton-on-Sea, CO15 6QA; car and ADI part 3 tests; map pin 51.794124, 1.152802. Names no route.",
+   "names": [
+    "Carnarvon Road"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/clacton-on-sea",
+   "published": "routes last updated 3 August 2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "30 GPS traces recorded on real tests from 103-105 Carnarvon Road (5.2 to 42 miles). The centre page counts the roads they use: Carnarvon Road 25 of 30, Holland Road 22, Wellesley Road 22, Marine Parade East 19, St Johns Road 18, St Osyth Road 18, Old Road 16, West Road 16. The individual route pages were not read.",
+   "names": [
+    "Carnarvon Road",
+    "Holland Road",
+    "Wellesley Road",
+    "Marine Parade East",
+    "St Johns Road",
+    "St Osyth Road",
+    "Old Road",
+    "West Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Clacton driving test routes 1 to 5)",
+   "url": "https://www.drivingtesttips.biz/clacton-driving-test-routes.html",
+   "published": "undated (from DVSA's published routes, before DVSA stopped publishing them)",
+   "read_on": "2026-12-13",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Five turn-by-turn lists, each starting and ending at the test centre on Carnarvon Road (the current site: the lists leave by the roundabout and Pier Avenue and come back by Hayes Road and Carnarvon Road). Free to read; credible (it matches the map round the current address). Only road and junction names are taken; no list is copied. Pages for routes 6 to 15 were not read.",
+   "names": [
+    "Alexandra Road",
+    "Hayes Road",
+    "Carnarvon Road",
+    "Wellesley Road",
+    "Harrow Road",
+    "Oxford Road",
+    "Valley Road",
+    "Burrs Road",
+    "London Road",
+    "Progress Way",
+    "North Road",
+    "Olivers Road",
+    "Old Road",
+    "Pier Avenue",
+    "Rosemary Road",
+    "High Street",
+    "Holland Road",
+    "St Pauls Road",
+    "Church Road",
+    "St Albans Road",
+    "Marine Parade",
+    "Frinton Road",
+    "Thorpe Road",
+    "Jackson Road",
+    "West Road",
+    "Agate Road",
+    "Marine Parade East",
+    "Anglefield",
+    "Victoria Road",
+    "Albert Gardens",
+    "Anchor Road",
+    "Alton Park Road",
+    "Leas Road",
+    "Arnold Road",
+    "Cherry Tree Avenue",
+    "Jaywick Lane",
+    "Rush Green Road",
+    "Cloes Lane",
+    "St Johns Road",
+    "Little Clacton Road",
+    "St Andrews Road",
+    "St Osyth Road",
+    "Coopers Lane",
+    "Stanley Road",
+    "Eton Road",
+    "Oxford Crescent"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Olisdrivingschool, YouTube ('Clacton Driving Test Route 1' to '4', 'Clacton Driving Test Route', 'Clacton Driving Test Route 5 Exit Roundabout', 2020 to 2025)",
+   "url": "https://www.youtube.com/watch?v=KyCQvWDFkRg",
+   "also": [
+    "https://www.youtube.com/watch?v=TcTzzFAQESI",
+    "https://www.youtube.com/watch?v=1sTXDGcZ1rQ",
+    "https://www.youtube.com/watch?v=mlTGS5wDh5A",
+    "https://www.youtube.com/watch?v=cJT3-Dt525E",
+    "https://www.youtube.com/watch?v=rG-xQB_J_2A"
+   ],
+   "published": "2020 to 2025",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "An instructor's route videos from the Clacton centre. Titles and chapter lists only (the video pages need a sign-in here): the chapters name kinds of hazard (lights, pedestrian crossings, a hill start, roundabout lane choice, a five-exit roundabout), not roads. Supports the mix; names no road.",
+   "names": []
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "Driving School TV, YouTube ('I Drove The Clacton Test Route. It Wasn't What I Expected!')",
+   "url": "https://www.youtube.com/watch?v=aIcvz0MN-fk",
+   "published": "about 2025",
+   "read_on": "2026-12-13",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Chapters: seafront driving, junction signals, roundabouts, one-way streets. Names no road.",
+   "names": []
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Trainee Driving Academy, YouTube ('Official UK Driving Test at Clacton-on-Sea Driving Test Centre', three videos)",
+   "url": "https://www.youtube.com/watch?v=bmNR3Q2Zpkk",
+   "also": [
+    "https://www.youtube.com/watch?v=kaoy0GvKYBY",
+    "https://www.youtube.com/watch?v=b3w1A3mijys"
+   ],
+   "published": "2026",
+   "read_on": "2026-12-13",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Real tests from the Clacton centre (titles and descriptions only). Confirms tests run from the centre; names no road.",
+   "names": []
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.fskdriving.co.uk/test-routes/clacton-on-sea",
+   "why": "no FSK Driving page for this centre (404)"
+  },
+  {
+   "url": "https://payhip.com/b/OhfnP",
+   "why": "paid route download"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=o3OmAmEjoWU",
+   "why": "a mock test on a route its author says is made up, not a test route"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/clacton-on-sea/mock-driving-test",
+   "why": "template centre page (pass 1); names no road"
+  },
+  {
+   "url": "https://rateddriving.com/driving-lessons/essex/clacton-on-sea/",
+   "why": "template page (pass 1); names no test road"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/clacton-on-sea",
+   "why": "a driving school's area page; names no test road"
+  }
+ ],
+ "places": [
+  {
+   "name": "Carnarvon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.793,
+    "lon": 1.154,
+    "osm": "way/55020328"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road: 25 of 30 recorded tests (s1); every list leaves and comes back by it (s2)."
+  },
+  {
+   "name": "Wellesley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7925,
+    "lon": 1.1513,
+    "osm": "way/26448729"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Behind the centre, south to the Pier Avenue mini-roundabout, and north of the roundabout as the A133: 22 of 30 (s1)."
+  },
+  {
+   "name": "Holland Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.793,
+    "lon": 1.1609,
+    "osm": "way/26454619"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "High Street's way on north-east of the Carnarvon Road lights: 22 of 30 (s1); s2 'T/L right High St / Holland Rd'."
+  },
+  {
+   "name": "Marine Parade East",
+   "kind": "road",
+   "map": {
+    "lat": 51.79,
+    "lon": 1.1613,
+    "osm": "way/26327601"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The seafront east of Pier Avenue: 19 of 30 (s1)."
+  },
+  {
+   "name": "Old Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.795,
+    "lon": 1.1488,
+    "osm": "way/55026977"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "North-south west of the town centre, with its mini-roundabouts: 16 of 30 (s1)."
+  },
+  {
+   "name": "St Osyth Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7938,
+    "lon": 1.144,
+    "osm": "way/65793906"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "West from Old Road: 18 of 30 (s1)."
+  },
+  {
+   "name": "St Johns Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.805,
+    "lon": 1.143
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "North of the town, beyond these routes."
+  },
+  {
+   "name": "West Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.783,
+    "lon": 1.135
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Towards Jaywick, beyond these routes."
+  },
+  {
+   "name": "Pier Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.7913,
+    "lon": 1.14975,
+    "osm": "way/26448730"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From Old Road to the Wellesley Road mini-roundabout and on south to Rosemary Road (s2: 'DTC Roundabout left Pier Avenue Left Rosemary Rd')."
+  },
+  {
+   "name": "Rosemary Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.79,
+    "lon": 1.152,
+    "osm": "way/173018178"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The town centre's one-way road from Pier Avenue east, through its lights (s2: 'Pier Avenue Left Rosemary Rd Ahead T/L')."
+  },
+  {
+   "name": "Hayes Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.792,
+    "lon": 1.1525,
+    "osm": "way/26448735"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "North from Rosemary Road to Carnarvon Road: the way back in every list (s2: 'Left Hayes Rd Left Carnarvon Rd')."
+  },
+  {
+   "name": "Alexandra Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7925,
+    "lon": 1.1527,
+    "osm": "way/26535622"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "East off Wellesley Road (s2, route 1)."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.7914,
+    "lon": 1.1574,
+    "osm": "way/26380832"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "From the Carnarvon Road lights to Holland Road (s2: 'High St / Holland Rd')."
+  },
+  {
+   "name": "St Pauls Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.792,
+    "lon": 1.16234,
+    "osm": "way/26600658"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "South from Holland Road towards the seafront (s2: 'Holland Rd Right St Pauls Rd')."
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.791,
+    "lon": 1.161,
+    "osm": "way/26454617"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 2 and 3."
+  },
+  {
+   "name": "St Albans Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7925,
+    "lon": 1.1635,
+    "osm": "way/26600659"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 2 and 3."
+  },
+  {
+   "name": "Anglefield",
+   "kind": "road",
+   "map": {
+    "lat": 51.78923,
+    "lon": 1.15789,
+    "osm": "way/370646827"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The one-way pair from Marine Parade East up to Carnarvon Road (s2: 'Left Anglefield / Carnarvon Rd')."
+  },
+  {
+   "name": "Olivers Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7976,
+    "lon": 1.1515,
+    "osm": "way/4545783"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The A133's link from Wellesley Road west to Old Road (s2: 'Wellesley Rd Right Olivers Rd Left Old Rd')."
+  },
+  {
+   "name": "Anchor Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7918,
+    "lon": 1.1455,
+    "osm": "way/26656545"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Between Alton Park Road and Old Road (s2: 'Old Rd Right Anchor Rd', 'Left Anchor Rd')."
+  },
+  {
+   "name": "Alton Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7925,
+    "lon": 1.1439,
+    "osm": "way/26407901"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "South-west from St Osyth Road (s2: 'Alton Park Rd Roundabout left St Osyth Rd')."
+  },
+  {
+   "name": "Jackson Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7895,
+    "lon": 1.1508,
+    "osm": "way/61006239"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 3."
+  },
+  {
+   "name": "Agate Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7877,
+    "lon": 1.1523,
+    "osm": "way/4545766"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 3: 'Agate Rd Roundabout left Marine Parade East'."
+  },
+  {
+   "name": "St Andrews Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7945,
+    "lon": 1.15,
+    "osm": "way/26604446"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 5."
+  },
+  {
+   "name": "Leas Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7895,
+    "lon": 1.1418,
+    "osm": "way/26407902"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 4."
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7945,
+    "lon": 1.1665
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 3; east of the town centre, beyond these routes."
+  },
+  {
+   "name": "Oxford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.7965,
+    "lon": 1.1555
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 1."
+  },
+  {
+   "name": "Carnarvon Road roundabout (with Wellesley Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.79453,
+    "lon": 1.15215,
+    "osm": "way/4545792"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Beside the centre: every list leaves or comes back through it (s2: 'DTC Roundabout right Pier Avenue'; 'Wellesley Rd Roundabout right'). The DSA building (way 85641596) is on its south side, between Carnarvon Road and Wellesley Road."
+  },
+  {
+   "name": "Wellesley Road and Pier Avenue mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.79074,
+    "lon": 1.15039,
+    "osm": "node/289841100"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 2: from the centre, 'Roundabout left Pier Avenue Left Rosemary Rd': on the map, south down Wellesley Road, the first exit at this mini-roundabout on to Pier Avenue, then Rosemary Road (our reading)."
+  },
+  {
+   "name": "Rosemary Road lights (Pier Avenue and Jackson Road)",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.79008,
+    "lon": 1.15106
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 2: 'Pier Avenue Left Rosemary Rd Ahead T/L'."
+  },
+  {
+   "name": "Carnarvon Road and High Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.79095,
+    "lon": 1.15625,
+    "osm": "node/289009281"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, routes 2 and 3: 'Carnarvon Rd T/L right High St / Holland Rd'."
+  },
+  {
+   "name": "Holland Road and St Pauls Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.7934,
+    "lon": 1.16147
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, routes 2 and 3: 'High St / Holland Rd Right St Pauls Rd'."
+  },
+  {
+   "name": "Hayes Road and Carnarvon Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.79364,
+    "lon": 1.15332
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The way back in every list: 'Left Hayes Rd Left Carnarvon Rd Left DTC' (s2)."
+  },
+  {
+   "name": "Old Road and Coppins Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.79683,
+    "lon": 1.14956,
+    "osm": "node/289322984"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 1: 'Olivers Rd Left Old Rd 2nd roundabout ahead Pier Avenue': the first of the two mini-roundabouts on Old Road south of Olivers Road (our reading)."
+  },
+  {
+   "name": "Old Road and St Osyth Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.79338,
+    "lon": 1.14816,
+    "osm": "node/289009231"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 1: the second of those two (our reading); route 5 'Old Rd Roundabout ahead'."
+  },
+  {
+   "name": "Alton Park Road and St Osyth Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.79311,
+    "lon": 1.14564,
+    "osm": "node/289009277"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 4: 'Alton Park Rd Roundabout left St Osyth Rd'."
+  },
+  {
+   "name": "Agate Road and Marine Parade mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.78702,
+    "lon": 1.15319,
+    "osm": "node/28340182"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "s2, route 3: 'Agate Rd Roundabout left Marine Parade East'."
+  }
+ ],
+ "unmatched": [
+  "Inglenook, Woodlands Close, Gorse Lane, Thorpe Road, Progress Way, the Bypass, North Road, Highview Avenue, Burrs Road, Valley Road, Frinton Road, Sladburys Lane (s2: north and east of the town, beyond these routes)",
+  "Third Avenue, Windermere Road, Slade Road, Ipswich Road (s2: Holland-on-Sea and Frinton way, beyond these routes)",
+  "Jaywick Lane, Rush Green Road, Cloes Lane, Hadleigh Road, Dedham Avenue, Flatford Drive, Constable Avenue, Cottage Grove (s2: west and north-west, beyond these routes)"
+ ],
+ "summary": "routepov.com's 30 recorded tests (Carnarvon Road 25 of 30, Holland Road and Wellesley Road 22, Marine Parade East 19, St Johns Road and St Osyth Road 18, Old Road and West Road 16), drivingtesttips.biz's five published lists from the same site, and instructors' and learners' videos (titles and chapters only). FSK Driving has no page for the centre. 8 confirmed and 18 likely roads, 10 likely junctions. Two routes meeting the overlap rule look possible: one east by High Street, Holland Road, St Pauls Road and Marine Parade East; one west by Old Road, St Osyth Road, Anchor Road and Hayes Road."
+}

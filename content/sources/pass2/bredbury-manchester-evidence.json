@@ -1,0 +1,558 @@
+{
+ "centre": "Bredbury (Manchester)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.42882,
+  "lon": -2.124258
+ },
+ "address_checked": "2026-12-11 (gov.uk); site checked on satellite imagery 2026-12-11",
+ "address": "Lingard Lane, Bredbury, Stockport, SK6 2QT",
+ "address_note": "gov.uk's Find a driving test centre (searched for SK6 2QT on 11 December 2026) lists Bredbury (Manchester) at Lingard Lane, Bredbury, Stockport, SK6 2QT, for car, motorcycle (modules 1 and 2), lorry and bus and ADI part 3 tests, with its map pin at 53.428996, -2.124032. Matched by routepov.com, FSK Driving, intensivelessons.co.uk and Veygo. postcodes.io puts SK6 2QT at 53.429024, -2.124649, near the position given (53.43046, -2.12484, 180 m north). OpenStreetMap tags the centre ('Bredbury Driving Test Centre', way 544317691, office=government) at 53.430468, -2.124870, on the north side of Lingard Lane by the M60, with its car park (aisles 867756302 and 867756304) and the service road (way 95706975) down to Lingard Lane. On satellite imagery (Esri World Imagery, viewed, not kept) the site has the centre's small building with bays on its west side, a large dark manoeuvring area east of it (the motorcycle and lorry area), and the service road running south past a yard to Lingard Lane; gov.uk's pin is on that service road just north of Lingard Lane. FSK Driving's route pulls out of the test centre and turns left on to Lingard Lane and comes back from Essex Road with a left turn in; intensivelessons.co.uk's three lists all leave with a left turn on to Lingard Lane. Departure and return: where the service road meets Lingard Lane, 53.428820, -2.124258. The car starts on the car park aisle by the centre's building (53.430380, -2.125110). No street-level imagery could be viewed; the YouTube videos could not be watched.",
+ "moved_note": "Not moved: every source gives Lingard Lane, SK6 2QT.",
+ "searches": [
+  "pass 1's searches for the centre (15 November 2026, not re-run)",
+  "\"Bredbury driving test centre Lingard Lane test routes roundabout tips\" (web search)",
+  "\"Bredbury driving test route\" (YouTube search: titles and snippets)",
+  "routepov.com/centres/bredbury",
+  "fskdriving.co.uk/test-routes/bredbury"
+ ],
+ "sources": [
+  {
+   "id": "s0",
+   "kind": "dvsa",
+   "author": "gov.uk, Find a driving test centre",
+   "url": "https://www.gov.uk/find-driving-test-centre",
+   "published": "live",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "The centre's address (rank A): Lingard Lane, Bredbury. Names no route.",
+   "names": [
+    "Lingard Lane"
+   ]
+  },
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bredbury",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "15 GPS traces recorded on real tests from the centre (8.3 to 12 miles, about 22 to 29 minutes). The centre page counts the roads they use: Ashton Road 15 of 15, Lingard Lane 15, Stockport Road West 12, Bredbury Interchange 10, Stockport Road 8, Crookilley Way 7, Manchester Road 7, Hyde Road 6. The route pages (/routes/) are closed to automated reading by the site's robots file and were not read.",
+   "names": [
+    "Ashton Road",
+    "Lingard Lane",
+    "Stockport Road West",
+    "Bredbury Interchange",
+    "Stockport Road",
+    "Crookilley Way",
+    "Manchester Road",
+    "Hyde Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "instructor-page",
+   "author": "FSK Driving (a driving school's practice route round the centre)",
+   "url": "https://www.fskdriving.co.uk/test-routes/bredbury",
+   "published": "undated",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "A practice route the school drives with learners (not a DVSA route): left out of the test centre on to Lingard Lane, right on to Ashton Road, ahead at the roundabout and on along Ashton Road (A560), left on to Stockport Road West, George Lane, School Brow, Stockport Road and Compstall Road, Sandy Lane, Werneth Road, Smithy Green, Hyde Road, Stockport Road East, Newbridge Lane, Carrington Road, Brinnington Road, Brindale Road, Essex Road, right at the end on to Lingard Lane and left into the test centre. Read for names only; the route is not copied.",
+   "names": [
+    "Lingard Lane",
+    "Ashton Road",
+    "Bredbury Interchange (the roundabout on Ashton Road)",
+    "Stockport Road West",
+    "George Lane",
+    "School Brow",
+    "Stockport Road",
+    "Compstall Road",
+    "Sandy Lane",
+    "Werneth Road",
+    "Smithy Green",
+    "Hyde Road",
+    "Stockport Road East",
+    "Newbridge Lane",
+    "Carrington Road",
+    "Brinnington Road",
+    "Brindale Road",
+    "Essex Road",
+    "Essex Road and Lingard Lane"
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (Bredbury test routes 1 to 3)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Cheshire/Bredbury-Manchester",
+   "published": "undated (route 1 has the independent drive briefs of the test before December 2017)",
+   "read_on": "2026-12-11",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "note": "Three lists, all from the current centre: route 1 left on to Lingard Lane, left at its lights on to Ashton Road north (Stockport Road, Denton), Town Lane, Manchester Road North, Windmill Lane, back down Ashton Road and right at the lights into Lingard Lane; route 2 right at the Lingard Lane lights, ahead at the roundabout (Bredbury Interchange), the Ashton Road lights, Stockport Road West's lights, Lower Bents Lane, Higher Bents Lane, Berrycroft Lane, Barrack Hill and back the same way, left at the Ashton Road lights into Lingard Lane; route 3 Ashton Road, the roundabout, Stockport Road West, George Lane, Compstall Road, Sandy Lane, Werneth Road and its roundabout, Hyde Road, Stockport Road East and West, Carrington Road, Brinnington Road, Brindale Road, Essex Road, right at the Essex Road roundabout on to Lingard Lane and left in. A different publisher from s2 (FSK is a driving school; this is a course seller's page), so a road both name is confirmed. Older lists: names count, not the order.",
+   "names": [
+    "Lingard Lane",
+    "Lingard Lane and Ashton Road lights",
+    "Ashton Road",
+    "Stockport Road",
+    "Town Lane",
+    "Manchester Road North",
+    "Windmill Lane",
+    "Bredbury Interchange",
+    "Ashton Road and Stockport Road West lights",
+    "Stockport Road West",
+    "Lower Bents Lane",
+    "Higher Bents Lane",
+    "Berrycroft Lane",
+    "Barrack Hill",
+    "George Lane",
+    "Compstall Road",
+    "Sandy Lane",
+    "Werneth Road",
+    "Hyde Road",
+    "Stockport Road East",
+    "Carrington Road",
+    "Brinnington Road",
+    "Brindale Road",
+    "Essex Road",
+    "Essex Road roundabout"
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "video",
+   "author": "Cruise And Pass Driving School (channel)",
+   "url": "https://www.youtube.com/results?search_query=Bredbury+driving+test+route",
+   "published": "2021 to 2025",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles and search snippets only ('1-', '3-', '4-', '7-', '8-' and '10-Bredbury real test route', 22 to 30 minutes): the snippets say routes 7 and 8 start and finish on Brinnington Road and route 1 turns right on to Ashton Road. Pages not readable (YouTube answers this machine with too many requests); no timestamps.",
+   "names": [
+    "Brinnington Road",
+    "Ashton Road"
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "video",
+   "author": "Pass with Paul driving school Stockport (channel)",
+   "url": "https://www.youtube.com/watch?v=zIZe0rv5Xfo",
+   "published": "about 5 months before reading",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Title: the Bredbury roundabout following signs for Stockport town centre, the Crookilley Way bypass and the Portwood roundabout; other titles of the channel: Reddish, Offerton and Denton test routes from Bredbury. Page not readable; no timestamps.",
+   "names": [
+    "Bredbury Interchange",
+    "Crookilley Way",
+    "Portwood Roundabout"
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "video",
+   "author": "ADT - Driving Tuition, steerclear, Gary Nolan, Suja Driving School (channels)",
+   "url": "https://www.youtube.com/watch?v=vth16TH27oo",
+   "published": "2021 to 2026",
+   "read_on": "2026-12-11",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Titles only: ADT's Bredbury routes ('1:25', the 8 am route, 'Bredbury Roundabout'), steerclear's 'How to Take Every Exit on 3 Roundabouts' (its snippet names the Portwood Roundabout first; the rest is cut off), Gary Nolan's Denton route, Suja's route with voiceover. Pages not readable; no road names beyond these.",
+   "names": [
+    "Portwood Roundabout"
+   ]
+  }
+ ],
+ "not_used": [
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/greater-manchester/bredbury-manchester",
+   "why": "refuses automated reading"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/bredbury/mock-driving-test",
+   "why": "mock test advert, no roads"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/bredbury-manchester/",
+   "why": "the address only"
+  },
+  {
+   "url": "https://www.trucknetuk.com/t/bredbury-test-centre-stockport/164420",
+   "why": "a lorry test thread (another kind of test)"
+  },
+  {
+   "url": "https://payhip.com/b/C0yRE",
+   "why": "paid route list: never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/breadbury-manchester-driving-test-routes",
+   "why": "paid route list: never used"
+  }
+ ],
+ "places": [
+  {
+   "name": "Lingard Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.42882,
+    "lon": -2.124258,
+    "osm": "way/1381327031"
+   },
+   "sources": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road: 15 of 15 recorded tests (s1); every list leaves along it. From Brinnington Road (mini-roundabouts at Middlesex Road and Essex Road) east over the M60 to the Ashton Road lights."
+  },
+  {
+   "name": "Ashton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.425777,
+    "lon": -2.121764,
+    "osm": "way/38330487"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "A6017 north of the Bredbury Interchange, A560 (dual) south of it to the Stockport Road West lights: 15 of 15 (s1)."
+  },
+  {
+   "name": "Stockport Road West",
+   "kind": "road",
+   "map": {
+    "lat": 53.41952,
+    "lon": -2.124256,
+    "osm": "way/77386633"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "12 of 15 (s1). On the map the A560 east of the Ashton Road lights to Lower Bents Lane, and the B6104 south-west towards Portwood, both carry the name."
+  },
+  {
+   "name": "Bredbury Interchange",
+   "kind": "road",
+   "map": {
+    "lat": 53.426161,
+    "lon": -2.122319,
+    "osm": "way/3994228"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "M60 junction 25: the roundabouts Ashton Road runs through; 10 of 15 (s1)."
+  },
+  {
+   "name": "Brinnington Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.418376,
+    "lon": -2.143241,
+    "osm": "way/37120744"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "confirmed",
+   "note": "From Lingard Lane's west end south through Brinnington to Carrington Road."
+  },
+  {
+   "name": "Brindale Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.4223,
+    "lon": -2.131415,
+    "osm": "way/33005079"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The estate loop off Brinnington Road, back to Essex Road."
+  },
+  {
+   "name": "Essex Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.426061,
+    "lon": -2.129347,
+    "osm": "way/33005166"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "From Brindale Road north to Lingard Lane at a mini-roundabout."
+  },
+  {
+   "name": "Stockport Road East",
+   "kind": "road",
+   "map": {
+    "lat": 53.423095,
+    "lon": -2.112263,
+    "osm": "way/207598841"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "A560 east of the Lower Bents Lane lights, towards Hyde Road."
+  },
+  {
+   "name": "Lower Bents Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.421334,
+    "lon": -2.112564,
+    "osm": "way/25204532"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "A6017 south from the Stockport Road West and East lights."
+  },
+  {
+   "name": "Crookilley Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.420069,
+    "lon": -2.13717,
+    "osm": "way/22747876"
+   },
+   "sources": [
+    "s1",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "A560 from the Bredbury Interchange south-west to Portwood: 7 of 15 (s1)."
+  },
+  {
+   "name": "Hyde Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.424569,
+    "lon": -2.103816,
+    "osm": "way/442049169"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "A560 east of George Lane: 6 of 15 (s1). About 1.4 km east of the Ashton Road lights."
+  },
+  {
+   "name": "Stockport Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.438185,
+    "lon": -2.117844,
+    "osm": "way/155371223"
+   },
+   "sources": [
+    "s1",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "A6017 north of Lingard Lane towards Denton (8 of 15, s1); also the B6104 in Romiley (s2). Beyond these routes."
+  },
+  {
+   "name": "Carrington Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.415423,
+    "lon": -2.139825,
+    "osm": "way/33203887"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "B6104 by Portwood: beyond these routes."
+  },
+  {
+   "name": "George Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.420563,
+    "lon": -2.100682,
+    "osm": "way/30059961"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "A627 in Bredbury: beyond these routes."
+  },
+  {
+   "name": "Lingard Lane and Ashton Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.429122,
+    "lon": -2.120778,
+    "osm": "node/1677777009"
+   },
+   "sources": [
+    "s3",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Lingard Lane's east end at lights on Ashton Road: s3's routes turn right and left there, s2 turns right on to Ashton Road."
+  },
+  {
+   "name": "Ashton Road and Stockport Road West lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.421325,
+    "lon": -2.121474,
+    "osm": "node/456190796"
+   },
+   "sources": [
+    "s3",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Ashton Road's south end: s3's 'traffic lights left' on to Stockport Road West, s2's left on to Stockport Road West."
+  },
+  {
+   "name": "Stockport Road West and The Broadway lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.421942,
+    "lon": -2.118075,
+    "osm": "node/456190847"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s3: 'Stockport Rd West - traffic lights ahead then traffic lights right': the lights at The Broadway, then Lower Bents Lane's (our reading)."
+  },
+  {
+   "name": "Stockport Road West and Lower Bents Lane lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.422587,
+    "lon": -2.114248,
+    "osm": "node/33255970"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "s3's right turn into Lower Bents Lane (route 2)."
+  },
+  {
+   "name": "Bredbury Interchange roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.426258,
+    "lon": -2.12186,
+    "osm": "way/3994228"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s5"
+   ],
+   "confidence": "confirmed",
+   "note": "Ashton Road's roundabout at M60 junction 25: s2 'straight ahead at the roundabout', s3 'roundabout ahead', s5 'Bredbury roundabout'."
+  },
+  {
+   "name": "Essex Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.428361,
+    "lon": -2.128557,
+    "osm": "node/371971199"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Where Essex Road meets Lingard Lane: s3 'Essex Rd - roundabout right', s2 right at the end of Essex Road on to Lingard Lane."
+  },
+  {
+   "name": "Lingard Lane, Brinnington Road and Middlesex Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.428361,
+    "lon": -2.129615,
+    "osm": "node/366672354"
+   },
+   "sources": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "confidence": "likely",
+   "note": "Lingard Lane's west end on Brinnington Road: every source that drives Brinnington Road and Lingard Lane passes it (our reading)."
+  },
+  {
+   "name": "Brinnington Road and Northumberland Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 53.426919,
+    "lon": -2.132735,
+    "osm": "node/13207208893"
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "Lights on Brinnington Road at Northumberland Road, on the way the sources drive Brinnington Road (our reading)."
+  },
+  {
+   "name": "Portwood Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.416348,
+    "lon": -2.148737,
+    "osm": "way/4013498"
+   },
+   "sources": [
+    "s5",
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "About 2.5 km south-west: beyond these routes."
+  }
+ ],
+ "unmatched": [
+  "Manchester Road (s1; Manchester Road North in Denton, s3, about 2 km north: beyond these routes)",
+  "Town Lane, Windmill Lane (s3; Denton, beyond these routes)",
+  "Sandy Lane, Werneth Road, Smithy Green, Compstall Road, School Brow, Barrack Hill, Higher Bents Lane, Berrycroft Lane (s2, s3; Romiley and Bredbury, 1.5 to 3 km east and south-east: beyond these routes)"
+ ],
+ "summary": "routepov.com's 15 recorded test traces (Ashton Road and Lingard Lane 15 of 15, Stockport Road West 12, Bredbury Interchange 10, Stockport Road 8, Crookilley Way 7, Manchester Road 7, Hyde Road 6), FSK Driving's practice route and intensivelessons.co.uk's three route lists. 13 confirmed and 1 likely roads, 5 confirmed and 4 likely junctions. Two routes meeting the overlap rule are possible: one east by the Ashton Road lights, the Bredbury Interchange and Stockport Road West, back the same roads the other way with a loop through The Broadway; one west by the Lingard Lane mini-roundabouts, Brinnington Road, Brindale Road and Essex Road, back by the Essex Road mini-roundabout, as both FSK and intensivelessons.co.uk do."
+}

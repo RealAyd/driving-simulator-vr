@@ -415,9 +415,10 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // end of Kevelioc Road.)
       quietUntil:p(329.85,99.8),
       // The roundabout's entry, Waltheof Avenue to the right, where the black car comes from, and south, where it goes,
-      // Risley Avenue on to the west; then Kevelioc Road.
+      // Risley Avenue on to the west and Spigurnell Road's mouth on it (a car waiting there to turn out and the car passing
+      // each waited for the other); then Kevelioc Road.
       quiet:[{x:440,z:-105,radius:14},{x:443,z:-138,radius:20},{x:440,z:-75,radius:18},{x:410,z:-106,radius:20},
-        {x:360,z:-106,radius:24},{x:335,z:-65,radius:30},{x:332,z:-10,radius:30},{x:330,z:45,radius:26}],
+        {x:387,z:-98,radius:14},{x:360,z:-106,radius:24},{x:335,z:-65,radius:30},{x:332,z:-10,radius:30},{x:330,z:45,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(472.3,-104.1)},frame:{yaw:0,pitch:22},state:'Approaching the Waltheof Avenue roundabout at 20 mph.'},
         line:{pause:{kind:'stop',at:p(449.3,-103.1)},when:{actor:'ring-car',at:p(442.6,-118.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
