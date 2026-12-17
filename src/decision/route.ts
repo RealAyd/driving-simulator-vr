@@ -91,4 +91,6 @@ export interface StagePlace{
     shift?:number};
   /** Where the car is and what is already done (shown with the buttons). */
   state:string;
+  /** Places to stop, marked A, B, C on the road while the stage is paused: the buttons spot-a, spot-b, spot-c choose one. */
+  spots?:readonly Vec2[];
 }

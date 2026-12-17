@@ -3172,6 +3172,25 @@ export async function boot():Promise<void>{
     gapLabelEl.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-100%)`;
     gapLabelEl.hidden=false;
   };
+  // The places to stop, marked A, B, C on the road while a pull-up is paused (the stage's spots).
+  const spotPinsEl=document.getElementById('spot-pins')!;
+  const spotPins:HTMLDivElement[]=[];
+  const showSpots=()=>{
+    const at=decision&&runtime?.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.state==='paused'?decision.runner.current:null;
+    const spots=at?at.challenge.place[at.stage.id]?.spots??[]:[];
+    while(spotPins.length<spots.length){const el=document.createElement('div');el.className='spot-pin';el.textContent=String.fromCharCode(65+spotPins.length);spotPinsEl.appendChild(el);spotPins.push(el)}
+    // (The instruction is on the panel too: its line along the top would cover the far places.)
+    if(document.body.classList.contains('spots')!==spots.length>0)document.body.classList.toggle('spots',spots.length>0);
+    const viewport=spots.length?camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()):null,ratio=canvas.clientWidth/engine.getRenderWidth();
+    spotPins.forEach((el,i)=>{
+      const s=spots[i];
+      if(!s||!viewport){if(!el.hidden)el.hidden=true;return}
+      const v=Vector3.Project(new Vector3(s.x,groundAt(s.x,s.z)+.2,s.z),Matrix.IdentityReadOnly,scene.getTransformMatrix(),viewport);
+      const out=v.z<0||v.z>1;
+      el.hidden=out;
+      if(!out)el.style.transform=`translate(${Math.round(v.x*ratio)}px,${Math.round(v.y*ratio)}px) translate(-50%,calc(-100% - 18px))`;
+    });
+  };
   const decisionPanel=new DecisionPanel({
     look:decisionLook,
     replay:instruction=>examinerVoice.say(instruction,true),
@@ -3472,6 +3491,7 @@ export async function boot():Promise<void>{
       clock.advance(dt*rate,step);
       if(watchOver)handOver();
       showGap();
+      showSpots();
       // Skip ahead: offered on a long way between a decision test's challenges.
       const hideSkip=skipping||!(decision&&runtime.scenario.id===decision.scenarioId&&session.state==='running'&&decision.runner.skipTo!==null);
       if(skipButton.hidden!==hideSkip)skipButton.hidden=hideSkip;
