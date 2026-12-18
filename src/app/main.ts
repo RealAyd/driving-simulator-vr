@@ -175,6 +175,8 @@ const STREET_RANGE:StreamRange={near:450,far:600},PARKED_RANGE:StreamRange={near
 /** A phone's: a whole town of houses and parked cars at once is several hundred megabytes, and a phone's browser
  * closes a page that takes that much. (Parked cars are not drawn past 160 m, a phone's mirrors past 150 m.) */
 const PHONE_STREET_RANGE:StreamRange={near:200,far:290},PHONE_PARKED_RANGE:StreamRange={near:180,far:250};
+/** The most frames a second a phone draws. */
+const FRAME_CAP=30;
 /** Milliseconds a frame spent building a large area's scenery as the car moves. */
 const STREAM_MS=4;
 /** Whether a place is large enough to build its scenery near the car only (and has no terrain to drape it on). */
@@ -338,7 +340,7 @@ export async function boot():Promise<void>{
   setSharpness(quality.hardwareScaling);
   // (Sharper while the phone keeps up. Struggling at the start's level, one step coarser rather than half the frame
   // rate; never as coarse as one device pixel in three, which was too blurry.)
-  const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling,2.5):null;
+  const sharpness=quality.id==='phone'?new AdaptiveScale(quality.hardwareScaling,2.5,{cap:new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0}):null;
 
   const scene=new Scene(engine);
   configureScene(scene);
@@ -942,15 +944,18 @@ export async function boot():Promise<void>{
     for(const f of figures)people.add(f);
     // Road users' lamps: brake lamps from their speed (simulation time), head and tail lamps after dark and in rain.
     const lamps=(speed:()=>number)=>({time:flashTime,speed,simTime:()=>clock.time,lightsOn:roadLightsOn});
+    // (Scenarios with the 3D map beyond the built strip: a road user outside the strip is not drawn, as the roads and
+    // ground there are not: it stood in the sky over the map's lower ground.)
+    const drawn=(at:{position:{x:number;z:number}})=>backdrop?.inStrip(at.position.x,at.position.z)??true;
     const visuals=[
       ...(traffic?.cars.map((c,i)=>c.kind==='bus'
-        ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
-        :c.kind==='cycle'?(Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible,packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible))
-        :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible,packModels.motorbike)
-        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible,roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
+        ?busVisual(scene,{id:c.id,get pose(){return c.pose},get visible(){return c.visible&&drawn(c.pose)},get indicating(){return c.indicating??'off'},def:{colour:c.colour}},BUS_SIZE,lamps(()=>c.speed),busModels[i%2?'double':'single'])
+        :c.kind==='cycle'?(Math.random()<.25?deliveryCyclistVisual(scene,c.id,c.colour,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.deliveryCyclist):vehicleVisual(scene,c.id,c.colour,()=>c.pose,'cyclist',()=>c.visible&&drawn(c.pose)))
+        :c.kind==='motorbike'?motorbikeVisual(scene,c.id,()=>c.pose,()=>c.visible&&drawn(c.pose),packModels.motorbike)
+        :vehicleVisual(scene,c.id,c.colour,()=>c.pose,'car',()=>c.visible&&drawn(c.pose),roadUserModel(i),4.3,{side:()=>c.indicating??'off',...lamps(()=>c.speed)}))??[]),
 
       ...(follower?[vehicleVisual(scene,follower.id,follower.def.colour,()=>follower.pose,'car',()=>true,carModel,2*FOLLOWER_HALF_LENGTH,{side:()=>'off',...lamps(()=>follower.speed)})]:[]),
-      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present,roadUserModel(i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
+      ...passers.flatMap((p,i)=>p.def.body==='pedestrian'?[]:[vehicleVisual(scene,p.id,p.def.colour,()=>p.pose,p.def.body,()=>p.present&&drawn(p.pose),roadUserModel(i+1),2*p.size.halfLength,{side:()=>p.indicating,...lamps(()=>p.started?p.speed:0)})]),
       ...buses.map(b=>busVisual(scene,b,BUS_SIZE,{...lamps(()=>b.speed),time:()=>clock.time},busModels[b.def.deck]))
     ];
     // Route guidance on the road is optional: off for an independent attempt, on while learning the controls.
@@ -1385,10 +1390,10 @@ export async function boot():Promise<void>{
   // (Recently practised: where the accounts service runs, once the gate is known.)
   void paidAccess.init().then(()=>{
     if(!paidAccess.gate)return;
-    // (On the home screen itself: not during a drive, not over sign-in or another screen.)
+    // (On the home screen itself: not during a drive, not over sign-in or another screen, not over the tutorial.)
     const home=byId('home-main');
     showRecentToast(byId('recent-toast'),byId('recent-what'),byId('recent-when'),byId('recent-close'),
-      ()=>!byId('screen-start').hidden&&byId('screen-account').hidden&&home.offsetParent!==null);
+      ()=>!byId('screen-start').hidden&&byId('screen-account').hidden&&home.offsetParent!==null&&!tutorial.active);
   });
   const controller=new ControllerInput({
     getGamepads:()=>typeof navigator.getGamepads==='function'?[...navigator.getGamepads()]:[],
@@ -1876,7 +1881,7 @@ export async function boot():Promise<void>{
       if(viewerMode==='driving'&&pressed.has('signal-right'))stepViewerSteering(1);
       if(pressed.has('pause'))viewerResume();
       if(pressed.has('recentre'))headTracker.recentre();
-      exitHeld=c.values.brake>0?exitHeld+engine.getDeltaTime()/1000:0;
+      exitHeld=c.values.brake>0?exitHeld+frameMs/1000:0;
       if(exitHeld>=2){exitHeld=0;endAttempt()}
       return;
     }
@@ -3478,18 +3483,31 @@ export async function boot():Promise<void>{
   // ?perf=1: a frame-rate readout in the corner (to read numbers off a phone).
   const perfOverlay=perfOverlayWanted(location.search)?new PerfOverlay(engine,scene,()=>engine.getHardwareScalingLevel()*devicePixels):null;
   const hudPlace=byId('hud-place');
+  /** A Scenarios test's progress while driving: the scenario coming up, of how many. */
+  const hudProgress=byId('hud-progress');
   let placeTimer=0,lastPlace:PlaceLabel|null=null,frameNo=0,shownWheelTurn='';
   let drawnWheel={turn:0,movingBy:0};
+  // Phones draw at most FRAME_CAP frames a second (not in a headset viewer): steadier than swinging between 60 and
+  // a stall, and cooler, so slower to throttle (a reviewer's Galaxy S21 Ultra went from 50 to 8 fps). ?fps=60 lifts it.
+  const frameCap=quality.id==='phone'&&new URLSearchParams(location.search).get('fps')!=='60'?FRAME_CAP:0;
+  /** Milliseconds since the last frame drawn, and the frames drawn a second (smoothed). */
+  let frameMs=16.7,drawnFps=60,lastDrawn=0;
+  const fps=()=>frameCap&&!viewer.active?drawnFps:engine.getFps();
   engine.runRenderLoop(()=>{
+    const now=performance.now();
+    // (A few milliseconds' grace: the display's own ticks are not exact.)
+    if(frameCap&&!viewer.active&&now-lastDrawn<1000/frameCap-4)return;
+    frameMs=lastDrawn?Math.min(1000,now-lastDrawn):engine.getDeltaTime();lastDrawn=now;
+    drawnFps+=(1000/Math.max(1,frameMs)-drawnFps)*Math.min(1,frameMs/500);
     perfOverlay?.begin();
-    const dt=engine.getDeltaTime()/1000;
+    const dt=frameMs/1000;
     pollController();
     if(conditions.rain)weather.update(camera.position,performance.now()/1000);
     weather.setHeadlights(carControls.isOn('main-beam')?'main':carControls.isOn('dipped')?'dipped':'off');
     if(!byId('exercise-detail').hidden)refreshDriveButton();
     framePreview();
     if(session.state==='running'&&runtime){
-      perf.record(engine.getDeltaTime());
+      perf.record(frameMs);
       // (Watch at double speed: the simulation and the head's turns run at twice real time.)
       const rate=simRate();
       head.animate(dt*rate);
@@ -3627,10 +3645,10 @@ export async function boot():Promise<void>{
       sound.update({speed:vehicle.state.speed,throttle:lastControls.throttle,brake:lastControls.brake},users,
         {x:pose.position.x,z:pose.position.z,heading:pose.heading},vehicle.indicators.isLit(clock.time));
     }
-    hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,vehicle.indicators.isLit(clock.time),engine.getFps());
+    hud.update(vehicle.state.speed,input.reverse,vehicle.indicators.state,vehicle.indicators.isLit(clock.time),fps());
     // Phones: as sharp a picture as the phone can draw at a steady frame rate (renderScale.ts).
-    if(sharpness&&session.state==='running'&&!viewer.active){const level=sharpness.update(dt,engine.getFps());if(level!==null)setSharpness(level)}
-    if(viewerSharpness&&viewer.active){const level=viewerSharpness.update(dt,engine.getFps());if(level!==null){setSharpness(level);viewer.layout()}}
+    if(sharpness&&session.state==='running'&&!viewer.active){const level=sharpness.update(dt,fps());if(level!==null)setSharpness(level)}
+    if(viewerSharpness&&viewer.active){const level=viewerSharpness.update(dt,fps());if(level!==null){setSharpness(level);viewer.layout()}}
     // Approaching the edge of a generated area: say so, once per approach.
     if((edgeTimer-=dt)<=0){
       edgeTimer=.5;
@@ -3648,6 +3666,10 @@ export async function boot():Promise<void>{
       placeTimer=.25;
       const label=placeLabel(place,vehicle.state.position.x,vehicle.state.position.z,lastPlace?.road??null);
       if(label.text!==lastPlace?.text){hudPlace.textContent=label.text;hudPlace.title=label.title}
+      {const c=decision&&!decision.runner.practice?decision.runner.current?.challenge:null,n=decision?.route.challenges.length??0;
+        const text=c?`Scenario ${decision!.route.challenges.indexOf(c)+1} of ${n}`:'';
+        if(hudProgress.textContent!==text)hudProgress.textContent=text;
+        hudProgress.hidden=!text}
       // The speed limit sign: the mapped limit, or 30 (the usual limit in towns) on a real street with none mapped.
       hud.setLimit(label.speedLimitMph??(label.road?30:null),vehicle.state.speed);
       lastPlace=label;
@@ -3660,7 +3682,7 @@ export async function boot():Promise<void>{
       // (Building keeps a share of each frame's time: at a low frame rate a fixed few milliseconds a frame builds too
       // little a second, and the car outruns its road and houses.)
       const begun=session.state==='running'||session.state==='paused';
-      const at=begun?vehicle.state.position:placedAt??spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(STREAM_MS,engine.getDeltaTime()*.3));
+      const at=begun?vehicle.state.position:placedAt??spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(STREAM_MS,frameMs*.3));
       for(const s of scenery)s.update(at.x,at.z,until);
       showBuildingSigns();
     }
@@ -3671,8 +3693,8 @@ export async function boot():Promise<void>{
     // tiles (the built world, whole, instead).
     if(quality.id==='phone'){
       if(session.state!=='running')driveSeconds=0;
-      else if((driveSeconds+=engine.getDeltaTime()/1000)>SHED_SETTLE){
-        slowSeconds=engine.getDeltaTime()>100?slowSeconds+engine.getDeltaTime()/1000:Math.max(0,slowSeconds-engine.getDeltaTime()/500);
+      else if((driveSeconds+=frameMs/1000)>SHED_SETTLE){
+        slowSeconds=frameMs>100?slowSeconds+frameMs/1000:Math.max(0,slowSeconds-frameMs/500);
         if(slowSeconds>SHED_AFTER&&shed<2){
           slowSeconds=0;shed++;
           if(shed===1)backdrop?.coarser();
@@ -3898,7 +3920,7 @@ gap:decision.runner.judged(),gapShown,
     passersDetail:()=>runtime?.passers.map(p=>({id:p.id,pose:p.pose,speed:p.speed,started:p.started}))??[],
     storage:store.kind,
     quality:quality.id,
-    fps:()=>engine.getFps(),
+    fps:()=>fps(),
     /** Day or night, dry or rain: what is shown, and a change (day, night, rain, night-rain, dusk). */
     conditions:()=>conditionsName(weather.current),
     setConditions:(name:string)=>{conditions=conditionsFromName(name);showConditions();applyConditions();return conditionsName(conditions)},

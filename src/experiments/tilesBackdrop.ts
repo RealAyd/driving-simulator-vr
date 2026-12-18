@@ -102,6 +102,19 @@ export class TilesBackdrop{
     camera.layerMask|=TILES_LAYER;
   }
 
+  /** The strip, read back: 1 where the built world is kept. */
+  private strip:{inside:Uint8Array;x0:number;z0:number;per:number;cw:number;ch:number}|null=null;
+  /**
+   * Whether a point is in the strip kept for the built world. A road user outside it is not drawn: there is no road
+   * or ground under it, only the tiles, whose ground is not at the built world's height (cars were seen in the sky).
+   */
+  inStrip(x:number,z:number):boolean{
+    const s=this.strip;
+    if(!s)return true;
+    const i=Math.floor((x-s.x0)/s.per),j=Math.floor((z-s.z0)/s.per);
+    return i>=0&&j>=0&&i<s.cw&&j<s.ch&&s.inside[j*s.cw+i]===1;
+  }
+
   /** The strip kept for the built world, drawn from above: white within `halfWidth` of the way driven. */
   private drawMask():DynamicTexture{
     const {path,halfWidth}=this.options,margin=halfWidth+20;
@@ -118,6 +131,8 @@ export class TilesBackdrop{
     texture.update(false);
     texture.wrapU=texture.wrapV=0;
     corridor.mask=texture;corridor.box=[x0,z0,cw*per,ch*per];
+    const red=c.getImageData(0,0,cw,ch).data;
+    this.strip={inside:Uint8Array.from({length:cw*ch},(_,i)=>red[i*4]!>=128?1:0),x0,z0,per,cw,ch};
     return texture;
   }
 

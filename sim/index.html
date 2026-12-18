@@ -361,6 +361,8 @@ body.phone #hud-status{display:none}
 #hud-tip button{pointer-events:auto;flex:none;min-width:28px;min-height:28px;padding:0;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--ink);font-size:16px;line-height:1}
 #hud-task{position:absolute;left:50%;top:calc(var(--st) + 4px);transform:translateX(-50%);max-width:calc(100vw - 2 * (var(--sr) + 215px));text-align:center;font-size:13px;font-weight:500;background:rgba(10,15,28,.78);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:7px 14px}
 .hud-pill{position:absolute;left:var(--sl);top:var(--st);font-size:12px;font-weight:700;background:var(--hud-glass);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 11px}
+#hud-progress{font-variant-numeric:tabular-nums}
+body:not(.decision) #hud-progress,body.deciding #hud-progress{display:none}
 .hud-pill.mirror{border-color:var(--accent);color:var(--accent)}
 /* The street, in the speed panel (the top left is where the interior mirror is). */
 #hud-place{font-size:10.5px;color:#cbd5e1;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 2px}
@@ -1459,6 +1461,7 @@ start();
   <div id="hud-tip" role="status" aria-live="polite" hidden><span id="hud-tip-text"></span><button id="hud-tip-close" type="button" aria-label="Close the tip">×</button></div>
   <div id="hud-flash" role="alert" hidden></div>
   <div id="hud-view-label" class="hud-pill" aria-live="polite">View: Forward</div>
+  <div id="hud-progress" class="hud-pill" hidden></div>
   <button id="hud-behind" type="button" class="hud-round" aria-pressed="false" aria-label="Camera: switch to behind the car" title="Camera: driver's seat / behind the car (practice only)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h9A1.5 1.5 0 0 1 15 7.5v2.1l4.4-2.6a1 1 0 0 1 1.6.8v8.4a1 1 0 0 1-1.6.8L15 14.4v2.1a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 3 16.5z"/></svg></button>
   <button id="hud-photo" type="button" class="hud-round" aria-pressed="false" aria-label="Street photo of this spot" title="Street photo" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4.5 7.6 6H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.6L15 4.5zM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></button>
   <figure id="street-photo" class="hud-panel" hidden><img hidden><p id="street-photo-status" role="status"></p><figcaption><a id="street-photo-credit" target="_blank" rel="noopener" hidden></a></figcaption><button id="street-photo-close" type="button" aria-label="Close the street photo">×</button></figure>

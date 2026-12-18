@@ -99,6 +99,12 @@ const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=3
 const GAP_AHEAD=35,GAP_SHOWN=20;
 /** How much of the car's way ahead (metres) a road user it waits for must be clear of to count as gone by. */
 const GONE_AHEAD=20;
+/** How far past the car's way (metres) a road user waited for must be, back included, before the go decision comes early. */
+const CLEARED_BY=8;
+/** And no other road user of the challenge due at the car's way within this (seconds). */
+const CLEAR_GAP=6;
+/** The furthest (metres) one is put on to its point then. */
+const CLEAR_JUMP=30;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
 /** The car's front is this far ahead of its middle (metres). */
@@ -699,6 +705,8 @@ export class DecisionRunner{
       const x=this.scene.actor(place.when.actor),mark=this.actorAt(place.when.actor,place.when.at);
       // (On the move, within MARK_NEAR of it will do: paced to meet the car, a road user eased to a walk may be a step
       // behind it as the car reaches its point, and the moment would come late, the car already braking for the line.)
+      // (Clear of the car's way already: put on to where the picture has it as the view cuts to the decision.)
+      if(x?.startFrom&&x.started&&x.travelled<mark&&mark-x.travelled<=CLEAR_JUMP&&this.clearedEarly(c,this.stage))x.startFrom(mark);
       if(x&&!(x.started&&x.travelled>=mark-(pause.kind==='moving'?MARK_NEAR:0))){
         // (The car waits at its line for a road user stood still on its way, whatever holds it: after WAIT_GIVE_UP
         // it is put at its point, so the moment comes as depicted rather than the test standing for good.)
@@ -930,6 +938,33 @@ export class DecisionRunner{
    * way no longer meets the car's next GONE_AHEAD metres. Going is then safe, as it would be on the road. (Not at
    * lights: a red one is waited at whoever has gone.)
    */
+  /**
+   * Stood at its line after waiting for a road user, the decision to go comes as soon as that road user is clear of
+   * the car's way (its back CLEARED_BY past it) and no other of the challenge's road users is due within CLEAR_GAP,
+   * not once it has gone on to where the picture has it (it is put there as the view cuts to the decision): the car
+   * stood there 6 to 9 s, a reviewer found it slow (Bredbury 1, Brentwood 1).
+   */
+  private clearedEarly(c:ChallengeDef,stage:string):boolean{
+    const place=c.place[stage],st=c.stages.find(x=>x.id===stage);
+    if(!place?.when||place.pause.kind!=='stop'||place.lights||st?.safe!=='go')return false;
+    const actor=place.when.actor;
+    const waited=c.stages.some(w=>w.safe==='wait'&&c.place[w.id]?.when?.actor===actor&&(w.next.wait===stage||w.next.go===stage));
+    if(!waited)return false;
+    const x=this.scene.actor(actor);
+    if(!x?.started)return false;
+    const s=this.carS(),ahead=samples(this.path,s,s+GONE_AHEAD);
+    if(x.present!==false&&metresToMeet(ahead,x.path,Math.max(0,x.travelled-CLEARED_BY))!==null)return false;
+    for(const o of c.starts){
+      if(o.actor===actor)continue;
+      const def=this.route.actors.find(a=>a.id===o.actor),a=this.scene.actor(o.actor);
+      if(!def||def.yields||!a||a.present===false)continue;
+      if(!a.started)return false;
+      const m=metresToMeet(ahead,a.path,Math.max(0,a.travelled-CLEARED_BY));
+      if(m!==null&&gapSeconds(m,Math.max(a.speed??0,def.speed*.5))<CLEAR_GAP)return false;
+    }
+    return true;
+  }
+
   private gone(c:ChallengeDef,stage:string):boolean{
     const st=c.stages.find(x=>x.id===stage),place=c.place[stage];
     if(st?.safe!=='wait'||!place?.when||place.lights)return false;

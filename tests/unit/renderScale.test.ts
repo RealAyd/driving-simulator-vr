@@ -45,3 +45,10 @@ it('sharper than where it started, it steps back at a little under 60 frames a s
   // At the start's level, 48 is kept (stepping coarser is for a halved frame rate).
   expect(run(s,10,48)).toBe(2);
 });
+
+it('capped at 30 frames a second, a phone keeping up at 30 is sharpened, and one well under it is not',()=>{
+  const s=new AdaptiveScale(1.5,2.5,{cap:30});
+  expect(run(s,7,30)).toBe(1.25);
+  expect(run(s,3.5,20)).toBe(1.5);
+  expect(run(new AdaptiveScale(1.5,2.5,{cap:30}),7,25)).toBe(1.5);
+});
