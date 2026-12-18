@@ -30,6 +30,13 @@ export interface ExaminerListener{
   manoeuvreDone?(kind:ManoeuvreKind,faults:readonly ManoeuvreFault[],notes:readonly string[]):void;
 }
 
+/** Preview and examiner must make the same choice on roads with few turns. */
+export function planMock(net:RoadNetwork,pos:RoadPos,length:number,seed:number):Route{
+  const route=net.plan(pos,length,seed);
+  return route.steps.length<length/600
+    ?net.planFor(pos,length,seed,r=>r.steps.length+r.length/length,8):route;
+}
+
 export const TELL_ME_INTRO='Before we start, I\'m going to ask you a vehicle safety question.';
 export const BRIEFING='This is your mock driving test. Please follow the road ahead, unless traffic signs direct you otherwise or I ask you to turn. I\'ll give you directions in good time. Move off when you\'re ready.';
 export const PULL_UP='Please pull up on the left at the next safe and convenient place.';
@@ -107,11 +114,7 @@ export class Examiner implements SimModule{
     const l=this.learner();
     const pos=this.net.locate(l.x,l.z,l.heading);
     if(!pos)return false;
-    let route=this.options.planner?this.options.planner(pos,length,seed):this.net.plan(pos,length,seed);
-    // Hardly a direction in it (a long road with few turns that lead anywhere, out of town): of a few routes, the
-    // one with the most directions (a test is about following them).
-    if(!this.options.planner&&route.steps.length<length/600)
-      route=this.net.planFor(pos,length,seed,r=>r.steps.length+r.length/length,8);
+    const route=this.options.planner?this.options.planner(pos,length,seed):planMock(this.net,pos,length,seed);
     this.steps=route.steps;this.legs=route.legs;
     this.index=0;this.toldAhead=-1;this.spoken=false;this.near=false;this.offRoute=0;this.closest=Infinity;
     this.options.onPlan?.();
