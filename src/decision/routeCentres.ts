@@ -18,7 +18,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   tilbury:'Tilbury',wolverhampton:'Wolverhampton',
   knaresborough:'Knaresborough','norris-green-liverpool':'Norris Green (Liverpool)','birmingham-kingstanding':'Birmingham (Kingstanding)',
   'bristol-avonmouth':'Bristol (Avonmouth)','bredbury-manchester':'Bredbury (Manchester)',
-  'clacton-on-sea':'Clacton-on-Sea',swindon:'Swindon'
+  'clacton-on-sea':'Clacton-on-Sea',swindon:'Swindon',guildford:'Guildford'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

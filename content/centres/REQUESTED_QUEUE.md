@@ -44,7 +44,7 @@ Added 16 December: Birmingham (Kingstanding), a Premium request (route 1 first).
 | 9 | Kings Lynn | 1 | 0 | 8 | 7405 | built (13 December) |
 | 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | building (11 December) |
 | 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | built (13 December) |
-| 12 | Guildford | 2 | 0 | 7 | 5032 | building (11 December) |
+| 12 | Guildford | 2 | 0 | 7 | 5032 | built (18 December 2026), route 1 (the owner's go-ahead); route 2 later |
 | 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
 | 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |

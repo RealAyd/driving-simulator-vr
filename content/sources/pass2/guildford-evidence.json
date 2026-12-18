@@ -1,0 +1,637 @@
+{
+ "centre": "Guildford",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.2594,
+  "lon": -0.56488
+ },
+ "address_checked": "2026-12-18",
+ "address": "Guildford Driving Test Centre, Slyfield Industrial Estate, off Moorfield Road, Guildford GU1 1SA",
+ "address_note": "gov.uk could not be opened from this machine (to recheck on the gov.uk centre finder). The postcode is DVSA's (content/centres/test-centres.json, 5,032 tests). OpenStreetMap has the test station (node 939298476, \"VOSA Test Station, Guildford\") at the given position, on a loop reached from Moorfield Road by one unnamed road. No move is known (pass 1, 15 November 2026); both lists leave and return by Moorfield Road, which fits this site.",
+ "searches": [
+  "pass 1: \"Guildford driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)"
+ ],
+ "not_used": [
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Surrey/Guildford",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/guildford/mock-driving-test",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/guildford",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/surrey/guildford",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://dodrive.uk/driving-test-centres/guildford/",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://payhip.com/b/MZhct",
+   "why": "paid route list"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/guildford-driving-test-routes.html",
+   "published": "undated (says the routes may have changed since DVSA stopped publishing them)",
+   "read_on": "2026-12-18",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Austen Road",
+    "Bellfields Road",
+    "Blackhorse Road",
+    "Blanchards Hill",
+    "Boxgrove Avenue",
+    "Boxgrove Road",
+    "Burdenshot Road",
+    "Chertsey Street",
+    "Clay Lane",
+    "Enscombe Drive",
+    "Epsom Road",
+    "Farm Road",
+    "Goose Rye Road",
+    "Grange Road",
+    "Guildford Road",
+    "High Street",
+    "Hook Heath Road",
+    "Hook Hill Lane",
+    "Jacobs Well Road",
+    "London Road",
+    "Maple Grove",
+    "Merrow Lane",
+    "Moorfield Road",
+    "New Inn Lane",
+    "New Lane",
+    "North Street",
+    "Old Woking Road",
+    "Park Lane",
+    "Perry Hill",
+    "Prey Heath Road",
+    "Queenhythe Road",
+    "Riverside",
+    "Salt Box Road",
+    "Saunders Lane",
+    "Shere Road",
+    "Smarts Heath Lane",
+    "Smarts Heath Road",
+    "St Omer Road",
+    "Stoke Road",
+    "Stoughton Road",
+    "Sutton Green Road",
+    "Tangier Road",
+    "Trodds Lane",
+    "Warren Road",
+    "Waterden Road",
+    "Westfield Road",
+    "Whitmoor Lane",
+    "Woking Road",
+    "Woodlands Road",
+    "York Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "route app page (rhubarb-whale-39k8.squarespace.com)",
+   "url": "https://rhubarb-whale-39k8.squarespace.com/guildford-driving-test-routes",
+   "published": "undated; the first ten directions of three routes shown free",
+   "read_on": "2026-12-18",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Bellfields Road",
+    "Clandon Road",
+    "Clay Lane",
+    "Epsom Road",
+    "Holly Lane",
+    "Jacobs Well Road",
+    "London Road",
+    "Moorfield Road",
+    "Salt Box Road",
+    "Stoke Road",
+    "The Street",
+    "Woking Road",
+    "Worplesdon Road"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Austen Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.23723,
+    "lon": -0.55825,
+    "osm": "way/3979114"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bellfields Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.25352,
+    "lon": -0.57106,
+    "osm": "way/13982719"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Boxgrove Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.24999,
+    "lon": -0.55062,
+    "osm": "way/23218412"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Boxgrove Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.24853,
+    "lon": -0.55315,
+    "osm": "way/4522432"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chertsey Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.23772,
+    "lon": -0.57064,
+    "osm": "way/4641666"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Clay Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.26799,
+    "lon": -0.56525,
+    "osm": "way/627011555"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.23709,
+    "lon": -0.56816,
+    "osm": "way/61421907"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Holly Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.2682,
+    "lon": -0.61508,
+    "osm": "way/526877083"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hook Heath Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.30214,
+    "lon": -0.58868,
+    "osm": "way/24629012"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Jacobs Well Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.26464,
+    "lon": -0.57077,
+    "osm": "way/338547744"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.254,
+    "lon": -0.55042,
+    "osm": "way/691214677"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Maple Grove",
+   "kind": "road",
+   "map": {
+    "lat": 51.25184,
+    "lon": -0.57253,
+    "osm": "way/13978994"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Merrow Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.26169,
+    "lon": -0.53562,
+    "osm": "way/75763886"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Moorfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.26078,
+    "lon": -0.56574,
+    "osm": "way/13979716"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Leaving and returning road: every route on both lists leaves by the test centre's way out on to Moorfield Road and the Woking Road lights."
+  },
+  {
+   "name": "New Inn Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.25806,
+    "lon": -0.54245,
+    "osm": "way/61421911"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "New Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.29259,
+    "lon": -0.56104,
+    "osm": "way/338549655"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "North Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.237,
+    "lon": -0.57124,
+    "osm": "way/790619242"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Woking Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.30521,
+    "lon": -0.53665,
+    "osm": "way/194085352"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queenhythe Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.26605,
+    "lon": -0.57017,
+    "osm": "way/905183476"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Riverside",
+   "kind": "road",
+   "map": {
+    "lat": 51.25086,
+    "lon": -0.57149,
+    "osm": "way/13978997"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Salt Box Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.26731,
+    "lon": -0.57636,
+    "osm": "way/626997543"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Smarts Heath Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.29234,
+    "lon": -0.59098,
+    "osm": "way/150387601"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Smarts Heath Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.29396,
+    "lon": -0.59087,
+    "osm": "way/148446750"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stoke Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.24779,
+    "lon": -0.5713,
+    "osm": "way/47481098"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Stoughton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.25274,
+    "lon": -0.57232,
+    "osm": "way/52304950"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sutton Green Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.27822,
+    "lon": -0.56216,
+    "osm": "way/14825225"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Warren Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.23624,
+    "lon": -0.55114,
+    "osm": "way/2429798"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Waterden Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.23894,
+    "lon": -0.56233,
+    "osm": "way/154574526"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.26201,
+    "lon": -0.56295,
+    "osm": "way/315262541"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woking Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.25868,
+    "lon": -0.57307,
+    "osm": "way/892837617"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Woodlands Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.26051,
+    "lon": -0.57091,
+    "osm": "way/13979710"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Worplesdon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.25994,
+    "lon": -0.59518,
+    "osm": "way/4493402"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "York Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.23989,
+    "lon": -0.56784,
+    "osm": "way/69890800"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Test centre way out on to Moorfield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.26061,
+    "lon": -0.56527,
+    "osm": "way/13979999"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Both lists start by turning left out of the test centre on to Moorfield Road."
+  },
+  {
+   "name": "Moorfield Road / Woking Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.26205,
+    "lon": -0.5732,
+    "osm": "node/132439390"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named as traffic lights on every route of s1 (out and back); s2 has the junction but not the lights."
+  },
+  {
+   "name": "Woodlands Road roundabout (A320 Woking Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.26118,
+    "lon": -0.57336,
+    "osm": "way/153153386"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "s1 returns by \"Woodlands Rd roundabout right, A320 Woking Rd T/L right\"; s2 leaves by \"Woking Rd, follow to roundabout, 2nd exit\": the same roundabout, the first on Woking Road south of the lights."
+  }
+ ],
+ "unmatched": [
+  "Blackhorse Road",
+  "Blanchards Hill",
+  "Burdenshot Road",
+  "Clandon Road",
+  "Enscombe Drive",
+  "Epsom Road",
+  "Farm Road",
+  "Goose Rye Road",
+  "Grange Road",
+  "Guildford Road",
+  "Hook Hill Lane",
+  "Park Lane",
+  "Perry Hill",
+  "Prey Heath Road",
+  "Saunders Lane",
+  "Shere Road",
+  "St Omer Road",
+  "Tangier Road",
+  "The Street",
+  "Trodds Lane",
+  "Whitmoor Lane"
+ ],
+ "summary": "8 confirmed and 25 likely roads, plus 2 confirmed and 1 likely junctions. An undated four-route list (s1) and the free part of a route app's page (s2, three routes) are separate; both leave by Moorfield Road and Woking Road, so those are confirmed, with Jacobs Well Road, Clay Lane, Salt Box Road, Bellfields Road, Stoke Road, London Road and Epsom Road. Two routes meeting the overlap rule look possible: the Moorfield Road lights, the Woodlands Road roundabout and Woking Road north and south of it."
+}

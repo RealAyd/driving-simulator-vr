@@ -1226,5 +1226,15 @@
    "warren-farm-lights",
    "birdbrook-roundabout"
   ]
+ },
+ "guildford-1": {
+  "share": 0.73,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "moorfield-lights",
+   "woking-roundabout",
+   "test-centre-turn"
+  ]
  }
 }
