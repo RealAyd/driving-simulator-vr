@@ -56,7 +56,8 @@ import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
 import {Instructor} from '../lessons/instructor';
 import {DIFFICULTIES,savedDifficulty,saveDifficulty,type Difficulty} from './difficulty';
 import type {ExaminerListener} from '../test/examiner';
-import {Examiner} from '../test/examiner';
+import {setupIllustrations} from '../ui/routeIllustration';
+import {Examiner,planMock} from '../test/examiner';
 import {ExaminerVoice} from '../test/voice';
 import {MockTestAssessor} from '../assessment/mockTest';
 import goodmayesMockTestJson from '../../content/scenarios/goodmayes-mock-test.json';
@@ -732,6 +733,9 @@ export async function boot():Promise<void>{
   // The original hands and arms are drawn; `?driver=1` tries a people model's arms reaching them instead (experimental).
   let driverBody:DriverBody|null=null;
   // ?routeSeed=N: the same mock test route every time (tests, or to drive a route again); otherwise a new one each test.
+  const illustrations=setupIllustrations(byId('drive-map'));
+  let mockPreview:{scenario:Scenario;seed:number}|null=null;
+  let stagedPath:{route:DecisionRoute;location:typeof place;path:NonNullable<ReturnType<typeof decisionPath>>}|null=null;
   const routeSeed=Number(new URLSearchParams(location.search).get('routeSeed'))||null;
   if(new URLSearchParams(location.search).get('driver')==='1')
     void DriverBody.load(scene,cockpit.root,head.seat.eye,...(new URLSearchParams(location.search).get('driverModel')?[`assets/models/people/${new URLSearchParams(location.search).get('driverModel')}.glb`]:[])).then(d=>{driverBody=d;if(d)cockpit.hideSimpleArms()});
@@ -995,7 +999,8 @@ export async function boot():Promise<void>{
     // after a wrong turn.
     let routeAssist:SteeringAssist|null=null;
     // The route and the vehicle safety questions come from one number (?routeSeed= repeats them).
-    const testSeed=routeSeed??Math.floor(Math.random()*1e9);
+    const testSeed=mockPreview&&mockPreview.scenario===scenario?mockPreview.seed:routeSeed??Math.floor(Math.random()*1e9);
+    mockPreview=null;
     const net=new RoadNetwork(place);
     const instructor=lesson?new Instructor({location:place,lesson,events,now:()=>clock.time,
       learner:()=>({x:vehicle.state.position.x,z:vehicle.state.position.z,heading:vehicle.state.heading,speed:Math.abs(vehicle.state.speed),indicator:vehicle.indicators.state}),
@@ -2181,12 +2186,16 @@ export async function boot():Promise<void>{
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-drive-mode]'))b.addEventListener('click',()=>{
     const mode=b.dataset.driveMode as typeof driveMode;
     // Mock tests and Free drive open Drive at the learner's test centre once there is one (the places the first time).
-    if((mode==='test'||mode==='free')&&!sceneAsked&&savedCentre()){elsewhereMode=mode;showTab('drive');return}
+    if((mode==='test'||mode==='free')&&!sceneAsked&&savedCentre()){elsewhereMode=mode;showTab('drive');if(mode==='test')void driveAtCentre(mode);return}
     showHome(mode);
     if(sceneAsked&&/^[a-z0-9-]+$/.test(sceneAsked))void openArea({label:'',lat:0,lon:0,scene:sceneAsked,testCentre:true});
   });
   byId('place-back').addEventListener('click',()=>showHome(null));
-  document.querySelector<HTMLButtonElement>('[data-scenarios]')!.addEventListener('click',()=>showHome('test',true));
+  document.querySelector<HTMLButtonElement>('[data-scenarios]')!.addEventListener('click',()=>{
+    const route=homeRoutes()[0];
+    if(route){showTab('drive');void openRoute(route)}
+    else showHome('test',true);
+  });
   // The tab bar: Home (the owner's home screen with Next up), Learn (the lessons and drills), Drive (Scenarios, mock
   // tests and free drives) and Me (the account, passes and settings). The cards on Home open the same places.
   type Tab='home'|'learn'|'drive'|'me';
@@ -2285,6 +2294,18 @@ export async function boot():Promise<void>{
   guideToggle.addEventListener('change',()=>{showGuide=guideToggle.checked});
   /** A place being built behind the loading screen (Start waits for it). */
   let placeLoading:Promise<void>|null=null;
+  const previewMock=(scenario:Scenario)=>{
+    if(scenario.rubricId!=='mock-test'||scenario.locationId!==place.id)return;
+    void illustrations.show('Planned mock test route at '+place.name,()=>{
+      const net=new RoadNetwork(place);
+      const {position,heading}=vehicle.state;
+      const pos=net.locate(position.x,position.z,heading);
+      const seed=routeSeed??Math.floor(Math.random()*1e9);
+      mockPreview={scenario,seed};
+      const plan=pos&&planMock(net,pos,DIFFICULTIES[difficulty].mockMetres,seed);
+      return {path:plan?routeLanePath(plan.legs,kerbCars,drivingView(place).junctions,onCarriageway):null,roads:place.roads};
+    });
+  };
   const preview=async(scenario:Scenario)=>{
     // A different place: its streets, buildings and traffic are built now (a few seconds).
     // Real streets take seconds: built in stages behind the loading screen. Small practice streets: at once.
@@ -2298,6 +2319,7 @@ export async function boot():Promise<void>{
     vehicle.setSpawn(scenario.start?{position:{x:scenario.start.position.x,y:0,z:scenario.start.position.z},heading:degToRad(scenario.start.headingDeg)}:spawnOf(place));
     vehicle.reset();
     head.recentre();
+    if(chosen?.scenario===scenario.id)previewMock(scenario);
   };
   // Difficulty: three levels on the home screen.
   const showDifficulty=()=>{
@@ -2305,6 +2327,7 @@ export async function boot():Promise<void>{
   };
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-difficulty]'))b.addEventListener('click',()=>{
     difficulty=b.dataset['difficulty'] as Difficulty;saveDifficulty(difficulty);showDifficulty();
+    if(chosen&&!byId('exercise-detail').hidden)previewMock(scenarios.get(chosen.scenario)!);
   });
   showDifficulty();
   /** Lessons: the place's lessons are listed first; choosing one shows its briefing, and Start begins it. */
@@ -2334,6 +2357,7 @@ export async function boot():Promise<void>{
   /** Each built place's origin on the Earth: scene metres are measured from it. */
   const placeOrigin=new Map<string,Geo>();
   const showExercise=(key:string|null)=>{
+    illustrations.reset();mockPreview=null;stagedPath=null;
     shownKey=key;
     const entry=key?EXERCISES[key]!:null;
     chosen=entry&&driveMode==='test'&&entry.test?{scenario:entry.test}:entry&&driveMode==='lesson'&&entry.lesson?{scenario:entry.lesson}:entry;
@@ -2469,9 +2493,14 @@ export async function boot():Promise<void>{
       driveRow('Free drive','Nothing marked','#60a5fa',DRIVE_ICON.free,()=>void driveAtCentre('free')),
       driveRow('Manoeuvres','Bay parking, parallel parking, pulling up on the right, emergency stop','#f472b6',DRIVE_ICON.park,()=>{
         byId('drive-pane').hidden=true;showChapter(manoeuvres,'drive')}),
-      ...routes.map(r=>driveRow(r.title,'Real test route: stop and choose what to do','#10b981',DRIVE_ICON.route,()=>void openRoute(r))),
-      driveRow('Test Route Scenarios',`Real test routes: stop and choose what to do. ${DECISION_ROUTES.length} routes, ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
+      ...routes.map(r=>{
+        const button=driveRow(r.title,'Practice route: stop and choose what to do','#10b981',DRIVE_ICON.route,()=>void openRoute(r));
+        button.dataset.mapRoute=r.id;
+        return button;
+      }),
+      driveRow('Test Route Scenarios',`Practice routes: stop and choose what to do. ${DECISION_ROUTES.length} routes, ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
         byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true)}));
+    illustrations.watch();
     byId('drive-more').replaceChildren(
       driveRow('Goodmayes','Ready now','#a3e635',DRIVE_ICON.place,()=>{driveMode='free';showExercise('goodmayes');byId('exercise-back').textContent='← Drive'}),
       driveRow('Somewhere else','Any town, postcode or test centre','#94a3b8',DRIVE_ICON.place,()=>{byId('drive-pane').hidden=true;showHome(elsewhereMode)}));
@@ -2479,7 +2508,7 @@ export async function boot():Promise<void>{
   const showPicker=()=>{byId('drive-home').hidden=true;byId('drive-picker').hidden=false;byId('exercise-list').scrollIntoView({block:'start'})};
   const keepCentre=(r:import('../generator/area').AreaRequest)=>{
     try{localStorage.setItem(CENTRE_KEY,JSON.stringify(r))}catch{/* this visit only */}
-    renderDrive();
+    renderDrive();renderDashboard();
     const then=afterPick;afterPick=null;
     if(then)void driveAtCentreOf(r,then);
   };
@@ -2568,7 +2597,35 @@ export async function boot():Promise<void>{
     const item=w&&CHAPTERS.flatMap(c=>c.items).find(i=>i.kind==='drill'&&i.exercise===w.exercise);
     return item?{item,runs:cleanRuns(w.exercise)}:null;
   };
+  const lastPreview=new Map<string,string>();
+  function homeRoutes(){
+    const c=savedCentre();
+    if(!c)return [];
+    const name=centreName(c),last=lastPreview.get(name);
+    const matches=DECISION_ROUTES.filter(r=>routeCentre(r.id)===name);
+    return matches.sort((a,b)=>Number(b.id===last)-Number(a.id===last));
+  }
+  function renderDashboard(){
+    const c=savedCentre(),routes=homeRoutes(),first=routes[0];
+    const centre=byId('home-centre');
+    centre.querySelector('b')!.textContent=c?centreName(c):'Choose your test centre';
+    centre.querySelector('small')!.textContent=c?'Change':'Choose';
+    const card=document.querySelector<HTMLButtonElement>('#home-main [data-scenarios]')!;
+    card.querySelector('small')!.textContent=first?.title??(c?'Browse routes at other centres':'Browse all practice routes');
+    if(card.dataset.mapRoute!==first?.id){
+      card.querySelector('canvas')?.remove();
+      if(first)card.dataset.mapRoute=first.id;
+      else delete card.dataset.mapRoute;
+    }
+    const all=byId('home-routes');
+    all.hidden=routes.length<2;
+    all.textContent='All '+routes.length+' routes →';
+    illustrations.watch();
+  }
+  byId('home-centre').addEventListener('click',()=>{showTab('drive');afterPick=null;showPicker()});
+  byId('home-routes').addEventListener('click',()=>showTab('drive'));
   function showNextUp(){
+    renderDashboard();
     const weak=weakDrill(),next=weak??nextToLearn(isDone);
     byId('next-up').hidden=false;
     byId('next-up').classList.toggle('weak',!!weak);
@@ -2636,18 +2693,6 @@ export async function boot():Promise<void>{
       },5000);
     }
   }
-  // The numbers under the sub-line: one at a time, sliding on every 4 s (not while the page is hidden).
-  {
-    const slider=byId('proof-slider'),track=slider.querySelector<HTMLElement>('.proof-track')!,dots=[...slider.querySelectorAll<HTMLElement>('.proof-dots i')];
-    let at=0;
-    setInterval(()=>{
-      if(document.hidden||!track.children.length)return;
-      at=(at+1)%track.children.length;
-      track.style.transform=`translateX(${-100*at}%)`;
-      dots.forEach((d,i)=>d.classList.toggle('on',i===at));
-    },4000);
-  }
-
   // ---- Upright phone during a drive: ask for landscape, and hold the drive still until then ----
   let heldForRotate=false;
   const checkRotate=()=>{
@@ -2741,6 +2786,7 @@ export async function boot():Promise<void>{
 
   const start=(scenarioId:string,options:{familiarisation?:boolean}={})=>{
     if(session.state!=='ready')return;
+    illustrations.reset();
     runtime?.dispose();
     // (Nothing left over from a decision test left mid-decision: its panel and its picture.)
     clearDecisionPanel();
@@ -2749,7 +2795,8 @@ export async function boot():Promise<void>{
     // A decision test on this place: the way it drives is planned first (the steering assistance and the off-route
     // check follow it).
     const asked=decisionAsked&&scenario.locationId===decisionLocation?decisionAsked:null;
-    const path=asked?decisionPath(place,asked,[...kerbCars,...furniture]):null;
+    const path=asked?(stagedPath?.route===asked&&stagedPath.location===place?stagedPath.path:decisionPath(place,asked,[...kerbCars,...furniture])):null;
+    stagedPath=null;
     if(asked)decisionJunctions=junctionDiscs(place);
     runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
     // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
@@ -3376,7 +3423,16 @@ export async function boot():Promise<void>{
     const id=await openArea({label:'',lat:0,lon:0,scene:route.scene,testCentre:true,
       stage:{actors:actorDefs(route),lived:true,blocks:routeBlocks(route),title:route.title,briefing:route.briefing,start:{position:{x:route.start.x,z:route.start.z},headingDeg:route.start.headingDeg}}});
     // (The start button as the Driving Practice app words it.)
+    if(id&&id===place.id){
+      const name=routeCentre(route.id);
+      if(name){lastPreview.set(name,route.id);renderDashboard()}
+    }
     if(id){decisionAsked=route;decisionLocation=id;byId('start-practice').textContent="I'm ready - Start";byId('exercise-back').textContent='← All scenarios'}
+    if(id&&id===place.id)void illustrations.show(route.title,()=>{
+      const path=decisionPath(place,route,[...kerbCars,...furniture]);
+      if(path)stagedPath={route,location:place,path};
+      return {path,roads:place.roads};
+    });
     showStartFrom(id?route:null);showEvidence(id?route:null);
     if(id&&tilesWanted)void startBackdrop(route);
   };
