@@ -105,6 +105,8 @@ const CLEARED_BY=8;
 const CLEAR_GAP=6;
 /** The furthest (metres) one is put on to its point then. */
 const CLEAR_JUMP=30;
+/** Room kept (metres) from background traffic on the stretch it is put along. */
+const JUMP_ROOM=8;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
 /** The car's front is this far ahead of its middle (metres). */
@@ -706,7 +708,11 @@ export class DecisionRunner{
       // (On the move, within MARK_NEAR of it will do: paced to meet the car, a road user eased to a walk may be a step
       // behind it as the car reaches its point, and the moment would come late, the car already braking for the line.)
       // (Clear of the car's way already: put on to where the picture has it as the view cuts to the decision.)
-      if(x?.startFrom&&x.started&&x.travelled<mark&&mark-x.travelled<=CLEAR_JUMP&&this.clearedEarly(c,this.stage))x.startFrom(mark);
+      // (Not through or on to background traffic on that stretch.)
+      if(x?.startFrom&&x.started&&x.travelled<mark&&mark-x.travelled<=CLEAR_JUMP&&this.clearedEarly(c,this.stage)){
+        const over=samples(x.path,x.travelled,mark+JUMP_ROOM),traffic=this.scene.traffic?.()??[];
+        if(!traffic.some(q=>over.some(p=>Math.hypot(q.x-p.x,q.z-p.z)<JUMP_ROOM)))x.startFrom(mark);
+      }
       if(x&&!(x.started&&x.travelled>=mark-(pause.kind==='moving'?MARK_NEAR:0))){
         // (The car waits at its line for a road user stood still on its way, whatever holds it: after WAIT_GIVE_UP
         // it is put at its point, so the moment comes as depicted rather than the test standing for good.)
