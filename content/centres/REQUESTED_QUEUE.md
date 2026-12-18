@@ -42,7 +42,7 @@ Added 16 December: Birmingham (Kingstanding), a Premium request (route 1 first).
 | 7 | Aylesbury | 1 | 1 | 4 | 5864 | built (11 December 2026) |
 | 8 | Chichester | 1 | 0 | 9 | 5295 | built (12 December) |
 | 9 | Kings Lynn | 1 | 0 | 8 | 7405 | built (13 December) |
-| 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | building (11 December) |
+| 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | built (18 December 2026), route 1 (the owner's go-ahead), beside the bundled free drive; route 2 later |
 | 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | built (13 December) |
 | 12 | Guildford | 2 | 0 | 7 | 5032 | built (18 December 2026), route 1 (the owner's go-ahead); route 2 later |
 | 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |

@@ -210,7 +210,7 @@ describe('turn buttons',()=>{
       'wolverhampton-2:walton-lights','wolverhampton-2:birmingham-new-road-crossing',
       'knaresborough-1:grimbald-bridge-lights','knaresborough-2:king-james-crossing','knaresborough-2:chain-lane-mini',
       'norris-green-liverpool-1:townsend-crossroads','norris-green-liverpool-2:townsend-crossroads','norris-green-liverpool-2:broadway-roundabout',
-      'norris-green-liverpool-2:lorenzo-lights','birmingham-kingstanding-1:dyas-crossing','guildford-1:woking-roundabout']);
+      'norris-green-liverpool-2:lorenzo-lights','birmingham-kingstanding-1:dyas-crossing','guildford-1:woking-roundabout','goodmayes-london-1:high-road-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
