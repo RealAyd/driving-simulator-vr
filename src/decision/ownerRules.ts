@@ -1,5 +1,6 @@
 import {assessStage,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute} from './route';
+import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
 
 /**
  * The owner's rules for how a decision is asked, applied to every route (tests/unit/decision.test.ts walks them all):
@@ -16,9 +17,27 @@ import type {ChallengeDef,DecisionRoute} from './route';
  *   (the owner, 16 December 2026). From the left kerb: interior mirror, left mirror, left blind spot, right blind spot,
  *   right mirror; from the right, the other way round. Missing one before going, or taking them out of order, is a
  *   minor fault.
+ * - Pulling up: stopping past or at a junction is asked only where the car passes a side road on the left on its way
+ *   to the stop (the owner, 18 December 2026: Bredbury 1, Stockport Road East, has none).
  */
 export function withOwnerRules(route:DecisionRoute):DecisionRoute{
-  return {...route,challenges:route.challenges.map(c=>automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(redLightStop(c)))))))};
+  return {...route,challenges:route.challenges.map(c=>noJunctionToStopBy(route.id,automatic(moveOffAllRound(bothSides(noPositioning(lightsWording(redLightStop(c))))))))};
+}
+
+/** A pull-up with no side road on the left on the way to the stop: no choice of stopping past or at "the junction". */
+function noJunctionToStopBy(routeId:string,c:ChallengeDef):ChallengeDef{
+  if(PULL_UP_JUNCTIONS.has(`${routeId}/${c.id}`)||!c.stages.some(st=>st.buttons.some(b=>PLACE_ACTIONS.includes(b))))return c;
+  const keep=(a:string)=>!PLACE_ACTIONS.includes(a);
+  const rule=(r:StageRule):StageRule|null=>{
+    if('action' in r&&!keep(r.action))return null;
+    if(r.kind==='before'){const needs=r.needs.filter(keep);return needs.length?{...r,needs}:null}
+    if(r.kind==='required'){const anyOf=r.anyOf.filter(keep);return anyOf.length?{...r,anyOf}:null}
+    return r;
+  };
+  return {...c,stages:c.stages.map(st=>({...st,buttons:st.buttons.filter(keep),
+    ...st.neutral?{neutral:st.neutral.filter(keep)}:{},
+    rules:st.rules.map(rule).filter((r):r is StageRule=>!!r),
+    accepted:st.accepted.map(seq=>seq.filter(keep)).filter((seq,i,all)=>all.findIndex(x=>x.join()===seq.join())===i)}))};
 }
 
 /**

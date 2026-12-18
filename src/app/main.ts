@@ -411,7 +411,7 @@ export async function boot():Promise<void>{
   function* locationStages(id:string):Generator<[number,string]>{
     if(place.id===id)return;
     yield [3,'Clearing away the last place'];
-    scenery=[];streets=null;
+    scenery=[];streets=null;placedAt=null;
     // (Gone until the new place's sun has its own: frames are still drawn while the place is built.)
     shadows?.dispose();shadows=null;
     backdrop?.dispose();backdrop=null;
@@ -469,6 +469,11 @@ export async function boot():Promise<void>{
    * ran a phone's browser out of memory): updated as the car moves. Empty for a small area (all built at once).
    */
   let scenery:Array<{update(x:number,z:number,until?:number):number;readonly timing:{cells:number;ms:number;slowestStep:number}}>=[];
+  /** A large area's roads, houses and parked cars round where the car has just been put, built at once (not a few
+   * milliseconds a frame: a drive begun part-way along a route would otherwise start among empty streets). */
+  const buildNear=(p:{x:number;z:number})=>{placedAt={x:p.x,z:p.z};for(const s of scenery)s.update(p.x,p.z,Infinity)};
+  /** Where the car was last put in this place (before a drive begins, its scenery is kept round there). */
+  let placedAt:{x:number;z:number}|null=null;
   /** The houses and shops (and their sections, built near the car only in a large area). */
   let streets:BuiltStreetscape|null=null;
   /** Shows the signs on buildings whose section is built (shop names never hang where no building is drawn). */
@@ -1223,6 +1228,7 @@ export async function boot():Promise<void>{
     // Calibrated on the exercise screen, or else where the phone is held as the drive begins.
     if(steeringMode==='tilt'&&tilt.receiving&&!tilt.calibrated)tilt.calibrate();
     if(decision&&runtime?.scenario.id===decision.scenarioId)beginDecision();
+    buildNear(vehicle.state.position);
     // A bay park: from above and behind the car, the bays round it in view (as an instructor shows it).
     if(bayDrill())raisedView();
     // Watch: asked for on the briefing, this attempt is the sim's own model bay park.
@@ -2741,7 +2747,9 @@ export async function boot():Promise<void>{
     const path=asked?decisionPath(place,asked,[...kerbCars,...furniture]):null;
     if(asked)decisionJunctions=junctionDiscs(place);
     runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
-    const driven=asked&&withPassedTraffic(asked,Math.random,path);
+    // (?passed=0 or 1: the traffic waited for always still to come, or always gone by; tests pin it.)
+    const passed=new URLSearchParams(location.search).get('passed');
+    const driven=asked&&withPassedTraffic(asked,passed==='0'?()=>1:passed==='1'?()=>0:Math.random,path);
     decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)
@@ -3307,6 +3315,7 @@ export async function boot():Promise<void>{
       if(decision&&session.state==='running'&&decision.runner.skipPose()){
         vehicle.setSpawn({position:{x:p.x,y:0,z:p.z},heading:p.heading});
         vehicle.reset();
+        buildNear(p);
         decision.runner.skipped();
         runtime?.traffic?.reset();
         driveView();
@@ -3651,7 +3660,7 @@ export async function boot():Promise<void>{
       // (Building keeps a share of each frame's time: at a low frame rate a fixed few milliseconds a frame builds too
       // little a second, and the car outruns its road and houses.)
       const begun=session.state==='running'||session.state==='paused';
-      const at=begun?vehicle.state.position:spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(STREAM_MS,engine.getDeltaTime()*.3));
+      const at=begun?vehicle.state.position:placedAt??spawnOf(place).position,until=performance.now()+Math.min(60,Math.max(STREAM_MS,engine.getDeltaTime()*.3));
       for(const s of scenery)s.update(at.x,at.z,until);
       showBuildingSigns();
     }

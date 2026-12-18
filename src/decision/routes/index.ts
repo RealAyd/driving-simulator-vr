@@ -133,8 +133,8 @@ import {SWINDON_ROUTE_1} from './swindonRoute1';
 import {SWINDON_ROUTE_2} from './swindonRoute2';
 import {BIRMINGHAM_KINGSTANDING_ROUTE_1} from './birminghamKingstandingRoute1';
 
-/** The decision mock test routes, as offered on the home screen. */
-export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
+/** The routes as written, before the owner's rules (tools that read what was authored). */
+export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
   CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,CHELMSFORD_ROUTE_3,CHELMSFORD_ROUTE_4,
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,
   MORDEN_ROUTE_1,MORDEN_ROUTE_2,
@@ -189,4 +189,6 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   NORRIS_GREEN_ROUTE_1,NORRIS_GREEN_ROUTE_2,
   BIRMINGHAM_KINGSTANDING_ROUTE_1,
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
-  SWINDON_ROUTE_1,SWINDON_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
+  SWINDON_ROUTE_1,SWINDON_ROUTE_2];
+/** The decision mock test routes, as offered on the home screen. */
+export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

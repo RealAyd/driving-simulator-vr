@@ -295,3 +295,22 @@ describe('a wait whose road user had already gone by when the decision came',()=
     expect(assessStage(c,st.id,st.accepted[0]!,new Map(),true).decision).toBe('wait');
   });
 });
+
+describe('pulling up: where to stop is asked only where there is a junction to stop past',()=>{
+  it('Bredbury 1, Stockport Road East, has none: mirrors, then signal left; Brentwood 1, Rose Valley, asks it first as where to stop',async()=>{
+    const {PLACE_ACTIONS,PULL_UP_JUNCTIONS}=await import('../../src/decision/pullUpJunctions');
+    const {nextStep}=await import('../../src/decision/steps');
+    const sre=DECISION_ROUTES.find(r=>r.id==='bredbury-manchester-1')!.challenges.find(c=>c.id==='sre-pull-up')!;
+    const st=sre.stages[0]!;
+    expect(st.buttons.some(b=>PLACE_ACTIONS.includes(b))).toBe(false);
+    expect(st.accepted[0]).toEqual(['mirror-interior','mirror-left','signal-left']);
+    expect(assessStage(sre,st.id,st.accepted[0]!).faults).toEqual([]);
+    const rose=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!.challenges.find(c=>c.id==='rose-valley-pull-up')!.stages[0]!;
+    expect(rose.buttons).toContain('stop-past-junction');
+    const step=nextStep(rose,['mirror-interior','mirror-left'])!;
+    expect(step.ask).toBe('Where will you stop?');
+    expect([...step.options].sort()).toEqual(['stop-at-junction','stop-past-junction']);
+    for(const r of DECISION_ROUTES)for(const c of r.challenges)if(c.stages.some(s=>s.buttons.some(b=>PLACE_ACTIONS.includes(b))))
+      expect(PULL_UP_JUNCTIONS.has(`${r.id}/${c.id}`),`${r.id}/${c.id}`).toBe(true);
+  });
+});
