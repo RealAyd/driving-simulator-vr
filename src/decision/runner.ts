@@ -99,8 +99,6 @@ const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=3
 const GAP_AHEAD=35,GAP_SHOWN=20;
 /** How much of the car's way ahead (metres) a road user it waits for must be clear of to count as gone by. */
 const GONE_AHEAD=20;
-/** A background car ahead in a moment's junction slower than this (m/s) turns off, so the car comes to it on the move. */
-const SLOW_AHEAD=4;
 /** How far past the car's way (metres) a road user waited for must be, back included, before the go decision comes early. */
 const CLEARED_BY=8;
 /** And no other road user of the challenge due at the car's way within this (seconds). */
@@ -694,13 +692,12 @@ export class DecisionRunner{
     // Coming to a moment on the move: a background car going the car's way, standing just ahead in the challenge's
     // junction (waiting there, as often for the route's own road user the moment is about, which is timed to meet the
     // car, so it would not go before the moment came): it turns off, so the car comes to the moment on the move and
-    // first in line, as depicted. (Brentwood 1, King Edward Road: the car came to it at a crawl behind one. Crawling
-    // into it counts too: Brentwood 1, Wilsons Corner, behind one at 1 to 3 m/s.)
+    // first in line, as depicted. (Brentwood 1, King Edward Road: the car came to it at a crawl behind one.)
     if(pause.kind==='moving'&&!there){
       const fx=Math.sin(car.heading),fz=-Math.cos(car.heading),to=this.s(pause.at)-s;
       if(to<LEAD_CLEAR)for(const q of this.scene.traffic?.()??[]){
         const dx=q.x-car.x,dz=q.z-car.z,along=dx*fx+dz*fz;
-        if(along>0&&along<to+25&&Math.abs(dx*fz-dz*fx)<3.5&&q.speed<SLOW_AHEAD&&Math.cos(q.heading-car.heading)>.5&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius))this.scene.retire?.(q.id);
+        if(along>0&&along<to+25&&Math.abs(dx*fz-dz*fx)<3.5&&q.speed<1&&Math.cos(q.heading-car.heading)>.5&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius))this.scene.retire?.(q.id);
       }
     }
     if(!there)return;
@@ -961,6 +958,8 @@ export class DecisionRunner{
     if(!waited)return false;
     const x=this.scene.actor(actor);
     if(!x?.started)return false;
+    // (Nor while background traffic is in the junction: the picture is kept clear of it, which takes its time.)
+    if((this.scene.traffic?.()??[]).some(q=>c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius)))return false;
     const s=this.carS(),ahead=samples(this.path,s,s+GONE_AHEAD);
     if(x.present!==false&&metresToMeet(ahead,x.path,Math.max(0,x.travelled-CLEARED_BY))!==null)return false;
     for(const o of c.starts){
