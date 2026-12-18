@@ -1,0 +1,67 @@
+[
+ {
+  "op": "move-node",
+  "id": 1658753462,
+  "lat": 51.2622926,
+  "lon": -0.5732431,
+  "why": "Woking Road at the Moorfield Road lights, southbound: the signal is mapped on the end node of its way (where the way is split at the lights), so the scene had no stop line there and the lights did not stop that approach. The way's previous node, on the same straight line 31 m back, moved to 9 m before the end, for the signal to be moved on to it (next fix)."
+ },
+ {
+  "op": "move-tags",
+  "from": 1658753452,
+  "to": 1658753462,
+  "keys": [
+   "highway",
+   "traffic_signals",
+   "traffic_signals:direction"
+  ],
+  "why": "Woking Road at the Moorfield Road lights, southbound: the signal moved 9 m back on to the node before (see the fix above), so it gets a stop line."
+ },
+ {
+  "op": "move-node",
+  "id": 1658753448,
+  "lat": 51.261856,
+  "lon": -0.5731627,
+  "why": "Woking Road at the Moorfield Road lights, northbound: as southbound, the signal is on the end node of its way. The next node along, 21 m on, moved to 9 m from the end, for the signal to be moved on to it (next fix)."
+ },
+ {
+  "op": "move-tags",
+  "from": 2514373553,
+  "to": 1658753448,
+  "keys": [
+   "highway",
+   "traffic_signals",
+   "traffic_signals:direction"
+  ],
+  "why": "Woking Road at the Moorfield Road lights, northbound: the signal moved 9 m back on to the node after (see the fix above), so it gets a stop line."
+ },
+ {
+  "op": "move-tags",
+  "from": 132439394,
+  "to": 3401343706,
+  "keys": [
+   "highway",
+   "crossing",
+   "crossing:island",
+   "crossing:markings",
+   "crossing_ref",
+   "button_operated",
+   "bicycle",
+   "kerb",
+   "tactile_paving",
+   "traffic_signals:vibration"
+  ],
+  "why": "The toucan crossing on Moorfield Road at the Woking Road lights is mapped on the node where Moorfield Road's two ways join, and the generator leaves out a crossing within 8 m of a way's end, so the lights would stand with no crossing. Moved 9 m west along Moorfield Road's own line on to the next node, so it is drawn."
+ },
+ {
+  "op": "move-tags",
+  "from": 3401343707,
+  "to": 3401343705,
+  "keys": [
+   "highway",
+   "traffic_signals",
+   "traffic_signals:direction"
+  ],
+  "why": "With the crossing moved 9 m west (fix above), the eastbound signal for it, 4 m east of the crossing's new place, moved 8 m west on to the node before, so eastbound traffic stops before the crossing."
+ }
+]

@@ -1,0 +1,884 @@
+{
+ "centre": "Goodmayes (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.5637,
+  "lon": 0.10998
+ },
+ "address_checked": "2026-12-18",
+ "address": "Goodmayes Driving Test Centre, Kildowan Road, Goodmayes, Ilford IG3 9UZ",
+ "address_note": "gov.uk could not be opened from this machine (to recheck on the gov.uk centre finder). The postcode is DVSA's (content/centres/test-centres.json, 21,961 tests). OpenStreetMap has the centre's way in off Kildowan Road (way 1149812223) at the given position. No move is known (pass 1, 15 November 2026); every listed route leaves and returns by Kildowan Road, which fits this site.",
+ "searches": [
+  "pass 1: \"Goodmayes driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)"
+ ],
+ "not_used": [
+  {
+   "url": "https://goodmayesdrivingtestcentreuk.blogspot.com/2025/11/goodmayes-driving-test-centre-complete.html",
+   "why": "general guide; names no roads or junctions"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Greater-London/Goodmayes-London",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://drivingdata-uk.pages.dev/test-centres/goodmayes/",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://passrates.uk/guide/goodmayes-driving-test-centre",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://passmefast.co.uk/test-centres/practical/greater-london/goodmayes-london",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://drivingtestpass.pages.dev/centres/goodmayes",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/goodmayes-london/",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://payhip.com/b/m9MTY",
+   "why": "paid route list"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/goodmayes-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/goodmayes-driving-test-routes-4-6.html",
+    "https://www.drivingtesttips.biz/goodmayes-driving-test-routes-7-9.html"
+   ],
+   "published": "undated (says the routes may have changed since DVSA stopped publishing them)",
+   "read_on": "2026-12-18",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Kildowan Road",
+    "Goodmayes Road",
+    "High Road",
+    "Cameron Road",
+    "Benton Road",
+    "Ley Street",
+    "Horns Road",
+    "Hamilton Road",
+    "Ashurst Drive",
+    "Hatley Avenue",
+    "North Cross Road",
+    "Campbell Avenue",
+    "Eastern Avenue",
+    "Aldborough Road South",
+    "Meads Lane",
+    "Cambridge Road",
+    "Elgin Road",
+    "Seven Kings Road",
+    "Felbrigge Road",
+    "Granton Road",
+    "Green Lane",
+    "Woodstock Gardens",
+    "Breamore Road",
+    "Gyllyngdune Gardens",
+    "Egerton Gardens",
+    "Water Lane",
+    "South Park Drive",
+    "South Park Terrace",
+    "Winston Way",
+    "Chapel Road",
+    "Romford Road",
+    "London Road",
+    "Longbridge Road",
+    "Goodmayes Lane",
+    "Hitherfield Road",
+    "Becontree Avenue",
+    "Grafton Road",
+    "Britain Road",
+    "Stanhope Road",
+    "Valence Wood Road",
+    "Wood Lane",
+    "Halbutt Street",
+    "St Georges Road",
+    "Oxlow Lane",
+    "Rainham Road North",
+    "Lymington Road",
+    "Kemp Road",
+    "Mayfield Road",
+    "Colington Road",
+    "Grove Road",
+    "Roxy Avenue",
+    "Chadwell Heath Lane",
+    "Brian Road",
+    "Third Avenue",
+    "Sommerville Road",
+    "Hainault Road",
+    "Painters Road",
+    "Aldborough Road North",
+    "Oaks Lane",
+    "Burnside Road",
+    "Station Road",
+    "Wangey Road",
+    "Mill Lane",
+    "East Road",
+    "Melbourne Gardens",
+    "Adelaide Gardens",
+    "Whalebone Lane North",
+    "Rose Lane",
+    "Billet Road",
+    "Barley Lane",
+    "Abbotsford Road",
+    "Aberdour Road",
+    "Mayesbrook Road",
+    "Fuller Road",
+    "Lichfield Road",
+    "Porters Avenue",
+    "Gale Street",
+    "Ripple Road",
+    "Lodge Avenue",
+    "Arundel Gardens",
+    "Meadway",
+    "Upney Lane",
+    "Valance Avenue",
+    "Lindisfarne Road",
+    "Percy Road",
+    "Wellwood Road",
+    "Brook Road",
+    "Hertford Road",
+    "Stainforth Road",
+    "Wards Road",
+    "Colenso Road",
+    "Durban Road",
+    "Vicarage Lane",
+    "Griggs Approach",
+    "Ilford Lane",
+    "Loxford Lane",
+    "Talbot Gardens",
+    "Meldrum Road",
+    "Bennetts Castle Lane"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Kildowan Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56413,
+    "lon": 0.10985,
+    "osm": "way/17705031"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Leaving and returning road: every route on the list leaves and returns by Kildowan Road (and most by Granton Road or Goodmayes Road)."
+  },
+  {
+   "name": "Goodmayes Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56345,
+    "lon": 0.11023,
+    "osm": "way/430265900"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "High Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56631,
+    "lon": 0.10842,
+    "osm": "way/1576938125"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cameron Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56424,
+    "lon": 0.09782,
+    "osm": "way/585987991"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Benton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56631,
+    "lon": 0.09111,
+    "osm": "way/148520255"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Aldborough Road South",
+   "kind": "road",
+   "map": {
+    "lat": 51.5678,
+    "lon": 0.09421,
+    "osm": "way/155098042"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Meads Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.57045,
+    "lon": 0.10561,
+    "osm": "way/536237564"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cambridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56521,
+    "lon": 0.09814,
+    "osm": "way/155098227"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elgin Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56773,
+    "lon": 0.09672,
+    "osm": "way/4357495"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Seven Kings Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5611,
+    "lon": 0.09951,
+    "osm": "way/585987977"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Felbrigge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56332,
+    "lon": 0.10283,
+    "osm": "way/17704917"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Granton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56327,
+    "lon": 0.10803,
+    "osm": "way/17704981"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Leaving and returning road: every route on the list leaves and returns by Kildowan Road (and most by Granton Road or Goodmayes Road)."
+  },
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.56318,
+    "lon": 0.10991,
+    "osm": "way/430265912"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodstock Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.5604,
+    "lon": 0.10764,
+    "osm": "way/17271574"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Breamore Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5598,
+    "lon": 0.10468,
+    "osm": "way/155098230"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gyllyngdune Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.55704,
+    "lon": 0.10242,
+    "osm": "way/17272873"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Egerton Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.55715,
+    "lon": 0.10236,
+    "osm": "way/155098235"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Water Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.56012,
+    "lon": 0.09922,
+    "osm": "way/4342618"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Park Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.55951,
+    "lon": 0.09337,
+    "osm": "way/4342617"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Park Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 51.55485,
+    "lon": 0.09467,
+    "osm": "way/38383915"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Goodmayes Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.56308,
+    "lon": 0.10957,
+    "osm": "way/430265893"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Becontree Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.5572,
+    "lon": 0.12109,
+    "osm": "way/685394478"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mayfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56352,
+    "lon": 0.1209,
+    "osm": "way/155241196"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grove Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56905,
+    "lon": 0.1191,
+    "osm": "way/4263395"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Roxy Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.57183,
+    "lon": 0.1239,
+    "osm": "way/16617495"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chadwell Heath Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.57315,
+    "lon": 0.12511,
+    "osm": "way/183394427"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Burnside Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56105,
+    "lon": 0.12346,
+    "osm": "way/129140832"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Barley Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.56694,
+    "lon": 0.11065,
+    "osm": "way/1017506158"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Abbotsford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56023,
+    "lon": 0.11267,
+    "osm": "way/17271339"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Aberdour Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5598,
+    "lon": 0.11309,
+    "osm": "way/4263394"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mayesbrook Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.55721,
+    "lon": 0.11192,
+    "osm": "way/536231433"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fuller Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.55336,
+    "lon": 0.12013,
+    "osm": "way/17268909"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lichfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.55504,
+    "lon": 0.12022,
+    "osm": "way/17268782"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Arundel Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.56191,
+    "lon": 0.10799,
+    "osm": "way/17271586"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Meadway",
+   "kind": "road",
+   "map": {
+    "lat": 51.55385,
+    "lon": 0.0968,
+    "osm": "way/8393974"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lindisfarne Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.55611,
+    "lon": 0.12481,
+    "osm": "way/17268515"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Percy Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.57098,
+    "lon": 0.10933,
+    "osm": "way/155241191"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wellwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56802,
+    "lon": 0.10864,
+    "osm": "way/155112221"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brook Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5725,
+    "lon": 0.09539,
+    "osm": "way/155098041"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wards Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.57036,
+    "lon": 0.09238,
+    "osm": "way/48473113"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Colenso Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56893,
+    "lon": 0.09323,
+    "osm": "way/96695474"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Durban Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.56662,
+    "lon": 0.09266,
+    "osm": "way/155097894"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Talbot Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.5602,
+    "lon": 0.10664,
+    "osm": "way/17271562"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Meldrum Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5584,
+    "lon": 0.11116,
+    "osm": "way/17271316"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Test centre way out on to Kildowan Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.56412,
+    "lon": 0.10976,
+    "osm": "way/1149812223"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Every route starts \"DTC right\" or \"DTC left\" on to Kildowan Road and ends \"Kildowan Rd right/left, DTC\"."
+  },
+  {
+   "name": "Goodmayes Road / High Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.56659,
+    "lon": 0.11057,
+    "osm": "node/9385035228"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "\"Goodmayes Rd T/L left\" (route 1) and \"T/L right\" (route 4)."
+  },
+  {
+   "name": "End of Kildowan Road at Goodmayes Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.56417,
+    "lon": 0.11028,
+    "osm": "way/17705031"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "\"Kildowan Rd EOR left\" on to Goodmayes Road (routes 1, 3, 4, 8)."
+  },
+  {
+   "name": "High Road left into Seven Kings Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.56382,
+    "lon": 0.09747,
+    "osm": "way/4263371"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Route 1 returns \"High Rd left, Seven Kings Rd left, Felbrigge Rd EOR left\"."
+  },
+  {
+   "name": "End of Felbrigge Road at Granton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.56366,
+    "lon": 0.10788,
+    "osm": "way/17704917"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "\"Felbrigge Rd EOR left\" then \"Granton Rd right\" (route 1; route 4 likewise)."
+  },
+  {
+   "name": "Granton Road right into Kildowan Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.56395,
+    "lon": 0.1078,
+    "osm": "way/429280568"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "\"Granton Rd right, Kildowan Rd right, DTC\" (routes 1, 3, 4, 6, 7, 8)."
+  }
+ ],
+ "unmatched": [
+  "Ley Street",
+  "Horns Road",
+  "Hamilton Road",
+  "Ashurst Drive",
+  "Hatley Avenue",
+  "North Cross Road",
+  "Campbell Avenue",
+  "Eastern Avenue",
+  "Winston Way",
+  "Chapel Road",
+  "Romford Road",
+  "London Road",
+  "Longbridge Road",
+  "Hitherfield Road",
+  "Grafton Road",
+  "Britain Road",
+  "Stanhope Road",
+  "Valence Wood Road",
+  "Wood Lane",
+  "Halbutt Street",
+  "St Georges Road",
+  "Oxlow Lane",
+  "Rainham Road North",
+  "Lymington Road",
+  "Kemp Road",
+  "Colington Road",
+  "Brian Road",
+  "Third Avenue",
+  "Sommerville Road",
+  "Hainault Road",
+  "Painters Road",
+  "Aldborough Road North",
+  "Oaks Lane",
+  "Station Road",
+  "Wangey Road",
+  "Mill Lane",
+  "East Road",
+  "Melbourne Gardens",
+  "Adelaide Gardens",
+  "Whalebone Lane North",
+  "Rose Lane",
+  "Billet Road",
+  "Porters Avenue",
+  "Gale Street",
+  "Ripple Road",
+  "Lodge Avenue",
+  "Upney Lane",
+  "Valance Avenue",
+  "Hertford Road",
+  "Stainforth Road",
+  "Vicarage Lane",
+  "Griggs Approach",
+  "Ilford Lane",
+  "Loxford Lane",
+  "Bennetts Castle Lane"
+ ],
+ "unmatched_note": "Not in the downloaded map (1.1 km round the centre); not looked up further, as no route here reaches them.",
+ "summary": "0 confirmed and 44 likely roads, plus 6 likely junctions. One undated nine-route list (drivingtesttips.biz) names every road and junction; no second free source names roads (the other pages are templates or a general guide), so nothing is confirmed. The centre has not moved, so the list's leaving and returning roads count. Two routes meeting the overlap rule look possible: north by the Goodmayes Road lights and High Road, and south by Granton Road, Green Lane and the Goodmayes Lane mini-roundabout."
+}

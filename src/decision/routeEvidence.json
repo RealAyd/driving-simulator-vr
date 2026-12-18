@@ -1237,5 +1237,26 @@
    "aldridge-lights",
    "rodlington-left"
   ]
+ },
+ "guildford-1": {
+  "share": 0.73,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "moorfield-lights",
+   "woking-roundabout",
+   "test-centre-turn"
+  ]
+ },
+ "goodmayes-london-1": {
+  "share": 0.95,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "goodmayes-lights",
+   "seven-kings-lights",
+   "granton-emerge",
+   "test-centre-turn"
+  ]
  }
 }
