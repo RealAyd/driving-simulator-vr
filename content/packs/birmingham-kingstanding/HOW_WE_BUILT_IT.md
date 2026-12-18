@@ -64,3 +64,21 @@ Tuning from the first runs:
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Every examiner direction used already has a voice clip on another route.
+
+## Route 2
+
+Built on 18 December 2026, from the same evidence and map download, in its own scene centred 400 m west and 200 m
+south of the centre:
+
+```
+node tools/scenes/build_scene.mjs birmingham-kingstanding-route-2 "Birmingham (Kingstanding)" 52.542363 -1.896417 650 bkp.osm 52.54416,-1.890333 52.54434,-1.890362 1349546738
+```
+
+The car starts where route 1's does (this scene's metres: route 1's plus 855 m east and 100 m north). Road users'
+paths planned on the scene's roads as for route 1; the car passing the pull-up is the car's own lane eased 2.9 m out.
+
+| What the drive showed | Change |
+|---|---|
+| The car's line on Old Oscott Lane, a narrow road into the Dyas Road roundabout, passed within 2 m of a car parked on the left; the entry's lane is 2.6 m between a splitter bollard and the kerb; the car's body crossed the pavement off the exit | `shifts`: 1.5 m right past the parked car, 0.8 m left between the bollard and the kerb, 0.4 m right off the exit |
+| The way back through the Birdbrook Road roundabout from Dyas Road: the car touched a bollard and an island whichever way its line was moved (2.3 m between them) | The route comes back by the left at the Dyas Road roundabout and Old Oscott Lane, ending with the left turn into Rodlington Avenue |
+| The roundabout ahead offered a left signal that no rule marked | A left signal on the approach is a serious fault there |

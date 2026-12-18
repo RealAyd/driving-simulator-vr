@@ -1534,6 +1534,19 @@
     "s1"
    ],
    "confidence": "likely"
+  },
+  {
+   "name": "Aldridge Road / Old Oscott Lane / Beeches Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.53997,
+    "lon": -1.89815
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The signal junction where Old Oscott Lane meets Aldridge Road and the Beeches Road one-way pair; the list's routes turn there from Beeches Road on to Aldridge Road."
   }
  ],
  "unmatched": [

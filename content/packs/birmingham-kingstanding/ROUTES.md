@@ -78,3 +78,36 @@ ahead); Chingford Road (pull-up, cyclist); the Dyas Road roundabout from the eas
 Route 2 should go north or west (Oscott School Lane and its Shady Lane mini-roundabout, the Kings Road lights, the
 Kingstanding Circle, or the Old Oscott Lane roundabout), leave by the right turn at the end of Rodlington Avenue, and
 where it shares a place, test something new there.
+
+## Route 2: Old Oscott Lane and Aldridge Road (scene `birmingham-kingstanding-route-2`, 3.1 km)
+
+Added 18 December 2026. Out of the test centre on to Rodlington Avenue, right at the end on to Birdbrook Road, left
+into Old Oscott Lane, ahead at the Dyas Road roundabout, right at the Aldridge Road lights, right off Aldridge Road
+into Dyas Road, pulling up and moving off on Dyas Road, left at the Dyas Road roundabout back up Old Oscott Lane, right
+on to Birdbrook Road and left into Rodlington Avenue.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: end of Rodlington Avenue, right on to Birdbrook Road (emerging right) | A white car coming up Birdbrook Road from the left | Mirrors, signal right; look both ways, give way; look both ways, go |
+| 2 | Left turn into Old Oscott Lane, someone crossing it | A pedestrian crossing the mouth of Old Oscott Lane | Mirrors, signal left; wait for them; look in, turn |
+| 3 | Roundabout, ahead (second exit): Old Oscott Lane at Dyas Road | A red car coming round from Dyas Road, from the right | Interior mirror, no signal; look right, give way; look right again, go |
+| 4 | Traffic lights, right turn: Old Oscott Lane on to Aldridge Road | Red on the approach | Mirrors, signal right, stop; on green, right mirror, continue |
+| 5 | Right turn across oncoming traffic: Aldridge Road into Dyas Road | A grey car coming down Aldridge Road, turning left into Dyas Road | Mirrors, signal; wait in the road; look into Dyas Road, go |
+| 6 | Pull up on Dyas Road | A car behind | Mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The black car coming past | Mirror and blind spot, wait; again, go |
+| 8 | Left turn into Rodlington Avenue | A blue car coming the other way, waiting to turn right into it | Mirrors, signal left, look in, **turn without stopping** (it gives way to you; waiting is the fault) |
+
+**What differs from route 1.** Other roads (Old Oscott Lane, Aldridge Road, Dyas Road west of Birdbrook Road), another
+signal junction, another roundabout, a right turn where the oncoming car turns left (not straight on), a car rather
+than a cyclist at the move-off. The one shared place is the end of Rodlington Avenue: turning right out of it at the
+start (a car from the left, not the right), and turning left into it at the end, with the right-turner giving way.
+
+**The mix.** Traffic lights (4), a roundabout (3), emerging right (1), a right turn across oncoming traffic (5), the
+pull-up and move-off pair (6, 7). Route 1 carries the mini-roundabout, emerging left and the pedestrian crossing.
+The Birdbrook Road roundabout was planned as the eighth challenge, from Dyas Road; its west entry is too tight for the
+drive (a splitter island and a bollard 2.3 m apart), so the route comes back up Old Oscott Lane instead.
+
+**Checker** (`node tools/centres/check_route.mjs birmingham-kingstanding-2`): 3.1 km; **97%** on confirmed or likely
+roads (Old Oscott Lane, Dyas Road, Aldridge Road, Birdbrook Road); **5 of 8 at known junctions** (1, 2, 3, 4, 8);
+spacing met. All rules met. The Aldridge Road lights were added to the evidence file as a known junction (the route
+list's directions name them).

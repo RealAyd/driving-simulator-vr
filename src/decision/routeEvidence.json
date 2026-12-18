@@ -1226,5 +1226,16 @@
    "warren-farm-lights",
    "birdbrook-roundabout"
   ]
+ },
+ "birmingham-kingstanding-2": {
+  "share": 0.97,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "old-oscott-left",
+   "old-oscott-roundabout",
+   "aldridge-lights",
+   "rodlington-left"
+  ]
  }
 }
