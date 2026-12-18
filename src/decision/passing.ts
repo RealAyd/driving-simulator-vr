@@ -1,6 +1,7 @@
 import type {Stage} from './assess';
 import type {Vec2} from '../contracts';
 import type {ChallengeDef,DecisionRoute} from './route';
+import {metresToMeet,samples} from './gap';
 
 /** How often a give way's traffic has already passed by the time the car reaches the line. */
 export const PASSED_CHANCE=1/3;
@@ -9,6 +10,11 @@ export const PASSED_CHANCE=1/3;
 export const SOONER=0.3;
 /** How near the car's line (metres) the road user waited for can be put. */
 export const KEEP_CLEAR=12;
+/** The least time (seconds at its speed) the road user waited for is put from reaching the car's way: still to come,
+ * not alongside or gone on ahead of it. */
+export const STILL_TO_COME=1.5;
+/** How much of the car's way on from its line (metres) the road user's reaching it is measured on. */
+const WAY_AHEAD=35;
 
 /** Metres along a path to the point on it nearest `q`. */
 function along(path:readonly Vec2[],q:Vec2):number{
@@ -53,24 +59,32 @@ export function passingStage(c:ChallengeDef):{wait:Stage;clear:Stage}|null{
  * that asked to wait is asked with the road user gone by: everything else in it (mirrors, signal, looks) as before,
  * going is now right and waiting is undue hesitation, as the stage after it (the road user gone by) has it.
  */
-export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.random):DecisionRoute{
+export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.random,way?:readonly Vec2[]|null):DecisionRoute{
   let changed=false;
   const challenges=route.challenges.map((c):ChallengeDef=>{
     const found=passingStage(c);
     if(!found||!found.wait.go||!found.wait.wait)return c;
     if(random()>=PASSED_CHANCE){
       // (Waited for: asked with the road user closer in, so waiting is plainly right, not undue hesitation.)
-      const w=c.place[found.wait.id]!.when!,g=c.place[found.clear.id]!.when!,path=route.actors.find(a=>a.id===w.actor)?.path;
-      if(!path)return c;
+      const w=c.place[found.wait.id]!.when!,g=c.place[found.clear.id]!.when!,actor=route.actors.find(a=>a.id===w.actor),path=actor?.path;
+      if(!path||!way)return c;
       const from=along(path,w.at),to=along(path,g.at);
       if(to<=from)return c;
-      changed=true;
+      // (Still to come when the car is there: at least STILL_TO_COME from reaching the car's way, measured along the way the
+      // car drives on from its line. A fixed share of the way to where it has gone by took a car joining the road just
+      // ahead of the car, or going on past the junction, beyond it: it looked gone by, and going was marked dangerous:
+      // Bredbury 1, the Interchange roundabout and leaving the test centre.)
+      const line=c.place[found.wait.id]!.pause.at,ls=along(way,line),meets=metresToMeet(samples(way,ls,ls+WAY_AHEAD),path,from);
+      if(meets===null)return c;
+      const most=from+meets-actor!.speed*STILL_TO_COME;
       // (No nearer the car's line than KEEP_CLEAR, nor than it was: held short of its point for a car still coming, it
       // would stand in the car's way, each waiting for the other.)
-      const line=c.place[found.wait.id]!.pause.at,off=(q:Vec2)=>Math.hypot(q.x-line.x,q.z-line.z),least=Math.min(KEEP_CLEAR,off(w.at));
-      let f=SOONER,at=pointAt(path,from+(to-from)*f);
-      while(f>0&&off(at)<least){f-=.05;at=pointAt(path,from+(to-from)*Math.max(0,f))}
-      if(f<=0)return c;
+      const off=(q:Vec2)=>Math.hypot(q.x-line.x,q.z-line.z),least=Math.min(KEEP_CLEAR,off(w.at));
+      const s=(f:number)=>Math.min(from+(to-from)*f,most);
+      let f=SOONER,at=pointAt(path,s(f));
+      while(f>0&&off(at)<least){f-=.05;at=pointAt(path,s(Math.max(0,f)))}
+      if(f<=0||s(Math.max(0,f))-from<1)return c;
+      changed=true;
       return {...c,place:{...c.place,[found.wait.id]:{...c.place[found.wait.id]!,when:{...w,at}}}};
     }
     changed=true;

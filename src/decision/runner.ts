@@ -97,6 +97,8 @@ const CRUISE=11.2,LATERAL=1.6,BRAKING=1.6;
 const START_SLACK=1,START_LEAD_S=2.5,START_LEAD_M=30,START_FAR=30,NEARER_CLEAR=30;
 /** The car's way ahead a road user's is checked against for the gap (metres), and the longest gap shown (seconds). */
 const GAP_AHEAD=35,GAP_SHOWN=20;
+/** How much of the car's way ahead (metres) a road user it waits for must be clear of to count as gone by. */
+const GONE_AHEAD=20;
 /** Gap kept behind a road user ahead on the path (metres, front to its middle). */
 const FOLLOW=7;
 /** The car's front is this far ahead of its middle (metres). */
@@ -912,7 +914,7 @@ export class DecisionRunner{
     if(this.phase!=='paused')throw new Error('Not paused for a decision');
     // (The lane and signal committed to before the junction are marked on their own: never a stage's checks.)
     const history=new Map(this.records.filter(r=>r.challengeId===c.id&&r.stageId!==COMMIT_STAGE).map(r=>[r.stageId,r.sequence] as const));
-    const verdict=assessStage(c,this.stage,sequence,history);
+    const verdict=assessStage(c,this.stage,sequence,history,this.gone(c,this.stage));
     const st=c.stages.find(x=>x.id===this.stage),gap=st&&sequence.some(x=>x===st.go||x===st.wait)?this.judged():null;
     this.last={challengeId:c.id,stageId:this.stage,sequence:[...sequence],verdict,...gap?{gap}:{}};
     this.records.push(this.last);
@@ -921,6 +923,21 @@ export class DecisionRunner{
     if(signal)this.scene.setSignal(signal);
     this.phase='submitted';
     return verdict;
+  }
+
+  /**
+   * Whether the road user a wait is for has already gone by (the moment came late): started, past its point, and its
+   * way no longer meets the car's next GONE_AHEAD metres. Going is then safe, as it would be on the road. (Not at
+   * lights: a red one is waited at whoever has gone.)
+   */
+  private gone(c:ChallengeDef,stage:string):boolean{
+    const st=c.stages.find(x=>x.id===stage),place=c.place[stage];
+    if(st?.safe!=='wait'||!place?.when||place.lights)return false;
+    const x=this.scene.actor(place.when.actor);
+    if(!x?.started)return false;
+    if(x.present===false)return true;
+    const s=this.carS();
+    return x.travelled>this.actorAt(place.when.actor,place.when.at)&&metresToMeet(samples(this.path,s,s+GONE_AHEAD),x.path,x.travelled)===null;
   }
 
   /**

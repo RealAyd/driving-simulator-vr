@@ -23,8 +23,16 @@ const env=(k:string)=>(globalThis as {process?:{env:Record<string,string|undefin
 const wanted=env('ROUTES')?.split(',').map(s=>s.trim()).filter(Boolean);
 const centre=env('CENTRE');
 // (As the app drives them, traffic waited for closer in. PASSED=1: every give way whose traffic can have gone by driven that way, as the app sometimes has it.)
+const PASSED=env('PASSED')==='1';
 const ROUTES:DecisionRoute[]=DECISION_ROUTES.filter(r=>wanted?wanted.includes(r.id):!!centre&&r.id.replace(/-\d+$/,'')===centre)
-  .map(r=>withPassedTraffic(r,env('PASSED')==='1'?()=>0:()=>1));
+  .map(r=>PASSED?withPassedTraffic(r,()=>0):r);
+/** The route as the app drives it: traffic waited for closer in (along the car's planned way), or gone by (PASSED=1). */
+const driven=new Map<string,Promise<DecisionRoute>>();
+const asDriven=(r:DecisionRoute)=>{
+  let v=driven.get(r.id);
+  if(!v){v=PASSED?Promise.resolve(r):loadScene(r).then(({place,keepClear})=>withPassedTraffic(r,()=>1,decisionPath(place,r,keepClear)));driven.set(r.id,v)}
+  return v;
+};
 
 const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 type Run=Awaited<ReturnType<typeof drive>>;
@@ -111,19 +119,23 @@ async function endOf(route:DecisionRoute){
 }
 
 (ROUTES.length?describe:describe.skip)(`decision routes${centre?` for ${centre}`:''}: driven`,()=>{
-  for(const route of ROUTES){
-    it(`${route.id}: drives the right answers to a pass, each pause as depicted, nothing hit`,async()=>{
+  for(const authored of ROUTES){
+    const id=authored.id;
+    it(`${id}: drives the right answers to a pass, each pause as depicted, nothing hit`,async()=>{
+      const route=await asDriven(authored);
       const r=await drive({},null,0,undefined,route);
       drivenRight(r,route,await endOf(route));
       expect(r.said.filter(t=>t!==TO_NEXT&&t!==BACK_TO_CENTRE)).toEqual(route.challenges.map(c=>c.instruction));
     },1_800_000);
-    for(const seed of [4,14])it(`${route.id}: with background traffic (pattern ${seed})`,async()=>{
+    for(const seed of [4,14])it(`${id}: with background traffic (pattern ${seed})`,async()=>{
+      const route=await asDriven(authored);
       const r=await drive({},null,30,seed,route);
       console.log(`${route.id} pattern ${seed}: closest traffic ${r.closestTraffic.toFixed(2)} ${r.closestTrafficWho}; stand ${r.longestStand.toFixed(1)} ${r.standAt}`);
       drivenRight(r,route,await endOf(route));
       trafficRight(r);
     },2_400_000);
-    it(`${route.id}: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted`,async()=>{
+    it(`${id}: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted`,async()=>{
+      const route=await asDriven(authored);
       const r=await drive({},null,30,4,route,true);
       console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
       expect(r.skips).toBeGreaterThan(0);

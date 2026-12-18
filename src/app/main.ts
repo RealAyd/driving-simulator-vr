@@ -2741,7 +2741,7 @@ export async function boot():Promise<void>{
     const path=asked?decisionPath(place,asked,[...kerbCars,...furniture]):null;
     if(asked)decisionJunctions=junctionDiscs(place);
     runtime=buildExercise(path?{...scenario,assistPath:path}:scenario,!!options.familiarisation);
-    const driven=asked&&withPassedTraffic(asked);
+    const driven=asked&&withPassedTraffic(asked,Math.random,path);
     decision=driven&&path?{route:driven,scenarioId:scenario.id,runner:new DecisionRunner(driven,path,vehicle.params,decisionScene,ringWays(place,path)),practice:null,frozen:false,result:null}:null;
     // (Following the learner's car, a road user keeps a gap behind it rather than only braking for it. The runner
     // shows a car waiting at a junction while its challenge is in hand.)

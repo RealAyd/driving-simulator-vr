@@ -280,3 +280,18 @@ describe('judging a decision',()=>{
     expect(bad.passed).toBe(false);expect(bad.interventions).toBe(1);expect(bad.challenges[0]!.worst).toBe('dangerous');
   });
 });
+
+describe('a wait whose road user had already gone by when the decision came',()=>{
+  it('going is not marked or held; waiting is (Bredbury 1, the Interchange roundabout)',()=>{
+    const c=DECISION_ROUTES.find(r=>r.id==='bredbury-manchester-1')!.challenges.find(x=>x.id==='interchange-roundabout')!;
+    const st=c.stages.find(s=>s.safe==='wait')!,seq=st.accepted[0]!.map(a=>a===st.wait?st.go!:a);
+    const as=assessStage(c,st.id,seq);
+    expect(as.intervened).toBe(true);
+    expect(as.faults.some(f=>f.level==='dangerous')).toBe(true);
+    const gone=assessStage(c,st.id,seq,new Map(),true);
+    expect(gone.intervened).toBe(false);
+    expect(gone.faults).toEqual([]);
+    expect(gone.next).toBe(st.next.go??'done');
+    expect(assessStage(c,st.id,st.accepted[0]!,new Map(),true).decision).toBe('wait');
+  });
+});
