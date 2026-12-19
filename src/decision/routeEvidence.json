@@ -1275,5 +1275,14 @@
    "long-hill-turn",
    "bradford-roundabout"
   ]
+ },
+ "uxbridge-london-1": {
+  "share": 0.68,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "cowley-mill-lights",
+   "test-centre-lights"
+  ]
  }
 }

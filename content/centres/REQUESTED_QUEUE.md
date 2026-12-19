@@ -75,7 +75,7 @@ Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
 | 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
 | 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
-| 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | building (19 December); Premium, routes 1 and 2 |
+| 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | building (19 December); Premium, route 1 built, route 2 to come |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
