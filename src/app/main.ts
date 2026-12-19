@@ -1,3 +1,4 @@
+import {reviewAsk,markReviewed} from './reviewPrompt';
 import {withPassedTraffic} from '../decision/passing';
 import {Viewport} from '@babylonjs/core/Maths/math.viewport';
 import locationJson from '../../content/locations/representative-residential-straight.json';
@@ -598,6 +599,8 @@ export async function boot():Promise<void>{
   // ---- Decision mock test: the car drives itself and the learner decides at each challenge (src/decision) ----
   /** The route chosen (its scene being built or built), and the place that scene became. */
   let decisionAsked:DecisionRoute|null=null,decisionLocation:string|null=null;
+  let reviewHref='',reviewIsReview=false;
+  const reviewMemory={get:(k:string)=>{try{return localStorage.getItem(k)}catch{return null}},set:(k:string,v:string)=>{try{localStorage.setItem(k,v)}catch{/* this visit only */}}};
   /** The decision test being driven: its runner, a challenge being practised (null: the whole test), whether the
    * scene is held still for a decision, and how it went once finished. */
   /** The junctions of the place a decision test drives (the car gives way at each it drives through). */
@@ -1334,6 +1337,12 @@ export async function boot():Promise<void>{
       const retry=byId('retry-button');retry.classList.toggle('primary',!advance);retry.classList.toggle('wide',advance);
       // The one primary button comes first.
       (advance?nextButton:retry).after(advance?retry:nextButton);
+      // A review after a first pass or finished route, "What can we improve?" after the fifth drive (reviewPrompt.ts).
+      const ask=parkedOnly()?null:reviewAsk({kind:decided?(decided.practice?'other':'scenario'):result.mockTest?'mock':result.lesson||drillKey||driveMode==='lesson'?'guided':'other',
+        completed:outcome==='completed',passed:result.mockTest?.passed,centre:decided&&decisionAsked?routeCentre(decisionAsked.id)??undefined:centre},reviewMemory);
+      const reviewPrompt=byId<HTMLButtonElement>('review-prompt');
+      reviewPrompt.hidden=!ask;reviewPrompt.textContent=ask?.label??'';reviewHref=ask?.href??'';reviewIsReview=ask?.kind==='review';
+      if(ask)byId('vr-prompt').hidden=true;
       showNextUp();
     };
   };
@@ -2712,6 +2721,11 @@ export async function boot():Promise<void>{
   byId('ways-guide').addEventListener('click',headsetGuide);
   // On a phone, every third set of results offers the headset (never in the headset itself): a gentle prompt, not a nag.
   byId('vr-prompt').addEventListener('click',headsetGuide);
+  byId('review-prompt').addEventListener('click',()=>{
+    if(reviewIsReview)markReviewed(reviewMemory);
+    byId('review-prompt').hidden=true;
+    window.open(reviewHref,'_blank','noopener');
+  });
   session.onChange(state=>{
     if(state!=='finished')return;
     let n=0;

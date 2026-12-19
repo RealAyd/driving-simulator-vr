@@ -45,8 +45,8 @@ textarea{min-height:130px;resize:vertical}
 </section>
 
 <form class="card" id="tell" hidden novalidate>
-<h1>We'd fix it if you let us know what is lacking</h1>
-<label for="what">What's lacking?</label><textarea id="what" required maxlength="5000"></textarea>
+<h1 id="tell-title">We'd fix it if you let us know what is lacking</h1>
+<label for="what" id="what-label">What's lacking?</label><textarea id="what" required maxlength="5000"></textarea>
 <label for="email">Your email</label><input id="email" type="email" autocomplete="email" required maxlength="254">
 <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
 <button type="submit" class="btn" id="send">Send</button>
@@ -76,14 +76,18 @@ $('up').onclick=()=>{
   if(url)location.href=url;
 };
 // Thumbs down: what is lacking, to support as a suggestion.
-$('down').onclick=async()=>{
+const tell=async()=>{
   show('tell');$('what').focus();
   try{const r=await fetch('/api/me',{credentials:'same-origin'});if(r.ok){const me=await r.json();if(me.signedIn&&me.email)$('email').value=me.email}}catch{}
 };
+$('down').onclick=tell;
+// ?ask=improve (the app, after the fifth drive): straight to "What can we improve?".
+const improve=params.get('ask')==='improve';
+if(improve){$('tell-title').textContent='What can we improve?';$('what-label').textContent='Your ideas';void tell()}
 $('tell').onsubmit=async e=>{
   e.preventDefault();
   const what=$('what').value.trim(),email=$('email').value.trim();
-  if(!what||!email){msg('Tell us what is lacking, and your email for our reply.','bad');return}
+  if(!what||!email){msg(improve?'Tell us what to improve, and your email for our reply.':'Tell us what is lacking, and your email for our reply.','bad');return}
   $('send').disabled=true;msg('Sending…');
   try{
     const res=await fetch('/api/support/tickets',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
