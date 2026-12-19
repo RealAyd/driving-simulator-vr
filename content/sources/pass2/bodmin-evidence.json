@@ -166,6 +166,27 @@
     "Dragon Leisure Centre, Lostwithiel Road"
    ],
    "note": "The Dennison Road centre closed for roadworks; tests ran from the Dragon Leisure Centre, Lostwithiel Road, from 25 August 2016. Dates the old route lists (s1, s2) to the old site."
+  },
+  {
+   "id": "s6",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bodmin",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-18",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "Thirty-eight GPS traces recorded on real tests from the Walker Lines centre (5.2 to 18 miles), counted on the centre page: Lostwithiel Road 34 of 38, Beatrice Road 28, Normandy Way 26, Higher Bore Street 25, St Leonards 25, Carminow Cross Junction 24, Dennison Road 24, St Nicholas Street 22. The individual route pages were not read; the counts are from the centre page only. Names no junction.",
+   "names": [
+    "Lostwithiel Road",
+    "Beatrice Road",
+    "Normandy Way",
+    "Higher Bore Street",
+    "St Leonards",
+    "Carminow Cross Junction",
+    "Dennison Road",
+    "St Nicholas Street"
+   ]
   }
  ],
  "not_used": [
@@ -212,9 +233,10 @@
     "osm": "way/165937644"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s6"
    ],
-   "confidence": "likely",
+   "confidence": "confirmed",
    "note": "The centre's own road (Walker Lines is on it). Named by the old lists only as a road further out (one ends Normandy Way, first left into Beatrice Road); the first-hand account (s4) has tests turning right out of the centre on to it."
   },
   {
@@ -227,9 +249,10 @@
    },
    "sources": [
     "s1",
-    "s2"
+    "s2",
+    "s6"
    ],
-   "confidence": "likely",
+   "confidence": "confirmed",
    "note": "Between Beatrice Road and Omaha Road, and south to Carminow Road. The old lists use it both ways."
   },
   {
@@ -285,9 +308,10 @@
    },
    "sources": [
     "s1",
-    "s2"
+    "s2",
+    "s6"
    ],
-   "confidence": "likely",
+   "confidence": "confirmed",
    "note": "From Lostwithiel Road north to Turf Street."
   },
   {
@@ -319,6 +343,20 @@
    ],
    "confidence": "likely",
    "note": "From the Turf Street mini-roundabout east through the Launceston Road and Gilbert Road roundabouts to the A38."
+  },
+  {
+   "name": "St Leonards",
+   "kind": "road",
+   "map": {
+    "lat": 50.470873,
+    "lon": -4.732211,
+    "osm": "way/48701950"
+   },
+   "sources": [
+    "s6"
+   ],
+   "confidence": "confirmed",
+   "note": "Between Higher Bore Street and the Dunmere Road and Westheath Avenue mini-roundabouts."
   },
   {
    "name": "Launceston Road",
@@ -385,9 +423,10 @@
    },
    "sources": [
     "s1",
-    "s2"
+    "s2",
+    "s6"
    ],
-   "confidence": "likely"
+   "confidence": "confirmed"
   },
   {
    "name": "Beacon Road",
@@ -489,9 +528,10 @@
     "osm": "way/48701958"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s6"
    ],
-   "confidence": "likely"
+   "confidence": "confirmed"
   },
   {
    "name": "Midway Road",
@@ -802,9 +842,10 @@
    },
    "sources": [
     "s1",
-    "s5"
+    "s5",
+    "s6"
    ],
-   "confidence": "likely",
+   "confidence": "confirmed",
    "note": "The old centre's road: counts only as a road further out."
   },
   {

@@ -117,6 +117,43 @@ Cross, so the blue car's path round the ring is built from the ring's own lane c
 | The white car's path along Castle Canyke Road ran through the cars parked at its kerb | Eased out round them (up to 1.9 m) |
 | In traffic (pattern 4), background cars knotted at the side road joining Carminow Road before Carminow Cross, and the car stood 104 s | That junction kept quiet from before the direction for Carminow Cross |
 
+## Routes 3 and 4 (18 December 2026)
+
+**Evidence.** routepov.com's centre page (s6 in the evidence file) counts the roads on 38 tests recorded from Walker
+Lines: Lostwithiel Road 34, Beatrice Road 28, Normandy Way 26, Higher Bore Street 25, St Leonards 25, Carminow Cross 24,
+Dennison Road 24, St Nicholas Street 22. Those roads are now *confirmed*; St Leonards is added. fskdriving.co.uk has no
+Bodmin page (404 on 18 December 2026); no YouTube route video was searched for (the usage cap on this batch).
+
+**Route 3** goes west, where s6's roads are and no route went. Its scene is new and larger, to reach Westheath:
+
+```
+python3 -I tools/centres/fetch_osm.py bodmin-w.osm 50.4630 -4.7240 1600 4
+node tools/scenes/build_scene.mjs bodmin-route-3 "Bodmin" 50.4630 -4.7240 1600 bodmin-w.osm 50.459893,-4.706019 50.45974,-4.705807 791283981
+```
+
+What the map changed: Lower Bore Street and Fore Street are one-way westbound, and Beacon Road's east end too, so the
+loop goes out by Dennison Road and back by Barn Lane, Beacon Road and Crinnick's Hill; the St Leonards and Boundary
+Road mini-roundabouts come in pairs 25 m apart and are driven; Whitestone Road meets St Mary's Road unsplit (a
+T-junction the first probe missed), so the pull-up moved north to between Trelawney Road and Rock Lane.
+
+**Route 4** goes south and east. Its scene is route 2's area, rebuilt under its own name:
+
+```
+python3 -I tools/centres/fetch_osm.py bodmin-e.osm 50.464070 -4.706372 920 3
+node tools/scenes/build_scene.mjs bodmin-route-4 "Bodmin" 50.464070 -4.706372 920 bodmin-e.osm 50.459893,-4.706019 50.45974,-4.705807 791283981
+```
+
+What the map changed: Carminow Road reaches Carminow Cross as two one-way pieces, so the car's points are on them; the
+exits from Carminow Road, clockwise, are the A38 north, the A38/A30 east and Carminow Road back (third). The planner
+ends the route 90 m into Normandy Way (a last point further along matched the way out and was dropped).
+
+**Line, probe, road users** (both routes, as routes 1 and 2): the car's way planned through points on the scene's
+roads; a probe listing every junction, roundabout, signal, crossing and parked car by metres along it; each road user's
+path planned on the scene's roads the same way (the car behind at each move-off planned with the car pulled up as a
+parked car, then eased 1.1 m out past it); each pedestrian a straight line across its crossing. Each give way stop is
+11 to 13 m back from the junction's middle, so its road user passes at least 5.5 m from the car's nose. The route
+files are written from per-challenge specs in the shape and wording of routes 1 and 2.
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's

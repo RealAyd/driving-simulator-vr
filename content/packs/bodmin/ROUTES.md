@@ -1,8 +1,8 @@
 # Bodmin decision routes
 
-Two "Decisions only" practice routes from the Bodmin test centre at Units 32 - 36, Walker Lines Offices, Beatrice Road,
+Four "Decisions only" practice routes from the Bodmin test centre at Units 32 - 36, Walker Lines Offices, Beatrice Road,
 Bodmin, PL31 1RD (gov.uk's find-driving-test-centre service, checked 5 December 2026; the centre has not moved or closed
-since). Two routes per centre (the owner's decision, 8 December 2026), each carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from
+since). Four routes per centre (the owner's decisions, 8 and 11 December 2026), each carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from
 OpenStreetMap data and the published evidence in `content/sources/pass2/bodmin-evidence.json`, December 2026. Practice
 routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
 
@@ -156,6 +156,153 @@ car at the end of Respryn Road (the white car now starts just past it).
 (`HOW_WE_BUILT_IT.md`, route 2): the Gilbert Road splitter bollards and the corner into Normandy Way (shifts), the
 cyclist and the white car kept clear of the parked cars on Castle Canyke Road, and the side road before Carminow Cross
 kept quiet in traffic.
+
+## Route 3: Dennison Road and Westheath (scene `bodmin-route-3`, 7.7 km)
+
+West, on the roads routepov.com's 38 recorded tests from Walker Lines use most (s6: Lostwithiel Road 34, Beatrice Road
+28, Normandy Way 26, Higher Bore Street 25, St Leonards 25, Dennison Road 24, St Nicholas Street 22): right out of the
+test centre on to Beatrice Road, Normandy Way to its end, right on to Lostwithiel Road, St Nicholas Street and Turf
+Street, ahead at the Turf Street mini-roundabout, Dennison Road west through the Berrycoombe Road mini-roundabout and
+the signal crossing, Higher Bore Street, St Leonards and its two mini-roundabouts, Westheath Avenue over its signal
+crossing, the Boundary Road mini-roundabouts, Westheath Road, left at its mini-roundabout on to St Mary's Road, pulling
+up and moving off on St Mary's Road, back through the St Leonards mini-roundabouts, Barn Lane, Beacon Road, Crinnick's
+Hill, St Nicholas Street south and Lostwithiel Road, and left into Normandy Way, finishing on it 160 m short of
+Beatrice Road.
+
+**Departure**: the way out off Beatrice Road, as the other routes (waiting at its edge at 50.459846, -4.705932).
+**Return**: Normandy Way from Lostwithiel Road, ending at 50.460772, -4.708195.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Beatrice Road (50.459846, -4.705932) | A cyclist coming up Beatrice Road from the right | Look right, signal right, give way; look right and left, go | s4 (first-hand: right out); s6: Beatrice Road 28 of 38 |
+| 2 | Emerging, right turn | The end of Normandy Way, on to Lostwithiel Road (50.462229, -4.712605) | A red car coming down Lostwithiel Road from the right | Mirrors, signal right; look right, give way; look right and left, go | s6: Normandy Way 26, Lostwithiel Road 34 |
+| 3 | Mini-roundabout, ahead | Turf Street at its mini-roundabout with Priory Road (50.471213, -4.717723) | A black car coming along Priory Road, on the right, round towards Tower Hill | Interior mirror, no signal; look right, give way; look right again, go | s1 (the Turf Street mini-roundabout) |
+| 4 | Mini-roundabout, ahead | Dennison Road at Berrycoombe Road (50.472403, -4.721429) | A blue car coming down Berrycoombe Road, on the right, round and west | Interior mirror, no signal; look right, give way; look right again, go | s6: Dennison Road 24; s1: Berrycombe Road |
+| 5 | Pedestrian crossing at the traffic lights | Westheath Avenue past St Marys Gardens (50.469272, -4.735230) | Red; a pedestrian crossing from the car's left | Interior mirror, slow down, stop; on green, check the crossing, go | s1: Westheath Avenue |
+| 6 | Mini-roundabout, turn left | Westheath Road, left on to St Mary's Road (50.462381, -4.737574) | An orange car coming up Blowinghouse Lane, on the right, ahead up St Mary's Road | Mirrors, signal left; look right, give way; look right again, go | s1: Westheath Road, St Mary's Road |
+| 7 | Pulling up on the left | St Mary's Road, between Trelawney Road and Rock Lane (50.466739, -4.735007) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s1: St Mary's Road |
+| 8 | Moving off | St Mary's Road, from the kerb (50.466739, -4.735007) | A silver car coming up from behind | Mirror and blind spot, wait; again, go | s1: St Mary's Road |
+
+**The mix** (rule 4): three mini-roundabouts (3, 4, 6; routes 1 and 2 have one between them), traffic lights with a
+pedestrian crossing (5), emerging right (1, 2) and the pull-up and move-off pair (7, 8). Not on this route: a main
+roundabout, emerging left and a right turn across oncoming traffic (routes 1, 2 and 4 have them). The St Leonards and
+Boundary Road mini-roundabouts come in pairs 25 m apart, driven without a challenge: one direction would need a new
+sentence ("at the first, then at the second"). The Dennison Road signal crossing is 140 m past challenge 4, too close
+for a second challenge.
+
+**Known junctions**: 2 of 8 (the way out, 1; the Turf Street mini-roundabout, 3). No source names a junction west of
+the town centre; the roads there are s1's (before the move) and s6's (after). **Overlap**: 92% of 7.7 km on confirmed
+or likely roads (St Nicholas Street 1.08 km both ways, St Mary's Road 0.91, Lostwithiel Road 0.87, Westheath Avenue
+0.76, Dennison Road 0.72, Normandy Way 0.69, Barn Lane 0.67, Westheath Road 0.48). Not named by any source:
+Crinnick's Hill (0.29 km, a bus stop in s1's list only).
+
+**Different from routes 1 and 2**: everything west of St Nicholas Street is route 3's alone. Shared: Beatrice Road and
+Normandy Way (the way out; route 3 goes on to Lostwithiel Road, which routes 1 and 2 only cross), St Nicholas Street
+(route 1 north with its pull-up, route 2 south; route 3 both ways with no challenge on it) and the Turf Street
+mini-roundabout (route 2 comes in from Priory Road and turns left with traffic from Turf Street; route 3 comes up Turf
+Street and goes ahead with traffic from Priory Road).
+
+### Checker
+
+`node tools/centres/check_route.mjs bodmin-3`: 7.7 km, 92% on confirmed or likely roads, 2 of 8 at known junctions
+(met), spacing met (closest pair 3 and 4, 340 m apart); note: no roundabout, emerging left or right turn (other routes
+have them).
+
+### Choices
+
+- **Why this route.** s6 counts Higher Bore Street, St Leonards and Dennison Road on two-thirds of recorded tests, and no
+  route went west. Lower Bore Street and Fore Street are one-way westbound, so the route goes out by Dennison Road and
+  comes back by Barn Lane and Beacon Road (Beacon Road's east end is one-way westbound too, so Crinnick's Hill takes the
+  car back to St Nicholas Street).
+- **The pull-up** is on St Mary's Road 55 m past Trelawney Road and 50 m short of Rock Lane: Whitestone Road meets St
+  Mary's Road further south, where a first choice of spot was. Lamp posts stand every 30 m along the kerb; no cars are
+  parked there in the scene.
+- **The Turf Street mini-roundabout from Turf Street**: Turf Street north is the road ahead (the first exit, 25 degrees
+  left of straight); the black car comes from Priory Road, on the right, and round in front.
+
+### Drives
+
+`ROUTES=bodmin-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (19 December 2026). Fixed on the
+way: the road users' paths planned clear of the cars parked at the kerbs; the red car on Lostwithiel Road ended before
+the College Lane mini-roundabout (background traffic met it there); each road user set going about 150 m from where it
+meets the car (the orange car at the Westheath Road mini-roundabout had 380 m to come, and the car stood waiting);
+background traffic kept off Blowinghouse Lane's end and St Mary's Road, and off Dennison Road between the Turf Street
+and Berrycoombe Road mini-roundabouts until the car is there (narrow, with cars parked along it).
+
+### Examiner sentences
+
+No new sentences; all are recorded: "When you're ready, drive out of the test centre and turn right, please.", "At the
+end of the road, turn right, please.", "At the mini-roundabout, follow the road ahead, please.", "Follow the road ahead,
+please.", "At the mini-roundabout, turn left, please.", "Pull up on the left at a convenient place, please.", "Move off
+when you're ready, please."
+
+## Route 4: Carminow Cross and Respryn Road (scene `bodmin-route-4`, 3.7 km)
+
+South and east, on roads the other routes drive the other way or not at all: right out of the test centre on to
+Beatrice Road, Normandy Way, Omaha Road, right at its end on to Castle Canyke Road, pulling up and moving off on Castle
+Canyke Road, Carminow Road east, round Carminow Cross and back (the third exit), Carminow Road west, right at its end
+on to Respryn Road, right at its end on to Lostwithiel Road, through the College Lane mini-roundabout, and right into
+Normandy Way, finishing on it 90 m in.
+
+**Departure**: the way out off Beatrice Road (50.459845, -4.705933). **Return**: Normandy Way from Lostwithiel Road,
+ending at 50.461909, -4.711513.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The way out, right on to Beatrice Road (50.459845, -4.705933) | A white van coming down Beatrice Road from the left | Look both ways, signal right, give way; look right and left, go | s4; s6: Beatrice Road |
+| 2 | Emerging, right turn | The end of Omaha Road, on to Castle Canyke Road (50.463004, -4.709584) | A red car coming along Castle Canyke Road from the right | Mirrors, signal right; look right, give way; look right and left, go | s1 (Omaha Road / Castle Canyke Road) |
+| 3 | Pulling up on the left | Castle Canyke Road, between Roman Drive and Beatrice Road (50.461079, -4.705308) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s1, s2: Castle Canyke Road |
+| 4 | Moving off | Castle Canyke Road, from the kerb (50.461079, -4.705308) | A silver car coming along from behind | Mirror and blind spot, wait; again, go | s1, s2 |
+| 5 | Roundabout, right turn (third exit) | Carminow Cross from Carminow Road, back along Carminow Road (50.459703, -4.695390) | A blue car coming round off the A30, on the right | Mirrors, signal right; look right, give way; look right again, go | s1 (Carminow Cross); s6: 24 of 38 |
+| 6 | Emerging, right turn | The end of Carminow Road, on to Respryn Road (50.456550, -4.705117) | A green car coming along Respryn Road from the right | Mirrors, signal right; look right, give way; look right and left, go | s1: Carminnow Road, Respryn Road |
+| 7 | Emerging, right turn | The end of Respryn Road, on to Lostwithiel Road (50.459773, -4.710487) | A black car coming down Lostwithiel Road from the right | Mirrors, signal right; look right, give way; look right and left, go | s1: Respryn Road; s6: Lostwithiel Road 34 |
+| 8 | Right turn across oncoming traffic | Lostwithiel Road, right into Normandy Way (50.462053, -4.712619) | An orange car coming down Lostwithiel Road towards the car | Mirrors, signal right, position; wait; check Normandy Way, go | s6: Lostwithiel Road, Normandy Way |
+
+**The mix** (rule 4): a main roundabout (5), emerging right (1, 2, 6, 7), a right turn across oncoming traffic (8) and
+the pull-up and move-off pair (3, 4). Not on this route: lights, a pedestrian crossing, a mini-roundabout and emerging
+left (routes 1 to 3 have them). The College Lane mini-roundabout is 110 m before challenge 8 and 180 m after 7: too
+close for a challenge of its own, so it is driven.
+
+**Known junctions**: the checker counts 4 of 8: the way out (1), Omaha Road / Castle Canyke Road (2), Carminow Cross
+(5) and, for 6, Carminow Road / Normandy Way, 65 m from the end of Carminow Road where challenge 6 is. Strictly 3 of 8.
+**Overlap**: 94% of 3.7 km (Castle Canyke Road 1.05 km, Carminow Road 0.93, Respryn Road 0.54, Normandy Way 0.50,
+Lostwithiel Road 0.29).
+
+**Short, and why.** Spacing (300 m between challenges) and the roads south of the centre leave room for one loop: west
+of Lostwithiel Road and south of Respryn Road there is no way back without driving route 3's roads or the A30. At 3.7 km
+it is the shortest Bodmin route; the eight decisions are spaced as the rules ask.
+
+**Different from routes 1 to 3**: Castle Canyke Road south-east of Omaha Road is driven the other way by route 2 (its
+pull-up is further north-west); route 4 turns right out of Omaha Road where route 1 turns left. Carminow Cross is
+entered from Carminow Road as in route 2, but route 4 goes all the way round (route 2 takes the first exit); Carminow
+Road is driven west as in route 1, which turns off at Normandy Way. Respryn Road and the College Lane mini-roundabout
+are route 4's alone; Lostwithiel Road north of Respryn Road is route 3's road, there driven the other way with no
+challenge.
+
+### Checker
+
+`node tools/centres/check_route.mjs bodmin-4`: 3.7 km, 94%, 4 of 8 at known junctions by the checker (3 strictly),
+spacing met (closest pair 7 and 8, 305 m apart); note: no lights, mini-roundabout, emerging left or crossing.
+
+### Choices
+
+- **Carminow Cross, all the way round.** Its exits from Carminow Road, clockwise: the A38 north, the A38 and A30 east,
+  then Carminow Road: the third. The blue car comes off the A30's way in and round to the A38 north, across the car's
+  entry.
+- **The pull-up** is on Castle Canyke Road 90 m past Roman Drive and 105 m short of Beatrice Road.
+- **The right turn into Normandy Way** is 110 m past the College Lane mini-roundabout; the direction is given after it.
+
+### Drives
+
+`ROUTES=bodmin-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (19 December 2026). Fixed on the way: the stop at the
+end of Respryn Road moved 23 m back (Respryn Road meets Lostwithiel Road at a shallow angle: the first stop was in
+the black car's lane); the green car on Respryn Road set going as the car nears the line; background traffic kept off
+the side road on Carminow Road on the way back (it queued there).
+
+### Examiner sentences
+
+No new sentences. "At the roundabout, take the third exit, please." (5) is used on other routes and recorded; "Take the
+next road on the right, please." (8) likewise.
 
 ## Open items
 
