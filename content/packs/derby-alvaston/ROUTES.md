@@ -281,7 +281,7 @@ mini-roundabout, emerging left or right turn (above).
 
 ### Drives
 
-*Pending: the headless drive (`CENTRE=derby-alvaston ROUTES=derby-alvaston-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`) of the re-routed version has not finished yet; its result goes here. (The first version passed 6 of 6 on 11 December.)*
+`ROUTES=derby-alvaston-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (18 December 2026, the re-routed version), after routes 3 and 4 were listed in `src/decision/routes/index.ts` and given their Scenarios buttons (they had been built but not listed).
 
 ### Examiner sentences
 
@@ -365,7 +365,7 @@ junctions (met: at least 2), spacing met (the closest pair, 4 and 5, 504 m apart
 
 ### Drives
 
-*Pending: the headless drive (`CENTRE=derby-alvaston ROUTES=derby-alvaston-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`) of the re-routed version has not finished yet; its result goes here.*
+*Not listed yet: the headless drive of route 4 (19 December 2026) fails: the car's line clips the pavement near (986.6, -208.6), and in traffic pattern 14 the nottingham-move-off car is 34 m from its mark. Route 4 stays out of `src/decision/routes/index.ts` until fixed.*
 
 ### Examiner sentences
 
