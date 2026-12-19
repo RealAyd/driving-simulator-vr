@@ -32,6 +32,7 @@ Added 15 December: Glasgow (Baillieston), now a Premium request (also in the ear
 Added 16 December: Birmingham (Kingstanding), a Premium request (route 1 first).
 Added 18 December: Huddersfield, a Premium request (route 1 first). Pass 1 notes older pages giving Waverley House or Leeds Road; the build settles the current site.
 Added 19 December: Watford and Greenham, free requests (queued, not built: Premium only for now).
+Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -74,6 +75,7 @@ Added 19 December: Watford and Greenham, free requests (queued, not built: Premi
 | 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
 | 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
+| 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | building (19 December); Premium, routes 1 and 2 |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
