@@ -1258,5 +1258,22 @@
    "granton-emerge",
    "test-centre-turn"
   ]
+ },
+ "huddersfield-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "fartown-lights",
+   "woodhouse-mini"
+  ]
+ },
+ "huddersfield-2": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "wiggan-turn",
+   "long-hill-turn",
+   "bradford-roundabout"
+  ]
  }
 }

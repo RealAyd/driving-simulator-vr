@@ -70,7 +70,7 @@ Added 18 December: Huddersfield, a Premium request (route 1 first). Pass 1 notes
 | 34 | East Kilbride | 1 | 0 | – | 2451 | queued (requested 13 December) |
 | 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
 | 36 | Birmingham (Kingstanding) | 1 | 1 | 3 | 17909 | built (17 December 2026), route 1; Premium, route 2 later |
-| 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | building (18 December); Premium, route 1 first |
+| 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
