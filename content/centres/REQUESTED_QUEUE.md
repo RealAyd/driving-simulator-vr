@@ -76,7 +76,7 @@ Evening of 19 December: "Aberdeen", a Premium request. It could be either car te
 | 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
 | 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
-| 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | building (19 December); Premium, routes 1 and 2 |
+| 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | built (19 December 2026), routes 1 and 2 (Premium) |
 | 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | next after Uxbridge; Premium ("Aberdeen"), routes 1 and 2 |
 
 ## Added from Practical's list (5 December 2026), Premium requests first

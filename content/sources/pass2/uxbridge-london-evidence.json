@@ -1,0 +1,263 @@
+{
+ "centre": "Uxbridge (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.53689,
+  "lon": -0.48539
+ },
+ "address_checked": "2026-12-19",
+ "address": "Uxbridge Driving Test Centre, Unit 7, Trade City Business Park, off Cowley Mill Road, Uxbridge UB8 2DB",
+ "address_note": "Settled on Trade City Business Park, off Cowley Mill Road. DVSA's postcode (content/centres/test-centres.json, 7,378 tests) is UB8 2DB, and every current listing read gives Unit 7 (one gives 21 Cowley Mill Road, the estate's street address; one route seller gives Unit 3), Trade City, off Cowley Mill Road, UB8 2DB. The position we were given is inside the Trade City estate, on its own road (no name on the map), which leaves by the signalled junction with Cowley Mill Road opposite Waterloo Road; the route starts there. No listing read gives an older address. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "pass 1: \"Uxbridge (London) driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)",
+  "Uxbridge driving test centre Cowley Mill Road test routes roads roundabout (2026-12-19)",
+  "Uxbridge driving test route Cowley Greenway Station Road Whitehall Road Waterloo Road St Johns Road instructor tips Trade City (2026-12-19)"
+ ],
+ "not_used": [
+  {
+   "url": "https://passmefast.co.uk/test-centres/practical/greater-london/uxbridge-london",
+   "why": "template centre page (pass 1); no roads"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/uxbridge/mock-driving-test",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://passrates.uk/guide/uxbridge-driving-test-centre",
+   "why": "template page (pass 1); nothing readable"
+  },
+  {
+   "url": "https://www.veygo.com/driving-test-centres/uxbridge-london/",
+   "why": "template centre page; no roads readable"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/test-centres/practical/greater-london-driving-test-centres/uxbridge/",
+   "why": "pass rates and the address only"
+  },
+  {
+   "url": "https://drivingtestexpert.com/test-centres/uxbridge-london/",
+   "why": "preview of paid routes; never used"
+  },
+  {
+   "url": "https://routebuddy.co.uk/uxbridge-driving-test-routes/",
+   "why": "route app page selling routes: never used"
+  },
+  {
+   "url": "https://godriveready.com/london/uxbridge-london-driving-test-routes/",
+   "why": "generated page mixing roads from other towns (Middlewood Road, Cheetham Hill, Fleming Way): not credible"
+  },
+  {
+   "url": "https://newdriverprogramme.com/blog/uxbridge-london-driving-test-routes/",
+   "why": "generated tips page; names town-centre roads only, no routes"
+  },
+  {
+   "url": "https://examroutes.co.uk/25326/uxbridge-driving-test-routes-2026/",
+   "why": "nothing readable"
+  },
+  {
+   "url": "https://payhip.com/b/VCgZi",
+   "why": "paid route pack; never used"
+  },
+  {
+   "url": "https://rhubarb-whale-39k8.squarespace.com/uxbridge-london-driving-test-routes",
+   "why": "paid route list; never used"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Greater-London/Uxbridge-London",
+   "published": "undated",
+   "read_on": "2026-12-19",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Cowley Mill Road",
+    "Cowley Road",
+    "High Road"
+   ],
+   "note": "One route. Its first steps fit the current centre (right out on to Cowley Mill Road, right on to Cowley Road, ahead as it becomes High Road, a roundabout ahead); the rest (Stag Lane, Edgware Road, Colin Deep Lane, Watford Way, Bunns Lane and others) are roads round Hendon and Mill Hill, 20 km away: a mix-up on the page. Only its first three roads are used."
+  },
+  {
+   "id": "s2",
+   "kind": "centre-page",
+   "author": "drivingtesttips.biz",
+   "url": "https://drivingtesttips.biz/uxbridge-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-19",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "A4007"
+   ],
+   "note": "Gives the current address (Unit 7, Trade City, off Cowley Mill Road) and names the A4007 as a fast road tests use. The A4007 near the centre is Slough Road, Saint John's Road and Rockingham Road."
+  },
+  {
+   "id": "s3",
+   "kind": "driving-school-page",
+   "author": "Connect Driving School",
+   "url": "https://www.connectdrivingschool.co.uk/uxbridge-test-routes/",
+   "published": "undated (read December 2026)",
+   "read_on": "2026-12-19",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Cowley Mill Road",
+    "Cowley Road",
+    "A4020 (Uxbridge Road)",
+    "Oxford Road",
+    "Hillingdon Road",
+    "A40"
+   ],
+   "note": "A driving school's page on the Uxbridge test area (not a local instructor's own routes): Cowley Mill Road and its industrial entrances, Cowley Road's speed changes, the A4020, Oxford Road and Hillingdon Road, and the A40."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cowley Mill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.53815,
+    "lon": -0.48452,
+    "osm": "way/44775092"
+   },
+   "sources": [
+    "s1",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The test centre's road leads out on to it; s2 gives the centre's address as off Cowley Mill Road."
+  },
+  {
+   "name": "Cowley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.53599,
+    "lon": -0.48243,
+    "osm": "way/4364724"
+   },
+   "sources": [
+    "s1",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The A408 (and the A4020 north of Cowley Mill Road), from Uxbridge south to Cowley."
+  },
+  {
+   "name": "High Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.52627,
+    "lon": -0.48262,
+    "osm": "way/4364724"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A408 south of Cowley, where Cowley Road and High Street, Cowley, lead on (s1: \"Cowley Road ahead becomes High Road\")."
+  },
+  {
+   "name": "Hillingdon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.54285,
+    "lon": -0.47557,
+    "osm": "way/4407957"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The A4020 east of Uxbridge, a dual carriageway past The Greenway to Hillingdon Hill."
+  },
+  {
+   "name": "Oxford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5483,
+    "lon": -0.48337,
+    "osm": "way/4205128678"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The A4020 north-west of Uxbridge town centre."
+  },
+  {
+   "name": "Slough Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.54084,
+    "lon": -0.49336,
+    "osm": "way/43023707"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The A4007, west from the Cowley Mill Road mini-roundabout."
+  },
+  {
+   "name": "Saint John's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.54201,
+    "lon": -0.4903,
+    "osm": "way/151580324"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The A4007, from the Cowley Mill Road mini-roundabout north-east to Rockingham Road."
+  },
+  {
+   "name": "Rockingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.54399,
+    "lon": -0.48611,
+    "osm": "way/43899019"
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The A4007, from Saint John's Road east to Rockingham Bridge and the town centre."
+  },
+  {
+   "name": "Test centre exit at the Cowley Mill Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.53826,
+    "lon": -0.48659,
+    "osm": "node/254581841"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1 leaves the centre turning right on to Cowley Mill Road; the estate's road meets it at signalled crossroads with Waterloo Road opposite. s3 names the industrial entrances and exits on Cowley Mill Road."
+  },
+  {
+   "name": "Cowley Mill Road / Cowley Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.53797,
+    "lon": -0.48237,
+    "osm": "node/8899611170"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1 turns right from Cowley Mill Road on to Cowley Road here."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Confirmed: 2 roads (Cowley Mill Road, Cowley Road). Likely: 6 roads (High Road, Hillingdon Road, Oxford Road and the A4007 as Slough Road, Saint John's Road and Rockingham Road) and 2 junctions (the test centre's exit at the Cowley Mill Road lights, the Cowley Mill Road / Cowley Road lights). Two routes meeting the overlap rule look possible: both leave by the test centre's lights on Cowley Mill Road, one east by Cowley Road and the A4020, one west by the A4007. Names were matched on an OpenStreetMap download of the area (the OSM API), not Nominatim."
+}
