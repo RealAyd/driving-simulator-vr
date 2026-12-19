@@ -1284,5 +1284,14 @@
    "cowley-mill-lights",
    "test-centre-lights"
   ]
+ },
+ "uxbridge-london-2": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "cowley-mill-lights",
+   "test-centre-lights"
+  ]
  }
 }

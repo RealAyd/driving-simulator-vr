@@ -65,4 +65,13 @@ round it pulled up (pulled in 0.5 m). Pedestrians cross at the mapped zebras and
 ## 5. Drive them headless
 
 `ROUTES=uxbridge-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`, then the same
-for `uxbridge-london-2`, one at a time: results in the commit messages.
+for `uxbridge-london-2`: 6 of 6 each, after these changes from what the drives showed:
+
+- At lights, each challenge's `lights` point is on the car's own stop line (the junction's middle picked another
+  approach), and the pause at the line is 6 m back from it, where the car stops for the red.
+- The car is kept 1.6 m left past the splitter bollard into the test centre's little roundabout, and both routes end on
+  the test centre's road before it on the way back.
+- Route 2: the sharp left turn from How's Road into Wellington Road kept 1 m wider, and traffic kept off it; the white
+  car 0.4 m nearer its kerb past the car waiting to turn right; the Rockingham Road zebra's decision taken at the line
+  (traffic on Rockingham Road held the car up by uneven amounts, so a moment on the move came with the car stopped);
+  the Cowley Mill Road lights instructed before Walford Road, with traffic kept out of its mouth.
