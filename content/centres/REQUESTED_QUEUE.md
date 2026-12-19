@@ -33,6 +33,7 @@ Added 16 December: Birmingham (Kingstanding), a Premium request (route 1 first).
 Added 18 December: Huddersfield, a Premium request (route 1 first). Pass 1 notes older pages giving Waverley House or Leeds Road; the build settles the current site.
 Added 19 December: Watford and Greenham, free requests (queued, not built: Premium only for now).
 Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
+Evening of 19 December: "Aberdeen", a Premium request. It could be either car test centre; the owner's decision: build both, Aberdeen South (Cove), the busier, with routes 1 and 2, and Aberdeen North with route 1.
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -53,7 +54,7 @@ Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
 | 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
 | 17 | Knaresborough | 1 | 0 | 5 | 5305 | built (13 December) |
-| 18 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
+| 18 | Aberdeen North | 2 | 1 | 5 | 1724 | next after Aberdeen South; Premium ("Aberdeen", 19 December), route 1 (the 11 December build never landed) |
 | 19 | Swindon | 1 | 0 | 3.5 | 9470 | built (11 December) |
 | 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
 | 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
@@ -76,6 +77,7 @@ Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
 | 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
 | 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | building (19 December); Premium, routes 1 and 2 |
+| 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | next after Uxbridge; Premium ("Aberdeen"), routes 1 and 2 |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
