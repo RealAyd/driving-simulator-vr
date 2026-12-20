@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 131748949,
+  "k": "highway",
+  "v": "tertiary_link",
+  "why": "Gateway Drive between the Moss Road roundabout and the Wellington Road roundabout: Gateway Business Park's one road to and from Wellington Road, where both routes start and finish, mapped unclassified, so the engine parked cars along one kerb (it parks only on roads without a centre line), one of them at the give way line of the Wellington Road roundabout. Built as a tertiary link in our copy: the same 3 m lanes as mapped (a tertiary road's wider lanes widened the splitter island at the roundabout until the car could not pass it), with a centre line, so no cars are parked on it."
+ }
+]

@@ -1275,5 +1275,14 @@
    "long-hill-turn",
    "bradford-roundabout"
   ]
+ },
+ "aberdeen-south-cove-1": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "wellington-roundabout",
+   "cove-road-turn",
+   "wellington-emerge"
+  ]
  }
 }
