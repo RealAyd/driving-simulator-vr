@@ -137,3 +137,32 @@ junctions, spacing met; mix without emerging right or a right turn, as above).
   close); the Hook Road signal crossing (95 m after challenge 3); Langley Avenue and Southborough Road (a longer way to
   Hook Road that would put the pull-up and an emerging right turn on the route but bring the Hook Road crossing too
   close).
+
+## Route 3: King Charles' Road and Berrylands Road (scene `tolworth-route-3`, 2.9 km)
+
+Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out of Sage Yard on to Douglas Road and left at its end on to
+Ewell Road, through the Ditton Road lights and right into Hollyfield Road, left at its end on to King Charles' Road,
+pulling up and moving off north of King Charles Crescent, on to Berrylands Road and left at its end on to Ewell Road,
+south over the signal crossing by Browns Road, left at the Ditton Road lights back towards Tolworth, and right into
+Douglas Road.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Douglas Road, left on to Ewell Road | 51.384369, -0.292679 | As route 2 | As route 2 |
+| 2 | Hollyfield Road, left at its end on to King Charles' Road | 51.387007, -0.291568 | A red car coming up King Charles' Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 3 | Pull up on King Charles' Road, north of King Charles Crescent | 51.389714, -0.292919 | The junction behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | 51.389714, -0.292919 | A cyclist coming up King Charles' Road from behind | Mirror and blind spot, wait; again, go |
+| 5 | Berrylands Road, left at its end on to Ewell Road | 51.393256, -0.298553 | A blue car coming down Ewell Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 6 | Ewell Road, the signal crossing south of Browns Road | 51.390233, -0.297997 | Red; a pedestrian crossing into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 7 | Ewell Road at the Ditton Road lights, left towards Tolworth | 51.385555, -0.295614 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
+| 8 | Ewell Road, right into Douglas Road | 51.384490, -0.292771 | A white car coming along Ewell Road towards the car | Mirrors, signal, position; wait; look into Douglas Road, go |
+
+New examiner sentences: none. Different from routes 1 and 2: north, on King Charles' Road, Berrylands Road and Ewell Road
+north of the Ditton Road lights, which neither drives. Shared: the way out as route 2; Hollyfield Road, driven east here
+and west by route 1, which leaves it on to Ewell Road where route 3 leaves it on to King Charles' Road; the Ditton Road
+lights, which route 2 goes straight through from Douglas Road and route 3 meets from the north, turning left; Douglas
+Road back in, where route 1 turns right into the test centre and route 3 turns right off Ewell Road. Mix: no roundabout,
+no mini-roundabout, no emerging right (routes 1 and 2 have them). Map:
+`content/sources/pass2/tolworth-london/tolworth-london-route-3.png`. Checker: passes (2.9 km, 97% on likely roads, 4 of 8
+at known junctions). Evidence: the sources above (route lists naming every road here); routepov, fskdriving and YouTube
+not searched again this pass.

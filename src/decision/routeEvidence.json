@@ -883,6 +883,16 @@
    "ewell-zebra"
   ]
  },
+ "tolworth-london-3": {
+  "share": 0.97,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "king-charles-emerge",
+   "ditton-lights",
+   "douglas-turn"
+  ]
+ },
  "chadderton-1": {
   "share": 0.88,
   "known": 4,
@@ -1263,6 +1273,15 @@
    "kingstanding-crossing",
    "shady-lights",
    "shady-mini"
+  ]
+ },
+ "birmingham-kingstanding-4": {
+  "share": 0.98,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "college-roundabout",
+   "kingstanding-lights"
   ]
  },
  "guildford-1": {
