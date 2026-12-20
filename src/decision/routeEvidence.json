@@ -1254,6 +1254,17 @@
    "rodlington-left"
   ]
  },
+ "birmingham-kingstanding-3": {
+  "share": 0.98,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "old-oscott-emerge",
+   "kingstanding-crossing",
+   "shady-lights",
+   "shady-mini"
+  ]
+ },
  "guildford-1": {
   "share": 0.73,
   "known": 4,

@@ -82,3 +82,23 @@ paths planned on the scene's roads as for route 1; the car passing the pull-up i
 | The car's line on Old Oscott Lane, a narrow road into the Dyas Road roundabout, passed within 2 m of a car parked on the left; the entry's lane is 2.6 m between a splitter bollard and the kerb; the car's body crossed the pavement off the exit | `shifts`: 1.5 m right past the parked car, 0.8 m left between the bollard and the kerb, 0.4 m right off the exit |
 | The way back through the Birdbrook Road roundabout from Dyas Road: the car touched a bollard and an island whichever way its line was moved (2.3 m between them) | The route comes back by the left at the Dyas Road roundabout and Old Oscott Lane, ending with the left turn into Rodlington Avenue |
 | The roundabout ahead offered a left signal that no rule marked | A left signal on the approach is a serious fault there |
+
+## Routes 3 and 4
+
+Built 20 December 2026 by `../ROUTE34_BUILD_BRIEF.md`. The map download (half 1800 m, 5 x 5 tiles) patched with the
+centre's map fixes, then a scene for each route:
+
+```
+python3 -I tools/centres/fetch_osm.py bk.osm 52.5442 -1.8905 1800 5
+python3 -I tools/centres/patch_osm.py bk.osm content/packs/birmingham-kingstanding/osm-patches.json bkp.osm
+node tools/scenes/build_scene.mjs birmingham-kingstanding-route-3 "Birmingham (Kingstanding)" 52.5442 -1.8860 1300 bkp.osm 52.54416,-1.890333 52.54434,-1.890362 1349546738
+node tools/scenes/build_scene.mjs birmingham-kingstanding-route-4 "Birmingham (Kingstanding)" 52.5379 -1.8860 1300 bkp.osm 52.54416,-1.890333 52.54434,-1.890362 1349546738
+```
+
+(Without the fixes, the planner finds no way ahead from Dyas Road into Hawthorn Road at the Kingstanding Road lights.)
+Route 3 goes north to the junctions the evidence names there (the crossroads, Kingstanding Circle, the Shady Lane
+lights, the Oscott School Lane mini-roundabout); route 4 south-east by Warren Road and College Road. Each car's way is
+planned on the scene's roads by the route planner, in its left lane; the leaving cars are routes 1 and 2's, moved to the
+new scenes' origins. Route 4's grey car is planned along Hawthorn Road to Warren Road and then follows the car's own line
+(the planner stopped its path at the junction's island). Red-light pauses are 5.4 m short of each stop line's lane point.
+
