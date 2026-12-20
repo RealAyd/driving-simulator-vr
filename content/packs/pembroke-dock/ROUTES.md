@@ -169,6 +169,87 @@ before the car reached the Tremeyrick Street line; in traffic the car stood for 
 the green car passed 2.17 m from the car at its line; and the car's centre crossed the pavement coming back into the
 Pier Road roundabout. Each is fixed as above.
 
+## Route 3: Pennar and Military Road (scene `pembroke-dock-route-3`, 4.2 km)
+
+Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Down Admiralty Way, straight ahead at the mini-roundabout and at the
+Melville Street crossroads, left at the end of Melville Terrace on to Victoria Road, Bellevue Terrace and Treowen Road,
+right into Military Road (pulling up and moving off), left at the Links Drive mini-roundabout into Stranraer Lane, round
+by Stranraer Road and Stranraer Avenue, straight ahead at the mini-roundabout, left out of Military Road on to Treowen
+Road, back up Bellevue Terrace and Victoria Road, right into Pembroke Street, left at the Pembroke Street
+mini-roundabout into Melville Street, right at the crossroads into Melville Terrace and straight ahead at the Admiralty
+Way mini-roundabout. Departure 51.694603, -4.952243 (as routes 1 and 2); return 51.695032, -4.952109, on Admiralty Way
+50 m north of it.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: Melville Terrace, left at its end on to Victoria Road | 51.691551, -4.953422 | An orange car coming along Victoria Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 2 | Treowen Road, right into Military Road | 51.685266, -4.948834 | A black car coming up Ferry Road towards the car | Mirrors, signal, position; wait; look into Military Road, go |
+| 3 | Pull up on Military Road, between Phillips Lane and Davies Lane | 51.685742, -4.953983 | The side roads either side | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | 51.685742, -4.953983 | A cyclist coming along Military Road from behind | Mirror and blind spot, wait; again, go |
+| 5 | Links Drive mini-roundabout, straight ahead along Military Road | 51.685954, -4.956006 | A green car coming up Stranraer Lane from the right, over into Links Drive | Interior mirror, no signal; look right, give way; look right again, go |
+| 6 | Military Road, left at its end on to Treowen Road | 51.685198, -4.949114 | A red car coming up Ferry Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 7 | Pembroke Street mini-roundabout, left into Melville Street | 51.691894, -4.948662 | A white car coming down Pembroke Street, going round into Melville Street | Mirrors, signal left; look right, give way; look right again, go |
+| 8 | Admiralty Way mini-roundabout from Melville Terrace, straight ahead | 51.693711, -4.952652 | A blue car coming along Meyrick Owen Way from the right, over into Whites Farm Way | Interior mirror, no signal; look right, give way; look right again, go |
+
+New examiner sentences: "When you're ready, drive on, go straight ahead at the mini-roundabout and at the crossroads,
+then turn left at the end of the road, please." and "At the mini-roundabout, go straight ahead, please." (voice clips:
+`node tools/voice/make_voice.mjs`).
+
+**Different from routes 1 and 2**: west and south, into Pennar (Victoria Road, Treowen Road, Military Road, Stranraer
+Lane, Stranraer Road, Stranraer Avenue, Ferry Road's end), which neither drives. Shared: the start; Melville Terrace,
+driven south past Melville Street where route 1 turns left into it, and back north at the end; Melville Street, driven
+west here and east by route 1; the Admiralty Way mini-roundabout, met from Melville Terrace (route 1 goes ahead from
+Admiralty Way, route 2 turns right from Meyrick Owen Way). Military Road, Treowen Road, Bellevue Terrace and Victoria Road
+are driven both ways, with different decisions each way (a right turn and a pull-up going out; a mini-roundabout and an
+emerging left turn coming back). **The mix**: three mini-roundabouts (5, 7, 8),
+emerging left twice (1, 6), a right turn across oncoming traffic (2), the pull-up and move-off (3, 4). No lights, no
+roundabout, no pedestrian crossing and no emerging right in Pennar: routes 1 and 2 have all four.
+
+**Known junctions** (2 of 8, by the checker): the Pembroke Street mini-roundabout (7) and the Admiralty Way
+mini-roundabout (8). **Overlap**: 91% of 4.2 km on likely roads (Military Road 1.04 km, Treowen Road 0.78, Victoria Road
+0.52, Melville Terrace 0.38, Bellevue Terrace 0.36, Melville Street 0.31, Admiralty Way 0.24, Pembroke Street 0.15).
+Not named in the lists: Stranraer Lane, Stranraer Road, Stranraer Avenue and Links Drive. Map:
+`content/sources/pass2/pembroke-dock/pembroke-dock-route-3.png`. Evidence: the sources above; routepov, fskdriving and
+YouTube not searched again this pass.
+
+## Route 3: checker
+
+`node tools/centres/check_route.mjs pembroke-dock-3`: passes (4.2 km, 91% on likely roads, 2 of 8 at known junctions,
+spacing met); not in the mix: lights, roundabout, emerging right and crossing, as above.
+
+## Route 3: choices
+
+- **Why this loop.** Routes 1 and 2 keep to the town and the A4139 east of it; Pennar, south-west, is on the route
+  lists (Treowen Road, Military Road, Ferry Road, Victoria Road) and neither drives it.
+- **Military Road east of the Links Drive mini-roundabout** is unnamed on the map; its continuation west of the
+  mini-roundabout is Military Road. Named so in `osm-patches.json`, *to confirm on the street plates*.
+- **Stranraer Road** is one-way westward between Stranraer Lane and Gay's Lane, so the way round is Stranraer Lane,
+  Stranraer Road west and Stranraer Avenue, back on to Military Road at the mini-roundabout from the west. Stranraer
+  Avenue meets an unnamed service road 12 m before Military Road: the right turn out is driven, not a challenge.
+- **Spacing.** Military Road is 480 m between Treowen Road and the mini-roundabout: too short for a challenge at each
+  end and the pull-up between (300 m apart), so the mini-roundabout is a challenge only coming back, and the left turn
+  into Stranraer Lane is driven.
+- **Driven, not challenges.** The Admiralty Way mini-roundabout and the Melville Street crossroads on the way out (the
+  first two things the car comes to), the Bufferland Terrace junction both ways, the turn from Victoria Road into
+  Pembroke Street, the Market Street mini-roundabout and the right turn into Melville Terrace coming back.
+
+## Route 3: found on the map
+
+- **The scene** is 1.7 km square round the loop, from a fresh download with the centre's fixes (`HOW_WE_BUILT_IT.md`).
+- **The line** is kept off the near corner turning left out of Military Road on to Treowen Road (a `shift`: it touched
+  the pavement), and pulled in to the kerb on Military Road for the pull-up.
+- **In traffic** the car stood for good at the corner from Stranraer Road into Stranraer Avenue, and traffic crept past
+  it waiting to turn from Victoria Road into Pembroke Street: the Stranraer loop is kept quiet from the move-off to the
+  mini-roundabout, and the Pembroke Street turn with the mini-roundabout after it.
+
+## Route 3: drives
+
+`ROUTES=pembroke-dock-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring rules,
+the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with Skip ahead).
+Earlier runs failed: the car's line touched the pavement turning left out of Military Road; in traffic the car stood
+for good at the corner into Stranraer Avenue; and with Skip ahead traffic crept past the car waiting to turn into
+Pembroke Street, 0.23 m away. Each is fixed as above.
+
 ## Open items
 
 - The address on gov.uk, the centre's building and where tests start and finish within the dockyard.

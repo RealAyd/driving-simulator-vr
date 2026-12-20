@@ -374,6 +374,14 @@
    "admiralty-mini"
   ]
  },
+ "pembroke-dock-3": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "pembroke-mini",
+   "admiralty-mini"
+  ]
+ },
  "birmingham-south-yardley-1": {
   "share": 0.98,
   "known": 6,

@@ -167,7 +167,7 @@ describe('turn buttons',()=>{
       'cardiff-llanishen-2:tyglas-crossing','cardiff-llanishen-2:fidlas-mini','preston-2:pedders-crossing','kettering-2:london-road-crossing','bodmin-2:gilbert-roundabout','bodmin-3:college-mini','tolworth-london-3:ewell-crossing','birmingham-kingstanding-3:kingstanding-crossing','birmingham-kingstanding-4:hawthorn-crossing','birmingham-kingstanding-4:kingstanding-lights',
       'birmingham-south-yardley-2:station-zebra','birmingham-south-yardley-2:castle-roundabout','colchester-2:mersea-zebra',
       'warrington-2:poplars-zebra','warrington-2:poplars-crossing',
-      'pembroke-dock-2:western-crossing','pembroke-dock-2:london-crossing',
+      'pembroke-dock-2:western-crossing','pembroke-dock-2:london-crossing','pembroke-dock-3:links-mini','pembroke-dock-3:admiralty-mini',
       'tottenham-2:roundway-crossing','tottenham-2:creighton-zebra',
       'bletchley-2:princes-crossing','bletchley-2:queensway-mini',
       'leeds-old-fire-station-2:killingbeck-crossing','leeds-old-fire-station-2:highways-crossing','leeds-old-fire-station-2:selby-crossing',

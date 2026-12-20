@@ -20,5 +20,13 @@
   "lat": 51.6958564,
   "lon": -4.9392659,
   "why": "Water Street at the Pier Road roundabout: the way between the ring and this node (an unmarked crossing) was 9.6 m long, too short for the lane path, so the car's line cut the corner on to the pavement leaving the roundabout. The node moved 8.5 m south along Water Street (no change of shape), so that piece is 18 m."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 46650608,
+  "k": "name",
+  "v": "Military Road",
+  "why": "Pennar: the road from the Links Drive mini-roundabout east to Treowen Road is unnamed on the map, while its continuation west of the mini-roundabout is Military Road; named as that road (the route lists name Military Road). To confirm on the street plates."
  }
 ]
