@@ -117,6 +117,38 @@ Cross, so the blue car's path round the ring is built from the ring's own lane c
 | The white car's path along Castle Canyke Road ran through the cars parked at its kerb | Eased out round them (up to 1.9 m) |
 | In traffic (pattern 4), background cars knotted at the side road joining Carminow Road before Carminow Cross, and the car stood 104 s | That junction kept quiet from before the direction for Carminow Cross |
 
+## Routes 3 and 4: Lostwithiel Road and Beacon Road; Fore Street and Westheath Avenue
+
+Built 20 December 2026 by `../ROUTE34_BUILD_BRIEF.md`, the same steps.
+
+**Choosing.** Routes 1 and 2 share one loop. Route 3 takes Lostwithiel Road, on 34 of the 38 recorded tests
+(routepov), south to the Halgavor Park roundabout and back north, then the Beacon Road loop west of St Nicholas Street.
+Route 4 goes west, where neither does: Fore Street, Higher Bore Street and St Leonards (25 recorded tests each), the
+Westheath Avenue crossing and the Rock Lane and Barn Lane loop. Every way back to Walker Lines runs down St Nicholas
+Street and Lostwithiel Road or along Castle Canyke Road; routes 3 and 4 use the first, after their last challenge.
+
+**Scenes.** A wider download (half 2000 m, 5 x 5 tiles), then a scene for each, centred on its route (a first route 3
+scene centred further west cut through the Normandy Way end):
+
+```
+python3 -I tools/centres/fetch_osm.py bodmin.osm 50.465 -4.722 2000 5
+node tools/scenes/build_scene.mjs bodmin-route-3 "Bodmin" 50.4628 -4.7127 1000 bodmin.osm 50.459893,-4.706019 50.45974,-4.705807 791283981
+node tools/scenes/build_scene.mjs bodmin-route-4 "Bodmin" 50.4659 -4.72115 1250 bodmin.osm 50.459893,-4.706019 50.45974,-4.705807 791283981
+```
+
+**Road users.** Each car's way planned on the scene's roads by the route planner, in its left lane; the orange car
+leaving the test centre is route 2's, moved to the new scenes' origins. Route 3's blue car is planned down Lostwithiel
+Road to the end of Respryn Road and then follows the car's own line south (the planner stopped its path there). The
+cyclists are the car's own line, eased out round the car at the kerb (3.4 m from its middle). The pedestrians walk
+straight across, from the far side into the car's way.
+
+**Drives** (`ROUTES=bodmin-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`, and `bodmin-4`):
+
+| Found | Fix |
+|---|---|
+| Route 3: turning left from Respryn Road on to Lostwithiel Road, the car's corner crossed the pavement | Its line kept 1 m right round the corner |
+| Route 3, in traffic: background cars held the car at the Halgavor Park roundabout, and on Crinnick's Hill (the white car then ran ahead of its mark) | The roundabout's approach and exit, and Crinnick's Hill, kept quiet |
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's

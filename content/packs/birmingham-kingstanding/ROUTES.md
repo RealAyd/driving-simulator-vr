@@ -111,3 +111,66 @@ drive (a splitter island and a bollard 2.3 m apart), so the route comes back up 
 roads (Old Oscott Lane, Dyas Road, Aldridge Road, Birdbrook Road); **5 of 8 at known junctions** (1, 2, 3, 4, 8);
 spacing met. All rules met. The Aldridge Road lights were added to the evidence file as a known junction (the route
 list's directions name them).
+
+## Route 3: Old Oscott Hill and Shady Lane (scene `birmingham-kingstanding-route-3`, 3.3 km)
+
+Added 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out of the test centre on to Rodlington Avenue, right at the end
+on to Birdbrook Road, right at the crossroads on to Old Oscott Hill, left at its end on to Kingstanding Road, over the
+signal crossing, first exit at Kingstanding Circle on to Kings Road, left at the Shady Lane lights, pulling up and moving
+off on Shady Lane, left at the Oscott School Lane mini-roundabout, and down Oscott School Lane over the crossroads on to
+Birdbrook Road, finishing on it short of Rodlington Avenue.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: end of Rodlington Avenue, right on to Birdbrook Road | 52.544380, -1.890770 | A white car coming down Birdbrook Road from the left (as route 2) | As route 2 |
+| 2 | Birdbrook Road at the crossroads, right on to Old Oscott Hill | 52.546867, -1.893276 | A red car coming down Old Oscott Hill from the right, into Old Oscott Lane | Mirrors, signal right; look right, give way; look right and left, go |
+| 3 | Old Oscott Hill, left at its end on to Kingstanding Road | 52.549496, -1.884297 | A blue car coming up Kingstanding Road's northbound carriageway from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 4 | Kingstanding Road, the signal crossing before Kingstanding Circle | 52.552369, -1.884733 | Red; a pedestrian crossing from the central reservation into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 5 | Kings Road at the Shady Lane lights, left into Shady Lane | 52.554416, -1.891547 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
+| 6 | Pull up on Shady Lane, south-west of Dunedin Road | 52.552546, -1.893923 | The junction behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | 52.552546, -1.893923 | A cyclist coming along Shady Lane from behind, past the car | Mirror and blind spot, wait; again, go |
+| 8 | Shady Lane at the Oscott School Lane mini-roundabout, left into Oscott School Lane | 52.551086, -1.897823 | Nothing from the right; a black car waiting at Oscott School Lane, on the left, that gives way to you | Mirrors, signal left, look right, go without stopping |
+
+New examiner sentences: none. Kingstanding Circle (first exit) is driven but not a challenge: the crossing is 36 m
+before it, too close for both. Different from routes 1 and 2: north of the centre, where neither goes (Old Oscott Hill,
+Kingstanding Road north, Kings Road, Shady Lane, Oscott School Lane); five of its eight challenges are at junctions the
+evidence names. Shared: the way out (route 2 turns right there too) and the crossroads, where route 2 turns left into
+Old Oscott Lane and route 3 right on to Old Oscott Hill. Mix: no roundabout challenge and no right turn across traffic
+(routes 1, 2 and 4 have them). Map: `content/sources/pass2/birmingham-kingstanding/birmingham-kingstanding-route-3.png`.
+
+## Route 4: Warren Road and College Road (scene `birmingham-kingstanding-route-4`, 3.1 km)
+
+Added 20 December 2026. Out of the test centre on to Rodlington Avenue, left at the end on to Birdbrook Road, first exit
+at the Dyas Road roundabout, pulling up and moving off on Dyas Road, ahead at the Kingstanding Road lights into Hawthorn
+Road, right into Warren Road, first exit at the College Road roundabout, left at the Perry Common Road lights into
+Hawthorn Road, over the Warren Farm Road crossing, and ahead at the Kingstanding Road lights into Dyas Road, finishing on
+it.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: end of Rodlington Avenue, left on to Birdbrook Road | 52.544368, -1.890769 | A white car coming down Birdbrook Road from the right (as route 1) | As route 1 |
+| 2 | Pull up on Dyas Road | 52.542207, -1.887998 | The side roads behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 3 | Move off | 52.542207, -1.887998 | A cyclist coming along Dyas Road from behind, past the car | Mirror and blind spot, wait; again, go |
+| 4 | Hawthorn Road, right into Warren Road | 52.538268, -1.880137 | A grey car coming along Hawthorn Road towards the car | Mirrors, signal, position; wait; look into Warren Road, go |
+| 5 | Warren Road at the College Road roundabout, first exit | 52.533804, -1.880745 | A black car coming round from College Road, on the right | Mirrors, signal left; look right, give way; look right, go |
+| 6 | College Road at the Perry Common Road lights, left into Hawthorn Road | 52.535437, -1.875631 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
+| 7 | Hawthorn Road, the signal crossing at Warren Farm Road | 52.538692, -1.880865 | Red; a pedestrian crossing from the far kerb into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 8 | Hawthorn Road at the Kingstanding Road lights, ahead into Dyas Road | 52.541038, -1.884550 | Red, then green | Interior mirror, slow down, no signal; wait; look both ways, go |
+
+New examiner sentences: none ("At the traffic lights, follow the road ahead, please." is recorded for other routes).
+Different from routes 1 to 3: south-east, on Warren Road and College Road (confirmed), which no other route drives.
+Shared: the way out as route 1; Dyas Road east and Hawthorn Road out of the Kingstanding Road lights, as route 1's
+first challenge, which is the crossing there, while route 4 pulls up on Dyas Road before it and goes through the lights
+without a challenge; Hawthorn Road back north-west, as route 1, which turns on to it from Warren Farm Road at the
+crossing's lights, while route 4 comes through them ahead; and back into Dyas Road through the Kingstanding Road lights,
+driven by route 1 with no challenge there. Mix: no mini-roundabout and no emerging right (routes 1 to 3 have them). The
+map has no right turn from Dyas Road on to Kingstanding Road south (the planner finds none), so the route goes round by
+Hawthorn Road. Map: `content/sources/pass2/birmingham-kingstanding/birmingham-kingstanding-route-4.png`.
+
+**Evidence for routes 3 and 4 (20 December 2026).** The evidence file's sources (above) still stand: routepov's fifteen
+traces confirm Kingstanding Road, Warren Farm Road, College Road and Birdbrook Road, and the route list names Old Oscott
+Hill, Shady Lane, Oscott School Lane, Kings Road, Warren Road and Hawthorn Road. fskdriving.co.uk has no Kingstanding
+page (FSK teaches in Greater Manchester). YouTube test-route videos: not searched this pass.
+
+**Checker** (20 December 2026): `birmingham-kingstanding-3` passes (3.3 km, 98% on confirmed or likely roads, 5 of 8 at
+known junctions); `birmingham-kingstanding-4` passes (3.1 km, 98%, 3 of 8).

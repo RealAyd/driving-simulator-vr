@@ -730,6 +730,22 @@
    "turf-mini"
   ]
  },
+ "bodmin-3": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "carminow-emerge"
+  ]
+ },
+ "bodmin-4": {
+  "share": 0.9,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "st-nicholas-emerge"
+  ]
+ },
  "colchester-1": {
   "share": 0.74,
   "known": 5,
@@ -1236,6 +1252,17 @@
    "old-oscott-roundabout",
    "aldridge-lights",
    "rodlington-left"
+  ]
+ },
+ "birmingham-kingstanding-3": {
+  "share": 0.98,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "old-oscott-emerge",
+   "kingstanding-crossing",
+   "shady-lights",
+   "shady-mini"
   ]
  },
  "guildford-1": {
