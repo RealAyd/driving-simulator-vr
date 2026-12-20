@@ -34,6 +34,7 @@ Added 18 December: Huddersfield, a Premium request (route 1 first). Pass 1 notes
 Added 19 December: Watford and Greenham, free requests (queued, not built: Premium only for now).
 Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
 Evening of 19 December: "Aberdeen", a Premium request. It could be either car test centre; the owner's decision: build both, Aberdeen South (Cove), the busier, with routes 1 and 2, and Aberdeen North with route 1.
+Added 20 December: Leicester (Cannock Street), a free request (queued, not built: Premium only for now). Leicester (Wigston) now has 2 Premium requests (built; routes 3 and 4 in progress).
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -78,6 +79,7 @@ Evening of 19 December: "Aberdeen", a Premium request. It could be either car te
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
 | 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | built (19 December 2026), routes 1 and 2 (Premium) |
 | 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | next after Uxbridge; Premium ("Aberdeen"), routes 1 and 2 |
+| 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | queued (requested 20 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
