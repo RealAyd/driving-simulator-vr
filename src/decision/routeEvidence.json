@@ -374,6 +374,23 @@
    "admiralty-mini"
   ]
  },
+ "pembroke-dock-3": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "pembroke-mini",
+   "admiralty-mini"
+  ]
+ },
+ "pembroke-dock-4": {
+  "share": 0.93,
+  "known": 3,
+  "challenges": [
+   "bushhill-lights",
+   "laws-mini",
+   "pier-roundabout"
+  ]
+ },
  "birmingham-south-yardley-1": {
   "share": 0.98,
   "known": 6,
@@ -606,6 +623,22 @@
   "known": 1,
   "challenges": [
    "station-crossing"
+  ]
+ },
+ "west-wickham-london-3": {
+  "share": 0.77,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "glebe-lights"
+  ]
+ },
+ "west-wickham-london-4": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "glebe-right",
+   "glebe-ahead"
   ]
  },
  "derby-alvaston-1": {

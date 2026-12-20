@@ -102,6 +102,34 @@ December 2026, by `../ROUTE2_BUILD_BRIEF.md` (every centre gets two routes).
    the scene's roads, except the grey car on Waterloo Road (the car's own lane moved out round the pull-up).
 5. **Check and drive.** The checker, `decision.test.ts` and the drive test (`ROUTES.md`, route 2: drives).
 
+## Route 3
+
+Built 20 December 2026 by `../ROUTE34_BUILD_BRIEF.md`. A fresh download with the centre's fixes (one new: Military Road
+named east of the Links Drive mini-roundabout) and a scene round the loop:
+
+```
+python3 -I tools/centres/fetch_osm.py pd.osm 51.6905 -4.9450 2600 4 --patches content/packs/pembroke-dock/osm-patches.json
+node tools/scenes/build_scene.mjs pembroke-dock-route-3 "Pembroke Dock" 51.68984 -4.94754 850 pd.osm 51.69451,-4.95250 51.69381,-4.95259
+```
+
+Each road user's way is planned on the scene's roads by the route planner, in its left lane (the cyclist moved out round
+the car pulled up at the kerb). The red car of challenge 6 and the black car of challenge 2 share one way, up Ferry Road
+into Treowen Road. The car's line is kept off the near corner out of Military Road, and the Stranraer loop and the turn
+into Pembroke Street are kept quiet of background traffic (`ROUTES.md`, route 3).
+
+## Route 4
+
+Built 20 December 2026 by `../ROUTE34_BUILD_BRIEF.md`, from route 3's download (the fixes applied), with a scene round
+the loop:
+
+```
+node tools/scenes/build_scene.mjs pembroke-dock-route-4 "Pembroke Dock" 51.69208 -4.9369 1200 pd.osm 51.69451,-4.95250 51.69381,-4.95259
+```
+
+Each car's way is planned on the scene's roads by the route planner, in its left lane (the grey car moved out round the
+car pulled up on High Street); the three pedestrians walk straight across: the Pembroke Road crossing, the crossing over
+the left-turn lane at the Bush Hill lights, and the end of Bush Street at its dropped kerbs.
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
