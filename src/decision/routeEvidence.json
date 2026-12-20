@@ -893,6 +893,15 @@
    "douglas-turn"
   ]
  },
+ "tolworth-london-4": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "broadway-crossing",
+   "ewell-lights"
+  ]
+ },
  "chadderton-1": {
   "share": 0.88,
   "known": 4,
