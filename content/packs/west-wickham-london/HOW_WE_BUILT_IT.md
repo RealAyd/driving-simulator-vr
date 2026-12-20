@@ -115,6 +115,17 @@ car pulled up on Prestons Road; the red car's way along Croydon Road continued o
 planner stopped). The pedestrian walks straight across the Croydon Road crossing. The first exit at the Glebe Way
 roundabout was dropped after the drives (`ROUTES.md`, route 3).
 
+## Route 4 (December 2026)
+
+Built 20 December 2026 by `../ROUTE34_BUILD_BRIEF.md`, from route 3's download, with a scene round the loop:
+
+```
+node tools/scenes/build_scene.mjs west-wickham-london-route-4 "West Wickham (London)" 51.38061 -0.01597 900 ww.osm 51.374366,-0.01093 51.375049,-0.010383
+```
+
+Each road user's way is planned on the scene's roads by the route planner, in its left lane (the cyclist moved out round
+the car pulled up on South Eden Park Road); the pedestrian walks straight across the High Street crossing.
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's

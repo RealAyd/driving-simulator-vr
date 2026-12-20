@@ -257,6 +257,75 @@ ahead). Earlier runs failed: the car touched the splitter islands' bollards at t
 Addington Road north and coming into it from Addington Road south, and its line ran on to the pavement there when moved
 clear; the route now uses the other arms, as above.
 
+## Route 4: South Eden Park Road and High Street (scene `west-wickham-london-route-4`, 4.4 km)
+
+Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out along Rose Walk and left on to Glebe Way, right at the Glebe
+Way lights into Station Road, left at the West Wickham station lights into Beckenham Road, South Eden Park Road (pulling
+up and moving off past St David's Close), the first exit at the South Eden Park Road roundabout on to Monks Orchard
+Road, left at the Wickham Road lights, ahead at the Wickham Road roundabout, High Street over its signal crossing by
+Surrey Road, straight on at the Glebe Way lights and right into Rose Walk. Departure 51.374389, -0.010992 (Rose Walk,
+as routes 1 and 3); return 51.374416, -0.010915, where it began.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: Rose Walk, left on to Glebe Way | 51.374873, -0.010554 | An orange car coming along Glebe Way from the right | Look right, signal left, give way; look right and left, go |
+| 2 | Glebe Way at the Glebe Way lights, right into Station Road | 51.375748, -0.014552 | Green; a blue car coming along High Street the other way, going ahead | Mirrors, signal right, position; wait in the junction; look into Station Road, go |
+| 3 | Station Road at the West Wickham station lights, left into Beckenham Road | 51.379545, -0.014414 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
+| 4 | Pull up on South Eden Park Road, past St David's Close | 51.383404, -0.019787 | The side road behind | Choose the straight clear of the side road, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | 51.383404, -0.019787 | A cyclist coming along South Eden Park Road from behind | Mirror and blind spot, wait; again, go |
+| 6 | South Eden Park Road roundabout, first exit on to Monks Orchard Road | 51.386233, -0.023656 | A black car coming round from South Eden Park Road north, on the right | Mirrors, signal left; look right, give way; look right again, go |
+| 7 | High Street, the signal crossing by Surrey Road | 51.377255, -0.021747 | Red; a pedestrian crossing from the left | Interior mirror, slow down, wait at the line; check both ways, go on green |
+| 8 | High Street at the Glebe Way lights, straight on to Glebe Way | 51.375808, -0.014814 | Red, then green | Interior mirror, slow down; wait; look both ways, go |
+
+New examiner sentence: "At the traffic lights, go straight ahead, please." (voice clip:
+`node tools/voice/make_voice.mjs`).
+
+**Different from routes 1 to 3**: north-west, on Beckenham Road, South Eden Park Road (on the lists), Monks Orchard
+Road, Wickham Road and High Street, which none drives. Shared: Rose Walk out, here left on to Glebe Way (routes 1 and 3
+turn right); the Glebe Way lights, met from Glebe Way turning right and from High Street going straight on (route 1
+turns right out of Wickham Court Road, route 2 goes straight across from it, route 3 turns left from Glebe Way); Station
+Road north (route 2, which goes straight on at the station lights into Red Lodge Road, where route 4 turns left).
+**The mix**: emerging left (1), traffic lights (2, 3, 8), a right turn across oncoming traffic (2, at the lights), the
+pull-up and move-off (4, 5), a roundabout (6) and a signal crossing (7). No mini-roundabout and no emerging right:
+routes 2 and 3 have both.
+
+**Known junctions** (2 of 8, by the checker): the Glebe Way lights (2, 8). **Overlap**: 62% of 4.4 km on likely roads
+(South Eden Park Road, High Street, Glebe Way, Station Road, Rose Walk). Not named in the lists: Beckenham Road,
+Monks Orchard Road and Wickham Road. Map: `content/sources/pass2/west-wickham-london/west-wickham-london-route-4.png`.
+Evidence: the sources above; routepov, fskdriving and YouTube not searched again this pass.
+
+### Checker
+
+`node tools/centres/check_route.mjs west-wickham-london-4`: passes (4.4 km, 62% on likely roads, 2 of 8 at known
+junctions, spacing met); not in the mix: mini-roundabout and emerging right, as above.
+
+### Choices
+
+- **Why this loop.** The west and north-west: South Eden Park Road and High Street are on the lists and on none of
+  routes 1 to 3.
+- **Through the Glebe Way lights both ways.** The Station Road arm of the lights has no stop line in the scene (it is
+  driven through), so the loop leaves through the lights from Glebe Way and comes back through them from High Street.
+- **Driven, not challenges.** The Station Road signal crossing (route 2's), the Wickham Road lights and roundabout,
+  and the High Street crossings nearer the Glebe Way lights (under 300 m apart).
+- **Left out.** The Langley Park one-way system on Hawksbrook Lane (the lists' known junction): at the north edge of
+  any scene that also holds the Glebe Way lights.
+
+### Found on the map
+
+- **The scene** is 1.8 km square, from route 3's download; no map fixes.
+- **The lights from High Street**: the car stops 7.6 m short of the stop line's point taken from the map; the pause is
+  put where it stops.
+- **Leaving the Wickham Road roundabout on to High Street** the planned line passed 1.6 m from the splitter island's
+  bollard and the car touched it in every drive: kept 0.6 m left of it (a `shift`).
+- **The line** is pulled in to the kerb on South Eden Park Road for the pull-up; the cyclist moves out round the car.
+
+### Drives
+
+`ROUTES=west-wickham-london-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring
+rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with Skip
+ahead). Earlier runs failed: the drive stood for good at the Glebe Way lights from High Street (the pause was 2 m past
+where the car stops) and touched the bollard leaving the Wickham Road roundabout; each is fixed as above.
+
 ## Open items
 
 - The Corkscrew Hill roundabout's exit is narrow between the kerb and the splitter bollard (about 0.7 m each side of

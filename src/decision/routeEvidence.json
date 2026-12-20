@@ -633,6 +633,14 @@
    "glebe-lights"
   ]
  },
+ "west-wickham-london-4": {
+  "share": 0.62,
+  "known": 2,
+  "challenges": [
+   "glebe-right",
+   "glebe-ahead"
+  ]
+ },
  "derby-alvaston-1": {
   "share": 0.78,
   "known": 3,
