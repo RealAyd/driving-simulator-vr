@@ -1265,6 +1265,15 @@
    "shady-mini"
   ]
  },
+ "birmingham-kingstanding-4": {
+  "share": 0.98,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "college-roundabout",
+   "kingstanding-lights"
+  ]
+ },
  "guildford-1": {
   "share": 0.73,
   "known": 4,
