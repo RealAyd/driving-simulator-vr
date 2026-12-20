@@ -156,7 +156,7 @@ describe('turn buttons',()=>{
       'herne-bay-1:flyover-roundabout','pontefract-1:colorado-crossing','sidcup-london-1:sidcup-hill-zebra',
       'sidcup-london-2:crittalls-roundabout','sidcup-london-2:sevenoaks-crossing',
       'wood-green-london-2:lordship-lights','wood-green-london-2:mayes-mini','wood-green-london-2:lordship-zebra',
-      'bodmin-1:priory-crossing','colchester-1:old-heath-zebra','colchester-1:haven-roundabout',
+      'bodmin-1:priory-crossing','bodmin-4:westheath-crossing','colchester-1:old-heath-zebra','colchester-1:haven-roundabout',
       'leeds-old-fire-station-1:oak-tree-crossing','warrington-1:capesthorne-zebra',
       'belvedere-london-1:woolwich-zebra','belvedere-london-1:knee-hill-roundabout','belvedere-london-1:picardy-mini',
       'worksop-1:claylands-roundabout','worksop-1:babbage-crossing',
