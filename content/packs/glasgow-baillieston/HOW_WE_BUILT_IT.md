@@ -38,8 +38,29 @@ before the lights.
 the scene's roads (`decisionPath`); the road users' paths are lane paths planned the same way, the pedestrian's across
 the crossing at right angles to the road, and the cyclist's the car's own line eased out round the car at the kerb.
 
-## Route 2 (later)
+## Route 2
 
-North over the M8 on the Jimmy Young Bridge (Easterhouse Road) to Westerhouse Road and Auchinlea Road (9 and 6 of 15
-traces), with the Westerhouse Road and Auchinlea Way lights and signal crossings, returning by Easterhouse Road and the
-Springhill Parkway lights.
+Built on 16 December 2026 in its own scene, north over the M8:
+
+```
+python3 -I tools/centres/fetch_osm.py r2.osm 55.8648 -4.1160 720 4
+node tools/scenes/build_scene.mjs glasgow-baillieston-route-2 "Glasgow (Baillieston)" 55.8648 -4.1160 720 r2.osm 55.861018,-4.112871 55.860748,-4.112951
+```
+
+`public/scenes/glasgow-baillieston-route-2.json.gz`: 171 roads, 13 signal crossings, 5 sets of traffic lights. The car
+starts where route 1's does (this scene's metres: route 1's less 22.6 m east and 766 m north). No map fixes.
+
+The challenges were chosen to differ from route 1's (`ROUTES.md`, route 2). Two road users' paths were laid along the
+road's centreline in their lane (`tools/scenes/lane_path.py`), where the planner took them off the way: the car waiting
+to turn right into Bogbain Road (from the end of Westerhouse Road's eastbound carriageway), and the white car on
+Aberdalgie Road (the car's own line after the junction).
+
+| What the drive showed | Change |
+|---|---|
+| Every challenge after the first came at the end of the drive: the first one's end point lay nearer the way back along Springhill Parkway than the way out, so it was placed on the way back | The end point moved on to the way out's lane |
+| The car touched the bollard on Springhill Parkway's splitter going on to the east roundabout | Its line kept 0.5 m left there |
+| Coming off that roundabout on the way back, a tight left between the pavement's corner and the splitter's bollard, the car touched one or the other | Its line kept 1.4 m wide round the ring, then 1.2 m to the left of the way off; Springhill Parkway and the roundabout kept clear of traffic from the lights to Parkway Court, so the car is never held on the ring |
+| The cyclist at the lights never set off: held by the red light shown in the decision after it | That decision shows the lights green |
+| The oncoming car at the lights came within 2.1 m of the car waiting to turn | Its line 1.1 m further to its left |
+| With traffic, cars pulling out of the side roads of Westerhouse Road and Aberdalgie Road came within touching distance, and a bus held the car at the end of Aberdalgie Road for over a minute | Those stretches kept clear of traffic until the car is past them (`quietUntil`) |
+

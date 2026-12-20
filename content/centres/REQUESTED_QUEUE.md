@@ -29,6 +29,12 @@ with their requests counted there. Loughborough and West Wickham were asked for 
 Added 12 December: Leicester (Wigston) (Premium), Clacton-on-Sea, Plymouth (the car test centre, not Plymouth LGV) and Southampton (Maybush). All the others are being built (the owner's decision, 11 December).
 Added 14 December: Burton on Trent and Stevenage (both Premium, promised within 72 hours: they go first, rows 28 and 29), Mitcham (London), Dudley, Reading, Oxford ("Oxford" is Oxford (Cowley), the one DVSA car test centre there) and East Kilbride. Guildford was asked for a second time. "Innova" and "INova" are Enfield (Innova Business Park), built. The owner's decision, 14 December: for now only Premium requests are built (route 1 first, route 2 when the usage limit allows); centres asked for by free users only stay queued until the owner says otherwise.
 Added 15 December: Glasgow (Baillieston), now a Premium request (also in the earlier list, batch 8).
+Added 16 December: Birmingham (Kingstanding), a Premium request (route 1 first).
+Added 18 December: Huddersfield, a Premium request (route 1 first). Pass 1 notes older pages giving Waverley House or Leeds Road; the build settles the current site.
+Added 19 December: Watford and Greenham, free requests (queued, not built: Premium only for now).
+Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
+Evening of 19 December: "Aberdeen", a Premium request. It could be either car test centre; the owner's decision: build both, Aberdeen South (Cove), the busier, with routes 1 and 2, and Aberdeen North with route 1.
+Added 20 December: Leicester (Cannock Street), a free request (queued, not built: Premium only for now). Leicester (Wigston) now has 2 Premium requests (built; routes 3 and 4 in progress).
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -41,16 +47,16 @@ Added 15 December: Glasgow (Baillieston), now a Premium request (also in the ear
 | 7 | Aylesbury | 1 | 1 | 4 | 5864 | built (11 December 2026) |
 | 8 | Chichester | 1 | 0 | 9 | 5295 | built (12 December) |
 | 9 | Kings Lynn | 1 | 0 | 8 | 7405 | built (13 December) |
-| 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | building (11 December) |
+| 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | built (18 December 2026), route 1 (the owner's go-ahead), beside the bundled free drive; route 2 later |
 | 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | built (13 December) |
-| 12 | Guildford | 2 | 0 | 7 | 5032 | building (11 December) |
+| 12 | Guildford | 2 | 0 | 7 | 5032 | built (18 December 2026), route 1 (the owner's go-ahead); route 2 later |
 | 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
 | 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
 | 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
 | 17 | Knaresborough | 1 | 0 | 5 | 5305 | built (13 December) |
-| 18 | Aberdeen North | 1 | 0 | 5 | 1724 | building (11 December) |
-| 19 | Swindon | 1 | 0 | 3.5 | 9470 | building (11 December) |
+| 18 | Aberdeen North | 2 | 1 | 5 | 1724 | next after Aberdeen South; Premium ("Aberdeen", 19 December), route 1 (the 11 December build never landed) |
+| 19 | Swindon | 1 | 0 | 3.5 | 9470 | built (11 December) |
 | 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
 | 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
 | 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | built (13 December) |
@@ -67,6 +73,13 @@ Added 15 December: Glasgow (Baillieston), now a Premium request (also in the ear
 | 33 | Oxford (Cowley) | 1 | 0 | – | 6449 | queued (requested 12 December) |
 | 34 | East Kilbride | 1 | 0 | – | 2451 | queued (requested 13 December) |
 | 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
+| 36 | Birmingham (Kingstanding) | 1 | 1 | 3 | 17909 | built (17 December 2026), route 1; Premium, route 2 later |
+| 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
+| 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
+| 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
+| 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | built (19 December 2026), routes 1 and 2 (Premium) |
+| 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | next after Uxbridge; Premium ("Aberdeen"), routes 1 and 2 |
+| 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | queued (requested 20 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 
@@ -112,8 +125,8 @@ All four were built in batch 7 (5 December 2026). The Old Fire Station is a temp
 | 24 | Aberdeen North | 1 | 5 | 1724 | 8 |
 | 25 | Norwich (Peachman Way) | 1 | 4.5 | 11012 | 8 |
 | 26 | Blackpool | 1 | 4.5 | 6271 | 9 |
-| 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 9 |
-| 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 9 |
+| 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 9, built (12 December) |
+| 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 9, built (12 December) |
 | 29 | Hull | 1 | 3 | 9439 | 9, built (11 December) |
 | 30 | Bedford | 1 | 3 | 8958 | 9, built (12 December) |
 

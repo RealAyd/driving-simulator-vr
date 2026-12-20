@@ -365,7 +365,7 @@ junctions (met: at least 2), spacing met (the closest pair, 4 and 5, 504 m apart
 
 ### Drives
 
-*Pending: the headless drive (`ROUTES=derby-alvaston-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`) of the re-routed version was started twice on 18 and 19 December and cut off both times by the machine restarting; its result goes here.*
+*Not listed yet: the headless drive of route 4 (19 December 2026) fails: the car's line clips the pavement near (986.6, -208.6), and in traffic pattern 14 the nottingham-move-off car is 34 m from its mark. Route 4 stays out of `src/decision/routes/index.ts` until fixed.*
 
 ### Examiner sentences
 

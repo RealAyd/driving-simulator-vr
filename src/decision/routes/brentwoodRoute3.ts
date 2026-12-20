@@ -214,27 +214,29 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and the stretch of North Road behind it.
       quiet:[{x:99.7,z:-749.6,radius:34},{x:59.7,z:-748.4,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(75.7,-748.7)},frame:{yaw:-15,pitch:28},state:'On North Road.'},
+        approach:{pause:{kind:'moving',at:p(85.7,-749)},frame:{yaw:-10,pitch:42},state:'On North Road.',
+          // A: where the car stops, on the straight; B: opposite the first of the cars parked on the right, 31 m on (left kerb, both).
+          spots:[p(99.7,-752.3),p(130.6,-753.3)]},
         stopped:{pause:{kind:'stop',at:p(99.7,-749.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','signal-left','signal-right','stop-at-junction','stop-past-junction'],
+          buttons:['mirror-interior','mirror-left','signal-left','signal-right','spot-a','spot-b'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
-            {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight, clear of the mini-roundabout behind and short of the cars parked ahead.'}},
-            {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
-              message:'Never stop within 10 metres of a junction: drivers coming out of a side road could not see past you.'}},
+            {kind:'required',id:'place',anyOf:['spot-a'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
+              message:'Choose where to stop before you pull in: A, on the straight, clear of the mini-roundabout behind and short of the cars parked opposite B.'}},
+            {kind:'distractor',id:'opposite-parked',action:'spot-b',fault:{level:'serious',heading:'Normal stops',title:'Stopped opposite parked cars',
+              message:'Never stop opposite parked cars: the gap left between you is too narrow for others to pass safely.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
+          accepted:[['mirror-interior','mirror-left','spot-a','signal-left'],['spot-a','mirror-interior','mirror-left','signal-left']],
           next:{then:'stopped'},
-          explain:'Choose a place on the straight, clear of junctions; mirrors, then signal left.'
+          explain:'Stop at A, on the straight and not opposite the parked cars; mirrors, then signal left.'
         },
         {
           id:'stopped',safe:'approach',
@@ -446,8 +448,9 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down Kings Road, so it comes round whatever held the car up on the way.)
       starts:[{actor:'ring-car',at:p(-10.4,-76.3),delay:0}],
       endAt:p(7.6,52.9),
-      // The entry, the roundabout, Kings Road south, where the black car comes from, and Queen's Road, where it goes.
-      quiet:[{x:15,z:17,radius:14},{x:7,z:52,radius:16},{x:38,z:-2,radius:16},{x:4,z:-15,radius:14}],
+      // The entry, the roundabout, Kings Road south, where the black car comes from, and Queen's Road, where it goes; and
+      // Westbury Road's mouth on Kings Road on the way down (in traffic a car pulling out stopped across the car's lane).
+      quiet:[{x:15,z:17,radius:14},{x:7,z:52,radius:16},{x:38,z:-2,radius:16},{x:4,z:-15,radius:14},{x:-46,z:-149,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(2.5,-12.8)},frame:{yaw:0,pitch:22},state:'On Kings Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(13.9,5.7)},when:{actor:'ring-car',at:p(8.8,20.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

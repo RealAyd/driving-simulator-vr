@@ -1,5 +1,9 @@
 import type {Stage} from './assess';
 import {ACTION_LOOK,ACTION_SIGNAL} from './actions';
+import {PLACE_ACTIONS} from './pullUpJunctions';
+
+/** Where to stop: past or at a junction, or at a place marked on the road. */
+const isPlace=(a:string)=>PLACE_ACTIONS.includes(a)||/^spot-/.test(a);
 
 /**
  * A paused decision asked one step at a time: "What first?", "What next?", then the decision itself, each with a few
@@ -65,6 +69,11 @@ export function nextStep(stage:Stage,picked:readonly string[]):Step|null{
   if(decides(target)){
     const both=[stage.wait,stage.go].filter((a):a is string=>!!a&&stage.buttons.includes(a));
     if(both.length>1)return {ask:'Your decision',options:both,target};
+  }
+  // Where to stop: the places only, asked as that (chosen before the signal, the signal then reads as for it).
+  if(isPlace(target)){
+    const places=order(stage.buttons.filter(b=>isPlace(b)&&!picked.includes(b)));
+    if(places.length>1)return {ask:'Where will you stop?',options:places.slice(0,Math.max(CHOICES,places.indexOf(target)+1)),target};
   }
   const tempt=remaining.slice(both?.length??0).find(a=>!decides(a)&&kind(a)!==kind(target)&&!SIDE_LOOKS.includes(a));
   // (The side looks only ever as "Look both ways": offered as a wrong choice where the model takes no look here.)

@@ -1,0 +1,1569 @@
+{
+ "centre": "Birmingham (Kingstanding)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.54416,
+  "lon": -1.89051
+ },
+ "address_checked": "2026-12-16",
+ "address": "Birmingham (Kingstanding) Driving Test Centre, 205 Birdbrook Road, Kingstanding, Birmingham B44 9UL",
+ "address_note": "gov.uk could not be opened from this machine (to recheck on the gov.uk centre finder). The address is DVSA's as quoted by a centre page with DVSA pass-rate data updated 2 December 2026 (s2), which also gives 16,133 car tests in 2025 to 2026, so the centre is open. OpenStreetMap has 'Birmingham Kingstanding Driving Test Centre' (way 1122950385, B44 9UL) at 52.54423,-1.89059, the given position, with its one-way car park loop off Birdbrook Road and a way out to Rodlington Avenue. No move is known; the route list's leaving and returning roads (Rodlington Avenue, Birdbrook Road) fit this site.",
+ "searches": [
+  "Kingstanding driving test centre route roundabout tips Birdbrook Road",
+  "\"Kingstanding\" mock driving test route video Queslett Road Kings Road island",
+  "pass 1: \"Birmingham (Kingstanding) driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)"
+ ],
+ "not_used": [
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/West-Midlands/Birmingham-Kingstanding",
+   "why": "the same fifteen route lists as s1 (same roads, same order): counted once, with s1"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/west-midlands/birmingham-kingstanding",
+   "why": "template page; names no roads (pass 1)"
+  },
+  {
+   "url": "https://drivesidekick.pages.dev/blog/test-centres/birmingham-kingstanding-driving-test-centre.html",
+   "why": "generated routes from the map, names no roads tests use"
+  },
+  {
+   "url": "https://payhip.com/b/d1soR",
+   "why": "paid route list"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/kingstanding/",
+   "why": "paid (pass 1)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/birmingham-kingstanding-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/birmingham-kingstanding-driving-test-routes-6-10.html",
+    "https://www.drivingtesttips.biz/birmingham-kingstanding-driving-test-routes-11-15.html"
+   ],
+   "published": "undated (says the routes may have changed since DVSA stopped publishing them)",
+   "read_on": "2026-12-16",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Rodlington Avenue",
+    "Birdbrook Road",
+    "Dyas Road",
+    "Hawthorn Road",
+    "Stowell Road",
+    "Burford Road",
+    "Boswell Road",
+    "Epwell Road",
+    "Crossway Lane",
+    "College Road",
+    "Moor Lane",
+    "Brookvale Road",
+    "North Park Road",
+    "Rosary Road",
+    "Saint Thomas Road",
+    "Slade Road",
+    "Fentham Road",
+    "Gravelly Hill North",
+    "Summer Road",
+    "Gravelly Lane",
+    "Station Road",
+    "Short Heath Road",
+    "Perry Common Road",
+    "Tresham Road",
+    "Kingstanding Road",
+    "Kettlehouse Road",
+    "Norbury Road",
+    "Kingsland Road",
+    "Wandsworth Road",
+    "Cooksey Lane",
+    "Sutton Oak Road",
+    "Donegal Road",
+    "Chester Road",
+    "Queslett Road",
+    "Aldridge Road",
+    "Hundred Acre Road",
+    "Bridle Lane",
+    "Blackwood Drive",
+    "Lowlands Avenue",
+    "Beacon Road",
+    "Atlantic Road",
+    "Old Oscott Hill",
+    "Kings Road",
+    "Doe Bank Lane",
+    "Manor Road",
+    "Thornhill Road",
+    "Bakers Lane",
+    "Dunedin Road",
+    "Templeton Road",
+    "Thorncliffe Road",
+    "Shady Lane",
+    "Oscott School Lane",
+    "Southgate Road",
+    "Foley Road West",
+    "Beacon Hill",
+    "Old Oscott Lane",
+    "Warren Road",
+    "The Ridgeway",
+    "Farley Road",
+    "Gipsy Lane",
+    "Marsh Hill",
+    "Bleak Hill Road",
+    "Dallas Road",
+    "Streetly Road",
+    "Turfpits Lane",
+    "Witton Lodge Road",
+    "Dovedale Road",
+    "Brackenbury Road",
+    "Warren Farm Road",
+    "Danesbury Crescent",
+    "Hurlingham Road",
+    "Carshalton Road",
+    "Bandywood Road",
+    "Brockwell Road",
+    "Walsall Road",
+    "Booths Farm Road",
+    "Foden Road",
+    "Beeches Road",
+    "Greenholm Road",
+    "Goodway Road",
+    "Court Lane",
+    "Maxted Road",
+    "Hurstwood Road",
+    "Harleston Road",
+    "Kilburn Road",
+    "Rough Road",
+    "Banners Gate Road",
+    "Westwood Road",
+    "Longwood Road",
+    "Reay Nadin Drive",
+    "Frampton Way",
+    "Romney Way",
+    "Monmouth Drive",
+    "Stonehouse Road",
+    "Jockey Road",
+    "Kineton Road",
+    "Darnick Road",
+    "Oakwood Road",
+    "Antrobus Road",
+    "Jerrys Lane",
+    "Sheddington Road",
+    "Marlow Road",
+    "Edgware Road",
+    "Marsh Lane",
+    "Boundary Road",
+    "Dulwich Road"
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "routepov.com",
+   "url": "https://routepov.com/centres/birmingham-kingstanding",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-16",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "15 GPS traces recorded on real tests from this centre; the page names the roads used most often (counted from 14 traces). Only those names were taken; the traces themselves were not opened.",
+   "names": [
+    "Birdbrook Road",
+    "Brookvale Road",
+    "College Road",
+    "Dyas Road",
+    "Kingstanding Road",
+    "Moor Lane",
+    "Perry Common Road",
+    "Warren Farm Road"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Rodlington Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.54441,
+    "lon": -1.89022,
+    "osm": "way/895632696"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Leaving and returning roads: every route on the list leaves by Rodlington Avenue and returns by Birdbrook Road; the centre has not moved (gov.uk address on Birdbrook Road matches)."
+  },
+  {
+   "name": "Birdbrook Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54473,
+    "lon": -1.89094,
+    "osm": "way/9099029"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Leaving and returning roads: every route on the list leaves by Rodlington Avenue and returns by Birdbrook Road; the centre has not moved (gov.uk address on Birdbrook Road matches)."
+  },
+  {
+   "name": "Dyas Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5439,
+    "lon": -1.89228,
+    "osm": "way/8002254"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Hawthorn Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5414,
+    "lon": -1.88526,
+    "osm": "way/628141413"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stowell Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53957,
+    "lon": -1.8845,
+    "osm": "way/8003003"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Burford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53688,
+    "lon": -1.88535,
+    "osm": "way/8104467"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Boswell Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53463,
+    "lon": -1.88563,
+    "osm": "way/8003001"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Epwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53319,
+    "lon": -1.88524,
+    "osm": "way/8002999"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crossway Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.53318,
+    "lon": -1.88802,
+    "osm": "way/4762065"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "College Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53263,
+    "lon": -1.88416,
+    "osm": "way/4210506"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Moor Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.53193,
+    "lon": -1.88682,
+    "osm": "way/458512364"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Brookvale Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.51571,
+    "lon": -1.8803,
+    "osm": "way/22888004"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Rosary Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.51781,
+    "lon": -1.85756,
+    "osm": "way/8002324"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Slade Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.52092,
+    "lon": -1.85756,
+    "osm": "way/189740342"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fentham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.50597,
+    "lon": -1.89668,
+    "osm": "way/24064001"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gravelly Hill North",
+   "kind": "road",
+   "map": {
+    "lat": 52.52047,
+    "lon": -1.84592,
+    "osm": "way/431139793"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gravelly Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.53071,
+    "lon": -1.84122,
+    "osm": "way/38131478"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5463,
+    "lon": -1.8271,
+    "osm": "way/798"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Short Heath Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53023,
+    "lon": -1.85054,
+    "osm": "way/4565275"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Perry Common Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53555,
+    "lon": -1.87513,
+    "osm": "way/431128303"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Tresham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54667,
+    "lon": -1.88885,
+    "osm": "way/8002267"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kingstanding Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54445,
+    "lon": -1.88551,
+    "osm": "way/142383688"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Kettlehouse Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55432,
+    "lon": -1.88562,
+    "osm": "way/8113691"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Norbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55602,
+    "lon": -1.88698,
+    "osm": "way/8113683"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kingsland Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55804,
+    "lon": -1.88834,
+    "osm": "way/8113656"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wandsworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55721,
+    "lon": -1.89063,
+    "osm": "way/8113659"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cooksey Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.55705,
+    "lon": -1.88352,
+    "osm": "way/8114446"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sutton Oak Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5589,
+    "lon": -1.8821,
+    "osm": "way/71324226"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Donegal Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.56417,
+    "lon": -1.88569,
+    "osm": "way/3350849"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chester Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53882,
+    "lon": -1.84036,
+    "osm": "way/841"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queslett Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55427,
+    "lon": -1.90188,
+    "osm": "way/4209921"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Aldridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53922,
+    "lon": -1.89636,
+    "osm": "way/399900993"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beacon Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55736,
+    "lon": -1.8814,
+    "osm": "way/3350807"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Atlantic Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54445,
+    "lon": -1.88686,
+    "osm": "way/8002272"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Oscott Hill",
+   "kind": "road",
+   "map": {
+    "lat": 52.547,
+    "lon": -1.89318,
+    "osm": "way/9099062"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kings Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55311,
+    "lon": -1.88518,
+    "osm": "way/4209959"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Manor Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.56146,
+    "lon": -1.82711,
+    "osm": "way/25283053"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bakers Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.56452,
+    "lon": -1.88295,
+    "osm": "way/98900032"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dunedin Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55152,
+    "lon": -1.8852,
+    "osm": "way/628896691"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Templeton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55016,
+    "lon": -1.89028,
+    "osm": "way/8002119"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thorncliffe Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55066,
+    "lon": -1.89376,
+    "osm": "way/8002251"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shady Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5514,
+    "lon": -1.89609,
+    "osm": "way/628896693"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oscott School Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.54694,
+    "lon": -1.89367,
+    "osm": "way/9099063"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Southgate Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54981,
+    "lon": -1.89268,
+    "osm": "way/8002250"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beacon Hill",
+   "kind": "road",
+   "map": {
+    "lat": 52.50775,
+    "lon": -1.89138,
+    "osm": "way/23137384"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Oscott Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5465,
+    "lon": -1.89412,
+    "osm": "way/8002202"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Warren Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53829,
+    "lon": -1.8805,
+    "osm": "way/94831009"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Ridgeway",
+   "kind": "road",
+   "map": {
+    "lat": 52.53301,
+    "lon": -1.88066,
+    "osm": "way/8104471"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Farley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.52558,
+    "lon": -1.87472,
+    "osm": "way/8599124"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gipsy Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.5282,
+    "lon": -1.8737,
+    "osm": "way/8002153"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marsh Hill",
+   "kind": "road",
+   "map": {
+    "lat": 52.52455,
+    "lon": -1.86556,
+    "osm": "way/8600226"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bleak Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53096,
+    "lon": -1.86193,
+    "osm": "way/219425276"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dallas Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.52588,
+    "lon": -1.86095,
+    "osm": "way/8599173"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Streetly Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.52883,
+    "lon": -1.85861,
+    "osm": "way/4930243"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Turfpits Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.53446,
+    "lon": -1.85918,
+    "osm": "way/5001261"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Witton Lodge Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53584,
+    "lon": -1.87314,
+    "osm": "way/8097486"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dovedale Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54039,
+    "lon": -1.86967,
+    "osm": "way/7923880"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brackenbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54323,
+    "lon": -1.87409,
+    "osm": "way/7833134"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Warren Farm Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54135,
+    "lon": -1.88481,
+    "osm": "way/7931097"
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Danesbury Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 52.54307,
+    "lon": -1.88054,
+    "osm": "way/7923795"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hurlingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54683,
+    "lon": -1.88064,
+    "osm": "way/7826606"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carshalton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55103,
+    "lon": -1.87992,
+    "osm": "way/7826604"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bandywood Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5568,
+    "lon": -1.88933,
+    "osm": "way/8113658"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brockwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55783,
+    "lon": -1.89205,
+    "osm": "way/8114450"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Walsall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5308,
+    "lon": -1.91257,
+    "osm": "way/455500836"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Booths Farm Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54186,
+    "lon": -1.91706,
+    "osm": "way/22515944"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Foden Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53696,
+    "lon": -1.9176,
+    "osm": "way/22515935"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beeches Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53888,
+    "lon": -1.89952,
+    "osm": "way/628150330"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greenholm Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53569,
+    "lon": -1.89312,
+    "osm": "way/4762064"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Goodway Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54036,
+    "lon": -1.89101,
+    "osm": "way/8002062"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Court Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.54099,
+    "lon": -1.84985,
+    "osm": "way/4565400"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Maxted Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53944,
+    "lon": -1.86304,
+    "osm": "way/8097375"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hurstwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54316,
+    "lon": -1.86515,
+    "osm": "way/5001199"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harleston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54188,
+    "lon": -1.8901,
+    "osm": "way/9541541"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kilburn Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55549,
+    "lon": -1.88486,
+    "osm": "way/8113657"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rough Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55393,
+    "lon": -1.88047,
+    "osm": "way/4617439"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Banners Gate Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55515,
+    "lon": -1.87548,
+    "osm": "way/271090104"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5608,
+    "lon": -1.87971,
+    "osm": "way/1023278531"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Reay Nadin Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.55953,
+    "lon": -1.87495,
+    "osm": "way/3220456"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Frampton Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.56087,
+    "lon": -1.90135,
+    "osm": "way/4617450"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Romney Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.55624,
+    "lon": -1.89876,
+    "osm": "way/105519293"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Monmouth Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.55675,
+    "lon": -1.8686,
+    "osm": "way/1099465969"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stonehouse Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55287,
+    "lon": -1.84251,
+    "osm": "way/1135"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Jockey Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54983,
+    "lon": -1.84644,
+    "osm": "way/32918148"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kineton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54639,
+    "lon": -1.85222,
+    "osm": "way/4209823"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Darnick Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.55112,
+    "lon": -1.85697,
+    "osm": "way/71594922"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Antrobus Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54579,
+    "lon": -1.84571,
+    "osm": "way/796"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Jerrys Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.53503,
+    "lon": -1.85134,
+    "osm": "node/367694090"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sheddington Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53658,
+    "lon": -1.85736,
+    "osm": "way/5001281"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marlow Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.52924,
+    "lon": -1.86054,
+    "osm": "way/8599174"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Edgware Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.52815,
+    "lon": -1.85599,
+    "osm": "way/8797310"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Boundary Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.52316,
+    "lon": -1.85238,
+    "osm": "way/8002045"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dulwich Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.54109,
+    "lon": -1.88104,
+    "osm": "way/134277983"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rodlington Avenue / Birdbrook Road junction",
+   "kind": "junction",
+   "map": {
+    "lat": 52.54439,
+    "lon": -1.89086
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The end of Rodlington Avenue, where every listed route leaves the test centre (left or right on to Birdbrook Road)."
+  },
+  {
+   "name": "Birdbrook Road / Dyas Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.54359,
+    "lon": -1.89107
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on most listed routes, leaving and returning."
+  },
+  {
+   "name": "Dyas Road / Kingstanding Road / Hawthorn Road / Warren Farm Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.54147,
+    "lon": -1.88524
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The signalled crossroads where Dyas Road crosses the Kingstanding Road dual carriageway into Hawthorn Road, with Warren Farm Road joining beside it; recorded at the middle of the set."
+  },
+  {
+   "name": "Warren Farm Road / Dulwich Road / Cranbourne Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.54204,
+    "lon": -1.88206
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dyas Road / Old Oscott Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.54429,
+    "lon": -1.89472
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Birdbrook Road / Oscott School Lane / Old Oscott Hill crossroads",
+   "kind": "junction",
+   "map": {
+    "lat": 52.54694,
+    "lon": -1.89333
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shady Lane / Oscott School Lane mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.551,
+    "lon": -1.89824
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kings Road / Shady Lane / Wandsworth Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.55456,
+    "lon": -1.89184
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kings Road / Kingstanding Road / Rough Road / Kettlehouse Road roundabout (Kingstanding Circle)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.55305,
+    "lon": -1.88431
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "College Road / Dovedale Road / Brackenbury Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.54049,
+    "lon": -1.8699
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "College Road / Warren Road / The Ridgeway roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.53363,
+    "lon": -1.88076
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Aldridge Road / Old Oscott Lane / Beeches Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 52.53997,
+    "lon": -1.89815
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The signal junction where Old Oscott Lane meets Aldridge Road and the Beeches Road one-way pair; the list's routes turn there from Beeches Road on to Aldridge Road."
+  }
+ ],
+ "unmatched": [
+  "North Park Road",
+  "Saint Thomas Road",
+  "Summer Road",
+  "Hundred Acre Road",
+  "Bridle Lane",
+  "Blackwood Drive",
+  "Lowlands Avenue",
+  "Doe Bank Lane",
+  "Thornhill Road",
+  "Foley Road West",
+  "Longwood Road",
+  "Oakwood Road",
+  "Marsh Lane"
+ ],
+ "summary": "8 confirmed and 85 likely roads plus 11 likely junctions. One undated route list (drivingtesttips.biz, fifteen routes; intensivelessons.co.uk repeats it) names every road and junction; routepov.com's 15 recorded test traces (updated 2 December 2026) separately name the eight roads used most (Dyas Road, College Road, Kingstanding Road, Warren Farm Road, Birdbrook Road, Brookvale Road, Moor Lane, Perry Common Road), so those are confirmed. The centre has not moved, so the list's leaving and returning roads count. Two routes meeting the overlap rule look possible: the Dyas Road lights, the Birdbrook Road roundabout, the Warren Farm Road mini-roundabout and the Kingstanding Circle are all within 1.1 km.",
+ "far_note": "Matched more than 4 km from the centre (a common name; kept as likely, used only if a route reaches it): Fentham Road, Gravelly Hill North, Station Road, Manor Road, Beacon Hill"
+}

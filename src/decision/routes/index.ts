@@ -67,13 +67,13 @@ import {WEST_WICKHAM_ROUTE_2} from './westWickhamRoute2';
 import {DERBY_ALVASTON_ROUTE_1} from './derbyAlvastonRoute1';
 import {DERBY_ALVASTON_ROUTE_2} from './derbyAlvastonRoute2';
 import {DERBY_ALVASTON_ROUTE_3} from './derbyAlvastonRoute3';
-import {DERBY_ALVASTON_ROUTE_4} from './derbyAlvastonRoute4';
 import {DURHAM_ROUTE_1} from './durhamRoute1';
 import {DURHAM_ROUTE_2} from './durhamRoute2';
 import {DURHAM_ROUTE_3} from './durhamRoute3';
 import {HERNE_BAY_ROUTE_1} from './herneBayRoute1';
 import {HERNE_BAY_ROUTE_2} from './herneBayRoute2';
 import {PONTEFRACT_ROUTE_1} from './pontefractRoute1';
+import {PONTEFRACT_ROUTE_2} from './pontefractRoute2';
 import {SIDCUP_ROUTE_1} from './sidcupRoute1';
 import {SIDCUP_ROUTE_2} from './sidcupRoute2';
 import {BODMIN_ROUTE_1} from './bodminRoute1';
@@ -96,11 +96,18 @@ import {TOLWORTH_ROUTE_1} from './tolworthRoute1';
 import {TOLWORTH_ROUTE_2} from './tolworthRoute2';
 import {CHADDERTON_ROUTE_1} from './chaddertonRoute1';
 import {CHADDERTON_ROUTE_2} from './chaddertonRoute2';
+import {BRISTOL_AVONMOUTH_ROUTE_1} from './bristolAvonmouthRoute1';
+import {BRISTOL_AVONMOUTH_ROUTE_2} from './bristolAvonmouthRoute2';
+import {BREDBURY_ROUTE_1} from './bredburyRoute1';
+import {BREDBURY_ROUTE_2} from './bredburyRoute2';
 import {LEICESTER_WIGSTON_ROUTE_1} from './leicesterWigstonRoute1';
 import {LEICESTER_WIGSTON_ROUTE_2} from './leicesterWigstonRoute2';
 import {BURTON_ON_TRENT_ROUTE_1} from './burtonOnTrentRoute1';
+import {BURTON_ON_TRENT_ROUTE_2} from './burtonOnTrentRoute2';
 import {STEVENAGE_ROUTE_1} from './stevenageRoute1';
+import {STEVENAGE_ROUTE_2} from './stevenageRoute2';
 import {GLASGOW_BAILLIESTON_ROUTE_1} from './glasgowBailliestonRoute1';
+import {GLASGOW_BAILLIESTON_ROUTE_2} from './glasgowBailliestonRoute2';
 import {HULL_ROUTE_1} from './hullRoute1';
 import {HULL_ROUTE_2} from './hullRoute2';
 import {BEDFORD_ROUTE_1} from './bedfordRoute1';
@@ -123,9 +130,21 @@ import {KNARESBOROUGH_ROUTE_1} from './knaresboroughRoute1';
 import {KNARESBOROUGH_ROUTE_2} from './knaresboroughRoute2';
 import {NORRIS_GREEN_ROUTE_1} from './norrisGreenRoute1';
 import {NORRIS_GREEN_ROUTE_2} from './norrisGreenRoute2';
+import {CLACTON_ROUTE_1} from './clactonRoute1';
+import {CLACTON_ROUTE_2} from './clactonRoute2';
+import {SWINDON_ROUTE_1} from './swindonRoute1';
+import {SWINDON_ROUTE_2} from './swindonRoute2';
+import {BIRMINGHAM_KINGSTANDING_ROUTE_1} from './birminghamKingstandingRoute1';
+import {BIRMINGHAM_KINGSTANDING_ROUTE_2} from './birminghamKingstandingRoute2';
+import {GUILDFORD_ROUTE_1} from './guildfordRoute1';
+import {GOODMAYES_ROUTE_1} from './goodmayesRoute1';
+import {HUDDERSFIELD_ROUTE_1} from './huddersfieldRoute1';
+import {HUDDERSFIELD_ROUTE_2} from './huddersfieldRoute2';
+import {UXBRIDGE_ROUTE_1} from './uxbridgeRoute1';
+import {UXBRIDGE_ROUTE_2} from './uxbridgeRoute2';
 
-/** The decision mock test routes, as offered on the home screen. */
-export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
+/** The routes as written, before the owner's rules (tools that read what was authored). */
+export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
   CHELMSFORD_ROUTE_1,CHELMSFORD_ROUTE_2,CHELMSFORD_ROUTE_3,CHELMSFORD_ROUTE_4,
   SALISBURY_ROUTE_1,SALISBURY_ROUTE_2,
   MORDEN_ROUTE_1,MORDEN_ROUTE_2,
@@ -150,10 +169,10 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   NORTHAMPTON_ROUTE_1,NORTHAMPTON_ROUTE_2,
   PRESTON_ROUTE_1,PRESTON_ROUTE_2,
   WEST_WICKHAM_ROUTE_1,WEST_WICKHAM_ROUTE_2,
-  DERBY_ALVASTON_ROUTE_1,DERBY_ALVASTON_ROUTE_2,DERBY_ALVASTON_ROUTE_3,DERBY_ALVASTON_ROUTE_4,
+  DERBY_ALVASTON_ROUTE_1,DERBY_ALVASTON_ROUTE_2,DERBY_ALVASTON_ROUTE_3,
   DURHAM_ROUTE_1,DURHAM_ROUTE_2,DURHAM_ROUTE_3,
   HERNE_BAY_ROUTE_1,HERNE_BAY_ROUTE_2,
-  PONTEFRACT_ROUTE_1,
+  PONTEFRACT_ROUTE_1,PONTEFRACT_ROUTE_2,
   SIDCUP_ROUTE_1,SIDCUP_ROUTE_2,
   BODMIN_ROUTE_1,BODMIN_ROUTE_2,BODMIN_ROUTE_3,BODMIN_ROUTE_4,
   COLCHESTER_ROUTE_1,COLCHESTER_ROUTE_2,
@@ -164,8 +183,10 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   STAFFORD_ROUTE_1,STAFFORD_ROUTE_2,
   TOLWORTH_ROUTE_1,TOLWORTH_ROUTE_2,
   CHADDERTON_ROUTE_1,CHADDERTON_ROUTE_2,
+  BRISTOL_AVONMOUTH_ROUTE_1,BRISTOL_AVONMOUTH_ROUTE_2,
+  BREDBURY_ROUTE_1,BREDBURY_ROUTE_2,
   LEICESTER_WIGSTON_ROUTE_1,LEICESTER_WIGSTON_ROUTE_2,
-  BURTON_ON_TRENT_ROUTE_1,STEVENAGE_ROUTE_1,GLASGOW_BAILLIESTON_ROUTE_1,
+  BURTON_ON_TRENT_ROUTE_1,BURTON_ON_TRENT_ROUTE_2,STEVENAGE_ROUTE_1,STEVENAGE_ROUTE_2,GLASGOW_BAILLIESTON_ROUTE_1,GLASGOW_BAILLIESTON_ROUTE_2,
   HULL_ROUTE_1,HULL_ROUTE_2,
   BEDFORD_ROUTE_1,BEDFORD_ROUTE_2,
   AYLESBURY_ROUTE_1,AYLESBURY_ROUTE_2,
@@ -175,4 +196,12 @@ export const DECISION_ROUTES:readonly DecisionRoute[]=([BRENTWOOD_ROUTE_1,BRENTW
   TILBURY_ROUTE_1,TILBURY_ROUTE_2,
   WOLVERHAMPTON_ROUTE_1,WOLVERHAMPTON_ROUTE_2,
   KNARESBOROUGH_ROUTE_1,KNARESBOROUGH_ROUTE_2,
-  NORRIS_GREEN_ROUTE_1,NORRIS_GREEN_ROUTE_2] as DecisionRoute[]).map(withOwnerRules);
+  NORRIS_GREEN_ROUTE_1,NORRIS_GREEN_ROUTE_2,
+  BIRMINGHAM_KINGSTANDING_ROUTE_1,BIRMINGHAM_KINGSTANDING_ROUTE_2,
+  CLACTON_ROUTE_1,CLACTON_ROUTE_2,
+  SWINDON_ROUTE_1,SWINDON_ROUTE_2,
+  GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  HUDDERSFIELD_ROUTE_1,HUDDERSFIELD_ROUTE_2,
+  UXBRIDGE_ROUTE_1,UXBRIDGE_ROUTE_2];
+/** The decision mock test routes, as offered on the home screen. */
+export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

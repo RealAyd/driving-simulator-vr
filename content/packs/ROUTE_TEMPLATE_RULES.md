@@ -86,6 +86,12 @@ As Brentwood and Chelmsford (`ROUTE_FORMAT.md` has the format and the rules ever
 - The one route covers **the whole mix in section 4** itself, where the area has each kind.
 - Where a centre has a second route, it leaves in a **different direction** where the roads allow, and **no scenario is
   repeated**; the two may share the stretch every route needs to leave and return.
+- **Variety across a centre's routes** *(the owner, 16 December 2026)*: each new route starts from what the others
+  already test. Overlaps will happen, but fewer, and a shared place tests something new. At the same junction, that could
+  be lights, priority (on the major road or coming out of the minor), a pedestrian crossing the side road, a cyclist
+  ahead, a car turning across you, or an oncoming car going straight ahead that you need not give way to. The same logic
+  applies to every kind of place (roundabouts, parked cars, bus stops, crossings, straight roads). Include situations
+  where the right answer is to go, so hesitating is the fault. ROUTES.md says what each shared place tests on each route.
 - Each route is named by where it goes ("Broomfield and North Avenue").
 - The app's levels apply to every route the same way: **Easy** has light traffic; **Standard** normal traffic;
   **Test day** busy traffic and less time to decide.

@@ -73,7 +73,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   }
   let frozen=false,result:DecisionRunResult|null=null;
   type Seen={x:number;z:number;started:boolean};
-  const pauses:Array<{at:PausedAt;car:VehicleState;actors:Record<string,Seen>;quiet:string[]}>=[];
+  const pauses:Array<{gap:ReturnType<DecisionRunner['judged']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;quiet:string[]}>=[];
   const said:string[]=[],signals:string[]=[];
   let pending:PausedAt|null=null;
   runner=new DecisionRunner(route,path,LEARNER_CAR,{
@@ -99,7 +99,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
         // (Within 45 m: what is in the picture; one far up the road is not.)
         return dx*fx+dz*fz>-3&&Math.hypot(dx,dz)<45&&towards&&p.challenge.quiet.some(q=>Math.hypot(c.pose.position.x-q.x,c.pose.position.z-q.z)<q.radius);
       });
-      pauses.push({at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started}])),
+      pauses.push({gap:runner.judged(),t:driven,at:p,car:{...car},actors:Object.fromEntries([...actors].map(([id,a])=>[id,{x:a.pose.position.x,z:a.pose.position.z,started:a.started}])),
         quiet:inQuiet.map(c=>`${c.id} (${c.pose.position.x.toFixed(0)}, ${c.pose.position.z.toFixed(0)})`)});
     },
     finished:r=>{result=r}

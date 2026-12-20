@@ -4,7 +4,7 @@
  * profile's level and steps to a sharper one while the phone keeps up (a steady frame rate near 60), and back
  * when it struggles (never coarser than a given coarsest level, by default where it started). A level that could not
  * be kept up is not tried again for a minute (two the second time, then four), so it does not keep switching: each
- * try that fails costs a few seconds at a halved frame rate. Pure: main.ts feeds it the frame rate and applies the level.
+ * try that fails costs a few seconds at a halved frame rate. With a frame cap (`cap`), the thresholds are that share of 60. Pure: main.ts feeds it the frame rate and applies the level.
  */
 /** Device pixels per drawn pixel, coarsest first (1: every pixel the screen has). */
 export const SCALE_LEVELS=[3,2.5,2,1.5,1.25,1] as const;
@@ -23,10 +23,13 @@ export class AdaptiveScale{
   private readonly floor:number;
   private readonly start:number;
   private readonly slowFps:number;
+  /** The thresholds as a share of 60 fps: a phone capped at 30 keeps up at 30. */
+  private readonly k:number;
   /** `coarsest`: the coarsest level it may step back to (by default where it starts); `slowFps`: below this frame
    * rate for a few seconds, it steps back (a headset keeps sharpness down to a lower rate: its text must be read). */
-  constructor(start:number,coarsest=start,options:{slowFps?:number}={}){
-    this.slowFps=options.slowFps??SLOW;
+  constructor(start:number,coarsest=start,options:{slowFps?:number;cap?:number}={}){
+    this.k=(options.cap||60)/60;
+    this.slowFps=(options.slowFps??SLOW)*this.k;
     const at=(level:number)=>{const i=SCALE_LEVELS.findIndex(l=>l<=level);return i<0?SCALE_LEVELS.length-1:i};
     this.index=at(start);
     this.start=this.index;
@@ -36,9 +39,9 @@ export class AdaptiveScale{
   /** The frame rate over the last `dt` seconds; returns the new level when it changes. */
   update(dt:number,fps:number):number|null{
     this.time+=dt;
-    const slow=this.index>this.start?Math.max(this.slowFps,SLOW_WHEN_SHARPER):this.slowFps;
+    const slow=this.index>this.start?Math.max(this.slowFps,SLOW_WHEN_SHARPER*this.k):this.slowFps;
     this.slowFor=fps<slow?this.slowFor+dt:0;
-    this.fastFor=fps>FAST?this.fastFor+dt:0;
+    this.fastFor=fps>FAST*this.k?this.fastFor+dt:0;
     if(this.slowFor>=SLOW_FOR&&this.index>this.floor){
       this.failed.set(this.index,{at:this.time,times:(this.failed.get(this.index)?.times??0)+1});
       this.index--;this.slowFor=0;this.fastFor=0;

@@ -84,10 +84,14 @@ export interface StageVerdict{
 /** Actions done earlier in this challenge (for rules scoped to the challenge). */
 export type ChallengeHistory=ReadonlyMap<string,readonly string[]>;
 
-/** Judges one stage's sequence (the buttons pressed, in order). */
-export function assessStage(challenge:ChallengeLogic,stageId:string,sequence:readonly string[],history:ChallengeHistory=new Map()):StageVerdict{
-  const stage=challenge.stages.find(s=>s.id===stageId);
-  if(!stage)throw new Error(`No stage ${stageId} in ${challenge.id}`);
+/**
+ * Judges one stage's sequence (the buttons pressed, in order). `gone`: the road user a wait is for had already gone by
+ * when the decision came (the moment came late), so going is safe, as it is on the road: not marked, not held.
+ */
+export function assessStage(challenge:ChallengeLogic,stageId:string,sequence:readonly string[],history:ChallengeHistory=new Map(),gone=false):StageVerdict{
+  const found=challenge.stages.find(s=>s.id===stageId);
+  if(!found)throw new Error(`No stage ${stageId} in ${challenge.id}`);
+  const stage:Stage=gone&&found.safe==='wait'?{...found,safe:'go',rules:found.rules.filter(r=>!(r.kind==='unsafe'&&r.action===found.go))}:found;
   const faults:RecordedFault[]=[];
   const record=(rule:{id:string;fault:Fault},at:number|null)=>{
     if(faults.some(f=>f.ruleId===rule.id))return;

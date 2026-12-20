@@ -1,0 +1,322 @@
+{
+ "centre": "Huddersfield",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.66868,
+  "lon": -1.76872
+ },
+ "address_checked": "2026-12-18",
+ "address": "Huddersfield Driving Test Centre, Board Rooms 1 and 2, Chestnut Centre, 2A Chestnut Street, Sheepridge, Huddersfield HD2 1HJ",
+ "address_note": "Settled on the Chestnut Centre. DVSA's postcode (content/centres/test-centres.json, 9,223 tests) is HD2 1HJ, and a route-list site's centre page and other current listings give the Chestnut Centre, 2A Chestnut Street, with a car park for candidates. OpenStreetMap has the Chestnut Centre (way 129722838, 2A Chestnut Street, HD2 1HJ) on the corner of Sheepridge Road and Chestnut Street, 100 m west of the DVSA position; the position used is the building's. The older addresses are history: Waverley House, Waverley Road HD1 5NA was the centre until 2021 (a 2015 news story names the Waverley Road site); DVSA's bulletins of 21 April 2021 and 11 November 2022 move tests to a temporary site at Cedar Court Hotel, Ainley Top (HD3 3RH) while the landlord refurbished it; pages still giving Waverley House or Leeds Road are out of date. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "pass 1: \"Huddersfield driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)",
+  "Huddersfield driving test centre HD2 1HJ address (2026-12-18)",
+  "Huddersfield driving test routes Bradley Sheepridge test centre roads (2026-12-18)",
+  "\"Chestnut Centre\" Huddersfield driving test route Sheepridge Road Bradley Boulevard (2026-12-18)"
+ ],
+ "not_used": [
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/West-Yorkshire/Huddersfield",
+   "why": "copies s1: the same fifteen routes, road for road; counted once, as s1"
+  },
+  {
+   "url": "https://www.examinerlive.co.uk/news/west-yorkshire-news/driving-test-huddersfield-fail-route-9631238",
+   "why": "2015 news about pass rates at the old Waverley Road site; names no roads"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/huddersfield/mock-driving-test",
+   "why": "template page (pass 1)"
+  },
+  {
+   "url": "https://payhip.com/b/F3mAU",
+   "why": "paid route list"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://drivingtesttips.biz/huddersfield-driving-test-routes.html",
+   "also": [
+    "https://www.drivingtesttips.biz/huddersfield-driving-test-routes-6-10.html",
+    "https://www.drivingtesttips.biz/driving-test-routes/huddersfield-driving-test-routes-11-15.html"
+   ],
+   "published": "undated (says the routes may have changed since DVSA stopped publishing them)",
+   "read_on": "2026-12-18",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Alder Street",
+    "Ballroyd Road",
+    "Bradford Road",
+    "Bradley Boulevard",
+    "Deighton Road",
+    "Fartown Green Road",
+    "Fixby Road",
+    "Halifax Old Road",
+    "Hillhouse Lane",
+    "Leeds Road",
+    "Lightridge Road",
+    "Long Hill Road",
+    "Netheroyd Hill Road",
+    "Sheepridge Road",
+    "Spaines Road",
+    "Whitacre Street",
+    "Wiggan Lane",
+    "Woodhouse Hill"
+   ],
+   "note": "Fifteen routes from the old centre off Portland Street (Waverley Road), in the town centre: they count for roads further out only, never for leaving and returning. Listed here are the names within reach of the current centre, the north-east (Fartown, Sheepridge, Bradley, Deighton); the rest of its roads are west and south of the town centre (Lindley, Edgerton, Lockwood, Newsome, Almondbury), 2 to 5 km away, and were not matched."
+  }
+ ],
+ "places": [
+  {
+   "name": "Sheepridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.66916,
+    "lon": -1.76776,
+    "osm": "way/839677412"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named with Woodhouse Hill (\"Woodhouse Hill / Sheepridge Rd\"); runs past the current centre."
+  },
+  {
+   "name": "Woodhouse Hill",
+   "kind": "road",
+   "map": {
+    "lat": 53.6664,
+    "lon": -1.77179,
+    "osm": "way/77356186"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wiggan Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.67083,
+    "lon": -1.76539,
+    "osm": "way/579724383"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Spelt \"Wigan Lane\" on one route."
+  },
+  {
+   "name": "Bradley Boulevard",
+   "kind": "road",
+   "map": {
+    "lat": 53.67035,
+    "lon": -1.77053,
+    "osm": "way/41914785"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Long Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.67388,
+    "lon": -1.77117,
+    "osm": "way/579724385"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bradford Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.66557,
+    "lon": -1.77995,
+    "osm": "way/838846030"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A641; the southbound carriageway has a ref but no name on the map (named Bradford Road in our copy, osm-patches.json). Also way 195111131 northbound."
+  },
+  {
+   "name": "Fartown Green Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.66329,
+    "lon": -1.77726,
+    "osm": "way/28007466"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Alder Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.66279,
+    "lon": -1.77657,
+    "osm": "way/77362573"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Deighton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.67075,
+    "lon": -1.76154,
+    "osm": "way/839677413"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Netheroyd Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.67075,
+    "lon": -1.78163,
+    "osm": "way/77352196"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Spelt \"Netherroyd Hill Rd\" in the list."
+  },
+  {
+   "name": "Bradford Road / Fartown Green Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 53.66231,
+    "lon": -1.78015,
+    "osm": "node/14160323457"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Turned at under lights on three routes (on to and off Bradford Road)."
+  },
+  {
+   "name": "Fartown Green Road / Woodhouse Hill / Alder Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.66411,
+    "lon": -1.77513,
+    "osm": "node/910652163"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Ahead from Fartown Green Road to Woodhouse Hill on one route; second exit into Alder Street on another."
+  },
+  {
+   "name": "Sheepridge Road / Wiggan Lane / Deighton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.67013,
+    "lon": -1.76515,
+    "osm": "node/518979307"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Left from Sheepridge Road into Wiggan Lane on one route; right from Deighton Road into Wiggan Lane on another."
+  },
+  {
+   "name": "Wiggan Lane (New House Road) / Bradley Boulevard",
+   "kind": "junction",
+   "map": {
+    "lat": 53.67256,
+    "lon": -1.76705,
+    "osm": "node/518979311"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "\"Wigan Lane, end of road left, Bradley Boulevard\": on the map the last stretch is New House Road."
+  },
+  {
+   "name": "Bradley Boulevard / Long Hill Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.67228,
+    "lon": -1.76741,
+    "osm": "node/371621141"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Right from Bradley Boulevard into Long Hill Road on two routes."
+  },
+  {
+   "name": "Long Hill Road / Bradford Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.67466,
+    "lon": -1.77834,
+    "osm": "way/746865018"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "End of Long Hill Road, left on to Bradford Road, on two routes."
+  },
+  {
+   "name": "Deighton Road / Whitacre Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.6705,
+    "lon": -1.75357,
+    "osm": "node/307529697"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Left from Whitacre Street on to Deighton Road at the mini-roundabout on one route."
+  },
+  {
+   "name": "Bradford Road roundabout, south of Long Hill Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.67321,
+    "lon": -1.77864,
+    "osm": "way/837670094"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "\"Long Hill Rd, end of road left, Bradford Rd, ahead roundabout\" on one route; \"roundabout 2nd exit, right, Netherroyd Hill Rd\" after the same turn on another."
+  }
+ ],
+ "unmatched": [],
+ "summary": "No confirmed roads: one usable source (an undated fifteen-route list from the old town-centre site, copied by a second site). 10 likely roads and 8 likely junctions near the current centre, all from its routes out to the north-east (Fartown Green Road, the Bradford Road lights, Woodhouse Hill, Sheepridge Road, Wiggan Lane, Bradley Boulevard, Long Hill Road, Deighton Road). Two routes meeting the overlap rule look possible: one west by Bradley Boulevard, Bradford Road and Fartown Green Road, one north by Wiggan Lane, Long Hill Road and the Bradford Road roundabout."
+}

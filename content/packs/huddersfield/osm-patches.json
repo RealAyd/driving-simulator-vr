@@ -1,0 +1,50 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1556855508,
+  "k": "name",
+  "v": "Bradford Road",
+  "why": "The A641's southbound carriageway between Ashbrow Road and the Fartown Green Road lights has a ref but no name (the northbound carriageway is Bradford Road): the route planner takes no turn on to a short unnamed road (way 1556855507 is 38 m), so the route could not run south. Named as its northbound twin, so the street plates read the same both ways."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1556855507,
+  "k": "name",
+  "v": "Bradford Road",
+  "why": "The A641's southbound carriageway between Ashbrow Road and the Fartown Green Road lights has a ref but no name (the northbound carriageway is Bradford Road): the route planner takes no turn on to a short unnamed road (way 1556855507 is 38 m), so the route could not run south. Named as its northbound twin, so the street plates read the same both ways."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 838846030,
+  "k": "name",
+  "v": "Bradford Road",
+  "why": "The A641's southbound carriageway between Ashbrow Road and the Fartown Green Road lights has a ref but no name (the northbound carriageway is Bradford Road): the route planner takes no turn on to a short unnamed road (way 1556855507 is 38 m), so the route could not run south. Named as its northbound twin, so the street plates read the same both ways."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1556855526,
+  "k": "name",
+  "v": "Bradford Road",
+  "why": "The A641's southbound carriageway between Ashbrow Road and the Fartown Green Road lights has a ref but no name (the northbound carriageway is Bradford Road): the route planner takes no turn on to a short unnamed road (way 1556855507 is 38 m), so the route could not run south. Named as its northbound twin, so the street plates read the same both ways."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1556855525,
+  "k": "name",
+  "v": "Bradford Road",
+  "why": "The A641's southbound carriageway between Ashbrow Road and the Fartown Green Road lights has a ref but no name (the northbound carriageway is Bradford Road): the route planner takes no turn on to a short unnamed road (way 1556855507 is 38 m), so the route could not run south. Named as its northbound twin, so the street plates read the same both ways."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1556855548,
+  "k": "name",
+  "v": "Bradford Road",
+  "why": "The A641's southbound carriageway between Ashbrow Road and the Fartown Green Road lights has a ref but no name (the northbound carriageway is Bradford Road): the route planner takes no turn on to a short unnamed road (way 1556855507 is 38 m), so the route could not run south. Named as its northbound twin, so the street plates read the same both ways."
+ }
+]

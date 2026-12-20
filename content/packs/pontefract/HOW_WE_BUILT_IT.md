@@ -79,3 +79,24 @@ Played in the app and every paused picture checked (camera angles are first choi
 and the owner's drive. Shared changes for the app (a button in `sim/index.html`, the sources in
 `public/legal/credits.html`) are listed in the build report; every direction used already has a voice clip on another
 route.
+
+## Route 2
+
+Built on 16 December 2026 in its own scene, west and north of route 1's:
+
+```
+python3 -I tools/centres/fetch_osm.py p.osm 53.7085 -1.3460 1100 4 --patches content/packs/pontefract/osm-patches.json
+node tools/scenes/build_scene.mjs pontefract-route-2 "Pontefract" 53.7085 -1.3460 750 p.osm 53.707466,-1.340669 53.707160,-1.340691 701233460
+```
+
+`public/scenes/pontefract-route-2.json.gz`: 160 roads, 3 signal crossings, 4 sets of traffic lights. The car starts
+where route 1's does (this scene's metres: route 1's plus 307.8 m east and 199.8 m north); the cars at the Colorado Way
+roundabout and on Whistler Drive follow route 1's paths there, moved the same. The map fix for the signal crossing by
+Xscape (`osm-patches.json`) applies to this scene too.
+
+The challenges were chosen to differ from route 1's (`ROUTES.md`, route 2).
+
+| What the drive showed | Change |
+|---|---|
+| Through the small roundabout on Tomahawk Trail, a tight left between the pavement's corner and the bollard on Tomahawk Trail's splitter, the car's middle went over the corner; kept off it, it touched the bollard | Its line kept 1.9 m right going round, then 1.1 m left on the way off |
+| A button pressed after the decision is not marked, so "pressing every button" at the crossing passed | The crossing's flash and horn buttons come before its decisions |

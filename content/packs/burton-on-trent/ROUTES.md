@@ -1,15 +1,11 @@
 # Burton on Trent decision routes
 
-One "Decisions only" practice route so far from the Burton on Trent test centre, Wellington Park, Burton on Trent
+Two "Decisions only" practice routes from the Burton on Trent test centre, Wellington Park, Burton on Trent
 DE14 2TG (gov.uk's Find a driving test centre, searched for DE14 2TG on 14 December 2026: car, motorcycle module 1
 and 2, ADI part 2 and 3 tests). A requested centre (Premium), built on 14 December 2026 to the owner's review standard
 (`../OWNER_REVIEW_STANDARD.md`), from OpenStreetMap data and the published evidence in
-`content/sources/pass2/burton-on-trent-evidence.json`. A practice route, not a confirmed test route. How it was chosen
+`content/sources/pass2/burton-on-trent-evidence.json`. A practice route, not a confirmed test route. How they were chosen
 and built: `HOW_WE_BUILT_IT.md`. Route map: `content/sources/pass2/burton-on-trent/burton-on-trent-route-1.png`.
-
-**Route 2 follows later** (the owner's decision, 14 December 2026: route 1 first). It is planned south by Eighth
-Avenue, Clays Lane and Main Street, with the emerging turn and the plain signal crossing this route lacks; its scene
-(`public/scenes/burton-on-trent-route-2.json.gz`) is built but no route file is written.
 
 **The address.** gov.uk and the recorded traces (routepov.com) give Wellington Park. The old published lists start at
 "DTC Victoria Crescent" and one aggregator still lists Derby Road DE14 3JG: the centre moved at some time, so the old
@@ -103,6 +99,86 @@ No rule unmet: 95% of the length on confirmed or likely roads (the bar is 50%), 
 6 of 6 passed: the authoring rules; the planned way clear of parked cars; driven with the right answers to a pass,
 each pause as depicted, nothing hit, never off the road; with background traffic, patterns 4 and 14; and with Skip
 ahead. `npx vitest run tests/unit/decision.test.ts` and `npx tsc --noEmit -p .` pass.
+
+## Route 2: Clays Lane and Branston (`burton-on-trent-2`, 3.8 km)
+
+Built on 16 December 2026 to the owner's brief for route 2s: variety beside route 1, fewer shared places, and a new
+situation wherever a place is shared. Every route has to leave and come back by Wellington Park and the test centre
+crossroads (the centre's only way out), so route 2 turns left there instead of right and loops south: Wellington Road
+south-west, the way down from its roundabout to the Eighth Avenue mini-roundabout, Eighth Avenue, Clays Lane south to
+Main Street in Branston (s1's Main Street, 5 of 6 recorded tests), Main Street to the A5121, Wellington Road north through
+the First Avenue lights and the roundabout, and back east to the crossroads, right into Wellington Park and left at the
+roundabout up to the centre.
+
+**What route 1 does.** Roads: the centre's way, Wellington Park, Wellington Road (north-east to Shobnall Road, and back
+from the Parkway roundabout), Shobnall Road, Parkway. Junctions: the Wellington Park roundabout, the test centre
+crossroads (out and back), the Shobnall Road and Parkway roundabout, the Fourth Avenue roundabout, the Wellington Road
+and Parkway roundabout. Challenge types: roundabouts (four), lights with a red light and someone crossing, a right turn
+across an oncoming car, pulling up and moving off with a cyclist.
+
+| # | Challenge | Where | What it tests | Evidence |
+|---|---|---|---|---|
+| 1 | Leaving the test centre, roundabout (third exit) | The centre's way at the Wellington Park roundabout | Giving way to a cyclist coming round from Wellington Park, then going once they are off into the garden centre | Wellington Park roundabout (likely) |
+| 2 | Traffic lights, left turn | Wellington Park at the Wellington Road lights, left | Green, a grey car coming straight across from the yard opposite into Wellington Park: not turning across you, so go (waiting is the fault) | Test centre crossroads (confirmed) |
+| 3 | Mini-roundabout, left turn | The way down from the Wellington Road roundabout at the Eighth Avenue mini-roundabout | A cyclist ahead on the mini-roundabout, turning the same way: hold back at the line, then go | Next to the Wellington Road and Parkway roundabout (confirmed) |
+| 4 | Pulling up on the left | Clays Lane, past Cotswold Road | Choosing the place, clear of the junction | Map only |
+| 5 | Moving off | Clays Lane | A blue car pulling out to come past from behind | Map only |
+| 6 | Emerging right | The end of Clays Lane on to Main Street, Branston | Looking both ways; a red car coming from the left in the lane being joined: give way, then go | Main Street (likely) |
+| 7 | Pedestrian crossing at the lights, ahead | Wellington Road (A5121) at the First Avenue lights | Red, someone crossing the northbound carriageway: stop; green and clear: go, no signal | Wellington Road (confirmed) |
+| 8 | Pedestrian crossing at the lights, right turn | Wellington Road at the test centre crossroads, right into Wellington Park | Green, someone still on the crossing over Wellington Park: give way to people crossing the road you turn into | Test centre crossroads (confirmed) |
+
+**Places shared with route 1, and what changes there.**
+
+- The centre's way and the Wellington Park roundabout, third exit (both routes' challenge 1, the only way out): route 1
+  gives way to a white car; route 2 to a cyclist.
+- The test centre crossroads, going out: route 1 turns right on a red light with someone crossing Wellington Park;
+  route 2 turns left on green, with a car coming straight across from the opposite arm that it does not wait for.
+- The test centre crossroads, coming back (both routes' last challenge, the only way back): route 1 waits in the
+  junction for an oncoming car; route 2 has no oncoming car and gives way to someone still crossing Wellington Park.
+- Wellington Road between the crossroads and the Parkway roundabout, and the roundabout itself: driven by both. Route 1
+  tests the roundabout (from Parkway, first exit); route 2 drives through it twice (first exit down to Eighth Avenue,
+  then ahead from the A5121) with no challenge.
+
+Everything else is new to route 2: the Eighth Avenue mini-roundabout (route 1 has none), Clays Lane, Main Street, the A5121 south of the roundabout and the First Avenue lights.
+
+**Roundabouts, the owner's rules.** Challenge 1 as route 1 (right signal on the way in, left once past Maple Way).
+Challenge 3 is a first exit at a mini-roundabout: left signal on the way in.
+
+### The checker (`node tools/centres/check_route.mjs burton-on-trent-2`)
+
+```
+burton-on-trent-2 (Burton on Trent: Clays Lane and Branston): 3.8 km
+  On confirmed or likely roads: 66%
+  Roads: Wellington Road 1507 m, Clays Lane 923 m, Wellington Park 387 m, Main Street 380 m, Driving Test Centre 232 m, Eighth Avenue 68 m, trunk-4796220 65 m, a5121-4796225 48 m
+  1. leave-test-centre            roundabout                 0 m  at Wellington Park roundabout
+  2. park-left                    lights                   310 m (+310)  at Test centre crossroads (Wellington Road and Wellington Park lights)
+  3. eighth-mini                  mini-roundabout          806 m (+496)  at Wellington Road and Parkway roundabout (A5121)
+  4. clays-pull-up                pull-up                 1339 m (+534)
+  5. clays-move-off               move-off                1427 m (+87)
+  6. main-street-right            emerging-right          1794 m (+368)
+  7. first-avenue-lights          lights+crossing         2440 m (+646)
+  8. park-right                   lights+right-turn+crossing  3258 m (+818)  at Test centre crossroads (Wellington Road and Wellington Park lights)
+  At known junctions: 4 of 8
+  Mix: not on this route: emerging-left (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+Known junctions used: Wellington Park roundabout (burton-on-trent-2); Test centre crossroads (Wellington Road and Wellington Park lights) (burton-on-trent-2); Wellington Road and Parkway roundabout (A5121) (burton-on-trent-2)
+```
+
+No rule unmet: 66% of the length on confirmed or likely roads (the bar is 50%), 4 of 8 challenges at known
+junctions (the bar is 2; challenge 3 counts by its instruction, given leaving the Wellington Road roundabout).
+
+- **Mix, not on this route**: emerging left (route 1 has none either: both leave by a roundabout and signalled
+  crossroads, and route 2's give way lines are a left at a mini-roundabout and a right at the end of Clays Lane; the
+  left turn at the crossroads, on green with a car coming across, stands in for it).
+- **Clays Lane** (923 m) is on no published list: it is the way between the routes' roads and Branston's Main Street,
+  where s1 places tests.
+
+### Drive tests
+
+`CENTRE=burton-on-trent ROUTES=burton-on-trent-2 npx vitest run tests/unit/decisionDrive.centre.test.ts` (16 December
+2026): 6 of 6 passed: the authoring rules; the planned way clear of parked cars; driven with the right answers to a
+pass, each pause as depicted, nothing hit, never off the road; with background traffic, patterns 4 and 14; and with
+Skip ahead. `npx vitest run tests/unit/decision.test.ts` passes.
 
 ## To confirm on site
 

@@ -23,6 +23,14 @@ describe('decision challenges as authored',()=>{
     expect(assessStage(c,green!.id,['mirror-interior','mirror-left','mirror-right','go']).faults).toEqual([]);
     expect(assessStage(c,green!.id,['go']).faults.map(f=>f.ruleId)).toContain('check-crossing');
   });
+  it('at traffic lights the choice is Stop or Continue; waiting in the junction on green for an oncoming car stays Give way',()=>{
+    const c=(id:string)=>DECISION_ROUTES.find(r=>r.id==='bredbury-manchester-1')!.challenges.find(x=>x.id===id)!;
+    for(const st of c('lingard-lights').stages)expect([st.labels?.[st.wait!],st.labels?.[st.go!]],st.id).toEqual(['Stop','Continue']);
+    for(const st of c('ashton-lights').stages.filter(x=>c('ashton-lights').place[x.id]?.when&&x.wait))expect(st.labels?.[st.wait!],st.id).toBeUndefined();
+    // (Every route: wherever the lights are red for the car, the wait reads Stop.)
+    for(const r of DECISION_ROUTES)for(const x of r.challenges)for(const st of x.stages)
+      if(x.lights&&st.wait&&x.place[st.id]?.lights==='red')expect(st.labels?.[st.wait],`${r.id} ${x.id}/${st.id}`).toBe('Stop');
+  });
   it('a right turn never asks to position to the right, on any route',()=>{
     for(const r of DECISION_ROUTES)for(const c of r.challenges)for(const st of c.stages)
       expect(st.accepted[0],`${r.id} ${c.id}/${st.id}`).not.toContain('position-right');
@@ -170,6 +178,9 @@ describe('turn buttons',()=>{
       
       'durham-3:stone-bridge-roundabout','durham-3:nevilles-cross-crossing','enfield-innova-3:bullsmoor-lights','enfield-innova-3:hertford-mini','enfield-innova-3:green-street-zebra','enfield-innova-4:goldsdown-mini','enfield-innova-4:carterhatch-mini',
       'burton-on-trent-1:shobnall-roundabout','stevenage-1:high-street-zebra','glasgow-baillieston-1:parkway-roundabout','glasgow-baillieston-1:easterhouse-crossing','burton-on-trent-1:fourth-avenue-roundabout',
+      'burton-on-trent-2:first-avenue-lights','stevenage-2:sish-crossing','stevenage-2:high-street-zebra','pontefract-2:colorado-roundabout','pontefract-2:colorado-crossing',
+      'bristol-avonmouth-1:long-cross-roundabout','bristol-avonmouth-1:high-street-zebra','bristol-avonmouth-2:crowley-crossing',
+      'bredbury-manchester-1:lower-bents-ahead','bredbury-manchester-2:essex-mini','bredbury-manchester-2:brinnington-lights','bredbury-manchester-2:brinnington-crossing',
       'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
       'bedford-1:brickhill-lights','bedford-2:manton-crossing',
@@ -190,14 +201,18 @@ describe('turn buttons',()=>{
       'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',
       'kings-lynn-1:elvington-mini','kings-lynn-1:gayton-road-crossing',
       'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini',
+      'clacton-on-sea-1:high-street-lights','clacton-on-sea-1:carnarvon-crossing',
+      'clacton-on-sea-2:old-road-zebra','clacton-on-sea-2:rosemary-lights',
+      'swindon-1:roughmoor-crossing','swindon-1:hillmead-roundabout',
       'tilbury-1:calcutta-mini','tilbury-1:st-chads-mini','tilbury-1:st-chads-zebra','tilbury-1:thurrock-park-way-roundabout','tilbury-1:russell-mini',
       'wolverhampton-1:millfields-crossing',
       'tilbury-2:st-chads-mini','tilbury-2:dock-road-zebra',
       'wolverhampton-2:walton-lights','wolverhampton-2:birmingham-new-road-crossing',
       'knaresborough-1:grimbald-bridge-lights','knaresborough-2:king-james-crossing','knaresborough-2:chain-lane-mini',
       'norris-green-liverpool-1:townsend-crossroads','norris-green-liverpool-2:townsend-crossroads','norris-green-liverpool-2:broadway-roundabout',
-      'norris-green-liverpool-2:lorenzo-lights','derby-alvaston-3:shardlow-crossing',
-      'derby-alvaston-3:raynesway-park-lights','derby-alvaston-4:raynesway-park-lights','derby-alvaston-4:nottingham-crossing',
+      'norris-green-liverpool-2:lorenzo-lights','birmingham-kingstanding-1:dyas-crossing','birmingham-kingstanding-2:old-oscott-roundabout',
+      'guildford-1:woking-roundabout','huddersfield-1:ashbrow-mini','huddersfield-2:long-hill-mini','uxbridge-london-1:greenway-zebra','uxbridge-london-2:rockingham-zebra','goodmayes-london-1:high-road-crossing',
+      'derby-alvaston-3:shardlow-crossing','derby-alvaston-3:raynesway-park-lights',
       'bodmin-3:turf-mini','bodmin-3:berrycoombe-mini','bodmin-3:westheath-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
@@ -266,5 +281,39 @@ describe('judging a decision',()=>{
     expect(ok.passed).toBe(true);expect(ok.minor).toBe(1);
     const bad=summarise([C1.id],[{challengeId:C1.id,verdict:assessStage(C1,'approach',['go'])}]);
     expect(bad.passed).toBe(false);expect(bad.interventions).toBe(1);expect(bad.challenges[0]!.worst).toBe('dangerous');
+  });
+});
+
+describe('a wait whose road user had already gone by when the decision came',()=>{
+  it('going is not marked or held; waiting is (Bredbury 1, the Interchange roundabout)',()=>{
+    const c=DECISION_ROUTES.find(r=>r.id==='bredbury-manchester-1')!.challenges.find(x=>x.id==='interchange-roundabout')!;
+    const st=c.stages.find(s=>s.safe==='wait')!,seq=st.accepted[0]!.map(a=>a===st.wait?st.go!:a);
+    const as=assessStage(c,st.id,seq);
+    expect(as.intervened).toBe(true);
+    expect(as.faults.some(f=>f.level==='dangerous')).toBe(true);
+    const gone=assessStage(c,st.id,seq,new Map(),true);
+    expect(gone.intervened).toBe(false);
+    expect(gone.faults).toEqual([]);
+    expect(gone.next).toBe(st.next.go??'done');
+    expect(assessStage(c,st.id,st.accepted[0]!,new Map(),true).decision).toBe('wait');
+  });
+});
+
+describe('pulling up: where to stop is asked only where there is a junction to stop past',()=>{
+  it('Bredbury 1, Stockport Road East, has none: mirrors, then signal left; Brentwood 1, Rose Valley, asks it first as where to stop',async()=>{
+    const {PLACE_ACTIONS,PULL_UP_JUNCTIONS}=await import('../../src/decision/pullUpJunctions');
+    const {nextStep}=await import('../../src/decision/steps');
+    const sre=DECISION_ROUTES.find(r=>r.id==='bredbury-manchester-1')!.challenges.find(c=>c.id==='sre-pull-up')!;
+    const st=sre.stages[0]!;
+    expect(st.buttons.some(b=>PLACE_ACTIONS.includes(b))).toBe(false);
+    expect(st.accepted[0]).toEqual(['mirror-interior','mirror-left','signal-left']);
+    expect(assessStage(sre,st.id,st.accepted[0]!).faults).toEqual([]);
+    const rose=DECISION_ROUTES.find(r=>r.id==='brentwood-1')!.challenges.find(c=>c.id==='rose-valley-pull-up')!.stages[0]!;
+    expect(rose.buttons).toContain('stop-past-junction');
+    const step=nextStep(rose,['mirror-interior','mirror-left'])!;
+    expect(step.ask).toBe('Where will you stop?');
+    expect([...step.options].sort()).toEqual(['stop-at-junction','stop-past-junction']);
+    for(const r of DECISION_ROUTES)for(const c of r.challenges)if(c.stages.some(s=>s.buttons.some(b=>PLACE_ACTIONS.includes(b))))
+      expect(PULL_UP_JUNCTIONS.has(`${r.id}/${c.id}`),`${r.id}/${c.id}`).toBe(true);
   });
 });

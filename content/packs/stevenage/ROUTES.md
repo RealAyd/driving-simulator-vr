@@ -1,14 +1,10 @@
 # Stevenage decision routes
 
-One "Decisions only" practice route from the Stevenage test centre, 3 Drapers Way, Stevenage SG1 3DT (gov.uk's Find a
+Two "Decisions only" practice routes from the Stevenage test centre, 3 Drapers Way, Stevenage SG1 3DT (gov.uk's Find a
 driving test centre, searched for SG1 3DT on 14 December 2026: car tests). A requested centre (Premium), built on 14
 December 2026 to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`), from OpenStreetMap data and the published
-evidence in `content/sources/pass2/stevenage-evidence.json`. A practice route, not a confirmed test route. How it was
+evidence in `content/sources/pass2/stevenage-evidence.json`. A practice route, not a confirmed test route. How they were
 chosen and built: `HOW_WE_BUILT_IT.md`. Route map: `content/sources/pass2/stevenage/stevenage-route-1.png`.
-
-**Route 2 follows later** (the owner's decision, 14 December 2026: route 1 first). Its design is in
-`HOW_WE_BUILT_IT.md`: an east loop by Lytton Way, Sish Lane, Barclay Crescent, Haycroft Road and Letchmore Road, with the
-signal crossing on Sish Lane, the challenge type route 1 lacks.
 
 **The address.** gov.uk gives 3 Drapers Way and a map pin at 51.910868, -0.208556, on Drapers Way between Primett Road
 and High Street. routepov.com's recorded tests and the published lists agree (Drapers Way on 9 of 9 recorded tests; the
@@ -117,3 +113,84 @@ spacing met (the closest pair 301 m apart). One note: no traffic lights (see the
 ### Drives
 
 `ROUTES=stevenage-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=600000`: 6 of 6 passed (15 December 2026): authoring rules, plan clear of parked cars, clean drive, traffic patterns 4 and 14, Skip ahead. The first run had failed both traffic patterns; the ring car at the Lytton Way roundabout now waits, and the bus has a quiet start at the end of Bridge Road.
+
+## Route 2: Sish Lane and Haycroft Road (scene `stevenage-route-2`, 3.1 km)
+
+Built on 16 December 2026 to the owner's brief for route 2s: variety beside route 1, fewer shared places, and a new
+situation wherever a place is shared. An east loop, the one route 1's design notes planned: right out of the car park,
+Primett Road south to the Lytton Way roundabout (first exit, no challenge), Trinity Road and Sish Lane east through the
+signal crossing, left into Barclay Crescent, Haycroft Road west to the Letchmore Road mini-roundabout, Letchmore Road
+south-west through the Pound Avenue mini-roundabout, High Street north over the zebra by Letchmore Road, left into
+Drapers Way, left at its end on to Primett Road, and right into the car park.
+
+**What route 1 does.** Roads: the car park, Primett Road and Drapers Way, High Street (the Old Town), Letchmore Road,
+Trinity Road, Lytton Way north, Bridge Road, Fairview Road, Julian's Road. Junctions: the car park's way out (left) and
+in (right), the Pound Avenue mini-roundabout (from High Street, third exit), the Lytton Way roundabout (from Trinity
+Road, third exit), the end of Bridge Road, the Torquay Crescent and Julian's Road mini-roundabouts, the High Street zebra
+north of Drapers Way. Challenge types: emerging left and right, a mini-roundabout, a roundabout, pulling up and moving
+off with a cyclist, a zebra, a right turn across an oncoming car. No traffic lights.
+
+| # | Challenge | Where | What it tests | Evidence |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The car park's way out, right on to Primett Road | Looking both ways; a cyclist coming up from the right in the near lane: give way, then go | The centre's way in and out (confirmed) |
+| 2 | Pedestrian crossing at the lights | Sish Lane, the signal crossing past Pike End | Red, someone crossing: stop; green and clear: go, no signal | Sish Lane (likely) |
+| 3 | Left turn, someone crossing the side road | Sish Lane, left into Barclay Crescent | Someone walking across the end of Barclay Crescent: they have priority, wait short of the turn, then go | Sish Lane and Barclay Crescent (likely) |
+| 4 | Pulling up on the left | Haycroft Road, past Barclay Crescent | Choosing the place, clear of the junction | Haycroft Road (likely) |
+| 5 | Moving off | Haycroft Road | A blue car pulling out to come past from behind | Haycroft Road (likely) |
+| 6 | Mini-roundabout, left turn | Haycroft Road at the Letchmore Road mini-roundabout | A white car coming down Letchmore Road from the right: give way, then go | Letchmore Road and Haycroft Road mini-roundabout (confirmed) |
+| 7 | Zebra crossing | High Street, the zebra by Letchmore Road, just round the bend | Someone on the zebra as the car comes round the bend: slow, stop, then go | High Street (confirmed) |
+| 8 | Emerging left | The end of Drapers Way, left on to Primett Road | A silver car coming from the left, going straight on in the far lane: not in your way, so go (waiting is the fault) | Drapers Way and Primett Road (likely) |
+
+**Places shared with route 1, and what changes there.**
+
+- The car park's way out (both routes' challenge 1, the only way out): route 1 turns left and gives way to a white car
+  from the right; route 2 turns right, looks both ways and gives way to a cyclist.
+- The Lytton Way roundabout: route 1's challenge 3 (from Trinity Road, third exit); route 2 drives through it from
+  Primett Road, first exit, with no challenge.
+- Trinity Road and Letchmore Road between the Pound Avenue mini-roundabout and Trinity Road: driven by both, the other
+  way, no challenge on route 2.
+- The Pound Avenue mini-roundabout: route 1's challenge 2 (from High Street, third exit); route 2 comes from the other
+  arm, also the third exit, with no challenge (the Letchmore Road mini-roundabout, 180 m before, is route 2's).
+- High Street: route 1's zebra is the one north of Drapers Way; route 2's is a different one, by Letchmore Road, just
+  round a bend.
+- Drapers Way, Primett Road and the right turn into the car park (the way back for both): route 1's challenge 8 is the
+  right turn in with an oncoming car; route 2's last challenge is the end of Drapers Way, before it, and the turn in is
+  driven with no challenge.
+
+New to route 2: Sish Lane and its signal crossing (the first traffic lights at this centre), Barclay Crescent, Haycroft
+Road and the Letchmore Road mini-roundabout.
+
+### The checker (`node tools/centres/check_route.mjs stevenage-2`)
+
+```
+stevenage-2 (Stevenage: Sish Lane and Haycroft Road): 3.1 km
+  On confirmed or likely roads: 96%
+  Roads: Sish Lane 817 m, Haycroft Road 705 m, Barclay Crescent 303 m, Primett Road 288 m, High Street 262 m, Letchmore Road 258 m, Trinity Road 169 m, Lytton Way 121 m
+  1. leave-test-centre            emerging-right             0 m  at The centre's way in and out, Primett Road
+  2. sish-crossing                lights+crossing          801 m (+801)
+  3. barclay-left                 other                   1331 m (+530)  at Sish Lane and Barclay Crescent
+  4. haycroft-pull-up             pull-up                 1701 m (+370)
+  5. haycroft-move-off            move-off                1763 m (+62)
+  6. haycroft-mini                mini-roundabout         2303 m (+541)  at Letchmore Road and Haycroft Road mini-roundabout
+  7. high-street-zebra            crossing                2644 m (+340)  at High Street and Letchmore Road mini-roundabout
+  8. drapers-left                 emerging-left           2950 m (+306)  at Drapers Way and Primett Road (end of Drapers Way)
+  At known junctions: 5 of 8
+  Mix: not on this route: roundabout, right-turn (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+Known junctions used: The centre's way in and out, Primett Road (stevenage-2); Sish Lane and Barclay Crescent (stevenage-2); Letchmore Road and Haycroft Road mini-roundabout (stevenage-2); High Street and Letchmore Road mini-roundabout (stevenage-2); Drapers Way and Primett Road (end of Drapers Way) (stevenage-2)
+```
+
+No rule unmet: 96% of the length on confirmed or likely roads (the bar is 50%), 5 of 8 challenges at known junctions
+(the bar is 2; challenge 7 counts by the Pound Avenue mini-roundabout nearby, so 4 strictly).
+
+- **Mix, not on this route**: a roundabout and a right turn across oncoming traffic. Route 1 has both (its challenges 3
+  and 8); route 2 has the traffic lights route 1 lacks.
+
+### Drives
+
+`CENTRE=stevenage ROUTES=stevenage-2 npx vitest run tests/unit/decisionDrive.centre.test.ts` (16 December 2026): 6 of
+6 passed: the authoring rules; the planned way and every road user's clear of parked cars; driven with the right answers
+to a pass, each pause as depicted, nothing hit, never off the road; with background traffic, patterns 4 and 14; and
+with Skip ahead. Sish Lane is kept clear of traffic from the crossing to Barclay Crescent while the car drives it: with
+traffic, a car coming out round the cars parked on its far side met the car there. `npx vitest run
+tests/unit/decision.test.ts` passes.

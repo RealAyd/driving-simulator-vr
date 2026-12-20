@@ -59,9 +59,10 @@ export const GRANTHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the Harlaxton Road lights, Trent Road and its two mini-roundabouts, the Barrowby Gate junction, Barrowby Gate, the
   // Barrowby Road roundabout, Barrowby Road, the Asda roundabout, Barrowby Road, North Street, Broad Street, Brownlow
   // Street and Brook Street (the one-way streets), Manthorpe Road, the Belton Lane lights, Belton Lane, Hill Avenue,
-  // Sandon Road, St Catherine's Road, London Road, Bridge End Road, Somerby Hill and back through the gate (as routes 1
-  // and 2).
-  through:pts([[1937.7,787],[985.8,404],[355.3,209],[-286.3,427],[-535.3,448],[-878.3,447],[-1644,277],[-1883,-86],[-1869,-512],[-1785,-853],[-1169.3,-1201],[-802,-1167],[-560,-1072],[-370,-1068],[142,-1413],[245,-1380],[205,0],[355.3,209],[985.8,404],[1925.6,682]]),
+  // Sandon Road, St Catherine's Road, London Road, Bridge End Road, Somerby Hill and left in towards the gate, ending
+  // on the way in 55 m short of it: past there the way in and the way out meet on one point, where in traffic a car
+  // going out met the car as the route ended (no challenge is in hand there to keep it clear).
+  through:pts([[1937.7,787],[985.8,404],[355.3,209],[-286.3,427],[-535.3,448],[-878.3,447],[-1644,277],[-1883,-86],[-1869,-512],[-1785,-853],[-1169.3,-1201],[-802,-1167],[-560,-1072],[-370,-1068],[142,-1413],[245,-1380],[205,0],[355.3,209],[985.8,404],[1928.9,790]]),
   // Pulled in to the kerb on Barrowby Gate.
   // Kept off the splitter island leaving the Asda roundabout, and clear of the chevrons and bollards the scene puts
   // round the one-way streets by North Street, Brownlow Street and Brook Street (mapped as one large roundabout): the

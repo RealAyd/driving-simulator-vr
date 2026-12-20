@@ -1,0 +1,58 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 263647113,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "Trade City Business Park's way in from the Cowley Mill Road lights (and its roundabout) has no name on the map: the route planner takes no turn on to an unnamed road, so no route could leave or return. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 263647114,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "Trade City Business Park's way in from the Cowley Mill Road lights (and its roundabout) has no name on the map: the route planner takes no turn on to an unnamed road, so no route could leave or return. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 263647103,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "Trade City Business Park's way in from the Cowley Mill Road lights (and its roundabout) has no name on the map: the route planner takes no turn on to an unnamed road, so no route could leave or return. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 44775091,
+  "k": "name",
+  "v": "Cowley Mill Road",
+  "why": "A 5 m piece of Cowley Mill Road at the Cowley Road lights has no name on the map: the route planner takes no turn on to a short unnamed road, so no route could turn between Cowley Mill Road and Cowley Road. Named as the rest of Cowley Mill Road."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 13321565001,
+  "k": "highway",
+  "v": "traffic_signals",
+  "why": "The test centre's way out to the Cowley Mill Road lights has its signal crossing mapped at the stop line but no signal of its own, so the scene had no stop line on it and the lights did not hold traffic leaving the test centre. The crossing node is tagged as the arm's signal in our copy."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 13321565001,
+  "k": "traffic_signals:direction",
+  "v": "forward",
+  "why": "The test centre's way out to the Cowley Mill Road lights has its signal crossing mapped at the stop line but no signal of its own, so the scene had no stop line on it and the lights did not hold traffic leaving the test centre. The crossing node is tagged as the arm's signal in our copy, for traffic leaving only (the way's direction), so cars coming in are not held at it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 43899018,
+  "k": "name",
+  "v": "Rockingham Road",
+  "why": "The A4007's 30 m piece between the end of Saint John's Road and the start of Rockingham Road has a ref but no name: the route planner takes no turn on to a short unnamed road, so no route could run between the two. Named Rockingham Road, as the road it leads into."
+ }
+]

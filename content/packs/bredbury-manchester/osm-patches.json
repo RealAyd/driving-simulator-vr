@@ -1,0 +1,33 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 95706975,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The service road from Lingard Lane north past the yard to the test centre (way 95706975), inside the DVSA site on Lingard Lane (SK6 2QT; OpenStreetMap's 'Bredbury Driving Test Centre', way 544317691): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 867756303,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The short way from that service road up to the test centre's car park (way 867756303), inside the DVSA site on Lingard Lane (SK6 2QT; OpenStreetMap's 'Bredbury Driving Test Centre', way 544317691): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 867756302,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park aisle along the west side of the test centre's building (way 867756302), inside the DVSA site on Lingard Lane (SK6 2QT; OpenStreetMap's 'Bredbury Driving Test Centre', way 544317691): unnamed on the map, named so the planner can take it and the car can start and finish there (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "drop-tag",
+  "type": "way",
+  "id": 867756302,
+  "k": "access",
+  "why": "The car park aisle by the test centre's building is tagged private (it is the centre's own car park, used by candidates and examiners): the tag is dropped in our copy so the planner will start the car there."
+ }
+]

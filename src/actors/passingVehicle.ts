@@ -296,6 +296,12 @@ export class PassingVehicle implements SimModule{
     this.s=Math.max(0,Math.min(this.length,travelled));this.speed=0;this.pose=this.sample(this.s);
   }
 
+  /** Set off from this far along its path (metres), at its speed: a decision test's road user started nearer, so it
+   * reaches its moment about when the car does. Call after reset(). */
+  startFrom(travelled:number):void{
+    this.s=Math.max(0,Math.min(this.length,travelled));this.pose=this.sample(this.s);
+  }
+
   reset():void{
     this.s=0;
     this.pace=null;
