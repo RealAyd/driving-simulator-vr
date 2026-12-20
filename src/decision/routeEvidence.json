@@ -1330,5 +1330,14 @@
    "talbot-roundabout",
    "test-centre-turn"
   ]
+ },
+ "atherton-manchester-2": {
+  "share": 0.6,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "talbot-roundabout",
+   "test-centre-turn"
+  ]
  }
 }

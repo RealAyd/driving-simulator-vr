@@ -25,11 +25,17 @@ Park Way (a straight for the pull-up) back to the avenue. The avenue's two round
 test centre's way out, so neither is a challenge (the spacing rule). Into the town centre the A577 is a one-way system
 (Mealhouse Lane, Market Street); the route stays off it.
 
+Route 2 leaves the other way and loops anticlockwise: Gibfield Park Way south (the pull-up on its other side), the Talbot
+Roundabout from Gibfield Park Way, Wigan Road east into Atherton, and the A577's one-way Mealhouse Lane eastbound for its
+signal crossings, then north by Flapper Fold Lane to Gloucester Street and back by Bag Lane. The Bag Lane lights come
+within 300 m of the Gloucester Street mini-roundabout, so they are driven, not a challenge.
+
 ## 3. Map, scenes
 
 ```sh
 python3 -I tools/centres/fetch_osm.py ath.osm 53.5295 -2.5073 1700 4 --patches content/packs/atherton-manchester/osm-patches.json
 node tools/scenes/build_scene.mjs atherton-manchester-route-1 "Atherton (Manchester)" 53.526852 -2.504137 600 ath.osm 53.5292388,-2.507761 53.5296805,-2.5080145 178862808
+node tools/scenes/build_scene.mjs atherton-manchester-route-2 "Atherton (Manchester)" 53.526852 -2.501751 660 ath.osm 53.5292388,-2.507761 53.5296805,-2.5080145 178862808
 ```
 
 Map fix (`osm-patches.json`): the test centre's way in has no name on the map; named "Driving Test Centre" (the owner's
@@ -37,5 +43,5 @@ decision, 21 November 2026), so the planner can turn into it.
 
 ## 4. Routes, checks
 
-`src/decision/routes/athertonRoute1.ts` and `athertonRoute1Paths.ts` (road users' paths planned on the scene's roads,
+`src/decision/routes/athertonRoute1.ts`, `athertonRoute2.ts` and their `…Paths.ts` (road users' paths planned on the scene's roads,
 the cyclist's eased out round the car at the kerb). Checker and drive results: `ROUTES.md`.

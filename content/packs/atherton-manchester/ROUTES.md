@@ -54,3 +54,35 @@ counts them (Wigan Road 571 m, Gibfield Park Avenue 399 m, and Gibfield Park Way
 named roads alone, about 33%); **3 of 8 at known junctions**; spacing met (closest 315 m, the pull-up and move-off pair
 aside); the mix lacks emerging left and a pedestrian crossing (above). All rules met.
 
+## Wigan Road and Flapper Fold Lane (scene `atherton-manchester-route-2`, 3.6 km)
+
+Left out of the test centre on to Gibfield Park Avenue, round its roundabout on to Gibfield Park Way south (pulling up
+and moving off), left (the first exit) at the Talbot Roundabout, east along Wigan Road (the A577) through its small
+roundabout into Atherton, the signal crossing on Mealhouse Lane, left at the Flapper Fold Lane lights over the crossing,
+left at the Gloucester Street mini-roundabout, Gloucester Street west, right at the Bag Lane lights (not a challenge
+here: route 1's), Bag Lane, the Nelson Street mini-roundabout, Gibfield Park Avenue, and left back into the test centre.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, emerging left on to Gibfield Park Avenue | An orange car from the right, in the lane the car turns into | Mirrors, signal left; look right, give way; look right, left, right, go |
+| 2 | Pull up on Gibfield Park Way, south of its roundabout with Gibfield Park Avenue | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 4 | Roundabout, turn left (first exit): the Talbot Roundabout, Gibfield Park Way to Wigan Road | A blue car coming round from Wigan Road west, on the right | Mirrors, signal left; look right, give way; look right again, go |
+| 5 | Pedestrian crossing at the traffic lights: Mealhouse Lane by Sumner Street | Red; a pedestrian crossing from the left | Interior mirror, slow down, wait; check both ways, go on green |
+| 6 | Traffic lights and pedestrian crossing, left turn: Mealhouse Lane into Flapper Fold Lane | Red; a pedestrian on the crossing the car turns over | Mirrors, signal left, slow down, wait; check, go on green |
+| 7 | Mini-roundabout, turn left: Flapper Fold Lane on to Gloucester Street | A red car coming along Gloucester Street, on the right | Mirrors, signal left; look right, give way; look right again, go |
+| 8 | Turning left into the test centre from Gibfield Park Avenue | Someone walking across the way in | Mirrors, signal left; wait; check the way in and the left mirror, go |
+
+**What it adds to route 1** (rule 5): it leaves the other way (emerging left), pulls up on the other side of Gibfield
+Park Way, takes the Talbot Roundabout from another entry to the first exit, drives Wigan Road the other way, and has the
+pedestrian crossings and a left turn into a mini-roundabout. **Not here: emerging right and a right turn across
+traffic**: route 1 has both.
+
+**Known junctions** (3 of 8): the test centre's way out (1, 8) and the Talbot Roundabout (4).
+
+### Checker
+
+`node tools/centres/check_route.mjs atherton-manchester-2`: 3.6 km; **60%** on confirmed or likely roads as the checker
+counts them (Wigan Road 716 m, Gibfield Park Avenue 406 m, Mealhouse Lane 388 m, and Gibfield Park Way 654 m by its name
+matching; by the named roads alone, about 42%); **3 of 8 at known junctions**; spacing met (closest 305 m, the pull-up
+and move-off pair aside); the mix lacks emerging right and a right turn (above). All rules met.
