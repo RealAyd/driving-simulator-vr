@@ -1,6 +1,6 @@
 # Bodmin decision routes
 
-Two "Decisions only" practice routes from the Bodmin test centre at Units 32 - 36, Walker Lines Offices, Beatrice Road,
+Four "Decisions only" practice routes from the Bodmin test centre at Units 32 - 36, Walker Lines Offices, Beatrice Road,
 Bodmin, PL31 1RD (gov.uk's find-driving-test-centre service, checked 5 December 2026; the centre has not moved or closed
 since). Two routes per centre (the owner's decision, 8 December 2026), each carrying the whole mix (`../ROUTE_TEMPLATE_RULES.md` section 5). Built from
 OpenStreetMap data and the published evidence in `content/sources/pass2/bodmin-evidence.json`, December 2026. Practice
@@ -101,11 +101,80 @@ mini-roundabout for two challenges, and route 1 has it.
 Road roundabout, 4; the Turf Street mini-roundabout, 5). **Overlap**: 96% of 5.2 km on likely roads (Priory Road 1.42
 km, Castle Canyke Road 1.02, Carminow Road 0.74, the A38 0.62, St Nicholas Street 0.55, Normandy Way 0.35).
 
+## Route 3: Lostwithiel Road and Beacon Road (scene `bodmin-route-3`, 4.6 km)
+
+Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out of the test centre right on to Beatrice Road, left into
+Normandy Way and south to its end, right on to Carminow Road and along Respryn Road, left at its end on to Lostwithiel
+Road, all the way round the small roundabout at Halgavor Park (third exit) and back north up Lostwithiel Road, ahead at
+the College Lane mini-roundabout, left into Beacon Road, west and north along it, pulling up and moving off north of
+Bosvenna View, up Crinnick's Hill, right at its end on to St Nicholas Street, then down St Nicholas Street and
+Lostwithiel Road and left into Normandy Way, finishing on it short of Omaha Road.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre, right on to Beatrice Road | 50.459793, -4.705854 | An orange car coming up Beatrice Road from the right | Look right and left, signal right, give way; look right and left, go |
+| 2 | Normandy Way, right at its end on to Carminow Road | 50.456709, -4.704353 | A red car coming along Carminow Road from Respryn Road, on the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 3 | Respryn Road, left at its end on to Lostwithiel Road | 50.459535, -4.710287 | A blue car coming down Lostwithiel Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 4 | The Halgavor Park roundabout, third exit back up Lostwithiel Road | 50.455777, -4.708548 | A black car coming round from Halgavor Park, on the right | Mirrors, signal right; look right, give way; look right, go |
+| 5 | The College Lane mini-roundabout, ahead on Lostwithiel Road | 50.461216, -4.711930 | A green car coming down Lostwithiel Road, round into College Lane | Interior mirror, no signal; look right, give way; look right, go |
+| 6 | Pull up on Beacon Road, north of Bosvenna View | 50.466690, -4.720557 | The junction behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | 50.466690, -4.720557 | A cyclist coming up Beacon Road from behind, past the car | Mirror and blind spot, wait; again, go |
+| 8 | Crinnick's Hill, right at its end on to St Nicholas Street | 50.469990, -4.718768 | A white car coming up St Nicholas Street from the right, on to Turf Street | Mirrors, signal right; look right, give way; look right and left, go |
+
+New examiner sentences: none; every direction is one recorded for other routes ("At the roundabout, take the third
+exit, please.", "At the mini-roundabout, follow the road ahead, please.").
+
+**Different from routes 1 and 2.** Its main road is Lostwithiel Road (34 of the 38 recorded tests on routepov), which
+neither earlier route drives, with Respryn Road, Beacon Road and Crinnick's Hill, also new. Shared: the way out and
+Beatrice Road (the only way out); Normandy Way south as route 2, but route 2 turns left at its end and route 3 right;
+St Nicholas Street, driven south here after the last challenge, with no decision on it. Mix: lights, a crossing and a
+right turn across traffic are not on it (route 1 has the Priory Road crossing, routes 2 and 4 the right turns, route 4
+the Westheath Avenue crossing). Map: `content/sources/pass2/bodmin/bodmin-route-3.png`.
+
+## Route 4: Fore Street and Westheath Avenue (scene `bodmin-route-4`, 6.4 km)
+
+Built 20 December 2026. Out of the test centre right on to Beatrice Road, right into Normandy Way and west to its end,
+right on to Lostwithiel Road, ahead up St Nicholas Street and Turf Street, left into Fore Street (one way), Lower Bore
+Street, pulling up and moving off on Higher Bore Street, St Leonards and through the two Dunmere Road mini-roundabouts on
+to Westheath Avenue, the signal crossing, Vivian Road, Queen's Crescent and St Mary's Road, right into Rock Lane, Barn
+Lane and Beacon Road, Harleigh Road, right at its end on to St Nicholas Street, then Lostwithiel Road and Normandy Way.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre, right on to Beatrice Road | 50.459793, -4.705851 | An orange car coming up Beatrice Road from the right | Look right and left, signal right, give way; look right and left, go |
+| 2 | Normandy Way, right at its end on to Lostwithiel Road | 50.462230, -4.712657 | A blue car coming down Lostwithiel Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 3 | Turf Street, left into Fore Street | 50.470473, -4.718366 | A pedestrian crossing the mouth of Fore Street | Mirrors, signal left; look left, give way; look left, go |
+| 4 | Pull up on Higher Bore Street | 50.471308, -4.729070 | The side roads behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | 50.471308, -4.729070 | A cyclist coming along Higher Bore Street from behind, past the car | Mirror and blind spot, wait; again, go |
+| 6 | Westheath Avenue, the signal crossing | 50.469272, -4.735229 | Red; a pedestrian crossing from the far kerb into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 7 | St Mary's Road, right into Rock Lane | 50.467122, -4.734856 | A white car coming down St Mary's Road towards the car | Mirrors, signal, position; wait; look into Rock Lane, go |
+| 8 | Harleigh Road, right at its end on to St Nicholas Street | 50.466413, -4.716980 | A red car coming up St Nicholas Street from the right | Mirrors, signal right; look right, give way; look right and left, go |
+
+New examiner sentences: none.
+
+**Different from routes 1 to 3.** West of the town centre, where no other route goes: Fore Street, Higher Bore Street and
+St Leonards (each on 25 of the 38 recorded tests), Westheath Avenue, St Mary's Road, Rock Lane and Barn Lane. Shared:
+the way out; Normandy Way west as route 1, but route 1 turns off into Omaha Road and route 4 goes on to Lostwithiel
+Road; Lostwithiel Road and St Nicholas Street (out north, back south after the last challenge, as route 3's way back);
+Beacon Road, driven south here with no decision on it, where route 3 drives it north and pulls up. The Dunmere Road
+mini-roundabouts are 150 m from the crossing, too close for both to be challenges: the crossing was chosen (lights are
+on no other route but route 1). Mix: a roundabout, a mini-roundabout and emerging left are not on it (routes 1 to 3 have
+them). Map: `content/sources/pass2/bodmin/bodmin-route-4.png`.
+
+**Evidence for routes 3 and 4 (searched 20 December 2026).**
+- routepov.com/centres/bodmin: 38 GPS traces of real tests from Walker Lines (5.2 to 18 miles, updated October 2026).
+  The roads they use most: Lostwithiel Road 34, Beatrice Road 28, Normandy Way 26, Higher Bore Street 25, St Leonards
+  25, Carminow Cross 24, Dennison Road 24, St Nicholas Street 22. The route pages load their traces by script and were
+  not read.
+- fskdriving.co.uk/test-routes/bodmin: no such page.
+- YouTube test-route videos for Bodmin: not searched this pass.
+
 ## Checker
 
 `node tools/centres/check_route.mjs bodmin-1`: passes (5.2 km, 96% on likely roads, 6 of 8 at known junctions, spacing
 met; mini-roundabout not on the route, as above). `node tools/centres/check_route.mjs bodmin-2`: passes (5.2 km, 96%,
-5 of 8, spacing met; lights and a crossing not on it, as above).
+5 of 8, spacing met; lights and a crossing not on it, as above). `bodmin-3`: passes (4.6 km, 91%, 2 of 8 at known
+junctions, spacing met). `bodmin-4`: passes (6.4 km, 90%, 2 of 8, spacing met).
 
 ## Choices
 

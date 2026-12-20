@@ -730,6 +730,14 @@
    "turf-mini"
   ]
  },
+ "bodmin-3": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "carminow-emerge"
+  ]
+ },
  "colchester-1": {
   "share": 0.74,
   "known": 5,
