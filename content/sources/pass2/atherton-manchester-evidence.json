@@ -1,0 +1,50 @@
+{
+ "centre": "Atherton (Manchester)",
+ "status": "ok",
+ "centre_position": {"lat": 53.52946, "lon": -2.50734},
+ "address_checked": "2026-12-20",
+ "address": "Atherton Driving Test Centre, Gibfield Park Avenue, Atherton, Manchester M46 0SU",
+ "address_note": "Settled on Gibfield Park Avenue. DVSA's postcode (content/centres/test-centres.json, 7,690 tests) is M46 0SU, and OpenStreetMap has the building as \"Practical Driving Test Centre\", 5 Gibfield Park Avenue, M46 0SU, beside the position we were given. Its way in leaves Gibfield Park Avenue on the south side, between the avenue's two roundabouts (Bag Lane and North Road to the east, Gibfield Park Way to the west). One listing gives the postcode M46 0SY (the same road). No listing read gives an older address. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "pass 1: \"Atherton (Manchester) driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)",
+  "Atherton driving test centre Gibfield Park Avenue test routes roads roundabout (2026-12-20)",
+  "Atherton driving test route Bolton Road Leigh Road Tyldesley instructor tips (2026-12-20)",
+  "Atherton test route youtube driving test Gibfield roundabout Leigh Road A577 Atherleigh Way (2026-12-20)"
+ ],
+ "not_used": [
+  {"url": "https://www.passmefast.co.uk/test-centres/practical/greater-manchester/atherton-manchester", "why": "template centre page (pass 1); nothing readable"},
+  {"url": "https://www.theaa.com/driving-school/locations/location/atherton", "why": "template page (pass 1); no roads"},
+  {"url": "https://www.myfourwheels.co.uk/locations/atherton/mock-driving-test", "why": "template page (pass 1); no roads"},
+  {"url": "https://www.rateddriving.com/intensive-driving-course/atherton/", "why": "template page (pass 1); nothing readable"},
+  {"url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/atherton/", "why": "template page; the school's own address only"},
+  {"url": "https://www.veygo.com/driving-test-centres/atherton-manchester/", "why": "template centre page; no roads readable"},
+  {"url": "https://drivingdata-uk.pages.dev/test-centres/atherton/", "why": "pass rates only"},
+  {"url": "https://payhip.com/b/Mu75I", "why": "paid route list: never used"},
+  {"url": "https://rhubarb-whale-39k8.squarespace.com/atherton-manchester-driving-test-routes", "why": "paid route list: never used"}
+ ],
+ "sources": [
+  {"id": "s1", "kind": "centre-page", "author": "drivingtesttips.biz", "url": "https://drivingtesttips.biz/atherton-driving-test-centre.html", "published": "undated", "read_on": "2026-12-20", "first_hand": false, "before_centre_moved": false,
+   "names": ["Gibfield Park Avenue", "A58", "A577"],
+   "note": "Gives the centre's address on Gibfield Park Avenue and names the A58 and the A577 as main roads tests may use, with roundabouts and town driving."},
+  {"id": "s2", "kind": "instructor-page", "author": "drivejohnsons.co.uk", "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/tyldesley", "published": "undated", "read_on": "2026-12-20", "first_hand": false, "before_centre_moved": false,
+   "names": ["A58", "A577"],
+   "note": "A driving school's Tyldesley page: lessons move up to the Atherton area to learn the test route areas, naming the A58 (partly dual carriageway further out) and the A577 (bus stops and parked cars to pass). A separate author from s1."},
+  {"id": "s3", "kind": "centre-page", "author": "intensivelessons.co.uk", "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Lancashire/Atherton-Manchester", "published": "undated", "read_on": "2026-12-20", "first_hand": false, "before_centre_moved": false,
+   "names": ["Gibfield Park Avenue"],
+   "note": "Gives the centre's address on Gibfield Park Avenue; no roads beyond it."}
+ ],
+ "places": [
+  {"name": "Gibfield Park Avenue", "kind": "road", "map": {"lat": 53.52984, "lon": -2.50745, "osm": "way/31694407"}, "sources": ["s1", "s3"], "confidence": "confirmed",
+   "note": "The centre's road: every test leaves and returns by it."},
+  {"name": "Wigan Road / Mealhouse Lane / Market Street (A577)", "kind": "road", "map": {"lat": 53.52506, "lon": -2.50313, "osm": "way/43309582"}, "sources": ["s1", "s2"], "confidence": "confirmed",
+   "note": "The A577 through Atherton: Wigan Road from the Talbot Roundabout east to the town centre, where it becomes Mealhouse Lane and Market Street (one-way pieces)."},
+  {"name": "A58", "kind": "road", "map": {"lat": 53.54509, "lon": -2.52826, "osm": "way/798794313"}, "sources": ["s1", "s2"], "confidence": "confirmed",
+   "note": "Wigan Road (A58) north-west of Atherton, about 2 km from the centre and outside the scenes: no route here reaches it."},
+  {"name": "The test centre's way out on to Gibfield Park Avenue", "kind": "junction", "map": {"lat": 53.52972, "lon": -2.50804}, "sources": ["s1", "s3"], "confidence": "likely",
+   "note": "The centre's way in and out (no name on the map) at Gibfield Park Avenue: where every test starts and ends."},
+  {"name": "Talbot Roundabout", "kind": "roundabout", "map": {"lat": 53.52331, "lon": -2.50879}, "sources": ["s1", "s2"], "confidence": "likely",
+   "note": "Where Gibfield Park Way, the centre's way south, meets the A577 (Wigan Road) and Atherleigh Way. Our reading: s1 and s2 name the A577, and this is where the centre's roads join it."}
+ ],
+ "unmatched": [],
+ "summary": "Confirmed: 3 roads (Gibfield Park Avenue, the A577 as Wigan Road, the A58, out of reach). Likely: 2 junctions (the test centre's way out on Gibfield Park Avenue, the Talbot Roundabout on the A577). The free sources are thin (no route lists or videos read), so routes cannot reach half their length on named roads; as a Premium request the routes are built anyway (ROUTE_TEMPLATE_RULES section 3) and the shortfall is noted in ROUTES.md. Two routes look possible: both leave by Gibfield Park Avenue, one east by Bag Lane and the A577, one west by Gibfield Park Way and the A577 west. Names were matched on an OpenStreetMap download of the area (the OSM API), not Nominatim."
+}

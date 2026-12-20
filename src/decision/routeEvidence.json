@@ -1321,5 +1321,14 @@
    "scotstown-pull-up",
    "scotstown-crossing"
   ]
+ },
+ "atherton-manchester-1": {
+  "share": 0.56,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "talbot-roundabout",
+   "test-centre-turn"
+  ]
  }
 }
