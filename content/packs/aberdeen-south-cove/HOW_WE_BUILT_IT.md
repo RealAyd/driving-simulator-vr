@@ -12,7 +12,9 @@ centre page; the evidence file lists what was read and why the rest was not used
 
 ```sh
 python3 -I tools/centres/fetch_osm.py abs.osm 57.0880 -2.1000 1800 4 --patches content/packs/aberdeen-south-cove/osm-patches.json
+python3 -I tools/centres/fetch_osm.py ab2.osm 57.09705 -2.10076 1100 4 --patches content/packs/aberdeen-south-cove/osm-patches.json
 node tools/scenes/build_scene.mjs aberdeen-south-cove-route-1 "Aberdeen South (Cove)" 57.09270 -2.10051 580 abs.osm 57.09080,-2.10467 57.09084,-2.10478
+node tools/scenes/build_scene.mjs aberdeen-south-cove-route-2 "Aberdeen South (Cove)" 57.09705 -2.10076 990 ab2.osm 57.09080,-2.10467 57.09084,-2.10478
 ```
 
 Map fix (`osm-patches.json`, with its reason): Gateway Drive built as a tertiary link (as mapped, unclassified, the
@@ -35,3 +37,13 @@ Checks: the checker (ROUTES.md), `npx vitest run tests/unit/decision.test.ts`, a
 Kept clear by shifts in the route file: the splitter island's bollard going on to the Wellington Road
 roundabout, the tight corner of Charlestown Circle and the turn into Lochinch Avenue.
 
+## Route 2
+
+A genuinely different drive where the area allows: out to the A956 by the lights on s1's way in, the A956 north-east to
+the Charleston Road North lights, and back south down Charleston Road over its zebra. The two lights and the zebra are
+the area's only ones near the centre; the A956's other turnings (the Redmoss loop, the Charleston flyover) do not lead
+back. The old A92 south of Cove Road is cut off at the A956 (a cycleway), so there is no shorter loop. The scene is
+larger (990 m half-width) to reach Charleston Road North.
+
+Checks: the checker (ROUTES.md), the decision tests, and
+`CENTRE=aberdeen-south-cove ROUTES=aberdeen-south-cove-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`.

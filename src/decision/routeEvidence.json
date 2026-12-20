@@ -1284,5 +1284,15 @@
    "cove-road-turn",
    "wellington-emerge"
   ]
+ },
+ "aberdeen-south-cove-2": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "a956-lights",
+   "wellington-emerge",
+   "wellington-roundabout-ahead"
+  ]
  }
 }

@@ -56,3 +56,36 @@ Wellington Road and Gateway Drive; Charleston Drive, Charlestown Circle and Char
 **3 of 8 at known junctions**; spacing met (closest 329 m, the pull-up and move-off pair aside); the mix lacks lights, a
 mini-roundabout and a crossing (above). All rules met.
 
+## The A956 and Charleston Road (scene `aberdeen-south-cove-route-2`, 4.4 km)
+
+From Gateway Drive, second exit north at the Wellington Road roundabout on to Wellington Road, right at the
+A956 lights, the A956 north-east, right at the Charleston Road North lights, Charleston Road North south (pulling up and
+moving off past Charleston Park), Charleston Road over the zebra, Cove Road west, left on to Wellington Road, and ahead
+(second exit) at the roundabout on to Wellington Road south-west.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Roundabout, second exit: Gateway Drive at the Wellington Road roundabout | A blue car coming in from Wellington Road, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 2 | Traffic lights, right turn: Wellington Road on to the A956 | Red | Mirrors, signal right, wait at the line; look both ways, go on green |
+| 3 | Traffic lights, right turn: the A956 into Charleston Road North | Red | Mirrors, signal right, wait at the line; look, go on green |
+| 4 | Pull up on Charleston Road North, past Charleston Park | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 6 | Zebra crossing: Charleston Road by Charlestown Circle | A pedestrian stepping on from the left | Interior mirror, slow down, wait; look both ways, go |
+| 7 | Emerging left: Cove Road on to Wellington Road | A silver car coming down Wellington Road, on the right | Mirrors, signal left; look right, give way; look both ways, go |
+| 8 | Roundabout, ahead (second exit): Wellington Road on to Wellington Road south-west | A grey car coming round from Wellington Road south-west, on the right | Interior mirror, no signal; look right, give way; look right again, go |
+
+**The mix** (rule 4): traffic lights (2, 3), large roundabouts (1, 8), right turns at the lights (2, 3), a pedestrian
+crossing (6), emerging left (7) and the pull-up and move-off pair (4, 5). Emerging right is on route 1. **No
+mini-roundabout** (route 1, above). Challenges 1 and 7 are at the same junctions as route 1's 1 and 8: the centre's only
+way out is the Wellington Road roundabout, and Cove Road is the only way back from Charleston. The route ends past the
+roundabout: the first exit into Gateway Drive leaves the simulated car no room between its kerb and splitter island.
+
+**Known junctions** (4 of 8): the Wellington Road roundabout at Gateway Drive (1, 8), the A956 / Wellington Road lights
+(2) and the Wellington Road / Cove Road junction (7).
+
+### Checker
+
+`node tools/centres/check_route.mjs aberdeen-south-cove-2`: 4.4 km; **68%** on confirmed or likely roads (Wellington Road
+2016 m, Cove Road 830 m, Gateway Drive 137 m; Charleston Road and Charleston Road North are named by no source); **4 of 8
+at known junctions**; spacing met (closest 337 m, the pull-up and move-off pair aside); the mix lacks a mini-roundabout
+and emerging right (above). All rules met.
