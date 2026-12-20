@@ -250,6 +250,82 @@ Earlier runs failed: the car's line touched the pavement turning left out of Mil
 for good at the corner into Stranraer Avenue; and with Skip ahead traffic crept past the car waiting to turn into
 Pembroke Street, 0.23 m away. Each is fixed as above.
 
+## Route 4: High Street and Pembroke Road (scene `pembroke-dock-route-4`, 6.4 km)
+
+Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Down Admiralty Way, straight ahead at the mini-roundabout, left at
+the Melville Street crossroads, along Melville Street over the Market Street mini-roundabout and right at the Pembroke
+Street mini-roundabout, Pembroke Street, Victoria Road and Bellevue Terrace, left into Bufferland Terrace and along High
+Street (pulling up and moving off), Pembroke Road over its signal crossing, left at the Bush Hill lights on to Ferry Lane
+over the crossing, left into Bush Street, the length of Bush Street west, right at the Laws Street mini-roundabout,
+Laws Street over its zebra and the Dimond Street crossroads into Water Street, the first exit at the Pier Road
+roundabout on to Western Way, and home by Commercial Row, Market Place and Meyrick Owen Way, right at the
+mini-roundabout into Admiralty Way. Departure 51.694603, -4.952243 (as routes 1 to 3); return 51.695064, -4.952094, on Admiralty
+Way 60 m north of it.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: Melville Terrace at the crossroads, left into Melville Street | 51.692787, -4.952987 | A red car coming along Fort Road from the right, over into Melville Street | Mirrors, signal left; look right, give way; look right and left, go |
+| 2 | Pull up on High Street, between High Street Close and Britannia Road | 51.688119, -4.943144 | The side roads either side | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 3 | Move off | 51.688119, -4.943144 | A grey car coming along High Street from behind | Mirror and blind spot, wait; again, go |
+| 4 | Pembroke Road signal crossing | 51.687062, -4.927391 | Red; a pedestrian crossing from the left | Interior mirror, then slow down and stop; on green, look both ways, go |
+| 5 | Pembroke Road at the Bush Hill lights, left on to Ferry Lane over the crossing | 51.686175, -4.922009 | Green; a pedestrian still on the crossing over the left-turn lane | Mirrors, signal left; look along the crossing, give way; look again, go |
+| 6 | Ferry Lane, left into Bush Street | 51.690326, -4.925344 | A pedestrian crossing the end of Bush Street | Mirrors, signal left; look into Bush Street, give way; look again, go |
+| 7 | Laws Street mini-roundabout from Bush Street, right into Laws Street | 51.691650, -4.940232 | A blue car coming up Laws Street from the right, straight over | Mirrors, signal right; look right, give way; look both ways, go |
+| 8 | Pier Road roundabout from Water Street, first exit on to Western Way | 51.695924, -4.939274 | A black car coming round from London Road, on the right | Mirrors, signal left; look right, give way; look both ways, go |
+
+New examiner sentences: "When you're ready, drive on, go straight ahead at the mini-roundabout, then turn left at the
+crossroads, please." (voice clip: `node tools/voice/make_voice.mjs`); the rest are in use on other routes.
+
+**Different from routes 1 to 3**: south-east, on High Street and Pembroke Road to the Bush Hill lights, which none drives,
+with the Pembroke Road crossing, the Bush Hill lights (from the route lists' Pembroke Road) and the left turn into Bush
+Street, where people cross its end. Shared: the way out to Melville Terrace (routes 1 and 3); Melville Street east (route
+1, which turns left at the Market Street mini-roundabout where route 4 goes on); Pembroke Street, Victoria Road and
+Bellevue Terrace (route 3, which goes on into Treowen Road where route 4 turns left); Bush Street, driven west here and
+east by route 1; the Laws Street mini-roundabout (route 1 goes straight over from Albion Road); Water Street north (route
+1 drives it south) and the Pier Road roundabout (route 1 takes the first exit from London Road, route 2 goes over from
+Western Way); and the way home from Western Way, as route 2's. **The mix**: a signal crossing (4), traffic lights with a
+crossing (5), someone crossing a side road (6), a mini-roundabout (7), a roundabout (8), emerging left (1) and the
+pull-up and move-off (2, 3). No right turn across oncoming traffic and no emerging right: route 3 has the right turn,
+route 1 both.
+
+**Known junctions** (3 of 8, by the checker): the Bush Hill lights (5), the Laws Street mini-roundabout (7) and the
+Pier Road roundabout (8). **Overlap**: 93% of 6.4 km on likely roads (Pembroke Road 1.32 km, Bush Street 1.05, Western
+Way 0.64, Ferry Lane 0.51, High Street 0.48, Melville Street 0.31, Meyrick Owen Way 0.27, Commercial Row 0.27). Map:
+`content/sources/pass2/pembroke-dock/pembroke-dock-route-4.png`. Evidence: the sources above; routepov, fskdriving and
+YouTube not searched again this pass.
+
+## Route 4: checker
+
+`node tools/centres/check_route.mjs pembroke-dock-4`: passes (6.4 km, 93% on likely roads, 3 of 8 at known junctions,
+spacing met); not in the mix: emerging right and the right turn, as above.
+
+## Route 4: choices
+
+- **Why this way.** Pembroke Road and the Bush Hill lights are on the route lists and on none of routes 1 to 3; Bush
+  Street west and Laws Street bring the car back through the town to the Pier Road roundabout without the Waterloo and
+  Pembroke Ferry roundabouts (route 2).
+- **The Bush Hill lights.** Pembroke Road splits before the junction: the left-turn lane into Ferry Lane has its own
+  stop line and a signal crossing at its mouth, where the pedestrian is (5). Bush Hill and Pembroke town stay out
+  (a route there runs past 8 km).
+- **Bush Street from Ferry Lane** is a small triangle of one-way pieces; the car turns in by the southern one, where the
+  map has a crossing point at the dropped kerbs.
+- **Driven, not challenges.** The Admiralty Way mini-roundabout on the way out, the Market Street and Pembroke Street
+  mini-roundabouts (under 300 m after challenge 1), the Bufferland Terrace junction, the Laws Street zebra and the
+  Dimond Street crossroads (under 300 m after challenge 7), and the Western Way signal crossing and the Admiralty Way
+  mini-roundabout coming home (route 2's challenges).
+
+## Route 4: found on the map
+
+- **The scene** is 2.4 km square round the loop, from route 3's download and fixes; no new fixes.
+- **The line** is pulled in to the kerb on High Street for the pull-up; the grey car passing keeps to its lane and moves
+  out round the car, then back.
+
+## Route 4: drives
+
+`ROUTES=pembroke-dock-4 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass at the first full run (the
+authoring rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with
+Skip ahead).
+
 ## Open items
 
 - The address on gov.uk, the centre's building and where tests start and finish within the dockyard.

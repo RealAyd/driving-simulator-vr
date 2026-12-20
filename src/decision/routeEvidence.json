@@ -382,6 +382,15 @@
    "admiralty-mini"
   ]
  },
+ "pembroke-dock-4": {
+  "share": 0.93,
+  "known": 3,
+  "challenges": [
+   "bushhill-lights",
+   "laws-mini",
+   "pier-roundabout"
+  ]
+ },
  "birmingham-south-yardley-1": {
   "share": 0.98,
   "known": 6,
