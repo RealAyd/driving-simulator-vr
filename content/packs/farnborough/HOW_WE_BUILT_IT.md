@@ -80,3 +80,23 @@ roundabouts and parked cars by metres along it, each road user's path planned an
 
 Played in the app and every paused picture checked (camera angles are first choices), the centre's car park confirmed on
 site, then staging and the owner's drive.
+
+## Route 3
+
+Built 20 December 2026 by `../ROUTE34_BUILD_BRIEF.md`. A wider download with the centre's map fixes, and a scene
+centred north-east of the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py fb.osm 51.281 -0.765 2200 5 --patches content/packs/farnborough/osm-patches.json
+node tools/scenes/build_scene.mjs farnborough-route-3 "Farnborough" 51.281 -0.765 1500 fb.osm 51.274106,-0.770898 51.273945,-0.770876 28048900,1325487623,1325487624
+```
+
+Each car's way is planned on the scene's roads by the route planner, in its left lane, and cut to the stretch round its
+junction; the car leaving along Hercules Way is route 1's, moved to the scene's origin. The pull-up on Church Road East is
+placed between the cars parked on its far side, so the cyclist passes clear of them. At Pinehurst Roundabout a car
+scripted to come round from Farnborough Road north never reached its mark in traffic (the car stood at the line for the
+whole run), so that challenge has nothing coming round: the decision is to signal and go without stopping.
+
+**Route 4** is not built: south of Government House Road (Shoe Lane, Forge Lane, Farnborough Road south) the map gives
+no way in from the east except a U-turn at the Queens Gate Road lights, and the north-west, east and north-east are
+routes 1 to 3.

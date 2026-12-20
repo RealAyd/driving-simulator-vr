@@ -102,3 +102,9 @@ Each car's way is planned on the scene's roads by the route planner, in its left
 out is route 2's, moved to the new scene's origin. Red-light pauses are 5.4 m short of each stop line's lane point. In
 traffic a car waiting at the mouth of Hollyfield Road was squeezed past; the turn is kept quiet from the way out until the
 car is in Hollyfield Road.
+
+## Route 4
+
+Built 20 December 2026: the same download and a scene of the same square (`tolworth-route-4`). The cars on Thornhill
+Road and Princes Avenue follow those roads' centrelines offset into their left lanes (the planner looped them); the
+others are planned. The pull-up on Ravenswood Avenue is in the longest gap between the cars parked at its kerb.
