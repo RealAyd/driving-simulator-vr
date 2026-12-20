@@ -625,6 +625,14 @@
    "station-crossing"
   ]
  },
+ "west-wickham-london-3": {
+  "share": 0.77,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "glebe-lights"
+  ]
+ },
  "derby-alvaston-1": {
   "share": 0.78,
   "known": 3,

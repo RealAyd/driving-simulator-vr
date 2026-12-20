@@ -186,6 +186,77 @@ roundabout (route 1 has it).
 plan clear of parked cars, the drive without traffic, patterns 4 and 14, Skip ahead; 212 s), first time: a pass with no
 faults, every pause as depicted, nothing hit, nothing off the road, no red light run.
 
+## Route 3: Bourne Way and Prestons Road (scene `west-wickham-london-route-3`, 5.7 km)
+
+Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out along Rose Walk, right on to Glebe Way, the second exit at the
+Glebe Way roundabout and on to Croydon Road over its signal crossing, left up Coney Hill Road and right into Bourne Way,
+straight ahead at the Station Hill mini-roundabout, Station Hill, left on to Warren Road and right into Prestons Road
+(pulling up and moving off), right out on to Croydon Road, back by Glebe Way into the Glebe Way roundabout and
+along Glebe Way, left at the Glebe Way lights into Wickham Court Road and left into Rose Walk. Departure 51.374389,
+-0.010992 (Rose Walk, as route 1); return 51.373592, -0.012084, on Rose Walk 110 m south of it.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: Glebe Way roundabout, second exit towards Croydon Road | 51.371429, -0.001885 | A black car coming round from Addington Road, on the right | Interior mirror, no signal yet; look right, give way; look right again, go |
+| 2 | Croydon Road, the signal crossing by Kingsway | 51.369899, 0.001048 | Red; a pedestrian crossing from the left | Interior mirror, slow down, wait at the line; check both ways, go on green |
+| 3 | Station Hill mini-roundabout from Bourne Way, straight ahead | 51.375838, 0.010379 | A green car coming up Larkfield Close from the right, over into Station Approach | Interior mirror, no signal; look right, give way; look right again, go |
+| 4 | Warren Road, right into Prestons Road | 51.374277, 0.014240 | A white car coming along Warren Road towards the car | Mirrors, signal right, position; wait; look into Prestons Road, go |
+| 5 | Pull up on Prestons Road | 51.372174, 0.012886 | The junction behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | 51.372174, 0.012886 | A grey car coming down Prestons Road from behind | Mirror and blind spot, wait; again, go |
+| 7 | Prestons Road, right at its end on to Croydon Road | 51.369622, 0.009911 | A red car coming along Croydon Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 8 | Glebe Way at the Glebe Way lights, left into Wickham Court Road | 51.375731, -0.014413 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
+
+New examiner sentences: "When you're ready, drive on, turn right at the end of the road, and at the roundabout take
+the second exit, please." and "At the mini-roundabout, go straight ahead, please." (voice clips:
+`node tools/voice/make_voice.mjs`).
+
+**Different from routes 1 and 2**: east, on Croydon Road, Coney Hill Road, Bourne Way, Station Hill, Warren Road and
+Prestons Road, which neither drives. Shared: the way out to Glebe Way and Glebe Way east (route 1, which pulls up on
+it); the Glebe Way roundabout, where route 1 takes the third exit into Addington Road and route 3 the second, and comes
+back into it from Croydon Road (route 1 does not); the Glebe Way lights, met from Glebe Way and left into Wickham Court Road
+(route 1 turns right out of Wickham Court Road, route 2 goes straight across from it). **The mix**: a roundabout (1), a
+signal crossing (2), a mini-roundabout (3), a right turn across oncoming traffic (4), the pull-up and move-off (5, 6),
+emerging right (7) and traffic lights (8). No emerging left: routes 1 and 2 have it.
+
+**Known junctions** (2 of 8, by the checker): the Glebe Way roundabout (1) and the Glebe Way lights (8). **Overlap**:
+77% of 5.7 km on likely roads (Glebe Way, Croydon Road, Addington Road, Coney Hill Road, Wickham Court Road and Rose
+Walk). Not named in the lists: Bourne Way (the lists' Bourne Way is in Hayes, further east), Station Hill, Warren Road
+and Prestons Road. Map: `content/sources/pass2/west-wickham-london/west-wickham-london-route-3.png`. Evidence: the sources
+above; routepov, fskdriving and YouTube not searched again this pass.
+
+### Checker
+
+`node tools/centres/check_route.mjs west-wickham-london-3`: passes (5.7 km, 77% on likely roads, 2 of 8 at known
+junctions, spacing met); not in the mix: emerging left, as above.
+
+### Choices
+
+- **Why this loop.** The east side beyond the Glebe Way roundabout, which routes 1 and 2 leave out: Croydon Road towards
+  Hayes (on the lists) and the estate roads north of it.
+- **The second exit, not the first.** The first exit, Addington Road north, was tried first: its mouth is too narrow in
+  the scene between the kerb's corner and the splitter island's bollard (the line passes 1.5 m from the bollard), and
+  in traffic the car touched one or the other. The route goes round by Croydon Road and Coney Hill Road instead.
+- **Bourne Way from Coney Hill Road.** Coney Hill Road ends on Addington Road 10 m short of Bourne Way: the car turns
+  right and right again, driven, not a challenge.
+- **Driven, not challenges.** The right turn into Station Hill and the turn on to Warren Road (under 300 m from the
+  mini-roundabout and the right turn), and the Glebe Way roundabout coming back.
+
+### Found on the map
+
+- **The scene** is 2.5 km square, from a fresh download round the centre (`HOW_WE_BUILT_IT.md`); no map fixes.
+- **Coming back into the Glebe Way roundabout from Addington Road** the planned line ran over the splitter island's
+  bollard, with the kerb too close to move it clear (moved, it ran on to the kerb): the route comes back by Croydon
+  Road and Glebe Way into the roundabout from the south-east instead.
+- **The line** is pulled in to the kerb on Prestons Road for the pull-up; the grey car passing moves out round the car.
+
+### Drives
+
+`ROUTES=west-wickham-london-3 npx vitest run tests/unit/decisionDrive.centre.test.ts`: all 6 pass (the authoring
+rules, the way clear of parked cars, and the drives without traffic, with traffic patterns 4 and 14, and with Skip
+ahead). Earlier runs failed: the car touched the splitter islands' bollards at the Glebe Way roundabout, leaving it on to
+Addington Road north and coming into it from Addington Road south, and its line ran on to the pavement there when moved
+clear; the route now uses the other arms, as above.
+
 ## Open items
 
 - The Corkscrew Hill roundabout's exit is narrow between the kerb and the splitter bollard (about 0.7 m each side of
