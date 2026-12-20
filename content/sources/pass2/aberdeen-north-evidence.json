@@ -1,0 +1,155 @@
+{
+ "centre": "Aberdeen North",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.18553,
+  "lon": -2.09622
+ },
+ "address_checked": "2026-12-20",
+ "address": "Aberdeen North Driving Test Centre, Cloverhill Road, Bridge of Don, Aberdeen AB23 8FE",
+ "address_note": "Settled on Cloverhill Road, Bridge of Don, AB23 8FE: the position we were given (content/centres/test-centres.json, shared with the Aberdeen North LGV centre) is on it, OpenStreetMap names the building there \"Aberdeen North Driving Test Centre\" (Cloverhill Road, AB23 8FE), and current listings give that address, shared with the goods vehicle testing station. A 2014 gov.uk impact assessment proposed moving the Bridge of Don car centre to the goods vehicle testing station. DVSA's postcode in our list, AB22 8GT, is Davidson House, Balgownie Road, 1.5 km south-west: the older site (other listings give it, and the published route sheets start there). Not used for leaving and returning. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "pass 1: \"Aberdeen North driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)",
+  "Aberdeen North driving test centre AB22 8GT address Bridge of Don test routes (2026-12-19)",
+  "\"Aberdeen North\" driving test centre Cloverhill Road Bridge of Don AB23 8FE goods vehicle testing station (2026-12-20)"
+ ],
+ "not_used": [
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Aberdeenshire/Aberdeen-North",
+   "why": "the same routes as s1 (repeats it, counted once)"
+  },
+  {
+   "url": "https://www.passmefast.co.uk/test-centres/practical/aberdeen/aberdeen-north",
+   "why": "template centre page"
+  },
+  {
+   "url": "https://www.gov.uk/government/publications/relocation-of-aberdeen-north-bridge-of-don-driving-test-centre",
+   "why": "2014 proposal to move the centre; no roads (used only to settle the site)"
+  },
+  {
+   "url": "https://www.drivingtesttips.biz/extended-driving-test/extended-driving-test-routes/aberdeen-extended-driving-test-routes.html",
+   "why": "extended-test routes (pass 1); not read"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/aberdeen-driving-test-routes-1-5.html",
+   "published": "undated (also routes 6-9 page)",
+   "read_on": "2026-12-19",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "The Parkway",
+    "Scotstown Road",
+    "Ellon Road",
+    "Braehead Way",
+    "Gordon Place",
+    "North Donside Road",
+    "Balgownie Road",
+    "Denmore Road",
+    "Woodside Road",
+    "Jesmond Drive"
+   ],
+   "note": "Nine routes from the older Balgownie Road site (its starts and finishes not used). Steps fit the current roads: Braehead Way end of road left, Scotstown Road roundabout right, The Parkway, Woodside Road; North Donside Road at Scotstown Road; Gordon Place off Scotstown Road; Ellon Road with its roundabouts and lights."
+  }
+ ],
+ "places": [
+  {
+   "name": "The Parkway",
+   "kind": "road",
+   "map": {
+    "lat": 57.18932,
+    "lon": -2.09672,
+    "osm": "way/6248495"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1 routes 1 and others."
+  },
+  {
+   "name": "Scotstown Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.18645,
+    "lon": -2.1034
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1: south from the Scotstown roundabout to North Donside Road."
+  },
+  {
+   "name": "Ellon Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.18428,
+    "lon": -2.09073
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A956 (s1's Ellon Rd), the dual carriageway east of the centre."
+  },
+  {
+   "name": "North Donside Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.18129,
+    "lon": -2.09572
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1 route 3."
+  },
+  {
+   "name": "Scotstown roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.18902,
+    "lon": -2.10525
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1 route 1: Scotstown Road, roundabout."
+  },
+  {
+   "name": "North Donside Road / Scotstown Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.18147,
+    "lon": -2.0992
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1 names the junction; the signal crossing on Scotstown Road is just short of it."
+  },
+  {
+   "name": "Gordon Place / Scotstown Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.18594,
+    "lon": -2.10308
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "s1 route 4 turns into Gordon Place off Scotstown Road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 4 roads (The Parkway, Scotstown Road, Ellon Road, North Donside Road) and 3 junctions (the Scotstown roundabout, North Donside Road / Scotstown Road, Gordon Place / Scotstown Road). One route list (repeated by a second site), from the older Balgownie Road site."
+}

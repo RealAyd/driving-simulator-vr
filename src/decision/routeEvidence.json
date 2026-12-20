@@ -1293,5 +1293,33 @@
    "cowley-mill-lights",
    "test-centre-lights"
   ]
+ },
+ "aberdeen-south-cove-1": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "wellington-roundabout",
+   "cove-road-turn",
+   "wellington-emerge"
+  ]
+ },
+ "aberdeen-south-cove-2": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "a956-lights",
+   "wellington-emerge",
+   "wellington-roundabout-ahead"
+  ]
+ },
+ "aberdeen-north-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "scotstown-roundabout",
+   "scotstown-pull-up",
+   "scotstown-crossing"
+  ]
  }
 }

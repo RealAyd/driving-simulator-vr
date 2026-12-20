@@ -55,7 +55,7 @@ Added 20 December: Leicester (Cannock Street), a free request (queued, not built
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
 | 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
 | 17 | Knaresborough | 1 | 0 | 5 | 5305 | built (13 December) |
-| 18 | Aberdeen North | 2 | 1 | 5 | 1724 | next after Aberdeen South; Premium ("Aberdeen", 19 December), route 1 (the 11 December build never landed) |
+| 18 | Aberdeen North | 2 | 1 | 5 | 1724 | built (20 December); Premium ("Aberdeen", 19 December), route 1 |
 | 19 | Swindon | 1 | 0 | 3.5 | 9470 | built (11 December) |
 | 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
 | 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
@@ -78,7 +78,7 @@ Added 20 December: Leicester (Cannock Street), a free request (queued, not built
 | 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
 | 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | built (19 December 2026), routes 1 and 2 (Premium) |
-| 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | next after Uxbridge; Premium ("Aberdeen"), routes 1 and 2 |
+| 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | built (20 December); Premium ("Aberdeen"), routes 1 and 2 |
 | 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | queued (requested 20 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
