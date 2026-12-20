@@ -1294,5 +1294,14 @@
    "wellington-emerge",
    "wellington-roundabout-ahead"
   ]
+ },
+ "aberdeen-north-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "scotstown-roundabout",
+   "scotstown-pull-up",
+   "scotstown-crossing"
+  ]
  }
 }
