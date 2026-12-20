@@ -883,6 +883,16 @@
    "ewell-zebra"
   ]
  },
+ "tolworth-london-3": {
+  "share": 0.97,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "king-charles-emerge",
+   "ditton-lights",
+   "douglas-turn"
+  ]
+ },
  "chadderton-1": {
   "share": 0.88,
   "known": 4,

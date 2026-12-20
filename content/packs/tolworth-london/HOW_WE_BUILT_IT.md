@@ -88,3 +88,17 @@ mini-roundabout, the cyclist on Thornhill Road, and pedestrians on the signal cr
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Three directions are new and need voice clips (`node tools/voice/make_voice.mjs`): route 1's leaving and
 test-centre instructions and route 2's leaving instruction (listed in the build report); the rest already have clips.
+
+## Route 3
+
+Built 20 December 2026 by `../ROUTE34_BUILD_BRIEF.md`. A fresh download and a scene round the centre:
+
+```
+python3 -I tools/centres/fetch_osm.py tw.osm 51.3841 -0.2934 1600 4
+node tools/scenes/build_scene.mjs tolworth-route-3 "Tolworth (London)" 51.3841 -0.2934 1200 tw.osm 51.384118,-0.293360 51.383964,-0.2928535 185571561
+```
+
+Each car's way is planned on the scene's roads by the route planner, in its left lane; the car on Ewell Road at the way
+out is route 2's, moved to the new scene's origin. Red-light pauses are 5.4 m short of each stop line's lane point. In
+traffic a car waiting at the mouth of Hollyfield Road was squeezed past; the turn is kept quiet from the way out until the
+car is in Hollyfield Road.
