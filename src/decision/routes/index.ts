@@ -153,6 +153,7 @@ import {ATHERTON_ROUTE_1} from './athertonRoute1';
 import {GLASGOW_ANNIESLAND_ROUTE_1} from './glasgowAnnieslandRoute1';
 import {PINNER_ROUTE_1} from './pinnerRoute1';
 import {CHINGFORD_LONDON_ROUTE_1} from './chingfordLondonRoute1';
+import {BOLTON_MANCHESTER_ROUTE_1} from './boltonManchesterRoute1';
 import {ATHERTON_ROUTE_2} from './athertonRoute2';
 import {UXBRIDGE_ROUTE_2} from './uxbridgeRoute2';
 import {ABERDEEN_SOUTH_COVE_ROUTE_1} from './aberdeenSouthCoveRoute1';
@@ -224,6 +225,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   ATHERTON_ROUTE_1,ATHERTON_ROUTE_2,
   GLASGOW_ANNIESLAND_ROUTE_1,
   PINNER_ROUTE_1,
-  CHINGFORD_LONDON_ROUTE_1];
+  CHINGFORD_LONDON_ROUTE_1,
+  BOLTON_MANCHESTER_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

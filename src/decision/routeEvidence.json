@@ -1453,5 +1453,14 @@
    "kings-road-lights",
    "station-pedestrian"
   ]
+ },
+ "bolton-manchester-1": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "weston-pedestrian",
+   "manchester-left",
+   "grecian-pedestrian"
+  ]
  }
 }

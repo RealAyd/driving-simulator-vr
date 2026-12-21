@@ -24,7 +24,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 16 | Cambridge (Brookmount Court) | 0 | 0 | 13610 | unlisted: route 1 built (`cambridge-brookmount-court-1`), right-answers drive passes every pause but: roundabout lane path (the small roundabout inside Cambridge Science Park: the car hits the entry splitter bollard), a wheel on the pavement turning from Kings Hedges Road on to Milton Road, and only 1 of 8 challenges at known junctions (content/packs/cambridge-brookmount-court/ROUTES.md) |
 | 17 | Chingford (London) | 0 | 0 | 13235 | built: route 1 (`chingford-london-1`), drive 6 of 6 |
 | 18 | Horsforth | 0 | 0 | 11935 | |
-| 19 | Bolton (Manchester) | 0 | 0 | 11879 | |
+| 19 | Bolton (Manchester) | 0 | 0 | 11879 | built: route 1 (`bolton-manchester-1`), drive 6 of 6 |
 | 20 | Nottingham (Colwick) | 0 | 0 | 11849 | |
 | 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | |
 | 22 | Bristol (Kingswood) | 0 | 0 | 11483 | |
