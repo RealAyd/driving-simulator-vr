@@ -1,0 +1,133 @@
+{
+ "centre": "Worcester",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.213732,
+  "lon": -2.178196
+ },
+ "address_checked": "2026-12-21",
+ "address": "Worcester Driving Test Centre, Stanier Road, Warndon, Worcester WR4 9FE",
+ "address_note": "Settled on Stanier Road. DVSA's position (content/centres/test-centres.json, 10,516 tests, WR4 9FE) is there; routepov.com gives Stanier Road, Warndon, WR4 9FE, and all 13 of its recorded traces start at 2 Stanier Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/worcester (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/worcester",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Brindley Road",
+    "Stanier Road",
+    "Blackpole Road",
+    "Woodgreen Drive",
+    "Cotswold Way",
+    "Berkeley Way",
+    "Grange Way",
+    "Nunnery Way"
+   ],
+   "note": "13 GPS traces of real tests. Roads used most: Brindley Road and Stanier Road 13 of 13, Blackpole Road and Woodgreen Drive 10, Cotswold Way 9, Berkeley Way, Grange Way and Nunnery Way 8."
+  }
+ ],
+ "places": [
+  {
+   "name": "Stanier Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.213791,
+    "lon": -2.178035
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 13 of 13 traces."
+  },
+  {
+   "name": "Brindley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.213413,
+    "lon": -2.178988
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Berkeley Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.211922,
+    "lon": -2.171966
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodgreen Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.209883,
+    "lon": -2.178431
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cotswold Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.214491,
+    "lon": -2.183357
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brindley Road, Berkeley Way, Woodgreen Drive and Cotswold Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.212467,
+    "lon": -2.179282
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: four traced roads meet."
+  },
+  {
+   "name": "Brindley Road at Stanier Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.213889,
+    "lon": -2.17893
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  }
+ ],
+ "unmatched": [
+  "Blackpole Road",
+  "Grange Way",
+  "Nunnery Way"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 13 recorded traces) and 2 junctions where they meet. Nothing confirmed."
+}
