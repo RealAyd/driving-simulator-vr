@@ -73,7 +73,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 31 | Dudley | 1 | 0 | – | 11354 | queued (requested 13 December) |
 | 32 | Reading | 1 | 0 | – | 6877 | queued (requested 13 December) |
 | 33 | Oxford (Cowley) | 1 | 0 | – | 6449 | queued (requested 12 December) |
-| 34 | East Kilbride | 2 | 1 | 5 | 2451 | built (21 December 2026); Premium, route 1, not offered yet (drive 3/6, ROUTES.md) |
+| 34 | East Kilbride | 2 | 1 | 5 | 2451 | built (21 December 2026); Premium, route 1 |
 | 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
 | 36 | Birmingham (Kingstanding) | 1 | 1 | 3 | 17909 | built (17 December 2026), route 1; Premium, route 2 later |
 | 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |

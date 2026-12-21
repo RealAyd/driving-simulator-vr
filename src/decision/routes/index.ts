@@ -151,6 +151,7 @@ import {HUDDERSFIELD_ROUTE_2} from './huddersfieldRoute2';
 import {UXBRIDGE_ROUTE_1} from './uxbridgeRoute1';
 import {ATHERTON_ROUTE_1} from './athertonRoute1';
 import {ATHERTON_ROUTE_2} from './athertonRoute2';
+import {EAST_KILBRIDE_ROUTE_1} from './eastKilbrideRoute1';
 import {GREENOCK_ROUTE_1} from './greenockRoute1';
 import {UXBRIDGE_ROUTE_2} from './uxbridgeRoute2';
 import {ABERDEEN_SOUTH_COVE_ROUTE_1} from './aberdeenSouthCoveRoute1';
@@ -220,6 +221,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   ABERDEEN_SOUTH_COVE_ROUTE_1,ABERDEEN_SOUTH_COVE_ROUTE_2,
   ABERDEEN_NORTH_ROUTE_1,
   ATHERTON_ROUTE_1,ATHERTON_ROUTE_2,
-  GREENOCK_ROUTE_1];
+  GREENOCK_ROUTE_1,
+  EAST_KILBRIDE_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

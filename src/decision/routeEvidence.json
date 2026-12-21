@@ -1436,5 +1436,13 @@
    "brougham-lights",
    "dalrymple-street-right"
   ]
+ },
+ "east-kilbride-1": {
+  "share": 0.07,
+  "known": 2,
+  "challenges": [
+   "old-coach-left",
+   "bosfield-place-turn"
+  ]
  }
 }

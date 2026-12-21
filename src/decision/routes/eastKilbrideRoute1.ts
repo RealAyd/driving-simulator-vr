@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,EXIT_CAR,MAIN_CAR,MARKETHILL_CAR,MAVOR_CAR,WMR_CAR} from './eastKilbrideRoute1Paths';
+import {CYCLIST,EXIT_CAR,MAIN_CAR,WMR_CAR} from './eastKilbrideRoute1Paths';
 
 /**
  * East Kilbride, Old Coach Road and East Mains Road: eight challenges from the test centre at the British Legion on
@@ -33,12 +33,6 @@ const BEFORE:Record<string,BeforeMerge>={
   'old-coach-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(273.9,-152.9)},when:{actor:'exit-car',at:p(255.1,-127.1)},frame:{yaw:-70,pitch:36,shift:-4},
     state:'At the end of Bosfield Place.'}},
   // (At the line: the island and the bend of the entry hide the traffic coming round until there.)
-  'mavor-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(277.7,-405.2)},when:{actor:'mavor-car',at:p(298.6,-413.6)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the Mavor Roundabout.'}},
-  // (At the line: the island and the bend of the entry hide the traffic coming round until there.)
-  'markethill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.9,-329.3)},when:{actor:'markethill-car',at:p(-136.0,-345.7)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the Markethill Roundabout.'}},
-  // (At the line: the island and the bend of the entry hide the traffic coming round until there.)
   'west-mains-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-356.4,245.7)},when:{actor:'wmr-car',at:p(-375.8,256.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the West Mains Road roundabout.'}},
   // (At the line: the buildings on the corner hide Main Street to the right until there.)
@@ -64,8 +58,6 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(-328.0,-112.8),to:p(-335.8,-89.1),left:.5},{from:p(-356.8,229.4),to:p(-356.2,246.5),left:1.3},{from:p(284.1,-387.5),to:p(277.6,-405.4),left:.8}],
   actors:[
     {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
-    {id:'mavor-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(MAVOR_CAR)},
-    {id:'markethill-car',name:'black car',colour:'#1f2328',speed:11,path:pts(MARKETHILL_CAR)},
     // Behind the car down East Mains Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'wmr-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(WMR_CAR)},
@@ -145,15 +137,13 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Old Coach Road at the Mavor Roundabout, the first exit, on to East Mains Road',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(310.4,-355.4),
-      // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
-      starts:[{actor:'mavor-car',at:p(310.4,-355.4),delay:0}],
+      starts:[],
       endAt:p(243.5,-415.2),
-      // The entry, the roundabout, East Mains Road east, where the blue car comes from, and East Mains Road, where the car goes.
-      quiet:[{x:277.7,z:-405.2,radius:14},{x:276.4,z:-409.4,radius:20},{x:301.4,z:-414.7,radius:18},{x:243.5,z:-415.2,radius:16}],
+      // The entry, the roundabout, and East Mains Road, where the car goes.
+      quiet:[{x:277.7,z:-405.2,radius:14},{x:276.4,z:-409.4,radius:18},{x:243.5,z:-415.2,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(287.2,-381.6)},frame:{yaw:0,pitch:22},state:'On Old Coach Road, the Mavor Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(277.7,-405.2)},when:{actor:'mavor-car',at:p(298.6,-413.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(277.7,-405.2)},when:{actor:'mavor-car',at:p(252.7,-414.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(277.7,-405.2)},frame:{yaw:-60,pitch:28},state:'At the give way line. Nothing close is coming round.'}
       },
       stages:[
         {
@@ -174,34 +164,20 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           explain:'Interior and left mirrors, then signal left: you were taking the first exit.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'line',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','creep','give-way','go'],
+          neutral:['look-left','mirror-interior'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round from East Mains Road east, on your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from East Mains Road east, on your right, was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'serious',heading:'Junctions - observation',title:'No look right',
+              message:'Look right before you go on to a roundabout: traffic coming round from the right has priority.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Crept when the way was clear',
+              message:'Nothing was coming round: once you have looked right, go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone off along East Mains Road west and nothing else was coming round: this was the time to go.'}}
+              message:'Nothing was coming round from the right: this was the time to go.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone off along East Mains Road west.'
+          explain:'Look right, then go: nothing was coming round.'
         }
       ]
     },
@@ -209,18 +185,16 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       id:'markethill-roundabout',
       turn:'left',
       title:'Roundabout, turn left (first exit)',
-      where:'East Mains Road at the Markethill Roundabout, the first exit, on to East Mains Road',
+      where:'East Mains Road at the Markethill Roundabout, the first exit, on to East Mains Road south',
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(-56.4,-367.4),
-      // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
-      starts:[{actor:'markethill-car',at:p(-56.4,-367.4),delay:0}],
+      starts:[],
       endAt:p(-184.8,-293.1),
-      // The entry, the roundabout, Markethill Road, where the black car comes from, and East Mains Road, where the car goes.
-      quiet:[{x:-123.9,z:-329.3,radius:14},{x:-127.6,z:-326.8,radius:20},{x:-138.9,z:-346.3,radius:18},{x:-184.8,z:-293.1,radius:16}],
+      // The entry, the roundabout, and East Mains Road south, where the car goes.
+      quiet:[{x:-123.9,z:-329.3,radius:14},{x:-127.6,z:-326.8,radius:18},{x:-184.8,z:-293.1,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-103.0,-344.0)},frame:{yaw:0,pitch:22},state:'On East Mains Road, the Markethill Roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-123.9,-329.3)},when:{actor:'markethill-car',at:p(-136.0,-345.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-123.9,-329.3)},when:{actor:'markethill-car',at:p(-146.6,-311.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-123.9,-329.3)},frame:{yaw:-60,pitch:28},state:'At the give way line. Nothing close is coming round.'}
       },
       stages:[
         {
@@ -241,34 +215,20 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
           explain:'Interior and left mirrors, then signal left: you were taking the first exit.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'line',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','creep','give-way','go'],
+          neutral:['look-left','mirror-interior'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car was coming round from Markethill Road, on your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
-              message:'Edging out put the car in the black car\'s way. Wait at the line until it has gone by.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming round from Markethill Road, on your right, was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'serious',heading:'Junctions - observation',title:'No look right',
+              message:'Look right before you go on to a roundabout: traffic coming round from the right has priority.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Crept when the way was clear',
+              message:'Nothing was coming round: once you have looked right, go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The black car had gone off down East Mains Road and nothing else was coming round: this was the time to go.'}}
+              message:'Nothing was coming round from the right: this was the time to go.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the black car had gone off down East Mains Road.'
+          explain:'Look right, then go: nothing was coming round.'
         }
       ]
     },

@@ -66,7 +66,11 @@ pair aside); the mix lacks lights, a mini-roundabout, emerging right and a cross
   tight between the kerb and the bollard at the end of West Avenue's splitter island: moved 0.2 m away from the kerb
   (`shifts`) the car touches the bollard instead. Every pause otherwise came as depicted and the drives passed.
 
-To offer it: a way back to the test centre that does not leave that roundabout for West Avenue does not exist (West
-Avenue is a dead end beyond the centre), so the exit needs a closer look in the engine (the splitter island's length or
-the lane path round the exit), or the route ends short of the test centre. Then rerun the six drives, list it in
+Second attempt (21 December, at the main session's request): the planned lane path off the roundabout into West Avenue
+is the same from every entry (from Pegasus Avenue and from Linwood Road) and passes 1.6 m from the splitter's bollard,
+where the car needs 1.7 m; moving the line on the ring before the exit does not change it. Every way back to the test
+centre leaves that roundabout for West Avenue (West Avenue is a dead end beyond the centre). So the exit needs a look in
+the engine (the splitter generated on West Avenue, a 3 m-lane unclassified road, or the lane path round the exit), or
+the route ends short of the test centre. No better-evidenced roads are within reach: the route list's other roads
+(Ferguslie, Greenock Road) are from an older centre across the town. Then rerun the six drives, list it in
 `src/decision/routes/index.ts` with a button in `sim/index.html` and its entry in `src/decision/routeEvidence.json`.
