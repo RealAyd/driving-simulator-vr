@@ -180,6 +180,12 @@ junctions (the bar is 2; challenge 3 counts by its instruction, given leaving th
 pass, each pause as depicted, nothing hit, never off the road; with background traffic, patterns 4 and 14; and with
 Skip ahead. `npx vitest run tests/unit/decision.test.ts` passes.
 
+Rerun on 21 December 2026 after merging `reliability/starting-up`: 6 of 6 again after two route fixes. The drive with
+the right answers never finished: at the Eighth Avenue mini-roundabout the cyclist was timed to be 5.6 m ahead of the
+car's stop point, so the car stopped short behind it while the cyclist waited for the car; its mark for the line is
+now on the mini-roundabout, 10 m further on. With traffic (pattern 14) a car backing out of the way held the car for
+54 s on Main Street's bend towards the A5121: Main Street is kept quiet to there (challenge 6's `quietUntil`).
+
 ## Route 3: Anglesey Road and Branston Road (`burton-on-trent-3`, 7.3 km)
 
 Built on 21 December 2026 (routes 3 and 4, the owner's decision of 11 December 2026). Every route leaves and comes back
