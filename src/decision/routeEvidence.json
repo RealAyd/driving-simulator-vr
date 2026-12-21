@@ -767,6 +767,14 @@
    "centre-right"
   ]
  },
+ "sidcup-london-3": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "foots-cray-lights",
+   "cray-road-lights"
+  ]
+ },
  "bodmin-1": {
   "share": 0.96,
   "known": 6,

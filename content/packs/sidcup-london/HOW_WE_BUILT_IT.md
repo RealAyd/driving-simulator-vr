@@ -148,3 +148,28 @@ crosses the Sevenoaks Way signal crossing from the island.
 Both routes: played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`) are listed
 in the build report; every direction used already has a voice clip on another route.
+
+## Route 3 (21 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: more routes, each different from every route at the centre.
+
+- **Evidence first.** routepov.com's 30 recorded tests from this centre name Maidstone Road, Foots Cray High Street, the
+  High Street, Main Road, the Sidcup By-pass, Cray Road, Crittall's Corner and Station Road most; fskdriving.co.uk has no
+  page (404); YouTube's results could not be read from here. Routes 1 and 2 take the south and east; route 3 takes the
+  High Street and Sidcup Hill, west.
+- **Scene.** A fresh download (6 x 6 tiles, the centre's fixes applied), the scene 1.8 km square centred 800 m west of
+  the centre:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py wide.osm 51.41939 0.1226 2000 6 --patches content/packs/sidcup-london/osm-patches.json
+  node tools/scenes/build_scene.mjs sidcup-london-route-3 "Sidcup (London)" 51.42000 0.11070 900 wide.osm 51.418644,0.122715 51.418537,0.123018 7954471,189950831,37248795
+  ```
+
+- **Line and road users** as routes 1 and 2: the way planned through points and probed; the van's and the blue car's
+  paths a road's centreline moved into its lane or planned on the scene's roads; the cyclist's eased 2.1 m out round the
+  car at the kerb.
+- **Tuning from the drives.**
+
+| Found | Fix |
+|---|---|
+| Off Chislehurst Road into Frognal Avenue (one lane, 3 m wide) the car's line ran over the corner's kerb and then the footway (its lane path sat 1.2 m left of a one-lane road's middle, and the junction's surface leaves a kerb wedge between the two roads) | The way moved 1.3 m left from the crossing through the bend |

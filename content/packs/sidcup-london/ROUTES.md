@@ -22,6 +22,13 @@ north-west, so by the rules they count for roads further out only, never for how
 round the new site were "further out" then and are on the lists. Nothing first-hand names a road (one learner's account
 describes the kinds of road only; the searches returned nothing from this machine).
 
+**Evidence read for routes 3 and 4 (21 December 2026, the owner's standard point 1).** routepov.com/centres/sidcup: 30 GPS
+traces of real tests from this centre (7.1 to 15 miles, about 26 minutes, updated 15 September 2026); the roads they use
+most: Maidstone Road 30 of 30, Foots Cray High Street 24, High Street 19, Main Road 15, Sidcup By-pass 15, Cray Road 14,
+Crittall's Corner 14, Station Road 14 (single traces not read). First-hand evidence from the current site: Sidcup's High
+Street counts as a likely road for route 3. fskdriving.co.uk/test-routes/sidcup: no page (404). YouTube: the search
+results could not be read from this machine, so no video is counted.
+
 ## Route 1: Ruxley Corner and Rectory Lane (scene `sidcup-london-route-1`, 6.0 km)
 
 Out of the test centre's way out left on to Maidstone Road, first exit at the Ruxley Corner roundabout on to North Cray
@@ -202,6 +209,62 @@ ahead), 4.5 minutes. Fixed on the way (`HOW_WE_BUILT_IT.md`, route 2): three pla
 Road before Crittall's Corner, the left turn out of Midfield Way, the right turn into the way in), and, with traffic, a
 car out of Cornwall Drive meeting the car and the car standing for good at the Midfield Way junction: the way back from
 the move-off to Crittall's Corner is kept quiet, and Skip ahead is not offered on it.
+
+## Route 3: Sidcup Hill and Watery Lane (scene `sidcup-london-route-3`, 5.1 km)
+
+West, through Sidcup itself. Right out of the way out on to Maidstone Road, ahead at the Foots Cray lights and up Sidcup
+Hill, along the High Street over the Church Road mini-roundabout, left at the Elm Road lights, down Elm Road and
+Chislehurst Road over its signal crossing, left into Frognal Avenue, along Watery Lane (pulling up and moving off), Cray
+Road north, right at the Foots Cray lights and Maidstone Road back to the way in. Route map:
+`content/sources/pass2/sidcup-london/sidcup-london-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, right out of the way out on to Maidstone Road (51.417146, 0.122169) | A white van coming along Maidstone Road from the left, in the lane the car joins | Mirrors, signal right; look both ways, give way; look both ways again, go |
+| 2 | Foots Cray High Street, ahead at the Foots Cray lights up Sidcup Hill (51.418506, 0.118358) | Red | Interior mirror, slow down, stop at the line; on green, look both ways, go |
+| 3 | The High Street, ahead at the Church Road mini-roundabout (51.425040, 0.105399) | A blue car coming the other way, turning right round it into Church Road | Interior mirror, no signal; look right, give way; look right again, go |
+| 4 | The High Street, left at the Elm Road lights (51.426421, 0.101262) | Red | Mirrors, signal left, stop at the line; on green, check the crossing and the left side, go |
+| 5 | Chislehurst Road, the signal crossing by Frognal Avenue (51.420722, 0.099415) | Red; a pedestrian crossing from the island into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 6 | Pull up on Watery Lane, between Frognal Place and Townshend Close (51.416368, 0.105389) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The cyclist coming past, on along Watery Lane | Mirror and blind spot, wait; again, go |
+| 8 | Cray Road, right at the Foots Cray lights on to Foots Cray High Street (51.418452, 0.117786) | Red | Mirrors, signal right, stop at the line; on green, look both ways and across to Sidcup Hill, go |
+
+**The mix**: traffic lights (2, 4, 8), a right turn at lights (8), a pedestrian crossing at lights (5), a mini-roundabout
+(3), emerging right (1) and the pull-up and move-off pair (6, 7). **Not on route 3: a roundabout and emerging left**
+(routes 1 and 2 have both: Ruxley Corner, Crittall's Corner, and left out of the way out).
+
+**Known junctions**: 2 of 8 by the checker: the Foots Cray lights, met twice from two different arms (2 ahead from Foots
+Cray High Street, 8 right from Cray Road). Route 1 turns right there from Foots Cray High Street, route 2 left.
+
+**Overlap**: 58% of 5.1 km on likely roads (Sidcup Hill 1.00 km, Cray Road 0.60, the High Street 0.45, Chislehurst Road
+0.40, Foots Cray High Street 0.36, Elm Road, Maidstone Road). Not named by any source: Watery Lane (0.81 km) and Frognal
+Avenue (0.49 km), the one way from Chislehurst Road back to Cray Road short of the Sidcup By-pass (the By-pass and its
+Frognal Corner junction are at the scene's edge).
+
+**Different from routes 1 and 2**:
+- **Leaving**: route 2 also turns right out of the way out, with a car from the right; route 3's van comes from the left,
+  in the lane the car joins. Route 1 turns left.
+- **The Foots Cray lights**: routes 1 and 2 turn right and left there from Foots Cray High Street; route 3 goes ahead up
+  Sidcup Hill (2) and comes back to them from Cray Road (8).
+- **Sidcup Hill**: route 1 comes down it from Knoll Road with a zebra challenge; route 3 drives up it to the High Street,
+  its zebras driven through.
+- **Cray Road**: route 2 drives it south to Crittall's Corner; route 3 drives its northern half north to the lights.
+- Route 3's alone: the High Street and its Church Road mini-roundabout, the Elm Road lights, Elm Road, Chislehurst Road,
+  Frognal Avenue and Watery Lane.
+
+### Checker (route 3)
+
+`node tools/centres/check_route.mjs sidcup-london-3`: passes (5.1 km, 58% on likely roads, 2 of 8 at known junctions,
+spacing met); not on the route: a roundabout and emerging left, as above.
+
+### Drives (route 3)
+
+`ROUTES=sidcup-london-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (21
+December, 526 s): the rules; the way and every road user clear of the parked cars; driven with the right answers with no
+traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults, every pause as
+depicted, nothing hit, nothing off the road, no red light run; the closest scripted road user the cyclist passing the car
+pulled up (2.5 m). Fixed on the way: turning off Chislehurst Road into Frognal Avenue (one lane, 3 m) the car's line ran
+over the kerb on the corner and then the footway; moved 1.3 m left through the turn.
 
 ## Open items
 
