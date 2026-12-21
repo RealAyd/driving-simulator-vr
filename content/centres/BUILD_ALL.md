@@ -57,9 +57,9 @@ Each build session takes the next block of rows given to it and marks each row b
 | 49 | Exeter | 0 | 0 | 8714 | |
 | 50 | Mill Hill (London) | 0 | 0 | 8688 | |
 | 51 | Llantrisant | 0 | 0 | 8554 | |
-| 52 | Lichfield | 0 | 0 | 8490 | |
-| 53 | Birmingham (Kings Heath) | 0 | 0 | 8488 | |
-| 54 | Bury St Edmunds | 0 | 0 | 8452 | |
+| 52 | Lichfield | 0 | 0 | 8490 | built: route 1 (`lichfield-1`), drive 6 of 6 |
+| 53 | Birmingham (Kings Heath) | 0 | 0 | 8488 | built: route 1 (`birmingham-kings-heath-1`), drive 6 of 6 |
+| 54 | Bury St Edmunds | 0 | 0 | 8452 | in progress: scene and a 3.2 km loop found, route not written (content/packs/bury-st-edmunds/ROUTES.md) |
 | 55 | Wanstead (London) | 0 | 0 | 8370 | |
 | 56 | Wednesbury | 0 | 0 | 8335 | |
 | 57 | Luton | 0 | 0 | 8304 | |

@@ -1550,6 +1550,24 @@
    "low-lane-left"
   ]
  },
+ "birmingham-kings-heath-1": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "hawkhurst-left",
+   "ars-crossing",
+   "maypole-roundabout"
+  ]
+ },
+ "lichfield-1": {
+  "share": 0.76,
+  "known": 3,
+  "challenges": [
+   "walsall-right",
+   "swan-road-roundabout",
+   "walsall-road-right"
+  ]
+ },
  "derby-alvaston-3": {
   "share": 0.93,
   "known": 5,
