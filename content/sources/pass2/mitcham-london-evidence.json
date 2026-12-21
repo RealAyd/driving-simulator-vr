@@ -1,0 +1,111 @@
+{
+ "centre": "Mitcham (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.39005,
+  "lon": -0.13706
+ },
+ "address_checked": "2026-12-21",
+ "address": "Mitcham Driving Test Centre, 101 Waddon Way, Croydon CR9 4HH (as routepov.com gives it)",
+ "address_note": "Not settled. DVSA's entry (content/centres/test-centres.json, 13,825 tests) puts the centre at 51.39005, -0.13706, postcode CR0 3AQ, by Mitcham Common. routepov.com gives 101 Waddon Way, Croydon CR9 4HH, about 4 km south, and all 19 of its recorded test traces start there, by Purley Way. Built from the traces' start, so the centre may have moved to Croydon; gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/mitcham-london (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/mitcham-london",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Purley Way",
+    "Waddon Way",
+    "Brighton Road",
+    "Foxley Lane",
+    "Kingsway",
+    "Princes Way",
+    "Purley Road",
+    "Queensway"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Purley Way and Waddon Way 15 of 15, Brighton Road 10, Foxley Lane 8, Kingsway, Princes Way, Purley Road and Queensway 7."
+  }
+ ],
+ "places": [
+  {
+   "name": "Purley Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.351021,
+    "lon": -0.115495
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The test centre's road; on all 15 traces."
+  },
+  {
+   "name": "Waddon Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.358477,
+    "lon": -0.112474
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 51.360274,
+    "lon": -0.119234
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Purley Way and Waddon Way lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.35784,
+    "lon": -0.116737
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Haling Park Road roundabout (Waddon Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.357624,
+    "lon": -0.105858
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Waddon Way, a traced road, ends here; the traces turn here or carry on along Waddon Way."
+  }
+ ],
+ "unmatched": [
+  "Brighton Road",
+  "Foxley Lane",
+  "Kingsway",
+  "Princes Way",
+  "Purley Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 2 junctions on them. Nothing confirmed. The centre's position is in doubt: DVSA's pin is 4 km north of where every trace starts."
+}

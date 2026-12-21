@@ -12,19 +12,19 @@ Each build session takes the next block of rows given to it and marks each row b
 | 4 | Dudley | 0 | 1 | 11354 | unlisted: route 1 built (`dudley-1`), drive 5 of 6: in traffic pattern 14 a background car meets the scripted oncoming car where Second Avenue's one-way pair rejoins by the test centre's arm (content/packs/dudley/ROUTES.md) |
 | 5 | Watford | 0 | 1 | 10896 | blocked: a loop reaching the 50% bar needs the A41 Otterspool Way and the Berrygrove Interchange (signalled, grade-separated), which the planner cannot drive; the reachable loop (Park Avenue, Bushey Mill Lane, Hartspring Lane) is about 35% on the roads routepov.com traces |
 | 6 | Plymouth | 0 | 1 | 9867 | blocked: Ernesettle is reached only by Ernesettle Lane; a loop without a U-turn runs through the Ernesettle estate (Lakeside Drive, Biggin Hill, Budshead Road), about 45% on traced roads, and the planner could not join Lakeside Drive to Biggin Hill |
-| 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
-| 8 | Reading | 0 | 1 | 6877 | unlisted: route 1 built (`reading-1`), drive not passing: the car's planned way round the Whitley Wood Lane roundabout hits the island's chevrons (content/packs/reading/ROUTES.md) |
+| 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | built: route 1 (`glasgow-anniesland-1`), drive 6 of 6 |
+| 8 | Reading | 0 | 1 | 6877 | unlisted: route 1 built (`reading-1`), drive not passing: roundabout lane path (the car's planned way round the Whitley Wood Lane roundabout clips the island's chevrons) (content/packs/reading/ROUTES.md) |
 | 9 | Greenham | 0 | 1 | 3566 | blocked: the business park loop (Buckner-Croke Way, Warehouse Road, Communications Road, Lindenmuth Way, Main Street, Apron Road) is 2.1 km, too short for eight challenges 300 m apart, and the planner cannot take the A339 roundabout from Albury Way to lengthen it |
 | 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | blocked: the loop on the traced roads (Park Avenue, Boulevard St Brieuc, Parc-y-Llyn, Heol-y-Bont, Rhiw Brialli) could not be closed back to Llanbadarn Road in the planner (through Llanbadarn village) |
 | 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | blocked: no published evidence for the new site (B73 5UB, no tests recorded yet): routepov.com has no traces, and the YouTube "Sutton Coldfield" route videos (2022 to 2023) predate it and name no roads in their titles; a route would be map-only, below the evidence bar (the owner decides) |
-| 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | |
-| 13 | Pinner (London) | 0 | 0 | 14672 | |
-| 14 | Featherstone | 0 | 0 | 14070 | |
-| 15 | Mitcham (London) | 0 | 0 | 13825 | |
-| 16 | Cambridge (Brookmount Court) | 0 | 0 | 13610 | |
-| 17 | Chingford (London) | 0 | 0 | 13235 | |
+| 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | blocked: the planner loops 1 to 2 km round the Barlow Moor Road and Princess Road lights instead of turning through them, so no loop from the test centre reaches the known roads |
+| 13 | Pinner (London) | 0 | 0 | 14672 | built: route 1 (`pinner-london-1`), drive 6 of 6 |
+| 14 | Featherstone | 0 | 0 | 14070 | unlisted: route 1 built (`featherstone-1`), drive 1 of 6: roundabout lane path (the planned lane round the unnamed roundabout where Cromwell Road crosses Legs Lane cuts outside the ring, so the car hits the splitter bollard and the pavement) (content/packs/featherstone/ROUTES.md) |
+| 15 | Mitcham (London) | 0 | 0 | 13825 | unlisted: route 1 built (`mitcham-london-1`), right-answers drive fails: roundabout lane path (the first exit at the Haling Park Road roundabout is planned over the splitter islands; the car hits the bollards), a red light crossed at Purley Way and Edgehill Road, a wheel on the pavement turning on to Purley Way; the centre position is in doubt (DVSA by Mitcham Common, every trace from 101 Waddon Way, Croydon) (content/packs/mitcham-london/ROUTES.md) |
+| 16 | Cambridge (Brookmount Court) | 0 | 0 | 13610 | unlisted: route 1 built (`cambridge-brookmount-court-1`), right-answers drive passes every pause but: roundabout lane path (the small roundabout inside Cambridge Science Park: the car hits the entry splitter bollard), a wheel on the pavement turning from Kings Hedges Road on to Milton Road, and only 1 of 8 challenges at known junctions (content/packs/cambridge-brookmount-court/ROUTES.md) |
+| 17 | Chingford (London) | 0 | 0 | 13235 | built: route 1 (`chingford-london-1`), drive 6 of 6 |
 | 18 | Horsforth | 0 | 0 | 11935 | |
-| 19 | Bolton (Manchester) | 0 | 0 | 11879 | |
+| 19 | Bolton (Manchester) | 0 | 0 | 11879 | built: route 1 (`bolton-manchester-1`), drive 6 of 6 |
 | 20 | Nottingham (Colwick) | 0 | 0 | 11849 | |
 | 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | |
 | 22 | Bristol (Kingswood) | 0 | 0 | 11483 | |
