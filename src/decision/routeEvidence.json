@@ -1647,5 +1647,21 @@
    "central-pedestrian",
    "central-west-pedestrian"
   ]
+ },
+ "worcester-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "berkeley-crossing",
+   "brindley-pedestrian"
+  ]
+ },
+ "cheetham-hill-manchester-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "cheetham-hill-lights",
+   "waterloo-pedestrian"
+  ]
  }
 }

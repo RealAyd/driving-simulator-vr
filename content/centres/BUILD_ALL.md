@@ -34,11 +34,11 @@ Each build session takes the next block of rows given to it and marks each row b
 | 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | unlisted: route 1 built (`norwich-peachman-way-1`), drive 3 of 6: roundabout lane path (the car's planned way round the Maple Way roundabout puts a wheel on the island); mix narrow (every junction a roundabout) (content/packs/norwich-peachman-way/ROUTES.md) |
 | 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | built: route 1 (`warwick-wedgenock-house-1`), drive 6 of 6 (evidence thin: 10 traces) |
 | 28 | Bromley (London) | 0 | 0 | 10868 | unlisted: route 1 built (`bromley-london-1`), drive 2 of 6: a wheel on the pavement turning from Burnt Ash Lane on to Plaistow Lane (the lane path through the junction's one-way piece clips its island); mix narrow (content/packs/bromley-london/ROUTES.md) |
-| 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | |
+| 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | unlisted: route 1 built (`cheetham-hill-manchester-1`), drive 5 of 6: with Skip ahead a background car queues inside the Cheetham Hill Road crossing's quiet circle (content/packs/cheetham-hill-manchester/ROUTES.md) |
 | 30 | Ipswich | 0 | 0 | 10724 | unlisted: route 1 built (`ipswich-1`), drive 2 of 6: roundabout lane path (the car's planned way round the Central Avenue and Wentworth Road roundabout puts a wheel on the island); mix narrow (content/packs/ipswich/ROUTES.md) |
 | 31 | Swansea | 0 | 0 | 10590 | |
 | 32 | Nottingham (Chilwell) | 0 | 0 | 10561 | |
-| 33 | Worcester | 0 | 0 | 10516 | |
+| 33 | Worcester | 0 | 0 | 10516 | unlisted: route 1 built (`worcester-1`), drive 2 of 6: roundabout lane path (the car's planned way round the Berkeley Way and Wainwright Road roundabouts puts a wheel on the island) (content/packs/worcester/ROUTES.md) |
 | 34 | Lee On The Solent | 0 | 0 | 10409 | |
 | 35 | Gosforth | 0 | 0 | 10234 | |
 | 36 | Sale (Manchester) | 0 | 0 | 9977 | |

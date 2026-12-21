@@ -1,0 +1,36 @@
+# Worcester decision route
+
+One "Decisions only" practice route (the build-all order, 21 December 2026, row 33) from the Worcester test centre,
+Stanier Road, Warndon, Worcester WR4 9FE (gov.uk's centre finder could not be opened from this machine: *to recheck there*). Built
+from OpenStreetMap data and the published evidence in `content/sources/pass2/worcester-evidence.json`, December 2026. A practice
+route, not a confirmed test route. How it was chosen and built: `HOW_WE_BUILT_IT.md`.
+
+**Evidence.** One source names roads: 13 recorded traces (routepov.com). Roads used most: Brindley Road and Stanier Road 13 of 13, Blackpole Road and Woodgreen Drive 10, Cotswold Way 9, Berkeley Way, Grange Way and Nunnery Way 8. So every road is *likely*, none *confirmed*.
+
+## Brindley Road and Berkeley Way (scene `worcester-route-1`, 2.6 km) — unlisted
+
+West from Stanier Road and down Brindley Road to its roundabout, east along Berkeley Way to the Wainwright Road roundabouts, back west along Wainwright Road and down Brindley Road to Stanier Road.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Signal crossing: Berkeley Way | A pedestrian crossing | Slow, stop at the line; go once clear and green |
+| 2 | Signal crossing: Berkeley Way | A pedestrian crossing | Slow, stop at the line; go once clear and green |
+| 3 | Pull up on Berkeley Way | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 5 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 6 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 7 | Pedestrian stepping out: Wainwright Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 8 | Pedestrian stepping out: Brindley Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+
+### Checker
+
+`node tools/centres/check_route.mjs worcester-1`: 2.6 km; **54%** on likely roads (Wainwright Road 1170 m, Berkeley Way 1025 m, Brindley Road 262 m, Stanier Road 119 m, St Nicholas Lane 30 m, primary-1823544 11 m, Knightsbridge Park 3 m, unclassified-55425424 3 m); 2 of 8 at known junctions;
+spacing met. All rules met.
+
+### Drive
+
+`ROUTES=worcester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. **Unlisted** (no button).
+
+- Roundabout lane path: at the Berkeley Way and Wainwright Road roundabouts (about 1103.6, 34.9) the car's planned way round puts a wheel on the island (about 1087.6, 27.0), in every drive.
+
+The mix is narrow (pedestrians stepping out on Wainwright Road): it has no lights or side-road junctions on this stretch; Woodgreen Drive and Cotswold Way, traced too, would carry a second route.
