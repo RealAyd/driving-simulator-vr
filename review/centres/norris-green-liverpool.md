@@ -1,0 +1,25 @@
+# norris-green-liverpool
+Routes: norris-green-liverpool-1, norris-green-liverpool-2. Counts: OK 13, Minor 3, Wrong 0.
+## norris-green-liverpool-1: Norris Green: East Lancashire Road and Parthenon Drive
+Route-wide: the merged explain on the three lights challenges says the same thing twice ("...the lights were red, with someone crossing X. Wait at the line: the lights were red and the pedestrian was crossing X."); ROUTES.md's table says "handbrake, neutral" for the pull-ups while the app asks for Park (docs only). No em dashes; no speed limits quoted.
+1. parthenon-emerge (Emerging, left turn): OK: test-centre way heads SE (135°), left is NE along Falklands Approach (50°), left again is NW on Parthenon Drive (321°); white car runs NW from the Utting Avenue East lights side, i.e. from the right into the near lane joined, and is past (128,333) at the clear stage.
+2. east-lancs-lights (Pedestrian crossing at the lights, left turn): Minor: the left slip (primary-link-82274803) has its own signal stop line (signals-6, along 27.5) and the pedestrian crosses just past it (along ~30), so red/wait/green is right, but the scene maps no crossing on the slip (signals-6 lists only signal-338830857 on Townsend Avenue), so "check the crossing" refers to an unmarked one.
+3. walton-hall-crossing (Pedestrian crossing at the lights, left turn): OK: slip trunk-link-688683291 leaves East Lancashire Road westbound (244°) bearing 200°, a slight left; signal crossing signal-6458988323 and the stop line at along 18.9, car waits at 11.0, pedestrian crosses at 19.0 perpendicular to the slip.
+4. parthenon-pull-up (Pulling up on the left): OK: southbound on Parthenon Drive (30 mph), ~60 m from Scarisbrick Drive and ~100 m from the Strawberry Road junction, no side road close.
+5. parthenon-move-off (Moving off): OK: cyclist on the same SSE line, 17 m behind at the check and 15 m ahead at the clear stage; wait then go is right.
+6. townsend-crossroads (Crossroads, straight across a dual carriageway): OK: approaching SE from the west meets the north-going (west) carriageway first; red car runs north on townsend-avenue-490932744 from the right (ahead-right, the crossing is skewed ~30°); the two arms are collinear so "follow the road ahead" fits, though the car runs ~30 m on the south-going carriageway between the two gaps.
+7. utting-lights (Traffic lights, left turn): OK: Parthenon Drive (139°) to the eastbound Utting Avenue East carriageway 1436464534 (62°) is a left; signals-5 has a stop on Parthenon Drive; pedestrian crosses that carriageway ~12 m in, the road turned into.
+8. fairmead-emerge (Emerging, right turn): OK: Fairmead Road arrives heading 217°, Parthenon Drive towards Falklands Approach is 321°, a right; blue car runs SE from the Falklands side, from the right in the near lane crossed.
+
+## norris-green-liverpool-2: Norris Green: the Broadway roundabouts and Lorenzo Drive
+1. townsend-crossroads (Crossroads, straight across a dual carriageway): Minor: geometry and answers right (heading NW meets the south-going east carriageway first, red car southbound from the right; the car then runs ~30 m on the north-going carriageway, so "join" is fair), but the instruction packs three directions (left out, left at the end, straight on at the crossroads) into one.
+2. strawberry-emerge (Emerging, left turn): OK: the north-west arm (320°) meets Parthenon Drive/Strawberry Road at an acute angle; the green car comes from 332° (ahead-right) heading 160° into the lane joined; a sharp left of ~140°.
+3. strawberry-pull-up (Pulling up on the left): OK: Strawberry Road (30 mph) heading SSE, past Fairfax Road, 70 m clear of Malmesbury Road.
+4. strawberry-move-off (Moving off): OK: cyclist 21 m behind at the check, 15 m ahead at the clear stage, same direction.
+5. broadway-roundabout (Roundabout, ahead): OK: ring runs clockwise (north side east, east side south); from the Townsend Avenue entry at (-122,41) the exits are Utting Avenue East (-119,43) then the link to the south roundabout (-129,79), the entry at (-115,71) not counted, so the 2nd exit is right and roughly opposite; white car from the south roundabout passes the entry from the right and leaves at the 1st exit.
+6. broad-lane-left (Turning left, pedestrian crossing the side road): OK: Utting Avenue westbound (255°), Broad Lane leaves at 158°, a left; Normandale Road joins Broad Lane, not Utting Avenue, so Broad Lane is the next road on the left; pedestrian crosses its mouth, priority to them right.
+7. lorenzo-loop (Roundabout, left turn): OK: the patched one-way loop runs clockwise; entry from Broad Lane (94°), Lorenzo Drive (32499074) is the first way off after the merge at (366,245), a left; blue car comes from the right (129°) and takes the same exit.
+8. lorenzo-lights (Pedestrian crossing at the traffic lights): Minor: approach (red, wait, no signal for straight across) is right, but the clear stage accepts "interior mirror, then go" and the explain teaches just that, with a pedestrian just across in front, where route 1 asks for looks both ways; also no crossing is mapped on Lorenzo Drive at signals-4.
+
+## Wrong items
+- None.

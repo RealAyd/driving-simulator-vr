@@ -1,0 +1,42 @@
+# Review progress (reviewer for 27 centres; uncommitted, do not commit)
+- Routes list: review/routes.txt (59 button routes; sheffield-middlewood-road-2 has no button).
+- Drive checks: `setsid nohup review/drive/run.sh > review/drive/runner.log 2>&1 &` (resumable; per-route log + .done in review/drive/). Restart it after a reboot if not running (`pgrep -f review/drive/run.sh`). Needs node_modules (npm ci).
+- Scenario review: per centre in review/centres/<centre>.md, then summary into review/REPORT.md, then send_message to session_015af959rJn3V8bArv4CGJ7V.
+## Centres done (reviewed + messaged)
+- leicester-wigston (scenarios; messaged; drive pending)
+- kings-lynn (scenarios; verified 2 Wrong; messaged; drive pending)
+- leeds-old-fire-station, loughborough (scenarios; messaged; drive pending)
+- knaresborough (scenarios; 1 Wrong verified; messaged; drive pending)
+- kettering (scenarios; 1 Wrong verified; messaged; k-1 drive 6/6; k-2 drive pending)
+- morden-london (scenarios; 1 Wrong verified; messaged; drive pending)
+- pontefract (scenarios; 1 Wrong verified; messaged; drive pending). Also launched: sheffield, sidcup
+- norris-green-liverpool (scenarios; 0 Wrong; messaged; drive pending). Also launched: st-helens, stevenage
+- preston (1 Wrong verified in scene data), northampton (0 Wrong): messaged; drive pending. Also launched: tilbury, tottenham
+- pembroke-dock (2 Wrong verified; messaged; drive pending). Also launched: upton, warrington
+- sheffield-middlewood-road (0 Wrong; messaged; drive pending). Also launched: west-wickham-london
+- salisbury (0 Wrong; messaged; drive pending). Also launched: wolverhampton, wood-green-london (all centres now launched)
+- sidcup-london (1 Wrong verified; messaged; drive pending)
+- tottenham (2 Wrong verified; messaged; drive pending)
+- stevenage (0 Wrong; messaged; drive pending). kettering-2 drive 6/6 reported.
+- upton (1 Wrong verified; messaged; drive pending)
+- warrington (1 Wrong verified + 1 borderline pull-up; messaged; drive pending). Still in flight: st-helens, tilbury, west-wickham, wolverhampton, wood-green
+- st-helens-liverpool (3 Wrong verified), tilbury (0 Wrong): messaged; drive pending. Tool: review/tools/ring2.py counts roundabout exits. Still in flight: west-wickham, wolverhampton, wood-green
+- wolverhampton (1 Wrong verified; messaged; drive pending)
+- wood-green-london (2 Wrong verified + 1 borderline; messaged; drive pending). Only west-wickham-london still in flight. Then: write review/REPORT.md from review/centres/*.md + drive results.
+- west-wickham-london (5 Wrong verified; messaged). ALL 24 scenario reviews done + messaged. Remaining: REPORT.md, then drive results per centre as they finish (message parent).
+- In flight at this point: norris-green, northampton, pembroke-dock, pontefract, preston, salisbury. Not started: sheffield-middlewood-road(1 only), sidcup-london, st-helens-liverpool, stevenage, tilbury, tottenham, upton, warrington, west-wickham-london(4), wolverhampton, wood-green-london
+## Scenario review method
+- Dumps: review/tools/out/<route>.txt (regen: `RID=<ids,comma> npx vitest run --config review/tools/vitest.config.mts`).
+- One subagent per centre with review/BRIEF.md -> review/centres/<centre>.md. After a restart: relaunch for centres whose file is missing or lacks "## Wrong items".
+- Coordinates: x east, z south.
+- Batch 1 launched (kettering..loughborough).
+## Scope change (parent session, 21 Dec 21:16Z)
+- Skip stafford entirely. tolworth-london: scenarios and drives done by reviewer 1; skip. worksop: skip scenario review, run drive checks only (worksop-1, worksop-2).
+- So scenario reviews needed: 24 centres (all except stafford, tolworth-london, worksop).
+- REPORT.md: rebuild with review/tools/report.sh (uses review/notes.md).
+- Drive results reported to parent so far: kettering. A check-in is scheduled (send_later) about every 45 min to restart the runner if needed and report finished centres.
+- Full Minor+Wrong text (review/minor-wrong.md, with file:line) sent to parent in 3 messages. Nothing more to send except drive results.
+- 21:58 restart after reboot: runner relaunched (was on kings-lynn-1).
+- 22:31 runner changed to one check per vitest run (-t), results in review/drive/<route>.<n>.res; `review/drive/check.sh` restarts it if dead and lists results. Use check.sh at every check-in.
+- 22:55 asked parent whether 3 routes in parallel is OK (ETA 15-30 h serial). Until answered: one at a time. kings-lynn-1 checks 1-3 PASS.
+- 23:32 kings-lynn-1: checks 1-4 PASS (durations 2s, 24s, 939s, 1506s); long route. Now waiting via a harness background wait (wakes when next .done appears) + send_later fallback 00:48Z. Unknown whether the container keeps running while the session is idle: compare uptime at the next wake.

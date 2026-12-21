@@ -1,0 +1,23 @@
+# kettering
+Routes: kettering-1, kettering-2. Counts: OK 14, Minor 2, Wrong 1.
+## kettering-1: Kettering: Pytchley Road and Patrick Road
+1. leave-test-centre (Leaving the test centre): OK: service road meets Orion Way heading ~63°, right turn is SSE round the bend; orange car comes from the right in its own left lane (the near lane you cross), passes and goes on NW.
+2. pytchley-roundabout (Roundabout, left turn): OK: instruction given after the Orion Way roundabout; A509 ring runs clockwise, from the Orion Way entry (401,128) the next exit is Pytchley Road (403,126), so 1st exit is right; black car from Kettering Road on the ring at (398,150), from the right, then off to Holdenby.
+3. pytchley-crossing (Pedestrian crossing at the traffic lights): OK: signal crossing at (410,-90) on Pytchley Road (30 mph, as stated), Pytchley Lane joins 47 m north; pedestrian crosses from the east kerb through the northbound lane; runtime turns the held red green once the pedestrian is at (405.1,-89.4) on the west footway, matching the "green" clear stage.
+4. patrick-turn (Right turn across oncoming traffic): OK: Patrick Road is the next road on the right after the instruction (no other side road between in OSM); grey car southbound in its left lane, ~19 m off, priority correctly given to it.
+5. sussex-emerge (Emerging, right turn): OK: Northumberland Road meets Sussex Road at (691,-154) square on; green car ESE-bound in its left (near) lane from the right; Kent Place passed before the instruction point.
+6. patrick-emerge (Emerging, left turn): OK: Patrick Road westbound, left is south on Pytchley Road; blue car southbound from the right in the near (east) lane you join.
+7. pytchley-pull-up (Pulling up on the left): OK: southbound at (430,-197), kerb side is east, 60 m from Pytchley Lane, no side road nearer; 30 mph matches the map.
+8. pytchley-move-off (Moving off): OK: cyclist comes down behind (429,-210) and passes on the right with ~1.5 m clearance; wait then go is right (signal always asked: the owner's rule in turnButtons.ts).
+## kettering-2: Kettering: Windmill Avenue and London Road
+Route-wide: on the multi-lane approaches (Barton Road 3 lanes, the A509 entry from Pytchley Road 2 lanes) the car waits on or near a lane line and no lane choice is asked or explained.
+1. leave-test-centre (Leaving the test centre): OK: white car comes SSE down Orion Way from the left in its own left lane (the far lane you join turning right), 1.6 m off centre; passes and goes on east.
+2. pytchley-lane-emerge (Emerging, left turn): OK: one-way Pytchley Lane arm forks left into Pytchley Road northbound; give way point before the tip; blue car northbound in its left lane, 10 m behind-right.
+3. barton-mini (Mini-roundabout, turn right): OK: 3-arm mini (Pytchley Road S, Barton Road E, London Road NW); northbound, Barton Road is right; red car from Barton Road (right) in its left lane heading over to London Road, so give way is right.
+4. windmill-lights (Traffic lights, left turn): Minor: lights and red/green handling right, but the car turns at the main Barton Road / Windmill Avenue stop line, passing the signalled one-way left-turn slip (A6098, way 8134996, leaves Barton Road at (536,-298)) that "turn left at the lights" would normally use.
+5. windmill-pull-up (Pulling up on the left): OK: straight stretch of Windmill Avenue (30 mph, as stated), no side road joins within 100 m.
+6. windmill-move-off (Moving off): OK: cyclist 13 m behind on the centreline, passes on the right; wait then go is right.
+7. london-road-crossing (Pedestrian crossing at the traffic lights): Wrong: at the "clear" pause the pedestrian is at (-12.4,-670.9), 1.8 m past the centreline in the middle of the far lane (lanes 3.5 m; footway starts beyond 3.5 m), yet the lights show green, the explain says "the pedestrian was across", and waiting is marked "Waited at a green light ... the crossing was clear" (route 1's same scenario waits until the pedestrian is 4.6 m out, on the footway).
+8. a509-roundabout (Roundabout, turn right): Minor: ring clockwise from the Pytchley Road entry (427,120 in route 1 coords): exits Holdenby, Kettering Road, then Orion Way, so "turn right" (3rd exit) and the black car from Orion Way on the right are correct; but the entry has 2 lanes and the car waits astride the lane line (0.06 m off the centreline), with no right-hand lane asked or shown.
+## Wrong items
+- kettering-2/london-road-crossing: clear pause has the pedestrian still in the far lane (1.8 m past the centreline) while the text says the crossing was clear and the pedestrian across, and waiting there is faulted as hesitation; set the clear "when" point on the far footway (about 5 m out, e.g. the path end (-14.8,-668.7)).

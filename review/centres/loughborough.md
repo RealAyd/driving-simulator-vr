@@ -1,0 +1,26 @@
+# loughborough
+Routes: loughborough-1, loughborough-2. Counts: OK 15, Minor 1, Wrong 0.
+## loughborough-1: Loughborough route 1
+Route-wide: no em dashes. Evidence matches routeEvidence.json (3 known: park-, beacon-, forest-roundabout). Park Road (park-road-3389967) has no mapped limit; the pull-up state's "30 mph" is the plausible default, not a mapped value.
+1. leave-test-centre (Leaving the test centre): OK: Gordon Road meets Station Boulevard from the south (car heading ~33°); right goes SE to the station. The orange car is in the near lane from the station (+1.7 m left of its travel) and the blue car in the far lane out of the Meadow Lane lights, so the right/left waits are correct.
+2. station-lights (Traffic lights, right turn): OK: the one-way Station Boulevard turns right (121° to 212°) into one-way Nottingham Road. There is no oncoming traffic. The pedestrian crosses right to left about 7 m past the stop line on the mapped signal crossing (station-boulevard-1551522352). Red, then green with the pedestrian still crossing, is right.
+3. park-road-mini (Mini-roundabout, left turn): Minor: the turn is right: the car is on the north arm (it is "Park Road" at the line, not Royland Road), left is the 1st exit to Park Road SE, and the red car turns right from Beacon Road clockwise across the car's line. Two wording slips: "where" says Royland Road, and "Beacon Road joins from behind your right shoulder" is wrong, because the arm (208°) is 43° right of ahead (165°).
+4. park-road-pull-up (Pulling up on the left): OK: Charnwood Road is on the right, 59 m behind; Herrick Road is about 100 m ahead on the right. No junction near. Mirrors, signal left, Park, cancel.
+5. park-road-move-off (Moving off): OK: the cyclist comes along Park Road behind the car, passes it and turns right into Herrick Road. Wait, then all-round checks and go.
+6. park-roundabout (Roundabout, turn right): OK: the car enters at 73° and the ring runs clockwise. Exits passed: Ling Road (87°), then Park Road S (167°), so Epinal Way (268°) is the 3rd exit, to the right. The brown car comes from Epinal Way (344°), crosses the car's entry and leaves into Ling Road.
+7. beacon-roundabout (Roundabout, ahead): OK: the car enters at 165°. The exits are Beacon Road S (180°) 1st and Epinal Way (259°) 2nd, ahead, so no signal on the approach and a left signal after Beacon Road is right. The cyclist comes from Beacon Road N (58°) and crosses the car's entry. Epinal Way is 40 mph as stated.
+8. forest-roundabout (Roundabout, turn right): OK: the car enters at 173°. The exits are Forest Road W (207°) 1st, Epinal Way N (288°) 2nd and Forest Road E (51°) 3rd, to the right. The black car comes from Forest Road E (99°) and crosses the car's entry. The green-held lights are the signal crossing on the entry road (epinal-way-692161949), not ring signals, so "give way" is right.
+
+## loughborough-2: Loughborough route 2
+Route-wide: no em dashes. 0 of 8 challenges at known junctions (routeEvidence.json known 0). ROUTES.md declares this NOT MET and explains it. Speed limits quoted match the map: Belton Road 30 (OSM maxspeed), Derby Road 30, Meadow Lane 30.
+1. leave-test-centre (Leaving the test centre): OK: left out of Gordon Road joins the near lane towards the Meadow Lane/North Road lights. The white car comes from the station in that lane (+1.7 m left of its travel), so look right and give way is right.
+2. belton-road-lights (Traffic lights, right turn): OK: Meadow Lane southbound turns right (west) into Belton Road at signals-9. The pedestrian walks north to south across the mouth of Belton Road into the car's lane (HC 170). Waiting on green, then looking into Belton Road again, is right.
+3. belton-pull-up (Pulling up on the left): OK: this is westbound Belton Road, about 50 m short of Stanford Hill (which is on the right), with no junction or crossing near. The van is behind. Mirrors, signal left, Park, cancel.
+4. belton-move-off (Moving off): OK: the van passes on the right (it eases round the car) and turns right into Stanford Hill. Wait, then all-round checks and go.
+5. derby-road-lights (Traffic lights, right turn): OK: Belton Road (221°) at a crossroads with Alan Moss Road straight ahead; Derby Road NW is the right turn. The silver car comes from Alan Moss Road going ahead into Belton Road and has priority over the right-turner. There is a signal crossing on Derby Road NW, which backs "check into Derby Road".
+6. bishop-meadow-mini (Mini-roundabout, right turn): OK: a 3-arm mini (N 20°, E 103°, S 202°). The car is on the S arm and turns right to Belton Road West (E). The green car comes from the E arm and goes clockwise via S and W to the N arm, crossing in front of the car's line from the right.
+7. belton-zebra (Zebra crossing): OK: the zebra is on Belton Road (2 lanes of 3.5 m, mapped zebra-4393128106 at (852,83)). The pedestrian starts on the left and crosses about 7 m ahead. At "clear" they are 3.5 m from the zebra's centre, at the far kerb, so going is right.
+8. gordon-road-right (Right turn into Gordon Road, back to the test centre): OK: Gordon Road is on the right going towards the station. The blue car (the same lane path as the white car) comes from the station going ahead and has priority. Signal right, position, wait, then go.
+
+## Wrong items
+- None.
