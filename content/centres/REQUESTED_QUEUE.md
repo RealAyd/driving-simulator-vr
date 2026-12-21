@@ -59,7 +59,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 17 | Knaresborough | 1 | 0 | 5 | 5305 | built (13 December) |
 | 18 | Aberdeen North | 2 | 1 | 5 | 1724 | built (20 December); Premium ("Aberdeen", 19 December), route 1 |
 | 19 | Swindon | 1 | 0 | 3.5 | 9470 | built (11 December) |
-| 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
+| 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | route 1 built, unlisted (21 December): the car never makes the right turn at the High Road lights |
 | 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
 | 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | built (13 December) |
 | 23 | Plymouth | 1 | 0 | 6 | 9867 | blocked (21 December): see BUILD_ALL.md row 6 |

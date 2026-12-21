@@ -1663,5 +1663,21 @@
    "cheetham-hill-lights",
    "waterloo-pedestrian"
   ]
+ },
+ "swansea-1": {
+  "share": 0.93,
+  "known": 2,
+  "challenges": [
+   "fabian-east-lights",
+   "kings-road-lights"
+  ]
+ },
+ "nottingham-chilwell-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "high-road-lights",
+   "eldon-lights"
+  ]
  }
 }

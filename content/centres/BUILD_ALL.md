@@ -36,8 +36,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 28 | Bromley (London) | 0 | 0 | 10868 | unlisted: route 1 built (`bromley-london-1`), drive 2 of 6: a wheel on the pavement turning from Burnt Ash Lane on to Plaistow Lane (the lane path through the junction's one-way piece clips its island); mix narrow (content/packs/bromley-london/ROUTES.md) |
 | 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | unlisted: route 1 built (`cheetham-hill-manchester-1`), drive 5 of 6: with Skip ahead a background car queues inside the Cheetham Hill Road crossing's quiet circle (content/packs/cheetham-hill-manchester/ROUTES.md) |
 | 30 | Ipswich | 0 | 0 | 10724 | unlisted: route 1 built (`ipswich-1`), drive 2 of 6: roundabout lane path (the car's planned way round the Central Avenue and Wentworth Road roundabout puts a wheel on the island); mix narrow (content/packs/ipswich/ROUTES.md) |
-| 31 | Swansea | 0 | 0 | 10590 | |
-| 32 | Nottingham (Chilwell) | 0 | 0 | 10561 | |
+| 31 | Swansea | 0 | 0 | 10590 | unlisted: route 1 built (`swansea-1`), drive 2 of 6: waiting to turn right into the test centre's road the car sits across the centre line and the oncoming car passes 1.2 m away (content/packs/swansea/ROUTES.md) |
+| 32 | Nottingham (Chilwell) | 0 | 0 | 10561 | unlisted: route 1 built (`nottingham-chilwell-1`), drive 2 of 6: the car never makes the right turn at the Nottingham Road and High Road lights (drives time out); 50% on traced roads (content/packs/nottingham-chilwell/ROUTES.md) |
 | 33 | Worcester | 0 | 0 | 10516 | unlisted: route 1 built (`worcester-1`), drive 2 of 6: roundabout lane path (the car's planned way round the Berkeley Way and Wainwright Road roundabouts puts a wheel on the island) (content/packs/worcester/ROUTES.md) |
 | 34 | Lee On The Solent | 0 | 0 | 10409 | |
 | 35 | Gosforth | 0 | 0 | 10234 | |

@@ -1,0 +1,124 @@
+{
+ "centre": "Swansea",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.619125,
+  "lon": -3.915082
+ },
+ "address_checked": "2026-12-21",
+ "address": "Swansea Driving Test Centre, Burrows Road, off Langdon Road, Kings Dock, St Thomas, Swansea SA1 8QY",
+ "address_note": "Settled off Langdon Road. DVSA's position (content/centres/test-centres.json, 10,590 tests, SA1 8QY) is there; routepov.com gives Burrows Road, off Langdon Road, SA1 8QY, and its 26 recorded traces start on Langdon Road (Langdon House and 317 Langdon Road). gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/swansea (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/swansea",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Langdon Road",
+    "Quay Parade",
+    "East Bank Way",
+    "King's Road",
+    "Fabian Way",
+    "New Cut Road",
+    "Oystermouth Road",
+    "Victoria Road"
+   ],
+   "note": "26 GPS traces of real tests. Roads used most: Langdon Road and Quay Parade 26 of 26, East Bank Way and King's Road 22, Fabian Way and New Cut Road 20, Oystermouth Road and Victoria Road 19."
+  }
+ ],
+ "places": [
+  {
+   "name": "Langdon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.62024,
+    "lon": -3.920833
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 26 of 26 traces."
+  },
+  {
+   "name": "Fabian Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.621695,
+    "lon": -3.922367
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "King's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.620913,
+    "lon": -3.933247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fabian Way and Langdon Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.620155,
+    "lon": -3.910935
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Fabian Way at King's Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.621893,
+    "lon": -3.933664
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "King's Road and Langdon Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.62032,
+    "lon": -3.93192
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Quay Parade",
+  "East Bank Way",
+  "New Cut Road",
+  "Oystermouth Road",
+  "Victoria Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 26 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}
