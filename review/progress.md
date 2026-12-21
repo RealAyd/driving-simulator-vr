@@ -45,3 +45,4 @@
 - 22:55Z switched to review/drive-lanes.sh (3 lanes, one check per run via -t, per-check results in drive/checks/*.res; failed check re-run once alone). Restart: cd review && setsid nohup ./drive-lanes.sh > drive/lanes-nohup.log 2>&1 &  (check pgrep -f drive-lanes.sh first). Old per-route .result files (belvedere 1-4, chadderton-1) kept; lanes re-run their checks individually anyway? NO: lanes run all routes incl. those; fine.
 - REPORT.md parts 2-7 sent by helper (delivered). Full report delivered.
 - chadderton-2 checks 3,4,5 fail (also alone): car on pavement at (483.3,-4.5) = the U-turn at eaves-crossing (confirms review Wrong). Report with chadderton when complete.
+- 23:25Z owner allows commits/pushes to OWN branch claude/review-1 only (no main/reliability, no merge/PR/deploy/force). Use review/push.sh after each centre's drive results.
