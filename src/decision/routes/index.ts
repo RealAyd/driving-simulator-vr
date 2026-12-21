@@ -162,6 +162,11 @@ import {PINNER_ROUTE_1} from './pinnerRoute1';
 import {CHINGFORD_LONDON_ROUTE_1} from './chingfordLondonRoute1';
 import {BOLTON_MANCHESTER_ROUTE_1} from './boltonManchesterRoute1';
 import {HORSFORTH_ROUTE_1} from './horsforthRoute1';
+import {COVENTRY_ROUTE_1} from './coventryRoute1';
+import {SOUTHAMPTON_MAYBUSH_ROUTE_1} from './southamptonMaybushRoute1';
+import {MIDDLESBROUGH_ROUTE_1} from './middlesbroughRoute1';
+import {BLACKBURN_WITH_DARWEN_ROUTE_1} from './blackburnWithDarwenRoute1';
+import {MILL_HILL_LONDON_ROUTE_1} from './millHillLondonRoute1';
 import {NOTTINGHAM_COLWICK_ROUTE_1} from './nottinghamColwickRoute1';
 import {LEICESTER_CANNOCK_STREET_ROUTE_1} from './leicesterCannockStreetRoute1';
 import {PORTSMOUTH_ROUTE_1} from './portsmouthRoute1';
@@ -261,6 +266,11 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   BROMLEY_LONDON_ROUTE_1,
   CHEETHAM_HILL_MANCHESTER_ROUTE_1,
   IPSWICH_ROUTE_1,
-  WORCESTER_ROUTE_1];
+  WORCESTER_ROUTE_1,
+  COVENTRY_ROUTE_1,
+  SOUTHAMPTON_MAYBUSH_ROUTE_1,
+  MIDDLESBROUGH_ROUTE_1,
+  BLACKBURN_WITH_DARWEN_ROUTE_1,
+  MILL_HILL_LONDON_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

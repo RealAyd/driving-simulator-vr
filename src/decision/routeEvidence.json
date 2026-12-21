@@ -1061,7 +1061,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1071,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1722,6 +1722,53 @@
   "challenges": [
    "cheetham-hill-lights",
    "waterloo-pedestrian"
+  ]
+ },
+ "coventry-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "coventry-road-lights",
+   "colliery-right",
+   "bayton-north-right",
+   "stephenson-roundabout"
+  ]
+ },
+ "southampton-maybush-1": {
+  "share": 0.78,
+  "known": 4,
+  "challenges": [
+   "green-lane-pedestrian",
+   "upper-brownhill-right",
+   "romsey-crossing",
+   "green-lane-right"
+  ]
+ },
+ "middlesbrough-1": {
+  "share": 0.89,
+  "known": 3,
+  "challenges": [
+   "sotherby-left",
+   "cargo-fleet-lights",
+   "sotherby-east-pedestrian"
+  ]
+ },
+ "blackburn-with-darwen-1": {
+  "share": 0.76,
+  "known": 2,
+  "challenges": [
+   "blackburn-road-lights",
+   "earcroft-pull-up"
+  ]
+ },
+ "mill-hill-london-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "bunns-pull-up",
+   "bunns-move-off",
+   "broadway-crossing",
+   "broadway-north-crossing"
   ]
  }
 }
