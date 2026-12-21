@@ -76,7 +76,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
 | 36 | Birmingham (Kingstanding) | 1 | 1 | 3 | 17909 | built (17 December 2026), route 1; Premium, route 2 later |
 | 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
-| 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
+| 38 | Watford | 1 | 0 | 5 | 10896 | blocked (21 December): see BUILD_ALL.md row 5 |
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
 | 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | built (19 December 2026), routes 1 and 2 (Premium) |
 | 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | built (20 December); Premium ("Aberdeen"), routes 1 and 2 |

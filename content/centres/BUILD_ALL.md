@@ -10,7 +10,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 2 | Paisley | 1 | 1 | 5777 | |
 | 3 | Greenock | 1 | 1 | 2036 | |
 | 4 | Dudley | 0 | 1 | 11354 | unlisted: route 1 built (`dudley-1`), drive 5 of 6: in traffic pattern 14 a background car meets the scripted oncoming car where Second Avenue's one-way pair rejoins by the test centre's arm (content/packs/dudley/ROUTES.md) |
-| 5 | Watford | 0 | 1 | 10896 | |
+| 5 | Watford | 0 | 1 | 10896 | blocked: a loop reaching the 50% bar needs the A41 Otterspool Way and the Berrygrove Interchange (signalled, grade-separated), which the planner cannot drive; the reachable loop (Park Avenue, Bushey Mill Lane, Hartspring Lane) is about 35% on the roads routepov.com traces |
 | 6 | Plymouth | 0 | 1 | 9867 | |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
 | 8 | Reading | 0 | 1 | 6877 | |
