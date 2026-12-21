@@ -234,6 +234,17 @@ Avenue lights).
 right answers to a pass, each pause as depicted, nothing hit, never off the road; with background traffic, patterns 4
 and 14; and with Skip ahead.
 
+## Route 4: not built
+
+The area does not give a fourth route that is honestly different (`../ROUTE34_BUILD_BRIEF.md`: build what it can and
+say why). Every route leaves and comes back by the test centre crossroads: the Wellington Park roundabout's other arm
+leads only into a closed estate. From the crossroads, routes 1 to 3 take the three ways out: north-east (Shobnall Road
+and Parkway), south (Clays Lane and Branston) and east (Anglesey Road and Branston Road). The rest within reach is the
+industrial estate west of Parkway (Second, Third, Fourth, Fifth and Sixth Avenues, Callister Way), whose roads end in
+turning heads: a route there would have to turn round, which the routes never do. A fourth route would only join routes
+2 and 3's roads end to end (the A5121 south, Main Street, Burton Road, Branston Road, Anglesey Road and back by
+Wellington Road), with the same junctions taken the other way.
+
 ## To confirm on site
 
 - Which building at DE14 2TG is the centre's, and where test cars wait to leave.
