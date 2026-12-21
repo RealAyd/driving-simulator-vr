@@ -1,6 +1,6 @@
 # Bletchley decision routes
 
-Two "Decisions only" practice routes from the Bletchley test centre, Block 4, Government Buildings, Wilton Hostel, Wilton
+Three "Decisions only" practice routes from the Bletchley test centre, Block 4, Government Buildings, Wilton Hostel, Wilton
 Avenue, Bletchley, Milton Keynes MK3 6DH (DVSA's centre data as quoted on passrates.uk, captured May 2026, and
 drivingtesttips.biz's centre page; gov.uk could not be opened from this machine: *to recheck on the gov.uk centre
 finder*). A driving school's news post of 13 August 2026 describes new test programmes there into 2027, so the centre is
@@ -166,6 +166,64 @@ with no faults, 16 of 16 pauses as depicted, nothing hit, nothing off the road, 
 user 2.8 m (the cyclist passing the car at the kerb). Fixed on the way: the crossing pause (above), and two meetings
 face to face in traffic, where Princes Way's carriageways meet and on Findlay Way's bend past the mini-roundabout (both
 kept quiet until the car is past).
+
+## Route 3: Church Green Road and Shelley Drive (scene `bletchley-route-3`, 2.9 km)
+
+West and south-west, where route 1 goes north and route 2 east. Out of the test centre left on to Wilton Avenue, right
+on to Church Green Road, left at the Rickley Lane mini-roundabout, Church Green Road west, left on to Shenley Road, through
+the two mini-roundabouts at Buckingham Road and Newton Road, left into Shelley Drive, Milton Grove, right on to
+Buckingham Road (pulling up and moving off), left into Church Green Road and back up Wilton Avenue past the way in.
+Route map: `content/sources/pass2/bletchley/bletchley-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, left on to Wilton Avenue (51.994080, -0.742887) | A white van coming down Wilton Avenue from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 2 | Church Green Road at the Rickley Lane mini-roundabout, left on to Church Green Road west (51.994682, -0.745870) | A red car coming down Rickley Lane, from the right, round on to Church Green Road west | Mirrors, signal left; look right, give way; look right again, go |
+| 3 | Church Green Road, left on to Shenley Road (51.993290, -0.753609) | A blue car coming down Shenley Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 4 | Newton Road, left into Shelley Drive (51.990187, -0.754235) | A pedestrian walking along the footway across its mouth | Mirrors, signal left; give way; look into the road, turn |
+| 5 | Milton Grove, right on to Buckingham Road (51.991359, -0.750210) | A grey car coming along Buckingham Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 6 | Pull up on Buckingham Road, west of Church Green Road (51.992113, -0.746274) | | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | A cyclist coming along Buckingham Road from behind, past the car | Mirror and blind spot, wait; again, go |
+| 8 | Buckingham Road, left into Church Green Road (51.992691, -0.741235) | A pedestrian walking along the footway across its mouth | Mirrors, signal left; give way; look into the road, turn |
+
+**The mix**: a mini-roundabout (2), emerging left (1, 3) and right (5), turning left into a side road with a pedestrian
+(4, 8) and the pull-up and move-off pair (6, 7). Not on route 3: a roundabout, traffic lights, a crossing and a right
+turn across oncoming traffic; routes 1 and 2 have them.
+
+**Known junctions**: 3 of 8 by the checker: the centre's way out (1), the Rickley Lane mini-roundabout (2) and Church
+Green Road / Buckingham Road (8).
+
+**Overlap**: 96% of 2.9 km on likely roads (Buckingham Road, Church Green Road, Shenley Road, Newton Road, Shelley
+Drive, Milton Grove and Wilton Avenue are all on the lists).
+
+**Different from routes 1 and 2**:
+- **The way out and Church Green Road to the Rickley Lane mini-roundabout**: route 1 comes the same way and goes ahead at
+  the mini-roundabout into Rickley Lane; route 3 turns left (2), with the car coming from Rickley Lane.
+- **Church Green Road / Buckingham Road**: route 2 leaves by it (left on to Buckingham Road) and comes back into it from
+  the east (a right turn across oncoming traffic); route 3 comes into it from the west (8, a left turn).
+- **Buckingham Road**: route 1 drives it from Cottingham Grove to Church Green Road and route 2 east of Church Green Road;
+  route 3 drives it from Milton Grove to Church Green Road, the pull-up on the stretch west of Cottingham Grove's end.
+- Everything else is route 3's alone: Church Green Road west of the mini-roundabout, Shenley Road, the two
+  mini-roundabouts at Buckingham Road and Newton Road (driven), Newton Road, Shelley Drive and Milton Grove.
+
+### Checker
+
+`node tools/centres/check_route.mjs bletchley-3`: 2.9 km, 96% on likely roads, 3 of 8 at known junctions, spacing met;
+one note: no lights, roundabout, right turn or crossing (routes 1 and 2 have them).
+
+### Choices
+
+- **Why this route.** Shenley Road, Newton Road, Shelley Drive and Milton Grove are on the lists and on no route yet,
+  and they close a loop with Buckingham Road and Church Green Road back to the centre.
+- **The two mini-roundabouts at Buckingham Road and Newton Road**, 38 m apart, are driven, not a challenge: one
+  direction would have to cover both.
+- **The pull-up** is on Buckingham Road, the straight east of Milton Grove, 0.5 m in to the kerb; the turn into Church
+  Green Road is directed 48 m before it, the nearest the spacing rule allows after the move-off.
+
+### Drives
+
+`ROUTES=bletchley-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (21 December, 203 s): the rules; the path and every actor clear of the parked
+cars; driven with the right answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Open items
 

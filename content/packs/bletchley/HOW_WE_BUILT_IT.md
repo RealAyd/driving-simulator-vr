@@ -96,3 +96,22 @@ The loop is the one the one-way pieces allow (Saxon Street and Princes Way are d
 way in places): out by Church Green Road and Buckingham Road, round by Princes Way and Findlay Way, back by Oliver Road,
 Osborne Street and Duncombe Street. The lists' roads are joined in an order of our own. Planned, probed and driven as
 route 1; the fixes are in `ROUTES.md`.
+
+## Route 3 (21 December 2026)
+
+```
+python3 -I tools/centres/fetch_osm.py b3.osm 51.991628 -0.748795 720 5 --patches content/packs/bletchley/osm-patches.json
+node tools/scenes/build_scene.mjs bletchley-route-3 "Bletchley" 51.991628 -0.748795 720 b3.osm 51.993874,-0.742245 51.993982,-0.742231 226765734
+```
+
+The scene is 1.44 km square, centred 470 m south-west of the centre. Route map:
+`content/sources/pass2/bletchley/bletchley-route-3.png`. The road users' paths are lane paths taken from the roads'
+centrelines (`tools/scenes/lane_path.py`): the planner stops an actor's path 80 m past its first junction.
+
+| Found | Fix |
+|---|---|
+| The car's line meets Shenley Road's centreline only after the turn (Church Green Road ends a few metres east of it) | The give way point set from where Church Green Road ends |
+| The first spacing (the emerging turn on to Buckingham Road, the pull-up and the turn into Church Green Road) left two pairs 5 and 10 m under 300 m | The directions moved: 79 m before the emerging turn, the pull-up 4 m earlier, 48 m before Church Green Road |
+| The grey car (5) passed 1.57 m from the car waiting at the end of Milton Grove | The waiting point moved 2 m back |
+| With traffic (pattern 14), a car coming down Milton Grove edged past the car with 0.18 m to spare | Milton Grove kept clear while the emerging turn is in hand (challenge 5's `quiet`) |
+| With traffic (pattern 4), the car stood 47.25 s at the pull-up waiting for the cyclist, held up behind | Buckingham Road kept clear 120 m behind the pull-up (challenges 6 and 7's `quiet`) |
