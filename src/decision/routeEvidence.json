@@ -1499,5 +1499,14 @@
    "chaworth-pull-up",
    "private-road-5-right"
   ]
+ },
+ "leicester-cannock-street-1": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "barkbythorpe-left",
+   "humberstone-left",
+   "victoria-road-east-lights"
+  ]
  }
 }

@@ -1,0 +1,159 @@
+{
+ "centre": "Leicester (Cannock Street)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.6629,
+  "lon": -1.079819
+ },
+ "address_checked": "2026-12-21",
+ "address": "Leicester (Cannock Street) Driving Test Centre, 40 Cannock Street, Troon Industrial Estate, Leicester LE4 9HT",
+ "address_note": "Settled on Cannock Street. DVSA's position (content/centres/test-centres.json, 11,638 tests, LE4 9HT) is on Cannock Street; routepov.com gives 40 Cannock Street, LE4 9HT, and all 33 of its recorded traces start on Cannock Street (52 and 40 Cannock Street). gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/cannock-st (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/cannock-st",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cannock Street",
+    "Barkbythorpe Road",
+    "Humberstone Lane",
+    "Gipsy Lane",
+    "Victoria Road East",
+    "Melton Road",
+    "Thurmaston Lane",
+    "Barkby Road"
+   ],
+   "note": "33 GPS traces of real tests. Roads used most: Cannock Street 33 of 33, Barkbythorpe Road and Humberstone Lane 28, Gipsy Lane and Victoria Road East 23, Melton Road and Thurmaston Lane 22, Barkby Road 19."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cannock Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.663771,
+    "lon": -1.081725
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 33 of 33 traces."
+  },
+  {
+   "name": "Barkbythorpe Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.664077,
+    "lon": -1.085236
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Humberstone Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.663205,
+    "lon": -1.088035
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thurmaston Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.660277,
+    "lon": -1.083636
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Victoria Road East",
+   "kind": "road",
+   "map": {
+    "lat": 52.657151,
+    "lon": -1.080689
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cannock Street at Barkbythorpe Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.664786,
+    "lon": -1.083503
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Barkbythorpe Road at Humberstone Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.662828,
+    "lon": -1.08768
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Humberstone Lane, Thurmaston Lane and Troon Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.662082,
+    "lon": -1.088334
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Thurmaston Lane and Victoria Road East roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.657606,
+    "lon": -1.079415
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights on the entries)."
+  }
+ ],
+ "unmatched": [
+  "Gipsy Lane",
+  "Melton Road",
+  "Barkby Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 33 recorded traces) and 4 junctions where they meet. Nothing confirmed."
+}

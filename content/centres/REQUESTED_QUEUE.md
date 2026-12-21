@@ -53,7 +53,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | built (13 December) |
 | 12 | Guildford | 2 | 0 | 7 | 5032 | built (18 December 2026), route 1 (the owner's go-ahead); route 2 later |
 | 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | blocked (21 December): see BUILD_ALL.md row 10 |
-| 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
+| 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | route 1 built, unlisted (21 December): a wheel on the central reservation turning right on to Colwick Loop Road |
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
 | 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
 | 17 | Knaresborough | 1 | 0 | 5 | 5305 | built (13 December) |
@@ -81,7 +81,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 39 | Greenham | 1 | 0 | 3.5 | 3566 | blocked (21 December): see BUILD_ALL.md row 9 |
 | 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | built (19 December 2026), routes 1 and 2 (Premium) |
 | 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | built (20 December); Premium ("Aberdeen"), routes 1 and 2 |
-| 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | queued (requested 20 December) |
+| 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | built: route 1 (21 December) |
 | 43 | Atherton (Manchester) | 1 | 1 | – | 7690 | building (20 December); Premium ("Wigan"), routes 1 and 2 |
 | 44 | Paisley | 1 | 1 | 5.5 | 5777 | built (21 December 2026); Premium, route 1, not offered yet (drive 2/6, ROUTES.md) |
 | 45 | Greenock | 1 | 1 | 4 | 2036 | built (21 December 2026); Premium, route 1 |
