@@ -61,7 +61,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
 | 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
 | 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | built (13 December) |
-| 23 | Plymouth | 1 | 0 | 6 | 9867 | queued |
+| 23 | Plymouth | 1 | 0 | 6 | 9867 | blocked (21 December): see BUILD_ALL.md row 6 |
 | 24 | Clacton-on-Sea | 1 | 0 | 6 | 2867 | queued |
 | 25 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
 | 26 | Greenford (Horsenden Lane) | 1 | 0 | – | 7106 | queued (requested 12 December) |
