@@ -40,8 +40,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 32 | Nottingham (Chilwell) | 0 | 0 | 10561 | unlisted: route 1 built (`nottingham-chilwell-1`), drive 2 of 6: the car never makes the right turn at the Nottingham Road and High Road lights (drives time out); 50% on traced roads (content/packs/nottingham-chilwell/ROUTES.md) |
 | 33 | Worcester | 0 | 0 | 10516 | unlisted: route 1 built (`worcester-1`), drive 2 of 6: roundabout lane path (the car's planned way round the Berkeley Way and Wainwright Road roundabouts puts a wheel on the island) (content/packs/worcester/ROUTES.md) |
 | 34 | Lee On The Solent | 0 | 0 | 10409 | |
-| 35 | Gosforth | 0 | 0 | 10234 | |
-| 36 | Sale (Manchester) | 0 | 0 | 9977 | |
+| 35 | Gosforth | 0 | 0 | 10234 | built: route 1 (`gosforth-1`), drive 6 of 6 |
+| 36 | Sale (Manchester) | 0 | 0 | 9977 | built: route 1 (`sale-1`), drive 6 of 6 |
 | 37 | Rochdale (Manchester) | 0 | 0 | 9790 | |
 | 38 | Barnet (London) | 0 | 0 | 9720 | |
 | 39 | Poole | 0 | 0 | 9639 | |

@@ -1,0 +1,177 @@
+{
+ "centre": "Sale (Manchester)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.41934,
+  "lon": -2.32002
+ },
+ "address_checked": "2026-12-21",
+ "address": "Sale Driving Test Centre, 36 - 38 Poplar Grove, Sale M33 7ER",
+ "address_note": "Settled on Poplar Grove. DVSA's position (content/centres/test-centres.json, 9,977 tests, M33 7ER) is there; routepov.com gives 36 - 38 Poplar Grove, Sale, M33 7ER. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/sale (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/sale",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Marsland Road",
+    "Poplar Grove",
+    "Northenden Road",
+    "Washway Road",
+    "Hope Road",
+    "Manchester Road",
+    "Wythenshawe Road",
+    "Altrincham Road"
+   ],
+   "note": "39 GPS traces of real tests (last updated 13 November 2026). Roads used most: Marsland Road 38 of 39, Poplar Grove 34, Northenden Road 29, Washway Road 25, Hope Road 24, Manchester Road 23, Wythenshawe Road 22, Altrincham Road 19."
+  }
+ ],
+ "places": [
+  {
+   "name": "Marsland Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.417849,
+    "lon": -2.327331
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "on 38 of 39 traces."
+  },
+  {
+   "name": "Poplar Grove",
+   "kind": "road",
+   "map": {
+    "lat": 53.419322,
+    "lon": -2.321015
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 34 of 39 traces."
+  },
+  {
+   "name": "Northenden Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.424335,
+    "lon": -2.31788
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "on 29 of 39 traces."
+  },
+  {
+   "name": "Washway Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.41616,
+    "lon": -2.335862
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "on 25 of 39 traces."
+  },
+  {
+   "name": "Hope Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.417615,
+    "lon": -2.32516
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "on 24 of 39 traces."
+  },
+  {
+   "name": "Manchester Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "on 23 of 39 traces."
+  },
+  {
+   "name": "Wythenshawe Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "on 22 of 39 traces."
+  },
+  {
+   "name": "Altrincham Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "on 19 of 39 traces."
+  },
+  {
+   "name": "Poplar Grove at Hope Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.419708,
+    "lon": -2.323306
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Hope Road at Marsland Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.417387,
+    "lon": -2.325139
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "Marsland Road at Washway Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.419538,
+    "lon": -2.331612
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  }
+ ],
+ "unmatched": [
+  "Manchester Road",
+  "Wythenshawe Road",
+  "Altrincham Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 39 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}

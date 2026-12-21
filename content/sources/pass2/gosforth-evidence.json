@@ -1,0 +1,156 @@
+{
+ "centre": "Gosforth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.04157,
+  "lon": -1.60909
+ },
+ "address_checked": "2026-12-21",
+ "address": "Gosforth Driving Test Centre, Sandy Lane, Gosforth, Newcastle upon Tyne NE3 5HB",
+ "address_note": "Settled on Sandy Lane. DVSA's position (content/centres/test-centres.json, 10,234 tests, NE3 5HB) is the car park off the south side of Sandy Lane; routepov.com gives Sandy Lane, Gosforth, NE3 5HB. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/gosforth-newcastle-upon-tyne (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/gosforth-newcastle-upon-tyne",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Great North Road",
+    "Killingworth Way",
+    "Sandy Lane",
+    "Great Lime Road",
+    "Station Road",
+    "Church Avenue",
+    "Church Road",
+    "Front Street"
+   ],
+   "note": "6 GPS traces of real tests (last updated 13 November 2026). Roads used most: Great North Road, Killingworth Way and Sandy Lane 6 of 6, Great Lime Road and Station Road 4, Church Avenue, Church Road and Front Street 3."
+  }
+ ],
+ "places": [
+  {
+   "name": "Great North Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.042917,
+    "lon": -1.621632
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 6 traces."
+  },
+  {
+   "name": "Killingworth Way",
+   "kind": "road",
+   "map": {
+    "lat": 55.039477,
+    "lon": -1.59023
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 6 traces."
+  },
+  {
+   "name": "Sandy Lane",
+   "kind": "road",
+   "map": {
+    "lat": 55.041705,
+    "lon": -1.613793
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 6 of 6 traces."
+  },
+  {
+   "name": "Great Lime Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.034195,
+    "lon": -1.594588
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Avenue",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Front Street",
+   "kind": "road",
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sandy Lane at Great North Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.039636,
+    "lon": -1.621957
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "Sandy Lane, Killingworth Way and Great Lime Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.03954,
+    "lon": -1.59266
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Station Road",
+  "Church Avenue",
+  "Church Road",
+  "Front Street"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 6 recorded traces) and 2 junctions where they meet. Nothing confirmed."
+}

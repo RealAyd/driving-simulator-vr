@@ -1061,7 +1061,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1071,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1738,6 +1738,22 @@
   "challenges": [
    "high-road-lights",
    "eldon-lights"
+  ]
+ },
+ "gosforth-1": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "great-north-road-lights",
+   "slip-crossing"
+  ]
+ },
+ "sale-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "hope-left",
+   "marsland-lights"
   ]
  }
 }
