@@ -36,3 +36,10 @@
 2026-12-21T23:25:39Z done aylesbury-1 4/6 clean
 2026-12-21T23:27:18Z lane1 chadderton-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-21T23:27:18Z done chadderton-1 5/6 clean
+2026-12-21T23:28:58Z lane2 aylesbury-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:29:00Z lane2 aylesbury-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:29:05Z lane2 aylesbury-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:29:36Z lane2 aylesbury-3 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:29:57Z lane3 aylesbury-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:30:05Z lane1 aylesbury-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:30:05Z done aylesbury-2 6/6 clean
