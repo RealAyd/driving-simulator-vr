@@ -1506,5 +1506,40 @@
    "old-coach-left",
    "bosfield-place-turn"
   ]
+ },
+ "glasgow-anniesland-1": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "anniesland-right",
+   "test-centre-turn"
+  ]
+ },
+ "pinner-london-1": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "cuckoo-right",
+   "joel-mini",
+   "test-centre-left"
+  ]
+ },
+ "chingford-london-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "kings-road-lights",
+   "station-pedestrian"
+  ]
+ },
+ "bolton-manchester-1": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "weston-pedestrian",
+   "manchester-left",
+   "grecian-pedestrian"
+  ]
  }
 }

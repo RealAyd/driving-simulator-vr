@@ -1,0 +1,233 @@
+{
+ "centre": "Dudley",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.50181,
+  "lon": -2.15417
+ },
+ "address_checked": "2026-12-21",
+ "address": "Dudley Driving Test Centre, Newton House, The Pensnett Estate, Kingswinford DY6 7YE",
+ "address_note": "Settled at Newton House on the Pensnett Trading Estate. DVSA's postcode (content/centres/test-centres.json, 11,354 tests) is DY6 7YE; routepov.com, intensivelessons.co.uk and Drive Johnson's give Newton House, The Pensnett Estate, Kingswinford DY6 7YE. OpenStreetMap has the building \"Newton House\" (way/192916546) at the position we were given; its car park is reached by Second Avenue's western arm, which leaves Second Avenue 85 m north of Dudley Road (A4101). Of routepov.com's 39 recorded test traces, 25 start and end in that car park (52.50180, -2.15390) and 13 on Second Avenue by Dudley Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/dudley (2026-12-21)",
+  "YouTube: Dudley driving test route Pensnett (2026-12-21)",
+  "drivingtesttips.biz, intensivelessons.co.uk and Drive Johnson's Dudley pages (2026-12-21)"
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/dudley-driving-test-centre.html",
+   "why": "no such page (404)"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/dudley",
+   "why": "the centre's address and pass rates only; no roads"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/dudley",
+   "published": "2026-08-03",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Dudley Road",
+    "High Street",
+    "Second Avenue",
+    "Himley Road",
+    "Pensnett Road",
+    "Stourbridge Road",
+    "Stallings Lane",
+    "Cinder Road"
+   ],
+   "note": "39 GPS traces of real tests from Newton House (5.7 to 19 miles). Roads used most: Dudley Road 39 of 39, High Street 36, Second Avenue 27, Himley Road 21, Pensnett Road 17, Stourbridge Road 17, Stallings Lane 16, Cinder Road 14."
+  },
+  {
+   "id": "s2",
+   "kind": "centre-page",
+   "author": "intensivelessons.co.uk",
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/West-Midlands/Dudley",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Newton House, The Pensnett Estate"
+   ],
+   "note": "Gives the centre's address; no roads."
+  },
+  {
+   "id": "s3",
+   "kind": "video",
+   "author": "Driving school channels on YouTube (titles only; the watch pages answer this machine with a bot check)",
+   "url": "https://www.youtube.com/results?search_query=Dudley+driving+test+route+Pensnett",
+   "published": "various",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Pensnett",
+    "Kingswinford"
+   ],
+   "note": "Twelve Dudley test route videos; titles name Pensnett and Kingswinford (areas, not roads), one 'from the Pensnett Test Centre'. No road names readable."
+  }
+ ],
+ "places": [
+  {
+   "name": "Dudley Road (A4101)",
+   "kind": "road",
+   "map": {
+    "lat": 52.500767,
+    "lon": -2.149773,
+    "osm": "way/1583826120"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A4101 past the estate's south side: every recorded test uses it."
+  },
+  {
+   "name": "Second Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.504495,
+    "lon": -2.151544,
+    "osm": "way/145775265"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The estate road from Dudley Road north to Stallings Lane, with the arm to the test centre's car park."
+  },
+  {
+   "name": "Stallings Lane (B4175)",
+   "kind": "road",
+   "map": {
+    "lat": 52.508897,
+    "lon": -2.149035,
+    "osm": "way/1588180793"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The dual carriageway along the estate's north side."
+  },
+  {
+   "name": "High Street (A4101)",
+   "kind": "road",
+   "map": {
+    "lat": 52.501531,
+    "lon": -2.142395,
+    "osm": "way/1583826068"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Dudley Road's continuation east through Pensnett (and west through Kingswinford)."
+  },
+  {
+   "name": "Himley Road (B4176)",
+   "kind": "road",
+   "map": {
+    "lat": 52.519254,
+    "lon": -2.163083,
+    "osm": "way/114490919"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2 km north: out of this route's reach."
+  },
+  {
+   "name": "Pensnett Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.488487,
+    "lon": -2.127992,
+    "osm": "way/81322595"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2 km south-east: out of reach."
+  },
+  {
+   "name": "Stourbridge Road (A449)",
+   "kind": "road",
+   "map": {
+    "lat": 52.51752,
+    "lon": -2.174712
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 2 km north-west: out of reach."
+  },
+  {
+   "name": "Cinder Road (B4175)",
+   "kind": "road",
+   "map": {
+    "lat": 52.513029,
+    "lon": -2.135017,
+    "osm": "way/28661885"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "About 1.8 km north-east: out of reach."
+  },
+  {
+   "name": "The test centre's way out: Second Avenue's arm",
+   "kind": "junction",
+   "map": {
+    "lat": 52.501531,
+    "lon": -2.151736
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Where the arm from the Newton House car park meets Second Avenue: where the recorded tests leave and return."
+  },
+  {
+   "name": "Second Avenue at Dudley Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.500767,
+    "lon": -2.151618
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads most used by the recorded tests meet here, 85 m south of the test centre's arm."
+  },
+  {
+   "name": "Second Avenue at Stallings Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.508286,
+    "lon": -2.151367
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Second Avenue's north end on Stallings Lane, both named by the recorded tests."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads (one source, routepov.com's 39 recorded traces: Dudley Road, High Street, Second Avenue and Stallings Lane near the centre; Himley Road, Pensnett Road, Stourbridge Road and Cinder Road 2 km out) and 3 junctions (the test centre's arm, Second Avenue at Dudley Road and at Stallings Lane). No second source names roads (videos give titles only), so nothing is confirmed. One route on Dudley Road, Stallings Lane and Second Avenue meets the bar."
+}

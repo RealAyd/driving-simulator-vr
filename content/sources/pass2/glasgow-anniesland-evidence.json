@@ -1,0 +1,136 @@
+{
+ "centre": "Glasgow (Anniesland)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.88924,
+  "lon": -4.33845
+ },
+ "address_checked": "2026-12-21",
+ "address": "Anniesland Driving Test Centre, 351 Anniesland Road, Glasgow G13 1XS",
+ "address_note": "Settled on Anniesland Road at Ryvra Road. DVSA's postcode (content/centres/test-centres.json, 8,560 tests) is G13 1XS; routepov.com gives 351 Anniesland Road, G13 1XS. 14 of routepov.com's 15 recorded test traces start on Ryvra Road (\"20 Ryvra Rd, G13 1XT\"), 30 m south of Anniesland Road, by the position we were given. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/anniesland (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/anniesland",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Anniesland Road",
+    "Crow Road",
+    "Balshagray Avenue",
+    "Southbrae Drive",
+    "Clydeside Expressway",
+    "Alderman Road",
+    "Balshagray Drive",
+    "Dumbarton Road"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Anniesland Road 15 of 15, Crow Road 12, Balshagray Avenue 8, Southbrae Drive 8, Clydeside Expressway 7, Alderman Road 6, Balshagray Drive 6, Dumbarton Road 6."
+  }
+ ],
+ "places": [
+  {
+   "name": "Anniesland Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.88924,
+    "lon": -4.340053,
+    "osm": "way/157427843"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road: every recorded test uses it."
+  },
+  {
+   "name": "Southbrae Drive",
+   "kind": "road",
+   "map": {
+    "lat": 55.882772,
+    "lon": -4.33845,
+    "osm": "way/18522976"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "From Anniesland Road's south-west end east to Crow Road, through the Westbrae Drive lights."
+  },
+  {
+   "name": "Alderman Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.888836,
+    "lon": -4.346463,
+    "osm": "way/1205513306"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "West from Anniesland Road."
+  },
+  {
+   "name": "Crow Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.886545,
+    "lon": -4.325949
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A739 east of the centre, from Anniesland Cross south: 800 m out, past this route."
+  },
+  {
+   "name": "Balshagray Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.875765,
+    "lon": -4.324026
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "South towards the Clyde Tunnel: out of this route's reach."
+  },
+  {
+   "name": "The test centre's way out: Ryvra Road at Anniesland Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.889456,
+    "lon": -4.339027
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where the recorded tests leave Ryvra Road and come back to it."
+  },
+  {
+   "name": "Southbrae Drive at Anniesland Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.885737,
+    "lon": -4.348803
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads the recorded tests use meet here."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces; Anniesland Road, Southbrae Drive and Alderman Road near the centre; Crow Road, Balshagray Avenue and Drive, the Clydeside Expressway and Dumbarton Road further out) and 2 junctions (Ryvra Road and Southbrae Drive at Anniesland Road). No second source read, so nothing is confirmed. One route on Anniesland Road and Southbrae Drive meets the bar."
+}

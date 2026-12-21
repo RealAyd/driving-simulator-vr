@@ -52,7 +52,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | built (18 December 2026), route 1 (the owner's go-ahead), beside the bundled free drive; route 2 later |
 | 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | built (13 December) |
 | 12 | Guildford | 2 | 0 | 7 | 5032 | built (18 December 2026), route 1 (the owner's go-ahead); route 2 later |
-| 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
+| 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | blocked (21 December): see BUILD_ALL.md row 10 |
 | 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
 | 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
@@ -62,23 +62,23 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 20 | Nottingham (Chilwell) | 1 | 0 | 3 | 10561 | building (11 December) |
 | 21 | Farnborough | 2 | 1 | – | 8041 | built (13 December) |
 | 22 | St Helens (Liverpool) | 1 | 1 | – | 9776 | built (13 December) |
-| 23 | Plymouth | 1 | 0 | 6 | 9867 | queued |
+| 23 | Plymouth | 1 | 0 | 6 | 9867 | blocked (21 December): see BUILD_ALL.md row 6 |
 | 24 | Clacton-on-Sea | 1 | 0 | 6 | 2867 | queued |
 | 25 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
 | 26 | Greenford (Horsenden Lane) | 1 | 0 | – | 7106 | queued (requested 12 December) |
-| 27 | Birmingham (Sutton Coldfield) | 1 | 0 | – | 0 | queued (requested 12 December) |
+| 27 | Birmingham (Sutton Coldfield) | 1 | 0 | – | 0 | blocked (21 December): no published evidence; see BUILD_ALL.md row 11 |
 | 28 | Burton on Trent | 1 | 1 | – | 6682 | building (14 December); Premium, promised by 15 December |
 | 29 | Stevenage | 1 | 1 | – | 4208 | building (14 December); Premium, promised by 16 December |
 | 30 | Mitcham (London) | 1 | 0 | – | 13825 | queued (requested 13 December) |
-| 31 | Dudley | 1 | 0 | – | 11354 | queued (requested 13 December) |
-| 32 | Reading | 1 | 0 | – | 6877 | queued (requested 13 December) |
+| 31 | Dudley | 1 | 0 | – | 11354 | route 1 built unlisted (21 December): drive 5 of 6; see content/packs/dudley/ROUTES.md |
+| 32 | Reading | 1 | 0 | – | 6877 | route 1 built unlisted (21 December): drive not passing; see content/packs/reading/ROUTES.md |
 | 33 | Oxford (Cowley) | 1 | 0 | – | 6449 | queued (requested 12 December) |
 | 34 | East Kilbride | 2 | 1 | 5 | 2451 | built (21 December 2026); Premium, route 1 |
 | 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
 | 36 | Birmingham (Kingstanding) | 1 | 1 | 3 | 17909 | built (17 December 2026), route 1; Premium, route 2 later |
 | 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
-| 38 | Watford | 1 | 0 | 5 | 10896 | queued (requested 19 December) |
-| 39 | Greenham | 1 | 0 | 3.5 | 3566 | queued (requested 19 December) |
+| 38 | Watford | 1 | 0 | 5 | 10896 | blocked (21 December): see BUILD_ALL.md row 5 |
+| 39 | Greenham | 1 | 0 | 3.5 | 3566 | blocked (21 December): see BUILD_ALL.md row 9 |
 | 40 | Uxbridge (London) | 1 | 1 | 6 | 7378 | built (19 December 2026), routes 1 and 2 (Premium) |
 | 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | built (20 December); Premium ("Aberdeen"), routes 1 and 2 |
 | 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | queued (requested 20 December) |
