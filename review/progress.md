@@ -40,3 +40,5 @@
 - 22:31 runner changed to one check per vitest run (-t), results in review/drive/<route>.<n>.res; `review/drive/check.sh` restarts it if dead and lists results. Use check.sh at every check-in.
 - 22:55 asked parent whether 3 routes in parallel is OK (ETA 15-30 h serial). Until answered: one at a time. kings-lynn-1 checks 1-3 PASS.
 - 23:32 kings-lynn-1: checks 1-4 PASS (durations 2s, 24s, 939s, 1506s); long route. Now waiting via a harness background wait (wakes when next .done appears) + send_later fallback 00:48Z. Unknown whether the container keeps running while the session is idle: compare uptime at the next wake.
+- 23:35 Parent: 3 routes side by side approved; owner now allows commits/pushes to own branch only -> branch claude/review-2 created and pushed (review/ only; never main, never reliability/starting-up, no PR, no force-push). Push again as drive results come in: `review/tools/report.sh && git add review && git commit && git push`.
+- Runner is now review/drive/worker.sh x3 with <route>.lock dirs; check.sh restarts 3 workers if none is running. Re-run any FAIL alone (delete its .res and .done, then run worker) before reporting it.
