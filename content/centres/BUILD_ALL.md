@@ -30,7 +30,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 22 | Bristol (Kingswood) | 0 | 0 | 11483 | blocked: the best loop on the traced roads (Station Road to its north-west end, back by Gloucester, Eastleigh, Jubilee, Middle, Larch, Pool and Chiphouse Roads) is 46% on them; a shorter loop back down Station Road cannot be planned (the planner stops just past the Station Road and Bridge Road mini-roundabout south-east-bound), and Station Road Link and the Siston Hill roundabout lead only on to the ring road |
 | 23 | Portsmouth | 0 | 0 | 11305 | |
 | 24 | Burgess Hill | 0 | 0 | 11191 | built: route 1 (`burgess-hill-1`), drive 6 of 6 |
-| 25 | Peterborough | 0 | 0 | 11021 | |
+| 25 | Peterborough | 0 | 0 | 11021 | unlisted: route 1 built (`peterborough-1`), drive 3 of 6: roundabout lane path (the car's planned way round the Boongate Roundabout hits the splitter island's nose) (content/packs/peterborough/ROUTES.md) |
 | 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | |
 | 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | |
 | 28 | Bromley (London) | 0 | 0 | 10868 | |

@@ -1598,5 +1598,14 @@
    "jane-murray-pedestrian",
    "york-pedestrian"
   ]
+ },
+ "peterborough-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "fengate-pedestrian",
+   "newark-pedestrian",
+   "fengate-lights"
+  ]
  }
 }
