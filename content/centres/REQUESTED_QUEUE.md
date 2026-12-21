@@ -51,7 +51,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 10 | Goodmayes (London) | 1 | 0 | 7 | 21961 | built (18 December 2026), route 1 (the owner's go-ahead), beside the bundled free drive; route 2 later |
 | 11 | Norris Green (Liverpool) | 1 | 0 | 7 | 13265 | built (13 December) |
 | 12 | Guildford | 2 | 0 | 7 | 5032 | built (18 December 2026), route 1 (the owner's go-ahead); route 2 later |
-| 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | building (11 December) |
+| 13 | Aberystwyth (Park Avenue) | 1 | 0 | 7 | 1469 | blocked (21 December): see BUILD_ALL.md row 10 |
 | 14 | Nottingham (Colwick) | 1 | 0 | 6 | 11849 | building (11 December) |
 | 15 | Tilbury | 1 | 0 | 6 | 4185 | built (13 December) |
 | 16 | Wolverhampton | 1 | 0 | 5 | 11719 | built (13 December) |
