@@ -1427,5 +1427,13 @@
    "talbot-roundabout",
    "test-centre-turn"
   ]
+ },
+ "glasgow-anniesland-1": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "anniesland-right",
+   "test-centre-turn"
+  ]
  }
 }
