@@ -1,0 +1,38 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chadderton-2: with background traffic (pattern 4)
+chadderton-2 pattern 4: closest traffic 0.42 bus traffic-0 at 402.4 s (493.1, 237.4) heading 255 1.5 m/s (learner (creeping past)); the car (484.9, 236.5) heading 92 0.0 m/s; stand 83.3 236.9 s (88.9, 639.0) held by lights
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 425180ms
+   ❯ decision routes: driven (4)
+     × chadderton-2: with background traffic (pattern 4) 425177ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chadderton-2: with background traffic (pattern 4)
+AssertionError: 494.4 s (483.3, -4.5) pavement; 494.5 s (483.3, -4.5) pavement; 494.5 s (483.3, -4.6) pavement; 494.5 s (483.3, -4.7) pavement: expected 14 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 14
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  23:00:48
+   Duration  427.29s (tests 100%)
+

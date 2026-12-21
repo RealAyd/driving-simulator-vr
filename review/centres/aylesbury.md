@@ -1,0 +1,69 @@
+# Aylesbury (aylesbury)
+Routes: aylesbury-1, aylesbury-2, aylesbury-3, aylesbury-4
+COUNTS: OK=24 Minor=7 Wrong=1
+
+Method: each route's planned line was computed with `decisionPath` on its own scene (`public/scenes/aylesbury-route-N.json.gz`; the four scenes have different origins, so coordinates differ between routes). Junction arms and exit order were counted from the scene's roundabout rings and mini-roundabout entries (bearings from the centre, clockwise). No em dashes in any of the four route files.
+
+## aylesbury-1
+Route-level: Follows its evidence roads as ROUTES.md says (service way, Smeaton Close and arm, Brunel Road, Rabans Lane, Bicester Road, Griffin Lane, Coldharbour Way). Speed limits match the scene (Brunel Road 30, then 40 by the roundabout; Rabans Lane, Bicester Road and Griffin Lane by the pull-up 30; Coldharbour Way 40). Exit counts checked: Haydon Road ring entry from Bicester Road west at 335 deg, exits Haydon Road 350 (1), Bicester Road east 74 (2), Gatehouse Road 164 (3), Bicester Road west 258 (4); Brunel Road ring entry from Coldharbour Way at 126 deg, exits Pine Street 170 (1), Arncott Way 258 (2), Brunel Road 319 (3). Notes: the Brunel Road roundabout's Coldharbour Way entry is one lane in the scene (`coldharbour-way-4626223`, lanes 1) though the state says "in the right-hand lane"; route 3 calls the same roundabout "the Coldharbour Way roundabout". The pull-up comment "no side roads along this stretch" (aylesburyRoute1.ts:63) misses Corrib Industrial Park, which joins 44 m ahead (well over 10 m, so the stop is fine).
+| # | Challenge id | Verdict | Why |
+|---|---|---|---|
+| 1 | leave-test-centre | Minor | Geometry right (service way heading NE; Smeaton Close goes SE, on the right; white car comes up it and turns into the service way past the car). But the look-left reason "the business park's other way joins here" (aylesburyRoute1.ts:135) is wrong as to where: `service-4626395` leaves the same node straight ahead (44 deg, car heading 47 deg); nothing joins on the left. |
+| 2 | rabans-mini | OK | Mini `mini-10615431`: from Brunel Road (heading 317) Rabans Lane NE (39 deg) is right, Rabans Lane W (246) left; cyclist comes from the NE arm across the car's way into Rabans Lane W; pause 9 m from the centre. |
+| 3 | bicester-mini | OK | Mini `mini-29921457`: from Rabans Lane (heading about 30) Bicester Road E (98) is right; red car comes west along Bicester Road from the right through the mini; look left needed for the far lane. |
+| 4 | bicester-crossing | OK | Crossing `signals-2` on Bicester Road; pedestrian walks from the north kerb (the car's left, heading 109) across; stop pause about 2 m behind the stop line. The clear stage's `lights:'red'` turns green once the pedestrian is clear (runner.ts:880-885), so "on green" in the feedback matches the picture. |
+| 5 | haydon-roundabout | OK | Fourth exit (full circle) counted correctly; slip road is not a ring exit; two-lane entry, right lane and right signal (HC 186); green car enters from Gatehouse Road (238) and passes the car's entry to Haydon Road (350); "Gatehouse Road, the exit before yours" correct. |
+| 6 | griffin-pull-up | OK | (314.1,97.4) on Griffin Lane, 30 mph; nearest side road (Corrib Industrial Park) 44 m ahead; standard MSM, handbrake, neutral, cancel. |
+| 7 | griffin-move-off | OK | Cyclist comes from behind (14 m back at the check) and passes on the right; mirror and blind spot, wait, then go. |
+| 8 | brunel-roundabout | OK | Third exit Brunel Road correct; blue car from Arncott Way (297) passes the car's entry (126) to Pine Street (170); first exit is Pine Street and the exit before is Arncott Way, as the texts say. |
+
+## aylesbury-2
+Route-level: Follows its roads (arm, Brunel Road, Coldharbour Way end to end, Oxford Road to the Thame Road South roundabout and back). Speed limits match (Brunel Road 30/40, Coldharbour Way 40, Oxford Road 40). Exit counts checked: Griffin Lane ring, from Coldharbour Way W (entry 307): north estate arm 331 (1), Griffin Lane 60 (2), Coldharbour Way S 138 (3); from Coldharbour Way S (199): Coldharbour Way W 239 (1). Thame Road South ring, from Oxford Road SW (263): Oxford Road N 283 (1), Thame Road South 46 (2), Ellen Road 105 (3), Oxford Road SW 189 (4). Oxford Road ring, from Oxford Road NE (71): Oxford Road SW (towards Stone) 169 (1), Coldharbour Way 284 (2); the bus-only exit is not in the scene and would come after. Note: the Griffin Lane entry from Coldharbour Way W is one lane in the scene (`coldharbour-way-4626231`) though the state says "right-hand lane".
+| # | Challenge id | Verdict | Why |
+|---|---|---|---|
+| 1 | leave-test-centre | OK | Said on the arm after the two turns out of the business park; arm ends at a T with Brunel Road; left is SE; white car comes down Brunel Road from the NW into the lane joined; pause 8.6 m from the node. |
+| 2 | griffin-roundabout | OK | Third exit Coldharbour Way south correct; yellow car from Coldharbour Way S passes the car's entry to Griffin Lane; first exit is the estate road, exit before is Griffin Lane, as written. |
+| 3 | coldharbour-pull-up | OK | (-246.6,29.6) on Coldharbour Way (40); no side road joins within 60 m. |
+| 4 | coldharbour-move-off | OK | Van from behind pulls out to pass; wait, then mirror and blind spot again. |
+| 5 | thame-roundabout | OK | Fourth exit counted correctly; green car from Ellen Road (174) passes the car's entry (263) to Oxford Road N (283); "Ellen Road, the exit before yours" correct; two-lane entry. |
+| 6 | oxford-roundabout | OK | Second exit Coldharbour Way (213 deg round, past 12 o'clock): right lane, right signal; black car from Coldharbour Way entry passes the car's entry to Oxford Road SW; exit before is Oxford Road SW, as written. |
+| 7 | griffin-return | OK | First exit Coldharbour Way W, left signal; blue car from Griffin Lane (109) passes the car's entry (199) to Coldharbour Way W. |
+| 8 | smeaton-right | Minor | Direction, side and the oncoming red car are right, and no road comes on the right between the instruction and the arm. But the waiting point (-632.2,-677.9) (aylesburyRoute2.ts:49, :552) is 15.0 m short of the arm's junction node (-643.2,-688.1), so the car waits about 10 m before the mouth, not at the turning point ROUTES.md describes. |
+
+## aylesbury-3
+Route-level: Follows ROUTES.md (Smeaton Close main stretch, Trenchard Street roundabout, Coldharbour Way, Brunel Road, Rabans Lane W, Bessemer Crescent and Edison Road loop, Arncott Way, Chelsea Road and Hampstead Close). Brunel Road 30 matches the "30 mph" states; Arncott Way, Edison Road and Smeaton Close main have no mapped limit. Trenchard Street ring, from Smeaton Close (32): Coldharbour Way E 93 (1), Trenchard Street 174 (2), Coldharbour Way W 270 (3), as instructed. Brunel Road roundabout from Arncott Way (297): Brunel Road 319 is the first exit, as instructed.
+| # | Challenge id | Verdict | Why |
+|---|---|---|---|
+| 1 | leave-test-centre | Minor | Geometry right (same junction as aylesbury-1 #1). But it repeats route 1's scenario: same place, same right turn, same white car turning into the service way (ROUTE_TEMPLATE_RULES section 5, "a shared place tests something new"), and ROUTES.md does not say what differs. Text: "close, close." (aylesburyRoute3.ts:115) and "turning in past you was close, close." (:121); the look-left reason "traffic comes from the left" (:128): no road joins on the left here (the other service way is straight ahead). |
+| 2 | trenchard-roundabout | Minor | Third exit and right signal correct; clear way, go is right. But no look right with nothing coming is marked serious (aylesburyRoute3.ts:178); EXAMINER-RULES section 2 grades a missing junction look "with no one coming" as a driving fault. |
+| 3 | rabans-mini-left | OK | From Brunel Road, Rabans Lane W (246) is left; red car from the NE arm (on the right) turns into Brunel Road, its path passing about 3 m from the car's nose at the mouth; giving way to traffic from the right at a mini-roundabout (HC 188) is the right answer. |
+| 4 | rabans-lane-left | Minor | Correct: Edison Road meets Rabans Lane at a T, car heading SSE, left is NE; white van comes from the SW (right) into the lane joined; no side road between the instruction and the junction. Explain is ungrammatical: "the white van was coming along Rabans Lane from the right was close" (aylesburyRoute3.ts:302). |
+| 5 | brunel-pull-up | OK | (41.7,-80.2) on Brunel Road (30), 115 m past the mini-roundabout; Telford Close joins 58 m ahead on the right. |
+| 6 | brunel-move-off | OK | Cyclist from behind passes on the right; wait, then mirror and blind spot. |
+| 7 | chelsea-road-turn | OK | Chelsea Road is the first road on the right after the instruction (right of the car's heading 246 deg); green car oncoming on Arncott Way; car waits 8.9 m from the junction node. |
+| 8 | brunel-roundabout-left | Minor | First exit Brunel Road and left signal correct. Same grading issue as #2: no look right with nothing coming marked serious (aylesburyRoute3.ts:532), against EXAMINER-RULES section 2. |
+
+## aylesbury-4
+Route-level: Follows ROUTES.md (arm, Brunel Road, Rabans Lane, Bicester Road W, Jackson Road lights, Jackson Road, Belgrave Road, Grafton Road, Meadowcroft, Bicester Road roundabout (driven), Bicester Road, Rabans Lane, Brunel Road). Speed limits match (all 30 where mapped). Jackson Road lights `signals-2` is a crossroads: Bicester Road (SE, car), Dickens Way (SW, left), A41 (NW, ahead), Jackson Road (NE, right). Docs: ROUTES.md:346 says the pull-up has "no side road between" Intalbury Avenue and Faraday Road, but Meredith Drive joins Rabans Lane on the car's right 16.5 m ahead of the stop (node (-7.4,63.7)); outside 10 m, so the stop itself is acceptable.
+| # | Challenge id | Verdict | Why |
+|---|---|---|---|
+| 1 | leave-test-centre | Wrong | "At the end of the road, turn right" is said at the route's start (instructAt (-117.0,340.9), aylesburyRoute4.ts:82, the start point), on the service way. The first end of the road is the service way's end at Smeaton Close, 25 m on, where the car turns right. It then turns right into the arm (80 m) with no direction, and the challenge is at the arm's end with Brunel Road, 180 m on. Route 2 says the same kind of instruction on the arm (aylesburyRoute2.ts:85). Also "close, close." (:115, :121). The junction itself is right: right is NW; white car comes down Brunel Road from the right; look left for the far lane. |
+| 2 | bicester-mini-left | OK | From Rabans Lane, Bicester Road W (302) is left; red car from Bicester Road E (right) goes ahead through the mini into the lane the car joins. |
+| 3 | jackson-lights | OK | Jackson Road is the right turn (49 deg, car heading 320); no side road before the lights; stop at red, then the lights turn green at the clear moment (runner.ts:885), matching "The lights have turned green." |
+| 4 | grafton-road-turn | OK | Grafton Road leaves Belgrave Road to the south (right of heading 85); no road on the right between the instruction and it (Carlton Close is behind); blue car oncoming westbound. |
+| 5 | meadowcroft-right | Minor | Correct: from Grafton Road (heading about 120), Meadowcroft south towards the Bicester Road roundabout is right; silver car comes north up Meadowcroft from the right. Text: "close, close." (aylesburyRoute4.ts:369) and "the silver car was coming up Meadowcroft from the right was close, close." (:375). |
+| 6 | rabans-pull-up | OK | (6.5,54.8) on Rabans Lane (30); 79 m past Intalbury Avenue; Meredith Drive joins on the right 16.5 m ahead (beyond 10 m); see the route-level docs note. |
+| 7 | rabans-move-off | OK | Cyclist from behind passes on the right; wait, then mirror and blind spot. |
+| 8 | brunel-mini-left | OK | From Rabans Lane NE (heading 218), Brunel Road (138) is left; yellow car from Rabans Lane W, the arm on the right, goes clockwise past the car's entry into Brunel Road. |
+
+## WRONG (one line each: route-id / challenge-id: what is wrong, file:line)
+- aylesbury-4 / leave-test-centre: the instruction "At the end of the road, turn right" is said at the route's start (instructAt = start, aylesburyRoute4.ts:82). It fits the service way's end at Smeaton Close (25 m on), not the challenge at the arm's end (180 m on, after an unannounced right turn into the arm). Move instructAt on to the arm, as aylesburyRoute2.ts:85 does.
+## MINOR (one line each)
+- aylesbury-1 / leave-test-centre: the look-left reason says the other service way "joins here" as if on the left; it leaves straight ahead (aylesburyRoute1.ts:135).
+- aylesbury-2 / smeaton-right: the waiting point is 15 m short of the arm's junction node (aylesburyRoute2.ts:49, :552); the car waits about 10 m before the mouth.
+- aylesbury-3 / leave-test-centre: repeats aylesbury-1's opening scenario (same junction, turn and white car) with nothing new; garbled "close, close" text (aylesburyRoute3.ts:115, :121); look-left reason names traffic from the left where no road joins (:128).
+- aylesbury-3 / trenchard-roundabout: no look right with nothing coming marked serious (aylesburyRoute3.ts:178); EXAMINER-RULES section 2 says driving fault.
+- aylesbury-3 / rabans-lane-left: ungrammatical explain (aylesburyRoute3.ts:302).
+- aylesbury-3 / brunel-roundabout-left: no look right with nothing coming marked serious (aylesburyRoute3.ts:532).
+- aylesbury-4 / meadowcroft-right: garbled "close, close" text (aylesburyRoute4.ts:369, :375). (Same text in leave-test-centre, :115, :121.)
+- Not counted (docs and state text): ROUTES.md:346 says route 4's pull-up has no side road between, but Meredith Drive joins 16.5 m ahead on the right. Routes 1 and 2 say "in the right-hand lane" at the Brunel Road and Griffin Lane roundabouts, whose entries are one lane in the scene. The same roundabout is "the Brunel Road roundabout" in route 1 and "the Coldharbour Way roundabout" in route 3.

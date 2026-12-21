@@ -1,0 +1,47 @@
+# Review progress (resume from here after a restart)
+- Order: review/order.txt (centres), review/order-routes.txt (routes per centre). Brief: review/BRIEF.md.
+- Drive checks: review/drive-runner.sh (detached, resumable: `cd review && setsid nohup ./drive-runner.sh > drive/nohup.log 2>&1 &`). Results review/drive/<route>.result; log runner.log.
+- Scenario reviews: one subagent per centre writes review/centres/<centre>.md. Done = file exists with COUNTS line.
+- Messages sent to session_015af959rJn3V8bArv4CGJ7V: listed in review/sent.txt (one centre per line).
+- REPORT.md is compiled from centres/*.md + drive results.
+- Launched reviews: tolworth-london belvedere-london worksop
+- belvedere-london review done (OK=19 Minor=12 Wrong=1; Wrong spot-checked: belvedereRoute3.ts:406-424 stop at 240.5,-170). Message waits for its drive results. Launched stafford.
+- worksop review done (OK=12 Minor=3 Wrong=1). Launched chadderton.
+- tolworth-london review done (OK=19 Minor=1 Wrong=12; 8 are '30 mph' state text on 20 mph roads). Launched aylesbury.
+- 21:15Z SCOPE CHANGE from session_015af959rJn3V8bArv4CGJ7V: my share is 27 prod centres (order.txt rewritten, Premium first). Tolworth/Worksop reviews already done (report them anyway); Stafford review was in flight (report it too). Their drive checks dropped (tolworth-1 passed 6/6). Runner restarted on new order.
+- chadderton review done (OK=13 Minor=1 Wrong=2). Launched derby-alvaston.
+- stafford review done (11/5/0), sent. Launched bodmin.
+- aylesbury review done (24/7/1). Launched colchester.
+- derby-alvaston review done (19/5/0; note harvey-crossing Minor #3 arguably Wrong: undue hesitation while pedestrian still on crossing). Launched farnborough.
+- Policy: send review results per centre on completion; drive results in later batches (drives ~14 min/route).
+- colchester done (14/2/0) sent. Launched burton-on-trent.
+- bodmin done (29/2/1) sent. Launched glasgow-baillieston.
+- burton done (19/5/0) sent. Launched brentwood.
+- glasgow-baillieston done (12/4/0; I raise 2 horn ones to Wrong: beforeAfter.ts:25 id dedupe, engine-wide) sent. Launched chelmsford. Add engine note to future briefs.
+- farnborough done (13/2/1) sent. Launched gillingham.
+- brentwood done (28/6/2) sent. Launched hendon-london.
+- chelmsford done (27/3/2) sent. Launched isleworth-fleming-way.
+- gillingham done (23/6/3) sent. Launched grantham-somerby.
+- REPORT.md: run ./compile.sh to rebuild (from centres/*.md + drive results). Drive results sent so far: none (Belvedere 4/4 passed, to send in next batch).
+- hendon done (11/3/2) sent (+ belvedere drives 4/4). Launched birmingham-garretts-green.
+- isleworth done (12/3/1) sent. Launched chesterfield.
+- chesterfield done (13/2/1) sent. Launched enfield-innova.
+- garretts-green done (29/2/1) sent. Launched birmingham-south-yardley.
+- grantham done (28/3/1) sent. Launched cardiff-llanishen.
+- south-yardley done (14/1/1) sent. Launched bletchley.
+- enfield done (26/5/1) sent. Launched chertsey-london.
+- cardiff done (29/1/2) sent. Launched durham.
+- bletchley done (23/7/2; princes-way exit count scene-vs-real caveat) sent. Launched herne-bay.
+- chertsey done (13/3/0) sent. Launched hull.
+- herne-bay done (11/5/0) sent. Launched bedford. Remaining to launch: chichester.
+- hull done (14/2/0; I raise leave-test-centre to Wrong) sent. Launched chichester (last).
+- durham done (19/4/1) sent. Waiting: bedford, chichester. Chadderton-1 drive near timeout.
+- bedford done (11/4/1) sent. Waiting: chichester.
+- DRIVE FAIL chadderton-1: pattern 14 background traffic, traffic-15 within 0.02 m of the car at 181.8 s (-272.4,-1057.2) (needs >0.25). 913 s test. Report in drive batch.
+- ALL 27 REVIEWS DONE + summary sent 22:45Z. Remaining: drive checks (runner). On resume: restart runner if not running (pgrep -f drive-runner.sh), ./compile.sh, send drive batch for routes in drive/*.result not yet reported (reported: belvedere 1-4, chadderton-1).
+- REPORT.md part 1 (header+belvedere+chadderton) sent; parts p02..p07 in review/parts/ to send via helper.
+- 22:50Z coordinator asked: send full REPORT.md in parts (part 1 sent by me; p02-p07 by helper agent), keep runner going (restart after machine restarts), send drive results by centre. No commits/pushes.
+- Drive results sent: belvedere-london (all), chadderton-1. Send each centre when all its routes have .result.
+- 22:55Z switched to review/drive-lanes.sh (3 lanes, one check per run via -t, per-check results in drive/checks/*.res; failed check re-run once alone). Restart: cd review && setsid nohup ./drive-lanes.sh > drive/lanes-nohup.log 2>&1 &  (check pgrep -f drive-lanes.sh first). Old per-route .result files (belvedere 1-4, chadderton-1) kept; lanes re-run their checks individually anyway? NO: lanes run all routes incl. those; fine.
+- REPORT.md parts 2-7 sent by helper (delivered). Full report delivered.
+- chadderton-2 checks 3,4,5 fail (also alone): car on pavement at (483.3,-4.5) = the U-turn at eaves-crossing (confirms review Wrong). Report with chadderton when complete.
