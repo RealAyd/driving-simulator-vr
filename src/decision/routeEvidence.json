@@ -1427,5 +1427,14 @@
    "talbot-roundabout",
    "test-centre-turn"
   ]
+ },
+ "greenock-1": {
+  "share": 0.37,
+  "known": 3,
+  "challenges": [
+   "patrick-street-left",
+   "brougham-lights",
+   "dalrymple-street-right"
+  ]
  }
 }

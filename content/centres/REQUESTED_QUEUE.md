@@ -84,7 +84,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | queued (requested 20 December) |
 | 43 | Atherton (Manchester) | 1 | 1 | – | 7690 | building (20 December); Premium ("Wigan"), routes 1 and 2 |
 | 44 | Paisley | 1 | 1 | 5.5 | 5777 | built (21 December 2026); Premium, route 1, not offered yet (drive 2/6, ROUTES.md) |
-| 45 | Greenock | 1 | 1 | 4 | 2036 | queued (21 December); Premium, route 1 |
+| 45 | Greenock | 1 | 1 | 4 | 2036 | built (21 December 2026); Premium, route 1 |
 | 46 | Bradford (Heaton) | 1 | 0 | 4 | 7594 | queued (requested 21 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
