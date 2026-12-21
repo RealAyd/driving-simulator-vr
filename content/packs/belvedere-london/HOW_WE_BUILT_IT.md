@@ -167,3 +167,23 @@ The scene is 1.6 km square, centred 600 m north-east of the centre. Route map:
 | The pull-up 130 m east of Gideon Close: the cyclist coming out round the car passed through cars parked on the far side | The pull-up moved west, short of them |
 | The line touched the pavement at the corner from Harold Avenue into Barnfield Road, and on Albert Road just before the mini-roundabout | Moved 0.8 m right and 0.6 m left (shifts) |
 
+## Route 4 (21 December 2026)
+
+```
+python3 -I tools/centres/fetch_osm.py b4.osm 51.47857 0.138754 760 5
+python3 -I tools/centres/patch_osm.py b4.osm albert-link-patch.json b4.osm
+node tools/scenes/build_scene.mjs belvedere-london-route-4 "Belvedere (London)" 51.47857 0.138754 760 b4.osm 51.483779,0.142937 51.483806,0.14236
+```
+
+The scene is 1.52 km square, centred 600 m south-west of the centre. Route map:
+`content/sources/pass2/belvedere-london/belvedere-london-route-4.png`.
+
+| Found | Fix |
+|---|---|
+| The first line (out along Woolwich Road and straight down Bedonwell Road's west end) met only 1 of 8 known junctions: none of the evidence's junctions is south of Woolwich Road | The route goes round by route 3's loop first and turns left at the Woolwich Road mini-roundabout (2 of 8) |
+| Through points placed on the two roundabouts' rings stopped the planner | Points on the roads either side instead |
+| The road users' paths stopped short in the planner | Lane paths from the roads' centrelines, as on route 3 |
+| The grey car (1) passed 2.06 m from the car waiting at the end of the service road | The waiting point moved 3 m back |
+| With Skip ahead, a car was on the Little Heath Road roundabout as the car reached its line | The roundabout kept clear from the Lenham Road turn on (challenge 5's `quiet` and `quietUntil`) |
+| The line touched the Little Heath Road roundabout's splitter bollard, the island kerb of the small roundabout by Nuxley Road, and (as route 3) the corners into Barnfield Road and on Albert Road | Moved 0.6 to 0.8 m (shifts) |
+
