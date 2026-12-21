@@ -1623,5 +1623,13 @@
    "cranley-pedestrian",
    "peachman-north-pedestrian"
   ]
+ },
+ "portsmouth-1": {
+  "share": 0.85,
+  "known": 2,
+  "challenges": [
+   "compass-road-lights",
+   "western-road-lights"
+  ]
  }
 }
