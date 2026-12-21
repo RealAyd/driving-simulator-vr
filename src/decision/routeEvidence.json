@@ -606,6 +606,15 @@
    "merthyr-roundabout"
   ]
  },
+ "northampton-3": {
+  "share": 0.95,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "harlestone-roundabout",
+   "chiltern-lights"
+  ]
+ },
  "preston-1": {
   "share": 0.96,
   "known": 5,
@@ -1061,7 +1070,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1080,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,

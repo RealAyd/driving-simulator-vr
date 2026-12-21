@@ -110,3 +110,39 @@ By `../ROUTE2_BUILD_BRIEF.md`: every centre gets a second route, a different dri
 | Out of the Merthyr Road roundabout on to Gladstone Road north, the kerb, then (moved over) the splitter's bollard | Route 1's three moves, the last ending at the exit's mouth |
 | Out of the roundabout on to Gladstone Road south (driven through), the bollard on the right; moved left, the kerb | 0.4 m wider on the ring before the exit, 0.3 m left past the bollard |
 | Pattern 4: on Gladstone Road's bend at Tintern Avenue, a car out of its one-way arms crept past the car, which stood 76 s | The bend kept clear of background traffic from the move-off to the zebra (`quietUntil`) |
+
+## Route 3 (21 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: two more routes, each different from every route at the centre.
+
+- **Evidence first.** routepov.com/centres/northampton (12 traces of real tests, 5.3 to 10 miles, updated 26 October
+  2026): Gladstone Road, Heathfield Way and Mill Lane 12 of 12, Spencer Bridge Road 10, Harlestone Road 9, Park Drive 6,
+  Grafton Street and Harborough Road 5. fskdriving.co.uk has no page for the centre (404); YouTube's results could not
+  be read from here. Recorded in `ROUTES.md`.
+- **Choose.** Kings Heath (Park Drive and the Woodside Way mini-roundabout) was tried first and dropped: its estate
+  roads are on no list, so the route fell under half its length on known roads. West of Mill Lane the list roads no
+  route uses (Bants Lane, Chiltern Avenue, Cotswold Avenue, Longmynd Drive, Edgehill Road) close a loop with Harlestone
+  Road and Mill Lane.
+- **Scene.** A fresh download (6 x 6 tiles, as before), the scene 2 km square centred 700 m west of the centre:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py northampton.osm 52.25327 -0.91594 2500 6
+  node tools/scenes/build_scene.mjs northampton-route-3 "Northampton" 52.25000 -0.92620 1000 northampton.osm 52.251824,-0.912418 52.251698,-0.912902 8384691
+  ```
+
+- **Line and road users** as routes 1 and 2: the way planned through points and probed (stop lines, crossings, rings,
+  side roads, parked cars by metres along it); the road users' paths planned on the scene's roads, or a road's
+  centreline moved into its lane where the planner turned off; the cyclist's eased 2.1 m out round the car at the kerb.
+- **Tuning from the drives.**
+
+| Found | Fix |
+|---|---|
+| The red car's lane path on Cotswold Avenue ran 1.2 m from a car parked at its kerb by the end of Chiltern Avenue | Its path moved out round the parked car to just right of the centreline, then on the car's own way past the junction |
+| Pattern 14: the car stood 46 s at the end of Longmynd Drive and a car on Edgehill Road crept past it within 0.23 m (narrow, cars parked along it) | Longmynd Drive's top, Edgehill Road and Cotswold Avenue to Harlestone Road kept clear of background traffic from the turn into Longmynd Drive (`quietUntil`, `quiet`) |
+
+## Route 4 (21 December 2026): not built
+
+Tried east (Mill Lane to Kingsthorpe, Harborough Road, St Andrew's Road and Spencer Bridge Road) in a scene 2.3 km
+square (`build_scene.mjs northampton-route-4 "Northampton" 52.25180 -0.90760 1130`, not kept): the route planner
+finds no way along the A508's one-way pieces between Burleigh Road and Mill Lane, either way round. Why there is no
+fourth route: `ROUTES.md`.
