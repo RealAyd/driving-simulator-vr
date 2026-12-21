@@ -32,3 +32,5 @@
 2026-12-21T23:21:43Z lane2 aylesbury-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-21T23:21:53Z lane2 aylesbury-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-21T23:23:47Z lane2 aylesbury-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:25:39Z lane3 aylesbury-1 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-21T23:25:39Z done aylesbury-1 4/6 clean

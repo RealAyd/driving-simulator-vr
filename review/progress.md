@@ -46,3 +46,4 @@
 - REPORT.md parts 2-7 sent by helper (delivered). Full report delivered.
 - chadderton-2 checks 3,4,5 fail (also alone): car on pavement at (483.3,-4.5) = the U-turn at eaves-crossing (confirms review Wrong). Report with chadderton when complete.
 - 23:25Z owner allows commits/pushes to OWN branch claude/review-1 only (no main/reliability, no merge/PR/deploy/force). Use review/push.sh after each centre's drive results.
+- aylesbury-1 4/6: pattern4 fails (bicester-crossing/approach: 1.398 not > 1.5) and Skip ahead fails (traffic-4 (696,-64) left) - both reproduce alone.
