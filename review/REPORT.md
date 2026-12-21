@@ -1,6 +1,6 @@
 # Scenario review: report
 
-Generated 2026-12-21T23:43:08Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
+Generated 2026-12-21T23:45:00Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
 
 Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule when ids clash, so a serious 'horn at pedestrian' becomes feedback where the approach stage also has 'horn'.
 
