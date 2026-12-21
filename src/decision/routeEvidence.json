@@ -1112,6 +1112,15 @@
    "smeaton-right"
   ]
  },
+ "aylesbury-3": {
+  "share": 0.63,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "bicester-mini",
+   "rabans-mini"
+  ]
+ },
  "farnborough-1": {
   "share": 0.96,
   "known": 4,

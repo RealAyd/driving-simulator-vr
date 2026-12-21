@@ -97,6 +97,19 @@ and cut to length. Things to know here:
 | Route 2, with traffic (pattern 14): coming back, a bus and the car each waited for the other for 46 s west of the Griffin Lane roundabout | Coldharbour Way from there to the Trenchard Street roundabout kept clear until the last direction (the Griffin Lane roundabout challenge's `quiet` and `quietUntil`) |
 | Route 2, with traffic (pattern 4): a car went into the dead end of Smeaton Close and stood in the car's way 46 m from the end | The arm and Smeaton Close kept clear to the end (challenge 8's `quiet` and `quietUntil`) |
 
+## Route 3
+
+Built 21 December 2026 by `../ROUTE34_BUILD_BRIEF.md`. A fresh download with the centre's fixes and a scene round the
+loop:
+
+```
+python3 -I tools/centres/fetch_osm.py ay.osm 51.8180 -0.8330 2800 4 --patches content/packs/aylesbury/osm-patches.json
+node tools/scenes/build_scene.mjs aylesbury-route-3 "Aylesbury" 51.825407 -0.838184 640 ay.osm 51.822141,-0.842943 51.822303,-0.842675 4626394,4626395
+```
+
+Each road user's way is planned on the scene's roads by the route planner, in its left lane (the cyclist moved out round
+the car pulled up at the kerb). Checks and drives in `ROUTES.md`, route 3.
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), the bays and the way out

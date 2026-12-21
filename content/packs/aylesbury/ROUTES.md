@@ -213,6 +213,72 @@ spacing met; one note: no lights, crossing, mini-roundabout or emerging right (r
 6 of 6 passed (12 December, 643 s): the rules; the path and every actor clear of the parked cars; driven with the right
 answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
+## Route 3: Jackson Road and Meadowcroft (scene `aylesbury-route-3`, 4.2 km)
+
+Built 21 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out of the business park and right on to Smeaton Close, right out
+of its arm on to Brunel Road, right at the Rabans Lane mini-roundabout, Rabans Lane north-east, left at the Bicester Road
+mini-roundabout, Bicester Road (the A41) north-west to the Jackson Road lights, right into Jackson Road (pulling up and
+moving off), Brunswick Close, right at the Brunswick Close mini-roundabout on to Meadowcroft, Meadowcroft south-west,
+the third exit at the Meadowcroft roundabout, Bicester Road west, left into Rabans Lane, Rabans Lane south-west, left at
+the Brunel Road mini-roundabout, Brunel Road south-east, right into Smeaton Close's arm, and back to the business park.
+Departure and return as routes 1 and 2.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The end of Smeaton Close's arm, right on to Brunel Road (51.821326, -0.842640) | A white car coming down Brunel Road from the right | Mirrors, signal right; look right, give way; look right and left, go | Smeaton Close and Brunel Road 21/21 (s1) |
+| 2 | Mini-roundabout, left turn | Rabans Lane at the Bicester Road mini-roundabout, on to the A41 west (51.825780, -0.839126) | A red car coming along Bicester Road from the right, on west | Mirrors, signal left; look right, give way; look right again, go | Bicester Road 20/21, Rabans Lane 18/21 (s1) |
+| 3 | Traffic lights, right turn | Bicester Road at the Jackson Road lights, right into Jackson Road (51.827848, -0.843871) | A grey car coming down Bicester Road towards the car, straight over | Mirrors, signal, position; wait; look into Jackson Road, go | Bicester Road (s1, s2) |
+| 4 | Pulling up on the left | Jackson Road, between Lander Road and Vincent Road (51.829996, -0.840126) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | |
+| 5 | Moving off | Jackson Road, from the kerb | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | |
+| 6 | Mini-roundabout, right turn | Brunswick Close at the Meadowcroft mini-roundabout, on to Meadowcroft (51.828670, -0.832011) | A blue car coming along Meadowcroft from the right, on south-west | Mirrors, signal right; look right, give way; look right and left, go | |
+| 7 | Roundabout, right turn (third exit) | Meadowcroft at the Meadowcroft roundabout, on to Bicester Road west (51.825398, -0.835555) | A green car coming round from Bicester Road west, on the right, off east | Mirrors, signal right; look right, give way; look right again, go | Bicester Road (s1, s2) |
+| 8 | Mini-roundabout, left turn | Rabans Lane at the Brunel Road mini-roundabout, on to Brunel Road (51.822686, -0.845370) | A yellow car coming out of Rabans Lane west, on the right, into Brunel Road | Mirrors, signal left; look right, give way; look right again, go | Brunel Road 21/21, Rabans Lane 18/21 (s1) |
+
+New examiner sentences: none (each is one routes 1 and 2 or other centres already use).
+
+**Different from routes 1 and 2**: north-west and north, into Jackson Road and Meadowcroft, which neither drives, and
+Bicester Road north-west of Rabans Lane. Shared: the start and finish; Brunel Road between the arm and the Rabans Lane
+mini-roundabout and Rabans Lane, both ways (route 1 drives them out only, with right turns at both mini-roundabouts;
+here the decisions are emerging right out of the arm, a left turn at the Bicester Road mini-roundabout and a left turn at
+the Brunel Road mini-roundabout coming back); Bicester Road between the Meadowcroft roundabout and Rabans Lane, west
+here, east on route 1. **The mix**: mini-roundabouts (2, 6, 8), traffic lights with a right turn (3), a roundabout (7),
+emerging right (1) and the pull-up and move-off (4, 5). Not on route 3: emerging left and a pedestrian crossing (route 2
+and route 1 have them).
+
+**Known junctions** (3 of 8, by the checker): the Smeaton Close and Brunel Road junction (1) and both mini-roundabouts
+on Rabans Lane (2, 8). **Overlap**: 63% of 4.2 km on confirmed or likely roads (Rabans Lane 1.16 km, Bicester Road 0.68,
+Brunel Road 0.48, Smeaton Close 0.30). Not named by any source: Jackson Road (0.90 km), Meadowcroft (0.46 km), Brunswick
+Close and the service way. Map: `content/sources/pass2/aylesbury/aylesbury-route-3.png`.
+
+### Checker
+
+`node tools/centres/check_route.mjs aylesbury-3`: passes (4.2 km, 63% on confirmed or likely roads, 3 of 8 at known
+junctions, spacing met); not in the mix: emerging left and a crossing, as above.
+
+### Choices
+
+- **Why this loop.** Jackson Road and Meadowcroft are the residential roads between Bicester Road's two ends near the
+  centre; the loop gives the A41 lights at Jackson Road and two mini-roundabouts no other route turns at, and comes
+  back by Rabans Lane and Brunel Road (on every recorded test, s1).
+- **The Meadowcroft roundabout** from Meadowcroft: Bicester Road east first, Devereux Place second, Bicester Road west
+  third.
+- **The pull-up** is on Jackson Road 57 m past Lander Road and 48 m before Vincent Road.
+- **Driven, not challenges**: the right turn at the Rabans Lane mini-roundabout going out (route 1's challenge 2, 290 m
+  from challenge 1), the Bicester Road mini-roundabout coming back (245 m from challenge 7) and the right turn into the
+  arm at the end (route 2's challenge 8).
+
+### Found on the map
+
+- **The line** is pulled in to the kerb on Jackson Road for the pull-up, and kept 0.8 m off the near corner turning left
+  from Smeaton Close into the service way at the end (a `shift`: the car's centre touched the pavement there).
+
+### Drives
+
+`ROUTES=aylesbury-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: all 6 pass (21
+December). Earlier runs failed: the car's centre crossed the pavement turning into the service way at the end (fixed by
+the shift), and with Skip ahead the cyclist of the move-off was 10 m past its point before the car had stood still at
+the kerb (it is now set going 2 s after the car reaches the kerb).
+
 ## Examiner sentences
 
 Every instruction on both routes is already said on other routes: no new voice clips are needed. Route 1: "When you're
