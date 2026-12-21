@@ -1,0 +1,223 @@
+{
+ "centre": "Mill Hill (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.6103,
+  "lon": -0.24698
+ },
+ "address_checked": "2026-12-21",
+ "address": "Mill Hill Driving Test Centre, Unit 9, Grannard Business Centre, Bunns Lane, Mill Hill, London NW7 2DQ",
+ "address_note": "Settled on Bunns Lane. DVSA's position (content/centres/test-centres.json, 8,688 tests, NW7 2DQ) is on Bunns Lane; routepov.com gives Unit 9, Grannard Business Centre, Bunns Lane, and all 32 of its recorded traces use Bunns Lane; drivingtesttips.biz's route list starts every route on Bunns Lane. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/mill-hill (2026-12-21)",
+  "drivingtesttips.biz/mill-hill-driving-test-routes.html (2026-12-21)",
+  "testprep.uk/driving-practical-test/mill-hill-test-routes (2026-12-21: map links only, no road names)"
+ ],
+ "not_used": [
+  "testprep.uk: map links only",
+  "intensivelessons.co.uk, passmefast.co.uk, myfourwheels.co.uk: templates",
+  "blogspot instructor pages (2011, 2012): older than the evidence window",
+  "squarespace: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/mill-hill",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bunn's Lane",
+    "Watford Way",
+    "Watling Avenue",
+    "Page Street",
+    "Station Road",
+    "Burnt Oak Broadway",
+    "The Broadway",
+    "Deansbrook Road"
+   ],
+   "note": "32 GPS traces of real tests. Roads used most: Bunn's Lane 32 of 32, Watford Way 22, Watling Avenue 16, Page Street and Station Road 15, Burnt Oak Broadway and The Broadway 14, Deansbrook Road 13."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (route list, Mill Hill)",
+   "url": "https://www.drivingtesttips.biz/mill-hill-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Bunn's Lane",
+    "Lyndhurst Avenue",
+    "Deansbrook Road",
+    "Deans Lane",
+    "Hale Lane",
+    "Edgware Way"
+   ],
+   "note": "3 written routes, leaving and returning by Bunns Lane and the Lyndhurst Avenue mini-roundabout. Read for road and junction names only."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bunn's Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.611737,
+    "lon": -0.24915
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Deansbrook Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.61012,
+    "lon": -0.253301
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Watford Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.611342,
+    "lon": -0.24131
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 51.614756,
+    "lon": -0.246908
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.61322,
+    "lon": -0.248383
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Page Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.606707,
+    "lon": -0.23425
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Watling Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.605808,
+    "lon": -0.255659
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lyndhurst Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.61048,
+    "lon": -0.249801
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hale Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.614315,
+    "lon": -0.251768
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bunn's Lane at Lyndhurst Avenue (mini-roundabout)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.611126,
+    "lon": -0.248658
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Every written route uses it."
+  },
+  {
+   "name": "The Broadway signal crossings",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.614154,
+    "lon": -0.248644
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on The Broadway, traced."
+  },
+  {
+   "name": "The Broadway north signal crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.615393,
+    "lon": -0.245403
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on The Broadway, traced."
+  }
+ ],
+ "unmatched": [
+  "Burnt Oak Broadway",
+  "Deans Lane",
+  "Edgware Way"
+ ],
+ "summary": "Confirmed: 2 roads (Bunn's Lane, Deansbrook Road) and 1 junction (the Lyndhurst Avenue mini-roundabout), from routepov.com's 32 recorded traces and drivingtesttips.biz's written routes; likely: 7 roads and 2 crossings. A second route west by Lyndhurst Avenue and Deansbrook Road looks possible."
+}
