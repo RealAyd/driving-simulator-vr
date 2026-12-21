@@ -1,0 +1,122 @@
+{
+ "centre": "Cambridge (Brookmount Court)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.23328,
+  "lon": 0.13612
+ },
+ "address_checked": "2026-12-21",
+ "address": "Cambridge (Brookmount Court) Driving Test Centre, Units A and B Brookmount Court, Kirkwood Road, Cambridge CB4 2QH",
+ "address_note": "Settled on Kirkwood Road. DVSA's position (content/centres/test-centres.json, 13,610 tests) is on Kirkwood Road; routepov.com gives Units A and B Brookmount Court, Kirkwood Road, and all 15 of its recorded traces start there. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/cambridge-brookmount-court (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/cambridge-brookmount-court",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Kings Hedges Road",
+    "Kirkwood Road",
+    "Milton Road",
+    "Cambridge Road",
+    "Histon Road",
+    "Lovell Road",
+    "Milton Interchange",
+    "Chesterton Road"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Kings Hedges Road, Kirkwood Road and Milton Road 15 of 15, Cambridge Road 12, Histon Road, Lovell Road and Milton Interchange 9, Chesterton Road 8."
+  }
+ ],
+ "places": [
+  {
+   "name": "Kirkwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.232876,
+    "lon": 0.135823
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 15 traces."
+  },
+  {
+   "name": "Kings Hedges Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.230433,
+    "lon": 0.141001
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Milton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.228771,
+    "lon": 0.147307
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lovell Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.230325,
+    "lon": 0.143098
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kirkwood Road at Kings Hedges Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.233352,
+    "lon": 0.136498
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the centre's road meets a traced road."
+  },
+  {
+   "name": "Kings Hedges Road and Milton Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 52.227441,
+    "lon": 0.145459
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Cambridge Road",
+  "Histon Road",
+  "Milton Interchange",
+  "Chesterton Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 2 junctions where they meet. Nothing confirmed."
+}
