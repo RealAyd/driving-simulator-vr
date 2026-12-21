@@ -9,7 +9,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 1 | East Kilbride | 1 | 2 | 2451 | |
 | 2 | Paisley | 1 | 1 | 5777 | |
 | 3 | Greenock | 1 | 1 | 2036 | |
-| 4 | Dudley | 0 | 1 | 11354 | |
+| 4 | Dudley | 0 | 1 | 11354 | unlisted: route 1 built (`dudley-1`), drive 5 of 6: in traffic pattern 14 a background car meets the scripted oncoming car where Second Avenue's one-way pair rejoins by the test centre's arm (content/packs/dudley/ROUTES.md) |
 | 5 | Watford | 0 | 1 | 10896 | |
 | 6 | Plymouth | 0 | 1 | 9867 | |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
