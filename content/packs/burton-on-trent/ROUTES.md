@@ -1,6 +1,6 @@
 # Burton on Trent decision routes
 
-Two "Decisions only" practice routes from the Burton on Trent test centre, Wellington Park, Burton on Trent
+Three "Decisions only" practice routes from the Burton on Trent test centre, Wellington Park, Burton on Trent
 DE14 2TG (gov.uk's Find a driving test centre, searched for DE14 2TG on 14 December 2026: car, motorcycle module 1
 and 2, ADI part 2 and 3 tests). A requested centre (Premium), built on 14 December 2026 to the owner's review standard
 (`../OWNER_REVIEW_STANDARD.md`), from OpenStreetMap data and the published evidence in
@@ -179,6 +179,60 @@ junctions (the bar is 2; challenge 3 counts by its instruction, given leaving th
 2026): 6 of 6 passed: the authoring rules; the planned way clear of parked cars; driven with the right answers to a
 pass, each pause as depicted, nothing hit, never off the road; with background traffic, patterns 4 and 14; and with
 Skip ahead. `npx vitest run tests/unit/decision.test.ts` passes.
+
+## Route 3: Anglesey Road and Branston Road (`burton-on-trent-3`, 7.3 km)
+
+Built on 21 December 2026 (routes 3 and 4, the owner's decision of 11 December 2026). Every route leaves and comes back
+by Wellington Park and the test centre crossroads: the Wellington Park roundabout's other arm, Maple Way, leads only
+into a closed estate. Route 3 turns right at the crossroads, as route 1 does, but goes on up Wellington Road to the
+Shobnall Road roundabout and east into the streets between Anglesey Road and Branston Road (s1's Branston Road, 5 of 6
+recorded tests), comes back along Wellington Road from the north-east, and turns **left** into Wellington Park, which
+neither other route does. Route map: `content/sources/pass2/burton-on-trent/burton-on-trent-route-3.png`.
+
+| # | Challenge | Where | What it tests | Evidence |
+|---|---|---|---|---|
+| 1 | Leaving the test centre, roundabout (third exit) | The centre's way at the Wellington Park roundabout (52.794226, -1.658379) | Nothing coming round: signal right in, left past Maple Way, go without stopping | Wellington Park roundabout (likely) |
+| 2 | Roundabout, right (third exit) | Wellington Road at the Shobnall Road and Wellington Street roundabout, on to Shobnall Road east (52.804610, -1.648843) | The way clear: right lane, signal right, look right, go | The roundabout (likely); Wellington Road and Shobnall Road (confirmed) |
+| 3 | Turning left into a side road | Anglesey Road, left into All Saints Road (52.796111, -1.649061) | Someone walking along the footway across its mouth: give way, then turn | Map only |
+| 4 | Emerging right | The end of All Saints Road on to Branston Road (52.793633, -1.641825) | A blue car coming from the right: give way, look both ways, go | Branston Road (s1, 5 of 6) |
+| 5 | Right turn across oncoming traffic | Branston Road, right into Anglesey Road (52.791279, -1.643890) | A green car coming up from Burton Road: wait, then turn | Branston Road (s1) |
+| 6 | Pulling up on the left | Anglesey Road, north-west of Branston Road (52.793235, -1.647094) | Choosing the place | Map only |
+| 7 | Moving off | Anglesey Road | A cyclist coming past from behind | Map only |
+| 8 | Traffic lights, left turn | Wellington Road at the test centre crossroads, left into Wellington Park (52.795439, -1.660752) | Red: stop at the line; on green, look, turn | Test centre crossroads (confirmed) |
+
+**What routes 1 and 2 do there.** Route 1: right at the crossroads, Wellington Road north-east, *left* at the Shobnall
+Road roundabout on to Shobnall Road west, Parkway, back from the south-west and right into Wellington Park. Route 2:
+left at the crossroads, south to Branston, back from the south-west and right into Wellington Park. So:
+- **The Wellington Park roundabout** (all routes): route 1 gives way to a white car, route 2 to a cyclist; route 3 meets
+  the way clear and goes without stopping.
+- **The crossroads going out**: as route 1 (right), driven, not a challenge. **Coming back**: route 3 alone comes from
+  the north-east and turns left into Wellington Park (8), on a red light.
+- **Wellington Road north-east of the crossroads**: route 1's way out too; route 3 drives it both ways.
+- **The Shobnall Road roundabout**: route 1 takes the first exit (Shobnall Road west); route 3 the third (2), and on
+  the way back comes into it from Shobnall Road east and leaves by Wellington Road, with no challenge.
+- Everything else is route 3's alone: Shobnall Road east, Anglesey Road, All Saints Road and Branston Road.
+
+### The checker (`node tools/centres/check_route.mjs burton-on-trent-3`)
+
+7.3 km, 54% on confirmed or likely roads (Wellington Road 2.57 km, Shobnall Road 0.69, Wellington Park 0.39, the
+centre's way 0.23; Branston Road, 0.29 km here, is s1's but not in the evidence file's places, so it is not counted),
+3 of 8 at known junctions (the Wellington Park roundabout, the Shobnall Road roundabout and the crossroads), spacing
+met; one note: no mini-roundabout, emerging left or crossing (route 2 has a mini-roundabout and a crossing at the First
+Avenue lights).
+
+- **Length.** 7.3 km, the longest Burton route: Wellington Road is the only way between the centre and the streets
+  east of it, so it is driven out and back (2.6 km of the 7.3).
+- **The two roundabouts are clear** (1, 2): a car scripted round them could not be timed to the car's arrival with
+  traffic about.
+- **The pull-up** is on Anglesey Road, 300 m north-west of Branston Road, 0.5 m in to the kerb.
+- **Lines moved** (shifts): the way off and back on to the Wellington Park roundabout, as routes 1 and 2.
+
+### Drive tests
+
+`CENTRE=burton-on-trent ROUTES=burton-on-trent-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`:
+6 of 6 passed (21 December, 1307 s): the authoring rules; the planned way clear of parked cars; driven with the
+right answers to a pass, each pause as depicted, nothing hit, never off the road; with background traffic, patterns 4
+and 14; and with Skip ahead.
 
 ## To confirm on site
 

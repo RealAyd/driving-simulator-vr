@@ -99,3 +99,22 @@ Left for the main session (shared files): the centre's buttons in `sim/index.htm
 `src/decision/routeEvidence.json`, `public/integrations/centre-routes.json` and then
 `public/integrations/centre-roads/burton-on-trent.json` (`tools/centres/centre_roads.py` only writes centres listed in
 centre-routes.json), `public/centres/index.json`, `content/centres/REQUESTED_QUEUE.md`.
+
+## Route 3 (21 December 2026)
+
+```
+python3 -I tools/centres/fetch_osm.py b3.osm 52.796274 -1.648837 1000 5
+python3 -I tools/centres/patch_osm.py b3.osm patches3.json b3.osm   # osm-patches.json less the one way outside it (24385097)
+node tools/scenes/build_scene.mjs burton-on-trent-route-3 "Burton on Trent" 52.796274 -1.648837 1010 b3.osm 52.795214,-1.656551 52.795331,-1.656834 922005199,877420556,506394789,241826864,728094971
+```
+
+The scene is 2.02 km square, centred 560 m east of the centre. Route map:
+`content/sources/pass2/burton-on-trent/burton-on-trent-route-3.png`. The road users' paths are lane paths from the
+roads' centrelines (`tools/scenes/lane_path.py`).
+
+| Found | Fix |
+|---|---|
+| The Wellington Park roundabout's south arm (Maple Way) leads only into a closed estate: no way east from the centre but the crossroads | The route goes out and back by the crossroads |
+| Built at 1000 m, the scene parked a car on Wellington Park just off the roundabout, which the car clipped on the way out (routes 1 and 2's scenes have none there) | Built at 1010 m: parked cars are placed by one deterministic sequence over the scene's roads, and the slightly larger scene places none there |
+| The line touched the street name post and the splitter bollard at the Wellington Park roundabout | Routes 1 and 2's shifts there, in this scene's coordinates |
+
