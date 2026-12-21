@@ -19,7 +19,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | blocked: no published evidence for the new site (B73 5UB, no tests recorded yet): routepov.com has no traces, and the YouTube "Sutton Coldfield" route videos (2022 to 2023) predate it and name no roads in their titles; a route would be map-only, below the evidence bar (the owner decides) |
 | 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | blocked: the planner loops 1 to 2 km round the Barlow Moor Road and Princess Road lights instead of turning through them, so no loop from the test centre reaches the known roads |
 | 13 | Pinner (London) | 0 | 0 | 14672 | |
-| 14 | Featherstone | 0 | 0 | 14070 | |
+| 14 | Featherstone | 0 | 0 | 14070 | unlisted: route 1 built (`featherstone-1`), drive 1 of 6: roundabout lane path (the planned lane round the unnamed roundabout where Cromwell Road crosses Legs Lane cuts outside the ring, so the car hits the splitter bollard and the pavement) (content/packs/featherstone/ROUTES.md) |
 | 15 | Mitcham (London) | 0 | 0 | 13825 | |
 | 16 | Cambridge (Brookmount Court) | 0 | 0 | 13610 | |
 | 17 | Chingford (London) | 0 | 0 | 13235 | |

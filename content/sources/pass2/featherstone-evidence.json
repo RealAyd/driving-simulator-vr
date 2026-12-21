@@ -1,0 +1,138 @@
+{
+ "centre": "Featherstone",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.64055,
+  "lon": -2.11383
+ },
+ "address_checked": "2026-12-21",
+ "address": "Featherstone Driving Test Centre, Cat and Kittens Lane, Featherstone, Wolverhampton WV10 7JD",
+ "address_note": "Settled on Cat and Kittens Lane. DVSA's postcode (content/centres/test-centres.json, 14,070 tests) is WV10 7JD; routepov.com gives Cat and Kittens Lane, and 12 of its 19 recorded traces start there (the other 7 at plus codes beside it). The site's service roads are not joined to the road network in OpenStreetMap, so the drive starts on Cat and Kittens Lane by the site. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/featherstone (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/featherstone",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cat and Kittens Lane",
+    "Cannock Road",
+    "New Road",
+    "Paradise Lane",
+    "Legs Lane",
+    "Northycote Lane",
+    "Dark Lane",
+    "Hilton Lane"
+   ],
+   "note": "19 GPS traces of real tests. Roads used most: Cat and Kittens Lane 19 of 19, Cannock Road 17, New Road 16, Paradise Lane 15, Legs Lane and Northycote Lane 13, Dark Lane and Hilton Lane 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cat and Kittens Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.640084,
+    "lon": -2.114551,
+    "osm": "way/36745420"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 19 traces."
+  },
+  {
+   "name": "Cat and Kittens Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.637387,
+    "lon": -2.113236,
+    "osm": "way/645715027"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cat and Kittens Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.635207,
+    "lon": -2.111469,
+    "osm": "way/86499503"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Legs Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.629204,
+    "lon": -2.111462
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Northycote Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.631181,
+    "lon": -2.10896
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Northycote Lane and Legs Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.628782,
+    "lon": -2.10899
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cat and Kittens Lane, Northycote Lane and Greenfield Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.634361,
+    "lon": -2.110574
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Cannock Road",
+  "New Road",
+  "Paradise Lane",
+  "Dark Lane",
+  "Hilton Lane"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 19 recorded traces) and 2 junctions where they meet. Nothing confirmed. Route 1 uses three of them (Cat and Kittens Lane, Northycote Lane, Legs Lane) and an estate loop west of Legs Lane that is not on the traces."
+}
