@@ -279,6 +279,78 @@ December). Earlier runs failed: the car's centre crossed the pavement turning in
 the shift), and with Skip ahead the cyclist of the move-off was 10 m past its point before the car had stood still at
 the kerb (it is now set going 2 s after the car reaches the kerb).
 
+## Route 4: Meadowcroft and Weedon Road (scene `aylesbury-route-4`, 5.2 km)
+
+Built 21 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out of the business park, right on to Smeaton Close, right out of
+its arm on to Brunel Road, right at the Rabans Lane mini-roundabout, Rabans Lane north-east, right at the Bicester Road
+mini-roundabout, Bicester Road east, the first exit at the Meadowcroft roundabout, Meadowcroft north-east, straight
+ahead at the Brunswick Close mini-roundabout, Meadowcroft east (pulling up and moving off), right on to Weedon Road,
+Weedon Road south-west over the signal crossing, Haydon Road, the third exit at the Haydon Road roundabout, Bicester
+Road west, left at the Griffin Lane mini-roundabout, Griffin Lane south-west, the second exit at the Griffin Lane
+roundabout, Coldharbour Way west through the Trenchard Street and Brunel Road roundabouts, Brunel Road north-west, right
+into Smeaton Close's arm and back to the business park. Departure and return as routes 1 to 3.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Roundabout, left turn (first exit) | Bicester Road at the Meadowcroft roundabout, on to Meadowcroft (51.825255, -0.835986) | A green car coming round from Bicester Road east, on the right, into Meadowcroft | Mirrors, signal left; look right, give way; look right again, go | Bicester Road (s1, s2) |
+| 2 | Mini-roundabout, straight ahead | Meadowcroft at the Brunswick Close mini-roundabout (51.828468, -0.832094) | A blue car coming along Meadowcroft from the right, round into Brunswick Close | Interior mirror, no signal; look right, give way; look right again, go | |
+| 3 | Pulling up on the left | Meadowcroft, between Berryfield Road and St. Peter's Avenue (51.829498, -0.826254) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | |
+| 4 | Moving off | Meadowcroft, from the kerb | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | |
+| 5 | Pedestrian crossing at the traffic lights | Weedon Road, the signal crossing south-west of Meadowcroft (51.826042, -0.821941) | Red; a pedestrian crossing from the car's left | Interior mirror, slow down; wait; on green, check both ways, go | Weedon Road 16/21 (s1) |
+| 6 | Roundabout, right turn (third exit) | Haydon Road at the Haydon Road roundabout, on to Bicester Road west (51.823070, -0.825379) | A red car coming round from Bicester Road west, on the right, off down Gatehouse Road | Mirrors, signal right; look right, give way; look right again, go | s2 names it (video chapter 1:33) |
+| 7 | Mini-roundabout, left turn | Bicester Road at the Griffin Lane mini-roundabout, into Griffin Lane (51.823532, -0.828564) | A white van coming along Bicester Road towards the car, round into Griffin Lane | Mirrors, signal left; look right, give way; look right again, go | Bicester Road (s1, s2) |
+| 8 | Roundabout, ahead (second exit) | Griffin Lane at the Griffin Lane roundabout, on to Coldharbour Way west (51.818593, -0.835062) | A black car coming round from Coldharbour Way west, on the right, off south | Interior mirror, no signal; look right, give way; look right again, go | s2 names it (video chapter 2:24) |
+
+New examiner sentence: "At the mini-roundabout, go straight ahead, please." (already in the app's list from other
+centres; its voice clip is not yet recorded: `node tools/voice/make_voice.mjs`, with the other new sentences).
+
+**Different from routes 1 to 3**: east, by Meadowcroft east of Brunswick Close and Weedon Road (16 of 21 recorded tests,
+s1), which no other route drives, and Haydon Road into its roundabout. Shared: the start and finish; Brunel Road and
+Rabans Lane out (route 1's way, its challenges driven through here); Bicester Road to the Meadowcroft roundabout (route
+1, no decision there); Meadowcroft from the roundabout to Brunswick Close (route 3 drives it the other way); Griffin Lane
+and Coldharbour Way back (route 1's way back: route 1 takes the Griffin Lane roundabout with no decision and has its
+decision at the Brunel Road roundabout; here the decision is at the Griffin Lane roundabout). **The mix**: roundabouts
+(1, 6, 8), mini-roundabouts (2, 7), a pedestrian crossing at lights (5) and the pull-up and move-off (3, 4). Not on route
+4: emerging left or right and a right turn across traffic (routes 1 to 3 have them).
+
+**Known junctions** (2 of 8, by the checker): the Haydon Road roundabout (6) and the Griffin Lane roundabout (8).
+**Overlap**: 69% of 5.2 km on confirmed or likely roads (Griffin Lane 0.74 km, Rabans Lane 0.59, Coldharbour Way 0.53,
+Bicester Road 0.53, Weedon Road 0.44, Brunel Road 0.38, Smeaton Close 0.30). Not named by any source: Meadowcroft (1.47
+km) and the service way. Map: `content/sources/pass2/aylesbury/aylesbury-route-4.png`.
+
+### Checker
+
+`node tools/centres/check_route.mjs aylesbury-4`: passes (5.2 km, 69% on confirmed or likely roads, 2 of 8 at known
+junctions, spacing met); not in the mix: emerging left and right and a right turn across traffic, as above.
+
+### Choices
+
+- **Why this loop.** Weedon Road is the most-used road on the recorded tests (16 of 21, s1) that no route had; it is
+  reached by Meadowcroft and comes back into s2's Haydon Road roundabout, and Griffin Lane and s2's Griffin Lane
+  roundabout bring the car back to Coldharbour Way.
+- **The crossing, not the Meadowcroft junction.** Meadowcroft meets Weedon Road 120 m before the signal crossing, too
+  close for both (rule 3's spacing): the crossing is the challenge, the right turn on to Weedon Road is driven.
+- **The exits.** The Meadowcroft roundabout from Bicester Road west: Meadowcroft first. The Haydon Road roundabout from
+  Haydon Road: Bicester Road east first, Gatehouse Road second, Bicester Road west third. The Griffin Lane roundabout
+  from Griffin Lane: Coldharbour Way south first, Coldharbour Way west second.
+- **The pull-up** is on Meadowcroft 87 m past Berryfield Road and 80 m before St. Peter's Avenue.
+- **The van at the Griffin Lane mini-roundabout** comes from Bicester Road west, ahead of the car, and turns right round
+  the mini-roundabout into Griffin Lane: on the mini-roundabout first and from the car's right as it goes round, it has
+  priority over the car turning left into the same road.
+
+### Found on the map
+
+- **The blue car** at the Brunswick Close mini-roundabout stops at the corner of Brunswick Close and Jackson Road: on into
+  Jackson Road, its way passed the cars parked there.
+- **The line** is pulled in to the kerb on Meadowcroft for the pull-up and kept 0.8 m off the near corner into the
+  service way at the end (as route 3).
+
+### Drives
+
+`ROUTES=aylesbury-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: all 6 pass (21
+December). An earlier run failed on the blue car's way past the parked cars on Jackson Road and on the corner into the
+service way, fixed as above.
+
 ## Examiner sentences
 
 Every instruction on both routes is already said on other routes: no new voice clips are needed. Route 1: "When you're

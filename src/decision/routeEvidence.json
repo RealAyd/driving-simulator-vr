@@ -1121,6 +1121,14 @@
    "rabans-mini"
   ]
  },
+ "aylesbury-4": {
+  "share": 0.69,
+  "known": 2,
+  "challenges": [
+   "haydon-roundabout",
+   "griffin-roundabout"
+  ]
+ },
  "farnborough-1": {
   "share": 0.96,
   "known": 4,

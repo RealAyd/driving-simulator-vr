@@ -110,6 +110,17 @@ node tools/scenes/build_scene.mjs aylesbury-route-3 "Aylesbury" 51.825407 -0.838
 Each road user's way is planned on the scene's roads by the route planner, in its left lane (the cyclist moved out round
 the car pulled up at the kerb). Checks and drives in `ROUTES.md`, route 3.
 
+## Route 4
+
+Built 21 December 2026, from the same download as route 3, with a scene round the loop:
+
+```
+node tools/scenes/build_scene.mjs aylesbury-route-4 "Aylesbury" 51.824059 -0.835133 1080 ay.osm 51.822141,-0.842943 51.822303,-0.842675 4626394,4626395
+```
+
+Road users planned on the scene's roads, the cyclist the car's own line moved out round it, the pedestrian walking the
+crossing on Weedon Road. Checks and drives in `ROUTES.md`, route 4.
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), the bays and the way out
