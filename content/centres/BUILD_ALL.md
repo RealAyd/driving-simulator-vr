@@ -23,7 +23,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 15 | Mitcham (London) | 0 | 0 | 13825 | unlisted: route 1 built (`mitcham-london-1`), right-answers drive fails: roundabout lane path (the first exit at the Haling Park Road roundabout is planned over the splitter islands; the car hits the bollards), a red light crossed at Purley Way and Edgehill Road, a wheel on the pavement turning on to Purley Way; the centre position is in doubt (DVSA by Mitcham Common, every trace from 101 Waddon Way, Croydon) (content/packs/mitcham-london/ROUTES.md) |
 | 16 | Cambridge (Brookmount Court) | 0 | 0 | 13610 | unlisted: route 1 built (`cambridge-brookmount-court-1`), right-answers drive passes every pause but: roundabout lane path (the small roundabout inside Cambridge Science Park: the car hits the entry splitter bollard), a wheel on the pavement turning from Kings Hedges Road on to Milton Road, and only 1 of 8 challenges at known junctions (content/packs/cambridge-brookmount-court/ROUTES.md) |
 | 17 | Chingford (London) | 0 | 0 | 13235 | built: route 1 (`chingford-london-1`), drive 6 of 6 |
-| 18 | Horsforth | 0 | 0 | 11935 | |
+| 18 | Horsforth | 0 | 0 | 11935 | built: route 1 (`horsforth-1`), drive 6 of 6 |
 | 19 | Bolton (Manchester) | 0 | 0 | 11879 | built: route 1 (`bolton-manchester-1`), drive 6 of 6 |
 | 20 | Nottingham (Colwick) | 0 | 0 | 11849 | |
 | 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | |
