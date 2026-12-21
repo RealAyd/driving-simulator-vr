@@ -96,6 +96,14 @@ and cut to length. Things to know here:
 | Route 2, with traffic (pattern 14): a car standing by the Keen Close roundabout touched the car going by | Coldharbour Way through the Keen Close roundabout kept clear until the pull-up (challenge 2's `quiet` and `quietUntil`) |
 | Route 2, with traffic (pattern 14): coming back, a bus and the car each waited for the other for 46 s west of the Griffin Lane roundabout | Coldharbour Way from there to the Trenchard Street roundabout kept clear until the last direction (the Griffin Lane roundabout challenge's `quiet` and `quietUntil`) |
 | Route 2, with traffic (pattern 4): a car went into the dead end of Smeaton Close and stood in the car's way 46 m from the end | The arm and Smeaton Close kept clear to the end (challenge 8's `quiet` and `quietUntil`) |
+| Route 3 (first build): 48% on the evidence's roads, by Edison Road and Bessemer Crescent alone | Out by Smeaton Close's main stretch and the Trenchard Street roundabout instead of the arm: 58% |
+| Route 3 (first build): coming back through the Trenchard Street roundabout into Smeaton Close, the car clipped the island's bollard and parked cars | The route comes back by the Brunel Road roundabout and the arm, as routes 1 and 2 do |
+| Route 3: the line touched the bollard at the Trenchard Street entry, the kerb at the Bessemer Crescent and Edison Road corner, on Arncott Way's bend and at the corner into the service way | The line moved 0.6 to 0.8 m off each (shifts) |
+| Route 3 (first build): the pull-up in the industrial estate, with cars parked on both sides; the cyclist's way out round the car went through them | The pull-up moved to Brunel Road |
+| Route 3, with traffic (pattern 4): on Arncott Way's bend by Hampstead Close a car and the car each waited for the other for 70 s | The bend kept clear until past it (challenge 7's `quiet` and `quietUntil`) |
+| Route 3, with traffic (pattern 14, and with Skip ahead): on Arncott Way west of the Coldharbour Way roundabout, cars edged past the car standing there with 0.1 to 0.16 m to spare | Arncott Way kept clear from the move-off to the Chelsea Road turn (challenge 6's `quiet` and `quietUntil`) |
+| Route 3, with traffic (pattern 14): a car on the Trenchard Street roundabout as the car reached its line | The roundabout kept clear from the start (challenge 1's `quiet` and `quietUntil`) |
+| Route 3, with Skip ahead: a car crossing Rabans Close met the white van turning into it, long after the emerging turn | The van's path ends 25 m into Rabans Close |
 
 ## Still to do
 
