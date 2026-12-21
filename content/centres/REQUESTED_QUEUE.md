@@ -36,6 +36,7 @@ Later on 19 December: Uxbridge (London), a Premium request (routes 1 and 2).
 Evening of 19 December: "Aberdeen", a Premium request. It could be either car test centre; the owner's decision: build both, Aberdeen South (Cove), the busier, with routes 1 and 2, and Aberdeen North with route 1.
 Added 20 December: Leicester (Cannock Street), a free request (queued, not built: Premium only for now). Leicester (Wigston) now has 2 Premium requests (built; routes 3 and 4 in progress).
 Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owner's decision: build Atherton (Manchester), the nearest (8 km), routes 1 and 2.
+21 December: East Kilbride asked for again, now a Premium request (2 requests, 1 Premium); Paisley and Greenock added (Premium); Bradford (Heaton) added (a free request: queued, not built). Route 1 first for each Premium centre.
 
 | # | Centre | Requests | Premium | Pass 1 score | Tests a year | Status |
 |---|---|---|---|---|---|---|
@@ -72,7 +73,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 31 | Dudley | 1 | 0 | – | 11354 | queued (requested 13 December) |
 | 32 | Reading | 1 | 0 | – | 6877 | queued (requested 13 December) |
 | 33 | Oxford (Cowley) | 1 | 0 | – | 6449 | queued (requested 12 December) |
-| 34 | East Kilbride | 1 | 0 | – | 2451 | queued (requested 13 December) |
+| 34 | East Kilbride | 2 | 1 | 5 | 2451 | built (21 December 2026); Premium, route 1 |
 | 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
 | 36 | Birmingham (Kingstanding) | 1 | 1 | 3 | 17909 | built (17 December 2026), route 1; Premium, route 2 later |
 | 37 | Huddersfield | 1 | 1 | 3.5 | 9223 | built (18 December 2026), routes 1 and 2 (Premium) |
@@ -82,6 +83,9 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 41 | Aberdeen South (Cove) | 1 | 1 | 8 | 4807 | built (20 December); Premium ("Aberdeen"), routes 1 and 2 |
 | 42 | Leicester (Cannock Street) | 1 | 0 | 6 | 11638 | queued (requested 20 December) |
 | 43 | Atherton (Manchester) | 1 | 1 | – | 7690 | building (20 December); Premium ("Wigan"), routes 1 and 2 |
+| 44 | Paisley | 1 | 1 | 5.5 | 5777 | built (21 December 2026); Premium, route 1, not offered yet (drive 2/6, ROUTES.md) |
+| 45 | Greenock | 1 | 1 | 4 | 2036 | built (21 December 2026); Premium, route 1 |
+| 46 | Bradford (Heaton) | 1 | 0 | 4 | 7594 | queued (requested 21 December) |
 
 ## Added from Practical's list (5 December 2026), Premium requests first
 

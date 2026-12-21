@@ -1,0 +1,44 @@
+{
+ "centre": "Paisley",
+ "status": "ok",
+ "centre_position": {"lat": 55.84382, "lon": -4.4793},
+ "address_checked": "2026-12-21",
+ "address": "Paisley Driving Test Centre, West Avenue, St James Business Centre (Linwood Industrial Estate), Paisley PA1 2FB",
+ "address_note": "Settled on West Avenue, by DVSA's postcode and position in content/centres/test-centres.json (PA1 2FB): OpenStreetMap puts that position on West Avenue, in the St James Business Centre off Linwood Road, beside a building whose way in leaves West Avenue. The two centre pages read give the older address, St James Business Centre, Linwood Road, PA3 3AT (pass 1 found a note that it closed from 7 May 2024): the same business park, so its roads stay the same. gov.uk's centre finder could not be reached from this machine (to recheck there).",
+ "searches": [
+  "pass 1: \"Paisley driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)",
+  "Paisley driving test centre West Avenue Linwood address (2026-12-21)"
+ ],
+ "not_used": [
+  {"url": "https://payhip.com/b/ZkY4S", "why": "paid route list: never used"},
+  {"url": "https://rhubarb-whale-39k8.squarespace.com/paisley-driving-test-routes", "why": "paid route list: never used"},
+  {"url": "https://intensivelessons.co.uk/driving-test-routes/Renfrewshire/Paisley", "why": "the same route list as s3, word for word: counted once"},
+  {"url": "https://www.veygo.com/driving-test-centres/paisley/", "why": "refused automated reading (403)"},
+  {"url": "https://drivingtestpass.pages.dev/centres/paisley", "why": "generated page with an address that matches no other source"},
+  {"url": "https://www.myfourwheels.co.uk/locations/paisley/mock-driving-test", "why": "template page; no roads"},
+  {"url": "https://drivingdata-uk.pages.dev/test-centres/paisley", "why": "pass rates only"}
+ ],
+ "sources": [
+  {"id": "s1", "kind": "centre-page", "author": "drivingtesttips.biz", "url": "https://www.drivingtesttips.biz/paisley-driving-test-centre.html", "published": "undated", "read_on": "2026-12-21", "first_hand": false, "before_centre_moved": true,
+   "names": ["Linwood Road"],
+   "note": "Gives the older address, St James Business Centre, Linwood Road: the same business park as the current site."},
+  {"id": "s2", "kind": "centre-page", "author": "intensivelessons.co.uk", "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Renfrewshire/Paisley", "published": "undated", "read_on": "2026-12-21", "first_hand": false, "before_centre_moved": true,
+   "names": ["Linwood Road"],
+   "note": "Gives the same older address on Linwood Road. A separate author from s1."},
+  {"id": "s3", "kind": "route-list", "author": "drivingtesttips.biz", "url": "https://www.drivingtesttips.biz/paisley-driving-test-routes.html", "published": "undated", "read_on": "2026-12-21", "first_hand": false, "before_centre_moved": true,
+   "names": ["Linwood Road", "Ferguslie", "Greenock Road", "Glenburn Road", "Braehead Road", "Corsebar Road", "Neilston Road"],
+   "note": "Five old routes from an earlier test centre in the town (Duke Street), counted only for roads further out: one runs Linwood Road west through three roundabouts to the A737 by-pass. Same author as s1."}
+ ],
+ "places": [
+  {"name": "Linwood Road (A761)", "kind": "road", "map": {"lat": 55.8452, "lon": -4.4772, "osm": "way/82730"}, "sources": ["s1", "s2", "s3"], "confidence": "confirmed",
+   "note": "The dual carriageway past the business park: the centre's way to everywhere. Named by both authors (s1 and s3 count once)."},
+  {"name": "Linwood Road roundabout at West Avenue and Pegasus Avenue", "kind": "roundabout", "map": {"lat": 55.84508, "lon": -4.47715}, "sources": ["s3"], "confidence": "likely",
+   "note": "One of the three roundabouts s3 drives along Linwood Road, our reading: every test leaves and returns through it."},
+  {"name": "Linwood Road roundabout at Burnbrae Drive and Saturn Avenue", "kind": "roundabout", "map": {"lat": 55.84351, "lon": -4.47378}, "sources": ["s3"], "confidence": "likely",
+   "note": "The next of the three roundabouts east along Linwood Road; our reading of s3."},
+  {"name": "Ferguslie Roundabout, Greenock Road", "kind": "road", "map": null, "sources": ["s3"], "confidence": "likely",
+   "note": "Further out, east and north of the business park: outside route 1's scene."}
+ ],
+ "unmatched": [],
+ "summary": "Confirmed: 1 road (Linwood Road). Likely: 2 roundabouts on Linwood Road and roads further out from an older route list (Ferguslie, Greenock Road). The free sources are thin and partly about an older site, so routes cannot reach half their length on named roads; as a Premium request the route is built anyway and the shortfall is noted in ROUTES.md. Names were matched on an OpenStreetMap download of the area (the OSM API) and Nominatim."
+}
