@@ -854,6 +854,14 @@
    "centre-left"
   ]
  },
+ "belvedere-london-3": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "heron-hill-mini"
+  ]
+ },
  "worksop-1": {
   "share": 0.87,
   "known": 4,

@@ -1,6 +1,6 @@
 # Belvedere decision routes
 
-Two "Decisions only" practice routes from the Belvedere (London) test centre at 33 Woolwich Road, Belvedere DA17 5EE
+Three "Decisions only" practice routes from the Belvedere (London) test centre at 33 Woolwich Road, Belvedere DA17 5EE
 (DVSA's centre data as quoted on passrates.uk, matched by drivingtesttips.biz, intensivelessons.co.uk and driveJohnson's;
 gov.uk's centre finder could not be opened from this machine: *to recheck on the gov.uk centre finder*). Two routes per
 centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data and the published
@@ -144,6 +144,76 @@ belvedere-london-2 (Belvedere: Bedonwell Road and Brook Street): 4.3 km
 
 (The checker types the last challenge "mini-roundabout" because it is within 35 m of the Woolwich Road
 mini-roundabout; it is a left turn into a side road with a pedestrian at its mouth.)
+
+## Route 3: Picardy Road and Lower Road (scene `belvedere-london-route-3`, 5.0 km)
+
+North-east, where routes 1 and 2 go west and south: along the service road and left on to Woolwich Road, left into
+Harold Avenue, Barnfield Road, Nuxley Road and Albert Road back to the Woolwich Road mini-roundabout, ahead into Heron
+Hill, Lessness Park, Orchard Road and Kentish Road, left on to Picardy Road and up it, right on to Lower Road, through
+the Picardy Manorway junction, right into Poplar Mount, Halt Robin Road west (pulling up and moving off), Upper Park
+Road, right on to Erith Road, left at the Picardy Road mini-roundabout into Nuxley Road, Albert Road and left into the
+service road. Route map: `content/sources/pass2/belvedere-london/belvedere-london-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, along the service road and left on to Woolwich Road (51.483879, 0.141522) | A white van coming along Woolwich Road from behind on the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 2 | Albert Road at the Woolwich Road mini-roundabout, second exit, ahead into Heron Hill (51.484057, 0.143264) | A red car coming along Woolwich Road from the right, through the mini-roundabout | Interior mirror, no signal; look right, give way; look right again, go |
+| 3 | Kentish Road, left on to Picardy Road (51.487283, 0.149875) | A silver car coming up Picardy Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 4 | Picardy Road, right on to Lower Road (51.490903, 0.151736) | A blue car coming along Lower Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 5 | Lower Road, right into Poplar Mount (51.490319, 0.159237) | A green car coming along Lower Road towards the car | Mirrors, signal right; wait; look, go |
+| 6 | Pull up on Halt Robin Road, east of Gideon Close (51.488900, 0.153763) | | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | A cyclist coming along Halt Robin Road from behind, past the car | Mirror and blind spot, wait; again, go |
+| 8 | Upper Park Road, right on to Erith Road (51.484498, 0.152976) | A black car coming along Erith Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+
+**The mix** (rule 4): a mini-roundabout (2), emerging left (1, 3) and right (4, 8), a right turn across oncoming traffic
+(5) and the pull-up and move-off pair (6, 7). Not on route 3: traffic lights, a roundabout and a pedestrian crossing;
+route 1 has all three.
+
+**Known junctions** (rule 3): 2 of 8 by the checker: the centre's way out (1) and the Woolwich Road mini-roundabout by
+Heron Hill (2), the lists' first junction on many routes, which routes 1 and 2 leave out. Met.
+
+**Overlap** (rule 3): 65% of 5.0 km on likely roads (Albert Road 0.59 km, Lower Road 0.54, Nuxley Road 0.50, Picardy
+Road 0.45, Erith Road 0.33, Harold Avenue 0.32, and Woolwich Road and Heron Hill). Not named by any source: Upper Park
+Road (0.48 km), Halt Robin Road (0.33 km), Barnfield Road, Lessness Park, Orchard Road, Kentish Road and Poplar Mount.
+
+**Different from routes 1 and 2** (the owner's rule on shared roads).
+- **The way out** (1) is the only one, as on routes 1 and 2; the road user differs (a van, where they have a car and a
+  cyclist).
+- **Picardy Road**: route 1 comes on to it from Abbey Crescent and drives it south; route 3 comes on to it from Kentish
+  Road (3) and drives it north to Lower Road.
+- **Erith Road, the Picardy Road mini-roundabout, Nuxley Road and Albert Road** at the end: route 2 comes the same way
+  (its challenges 7 and 8 are the mini-roundabout and the turn into the service road); route 3 drives them with no
+  decision and turns on to Erith Road from Upper Park Road (8), where route 2 comes from Brook Street.
+- **Albert Road and the Woolwich Road mini-roundabout**: route 3 alone goes ahead at the mini-roundabout (2), which
+  neither other route uses.
+- Everything else is route 3's alone: Harold Avenue, Barnfield Road, Heron Hill's south end, Lessness Park, Orchard Road,
+  Kentish Road, Lower Road, Poplar Mount, Halt Robin Road and Upper Park Road.
+
+## Route 3: checker
+
+`node tools/centres/check_route.mjs belvedere-london-3`: 5.0 km, 65% on likely roads, 2 of 8 at known junctions,
+spacing met; one note: no lights, roundabout or crossing (route 1 has them).
+
+## Route 3: choices
+
+- **Why this route.** North-east of the centre (Picardy Road north, Lower Road, Halt Robin Road) is the area routes 1
+  and 2 leave alone; route 1's notes name Lower Road for another route.
+- **The way round to the mini-roundabout.** The service road is one-way west, so the car can only reach the Woolwich Road
+  mini-roundabout and Heron Hill by going round: Harold Avenue, Barnfield Road, Nuxley Road and Albert Road, the lists'
+  way in. North of Woolwich Road west of the centre, Gloucester Road and Court Avenue lead nowhere useful.
+- **The Picardy Manorway junction** (Lower Road's small one-way loop round Picardy Manorway's end) is driven through,
+  not a challenge: Poplar Mount is 250 m beyond it, and the right turn there is the decision.
+- **The pull-up** is on Halt Robin Road 45 m east of Gideon Close, short of the cars parked on the far side further
+  east, which leave the cyclist no room to come out round the car (the first choice, 130 m further east, failed the
+  parked-car check for that reason).
+- **Lines moved** (shifts): 0.8 m right at the corner from Harold Avenue into Barnfield Road, and 0.6 m left on Albert
+  Road just before the mini-roundabout (the line touched the pavement at both); 0.5 m to the kerb at the pull-up.
+
+## Route 3: drives
+
+`CENTRE=belvedere-london ROUTES=belvedere-london-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`:
+6 of 6 passed (21 December, 337 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Found on the map
 

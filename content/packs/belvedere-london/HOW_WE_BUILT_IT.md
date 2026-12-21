@@ -146,3 +146,24 @@ down Picardy Road round the mini-roundabout into Nuxley Road; the cyclist on Bed
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's
 drive. Shared changes for the app (a button in `sim/index.html`, the sources in `public/legal/credits.html`) are listed
 in the build report.
+
+## Route 3 (21 December 2026)
+
+One download round the scene, with the fixes in `osm-patches.json` that fall inside it (the Albert Road link; the
+Knee Hill nodes are outside it, so `patch_osm.py` is run with that entry alone):
+
+```
+python3 -I tools/centres/fetch_osm.py b3.osm 51.487373 0.150293 800 5
+python3 -I tools/centres/patch_osm.py b3.osm albert-link-patch.json b3.osm
+node tools/scenes/build_scene.mjs belvedere-london-route-3 "Belvedere (London)" 51.487373 0.150293 800 b3.osm 51.483779,0.142937 51.483806,0.14236
+```
+
+The scene is 1.6 km square, centred 600 m north-east of the centre. Route map:
+`content/sources/pass2/belvedere-london/belvedere-london-route-3.png`.
+
+| Found | Fix |
+|---|---|
+| The planner stopped the road users' paths 80 m past their first junction (the van and the red car on Woolwich Road, the silver car on Picardy Road) | Their paths are lane paths taken from the roads' centrelines (`tools/scenes/lane_path.py`) |
+| The pull-up 130 m east of Gideon Close: the cyclist coming out round the car passed through cars parked on the far side | The pull-up moved west, short of them |
+| The line touched the pavement at the corner from Harold Avenue into Barnfield Road, and on Albert Road just before the mini-roundabout | Moved 0.8 m right and 0.6 m left (shifts) |
+
