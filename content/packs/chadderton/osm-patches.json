@@ -22,5 +22,13 @@
   "k": "highway",
   "v": "trunk_link",
   "why": "The M60 off-slip into the Broadgate roundabout (way 82291110, motorway_link, one way into the roundabout): scenes do not build motorways, so it is built as a trunk link to be seen and to bring traffic off the M60 into the roundabout from its south-west side, as on the road. It is an entry only: the exits from the roundabout (Broadgate north, Gateway Crescent, Broadgate to junction 21) are counted as on the road. No route drives it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1186540266,
+  "k": "name",
+  "v": "Foxdenton Lane",
+  "why": "The 16 m B6189 link across Broadway's central reservation from Eaves Lane to Foxdenton Lane (way 1186540266): unnamed on the map, so the planner (which takes no unnamed way under 40 m) went down Broadway's southbound carriageway and U-turned round the reservation instead of going straight across. Named as the road it joins (route 2's eaves-crossing, 'follow the road ahead')."
  }
 ]

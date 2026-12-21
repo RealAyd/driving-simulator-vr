@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Thompson Lane until there.)
   'eaves-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(654.1,237.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'eaves-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(534.8,-2.3)},lights:'red',when:{actor:'eaves-pedestrian',at:p(507.5,-10.6)},frame:{yaw:0,pitch:52,shift:-6},
+  'eaves-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(534.8,-2.3)},lights:'red',when:{actor:'eaves-pedestrian',at:p(513,-22.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Eaves Lane, the crossing at the Broadway lights just ahead, at red.'}},
   // (At the line: the buildings on the corner hide Grimshaw Lane to the right until there.)
   'bend-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-660,-704.7)},when:{actor:'bend-car',at:p(-690.6,-720)},frame:{yaw:-30,pitch:40,shift:-4},
@@ -69,8 +69,9 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'broadgate-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BROADGATE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},
-    // On the crossing on Eaves Lane at the Broadway lights, from the pavement on the car's left across to the far one.
-    {id:'eaves-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[507.6,-8.8],[507.5,-10.6],[507.3,-13.1],[507.1,-15.6],[507,-17.5]])},
+    // On the crossing across the mouth of Eaves Lane at the Broadway lights, from the island on the car's right across
+    // its lane to the island on its left.
+    {id:'eaves-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[514.2,-24.6],[513,-22.6],[511.4,-20],[509.8,-17.4],[508.8,-15.7]])},
     // Along Foxdenton Lane from behind the car at the kerb, past it, and on north-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'bend-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(BEND_CAR)},
@@ -290,15 +291,15 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down Eaves Lane, so they are on it as the car arrives, whatever held it up.)
       starts:[{actor:'eaves-pedestrian',at:p(573.8,36.6),delay:0}],
       // (The whole set held green but for the crossing's red: the crossing is mapped as part of the junction's set.)
-      lights:p(511.2,-14.1),lightsAll:true,
-      endAt:p(493.9,-3.1),
+      lights:p(515,-17.8),lightsAll:true,
+      endAt:p(493.3,-39.5),
       // The crossing, the approach to it, and the crossroads with Broadway past it.
-      quiet:[{x:508,z:-13,radius:18},{x:535,z:-3,radius:18},{x:482,z:-12,radius:20}],
+      quiet:[{x:511,z:-20,radius:18},{x:535,z:-3,radius:18},{x:496,z:-34,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(534.8,-2.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(515.3,-14.3)},lights:'red',when:{actor:'eaves-pedestrian',at:p(507.3,-13.1)},frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(518.7,-16.1)},lights:'red',when:{actor:'eaves-pedestrian',at:p(511.4,-20)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(515.3,-14.3)},lights:'red',when:{actor:'eaves-pedestrian',at:p(507,-17.5)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(518.7,-16.1)},lights:'red',when:{actor:'eaves-pedestrian',at:p(508.8,-15.7)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
