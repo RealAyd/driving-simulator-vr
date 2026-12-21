@@ -267,7 +267,7 @@ Map: `content/sources/pass2/grantham-somerby/grantham-somerby-route-4.png`.
 |---|---|---|---|---|---|
 | 1 | Traffic lights, ahead | Harrowby Road at the Sandon Road lights, on to Sandon Road (52.911952, -0.632968) | Red | Interior mirror, slow down, no signal; wait at the line; on green, look right into Beacon Lane and left, go | s1: the "Harrowby Road lights" (known) |
 | 2 | Emerging, right turn | The end of Signal Road, on to Harrowby Lane (52.919768, -0.628145) | A blue car coming along Harrowby Lane from the right | Mirrors, signal right; look right, give way; look right, left and right, go | Signal Road (s1), Harrowby Lane (s1, s5 17 of 26) |
-| 3 | Mini-roundabout, ahead | Harrowby Lane at the New Beacon Road mini-roundabout (52.919434, -0.623566) | A green car coming out of New Beacon Road on the right, turning right round the disc | Interior mirror, no signal; look right, give way; look right and left, go | s1: the "Harrowby Lane roundabout" (known) |
+| 3 | Mini-roundabout, ahead | Harrowby Lane at the New Beacon Road mini-roundabout (52.919434, -0.623566) | A green car coming out of New Beacon Road on the right, turning right round the disc | Interior mirror (left signal or none); look right, give way; look right and left, go | s1: the "Harrowby Lane roundabout" (known) |
 | 4 | Zebra crossing | Harrowby Lane, the zebra by Shelley Avenue (52.919753, -0.620060) | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go | Harrowby Lane (s1, s5) |
 | 5 | Pulling up on the left | Harrowby Lane (52.916391, -0.605756) | None close | Choose a place clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal | s1, s5 |
 | 6 | Moving off | Harrowby Lane, from the kerb (52.916391, -0.605756) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1, s5 |
@@ -276,7 +276,8 @@ Map: `content/sources/pass2/grantham-somerby/grantham-somerby-route-4.png`.
 
 **Exits as on the road.** The Sandon Road lights: Harrowby Road becomes Sandon Road straight ahead, Beacon Lane to the
 right. The New Beacon Road mini-roundabout has four arms (Harrowby Lane east and west, Uplands Drive, New Beacon Road):
-from Harrowby Lane west, Harrowby Lane east is straight ahead ("follow the road ahead"). The Somerby Roundabout has five
+from Harrowby Lane west, Harrowby Lane east is straight ahead ("follow the road ahead") and the first exit (no road
+leaves on the left first), so a left signal is right and no signal is accepted too. The Somerby Roundabout has five
 (the A52 north-east, Grantham Road (B1176), High Dike south, the Grantham Southern Relief Road, Somerby Hill): from the
 A52, Somerby Hill is the fourth exit ("that's to the right"). Harrowby Lane bends into High Dike with no junction in the
 map (the B6403 north of it is outside the map download): driven without a challenge.

@@ -381,10 +381,9 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'cannington-roundabout',
-      turn:'right',
-      title:'Roundabout, right turn',
-      where:'Linkway East at Cannington roundabout, third exit, on to Milverny Way',
-      instruction:'At the roundabout, take the third exit, please.',
+      title:'Roundabout, second exit',
+      where:'Linkway East at Cannington roundabout, second exit, ahead on to Milverny Way',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-62.3,496.4),
       // (Set going as the car comes down Linkway East, so it comes round as the car reaches the line.)
       starts:[{actor:'cannington-car',at:p(-140.1,547.6),delay:0}],
@@ -400,24 +399,25 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
-          neutral:['mirror-left'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the third exit',
-              message:'Signal right on the way in: your exit, on to Milverny Way, is past 12 o\'clock.'}},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know what is behind.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A left signal says you are leaving at the first exit: the drivers waiting there would pull out expecting it.'}},
+              message:'A left signal on the way in says you are leaving at the first exit, James Roby Way: the drivers waiting there would pull out expecting it. Signal left once you pass it.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are going on round past Milverny Way, the exit ahead: everyone round you would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Speeding up to make a gap means you cannot stop if a car comes round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right: the third exit is past 12 o\'clock.'
+          explain:'Interior mirror and no signal yet: Milverny Way, the second exit, is ahead, so signal left only once you pass James Roby Way.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
+          neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
@@ -448,10 +448,9 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'peasley-roundabout',
-      turn:'right',
-      title:'Roundabout, right turn',
-      where:'Linkway East at Peasley Cross roundabout, fourth exit, on to Parr Street',
-      instruction:'At the roundabout, take the fourth exit, please.',
+      title:'Roundabout, third exit',
+      where:'Linkway East at Peasley Cross roundabout, third exit, ahead on to Parr Street',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(96.2,210.8),
       // (Set going as the car comes up Linkway East, so it comes round as the car reaches the line.)
       starts:[{actor:'peasley-car',at:p(99.2,203.7),delay:0}],
@@ -468,24 +467,25 @@ export const ST_HELENS_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
-          neutral:['mirror-left'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the fourth exit',
-              message:'Signal right on the way in: your exit, on to Parr Street, is past 12 o\'clock.'}},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know what is behind.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A left signal says you are leaving at the first exit: the drivers waiting there would pull out expecting it.'}},
+              message:'A left signal on the way in says you are leaving at the first exit: the drivers waiting there would pull out expecting it. Signal left once you pass Phoenix Brow, the exit before yours.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'Parr Street, the third exit, is just short of 12 o\'clock, ahead: a right signal says you are going on round past it.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Speeding up to make a gap means you cannot stop if a car comes round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right: the fourth exit is past 12 o\'clock.'
+          explain:'Interior mirror and no signal yet: Parr Street, the third exit, is ahead, so signal left only once you pass Phoenix Brow.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
+          neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},

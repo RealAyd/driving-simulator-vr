@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Hengham Road to the right until there.)
   'averill-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-661.4,-658.5)},when:{actor:'hengham-car',at:p(-634.2,-646.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Averill Road.'}},
-  'sheldon-roundabout-back':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-207.5,-344.4)},when:{actor:'ring-car-2',at:p(-216.1,-323.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sheldon-roundabout-back':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-207.5,-344.4)},when:{actor:'ring-car-2',at:p(-204.4,-332)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Sheldon Heath Road roundabout.'}},
   'mickleton-mini-north':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(30.4,-476.4)},when:{actor:'mini-n-car',at:p(52.1,-463.4)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
@@ -457,9 +457,8 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
     },
     {
       id:'sheldon-roundabout-back',
-      turn:'right',
-      title:'Roundabout, turn right',
-      where:'Hengham Road at the Sheldon Heath Road roundabout, right (third exit) on to Garretts Green Lane',
+      title:'Roundabout, ahead (third exit)',
+      where:'Hengham Road at the Sheldon Heath Road roundabout, ahead (third exit) on to Garretts Green Lane',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-280.9,-358.8),
       starts:[{actor:'ring-car-2',at:p(-217.4,-345.8),delay:0}],
@@ -472,30 +471,32 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
         {x:-325,z:-370,radius:12},{x:-290,z:-360,radius:12},{x:-255,z:-351,radius:12},{x:-232,z:-347,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-232.3,-347.6)},frame:{yaw:0,pitch:22},state:'Approaching the Sheldon Heath Road roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-207.5,-344.4)},when:{actor:'ring-car-2',at:p(-216.1,-323.6)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-207.5,-344.4)},when:{actor:'ring-car-2',at:p(-204.4,-332)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-207.5,-344.4)},when:{actor:'ring-car-2',at:p(-190.7,-353.1)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
-          neutral:['mirror-left'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Turning right at a roundabout, signal right on the approach, so the traffic round it knows you are not leaving at Sheldon Heath Road or Hollyfaste Road.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know what is behind.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A left signal on the approach says you are taking the first exit, Sheldon Heath Road. For the third exit, ahead, give none until you pass the second, Hollyfaste Road.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are going round past Garretts Green Lane, ahead: everyone waiting at the other entries would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right for the third exit.'
+          explain:'Interior mirror and no signal yet: the third exit is straight ahead, so signal left only once you pass the second, Hollyfaste Road.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','creep','give-way','go'],
+          neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
@@ -510,8 +511,8 @@ export const GARRETTS_GREEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfte
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
+          buttons:['look-right','look-left','mirror-interior','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-interior','mirror-right'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the red car went by. Look right again just before you go.'}},

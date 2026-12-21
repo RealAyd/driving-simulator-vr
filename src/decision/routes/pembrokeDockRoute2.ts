@@ -177,8 +177,8 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
     // Coming back along London Road into the Pier Road roundabout: taken wider before the left kink at the entry, which
     // the car cut on to the pavement.
     {from:p(105.3,70.6),to:p(100,64.5),left:-.6},
-    // Pulled in to the kerb on Waterloo Road (no side roads, no cars parked along it in the scene).
-    {from:p(749.37,-300.22),to:p(754.45,-279.92),left:.5}],
+    // Pulled in to the kerb on Waterloo Road, short of Shropshire Road (no cars parked along it in the scene).
+    {from:p(740.8,-333.7),to:p(746,-313.4),left:.5}],
   actors:[
     {id:'whites-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(WHITES_CAR)},
     // Across the Western Way signal crossing from the left, on the red.
@@ -276,12 +276,12 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(735.31,-355.16),
       starts:[{actor:'pass-car',at:p(735.31,-355.16),delay:0}],
-      endAt:p(754.94,-280.03),
+      endAt:p(746,-313.4),
       selfCancel:false,
-      quiet:[{x:755,z:-280,radius:34}],
+      quiet:[{x:746,z:-313,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(741.97,-329.13)},frame:{yaw:15,pitch:28},state:'On Waterloo Road at 40 mph, a car behind.'},
-        stopped:{pause:{kind:'stop',at:p(754.94,-280.03)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(739.6,-338.6)},frame:{yaw:15,pitch:28},state:'On Waterloo Road at 40 mph, a car behind.'},
+        stopped:{pause:{kind:'stop',at:p(746,-313.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -331,15 +331,15 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Moving off',
       where:'Waterloo Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(754.94,-280.03),
+      instructAt:p(746,-313.4),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'pass-car',at:p(735.31,-355.16),delay:0}],
-      endAt:p(760.59,-253.77),
-      quiet:[{x:755,z:-280,radius:50}],
+      endAt:p(755,-279.6),
+      quiet:[{x:746,z:-313,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(754.94,-280.03)},when:{actor:'pass-car',at:p(748.1,-296.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(746,-313.4)},when:{actor:'pass-car',at:p(740,-325.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(754.94,-280.03)},when:{actor:'pass-car',at:p(758.9,-256.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(746,-313.4)},when:{actor:'pass-car',at:p(751.5,-289)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

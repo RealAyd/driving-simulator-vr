@@ -9,7 +9,7 @@ import {BERRY_CAR,CYCLIST,DOUG_CAR,KC_CAR,LEAVE_CAR} from './tolworthRoute3Paths
  * Tolworth (London) route 3, King Charles' Road and Berrylands Road: eight challenges from the test centre at Sage Yard:
  * left out of Douglas Road on to Ewell Road, through the Ditton Road lights and into Hollyfield Road, left at its end on
  * to King Charles' Road, pulling up and moving off on it, left from Berrylands Road on to Ewell Road, the signal crossing
- * south of Browns Road, left at the Ditton Road lights back towards Tolworth, and right into Douglas Road. Chosen from
+ * south of Browns Road, ahead at the Ditton Road lights back towards Tolworth, and right into Douglas Road. Chosen from
  * the map and the published evidence (content/packs/tolworth-london/ROUTES.md). Scene tolworth-route-3 (OpenStreetMap).
  * A practice route, not a confirmed test route.
  */
@@ -59,7 +59,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // and east, and Douglas Road.
   through:pts([[54,-37],[-82,-101],[-152,-174],[-12,-268],[136,-312],[3,-715],[-110,-1012],[-218,-1009],[-313,-1022],[-339,-811],[-311,-617],[-230,-298],[-141,-144],[-82,-101],[54,-37],[30,60]]),
   // Pulled in to the kerb on King Charles' Road.
-  shifts:[{from:p(39.6,-608.1),to:p(33.4,-625),left:.35}],
+  shifts:[{from:p(34.1,-622.1),to:p(19.1,-667.6),left:.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'kc-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(KC_CAR)},
@@ -154,7 +154,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, King Charles' Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:134,z:-318,radius:20},{x:145,z:-290,radius:22},{x:125,z:-350,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(99.1,-312.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hollyfield Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(99.1,-312.5)},frame:{yaw:0,pitch:22},state:'Approaching the end of Hollyfield Road at 20 mph.'},
         line:{pause:{kind:'stop',at:p(127.3,-323.6)},when:{actor:'kc-car',at:p(137.5,-303.1)},frame:{yaw:-70,pitch:26},state:'At the end of Hollyfield Road.'},
         clear:{pause:{kind:'stop',at:p(127.3,-323.6)},when:{actor:'kc-car',at:p(123,-354.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Hollyfield Road.'}
       },
@@ -210,17 +210,17 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'king-charles-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'King Charles\' Road, north of King Charles Crescent',
+      where:'King Charles\' Road, past Britannia Road',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(49.3,-579.8),
       starts:[{actor:'cyclist',at:p(49.3,-579.8),delay:0}],
-      endAt:p(33.4,-625),
+      endAt:p(19.1,-667.6),
       selfCancel:false,
       // The pull-up, and the lane on the right on the way to it.
-      quiet:[{x:33,z:-625,radius:34},{x:40,z:-608,radius:14}],
+      quiet:[{x:19,z:-668,radius:34},{x:34,z:-622,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(39.6,-608.1)},frame:{yaw:-15,pitch:28},state:'On King Charles\' Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(33.4,-625)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(34.1,-622.1)},frame:{yaw:-15,pitch:28},state:'On King Charles\' Road at 20 mph.'},
+        stopped:{pause:{kind:'stop',at:p(19.1,-667.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -233,7 +233,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
               message:'Choose where to stop before you pull in: on the straight, clear of the junction.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
-              message:'Never stop within 10 metres of a junction: drivers turning in from King Charles Crescent could not see past you.'}},
+              message:'Never stop within 10 metres of a junction: drivers turning in from Britannia Road could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
           ],
@@ -269,15 +269,15 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'King Charles\' Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(33.4,-625),
+      instructAt:p(19.1,-667.6),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(49.3,-579.8),delay:0}],
-      endAt:p(14.1,-681.6),
-      quiet:[{x:33,z:-625,radius:50},{x:14,z:-682,radius:20}],
+      endAt:p(-2,-722.7),
+      quiet:[{x:19,z:-668,radius:50},{x:-2,z:-723,radius:20}],
       place:{
-        check:{pause:{kind:'stop',at:p(33.4,-625)},when:{actor:'cyclist',at:p(40.5,-611.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(19.1,-667.6)},when:{actor:'cyclist',at:p(26.9,-654.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(33.4,-625)},when:{actor:'cyclist',at:p(26.8,-648)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(19.1,-667.6)},when:{actor:'cyclist',at:p(10.9,-690.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -393,7 +393,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the approach to it.
       quiet:[{x:-319,z:-671,radius:20},{x:-323,z:-705,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-323.5,-712)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-323.5,-712)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
         line:{pause:{kind:'stop',at:p(-319.4,-682.7)},lights:'red',when:{actor:'ewell-pedestrian',at:p(-321,-670.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(-319.4,-682.7)},lights:'red',when:{actor:'ewell-pedestrian',at:p(-314.8,-671.1)},frame:{yaw:0,pitch:30},
@@ -449,10 +449,9 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'ditton-lights',
-      turn:'left',
-      title:'Traffic lights, left turn',
-      where:'Ewell Road at the Ditton Road lights, left on to Ewell Road towards Tolworth',
-      instruction:'At the traffic lights, turn left, please.',
+      title:'Traffic lights, ahead',
+      where:'Ewell Road at the Ditton Road lights, ahead towards Tolworth',
+      instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(-212.6,-262.7),
       starts:[],
       lights:p(-134.2,-128.1),lightsAll:true,
@@ -460,7 +459,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Ewell Road east of it.
       quiet:[{x:-134,z:-128,radius:26},{x:-110,z:-117,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-194.7,-225.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ditton Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-194.7,-225.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ditton Road lights at 20 mph.'},
         line:{pause:{kind:'stop',at:p(-153.8,-162)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-153.8,-162)},lights:'red',frame:{yaw:-20,pitch:28},state:'At the stop line. The lights have turned green.'}
       },
@@ -468,21 +467,21 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach, so the drivers behind know you are turning left towards Tolworth.'}},
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
               message:'The lights were red. Speeding up to get through puts the traffic coming out of Ditton Road and Kingsdowne Road at risk.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'You are going straight ahead on Ewell Road: a left signal says you are turning into Hollyfield Road.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'You are going straight ahead on Ewell Road: a right signal says you are turning into Ditton Road.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, signal left, then slow down: the lights were red.'
+          explain:'Interior mirror, then slow down, no signal: the lights were red and you were going ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -502,7 +501,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Look along Ewell Road and at the crossings for anyone late through the lights before you turn.'}},
+              message:'Green means go only if the way is clear. Look along Ewell Road and at the crossings for anyone late through the lights before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
               message:'The lights were green and the way on along Ewell Road was clear: this was the time to go.'}}
           ],
@@ -525,7 +524,7 @@ export const TOLWORTH_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Ewell Road to the east, where the white car comes from, and Douglas Road.
       quiet:[{x:52,z:-37,radius:20},{x:80,z:-22,radius:24},{x:45,z:-10,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(25.1,-52.4)},frame:{yaw:0,pitch:20},state:'On Ewell Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(25.1,-52.4)},frame:{yaw:0,pitch:20},state:'On Ewell Road at 20 mph.'},
         centre:{pause:{kind:'stop',at:p(43.7,-43.4)},when:{actor:'doug-car',at:p(74.9,-24.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Douglas Road.'},
         clear:{pause:{kind:'stop',at:p(43.7,-43.4)},when:{actor:'doug-car',at:p(10.3,-55.6)},frame:{yaw:40,pitch:32},

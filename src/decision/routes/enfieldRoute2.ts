@@ -508,7 +508,7 @@ export const ENFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-514.1,156.7)},frame:{yaw:0,pitch:22},state:'On Hertford Road at 30 mph, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-515.5,180.4)},when:{actor:'zebra-pedestrian',at:p(-514.4,187.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
-        clear:{pause:{kind:'stop',at:p(-515.5,180.4)},when:{actor:'zebra-pedestrian',at:p(-519.6,187.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-515.5,180.4)},when:{actor:'zebra-pedestrian',at:p(-521.8,187.2)},frame:{yaw:0,pitch:30},
           state:'Still at the zebra crossing.'}
       },
       stages:[

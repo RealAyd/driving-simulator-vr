@@ -62,7 +62,7 @@ export const BELVEDERE_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Nuxley Road, Albert Road and the service road back.
   through:pts([[-30,0],[-37,-142],[110,-388],[256,-331],[450,-310],[620,-328],[608,-236],[591,-184],[460,-185],[300,-191],[200,-163],[159,-112],[132,59],[178,229],[186,320],[-254,508],[-395,661],[-452,472],[-535,398]]),
   // Pulled in to the kerb on Halt Robin Road (room for the cyclist to pass).
-  shifts:[{from:p(263.1,-180.4),to:p(240.5,-170.0),left:.5},{from:p(-684.6,704.0),to:p(-674.2,714.7),left:-0.8},{from:p(-483.1,389.1),to:p(-487.7,376.2),left:0.6}],
+  shifts:[{from:p(242.1,-170),to:p(217.7,-164.7),left:.5},{from:p(-684.6,704.0),to:p(-674.2,714.7),left:-0.8},{from:p(-483.1,389.1),to:p(-487.7,376.2),left:0.6}],
   actors:[
     {id:'leave-van',name:'white van',colour:'#f3f4f6',speed:9,path:pts(LEAVE_VAN)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
@@ -403,12 +403,12 @@ export const BELVEDERE_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(296.3,-189.4),
       starts:[{actor:'cyclist',at:p(296.3,-189.4),delay:0}],
       selfCancel:false,
-      endAt:p(240.5,-170.0),
+      endAt:p(217.7,-164.7),
       // The pull-up, and Halt Robin Road behind it.
-      quiet:[{x:240.5,z:-170.0,radius:34},{x:310.7,z:-185.7,radius:18}],
+      quiet:[{x:217.7,z:-164.7,radius:34},{x:285,z:-185,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(263.1,-180.4)},frame:{yaw:-15,pitch:28},state:'On Halt Robin Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(240.5,-170.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(242.1,-170)},frame:{yaw:-15,pitch:28},state:'On Halt Robin Road at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(217.7,-164.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -457,15 +457,15 @@ export const BELVEDERE_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Halt Robin Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(240.5,-170.0),
+      instructAt:p(217.7,-164.7),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(296.3,-189.4),delay:0}],
-      endAt:p(213.1,-164.0),
-      quiet:[{x:240.5,z:-170.0,radius:40},{x:310.7,z:-185.7,radius:18}],
+      endAt:p(189.9,-161.1),
+      quiet:[{x:217.7,z:-164.7,radius:40},{x:285,z:-185,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(240.5,-170.0)},when:{actor:'cyclist',at:p(258.1,-179.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(217.7,-164.7)},when:{actor:'cyclist',at:p(235.9,-169.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(240.5,-170.0)},when:{actor:'cyclist',at:p(206.7,-163.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(217.7,-164.7)},when:{actor:'cyclist',at:p(182.9,-160.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

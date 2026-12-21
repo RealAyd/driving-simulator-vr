@@ -99,7 +99,7 @@ Way.
 | 2 | Western Way signal crossing | Red; a pedestrian crossing from the left | Interior mirror, then slow down and stop; on green, look both ways, go |
 | 3 | Tremeyrick Street mini-roundabout, right on to Essex Road | A green car coming down Essex Road from the right, into Tremeyrick Street | Mirrors, signal right; look right, give way; look right again, go |
 | 4 | Pembroke Ferry roundabout, right (third exit) on to Waterloo Road | A black car coming round from Waterloo Road, on the right | Mirrors, signal right; look right, give way; look right again, go |
-| 5 | Pull up on Waterloo Road, on the straight | A grey car behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Pull up on Waterloo Road, on the straight, 25 m short of Shropshire Road | A grey car behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The grey car coming past | Mirrors, wait; mirror and blind spot, go |
 | 7 | London Road signal crossing, past the Waterloo roundabout | Red; a pedestrian crossing from the left | Interior mirror, then slow down and stop; on green, look both ways, go |
 | 8 | Admiralty Way mini-roundabout from Meyrick Owen Way, right into Admiralty Way | A blue car coming down Admiralty Way from the right, going on into Melville Terrace | Mirrors, signal right; look right, give way; look right again, go |
@@ -270,7 +270,7 @@ Way 60 m north of it.
 | 4 | Pembroke Road signal crossing | 51.687062, -4.927391 | Red; a pedestrian crossing from the left | Interior mirror, then slow down and stop; on green, look both ways, go |
 | 5 | Pembroke Road at the Bush Hill lights, left on to Ferry Lane over the crossing | 51.686175, -4.922009 | Green; a pedestrian still on the crossing over the left-turn lane | Mirrors, signal left; look along the crossing, give way; look again, go |
 | 6 | Ferry Lane, left into Bush Street | 51.690326, -4.925344 | A pedestrian crossing the end of Bush Street | Mirrors, signal left; look into Bush Street, give way; look again, go |
-| 7 | Laws Street mini-roundabout from Bush Street, right into Laws Street | 51.691650, -4.940232 | A blue car coming up Laws Street from the right, straight over | Mirrors, signal right; look right, give way; look both ways, go |
+| 7 | Laws Street mini-roundabout from Bush Street, right into Laws Street | 51.691650, -4.940232 | A blue car coming down Laws Street from the right, straight over | Mirrors, signal right; look right, give way; look both ways, go |
 | 8 | Pier Road roundabout from Water Street, first exit on to Western Way | 51.695924, -4.939274 | A black car coming round from London Road, on the right | Mirrors, signal left; look right, give way; look both ways, go |
 
 New examiner sentences: "When you're ready, drive on, go straight ahead at the mini-roundabout, then turn left at the

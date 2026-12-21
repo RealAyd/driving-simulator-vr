@@ -131,9 +131,10 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'holywell-mini',
-      title:'Mini-roundabout, ahead',
-      where:'Sheffield Road at the Holywell Cross mini-roundabout, ahead into Holywell Street',
-      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      turn:'left',
+      title:'Mini-roundabout, first exit',
+      where:'Sheffield Road at the Holywell Cross mini-roundabout, first exit into Holywell Street',
+      instruction:'At the mini-roundabout, take the first exit, please.',
       instructAt:p(475.3,275),
       starts:[{actor:'newbold-car',at:p(475.3,275),delay:0}],
       endAt:p(494.3,400.2),
@@ -149,20 +150,19 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead into Holywell Street: a left signal says you are turning off before it.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
+              message:'Signal left on the approach: Holywell Street is the first exit, bearing left.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead into Holywell Street: a right signal says you are turning into Newbold Road.'}},
+              message:'You are taking the first exit, Holywell Street: a right signal says you are turning into Newbold Road.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
               message:'Slow down for a mini-roundabout: the blue car was coming up to it from the right.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal: you were going ahead.'
+          explain:'Interior and left mirrors, then signal left: Holywell Street is the first exit.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -192,7 +192,7 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
           ],
           accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go ahead: the blue car had gone.'
+          explain:'Look right again, then go: the blue car had gone.'
         }
       ]
     },

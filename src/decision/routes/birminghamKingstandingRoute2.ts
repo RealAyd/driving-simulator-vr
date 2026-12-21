@@ -142,9 +142,9 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
     {
       id:'old-oscott-left',
       turn:'left',
-      title:'Left turn, someone crossing the side road',
-      where:'Birdbrook Road, left into Old Oscott Lane',
-      instruction:'Take the next road on the left, please.',
+      title:'Emerging left, someone crossing',
+      where:'The end of Birdbrook Road, left on to Old Oscott Lane',
+      instruction:'At the end of the road, turn left, please.',
       instructAt:p(256.9,-438.6),
       // (Set going as the car comes up to the turn, so they are crossing as it arrives.)
       starts:[{actor:'side-pedestrian',at:p(237.1,-467.4),delay:0}],
@@ -153,7 +153,7 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
       quiet:[{x:209,z:-505,radius:16},{x:195,z:-490,radius:16},{x:230,z:-478,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(231.8,-475.8)},frame:{yaw:0,pitch:22},state:'On Birdbrook Road at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(216.8,-495.7)},when:{actor:'side-pedestrian',at:p(201.4,-502.4)},frame:{yaw:-30,pitch:28},state:'Turning left into Old Oscott Lane.'},
+        line:{pause:{kind:'stop',at:p(216.8,-495.7)},when:{actor:'side-pedestrian',at:p(201.4,-502.4)},frame:{yaw:-30,pitch:28},state:'At the end of Birdbrook Road, turning left on to Old Oscott Lane.'},
         clear:{pause:{kind:'stop',at:p(216.8,-495.7)},when:{actor:'side-pedestrian',at:p(205,-498)},frame:{yaw:-30,pitch:28},state:'Still waiting to turn.'}
       },
       stages:[
@@ -187,16 +187,18 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_2:DecisionRoute=withTurnButtons(withB
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-left','look-right','mirror-left','give-way','go'],
-          neutral:['look-right','mirror-left'],
+          neutral:['mirror-left'],
           rules:[
             {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Old Oscott Lane',
               message:'Look into the road again before you turn: make sure the person is across and no one else has stepped out.'}},
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too before you go: at the end of Birdbrook Road, the traffic coming down Old Oscott Hill from the right has priority.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to turn',
               message:'The pedestrian was across and the mouth of Old Oscott Lane was clear: this was the time to turn.'}}
           ],
-          accepted:[['look-left','go'],['look-left','look-right','go'],['look-right','look-left','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look into Old Oscott Lane again, then turn: the pedestrian was across.'
+          explain:'Look right along Old Oscott Hill and into Old Oscott Lane again, then turn: the pedestrian was across and nothing was coming.'
         }
       ]
     },

@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'goldsdown-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(330.1,829.8)},when:{actor:'mini-car',at:p(324.6,810.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the grey car is set by where the car waits at the give way line.)
-  'carterhatch-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-536.9,278.4)},when:{actor:'carterhatch-car',at:p(-524.9,241.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'carterhatch-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-536.9,278.4)},when:{actor:'carterhatch-car',at:p(-529.8,261.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the blue car is set by where the car waits at the end of Carterhatch Road.)
   'brimsdown-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(533.8,494.6)},when:{actor:'emerge-car',at:p(537.2,535)},frame:{yaw:60,pitch:40,shift:4},
@@ -284,7 +284,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-534,z:269,radius:14},{x:-525,z:240,radius:16},{x:-550,z:268,radius:14},{x:-538,z:290,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-544.7,313.4)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-536.9,278.4)},when:{actor:'carterhatch-car',at:p(-524.9,241.6)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-536.9,278.4)},when:{actor:'carterhatch-car',at:p(-529.8,261.3)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-536.9,278.4)},when:{actor:'carterhatch-car',at:p(-548.7,268.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

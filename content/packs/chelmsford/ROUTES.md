@@ -46,7 +46,7 @@ Rainsford Lane, Waterhouse Lane, left into Cromar Way.
 | 4 | Pull up on Melbourne Avenue, past Pines Road | A grey car behind | Choose past Pines Road, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The grey car coming past | Mirrors, wait; mirror and blind spot, go |
 | 6 | Melbourne Avenue zebra crossing by Salerno Way | A pedestrian stepping on from the left | Interior mirror, slow down; stop and give way; look both ways, go |
-| 7 | North Avenue roundabout, turn right (second exit) | A orange car coming up North Avenue and round from the right | Mirrors, signal right; give way; look right again, go |
+| 7 | North Avenue roundabout, second exit (ahead) | A orange car coming up North Avenue and round from the right | Interior mirror, no signal; give way; look right again, go |
 | 8 | North Avenue, right on to Kings Road | A black car coming along Kings Road from the right | Mirrors, signal right; look right, give way; look right, left and right, go |
 
 Found on the map: from Rainsford Lane, Rainsford Road westbound is reached by Primrose Hill (one-way), straight over
@@ -125,7 +125,7 @@ on a cyclist at the kerb there).
 
 South and east: left out of Cromar Way at the lights, Waterhouse Lane south, left at the lights on to Writtle Road east
 (pulling up and moving off), left at the lights on to New London Road, Parkway (round the Market Roundabout, as the traces
-do), left (first exit) at the Odeon Roundabout, Parkway to the Army & Navy, Van Dieman's Road, Princes Road, ahead
+do), ahead (second exit) at the Odeon Roundabout, Parkway to the Army & Navy, Van Dieman's Road, Princes Road, ahead
 (second exit) at the Princes Road roundabout, Princes Road west to the Miami Roundabout, London Road and the Widford
 Viaduct, right (second exit) at the Britvic Roundabout on to Westway, Waterhouse Lane and right into Cromar Way.
 
@@ -134,7 +134,7 @@ Viaduct, right (second exit) at the Britvic Roundabout on to Westway, Waterhouse
 | 1 | Pulling up on the left | Writtle Road, between Crompton Street and Cherry Garden Lane (51.726091, 0.457753) | None close | Choose past Crompton Street, mirrors, signal; handbrake, neutral, cancel signal | Writtle Road 10 of 16; 7 pass Crompton Street |
 | 2 | Moving off | Writtle Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 1 |
 | 3 | Pedestrian crossing at the traffic lights | New London Road, the signal crossing by Southborough Road, northbound (51.726641, 0.463400) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 4 of 16 |
-| 4 | Roundabout, left turn (first exit) | Parkway at the Odeon Roundabout, from the west, on along Parkway east (51.729760, 0.475797) | A grey car from Parkway east round to High Bridge Road | Mirrors, signal left; look right, give way; look right again, go | 12 of 16 |
+| 4 | Roundabout, ahead (second exit; High Bridge Road is the first) | Parkway at the Odeon Roundabout, from the west, on along Parkway east (51.729760, 0.475797) | A grey car from Parkway east round to High Bridge Road | Interior mirror, no signal; look right, give way; look right again, go | 12 of 16 |
 | 5 | Pedestrian crossing at the traffic lights | Van Dieman's Road, the signal crossing south of the Army & Navy, southbound (51.726183, 0.480900) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 4 of 16 |
 | 6 | Roundabout, ahead (second exit) | Princes Road at the Princes Road roundabout, from the north-east (51.723692, 0.477887) | A white car from Fortinbras Way round to Waterson Vale | Interior mirror, no signal; look right, give way; look right again, go | 4 of 16 |
 | 7 | Pedestrian crossing at the traffic lights | Princes Road, the signal crossing by Moulsham Drive, westbound (51.721455, 0.471501) | Red; a pedestrian crossing from the left | Interior mirror, slow down, stop; on green, look both ways, go | 4 of 16 |

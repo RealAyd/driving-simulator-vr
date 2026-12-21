@@ -57,7 +57,7 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Road and Weald Road back to the lights, Kings Road and Warley Hill south, and Junction Road to the finish.
   through:pts([[-165,420],[-15,90],[-137,-380],[-23,-610],[150,-768],[312,-734],[200,-555],[-110,-456],[-100,-310],[-40,-120],[-50,360],[-150,696],[-186,670]]),
   // 1 m right through the left turn out of Crescent Road on to Warley Hill (as planned, the line cut the corner over the pavement); 0.8 m right coming out of the Western Road mini-roundabout on to North Road (the line touched the speed-limit post at its start); and pulled in to the kerb on North Road (room for the cyclist to pass).
-  shifts:[{from:p(-56.9,350.5),to:p(-39.6,331.7),left:-1},{from:p(36.1,-738.2),to:p(49.7,-748.3),left:-0.8},{from:p(71.7,-748.6),to:p(99.7,-749.6),left:.5}],
+  shifts:[{from:p(-56.9,350.5),to:p(-39.6,331.7),left:-1},{from:p(36.1,-738.2),to:p(49.7,-748.3),left:-0.8},{from:p(88.8,-749.6),to:p(112.8,-750.3),left:.5}],
   actors:[
     {id:'crescent-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CRESCENT_CAR)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:7,path:pts(MINI_CAR)},
@@ -209,15 +209,16 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(59.7,-748.4),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(99.7,-749.6),
+      endAt:p(112.8,-750.3),
       selfCancel:false,
       // The pull-up, and the stretch of North Road behind it.
-      quiet:[{x:99.7,z:-749.6,radius:34},{x:59.7,z:-748.4,radius:30}],
+      quiet:[{x:112.8,z:-750.3,radius:34},{x:59.7,z:-748.4,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(85.7,-749)},frame:{yaw:-10,pitch:42},state:'On North Road.',
-          // A: where the car stops, on the straight; B: opposite the first of the cars parked on the right, 31 m on (left kerb, both).
-          spots:[p(99.7,-752.3),p(130.6,-753.3)]},
-        stopped:{pause:{kind:'stop',at:p(99.7,-749.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(95.8,-749.9)},frame:{yaw:-10,pitch:42},state:'On North Road.',
+          // A: where the car stops, on the straight, 20 m past North Road Avenue; B: opposite the first of the cars parked on
+          // the right, 18 m on (left kerb, both).
+          spots:[p(112.7,-753),p(130.6,-753.3)]},
+        stopped:{pause:{kind:'stop',at:p(112.8,-750.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -228,7 +229,7 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['spot-a'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: A, on the straight, clear of the mini-roundabout behind and short of the cars parked opposite B.'}},
+              message:'Choose where to stop before you pull in: A, on the straight, clear of North Road Avenue behind and short of the cars parked opposite B.'}},
             {kind:'distractor',id:'opposite-parked',action:'spot-b',fault:{level:'serious',heading:'Normal stops',title:'Stopped opposite parked cars',
               message:'Never stop opposite parked cars: the gap left between you is too narrow for others to pass safely.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
@@ -266,14 +267,14 @@ export const BRENTWOOD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'North Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(99.7,-749.6),
+      instructAt:p(112.8,-750.3),
       // (Set going as the car stops at the kerb, 70 m behind it.)
-      starts:[{actor:'cyclist',at:p(99.7,-749.6),delay:0}],
-      endAt:p(123.7,-750.8),
-      quiet:[{x:99.7,z:-749.6,radius:40},{x:59.7,z:-748.4,radius:30}],
+      starts:[{actor:'cyclist',at:p(112.8,-750.3),delay:0}],
+      endAt:p(136.8,-751.2),
+      quiet:[{x:112.8,z:-750.3,radius:40},{x:59.7,z:-748.4,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(99.7,-749.6)},when:{actor:'cyclist',at:p(82.7,-747)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(99.7,-749.6)},when:{actor:'cyclist',at:p(118.7,-749.6)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(112.8,-750.3)},when:{actor:'cyclist',at:p(95.9,-747.9)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(112.8,-750.3)},when:{actor:'cyclist',at:p(131.8,-751.1)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {

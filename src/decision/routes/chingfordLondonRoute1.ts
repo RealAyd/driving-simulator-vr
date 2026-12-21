@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Station Road, the crossing just ahead.'}},
   'kings-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-512.2,-13.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Station Road. They are red.'}},
-  'four-wents-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-108.5,441.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'four-wents-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-111,424.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'whitehall-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(201.6,352.1)},when:{actor:'whitehall-zebra-pedestrian',at:p(238.7,344.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Whitehall Road, the crossing just ahead.'}},
@@ -190,26 +190,25 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-112,z:409,radius:16},{x:-140,z:398,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-151.1,400.5)},frame:{yaw:0,pitch:22},state:'On King\'s Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-108.5,441.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-152.8,403.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-111,424.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-82.3,398.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-left','mirror-right','signal-left'],
           rules:[
             {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
               message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
               message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-left','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior mirror: Whitehall Road ahead is the first exit (no road leaves before it), so a left signal is right, and none is fine too.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

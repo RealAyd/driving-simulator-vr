@@ -52,7 +52,7 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Hill, Sheepridge Road and back into Chestnut Street.
   through:pts([[390,-215],[494,-400],[430,-530],[155,-332],[-294,-73],[-466,201],[-348,510],[72,108],[240,-90],[330,-118]]),
   // Pulled in to the kerb on Bradley Boulevard (no cars parked on that side there: room for the cyclist to pass).
-  shifts:[{from:p(172.6,-347.2),to:p(155,-330.8),left:.5},
+  shifts:[{from:p(108.8,-293.5),to:p(88,-279.6),left:.5},
     // Waiting to turn right into Chestnut Street: kept 0.5 m left (Sheepridge Road is 6 m wide; the black car coming
     // the other way keeps 0.6 m nearer its own kerb to pass).
     {from:p(248.5,-103.8),to:p(260,-117.7),left:.5}],
@@ -128,17 +128,17 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       id:'bradley-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Bradley Boulevard, before Sheepridge Grove',
+      where:'Bradley Boulevard, past Sheepridge Grove',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(182.7,-356.9),
       starts:[{actor:'cyclist',at:p(182.7,-356.9),delay:0}],
-      endAt:p(155,-330.8),
+      endAt:p(88,-279.6),
       selfCancel:false,
       // The pull-up, and Bradley Boulevard behind it.
-      quiet:[{x:155,z:-331,radius:34},{x:195,z:-368,radius:18}],
+      quiet:[{x:88,z:-280,radius:34},{x:125,z:-305,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(169.7,-344.4)},frame:{yaw:-15,pitch:28},state:'On Bradley Boulevard at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(155,-330.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(105.5,-291.3)},frame:{yaw:-15,pitch:28},state:'On Bradley Boulevard at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(88,-279.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -187,15 +187,17 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Moving off',
       where:'Bradley Boulevard, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(155,-330.8),
+      instructAt:p(88,-279.6),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(182.7,-356.9),delay:0}],
-      endAt:p(135.1,-314.1),
-      quiet:[{x:155,z:-331,radius:40},{x:195,z:-368,radius:18}],
+      endAt:p(65.6,-266.4),
+      // (And the cars parked just past it, where traffic would be held up meeting the car moving off.)
+      quietUntil:p(33.6,-244.2),
+      quiet:[{x:88,z:-280,radius:40},{x:125,z:-305,radius:18},{x:50,z:-255,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(155,-330.8)},when:{actor:'cyclist',at:p(166.6,-343.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(102,-291.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(155,-330.8)},when:{actor:'cyclist',at:p(129,-308.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(88,-279.6)},when:{actor:'cyclist',at:p(60,-262.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

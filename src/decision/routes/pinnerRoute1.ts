@@ -316,7 +316,7 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the third exit.'}},
+              message:'Signal right on the approach: Joel Street, the second exit, is to the right.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
@@ -407,7 +407,8 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'joel-zebra',
       title:'Zebra crossing',
       where:'Joel Street, the zebra crossing by Tolcarne Drive',
-      instruction:'Follow the road ahead, please.',
+      // (The way turns right into Tolcarne Drive 21 m past the crossing: the direction for it is given here.)
+      instruction:'Take the next road on the right, please.',
       instructAt:p(-495.6,-645.8),
       starts:[{actor:'zebra-pedestrian',at:p(-495.6,-645.8),delay:0}],
       endAt:p(-467.9,-726.3),

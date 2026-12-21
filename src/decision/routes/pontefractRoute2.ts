@@ -201,7 +201,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-14.1,-371.2),
       quiet:[{x:-14,z:-371,radius:40},{x:2,z:-336,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1.6,-335.7)},frame:{yaw:-15,pitch:28},state:'On Colorado Way at 40 mph.'},
+        approach:{pause:{kind:'moving',at:p(1.6,-335.7)},frame:{yaw:-15,pitch:28},state:'On Colorado Way at 30 mph.'},
         stopped:{pause:{kind:'stop',at:p(-14.1,-371.2)},frame:{yaw:20,pitch:30},state:'Stopped at the side of the road.'}
       },
       stages:[
@@ -236,7 +236,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'handbrake-first',action:'neutral',needs:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Neutral before the handbrake',
               message:'Handbrake first, then neutral: in that order the car cannot roll.'}},
             {kind:'distractor',id:'hazards',action:'hazards',fault:{level:'feedback',heading:'Signals - correctly',title:'Hazard lights not needed',
-              message:'Hazard lights are for warning of a hazard or an obstruction, not for a normal stop at the kerb.'}},
+              message:'Hazard lights are for warning of a hazard or an obstruction, not for a normal stop at the side of the road.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['handbrake','neutral','signal-off'],['handbrake','signal-off','neutral'],['signal-off','handbrake','neutral']],
@@ -272,7 +272,7 @@ export const PONTEFRACT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'unsafe',id:'pulled-into-car',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off into the blue car',
               message:'The blue car was just behind you, pulling out to come past. Let it go by before you move off. The examiner had to stop the car.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'You are moving off to the right, away from the kerb: a left signal misleads the driver behind.'}}
+              message:'You are moving off to the right, away from the side of the road: a left signal misleads the driver behind.'}}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right','blind-spot-right','give-way'],['mirror-interior','mirror-right','give-way'],['mirror-right','blind-spot-right','give-way'],['mirror-interior','mirror-right','blind-spot-right','give-way']],
           next:{wait:'clear',go:'clear'},

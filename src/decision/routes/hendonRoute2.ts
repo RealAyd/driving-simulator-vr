@@ -59,7 +59,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Montrose Avenue (no cars parked along it: room for the cyclist to pass). And kept wide
   // through Bristol Avenue's short link across Grahame Park Way's central reservation, off the inside kerb of the
   // right turn at its end.
-  shifts:[{from:p(-845,-91.8),to:p(-820,-107.5),left:.5},{from:p(182.4,139.4),to:p(176.8,170.1),left:1.5}],
+  shifts:[{from:p(-817.4,-109.9),to:p(-792.9,-127.2),left:.5},{from:p(182.4,139.4),to:p(176.8,170.1),left:1.5}],
   actors:[
     {id:'aero-e-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(AERO_E_CAR)},
     {id:'aero-w-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(AERO_W_CAR)},
@@ -292,7 +292,8 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Turning right, oncoming traffic',
       where:'Burnt Oak Broadway, right into Montrose Avenue',
-      instruction:'Take the next road on the right, please.',
+      // (Southbourne Avenue, at the crossroads 84 m on, is the first road on the right.)
+      instruction:'Take the second road on the right, please.',
       instructAt:p(-990.1,206.2),
       // (Set going as the direction is given, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'oncoming-car',at:p(-990.1,206.2),delay:0}],
@@ -363,13 +364,13 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-880.9,-70.5),
       starts:[{actor:'cyclist',at:p(-880.9,-70.5),delay:0}],
-      endAt:p(-820,-107.5),
+      endAt:p(-792.9,-127.2),
       selfCancel:false,
-      // The pull-up, and Montrose Avenue behind it, by Playfield Road.
-      quiet:[{x:-820,z:-107,radius:34},{x:-880,z:-70,radius:22}],
+      // The pull-up, and Montrose Avenue behind it, by The Greenway.
+      quiet:[{x:-793,z:-127,radius:34},{x:-850,z:-88,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-845,-91.8)},frame:{yaw:-15,pitch:28},state:'On Montrose Avenue at 30 mph, past Playfield Road.'},
-        stopped:{pause:{kind:'stop',at:p(-820,-107.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-817.4,-109.9)},frame:{yaw:-15,pitch:28},state:'On Montrose Avenue at 30 mph, past The Greenway.'},
+        stopped:{pause:{kind:'stop',at:p(-792.9,-127.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -380,7 +381,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: well past Playfield Road, clear of the junction.'}},
+              message:'Choose where to stop before you pull in: on the straight, clear of Playfield Road and The Greenway.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
               message:'Never stop within 10 metres of a junction: drivers coming out of Playfield Road could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
@@ -388,7 +389,7 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
           next:{then:'stopped'},
-          explain:'Choose a place well past Playfield Road; mirrors, then signal left.'
+          explain:'Choose a place on the straight, clear of the junctions; mirrors, then signal left.'
         },
         {
           id:'stopped',safe:'approach',
@@ -418,15 +419,15 @@ export const HENDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Montrose Avenue, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-820,-107.5),
+      instructAt:p(-792.9,-127.2),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(-880.9,-70.5),delay:0}],
       endAt:p(-740.7,-168),
-      quiet:[{x:-820,z:-107,radius:50},{x:-755,z:-157,radius:22}],
+      quiet:[{x:-793,z:-127,radius:50},{x:-755,z:-157,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(-820,-107.5)},when:{actor:'cyclist',at:p(-833.3,-95.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-792.9,-127.2)},when:{actor:'cyclist',at:p(-803.1,-115.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-820,-107.5)},when:{actor:'cyclist',at:p(-791.3,-128.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-792.9,-127.2)},when:{actor:'cyclist',at:p(-763.6,-148.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

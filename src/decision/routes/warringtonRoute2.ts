@@ -56,7 +56,7 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // does: the planner runs a route on 80 m past its last junction, and a turn into the car park would pass the start.)
   through:pts([[213.7,259.8],[-131,267.7],[-265,71],[-20,-530],[140,-610],[530.1,-175.6],[579.4,8.9]]),
   // Pulled in to the kerb on Howson Road, between the cars parked along it.
-  shifts:[{from:p(-103.39,-456.36),to:p(-93.46,-467.6),left:.5}],
+  shifts:[{from:p(-115.3,-442.8),to:p(-108.2,-451.2),left:.5}],
   actors:[
     {id:'leave-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(LEAVE_CAR)},
     {id:'school-car',name:'orange car',colour:'#cc5a14',speed:10,path:pts(SCHOOL_CAR)},
@@ -332,14 +332,14 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Howson Road, between the parked cars',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-121.02,-435.96),
-      starts:[{actor:'pass-car',at:p(-121.02,-435.96),delay:0}],
-      endAt:p(-93.8,-467.9),
+      instructAt:p(-128.2,-427.6),
+      starts:[{actor:'pass-car',at:p(-128.2,-427.6),delay:0}],
+      endAt:p(-108.2,-451.2),
       selfCancel:false,
-      quiet:[{x:-94,z:-468,radius:34}],
+      quiet:[{x:-108,z:-451,radius:34}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-109.27,-449.56)},frame:{yaw:15,pitch:28},state:'On Howson Road at 20 mph, cars parked along the kerb, a car behind.'},
-        stopped:{pause:{kind:'stop',at:p(-93.8,-467.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-116.6,-441.3)},frame:{yaw:15,pitch:28},state:'On Howson Road at 20 mph, cars parked along the kerb, a car behind.'},
+        stopped:{pause:{kind:'stop',at:p(-108.2,-451.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -389,18 +389,18 @@ export const WARRINGTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Howson Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-93.8,-467.9),
+      instructAt:p(-108.2,-451.2),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'pass-car',at:p(-121.02,-435.96),delay:0}],
-      endAt:p(-37.43,-530.16),
+      starts:[{actor:'pass-car',at:p(-128.2,-427.6),delay:0}],
+      endAt:p(-53.9,-512.6),
       // (And Howson Road, narrow with cars parked along it, kept quiet all the way to Poplars Avenue: with traffic, one
       // coming the other way met the car face to face between the parked cars.)
       quietUntil:p(82,-669),
-      quiet:[{x:-94,z:-468,radius:50},{x:-45,z:-525,radius:40},{x:5,z:-583,radius:40},{x:50,z:-635,radius:40},{x:85,z:-668,radius:30}],
+      quiet:[{x:-108,z:-451,radius:50},{x:-45,z:-525,radius:40},{x:5,z:-583,radius:40},{x:50,z:-635,radius:40},{x:85,z:-668,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-93.8,-467.9)},when:{actor:'pass-car',at:p(-105.9,-450.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-108.2,-451.2)},when:{actor:'pass-car',at:p(-113.7,-440.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-93.8,-467.9)},when:{actor:'pass-car',at:p(-70.6,-491.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-108.2,-451.2)},when:{actor:'pass-car',at:p(-87.4,-472.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

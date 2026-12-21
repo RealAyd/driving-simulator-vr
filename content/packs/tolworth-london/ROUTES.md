@@ -142,25 +142,25 @@ junctions, spacing met; mix without emerging right or a right turn, as above).
 
 Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out of Sage Yard on to Douglas Road and left at its end on to
 Ewell Road, through the Ditton Road lights and right into Hollyfield Road, left at its end on to King Charles' Road,
-pulling up and moving off north of King Charles Crescent, on to Berrylands Road and left at its end on to Ewell Road,
-south over the signal crossing by Browns Road, left at the Ditton Road lights back towards Tolworth, and right into
+pulling up and moving off past Britannia Road, on to Berrylands Road and left at its end on to Ewell Road,
+south over the signal crossing by Browns Road, ahead at the Ditton Road lights back towards Tolworth, and right into
 Douglas Road.
 
 | # | Challenge | Where (lat, lon) | Road users | Right answer |
 |---|---|---|---|---|
 | 1 | Douglas Road, left on to Ewell Road | 51.384369, -0.292679 | As route 2 | As route 2 |
 | 2 | Hollyfield Road, left at its end on to King Charles' Road | 51.387007, -0.291568 | A red car coming up King Charles' Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
-| 3 | Pull up on King Charles' Road, north of King Charles Crescent | 51.389714, -0.292919 | The junction behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
-| 4 | Move off | 51.389714, -0.292919 | A cyclist coming up King Charles' Road from behind | Mirror and blind spot, wait; again, go |
+| 3 | Pull up on King Charles' Road, past Britannia Road | 51.390097, -0.293125 | The junction behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | 51.390097, -0.293125 | A cyclist coming up King Charles' Road from behind | Mirror and blind spot, wait; again, go |
 | 5 | Berrylands Road, left at its end on to Ewell Road | 51.393256, -0.298553 | A blue car coming down Ewell Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 6 | Ewell Road, the signal crossing south of Browns Road | 51.390233, -0.297997 | Red; a pedestrian crossing into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
-| 7 | Ewell Road at the Ditton Road lights, left towards Tolworth | 51.385555, -0.295614 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
+| 7 | Ewell Road at the Ditton Road lights, ahead towards Tolworth | 51.385555, -0.295614 | Red, then green | Interior mirror, slow down, no signal; wait; look, go |
 | 8 | Ewell Road, right into Douglas Road | 51.384490, -0.292771 | A white car coming along Ewell Road towards the car | Mirrors, signal, position; wait; look into Douglas Road, go |
 
 New examiner sentences: none. Different from routes 1 and 2: north, on King Charles' Road, Berrylands Road and Ewell Road
 north of the Ditton Road lights, which neither drives. Shared: the way out as route 2; Hollyfield Road, driven east here
 and west by route 1, which leaves it on to Ewell Road where route 3 leaves it on to King Charles' Road; the Ditton Road
-lights, which route 2 goes straight through from Douglas Road and route 3 meets from the north, turning left; Douglas
+lights, which route 2 goes straight through from Douglas Road and route 3 meets from the north, going ahead; Douglas
 Road back in, where route 1 turns right into the test centre and route 3 turns right off Ewell Road. Mix: no roundabout,
 no mini-roundabout, no emerging right (routes 1 and 2 have them). Map:
 `content/sources/pass2/tolworth-london/tolworth-london-route-3.png`. Checker: passes (2.9 km, 97% on likely roads, 4 of 8
@@ -179,9 +179,9 @@ Broadway over its signal crossing, and ahead at the Ewell Road lights back to Do
 | 1 | Leaving the test centre: Sage Yard, right on to Douglas Road | 51.383998, -0.292921 | An orange car coming up Douglas Road from the right | Look right and left, signal right, give way; look right and left, go |
 | 2 | Douglas Road, right at its end on to Thornhill Road | 51.378500, -0.295257 | A red car coming along Thornhill Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 3 | Fullers Avenue, left at its end on to Red Lion Road | 51.377258, -0.293851 | A blue car coming up Red Lion Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
-| 4 | Pull up on Ravenswood Avenue | 51.375680, -0.289262 | The cars parked at the kerb | Choose a place clear of the junction and the parked cars, mirrors, signal; handbrake, neutral, cancel signal |
-| 5 | Move off | 51.375680, -0.289262 | A cyclist coming along Ravenswood Avenue from behind | Mirror and blind spot, wait; again, go |
-| 6 | Cranborne Avenue, right at its end on to Princes Avenue | 51.377303, -0.284523 | A white car coming along Princes Avenue from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 4 | Pull up on Ravenswood Avenue | 51.375789, -0.289449 | The cars parked at the kerb | Choose a place clear of the junction and the parked cars, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | 51.375789, -0.289449 | A cyclist coming along Ravenswood Avenue from behind | Mirror and blind spot, wait; again, go |
+| 6 | Cranborne Avenue, right at its end on to Princes Avenue | 51.377303, -0.284523 | A white car coming down one-way Princes Avenue from the left | Mirrors, signal right; look left, give way; look left and right, go |
 | 7 | Tolworth Broadway, the signal crossing north of Tolworth Junction | 51.380073, -0.281804 | Red; a pedestrian crossing into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
 | 8 | Tolworth Broadway at the Ewell Road lights, ahead | 51.382371, -0.285430 | Red, then green | Interior mirror, slow down, no signal; wait; look both ways, go |
 

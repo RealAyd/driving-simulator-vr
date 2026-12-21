@@ -161,7 +161,7 @@ service road. Route map: `content/sources/pass2/belvedere-london/belvedere-londo
 | 3 | Kentish Road, left on to Picardy Road (51.487283, 0.149875) | A silver car coming up Picardy Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 4 | Picardy Road, right on to Lower Road (51.490903, 0.151736) | A blue car coming along Lower Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 5 | Lower Road, right into Poplar Mount (51.490319, 0.159237) | A green car coming along Lower Road towards the car | Mirrors, signal right; wait; look, go |
-| 6 | Pull up on Halt Robin Road, east of Gideon Close (51.488900, 0.153763) | | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Pull up on Halt Robin Road, east of Gideon Close (51.488852, 0.153434) | | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | A cyclist coming along Halt Robin Road from behind, past the car | Mirror and blind spot, wait; again, go |
 | 8 | Upper Park Road, right on to Erith Road (51.484498, 0.152976) | A black car coming along Erith Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
@@ -203,7 +203,7 @@ spacing met; one note: no lights, roundabout or crossing (route 1 has them).
   way in. North of Woolwich Road west of the centre, Gloucester Road and Court Avenue lead nowhere useful.
 - **The Picardy Manorway junction** (Lower Road's small one-way loop round Picardy Manorway's end) is driven through,
   not a challenge: Poplar Mount is 250 m beyond it, and the right turn there is the decision.
-- **The pull-up** is on Halt Robin Road 45 m east of Gideon Close, short of the cars parked on the far side further
+- **The pull-up** is on Halt Robin Road 21 m east of Gideon Close and 30 m past Gladeswood Road (opposite), short of the cars parked on the far side further
   east, which leave the cyclist no room to come out round the car (the first choice, 130 m further east, failed the
   parked-car check for that reason).
 - **Lines moved** (shifts): 0.8 m right at the corner from Harold Avenue into Barnfield Road, and 0.6 m left on Albert

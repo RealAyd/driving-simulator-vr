@@ -116,7 +116,7 @@ Church Green Road and right into Wilton Avenue, past the test centre's way in.
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Church Green Road, left on to Buckingham Road | A blue car coming along Buckingham Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
-| 2 | Princes Way roundabout, right (third exit) from V7 Saxon Street on to Princes Way | A black car coming round from Princes Way, from the right, out on Saxon Street north | Mirrors, signal right; look right, give way; look right again, go |
+| 2 | Princes Way roundabout, right (second exit; three arms) from V7 Saxon Street on to Princes Way | A black car coming round from Princes Way, from the right, out on Saxon Street north | Mirrors, signal right; look right, give way; look right again, go |
 | 3 | Princes Way, the signal crossing by North Street (traffic lights) | Red; a pedestrian crossing from the car's left | Interior mirror, stop; on green, interior mirror, go |
 | 4 | Queensway mini-roundabout, ahead from Princes Way into Findlay Way | A red car coming out of Elizabeth Square, from the right, across on to Queensway | Interior mirror, no signal; look right, give way; look right again, go |
 | 5 | Pull up on Findlay Way, between Westfield Road and Brooklands Road | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |

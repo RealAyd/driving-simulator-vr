@@ -454,7 +454,7 @@ export const DERBY_ALVASTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfte
         approach:{pause:{kind:'moving',at:p(3.5,371)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
         line:{pause:{kind:'stop',at:p(26.3,363.5)},lights:'red',when:{actor:'harvey-pedestrian',at:p(33.2,360.8)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(26.3,363.5)},lights:'red',when:{actor:'harvey-pedestrian',at:p(34.6,365.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(26.3,363.5)},lights:'red',when:{actor:'harvey-pedestrian',at:p(35.3,367.4)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

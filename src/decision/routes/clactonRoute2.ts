@@ -447,21 +447,21 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','signal-left','signal-right'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-left','mirror-right','signal-left'],
           rules:[
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
               message:'The lights were red. Speeding up to get through puts the traffic on Jackson Road and Pier Avenue at risk.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead on to Rosemary Road: a left signal says you are turning on to Pier Avenue.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:{level:'minor',heading:'Use of mirrors - signalling',title:'Signalled before the mirrors',
+              message:'Mirrors first, then signal: you need to know who your signal is for.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
               message:'You are going ahead on to Rosemary Road: a right signal misleads the drivers round you.'}}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down'],['mirror-interior','mirror-left','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red. No signal: you were going ahead.'
+          explain:'Interior mirror, then slow down: the lights were red. Rosemary Road bears left away from Jackson Road, so a left signal is right, and none is fine too.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

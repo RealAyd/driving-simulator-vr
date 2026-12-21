@@ -109,7 +109,7 @@ pull-up, waiting for the cyclist.
 ## Route 2: Station Road, The Avenue and Hawes Lane (scene `west-wickham-london-route-2`, 3.0 km)
 
 Out along Rose Walk the other way, as every listed route leaves, right on to Wickham Court Road, ahead at the Glebe Way
-lights into Station Road and over its signal crossing, ahead through the West Wickham station lights into Red Lodge
+lights into Station Road and over its signal crossing, right at the West Wickham station lights into Red Lodge
 Road, right at the Red Lodge Road mini-roundabout on to The Avenue, right into The Drive, right on to Pickhurst Rise,
 left on to Red Lodge Road, left into Hawes Lane (pulling up and moving off past The Mead), right into Rose Walk, and
 straight across Glebe Way into Rose Walk by the test centre, where the drive ends.
@@ -203,7 +203,7 @@ along Glebe Way, left at the Glebe Way lights into Wickham Court Road and left i
 | 4 | Warren Road, right into Prestons Road | 51.374277, 0.014240 | A white car coming along Warren Road towards the car | Mirrors, signal right, position; wait; look into Prestons Road, go |
 | 5 | Pull up on Prestons Road | 51.372174, 0.012886 | The junction behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | 51.372174, 0.012886 | A grey car coming down Prestons Road from behind | Mirror and blind spot, wait; again, go |
-| 7 | Prestons Road, right at its end on to Croydon Road | 51.369622, 0.009911 | A red car coming along Croydon Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 7 | Prestons Road, right at its end on to Croydon Road | 51.369622, 0.009911 | A red car coming along Croydon Road from the left, in the lane the car turns into | Mirrors, signal right; look left, give way; look left and right, go |
 | 8 | Glebe Way at the Glebe Way lights, left into Wickham Court Road | 51.375731, -0.014413 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
 
 New examiner sentences: "When you're ready, drive on, turn right at the end of the road, and at the roundabout take
@@ -260,7 +260,7 @@ clear; the route now uses the other arms, as above.
 ## Route 4: South Eden Park Road and High Street (scene `west-wickham-london-route-4`, 4.4 km)
 
 Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out along Rose Walk and left on to Glebe Way, right at the Glebe
-Way lights into Station Road, left at the West Wickham station lights into Beckenham Road, South Eden Park Road (pulling
+Way lights into Station Road, ahead at the West Wickham station lights on to Beckenham Road, South Eden Park Road (pulling
 up and moving off past St David's Close), the first exit at the South Eden Park Road roundabout on to Monks Orchard
 Road, left at the Wickham Road lights, ahead at the Wickham Road roundabout, High Street over its signal crossing by
 Surrey Road, straight on at the Glebe Way lights and right into Rose Walk. Departure 51.374389, -0.010992 (Rose Walk,
@@ -270,7 +270,7 @@ as routes 1 and 3); return 51.374416, -0.010915, where it began.
 |---|---|---|---|---|
 | 1 | Leaving the test centre: Rose Walk, left on to Glebe Way | 51.374873, -0.010554 | An orange car coming along Glebe Way from the right | Look right, signal left, give way; look right and left, go |
 | 2 | Glebe Way at the Glebe Way lights, right into Station Road | 51.375748, -0.014552 | Green; a blue car coming along High Street the other way, going ahead | Mirrors, signal right, position; wait in the junction; look into Station Road, go |
-| 3 | Station Road at the West Wickham station lights, left into Beckenham Road | 51.379545, -0.014414 | Red, then green | Mirrors, signal left, slow down; wait; look, go |
+| 3 | Station Road at the West Wickham station lights, ahead on to Beckenham Road | 51.379545, -0.014414 | Red, then green | Interior mirror, slow down, no signal; wait; look, go |
 | 4 | Pull up on South Eden Park Road, past St David's Close | 51.383404, -0.019787 | The side road behind | Choose the straight clear of the side road, mirrors, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | 51.383404, -0.019787 | A cyclist coming along South Eden Park Road from behind | Mirror and blind spot, wait; again, go |
 | 6 | South Eden Park Road roundabout, first exit on to Monks Orchard Road | 51.386233, -0.023656 | A black car coming round from South Eden Park Road north, on the right | Mirrors, signal left; look right, give way; look right again, go |
@@ -284,7 +284,7 @@ New examiner sentence: "At the traffic lights, go straight ahead, please." (voic
 Road, Wickham Road and High Street, which none drives. Shared: Rose Walk out, here left on to Glebe Way (routes 1 and 3
 turn right); the Glebe Way lights, met from Glebe Way turning right and from High Street going straight on (route 1
 turns right out of Wickham Court Road, route 2 goes straight across from it, route 3 turns left from Glebe Way); Station
-Road north (route 2, which goes straight on at the station lights into Red Lodge Road, where route 4 turns left).
+Road north (route 2, which turns right at the station lights into Red Lodge Road, where route 4 goes ahead).
 **The mix**: emerging left (1), traffic lights (2, 3, 8), a right turn across oncoming traffic (2, at the lights), the
 pull-up and move-off (4, 5), a roundabout (6) and a signal crossing (7). No mini-roundabout and no emerging right:
 routes 2 and 3 have both.

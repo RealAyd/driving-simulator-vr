@@ -53,7 +53,7 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // inside of the turn).
     {from:p(485.1,-149.4),to:p(483,-157.9),left:-.4},
     // Pulled in to the kerb on Felbrigge Road, in the gap between the cars parked on that side (room for the cyclist to pass).
-    {from:p(-279.5,258.2),to:p(-272.7,256.7),left:.5},
+    {from:p(-238.9,252.4),to:p(-223.2,248.9),left:.5},
     // Waiting to turn right into the test centre: kept 0.5 m left (Kildowan Road is narrow; the black car coming the
     // other way keeps 0.6 m nearer its own kerb to pass).
     {from:p(388.8,137),to:p(410.5,133.7),left:.5}],
@@ -309,13 +309,13 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-306.1,262.8),
       starts:[{actor:'cyclist',at:p(-306.1,262.8),delay:0}],
-      endAt:p(-272.7,256.7),
+      endAt:p(-223.2,248.9),
       selfCancel:false,
       // The pull-up, and Felbrigge Road behind it.
-      quiet:[{x:-273,z:257,radius:34},{x:-320,z:264,radius:18}],
+      quiet:[{x:-223,z:249,radius:34},{x:-270,z:256,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-287.3,259.9)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-272.7,256.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-240.8,252.7)},frame:{yaw:-15,pitch:28},state:'On Felbrigge Road at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(-223.2,248.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -364,15 +364,15 @@ export const GOODMAYES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Felbrigge Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-272.7,256.7),
+      instructAt:p(-223.2,248.9),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(-306.1,262.8),delay:0}],
-      endAt:p(-249.8,254.1),
-      quiet:[{x:-273,z:257,radius:40},{x:-320,z:264,radius:18}],
+      endAt:p(-200.5,245.8),
+      quiet:[{x:-223,z:249,radius:40},{x:-270,z:256,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-272.7,256.7)},when:{actor:'cyclist',at:p(-284.1,260.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-223.2,248.9)},when:{actor:'cyclist',at:p(-233.6,252.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-272.7,256.7)},when:{actor:'cyclist',at:p(-248.8,254.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-223.2,248.9)},when:{actor:'cyclist',at:p(-198.5,245.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

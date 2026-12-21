@@ -79,7 +79,7 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       // The junction, Second Avenue ahead, where the grey car comes from, and the arm to the test centre.
       quiet:[{x:229,z:-199,radius:14},{x:262,z:-206,radius:22},{x:233,z:-180,radius:14},{x:196,z:-191,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(196.4,-191.9)},frame:{yaw:0,pitch:20},state:'On Helensburgh Drive at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(196.4,-191.9)},frame:{yaw:0,pitch:20},state:'On Helensburgh Drive at 20 mph.'},
         centre:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(261.6,-204.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Seggielea Road.'},
         clear:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(197.3,-190.6)},frame:{yaw:40,pitch:32},

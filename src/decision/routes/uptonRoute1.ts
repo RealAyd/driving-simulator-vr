@@ -60,7 +60,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Wide of the car parked at the kerb on Houghton Road just short of the Leeswood Road roundabout, and pulled in to
   // the kerb on Leeswood Road (room for the cyclist to pass). Wide of the inside kerb leaving the Leeswood Road
   // roundabout west (its exit swings north then sharply west: the car cut the corner on to the pavement).
-  shifts:[{from:p(354.4,182.6),to:p(355.6,199.6),left:-.65},{from:p(356.5,210.5),to:p(356.6,214.5),left:.8},{from:p(348,243.7),to:p(343.6,237.2),left:-1.6},{from:p(340.4,234),to:p(339,234.2),left:1.4},{from:p(332.4,235.5),to:p(329.1,235.4),left:-.8},{from:p(269.3,239.6),to:p(239.3,241.8),left:.5}],
+  shifts:[{from:p(354.4,182.6),to:p(355.6,199.6),left:-.65},{from:p(356.5,210.5),to:p(356.6,214.5),left:.8},{from:p(348,243.7),to:p(343.6,237.2),left:-1.6},{from:p(340.4,234),to:p(339,234.2),left:1.4},{from:p(332.4,235.5),to:p(329.1,235.4),left:-.8},{from:p(269.3,239.6),to:p(216.5,243.7),left:.5}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-g-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_G_CAR)},
@@ -408,13 +408,13 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(309.2,236.9),
       starts:[{actor:'cyclist',at:p(309.2,236.9),delay:0}],
-      endAt:p(239.5,242.3),
+      endAt:p(216.5,243.7),
       selfCancel:false,
       // The pull-up, and Kiln Road on the way to it.
-      quiet:[{x:240,z:242,radius:34},{x:262,z:252,radius:14}],
+      quiet:[{x:217,z:244,radius:34},{x:262,z:252,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(259.4,240.8)},frame:{yaw:-15,pitch:28},state:'On Leeswood Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(239.5,242.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(216.5,243.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -425,9 +425,9 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
               message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
             {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight past Kiln Road, clear of Big Meadow Road opposite.'}},
+              message:'Choose where to stop before you pull in: on the straight past Kiln Road and the side road after it, short of Big Meadow Road.'}},
             {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
-              message:'Never stop within 10 metres of a junction: drivers coming out of Kiln Road could not see past you.'}},
+              message:'Never stop within 10 metres of a junction: drivers coming out of the side road could not see past you.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
           ],
@@ -463,15 +463,15 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Leeswood Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(239.5,242.3),
+      instructAt:p(216.5,243.7),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(309.2,236.9),delay:0}],
-      endAt:p(189.6,245.6),
-      quiet:[{x:240,z:242,radius:50},{x:172,z:252,radius:16}],
+      endAt:p(177.6,246.5),
+      quiet:[{x:217,z:244,radius:50},{x:172,z:252,radius:16}],
       place:{
-        check:{pause:{kind:'stop',at:p(239.5,242.3)},when:{actor:'cyclist',at:p(251.4,238.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(216.5,243.7)},when:{actor:'cyclist',at:p(229.3,240.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(239.5,242.3)},when:{actor:'cyclist',at:p(209.8,244.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(216.5,243.7)},when:{actor:'cyclist',at:p(187.6,245.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

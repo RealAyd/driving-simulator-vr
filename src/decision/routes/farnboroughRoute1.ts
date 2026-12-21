@@ -294,7 +294,8 @@ export const FARNBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Church Road West, right on to Alexandra Road',
       instruction:'Take the next road on the right, then at the end of the road, turn right, please.',
-      instructAt:p(509.5,-313.5),
+      // (Given past Aircraft Esplanade, the road on the right before Church Road West.)
+      instructAt:p(512.3,-330.4),
       // (Set going as the car comes along Church Road West, so it comes up Alexandra Road as the car reaches the end.)
       starts:[{actor:'alexandra-car',at:p(569.2,-388.9),delay:0}],
       endAt:p(681.3,-362.2),

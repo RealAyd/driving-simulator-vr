@@ -28,7 +28,7 @@ Out of the test centre left on to Capesthorne Road, ahead at the Poplars Island 
 Capesthorne Road (pulling up and moving off past Barrow Avenue, then the zebra crossing by Greenwood Crescent), right at
 the Capesthorne Road roundabout on to Blackbrook Avenue, south through the lights and ahead at the Padgate roundabout,
 on along Blackbrook Avenue and Station Road, right at the mini-roundabout into Padgate Lane, west along Padgate Lane,
-right at the Orford Road lights, along Orford Road through the Birchwood Way lights, the first exit at the Hilden Place
+right at the Orford Road lights, along Orford Road through the Birchwood Way lights, the second exit at the Hilden Place
 roundabout on to Orford Green, through the Hallfields Road lights, School Road, right into Birtles Road, left into
 Burton Road, left on to Park Road and right out of Park Road on to Capesthorne Road towards the test centre.
 
@@ -40,7 +40,7 @@ Burton Road, left on to Park Road and right out of Park Road on to Capesthorne R
 | 4 | Capesthorne Road, the zebra crossing by Greenwood Crescent | A pedestrian stepping on from the car's side | Interior mirror, slow down; wait; look both ways, go |
 | 5 | Station Road, right at the mini-roundabout into Padgate Lane | A green car coming along Padgate Lane from the right, over the mini-roundabout into Green Lane | Mirrors, signal right; look right, give way; look right, go |
 | 6 | Padgate Lane, right at the Orford Road lights on to Orford Road | A grey car coming down Oakwood Avenue opposite, straight over on green | Mirrors, signal right, position; wait in the junction; look into Orford Road, go |
-| 7 | Orford Road, first exit at the Hilden Place roundabout on to Orford Green | A black car coming round from Hilden Road, on the right | Mirrors, signal left; look right, give way; look right, go |
+| 7 | Orford Road, second exit at the Hilden Place roundabout on to Orford Green (Smith Drive is the first) | A black car coming round from Hilden Road, on the right | Interior mirror, no signal until past Smith Drive; look right, give way; look right, go |
 | 8 | Park Road, right on to Capesthorne Road | A blue car coming along Capesthorne Road from the right, in the near lane | Mirrors, signal right; look right, give way; look right and left, go |
 
 **The mix** (rule 4): all of it. Traffic lights and a right turn across oncoming traffic (6), a roundabout (7), a

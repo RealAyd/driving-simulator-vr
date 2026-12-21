@@ -159,7 +159,7 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(162.7,150.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights at 20 mph.'},
         line:{pause:{kind:'stop',at:p(140.1,154.1)},lights:'red',when:{actor:'lights-pedestrian',at:p(125.9,155.5)},frame:{yaw:0,pitch:30},
           state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(140.1,154.1)},lights:'red',when:{actor:'lights-pedestrian',at:p(126.5,160.2)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(140.1,154.1)},lights:'red',when:{actor:'lights-pedestrian',at:p(126.8,162.5)},frame:{yaw:0,pitch:30},
           state:'Still at the stop line.'}
       },
       stages:[
@@ -472,7 +472,7 @@ export const WOOD_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-16.9,-66.9)},frame:{yaw:0,pitch:22},state:'Approaching the High Road lights on green.'},
         line:{pause:{kind:'stop',at:p(4.9,-57.2)},when:{actor:'high-road-pedestrian',at:p(30.2,-36.5)},frame:{yaw:30,pitch:36,shift:4},
           state:'At the stop line. The lights are green.'},
-        clear:{pause:{kind:'stop',at:p(4.9,-57.2)},when:{actor:'high-road-pedestrian',at:p(34.7,-37.5)},frame:{yaw:30,pitch:36,shift:4},
+        clear:{pause:{kind:'stop',at:p(4.9,-57.2)},when:{actor:'high-road-pedestrian',at:p(35.8,-35)},frame:{yaw:30,pitch:36,shift:4},
           state:'Still at the stop line. The lights are green.'}
       },
       stages:[

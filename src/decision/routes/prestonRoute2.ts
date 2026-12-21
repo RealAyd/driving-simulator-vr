@@ -33,7 +33,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the roundabout's island and the houses on Nelson Way hide the traffic coming round until there.)
   'nelson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1106.5,299.3)},when:{actor:'ring-car',at:p(-1117.7,288.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Nelson Way roundabout.'}},
-  'pedders-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-16.3,-41.6)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:52,shift:-6},
+  'pedders-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-43.1,-42.9)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing past the Pedders Way lights. The lights are red.'}},
   'port-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(794.6,-25.4)},lights:'red',frame:{yaw:0,pitch:40,shift:-3},
     state:'Approaching the Port Way lights on red.'}},
@@ -204,11 +204,11 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the approach to it through the junction, and Watery Lane past it.
       quiet:[{x:25,z:-43,radius:16},{x:-15,z:-41,radius:14},{x:55,z:-45,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-16.3,-41.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 40 mph.'},
-        line:{pause:{kind:'stop',at:p(17.7,-42.7)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(17.7,-42.7)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-40.4)},frame:{yaw:0,pitch:30},
-          state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(-43.1,-42.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Pedders Way lights at 40 mph.'},
+        line:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-43.4)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the line before the junction, the crossing beyond it.'},
+        clear:{pause:{kind:'stop',at:p(-13.1,-41.5)},lights:'red',when:{actor:'pedders-pedestrian',at:p(24.8,-40.4)},frame:{yaw:0,pitch:30},
+          state:'Still at the line.'}
       },
       stages:[
         {
@@ -236,7 +236,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red and the pedestrian was crossing in front of you. The examiner had to stop the car.'}},
+              message:'The lights were red and the pedestrian was crossing ahead. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],

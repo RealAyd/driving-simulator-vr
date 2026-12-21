@@ -517,7 +517,8 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       turn:'left',
       title:'Turning left into a side road',
       where:'Parc Tŷ Glas, left into Lambourne Crescent, back to the test centre',
-      instruction:'Take the next road on the left, please.',
+      // (Cleeve Drive, 15 m on, is the first road on the left.)
+      instruction:'Take the second road on the left, please.',
       instructAt:p(-56.2,322.1),
       // (Set going as the car comes along Parc Tŷ Glas towards Lambourne Crescent.)
       starts:[{actor:'lambourne-pedestrian',at:p(-59.3,331.5),delay:0}],

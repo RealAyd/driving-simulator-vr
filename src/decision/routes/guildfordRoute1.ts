@@ -463,7 +463,7 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
               message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signalled left too early',
-              message:'For the second exit, going ahead, give no signal on the approach: signal left only once you pass the exit before yours, Woodlands Road.'}},
+              message:'For the second exit, going ahead, give no signal on the approach: signal left only once you pass the exit before yours, Hazel Avenue.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are going on round past your exit: everyone waiting at the next entries would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',

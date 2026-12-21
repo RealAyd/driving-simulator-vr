@@ -181,7 +181,7 @@ Map: `content/sources/pass2/gillingham/gillingham-route-3.png`.
 |---|---|---|---|---|---|
 | 1 | Roundabout at traffic lights, left turn (first exit) | Courteney Road at the Bowaters roundabout, on to Hoath Way (51.368064, 0.580638) | Red; a pedestrian crossing the way out on to Hoath Way | Mirrors, signal left, slow down; wait at the line; on green, left mirror and a look along the crossing, go | s7: 36 of 37 tests; s8, s9, s10, s11 (known) |
 | 2 | Roundabout, right turn (third exit) | Hoath Way at the Hoath Way roundabout, towards Hempstead Road (51.359378, 0.579112) | A black car coming round from Hempstead Road, on the right | Mirrors, signal right; look right, give way; look right again, go | s8, s16 (known); Hoath Way 18 of 37 (s7) |
-| 3 | Mini-roundabout, ahead (second exit) | Hempstead Road at the Hempstead Valley Drive mini-roundabout (51.353129, 0.573739) | A green car coming along Hempstead Road, going ahead into Hempstead Valley Drive round the disc | Interior mirror, no signal; look right, give way; look right and left, go | Hempstead Road, Hempstead Valley Drive (s1); s16's "to Hempstead" |
+| 3 | Mini-roundabout, right turn (second exit) | Hempstead Road at the Hempstead Valley Drive mini-roundabout (51.353129, 0.573739) | A green car coming along Hempstead Road, going ahead into Hempstead Valley Drive round the disc | Mirrors, signal right; look right, give way; look right and left, go | Hempstead Road, Hempstead Valley Drive (s1); s16's "to Hempstead" |
 | 4 | Emerging, left turn | The end of Pine Grove, on to Hempstead Valley Drive (51.349385, 0.575115) | An orange car coming up Hempstead Valley Drive from the right | Mirrors, signal left; look right, give way; look right and left, go | Hempstead Valley Drive (s1) |
 | 5 | Pulling up on the left | Hempstead Valley Drive (51.351912, 0.574921) | None close | Choose the straight, clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal | s1 |
 | 6 | Moving off | Hempstead Valley Drive, from the kerb (51.351912, 0.574921) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
@@ -193,7 +193,7 @@ Sovereign Boulevard the second, Twydall Lane the third and London Road the fourt
 the first, Twydall Lane the second, London Road the third and Courteney Road the fourth ("that's to the right"). The Hoath
 Way roundabout has four: from Hoath Way north, Hoath Lane is the first exit, Hoath Way south the second and the link to
 Hempstead Road the third; from that link, Hoath Way north is the first. The Hempstead Valley Drive mini-roundabout has
-three arms: Hempstead Road on is the second exit.
+three arms: Hempstead Road on is the second exit, a right turn (about 100 degrees).
 
 **The mix** (rule 4): traffic lights (1, 8), large roundabouts (1, 2, 7, 8), a mini-roundabout (3), emerging left (4),
 a pedestrian crossing at the lights (8) and the pull-up and move-off pair (5, 6). Not on this route: emerging right and a

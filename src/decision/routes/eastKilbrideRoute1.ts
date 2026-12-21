@@ -245,7 +245,7 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       // The pull-up, and East Mains Road behind it.
       quiet:[{x:-335.8,z:-89.1,radius:34},{x:-306.7,z:-157.9,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-328.0,-112.8)},frame:{yaw:-15,pitch:28},state:'On East Mains Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-328.0,-112.8)},frame:{yaw:-15,pitch:28},state:'On East Mains Road at 40 mph.'},
         stopped:{pause:{kind:'stop',at:p(-335.8,-89.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -477,7 +477,8 @@ export const EAST_KILBRIDE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       turn:'left',
       title:'Turning left into Bosfield Place',
       where:'Old Coach Road, left into Bosfield Place',
-      instruction:'Take the next road on the left, please.',
+      // (Bosfield Road, 42 m on, is the first road on the left.)
+      instruction:'Take the second road on the left, please.',
       instructAt:p(191.4,-62.3),
       // (Set going as the direction is given: paced to come to the mouth of Bosfield Place as the car gets there.)
       starts:[{actor:'walker',at:p(247.6,-119.2),delay:0}],

@@ -181,7 +181,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left'],
           rules:[
             {kind:'unsafe',id:'zebra',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on to the zebra with someone crossing',
-              message:'The pedestrian was on the zebra crossing in front of you. Give way to anyone on a zebra, even one with an island in the middle: it is one crossing. The examiner had to stop the car.'}},
+              message:'The pedestrian was on the zebra crossing in front of you, on your half of it: with an island in the middle, each half is a crossing of its own, and they were on yours. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],

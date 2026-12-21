@@ -78,7 +78,8 @@ export const AYLESBURY_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Leaving the test centre, emerging right',
       where:'The end of Smeaton Close\'s arm, right on to Brunel Road',
-      instruction:'At the end of the road, turn right, please.',
+      // (Given at the start: the way out meets the end of Smeaton Close 25 m on, and its arm is the next road on the right.)
+      instruction:'When you\'re ready, drive out of the test centre and turn right, take the next road on the right, and at the end of the road, turn right, please.',
       instructAt:p(-117.0,340.9),
       starts:[{actor:'brunel-car',at:p(-117.0,340.9),delay:0}],
       endAt:p(-125.9,428.2),

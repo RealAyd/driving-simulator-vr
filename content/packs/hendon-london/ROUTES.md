@@ -96,7 +96,7 @@ left (first exit) at the roundabout on to Aerodrome Road, left into Caversham Ro
 | 2 | Colindale Avenue signal crossing, past Booth Road | Red; a pedestrian stepping out from the left | Interior mirror, slow down; wait at the line; on green, check the crossing both ways, go |
 | 3 | Colindale Avenue at the lights at The Hyde, turn right | Red; a pedestrian crossing the mouth of Colindale Avenue from the left | Mirrors, signal right, slow down; wait at the line; on green, right mirror and a look into The Hyde, go |
 | 4 | Burnt Oak Broadway, right into Montrose Avenue | A grey car coming down Burnt Oak Broadway the other way, going ahead | Mirrors, signal right; wait in the mouth of the junction; look into Montrose Avenue, go |
-| 5 | Pull up on Montrose Avenue, past Playfield Road | A cyclist behind | Choose well past Playfield Road, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Pull up on Montrose Avenue, past Playfield Road and The Greenway | A cyclist behind | Choose a place on the straight, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 7 | Lanacre Avenue at the Heywood Avenue mini-roundabout, ahead | A green car coming along Lanacre Avenue the other way, going round in front into Heywood Avenue | Interior mirror, no signal; look right, give way; look right again, go |
 | 8 | Grahame Park Way roundabout, first exit on to Aerodrome Road | A black car coming round from Colindale Avenue, on its way to Aerodrome Road | Mirrors, signal left; look right, give way; look right again, go |

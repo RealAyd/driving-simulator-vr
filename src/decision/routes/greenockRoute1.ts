@@ -63,7 +63,7 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on West Stewart Street (no side roads along it here: room for the cyclist to pass); and kept
   // wide of the kerbs at the tight corners from Jamaica Street, West Blackhall Street and Laird Street. and wide
   // of the kerb at the corner from Jamaica Street into West Blackhall Street.
-  shifts:[{from:p(117.6,45.6),to:p(106.8,23.0),left:.5},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
+  shifts:[{from:p(101.6,12.4),to:p(90.5,-10),left:.5},{from:p(168.4,-1.3),to:p(170.8,-15.8),left:-.8},{from:p(141.2,-81.4),to:p(137.8,-94.8),left:.6},{from:p(245.5,101.8),to:p(233.6,106.8),left:.45}],
   actors:[
     // Along the footway on the car's side of Union Street, across the mouth of Patrick Street.
     {id:'patrick-walker',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-103.8,-35.1],[-105.2,-36.6],[-106.6,-38.0],[-108.0,-39.5],[-109.4,-40.9],[-110.8,-42.3],[-112.2,-43.8],[-113.6,-45.2]])},
@@ -392,17 +392,17 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'west-stewart-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'West Stewart Street, north of Argyle Street',
+      where:'West Stewart Street, past Jamaica Street',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(149.8,113.3),
       starts:[{actor:'cyclist',at:p(149.8,113.3),delay:0}],
       selfCancel:false,
-      endAt:p(106.8,23.0),
+      endAt:p(90.5,-10),
       // The pull-up, and West Stewart Street behind it.
-      quiet:[{x:106.8,z:23.0,radius:34},{x:139.2,z:90.6,radius:18}],
+      quiet:[{x:90.5,z:-10,radius:34},{x:110,z:30,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(117.6,45.6)},frame:{yaw:-15,pitch:28},state:'On West Stewart Street at 20 mph.'},
-        stopped:{pause:{kind:'stop',at:p(106.8,23.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(101.6,12.4)},frame:{yaw:-15,pitch:28},state:'On West Stewart Street at 20 mph.'},
+        stopped:{pause:{kind:'stop',at:p(90.5,-10)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -451,15 +451,15 @@ export const GREENOCK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'West Stewart Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(106.8,23.0),
+      instructAt:p(90.5,-10),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(149.8,113.3),delay:0}],
-      endAt:p(94.7,-2.2),
-      quiet:[{x:106.8,z:23.0,radius:40},{x:139.2,z:90.6,radius:18}],
+      endAt:p(78.1,-36.2),
+      quiet:[{x:90.5,z:-10,radius:40},{x:110,z:30,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(106.8,23.0)},when:{actor:'cyclist',at:p(116.5,40.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(90.5,-10)},when:{actor:'cyclist',at:p(101,7.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(106.8,23.0)},when:{actor:'cyclist',at:p(91.9,-7.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(90.5,-10)},when:{actor:'cyclist',at:p(76.1,-40.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

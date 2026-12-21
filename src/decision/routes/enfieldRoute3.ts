@@ -458,7 +458,7 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(50.6,1312.5)},frame:{yaw:0,pitch:22},state:'On Green Street at 30 mph, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(77.3,1320.8)},when:{actor:'zebra-pedestrian',at:p(84,1323.2)},frame:{yaw:0,pitch:30},
           state:'Stopped at the zebra crossing.'},
-        clear:{pause:{kind:'stop',at:p(77.3,1320.8)},when:{actor:'zebra-pedestrian',at:p(83.1,1326.8)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(77.3,1320.8)},when:{actor:'zebra-pedestrian',at:p(82.3,1329.7)},frame:{yaw:0,pitch:30},
           state:'Still at the zebra crossing.'}
       },
       stages:[
