@@ -159,6 +159,7 @@ import {NOTTINGHAM_COLWICK_ROUTE_1} from './nottinghamColwickRoute1';
 import {LEICESTER_CANNOCK_STREET_ROUTE_1} from './leicesterCannockStreetRoute1';
 import {BURGESS_HILL_ROUTE_1} from './burgessHillRoute1';
 import {PETERBOROUGH_ROUTE_1} from './peterboroughRoute1';
+import {WARWICK_WEDGENOCK_HOUSE_ROUTE_1} from './warwickWedgenockHouseRoute1';
 import {ATHERTON_ROUTE_2} from './athertonRoute2';
 import {EAST_KILBRIDE_ROUTE_1} from './eastKilbrideRoute1';
 import {GREENOCK_ROUTE_1} from './greenockRoute1';
@@ -239,6 +240,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   NOTTINGHAM_COLWICK_ROUTE_1,
   LEICESTER_CANNOCK_STREET_ROUTE_1,
   BURGESS_HILL_ROUTE_1,
-  PETERBOROUGH_ROUTE_1];
+  PETERBOROUGH_ROUTE_1,
+  WARWICK_WEDGENOCK_HOUSE_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

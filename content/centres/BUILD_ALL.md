@@ -32,7 +32,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 24 | Burgess Hill | 0 | 0 | 11191 | built: route 1 (`burgess-hill-1`), drive 6 of 6 |
 | 25 | Peterborough | 0 | 0 | 11021 | unlisted: route 1 built (`peterborough-1`), drive 3 of 6: roundabout lane path (the car's planned way round the Boongate Roundabout hits the splitter island's nose) (content/packs/peterborough/ROUTES.md) |
 | 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | |
-| 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | |
+| 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | built: route 1 (`warwick-wedgenock-house-1`), drive 6 of 6 (evidence thin: 10 traces) |
 | 28 | Bromley (London) | 0 | 0 | 10868 | |
 | 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | |
 | 30 | Ipswich | 0 | 0 | 10724 | |
