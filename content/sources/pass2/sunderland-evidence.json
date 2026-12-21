@@ -1,0 +1,123 @@
+{
+ "centre": "Sunderland",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.92123,
+  "lon": -1.42865
+ },
+ "address_checked": "2026-12-21",
+ "address": "Sunderland Driving Test Centre, Riverbank Road, North Hylton Road Industrial Estate, Sunderland SR5 3JJ",
+ "address_note": "Settled on Riverbank Road. DVSA's position (content/centres/test-centres.json, 9,084 tests, SR5 3JJ) is on Riverbank Road; routepov.com gives Riverbank Road, North Hylton Road Industrial Estate, and 36 of its 38 recorded traces use it. drivingtesttips.biz's Sunderland list starts at Tunstall Vale (the old site) and is not used. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/sunderland (2026-12-21)",
+  "drivingtesttips.biz/sunderland-driving-test-routes.html (2026-12-21)"
+ ],
+ "not_used": [
+  "drivingtesttips.biz: routes from the old Tunstall Vale site",
+  "intensivelessons.co.uk, myfourwheels.co.uk, passmefast.co.uk: templates",
+  "payhip.com, skool.com: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/sunderland",
+   "published": "undated (routes last updated 9 August 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Riverbank Road",
+    "Castletown Way",
+    "Cowies Way",
+    "Wessington Way",
+    "Northern Spire",
+    "Pallion New Road",
+    "Silksworth Row",
+    "Saint Michael's Way"
+   ],
+   "note": "38 GPS traces of real tests. Roads used most: Riverbank Road 36 of 38, Castletown Way 32, Cowies Way and Wessington Way 22, Northern Spire and Pallion New Road 20, Silksworth Row 19, Saint Michael's Way 18."
+  }
+ ],
+ "places": [
+  {
+   "name": "Riverbank Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.921455,
+    "lon": -1.427712
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Castletown Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.921769,
+    "lon": -1.425602
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wessington Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.919505,
+    "lon": -1.420835
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Northern Spire",
+   "kind": "road",
+   "map": {
+    "lat": 54.917188,
+    "lon": -1.424586
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cowies Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.914942,
+    "lon": -1.419271
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Pallion New Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.912247,
+    "lon": -1.414582
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  }
+ ],
+ "unmatched": [
+  "Silksworth Row",
+  "Saint Michael's Way"
+ ],
+ "summary": "Likely: 6 roads from one source (routepov.com's 38 recorded traces), nothing confirmed. The traced roads near the centre are dual carriageways; no loop without a U-turn reaches the 50% bar at a usual length (content/centres/BUILD_ALL.md row 45)."
+}
