@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-21T23:33Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-21T23:40Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -8,7 +8,7 @@ Generated 2026-12-21T23:33Z. Nothing was changed in routes, engine or car code; 
 |---|---|---|
 | kettering | OK 14, Minor 2, Wrong 1. |  1: Tests  6 passed (6); 2: Tests  6 passed (6); |
 | kings-lynn | OK 12, Minor 2, Wrong 2. |  1: pending; 2: pending; |
-| knaresborough | OK 11, Minor 4, Wrong 1. |  1: pending; 2: pending; |
+| knaresborough | OK 11, Minor 4, Wrong 1. |  1: Tests 6 passed (6); 2: pending; |
 | leeds-old-fire-station | OK 13, Minor 3, Wrong 0. |  1: pending; 2: pending; |
 | leicester-wigston | OK 15, Minor 1, Wrong 0. |  1: pending; 2: pending; |
 | loughborough | OK 15, Minor 1, Wrong 0. |  1: pending; 2: pending; |
