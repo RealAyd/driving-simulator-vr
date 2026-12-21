@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 946170303,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park round the test centre (East Kilbride British Legion, Bosfield Place) has no name on the map: the route planner takes no turn on to an unnamed road, so no route could leave or return. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ }
+]

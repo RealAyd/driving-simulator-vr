@@ -1,0 +1,37 @@
+{
+ "centre": "East Kilbride",
+ "status": "ok",
+ "centre_position": {"lat": 55.77186, "lon": -4.17413},
+ "address_checked": "2026-12-21",
+ "address": "East Kilbride Driving Test Centre, Legion Scotland, 7 Bosfield Place, East Mains, East Kilbride G74 4DY",
+ "address_note": "Settled on Bosfield Place. Both listings read give Legion Scotland, (7) Bosfield Place, G74 4DY, and OpenStreetMap has the building as \"East Kilbride British Legion\", 7 Bosfield Place, G74 4DY. DVSA's postcode in content/centres/test-centres.json is G74 3EU, and the position given there is about 1 km south-east of the building (pass 1 noted the same difference); the centre position here is the building's. One listing says the centre is open two days a week. gov.uk's centre finder could not be reached from this machine (to recheck there).",
+ "searches": [
+  "pass 1: \"East Kilbride driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)",
+  "East Kilbride driving test centre Bosfield Place Legion Scotland address (2026-12-21)"
+ ],
+ "not_used": [
+  {"url": "https://payhip.com/b/JurnI", "why": "paid route list: never used"},
+  {"url": "https://www.myfourwheels.co.uk/locations/east-kilbride/mock-driving-test", "why": "template page (pass 1); no roads"},
+  {"url": "https://www.passmefast.co.uk/test-centres/practical/south-lanarkshire/east-kilbride", "why": "refused automated reading (403)"},
+  {"url": "https://drivingdata-uk.pages.dev/test-centres/east-kilbride", "why": "pass rates only"},
+  {"url": "https://passrates.uk/centres/east-kilbride", "why": "pass rates only"}
+ ],
+ "sources": [
+  {"id": "s1", "kind": "centre-page", "author": "drivingtesttips.biz", "url": "https://www.drivingtesttips.biz/east-kilbride-driving-test-centre.html", "published": "undated", "read_on": "2026-12-21", "first_hand": false, "before_centre_moved": false,
+   "names": ["Bosfield Place", "A725"],
+   "note": "Gives the centre's address at Legion Scotland, Bosfield Place, and says most tests use the A725 dual carriageway near the centre and its large multi-lane roundabouts, with country roads out to the villages."},
+  {"id": "s2", "kind": "centre-page", "author": "intensivelessons.co.uk", "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Lanarkshire/East-Kilbride", "published": "undated", "read_on": "2026-12-21", "first_hand": false, "before_centre_moved": false,
+   "names": ["Bosfield Place"],
+   "note": "Gives the centre's address on Bosfield Place, East Mains; no roads beyond it."}
+ ],
+ "places": [
+  {"name": "Bosfield Place", "kind": "road", "map": {"lat": 55.77158, "lon": -4.17323, "osm": "way/86497280"}, "sources": ["s1", "s2"], "confidence": "confirmed",
+   "note": "The centre's road, a short cul-de-sac off Old Coach Road: every test leaves and returns by it."},
+  {"name": "A725 (East Kilbride Expressway, Kingsway)", "kind": "road", "map": {"lat": 55.7742, "lon": -4.1626, "osm": "way/1149152726"}, "sources": ["s1"], "confidence": "likely",
+   "note": "The A725 from the Whirlies Roundabout, about 750 m east of the centre: outside route 1's scene (its signal-controlled, multi-lane Whirlies Roundabout was not tried)."},
+  {"name": "Bosfield Place at Old Coach Road", "kind": "junction", "map": {"lat": 55.77099, "lon": -4.17249}, "sources": ["s1", "s2"], "confidence": "likely",
+   "note": "Where Bosfield Place meets Old Coach Road: every test starts and ends through it. Our reading of the address in s1 and s2."}
+ ],
+ "unmatched": [],
+ "summary": "Confirmed: 1 road (Bosfield Place, the centre's road). Likely: 1 road (the A725, out of route 1's reach) and 1 junction (Bosfield Place at Old Coach Road). The free sources are thin (two centre pages, no route lists, instructors or videos read), so routes cannot reach half their length on named roads; as a Premium request the route is built anyway and the shortfall is noted in ROUTES.md. Two routes look possible: one west by East Mains Road and the town, one east by the Whirlies Roundabout and the A725. Names were matched on an OpenStreetMap download of the area (the OSM API) and Nominatim."
+}
