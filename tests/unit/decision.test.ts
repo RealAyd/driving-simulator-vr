@@ -164,7 +164,7 @@ describe('turn buttons',()=>{
       'hendon-london-2:colindale-crossing','hendon-london-2:heywood-mini',
       'chertsey-london-2:bell-bridge-crossing',
       'loughborough-2:belton-zebra',
-      'cardiff-llanishen-2:tyglas-crossing','cardiff-llanishen-2:fidlas-mini','preston-2:pedders-crossing','kettering-2:london-road-crossing','bodmin-2:gilbert-roundabout','bodmin-3:college-mini','tolworth-london-3:ewell-crossing','birmingham-kingstanding-3:kingstanding-crossing','birmingham-kingstanding-4:hawthorn-crossing','birmingham-kingstanding-4:kingstanding-lights',
+      'cardiff-llanishen-2:tyglas-crossing','cardiff-llanishen-2:fidlas-mini','preston-2:pedders-crossing','kettering-2:london-road-crossing','bodmin-2:gilbert-roundabout','bodmin-3:college-mini','tolworth-london-3:ewell-crossing','tolworth-london-4:broadway-crossing','tolworth-london-4:ewell-lights','birmingham-kingstanding-3:kingstanding-crossing','birmingham-kingstanding-4:hawthorn-crossing','birmingham-kingstanding-4:kingstanding-lights',
       'birmingham-south-yardley-2:station-zebra','birmingham-south-yardley-2:castle-roundabout','colchester-2:mersea-zebra',
       'warrington-2:poplars-zebra','warrington-2:poplars-crossing',
       'pembroke-dock-2:western-crossing','pembroke-dock-2:london-crossing','pembroke-dock-3:links-mini','pembroke-dock-3:admiralty-mini','pembroke-dock-4:pembroke-crossing',

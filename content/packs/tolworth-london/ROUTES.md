@@ -166,3 +166,29 @@ no mini-roundabout, no emerging right (routes 1 and 2 have them). Map:
 `content/sources/pass2/tolworth-london/tolworth-london-route-3.png`. Checker: passes (2.9 km, 97% on likely roads, 4 of 8
 at known junctions). Evidence: the sources above (route lists naming every road here); routepov, fskdriving and YouTube
 not searched again this pass.
+
+## Route 4: Red Lion Road and Tolworth Broadway (scene `tolworth-route-4`, 3.7 km)
+
+Built 20 December 2026. Out of Sage Yard right on to Douglas Road, south to its end and right on to Thornhill Road,
+Fullers Avenue and left at its end on to Red Lion Road, Ravenswood Avenue (pulling up and moving off between the cars
+parked there), Cranborne Avenue and right at its end on to Princes Avenue, through Tolworth Junction on to Tolworth
+Broadway over its signal crossing, and ahead at the Ewell Road lights back to Douglas Road.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre: Sage Yard, right on to Douglas Road | 51.383998, -0.292921 | An orange car coming up Douglas Road from the right | Look right and left, signal right, give way; look right and left, go |
+| 2 | Douglas Road, right at its end on to Thornhill Road | 51.378500, -0.295257 | A red car coming along Thornhill Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 3 | Fullers Avenue, left at its end on to Red Lion Road | 51.377258, -0.293851 | A blue car coming up Red Lion Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 4 | Pull up on Ravenswood Avenue | 51.375680, -0.289262 | The cars parked at the kerb | Choose a place clear of the junction and the parked cars, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | 51.375680, -0.289262 | A cyclist coming along Ravenswood Avenue from behind | Mirror and blind spot, wait; again, go |
+| 6 | Cranborne Avenue, right at its end on to Princes Avenue | 51.377303, -0.284523 | A white car coming along Princes Avenue from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 7 | Tolworth Broadway, the signal crossing north of Tolworth Junction | 51.380073, -0.281804 | Red; a pedestrian crossing into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 8 | Tolworth Broadway at the Ewell Road lights, ahead | 51.382371, -0.285430 | Red, then green | Interior mirror, slow down, no signal; wait; look both ways, go |
+
+New examiner sentences: none. Different from routes 1 to 3: south, by Douglas Road south, Thornhill Road west, Fullers
+Avenue, Ravenswood, Cranborne and Princes Avenues, which no other route drives, and Tolworth Broadway west, which route 1
+drives east. Shared: Red Lion Road for 90 m past the end of Fullers Avenue (route 2 drives it from the mini-roundabout
+the other way); Ewell Road back to Douglas Road after the last challenge. Tolworth Junction (the A3) is driven but not a
+challenge: its lights run round a large signal-controlled roundabout. Mix: no roundabout, mini-roundabout or right turn
+across traffic (routes 1 to 3 have them). Map: `content/sources/pass2/tolworth-london/tolworth-london-route-4.png`.
+Checker: passes (3.7 km, 54% on likely roads, 3 of 8 at known junctions).

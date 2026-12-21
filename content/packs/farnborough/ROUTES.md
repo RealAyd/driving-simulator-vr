@@ -189,3 +189,39 @@ junctions, spacing met. One note: no lights, emerging right or right turn (route
 6 of 6 passed (13 December 2026): the decision rules, the planned way clear of the cars parked at the kerbs, the right
 answers driven to a pass with every pause as depicted and nothing hit, with background traffic (patterns 4 and 14), and
 with Skip ahead pressed whenever offered.
+
+## Route 3: Pinehurst and Church Circle (scene `farnborough-route-3`, 7.4 km)
+
+**Not offered yet (20 December 2026): the drive test fails 1 of 6 passing.** Left out of the route list, the app and
+`centre-routes.json` until fixed. Open faults: round the Aerospace Boulevard roundabout eastbound the car touches the
+bollard on the splitter at the way off (about -189, 843 in the scene), and the car leaving along Hercules Way (route 1's,
+moved here) runs through cars parked in this scene; it needs replanning on this scene's roads. Earlier runs also ran a
+red at the Boundary Road lights going north, which is now a challenge (lights held), not yet confirmed by a passing run.
+
+Built 20 December 2026 (`../ROUTE34_BUILD_BRIEF.md`). Out of the test centre on to Hercules Way, Aerospace Boulevard
+ahead through its roundabout, Government House Road, Queen's Roundabout, Farnborough Road north through the Boundary Road lights to Pinehurst
+Roundabout and all the way round (fourth exit), back down Farnborough Road, left into Boundary Road, right
+at its end on to Canterbury Road, Church Road East (pulling up and moving off), past Church Circle, Church Road West and
+left at its end on to Farnborough Road, back by Queen's Roundabout, Government House Road and Aerospace Boulevard.
+
+| # | Challenge | Where (lat, lon) | Road users | Right answer |
+|---|---|---|---|---|
+| 1 | Leaving the test centre on to Hercules Way | 51.273831, -0.771290 | As route 1 | As route 1 |
+| 2 | Aerospace Boulevard at its roundabout, ahead | 51.273407, -0.767960 | Nothing coming round | Interior mirror, no signal, look right, go without stopping |
+| 3 | Farnborough Road at the Boundary Road lights, ahead | 51.284761, -0.752765 | Red, then green | Interior mirror, slow down, no signal; wait; look both ways, go |
+| 4 | Pinehurst Roundabout, fourth exit back down Farnborough Road | 51.288690, -0.753392 | Nothing coming round | Mirrors, signal right, look right, go without stopping |
+| 5 | Boundary Road, right at its end on to Canterbury Road | 51.285315, -0.744535 | A red car coming up Canterbury Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 6 | Pull up on Church Road East | 51.282930, -0.744778 | The side road behind | Choose the straight clear of the junction, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | 51.282930, -0.744778 | A cyclist coming along Church Road East from behind | Mirror and blind spot, wait; again, go |
+| 8 | Church Road West, left at its end on to Farnborough Road | 51.282497, -0.752821 | A blue car coming down Farnborough Road from the right | Mirrors, signal left; look right, give way; look right and left, go |
+
+New examiner sentences: none ("At the roundabout, take the fourth exit, please." and "At the roundabout, follow the
+road ahead, please." are recorded for other routes). Different from routes 1 and 2: Pinehurst all the way round (route 2
+takes its first exit), Boundary Road, Canterbury Road and Church Road East, which neither drives, and Church Road West
+the other way from route 1 (route 1 turns right into it from Farnborough Road; route 3 comes out of it and turns left).
+The way out and back by Hercules Way, Aerospace Boulevard, Government House Road and Queen's Roundabout is every
+Farnborough test's (the evidence above); route 3 makes the Aerospace Boulevard roundabout a challenge, which routes 1 and
+2 drive through. Mix: no mini-roundabout and no right turn across traffic (routes 1 and 2 have them). The map has no
+right turn from Farnborough Road north into Boundary Road, so the route goes round Pinehurst first. Map:
+`content/sources/pass2/farnborough/farnborough-route-3.png`. Checker: passes (7.4 km, 78% on confirmed or likely roads, 2
+of 8 at known junctions).
