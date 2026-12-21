@@ -1,0 +1,37 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 43003ms
+   ❯ decision routes: driven (4)
+     × bodmin-1: drives the right answers to a pass, each pause as depicted, nothing hit 43002ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > bodmin-1: drives the right answers to a pass, each pause as depicted, nothing hit
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "splitter-2-priory-road-1373717941-start-bollard at 297.5 s (-369.8, -559.2)",
++ ]
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:96:23
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+       |                       ^
+     97|   expect(Math.hypot(r.car.position.x-end.x,r.car.position.z-end.z),'at…
+     98| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:127:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  23:48:20
+   Duration  44.90s (tests 96%, import 2%, transform 1%)
+

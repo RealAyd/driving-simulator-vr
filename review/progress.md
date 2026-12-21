@@ -49,3 +49,4 @@
 - aylesbury-1 4/6: pattern4 fails (bicester-crossing/approach: 1.398 not > 1.5) and Skip ahead fails (traffic-4 (696,-64) left) - both reproduce alone.
 - chadderton drive results sent (1: 5/6 pattern14 reproduces; 2: 2/6).
 - aylesbury drive results sent.
+- derby drive sent (all clean).
