@@ -185,6 +185,7 @@ the right answers never finished: at the Eighth Avenue mini-roundabout the cycli
 car's stop point, so the car stopped short behind it while the cyclist waited for the car; its mark for the line is
 now on the mini-roundabout, 10 m further on. With traffic (pattern 14) a car backing out of the way held the car for
 54 s on Main Street's bend towards the A5121: Main Street is kept quiet to there (challenge 6's `quietUntil`).
+
 ## To confirm on site
 
 - Which building at DE14 2TG is the centre's, and where test cars wait to leave.
