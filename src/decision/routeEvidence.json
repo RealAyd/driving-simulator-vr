@@ -1489,5 +1489,15 @@
    "manchester-left",
    "grecian-pedestrian"
   ]
+ },
+ "nottingham-colwick-1": {
+  "share": 0.82,
+  "known": 4,
+  "challenges": [
+   "private-road-3-left",
+   "meadow-mini",
+   "chaworth-pull-up",
+   "private-road-5-right"
+  ]
  }
 }

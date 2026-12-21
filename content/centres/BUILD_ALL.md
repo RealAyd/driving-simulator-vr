@@ -25,7 +25,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 17 | Chingford (London) | 0 | 0 | 13235 | built: route 1 (`chingford-london-1`), drive 6 of 6 |
 | 18 | Horsforth | 0 | 0 | 11935 | |
 | 19 | Bolton (Manchester) | 0 | 0 | 11879 | built: route 1 (`bolton-manchester-1`), drive 6 of 6 |
-| 20 | Nottingham (Colwick) | 0 | 0 | 11849 | |
+| 20 | Nottingham (Colwick) | 0 | 0 | 11849 | unlisted: route 1 built (`nottingham-colwick-1`), drives not passing: a wheel on the pavement turning right from Private Road No. 1 on to Colwick Loop Road (the planned way turns on the dual carriageway's central reservation) (content/packs/nottingham-colwick/ROUTES.md) |
 | 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | |
 | 22 | Bristol (Kingswood) | 0 | 0 | 11483 | |
 | 23 | Portsmouth | 0 | 0 | 11305 | |
