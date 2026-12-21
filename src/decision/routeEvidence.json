@@ -1639,5 +1639,13 @@
    "burnt-ash-pedestrian",
    "burnt-ash-north-pedestrian"
   ]
+ },
+ "ipswich-1": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "central-pedestrian",
+   "central-west-pedestrian"
+  ]
  }
 }
