@@ -1,0 +1,122 @@
+{
+ "centre": "Horsforth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.83993,
+  "lon": -1.62186
+ },
+ "address_checked": "2026-12-21",
+ "address": "Horsforth Driving Test Centre, Woodside House, 261 Low Lane, Horsforth, Leeds LS18 5NY",
+ "address_note": "Settled on Low Lane. DVSA's position (content/centres/test-centres.json, 11,935 tests) is on Low Lane; routepov.com gives Woodside House, 261 Low Lane, and all 15 of its recorded traces start there (242 to 248 Low Lane). gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/horsforth (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/horsforth",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Low Lane",
+    "Ring Road Horsforth",
+    "Ring Road West Park",
+    "Ring Road",
+    "Broadway",
+    "Otley Road",
+    "New Road Side",
+    "Kirkstall Lane"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Low Lane 15 of 15, Ring Road Horsforth and Ring Road West Park 11, Ring Road 10, Broadway and Otley Road 9, New Road Side 8, Kirkstall Lane 7."
+  }
+ ],
+ "places": [
+  {
+   "name": "Low Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.839795,
+    "lon": -1.622468
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 15 traces."
+  },
+  {
+   "name": "Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 53.835969,
+    "lon": -1.626426
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ring Road Horsforth",
+   "kind": "road",
+   "map": {
+    "lat": 53.836642,
+    "lon": -1.617292
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ring Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.8364,
+    "lon": -1.619728
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Horsforth roundabout (Low Lane, Broadway, Ring Road Horsforth)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.836382,
+    "lon": -1.619195
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Broadgate Lane at Low Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.837226,
+    "lon": -1.619774
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Low Lane, which every trace uses, by the roundabout."
+  }
+ ],
+ "unmatched": [
+  "Ring Road West Park",
+  "Otley Road",
+  "New Road Side",
+  "Kirkstall Lane"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 2 junctions on them. Nothing confirmed."
+}
