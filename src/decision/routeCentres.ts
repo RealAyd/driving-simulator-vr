@@ -20,7 +20,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'bristol-avonmouth':'Bristol (Avonmouth)','bredbury-manchester':'Bredbury (Manchester)',
   'clacton-on-sea':'Clacton-on-Sea',swindon:'Swindon',guildford:'Guildford','goodmayes-london':'Goodmayes (London)',
   huddersfield:'Huddersfield','uxbridge-london':'Uxbridge (London)','aberdeen-south-cove':'Aberdeen South (Cove)','aberdeen-north':'Aberdeen North','atherton-manchester':'Atherton (Manchester)',
-  'glasgow-anniesland':'Glasgow (Anniesland)','pinner-london':'Pinner (London)'
+  'glasgow-anniesland':'Glasgow (Anniesland)','pinner-london':'Pinner (London)','chingford-london':'Chingford (London)'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

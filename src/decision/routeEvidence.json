@@ -1445,5 +1445,13 @@
    "joel-mini",
    "test-centre-left"
   ]
+ },
+ "chingford-london-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "kings-road-lights",
+   "station-pedestrian"
+  ]
  }
 }

@@ -1,0 +1,111 @@
+{
+ "centre": "Chingford (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.63352,
+  "lon": 0.00902
+ },
+ "address_checked": "2026-12-21",
+ "address": "Chingford Driving Test Centre, Doric House, 128 Station Road, Chingford, London E4 6AD",
+ "address_note": "Settled on Station Road. DVSA's position (content/centres/test-centres.json, 13,235 tests) is on Station Road; routepov.com gives Doric House, 128 Station Road, and its recorded traces start there or round the corner on Connaught Avenue. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/chingford (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/chingford",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Station Road",
+    "Ranger's Road",
+    "Epping New Road",
+    "High Road Woodford Green",
+    "Sewardstone Road",
+    "Hall Lane",
+    "King's Road",
+    "New Road"
+   ],
+   "note": "25 GPS traces of real tests. Roads used most: Station Road 25 of 25, Ranger's Road 20, Epping New Road 18, High Road Woodford Green 17, Sewardstone Road 16, Hall Lane 14, King's Road and New Road 13."
+  }
+ ],
+ "places": [
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.632208,
+    "lon": 0.006299
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 25 traces."
+  },
+  {
+   "name": "Ranger's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.63413,
+    "lon": 0.013492
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "King's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.628211,
+    "lon": 0.003955
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Road and King's Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.630492,
+    "lon": 0.001053
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Station Road at Ranger's Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.634139,
+    "lon": 0.011379
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Epping New Road",
+  "High Road Woodford Green",
+  "Sewardstone Road",
+  "Hall Lane",
+  "New Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 25 recorded traces) and 2 junctions where they meet. Nothing confirmed."
+}
