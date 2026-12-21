@@ -45,21 +45,21 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 | bolton-manchester-1 | 15 | 1 | 0 | 6 passed (6) |
 | bredbury-manchester-1 | 15 | 1 | 0 | 1 passed | 5 skipped (6) |
 | bredbury-manchester-2 | 12 | 3 | 1 | 1 passed | 5 skipped (6) |
-| bristol-avonmouth-1 | 14 | 2 | 0 | pending |
-| bristol-avonmouth-2 | 14 | 2 | 0 | pending |
+| bristol-avonmouth-1 | 14 | 2 | 0 | 1 passed | 5 skipped (6) |
+| bristol-avonmouth-2 | 14 | 2 | 0 | 1 passed | 5 skipped (6) |
 | burgess-hill-1 | 15 | 2 | 1 | 1 passed | 5 skipped (6) |
-| chingford-london-1 | 18 | 2 | 1 | pending |
+| chingford-london-1 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
 | clacton-on-sea-1 | 17 | 3 | 2 | pending |
 | clacton-on-sea-2 | 19 | 2 | 1 | 1 passed | 5 skipped (6) |
-| glasgow-anniesland-1 | 16 | 4 | 1 | pending |
+| glasgow-anniesland-1 | 16 | 4 | 1 | 1 passed | 5 skipped (6) |
 | goodmayes-london-1 | 14 | 3 | 1 | pending |
 | guildford-1 | 16 | 3 | 1 | 1 passed | 5 skipped (6) |
-| horsforth-1 | 18 | 2 | 0 | pending |
+| horsforth-1 | 18 | 2 | 0 | 1 passed | 5 skipped (6) |
 | leicester-cannock-street-1 | 18 | 3 | 0 | pending |
-| pinner-london-1 | 18 | 2 | 2 | pending |
+| pinner-london-1 | 18 | 2 | 2 | 1 passed | 5 skipped (6) |
 | swindon-1 | 20 | 2 | 0 | pending |
 | warwick-wedgenock-house-1 | 16 | 4 | 1 | pending |
-| bodmin-3 | 18 | 1 | 0 | pending |
+| bodmin-3 | 18 | 1 | 0 | 1 passed | 5 skipped (6) |
 | bodmin-4 | 18 | 2 | 1 | pending |
 | derby-alvaston-3 | 17 | 4 | 0 | pending |
 | glasgow-baillieston-2 | 18 | 1 | 0 | pending |
@@ -118,6 +118,13 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 
 - bredbury-manchester-1: 1 passed | 5 skipped (6) (log review/drives/bredbury-manchester-1.log)
 - bredbury-manchester-2: 1 passed | 5 skipped (6) (log review/drives/bredbury-manchester-2.log)
+- bristol-avonmouth-1: 1 passed | 5 skipped (6) (log review/drives/bristol-avonmouth-1.log)
+- bristol-avonmouth-2: 1 passed | 5 skipped (6) (log review/drives/bristol-avonmouth-2.log)
 - burgess-hill-1: 1 passed | 5 skipped (6) (log review/drives/burgess-hill-1.log)
+- chingford-london-1: 1 passed | 5 skipped (6) (log review/drives/chingford-london-1.log)
 - clacton-on-sea-2: 1 passed | 5 skipped (6) (log review/drives/clacton-on-sea-2.log)
+- glasgow-anniesland-1: 1 passed | 5 skipped (6) (log review/drives/glasgow-anniesland-1.log)
 - guildford-1: 1 passed | 5 skipped (6) (log review/drives/guildford-1.log)
+- horsforth-1: 1 passed | 5 skipped (6) (log review/drives/horsforth-1.log)
+- pinner-london-1: 1 passed | 5 skipped (6) (log review/drives/pinner-london-1.log)
+- bodmin-3: 1 passed | 5 skipped (6) (log review/drives/bodmin-3.log)
