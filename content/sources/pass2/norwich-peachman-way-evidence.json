@@ -1,0 +1,135 @@
+{
+ "centre": "Norwich (Peachman Way)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.635022,
+  "lon": 1.370887
+ },
+ "address_checked": "2026-12-21",
+ "address": "Norwich Driving Test Centre, Plot 16A, Peachman Way, Broadland Business Park, Thorpe St Andrew, Norwich NR7 0WE",
+ "address_note": "Settled on Peachman Way. DVSA's position (content/centres/test-centres.json, 11,012 tests, NR7 0WE) is on Peachman Way; routepov.com gives Plot 16A, Peachman Way, NR7 0WE, and its 21 recorded traces start there (plus codes J9MC/J9PC). The route starts on Brook Road beside it. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/norwich (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/norwich",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cranley Road",
+    "Broadland Way",
+    "Green Lane",
+    "Green Lane North",
+    "Peachman Way",
+    "Plumstead Road East",
+    "Salhouse Road",
+    "Plumstead Road"
+   ],
+   "note": "21 GPS traces of real tests. Roads used most: Cranley Road 20 of 21, Broadland Way 19, Green Lane and Green Lane North 18, Peachman Way 17, Plumstead Road East 16, Salhouse Road 11, Plumstead Road 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cranley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.63503,
+    "lon": 1.375247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Broadland Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.632649,
+    "lon": 1.37726
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Peachman Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.63194,
+    "lon": 1.371813
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 17 of 21 traces."
+  },
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.638695,
+    "lon": 1.37578
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cranley Road, Broadland Way and Green Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.634917,
+    "lon": 1.376629
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Brook Road, Cranley Road and Peachman Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.634803,
+    "lon": 1.372963
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Broadland Way, Peachman Way and Poppy Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.630536,
+    "lon": 1.377849
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Green Lane North",
+  "Plumstead Road East",
+  "Salhouse Road",
+  "Plumstead Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 21 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}

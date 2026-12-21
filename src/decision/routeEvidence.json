@@ -1615,5 +1615,13 @@
    "cape-pedestrian",
    "wedgnock-lights"
   ]
+ },
+ "norwich-peachman-way-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "cranley-pedestrian",
+   "peachman-north-pedestrian"
+  ]
  }
 }

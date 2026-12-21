@@ -129,7 +129,7 @@ All four were built in batch 7 (5 December 2026). The Old Fire Station is a temp
 | 22 | Camborne | 1 | 5 | 5967 | 8 |
 | 23 | Grimsby Coldwater | 1 | 5 | 5754 | 8 |
 | 24 | Aberdeen North | 1 | 5 | 1724 | 8 |
-| 25 | Norwich (Peachman Way) | 1 | 4.5 | 11012 | 8 |
+| 25 | Norwich (Peachman Way) | 1 | 4.5 | 11012 | 8, route 1 built, unlisted (21 December): roundabout lane path |
 | 26 | Blackpool | 1 | 4.5 | 6271 | 9 |
 | 27 | Bristol (Avonmouth) | 1 | 4 | 9980 | 9, built (12 December) |
 | 28 | Bredbury (Manchester) | 1 | 3 | 9946 | 9, built (12 December) |
