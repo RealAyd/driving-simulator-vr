@@ -433,8 +433,12 @@ export const BIRMINGHAM_KINGSTANDING_ROUTE_1:DecisionRoute=withTurnButtons(withB
       starts:[{actor:'red-car',at:p(-78.8,25.1),delay:3}],
       lights:p(-63.4,14.5),
       endAt:p(-78.8,25.1),
-      // The lights, Hawthorn Road to the left, where the black car waits at red, and Hawthorn Road ahead, the way on.
-      quiet:[{x:-63,z:15,radius:16},{x:-48,z:52,radius:18},{x:-80,z:25,radius:14}],
+      // (And Hawthorn Road on through the Dyas Road lights, kept quiet until the car is past them: with traffic, a cyclist
+      // drew up 0.19 m beside the car held there.)
+      quietUntil:p(-164.95,-30.69),
+      // The lights, Hawthorn Road to the left, where the black car waits at red, Hawthorn Road ahead, the way on, and the
+      // Dyas Road lights beyond.
+      quiet:[{x:-63,z:15,radius:16},{x:-48,z:52,radius:18},{x:-80,z:25,radius:14},{x:-118,z:-8,radius:16},{x:-140,z:-19,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-48.6,-8.5)},frame:{yaw:-10,pitch:30,shift:-2},
           state:'On Warren Farm Road, coming to the lights. They are green; a car waits at red on Hawthorn Road, ahead on your left.'}
