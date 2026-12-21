@@ -1462,5 +1462,13 @@
    "manchester-left",
    "grecian-pedestrian"
   ]
+ },
+ "horsforth-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "horsforth-roundabout",
+   "low-lane-left"
+  ]
  }
 }
