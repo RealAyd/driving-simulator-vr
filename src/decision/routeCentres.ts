@@ -21,7 +21,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'clacton-on-sea':'Clacton-on-Sea',swindon:'Swindon',guildford:'Guildford','goodmayes-london':'Goodmayes (London)',
   huddersfield:'Huddersfield','uxbridge-london':'Uxbridge (London)','aberdeen-south-cove':'Aberdeen South (Cove)','aberdeen-north':'Aberdeen North','atherton-manchester':'Atherton (Manchester)',greenock:'Greenock',
   'east-kilbride':'East Kilbride',
-  'glasgow-anniesland':'Glasgow (Anniesland)','pinner-london':'Pinner (London)','chingford-london':'Chingford (London)','bolton-manchester':'Bolton (Manchester)','nottingham-colwick':'Nottingham (Colwick)','leicester-cannock-street':'Leicester (Cannock Street)'
+  'glasgow-anniesland':'Glasgow (Anniesland)','pinner-london':'Pinner (London)','chingford-london':'Chingford (London)','bolton-manchester':'Bolton (Manchester)','nottingham-colwick':'Nottingham (Colwick)','leicester-cannock-street':'Leicester (Cannock Street)','burgess-hill':'Burgess Hill'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

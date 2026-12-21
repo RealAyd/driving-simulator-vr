@@ -223,7 +223,7 @@
   ]
  },
  "grantham-somerby-3": {
-  "share": 0.9,
+  "share": 0.91,
   "known": 4,
   "challenges": [
    "kfc-lights",
@@ -253,7 +253,7 @@
   ]
  },
  "chesterfield-2": {
-  "share": 0.84,
+  "share": 0.85,
   "known": 3,
   "challenges": [
    "leave-test-centre",
@@ -660,6 +660,17 @@
    "blue-peter-crossing"
   ]
  },
+ "derby-alvaston-3": {
+  "share": 0.93,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "raynesway-island",
+   "snelsmoor-roundabout",
+   "thulston-roundabout",
+   "raynesway-park-lights"
+  ]
+ },
  "durham-1": {
   "share": 0.94,
   "known": 5,
@@ -719,6 +730,15 @@
   "challenges": [
    "colorado-roundabout",
    "whistler-roundabout"
+  ]
+ },
+ "pontefract-2": {
+  "share": 0.32,
+  "known": 3,
+  "challenges": [
+   "colorado-roundabout",
+   "colorado-pull-up",
+   "thunderhead-roundabout"
   ]
  },
  "sidcup-london-1": {
@@ -1028,6 +1048,16 @@
    "park-right"
   ]
  },
+ "burton-on-trent-2": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "park-left",
+   "eighth-mini",
+   "park-right"
+  ]
+ },
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1040,6 +1070,17 @@
    "test-centre-right"
   ]
  },
+ "stevenage-2": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "barclay-left",
+   "haycroft-mini",
+   "high-street-zebra",
+   "drapers-left"
+  ]
+ },
  "glasgow-baillieston-1": {
   "share": 0.75,
   "known": 5,
@@ -1049,6 +1090,16 @@
    "easterhouse-lights",
    "easterhouse-crossing",
    "test-centre-right"
+  ]
+ },
+ "glasgow-baillieston-2": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "springhill-lights",
+   "easterhouse-right",
+   "parkway-court-right"
   ]
  },
  "hull-1": {
@@ -1336,6 +1387,46 @@
    "kingstanding-lights"
   ]
  },
+ "clacton-on-sea-1": {
+  "share": 0.98,
+  "known": 4,
+  "challenges": [
+   "pier-mini",
+   "high-street-lights",
+   "st-pauls-right",
+   "carnarvon-roundabout"
+  ]
+ },
+ "clacton-on-sea-2": {
+  "share": 0.92,
+  "known": 5,
+  "challenges": [
+   "carnarvon-roundabout",
+   "coppins-mini",
+   "alton-park-mini",
+   "rosemary-lights",
+   "hayes-emerge"
+  ]
+ },
+ "swindon-1": {
+  "share": 0.77,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "tewkesbury-cross",
+   "hillmead-roundabout",
+   "fenn-close-right"
+  ]
+ },
+ "swindon-2": {
+  "share": 0.55,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "sparcells-roundabout",
+   "century-roundabout"
+  ]
+ },
  "guildford-1": {
   "share": 0.73,
   "known": 4,
@@ -1375,7 +1466,7 @@
   ]
  },
  "uxbridge-london-1": {
-  "share": 0.68,
+  "share": 0.69,
   "known": 3,
   "challenges": [
    "leave-test-centre",
@@ -1384,7 +1475,7 @@
   ]
  },
  "uxbridge-london-2": {
-  "share": 0.73,
+  "share": 0.75,
   "known": 3,
   "challenges": [
    "leave-test-centre",
@@ -1500,13 +1591,12 @@
    "private-road-5-right"
   ]
  },
- "leicester-cannock-street-1": {
-  "share": 0.67,
-  "known": 3,
+ "burgess-hill-1": {
+  "share": 0.58,
+  "known": 2,
   "challenges": [
-   "barkbythorpe-left",
-   "humberstone-left",
-   "victoria-road-east-lights"
+   "jane-murray-pedestrian",
+   "york-pedestrian"
   ]
  }
 }

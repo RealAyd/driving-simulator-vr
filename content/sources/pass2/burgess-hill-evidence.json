@@ -1,0 +1,124 @@
+{
+ "centre": "Burgess Hill",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.952291,
+  "lon": -0.152824
+ },
+ "address_checked": "2026-12-21",
+ "address": "Burgess Hill Driving Test Centre, off Charles Avenue, Victoria Industrial Estate, Burgess Hill RH15 9AG",
+ "address_note": "Settled off Charles Avenue. DVSA's position (content/centres/test-centres.json, 11,191 tests, RH15 9AG) is by Charles Avenue; routepov.com gives off Charles Avenue, Victoria Industrial Estate, RH15 9AG, and 17 of its 18 recorded traces start at 1 William Way (not named in OpenStreetMap here; the route starts on Edward Way beside it). gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/burgess-hill (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/burgess-hill",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Charles Avenue",
+    "Jane Murray Way",
+    "William Way",
+    "London Road",
+    "York Road",
+    "Dumbrells Farm Way",
+    "Cuckfield Road",
+    "West End Farm Avenue"
+   ],
+   "note": "18 GPS traces of real tests. Roads used most: Charles Avenue, Jane Murray Way and William Way 18 of 18, London Road 15, York Road 13, Dumbrells Farm Way 9, Cuckfield Road and West End Farm Avenue 8."
+  }
+ ],
+ "places": [
+  {
+   "name": "Charles Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 50.951545,
+    "lon": -0.150404
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 18 of 18 traces."
+  },
+  {
+   "name": "Jane Murray Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.951824,
+    "lon": -0.156023
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "York Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.954231,
+    "lon": -0.155025
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Charles Avenue and Jane Murray Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.949213,
+    "lon": -0.149694
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Jane Murray Way and York Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.954407,
+    "lon": -0.15749
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "York Road and Charles Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 50.954348,
+    "lon": -0.152329
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "William Way",
+  "London Road",
+  "Dumbrells Farm Way",
+  "Cuckfield Road",
+  "West End Farm Avenue"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 18 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}

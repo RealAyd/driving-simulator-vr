@@ -27,9 +27,9 @@ Each build session takes the next block of rows given to it and marks each row b
 | 19 | Bolton (Manchester) | 0 | 0 | 11879 | built: route 1 (`bolton-manchester-1`), drive 6 of 6 |
 | 20 | Nottingham (Colwick) | 0 | 0 | 11849 | unlisted: route 1 built (`nottingham-colwick-1`), drives not passing: a wheel on the pavement turning right from Private Road No. 1 on to Colwick Loop Road (the planned way turns on the dual carriageway's central reservation) (content/packs/nottingham-colwick/ROUTES.md) |
 | 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | built: route 1 (`leicester-cannock-street-1`), drive 6 of 6 |
-| 22 | Bristol (Kingswood) | 0 | 0 | 11483 | |
+| 22 | Bristol (Kingswood) | 0 | 0 | 11483 | blocked: the best loop on the traced roads (Station Road to its north-west end, back by Gloucester, Eastleigh, Jubilee, Middle, Larch, Pool and Chiphouse Roads) is 46% on them; a shorter loop back down Station Road cannot be planned (the planner stops just past the Station Road and Bridge Road mini-roundabout south-east-bound), and Station Road Link and the Siston Hill roundabout lead only on to the ring road |
 | 23 | Portsmouth | 0 | 0 | 11305 | |
-| 24 | Burgess Hill | 0 | 0 | 11191 | |
+| 24 | Burgess Hill | 0 | 0 | 11191 | built: route 1 (`burgess-hill-1`), drive 6 of 6 |
 | 25 | Peterborough | 0 | 0 | 11021 | |
 | 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | |
 | 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | |
