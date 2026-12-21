@@ -17,7 +17,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 9 | Greenham | 0 | 1 | 3566 | blocked: the business park loop (Buckner-Croke Way, Warehouse Road, Communications Road, Lindenmuth Way, Main Street, Apron Road) is 2.1 km, too short for eight challenges 300 m apart, and the planner cannot take the A339 roundabout from Albury Way to lengthen it |
 | 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | blocked: the loop on the traced roads (Park Avenue, Boulevard St Brieuc, Parc-y-Llyn, Heol-y-Bont, Rhiw Brialli) could not be closed back to Llanbadarn Road in the planner (through Llanbadarn village) |
 | 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | blocked: no published evidence for the new site (B73 5UB, no tests recorded yet): routepov.com has no traces, and the YouTube "Sutton Coldfield" route videos (2022 to 2023) predate it and name no roads in their titles; a route would be map-only, below the evidence bar (the owner decides) |
-| 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | |
+| 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | blocked: the planner loops 1 to 2 km round the Barlow Moor Road and Princess Road lights instead of turning through them, so no loop from the test centre reaches the known roads |
 | 13 | Pinner (London) | 0 | 0 | 14672 | |
 | 14 | Featherstone | 0 | 0 | 14070 | |
 | 15 | Mitcham (London) | 0 | 0 | 13825 | |
