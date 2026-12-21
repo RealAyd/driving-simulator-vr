@@ -53,9 +53,10 @@ export const AYLESBURY_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   scene:'aylesbury-route-3',
   briefing:'Aylesbury, Smeaton Close and Rabans Lane west: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:131.16,z:-107.72,headingDeg:46.55},
-  // The business park's service way, Smeaton Close and its arm, Brunel Road, the Rabans Lane mini-roundabout, Rabans
-  // Lane west, Edison Road, Bessemer Crescent, Rabans Lane, the mini-roundabout, Brunel Road, the Coldharbour Way
-  // roundabout, Arncott Way, Chelsea Road, Hampstead Close, Arncott Way, the roundabout, Coldharbour Way, the Griffin Lane roundabout and Smeaton Close.
+  // The business park's service way, Smeaton Close, the Trenchard Street roundabout, Coldharbour Way, the Brunel Road
+  // roundabout, Brunel Road, the Rabans Lane mini-roundabout, Rabans Lane west, Bessemer Crescent, Edison Road, Rabans
+  // Lane, the mini-roundabout, Brunel Road, the roundabout, Arncott Way, Chelsea Road, Hampstead Close, Arncott Way, the
+  // roundabout, Brunel Road and Smeaton Close's arm back.
   through:pts([[151,-124],[195,-90],[322,5],[366,39],[422,81],[454,116],[439,167],[373,208],[320,168],[265,117],[228,66],[181,18],[89,-48],[-37,-147],[-85,-136],[-188,-81],[-230,-57],[-262,-48],[-321,-69],[-457,-107],[-558,-143],[-253,-107],[-234,-97],[-213,-67],[-188,-81],[-85,-136],[-37,-147],[29,-88],[181,18],[228,66],[194,102],[22,124],[-39,151],[-57,158],[-164,102],[-188,174],[-114,224],[-107,212],[-39,151],[22,124],[194,102],[216,44],[181,18],[146,-8],[195,-90],[151,-124],[125,-100]]),
   // Pulled in to the kerb on Brunel Road (room for the cyclist to pass); kept left of the splitter island at Smeaton
   // Close's entry to the Trenchard Street roundabout, and wide of the kerb at the bend from Bessemer Crescent into Edison
@@ -64,7 +65,7 @@ export const AYLESBURY_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'smeaton-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(SMEATON_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
-    // Behind the car along Edison Road, out round it at the kerb, and on.
+    // Behind the car along Brunel Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Out of the yards at Rabans Lane's west end.
     {id:'stub-car',name:'white van',colour:'#f3f4f6',speed:8,path:pts(STUB_CAR)},
