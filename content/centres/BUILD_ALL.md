@@ -13,7 +13,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 5 | Watford | 0 | 1 | 10896 | blocked: a loop reaching the 50% bar needs the A41 Otterspool Way and the Berrygrove Interchange (signalled, grade-separated), which the planner cannot drive; the reachable loop (Park Avenue, Bushey Mill Lane, Hartspring Lane) is about 35% on the roads routepov.com traces |
 | 6 | Plymouth | 0 | 1 | 9867 | blocked: Ernesettle is reached only by Ernesettle Lane; a loop without a U-turn runs through the Ernesettle estate (Lakeside Drive, Biggin Hill, Budshead Road), about 45% on traced roads, and the planner could not join Lakeside Drive to Biggin Hill |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
-| 8 | Reading | 0 | 1 | 6877 | |
+| 8 | Reading | 0 | 1 | 6877 | unlisted: route 1 built (`reading-1`), drive not passing: the car's planned way round the Whitley Wood Lane roundabout hits the island's chevrons (content/packs/reading/ROUTES.md) |
 | 9 | Greenham | 0 | 1 | 3566 | |
 | 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | |
 | 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | |

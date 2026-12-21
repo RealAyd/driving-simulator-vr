@@ -70,7 +70,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 29 | Stevenage | 1 | 1 | – | 4208 | building (14 December); Premium, promised by 16 December |
 | 30 | Mitcham (London) | 1 | 0 | – | 13825 | queued (requested 13 December) |
 | 31 | Dudley | 1 | 0 | – | 11354 | route 1 built unlisted (21 December): drive 5 of 6; see content/packs/dudley/ROUTES.md |
-| 32 | Reading | 1 | 0 | – | 6877 | queued (requested 13 December) |
+| 32 | Reading | 1 | 0 | – | 6877 | route 1 built unlisted (21 December): drive not passing; see content/packs/reading/ROUTES.md |
 | 33 | Oxford (Cowley) | 1 | 0 | – | 6449 | queued (requested 12 December) |
 | 34 | East Kilbride | 1 | 0 | – | 2451 | queued (requested 13 December) |
 | 35 | Glasgow (Baillieston) | 1 | 1 | 5 | 9478 | building (15 December); Premium, route 1 first |
