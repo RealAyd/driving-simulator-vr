@@ -14,7 +14,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 6 | Plymouth | 0 | 1 | 9867 | blocked: Ernesettle is reached only by Ernesettle Lane; a loop without a U-turn runs through the Ernesettle estate (Lakeside Drive, Biggin Hill, Budshead Road), about 45% on traced roads, and the planner could not join Lakeside Drive to Biggin Hill |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
 | 8 | Reading | 0 | 1 | 6877 | unlisted: route 1 built (`reading-1`), drive not passing: the car's planned way round the Whitley Wood Lane roundabout hits the island's chevrons (content/packs/reading/ROUTES.md) |
-| 9 | Greenham | 0 | 1 | 3566 | |
+| 9 | Greenham | 0 | 1 | 3566 | blocked: the business park loop (Buckner-Croke Way, Warehouse Road, Communications Road, Lindenmuth Way, Main Street, Apron Road) is 2.1 km, too short for eight challenges 300 m apart, and the planner cannot take the A339 roundabout from Albury Way to lengthen it |
 | 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | |
 | 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | |
 | 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | |
