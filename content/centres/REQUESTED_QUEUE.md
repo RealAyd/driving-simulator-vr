@@ -65,7 +65,7 @@ Also 20 December: "Wigan", a Premium request. Wigan has no test centre; the owne
 | 24 | Clacton-on-Sea | 1 | 0 | 6 | 2867 | queued |
 | 25 | Southampton (Maybush) | 1 | 0 | 5 | 8954 | queued |
 | 26 | Greenford (Horsenden Lane) | 1 | 0 | – | 7106 | queued (requested 12 December) |
-| 27 | Birmingham (Sutton Coldfield) | 1 | 0 | – | 0 | queued (requested 12 December) |
+| 27 | Birmingham (Sutton Coldfield) | 1 | 0 | – | 0 | blocked (21 December): no published evidence; see BUILD_ALL.md row 11 |
 | 28 | Burton on Trent | 1 | 1 | – | 6682 | building (14 December); Premium, promised by 15 December |
 | 29 | Stevenage | 1 | 1 | – | 4208 | building (14 December); Premium, promised by 16 December |
 | 30 | Mitcham (London) | 1 | 0 | – | 13825 | queued (requested 13 December) |
