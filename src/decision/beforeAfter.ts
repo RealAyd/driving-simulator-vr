@@ -1,4 +1,4 @@
-import type {Stage} from './assess';
+import {worse,type Stage,type StageRule} from './assess';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 
 /**
@@ -22,7 +22,10 @@ export function withBeforeAfter(route:DecisionRoute,merges:Readonly<Record<strin
 function merged(c:ChallengeDef,m:BeforeMerge):ChallengeDef{
   const a=c.stages.find(s=>s.id===m.first),b=c.stages.find(s=>s.id===m.second);
   if(!a||!b)throw new Error(`${c.id}: no stage ${a?m.second:m.first} to merge`);
-  const rules=[...a.rules,...b.rules.filter(r=>!a.rules.some(x=>x.id===r.id))];
+  // (Two rules with one id, one from each stage, as a horn at the approach (feedback) and at the line (a pedestrian on
+  // the crossing, serious): the worse fault stands, so a merge never softens what the line stage marks.)
+  const pick=(r:StageRule)=>{const o=b.rules.find(x=>x.id===r.id);return o&&worse(r.fault.level,o.fault.level)!==r.fault.level?o:r};
+  const rules=[...a.rules.map(pick),...b.rules.filter(r=>!a.rules.some(x=>x.id===r.id))];
   const actions=new Set(rules.flatMap(r=>'action' in r?[r.action]:[]));
   const unique=(xs:readonly string[])=>[...new Set(xs)];
   const stage:Stage={

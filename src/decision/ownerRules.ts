@@ -16,7 +16,7 @@ import {PLACE_ACTIONS,PULL_UP_JUNCTIONS} from './pullUpJunctions';
  * - Moving off always takes every mirror and both blind spots, across from the kerb side after the interior mirror
  *   (the owner, 16 December 2026). From the left kerb: interior mirror, left mirror, left blind spot, right blind spot,
  *   right mirror; from the right, the other way round. Missing one before going, or taking them out of order, is a
- *   minor fault.
+ *   minor fault, also where a route marked it serious once the road is clear (the owner, 21 December 2026).
  * - Pulling up: stopping past or at a junction is asked only where the car passes a side road on the left on its way
  *   to the stop (the owner, 18 December 2026: Bredbury 1, Stockport Road East, has none).
  */
@@ -127,6 +127,9 @@ function moveOffAllRound(c:ChallengeDef):ChallengeDef{
     const orderRules:StageRule[]=routine.slice(1).map((n,i)=>({kind:'before',id:`all-round-order-${n}`,action:n,needs:[routine[i]!],
       fault:{level:'minor',heading:SAFETY,title:'Checks out of order',message:`Look all round in order before moving off: ${order}.`}}));
     const alreadyRequired=(n:string)=>st.rules.some(r=>r.kind==='required'&&r.when!=='wait'&&r.anyOf.length===1&&r.anyOf[0]===n);
+    // (Going once it is clear, a missed mirror or blind spot is a driving fault: nobody is there to be put at risk.)
+    const clearCheck=(r:StageRule):StageRule=>st.safe==='go'&&r.kind==='required'&&r.when!=='wait'&&r.anyOf.length===1
+      &&routine.includes(r.anyOf[0]!)&&(r.fault.level==='serious'||r.fault.level==='dangerous')?{...r,fault:{...r.fault,level:'minor'}}:r;
     const missingRules:StageRule[]=routine.filter(n=>!alreadyRequired(n)).map(n=>({kind:'required',id:`all-round-${n}`,anyOf:[n],when:'go',
       fault:{level:'minor',heading:SAFETY,title:`No ${CHECK_NAME[n]} before moving off`,message:`Moving off takes every mirror and both blind spots: ${order}.`}}));
     // (The signal, where the model gives one, after the whole look round.)
@@ -142,7 +145,7 @@ function moveOffAllRound(c:ChallengeDef):ChallengeDef{
     const next:Stage={...st,
       buttons:[...new Set([...(first?['drive']:[]),...routine,...st.buttons])],
       neutral:[...new Set([...st.neutral??[],...routine,'drive'])],
-      rules:[...st.rules,...orderRules,...missingRules,...driveRules],
+      rules:[...st.rules.map(clearCheck),...orderRules,...missingRules,...driveRules],
       accepted:[model],
       explain:st.explain};
     // (Earlier safe answers that still hold under the full routine are kept after the model answer.)
