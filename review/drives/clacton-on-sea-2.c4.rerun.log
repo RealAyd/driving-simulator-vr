@@ -1,0 +1,40 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > clacton-on-sea-2: with background traffic (pattern 4)
+clacton-on-sea-2 pattern 4: closest traffic 0.27 car traffic-10 at 306.3 s (-298.1, -8.8) heading 278 0.0 m/s (learner (creeping past)); the car (-299.0, -11.2) heading 103 0.0 m/s; stand 24.8 405.0 s (-121.2, 132.2) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 181667ms
+   ❯ decision routes: driven (4)
+     × clacton-on-sea-2: with background traffic (pattern 4) 181666ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > clacton-on-sea-2: with background traffic (pattern 4)
+AssertionError: expected [ 'traffic-0 (-209, -591)' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "traffic-0 (-209, -591)",
++ ]
+
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:102:40
+    100|  * cleared after JAM_AFTER seconds, so a stand can reach that and no m…
+    101| function trafficRight(r:Run){
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+       |                                        ^
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  23:14:01
+   Duration  183.18s (tests 99%, import 1%)
+
