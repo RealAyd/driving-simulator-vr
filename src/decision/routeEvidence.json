@@ -1112,6 +1112,16 @@
    "smeaton-right"
   ]
  },
+ "aylesbury-3": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "trenchard-roundabout",
+   "rabans-mini-left",
+   "brunel-pull-up",
+   "brunel-roundabout-left"
+  ]
+ },
  "farnborough-1": {
   "share": 0.96,
   "known": 4,
