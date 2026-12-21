@@ -32,5 +32,6 @@ spacing met. All rules met.
 `ROUTES=cheetham-hill-manchester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **5 of 6**. **Unlisted** (no button).
 
 - With Skip ahead pressed, a background car is inside the Cheetham Hill Road signal crossing's quiet circle (about 275, -271) when its pause comes: a queue at the crossing. The right-answers drive and both traffic patterns pass.
+- Tried (21 December 2026): the crossing's quiet circle moved 4 m south on to the crossing and cut to 16 m, so the car standing on the near side (about 275, -271, 17 m from the old centre) is outside it. That cleared the Skip ahead pause there, but traffic pattern 14 then never finished (the car stood 2,194 s at the pull-up, held by a road user) and with Skip ahead the white car on Waterloo Road was 3.2 m from its mark: 4 of 6, so it was put back. The circle's size changes where background traffic is let through and so the whole run after it; a fix needs the runner to tell a car queued on the near side from one in the crossing (engine).
 
 Fixed on the way: the white car's path down Waterloo Road started further back (planned paths from further north turned into Beckenham Road), and a quiet circle at the Cheetham Hill Road and Beckenham Road corner until the car is through (a car giving way there met it in traffic pattern 4).
