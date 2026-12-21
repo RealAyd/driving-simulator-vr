@@ -23,6 +23,18 @@ never for how a route leaves and returns. The roads round the Old Fire Station w
 lists. No free list or account for the Fearnville site, the one this centre replaced, was found; nothing first-hand
 names a road.
 
+**Evidence read for routes 3 and 4 (21 December 2026, the owner's standard point 1).**
+routepov.com/centres/leeds-the-old-fire-station: 15 GPS traces of real tests from this centre (4.8 to 8.6 miles, about
+17 minutes, updated 30 October 2026); the roads they use most: Gipton Approach 15 of 15, York Road 15, Harehills Lane 10,
+East Park Parade 7, Halton Moor Road 7, Ivy Street 7, Park Parade 7, South Accommodation Road 7 (single traces not read).
+This is first-hand evidence from the current site, so Harehills Lane and Halton Moor Road count as likely roads for
+routes 3 and 4. fskdriving.co.uk/test-routes/leeds: no page (404). YouTube: the search results could not be read from
+this machine, so no video is counted.
+
+**The car park was remapped on OpenStreetMap after routes 1 and 2 were built**: the aisle (way 626437188) now stops at
+the building and four new ways carry it on (1594605940 and 1594605936 out to the north-east carriageway, 1594605937 and
+1594605939 in from the gap). Routes 3 and 4's scenes add them by their ids. Routes 1 and 2's scenes are unchanged.
+
 ## Route 1: Oakwood Lane and Oak Tree Drive (scene `leeds-old-fire-station-route-1`, 4.3 km)
 
 Left out of the car park on to Gipton Approach, left at its end on to Wykebeck Valley Road, left at the mini-roundabout
@@ -172,6 +184,68 @@ closest scripted road user 2.7 m (the cyclist passing the car at the kerb). Fixe
 from behind the car, the kerb and post fixes above, the grey car on York Road started past the Selby Road lights (it
 was held there), and in traffic a car close behind a stopped cyclist near the Killingbeck lights and a long wait at the
 Selby Road red (that junction is now challenge 7, in place of the Rookwood Avenue crossing first tried).
+
+## Route 3: Foundry Approach and Harehills Lane (scene `leeds-old-fire-station-route-3`, 3.9 km)
+
+North-west, between route 1's loop and Harehills. Left out of the car park on to Gipton Approach, left at its end on to
+Wykebeck Valley Road, left at the Oakwood Lane mini-roundabout (driven), left into Coldcotes Drive, round Coldcotes Circus,
+west along Foundry Approach (pulling up and moving off), the first exit at the Coldcotes Avenue roundabout, Foundry
+Approach on to the Harehills Lane lights, left, down Harehills Lane over its signal crossing by Kimberley Road, left on to
+York Road and left into Gipton Approach to the car park. Route map:
+`content/sources/pass2/leeds-old-fire-station/leeds-old-fire-station-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre, left on to Gipton Approach (53.802470, -1.493453) | A white van coming up Gipton Approach from the right | Mirrors, signal left; look right, give way; look both ways, go |
+| 2 | The end of Gipton Approach, left on to Wykebeck Valley Road (53.805314, -1.487858) | A blue car coming up Wykebeck Valley Road from the right | Mirrors, signal left; look right, give way; look both ways, go |
+| 3 | Oakwood Lane, left into Coldcotes Drive (53.809872, -1.489307) | A pedestrian walking along the footway across its mouth | Mirrors, signal left; give way; check the road and the left mirror, turn |
+| 4 | Pull up on Foundry Approach, between Coldcotes Circus and Oak Tree Crescent (53.809952, -1.496031) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | The cyclist coming past, on along Foundry Approach | Mirror and blind spot, wait; again, go |
+| 6 | Coldcotes Avenue roundabout, first exit on to Foundry Approach (53.810323, -1.501002) | A black car coming round from Oak Tree Drive, from the right | Mirrors, signal left; look right, give way; look right again, go |
+| 7 | Foundry Approach, left at the Harehills Lane lights (traffic lights) (53.809009, -1.508444) | Red | Mirrors, signal left, stop at the line; on green, look both ways, go |
+| 8 | Harehills Lane, the signal crossing by Kimberley Road (53.806479, -1.505794) | Red; a pedestrian crossing from the far side into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+
+**The mix**: traffic lights (7), a pedestrian crossing at lights (8), a roundabout (6), emerging left (1, 2), a left turn
+into a side road with a pedestrian (3) and the pull-up and move-off pair (4, 5). **Not on route 3: a right turn across
+oncoming traffic, emerging right and a mini-roundabout as a challenge.** The loop runs clockwise, so every turn is a
+left: the other way round it cannot start, as York Road (a dual carriageway) has no right turn at Wykebeck Valley Road
+and Gipton Approach's carriageway out of the car park leads only north-east. Route 1 has the mini-roundabout (driven
+here, challenge 3 comes 30 m after it) and a right turn; route 2 has emerging right and a right turn.
+
+**Known junctions**: 4 of 8 by the checker: the end of Gipton Approach (2), the Oakwood Lane mini-roundabout (3, 30 m
+before the turn), Coldcotes Circus (4, the pull-up is 90 m past it) and the Foundry Approach roundabout (6).
+
+**Overlap**: 96% of 3.9 km on likely roads (Harehills Lane 1.03 km, Foundry Approach 0.85, Gipton Approach 0.59,
+Wykebeck Valley Road 0.49, Coldcotes Drive 0.26, York Road 0.25, Coldcotes Circus 0.15, Coldcotes Avenue 0.11).
+
+**Different from routes 1 and 2**:
+- **Leaving**: all three turn left out of the car park on to Gipton Approach; route 1 with an orange car, route 3 a white
+  van (the same moment, another vehicle), route 2 starts by pulling up on it.
+- **The end of Gipton Approach**: route 1 turns left there without a challenge; route 2 turns right (its challenge 3);
+  route 3's challenge 2 is the left turn.
+- **Wykebeck Valley Road and the Oakwood Lane mini-roundabout**: route 1 turns left there as its challenge 2; route 3
+  drives it and turns left again 30 m later into Coldcotes Drive, which route 1 leaves by its other end.
+- **Foundry Approach**: route 1 drives it east from its roundabout and pulls up past Oak Tree Crescent; route 3 drives it
+  west, pulls up between Coldcotes Circus and Oak Tree Crescent, and comes to the roundabout from Coldcotes Avenue.
+- **Gipton Approach back**: routes 1 and 2 come back down its south-west carriageway; route 3 comes in from York Road
+  up the north-east one and turns straight into the car park.
+- Route 3's alone: Coldcotes Drive west, Foundry Approach west of the roundabout, the Harehills Lane lights, Harehills
+  Lane and its crossings, and York Road from Harehills Lane.
+
+### Checker (route 3)
+
+`node tools/centres/check_route.mjs leeds-old-fire-station-3`: passes (3.9 km, 96% on likely roads, 4 of 8 at known
+junctions, spacing met); not on the route: emerging right and a right turn, as above.
+
+### Drives (route 3)
+
+`ROUTES=leeds-old-fire-station-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6
+passed (21 December, 558 s): the rules; the way and every road user clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults,
+every pause as depicted, nothing hit, nothing off the road, no red light run; the closest scripted road user the cyclist
+passing the car pulled up (2.5 m). Fixed on the way: the corners into and out of the remapped car park, and (pattern 14)
+a background car that stopped short of a kept-clear circle just past the end of Gipton Approach and held the blue car up
+behind it for 93 s: nothing is kept clear ahead of the blue car now.
 
 ## Open items
 

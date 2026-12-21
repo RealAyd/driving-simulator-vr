@@ -847,6 +847,16 @@
    "gipton-turn"
   ]
  },
+ "leeds-old-fire-station-3": {
+  "share": 0.96,
+  "known": 4,
+  "challenges": [
+   "wykebeck-emerge",
+   "coldcotes-left",
+   "foundry-pull-up",
+   "coldcotes-roundabout"
+  ]
+ },
  "warrington-1": {
   "share": 0.93,
   "known": 2,

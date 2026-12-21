@@ -111,3 +111,31 @@ Tried and dropped: a loop by the Foundry Lane mini-roundabout and the South Park
 Foundry Lane but the way it came, and no U-turn round the roundabout for the planner), Oak Tree Lane (no left turn into
 it from York Road) and Harrison Crescent (reached only from York Road eastbound). Planned, probed and driven as route
 1; the fixes are in `ROUTES.md`.
+
+## Routes 3 and 4 (21 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: two more routes, each different from every route at the centre.
+
+- **Evidence first.** routepov.com's page for the centre (15 traces of real tests from the Old Fire Station) names
+  Harehills Lane (10 of 15) and Halton Moor Road (7) after Gipton Approach and York Road: route 3 takes Harehills Lane,
+  route 4 the Halton Moor roads. fskdriving.co.uk has no page (404); YouTube's results could not be read from here.
+- **A fresh download** (6 x 6 tiles, as before). The car park was remapped since routes 1 and 2: four new ways carry
+  the aisle out to Gipton Approach and in from the gap, and both scenes add them by id. A first route 3 scene, 1.44 km
+  square, stopped short of the end of Gipton Approach (the planner found no way): widened.
+
+  ```
+  python3 -I tools/centres/fetch_osm.py leeds.osm 53.80273 -1.49416 2000 6
+  node tools/scenes/build_scene.mjs leeds-old-fire-station-route-3 "Leeds (The Old Fire Station)" 53.80580 -1.49700 830 leeds.osm 53.80273,-1.49384 53.80260,-1.49370 626437188,626437190,736495199,1594605940,1594605936,1594605937,1594605939
+  node tools/scenes/build_scene.mjs leeds-old-fire-station-route-4 "Leeds (The Old Fire Station)" 53.79820 -1.49200 1050 leeds.osm 53.80273,-1.49384 53.80260,-1.49370 626437188,626437190,736495199,1594605940,1594605936,1594605937,1594605939
+  ```
+
+- **Line and road users** as routes 1 and 2: the way planned through points and probed; the road users' paths planned on
+  the scene's roads, or a road's centreline moved into its lane (Wykebeck Valley Road, Selby Road's near carriageway); the
+  cyclists' eased 2.1 m out round the car at the kerb; the pedestrians walked along the footway across a side road's
+  mouth, or over a signal crossing from the far kerb.
+- **Tuning from the drives.**
+
+| Found | Fix |
+|---|---|
+| Route 3: out of the car park on to Gipton Approach (the new aisle) the car cut the corner on to the footway and touched a lamp post | The way moved 1.2 m right through the corner (route 1's move, 1.5 m left, was for the old aisle) |
+| Route 3: into the car park off Gipton Approach's north-east carriageway, the car cut the kerb on the corner | The way moved 1 m right through the turn |

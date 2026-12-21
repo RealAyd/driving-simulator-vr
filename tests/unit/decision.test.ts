@@ -213,7 +213,7 @@ describe('turn buttons',()=>{
       'norris-green-liverpool-2:lorenzo-lights','birmingham-kingstanding-1:dyas-crossing','birmingham-kingstanding-2:old-oscott-roundabout',
       'guildford-1:woking-roundabout','huddersfield-1:ashbrow-mini','huddersfield-2:long-hill-mini','uxbridge-london-1:greenway-zebra','atherton-manchester-1:nelson-mini','atherton-manchester-1:wigan-roundabout','bolton-manchester-1:weston-pedestrian','bolton-manchester-1:bradford-road-lights','bolton-manchester-1:manchester-crossing','bolton-manchester-1:grecian-pedestrian','chingford-london-1:station-zebra','chingford-london-1:four-wents-mini','chingford-london-1:whitehall-zebra','chingford-london-1:station-pedestrian','pinner-london-1:joel-pedestrian','pinner-london-1:joel-zebra','glasgow-anniesland-1:southbrae-lights','glasgow-anniesland-1:anniesland-pedestrian','atherton-manchester-2:mealhouse-crossing','uxbridge-london-2:rockingham-zebra','aberdeen-south-cove-2:charleston-zebra','aberdeen-south-cove-2:wellington-roundabout-ahead','aberdeen-north-1:ellon-crossing','aberdeen-north-1:scotstown-crossing','goodmayes-london-1:high-road-crossing',
       'derby-alvaston-3:shardlow-crossing','derby-alvaston-3:raynesway-park-lights',
-      'northampton-3:harlestone-roundabout','northampton-3:harlestone-crossing']);
+      'northampton-3:harlestone-roundabout','northampton-3:harlestone-crossing','leeds-old-fire-station-3:harehills-crossing']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });
