@@ -9,14 +9,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 1 | East Kilbride | 1 | 2 | 2451 | |
 | 2 | Paisley | 1 | 1 | 5777 | |
 | 3 | Greenock | 1 | 1 | 2036 | |
-| 4 | Dudley | 0 | 1 | 11354 | |
-| 5 | Watford | 0 | 1 | 10896 | |
-| 6 | Plymouth | 0 | 1 | 9867 | |
+| 4 | Dudley | 0 | 1 | 11354 | unlisted: route 1 built (`dudley-1`), drive 5 of 6: in traffic pattern 14 a background car meets the scripted oncoming car where Second Avenue's one-way pair rejoins by the test centre's arm (content/packs/dudley/ROUTES.md) |
+| 5 | Watford | 0 | 1 | 10896 | blocked: a loop reaching the 50% bar needs the A41 Otterspool Way and the Berrygrove Interchange (signalled, grade-separated), which the planner cannot drive; the reachable loop (Park Avenue, Bushey Mill Lane, Hartspring Lane) is about 35% on the roads routepov.com traces |
+| 6 | Plymouth | 0 | 1 | 9867 | blocked: Ernesettle is reached only by Ernesettle Lane; a loop without a U-turn runs through the Ernesettle estate (Lakeside Drive, Biggin Hill, Budshead Road), about 45% on traced roads, and the planner could not join Lakeside Drive to Biggin Hill |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
-| 8 | Reading | 0 | 1 | 6877 | |
-| 9 | Greenham | 0 | 1 | 3566 | |
-| 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | |
-| 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | |
+| 8 | Reading | 0 | 1 | 6877 | unlisted: route 1 built (`reading-1`), drive not passing: the car's planned way round the Whitley Wood Lane roundabout hits the island's chevrons (content/packs/reading/ROUTES.md) |
+| 9 | Greenham | 0 | 1 | 3566 | blocked: the business park loop (Buckner-Croke Way, Warehouse Road, Communications Road, Lindenmuth Way, Main Street, Apron Road) is 2.1 km, too short for eight challenges 300 m apart, and the planner cannot take the A339 roundabout from Albury Way to lengthen it |
+| 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | blocked: the loop on the traced roads (Park Avenue, Boulevard St Brieuc, Parc-y-Llyn, Heol-y-Bont, Rhiw Brialli) could not be closed back to Llanbadarn Road in the planner (through Llanbadarn village) |
+| 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | blocked: no published evidence for the new site (B73 5UB, no tests recorded yet): routepov.com has no traces, and the YouTube "Sutton Coldfield" route videos (2022 to 2023) predate it and name no roads in their titles; a route would be map-only, below the evidence bar (the owner decides) |
 | 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | |
 | 13 | Pinner (London) | 0 | 0 | 14672 | |
 | 14 | Featherstone | 0 | 0 | 14070 | |
