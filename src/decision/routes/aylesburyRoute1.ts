@@ -281,7 +281,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(296.3,-219.8),
       // (Set going as the car comes close, so they step out as it arrives, whatever held it up on the way.)
-      starts:[{actor:'bicester-pedestrian',at:p(362.3,-196.6),delay:0}],
+      starts:[{actor:'bicester-pedestrian',at:p(336.9,-205.6),delay:0}],
       lights:p(392.5,-184.1),
       endAt:p(415.2,-178.3),
       // The crossing, the approach to it, and Bicester Road past it.

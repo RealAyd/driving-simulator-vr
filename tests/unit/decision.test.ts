@@ -183,7 +183,7 @@ describe('turn buttons',()=>{
       'bredbury-manchester-1:lower-bents-ahead','bredbury-manchester-2:essex-mini','bredbury-manchester-2:brinnington-lights','bredbury-manchester-2:brinnington-crossing',
       'leicester-wigston-1:thomas-crossing','leicester-wigston-1:westminster-mini','leicester-wigston-2:stonesby-crossing',
       'hull-1:sutton-crossing','hull-2:beverley-crossing',
-      'bedford-1:brickhill-lights','bedford-2:manton-crossing',
+      'bedford-2:manton-crossing',
       'aylesbury-1:bicester-crossing','belvedere-london-3:heron-hill-mini',
       'brentwood-3:hunter-zebra','brentwood-3:weald-crossing','brentwood-3:queens-roundabout','brentwood-4:drive-mini',
       'cardiff-llanishen-3:heol-hir-roundabout','cardiff-llanishen-3:avenue-crossing',

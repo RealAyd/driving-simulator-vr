@@ -56,7 +56,7 @@ Prebend Street) are 1.5 to 2.5 km away, outside both scenes.
 North-east: out of the car park, right at the lights where the western arm meets Manton Lane, through the Brickhill
 Drive lights, Brickhill Drive north-east (pulling up and moving off), left at the Kestrel Road mini-roundabout, Kestrel
 Road and Curlew Crescent, right out on to Brickhill Drive, back south-west and left into Gainsborough Rise, through the
-estate and right out on to Turner Way, right on to Manton Lane and ahead at the Brickhill Drive lights, then left at the
+estate and right out on to Turner Way, right on to Manton Lane and left at the Brickhill Drive lights, then left at the
 bend and back into the car park.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
@@ -68,7 +68,7 @@ bend and back into the car park.
 | 5 | Emerging, right turn | The end of Curlew Crescent, right on to Brickhill Drive (52.153469, -0.469361) | A blue car on Brickhill Drive from the right | Mirrors, signal right; look right, give way; look right and left, go | s1: Brickhill Drive |
 | 6 | Left turn, someone crossing the side road | Brickhill Drive, left into Gainsborough Rise (52.150738, -0.472655) | A pedestrian crossing the end of Gainsborough Rise | Mirrors, signal left; look left, give way; look left again, go | s1: Brickhill Drive (Gainsborough Rise not named) |
 | 7 | Emerging, right turn | The end of Gainsborough Rise, right on to Turner Way (52.147554, -0.473724) | A red car on Turner Way from the right | Mirrors, signal right; look right, give way; look right and left, go | Map only (Turner Way not named) |
-| 8 | Traffic lights, ahead | Manton Lane at the Brickhill Drive lights, ahead towards the test centre (52.149056, -0.475850) | Red, then green | Interior mirror, slow down; wait at red; on green look both ways, go | s1: Manton Lane on 15 of 15; s3 |
+| 8 | Traffic lights, left turn | Manton Lane at the Brickhill Drive lights, left towards the test centre (52.149056, -0.475850) | Red, then green | Mirrors, signal left, slow down; wait at red; on green look both ways, go | s1: Manton Lane on 15 of 15; s3 |
 
 **The mix** (rule 4): traffic lights (1, 8), a mini-roundabout (4), emerging right (5, 7), a left turn with someone
 crossing the side road (6) and the pull-up and move-off pair (2, 3). Not on route 1: a large roundabout, emerging left
@@ -102,7 +102,7 @@ spacing met; one note: no large roundabout, emerging left, right turn or crossin
   challenge: both routes start with the right turn at the lights at the end of the western arm (the owner's decision, 12
   December 2026, option (a) below: route 2 needs that named junction to reach 4 of 8). After it, route 1 turns left at the
   Brickhill Drive lights and route 2 right; route 2's last challenge is the left turn at the Brickhill Drive lights from
-  Manton Lane south-west, route 1's the way ahead there from Brickhill Drive's direction.
+  Manton Lane south-west, route 1's the same left turn there (Brickhill Drive runs on ahead; Manton Lane turns off left).
 
 ### Drives
 

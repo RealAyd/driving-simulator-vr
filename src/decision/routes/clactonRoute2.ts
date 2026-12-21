@@ -144,7 +144,8 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-180,-639.5),
       starts:[{actor:'mini-car',at:p(-180,-639.5),delay:0}],
       endAt:p(-204.9,-582),
-      quiet:[{x:-202,z:-594,radius:14},{x:-221,z:-597,radius:18},{x:-208,z:-574,radius:16}],
+      // (And Magdalen Road, where the red car comes from, so no traffic follows it in to the mini-roundabout.)
+      quiet:[{x:-202,z:-594,radius:14},{x:-221,z:-597,radius:18},{x:-208,z:-574,radius:16},{x:-258,z:-619,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-184.8,-627.4)},frame:{yaw:0,pitch:20},state:'On Old Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-196.3,-601.9)},when:{actor:'mini-car',at:p(-204.3,-598.4)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},

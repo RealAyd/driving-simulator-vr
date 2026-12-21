@@ -44,7 +44,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'gainsborough-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-56.7,147.6)},when:{actor:'mouth-pedestrian',at:p(-61.1,166.6)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting on Brickhill Drive to turn left into Gainsborough Rise.'}},
   // (At the line: the houses on the corner hide Turner Way to the right until there.)
-  'turner-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-129.7,502)},when:{actor:'turner-car',at:p(-178.5,515.7)},frame:{yaw:-70,pitch:40,shift:-4},
+  'turner-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-129.7,502)},when:{actor:'turner-car',at:p(-161.6,509.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Gainsborough Rise, at the edge of Turner Way.'}},
   'brickhill-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-287.2,346.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Brickhill Drive lights. They are red.'}}
@@ -471,7 +471,7 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:-270,z:512,radius:20},{x:-293,z:485,radius:22},{x:-297,z:455,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-125.5,480.6)},frame:{yaw:0,pitch:22},state:'On Gainsborough Rise, Turner Way ahead.'},
-        line:{pause:{kind:'stop',at:p(-129.7,502)},when:{actor:'turner-car',at:p(-178.5,515.7)},frame:{yaw:-70,pitch:26},state:'At the give way line, Turner Way ahead.'},
+        line:{pause:{kind:'stop',at:p(-129.7,502)},when:{actor:'turner-car',at:p(-161.6,509.4)},frame:{yaw:-70,pitch:26},state:'At the give way line, Turner Way ahead.'},
         clear:{pause:{kind:'stop',at:p(-129.7,502)},when:{actor:'turner-car',at:p(-109.5,516.4)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
@@ -525,14 +525,15 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'brickhill-lights',
-      title:'Traffic lights, ahead',
-      where:'Manton Lane at the Brickhill Drive lights, ahead towards the test centre',
-      instruction:'At the end of the road, turn right, then at the traffic lights follow the road ahead, please.',
+      turn:'left',
+      title:'Traffic lights, left turn',
+      where:'Manton Lane at the Brickhill Drive lights, left towards the test centre',
+      instruction:'At the end of the road, turn right, then at the traffic lights, turn left, please.',
       instructAt:p(-294.8,409.8),
       starts:[],
       lights:p(-270.9,331.8),lightsAll:true,
       endAt:p(-268.4,315.8),
-      // The junction, Brickhill Drive to the right, and Manton Lane ahead and behind.
+      // The junction, Brickhill Drive ahead, and Manton Lane to the left, where the car goes, and behind.
       quiet:[{x:-268,z:320,radius:22},{x:-245,z:310,radius:20},{x:-290,z:340,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-287.2,346.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Brickhill Drive lights at 30 mph.'},
@@ -543,21 +544,21 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','signal-left','signal-right'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-right'],
           rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach, so the drivers behind know you are turning off towards the test centre.'}},
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
               message:'The lights were red. Speeding up to get through puts the traffic coming out of Brickhill Drive at risk.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead on Manton Lane: a left signal misleads the drivers round you.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead on Manton Lane: a right signal says you are turning into Brickhill Drive.'}}
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red. No signal: you were going ahead.'
+          explain:'Interior and left mirrors, signal left, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -577,13 +578,13 @@ export const BEDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Look into Brickhill Drive on your right, and along Manton Lane, for anyone late through the lights before you go.'}},
+              message:'Green means go only if the way is clear. Look along Brickhill Drive and Manton Lane for anyone late through the lights, and into the road you turn into for anyone crossing it, before you turn.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
               message:'The lights were green and the junction was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right into Brickhill Drive and along Manton Lane, then go: the lights were green and the way was clear.'
+          explain:'Look along Brickhill Drive and Manton Lane, then go: the lights were green and the way was clear.'
         }
       ]
     }

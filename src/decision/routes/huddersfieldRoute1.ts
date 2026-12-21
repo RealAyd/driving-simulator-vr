@@ -412,8 +412,9 @@ export const HUDDERSFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       starts:[{actor:'alder-car',at:p(-214.4,393.7),delay:0}],
       endAt:p(-138.7,344.5),
       // The mini-roundabout, Alder Street, where the blue car comes from, Woodhouse Hill, where it goes and the car's way
-      // off, and Fartown Green Road just back from the line.
-      quiet:[{x:-148,z:363,radius:16},{x:-136,z:395,radius:18},{x:-136,z:340,radius:14},{x:-175,z:377,radius:12}],
+      // off, and Fartown Green Road back from the line to Ballroyd Road (traffic coming down it met the car on the way).
+      quiet:[{x:-148,z:363,radius:16},{x:-136,z:395,radius:18},{x:-136,z:340,radius:14},{x:-175,z:377,radius:12},
+        {x:-200,z:389,radius:14},{x:-226,z:401,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-178.6,378.3)},frame:{yaw:0,pitch:22},state:'On Fartown Green Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-158.7,368.7)},when:{actor:'alder-car',at:p(-142.3,372.1)},frame:{yaw:-50,pitch:28},state:'At the give way line.'},

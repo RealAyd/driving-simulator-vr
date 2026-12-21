@@ -84,7 +84,7 @@ export const HULL_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Leaving the test centre: emerging, left turn',
       where:'The end of Reservoir Road, left on to Clough Road',
-      instruction:'When you\'re ready, drive out of the test centre, and at the end of the road turn left, please.',
+      instruction:'When you\'re ready, drive out of the test centre and turn right, then at the end of the road, turn left, please.',
       // (The start of the car's planned line.)
       instructAt:p(575.4,-438.6),
       // (Set going as the car comes down Reservoir Road, so it comes along Clough Road as the car reaches the end.)
