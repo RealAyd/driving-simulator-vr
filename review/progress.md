@@ -48,3 +48,4 @@
 - 23:25Z owner allows commits/pushes to OWN branch claude/review-1 only (no main/reliability, no merge/PR/deploy/force). Use review/push.sh after each centre's drive results.
 - aylesbury-1 4/6: pattern4 fails (bicester-crossing/approach: 1.398 not > 1.5) and Skip ahead fails (traffic-4 (696,-64) left) - both reproduce alone.
 - chadderton drive results sent (1: 5/6 pattern14 reproduces; 2: 2/6).
+- aylesbury drive results sent.
