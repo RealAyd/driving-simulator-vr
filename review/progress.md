@@ -27,3 +27,4 @@ drive-sent: huddersfield kingstanding uxbridge aberdeen-sc aberdeen-n atherton e
   for w in 0 1 2; do setsid nohup review/run-drives3.sh $w > review/drives-runner$w.log 2>&1 < /dev/null & done
 - Rule: a failing check must be re-run alone before reporting.
 - clacton-on-sea-2 c4 FAILED, reproduced alone, reported. drive-sent now also: bredbury, burgess-hill (19).
+- 23:25 Parent relayed the owner's OK: commit and push to OWN branch only. Branch claude/review-3 created from ad1c80e and pushed (review/ only). Push again as drives finish: `python3 review/build-report.py; python3 review/build-items.py; git add review; git commit -m ...; git push`. Never force-push, no main/reliability, no PR.
