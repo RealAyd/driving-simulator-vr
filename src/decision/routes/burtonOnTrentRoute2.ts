@@ -34,8 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the garden centre's hedge hides Wellington Park's way in until there.)
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(408.3,-274.7)},when:{actor:'park-cyclist',at:p(394.5,-272.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Wellington Park roundabout.'}},
-  // (At the line: the cyclist is on the mini-roundabout, in the way the car is going.)
-  'eighth-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-139.6,-324.9)},frame:{yaw:-10,pitch:36,shift:-3},
+  // (At the line: the cyclist is on the mini-roundabout, in the way the car is going, far enough on that the car can
+  // draw up to the line behind it.)
+  'eighth-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:36,shift:-3},
     state:'At the give way line of the mini-roundabout, a cyclist on it ahead.'}},
   // (At the line: the houses on the corner hide Main Street to the left until there.)
   'main-street-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-220.8,426.5)},when:{actor:'main-car',at:p(-200.9,431.7)},frame:{yaw:30,pitch:40,shift:4},
@@ -198,7 +199,7 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       quiet:[{x:-146,z:-313,radius:22},{x:-120,z:-320,radius:18},{x:-145,z:-355,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-146.2,-353.6)},frame:{yaw:0,pitch:24},state:'Coming down to the mini-roundabout, a cyclist ahead.'},
-        line:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-139.6,-324.9)},frame:{yaw:-10,pitch:30},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-132.4,-321.3)},frame:{yaw:-10,pitch:30},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-141.6,-330.2)},when:{actor:'mini-cyclist',at:p(-98.2,-322.6)},frame:{yaw:20,pitch:30},state:'Still at the give way line.'}
       },
       stages:[
@@ -370,7 +371,11 @@ export const BURTON_ON_TRENT_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAft
       instructAt:p(-222.3,376.9),
       starts:[{actor:'main-car',at:p(-222.3,376.9),delay:0}],
       endAt:p(-244.7,440.4),
-      quiet:[{x:-222,z:434,radius:22},{x:-190,z:428,radius:24},{x:-260,z:443,radius:22},{x:-222,z:410,radius:14}],
+      // (And Main Street on to its bend towards the A5121, kept quiet until the car is round it: with traffic, a car
+      // backing out of the way for the car there held it up for 54 s.)
+      quietUntil:p(-436.1,428.4),
+      quiet:[{x:-222,z:434,radius:22},{x:-190,z:428,radius:24},{x:-260,z:443,radius:22},{x:-222,z:410,radius:14},
+        {x:-330,z:459,radius:18},{x:-386,z:461,radius:18},{x:-410,z:448,radius:18},{x:-436,z:428,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-222.6,397.0)},frame:{yaw:0,pitch:22},state:'On Clays Lane, the end of the road ahead.'},
         line:{pause:{kind:'stop',at:p(-220.8,426.5)},when:{actor:'main-car',at:p(-200.9,431.7)},frame:{yaw:40,pitch:28},state:'At the give way line.'},

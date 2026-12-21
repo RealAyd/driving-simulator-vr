@@ -1,11 +1,11 @@
 # Aylesbury decision routes
 
-Three "Decisions only" practice routes from the Aylesbury test centre at Unit 9 Ground Floor, Bell Business Park,
+Four "Decisions only" practice routes from the Aylesbury test centre at Unit 9 Ground Floor, Bell Business Park,
 Aylesbury HP19 8JR (gov.uk's Find a driving test centre, searched for HP19 8JR on 11 December 2026: car and motorcycle
 module 2 tests). Two routes per centre (the owner's decision, 8 December 2026), and two more (11 December 2026). Built from OpenStreetMap data and the
 published evidence in `content/sources/pass2/aylesbury-evidence.json`, 11 December 2026, to the owner's review standard
 (`../OWNER_REVIEW_STANDARD.md`). Practice routes, not confirmed test routes. How they were chosen and built:
-`HOW_WE_BUILT_IT.md`. Route maps: `content/sources/pass2/aylesbury/aylesbury-route-1.png`, `aylesbury-route-2.png` and `aylesbury-route-3.png`.
+`HOW_WE_BUILT_IT.md`. Route maps: `content/sources/pass2/aylesbury/aylesbury-route-1.png`, `aylesbury-route-2.png`, `aylesbury-route-3.png` and `aylesbury-route-4.png`.
 
 **The address.** The centre moved from Walton Grove to Bell Business Park on 11 September 2017 (DVSA's notice, s4).
 gov.uk, routepov.com, intensivelessons.co.uk and DVSA's notice all give Unit 9 Ground Floor, Bell Business Park, HP19
@@ -284,6 +284,74 @@ spacing met; one note: no lights or crossing (route 1 has them).
 
 `CENTRE=aylesbury ROUTES=aylesbury-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`:
 6 of 6 passed (21 December, 364 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
+
+## Route 4: Bicester Road and Belgrave Road (scene `aylesbury-route-4`, 3.7 km)
+
+North, past where route 1 turns east: out by Smeaton Close's arm and right on to Brunel Road, right at the Rabans Lane
+mini-roundabout (driven), Rabans Lane north-east, left at the Bicester Road mini-roundabout on to the A41, right at the
+Jackson Road lights, Jackson Road and Belgrave Road east, right into Grafton Road, right on to Meadowcroft, the third
+exit at the Bicester Road roundabout (driven), Bicester Road west, left at the mini-roundabout (driven), Rabans Lane
+south-west (pulling up and moving off), left at the Brunel Road mini-roundabout, Brunel Road south-east and back into
+Smeaton Close's arm.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The end of Smeaton Close's arm, right on to Brunel Road (51.821256, -0.842751) | A white car coming down Brunel Road from the right | Mirrors, signal right; look right, give way; look right and left, go | Smeaton Close and Brunel Road 21/21 (s1); a known junction (our reading); route 2 turns left here |
+| 2 | Mini-roundabout, left turn | Rabans Lane at the Bicester Road mini-roundabout, on to the A41 (51.825901, -0.839059) | A red car coming along Bicester Road from the right, going on ahead of the car | Mirrors, signal left; look right, give way; look right again, go | Bicester Road 20/21, Rabans Lane 18/21 (s1); route 1 turns right here from the same arm |
+| 3 | Traffic lights, right turn | Bicester Road, right at the Jackson Road lights (51.827944, -0.843963) | Red, then green | Mirrors, signal right; stop at the line; on green, look, go | Bicester Road (s1); the lights and Jackson Road not named by any source |
+| 4 | Right turn across oncoming traffic | Belgrave Road, right into Grafton Road (51.828012, -0.835789) | A blue car coming along Belgrave Road towards the car | Mirrors, signal right; wait; look, go | Not named by any source (our choice: a right turn off a quiet road) |
+| 5 | Emerging, right turn | Grafton Road, right on to Meadowcroft (51.825721, -0.835353) | A silver car coming up Meadowcroft from the right | Mirrors, signal right; look right, give way; look right and left, go | Not named by any source; it leads to Bicester Road (s1) |
+| 6 | Pulling up on the left | Rabans Lane, between Intalbury Avenue and Faraday Road (51.824735, -0.841145) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Rabans Lane 18/21 (s1) |
+| 7 | Moving off | Rabans Lane, from the kerb | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | as 6 |
+| 8 | Mini-roundabout, left turn | Rabans Lane at the Brunel Road mini-roundabout, on to Brunel Road (51.822586, -0.845527) | A yellow car coming from Rabans Lane west, on the right, turning on to Brunel Road ahead of the car | Mirrors, signal left; look right, give way; look right again, go | Brunel Road 21/21, Rabans Lane 18/21 (s1), both 10/10 (s2) |
+
+**The mix** (rule 4): traffic lights (3), mini-roundabouts (2, 8), emerging right (1, 5), a right turn across oncoming
+traffic (4) and the pull-up and move-off pair (6, 7). Not on route 4: a roundabout, emerging left and a pedestrian
+crossing; routes 1 to 3 have them.
+
+**Known junctions** (rule 3): 3 of 8 by the checker: the Smeaton Close and Brunel Road junction (1) and both Rabans
+Lane mini-roundabouts (2, 8). Met.
+
+**Overlap** (rule 3): 70% of 3.7 km on confirmed or likely roads (Rabans Lane 1.16 km, Bicester Road 0.68 km, Brunel
+Road 0.48 km, Smeaton Close 0.30 km). Not named by any source: Belgrave Road (0.50 km), Grafton Road (0.34 km),
+Jackson Road and Meadowcroft.
+
+**Different from routes 1 to 3** (the owner's rule on shared roads).
+- **Rabans Lane**: route 1 drives it north-east to Bicester Road, route 3 its west end; route 4 drives it both ways.
+  The decisions differ: route 1 turns right on to it at the Brunel Road mini-roundabout and right off it at the
+  Bicester Road one; route 4 drives the first through, turns left at the second (challenge 2), pulls up on it coming
+  back (6, 7) and turns left off it at the Brunel Road mini-roundabout (8), an approach no other route makes.
+- **Bicester Road**: route 1 drives it east from Rabans Lane to the Haydon Road roundabout; route 4 drives it west from
+  Rabans Lane to the Jackson Road lights (route 4's alone), and comes back along route 1's stretch from the Meadowcroft
+  roundabout the other way, with no decision on it.
+- **The Smeaton Close and Brunel Road junction**: route 2 turns left out of the arm (traffic from the right); route 4
+  turns right (challenge 1). Route 2 also turns into the arm from Brunel Road north-west; route 4 comes back from the
+  same side and drives it through.
+- Everything else is route 4's alone: Jackson Road, Belgrave Road, Grafton Road and Meadowcroft.
+
+### Checker
+
+`node tools/centres/check_route.mjs aylesbury-4`: 3.7 km, 70% on confirmed or likely roads, 3 of 8 at known junctions,
+spacing met; one note: no roundabout, emerging left or crossing (the other routes have them).
+
+### Choices
+
+- **Why this route.** North of Bicester Road is the only side of the centre no route had used, and Rabans Lane and
+  Bicester Road (both on almost every recorded test, s1) lead to it. The Jackson Road lights are the nearest traffic
+  lights on that side.
+- **The Bicester Road roundabout is driven, not a challenge**: Meadowcroft reaches the roundabout 60 m after the end of
+  Grafton Road, too close for a direction of its own after the emerging turn there (5). The roundabout is route 1's
+  Meadowcroft roundabout, driven through on Bicester Road there.
+- **The pull-up** is on Rabans Lane, 80 m past Intalbury Avenue and 64 m before Faraday Road, with no side road between,
+  pulled in 0.5 m to the kerb for the cyclist to pass.
+- **The blue car's path** (challenge 4) is Belgrave Road's westbound lane taken from the road's centreline: the planner
+  turned it off down Grafton Road every time.
+
+### Drives
+
+`CENTRE=aylesbury ROUTES=aylesbury-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`:
+6 of 6 passed (21 December, 367 s): the rules; the path and every actor clear of the parked cars; driven with the right
 answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Examiner sentences

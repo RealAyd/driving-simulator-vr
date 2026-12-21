@@ -544,6 +544,24 @@
    "church-green-turn"
   ]
  },
+ "bletchley-3": {
+  "share": 0.96,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "rickley-mini-left",
+   "church-green-left"
+  ]
+ },
+ "bletchley-4": {
+  "share": 0.92,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "rickley-pull-up",
+   "rickley-mini-right"
+  ]
+ },
  "chertsey-london-1": {
   "share": 0.88,
   "known": 6,
@@ -854,6 +872,22 @@
    "centre-left"
   ]
  },
+ "belvedere-london-3": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "heron-hill-mini"
+  ]
+ },
+ "belvedere-london-4": {
+  "share": 0.87,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "woolwich-mini-left"
+  ]
+ },
  "worksop-1": {
   "share": 0.87,
   "known": 4,
@@ -1027,7 +1061,16 @@
    "wellington-roundabout",
    "park-right"
   ]
+ }, "burton-on-trent-3": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "shobnall-roundabout",
+   "crossroads-left"
+  ]
  },
+
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1120,6 +1163,15 @@
    "rabans-mini-left",
    "brunel-pull-up",
    "brunel-roundabout-left"
+  ]
+ },
+ "aylesbury-4": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "bicester-mini-left",
+   "brunel-mini-left"
   ]
  },
  "farnborough-1": {
