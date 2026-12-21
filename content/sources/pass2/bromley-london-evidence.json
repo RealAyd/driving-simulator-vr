@@ -1,0 +1,100 @@
+{
+ "centre": "Bromley (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.420643,
+  "lon": 0.020907
+ },
+ "address_checked": "2026-12-21",
+ "address": "Bromley Driving Test Centre, 121-123 Burnt Ash Lane, Bromley BR1 5AB",
+ "address_note": "Settled on Burnt Ash Lane. DVSA's position (content/centres/test-centres.json, 10,868 tests, BR1 5AB) is on Burnt Ash Lane; routepov.com gives 121-123 Burnt Ash Lane, BR1 5AB, and its 14 recorded traces start at 117 to 119 Burnt Ash Lane. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/bromley (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bromley",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bromley Road",
+    "Burnt Ash Lane",
+    "Masons Hill",
+    "High Street",
+    "Kentish Way",
+    "London Road",
+    "Plaistow Lane",
+    "Tweedy Road"
+   ],
+   "note": "14 GPS traces of real tests. Roads used most: Bromley Road, Burnt Ash Lane and Masons Hill 14 of 14, High Street and Kentish Way 13, London Road, Plaistow Lane and Tweedy Road 11."
+  }
+ ],
+ "places": [
+  {
+   "name": "Burnt Ash Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.418153,
+    "lon": 0.017177
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 14 of 14 traces."
+  },
+  {
+   "name": "Plaistow Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.413868,
+    "lon": 0.023226
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Burnt Ash Lane at Plaistow Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 51.415422,
+    "lon": 0.017681
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Burnt Ash Lane and London Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 51.41491,
+    "lon": 0.017407
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Burnt Ash Lane meets the College Road and London Lane gyratory by Plaistow Lane."
+  }
+ ],
+ "unmatched": [
+  "Bromley Road",
+  "Masons Hill",
+  "High Street",
+  "Kentish Way",
+  "London Road",
+  "Tweedy Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 14 recorded traces) and 2 junctions. Nothing confirmed."
+}

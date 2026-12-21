@@ -156,6 +156,13 @@ import {PINNER_ROUTE_1} from './pinnerRoute1';
 import {CHINGFORD_LONDON_ROUTE_1} from './chingfordLondonRoute1';
 import {BOLTON_MANCHESTER_ROUTE_1} from './boltonManchesterRoute1';
 import {HORSFORTH_ROUTE_1} from './horsforthRoute1';
+import {NOTTINGHAM_COLWICK_ROUTE_1} from './nottinghamColwickRoute1';
+import {LEICESTER_CANNOCK_STREET_ROUTE_1} from './leicesterCannockStreetRoute1';
+import {PORTSMOUTH_ROUTE_1} from './portsmouthRoute1';
+import {BURGESS_HILL_ROUTE_1} from './burgessHillRoute1';
+import {PETERBOROUGH_ROUTE_1} from './peterboroughRoute1';
+import {NORWICH_PEACHMAN_WAY_ROUTE_1} from './norwichPeachmanWayRoute1';
+import {WARWICK_WEDGENOCK_HOUSE_ROUTE_1} from './warwickWedgenockHouseRoute1';
 import {ATHERTON_ROUTE_2} from './athertonRoute2';
 import {EAST_KILBRIDE_ROUTE_1} from './eastKilbrideRoute1';
 import {GREENOCK_ROUTE_1} from './greenockRoute1';
@@ -163,6 +170,10 @@ import {UXBRIDGE_ROUTE_2} from './uxbridgeRoute2';
 import {ABERDEEN_SOUTH_COVE_ROUTE_1} from './aberdeenSouthCoveRoute1';
 import {ABERDEEN_SOUTH_COVE_ROUTE_2} from './aberdeenSouthCoveRoute2';
 import {ABERDEEN_NORTH_ROUTE_1} from './aberdeenNorthRoute1';
+import {BROMLEY_LONDON_ROUTE_1} from './bromleyLondonRoute1';
+import {CHEETHAM_HILL_MANCHESTER_ROUTE_1} from './cheethamHillManchesterRoute1';
+import {IPSWICH_ROUTE_1} from './ipswichRoute1';
+import {WORCESTER_ROUTE_1} from './worcesterRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -233,6 +244,17 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   PINNER_ROUTE_1,
   CHINGFORD_LONDON_ROUTE_1,
   BOLTON_MANCHESTER_ROUTE_1,
-  HORSFORTH_ROUTE_1];
+  HORSFORTH_ROUTE_1,
+  NOTTINGHAM_COLWICK_ROUTE_1,
+  LEICESTER_CANNOCK_STREET_ROUTE_1,
+  PORTSMOUTH_ROUTE_1,
+  BURGESS_HILL_ROUTE_1,
+  PETERBOROUGH_ROUTE_1,
+  NORWICH_PEACHMAN_WAY_ROUTE_1,
+  WARWICK_WEDGENOCK_HOUSE_ROUTE_1,
+  BROMLEY_LONDON_ROUTE_1,
+  CHEETHAM_HILL_MANCHESTER_ROUTE_1,
+  IPSWICH_ROUTE_1,
+  WORCESTER_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

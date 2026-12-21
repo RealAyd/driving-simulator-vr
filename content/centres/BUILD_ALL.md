@@ -25,20 +25,20 @@ Each build session takes the next block of rows given to it and marks each row b
 | 17 | Chingford (London) | 0 | 0 | 13235 | built: route 1 (`chingford-london-1`), drive 6 of 6 |
 | 18 | Horsforth | 0 | 0 | 11935 | built: route 1 (`horsforth-1`), drive 6 of 6 |
 | 19 | Bolton (Manchester) | 0 | 0 | 11879 | built: route 1 (`bolton-manchester-1`), drive 6 of 6 |
-| 20 | Nottingham (Colwick) | 0 | 0 | 11849 | |
-| 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | |
-| 22 | Bristol (Kingswood) | 0 | 0 | 11483 | |
-| 23 | Portsmouth | 0 | 0 | 11305 | |
-| 24 | Burgess Hill | 0 | 0 | 11191 | |
-| 25 | Peterborough | 0 | 0 | 11021 | |
-| 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | |
-| 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | |
-| 28 | Bromley (London) | 0 | 0 | 10868 | |
-| 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | |
-| 30 | Ipswich | 0 | 0 | 10724 | |
+| 20 | Nottingham (Colwick) | 0 | 0 | 11849 | unlisted: route 1 built (`nottingham-colwick-1`), drives not passing: a wheel on the pavement turning right from Private Road No. 1 on to Colwick Loop Road (the planned way turns on the dual carriageway's central reservation) (content/packs/nottingham-colwick/ROUTES.md) |
+| 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | built: route 1 (`leicester-cannock-street-1`), drive 6 of 6 |
+| 22 | Bristol (Kingswood) | 0 | 0 | 11483 | blocked: the best loop on the traced roads (Station Road to its north-west end, back by Gloucester, Eastleigh, Jubilee, Middle, Larch, Pool and Chiphouse Roads) is 46% on them; a shorter loop back down Station Road cannot be planned (the planner stops just past the Station Road and Bridge Road mini-roundabout south-east-bound), and Station Road Link and the Siston Hill roundabout lead only on to the ring road |
+| 23 | Portsmouth | 0 | 0 | 11305 | unlisted: route 1 built (`portsmouth-1`), drive 2 of 6: a wheel on the pavement on Northern Road where the southbound carriageway rejoins it, and the traffic and Skip ahead drives did not finish in the time allowed (5.2 km, three roundabouts) (content/packs/portsmouth/ROUTES.md) |
+| 24 | Burgess Hill | 0 | 0 | 11191 | built: route 1 (`burgess-hill-1`), drive 6 of 6 |
+| 25 | Peterborough | 0 | 0 | 11021 | unlisted: route 1 built (`peterborough-1`), drive 3 of 6: roundabout lane path (the car's planned way round the Boongate Roundabout hits the splitter island's nose) (content/packs/peterborough/ROUTES.md) |
+| 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | unlisted: route 1 built (`norwich-peachman-way-1`), drive 3 of 6: roundabout lane path (the car's planned way round the Maple Way roundabout puts a wheel on the island); mix narrow (every junction a roundabout) (content/packs/norwich-peachman-way/ROUTES.md) |
+| 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | built: route 1 (`warwick-wedgenock-house-1`), drive 6 of 6 (evidence thin: 10 traces) |
+| 28 | Bromley (London) | 0 | 0 | 10868 | unlisted: route 1 built (`bromley-london-1`), drive 2 of 6: a wheel on the pavement turning from Burnt Ash Lane on to Plaistow Lane (the lane path through the junction's one-way piece clips its island); mix narrow (content/packs/bromley-london/ROUTES.md) |
+| 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | unlisted: route 1 built (`cheetham-hill-manchester-1`), drive 5 of 6: with Skip ahead a background car queues inside the Cheetham Hill Road crossing's quiet circle (content/packs/cheetham-hill-manchester/ROUTES.md) |
+| 30 | Ipswich | 0 | 0 | 10724 | unlisted: route 1 built (`ipswich-1`), drive 2 of 6: roundabout lane path (the car's planned way round the Central Avenue and Wentworth Road roundabout puts a wheel on the island); mix narrow (content/packs/ipswich/ROUTES.md) |
 | 31 | Swansea | 0 | 0 | 10590 | |
 | 32 | Nottingham (Chilwell) | 0 | 0 | 10561 | |
-| 33 | Worcester | 0 | 0 | 10516 | |
+| 33 | Worcester | 0 | 0 | 10516 | unlisted: route 1 built (`worcester-1`), drive 2 of 6: roundabout lane path (the car's planned way round the Berkeley Way and Wainwright Road roundabouts puts a wheel on the island) (content/packs/worcester/ROUTES.md) |
 | 34 | Lee On The Solent | 0 | 0 | 10409 | |
 | 35 | Gosforth | 0 | 0 | 10234 | |
 | 36 | Sale (Manchester) | 0 | 0 | 9977 | |
