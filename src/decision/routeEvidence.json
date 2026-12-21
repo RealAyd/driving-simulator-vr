@@ -553,6 +553,15 @@
    "church-green-left"
   ]
  },
+ "bletchley-4": {
+  "share": 0.92,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "rickley-pull-up",
+   "rickley-mini-right"
+  ]
+ },
  "chertsey-london-1": {
   "share": 0.88,
   "known": 6,
