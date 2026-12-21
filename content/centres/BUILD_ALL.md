@@ -33,7 +33,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 25 | Peterborough | 0 | 0 | 11021 | unlisted: route 1 built (`peterborough-1`), drive 3 of 6: roundabout lane path (the car's planned way round the Boongate Roundabout hits the splitter island's nose) (content/packs/peterborough/ROUTES.md) |
 | 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | unlisted: route 1 built (`norwich-peachman-way-1`), drive 3 of 6: roundabout lane path (the car's planned way round the Maple Way roundabout puts a wheel on the island); mix narrow (every junction a roundabout) (content/packs/norwich-peachman-way/ROUTES.md) |
 | 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | built: route 1 (`warwick-wedgenock-house-1`), drive 6 of 6 (evidence thin: 10 traces) |
-| 28 | Bromley (London) | 0 | 0 | 10868 | |
+| 28 | Bromley (London) | 0 | 0 | 10868 | unlisted: route 1 built (`bromley-london-1`), drive 2 of 6: a wheel on the pavement turning from Burnt Ash Lane on to Plaistow Lane (the lane path through the junction's one-way piece clips its island); mix narrow (content/packs/bromley-london/ROUTES.md) |
 | 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | |
 | 30 | Ipswich | 0 | 0 | 10724 | |
 | 31 | Swansea | 0 | 0 | 10590 | |

@@ -1631,5 +1631,13 @@
    "compass-road-lights",
    "western-road-lights"
   ]
+ },
+ "bromley-london-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "burnt-ash-pedestrian",
+   "burnt-ash-north-pedestrian"
+  ]
  }
 }
