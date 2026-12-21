@@ -69,6 +69,21 @@ of the centre. The car starts on the service way, facing the end of Smeaton Clos
 planned line and the eight challenges): `content/sources/pass2/aylesbury/aylesbury-route-1.png` and
 `aylesbury-route-2.png`.
 
+Routes 3 and 4 (21 December 2026), each with the file's first two fixes (the service way's name and Brunel Road's
+southbound piece; the Oxford Road fixes are outside both downloads, `patches4.json` holding the first two entries):
+
+```
+python3 -I tools/centres/fetch_osm.py r3.osm 51.821185 -0.844867 650 5
+python3 -I tools/centres/patch_osm.py r3.osm patches4.json r3.osm
+node tools/scenes/build_scene.mjs aylesbury-route-3 "Aylesbury" 51.821185 -0.844867 650 r3.osm 51.822141,-0.842943 51.822303,-0.842675 4626394,4626395
+python3 -I tools/centres/fetch_osm.py r4.osm 51.825227 -0.841239 760 5
+python3 -I tools/centres/patch_osm.py r4.osm patches4.json r4.osm
+node tools/scenes/build_scene.mjs aylesbury-route-4 "Aylesbury" 51.825227 -0.841239 760 r4.osm 51.822141,-0.842943 51.822303,-0.842675 4626394,4626395
+```
+
+Route 3's scene is 1.3 km square, centred on the centre's area at Rabans Lane; route 4's 1.52 km square, centred
+450 m north of it. Route maps: `aylesbury-route-3.png` and `aylesbury-route-4.png`.
+
 ## 4. Plan the line, probe it, script the road users
 
 As Chadderton: the car's way planned through points on the scene's roads, a probe listing stop lines, crossings,
@@ -104,6 +119,9 @@ and cut to length. Things to know here:
 | Route 3, with traffic (pattern 14, and with Skip ahead): on Arncott Way west of the Coldharbour Way roundabout, cars edged past the car standing there with 0.1 to 0.16 m to spare | Arncott Way kept clear from the move-off to the Chelsea Road turn (challenge 6's `quiet` and `quietUntil`) |
 | Route 3, with traffic (pattern 14): a car on the Trenchard Street roundabout as the car reached its line | The roundabout kept clear from the start (challenge 1's `quiet` and `quietUntil`) |
 | Route 3, with Skip ahead: a car crossing Rabans Close met the white van turning into it, long after the emerging turn | The van's path ends 25 m into Rabans Close |
+| Route 4: the blue car's path along Belgrave Road turned off down Grafton Road whatever points it was given | Its path is Belgrave Road's westbound lane, 1.5 m off the road's centreline (`tools/scenes/lane_path.py`) |
+| Route 4: the silver car (5) and the yellow car (8) went by 1.6 to 1.7 m from the car waiting at the line | The waiting points moved back 2 m from the line of each car's path (and the red car's at the Bicester Road mini-roundabout 1 m) |
+| Route 4, with Skip ahead: at Grafton Road's corner a car and the car each waited for the other for 55 s | The corner kept clear while the emerging turn on to Meadowcroft is in hand (challenge 5's `quiet`) |
 
 ## Still to do
 

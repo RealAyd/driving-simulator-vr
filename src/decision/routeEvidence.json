@@ -1122,6 +1122,15 @@
    "brunel-roundabout-left"
   ]
  },
+ "aylesbury-4": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "bicester-mini-left",
+   "brunel-mini-left"
+  ]
+ },
  "farnborough-1": {
   "share": 0.96,
   "known": 4,
