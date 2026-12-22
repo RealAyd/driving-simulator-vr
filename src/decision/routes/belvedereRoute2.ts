@@ -61,7 +61,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-250,-151],[-650,85],[-640,175],[-550,305],[-250,395],[110,475],[450,500],[735,300],[690,0],[500,-185],[246,-38],
     [105,115],[48,-74],[-35,-148]]),
   // Pulled in to the kerb on Bedonwell Road past Osborne Road (no cars parked along it: room for the cyclist to pass).
-  shifts:[{from:p(-187,395.6),to:p(-172.1,394.4),left:.5}],
+  shifts:[{from:p(-187,395.6),to:p(-172.1,394.4),left:.5},{from:p(119.3,108.6),to:p(109.5,115.3),left:.4}],
   actors:[
     {id:'leave-cyclist',name:'cyclist',colour:'#0e7490',speed:6,kind:'cyclist',path:pts(LEAVE_CYCLIST)},
     {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
