@@ -1446,6 +1446,16 @@
    "york-road-lights"
   ]
  },
+ "knaresborough-4": {
+  "share": 0.72,
+  "known": 4,
+  "challenges": [
+   "gcw-emerge",
+   "york-road-lights",
+   "a59-roundabout",
+   "close-right"
+  ]
+ },
  "norris-green-liverpool-1": {
   "share": 0.8,
   "known": 6,

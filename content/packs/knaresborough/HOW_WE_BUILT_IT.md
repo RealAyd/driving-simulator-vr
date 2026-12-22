@@ -111,6 +111,8 @@ By `../ROUTE34_BUILD_BRIEF.md`: two more routes, each different from every route
 | Route 4: the car's corner over the kerb on the bend of Brimstone Drive at Copper Close (the probe) | The way moved 0.8 m off the kerb there |
 | Route 3, traffic pattern 4: a bus waiting at the mouth of Aspin Park Drive stood where the car swings round the sharp left turn into it, touching distance away | The mouth kept clear from the move-off until the car is on Aspin Park Drive (`quietUntil`) |
 | Route 4, the parked-cars check: the blue car's path into Cardinal Way ran past a car parked along it | The path ends short of that car |
+| Route 4, traffic pattern 14: where Brimstone Drive splits before its roundabout both ways' lines meet at one point, and a car coming off the roundabout passed the car waiting to join it 0.17 m away | The car's way moved 0.8 m to its own side there |
+| Route 4, traffic pattern 14: past the A59 roundabout the red car's line ran into a bus queuing where York Road's two carriageways join again | The red car's path ends short of that point |
 
 - **Voice.** Three directions have no recorded clip yet (spoken by the device until recorded): "At the traffic lights, go
   straight ahead, please." and "At the traffic lights, turn left, then at the mini-roundabout, take the first exit,

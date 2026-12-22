@@ -323,7 +323,8 @@ Grayling Grove, Goldfinch Street 0.21 km, Blackbird Avenue 0.37, Brimstone Drive
 - **The pull-up** is 28 m past Meadow Brown End and 24 m before Orange Tip Close, both on the right: the only stretch of
   the estate's roads with no car parked on either side. Close for a normal stop, but more than 10 m from each.
 - **The car's line** is moved 1.2 m out turning left out of the yard (as route 2), and 0.8 m off the kerb on the bend of
-  Brimstone Drive at Copper Close.
+  Brimstone Drive at Copper Close, and 0.8 m to its own side where Brimstone Drive splits before its roundabout (the two
+  ways' lines meet at one point there).
 - **Route 2's kerb at the York Road lights**: route 4 turns right there, not left, and the plain drive keeps off the
   pavement all the way round.
 
@@ -334,9 +335,11 @@ junctions, spacing met; the review checks pass); not on the route: emerging left
 
 ### Drives (route 4)
 
-**Not listed yet.** `ROUTES=knaresborough-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`:
-5 of 6 on the last run (22 December 2026): with traffic pattern 14, a car coming off the Brimstone Drive roundabout
-passed the car waiting to join it 0.17 m away. Being fixed in the route.
+`ROUTES=knaresborough-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (22
+December 2026, 488 s, the fifth run, after the last change to the route): the rules; the way and every road user clear of
+the parked cars; driven with the right answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. The
+plain drive: no fault, nothing hit, never off the carriageway, closest road user 2.47 m (the cyclist passing the
+pull-up). Listed: "Knaresborough route 4" on the decision routes screen.
 
 ## Found in route 1 (not changed)
 
