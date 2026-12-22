@@ -99,15 +99,15 @@ Regression round (other routes, 3 at a time):
 | brentwood-1 | 6 passed of 6 |
 | brentwood-3 | 6 passed of 6 |
 | chelmsford-1 | 6 passed of 6 |
-| chelmsford-2 | running |
-| chelmsford-3 | running |
-| chelmsford-4 | running |
-| hendon-london-1 | queued |
-| hendon-london-2 | queued |
-| tolworth-london-1 | queued |
-| durham-3 | queued |
-| gillingham-3 | queued |
-| belvedere-london-3 | queued |
+| chelmsford-2 | 4 ⎯⎯⎯⎯⎯⎯⎯ |
+| chelmsford-3 | 6 passed of 6 |
+| chelmsford-4 | 6 passed of 6 |
+| hendon-london-1 | 4 ⎯⎯⎯⎯⎯⎯⎯ |
+| hendon-london-2 | 1 ⎯⎯⎯⎯⎯⎯⎯ |
+| tolworth-london-1 | 6 passed of 6 |
+| durham-3 | running |
+| gillingham-3 | running |
+| belvedere-london-3 | running |
 | tilbury-1 | queued |
 | stafford-2 | queued |
 | bodmin-1 | queued |
