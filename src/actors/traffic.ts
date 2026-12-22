@@ -123,6 +123,9 @@ const DUE_GONE=2;
 /** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side: the car
  * may stand a little askew, its corners nearer than its side). */
 const CAREFUL_BY=.45;
+/** Room kept from where the learner's car is about to swing, turning (metres: its body strays a little off its planned
+ * line), looked for this far ahead of it (seconds), with it this near (metres), this far along this car's own way. */
+const SWING_BY=.55,SWING_AHEAD=2.5,SWING_NEAR=30,SWING_REACH=12;
 const SPLIT_EASE=25;
 /** Traffic comes into and leaves a mini-roundabout this far out from its middle (of its radius). */
 const MINI_EDGE=.75;
@@ -959,6 +962,13 @@ export class Traffic implements SimModule{
         const them={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
         for(const k of [.5,1.5,3])if(boxesOverlap(me(k),them)){if(k-.5<gap){gap=Math.max(0,k-.5);why='learner';leadSpeed=0;following=false}break}
       }
+      // The learner's car turning across just ahead (learnerWay): stopped short of where its body is about to swing,
+      // not beside it (a car coming up to a junction the learner turned left out of went on into the mouth, and the
+      // learner's front corner swung past its side 0.2 m off: South Yardley 1, Clay Lane).
+      if(!wavedOn&&!d.waved){
+        const k=this.toSwing(d,learner);
+        if(k<Infinity&&k-.5+GAP<gap){gap=Math.max(0,k-.5)+GAP;why='learner';leadSpeed=0;following=false}
+      }
       // The learner: followed when moving; when stopped in this lane, passed like a parked car (below) once there is room.
       const lx=learner.pose.position.x-pos.x,lz=learner.pose.position.z-pos.z;
       const learnerLeft=lx*fwd.z-lz*fwd.x,learnerAlong=lx*fwd.x+lz*fwd.z;
@@ -1638,6 +1648,33 @@ export class Traffic implements SimModule{
     return Infinity;
   }
 
+  /**
+   * How far along its way this car would first come beside where the learner's car, on the move along its planned way
+   * (learnerWay), swings in the next SWING_AHEAD seconds (within SWING_BY of its body there). Infinity: not at all, or
+   * its own body is in the way of it already (it goes on out of it). Only where the learner's way is at an angle to this car's: one going
+   * the same way is followed, one coming straight the other way passed as ever.
+   */
+  private toSwing(d:Driver,learner:{pose:Pose;speed:number}):number{
+    const way=this.options.learnerWay?.()??[],speed=Math.abs(learner.speed),car=d.car,p=car.pose.position,lp=learner.pose.position;
+    if(!this.options.careful||way.length<2||speed<.5||Math.hypot(lp.x-p.x,lp.z-p.z)>SWING_NEAR)return Infinity;
+    const swing:Array<{id:string;cx:number;cz:number;heading:number;halfW:number;halfD:number}>=[];
+    let s=0;
+    for(let i=1;i<way.length&&s<=speed*SWING_AHEAD;i++){
+      const a=way[i-1]!,b=way[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
+      if(l===0)continue;
+      const dir=headingFromDirection({x:(b.x-a.x)/l,z:(b.z-a.z)/l});
+      for(let u=0;u<l&&s+u<=speed*SWING_AHEAD;u++)swing.push({id:'learner',cx:a.x+(b.x-a.x)*u/l,cz:a.z+(b.z-a.z)*u/l,heading:dir,halfW:.9,halfD:2.15});
+      s+=l;
+    }
+    for(let k=0;k<=SWING_REACH;k++){
+      const q=this.at(d.leg,Math.min(d.leg.lengths.at(-1)!,d.s+k)),heading=headingFromDirection(q.dir);
+      const me=(by:number)=>({id:car.id,cx:q.x+q.dir.z*d.lat,cz:q.z-q.dir.x*d.lat,heading,halfW:car.halfWidth+by,halfD:car.halfLength+by});
+      const across=(by:number)=>swing.some(o=>{const c=Math.cos(o.heading-heading);return c>-.97&&c<.7&&boxesOverlap(me(by),o)});
+      if(across(SWING_BY))return k===0&&across(0)?Infinity:k;
+    }
+    return Infinity;
+  }
+
   /** Whether a point is in this car's way: ahead of it (up to `reach` m) and across its width, with room to spare. */
   private inWay(d:Driver,p:Vec2,reach:number,margin=2.4):boolean{
     const c=d.car,dx=p.x-c.pose.position.x,dz=p.z-c.pose.position.z,fx=Math.sin(c.pose.heading),fz=-Math.cos(c.pose.heading);
@@ -1695,6 +1732,12 @@ export class Traffic implements SimModule{
     if(b.for!=='learner'){
       const dx=learner.pose.position.x-pos.x,dz=learner.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z;
       if(along<0&&-along<car.halfLength+5&&Math.abs(dx*fwd.z-dz*fwd.x)<2.4)stuck=true;
+    }
+    // (Nor into a scenario's own road user come up behind it: backed on to there, that one could not go on, and the
+    // moment it was coming for never came: Stafford 2, the Broad Eye roundabout.)
+    for(const o of this.options.others?.()??[]){
+      const dx=o.pose.position.x-pos.x,dz=o.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z;
+      if(along<0&&-along<car.halfLength+o.halfLength+3&&Math.abs(dx*fwd.z-dz*fwd.x)<2.2)stuck=true;
     }
     // (Nor back into a junction kept clear, its body's length short of it as it waits going forwards: backed in from a road
     // beside it, it stood in the junction's mouth as the challenge paused: Cardiff 3, Parc Ty Glas.)

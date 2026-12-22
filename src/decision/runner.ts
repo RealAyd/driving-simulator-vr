@@ -122,6 +122,8 @@ const RED_WAIT=12;
 const PAST_OWN_LIGHTS=15;
 /** The car stood at its line this long (seconds) for a road user stood still short of its point: that road user is put there. */
 const WAIT_GIVE_UP=8;
+/** With at least this much room from background traffic (metres). */
+const PLACE_CLEAR=1;
 /** Held by one standing background road user this long (seconds), whatever it waits for, it turns off. */
 export const JAM_AFTER=45;
 /** Driving back to the centre: lights this far ahead (metres) are held green for the car. */
@@ -727,7 +729,7 @@ export class DecisionRunner{
       if(x&&!(x.started&&x.travelled>=mark-(pause.kind==='moving'?MARK_NEAR:0))){
         // (The car waits at its line for a road user stood still on its way, whatever holds it: after WAIT_GIVE_UP
         // it is put at its point, so the moment comes as depicted rather than the test standing for good.)
-        if(pause.kind==='stop'&&x.started&&x.pace!==0&&(this.actorStand.get(place.when.actor)??0)>WAIT_GIVE_UP&&x.placeAt){
+        if(pause.kind==='stop'&&x.started&&x.pace!==0&&(this.actorStand.get(place.when.actor)??0)>WAIT_GIVE_UP&&x.placeAt&&this.clearAt(x.path,mark)){
           x.placeAt(mark);this.actorStand.delete(place.when.actor);
         }
         return;
@@ -743,6 +745,14 @@ export class DecisionRunner{
     this.scene.freeze(true);
     const stage=c.stages.find(x=>x.id===this.stage)!;
     this.scene.paused({challenge:c,stage,place,index:this.challenge,of:this.route.challenges.length});
+  }
+
+  /** Whether a road user put down at `at` (metres along its path) has no background traffic there: put down on one just
+   * moving off in front of it, the two drove on as one (Stafford 2, the Broad Eye roundabout). It waits until that has
+   * gone (or, standing there, has turned off). */
+  private clearAt(path:readonly Vec2[],at:number):boolean{
+    const p=pointAt(path,at),b=pointAt(path,Math.max(0,at-1)),me={x:p.x,z:p.z,heading:Math.atan2(p.x-b.x,-(p.z-b.z)),halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH};
+    return (this.scene.traffic?.()??[]).every(q=>boxGap(me,{x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2})>PLACE_CLEAR);
   }
 
   /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not

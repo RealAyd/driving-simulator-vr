@@ -1,11 +1,11 @@
 import {beforeAll,describe,expect,it} from 'vitest';
 import type {Location,Pose,Vec2} from '../../src/contracts';
-import {Traffic} from '../../src/actors/traffic';
+import {Traffic,type TrafficOptions} from '../../src/actors/traffic';
 import {DecisionRunner,JAM_AFTER} from '../../src/decision/runner';
 import {decisionPath} from '../../src/decision/plan';
 import {DECISION_ROUTES} from '../../src/decision/routes';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
-import {loadScene} from './decisionDrive';
+import {gapBetween as boxGap,loadScene} from './decisionDrive';
 
 /**
  * Background traffic on a decision test's streets, one rule at a time: each case set up where it was found (one car put
@@ -16,8 +16,8 @@ type Circle={x:number;z:number;radius:number};
 interface Placed{car:Traffic['cars'][number];leg:{points:Vec2[];lengths:number[];road:{id:string}|null;exit:unknown};s:number;lat:number;backing?:object;why?:string}
 
 /** One background car on road `road`, `dir` along it, at about `at`; the learner's car as given each step. */
-function oneCar(place:Location,road:string,dir:1|-1,at:Vec2,learner:{pose:Pose;speed:number},circles:Circle[],way:()=>Vec2[],seed=3){
-  const t=new Traffic(place,{count:1,seed,parked:[],learner:()=>learner,keepClear:()=>circles,learnerWay:way,oncoming:true,careful:true,motorbikes:false,range:180});
+function oneCar(place:Location,road:string,dir:1|-1,at:Vec2,learner:{pose:Pose;speed:number},circles:Circle[],way:()=>Vec2[],seed=3,others:()=>ReturnType<NonNullable<TrafficOptions['others']>>=()=>[]){
+  const t=new Traffic(place,{count:1,seed,parked:[],learner:()=>learner,keepClear:()=>circles,learnerWay:way,others,oncoming:true,careful:true,motorbikes:false,range:180});
   const inside=t as unknown as {drivers:Placed[];location:Location;legOf(r:unknown,d:1|-1):Placed['leg'];place(d:Placed):void};
   const on=inside.location.roads.find(r=>r.id===road),d=inside.drivers[0]!;
   // (To the end of the road, not off it into a side road on the way.)
@@ -71,6 +71,37 @@ describe('a junction kept clear for a challenge',()=>{
     expect(inCircles(d.car.pose.position,circles)).toBe(false);
     for(let i=0;i<10/DT;i++){t.fixedUpdate(DT);expect(inCircles(d.car.pose.position,circles)).toBe(false)}
     expect(Math.abs(d.car.pose.position.z-from)).toBeLessThan(8);
+  },120_000);
+});
+
+describe('beside the learner car and the scenario road users',()=>{
+  it('a car making room does not back on to a road user come up behind it',async()=>{
+    const {place}=await loadScene(route('cardiff-llanishen-3')),learner={pose:pose(-58.8,-30,0),speed:0},behind={id:'ring-car',pose:pose(-58.8,-60,180),speed:0,halfLength:2.15,halfWidth:.9};
+    const {t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:-46},learner,[],()=>straight({x:-58.8,z:-30},{x:-58.8,z:-200}),3,()=>[behind]);
+    d.car.speed=0;d.backing={for:'learner',moved:0,extra:24};
+    let least=Infinity;
+    for(let i=0;i<6/DT;i++){t.fixedUpdate(DT);least=Math.min(least,d.car.pose.position.z-behind.pose.position.z-4.3)}
+    expect(least).toBeGreaterThan(2);
+  },120_000);
+
+  it('a car coming to a junction stops short of where the learner car swings, turning out of it',async()=>{
+    const {place}=await loadScene(route('birmingham-south-yardley-1'));
+    // (The learner's drive as traced: left out of the side road into Clay Lane; the last points its way on from there.)
+    const way=[[-252.5,-920.4],[-255.6,-921.1],[-258.5,-921.6],[-260.9,-921.7],[-262.8,-921.1],[-264.2,-920],[-265.2,-917.8],[-265.7,-914.9],[-266,-911],[-266.3,-905],[-267,-880],[-268,-860]].map(([x,z])=>({x:x!,z:z!}));
+    const lengths=[0];for(let i=1;i<way.length;i++)lengths.push(lengths[i-1]!+Math.hypot(way[i]!.x-way[i-1]!.x,way[i]!.z-way[i-1]!.z));
+    const at=(s:number)=>{const i=Math.max(1,lengths.findIndex(l=>l>s)),a=way[i-1]!,b=way[i]!,u=(s-lengths[i-1]!)/(lengths[i]!-lengths[i-1]!);return {x:a.x+(b.x-a.x)*u,z:a.z+(b.z-a.z)*u,heading:Math.atan2(b.x-a.x,-(b.z-a.z))}};
+    let s=lengths[2]!;
+    const ahead=()=>Array.from({length:12},(_,i)=>at(s+i*3)),learner={pose:pose(-258.5,-921.6,277),speed:3.4};
+    const {t,d}=oneCar(place,'clay-lane-4856827',-1,{x:-268.8,z:-905.6},learner,[],ahead);
+    d.car.speed=6.4;
+    let least=Infinity;
+    for(let i=0;i<4/DT;i++){
+      s+=learner.speed*DT;
+      const p=at(s);learner.pose={position:{x:p.x,y:0,z:p.z},heading:p.heading};
+      t.fixedUpdate(DT);
+      least=Math.min(least,boxGap({...p,halfWidth:.9,halfLength:2.15},{x:d.car.pose.position.x,z:d.car.pose.position.z,heading:d.car.pose.heading,halfWidth:d.car.halfWidth,halfLength:d.car.halfLength}));
+    }
+    expect(least).toBeGreaterThan(.4);
   },120_000);
 });
 

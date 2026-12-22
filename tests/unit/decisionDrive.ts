@@ -35,7 +35,7 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1){
 }
 type Box={x:number;z:number;heading:number;halfWidth:number;halfLength:number};
 /** Gap between two cars' boxes (metres; about, from their corners and middles), 0 when they touch. */
-function gapBetween(a:Box,b:Box):number{
+export function gapBetween(a:Box,b:Box):number{
   const pts=(c:Box)=>{const fx=Math.sin(c.heading),fz=-Math.cos(c.heading),rx=-fz,rz=fx;
     return [-1,0,1].flatMap(i=>[-1,1].map(j=>({x:c.x+fx*i*c.halfLength+rx*j*c.halfWidth,z:c.z+fz*i*c.halfLength+rz*j*c.halfWidth})))};
   const inside=(p:{x:number;z:number},c:Box)=>{const dx=p.x-c.x,dz=p.z-c.z,fx=Math.sin(c.heading),fz=-Math.cos(c.heading);
