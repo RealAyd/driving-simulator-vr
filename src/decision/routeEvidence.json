@@ -1732,5 +1732,13 @@
    "church-lane-left",
    "market-place-lights"
   ]
+ },
+ "letchworth-1": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "baldock-right",
+   "pixmore-right"
+  ]
  }
 }
