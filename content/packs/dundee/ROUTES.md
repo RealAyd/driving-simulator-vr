@@ -81,3 +81,5 @@ car stops for a red light by itself (3 m before, the car stopped short of the po
 The car's line is kept 0.4 m left past the bollard on the way in to the roundabout.
 
 Drive runs: four (two stopped early, at the lights; two complete).
+
+**22 December 2026, still unlisted.** The car is eased 0.5 m right round the tight left turn at (25, -204) in the scene, whose inside corner its middle crossed. With `claude/roundabout-lane-fix` merged in a scratch copy the drive is **6 of 6**; without that fix it still leaves the road at the Dunsinane Avenue roundabout. List it once the fix is merged and the six checks pass there.

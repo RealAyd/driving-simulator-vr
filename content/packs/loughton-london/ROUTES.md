@@ -73,3 +73,5 @@ with the run-on of the route's end, never moved); the car waits 0.8 m to the lef
 the grey car passed 2.0 m from its middle; 2.2 m is the least allowed); a quiet circle on the kink in Border's Lane at
 The Campus, with challenge 6's instruction given before it (run 3, pattern 4: a bus met the car there and both stood
 35 seconds); and the lights' quiet circles kept off Barrington Green (run 3).
+
+**22 December 2026, still unlisted.** The Traps Hill mini-roundabout is a right turn, the second exit, with a right signal (Alderton Hill bears 47 degrees left of the way in, Traps Hill 58 right). Driven in a scratch copy with `claude/roundabout-lane-fix` merged: **5 of 6**, pattern 4 failing as before, a background car in the quiet circle of the Chigwell Lane lights.

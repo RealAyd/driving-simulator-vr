@@ -50,8 +50,9 @@ export const DUNDEE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // The roundabout where Coupar Angus Road meets Dunsinane Avenue, a small one with bollards on its splitters: the
   // car's line kept 0.4 m left past the bollard on the way in, and eased 0.5 m left just past the way off (the car
   // cuts the corner there by about a metre: with the line moved further left it crossed the pavement's corner, and the
-  // splitter's bollard is on the other side). Then pulled in to the kerb on Dunsinane Avenue.
-  shifts:[{from:p(-559,-319.6),to:p(-553,-327.6),left:.4},{from:p(-520.3,-331.8),to:p(-518.3,-331.6),left:.5},{from:p(-321.9,-316.6),to:p(-297,-314.8),left:.5}],
+  // splitter's bollard is on the other side). Then pulled in to the kerb on Dunsinane Avenue. Last, eased 0.5 m right
+  // round the tight left turn at (25, -204), whose inside corner the car's middle crossed.
+  shifts:[{from:p(-559,-319.6),to:p(-553,-327.6),left:.4},{from:p(-520.3,-331.8),to:p(-518.3,-331.6),left:.5},{from:p(-321.9,-316.6),to:p(-297,-314.8),left:.5},{from:p(28.3,-204.9),to:p(23.1,-200.5),left:-.5}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
     {id:'kings-cross-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(KINGS_CROSS_CAR)},
