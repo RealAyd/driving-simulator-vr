@@ -5,7 +5,7 @@
 1. Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.
 2. Make the best decision that will elevate all three: the user experience (UX), developer experience (DX), and agent experience (AX) always, without breaking anything.
 
-Explanations belong in the Tutorial tour (`src/ui/tutorial.ts`), not on the screen. Keep status lines (what just happened, what is blocking), legal notices and data attribution (OpenStreetMap, DVSA).
+Explanations belong in the Tutorial tour (`src/ui/tutorial.ts`) and the "How to do it" guides (`src/guides/content.ts`), not on the screen. Keep status lines (what just happened, what is blocking), legal notices and data attribution (OpenStreetMap, DVSA).
 
 Exception, the owner's decision: the home screen keeps its line ("Learn Faster / Pass First Time"), the sub-line, the free-try badge, the one line on each card, the reviews (real ones from the first app, quoted word for word; never invented), the Driving Practice app section (the owner's wording) and the "Web, mobile and VR" banner, as in the owner's design.
 
@@ -13,6 +13,7 @@ Exception, the owner's decision: the home screen keeps its line ("Learn Faster /
 
 - `sim/index.html`: every screen and the HUD. `src/app/main.ts` wires them.
 - `src/`: the simulator (Babylon.js 9, TypeScript). `src/access/` is sign-in, sessions and the free try.
+- `src/guides/`: the "How to do it" guides. All their text is in `content.ts`; see `docs/HOW-TO-DO-IT.md`.
 - `server/`: the accounts, payments and support service (Node 22). See `server/README.md`.
 - `public/`: static pages (`admin.html`, `support.html`, `legal/`) and assets.
 - `tests/unit/` (vitest), `tests/browser/` (Playwright), `server/test/`.
