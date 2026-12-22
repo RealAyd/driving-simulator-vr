@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {createServer} from 'vite';
-import {evidenceEntry,belowNewBar} from './routeEvidence.mjs';
+import {evidenceEntry,belowNewBar,sameRoad} from './routeEvidence.mjs';
 
 /** The routes built before the new bar (DECISION_ROUTES on 12 December 2026): below it is a warning, not a failure. */
 const EXISTING_ROUTES=new Set(['brentwood-1','brentwood-2','chelmsford-1','chelmsford-2','salisbury-1','salisbury-2','morden-london-1','morden-london-2','sheffield-middlewood-road-1','sheffield-middlewood-road-2','loughborough-1','loughborough-2','isleworth-fleming-way-1','isleworth-fleming-way-2','gillingham-1','gillingham-2','hendon-london-1','hendon-london-2','grantham-somerby-1','grantham-somerby-2','chesterfield-1','chesterfield-2','enfield-innova-1','enfield-innova-2','birmingham-garretts-green-1','birmingham-garretts-green-2','tottenham-1','tottenham-2','pembroke-dock-1','pembroke-dock-2','birmingham-south-yardley-1','birmingham-south-yardley-2','wood-green-london-1','wood-green-london-2','kettering-1','kettering-2','cardiff-llanishen-1','cardiff-llanishen-2','upton-1','upton-2','bletchley-1','bletchley-2','chertsey-london-1','chertsey-london-2','northampton-1','northampton-2','preston-1','preston-2','west-wickham-london-1','west-wickham-london-2','derby-alvaston-1','derby-alvaston-2','durham-1','durham-2','herne-bay-1','herne-bay-2','pontefract-1','sidcup-london-1','sidcup-london-2','bodmin-1','bodmin-2','colchester-1','colchester-2','leeds-old-fire-station-1','leeds-old-fire-station-2','warrington-1','warrington-2','belvedere-london-1','belvedere-london-2','worksop-1','worksop-2','stafford-1','stafford-2','tolworth-london-1','tolworth-london-2','chadderton-1','chadderton-2']);
@@ -39,8 +39,6 @@ if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id
 
 const SPACING=300,KNOWN_NEAR=60,FEATURE_NEAR=35,SNAP=250;
 const MIX=['lights','roundabout','mini-roundabout','emerging-left','emerging-right','right-turn','crossing','pull-up','move-off'];
-// (Road numbers dropped, A52 Somerby Hill is the map's Somerby Hill; and spellings that vary, Dyke and Dike.)
-const norm=s=>s.toLowerCase().replace(/\(.*?\)/g,'').replace(/\b[abm]\d+[a-z]?\b/g,'').replace(/\bdyke\b/g,'dike').replace(/[’']/g,'').replace(/\b(the|road|rd|avenue|ave|street|st|lane|ln|drive|dr|close|way|hill|gardens|crescent)\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 
 /** The road a point of the path is on: the nearest centreline. */
@@ -159,21 +157,21 @@ for(const id of args){
   // Length, and the share on the evidence's confirmed and likely roads (by OSM way, or by name).
   const roads=ev?ev.places.filter(p=>p.kind==='road'&&(p.confidence==='confirmed'||p.confidence==='likely')):[];
   const wayIds=new Set(roads.map(p=>p.map?.osm?.replace('way/','')).filter(Boolean));
-  const names=new Set(roads.flatMap(p=>p.name.replace(/\(.*?\)/g,'').split(/\/|,| and /)).map(norm).filter(Boolean));
+  const named=roads.flatMap(p=>p.name.replace(/\(.*?\)/g,'').split(/\/|,| and /).map(name=>({name,p})));
+  const byMapName=new Map(),placeNamed=n=>{if(!byMapName.has(n))byMapName.set(n,named.find(x=>sameRoad(x.name,n))?.p??null);return byMapName.get(n)};
   // (The places each way and name come from: their sources back the route.)
   const placeOf=new Map();
   for(const p of roads){
     const w=p.map?.osm?.replace('way/','');if(w)placeOf.set('w:'+w,p);
-    for(const n of p.name.replace(/\(.*?\)/g,'').split(/\/|,| and /).map(norm).filter(Boolean))if(!placeOf.has('n:'+n))placeOf.set('n:'+n,p);
   }
   const sourceIds=new Set();
   const byName=new Map();let total=0,onEvidence=0;
   for(let i=1;i<path.length;i++){
     const a=path[i-1],b=path[i],l=dist(a,b),r=roadAt(place.roads,{x:(a.x+b.x)/2,z:(a.z+b.z)/2});
     total+=l;const name=r?.name??r?.id??'?';byName.set(name,(byName.get(name)??0)+l);
-    if(r&&(wayIds.has(String(r.id).split('-').at(-1))||(r.name&&names.has(norm(r.name))))){
+    if(r&&(wayIds.has(String(r.id).split('-').at(-1))||(r.name&&placeNamed(r.name)))){
       onEvidence+=l;
-      const p=placeOf.get('w:'+String(r.id).split('-').at(-1))??(r.name?placeOf.get('n:'+norm(r.name)):null);
+      const p=placeOf.get('w:'+String(r.id).split('-').at(-1))??(r.name?placeNamed(r.name):null);
       for(const s of p?.sources??[])sourceIds.add(s);
     }
   }

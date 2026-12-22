@@ -35,9 +35,8 @@ right.** The nearest mini-roundabouts are on Kingsway and Mossgate Park, off the
 
 ### Checker
 
-`node tools/centres/check_route.mjs heysham-1`: 3.2 km; **99%** on likely roads (the checker reads Middleton Way as
-Middleton Road; counting Middleton Way as untraced, it is 85%); 4 of 8 at known junctions; spacing met; the review
-checks pass. All rules met.
+`node tools/centres/check_route.mjs heysham-1`: 3.2 km; **85%** on likely roads; 4 of 8 at known junctions; spacing
+met; the review checks pass. All rules met.
 
 ### Drive
 

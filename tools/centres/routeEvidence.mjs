@@ -20,3 +20,27 @@ export function belowNewBar(share,known){
   if(known!==null&&known<NEW_BAR.known)out.push(`${known} of 8 at known junctions (at least ${NEW_BAR.known})`);
   return out;
 }
+
+const KINDS={rd:'road',ave:'avenue',st:'street',ln:'lane',dr:'drive',cl:'close',cres:'crescent',gdns:'gardens',pl:'place',sq:'square'};
+const KIND_WORDS=new Set(['road','avenue','street','lane','drive','close','way','hill','gardens','crescent','place','square','court','terrace','grove','walk','park','rise','row','mews','bypass']);
+
+/** A road's name as it is compared: lower case, no road number, "the" or punctuation, and the short forms written out
+ * (Rd, Ave, St at the end). The kind of road stays: Middleton Way is not Middleton Road. */
+export function roadKey(name){
+  const words=name.toLowerCase().replace(/\(.*?\)/g,'').replace(/\b[abm]\d+[a-z]?\b/g,'').replace(/\bdyke\b/g,'dike').replace(/[’']/g,'').replace(/\bthe\b/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+  const last=words.length-1;
+  if(last>0&&KINDS[words[last]])words[last]=KINDS[words[last]];
+  if(last>0&&words[0]==='st')words[0]='saint';
+  return words.join(' ');
+}
+
+/** Whether a source's road name is the map's: the same name and kind, or a source that gives no kind ("Somerby" for
+ * Somerby Hill). */
+export function sameRoad(source,map){
+  const a=roadKey(source),b=roadKey(map);
+  if(!a||!b)return false;
+  if(a===b)return true;
+  if(KIND_WORDS.has(a.split(' ').at(-1)))return false;
+  const words=b.split(' ');
+  return words.length>1&&KIND_WORDS.has(words.at(-1))&&words.slice(0,-1).join(' ')===a;
+}
