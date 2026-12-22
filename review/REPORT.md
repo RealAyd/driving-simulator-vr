@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-48 routes, 766 rows (one per challenge stage): **OK 659, Minor 78, Wrong 29**. Read-only: no route, scene or engine code was changed.
-48 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 30 are particular to a route.
+49 routes, 782 rows (one per challenge stage): **OK 673, Minor 80, Wrong 29**. Read-only: no route, scene or engine code was changed.
+49 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 31 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -78,7 +78,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-92-99` | oxford-cowley-1 | no | 14 | 1 | 1 |
 | `claude/build-rows-84-91` | airdrie-1 | yes | 12 | 4 | 0 |
 | `claude/build-rows-84-91` | cheltenham-1 | yes | 13 | 1 | 2 |
-| **Total** | 48 routes | | 659 | 78 | 29 |
+| `claude/build-rows-84-91` | darlington-1 | yes | 14 | 2 | 0 |
+| **Total** | 49 routes | | 673 | 80 | 29 |
 
 ## Every Wrong item
 
@@ -164,3 +165,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **airdrie-1**, deedes-right/approach (src/decision/routes/airdrieRoute1.ts:291): "At the end of the road, turn right" is heard before two right turns 15 m apart (at Glencraig Street, then Deedes Street); only the second is asked about. Say it after the first.
 - **airdrie-1**, bank-street-lights/approach (src/decision/routes/airdrieRoute1.ts:403): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.9 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **airdrie-1**, high-street-lights/approach (src/decision/routes/airdrieRoute1.ts:462): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
+- **darlington-1**, yarm-pull-up/approach (src/decision/routes/darlingtonRoute1.ts:125): "Pull up on the left" is said while the car is still on the Salters Lane roundabout. Say it after the exit.
