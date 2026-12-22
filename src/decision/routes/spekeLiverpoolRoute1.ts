@@ -64,7 +64,9 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       instructAt:p(412.1,4.3),
       starts:[{actor:'banks-car',at:p(411.1,3.2),delay:0}],
       endAt:p(332.1,-37.9),
-      quiet:[{x:356,z:-62,radius:22},{x:381,z:-82,radius:16},{x:335,z:-40,radius:14}],
+      // (Until past Logfield Drive, where a car coming the other way turned across the car.)
+      quietUntil:p(246,42.9),
+      quiet:[{x:356,z:-62,radius:22},{x:381,z:-82,radius:16},{x:335,z:-40,radius:14},{x:258,z:27,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(377.8,-34.1)},frame:{yaw:0,pitch:22},state:'On Skyhawk Avenue, Banks Road ahead.'},
         line:{pause:{kind:'stop',at:p(360.1,-54.5)},when:{actor:'banks-car',at:p(379.1,-80.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -235,7 +237,8 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       instructAt:p(-120.3,269.0),
       starts:[{actor:'york-mouth-pedestrian',at:p(-120.3,269.0),delay:0}],
       endAt:p(-205.2,299.3),
-      quiet:[{x:-176,z:316,radius:22},{x:-196,z:303,radius:14},{x:-154,z:299,radius:14},{x:-190,z:328,radius:14}],
+      // (And Windfield Road before it, past the parked cars: no room to meet a car.)
+      quiet:[{x:-176,z:316,radius:22},{x:-196,z:303,radius:14},{x:-154,z:299,radius:14},{x:-190,z:328,radius:14},{x:-45,z:206,radius:28},{x:-75,z:232,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(-150.4,296.0)},frame:{yaw:0,pitch:20},state:'On Windfield Road.'},
         centre:{pause:{kind:'stop',at:p(-170.8,313.7)},when:{actor:'york-mouth-pedestrian',at:p(-185.1,313.2)},frame:{yaw:-20,pitch:32},
