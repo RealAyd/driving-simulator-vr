@@ -1844,5 +1844,15 @@
    "larkhill-mini",
    "preston-road-lights"
   ]
+ },
+ "macclesfield-1": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "green-left",
+   "hibel-crossing",
+   "park-green-lights",
+   "green-right"
+  ]
  }
 }
