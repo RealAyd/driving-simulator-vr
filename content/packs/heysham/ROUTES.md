@@ -25,8 +25,8 @@ into Penrod Way. Departure 54.03682, -2.90198; return 54.03703, -2.90306 (Penrod
 | 3 | Roundabout, left: Trumacar Lane at the Trumacar Lane roundabout (54.03530, -2.89595) | A white car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 4 | Pedestrian crossing (lights): Middleton Way (54.03942, -2.89494) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 5 | Right turn across oncoming traffic: Middleton Road into Smithy Lane (54.04083, -2.89635) | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
-| 6 | Pull up on Smithy Lane (54.04041, -2.90112) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 7 | Move off (54.04042, -2.90116) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 6 | Pull up on Smithy Lane (54.04045, -2.90282) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 7 | Move off (54.04043, -2.90286) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Emerging left: Smithy Lane on to Penrod Way (54.03728, -2.90418) | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 
 **The mix**: lights (1), a pedestrian stepping out (2), a roundabout (3), a signal crossing (4), a right turn across

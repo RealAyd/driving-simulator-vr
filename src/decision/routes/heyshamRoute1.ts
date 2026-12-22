@@ -47,7 +47,7 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Heysham route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-175,z:367,headingDeg:288},
   through:pts([[-300,330],[-352,317],[-395,350],[-398,405],[-420,455],[-380,533],[-294,520],[-57,514],[60,521],[202,535],[255,499],[279,350],[292,37],[320,-205],[300,-280],[213,-168],[190,-73],[72,-53],[-116,-34],[-189,-61],[-274,-24],[-370,40],[-374,95],[-366,178],[-312,266],[-315,298],[-260,338]]),
-  shifts:[{from:p(327.6,-280.7),to:p(322.5,-285.8),left:-0.5},{from:p(-93.5,-32.4),to:p(-118.5,-32.7),left:.5}],
+  shifts:[{from:p(327.6,-280.7),to:p(322.5,-285.8),left:-0.5},{from:p(-207.9,-48.9),to:p(-229.6,-36.5),left:0.5}],
   actors:[
     {id:'rothesay-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROTHESAY_PEDESTRIAN)},
     {id:'trumacar-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(TRUMACAR_ROUNDABOUT_CAR)},
@@ -358,14 +358,14 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Smithy Lane, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-53.8,-37.2),
-      starts:[{actor:'cyclist',at:p(-53.8,-37.2),delay:0}],
-      endAt:p(-118.5,-32.7),
+      instructAt:p(-181.6,-63.4),
+      starts:[{actor:'cyclist',at:p(-181.6,-63.4),delay:0}],
+      endAt:p(-229.6,-36.5),
       selfCancel:false,
-      quiet:[{x:-118,z:-33,radius:36}],
+      quiet:[{x:-230,z:-36,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-93.5,-32.4)},frame:{yaw:-15,pitch:28},state:'On Smithy Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-118.5,-32.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-207.9,-48.9)},frame:{yaw:-15,pitch:28},state:'On Smithy Lane.'},
+        stopped:{pause:{kind:'stop',at:p(-229.6,-36.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -414,15 +414,15 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Smithy Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-118.5,-32.7),
-      starts:[{actor:'cyclist',at:p(-53.8,-37.2),delay:0}],
-      endAt:p(-150.7,-45.1),
-      quietUntil:p(-181.6,-63.4),
-      quiet:[{x:-118,z:-33,radius:42}],
+      instructAt:p(-229.6,-36.5),
+      starts:[{actor:'cyclist',at:p(-181.6,-63.4),delay:0}],
+      endAt:p(-261.0,-21.4),
+      quietUntil:p(-362.8,35.5),
+      quiet:[{x:-230,z:-36,radius:42},{x:-276,z:-24,radius:34},{x:-335,z:18,radius:36}],
       place:{
-        check:{pause:{kind:'stop',at:p(-118.5,-32.7)},when:{actor:'cyclist',at:p(-97.2,-33.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-229.6,-36.5)},when:{actor:'cyclist',at:p(-212.1,-48.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-118.5,-32.7)},when:{actor:'cyclist',at:p(-151.1,-45.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-229.6,-36.5)},when:{actor:'cyclist',at:p(-261.0,-21.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

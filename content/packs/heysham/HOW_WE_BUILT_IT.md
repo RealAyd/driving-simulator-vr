@@ -29,5 +29,7 @@ See `ROUTES.md`. Found on the way:
 
 | Found | Fix |
 |---|---|
+| The pull-up on Smithy Lane was on a curve | It is on the straight between Moon Bay Wharf and Barrows Lane, over 40 m from each |
+| With traffic, the car met another face to face on the narrow stretch by Barrows Lane | Traffic is kept off that stretch from the move-off until the car is through |
 | The oncoming car passed 1.8 m from the car waiting to turn into Smithy Lane, which was still out round parked cars | The car waits 14 m further on, back in its lane |
 | A wheel on the pavement turning from Middleton Way into Middleton Road | The line is moved 0.5 m away from the kerb |
