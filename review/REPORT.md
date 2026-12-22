@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-21T23:40Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T00:25Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -8,9 +8,13 @@ Generated 2026-12-21T23:40Z. Nothing was changed in routes, engine or car code; 
 |---|---|---|
 | kettering | OK 14, Minor 2, Wrong 1. |  1: Tests  6 passed (6); 2: Tests  6 passed (6); |
 | kings-lynn | OK 12, Minor 2, Wrong 2. |  1: pending; 2: pending; |
-| knaresborough | OK 11, Minor 4, Wrong 1. |  1: Tests 6 passed (6); 2: pending; |
-| leeds-old-fire-station | OK 13, Minor 3, Wrong 0. |  1: pending; 2: pending; |
-| leicester-wigston | OK 15, Minor 1, Wrong 0. |  1: pending; 2: pending; |
+| knaresborough | OK 11, Minor 4, Wrong 1. |  1: Tests 6 passed (6); 2: Tests 4 passed (6)
+FAIL rc=1: drives the right answers to a pass
+FAIL rc=1: background traffic \(pattern 14\); |
+| leeds-old-fire-station | OK 13, Minor 3, Wrong 0. |  1: Tests 5 passed (6)
+FAIL rc=1: background traffic \(pattern 4\); 2: Tests 6 passed (6); |
+| leicester-wigston | OK 15, Minor 1, Wrong 0. |  1: Tests 5 passed (6)
+FAIL rc=1: background traffic \(pattern 14\); 2: pending; |
 | loughborough | OK 15, Minor 1, Wrong 0. |  1: pending; 2: pending; |
 | morden-london | OK 14, Minor 1, Wrong 1. |  1: pending; 2: pending; |
 | norris-green-liverpool | OK 13, Minor 3, Wrong 0. |  1: pending; 2: pending; |

@@ -8,4 +8,6 @@ if [ $left -gt 0 ] && ! pgrep -f 'review/drive/(worker|run).sh' >/dev/null; then
   echo "RESTARTED 3 workers (uptime: $(uptime -p))"
 fi
 for f in review/drive/*.done; do b=$(basename $f .done); grep -q skipped $f || echo "$b: $(tr '\n' ' ' < $f)"; done
+pgrep -f review/drive/rerun.sh >/dev/null || (setsid nohup review/drive/rerun.sh >> review/drive/runner.log 2>&1 < /dev/null &)
+for f in review/drive/*.rerun.res; do [ -f "$f" ] && echo "rerun $(basename $f .rerun.res): $(cat $f | cut -c1-160)"; done
 echo "left: $left; in progress: $(ls -d review/drive/*.lock 2>/dev/null | xargs -r -n1 basename | tr '\n' ' ')"

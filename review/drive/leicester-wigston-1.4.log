@@ -1,0 +1,40 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > leicester-wigston-1: with background traffic (pattern 14)
+leicester-wigston-1 pattern 14: closest traffic 0.98 car traffic-15 at 146.5 s (945.1, 527.7) heading 172 0.0 m/s (learner); the car (945.9, 533.0) heading 172 0.0 m/s; stand 13.7 728.0 s (917.9, 547.3) held by traffic traffic-6: car at (925.6, 547.5) heading 91, behind traffic-26
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 302119ms
+   ❯ decision routes: driven (4)
+     × leicester-wigston-1: with background traffic (pattern 14) 302118ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > leicester-wigston-1: with background traffic (pattern 14)
+AssertionError: expected [ 'traffic-17 (786, 71)' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "traffic-17 (786, 71)",
++ ]
+
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:102:40
+    100|  * cleared after JAM_AFTER seconds, so a stand can reach that and no m…
+    101| function trafficRight(r:Run){
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+       |                                        ^
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:16:27
+   Duration  304.05s (tests 99%)
+
