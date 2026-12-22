@@ -372,3 +372,14 @@
 2026-12-22T06:23:36Z lane2 enfield-innova-4 check3 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T06:32:03Z lane3 enfield-innova-3 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-22T06:32:03Z done enfield-innova-3 5/6 clean
+2026-12-22T06:44:31Z lane3 enfield-innova-4 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T06:44:33Z lane3 birmingham-south-yardley-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T06:44:42Z lane3 birmingham-south-yardley-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T06:46:04Z lane3 birmingham-south-yardley-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T06:55:30Z lane3 birmingham-south-yardley-1 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T06:59:43Z lane3 birmingham-south-yardley-1 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:01:49Z lane3 birmingham-south-yardley-1 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:01:49Z done birmingham-south-yardley-1 5/6 clean
+2026-12-22T07:01:51Z lane3 birmingham-south-yardley-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:02:08Z lane3 birmingham-south-yardley-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:07:00Z lane3 birmingham-south-yardley-2 check3 exit=0 Tests  1 passed | 5 skipped (6)

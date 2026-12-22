@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > birmingham-south-yardley-1: with background traffic (pattern 4)
+birmingham-south-yardley-1 pattern 4: closest traffic 0.23 car traffic-24 at 218.9 s (-267.5, -919.4) heading 7 1.0 m/s (junction busy); the car (-264.9, -918.9) heading 202 4.6 m/s; stand 18.5 708.6 s (-224.2, 755.0) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 278558ms
+   ❯ decision routes: driven (4)
+     × birmingham-south-yardley-1: with background traffic (pattern 4) 278556ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > birmingham-south-yardley-1: with background traffic (pattern 4)
+AssertionError: car traffic-24 at 218.9 s (-267.5, -919.4) heading 7 1.0 m/s (junction busy); the car (-264.9, -918.9) heading 202 4.6 m/s: expected 0.22618521453765206 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  06:50:49
+   Duration  280.69s (tests 99%)
+
