@@ -1,0 +1,206 @@
+{
+ "centre": "Greenock",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.95289,
+  "lon": -4.76927
+ },
+ "address_checked": "2026-12-21",
+ "address": "Greenock Driving Test Centre, 19A Union Street, Greenock PA16 8DD",
+ "address_note": "Settled on Union Street: both centre pages read give 19A Union Street, PA16 8DD, DVSA's postcode in content/centres/test-centres.json, and its position is on Union Street between Campbell Street and Robertson Street. Pass 1 noted one source giving Belville Street (PA15 4AX); no page read here gives it. The route list (s3) starts and ends every route on Union Street. gov.uk's centre finder could not be reached from this machine (to recheck there).",
+ "searches": [
+  "pass 1: \"Greenock driving test\" route roads, tips, mock test route, reddit OR forum (2026-11-15)",
+  "Greenock driving test centre Union Street routes (2026-12-21)"
+ ],
+ "not_used": [
+  {
+   "url": "https://payhip.com/b/BHrml",
+   "why": "paid route list: never used"
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Renfrewshire/Greenock",
+   "why": "route list template (pass 1); the same list as s3 where readable: counted once"
+  },
+  {
+   "url": "https://www.myfourwheels.co.uk/locations/greenock/mock-driving-test",
+   "why": "template page; no roads"
+  },
+  {
+   "url": "https://www.drivejohnsons.co.uk/learners/areas-we-cover/greenock/",
+   "why": "a driving school's area page: the school's own address only"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "centre-page",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/greenock-driving-test-centre.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Union Street",
+    "A78"
+   ],
+   "note": "Gives the centre's address, 19A Union Street, and says tests mix busy town roads with rural roads and fast A roads such as the A78."
+  },
+  {
+   "id": "s2",
+   "kind": "centre-page",
+   "author": "intensivelessons.co.uk",
+   "url": "https://intensivelessons.co.uk/Practical-Test-Centres/Renfrewshire/Greenock",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Union Street"
+   ],
+   "note": "Gives the same address, 19A Union Street. A separate author from s1."
+  },
+  {
+   "id": "s3",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz",
+   "url": "https://www.drivingtesttips.biz/greenock-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Union Street",
+    "Patrick Street",
+    "Brougham Street",
+    "Grey Place",
+    "Dalrymple Street",
+    "Campbell Street",
+    "Esplanade",
+    "Eldon Street",
+    "Nelson Street",
+    "Inverkip Road",
+    "Drumfrochar Road",
+    "Kilmacolm Road",
+    "Bridgend Road",
+    "Container Way"
+   ],
+   "note": "Five routes from the centre on Union Street. Most leave right along Union Street, left at the Patrick Street lights and right at the Brougham Street lights on to Grey Place and Dalrymple Street, and come back by Brougham Street and Campbell Street. Same author as s1: s1 and s3 count once together."
+  }
+ ],
+ "places": [
+  {
+   "name": "Union Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.95267,
+    "lon": -4.76847,
+    "osm": "way/4428701"
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's street: every route starts and ends on it."
+  },
+  {
+   "name": "Patrick Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.95235,
+    "lon": -4.76623,
+    "osm": "way/4441135"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "Every route but one leaves along it, Union Street to the Brougham Street lights."
+  },
+  {
+   "name": "Brougham Street (A770)",
+   "kind": "road",
+   "map": {
+    "lat": 55.9539,
+    "lon": -4.76623,
+    "osm": "way/4955476"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The A770 above the centre: routes cross it at the Patrick Street lights and come back along it to Campbell Street."
+  },
+  {
+   "name": "Grey Place / Dalrymple Street (A770)",
+   "kind": "road",
+   "map": {
+    "lat": 55.95217,
+    "lon": -4.76183,
+    "osm": "way/1274452462"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The A770 east of the Patrick Street lights, towards the town centre's roundabouts."
+  },
+  {
+   "name": "Campbell Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.95382,
+    "lon": -4.77048,
+    "osm": "way/4428511"
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The way back to Union Street on most routes."
+  },
+  {
+   "name": "Union Street at Patrick Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.95187,
+    "lon": -4.76708
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "Where the routes turn left off Union Street into Patrick Street."
+  },
+  {
+   "name": "Patrick Street at Brougham Street (lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 55.95315,
+    "lon": -4.76473
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "The traffic lights where the routes turn on to Grey Place."
+  },
+  {
+   "name": "Grey Place at West Blackhall Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.95243,
+    "lon": -4.76305
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely",
+   "note": "On Grey Place, the next junction on the routes' way east (our reading)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Confirmed: 1 road (Union Street). Likely: 4 roads (Patrick Street, Brougham Street, Grey Place and Dalrymple Street, Campbell Street) and 3 junctions, from one route list by the same author as one of the centre pages. Two routes look possible in the grid round the centre. Names were matched on an OpenStreetMap download of the area (the OSM API) and Nominatim."
+}
