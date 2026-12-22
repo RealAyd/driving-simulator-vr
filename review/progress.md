@@ -44,3 +44,4 @@
 - Runner is now review/drive/worker.sh x3 with <route>.lock dirs; check.sh restarts 3 workers if none is running. Re-run any FAIL alone (delete its .res and .done, then run worker) before reporting it.
 - 23:41 knaresborough-1 6/6. kings-lynn-1 check 5 (pattern 14) FAIL: gayton-roundabout/approach gayton-car 2.85 m from its depicted point (tolerance 2 m); ran alone, so real; report with kings-lynn when both routes are done. Background wait wakes after 4 more routes.
 - 00:25 failures appear (see check.sh). review/drive/rerun.sh re-runs each failed check on the 4th core -> <route>.<n>.rerun.res; check.sh keeps it alive and lists reruns. Report a failure only with its rerun result.
+- 00:48 check-in: machine up 2h18 (background wait seems to keep it alive). leicester-wigston-2 6/6. No rerun results yet. Next fallback check-in 02:49Z. Reported to parent so far: kettering only.

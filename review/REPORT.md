@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-22T00:25Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T00:48Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -14,7 +14,7 @@ FAIL rc=1: background traffic \(pattern 14\); |
 | leeds-old-fire-station | OK 13, Minor 3, Wrong 0. |  1: Tests 5 passed (6)
 FAIL rc=1: background traffic \(pattern 4\); 2: Tests 6 passed (6); |
 | leicester-wigston | OK 15, Minor 1, Wrong 0. |  1: Tests 5 passed (6)
-FAIL rc=1: background traffic \(pattern 14\); 2: pending; |
+FAIL rc=1: background traffic \(pattern 14\); 2: Tests 6 passed (6); |
 | loughborough | OK 15, Minor 1, Wrong 0. |  1: pending; 2: pending; |
 | morden-london | OK 14, Minor 1, Wrong 1. |  1: pending; 2: pending; |
 | norris-green-liverpool | OK 13, Minor 3, Wrong 0. |  1: pending; 2: pending; |

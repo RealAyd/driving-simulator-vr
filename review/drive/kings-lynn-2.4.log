@@ -1,3 +1,38 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > kings-lynn-2: with background traffic (pattern 14)
+kings-lynn-2 pattern 14: closest traffic 0.34 cycle traffic-3 at 959.9 s (-373.4, -1032.8) heading 198 2.4 m/s (); the car (-376.0, -1034.9) heading 87 0.0 m/s; stand 45.0 739.7 s (-1031.3, -1011.4) held by traffic traffic-5: car at (-1021.0, -1014.1) heading 95, letting traffic-6 by
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 1804907ms
+   ❯ decision routes: driven (4)
+     × kings-lynn-2: with background traffic (pattern 14) 1804906ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > kings-lynn-2: with background traffic (pattern 14)
+AssertionError: 334.7 s (-1686.5, 336.6) pavement; 334.7 s (-1686.4, 336.5) pavement; 334.7 s (-1686.3, 336.5) pavement; 334.7 s (-1686.2, 336.4) pavement: expected 109 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 109
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:15:39
+   Duration  1806.73s (tests 100%)
+
