@@ -1,9 +1,11 @@
 import type {Location,Road,Seconds,SignalGroup,SimModule} from '../contracts';
+import {countryConfig,countryOf,hasRedAmber} from '../contracts/country';
 import {pointAtAlong} from './roadGeometry';
 
 /**
- * Traffic lights that run: each set (a junction, or a crossing) cycles through its stages in the UK sequence,
- * red → red and amber → green → amber → red, with an all-red gap between stages. At a junction the approaches
+ * Traffic lights that run: each set (a junction, or a crossing) cycles through its stages in the country's sequence
+ * (`lightSequence`: in Great Britain red → red and amber → green → amber → red; in Ireland red → green → amber → red,
+ * the red-and-amber time staying red), with an all-red gap between stages. At a junction the approaches
  * along one line (both ways along one road, or roads straight across from each other) share a stage; each other
  * direction has its own. Where people cross (a signal crossing, or one at the junction), there is a stage when
  * all traffic waits. Timings are typical fixed-time values (estimates, not the real controllers' plans); each set
@@ -44,6 +46,8 @@ export class TrafficSignals implements SimModule{
   private time=0;
 
   constructor(location:Location){
+    // Where the country shows no red and amber, that time stays red: the cycle and every green keep their timing.
+    const beforeGreen:Aspect=hasRedAmber(countryConfig(countryOf(location)))?'red-amber':'red';
     location.signals.forEach((group,g)=>{
       const live:LiveStop[]=[];
       group.stops.forEach((s,i)=>{
@@ -72,7 +76,7 @@ export class TrafficSignals implements SimModule{
       const people=group.kind==='crossing'||group.crossings.length>0?PEOPLE[group.kind]:0;
       const green=axes.length>2?Math.max(MIN_GREEN,(CYCLE_MOST-people)/axes.length-(RED_AMBER+AMBER+ALL_RED)):GREEN[group.kind];
       for(let k=0;k<axes.length;k++){
-        push(RED_AMBER,k,'red-amber');push(green,k,'green');push(AMBER,k,'amber');push(ALL_RED,-1,'red');
+        push(RED_AMBER,beforeGreen==='red'?-1:k,beforeGreen);push(green,k,'green');push(AMBER,k,'amber');push(ALL_RED,-1,'red');
       }
       // People crossing: everyone waits.
       if(group.kind==='crossing'||group.crossings.length>0)push(PEOPLE[group.kind],-1,'red');
