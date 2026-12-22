@@ -82,17 +82,6 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 78.8,
-    "z": -555.7
-   },
-   "to": {
-    "x": 70.5,
-    "z": -547.9
-   },
-   "left": 0.3
-  },
-  {
-   "from": {
     "x": -182.4,
     "z": -369.5
    },
