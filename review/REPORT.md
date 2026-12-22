@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-65 routes, 1038 rows (one per challenge stage): **OK 900, Minor 104, Wrong 34**. Read-only: no route, scene or engine code was changed.
-65 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 39 are particular to a route.
+66 routes, 1054 rows (one per challenge stage): **OK 913, Minor 106, Wrong 35**. Read-only: no route, scene or engine code was changed.
+66 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 40 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -95,7 +95,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-68-75` | chippenham-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-68-75` | edinburgh-currie-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-68-75` | leighton-buzzard-stanbridge-road-1 | yes | 14 | 2 | 0 |
-| **Total** | 65 routes | | 900 | 104 | 34 |
+| `claude/build-rows-68-75` | rugby-1 | yes | 13 | 2 | 1 |
+| **Total** | 66 routes | | 913 | 106 | 35 |
 
 ## Every Wrong item
 
@@ -133,6 +134,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **bishops-stortford-1**, pine-grove-right/clear (src/decision/routes/bishopsStortfordRoute1.ts:232): The right answer is go, "the grey car had gone by", but it is still 9 m away on the right and about to cross; its path then ends in the junction, so it vanishes in view. Run its path on along Pine Grove and set the clear point past the learner.
 - **speke-liverpool-1**, banks-pull-up/approach (src/decision/routes/spekeLiverpoolRoute1.ts:123): Stops on a bend (the road turns about 34 deg within 20 m either side), just past the Blackburne Street corner. HC 243: not on a bend. The answer says "on the straight".
 - **york-1**, jockey-roundabout/approach (src/decision/routes/yorkRoute1.ts:61): Exit number wrong. The scene's roundabout has three arms: from Monks Cross Drive the ways out are Jockey Lane (left), then Jockey Lane (right). The right turn is the second exit, not "the third exit" (instruction, title, where).
+- **rugby-1**, addison-pull-up/approach (src/decision/routes/rugbyRoute1.ts:216): Stops at the Gilbert Avenue bus stop (left; the pole is 2.1 m ahead of the car's middle). HC 243: not at a bus stop.
 
 ## Evidence share
 
@@ -197,3 +199,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **york-1**, monks-cross-crossing/approach (src/decision/routes/yorkRoute1.ts:467): Answer right, but the scene has only the signal stop lines here and no crossing on the road, so the pedestrian walks where no crossing is drawn.
 - **edinburgh-currie-1**, riccarton-mains-pull-up/approach (src/decision/routes/edinburghCurrieRoute1.ts:310): "Pull up on the left" is said as the car enters the roundabout, which it goes round by the third exit with nothing said. Say it after the exit.
 - **leighton-buzzard-stanbridge-road-1**, leighton-road-pull-up/approach (src/decision/routes/leightonBuzzardStanbridgeRoadRoute1.ts:374): Stops 8.5 m past the Cherrycourt Way bus stop pole (left): clear of where a bus stands but near it (HC 243). Better 10 m or more further on.
+- **rugby-1**, somers-right/approach (src/decision/routes/rugbyRoute1.ts:436): The waiting point is 15 m short of Somers Road in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
