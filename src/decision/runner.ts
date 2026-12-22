@@ -71,6 +71,8 @@ export interface RunnerScene{
   /** Holds the lights at a stop line (near `at`) green for the car (or red: people crossing), or releases the hold
    * (null). */
   holdLights?(at:Vec2|null,aspect?:'green'|'red'|'all-green'):void;
+  /** Whether the car can be put here without touching anything fixed (a bollard, a parked car, a wall). */
+  canStand?(at:{x:number;z:number;heading:number}):boolean;
 }
 
 export interface PausedAt{challenge:ChallengeDef;stage:Stage;place:StagePlace;index:number;of:number}
@@ -298,11 +300,11 @@ export class DecisionRunner{
   private skipAt:number|null=null;
   /** The car's place and heading after Skip ahead (null: nothing to skip). */
   skipPose():{x:number;z:number;heading:number}|null{
-    const to=this.skipTo;
-    if(to===null)return null;
-    const p=this.assist.pointAt(to),q=this.assist.pointAt(to+2);
+    const far=this.skipTo;
+    if(far===null)return null;
+    const to=this.standAtS(far);
     this.skipAt=to;
-    return {x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,-(q.z-p.z))};
+    return this.poseAt(to);
   }
   /** After the car is put there: nothing held over from where it was. */
   skipped():void{
@@ -315,11 +317,23 @@ export class DecisionRunner{
   /** Where the car starts: the route's start, or a little before the challenge practised. */
   startPose(only:number|null=null):{x:number;z:number;heading:number}{
     if(only===null||only===0){const st=this.route.start;return {x:st.x,z:st.z,heading:st.headingDeg*Math.PI/180}}
-    const s=this.startS(only),p=this.assist.pointAt(s),q=this.assist.pointAt(s+2);
+    return this.poseAt(this.startS(only));
+  }
+  /** On the way at path metre `s`, facing along it. */
+  private poseAt(s:number):{x:number;z:number;heading:number}{
+    const p=this.assist.pointAt(s),q=this.assist.pointAt(s+2);
     return {x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,-(q.z-p.z))};
   }
+  /** The place nearest `s` to put the car (on first, up to 10 m, past a bollard rather than up to it; then back, up to
+   * 30 m) where it touches nothing fixed: put down against a bollard, the car could never move off. */
+  private standAtS(s:number):number{
+    if(!this.scene.canStand)return s;
+    for(let d=0;d<=10;d++)if(this.scene.canStand(this.poseAt(s+d)))return s+d;
+    for(let d=1;d<=30&&s-d>=0;d++)if(this.scene.canStand(this.poseAt(s-d)))return s-d;
+    return s;
+  }
   /** Path metres where practising challenge `only` starts. */
-  private startS(only:number):number{return Math.max(0,this.s(this.route.challenges[only]!.instructAt)-30)}
+  private startS(only:number):number{return this.standAtS(Math.max(0,this.s(this.route.challenges[only]!.instructAt)-30))}
 
   /** From the start (the whole test), or practising one challenge, or (staging, for the admins) the whole test from
    * challenge `from` on. The car must already be at `startPose`. */
