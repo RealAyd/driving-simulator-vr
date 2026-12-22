@@ -123,7 +123,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 115 | Telford | 0 | 0 | 5663 | |
 | 116 | Bishopbriggs | 0 | 0 | 5661 | blocked: the loop on the traced roads (Crosshill Road, Kirkintilloch Road, Cole Road; 2.4 km, all traced) has five places for a challenge 300 m apart (1.3 km of it is 60 mph road with no junctions), and the Crosshill Road and Cole Road roundabout, 60 m from the centre's way out, is planned over its splitter-island bollards in every direction (roundabout lane path) (content/sources/pass2/bishopbriggs-evidence.json) |
 | 117 | Eastbourne | 0 | 0 | 5609 | built: route 1 (`eastbourne-1`), drive 6 of 6 |
-| 118 | Hamilton | 0 | 0 | 5608 | |
+| 118 | Hamilton | 0 | 0 | 5608 | built: route 1 (`hamilton-1`), drive 6 of 6; evidence weak (57% on traced roads) |
 | 119 | Irvine | 0 | 0 | 5306 | blocked: the loop on the traced roads (Riverside Way, Long Drive through the Greenwood Interchange, Annick Road; 2.4 km, all traced, planned clear of the roundabouts' islands) holds seven challenges 300 m apart, not eight (1 km is 40 mph dual carriageway with nothing to decide but the roundabouts); the other traced roads are in the town centre 1.5 km west (content/sources/pass2/irvine-evidence.json) |
 | 120 | Chorley | 0 | 0 | 5257 | built: route 1 (`chorley-1`), drive 6 of 6; evidence weak (53% on traced roads) |
 | 121 | Heckmondwike | 0 | 0 | 5232 | |
