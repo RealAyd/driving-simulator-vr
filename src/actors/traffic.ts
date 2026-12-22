@@ -1854,8 +1854,13 @@ export class Traffic implements SimModule{
       if(toward<.3)return false;
       return dist<halfLength+5||(dist<80&&(dist-halfLength)/Math.max(speed,.5)<SAFE_GAP);
     };
+    // (Careful: this car has waited a while, and what faces it stands still, waiting too: it goes, as out of a side road
+    // (mainRoadComing). Each waited for the other, and the learner, out in the junction, for both, 48 s: Durham 2,
+    // St John's Road, pattern 4.)
+    const letting=!!this.options.careful&&d.waited>5;
     for(const o of this.drivers){
       if(o===d||!o.car.visible||o.leg.road!==road||o.leg.dir===d.leg.dir)continue;
+      if(letting&&o.car.speed<.3&&o.waited>5)continue;
       if(coming(o.car.pose.position,o.car.pose.heading,o.car.speed,o.car.halfLength))return true;
     }
     for(const o of this.options.others?.()??[]){
@@ -1865,6 +1870,7 @@ export class Traffic implements SimModule{
     // (The learner's car driven along its planned way: wherever that comes to the turn from, on this road as mapped or
     // the next stretch of it. Not from inside a junction kept clear, a challenge's own: there as it always was.)
     if(!this.inQuiet(d.car.pose.position)&&this.learnerDue(point,d.car.pose,learner)<SAFE_GAP)return true;
+    if(letting&&Math.abs(learner.speed)<.3)return false;
     const lp=learner.pose.position,facing=Math.cos(learner.pose.heading-d.car.pose.heading)<-.5;
     return !!road&&facing&&sampleRoad(road,lp.x,lp.z).distance<roadHalfWidth(road)+1&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
   }

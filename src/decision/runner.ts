@@ -613,7 +613,7 @@ export class DecisionRunner{
       const why=(this.scene.traffic?.()??[]).find(q=>q.id===held)?.why??'';
       // (Or waiting itself at a junction the car holds busy, or face to face with or blocked by something: each waiting for
       // the other. Not one at red lights or in a queue: those go in time.)
-      const forActor=!by&&!!held&&(this.route.actors.some(a=>why.includes(a.id))||/^(junction busy|crossing |facing |blocked by )/.test(why));
+      const forActor=!by&&!!held&&(this.route.actors.some(a=>why.includes(a.id))||/^(junction busy|turning right|crossing |facing |blocked by )/.test(why));
       // (Counted until the car moves on: one creeping to and fro, now and then not waiting as such, still counts.)
       if(forActor&&held!==this.actorStuckWho){this.actorStuckWho=held;this.actorStuck=0}
       else if(this.actorStuckWho&&held===this.actorStuckWho)this.actorStuck+=1/60;

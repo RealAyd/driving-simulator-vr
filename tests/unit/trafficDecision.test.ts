@@ -200,6 +200,20 @@ describe('the learner car boxed in by several background cars',()=>{
     }
   },120_000);
 
+  it('a car waiting to turn right goes once the learner car facing it has stood a while, not before, nor while it moves',async()=>{
+    const {place}=await loadScene(route('durham-2')),learner={pose:pose(-827,895.7,220),speed:0};
+    const {t,d}=oneCar(place,'browney-lane-27507788',1,{x:-831.3,z:896.3},learner,[],()=>[]);
+    const inside=t as unknown as {oncomingComing(d:unknown,l:unknown):boolean},p=d.car.pose.position,h=d.car.pose.heading;
+    // (Its turn 1.5 m on, part-way along its road: the learner just beyond, facing it.)
+    const end={x:p.x+Math.sin(h)*1.5,z:p.z-Math.cos(h)*1.5};
+    d.leg={...d.leg,points:[{x:p.x,z:p.z},end],lengths:[0,1.5]};
+    learner.pose={position:{x:end.x+Math.sin(h)*5,y:0,z:end.z-Math.cos(h)*5},heading:h+Math.PI};
+    const waiting=(waited:number,speed:number)=>{(d as unknown as {waited:number}).waited=waited;learner.speed=speed;return inside.oncomingComing(d,learner)};
+    expect(waiting(1,0)).toBe(true);
+    expect(waiting(8,3)).toBe(true);
+    expect(waiting(8,0)).toBe(false);
+  },120_000);
+
   it('puts no road user down on a background car at its point',async()=>{
     const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
     let cars=[{id:'a',x:10,z:.2,heading:Math.PI/2,speed:1.8}];

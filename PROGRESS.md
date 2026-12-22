@@ -107,7 +107,9 @@ another counted together; a car edges by the standing car with 0.45 m to spare (
 nose to nose with a scenario's road user turns off out of the learner's sight; a scenario's cyclist or car waits behind
 the car held up on its path.
 
-Listed cases of steps 1 to 4 on 450fcf8: running.
+Listed cases of steps 1 to 4 on 450fcf8: running. durham-2 was 5 of 6 (pattern 4 stood 47.9 s at St John's Road: a car
+turning right and the learner car each waited for the other). A car that has waited 5 s to turn right now goes when what
+faces it stands still too. NOT YET CONFIRMED by a full drive; 450fcf8 is the last commit with Paisley 1 checked.
 
 ### Still to do
 
