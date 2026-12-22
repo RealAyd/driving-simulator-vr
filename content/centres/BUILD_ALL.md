@@ -132,7 +132,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 124 | Halifax | 0 | 0 | 4959 | built: route 1 (`halifax-1`), drive 6 of 6 (evidence weak: 56% on traced roads, 5 traces; mix narrow: no lights, crossing or roundabout on the traced roads in reach) |
 | 125 | Basingstoke | 0 | 0 | 4940 | |
 | 126 | Erith (London) | 0 | 0 | 4921 | |
-| 127 | Lowestoft(Mobbs Way) | 0 | 0 | 4921 | |
+| 127 | Lowestoft(Mobbs Way) | 0 | 0 | 4921 | built: route 1 (`lowestoft-mobbs-way-1`), drive 6 of 6 (evidence weak: 58% on traced roads, 9 traces) |
 | 128 | Macclesfield | 0 | 0 | 4910 | |
 | 129 | Tunbridge Wells | 0 | 0 | 4887 | |
 | 130 | Basildon | 0 | 0 | 4862 | |

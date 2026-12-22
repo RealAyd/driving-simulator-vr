@@ -1767,5 +1767,15 @@
    "brighton-hill-lights",
    "sullivan-right"
   ]
+ },
+ "lowestoft-mobbs-way-1": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "hall-lane-roundabout",
+   "millennium-lights",
+   "peto-roundabout",
+   "mobbs-into-right"
+  ]
  }
 }
