@@ -34,11 +34,13 @@ Left up Green Street, left on to Buxton Road, right at the lights on to The Silk
 
 ### Checker
 
-`node tools/centres/check_route.mjs macclesfield-1`: 3.6 km; **66%** on likely roads; 4 of 8 at known junctions; spacing met (closest 301 m, the pull-up and move-off pair aside). All rules met. Longest roads: The Silk Road 920 m, Churchill Way 821 m, Green Street 527 m, Hibel Road 380 m, Buxton Road 375 m, Park Green 184 m, Park Street 150 m, Driving Test Centre 97 m.
+`node tools/centres/check_route.mjs macclesfield-1`: 3.6 km; **65%** on likely roads; 4 of 8 at known junctions; spacing met (closest 301 m, the pull-up and move-off pair aside). All rules met. Longest roads: The Silk Road 920 m, Churchill Way 821 m, Green Street 524 m, Hibel Road 380 m, Buxton Road 375 m, Park Green 184 m, Park Street 150 m, Driving Test Centre 97 m.
 
 ### Drive
 
 `ROUTES=macclesfield-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run after the last change. **Listed.**
+
+Fixed on the way (in the route), with the parked cars the app uses (the drive test had another set, and cars stood either side of the pull-up): three cars are parked on the other side of Green Street, which leaves the car's side clear to pull up. The pull-up could not move along instead: earlier is under 300 m from the right turn into Green Street, and later is at Glegg Street.
 
 Fixed on the way (in the route): the car's line moved 0.8 m to the right on the way on to the Park Street roundabout (the car touched the pavement for a moment); background traffic is kept out of the middle of the Silk Road lights until the car has turned there (an oncoming car and the learner's stopped nose to nose), and off the narrow end of Churchill Way past the Union Street roundabout.
 

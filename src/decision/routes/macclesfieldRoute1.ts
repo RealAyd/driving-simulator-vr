@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'green-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(42.3,-194.3)},when:{actor:'green-left-car',at:p(69.9,-191.0)},frame:{yaw:-75,pitch:26,shift:0},
+  'green-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(42.3,-194.2)},when:{actor:'green-left-car',at:p(70.0,-191.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Green Street, at the edge of Buxton Road.'}},
   'hibel-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-318.4,-593.7)},lights:'red',when:{actor:'hibel-crossing-pedestrian',at:p(-364.4,-583.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Hibel Road, the crossing just ahead.'}},
@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Park Street. They are red.'}},
   'silk-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-13.8,183.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on The Silk Road. They are red.'}},
-  'green-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(32.4,-209.6)},when:{actor:'green-right-car',at:p(74.2,-189.3)},frame:{yaw:-10,pitch:40,shift:-4},
+  'green-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(37.5,-207.5)},when:{actor:'green-right-car',at:p(74.2,-189.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Green Street.'}}
 };
 
@@ -49,7 +49,8 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Macclesfield: Hibel Road and The Silk Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-9.6,z:59.4,headingDeg:90},
   through:pts([[8,33],[45,-200],[-60,-250],[-190,-560],[-300,-606],[-526,-70],[-370,260],[-200,225],[-20,180],[-85,-60],[-60,-265],[40,-190],[20,-100],[-17,50]]),
-  shifts:[{from:p(-329.8,300.6),to:p(-317.9,309.2),left:-0.8},{from:p(14.4,-19.6),to:p(12.6,5.3),left:.5}],
+  parked:[{x:11.4,z:-24.9,headingDeg:5,kind:'car'},{x:9.85,z:-9,headingDeg:5,kind:'car'},{x:7.5,z:15.9,headingDeg:5,kind:'car'}],
+  shifts:[{from:p(-329.9,300.6),to:p(-318.0,309.2),left:-0.8},{from:p(14.4,-19.8),to:p(12.6,5.1),left:.5}],
   actors:[
     {id:'green-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(GREEN_LEFT_CAR)},
     {id:'hibel-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIBEL_CROSSING_PEDESTRIAN)},
@@ -64,15 +65,15 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Emerging, left turn',
       where:'Leaving the test centre: the end of Green Street, left on to Buxton Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(28.6,-125.4),
-      starts:[{actor:'green-left-car',at:p(28.6,-125.4),delay:0}],
-      endAt:p(3.5,-218.2),
-      quietUntil:p(-136.9,-286.6),
+      instructAt:p(28.5,-125.3),
+      starts:[{actor:'green-left-car',at:p(28.5,-125.3),delay:0}],
+      endAt:p(3.6,-218.1),
+      quietUntil:p(-136.9,-286.5),
       quiet:[{x:42,z:-194,radius:18},{x:70,z:-191,radius:14},{x:-122,z:-262,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(38.8,-176.6)},frame:{yaw:0,pitch:22},state:'On Green Street, Buxton Road ahead.'},
-        line:{pause:{kind:'stop',at:p(42.3,-194.3)},when:{actor:'green-left-car',at:p(69.9,-191.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(42.3,-194.3)},when:{actor:'green-left-car',at:p(16.8,-212.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(38.7,-176.6)},frame:{yaw:0,pitch:22},state:'On Green Street, Buxton Road ahead.'},
+        line:{pause:{kind:'stop',at:p(42.3,-194.2)},when:{actor:'green-left-car',at:p(70.0,-191.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(42.3,-194.2)},when:{actor:'green-left-car',at:p(16.9,-212.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -193,8 +194,8 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Roundabout, turn left (first exit)',
       where:'Churchill Way at the Union Street roundabout, left on to Churchill Way',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-499.1,117.4),
-      starts:[{actor:'union-roundabout-car',at:p(-499.1,117.4),delay:0}],
+      instructAt:p(-499.2,117.4),
+      starts:[{actor:'union-roundabout-car',at:p(-499.2,117.4),delay:0}],
       endAt:p(-415.7,220.8),
       quiet:[{x:-442,z:196,radius:14},{x:-462,z:171,radius:14},{x:-399,z:238,radius:18}],
       place:{
@@ -255,7 +256,7 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Traffic lights, right turn',
       where:'Park Street, right at the lights on to Park Green',
       instruction:'At the traffic lights, turn right, please.',
-      instructAt:p(-231.7,264.3),
+      instructAt:p(-231.8,264.4),
       starts:[],
       lights:p(-198.3,225.6),
       endAt:p(-168.6,242.5),
@@ -375,15 +376,15 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Right turn across oncoming traffic',
       where:'Buxton Road, right into Green Street',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-69.8,-266.2),
-      starts:[{actor:'green-right-car',at:p(-69.8,-266.2),delay:0}],
-      endAt:p(39.5,-174.4),
-      quiet:[{x:32,z:-210,radius:14},{x:74,z:-189,radius:22},{x:-70,z:-266,radius:16}],
+      instructAt:p(-69.9,-266.2),
+      starts:[{actor:'green-right-car',at:p(-69.9,-266.2),delay:0}],
+      endAt:p(41.4,-174.3),
+      quiet:[{x:37,z:-208,radius:14},{x:74,z:-189,radius:22},{x:-70,z:-266,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(10.4,-219.0)},frame:{yaw:0,pitch:20},state:'On Buxton Road.'},
-        centre:{pause:{kind:'stop',at:p(32.4,-209.6)},when:{actor:'green-right-car',at:p(74.2,-189.3)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(15.3,-216.8)},frame:{yaw:0,pitch:20},state:'On Buxton Road.'},
+        centre:{pause:{kind:'stop',at:p(37.5,-207.5)},when:{actor:'green-right-car',at:p(74.2,-189.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Green Street.'},
-        clear:{pause:{kind:'stop',at:p(32.4,-209.6)},when:{actor:'green-right-car',at:p(11.7,-214.4)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(37.5,-207.5)},when:{actor:'green-right-car',at:p(16.7,-212.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -437,14 +438,14 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pulling up on the left',
       where:'Green Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(15.7,-36.5),
-      starts:[{actor:'cyclist',at:p(15.7,-36.5),delay:0}],
-      endAt:p(12.6,5.3),
+      instructAt:p(15.7,-36.7),
+      starts:[{actor:'cyclist',at:p(15.7,-36.7),delay:0}],
+      endAt:p(12.6,5.1),
       selfCancel:false,
       quiet:[{x:13,z:5,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(14.4,-19.6)},frame:{yaw:-15,pitch:28},state:'On Green Street.'},
-        stopped:{pause:{kind:'stop',at:p(12.6,5.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(14.4,-19.8)},frame:{yaw:-15,pitch:28},state:'On Green Street.'},
+        stopped:{pause:{kind:'stop',at:p(12.6,5.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -493,15 +494,15 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Moving off',
       where:'Green Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(12.6,5.3),
-      starts:[{actor:'cyclist',at:p(15.7,-36.5),delay:0}],
-      endAt:p(9.0,40.2),
-      quietUntil:p(-8.5,63.6),
+      instructAt:p(12.6,5.1),
+      starts:[{actor:'cyclist',at:p(15.7,-36.7),delay:0}],
+      endAt:p(9.0,39.9),
+      quietUntil:p(-8.3,63.8),
       quiet:[{x:13,z:5,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(12.6,5.3)},when:{actor:'cyclist',at:p(12.7,-15.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(12.6,5.1)},when:{actor:'cyclist',at:p(14.0,-15.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(12.6,5.3)},when:{actor:'cyclist',at:p(9.0,40.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(12.6,5.1)},when:{actor:'cyclist',at:p(9.0,39.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
