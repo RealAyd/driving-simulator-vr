@@ -168,6 +168,22 @@ describe('the learner car boxed in by several background cars',()=>{
     expect(least).toBeGreaterThan(.25);
   },120_000);
 
+  it('a car waved on by the standing learner car goes by no nearer than 0.25 m, askew to it or not',async()=>{
+    const {place}=await loadScene(route('cardiff-llanishen-3'));
+    for(const askew of [0,12,20])for(const room of [.15,.35,.6]){
+      const learner={pose:pose(-58.8,-60,askew),speed:0},{t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:-72},learner,[],()=>[]);
+      const half=d.car.halfWidth,x=d.car.pose.position.x-half-.9-room;
+      learner.pose=pose(x,-60,askew);
+      let least=Infinity;
+      for(let i=0;i<15/DT&&d.car.visible;i++){
+        if(i%120===0)t.waveOn(d.car.id);
+        t.fixedUpdate(DT);
+        least=Math.min(least,boxGap({x,z:-60,heading:learner.pose.heading,halfWidth:.9,halfLength:2.15},{x:d.car.pose.position.x,z:d.car.pose.position.z,heading:d.car.pose.heading,halfWidth:half,halfLength:d.car.halfLength}));
+      }
+      expect(least,`${askew} degrees askew, ${room} m: ${d.why}`).toBeGreaterThan(.25);
+    }
+  },120_000);
+
   it('a car level with the standing learner car drives on out from beside it',async()=>{
     const {place}=await loadScene(route('cardiff-llanishen-3')),learner={pose:pose(-58.8,-60,0),speed:0};
     const {t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:-59},learner,[],()=>[]);

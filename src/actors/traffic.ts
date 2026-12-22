@@ -960,7 +960,8 @@ export class Traffic implements SimModule{
         const edgingBy=Math.cos(learner.pose.heading-car.pose.heading)<-.8;
         // (Level with it, its middle behind: driving on only takes it clear.)
         const pastIt=edgingBy&&(learner.pose.position.x-pos.x)*fwd.x+(learner.pose.position.z-pos.z)*fwd.z<0;
-        const pad=wavedOn?.15:learner.speed<.3?(edgingBy?pastIt?PAST_BY:CAREFUL_BY-.05:.7):.45;
+        // (Waved on by it, no nearer than that either: with 0.15 m it went by 0.1 m off, the two askew: Avonmouth 2.)
+        const pad=wavedOn?PAST_BY:learner.speed<.3?(edgingBy?pastIt?PAST_BY:CAREFUL_BY-.05:.7):.45;
         // (Along its own way, round a bend or a roundabout as it will go, not straight on from where it points now.)
         const me=(k:number)=>{
           const q=this.at(d.leg,Math.min(d.leg.lengths.at(-1)!,d.s+k));
@@ -1490,7 +1491,7 @@ export class Traffic implements SimModule{
       // within KEEP_OFF of the learner's, or of a scenario's own road user, nearer than it is now, is not taken. It stands
       // where it is; one closing in on it is no fault of this car's. (Every rule above keeps it off them in its own case;
       // this is the last word where those cases meet.) Edging by the learner standing in its way, it may come nearer
-      // than that, as drivers squeeze by, but never into touch.
+      // than that, as drivers squeeze by, but never into touch (careful: no nearer, edging by or not).
       // (Naming whose body: the learner's car, waiting for this one, knows it is waited for in turn. Said only "kept off", it
       // was never waved on: the two stood 40 s, Paisley 1, Burnbrae Drive.)
       if(car.speed>0||d.lat!==lat0){const off=this.keepOff(d,lat0,learner,dt,why.includes('creeping past'));if(off)why=`kept off ${off}${why?` (${why})`:''}`}
@@ -1635,7 +1636,7 @@ export class Traffic implements SimModule{
   private bodiesNear(car:TrafficCar,learner:{pose:Pose},edging:boolean,reach:number){
     const pos=car.pose.position;
     const others=this.options.others?.()??[];
-    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(edging?KEEP_OFF.learner.slice(-1):KEEP_OFF.learner) as readonly number[],way:false},
+    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(edging&&!this.options.careful?KEEP_OFF.learner.slice(-1):KEEP_OFF.learner) as readonly number[],way:false},
       ...others.map(o=>({id:o.id,pose:o.pose,halfWidth:o.halfWidth??(o.halfLength>1?.9:.3),halfLength:o.halfLength,pads:KEEP_OFF.other as readonly number[],way:false})),
       // (Not where its way runs this car's way: one ahead on it is followed by it, as it follows traffic, and held back
       // it would be run into from behind. Unless it is closer than the road user can stop for it (braking at 4 m/s²,
