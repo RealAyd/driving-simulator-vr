@@ -97,7 +97,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 89 | Nuneaton | 0 | 0 | 6634 | |
 | 90 | Cheltenham | 0 | 0 | 6545 | |
 | 91 | Gloucester | 0 | 0 | 6511 | |
-| 92 | Blyth | 0 | 0 | 6493 | |
+| 92 | Blyth | 0 | 0 | 6493 | unlisted: route 1 built (`blyth-1`, 61% on traced roads), drive 4 of 6: background traffic is not yet reliable on the loop (pattern 14: a car inside the quiet circle of the Bridge Street lights when the scene stops; Skip ahead run: a car backing for the learner's car on Princess Louise Road within 0.1 m), and only 1 of 8 challenges is at a known junction (Broadway Circle) (content/packs/blyth/ROUTES.md) |
 | 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), drive 6 of 6 |
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | built: route 1 (`stoke-on-trent-cobridge-1`), drive 6 of 6 |
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | unlisted: route 1 built (`oxford-cowley-1`, 54% on traced roads: evidence weak), drive 4 of 6: in traffic pattern 14 a background bus on the Horspath Driftway mini-roundabout touches the scripted car, and the Skip ahead run is offered no skip; the route ends on Hollow Way at the James Wolfe Road junction (the planner cannot turn into it) (content/packs/oxford-cowley/ROUTES.md) |
