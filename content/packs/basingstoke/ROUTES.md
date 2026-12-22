@@ -55,9 +55,14 @@ pair aside); the review checks pass (gaps of 2.6 to 3.0 s where going is marked 
 
 ### Drive
 
-**Checks being rerun: do not release.** The shared drive check had parked cars in other places than the app. With the
-right ones the Sullivan Road pedestrian crossed through a parked car (moved 32 m on), and in traffic pattern 4 the car
-stood 70 s between parked cars on Sullivan Road (a quiet stretch added there).
+`ROUTES=basingstoke-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
+authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
+after the last change, with the app's own parked cars. Each challenge practised alone comes as depicted
+(`ALONE=basingstoke-1`, `decisionDrive.alone.test.ts`). **Listed.**
+
+Fixed on the way: the Sullivan Road pedestrian, who crossed through a parked car, moved 32 m on; background traffic is
+kept off Sullivan Road between its parked cars, from there to the bend, while the car goes through (in patterns 4 and
+14 the car and an oncoming one met there).
 
 **The pull-up** is on a straight of Brighton Way: no junction mouth on either side, bus stop or parked car within 70 m,
 and about 0.2 m from the kerb. (First placed on Sullivan Road, 6.8 m from the mouth of Ravel Close; moved after review.)

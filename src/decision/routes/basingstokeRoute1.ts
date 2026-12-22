@@ -131,7 +131,7 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'sullivan-pedestrian',at:p(299.2,-423.0),delay:0}],
       endAt:p(416.1,-416.6),
       quietUntil:p(617.6,-232.0),
-      quiet:[{x:375,z:-436,radius:26},{x:629,z:-296,radius:24},{x:628,z:-264,radius:20}],
+      quiet:[{x:375,z:-436,radius:26},{x:290,z:-409,radius:24},{x:330,z:-436,radius:22},{x:420,z:-414,radius:24},{x:448,z:-402,radius:24},{x:578,z:-351,radius:20},{x:629,z:-296,radius:24},{x:628,z:-264,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(316.6,-432.4)},when:{actor:'sullivan-pedestrian',at:p(377.5,-441.1)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Sullivan Road.'},
