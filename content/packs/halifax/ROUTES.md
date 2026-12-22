@@ -74,3 +74,5 @@ No new examiner sentences: every instruction is one already recorded.
 ## Review corrections (22 December 2026)
 
 Challenge 7: Stretchgate Lane is the second exit but lies about 55 degrees to the right (Sandbeds Road is ahead), so the right answer is now a right signal; before, a right signal was marked serious.
+
+The drive test now stands the parked cars where the app does (it had another set). The car met at the Rye Lane mini-roundabout drives out round a car parked on its way there.

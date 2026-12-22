@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Cross Street West, at the edge of Pellon New Road.'}},
   'mount-pellon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(62.4,-25.4)},when:{actor:'mount-pellon-car',at:p(30.6,-33.6)},frame:{yaw:-60,pitch:22,shift:-4},
     state:'At the end of Mount Pellon, at the edge of Pellon New Road.'}},
-  'rye-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-565.9,17.8)},when:{actor:'mini-car',at:p(-585.0,12.1)},frame:{yaw:-75,pitch:26,shift:0},
+  'rye-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-565.9,17.8)},when:{actor:'mini-car',at:p(-585.1,12.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'stretchgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-263.1,95.0)},when:{actor:'stretchgate-mini-car',at:p(-251.5,109.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}}
@@ -351,7 +351,7 @@ export const HALIFAX_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-571,z:26,radius:16},{x:-559,z:1,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-554.7,-9.9)},frame:{yaw:0,pitch:22},state:'On Ryecroft Lane, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-565.9,17.8)},when:{actor:'mini-car',at:p(-585.0,12.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-565.9,17.8)},when:{actor:'mini-car',at:p(-585.1,12.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-565.9,17.8)},when:{actor:'mini-car',at:p(-553.4,40.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

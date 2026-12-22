@@ -43,3 +43,5 @@ reaching the car's way) pass.
 ## Review corrections (22 December 2026)
 
 Challenge 2: Battlefield Way is the third exit and lies about 65 degrees to the right (Vanguard Way is ahead), so the right answer is now a right signal.
+
+The drive test now stands the parked cars where the app does (it had another set). The car met at the Archers Way roundabout drives out round two cars parked on its way there.
