@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Douglas Road.'}},
   'red-lion-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-42.6,777.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Fullers Avenue.'}},
-  'princes-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(635.9,761.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'princes-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(608.1,736)},frame:{yaw:60,pitch:40,shift:-4},
     state:'At the end of Cranborne Avenue.'}},
   'broadway-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(824,477)},lights:'red',when:{actor:'broadway-pedestrian',at:p(803.2,440)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Tolworth Broadway. The lights are red.'}},
@@ -54,7 +54,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Princes Avenue, Tolworth Junction, Tolworth Broadway, Ewell Road and Douglas Road.
   through:pts([[-29,246],[-130,630],[-28,767],[44,703],[87,744],[289,941],[501,927],[622,749],[850,519],[801,437],[647,231],[316,87],[54,-37],[30,60]]),
   // Pulled in to the kerb on Ravenswood Avenue, between the cars parked there.
-  shifts:[{from:p(260.4,913.8),to:p(287.5,937.3),left:.35}],
+  shifts:[{from:p(254.5,908.7),to:p(274.7,925.2),left:.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
     {id:'thorn-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(THORN_CAR)},
@@ -134,7 +134,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Thornhill Road to the right, where the red car comes from, and to the left, where it goes.
       quiet:[{x:-130,z:630,radius:20},{x:-150,z:625,radius:22},{x:-110,z:633,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-122.7,592)},frame:{yaw:0,pitch:22},state:'Approaching the end of Douglas Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-122.7,592)},frame:{yaw:0,pitch:22},state:'Approaching the end of Douglas Road at 20 mph.'},
         line:{pause:{kind:'stop',at:p(-129,623.4)},when:{actor:'thorn-car',at:p(-148.1,624.7)},frame:{yaw:-70,pitch:26},state:'At the end of Douglas Road.'},
         clear:{pause:{kind:'stop',at:p(-129,623.4)},when:{actor:'thorn-car',at:p(-111.7,632.5)},frame:{yaw:-20,pitch:26},state:'Still at the end of Douglas Road.'}
       },
@@ -199,7 +199,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Red Lion Road to the right, where the blue car comes from, and to the left, where it goes.
       quiet:[{x:-28,z:767,radius:20},{x:-50,z:785,radius:22},{x:0,z:740,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-51.1,739.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fullers Avenue at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(-51.1,739.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Fullers Avenue at 20 mph.'},
         line:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-42.6,777.7)},frame:{yaw:-70,pitch:26},state:'At the end of Fullers Avenue.'},
         clear:{pause:{kind:'stop',at:p(-31.3,761.7)},when:{actor:'red-car',at:p(-4.9,744.3)},frame:{yaw:-30,pitch:26},state:'Still at the end of Fullers Avenue.'}
       },
@@ -259,13 +259,13 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(225.1,881.5),
       starts:[{actor:'cyclist',at:p(225.1,881.5),delay:0}],
-      endAt:p(287.5,937.3),
+      endAt:p(274.7,925.2),
       selfCancel:false,
       // The pull-up, and the lane on the right on the way to it.
-      quiet:[{x:287,z:937,radius:34},{x:260,z:914,radius:14}],
+      quiet:[{x:275,z:925,radius:34},{x:245,z:900,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(260.4,913.8)},frame:{yaw:-15,pitch:28},state:'On Ravenswood Avenue at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(287.5,937.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(244.9,900)},frame:{yaw:-15,pitch:28},state:'On Ravenswood Avenue at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(274.7,925.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -314,15 +314,15 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Ravenswood Avenue, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(287.5,937.3),
+      instructAt:p(274.7,925.2),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(225.1,881.5),delay:0}],
-      endAt:p(323.2,977.7),
-      quiet:[{x:287,z:937,radius:50},{x:323,z:978,radius:20}],
+      endAt:p(310.1,963.1),
+      quiet:[{x:275,z:925,radius:50},{x:310,z:963,radius:20}],
       place:{
-        check:{pause:{kind:'stop',at:p(287.5,937.3)},when:{actor:'cyclist',at:p(275,928.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(274.7,925.2)},when:{actor:'cyclist',at:p(261.5,917.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(287.5,937.3)},when:{actor:'cyclist',at:p(303.6,955.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(274.7,925.2)},when:{actor:'cyclist',at:p(292.1,941.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -367,15 +367,15 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Cranborne Avenue, right at its end on to Princes Avenue',
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(584.9,803.2),
-      // (Set going as the car comes along Cranborne Avenue, so it comes along Princes Avenue as the car gets to the line.)
+      // (Set going as the car comes along Cranborne Avenue, so it comes down Princes Avenue as the car gets to the line.)
       starts:[{actor:'princes-car',at:p(584.9,803.2),delay:0}],
       endAt:p(660.3,777.9),
-      // The junction, Princes Avenue to the right, where the red car comes from, and to the left, where it goes.
+      // The junction, and one-way Princes Avenue to the left, where the white car comes from, and to the right, where it goes.
       quiet:[{x:622,z:749,radius:20},{x:636,z:762,radius:22},{x:605,z:735,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(608.1,768.4)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cranborne Avenue at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(635.9,761.2)},frame:{yaw:-70,pitch:26},state:'At the end of Cranborne Avenue.'},
-        clear:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(607,737.2)},frame:{yaw:-20,pitch:26},state:'Still at the end of Cranborne Avenue.'}
+        line:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(608.1,736)},frame:{yaw:70,pitch:26},state:'At the end of Cranborne Avenue.'},
+        clear:{pause:{kind:'stop',at:p(616.7,756.6)},when:{actor:'princes-car',at:p(641.7,763.6)},frame:{yaw:20,pitch:26},state:'Still at the end of Cranborne Avenue.'}
       },
       stages:[
         {
@@ -395,33 +395,33 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
           buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          neutral:['look-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, you cross the near lane of Princes Avenue, and its traffic comes from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Princes Avenue from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the red car\'s way.'}}
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
+              message:'Look left first: Princes Avenue is one-way, and all its traffic comes from the left.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
+              message:'The white car coming down Princes Avenue from the left was close, in the one lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
+              message:'The view left was already clear: creeping forward only puts the front of the car into the white car\'s way.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['look-left','give-way'],['look-left','look-right','give-way'],['look-right','look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Princes Avenue from the right was close, in the lane you cross.'
+          explain:'Give way: the white car coming down one-way Princes Avenue from the left was close, in the lane you join.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: turning right, you join the far lane, and its traffic comes along Princes Avenue from the left.'}},
+            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
+              message:'Your last look left was before the white car went by. Look left again just before you go.'}},
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too before you go: Princes Avenue is one-way, but a cyclist or someone crossing can still come from the right.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and Princes Avenue was clear both ways: this was the time to go.'}}
+              message:'The white car had gone by and Princes Avenue was clear: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-left','look-right','go'],['look-right','look-left','go'],['look-left','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone by and Princes Avenue was clear both ways.'
+          explain:'Look left and right again, then go: the white car had gone by and Princes Avenue was clear.'
         }
       ]
     },
@@ -438,7 +438,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, and the approach to it.
       quiet:[{x:804,z:436,radius:20},{x:820,z:470,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(824,477)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(824,477)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 20 mph.'},
         line:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(803.2,440)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(805.6,448.3)},lights:'red',when:{actor:'broadway-pedestrian',at:p(798,443.2)},frame:{yaw:0,pitch:30},
@@ -505,7 +505,7 @@ export const TOLWORTH_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, and Ewell Road past it.
       quiet:[{x:527,z:179,radius:30},{x:500,z:170,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(584,203)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ewell Road lights at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(584,203)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Ewell Road lights at 20 mph.'},
         line:{pause:{kind:'stop',at:p(553.7,192.5)},lights:'red',frame:{yaw:0,pitch:28},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(553.7,192.5)},lights:'red',frame:{yaw:0,pitch:28},state:'At the stop line. The lights have turned green.'}
       },

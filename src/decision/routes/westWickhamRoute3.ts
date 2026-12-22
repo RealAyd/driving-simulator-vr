@@ -87,7 +87,7 @@ function rightTurn(o:{who:string;from:string;into:string}){
  * sets when the car gets there, on the move at the lights. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the roundabout's island hides the car coming round until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-71.2,201.6)},when:{actor:'ring-car',at:p(-54.6,255.6)},frame:{yaw:-55,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-52.2,212.6)},when:{actor:'ring-car',at:p(-52.7,237.7)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of the Glebe Way roundabout.'}},
   'croydon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(104.6,363)},lights:'red',when:{actor:'croydon-pedestrian',at:p(142.3,373.6)},panel:'right',frame:{yaw:0,pitch:50,shift:4},
     state:'Approaching the crossing. The lights are red.'}},
@@ -97,7 +97,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'prestons-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1049.3,-115.4)},when:{actor:'warren-car',at:p(1090.1,-113.2)},frame:{yaw:0,pitch:40,shift:-4},
     state:'Waiting on Warren Road to turn right into Prestons Road.'}},
   // (At the line: the houses on the corner hide Croydon Road to the right until there.)
-  'croydon-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(780,428.2)},frame:{yaw:-70,pitch:40,shift:-4},
+  'croydon-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(780,428.2)},frame:{yaw:70,pitch:40,shift:-4},
     state:'At the end of Prestons Road.'}},
   'glebe-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-892.6,-268)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Glebe Way lights. They are red.'}}
@@ -141,8 +141,8 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       quiet:[{x:-42,z:232,radius:32},{x:-90,z:300,radius:30},{x:0,z:185,radius:22},{x:0,z:262,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-149.9,140)},frame:{yaw:0,pitch:22},state:'On Glebe Way, approaching the roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-71.2,201.6)},when:{actor:'ring-car',at:p(-54.6,255.6)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-71.2,201.6)},when:{actor:'ring-car',at:p(-9.1,197.8)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-52.2,212.6)},when:{actor:'ring-car',at:p(-52.7,237.7)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-52.2,212.6)},when:{actor:'ring-car',at:p(-9.1,197.8)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -470,12 +470,12 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (Set going as the car moves off, so it comes along Croydon Road as the car gets to the line.)
       starts:[{actor:'croydon-car',at:p(877.8,241.3),delay:0}],
       endAt:p(690.2,408.6),
-      // The junction, Croydon Road to the right, where the red car comes from, and to the left.
+      // The junction, Croydon Road to the left, where the red car comes from, and to the right, where it goes.
       quiet:[{x:743,z:410,radius:22},{x:790,z:440,radius:30},{x:690,z:409,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(765.2,387.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Prestons Road at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(780,428.2)},frame:{yaw:-70,pitch:26},state:'At the end of Prestons Road.'},
-        clear:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(718.7,410.5)},frame:{yaw:-10,pitch:26},state:'Still at the end of Prestons Road.'}
+        line:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(780,428.2)},frame:{yaw:70,pitch:26},state:'At the end of Prestons Road.'},
+        clear:{pause:{kind:'stop',at:p(748.5,402.8)},when:{actor:'croydon-car',at:p(718.7,410.5)},frame:{yaw:10,pitch:26},state:'Still at the end of Prestons Road.'}
       },
       stages:[
         {
@@ -495,33 +495,33 @@ export const WEST_WICKHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter(
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
           buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          neutral:['look-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane, which you cross, comes from the right, along Croydon Road.'}},
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
+              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left, along Croydon Road.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Croydon Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+              message:'The red car coming along Croydon Road from the left was close, in the lane you were turning into. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear: creeping forward only puts the front of the car into the red car\'s way.'}}
+              message:'The view left was already clear: creeping forward only puts the front of the car out as the red car comes.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Croydon Road from the right was close.'
+          explain:'Give way: the red car coming along Croydon Road from the left was close, in the lane you turn into.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','give-way','go'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left, along Croydon Road.'}},
+            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
+              message:'Your last look left was before the red car went by. Look left again just before you go.'}},
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too: turning right, you cross the near lane, and its traffic comes from the right, along Croydon Road.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The red car had gone by and Croydon Road was clear both ways: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-left','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone by and Croydon Road was clear both ways.'
+          explain:'Look left and right again, then go: the red car had gone by and Croydon Road was clear both ways.'
         }
       ]
     },

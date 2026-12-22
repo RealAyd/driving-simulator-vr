@@ -11,6 +11,7 @@ export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'chelmsford-2/melbourne-pull-up',
   'grantham-somerby-2/somerby-pull-up',
   'hendon-london-2/montrose-pull-up',
+  'tolworth-london-3/king-charles-pull-up',
   'herne-bay-2/margate-pull-up',
   'preston-1/larches-pull-up',
   'sidcup-london-1/ellenborough-pull-up',

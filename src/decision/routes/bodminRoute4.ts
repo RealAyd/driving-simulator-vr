@@ -201,7 +201,8 @@ export const BODMIN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Turning left, pedestrian crossing the side road',
       where:'Turf Street, left into Fore Street',
-      instruction:'Take the next road on the left, please.',
+      // (Given before Crinnick's Hill, the first road on the left, 43 m on.)
+      instruction:'Take the second road on the left, please.',
       instructAt:p(181.4,-415),
       // (Set going as the car comes up St Nicholas Street towards Fore Street.)
       starts:[{actor:'fore-pedestrian',at:p(181.4,-415),delay:0}],

@@ -56,7 +56,7 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
   // Waiting to turn right into Long Hill Road: kept 0.5 m left (Bradley Boulevard is 6 m wide there; the grey car coming
   // the other way keeps 0.6 m nearer its own kerb to pass). Then pulled in to the kerb on Ashbrow Road (no cars parked on
   // that side there: room for the cyclist to pass).
-  shifts:[{from:p(371.1,-118.3),to:p(363.3,-107.9),left:.5},{from:p(-384,349.3),to:p(-362.6,360.2),left:.5}],
+  shifts:[{from:p(371.1,-118.3),to:p(363.3,-107.9),left:.5},{from:p(-247.8,356.2),to:p(-232.5,348.8),left:.5}],
   actors:[
     {id:'left-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEFT_CAR)},
     // Along the pavement of Sheepridge Road, across the mouth of Wiggan Lane from the right.
@@ -203,7 +203,8 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       turn:'right',
       title:'Right turn across oncoming traffic',
       where:'Bradley Boulevard, right into Long Hill Road',
-      instruction:'Take the next road on the right, please.',
+      // (Given on New House Road: its end, a T 26 m on, comes first, left on to Bradley Boulevard.)
+      instruction:'At the end of the road, turn left, then take the next road on the right, please.',
       instructAt:p(402.1,-117.5),
       // (Set going as the direction is given, so it comes up Bradley Boulevard as the car comes up to wait.)
       starts:[{actor:'oncoming-car',at:p(402.1,-117.5),delay:0}],
@@ -380,15 +381,16 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pulling up on the left',
       where:'Ashbrow Road, before the Bradley Boulevard mini-roundabout',
       instruction:'Pull up on the left at a convenient place, please.',
+      // (Given as the car comes on to Ashbrow Road: the stop is well along it, past the bus stop and the parked cars.)
       instructAt:p(-399,344.3),
-      starts:[{actor:'cyclist',at:p(-399,344.3),delay:0}],
-      endAt:p(-362.6,360.2),
+      starts:[{actor:'cyclist',at:p(-270.8,363),delay:0}],
+      endAt:p(-232.5,348.8),
       selfCancel:false,
       // The pull-up, and Ashbrow Road behind it.
-      quiet:[{x:-363,z:360,radius:34},{x:-410,z:344,radius:18}],
+      quiet:[{x:-232,z:349,radius:34},{x:-275,z:364,radius:18},{x:-410,z:344,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-380.5,351.2)},frame:{yaw:-15,pitch:28},state:'On Ashbrow Road at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-362.6,360.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-253.5,358.1)},frame:{yaw:-15,pitch:28},state:'On Ashbrow Road at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(-232.5,348.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -437,15 +439,15 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Moving off',
       where:'Ashbrow Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-362.6,360.2),
+      instructAt:p(-232.5,348.8),
       // (Also here, for practising this challenge on its own.)
-      starts:[{actor:'cyclist',at:p(-399,344.3),delay:0}],
-      endAt:p(-340.1,370.3),
-      quiet:[{x:-363,z:360,radius:40},{x:-410,z:344,radius:18}],
+      starts:[{actor:'cyclist',at:p(-270.8,363),delay:0}],
+      endAt:p(-212.2,338),
+      quiet:[{x:-232,z:349,radius:40},{x:-275,z:364,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-362.6,360.2)},when:{actor:'cyclist',at:p(-380.1,352.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-232.5,348.8)},when:{actor:'cyclist',at:p(-251.2,358.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-362.6,360.2)},when:{actor:'cyclist',at:p(-333.1,370.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-232.5,348.8)},when:{actor:'cyclist',at:p(-205.8,335.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

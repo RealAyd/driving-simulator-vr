@@ -43,10 +43,10 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Ferry Road to the right until there.)
   'military-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-108.6,516.7)},when:{actor:'treowen-car',at:p(-112.5,552.7)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Military Road.'}},
-  'pembroke-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-67.9,-273)},frame:{yaw:-20,pitch:40,shift:-4},
+  'pembroke-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-71.1,-257.2)},frame:{yaw:-20,pitch:40,shift:-4},
     state:'At the give way line of the Pembroke Street mini-roundabout.'}},
   // (At the line: the walls on the corner hide Meyrick Owen Way to the right until there.)
-  'admiralty-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-352.8,-430.9)},when:{actor:'meyrick-car',at:p(-312.9,-430.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'admiralty-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-352.8,-430.9)},when:{actor:'meyrick-car',at:p(-325.4,-434.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Admiralty Way mini-roundabout.'}}
 };
 
@@ -475,7 +475,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
         {x:-300,z:-297,radius:45},{x:-380,z:-320,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-88,-187.1)},frame:{yaw:0,pitch:22},state:'On Pembroke Street, approaching the mini-roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-67.9,-273)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-71.1,-257.2)},frame:{yaw:-20,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-77.4,-228.6)},when:{actor:'pembroke-car',at:p(-124.4,-251.1)},frame:{yaw:-40,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -540,7 +540,7 @@ export const PEMBROKE_DOCK_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-349,z:-441,radius:22},{x:-310,z:-430,radius:30},{x:-385,z:-450,radius:24},{x:-340,z:-475,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-359.7,-401.8)},frame:{yaw:0,pitch:22},state:'On Melville Terrace, approaching the mini-roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-352.8,-430.9)},when:{actor:'meyrick-car',at:p(-312.9,-430.8)},frame:{yaw:-60,pitch:30},
+        line:{pause:{kind:'stop',at:p(-352.8,-430.9)},when:{actor:'meyrick-car',at:p(-325.4,-434.2)},frame:{yaw:-60,pitch:30},
           state:'At the give way line of the mini-roundabout.'},
         clear:{pause:{kind:'stop',at:p(-352.8,-430.9)},when:{actor:'meyrick-car',at:p(-382.8,-448)},frame:{yaw:-15,pitch:30},
           state:'Still at the give way line.'}

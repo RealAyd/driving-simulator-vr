@@ -149,7 +149,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'bush-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(797.4,195.3)},when:{actor:'bush-pedestrian',at:p(780,188)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Turning left into Bush Street.'}},
   // (At the line: the houses on the corner hide Laws Street to the right until there.)
-  'laws-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-245.8,72.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'laws-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-235.4,17.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Laws Street mini-roundabout.'}},
   // (At the line: the roundabout's island hides the car coming round until there.)
   'pier-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-163.8,-427.9)},when:{actor:'ring-car',at:p(-147.2,-449.7)},frame:{yaw:-55,pitch:40,shift:-4},
@@ -524,17 +524,17 @@ export const PEMBROKE_DOCK_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Bush Street at the Laws Street mini-roundabout, right into Laws Street',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-173.6,56.6),
-      // (Set going as the car comes along Bush Street, so it comes up Laws Street as the car gets to the line.)
+      // (Set going as the car comes along Bush Street, so it comes down Laws Street as the car gets to the line.)
       starts:[{actor:'laws-car',at:p(-104.4,67.1),delay:0}],
       endAt:p(-238.3,14.7),
-      // The mini-roundabout, Laws Street to the right, where the blue car comes from, Albion Road and Laws Street ahead.
+      // The mini-roundabout, Laws Street to the right, where the blue car comes from, Albion Road ahead and Laws Street to the left, where it goes.
       quiet:[{x:-242,z:45,radius:22},{x:-250,z:90,radius:30},{x:-275,z:40,radius:22},{x:-236,z:0,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-203.3,52.2)},frame:{yaw:0,pitch:22},state:'On Bush Street, approaching the mini-roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-245.8,72.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-235.4,-3.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-235.4,17.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-229.9,47.9)},when:{actor:'laws-car',at:p(-247.6,91.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
-      stages:giveWayRight({turn:'right',who:'the blue car',from:'up Laws Street',going:'going straight over'})
+      stages:giveWayRight({turn:'right',who:'the blue car',from:'down Laws Street',going:'going straight over'})
     },
     {
       id:'pier-roundabout',
