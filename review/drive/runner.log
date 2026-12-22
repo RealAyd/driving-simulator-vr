@@ -369,3 +369,6 @@
 2026-12-22T05:56:51Z lane2 enfield-innova-4 check1 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T05:58:03Z lane2 enfield-innova-4 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T06:03:09Z lane1 enfield-innova-3 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T06:23:36Z lane2 enfield-innova-4 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T06:32:03Z lane3 enfield-innova-3 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T06:32:03Z done enfield-innova-3 5/6 clean
