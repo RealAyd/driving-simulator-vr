@@ -112,11 +112,19 @@ turning right and the learner car each waited for the other). A car that has wai
 faces it stands still too (323d3b3): durham-2 pattern 4 passes. Paisley 1 and all of durham-2 to run again on it.
 Also passing on 450fcf8: aberdeen-south-cove-2 pattern 4, chichester-2 pattern 4.
 
-The test session's results on 450fcf8 (checks that pass on base 1a915868 and failed on 6e944ac): belvedere-london-3 p14,
-durham-3 Skip ahead, salisbury-1 p14, derby-alvaston-1 p4 pass; bristol-avonmouth-2 p4 and p14 running. Still failing:
-colchester-2 p4 (a car leading the learner car turned right round the Abbots mini-roundabout: a leader now goes straight
-on there, or out by the soonest exit, as at bigger roundabouts) and salisbury-1 p4 (being traced). Drives of both on the
-new code running, NOT YET CONFIRMED. chichester-2 pattern 14 passes on 450fcf8.
+The nine checks that pass on base 1a915868 and failed on 6e944ac:
+
+| check | result |
+|---|---|
+| stafford-2 p14, belvedere-london-3 p14, durham-3 Skip ahead, salisbury-1 p14, derby-alvaston-1 p4, bristol-avonmouth-2 p14 | pass on 450fcf8 |
+| colchester-2 p4, salisbury-1 p4 | failed on 450fcf8, pass on e9ffa57 (a leader goes straight on through a mini-roundabout) |
+| bristol-avonmouth-2 p4 | 0.10 m on 450fcf8; fixed in fc30a76 (a car waved on keeps 0.3 m), drive to run |
+
+Since e9ffa57: traffic beside the car leads too (df16f42, for aberdeen-south-cove-2 p14), fc30a76, and traffic "kept off" a
+scenario's road user a while turns off (890e8a6). Being driven on 890e8a6: Paisley 1, durham-2, bristol-avonmouth-2 p4,
+aberdeen-south-cove-2 p4 and p14 here; the regression round by the test session.
+On 450fcf8 also: chichester-2 p4 and p14, enfield-innova-3 p14 pass; chertsey-london-2 p4 and Skip ahead have clean
+traffic (only the known pavement contact fails).
 
 ### Still to do
 
