@@ -307,3 +307,9 @@
 2026-12-22T04:35:24Z lane2 birmingham-garretts-green-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T04:37:37Z lane2 birmingham-garretts-green-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T04:39:01Z lane1 grantham-somerby-4 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:43:32Z lane2 birmingham-garretts-green-1 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:44:19Z lane1 birmingham-garretts-green-1 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:44:22Z lane1 birmingham-garretts-green-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:44:37Z lane1 birmingham-garretts-green-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:46:46Z lane3 grantham-somerby-4 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T04:46:46Z done grantham-somerby-4 5/6 clean
