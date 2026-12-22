@@ -71,7 +71,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 63 | Doncaster | 0 | 0 | 7865 | |
 | 64 | Edinburgh (Musselburgh) | 0 | 0 | 7800 | |
 | 65 | Borehamwood (London) | 0 | 0 | 7798 | |
-| 66 | Worthing | 0 | 0 | 7766 | |
+| 66 | Worthing | 0 | 0 | 7766 | built: route 1 (`worthing-1`), drive 6 of 6 |
 | 67 | Barnsley | 0 | 0 | 7765 | |
 | 68 | Wakefield | 0 | 0 | 7650 | |
 | 69 | Chippenham | 0 | 0 | 7641 | |

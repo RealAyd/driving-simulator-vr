@@ -1741,5 +1741,15 @@
    "dunkirk-roundabout",
    "chester-gates-lights-right"
   ]
+ },
+ "worthing-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "strand-parade-roundabout",
+   "goring-road-lights",
+   "george-v-roundabout",
+   "strand-parade-return"
+  ]
  }
 }
