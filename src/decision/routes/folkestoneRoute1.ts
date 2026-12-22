@@ -72,7 +72,7 @@ export const FOLKESTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-40.5,92.1)},frame:{yaw:0,pitch:22},state:'On Trinity Road, Bouverie Road West ahead.'},
         line:{pause:{kind:'stop',at:p(-36.2,124.9)},when:{actor:'bouverie-left-car',at:p(-69.8,134.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-36.2,124.9)},when:{actor:'bouverie-left-car',at:p(-6.7,128.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-36.2,124.9)},when:{actor:'bouverie-left-car',at:p(-6.7,129.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -194,7 +194,8 @@ export const FOLKESTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(190.7,-142.5),
       starts:[{actor:'castle-hill-north-roundabout-car',at:p(190.7,-142.5),delay:0}],
       endAt:p(209.6,-236.3),
-      quiet:[{x:175,z:-232,radius:15},{x:215,z:-230,radius:12}],
+      quietUntil:p(166.9,-474.7),
+      quiet:[{x:175,z:-232,radius:15},{x:215,z:-230,radius:12},{x:357,z:-247,radius:14},{x:187,z:-475,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(177.4,-182.3)},frame:{yaw:0,pitch:22},state:'On Castle Hill Avenue, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(167.1,-213.7)},when:{actor:'castle-hill-north-roundabout-car',at:p(192.0,-227.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

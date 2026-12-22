@@ -20,8 +20,8 @@ right on to Garvock Bank and Garvock Hill to the centre.
 |---|---|---|---|---|
 | 1 | Mini-roundabout, ahead: Garvock Hill at the Scotland Drive mini-roundabout, ahead | A white car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go | 56.07521, -3.42946 |
 | 2 | Mini-roundabout, ahead: Garvock Hill at the Old Kirk Road mini-roundabout, ahead | A blue car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go | 56.07416, -3.43382 |
-| 3 | Pulling up on the left: Garvock Hill, on the straight | A cyclist behind | Mirrors, place, signal left; Park, cancel the signal | 56.07374, -3.43769 |
-| 4 | Moving off: Garvock Hill, from the kerb | The cyclist coming past | All-round checks, wait; again, go | 56.07370, -3.43809 |
+| 3 | Pulling up on the left: Garvock Hill, on the straight | A cyclist behind | Mirrors, place, signal left; Park, cancel the signal | 56.07375, -3.43782 |
+| 4 | Moving off: Garvock Hill, from the kerb | The cyclist coming past | All-round checks, wait; again, go | 56.07368, -3.43821 |
 | 5 | Mini-roundabout, right turn: Garvock Hill at the Appin Crescent mini-roundabout, right on to Appin Crescent | A black car coming round from the right | Mirrors, signal right; look right, give way; look right again, go | 56.07390, -3.44511 |
 | 6 | Pedestrian crossing: Halbeath Road, the signal crossing by Scobie Place | Red lights, a pedestrian crossing | Interior mirror, slow and stop; look both ways, go | 56.07663, -3.43569 |
 | 7 | Traffic lights, right turn: Halbeath Road, right at the lights on to Halbeath Drive | Red lights, then green | Mirrors, signal right; stop at the line; look right and left, go | 56.07823, -3.42327 |
@@ -51,9 +51,13 @@ mini-roundabout (2); Appin Crescent at Garvock Hill mini-roundabout (5); Halbeat
 
 `ROUTES=dunfermline-vine-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
+
 Fixed on the way: the pull-up moved clear of the parked cars on Garvock Hill; the car's line moved 0.6 m out at the
 turn into the centre, where a wheel touched the pavement; the route ends in the way in, short of the car park's
 one-way loop, which is too tight for the car. The camera at the give way lines is turned further right than on earlier
 routes, so the car waited for is in the picture. At the first two mini-roundabouts it looks ahead, where the car comes
-from. After review: the car stops 0.4 m from the kerb on Garvock Hill (it was 0.8 m), and the car at the Old Kirk Road
-mini-roundabout is met closer in, 3 s away rather than 4.
+from. After review: the car stops 0.3 m from the kerb on Garvock Hill (it was 0.8 m), 8 m further on, clear of where
+the app parks its cars (practising the move-off alone, the car stood against one and could not move), and the car at
+the Old Kirk Road mini-roundabout is met closer in, 3 s away rather than 4.

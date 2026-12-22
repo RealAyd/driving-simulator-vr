@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'cousland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-59.5,607.9)},when:{actor:'cousland-mini-car',at:p(-96.6,642.8)},frame:{yaw:-75,pitch:26,shift:0},
+  'cousland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-59.5,607.9)},when:{actor:'cousland-mini-car',at:p(-89.0,635.9)},frame:{yaw:-50,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'cousland-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-121.5,674.9)},lights:'red',panel:'right',when:{actor:'cousland-crossing-pedestrian',at:p(-149.5,706.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Cousland Road, the crossing just ahead.'}},
@@ -114,7 +114,7 @@ export const LIVINGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-65,z:616,radius:16},{x:-101,z:647,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-45.6,578.0)},frame:{yaw:0,pitch:22},state:'On Grange Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-59.5,607.9)},when:{actor:'cousland-mini-car',at:p(-96.6,642.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-59.5,607.9)},when:{actor:'cousland-mini-car',at:p(-89.0,635.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-59.5,607.9)},when:{actor:'cousland-mini-car',at:p(-52.6,621.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -238,7 +238,7 @@ export const LIVINGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-922.3,189.3),
       starts:[{actor:'houstoun-west-roundabout-car',at:p(-922.3,189.3),delay:0}],
       endAt:p(-971.1,127.0),
-      quiet:[{x:-998,z:155,radius:21},{x:-961,z:128,radius:12}],
+      quiet:[{x:-998,z:155,radius:18},{x:-961,z:128,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-945.5,180.9)},frame:{yaw:0,pitch:22},state:'On the slip road from Livingston Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-975.8,169.1)},when:{actor:'houstoun-west-roundabout-car',at:p(-976.0,141.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

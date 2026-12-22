@@ -1,6 +1,6 @@
 # Dorchester decision route
 
-**Evidence weak: 50% of the route is on traced roads** (49.7% before rounding; the bar is 50%; under 60% is said
+**Evidence weak: 50% of the route is on traced roads** (49.9% before rounding; the bar is 50%; under 60% is said
 here).
 
 One "Decisions only" practice route (the build-all order, row 137) from the Dorchester test centre, 66 Peverell Avenue
@@ -54,6 +54,9 @@ Peverell Avenue East (6).
 ### Drive
 
 `ROUTES=dorchester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
+
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
 
 Fixed on the way: a quiet circle where Marie Road meets Damers Road opposite Gloucester Road (both traffic patterns
 had a car waiting there touch the car turning right). The camera at the give way lines is turned further right than on

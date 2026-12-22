@@ -51,6 +51,9 @@ roundabouts are on Burghmuir Road, which the traces' page does not name.
 
 `ROUTES=stirling-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
+
 Fixed on the way: this loop replaces the first one, by Burghmuir Road, which had only 43% on traced roads. The stop at
 the end of Upper Craigs moved back 10 m, before Wellgreen; a quiet circle where Berkeley Street meets Williamfield
 Avenue; the car's line moved 0.5 m out at the turn into Upper Craigs, where a wheel touched the pavement. The known

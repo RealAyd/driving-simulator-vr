@@ -47,7 +47,11 @@ loop turns right all the way round.
 
 `ROUTES=wrexham-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
+
 Fixed on the way: the car's line moved 0.6 m away from the outer kerb leaving the Croesnewydd Road roundabout, where a
 wheel touched the pavement (1 m touched the splitter bollard); a quiet circle where Llys David Lord meets Villiers
 Street (with Skip ahead, a car waiting there touched the car turning). The camera at the give way lines is turned
-further right than on earlier routes, so the car waited for is in the picture.
+further right than on earlier routes, so the car waited for is in the picture. After review: the car at the end of
+Villiers Street is met closer in, and the camera there no longer looks into a wall.

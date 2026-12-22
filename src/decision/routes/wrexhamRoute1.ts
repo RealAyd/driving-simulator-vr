@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'croesnewydd-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(604.9,228.8)},lights:'red',panel:'right',when:{actor:'croesnewydd-crossing-pedestrian',at:p(644.8,242.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Croesnewydd Road, the crossing just ahead.'}},
-  'bradley-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(925.8,544.5)},frame:{yaw:-75,pitch:26,shift:0},
+  'bradley-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(928.7,529.9)},frame:{yaw:-50,pitch:26,shift:0},
     state:'At the end of Villiers Street, at the edge of Bradley Road.'}},
   'centenary-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(551.3,624.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ruthin Road. They are red.'}},
@@ -194,7 +194,7 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:941,z:491,radius:20},{x:925,z:549,radius:14},{x:833,z:473,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(900.6,482.6)},frame:{yaw:0,pitch:22},state:'On Villiers Street, Bradley Road ahead.'},
-        line:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(925.8,544.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(928.7,529.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(940.1,480.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

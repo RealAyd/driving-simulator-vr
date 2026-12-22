@@ -52,7 +52,11 @@ Marlow Hill lights (8).
 
 `ROUTES=high-wycombe-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
+
 Fixed on the way: the last challenge moved from the School Close lights to the Marlow Hill lights before them (88 m
 apart, the first set changed to red under the car as the second was held for the challenge). The camera at the give
 way lines is turned further right than on earlier routes, so the car waited for is in the picture. After review: the
 car now pulls in to 0.4 m from the kerb on Marlow Road (it has three lanes there, and the car had stopped 1.8 m out).
+A small quiet circle on Cressex Road, where cars met between parked ones.

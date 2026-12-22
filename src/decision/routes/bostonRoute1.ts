@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {LIQUORPOND_ROUNDABOUT_CAR,LONDON_CYCLIST,LONDON_ROAD_ROUNDABOUT_CAR,MARKET_ZEBRA_PEDESTRIAN,SPALDING_CROSSING_PEDESTRIAN,SPALDING_LEFT_CAR} from './bostonRoute1Paths';
+import {LIQUORPOND_ROUNDABOUT_CAR,HIGH_STREET_CYCLIST,LONDON_ROAD_ROUNDABOUT_CAR,MARKET_ZEBRA_PEDESTRIAN,SPALDING_CROSSING_PEDESTRIAN,SPALDING_LEFT_CAR} from './bostonRoute1Paths';
 
 /**
- * Boston, Spalding Road, West Street and London Road: eight challenges on a loop from the test centre on Redstone Road: left out of Redstone Road on to Spalding Road, left at the Liquorpond Street roundabout, the Queen Street lights, the Market Place zebra crossing, pulling up and moving off on London Road, right at the London Road roundabout, and the Spalding Road signal crossing. Chosen from the map and the published evidence (content/packs/boston/ROUTES.md).
+ * Boston, Spalding Road, West Street and London Road: eight challenges on a loop from the test centre on Redstone Road: left out of Redstone Road on to Spalding Road, left at the Liquorpond Street roundabout, the Queen Street lights, the Market Place zebra crossing, pulling up and moving off on High Street, right at the London Road roundabout, and the Spalding Road signal crossing. Chosen from the map and the published evidence (content/packs/boston/ROUTES.md).
  * Scene boston-route-1 (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -49,12 +49,12 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Boston, Spalding Road, West Street and London Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-45,z:93.8,headingDeg:205},
   through:pts([[-65.7,140.8],[17.3,188],[59.9,278.8],[100.5,280.6],[102.1,192.6],[90.7,50.1],[66,-90.7],[83.1,-242.9],[128.8,-335.4],[152.2,-380],[154.7,-431],[131.3,-459],[73.1,-491.3],[-9.1,-559.9],[-53.5,-631.3],[-47.3,-678.6],[-0.7,-659.8],[53.1,-650.6],[143,-661.4],[268.3,-669.7],[356.2,-678.2],[382.1,-721],[393.7,-756.3],[447.6,-780.2],[479.6,-697.5],[471.8,-622],[472.7,-569.4],[419.8,-478.4],[384,-464.6],[359.5,-449.3],[358.3,-333.7],[348.1,-173.4],[287.6,-42.9],[259.6,78.3],[250.7,203.2],[281.7,343.1],[263.6,440.9],[238.6,492.6],[208.3,514.5],[177,491],[155.6,407.5],[133.7,343.2],[97,290],[40,273],[-67,160],[-50,106]]),
-  shifts:[{from:p(296.8,-59.2),to:p(286.0,-36.7),left:0.6}],
+  shifts:[{from:p(318.6,-102.9),to:p(317.3,-100.2),left:0.8}],
   actors:[
     {id:'spalding-left-car',name:'white car',colour:'#e5e7eb',speed:12,path:pts(SPALDING_LEFT_CAR)},
     {id:'liquorpond-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(LIQUORPOND_ROUNDABOUT_CAR)},
     {id:'market-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MARKET_ZEBRA_PEDESTRIAN)},
-    {id:'london-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(LONDON_CYCLIST)},
+    {id:'high-street-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(HIGH_STREET_CYCLIST)},
     {id:'london-road-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(LONDON_ROAD_ROUNDABOUT_CAR)},
     {id:'spalding-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SPALDING_CROSSING_PEDESTRIAN)}
   ],
@@ -308,19 +308,19 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'london-pull-up',
+      id:'high-street-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'London Road, on the straight',
+      where:'High Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(328.0,-127.3),
-      starts:[{actor:'london-cyclist',at:p(328.0,-127.3),delay:0}],
-      endAt:p(286.5,-36.5),
+      instructAt:p(351.1,-184.5),
+      starts:[{actor:'high-street-cyclist',at:p(351.1,-184.5),delay:0}],
+      endAt:p(318.5,-100.8),
       selfCancel:false,
-      quiet:[{x:293,z:-51,radius:40}],
+      quiet:[{x:325,z:-116,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(297.2,-59.0)},frame:{yaw:-15,pitch:28},state:'On London Road.'},
-        stopped:{pause:{kind:'stop',at:p(286.5,-36.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(328.0,-123.9)},frame:{yaw:-15,pitch:28},state:'On High Street.'},
+        stopped:{pause:{kind:'stop',at:p(318.5,-100.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -364,18 +364,18 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'london-move-off',
+      id:'high-street-move-off',
       turn:'right',
       title:'Moving off',
-      where:'London Road, from the kerb',
+      where:'High Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(286.5,-36.5),
-      starts:[{actor:'london-cyclist',at:p(286.5,-36.5),delay:0}],
-      endAt:p(273.3,-4.0),
-      quiet:[{x:293,z:-51,radius:46}],
+      instructAt:p(318.5,-100.8),
+      starts:[{actor:'high-street-cyclist',at:p(318.5,-100.8),delay:0}],
+      endAt:p(300.9,-70.6),
+      quiet:[{x:325,z:-116,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(286.5,-36.5)},when:{actor:'london-cyclist',at:p(292.7,-52.2)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(286.5,-36.5)},when:{actor:'london-cyclist',at:p(274.1,-6.2)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(318.5,-100.8)},when:{actor:'high-street-cyclist',at:p(323.7,-116.5)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(318.5,-100.8)},when:{actor:'high-street-cyclist',at:p(302.2,-73.1)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {
@@ -421,7 +421,7 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(281.9,364.4),
       starts:[{actor:'london-road-roundabout-car',at:p(281.9,364.4),delay:0}],
       endAt:p(175.4,489.1),
-      quiet:[{x:185,z:522,radius:19},{x:182,z:481,radius:12}],
+      quiet:[{x:262,z:456,radius:18},{x:185,z:522,radius:19},{x:182,z:481,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(231.6,497.7)},frame:{yaw:0,pitch:22},state:'On London Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(205.0,516.9)},when:{actor:'london-road-roundabout-car',at:p(188.7,493.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

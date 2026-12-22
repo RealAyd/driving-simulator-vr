@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting on Damers Road to turn right into Windsor Road.'}},
   'bridport-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1455.7,-2.5)},when:{actor:'bridport-right-car',at:p(1512.8,-25.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Gloucester Road, at the edge of Bridport Road.'}},
-  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1027.6,-33.8)},frame:{yaw:-75,pitch:26,shift:0},
+  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1027.3,-33.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Wessex Road, at the edge of Whitfield Road.'}},
   'middle-farm-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(871.2,99.7)},when:{actor:'middle-farm-roundabout-car',at:p(849.4,57.3)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}}
@@ -253,7 +253,7 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(1467.0,61.5),
       starts:[{actor:'bridport-right-car',at:p(1467.0,61.5),delay:0}],
       endAt:p(1480.2,-18.7),
-      quiet:[{x:1454,z:-11,radius:20},{x:1517,z:-28,radius:14},{x:1470,z:120,radius:22}],
+      quiet:[{x:1454,z:-11,radius:20},{x:1517,z:-28,radius:14},{x:1470,z:120,radius:22},{x:1490,z:-85,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(1461.5,30.0)},frame:{yaw:0,pitch:22},state:'On Gloucester Road, Bridport Road ahead.'},
         line:{pause:{kind:'stop',at:p(1455.7,-2.5)},when:{actor:'bridport-right-car',at:p(1512.8,-25.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -320,8 +320,8 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:1033,z:-1,radius:20},{x:1027,z:-39,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(1070.5,-4.6)},frame:{yaw:0,pitch:22},state:'On Wessex Road, Whitfield Road ahead.'},
-        line:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1027.6,-33.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1035.7,28.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1027.3,-33.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1034.7,28.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

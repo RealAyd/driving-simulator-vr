@@ -309,7 +309,7 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-46.4,-290.4),
       starts:[{actor:'marlow-mini-car',at:p(-46.4,-290.4),delay:0}],
       endAt:p(171.4,-267.3),
-      quiet:[{x:159,z:-247,radius:16},{x:154,z:-218,radius:14}],
+      quiet:[{x:36,z:-275,radius:10},{x:159,z:-247,radius:16},{x:154,z:-218,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(119.5,-260.6)},frame:{yaw:0,pitch:22},state:'On Cressex Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(151.3,-252.4)},when:{actor:'marlow-mini-car',at:p(156.5,-223.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

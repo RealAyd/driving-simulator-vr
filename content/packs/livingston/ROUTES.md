@@ -49,8 +49,11 @@ Road and Grange Road lights (8).
 
 `ROUTES=livingston-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
+
 Fixed on the way: the roundabouts' quiet circles drawn inside the ring, clear of the entry lines (a car waiting at one
 counted as in the junction in hand); the car's line moved 0.6 m at the turn into the centre, where a wheel touched the
 pavement. The camera at the give way lines is turned further right than on earlier routes, so the car waited for is in
 the picture. After review: the mini-roundabout is asked as ahead, not a right turn (the way out is about 20 degrees
-off straight on, and the only other exit is on the left).
+off straight on, and the only other exit is on the left), and its car is met closer in, under 3 s away.

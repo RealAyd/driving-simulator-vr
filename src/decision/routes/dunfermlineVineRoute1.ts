@@ -49,7 +49,7 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   briefing:'Dunfermline (Vine), Garvock Hill and Halbeath Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:22.7,z:49.8,headingDeg:248},
   through:pts([[-6.9,62.5],[-53.3,74.6],[-134.5,65.3],[-261.4,102.6],[-394.9,165.4],[-552.4,207.8],[-717.1,239.5],[-882.4,266.3],[-1049.3,255.4],[-1150.9,226.4],[-1151.6,201.6],[-1074.7,146.7],[-937.8,95.8],[-803.7,37.7],[-674.5,-31],[-544.6,-98.3],[-406.9,-144.9],[-263.4,-173.3],[-119.8,-201.5],[19.6,-229.5],[160.4,-257.2],[235.4,-199.8],[237.6,-62],[169.9,24.3],[150,27],[60,33],[36,9]]),
-  shifts:[{from:p(53.8,34.4),to:p(41.8,28.4),left:0.6},{from:p(-701.6,237.7),to:p(-726.2,242.1),left:0.9}],
+  shifts:[{from:p(53.8,34.4),to:p(41.8,28.4),left:0.6},{from:p(-732.0,242.5),to:p(-734.9,243.3),left:1.5}],
   actors:[
     {id:'scotland-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SCOTLAND_MINI_CAR)},
     {id:'old-kirk-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(OLD_KIRK_MINI_CAR)},
@@ -194,13 +194,13 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       where:'Garvock Hill, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-679.1,233.1),
-      starts:[{actor:'garvock-cyclist',at:p(-679.1,233.1),delay:0}],
-      endAt:p(-726.1,243.0),
+      starts:[{actor:'garvock-cyclist',at:p(-679.3,232.2),delay:0}],
+      endAt:p(-733.5,244.5),
       selfCancel:false,
-      quiet:[{x:-710,z:240,radius:40}],
+      quiet:[{x:-718,z:239,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-701.5,238.2)},frame:{yaw:-15,pitch:28},state:'On Garvock Hill.'},
-        stopped:{pause:{kind:'stop',at:p(-726.1,243.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-709.6,237.4)},frame:{yaw:-15,pitch:28},state:'On Garvock Hill.'},
+        stopped:{pause:{kind:'stop',at:p(-733.5,244.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -249,13 +249,13 @@ export const DUNFERMLINE_VINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Moving off',
       where:'Garvock Hill, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-726.1,243.0),
-      starts:[{actor:'garvock-cyclist',at:p(-726.1,243.0),delay:0}],
-      endAt:p(-760.7,247.6),
-      quiet:[{x:-710,z:240,radius:46}],
+      instructAt:p(-733.5,244.5),
+      starts:[{actor:'garvock-cyclist',at:p(-733.5,244.5),delay:0}],
+      endAt:p(-768.0,250.2),
+      quiet:[{x:-718,z:239,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(-726.1,243.0)},when:{actor:'garvock-cyclist',at:p(-709.4,238.8)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-726.1,243.0)},when:{actor:'garvock-cyclist',at:p(-758.4,247.1)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(-733.5,244.5)},when:{actor:'garvock-cyclist',at:p(-718.0,238.3)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(-733.5,244.5)},when:{actor:'garvock-cyclist',at:p(-765.3,248.5)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {

@@ -49,6 +49,9 @@ Beachborough Road lights (5); Shorncliffe Road at Earls Avenue (8).
 
 `ROUTES=folkestone-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
+
 Fixed on the way: the car's line moved 0.6 m at the entry to the first roundabout, where a wheel touched the pavement;
 the roundabouts' quiet circles drawn inside the ring; at the Beachborough Road lights the decision is taken a little
 nearer the line and the quiet circle is smaller (in traffic pattern 14 a car just ahead, turning left as well, was

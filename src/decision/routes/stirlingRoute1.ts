@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'clifford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1.4,164.0)},when:{actor:'clifford-mini-car',at:p(-12.8,195.0)},frame:{yaw:-75,pitch:26,shift:0},
+  'clifford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1.4,164.0)},when:{actor:'clifford-mini-car',at:p(-12.8,195.0)},frame:{yaw:-50,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'lennox-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-47.7,607.4)},when:{actor:'lennox-right-car',at:p(-36.6,659.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Randolph Terrace to turn right into Lennox Avenue.'}},
@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on St Ninians Road. They are red.'}},
   'wellgreen-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(101.8,-480.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on St Ninians Road. They are red.'}},
-  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(294.2,-503.7)},frame:{yaw:-75,pitch:26,shift:0},
+  'wellgreen-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(325.9,-561.1)},when:{actor:'wellgreen-right-car',at:p(294.2,-503.7)},frame:{yaw:-90,pitch:26,shift:0},
     state:'At the end of Upper Craigs, at the edge of Wellgreen.'}}
 };
 
