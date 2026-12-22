@@ -1,0 +1,188 @@
+{
+ "centre": "York",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.98883,
+  "lon": -1.0489
+ },
+ "address_checked": "2026-12-22",
+ "address": "York Driving Test Centre, Arabesque House (Unit 2), Monks Cross Drive, Huntington, York YO32 9GW",
+ "address_note": "Settled at Monks Cross. DVSA's position (content/centres/test-centres.json, YO32 9GW, 7,121 tests) is by Monks Cross Drive; routepov.com gives Arabesque House (Unit 2), Monks Cross Drive, Huntington, and the traces read start and end there (53.98917, -1.04906). gov.uk's centre finder could not be opened from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/york-gb (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/york-gb",
+   "published": "routes last updated 30 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Jockey Lane",
+    "Monks Cross Drive",
+    "Malton Road",
+    "New Lane",
+    "Ring Road",
+    "Huntington Road",
+    "Monks Cross Link",
+    "Heworth Green"
+   ],
+   "note": "27 GPS traces of real tests, all starting and ending at Arabesque House, Monks Cross Drive. Roads used most: Jockey Lane and Monks Cross Drive 27 of 27, Malton Road 23, New Lane 20, Ring Road 18, Huntington Road and Monks Cross Link 15, Heworth Green 12."
+  }
+ ],
+ "places": [
+  {
+   "name": "Monks Cross Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.98778,
+    "lon": -1.04823
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 27 traces."
+  },
+  {
+   "name": "Jockey Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.9864,
+    "lon": -1.05331
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 27 traces."
+  },
+  {
+   "name": "New Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.98221,
+    "lon": -1.05898
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 27 traces."
+  },
+  {
+   "name": "Malton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.97844,
+    "lon": -1.05127
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 27 traces."
+  },
+  {
+   "name": "Monks Cross Link",
+   "kind": "road",
+   "map": {
+    "lat": 53.994,
+    "lon": -1.0422
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 27 traces."
+  },
+  {
+   "name": "Huntington Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.993,
+    "lon": -1.064
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 27 traces."
+  },
+  {
+   "name": "Jockey Lane roundabout (Monks Cross Drive, Jockey Lane)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.98573,
+    "lon": -1.04701
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet here."
+  },
+  {
+   "name": "New Lane mini-roundabout (Jockey Lane, New Lane)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.98628,
+    "lon": -1.05904
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "New Lane at Malton Road (traffic lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.9774,
+    "lon": -1.05372
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Malton Road roundabout (Malton Road, Jockey Lane)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.98024,
+    "lon": -1.04852
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Monks Cross Drive roundabout by the test centre",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.98903,
+    "lon": -1.04777
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the test centre's way out joins Monks Cross Drive here; on every trace."
+  }
+ ],
+ "unmatched": [
+  "Ring Road",
+  "Heworth Green"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 27 recorded traces) and 5 junctions on them (our reading). Nothing confirmed. A loop on Monks Cross Drive, Jockey Lane, New Lane and Malton Road meets the overlap rule."
+}

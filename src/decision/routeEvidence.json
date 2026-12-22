@@ -1734,5 +1734,16 @@
    "cheetham-hill-lights",
    "waterloo-pedestrian"
   ]
+ },
+ "york-1": {
+  "share": 0.92,
+  "known": 5,
+  "challenges": [
+   "jockey-roundabout",
+   "new-lane-mini",
+   "malton-lights",
+   "malton-roundabout",
+   "monks-cross-crossing"
+  ]
  }
 }
