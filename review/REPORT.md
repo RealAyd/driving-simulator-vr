@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-16 routes, 254 rows (one per challenge stage): **OK 220, Minor 27, Wrong 7**. Read-only: no route, scene or engine code was changed.
-16 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 11 are particular to a route.
+17 routes, 270 rows (one per challenge stage): **OK 234, Minor 28, Wrong 8**. Read-only: no route, scene or engine code was changed.
+17 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 11 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -46,7 +46,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
 | `claude/build-seven-challenges` | borehamwood-london-1 | yes | 13 | 1 | 0 |
 | `claude/build-seven-challenges` | chorley-1 | yes | 12 | 3 | 1 |
-| **Total** | 16 routes | | 220 | 27 | 7 |
+| `claude/build-seven-challenges` | eastbourne-1 | yes | 14 | 1 | 1 |
+| **Total** | 17 routes | | 234 | 28 | 8 |
 
 ## Every Wrong item
 
@@ -57,6 +58,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **high-wycombe-1**, marlow-pull-up/approach (src/decision/routes/highWycombeRoute1.ts:366): Stops 1.8 m from the kerb (3 lanes of 3.2 m, car 2.1 m left of the middle) while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Pull in to within 45 cm.
 - **livingston-1**, cousland-mini/approach (src/decision/routes/livingstonRoute1.ts:107): Not a right turn. From Grange Road, Cousland Road's far arm is 24 deg off straight on (181 deg round, second exit); the only turn is the arm to the left. "Turn right" and a required right signal are wrong: say second exit or follow the road ahead, no signal (HC 186).
 - **chorley-1**, lyons-pull-up/approach (src/decision/routes/chorleyRoute1.ts:379): Stops 8.2 m past the middle of Gordon Street (left), 3 m from its mouth to the back of the car: inside HC 243's 10 m, though the answer says "clear of the junctions".
+- **eastbourne-1**, royal-parade-pull-up/approach (src/decision/routes/eastbourneRoute1.ts:186): Stops at the mouth of Channel View Road, opposite it (the junction is 3.4 m behind the car's middle, on the right). HC 243: not opposite or within 10 m of a junction.
 
 ## Evidence share
 
