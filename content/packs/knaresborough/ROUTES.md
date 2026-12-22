@@ -94,14 +94,14 @@ spacing met. Passes. Not on this route (route 2 has them): mini-roundabout, emer
 December 2026). With background traffic: pattern 4, closest traffic 1.05 m, longest stand 14.5 s; pattern 14, closest
 traffic 1.18 m, longest stand 14.5 s.
 
-## Route 2: the town centre and Chain Lane (scene `knaresborough-route-2`, 5.9 km)
+## Route 2: the town centre and Chain Lane (scene `knaresborough-route-2`, 6.5 km)
 
 West into the town and back: out of the car park, left down Grimbald Crag Close, right on to Grimbald Crag Way, Wetherby
 Road north over Grimbald Bridge (no lights going north in the scene) to the York Road lights (left), York Road and York
 Place through the King James Road lights, right at the High Street lights, High Street to Bond End (the second exit at the
 mini-roundabout), Boroughbridge Road, right into Stockwell Road, Stockwell Lane east to the Chain Lane mini-roundabouts,
-Chain Lane south (pulling up and moving off), straight over the York Road lights into Wetherby Road, back over Grimbald
-Bridge (at its lights), Grimbald Crag Way, Grimbald Crag Close and into the test centre.
+Chain Lane south (pulling up and moving off), left on to York Road, right into Manse Lane, back on to Wetherby Road over
+Grimbald Bridge (at its lights), Grimbald Crag Way, Grimbald Crag Close and into the test centre.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
@@ -122,13 +122,13 @@ left.
 and the car park's way out, where challenge 1's instruction is given (1). In substance 2: challenge 1 itself is at the end
 of Grimbald Crag Close, 400 m on.
 
-**Overlap**: 62% of 5.9 km on confirmed or likely roads (Wetherby Road 1.66 km, High Street 0.57 km, Grimbald Crag Close
-0.50 km, York Road 0.43 km, York Place, Grimbald Crag Way). Not named by any source: Chain Lane (0.67 km), Stockwell Road
-(0.54 km), Stockwell Lane (0.52 km), Boroughbridge Road (0.29 km).
+**Overlap**: 58% of 6.5 km on confirmed or likely roads (Wetherby Road 1.40 km, York Road 0.87 km, High Street 0.57 km,
+Grimbald Crag Close 0.50 km, York Place, Grimbald Crag Way). Not named by any source: Chain Lane (0.67 km), Stockwell Road
+(0.54 km), Stockwell Lane (0.52 km), Manse Lane (0.44 km), Boroughbridge Road (0.29 km).
 
 ### Checker
 
-`node tools/centres/check_route.mjs knaresborough-2`: 5.9 km, 62% on confirmed or likely roads, 3 of 8 at known junctions,
+`node tools/centres/check_route.mjs knaresborough-2`: 6.5 km, 58% on confirmed or likely roads, 3 of 8 at known junctions,
 spacing met. Passes. Not on this route (route 1 has them): roundabout, emerging left.
 
 ### Choices
@@ -137,7 +137,8 @@ spacing met. Passes. Not on this route (route 1 has them): roundabout, emerging 
   then back by Stockwell Lane and Chain Lane, the way that does not repeat High Street.
 - **Shared with route 1**: Grimbald Crag Close, Grimbald Crag Way, Wetherby Road and the York Road lights. The decisions
   there differ: route 1 turns left out of the car park and left from York Road into Wetherby Road; route 2 turns right out
-  of the Close and left from Wetherby Road on to York Road, and goes straight over from Chain Lane on the way back (driven).
+  of the Close and left from Wetherby Road on to York Road, and turns left from Chain Lane on the way back (driven).
+  Not into Wetherby Road there: from Chain Lane that is a turn back on itself, tighter than a car can make.
   Grimbald Bridge's lights are route 1's challenge only.
 - **The High Street lights** (right on to High Street) are 280 m after the King James Road lights: driven. **The High
   Street and Boroughbridge Road signal crossings** are driven too: too close to the mini-roundabout and the right turn.
@@ -149,6 +150,6 @@ spacing met. Passes. Not on this route (route 1 has them): roundabout, emerging 
 
 ### Drives
 
-`CENTRE=knaresborough ROUTES=knaresborough-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed (13
+`CENTRE=knaresborough ROUTES=knaresborough-2 npx vitest run tests/unit/decisionDrive.centre.test.ts`: 6 of 6 passed (22
 December 2026). With background traffic: pattern 4, closest traffic 0.88 m, longest stand 45.1 s; pattern 14, closest
 traffic 0.91 m, longest stand 45.1 s.

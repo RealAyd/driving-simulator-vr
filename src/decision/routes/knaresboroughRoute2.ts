@@ -60,7 +60,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   // Road lights, York Road and York Place west to the High Street lights, High Street to Bond End, Boroughbridge Road,
   // Stockwell Road, Stockwell Lane east to the Chain Lane mini-roundabouts, Chain Lane south, straight over the York
   // Road lights into Wetherby Road, and back by Grimbald Crag Way and Grimbald Crag Close into the car park.
-  through:pts([[742,650],[575.3,748.9],[250.3,207.9],[-391,1],[-684,-230],[-826,-613],[-721,-701],[-493,-422],[-356,-416],[-184,-482],[10,-563],[62,-528],[88,-230],[309.3,272.9],[633,754],[742,650],[863.3,573.9]]),
+  through:pts([[742,650],[575.3,748.9],[250.3,207.9],[-391,1],[-684,-230],[-826,-613],[-721,-701],[-493,-422],[-356,-416],[-184,-482],[10,-563],[62,-528],[88,-230],[400,99.5],[571,198],[309.3,272.9],[633,754],[742,650],[863.3,573.9]]),
   // Pulled in to the kerb on Chain Lane (King's Road 40 m behind, Manor Drive 50 m ahead, and room for the cyclist to pass).
   // (And wide of the kerb's corner turning out of the car park, and of the street name sign between the Chain Lane
   // mini-roundabouts.)
