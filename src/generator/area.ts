@@ -1,4 +1,4 @@
-import {parseLocation,parseScenario,type Block,type CountryId,type Location,type Scenario} from '../contracts';
+import {countryConfig,countryOf,parseLocation,parseScenario,type Block,type CountryId,type Location,type Scenario} from '../contracts';
 import {buildCentre,centreBbox} from './buildCentre.js';
 import {versioned} from '../assets/versioned';
 
@@ -135,7 +135,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   const mockTest=parseScenario({
     schemaVersion:1,id:`${id}-mock-test`,locationId:id,
     title:`${request.label} (mock test)`,
-    learningObjective:'A mock driving test: follow the examiner\'s directions for 5, 10 or 15 minutes (the level chosen on the home screen), driving as you would on test. Every fault is marked, as on the DVSA marking sheet; the result comes at the end.',
+    learningObjective:`A mock driving test: follow the examiner's directions for 5, 10 or 15 minutes (the level chosen on the home screen), driving as you would on test. Every fault is marked, as on the ${countryConfig(countryOf(location)).wording.authority} marking sheet; the result comes at the end.`,
     briefing:`${request.label}: mock test\n\nThe examiner will ask you to follow the road ahead unless traffic signs direct you otherwise, and give you directions in good time: listen for them (they are shown on screen too; Task repeats the last one).\n\nCheck your mirrors and signal for every turn, keep to the speed limit and keep left. If you go a different way, that is fine: the examiner gives new directions. At the end you will be asked to pull up on the left.\n\nMarking: driving, serious and dangerous faults under the marking sheet's headings; up to 15 driving faults and no serious or dangerous fault is a pass. Nothing stops the test early: a collision is marked as a dangerous fault and you carry on (select reverse to back away if you need to). The report comes at the end.\n\nBuilt from OpenStreetMap data; not an official test route. Draft marking, not reviewed by an examiner.`,
     rubricId:'mock-test',
     controllerDriving:{assistedSpeedMph:25,accelerationLimit:1.5},

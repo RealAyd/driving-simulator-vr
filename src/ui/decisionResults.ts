@@ -1,6 +1,7 @@
 import {actionLabel} from '../decision/actions';
 import type {DecisionReport} from '../decision/report';
 import {challengeEvidence} from '../decision/evidence';
+import {countryConfig,countryOf} from '../contracts';
 import {DECISION_ROUTES} from '../decision/routes';
 
 const LEVEL:Record<string,string>={minor:'Minor',serious:'Serious',dangerous:'Dangerous',feedback:'Note'};
@@ -20,7 +21,8 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,className?
 export function renderDecisionResults(target:HTMLElement,report:DecisionReport,practise:(index:number)=>void):void{
   target.replaceChildren();
   target.hidden=false;
-  target.append(el('p','The app\'s assessment of your decisions, not a DVSA result.','decision-disclaimer'));
+  const authority=countryConfig(countryOf(DECISION_ROUTES.find(r=>r.id===report.route))).wording.authority;
+  target.append(el('p',`The app's assessment of your decisions, not a ${authority} result.`,'decision-disclaimer'));
   for(const c of report.challenges){
     const card=el('section',undefined,`decision-result worst-${c.worst??'none'}`);
     const head=el('div',undefined,'decision-result-head');
