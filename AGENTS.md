@@ -13,6 +13,7 @@ Exception, the owner's decision: the home screen keeps its line ("Learn Faster /
 
 - `sim/index.html`: every screen and the HUD. `src/app/main.ts` wires them.
 - `src/`: the simulator (Babylon.js 9, TypeScript). `src/access/` is sign-in, sessions and the free try.
+- `src/i18n/`: languages (English, Hindi, Urdu, Punjabi, French). How to add or change text: `src/i18n/README.md`.
 - `server/`: the accounts, payments and support service (Node 22). See `server/README.md`.
 - `public/`: static pages (`admin.html`, `support.html`, `legal/`) and assets.
 - `tests/unit/` (vitest), `tests/browser/` (Playwright), `server/test/`.

@@ -69,6 +69,7 @@ const phrases:Record<string,string>={
   "No right signal":"Pas de clignotant à droite",
   "A signal for the wrong way":"Un clignotant du mauvais côté",
   "Positioning - lane discipline":"Position - tenue de voie",
+  "No signal":"Pas de clignotant",
   "Before the junction: your lane and signal.":"Avant l'intersection : votre voie et votre clignotant.",
   "Known test junction":"Intersection d'examen connue",
   "Driving to the next scenario.":"En route vers le scénario suivant.",

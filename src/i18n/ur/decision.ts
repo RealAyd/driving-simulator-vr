@@ -69,6 +69,7 @@ const phrases:Record<string,string>={
   "No right signal":"دایاں سگنل نہیں دیا",
   "A signal for the wrong way":"غلط طرف کا سگنل",
   "Positioning - lane discipline":"پوزیشن - لین کی پابندی",
+  "No signal":"سگنل نہیں",
   "Before the junction: your lane and signal.":"جنکشن سے پہلے: آپ کی لین اور سگنل۔",
   "Known test junction":"ٹیسٹ والا جنکشن",
   "Driving to the next scenario.":"اگلے سیناریو کی طرف جا رہے ہیں۔",

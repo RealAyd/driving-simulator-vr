@@ -124,24 +124,32 @@ for(const lang of Object.keys(CATALOGUES) as Lang[]){
     }
     expect(await overflow(page,'#decision-panel')).toEqual([]);
     await shot('decision');
-    // Answer it: the first choice each time (and a lane and a signal where they are asked) until it is marked.
-    for(let i=0;i<14&&await page.locator('#decision-choose,#decision-commit').first().isVisible().catch(()=>false);i++){
+    // The pause screen, then that challenge practised on its own: answered (the first choice each time, and a lane
+    // and a signal where they are asked), marked on the spot, and driven to its results.
+    await page.click('#hud-pause');
+    await expect(page.locator('#screen-paused')).toBeVisible();
+    await expect(page.locator('#resume-button')).toHaveText(ui(lang,'ui.resume'));
+    expect(await overflow(page,'#screen-paused')).toEqual([]);
+    await page.click('#resume-button');
+    await page.evaluate(`window.__drivingPractice.decisionPractise(0)`);
+    let marked=0;
+    for(let i=0;i<400&&!(await page.locator('#screen-results').isVisible());i++){
       if(await page.locator('#decision-commit').isVisible()){
         if(await page.locator('#decision-lanes').isVisible())await page.click('#decision-lanes button[data-lane=left]');
         await page.click('#decision-commit button[data-signal=left]');
         expect(await overflow(page,'#decision-panel')).toEqual([]);
         await page.click('#decision-commit-go');
-      }else if(await page.locator('#decision-choose').isVisible())await buttons.first().click();
-      await page.waitForTimeout(250);
-      if(!(await page.locator('#decision-panel').isVisible()))break;
+      }else if(await page.locator('#decision-after').isVisible()){
+        // Practice: what was marked and the right decision there, in the learner's language.
+        await expect(page.locator('#decision-feedback li.right')).toBeVisible();
+        if(lang!=='en')expect(await page.locator('#decision-feedback').textContent()).toMatch(/[^\x00-\x7F’“”]/);
+        expect(await overflow(page,'#decision-panel')).toEqual([]);
+        if(!marked++)await shot('marked');
+        await page.click('#decision-continue');
+      }else if(await page.locator('#decision-choose').isVisible()&&await buttons.first().isVisible())await buttons.first().click().catch(()=>{});
+      await page.waitForTimeout(500);
     }
-    // End the test there: the results of what was answered.
-    await page.waitForTimeout(1200);
-    await page.click('#hud-pause');
-    await expect(page.locator('#screen-paused')).toBeVisible();
-    await expect(page.locator('#resume-button')).toHaveText(ui(lang,'ui.resume'));
-    expect(await overflow(page,'#screen-paused')).toEqual([]);
-    await page.click('#end-button');
+    expect(marked).toBeGreaterThanOrEqual(1);
     await expect(page.locator('#screen-results')).toBeVisible();
     await page.setViewportSize(PORTRAIT);
     const card=page.locator('.decision-result').first();
@@ -153,7 +161,7 @@ for(const lang of Object.keys(CATALOGUES) as Lang[]){
       await expect(card.locator('.decision-where .i18n-also')).toHaveCount(1);
       await expect(card.locator('.decision-chosen li .i18n-also').first()).toBeVisible();
     }
-    await expect(card.locator('.decision-practise')).toHaveText(ui(lang,'results.practiseThis'));
+    await expect(card.locator('.decision-practise')).toHaveText(ui(lang,'results.practiseAgain'));
     expect(await overflow(page,'#screen-results')).toEqual([]);
     await card.scrollIntoViewIfNeeded();
     await shot('results');

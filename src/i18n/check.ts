@@ -18,7 +18,8 @@ export function checkCatalogue(lang:string,c:Parts):string[]{
     if(holes(english)!==holes(value))out.push(`${where}: placeholders differ (${holes(english)||'none'} / ${holes(value)||'none'})`);
     if(/[\u2014\u2013]/.test(value)&&!/[\u2013]/.test(english)||/\u2014/.test(value))out.push(`${where}: a dash (— or –); use a comma, a colon or a full stop`);
     if(OTHER[lang]?.test(value))out.push(`${where}: letters of another language's script`);
-    if(/[a-z]{4}/i.test(english)&&!SCRIPT[lang]?.test(value))out.push(`${where}: not in the language's script`);
+    // (A name kept as it is, "Highway Code", "Neutral", is the same as the English: allowed.)
+    if(/[a-z]{4}/i.test(english)&&value!==english&&!SCRIPT[lang]?.test(value))out.push(`${where}: not in the language's script`);
     if(value!==value.trim())out.push(`${where}: space at the start or end`);
   };
   for(const key of Object.keys(EN))if(!(key in c.ui))out.push(`ui: missing ${key}`);
