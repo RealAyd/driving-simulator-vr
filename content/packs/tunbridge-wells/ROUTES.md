@@ -24,7 +24,7 @@ and right on to Upper Grosvenor Road, back to the centre.
 | 1 | Pedestrian stepping out: Upper Grosvenor Road, by the centre | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 2 | Traffic lights, right turn: Upper Grosvenor Road on to Grosvenor Bridge | (lights red) | Mirrors, signal right; stop at the line; look, go on green |
 | 3 | Zebra crossing: Quarry Road | A pedestrian on the zebra | Slow, stop at the line; go once across |
-| 4 | Pull up on Norman Road | A cyclist behind | Mirrors, signal; Park, cancel signal |
+| 4 | Pull up on Norman Road, past a side road on the left | A cyclist behind | Mirrors, place (past the junction), signal; Park, cancel signal |
 | 5 | Move off | The cyclist coming past | Look all round, wait; again, go |
 | 6 | Traffic lights, ahead: Goods Station Road at Meadow Road | (lights red) | Interior mirror, stop at the line; go on green |
 | 7 | Mini-roundabout, right turn: Grosvenor Road into St John's Road | A black car from St John's Road | Mirrors, signal right; look right, give way; look right again, go |
@@ -47,7 +47,7 @@ lanes. No challenge is on the way back.
 ### Checker
 
 `node tools/centres/check_route.mjs tunbridge-wells-1`: 3.1 km; **53%** on likely roads (Upper Grosvenor Road 1012 m,
-Goods Station Road 346 m, Grosvenor Road 256 m); 2 of 8 at known junctions; spacing met (closest 301 m, the pull-up
+Goods Station Road 346 m, Grosvenor Road 256 m); 2 of 8 at known junctions; spacing met (closest 326 m, the pull-up
 and move-off pair aside). All rules met.
 
 ### Drive
