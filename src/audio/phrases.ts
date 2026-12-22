@@ -29,7 +29,8 @@ const ORD=['first','second','third','fourth','fifth'];
 const TURNS=['left','right'] as const;
 const range=(a:number,b:number,step=1)=>Array.from({length:Math.round((b-a)/step)+1},(_,i)=>+(a+i*step).toFixed(1));
 
-function directions():string[]{
+/** The examiner's directions on a free route (with each one's "Then …" repeat). */
+export function directions():string[]{
   const out:string[]=['At the traffic lights, go straight ahead.','At the junction, go straight ahead.','Bear left.','Bear right.'];
   for(const t of TURNS)out.push(`At the traffic lights, turn ${t}.`,`At the junction, turn ${t}.`,`At the end of the road, turn ${t}.`,
     ...ORD.map(o=>`Take the ${o} road on the ${t}.`),`Take the next road on the ${t}.`);
@@ -39,7 +40,8 @@ function directions():string[]{
   return [...out,...out.map(s=>`Then ${s[0]!.toLowerCase()}${s.slice(1)}`)];
 }
 
-function instructor():string[]{
+/** What the instructor says on a lesson. */
+export function instructor():string[]{
   const out=[
     'Signal left on the approach.','No signal on the approach.','Signal left after you pass the exit before ours.',
     'Signal right on the approach, then left after you pass the exit before ours.',
