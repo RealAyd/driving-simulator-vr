@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-59 routes, 942 rows (one per challenge stage): **OK 815, Minor 94, Wrong 33**. Read-only: no route, scene or engine code was changed.
-59 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 35 are particular to a route.
+60 routes, 958 rows (one per challenge stage): **OK 829, Minor 96, Wrong 33**. Read-only: no route, scene or engine code was changed.
+60 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 36 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -89,7 +89,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-76-83` | newport-gwent-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-76-83` | speke-liverpool-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-76-83` | stoke-on-trent-newcastle-under-lyme-1 | yes | 14 | 2 | 0 |
-| **Total** | 59 routes | | 815 | 94 | 33 |
+| `claude/build-rows-76-83` | taunton-1 | yes | 14 | 2 | 0 |
+| **Total** | 60 routes | | 829 | 96 | 33 |
 
 ## Every Wrong item
 
@@ -186,3 +187,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **greenford-horsenden-lane-1**, whitton-crossing/approach (src/decision/routes/greenfordHorsendenLaneRoute1.ts:253): Answer right, but the scene has only the signal stop lines here and no crossing on the road, so the pedestrian walks where no crossing is drawn.
 - **greenford-horsenden-lane-1**, horsenden-pull-up/approach (src/decision/routes/greenfordHorsendenLaneRoute1.ts:382): Stops 0.7 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
 - **stoke-on-trent-newcastle-under-lyme-1**, clayton-lane-pull-up/approach (src/decision/routes/stokeOnTrentNewcastleUnderLymeRoute1.ts:440): "On the straight" is not right: the road starts to bend (17 deg) at the stop, and the car is 0.6 m from the kerb.
+- **taunton-1**, nerrols-roundabout/approach (src/decision/routes/tauntonRoute1.ts:299): Exit and signal right. The app asks "Which lane?" (right), but the car stands astride the line between the two lanes.
