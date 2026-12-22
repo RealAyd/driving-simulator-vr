@@ -27,6 +27,8 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1){
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   place.blocks.push(...routeBlocks(route));
   prepareRoundabouts(place);
+  // (The app's own cars, tools/centres/app_cars.mjs: the start settled first, as the app does before it parks them.)
+  (globalThis as {__settleStart?:(l:typeof place)=>void}).__settleStart?.(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
   const layout=layoutStreetscape(place)??layoutTownscape(place);
   const colliders=[...place.blocks,...(layout?.colliders??[]),...layoutSignage(place,layout).colliders];

@@ -74,3 +74,6 @@ Fixed on the way (in the route):
 
 Thin, and passing: in pattern 4 a car coming up Elizabeth Street passes 0.30 m from the car as it turns on to Parkinson
 Avenue (the limit is 0.25 m). No challenge is in hand there, so no quiet circle can cover it.
+
+The pedestrian's pause is 37 m off (further, they were too small to see on a phone). The start is 6.6 m further on: the app parked a car where it was, so
+the car could not move off (`tools/centres/app_cars.mjs`). **6 of 6** after both.

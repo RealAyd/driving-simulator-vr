@@ -45,7 +45,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Scunthorpe: Normanby Road and Frodingham Road',
   scene:'scunthorpe-route-1',
   briefing:'Scunthorpe, Normanby Road and Frodingham Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:181.56,z:-463.11,headingDeg:91},
+  start:{x:188.2,z:-463.0,headingDeg:91},
   through:pts([[210,-375],[150,-279],[115,-65],[85,97],[-10,185],[-80,265],[-282,370],[-185,135],[-215,-230],[-65,-233],[150,-279],[210,-375],[195,-462]]),
   // (Kept to the left of its lane coming off the mini-roundabout on to Normanby Road, a turn of nearly 120 degrees: clear of
   // a car waiting to come on to it; and pulled in to the kerb on Frodingham Road.)
@@ -66,10 +66,12 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Leaving the test centre: emerging, right turn',
       where:'The test centre road, right on to Warren Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(189.5,-462.9),
+      instructAt:p(194,-462.9),
       starts:[{actor:'warren-car',at:p(211.6,-359.8),delay:0}],
       endAt:p(161.7,-277.6),
-      quiet:[{x:211,z:-280,radius:20},{x:156,z:-280,radius:14},{x:246,z:-279,radius:12}],
+      // (And the junction at the end of Warren Road, where a bus waiting to come out leaves no room to turn, until the car is round.)
+      quietUntil:p(105.3,-228.3),
+      quiet:[{x:211,z:-280,radius:20},{x:156,z:-280,radius:14},{x:246,z:-279,radius:12},{x:88,z:-269,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(212.0,-316.9)},frame:{yaw:0,pitch:22},state:'On the test centre road, Warren Road ahead.'},
         line:{pause:{kind:'stop',at:p(211.3,-284.8)},when:{actor:'warren-car',at:p(188.5,-280.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -202,7 +204,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-99.0,268.9),
       quiet:[{x:-5,z:186,radius:26},{x:-28,z:258,radius:24},{x:-72,z:265,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-11.8,146.9)},when:{actor:'mulgrave-pedestrian',at:p(-3.2,186.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-11.2,149.8)},when:{actor:'mulgrave-pedestrian',at:p(-3.2,186.2)},frame:{yaw:0,pitch:28},
           state:'On Mulgrave Street South.'},
         held:{pause:{kind:'stop',at:p(-7.1,169.5)},when:{actor:'mulgrave-pedestrian',at:p(-10.2,186.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

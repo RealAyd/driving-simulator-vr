@@ -29,5 +29,4 @@ on OpenStreetMap data fetched 22 December 2026 (`tools/centres/fetch_osm.py`, no
 
 ## 4. Check and drive
 
-See `ROUTES.md`: the checker's rules are met; the drive test fails at the way off the Coupar Angus Road roundabout, so
-the route is unlisted.
+See `ROUTES.md`: the checker's rules are met, and the drive is 6 of 6 with the engine's roundabout lane fix.

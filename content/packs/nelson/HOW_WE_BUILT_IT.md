@@ -40,5 +40,6 @@ See `ROUTES.md`. Found on the way:
 | With traffic, the car turning left from Lomeshaye Road's western arm brushed a bus at the opposite stop line | That turn is a lights challenge of its own, so the junction is kept clear while the car is there |
 | With traffic, a car waiting to come out of Railway Street and the car waiting to turn in stood facing each other | The right turn's quiet circles cover Railway Street's mouth |
 | With traffic, a car crept past the car on Yorkshire Street on the way back | The move-off's quiet circles cover Yorkshire Street until the car is on Commercial Road |
+| With traffic, on the rebuilt lanes, a background car met the car in the narrow street after the Hargreaves Street pedestrian | That challenge keeps the next 100 m quiet until the car is through |
 | With Skip ahead, the road user coming round the Hibson Road mini-roundabout met traffic where its path ended | Its path ends 35 m past the mini-roundabout |
 | With Skip ahead, a car waiting at the opposite stop line stood inside the first lights challenge's quiet circle when the scene stopped | That circle covers the car's own approach only (12 m) |

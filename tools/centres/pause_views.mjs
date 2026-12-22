@@ -27,13 +27,15 @@ for(const r of DECISION_ROUTES){
     const pl=c.place[st.id],actor=pl?.when&&st.safe!=='go'?driven.actors.find(a=>a.id===pl.when.actor):null;if(!actor)continue;
     pauses++;
     const at=pl.pause.at,way={x:at.x-c.instructAt.x,z:at.z-c.instructAt.z},near=Math.hypot(way.x,way.z)<60?way:null,kind=actor.kind??'car';
-    const car={x:at.x,z:at.z,heading:heading(path,at,near)},user={x:pl.when.at.x,z:pl.when.at.z,heading:heading(actor.path,pl.when.at)},h=shows(place,car,user,kind,pl.frame,pl.panel??'left'),far=`${actor.name}, ${Math.round(Math.hypot(user.x-car.x,user.z-car.z))} m off`;
+    const car={x:at.x,z:at.z,heading:heading(path,at,near)},user={x:pl.when.at.x,z:pl.when.at.z,heading:heading(actor.path,pl.when.at)},h=shows(place,car,user,kind,pl.frame,pl.panel??'left',0),far=`${actor.name}, ${Math.round(Math.hypot(user.x-car.x,user.z-car.z))} m off`;
     if(h>=SMALLEST[kind]){if(verbose)console.log(`ok      ${r.id} ${c.id}/${st.id}: ${far}`);continue}
     const why=h?`too small in the first view (${Math.round(h)} px)`:unseen(place,car,user,kind,pl.frame,pl.panel??'left')==='hidden'?'behind a building in the first view':'outside the first view';
     // (Behind the car: the mirrors and the shoulder check show it.)
     const behind=(user.x-car.x)*Math.sin(car.heading)-(user.z-car.z)*Math.cos(car.heading)<-2;
     const looks=[...new Set(st.buttons.map(b=>ACTION_LOOK[b]).filter(Boolean))],by=looks.find(l=>TURN[l]!==undefined&&fromSeat(place,car,user,kind,TURN[l])>=SMALLEST[kind])??(behind?looks.find(l=>/shoulder|door|interior/.test(l)):undefined);
     if(by){notes++;console.log(`note    ${r.id} ${c.id}/${st.id}: ${far}: ${why}; ${by} shows it`)}
+    // (A vehicle out of the first view: the app's marker points to it. Photographed, these were never faults.)
+    else if(kind!=='pedestrian'&&/^outside/.test(why)){notes++;console.log(`note    ${r.id} ${c.id}/${st.id}: ${far}: ${why}; only the marker leads to it`)}
     else{suspects++;console.log(`SUSPECT ${r.id} ${c.id}/${st.id}: ${far}: ${why}, and no look shows it`)}
   }
 }

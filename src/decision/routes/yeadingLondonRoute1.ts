@@ -374,7 +374,7 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       endAt:p(-130.8,-82.2),
       quiet:[{x:-160,z:-84,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-213.1,-92.3)},when:{actor:'willow-tree-pedestrian',at:p(-159.5,-86.6)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-202.2,-90.8)},when:{actor:'willow-tree-pedestrian',at:p(-159.5,-86.6)},frame:{yaw:0,pitch:28},
           state:'On Willow Tree Lane.'},
         held:{pause:{kind:'stop',at:p(-180.4,-87.7)},when:{actor:'willow-tree-pedestrian',at:p(-160.7,-77.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -421,7 +421,7 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
       starts:[{actor:'ring-car-2',at:p(60.3,6.1),delay:0}],
       endAt:p(278.7,126.2),
-      quiet:[{x:200,z:84,radius:14},{x:193,z:108,radius:10},{x:240,z:76,radius:12}],
+      quiet:[{x:138,z:56,radius:22},{x:200,z:84,radius:14},{x:193,z:108,radius:10},{x:240,z:76,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(174.4,77.9)},frame:{yaw:0,pitch:22},state:'On Willow Tree Lane, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(196.0,81.9)},when:{actor:'ring-car-2',at:p(193.2,110.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -487,8 +487,8 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       // (Set going as the car comes up to the mini-roundabout, so they are crossing as it turns in, whatever traffic held it up.)
       starts:[{actor:'centre-pedestrian',at:p(265.1,196.9),delay:0}],
       endAt:p(236.1,270.4),
-      // The mini-roundabout and the test centre's way in.
-      quiet:[{x:219,z:239,radius:18},{x:224,z:252,radius:12}],
+      // Cygnet Way's mouth, the mini-roundabout and the test centre's way in.
+      quiet:[{x:290,z:171,radius:18},{x:219,z:239,radius:18},{x:224,z:252,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(265.1,196.9)},frame:{yaw:0,pitch:22},state:'On Cygnet Way, the mini-roundabout ahead.'},
         turn:{pause:{kind:'stop',at:p(228.7,232.0)},when:{actor:'centre-pedestrian',at:p(220.9,249.0)},frame:{yaw:20,pitch:32},

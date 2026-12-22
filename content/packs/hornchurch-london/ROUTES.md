@@ -60,3 +60,5 @@ Fixed on the way (in the route): the stops at the three sets of lights put where
 car at the kerb widened to 2.1 m (2.2 m clear is asked for); and the car's way moved 1.2 m to the right through the
 sharp left turn from Abbs Cross Lane into Abbs Cross Gardens (64 degrees between the two roads: on the lane's own line
 the car's middle touched the tip of the footway on the corner), with a quiet circle on the junction while it turns.
+The app parks a longer car just into Abbs Cross Gardens than the drive checks do, and the car stopped against it: the
+way now comes back to its lane sooner after the turn, 0.6 m left past that car (`tools/centres/app_cars.mjs`).

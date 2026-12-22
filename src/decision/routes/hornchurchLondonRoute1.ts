@@ -45,7 +45,7 @@ export const HORNCHURCH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Hornchurch, Station Lane and High Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:233.7,z:200,headingDeg:0},
   through:pts([[-300.0,-210.0],[-380.0,-100.0],[-100.0,-20.0],[-93.0,-200.0],[300.0,-55.0],[250.0,40.0]]),
-  shifts:[{from:p(-390.6,-62.6),to:p(-389.4,-36.4),left:-1.2},{from:p(-357.9,-32.6),to:p(-330.0,-31.1),left:.5}],
+  shifts:[{from:p(-390.6,-62.6),to:p(-406.3,-40.3),left:-1.2},{from:p(-399,-37.6),to:p(-390.4,-35.4),left:.6},{from:p(-357.9,-32.6),to:p(-330.0,-31.1),left:.5}],
   actors:[
     {id:'station-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STATION_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},

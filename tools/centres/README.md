@@ -33,6 +33,13 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    explained in `ROUTES.md`.
    Pull-ups are measured too (`pullUpPlace.mjs`): 10 m from the mouth of any junction on either side, off bus stops, and
    within 0.6 m of the kerb. `node tools/centres/pull_up_places.mjs [<route-id> …] [-v]` lists them on their own.
+   Then the pauses: can the learner see the road user each question is about? `node tools/centres/pause_views.mjs
+   [<route-id> …]` works it out from the scene in seconds, and `npm run build && node tools/centres/pause_pictures.mjs
+   <folder outside the repository> <route-id> … [--only <challenge>]` photographs every pause in the app and measures it.
+   A fault is a road user hidden behind something, too small to see, or outside the first view with no marker and no
+   look that shows it. Look at the picture before believing either.
+   Last, `node tools/centres/app_cars.mjs <route-id> …` drives the route past the cars the app parks, which are not the
+   ones the drive checks park (another vehicle set, other sizes, other places).
 
 5. **Drives.** `CENTRE=<slug> npx vitest run tests/unit/decisionDrive.centre.test.ts`: the authoring rules, and each
    route driven with the right answers, with traffic (patterns 4 and 14) and with Skip ahead. A route's own moments

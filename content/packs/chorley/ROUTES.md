@@ -27,10 +27,10 @@ ends at the centre).
 | 2 | Roundabout, left (first exit): Eaves Lane at the Harpers Lane roundabout (53.66151, -2.61879) | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 3 | Zebra crossing: Harpers Lane (53.66116, -2.62625) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 4 | Pedestrian crossing (lights): Clifford Street, the A6 (53.65531, -2.62854) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 5 | Roundabout, left (first exit): Shepherds Way at the Lyons Lane roundabout (53.65071, -2.62627) | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |
-| 6 | Pull up on Lyons Lane (53.65154, -2.62166) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 5 | Roundabout, left (first exit): Shepherds Way at the Lyons Lane roundabout (53.65071, -2.62625) | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |
+| 6 | Pull up on Lyons Lane (53.65155, -2.62165) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 8 | Right turn across oncoming traffic: Eaves Lane into Rossall Road (53.65725, -2.61921) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
+| 8 | Right turn across oncoming traffic: Eaves Lane into Rossall Road (53.65723, -2.61921) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
 **The mix**: emerging right (1), two roundabouts (2, 5), a zebra (3), a signal crossing (4), the pull-up and move-off
 pair (6, 7), a right turn across traffic (8). **Not here: a mini-roundabout challenge, emerging left and lights at a

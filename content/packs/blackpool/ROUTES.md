@@ -57,3 +57,5 @@ from the car pulled up (2.1 m was under the 2.2 m the drive check asks for).
 
 Not asked of the learner here: the Common Edge Road and School Road lights, the Squires Gate Industrial Estate lights
 and the Amy Johnson Way lights are driven through with no challenge (the car waits at red by itself).
+
+The pedestrian's pause on Common Edge Road is 38 m off (at 53 m they were too small to see on a phone); **6 of 6** after that.

@@ -7,7 +7,7 @@ const VIEW={w:844,h:390},FOV=95*Math.PI/180,R=Math.hypot(3.2,7.5),RAD=Math.PI/18
 const PANEL={left:{x:0,y:165,w:390,h:225},right:{x:455,y:185,w:389,h:205}};
 /** The buttons along the top. */
 const TOP=56;
-/** Kept this far in from the sides. */
+/** Kept this far in from the sides when choosing a camera. */
 const EDGE=50;
 
 /** The behind camera for a frame ({yaw,pitch,shift}), the car at {x,z,heading}. */
@@ -26,7 +26,7 @@ function blocked(buildings,from,to){
 }
 /** What stops a frame showing the road user: null (it shows), 'outside' (out of the picture, or covered) or 'hidden' (a building). */
 export function unseen(place,car,user,kind,frame,panel='left'){
-  if(shows(place,car,user,kind,frame,panel))return null;
+  if(shows(place,car,user,kind,frame,panel,0))return null;
   const cam=cameraOf(car,frame),hull=hullOf(cam,FOV,VIEW,user,kind);
   if(!hull||hull.every(p=>p.x<0)||hull.every(p=>p.x>VIEW.w)||hull.every(p=>p.y<0)||hull.every(p=>p.y>VIEW.h))return 'outside';
   return blocked(place.buildings??[],cam.position,[user.x,1.2,user.z])?'hidden':'outside';
@@ -39,10 +39,10 @@ export function fromSeat(place,car,user,kind,turn){
   return blocked(place.buildings??[],position,[user.x,1.2,user.z])?0:Math.max(...ys)-Math.min(...ys);
 }
 /** How well a frame shows the road user: its height in the picture (pixels), or 0 (not in it, covered, or behind a building). */
-export function shows(place,car,user,kind,frame,panel='left'){
+export function shows(place,car,user,kind,frame,panel='left',edge=EDGE){
   const cam=cameraOf(car,frame),hull=hullOf(cam,FOV,VIEW,user,kind);if(!hull)return 0;
   const xs=hull.map(p=>p.x),ys=hull.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),r=PANEL[panel];
-  if(x0<EDGE||x1>VIEW.w-EDGE||y0<TOP||y1>VIEW.h-8||(x1>r.x&&x0<r.x+r.w&&y1>r.y&&y0<r.y+r.h))return 0;
+  if(x0<edge||x1>VIEW.w-edge||y0<TOP||y1>VIEW.h-8||(x1>r.x&&x0<r.x+r.w&&y1>r.y&&y0<r.y+r.h))return 0;
   // (Behind the learner's own car.)
   const own=hullOf(cam,FOV,VIEW,car,'car');
   if(own){const ax=own.map(p=>p.x),ay=own.map(p=>p.y),near=Math.hypot(user.x-cam.position[0],user.z-cam.position[2])<Math.hypot(car.x-cam.position[0],car.z-cam.position[2]);

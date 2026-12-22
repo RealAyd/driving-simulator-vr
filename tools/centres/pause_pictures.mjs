@@ -68,8 +68,11 @@ async function route(id){
       if(actor&&st.safe!=='go'){
         const kind=actor.kind??'car',marker=await page.evaluate(()=>{const e=document.getElementById('gap-label');return !!e&&!e.hidden});
         const panel=await page.evaluate(()=>{const e=document.getElementById('decision-panel');if(!e||e.hidden)return null;const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height}});
+        const me=await app('vehicle()'),them=(await app('passers()')).find(p=>p.id===actor.id)?.pose.position,behind=!!them&&(them.x-me.position.x)*Math.sin(me.heading)-(them.z-me.position.z)*Math.cos(me.heading)<-2;
         const first=await see(actor.id,kind,panel),looks=[];
         if(first.state!=='seen')for(const look of new Set(st.buttons.map(b=>ACTION_LOOK[b]).filter(Boolean))){
+          // (A mirror shows what is behind: someone ahead, seen past its edge, is not what it is for.)
+          if(/interior|door/.test(look)&&!behind)continue;
           await app('behindView(false)');await app(TURN[look]!==undefined?`look(${TURN[look]},0)`:`holdView('${look}')`);await page.waitForTimeout(300);await still();
           let v;
           if(/interior|door/.test(look)){

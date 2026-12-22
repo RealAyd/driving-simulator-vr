@@ -12,13 +12,13 @@ Out of the centre's road, along Falcon Close, the third exit at the Merlin Drive
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Roundabout, right: Falcon Close at the Merlin Drive roundabout (51.83417, -2.27750) | A white car from the right | Mirrors, signal right; look right, give way; look right, go |
+| 1 | Roundabout, right: Falcon Close at the Merlin Drive roundabout (51.83417, -2.27751) | A white car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 2 | Traffic lights, right: Merlin Drive on to Bristol Road (51.83394, -2.27587) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
-| 3 | Pull up on Bristol Road (51.83169, -2.27614) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 4 | Move off (51.83166, -2.27615) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 3 | Pull up on Bristol Road (51.83167, -2.27615) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Move off (51.83165, -2.27615) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Pedestrian crossing (lights): Bristol Road (51.82841, -2.27666) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 6 | Mini-roundabout, ahead: Olympus Park at the mini-roundabout (51.82836, -2.27514) | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
-| 7 | Pedestrian stepping out: Olympus Park (51.83101, -2.27424) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 6 | Mini-roundabout, ahead: Olympus Park at the mini-roundabout (51.82838, -2.27513) | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 7 | Pedestrian stepping out: Olympus Park (51.83102, -2.27422) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Traffic lights, ahead: Olympus Park at Bristol Road (51.83367, -2.27512) | (lights red) | Interior mirror, slow; wait at the line; look, go on green |
 
 **The mix**: a roundabout (1), lights right and lights ahead (2, 8), the pull-up and move-off pair (3, 4), a signal crossing (5), a mini-roundabout (6), someone stepping out (7). **Not here: emerging left or right and an unsignalled right turn across traffic**: the loop has none.

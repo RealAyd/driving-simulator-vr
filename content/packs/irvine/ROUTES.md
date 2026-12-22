@@ -15,11 +15,11 @@ Out of Century Court, right on to Riverside Way, left at the Long Drive roundabo
 | 1 | Emerging right: Century Court on to Riverside Way (55.60231, -4.63721) | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Roundabout, ahead: Long Drive at the southern Greenwood Interchange roundabout (55.60486, -4.63636) | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 3 | Roundabout, left: Long Drive at the Newmoor Interchange (55.60858, -4.64011) | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |
-| 4 | Left turn, someone crossing the side road: Annick Road into Riverside Way (55.60931, -4.64366) | A pedestrian crossing the end of the road | Mirrors, signal left; wait; look into the road, left mirror, go |
-| 5 | Pull up on Riverside Way (55.60620, -4.64532) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 6 | Move off (55.60618, -4.64534) | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 7 | Pedestrian stepping out: Riverside Way (55.60323, -4.64332) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 8 | Right turn across oncoming traffic: Riverside Way into Century Court (55.60241, -4.63723) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
+| 4 | Left turn, someone crossing the side road: Annick Road into Riverside Way (55.60930, -4.64364) | A pedestrian crossing the end of the road | Mirrors, signal left; wait; look into the road, left mirror, go |
+| 5 | Pull up on Riverside Way (55.60621, -4.64531) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Move off (55.60618, -4.64533) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 7 | Pedestrian stepping out: Riverside Way (55.60324, -4.64334) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 8 | Right turn across oncoming traffic: Riverside Way into Century Court (55.60242, -4.63725) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
 **The mix**: emerging right (1), two roundabouts (2, 3), a left turn with someone crossing (4), the pull-up and move-off pair (5, 6), someone stepping out (7), a right turn across traffic (8). **Not here: traffic lights, a crossing, a mini-roundabout and emerging left**: the loop meets none (the nearest lights are over 600 m off it).
 

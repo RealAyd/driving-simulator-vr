@@ -12,7 +12,7 @@ Going round Stirling Corner to Barnet Lane instead sends the planner down the A1
 
 ## 3. Build
 
-`node tools/scenes/build_scene.mjs borehamwood-london-route-1 "Borehamwood (London)" 51.6470 -0.2560 1000 ...` on OpenStreetMap data fetched 22 December 2026 (`fetch_osm.py`, 3 x 3 tiles). Map fixes, each with its reason, in `osm-patches.json`: Stirling Court let in (mapped private), and Ripon Way and one block of Ashley Drive built with 2.8 m lanes so the engine adds no island where the map records none (`crossing:island=no`). Scene built with the service ways 671428669, 671428670, 4048938 and 225924999. The route was generated from `tools/centres/draft/specs/borehamwood-london.spec.json`.
+`node tools/scenes/build_scene.mjs borehamwood-london-route-1 "Borehamwood (London)" 51.6470 -0.2560 1000 ...` on OpenStreetMap data fetched 22 December 2026 (`fetch_osm.py`, 3 x 3 tiles). Map fixes, each with its reason, in `osm-patches.json`: Stirling Court let in (mapped private), and Ripon Way and one block of Ashley Drive given our own tag `driving_practice:splitter=no`, so the engine adds no island where the map records none (`crossing:island=no`); both keep their full width. Scene built with the service ways 671428669 and 671428670. The route was generated from `tools/centres/draft/specs/borehamwood-london.spec.json`.
 
 ## 4. Check and drive
 

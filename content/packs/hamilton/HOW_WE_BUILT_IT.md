@@ -31,5 +31,6 @@ See `ROUTES.md`. Found on the way:
 |---|---|
 | A wheel on the pavement turning left from Graham Street into Kemp Street | The car's way eased 0.8 m to the right through the corner (`shifts`, a negative value) |
 | "Turn left" at the Quarry Street mini-roundabout would send a learner into Quarry Street, the first exit | The direction is "take the second exit", with no signal on the approach |
-| With traffic, a background car stood on the Chantinghall Road mini-roundabout when the scene stopped (pattern 14) | The direction is given 50 m earlier, so the junction is kept clear for longer |
+| With traffic, a background car stood on the Chantinghall Road mini-roundabout when the scene stopped (pattern 14) | The direction is given earlier, so the junction is kept clear for longer; Chantinghall Road is kept quiet after it until the car is through |
 | With traffic, a car in Burns Street's mouth passed 0.2 m from the car turning in from Glebe Street (pattern 4) | The last lights challenge's quiet circles cover that corner, and it ends in Burns Street |
+| On the rebuilt lanes, a car waiting on the way in stood inside that challenge's quiet circle when the scene stopped | The circle on the car's own approach is 8 m |

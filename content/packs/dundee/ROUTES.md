@@ -49,37 +49,15 @@ Street 112 m; Kilspindie Place, the centre's own road, is the rest); 5 of 8 at k
 
 ### Drive
 
-`ROUTES=dundee-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6** (the two authoring checks pass; the
-four drives fail on one thing). **Unlisted**: the route files, scene and this pack are kept, and the route is not in
-`src/decision/routes/index.ts`, `sim/index.html`, `src/decision/routeCentres.ts` or `tests/unit/decision.test.ts`.
+`ROUTES=dundee-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6** (22 December 2026, with the
+engine's roundabout lane fix merged).
 
-**Why.** The roundabout where Coupar Angus Road meets Dunsinane Avenue (challenge 5) is a small one, 9 m to the middle
-of its carriageway, with bollards on its splitters. On the way off on to Dunsinane Avenue the planned lane passes
-within the car's width of the bollard on the Dunsinane Avenue splitter (on the right), and the corner of the pavement
-is 1.2 m to the left of it a metre or two earlier: the known roundabout lane path limit. The car cuts that corner by
-about 1.2 m as it leaves, so in every drive its middle is over the pavement's corner for 0.2 s (12 frames, at
-(-530.0, -334.2) in the scene). Everything before that check passes in all four drives: every pause as depicted, each
-road user at its point, nothing closer than 2.2 m. The checks after it (red lights, fixed things hit, the end of the
-route) were not reached, so they are not known.
+**What held it back.** The roundabout where Coupar Angus Road meets Dunsinane Avenue (challenge 5) is a small one, 9 m
+to the middle of its carriageway, with bollards on its splitters. Before the lane fix the car's middle crossed the
+pavement's corner on the way off, for 0.2 s in every drive, and no shift of the line cleared both the corner and the
+bollard. With the fix it stays on the road.
 
-Tried, in the route only (`shifts`; the engine is not ours to change here):
-
-1. The line 0.95 m left past the bollard (clear of it on the planned lane): the car's middle was over the pavement's
-   corner for 0.7 s (42 frames, at (-530.2, -335.1)).
-2. The line eased 0.5 m left only after the way off, as the route has it now: 0.2 s (12 frames).
-
-The room between the bollard and the pavement's corner is about 0.3 m for the car's middle, less than the difference
-between the planned lane and where the car runs. Next to try, once the roundabout lane path is fixed (another session
-has it), or by hand: the line about 0.3 m to the right from (-531.9, -335.2) to (-528.3, -331.9), which should bring
-the car inside the corner; whether it then clears the bollard needs a drive. There is no other way back from Coupar
-Angus Road on the map (Kilspindie Road stops short of it), and the other way round the loop meets both bollards.
-
-Fixed on the way (in the route): the Harefield Road lights are mapped as one set with the crossing on the way out of
-the junction, so the whole set is held (`lightsAll`); with only the car's own light held, the car stood at that
-crossing's red for good. The stops at the lights and at the signal crossing are 6 m before the stop line, where the
-car stops for a red light by itself (3 m before, the car stopped short of the point and the decision never came).
-The car's line is kept 0.4 m left past the bollard on the way in to the roundabout.
-
-Drive runs: four (two stopped early, at the lights; two complete).
-
-**22 December 2026, still unlisted.** The car is eased 0.5 m right round the tight left turn at (25, -204) in the scene, whose inside corner its middle crossed. With `claude/roundabout-lane-fix` merged in a scratch copy the drive is **6 of 6**; without that fix it still leaves the road at the Dunsinane Avenue roundabout. List it once the fix is merged and the six checks pass there.
+**In the route.** The Harefield Road lights are mapped as one set with the crossing on the way out of the junction, so
+the whole set is held (`lightsAll`). The stops at the lights and at the signal crossing are 6 m before the stop line,
+where the car stops for a red light by itself. The line is eased 0.4 m left past the bollard on the way in to the
+roundabout, and 0.5 m right round the tight left turn at (25, -204) in the scene.

@@ -13,12 +13,12 @@ Out of Stirling Court, left up Stirling Way, left along Ripon Way, the first exi
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Emerging left: Stirling Court on to Stirling Way (51.64717, -0.25261) | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
-| 2 | Roundabout, left: Ripon Way at the Balmoral Drive roundabout (51.64865, -0.25555) | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
-| 3 | Pull up on Ashley Drive (51.64708, -0.25868) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 4 | Move off (51.64707, -0.25872) | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 5 | Roundabout, ahead: Furzehill Road at the Furzehill Road roundabout (51.64512, -0.26098) | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 2 | Roundabout, left: Ripon Way at the Balmoral Drive roundabout (51.64864, -0.25556) | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
+| 3 | Pull up on Ashley Drive (51.64707, -0.25871) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Move off (51.64706, -0.25875) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 5 | Roundabout, ahead: Furzehill Road at the Furzehill Road roundabout (51.64512, -0.26099) | A blue car from the right | Interior mirror, no signal; look right, give way; look right, go |
 | 6 | Roundabout, left: Barnet Lane at Stirling Corner (51.64335, -0.25534) | A red car from the right | Mirrors, signal left; look right, give way; look right, go |
-| 7 | Left turn, someone crossing the side road: Stirling Way into Stirling Court (51.64706, -0.25257) | A pedestrian crossing the end of the road | Mirrors, signal left; wait; look into the road, left mirror, go |
+| 7 | Left turn, someone crossing the side road: Stirling Way into Stirling Court (51.64708, -0.25256) | A pedestrian crossing the end of the road | Mirrors, signal left; wait; look into the road, left mirror, go |
 
 **The mix**: emerging left (1), three roundabouts (2, 5, 6), the pull-up and move-off pair (3, 4), a left turn with someone crossing (7). **Not here: a crossing, lights, a mini-roundabout, emerging right and a right turn across traffic**. The signal crossing on Barnet Lane is driven with no challenge: it is under 300 m from Stirling Corner, one of the two known junctions the route needs. The loop is all left turns, and the lights at Stirling Corner are on the A1 and Barnet Road arms only.
 

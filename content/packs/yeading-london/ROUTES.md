@@ -58,3 +58,7 @@ Fixed on the way (in the route): the cyclist's way eased further out round the c
 the car's middle); two short `shifts` that keep the car's planned way on the carriageway where it ran over the edge:
 on the one lane of Willow Tree Lane just before it widens into the roundabout's three-lane entry (1.2 m), and round
 the bend at the end of Yeading Fork (1.5 m).
+
+Later, on the new roundabout lanes: the pedestrian's pause on Willow Tree Lane moved closer (at 54 m they were too small to
+see), and quiet circles added at the mini-roundabout before The Parkway and at Cygnet Way's mouth, where traffic jammed or
+came up to the car. **6 of 6** again after that.

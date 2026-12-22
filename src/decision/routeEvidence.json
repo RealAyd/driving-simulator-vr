@@ -1853,5 +1853,16 @@
    "chapel-right",
    "brunel-mini"
   ]
+ },
+ "dundee-1": {
+  "share": 0.95,
+  "known": 5,
+  "challenges": [
+   "leave-test-centre",
+   "kings-cross-right",
+   "harefield-lights",
+   "dunsinane-roundabout",
+   "carlunie-right"
+  ]
  }
 }

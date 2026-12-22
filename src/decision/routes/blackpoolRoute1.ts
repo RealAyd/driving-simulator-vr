@@ -373,7 +373,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(465.0,-134.3),
       quiet:[{x:480,z:-85,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(496.1,-34.1)},when:{actor:'common-edge-pedestrian',at:p(476.4,-83.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(492.2,-46.5)},when:{actor:'common-edge-pedestrian',at:p(476.4,-83.3)},frame:{yaw:0,pitch:28},
           state:'On Common Edge Road.'},
         held:{pause:{kind:'stop',at:p(485.7,-67.5)},when:{actor:'common-edge-pedestrian',at:p(487.9,-86.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

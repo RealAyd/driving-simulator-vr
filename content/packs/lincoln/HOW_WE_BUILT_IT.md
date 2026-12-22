@@ -31,4 +31,5 @@ See `ROUTES.md`. Found on the way:
 | A road user on a straight road, planned through points all on that road, turned off at the first junction | Its path is the road's own centreline, offset into the left lane |
 | The oncoming car passed 2.0 m from the car waiting to turn right into Earlsfield Close (parked cars ease the car's way to the centre line) | The challenge dropped; a pedestrian stepping out on Kingsley Road instead |
 | With traffic, a car crept past the car on Whisby Road just after the right turn at the lights | The challenge's quiet circles cover Whisby Road's first 60 m |
+| With traffic, on the rebuilt lanes, a background car was in the way out of the Kingsley Road roundabout | The roundabout's quiet circles cover it |
 | The cyclist's path passed a car parked on the far kerb where the car pulled up on Kingsley Road | The pull-up moved to Whisby Road, clear of parked cars on both sides |
