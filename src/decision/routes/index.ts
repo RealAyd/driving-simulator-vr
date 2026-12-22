@@ -183,6 +183,7 @@ import {WORCESTER_ROUTE_1} from './worcesterRoute1';
 import {DORCHESTER_ROUTE_1} from './dorchesterRoute1';
 import {BOSTON_ROUTE_1} from './bostonRoute1';
 import {DUNFERMLINE_VINE_ROUTE_1} from './dunfermlineVineRoute1';
+import {LIVINGSTON_ROUTE_1} from './livingstonRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -267,6 +268,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   WORCESTER_ROUTE_1,
   DORCHESTER_ROUTE_1,
   BOSTON_ROUTE_1,
-  DUNFERMLINE_VINE_ROUTE_1];
+  DUNFERMLINE_VINE_ROUTE_1,
+  LIVINGSTON_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
