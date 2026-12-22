@@ -1741,5 +1741,14 @@
    "frodingham-crossing",
    "warren-mini"
   ]
+ },
+ "blackpool-1": {
+  "share": 0.82,
+  "known": 3,
+  "challenges": [
+   "avroe-right",
+   "squires-gate-lights",
+   "amy-johnson-roundabout"
+  ]
  }
 }

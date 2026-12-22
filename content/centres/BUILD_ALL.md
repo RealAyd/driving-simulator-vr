@@ -107,7 +107,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 99 | Maidstone | 0 | 0 | 6330 | |
 | 100 | Hornchurch (London) | 0 | 0 | 6310 | built: route 1 (`hornchurch-london-1`), drive 6 of 6; ends about 105 m short of the centre on Station Lane (content/packs/hornchurch-london/ROUTES.md) |
 | 101 | Yeading (London) | 0 | 0 | 6289 | |
-| 102 | Blackpool | 0 | 0 | 6271 | |
+| 102 | Blackpool | 0 | 0 | 6271 | built: route 1 (`blackpool-1`), drive 6 of 6; the current site (The Pavilions, Avroe Crescent, since 15 April 2026); ends on Avroe Crescent about 80 m short (content/packs/blackpool/ROUTES.md) |
 | 103 | Newton Abbot | 0 | 0 | 6263 | |
 | 104 | Loughton (London) | 0 | 0 | 6009 | |
 | 105 | Camborne | 0 | 0 | 5967 | |
