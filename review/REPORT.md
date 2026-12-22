@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-52 routes, 830 rows (one per challenge stage): **OK 715, Minor 84, Wrong 31**. Read-only: no route, scene or engine code was changed.
-52 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 32 are particular to a route.
+53 routes, 846 rows (one per challenge stage): **OK 729, Minor 85, Wrong 32**. Read-only: no route, scene or engine code was changed.
+53 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 32 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -82,7 +82,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-84-91` | glasgow-shieldhall-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-84-91` | nuneaton-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-84-91` | st-albans-1 | yes | 15 | 1 | 0 |
-| **Total** | 52 routes | | 715 | 84 | 31 |
+| `claude/build-rows-84-91` | bishops-stortford-1 | no | 14 | 1 | 1 |
+| **Total** | 53 routes | | 729 | 85 | 32 |
 
 ## Every Wrong item
 
@@ -117,6 +118,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **cheltenham-1**, all-saints-left/approach (src/decision/routes/cheltenhamRoute1.ts:469): Two things. "At the end of the road, turn left" is said 13 m before the end of Victoria Place, where the car turns right; the left is at the next junction. And the black car turns off into All Saints Villas Road opposite, so it never comes along "the lane you were joining".
 - **glasgow-shieldhall-1**, renfrew-right/approach (src/decision/routes/glasgowShieldhallRoute1.ts:62): The white car is not a conflict: its path turns off Renfrew Road into Bogmoor Road, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Renfrew Road.
 - **nuneaton-1**, barpool-mini/approach (src/decision/routes/nuneatonRoute1.ts:190): The grey car is not a conflict: it comes the other way along Tomkinson Road and goes straight on past the learner, who turns left into Barpool Road. It is not "coming round from your right" and never crosses the learner's way. Use a car that turns right into Barpool Road.
+- **bishops-stortford-1**, pine-grove-right/clear (src/decision/routes/bishopsStortfordRoute1.ts:232): The right answer is go, "the grey car had gone by", but it is still 9 m away on the right and about to cross; its path then ends in the junction, so it vanishes in view. Run its path on along Pine Grove and set the clear point past the learner.
 
 ## Evidence share
 
