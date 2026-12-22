@@ -1740,5 +1740,14 @@
    "baldock-right",
    "pixmore-right"
   ]
+ },
+ "kirkcaldy-1": {
+  "share": 0.5,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "gallatown-roundabout",
+   "test-centre-right"
+  ]
  }
 }
