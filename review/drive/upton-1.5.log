@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > upton-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+upton-1 with skips: 4 skips, 323 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 128892ms
+   ❯ decision routes: driven (4)
+     × upton-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 128890ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > upton-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: oncoming-car at 195.9 s (329.2, 39.9): expected 1.7561564846796336 to be greater than 2.2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:93:34
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+       |                                  ^
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+ ❯ tests/unit/decisionDrive.centre.test.ts:142:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:25:57
+   Duration  130.53s (tests 99%, import 1%)
+
