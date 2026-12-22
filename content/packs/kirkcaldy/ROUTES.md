@@ -54,7 +54,7 @@ the planner will not turn back at the Standing Stane Road roundabout.
 The white car comes round from the A921 arm on the right and leaves by Rosslyn Street too.
 
 **Challenge positions** (lat, lon): 1 56.138234, -3.125713; 2 56.136854, -3.131836; 3 56.134714, -3.131893;
-4 56.133391, -3.135153; 5 56.132705, -3.132558; 6 and 7 56.134289, -3.125585; 8 56.138135, -3.125756.
+4 56.133391, -3.135153; 5 56.132705, -3.132558; 6 and 7 56.134262, -3.125705; 8 56.138135, -3.125756.
 
 ### Checker
 
@@ -64,12 +64,10 @@ move-off pair aside); the review checks pass (gaps of 2.6 to 3.0 s where going i
 
 ### Drive
 
-`ROUTES=kirkcaldy-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **5 of 6**, run after
-the last change. The authoring rules, the planned way clear of parked cars, the right answers and traffic patterns 4
-and 14 pass. **Skip ahead fails**: at 293 s a background car going the other way passes 0.22 m from the car as it
-stands on Randolph Place (53 m short of where it bends north; the limit is 0.25 m). Background traffic creeping past
-the standing car is a known engine limit; moving the pull-up and adding quiet circles there did not change it.
-**Unlisted** (in `src/decision/routes/index.ts`, no button), for a re-drive when the engine fix lands.
+`ROUTES=kirkcaldy-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
+authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
+after the last change. **Listed.** Before the pull-up was moved (Review corrections, below) Skip ahead failed: a
+background car passed 0.22 m from the car standing on Randolph Place (the limit is 0.25 m).
 
 Fixed on the way (in the route): the car's line eased 1.0 m left coming on to the small roundabout by the test centre
 and 0.5 m right leaving it (the planned lane passed 0.6 m from the splitter island's bollard; the engine's roundabout
@@ -82,3 +80,7 @@ the car gave way to each other at School Lane; on Randolph Place oncoming traffi
 parked cars).
 
 No new examiner sentences: every instruction is one already recorded.
+
+## Review corrections (22 December 2026)
+
+Challenge 1: the white car is now past the learner when the last stage says it has gone by (it was 12 m short). Challenges 6 and 7: the pull-up stops 8 m sooner, 20 m from the middle of the Randolph Place junction and on the straight before its bend.

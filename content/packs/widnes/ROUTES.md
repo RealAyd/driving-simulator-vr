@@ -41,3 +41,7 @@ reaching the car's way) pass.
 `ROUTES=widnes-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (22 December 2026, after the last change). **Listed.**
 
 Fixed on the way (in the route): the car's way moved 0.5 m to the right for 12 m where it turns left at the Ditton Road lights (a wheel clipped the corner's pavement at about 432.5, 736.7); the last challenge ends 32 m past where the car waits to turn, inside the test centre's way in (33 m long: ending it further on had the car run off the end of that road).
+
+## Review corrections (22 December 2026)
+
+Challenge 3: the white car left by Hale Road behind the learner and never crossed the learner's way. It now comes round and leaves by Hale Road ahead. The learner's stop is 2.4 m further back, at the give way line, clear of it. The car's line moved 0.3 m to the left after the tight bend at the end of Ditton Road (with Skip ahead it passed a stopped car with 0.23 m to spare).

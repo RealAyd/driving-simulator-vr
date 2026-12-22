@@ -20,13 +20,13 @@ Out of Ainsley Street, right up Mainsforth Terrace, left along Burn Road, ahead 
 | 3 | Roundabout, turn left (first exit): Stockton Road on to Stockton Road | A black car coming round from the right | Mirrors, signal left; look right, give way; look right again, go |
 | 4 | Traffic lights, left turn: Stockton Road on to Oxford Street | The lights, red then green | Mirrors, signal left; wait at the line; look right and left, go on green |
 | 5 | Emerging right: Southburn Terrace on to Stockton Road | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 6 | Traffic lights, ahead: Burn Road | The lights, red then green | Interior mirror, slow; wait at the line; look right and left, go on green |
+| 6 | Pedestrian crossing (lights): Burn Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 7 | Pull up on Burn Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 8 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 
-**The mix**: someone stepping out (1), a roundabout twice (2 ahead, the second exit; 3 left, the first exit), traffic lights twice (4 with a left turn, 6 ahead), emerging right (5) and the pull-up and move-off pair (7, 8). **Not here: a mini-roundabout, a pedestrian crossing, a right turn across traffic and emerging left**: the scene's mini-roundabouts are off the traced roads; the signal crossing on Stockton Road is within 300 m of both the York Road roundabout and the Oxford Road lights, so it is driven without a challenge; the lights on Burn Road (6) are mapped with a signal crossing 25 m east of the stop line, and are set as lights, on the way back only (westbound the crossing comes before the stop line on the map).
+**The mix**: someone stepping out (1), a roundabout twice (2 ahead, the second exit; 3 left, the first exit), traffic lights with a left turn (4), a signal crossing (6), emerging right (5) and the pull-up and move-off pair (7, 8). **Not here: a mini-roundabout, a right turn across traffic and emerging left**: the scene's mini-roundabouts are off the traced roads; the signal crossing on Stockton Road is within 300 m of both the York Road roundabout and the Oxford Road lights, so it is driven without a challenge; the lights on Burn Road (6) are mapped with a signal crossing 25 m east of the stop line, and are set as lights, on the way back only (westbound the crossing comes before the stop line on the map).
 
-**Known junctions** (4 of 8): the Burn Road roundabout (2), the York Road roundabout on Stockton Road (3), the Stockton Road and Oxford Road lights (4) and the Burn Road lights (6). *Our reading*: the traces name roads, not junctions.
+**Known junctions** (4 of 8): the Burn Road roundabout (2), the York Road roundabout on Stockton Road (3), the Stockton Road and Oxford Road lights (4) and the Burn Road crossing (6). *Our reading*: the traces name roads, not junctions.
 
 The route starts and ends on Ainsley Street, the estate's way in from Mainsforth Terrace beside the test centre (a service road on the map, included in the scene), about 11 m from where it starts. Burn Road is driven both ways.
 
@@ -45,3 +45,9 @@ reaching the car's way) pass.
 - With traffic, a background car came within 0.40 m creeping past the car on Burn Road (pattern 14); no stand over 22 s. Skip ahead was offered 3 times. To drive again once the roundabout lane path is fixed.
 
 Fixed on the way (in the route): the pedestrian on Mainsforth Terrace moved 6 m and the pull-up on Burn Road 30 m back, clear of cars parked at the kerb; the car's way moved 0.5 m to the right for 12 m where it turns left into Ainsley Street at the end (a wheel clipped the corner's pavement at about 291.4, 329.4).
+
+## Review corrections (22 December 2026)
+
+Challenge 5: the blue car turned into Southburn Terrace, the learner's own road; it now goes on along Stockton Road. Challenge 6: the lights on Burn Road are a pedestrian crossing with no junction, so it is now a crossing challenge with someone on it. The car's line moved 0.6 m to the right past the car parked on Mainsforth Terrace, and 0.5 m to the right leaving the Burn Road roundabout.
+
+The drive result below the table is from before these changes and the roundabout fix; the new one is on its way.

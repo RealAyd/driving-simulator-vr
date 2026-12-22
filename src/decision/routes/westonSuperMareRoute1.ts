@@ -473,7 +473,7 @@ export const WESTON_SUPER_MARE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       place:{
         approach:{pause:{kind:'moving',at:p(77.7,81.4)},frame:{yaw:0,pitch:22},state:'On Addicott Road, Sunnyside Road North ahead.'},
         line:{pause:{kind:'stop',at:p(45.8,79.0)},when:{actor:'sunnyside-car',at:p(23.7,38.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(45.8,79.0)},when:{actor:'sunnyside-car',at:p(59.5,77.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(45.8,79.0)},when:{actor:'sunnyside-car',at:p(46.9,101.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -49,7 +49,7 @@ export const LETCHWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Letchworth, Baldock Road and Pixmore Avenue: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:3,z:12,headingDeg:162},
   through:pts([[60,47],[150,36],[215,105],[213,220],[120,340],[-100,480],[-400,655],[-580,600],[-585,250],[-595,0],[-600,-200],[-400,-330],[-150,-340],[-60,-100],[-30,39],[1,5]]),
-  shifts:[{from:p(-64.4,-106.5),to:p(-56.8,-82.6),left:.5},{from:p(5.7,15.3),to:p(10.4,24.7),left:-0.7}],
+  shifts:[{from:p(-60.6,-94.1),to:p(-52.4,-70.3),left:.5},{from:p(5.7,15.3),to:p(10.4,24.7),left:-0.7}],
   actors:[
     {id:'baldock-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BALDOCK_CAR)},
     {id:'baldock-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(BALDOCK_CROSSING_PEDESTRIAN)},
@@ -444,12 +444,12 @@ export const LETCHWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-100.4,-171.8),
       starts:[{actor:'cyclist',at:p(-100.4,-171.8),delay:0}],
-      endAt:p(-56.8,-82.6),
+      endAt:p(-52.4,-70.3),
       selfCancel:false,
-      quiet:[{x:-62,z:-100,radius:40}],
+      quiet:[{x:-58,z:-88,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-64.4,-106.5)},frame:{yaw:-15,pitch:28},state:'On Pixmore Avenue.'},
-        stopped:{pause:{kind:'stop',at:p(-56.8,-82.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-60.6,-94.1)},frame:{yaw:-15,pitch:28},state:'On Pixmore Avenue.'},
+        stopped:{pause:{kind:'stop',at:p(-52.4,-70.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -498,14 +498,14 @@ export const LETCHWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Pixmore Avenue, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-56.8,-82.6),
+      instructAt:p(-52.4,-70.3),
       starts:[{actor:'cyclist',at:p(-100.4,-171.8),delay:0}],
-      endAt:p(-48.7,-48.7),
-      quiet:[{x:-62,z:-100,radius:46}],
+      endAt:p(-47.7,-35.8),
+      quiet:[{x:-58,z:-88,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(-56.8,-82.6)},when:{actor:'cyclist',at:p(-63.1,-99.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-52.4,-70.3)},when:{actor:'cyclist',at:p(-60.5,-89.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-56.8,-82.6)},when:{actor:'cyclist',at:p(-49.5,-51.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-52.4,-70.3)},when:{actor:'cyclist',at:p(-47.7,-35.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

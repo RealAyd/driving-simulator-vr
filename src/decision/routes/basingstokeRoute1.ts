@@ -45,7 +45,7 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Basingstoke: Brighton Hill and Hatch Warren Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-33.6,z:5.9,headingDeg:46},
   through:pts([[-100,-100],[60,-420],[150,-515],[700,-500],[860,-405],[875,-305],[720,-20],[600,85],[490,0],[620,-260],[265,-371],[40,-20],[-32,6],[-50,25]]),
-  shifts:[{from:p(495.6,-39.4),to:p(505.0,-62.6),left:.5}],
+  shifts:[{from:p(624.0,-252.4),to:p(627.4,-277.0),left:.5}],
   actors:[
     {id:'sullivan-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SULLIVAN_MINI_CAR)},
     {id:'harrow-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HARROW_CROSSING_PEDESTRIAN)},
@@ -356,14 +356,14 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Sullivan Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(489.8,-20.3),
-      starts:[{actor:'cyclist',at:p(489.8,-20.3),delay:0}],
-      endAt:p(505.0,-62.6),
+      instructAt:p(617.4,-234.7),
+      starts:[{actor:'cyclist',at:p(617.4,-234.7),delay:0}],
+      endAt:p(627.4,-277.0),
       selfCancel:false,
-      quiet:[{x:505,z:-63,radius:36}],
+      quiet:[{x:627,z:-277,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(495.6,-39.4)},frame:{yaw:-15,pitch:28},state:'On Sullivan Road.'},
-        stopped:{pause:{kind:'stop',at:p(505.0,-62.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(624.0,-252.4)},frame:{yaw:-15,pitch:28},state:'On Sullivan Road.'},
+        stopped:{pause:{kind:'stop',at:p(627.4,-277.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -412,15 +412,15 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Sullivan Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(505.0,-62.6),
-      starts:[{actor:'cyclist',at:p(489.8,-20.3),delay:0}],
-      endAt:p(524.5,-91.7),
-      quietUntil:p(545.2,-125.8),
-      quiet:[{x:505,z:-63,radius:42}],
+      instructAt:p(627.4,-277.0),
+      starts:[{actor:'cyclist',at:p(617.4,-234.7),delay:0}],
+      endAt:p(620.3,-310.7),
+      quietUntil:p(594.9,-341.1),
+      quiet:[{x:627,z:-277,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(505.0,-62.6)},when:{actor:'cyclist',at:p(498.0,-42.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(627.4,-277.0)},when:{actor:'cyclist',at:p(626.4,-256.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(505.0,-62.6)},when:{actor:'cyclist',at:p(524.7,-91.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(627.4,-277.0)},when:{actor:'cyclist',at:p(620.6,-310.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

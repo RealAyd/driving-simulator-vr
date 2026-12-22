@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,MAINSFORTH_PEDESTRIAN,RING_CAR,SOUTHBURN_CAR,YORK_RING_CAR} from './hartlepoolRoute1Paths';
+import {BURN_ROAD_CROSSING_PEDESTRIAN,CYCLIST,MAINSFORTH_PEDESTRIAN,RING_CAR,SOUTHBURN_CAR,YORK_RING_CAR} from './hartlepoolRoute1Paths';
 
 /**
  * Hartlepool, Burn Road and Stockton Road: eight challenges on a loop from the test centre off Mainsforth Terrace: someone stepping out on Mainsforth Terrace, ahead at the Burn Road roundabout on to Stockton Road, left at the York Road roundabout, left at the Oxford Road lights, right out of Southburn Terrace on to Stockton Road, the lights on Burn Road, and pulling up and moving off on Burn Road. Chosen from the map and the published evidence (content/packs/hartlepool/ROUTES.md). Scene hartlepool-route-1
@@ -36,8 +36,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Stockton Road. They are red.'}},
   'southburn-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-492.2,108.3)},when:{actor:'southburn-car',at:p(-452.2,99.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Southburn Terrace, at the edge of Stockton Road.'}},
-  'burn-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
-    state:'Approaching the lights on Burn Road. They are red.'}}
+  'burn-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.8,157.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On Burn Road, the crossing just ahead.'}}
 };
 
 export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -47,8 +47,9 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hartlepool, Burn Road and Stockton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:312,z:333.3,headingDeg:270},
   through:pts([[289.0,215.0],[0.0,176.0],[-548.0,141.0],[-634.0,360.0],[-444.0,457.0],[0.0,176.0],[289.0,215.0],[321.0,332.0]]),
-  shifts:[{from:p(143.8,138.8),to:p(167.3,130.0),left:.5},{from:p(289.6,321.4),to:p(293.6,330.8),left:-0.5}],
+  shifts:[{from:p(-396.9,107.7),to:p(-401.3,104.8),left:-0.5},{from:p(293.3,96.5),to:p(291.9,108.4),left:-0.6},{from:p(143.8,138.8),to:p(167.3,130.0),left:.5},{from:p(289.6,321.4),to:p(293.6,330.8),left:-0.5}],
   actors:[
+    {id:'burn-road-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BURN_ROAD_CROSSING_PEDESTRIAN)},
     {id:'mainsforth-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAINSFORTH_PEDESTRIAN)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'york-ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(YORK_RING_CAR)},
@@ -305,7 +306,7 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-484.9,139.5)},frame:{yaw:0,pitch:22},state:'On Southburn Terrace, Stockton Road ahead.'},
         line:{pause:{kind:'stop',at:p(-492.2,108.3)},when:{actor:'southburn-car',at:p(-452.2,99.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-492.2,108.3)},when:{actor:'southburn-car',at:p(-486.0,121.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-492.2,108.3)},when:{actor:'southburn-car',at:p(-515.3,108.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -357,19 +358,21 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'burn-road-lights',
-      title:'Traffic lights, ahead',
-      where:'Burn Road, ahead at the lights',
-      instruction:'At the traffic lights, follow the road ahead, please.',
+      id:'burn-road-crossing',
+      title:'Pedestrian crossing',
+      where:'Burn Road, the signal crossing',
+      instruction:'Follow the road ahead, please.',
       instructAt:p(-238.7,133.6),
-      starts:[],
+      starts:[{actor:'burn-road-crossing-pedestrian',at:p(-238.7,133.6),delay:0}],
       lights:p(-165.9,150),lightsAll:true,
       endAt:p(-100.7,155.9),
-      quiet:[{x:-166,z:150,radius:20}],
+      quiet:[{x:-140,z:152,radius:18},{x:-166,z:150,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Burn Road.'},
-        line:{pause:{kind:'stop',at:p(-170.2,147.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-170.2,147.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Burn Road, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(-170.2,147.9)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.5,152.9)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-170.2,147.9)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.0,145.4)},frame:{yaw:0,pitch:30},
+          state:'Still at the crossing.'}
       },
       stages:[
         {
@@ -380,40 +383,41 @@ export const HARTLEPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
               message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
-              message:'The lights were red. Slow down to stop at the line.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
+              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red.'
+          explain:'Interior mirror, then slow down: the crossing lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-right','look-left','mirror-interior'],
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
+            {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
+              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
+          explain:'Wait: the pedestrian was on the crossing in front of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the junction was clear: this was the time to go.'}}
+            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
+              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
+              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left, then go: the lights were green and the way was clear.'
+          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
         }
       ]
     },

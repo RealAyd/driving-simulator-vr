@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Everite Road, at the edge of Ditchfield Road.'}},
   'hale-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(657.6,119.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ditchfield Road. They are red.'}},
-  'marshgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(434.4,577.2)},when:{actor:'mini-car',at:p(410.8,579.3)},frame:{yaw:-70,pitch:40,shift:-4},
+  'marshgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(434.7,574.8)},when:{actor:'mini-car',at:p(410.8,579.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'ditchfield-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(718.0,196.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Saint Michael\'s Road. They are red.'}},
@@ -47,7 +47,7 @@ export const WIDNES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Widnes, Ditchfield Road and Hale Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:135,z:261,headingDeg:80},
   through:pts([[199.0,27.0],[450.0,12.0],[536.0,288.0],[434.0,651.0],[617.0,671.0],[775.0,320.0],[450.0,12.0],[186.0,116.0],[135.0,261.0]]),
-  shifts:[{from:p(448.5,12.9),to:p(423.9,8.4),left:.5},{from:p(431.3,729.5),to:p(435.4,737.9),left:-0.5}],
+  shifts:[{from:p(448.5,12.9),to:p(423.9,8.4),left:.5},{from:p(915.2,637.8),to:p(913.3,630.1),left:0.3},{from:p(431.3,729.5),to:p(435.4,737.9),left:-0.5}],
   actors:[
     {id:'ditchfield-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(DITCHFIELD_CAR)},
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
@@ -190,8 +190,8 @@ export const WIDNES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:435,z:586,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(435.3,545.3)},frame:{yaw:0,pitch:22},state:'On Hale Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(434.4,577.2)},when:{actor:'mini-car',at:p(410.8,579.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(434.4,577.2)},when:{actor:'mini-car',at:p(432.1,546.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(434.7,574.8)},when:{actor:'mini-car',at:p(410.8,579.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(434.7,574.8)},when:{actor:'mini-car',at:p(437.1,598.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

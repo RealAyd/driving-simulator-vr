@@ -49,7 +49,7 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Yeovil, Western Avenue and Thorne Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:98.86,z:495.04,headingDeg:184.33},
   through:pts([[-192.0,528.0],[-512.0,66.0],[-598.0,-425.0],[-493.0,-748.0],[-30.0,-801.0],[294.0,-508.0],[542.0,-25.0],[583.0,256.0],[348.0,528.0],[95.0,520.0]]),
-  shifts:[{from:p(-49.1,542.9),to:p(-74.1,540.9),left:.5}],
+  shifts:[{from:p(-475.7,420.5),to:p(-471.4,415.0),left:-0.6},{from:p(-505.1,234.9),to:p(-500.5,226.5),left:-0.5},{from:p(119.2,-869.8),to:p(117.9,-864.5),left:-0.6},{from:p(-49.1,542.9),to:p(-74.1,540.9),left:.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
@@ -230,8 +230,9 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'thorne-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Thorne Lane at the Higher Eastern Hill roundabout, ahead on to Thorne Lane',
+      turn:'right',
+      title:'Roundabout, turn right (second exit)',
+      where:'Thorne Lane at the Higher Eastern Hill roundabout, right on to Thorne Lane',
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-323.6,-779.0),
       starts:[{actor:'thorne-ring-car',at:p(-323.6,-779.0),delay:0}],
@@ -245,21 +246,17 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'A left signal on the approach says you are leaving by the first exit. Going ahead, signal left only once you pass it.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'A right signal says you are going round past the second exit. Going ahead, give no signal on the approach.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the second exit, to the right.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

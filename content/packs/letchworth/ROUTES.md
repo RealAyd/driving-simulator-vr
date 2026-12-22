@@ -46,7 +46,7 @@ Norton Way South the second, so "take the second exit" is as on the road. At the
 car comes out of Hillshott, on the right, and turns right, across the car's way.
 
 **Challenge positions** (lat, lon): 1 51.976402, -0.211787; 2 51.973114, -0.219626; 3 51.972212, -0.223425;
-4 51.975694, -0.223820; 5 the Hillshott mini-roundabout, 51.97785, -0.22375; 6 51.982167, -0.218067; 7 and 8 51.979452, -0.216059.
+4 51.975694, -0.223820; 5 the Hillshott mini-roundabout, 51.97785, -0.22375; 6 51.982167, -0.218067; 7 and 8 51.979342, -0.215994.
 
 ### Checker
 
@@ -67,3 +67,7 @@ Pixmore Avenue; the mini-roundabout challenge set at the Hillshott mini-roundabo
 out of Hillshott so that it crosses the car's way (a car turning left there never would).
 
 No new examiner sentences: every instruction is one already recorded.
+
+## Review corrections (22 December 2026)
+
+Challenges 7 and 8: the pull-up stopped at the Phoenix Park bus stop, 12 m past the middle of Wissen Drive's mouth. It is now 13 m further on, 25 m from Wissen Drive and about 14 m past the bus stop, and the cyclist moves back in sooner, clear of a car parked opposite.

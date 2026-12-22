@@ -11,20 +11,20 @@ none *confirmed*. Kingston (7 of 13), Reckleford and Sherborne Road (5 each) are
 
 ## Western Avenue and Thorne Lane (scene `yeovil-route-1`, 4.8 km)
 
-Out of Abbots Meade, right along Preston Road, right at the Preston Road Roundabout up Western Avenue, ahead at the Stourton Way roundabout, right on to Thorne Lane, ahead at the Higher Eastern Hill roundabout, right at the mini-roundabout down Larkhill Road, right at the Preston Road lights and right into Abbots Meade.
+Out of Abbots Meade, right along Preston Road, right at the Preston Road Roundabout up Western Avenue, ahead at the Stourton Way roundabout, right on to Thorne Lane, right at the Higher Eastern Hill roundabout (the second exit), right at the mini-roundabout down Larkhill Road, right at the Preston Road lights and right into Abbots Meade.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Pull up on Preston Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 2 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 3 | Roundabout, turn right (third exit): Preston Road on to Western Avenue | A white car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
-| 4 | Roundabout, ahead (second exit): Thorne Lane on to Thorne Lane | A black car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go |
+| 4 | Roundabout, right (second exit): Thorne Lane on to Thorne Lane | A black car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
 | 5 | Mini-roundabout, right turn: Thorne Lane into Larkhill Road | A red car from the right | Mirrors, signal right; look right, give way; look right again, go |
 | 6 | Pedestrian crossing: Larkhill Road | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go once across |
 | 7 | Traffic lights, right turn: Larkhill Road on to Preston Road | The lights, red then green | Mirrors, signal right; wait at the line; look right and left, go on green |
 | 8 | Right turn across oncoming traffic: Preston Road into Abbots Meade | A blue car coming along Preston Road | Mirrors, signal right; wait; check in, go |
 
-**The mix**: the pull-up and move-off pair (1, 2), a roundabout twice (3 right, the third exit; 4 ahead, the second exit), a mini-roundabout (5, right), a pedestrian crossing (6), traffic lights with a right turn (7) and a right turn across oncoming traffic (8). **Not here: emerging left or right**: Abbots Meade's end on Preston Road is 67 m from the start, too close for a challenge of its own, and Western Avenue meets Thorne Lane at a one-way triangle, where the car merges rather than emerges.
+**The mix**: the pull-up and move-off pair (1, 2), a roundabout twice (3 right, the third exit; 4 right, the second exit), a mini-roundabout (5, right), a pedestrian crossing (6), traffic lights with a right turn (7) and a right turn across oncoming traffic (8). **Not here: emerging left or right**: Abbots Meade's end on Preston Road is 67 m from the start, too close for a challenge of its own, and Western Avenue meets Thorne Lane at a one-way triangle, where the car merges rather than emerges.
 
 **Known junctions** (4 of 8): the Preston Road Roundabout (3), the Higher Eastern Hill roundabout on Thorne Lane (4), the Thorne Lane and Larkhill Road mini-roundabout (5) and the Preston Road and Larkhill Road lights (7). *Our reading*, but for the Preston Road Roundabout, which 7 of 13 traces name.
 
@@ -45,4 +45,8 @@ reaching the car's way) pass.
 - At the Larkhill Road mini-roundabout the car touches the speed-limit sign post at the end of Larkhill Road (about 119.8, -867.0) turning right.
 - With traffic, nothing touched and no stand over 40 s (patterns 4 and 14); Skip ahead was offered 5 times. To drive again once the roundabout lane path is fixed.
 
+## Review corrections (22 December 2026)
 
+Challenge 4: Thorne Lane is the second exit and lies to the right (about 100 degrees), so the right answer is now a right signal. The car's line moved 0.5 to 0.6 m to the right at three corners: leaving the Preston Road Roundabout, the bend on Western Avenue and the Larkhill Road mini-roundabout (a sign post).
+
+The drive result below the table is from before these changes and the roundabout fix; the new one is on its way.

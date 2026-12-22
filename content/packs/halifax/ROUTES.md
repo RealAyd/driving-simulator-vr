@@ -31,7 +31,7 @@ left up Cross Street West.
 | 4 | Pull up on Moor End Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Mini-roundabout, left turn: Ryecroft Lane at the Rye Lane mini-roundabout, left on to Rye Lane | A black car coming round from the right | Mirrors, signal left; look right, give way; look right again, go |
-| 7 | Mini-roundabout, ahead: Highroad Well Lane at the Stretchgate Lane mini-roundabout, the second exit on to Stretchgate Lane | An orange car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go |
+| 7 | Mini-roundabout, right: Highroad Well Lane at the Stretchgate Lane mini-roundabout, the second exit, right on to Stretchgate Lane | An orange car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
 | 8 | Pedestrian stepping out: Stretchgate Lane | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 
 **The mix**: emerging right (1, 3), pedestrians stepping out (2, 8), the pull-up and move-off pair (4, 5) and two
@@ -70,3 +70,7 @@ Fixed on the way (in the route): the car's line moved 0.5 m to the right round t
 Well Lane (a wheel touched the pavement).
 
 No new examiner sentences: every instruction is one already recorded.
+
+## Review corrections (22 December 2026)
+
+Challenge 7: Stretchgate Lane is the second exit but lies about 55 degrees to the right (Sandbeds Road is ahead), so the right answer is now a right signal; before, a right signal was marked serious.

@@ -41,3 +41,7 @@ reaching the car's way) pass.
 `ROUTES=weston-super-mare-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (22 December 2026, after the last change). **Listed.**
 
 Fixed on the way (in the route): the start put on the car's own lane of Sunnyside Road North (the scene's start point is in the other lane; the car stood still).
+
+## Review corrections (22 December 2026)
+
+Challenge 8: the blue car turned into Addicott Road, the learner's own road, and never crossed the learner's way. It now goes on along Sunnyside Road North, and is past when the last stage says so.
