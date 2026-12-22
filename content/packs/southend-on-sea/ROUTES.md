@@ -54,8 +54,7 @@ known junctions; spacing met (closest 309 m, the pull-up and move-off pair aside
 
 `ROUTES=southend-on-sea-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **2 of 6**
 (the authoring rules and the planned way pass). Every drive touches the splitter bollard on Sutton Road leaving the
-East Street roundabout (276.8, -84.3); in one of the traffic drives the cyclist also came past the car too close at the
-pull-up on Priory Crescent (to look at when it is driven again). **Unlisted.**
+East Street roundabout (276.8, -84.3); nothing else fails. **Unlisted.**
 
 Tried (and taken out): moving the way 0.15 to 0.6 m to the left through that exit (`shifts`): the car then puts a
 wheel on the pavement on the other side, so the exit as built is narrower than the car's way needs. Other loops: the

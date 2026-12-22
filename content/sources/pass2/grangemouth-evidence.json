@@ -1,0 +1,194 @@
+{
+ "centre": "Grangemouth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.01125,
+  "lon": -3.74123
+ },
+ "address_checked": "2026-12-22",
+ "address": "Grangemouth Driving Test Centre, Unit 7, Grangemouth Business Centre, 3 Roseland Hall, Grangemouth FK3 8WJ",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Unit 7, Grangemouth Business Centre, 3 Roseland Hall, Grangemouth, FK3 8WJ; DVSA's position (content/centres/test-centres.json, 4,615 tests, FK3 8WJ) is beside Roseland Hall, off Caledon Green; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/grangemouth (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/grangemouth",
+   "published": "traces 2025 to 2026; page updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Beancross Road",
+    "Roseland Hall",
+    "Caledon Green",
+    "Bo'ness Road",
+    "Inchyra Road",
+    "Station Road",
+    "Earl's Gate Roundabout",
+    "Earl's Road"
+   ],
+   "note": "25 GPS traces of real tests. The page lists the eight roads used most: Beancross Road 25, Roseland Hall 22, Caledon Green 18, Bo'ness Road 17, Inchyra Road 17, Station Road 16, Earl's Gate Roundabout 15, Earl's Road 15 (of 25)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Beancross Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.006541,
+    "lon": -3.735655,
+    "osm": "way/35438057"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 25 traces."
+  },
+  {
+   "name": "Roseland Hall",
+   "kind": "road",
+   "map": {
+    "lat": 56.011714,
+    "lon": -3.741026,
+    "osm": "way/32934996"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 25 traces."
+  },
+  {
+   "name": "Caledon Green",
+   "kind": "road",
+   "map": {
+    "lat": 56.010801,
+    "lon": -3.739983,
+    "osm": "way/32934995"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 25 traces."
+  },
+  {
+   "name": "Bo'ness Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.018816,
+    "lon": -3.718236,
+    "osm": "way/34530219"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 25 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Inchyra Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.998216,
+    "lon": -3.715674,
+    "osm": "way/1307273768"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 25 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.020368,
+    "lon": -3.72584,
+    "osm": "way/507044082"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 25 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Earl's Gate Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 56.012595,
+    "lon": -3.746034,
+    "osm": "way/1128312319"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 25 traces."
+  },
+  {
+   "name": "Earl's Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.014486,
+    "lon": -3.737138,
+    "osm": "way/10427609"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 25 traces."
+  },
+  {
+   "name": "Roseland Hall and Caledon Green",
+   "kind": "junction",
+   "map": {
+    "lat": 56.010815,
+    "lon": -3.739758
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Caledon Green and Beancross Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.010436,
+    "lon": -3.741592
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Earl's Gate Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.012324,
+    "lon": -3.743791
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on the traces; not on this route."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 25 recorded traces; the page lists only the eight used most) and 3 junctions where they meet. Nothing confirmed."
+}

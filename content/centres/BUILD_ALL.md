@@ -137,11 +137,11 @@ Each build session takes the next block of rows given to it and marks each row b
 | 129 | Tunbridge Wells | 0 | 0 | 4887 | built: route 1 (`tunbridge-wells-1`), drive 6 of 6 (evidence weak: 53% on traced roads) |
 | 130 | Basildon | 0 | 0 | 4862 | built: route 1 (`basildon-1`), drive 6 of 6 |
 | 131 | Southend-on-Sea | 0 | 0 | 4797 | unlisted: route 1 built (`southend-on-sea-1`), drive 2 of 6: roundabout lane path (leaving the East Street and Sutton Road roundabout by Sutton Road the car touches the splitter island's bollard); 96% on traced roads (content/packs/southend-on-sea/ROUTES.md) |
-| 132 | Crewe | 0 | 0 | 4725 | built: route 1 (`crewe-1`), drive 6 of 6 (evidence weak: 50% on traced roads) |
+| 132 | Crewe | 0 | 0 | 4725 | built: route 1 (`crewe-1`), drive 6 of 6 (evidence weak: 50.3% on traced roads) |
 | 133 | Redditch | 0 | 0 | 4660 | built: route 1 (`redditch-1`), drive 6 of 6 |
 | 134 | Abergavenny | 0 | 0 | 4650 | built: route 1 (`abergavenny-1`), drive 6 of 6 (evidence weak: 54% on traced roads, 5 traces) |
-| 135 | Redhill Aerodrome | 0 | 0 | 4619 | blocked: the centre (First Floor, Redhill Aerodrome Business Centre, Kings Mill Lane, RH1 5JZ: gov.uk, 22 December 2026) is on the aerodrome's private roads, and Kings Mill Lane, the one public road there, has no loop within 1.4 km: the shortest way round without a U-turn is 7.6 km (Kings Mill Lane, Mason's Bridge Road, Three Arch Road, Royal Earlswood Park, Princes Road, St John's Road, Philanthropic Road, Clay Lane), 49% of it on the roads routepov.com's 9 traces name most (Kings Mill Lane, Mason's Bridge Road, Clay Lane), under the 50% bar, and longer than the drive checks finish (Portsmouth's 5.2 km did not) |
-| 136 | Grangemouth | 0 | 0 | 4615 | |
+| 135 | Redhill Aerodrome | 0 | 0 | 4619 | blocked: the centre (First Floor, Redhill Aerodrome Business Centre, Kings Mill Lane, RH1 5JZ: gov.uk, 22 December 2026) is on the aerodrome's private roads, and Kings Mill Lane, the one public road there, has no loop within 1.4 km: the shortest way round without a U-turn is 7.6 km (Kings Mill Lane, Mason's Bridge Road, Three Arch Road, Royal Earlswood Park, Princes Road, St John's Road, Philanthropic Road, Clay Lane), 49% of it on the roads routepov.com's traces (15; the page counts roads on 9) name most (Kings Mill Lane, Mason's Bridge Road, Clay Lane), under the 50% bar, and longer than the drive checks finish (Portsmouth's 5.2 km did not) |
+| 136 | Grangemouth | 0 | 0 | 4615 | unlisted: route 1 built (`grangemouth-1`), drive 2 of 6: roundabout lane path (at the Beancross Road and Caledon Green roundabout, the centre's only way out, the car touches two splitter island bollards); 68% on traced roads (content/packs/grangemouth/ROUTES.md) |
 | 137 | Dorchester | 0 | 0 | 4561 | |
 | 138 | Boston | 0 | 0 | 4521 | |
 | 139 | Livingston | 0 | 0 | 4486 | |
