@@ -13,6 +13,8 @@
  * Anything pressed that no rule, neutral list or accepted sequence names is an unnecessary action (feedback only).
  */
 
+import type {RsaHeading,RsaVerdict} from '../examiner/marking';
+
 /** A fault level on this app's scale (minor, serious, dangerous), or feedback with no fault. */
 export type FaultLevel='minor'|'serious'|'dangerous'|'feedback';
 
@@ -20,6 +22,9 @@ export interface Fault{
   level:FaultLevel;
   /** Marking sheet heading it falls under (DL25 wording), for the results. */
   heading:string;
+  /** Its heading in the RSA scheme (an id from RSA_HEADING_IDS), for a route in Ireland: an Irish route's own faults
+   * carry it; shared rules get theirs from the scheme's table (src/decision/marking.ts). */
+  rsa?:RsaHeading;
   title:string;
   /** What went wrong in this situation, and what to do instead. */
   message:string;
@@ -140,15 +145,21 @@ export interface DecisionResult{
   faults:RecordedFault[];
   /** Per challenge: the worst fault level (null: none), in the order driven. */
   challenges:{id:string;worst:FaultLevel|null}[];
+  /** Judged by a scheme other than the DVSA's (a route in Ireland): its verdict decides `passed`. */
+  rsa?:RsaVerdict;
 }
 
 /** The test so far: every fault recorded, in the order made, with the counts and the app's verdict. */
-export function summarise(order:readonly string[],verdicts:readonly {challengeId:string;verdict:StageVerdict}[]):DecisionResult{
+export function summarise(order:readonly string[],verdicts:readonly {challengeId:string;verdict:StageVerdict}[],
+  /** The scheme's own pass rule (none: the DVSA's, as ever). */
+  rsa?:(faults:readonly RecordedFault[])=>RsaVerdict):DecisionResult{
   const faults=verdicts.flatMap(v=>v.verdict.faults);
   const count=(l:FaultLevel)=>faults.filter(f=>f.level===l).length;
   const minor=count('minor'),serious=count('serious'),dangerous=count('dangerous');
+  const scheme=rsa?.(faults);
   return {
-    passed:serious===0&&dangerous===0&&minor<=15,minor,serious,dangerous,
+    ...scheme?{rsa:scheme}:{},
+    passed:scheme?scheme.passed:serious===0&&dangerous===0&&minor<=15,minor,serious,dangerous,
     interventions:verdicts.filter(v=>v.verdict.intervened).length,
     faults,
     challenges:order.map(id=>{

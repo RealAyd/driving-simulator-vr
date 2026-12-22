@@ -5,7 +5,8 @@ import type {Severity} from '../contracts';
  * country config names its scheme (src/contracts/country.ts `markingScheme`).
  *
  * - `dvsa` (Great Britain): the scheme every drill, short mock and mock test marks with today.
- * - `rsa` (Ireland): data and unit tests only, not yet used by the app.
+ * - `rsa` (Ireland): marks the decision routes of an Irish route (src/decision/marking.ts). Its heading labels are
+ *   plain placeholders until the owner decides whether to name them as the RSA's sheet does.
  *
  * Rules and thresholds are facts from the published guides; every label is in our own words.
  */
@@ -142,15 +143,28 @@ const RSA_LABELS:Record<RsaHeading,string>={
   mirrors:'Mirrors',clearance:'Clearance',overtaking:'Overtaking',signals:'Signals',
   'misleading-signal':'Misleading signal',courtesy:'Courtesy',alighting:'Getting out',progress:'Progress',
   'vehicle-controls':'Vehicle controls',speed:'Speed','traffic-controls':'Traffic controls',
-  'right-of-way':'Right of way',reverse:'Reversing',turnabout:'Turning about',parking:'Parking'
+  'right-of-way':'Right of way',reverse:'Reverse',turnabout:'Turnabout',parking:'Parking'
 };
 
 export const RSA:MarkingScheme<RsaMark,RsaVerdict,`grade-${RsaGrade}`,RsaHeading>={
   id:'rsa',
   levels:[{id:'grade-1',label:'Grade 1'},{id:'grade-2',label:'Grade 2'},{id:'grade-3',label:'Grade 3'}],
-  // (No engine rules mapped yet: Ireland is not wired into the app.)
+  // (The free-drive examiner's rule ids are not mapped: Irish decision routes are marked through
+  // src/decision/marking.ts, which gives each fault its heading.)
   headings:RSA_HEADING_IDS.map(id=>({id,label:RSA_LABELS[id],rules:[]})),
   verdict:rsaVerdict
 };
+
+/** The label of an RSA heading. */
+export const rsaHeadingLabel=(id:RsaHeading):string=>RSA_LABELS[id];
+/** The engine's fault levels as RSA grades, and back. */
+export const RSA_GRADE_OF={minor:1,serious:2,dangerous:3} as const satisfies Record<'minor'|'serious'|'dangerous',RsaGrade>;
+/** Headings with no Grade 3: a fault there is at most Grade 2 (RSA guidelines: Mirrors). */
+export const RSA_NO_GRADE_3:readonly RsaHeading[]=['mirrors'];
+/**
+ * Never a fault in Ireland (RSA guidelines). Listed as facts: the decision engine has no hard shoulder or bus lane
+ * rule today, so nothing reads this yet; a rule that marks either must check it first.
+ */
+export const RSA_NEVER_A_FAULT=['hard-shoulder-to-let-traffic-pass','bus-lane-not-used'] as const;
 
 export const MARKING_SCHEMES={dvsa:DVSA,rsa:RSA} as const;

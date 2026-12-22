@@ -1,12 +1,13 @@
 import type {Vec2} from '../contracts';
 import type {Controls,VehicleParams} from '../vehicle/kinematics';
 import {SteeringAssist} from '../vehicle/steeringAssist';
-import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
+import {assessStage,summarise,type DecisionResult,type RecordedFault,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
 import {placeRoutePoints} from './routePoints';
 import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
+import {decisionMarking} from './marking';
 import {commitReason,commitSequence,judgeCommit,type Commit,type CommitAnswer,type CommitVerdict} from './commit';
 
 /** The record of the lane and signal chosen before a junction (not one of the challenge's stages). */
@@ -914,7 +915,10 @@ export class DecisionRunner{
     if(this.phase!=='paused')throw new Error('Not paused for a decision');
     // (The lane and signal committed to before the junction are marked on their own: never a stage's checks.)
     const history=new Map(this.records.filter(r=>r.challengeId===c.id&&r.stageId!==COMMIT_STAGE).map(r=>[r.stageId,r.sequence] as const));
-    const verdict=assessStage(c,this.stage,sequence,history,this.gone(c,this.stage));
+    const judged=assessStage(c,this.stage,sequence,history,this.gone(c,this.stage));
+    // (As the route's country marks it: Great Britain's scheme hands the faults back as they are.)
+    const marking=decisionMarking(this.route.country);
+    const verdict=marking.scheme==='dvsa'?judged:{...judged,faults:marking.stage(c,this.stage,sequence,judged.faults,this.faultsIn(c.id),[...history.values()].flat())};
     const st=c.stages.find(x=>x.id===this.stage),gap=st&&sequence.some(x=>x===st.go||x===st.wait)?this.judged():null;
     this.last={challengeId:c.id,stageId:this.stage,sequence:[...sequence],verdict,...gap?{gap}:{}};
     this.records.push(this.last);
@@ -966,11 +970,16 @@ export class DecisionRunner{
   /** The lane and signal chosen before this challenge's junction: marked and kept with its decisions. */
   commit(commit:Commit,answer:CommitAnswer):CommitVerdict{
     const c=this.route.challenges[this.challenge]!;
-    const verdict=judgeCommit(commit,answer);
+    const judged=judgeCommit(commit,answer);
+    const marking=decisionMarking(this.route.country);
+    const verdict=marking.scheme==='dvsa'?judged:{...judged,faults:marking.commit(commit,answer,judged.faults,this.faultsIn(c.id))};
     this.records.push({challengeId:c.id,stageId:COMMIT_STAGE,sequence:commitSequence(answer),explain:commitReason(commit),
       verdict:{decision:'none',intervened:false,next:this.stage,faults:verdict.faults.map(f=>({...f,challengeId:c.id,stageId:COMMIT_STAGE,ruleId:`commit-${f.heading}`,at:null}))}});
     return verdict;
   }
+
+  /** The faults recorded so far in a challenge. */
+  private faultsIn(challengeId:string):RecordedFault[]{return this.records.filter(r=>r.challengeId===challengeId).flatMap(r=>r.verdict.faults)}
 
   /** The gap kept with the decision just marked. */
   get lastGap():JudgedGap|null{return this.last?.gap??null}
@@ -990,7 +999,7 @@ export class DecisionRunner{
     this.phase='finished';
     this.holdLights();
     const driven=this.only!==null?[this.route.challenges[this.only]!]:this.route.challenges.slice();
-    const result=summarise(driven.map(c=>c.id),this.records.map(r=>({challengeId:r.challengeId,verdict:r.verdict})));
+    const result=summarise(driven.map(c=>c.id),this.records.map(r=>({challengeId:r.challengeId,verdict:r.verdict})),decisionMarking(this.route.country).verdict??undefined);
     this.scene.freeze(true);
     this.scene.finished({...result,route:this.route,driven,records:[...this.records],practice:this.only!==null});
   }

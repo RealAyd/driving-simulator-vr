@@ -21,6 +21,13 @@ export type RoadClass=typeof ROAD_CLASSES[number];
 /** A traffic light's states in the order they show, from red. */
 export type LightAspect='red'|'red-amber'|'green'|'amber';
 
+/** Where a gap is judged: turning left into a road, turning right into or crossing one, joining a roundabout, and
+ * turning right across oncoming traffic. */
+export type GapSituation='left'|'right'|'roundabout'|'across';
+/** The owner's gap figures (3 December 2026, in use as drafted). No authority publishes any. */
+const GAP_BANDS=Object.freeze({left:Object.freeze({tooSmall:4,expected:6}),right:Object.freeze({tooSmall:5,expected:8}),
+  roundabout:Object.freeze({tooSmall:4,expected:6}),across:Object.freeze({tooSmall:5,expected:8})});
+
 export interface Country{
   id:CountryId;
   /** ISO 3166-1 alpha-2, as countries.mjs keys it. */
@@ -65,6 +72,18 @@ export interface Country{
   postcode:{name:string;full:RegExp;partial:RegExp};
   /** The marking scheme (src/examiner/marking.ts). */
   markingScheme:'dvsa'|'rsa';
+  /**
+   * Gap judgement at a give way, in seconds until the nearest vehicle that matters reaches the car's way: under
+   * `tooSmall` going is unsafe, from `expected` waiting is hesitation, and between the two it is the learner's choice
+   * (docs/EXAMINER-RULES.md section 4). The route checker reads them (tools/centres/check_route.mjs).
+   */
+  gapBands:Readonly<Record<GapSituation,{tooSmall:number;expected:number}>>;
+  /**
+   * The lane for a roundabout where none is marked: by the rule book's left, ahead and right ('highway-code'), or by
+   * the exit's place on the clock ('clock': up to 12 o'clock from the left lane, later exits from the right;
+   * src/decision/marking.ts roundaboutLaneByClock).
+   */
+  roundaboutLanes:'highway-code'|'clock';
   wording:{
     /** The body that runs the driving test, as learners call it. */
     authority:string;
@@ -82,7 +101,7 @@ export const COUNTRY_CONFIGS:Readonly<Record<CountryId,Country>>=Object.freeze({
     signSet:'gb',edgeLine:'white-solid',edgeLineOn:Object.freeze([]),voiceLocale:'en-GB',voices:Object.freeze({instructor:'en-GB-SoniaNeural',examiner:'en-GB-RyanNeural'}),currency:'GBP',timeZone:'Europe/London',
     geocoder:'postcodes-io',geocoderChoice:null,
     postcode:Object.freeze({name:'postcode',full:/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i,partial:/^[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]?)?$/i}),
-    markingScheme:'dvsa',
+    markingScheme:'dvsa',gapBands:GAP_BANDS,roundaboutLanes:'highway-code',
     wording:Object.freeze({authority:'DVSA',ruleBook:'Highway Code',shortName:'UK'})
   }),
   ie:Object.freeze({
@@ -110,7 +129,8 @@ export const COUNTRY_CONFIGS:Readonly<Record<CountryId,Country>>=Object.freeze({
     // so the proposed geocoder is a paid one, named here only (a decision for the owner, docs/MULTI-COUNTRY.md).
     geocoder:null,geocoderChoice:'google-geocoding',
     postcode:Object.freeze({name:'Eircode',full:/^(?:D6W|[AC-FHKNPRTV-Y]\d{2})\s*[AC-FHKNPRTV-Y\d]{4}$/i,partial:/^(?:D6W|[AC-FHKNPRTV-Y]\d{2})(\s*[AC-FHKNPRTV-Y\d]{0,3})?$/i}),
-    markingScheme:'rsa',
+    // (The RSA gives no gap figures either: Great Britain's are used until the owner sets Irish ones.)
+    markingScheme:'rsa',gapBands:GAP_BANDS,roundaboutLanes:'clock',
     wording:Object.freeze({authority:'RSA',ruleBook:'Rules of the Road',shortName:'Ireland'})
   })
 });

@@ -3,9 +3,8 @@ import type {DecisionReport} from '../decision/report';
 import {challengeEvidence} from '../decision/evidence';
 import {countryConfig,countryOf} from '../contracts';
 import {DECISION_ROUTES} from '../decision/routes';
+import {decisionMarking} from '../decision/marking';
 
-const LEVEL:Record<string,string>={minor:'Minor',serious:'Serious',dangerous:'Dangerous',feedback:'Note'};
-const STATUS:Record<string,string>={none:'Well judged',minor:'Minor faults',serious:'Serious fault',dangerous:'Dangerous fault',feedback:'Well judged'};
 
 function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,className?:string):HTMLElementTagNameMap[K]{
   const node=document.createElement(tag);
@@ -21,12 +20,21 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,className?
 export function renderDecisionResults(target:HTMLElement,report:DecisionReport,practise:(index:number)=>void):void{
   target.replaceChildren();
   target.hidden=false;
-  const authority=countryConfig(countryOf(DECISION_ROUTES.find(r=>r.id===report.route))).wording.authority;
-  target.append(el('p',`The app's assessment of your decisions, not a ${authority} result.`,'decision-disclaimer'));
+  const country=countryOf(DECISION_ROUTES.find(r=>r.id===report.route));
+  // (Initials, read letter by letter: "a DVSA result", "an RSA result".)
+  const authority=countryConfig(country).wording.authority;
+  const marking=decisionMarking(country);
+  target.append(el('p',`The app's assessment of your decisions, not ${/^[AEFHILMNORSX]/.test(authority)?'an':'a'} ${authority} result.`,'decision-disclaimer'));
+  // (A scheme other than the DVSA's: its pass rule, and what a fail was for.)
+  if(marking.passRule&&!report.practice){
+    target.append(el('p',marking.passRule,'decision-disclaimer'));
+    const why=report.rsa?marking.failed(report.rsa):[];
+    if(why.length)target.append(el('p',`Not passed: ${why.join('; ')}.`,'decision-disclaimer'));
+  }
   for(const c of report.challenges){
     const card=el('section',undefined,`decision-result worst-${c.worst??'none'}`);
     const head=el('div',undefined,'decision-result-head');
-    head.append(el('h3',c.title),el('span',STATUS[c.worst??'none'],'decision-status'));
+    head.append(el('h3',c.title),el('span',marking.status(c.worst),'decision-status'));
     card.append(head,el('p',`${c.where}. “${c.instruction}”`,'decision-where'));
     const named=challengeEvidence(report.route,c.id);
     if(named)card.append(el('p',named,'decision-evidence'));
@@ -44,7 +52,7 @@ export function renderDecisionResults(target:HTMLElement,report:DecisionReport,p
         const faults=el('ul',undefined,'decision-faults');
         for(const f of d.faults){
           const li=el('li',undefined,`sev-${f.level}`);
-          li.append(el('b',`${LEVEL[f.level]}: ${f.title}`),el('span',` (${f.heading}). `,'decision-heading'),f.message);
+          li.append(el('b',`${marking.level(f.level)}: ${f.title}`),el('span',` (${f.heading}). `,'decision-heading'),f.message);
           faults.append(li);
         }
         item.append(faults);

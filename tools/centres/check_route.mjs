@@ -1,5 +1,7 @@
 // Checks a decision route against ROUTE_TEMPLATE_RULES (sections 3 and 4) and its centre's evidence file:
-// length, the share on confirmed and likely roads, the challenges at known junctions, spacing, and the mix.
+// length, the share on confirmed and likely roads, the challenges at known junctions, spacing, and the mix; and the
+// review checks: "next road" instructions and the gaps marked unsafe (reviewChecks). The gap bands and the roundabout
+// lane rule are the route's country's (src/contracts/country.ts): an Irish route is checked by the clock (clockChecks).
 //
 //   node tools/centres/check_route.mjs <route-id> [<route-id> …] [--evidence <slug>] [--origin <lat>,<lon>]
 //   node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json
@@ -33,6 +35,9 @@ const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
 const {roundaboutRings}=await vite.ssrLoadModule('/src/world/roundabouts.ts');
 const {placeRoutePoints}=await vite.ssrLoadModule('/src/decision/routePoints.ts');
+const {countryConfig}=await vite.ssrLoadModule('/src/contracts/country.ts');
+const {roundaboutLaneByClock,exitClock}=await vite.ssrLoadModule('/src/decision/marking.ts');
+const {commitFor,rightAnswer}=await vite.ssrLoadModule('/src/decision/commit.ts');
 // (Kept open to the end: the drive harness loads node modules as it goes.)
 if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)));
 
@@ -51,6 +56,123 @@ function roadAt(roads,p){
       const d=Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);if(d<bd){bd=d;best=r}}}
   return best;
 }
+
+
+/** Along the path (s) and to its side (across, + is right of the car's way) of a point, from `from` metres on. */
+function onPath(cum,path,p,from=0,to=Infinity){
+  let best=null,first=null;
+  for(let i=1;i<path.length;i++){if(cum[i]<from||cum[i-1]>to)continue;const a=path[i-1],b=path[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1e-9;
+    const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l))),d=Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);
+    const o={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l,dir:{x:dx/l,z:dz/l}};
+    // (The first pass within 12 m, not the nearest: a loop passes its start twice.)
+    if(first===null&&d<12)first=o;
+    if(!best||d<best.d)best=o}
+  return first&&first.d<=best.d+6?first:best;
+}
+
+/**
+ * The review checks (the owner, 21 December 2026; the reviewers found these by hand again and again):
+ * - "Take the next road on the left/right" is said after every earlier road on that side.
+ * - A road user the learner waits for reaches the learner's way, and going is not marked unsafe for a gap that
+ *   EXAMINER-RULES section 4 calls the learner's choice (4 s at a roundabout or turning left, 5 s turning right).
+ */
+function reviewChecks(route,place,path,typesOf){
+  const out=[],cum=[0];
+  for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1],path[i]));
+  // (A one-way road's last point is where its traffic comes out: nobody can turn in there.)
+  const ends=place.roads.flatMap(rd=>[[rd.centreline[0],rd.centreline[1]],...(rd.oneway?[]:[[rd.centreline.at(-1),rd.centreline.at(-2)]])]
+    .filter(([e,n])=>n&&place.roads.some(o=>o!==rd&&o.name!==rd.name&&o.centreline.some((q,i)=>i>0&&segDist(e,o.centreline[i-1],q)<3)))
+    .map(([e,n])=>({road:rd,e,n})));
+  let sAt=0;
+  for(const c of route.challenges){
+    // (Each challenge from where the last one was: a route can pass a place twice.)
+    const i0=onPath(cum,path,c.instructAt,Math.max(0,sAt-50)),iE=onPath(cum,path,c.endAt,i0.s);sAt=i0.s;
+    const m=/next (?:road|turning|street) on the (left|right)/i.exec(c.instruction??'');
+    if(m){
+      const side=m[1].toLowerCase(),here=roadAt(place.roads,c.instructAt),hereName=here?.name??here?.id;
+      // (Where the car turns: the first point of its way that stays on a road of another name. The roads it then
+      // drives, up to the challenge's end, are the ones it is sent into.)
+      // (At least 15 m on it: passing a junction's mouth the nearest centreline can be the side road's for a moment.)
+      // (A turn, not the same road under a new name: the way bends by more than 35 degrees there.)
+      const at=x=>{let i=1;while(i<path.length-1&&cum[i]<x)i++;return Math.atan2(path[i].x-path[i-1].x,path[i].z-path[i-1].z)};
+      const turnAt=x=>{const d=Math.abs(at(x+20)-at(x-20))*180/Math.PI;return Math.min(d,360-d)};
+      let sTurn=null;const taken=new Set(),run=new Map();
+      for(let i=2;i<path.length;i++){
+        if(cum[i-1]<=i0.s+5||cum[i-1]>iE.s+5)continue;
+        const r=roadAt(place.roads,path[i]),n=r?.name??r?.id;
+        if(!r||n===hereName){run.clear();continue}
+        const from=run.get(n)??cum[i-1];run.clear();run.set(n,from);
+        if(cum[i]-from>=15&&!taken.has(n)){taken.add(n);if(sTurn===null&&turnAt(from)>35)sTurn=from}
+      }
+      if(sTurn!==null){
+        const before=ends.filter(({road,e,n})=>{
+          const nm=road.name??road.id;
+          if(nm===hereName||taken.has(nm)||/test centre|car park|parking/i.test(nm))return false;
+          const q=onPath(cum,path,e,i0.s-2,sTurn);if(!q||q.s<i0.s-2||q.s>sTurn-12||q.d>14)return false;
+          const off=(n.x-e.x)*q.dir.z*-1+(n.z-e.z)*q.dir.x;
+          return side==='right'?off>0:off<0;
+        });
+        const names=[...new Set(before.map(b=>b.road.name??b.road.id))];
+        if(names.length)out.push(`${c.id}: "next road on the ${side}" is said before ${names.join(', ')} (on the ${side}), not the road taken`);
+      }
+    }
+    // (The gap bands are the country's: src/contracts/country.ts gapBands.)
+    const kinds=typesOf(c),bands=countryConfig(route.country).gapBands;
+    const band=kinds.includes('right-turn')?bands.across:kinds.includes('emerging-right')?bands.right:kinds.includes('roundabout')||kinds.includes('mini-roundabout')?bands.roundabout:bands.left;
+    const need=band.tooSmall;
+    for(const st of c.stages){
+      const sp=c.place[st.id];if(!sp?.when||!st.go)continue;
+      const unsafe=st.rules.find(r=>r.kind==='unsafe'&&r.action===st.go&&(r.fault.level==='dangerous'||r.fault.level==='serious'));
+      if(!unsafe)continue;
+      const actor=route.actors.find(a=>a.id===sp.when.actor);if(!actor||actor.kind==='pedestrian'||!actor.speed)continue;
+      // The actor's way from where it is at the pause, to where it first comes within 4 m of the car's way here.
+      const ap=actor.path;let k0=0,kd=Infinity;
+      ap.forEach((q,k)=>{const d=dist(q,sp.when.at);if(d<kd){kd=d;k0=k}});
+      let along=0,met=null,prev=sp.when.at;
+      for(let k=k0+1;k<ap.length&&met===null;k++){
+        for(let f=1;f<=8&&met===null;f++){
+          const q={x:ap[k-1].x+(ap[k].x-ap[k-1].x)*f/8,z:ap[k-1].z+(ap[k].z-ap[k-1].z)*f/8};
+          along+=dist(prev,q);prev=q;
+          const o=onPath(cum,path,q,Math.max(0,i0.s-10),iE.s+40);
+          if(o&&o.d<4)met=along;
+        }
+      }
+      if(met===null)out.push(`${c.id}/${st.id}: ${actor.name} never reaches the car's way, yet going is marked ${unsafe.fault.level}`);
+      else if(met/actor.speed>=need)out.push(`${c.id}/${st.id}: ${actor.name} is about ${(met/actor.speed).toFixed(1)} s away (${Math.round(met)} m at ${actor.speed} m/s), yet going is marked ${unsafe.fault.level} (EXAMINER-RULES section 4: ${need} s or more is the learner's choice)`);
+    }
+  }
+  return out;
+}
+
+/**
+ * Roundabouts by the clock, in a country that picks the lane that way (Ireland): the exit's place on the clock from
+ * the car's way in and out of the ring, and the lane that gives, against the lane the challenge's title asks for
+ * ("Roundabout, right" asks for the right lane; ahead and left for the left one).
+ */
+function clockChecks(route,rings,path,typesOf){
+  if(countryConfig(route.country).roundaboutLanes!=='clock')return {lines:[],problems:[]};
+  const lines=[],problems=[],cum=[0];
+  for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1],path[i]));
+  const bearing=(i,j)=>(Math.atan2(path[j].x-path[i].x,-(path[j].z-path[i].z))*180/Math.PI+360)%360;
+  const back=(i,m)=>{let k=i;while(k>0&&cum[i]-cum[k]<m)k--;return k};
+  const on=(i,m)=>{let k=i;while(k<path.length-1&&cum[k]-cum[i]<m)k++;return k};
+  let sAt=0;
+  for(const c of route.challenges){
+    const i0=onPath(cum,path,c.instructAt,Math.max(0,sAt-50));sAt=i0.s;
+    if(!typesOf(c).includes('roundabout'))continue;
+    // The first ring the car's way enters after the instruction.
+    let inI=-1,ring=null;
+    for(let i=1;i<path.length&&inI<0;i++){if(cum[i]<i0.s)continue;ring=rings.find(g=>dist(g.position,path[i])<g.reach);if(ring)inI=i}
+    if(inI<0){problems.push(`${c.id}: a roundabout by its title, but the car's way enters none after the instruction`);continue}
+    let outI=inI;while(outI<path.length-1&&dist(ring.position,path[outI])<ring.reach)outI++;
+    const clock=exitClock(bearing(back(inI,25),back(inI,5)),bearing(on(outI,5),on(outI,25)));
+    const lane=roundaboutLaneByClock(clock),commit=commitFor(c.title,c.turn,2),asked=commit?rightAnswer(commit).lane:null;
+    lines.push(`  Roundabout ${c.id}: exit at about ${Math.round(clock)||12} o'clock, ${lane} lane by the clock`);
+    if(asked&&asked!==lane)problems.push(`${c.id}: the exit is at about ${Math.round(clock)||12} o'clock (the ${lane} lane by the clock), but the title asks for the ${asked} lane`);
+  }
+  return {lines,problems};
+}
+const segDist=(p,a,b)=>{const ex=b.x-a.x,ez=b.z-a.z,l=ex*ex+ez*ez||1e-9,t=Math.max(0,Math.min(1,((p.x-a.x)*ex+(p.z-a.z)*ez)/l));return Math.hypot(a.x+ex*t-p.x,a.z+ez*t-p.z)};
 
 let failed=false;
 const usedKnown=new Map();
@@ -145,6 +267,12 @@ for(const id of args){
     console.log(`  ${i+1}. ${c.id.padEnd(28)} ${type.padEnd(22)} ${String(Math.round(s)).padStart(5)} m${gap===null?'':` (+${Math.round(gap)})`}${at?`  at ${at.name}`:''}`);
     lastS=s;lastType=type;
   });
+  const byClock=clockChecks(route,rings,path,typesOf);
+  for(const l of byClock.lines)console.log(l);
+  problems.push(...byClock.problems);
+  for(const r of reviewChecks(route,place,path,typesOf)){
+    if(EXISTING_ROUTES.has(id))console.log(`  REVIEW: ${r}`);else problems.push(r);
+  }
   if(route.challenges.length!==8)problems.push(`${route.challenges.length} challenges, not 8`);
   if(junctionsKnown){console.log(`  At known junctions: ${known} of ${route.challenges.length}`);if(known<2)problems.push(`${known} of 8 at known junctions (at least 2)`)}
   const missing=MIX.filter(m=>!types.includes(m));

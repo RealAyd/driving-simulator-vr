@@ -156,6 +156,8 @@ import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
+import {decisionMarking} from '../decision/marking';
+import type {FaultLevel} from '../decision/assess';
 import {challengeEvidence,evidenceLine} from '../decision/evidence';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
@@ -1317,7 +1319,7 @@ export async function boot():Promise<void>{
       renderResults(result,id=>events.events.find(e=>e.id===id)?.time,saved,store.kind,saveFailed,result.mockTest&&!decided?sheetExtras(result):null);
       if(decided){
         byId('results-title').textContent=decided.practice?`Practice: ${decided.challenges[0]?.title??''}`:`Scenarios: ${decided.passed?'PASS':'FAIL'}`;
-        byId('results-summary').textContent=`${decided.minor} minor · ${decided.serious} serious · ${decided.dangerous} dangerous`;
+        byId('results-summary').textContent=decisionMarking(decision?.result?.route.country).counts(decided);
         renderDecisionResults(byId('results-sheet'),decided,practiseDecision);
       }
       // One way on: Next when it went cleanly (the scenario's next, or else the next thing to learn), otherwise Try again.
@@ -3272,6 +3274,7 @@ export async function boot():Promise<void>{
     look:decisionLook,
     replay:instruction=>examinerVoice.say(instruction,true),
     submit:sequence=>decision?decision.runner.submit(sequence):null,
+    level:level=>decisionMarking(decision?.runner.route.country).level(level as FaultLevel),
     gap:()=>decision?.runner.lastGap??null,
     continue:()=>decision?.runner.continue(),
     commitFor:at=>{

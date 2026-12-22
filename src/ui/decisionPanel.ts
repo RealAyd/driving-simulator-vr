@@ -23,6 +23,8 @@ export interface DecisionPanelHooks{
   continue():void;
   /** The lane and signal for this challenge's junction, where it has one (asked before its first decision). */
   commitFor(at:PausedAt):Commit|null;
+  /** A fault level in the words of the route's marking scheme (none: the DVSA's). */
+  level?(level:string):string;
   /** The lane and signal chosen: marked (null: no test running); the signal goes on in the scene. */
   commit(commit:Commit,answer:CommitAnswer):CommitVerdict|null;
 }
@@ -223,7 +225,7 @@ export class DecisionPanel{
       note.textContent=marked.length===0?'Well judged.':`${marked.length} fault${marked.length===1?'':'s'}.`;
       for(const f of verdict.faults){
         const li=document.createElement('li');li.className=`sev-${f.level}`;
-        const b=document.createElement('b');b.textContent=`${LEVEL[f.level]}: ${f.title}. `;
+        const b=document.createElement('b');b.textContent=`${this.hooks.level?.(f.level)??LEVEL[f.level]}: ${f.title}. `;
         li.append(b,f.message);feedback.append(li);
       }
       const gap=this.hooks.gap();

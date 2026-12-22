@@ -111,7 +111,7 @@ Left for later parts:
 - A limit change at a side road's mouth has no sign (in GB too): the 30 km/h estates in Tallaght are unsigned.
 - `build_centre.mjs` and `build_all.mjs` build for Great Britain only; `build_scene.mjs` takes `--country`.
 - Check the centre list against rsa.ie by hand (the site refuses automated requests): see `IE_CENTRES.md`.
-- Still open from Phase 0: route text in mph, boards' time zone, RSA headings.
+- Still open from Phase 0: route text in mph, boards' time zone.
 
 **Needs the owner's yes (and others' where named):**
 1. Prices in euro: Stripe EUR Payment Links, the ledger's `currency`, Irish VAT through EU OSS (billing change).
@@ -125,6 +125,50 @@ Left for later parts:
 7. Recording the Irish voice with Azure (Emily for the instructor, Connor for the examiner), once the sentences
    say km/h.
 8. Whether the Tallaght scene may ship before Ireland is live: it is reachable by its `?scene=` address only.
+
+### Phase 1 status, second part: marking (branch `claude/ireland-marking-route`, 22 December 2026)
+
+Landed (Great Britain is unchanged: its scheme hands every fault back as it was, and the existing tests pass as they were):
+- **The scheme marks a route.** `src/decision/marking.ts`: `decisionMarking(country)` gives how a country's decision
+  routes are marked. A route with `country: 'ie'` is judged by the RSA rule (`rsaVerdict`): the runner re-marks each
+  decision's faults, `summarise` takes the scheme's verdict, and the report carries it (`DecisionReport.rsa`).
+- **Grades.** minor, serious and dangerous read as Grade 1, 2 and 3. Grade 1 is shown and not counted.
+- **Headings.** Each fault gets an RSA heading id: its own (`fault.rsa`) or the one for its DL25 heading
+  (`RSA_HEADING_OF`; a test proves every heading the routes use has one). Labels are plain placeholders
+  ("Observation", "Position", "Reverse", "Turnabout").
+- **Results and the practice panel** for an Irish route show grades, the heading, the pass rule in our words and what
+  a fail was for ("an RSA result").
+- **Irish variants built** (worked examples in `tests/unit/irelandMarking.test.ts`): no double marking (one fault for
+  a decision, the most serious; the rest stay as notes); one Position fault for a manoeuvre; going without having
+  looked is Observation, having looked is Right of way; a missed door mirror or blind spot is Observation, a missed
+  interior mirror is Mirrors; Mirrors has no Grade 3; a wrong or early signal is a Misleading signal (a left signal
+  on the way in to a roundabout for a later exit); waiting on a safe gap turning right at lights is Grade 2 Progress;
+  roundabout lanes by the clock (`roundaboutLaneByClock`, `exitClock`, `roundaboutPlanByClock`).
+- **Country config.** `gapBands` (the owner's figures, the same for both countries until Irish ones are set) and
+  `roundaboutLanes` (`'highway-code'` or `'clock'`).
+- **Route checker.** `check_route.mjs` (with the "next road" and gap checks from `claude/review-engine-fixes`) reads
+  the gap bands from the route's country, and for a country that goes by the clock checks each roundabout's exit
+  against the lane its title asks for.
+
+Follow-ups (not expressible in the scenario engine today, or waiting on a decision):
+- Missing a whole light cycle turning right (Grade 3): the engine holds a challenge's lights green, so there is no
+  cycle to miss.
+- Hard shoulder use to let traffic pass, and not using a bus lane: recorded as never a fault (`RSA_NEVER_A_FAULT`);
+  no rule marks either today, so nothing reads the list yet.
+- The lane and signal question (`commit.ts`) asks left, ahead or right from the title; it does not take the clock or
+  lane markings from the map. The checker catches a title that disagrees with the clock.
+- Staying in lane until past the exit before yours, then leaving in the left lane: data only
+  (`roundaboutPlanByClock`); the car's own line round a roundabout is the engine's, unchanged.
+- The free-drive examiner (`src/examiner/rules.ts`), the mock test and the mark sheet still mark by the DVSA scheme.
+- The saved attempt's `mockTest` counts for an Irish route are Grades 1, 2 and 3 in the DVSA fields.
+- "One event" for no double marking is one decision (a pause); two decisions at one junction can each carry a fault.
+
+**Needs the owner's yes (added):**
+9. minor = Grade 1 means an Irish route fails only on serious and dangerous decisions; RSA testers record most faults
+   as Grade 2. Whether some shared minor faults should be Grade 2 in Ireland.
+10. Irish gap bands (the RSA publishes no figures; Great Britain's are in use).
+11. The DL25 to RSA heading table (`RSA_HEADING_OF`), to check against the RSA guidelines: the horn (Vehicle
+    controls), normal stops (Position), awareness and planning (Reacting and anticipating).
 
 ## Phase 2: South Africa (K53, Code B)
 
