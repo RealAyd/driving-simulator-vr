@@ -185,6 +185,13 @@ Found and fixed on that setup, each with a rule test that fails without it:
 
 The last three pass too (1a492b0b), and hendon-london-2 p4 again on that code.
 
+birmingham-garretts-green-2 p4 never finished with the engine: the learner's car stood at its stop waiting for the cyclist, and
+the cyclist was kept behind the car. Fixed (cb794489, with a rule test). It passes on claude/release-corrections-1 at 3c4548e8
+(which moves the car in to the kerb), as does birmingham-garretts-green-4 p4. On 29ab4f70 it finishes but the cyclist passes
+0.80 m from the car, with and without the engine.
+
+The final corrections commit is still to come, so the last round has not started. paisley-1 is on hold and left out of it.
+
 Not new:
 
 - birmingham-garretts-green-3 p4: a car standing in the Cooks Lane lights at the moment. 29ab4f70 alone has the same fault at
