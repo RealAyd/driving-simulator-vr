@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-77 routes, 1230 rows (one per challenge stage): **OK 1069, Minor 121, Wrong 40**. Read-only: no route, scene or engine code was changed.
-77 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 44 are particular to a route.
+78 routes, 1246 rows (one per challenge stage): **OK 1082, Minor 123, Wrong 41**. Read-only: no route, scene or engine code was changed.
+78 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 45 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -107,7 +107,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-60-67` | worthing-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-54-59` | banbury-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-54-59` | bury-manchester-1 | yes | 15 | 1 | 0 |
-| **Total** | 77 routes | | 1069 | 121 | 40 |
+| `claude/build-rows-54-59` | bury-st-edmunds-1 | yes | 13 | 2 | 1 |
+| **Total** | 78 routes | | 1082 | 123 | 41 |
 
 ## Every Wrong item
 
@@ -151,6 +152,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **crawley-1**, bellevue-roundabout/approach (src/decision/routes/crawleyRoute1.ts:124): Exit number wrong for the scene. From Brighton Road the ways out are an unnamed one-way road (left, 20 mph), Brighton Road, then Bellevue Farm Road: the third exit, not "the second exit". If the unnamed road is not a public exit, take it out of the scene.
 - **doncaster-1**, leger-right/clear (src/decision/routes/doncasterRoute1.ts:63): The right answer is go, "the white car had gone by", but it is still 15 m away on the right, about 1.3 s from crossing the learner's way. Move the clear point to where it has passed.
 - **banbury-1**, deacon-pull-up/approach (src/decision/routes/banburyRoute1.ts:369): Stops 2.1 m from the kerb, on the middle line of Deacon Way just past a parked car, while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Find a clear stretch of kerb.
+- **bury-st-edmunds-1**, tayfen-roundabout/approach (src/decision/routes/buryStEdmundsRoute1.ts:190): Exit number and signal wrong. In the scene Ipswich Street (two-way) is the first way out; Tayfen Road west is the second and straight on (5 deg). Say "second exit", interior mirror, no signal on the approach (HC 186); a left signal says Ipswich Street. ROUTES.md line 45 counts three arms: there are four.
 
 ## Evidence share
 
@@ -222,3 +224,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **wakefield-1**, wilfred-right/approach (src/decision/routes/wakefieldRoute1.ts:418): The waiting point is 14 m short of The Wilfred in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **edinburgh-musselburgh-1**, clayknowes-lights/approach (src/decision/routes/edinburghMusselburghRoute1.ts:126): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.7 m behind the car's middle); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **gateshead-1**, knightside-mini/approach (src/decision/routes/gatesheadRoute1.ts:342): "Turn right" is doubtful: the exit is opposite the way in (182 deg round, 23 deg off straight at the junction, then the road curves right). Check whether "second exit" with no signal suits better (HC 186).
+- **bury-st-edmunds-1**, parkway-pull-up/approach (src/decision/routes/buryStEdmundsRoute1.ts:252): Stops 0.7 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
