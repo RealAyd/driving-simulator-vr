@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1212145411,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in from Estate Road No 1 has no name on the map: the route planner takes no turn on to an unnamed road, so no route could leave or return. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ }
+]

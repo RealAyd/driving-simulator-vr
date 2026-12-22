@@ -1741,5 +1741,15 @@
    "locking-road-lights",
    "drove-roundabout"
   ]
+ },
+ "grimsby-coldwater-1": {
+  "share": 0.67,
+  "known": 4,
+  "challenges": [
+   "woad-right",
+   "moody-right",
+   "moody-roundabout",
+   "pyewipe-roundabout"
+  ]
  }
 }
