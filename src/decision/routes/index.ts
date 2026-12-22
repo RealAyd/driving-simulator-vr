@@ -182,6 +182,7 @@ import {IPSWICH_ROUTE_1} from './ipswichRoute1';
 import {BURY_ST_EDMUNDS_ROUTE_1} from './buryStEdmundsRoute1';
 import {WORCESTER_ROUTE_1} from './worcesterRoute1';
 import {WEDNESBURY_ROUTE_1} from './wednesburyRoute1';
+import {BURY_MANCHESTER_ROUTE_1} from './buryManchesterRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -265,6 +266,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   IPSWICH_ROUTE_1,
   WORCESTER_ROUTE_1,
   BURY_ST_EDMUNDS_ROUTE_1,
-  WEDNESBURY_ROUTE_1];
+  WEDNESBURY_ROUTE_1,
+  BURY_MANCHESTER_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

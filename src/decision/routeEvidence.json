@@ -1743,5 +1743,15 @@
    "crankhall-right",
    "wood-green-lights"
   ]
+ },
+ "bury-manchester-1": {
+  "share": 0.78,
+  "known": 4,
+  "challenges": [
+   "smith-emerge",
+   "bell-lane-lights",
+   "parsonage-mini",
+   "kenyon-emerge"
+  ]
  }
 }
