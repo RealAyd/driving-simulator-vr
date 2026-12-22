@@ -49,7 +49,7 @@ export const WANSTEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Wanstead, High Street and Hollybush Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-3,z:17.2,headingDeg:311.2},
   through:pts([[-35,12],[59,133],[156,277],[250,435],[231,578],[103,561],[12,430],[-89,380],[-196,344],[-240,350],[-345,533],[-405,638],[-440,599],[-436,402],[-414,214],[-388,64],[-288,-64],[-262,-116],[-194,-119],[-91,-16],[-35,12],[-8,13]]),
-  shifts:[{from:p(-431.5,687.8),to:p(-434.5,691),left:1.3},{from:p(-312.2,477.8),to:p(-322.9,497),left:0.5}],
+  shifts:[{from:p(-431.5,687.8),to:p(-434.5,691),left:1.6},{from:p(-440.9,703.2),to:p(-444.4,711.5),left:.7},{from:p(-252.2,-167.4),to:p(-249,-168.7),left:.7},{from:p(-312.2,477.8),to:p(-322.9,497),left:0.5}],
   actors:[
     {id:'hermon-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HERMON_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},

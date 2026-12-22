@@ -86,4 +86,4 @@ marked unsafe, the road user reaching the car's way).
 
 `ROUTES=wanstead-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6** (the authoring rules; the way planned clear of parked cars; the right answers; traffic patterns 4 and 14; Skip ahead), after the last change to the route. **Ready to list** (the main session adds the button and the shared files).
 
-On the way: the first right-answers drive counted the car on the pavement where New Wanstead joins Hollybush Hill (the planned line clipped the corner of the island between the two): the line is now shifted 1.3 m to the left there.
+On the way: the first right-answers drive counted the car on the pavement where New Wanstead joins Hollybush Hill (the planned line clipped the corner of the island between the two): the line is now shifted 1.6 m to the left there, and 0.7 m where it joins Hollybush Hill and turning right into High Street.
