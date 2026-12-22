@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-78 routes, 1246 rows (one per challenge stage): **OK 1082, Minor 123, Wrong 41**. Read-only: no route, scene or engine code was changed.
-78 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 45 are particular to a route.
+79 routes, 1262 rows (one per challenge stage): **OK 1096, Minor 125, Wrong 41**. Read-only: no route, scene or engine code was changed.
+79 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 46 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -108,7 +108,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-54-59` | banbury-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-54-59` | bury-manchester-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-54-59` | bury-st-edmunds-1 | yes | 13 | 2 | 1 |
-| **Total** | 78 routes | | 1082 | 123 | 41 |
+| `claude/build-rows-54-59` | luton-1 | yes | 14 | 2 | 0 |
+| **Total** | 79 routes | | 1096 | 125 | 41 |
 
 ## Every Wrong item
 
@@ -225,3 +226,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **edinburgh-musselburgh-1**, clayknowes-lights/approach (src/decision/routes/edinburghMusselburghRoute1.ts:126): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.7 m behind the car's middle); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **gateshead-1**, knightside-mini/approach (src/decision/routes/gatesheadRoute1.ts:342): "Turn right" is doubtful: the exit is opposite the way in (182 deg round, 23 deg off straight at the junction, then the road curves right). Check whether "second exit" with no signal suits better (HC 186).
 - **bury-st-edmunds-1**, parkway-pull-up/approach (src/decision/routes/buryStEdmundsRoute1.ts:252): Stops 0.7 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
+- **luton-1**, brantwood-pull-up/approach (src/decision/routes/lutonRoute1.ts:383): Stops about 1 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
