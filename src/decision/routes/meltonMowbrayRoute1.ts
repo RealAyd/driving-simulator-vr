@@ -62,6 +62,17 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
+    "x": 326,
+    "z": -588.7
+   },
+   "to": {
+    "x": 322.4,
+    "z": -589.8
+   },
+   "left": 0.4
+  },
+  {
+   "from": {
     "x": 222.4,
     "z": 376.8
    },
