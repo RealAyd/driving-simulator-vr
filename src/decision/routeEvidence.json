@@ -1759,5 +1759,14 @@
    "parkway-roundabout-back",
    "cygnet-mini"
   ]
+ },
+ "camborne-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "carn-brea-left",
+   "agar-right",
+   "dudnance-roundabout"
+  ]
  }
 }
