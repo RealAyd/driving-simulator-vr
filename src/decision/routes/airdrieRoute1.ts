@@ -125,7 +125,9 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'deedes-crossing-pedestrian',at:p(-724.1,499.5),delay:0}],
       lights:p(-789.0,537.0),
       endAt:p(-812.2,552.8),
-      quiet:[{x:-788,z:539,radius:18}],
+      // (And the tight turns into Rochsolloch Road and Kippen Street just after it: no room to meet a bus there.)
+      quiet:[{x:-788,z:539,radius:18},{x:-903,z:617,radius:20},{x:-850,z:676,radius:18}],
+      quietUntil:p(-835.1,666.2),
       place:{
         approach:{pause:{kind:'moving',at:p(-747.1,513.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Deedes Street, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-782.2,535.0)},lights:'red',when:{actor:'deedes-crossing-pedestrian',at:p(-788.6,537.7)},frame:{yaw:0,pitch:30},
