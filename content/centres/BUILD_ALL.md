@@ -96,7 +96,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 88 | Airdrie | 0 | 0 | 6673 | |
 | 89 | Nuneaton | 0 | 0 | 6634 | |
 | 90 | Cheltenham | 0 | 0 | 6545 | |
-| 91 | Gloucester | 0 | 0 | 6511 | |
+| 91 | Gloucester | 0 | 0 | 6511 | built: route 1 (`gloucester-1`), drive 6 of 6; evidence weak (54% on traced roads) |
 | 92 | Blyth | 0 | 0 | 6493 | |
 | 93 | Southall (London) | 0 | 0 | 6461 | |
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |

@@ -1791,5 +1791,13 @@
    "furzehill-roundabout",
    "stirling-corner"
   ]
+ },
+ "gloucester-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "bristol-lights-right",
+   "olympus-lights"
+  ]
  }
 }

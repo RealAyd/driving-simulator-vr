@@ -1,0 +1,367 @@
+{
+ "slug": "gloucester",
+ "camel": "gloucester",
+ "n": 1,
+ "id": "gloucester-1",
+ "CONST": "GLOUCESTER_ROUTE_1",
+ "name": "Gloucester",
+ "scene": "gloucester-route-1",
+ "title": "Gloucester: Bristol Road and Olympus Park",
+ "doc": "Gloucester, Bristol Road and Olympus Park: eight challenges on a loop from the test centre off Falcon Close: the third exit at the Merlin Drive roundabout, right at the lights on to Bristol Road, pulling up and moving off, the signal crossing by the Tesco roundabout, ahead at the Olympus Park mini-roundabout, someone stepping out on Olympus Park, and ahead at the lights over Bristol Road.",
+ "start": {
+  "x": 160.5,
+  "z": -516.5,
+  "headingDeg": 205
+ },
+ "through": [
+  [
+   90,
+   -551
+  ],
+  [
+   165,
+   -566
+  ],
+  [
+   205,
+   -400
+  ],
+  [
+   182,
+   -183
+  ],
+  [
+   160,
+   60
+  ],
+  [
+   150,
+   190
+  ],
+  [
+   215,
+   222
+  ],
+  [
+   252,
+   120
+  ],
+  [
+   320,
+   -80
+  ],
+  [
+   330,
+   -228
+  ],
+  [
+   371,
+   -380
+  ],
+  [
+   310,
+   -503
+  ],
+  [
+   170,
+   -563
+  ],
+  [
+   89,
+   -549
+  ],
+  [
+   142,
+   -472
+  ],
+  [
+   160,
+   -515
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "third",
+   "id": "merlin-roundabout",
+   "I": 6,
+   "at": 226,
+   "road": "Falcon Close",
+   "to": "Merlin Drive",
+   "name": "the Merlin Drive roundabout",
+   "actorFrom": [
+    186,
+    -557,
+    247
+   ],
+   "actorVia": [
+    [
+     50,
+     -609
+    ]
+   ]
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "bristol-lights-right",
+   "I": 308,
+   "at": 375,
+   "road": "Merlin Drive",
+   "to": "Bristol Road"
+  },
+  {
+   "type": "pullup",
+   "id": "bristol-pull-up",
+   "I": 611,
+   "stop": 656,
+   "road": "Bristol Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "bristol-move-off"
+  },
+  {
+   "type": "crossing",
+   "id": "bristol-crossing",
+   "I": 958,
+   "at": 1033,
+   "road": "Bristol Road",
+   "quietMore": [
+    [
+     98,
+     -566,
+     12
+    ],
+    [
+     86,
+     -545,
+     16
+    ],
+    [
+     74,
+     -520,
+     18
+    ],
+    [
+     62,
+     -501,
+     12
+    ],
+    [
+     108,
+     -497,
+     18
+    ],
+    [
+     134,
+     -473,
+     16
+    ],
+    [
+     147,
+     -444,
+     20
+    ],
+    [
+     136,
+     -406,
+     22
+    ],
+    [
+     156,
+     -508,
+     22
+    ]
+   ]
+  },
+  {
+   "type": "mini",
+   "id": "olympus-mini",
+   "I": 1300,
+   "at": 1423,
+   "road": "Olympus Park",
+   "to": "Olympus Park",
+   "name": "the mini-roundabout",
+   "actorFrom": [
+    340,
+    -15,
+    185
+   ],
+   "actorVia": [
+    [
+     256,
+     52
+    ]
+   ],
+   "line": 1401,
+   "clear": 35,
+   "run": 120,
+   "quietMore": [
+    [
+     98,
+     -566,
+     12
+    ],
+    [
+     86,
+     -545,
+     16
+    ],
+    [
+     74,
+     -520,
+     18
+    ],
+    [
+     62,
+     -501,
+     12
+    ],
+    [
+     108,
+     -497,
+     18
+    ],
+    [
+     134,
+     -473,
+     16
+    ],
+    [
+     147,
+     -444,
+     20
+    ],
+    [
+     136,
+     -406,
+     22
+    ],
+    [
+     156,
+     -508,
+     22
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "olympus-pedestrian",
+   "I": 1680,
+   "at": 1750,
+   "road": "Olympus Park",
+   "quietMore": [
+    [
+     98,
+     -566,
+     12
+    ],
+    [
+     86,
+     -545,
+     16
+    ],
+    [
+     74,
+     -520,
+     18
+    ],
+    [
+     62,
+     -501,
+     12
+    ],
+    [
+     108,
+     -497,
+     18
+    ],
+    [
+     134,
+     -473,
+     16
+    ],
+    [
+     147,
+     -444,
+     20
+    ],
+    [
+     136,
+     -406,
+     22
+    ],
+    [
+     156,
+     -508,
+     22
+    ]
+   ]
+  },
+  {
+   "type": "lights",
+   "id": "olympus-lights",
+   "I": 2030,
+   "at": 2111,
+   "road": "Olympus Park",
+   "to": "Bristol Road",
+   "quietMore": [
+    [
+     98,
+     -566,
+     12
+    ],
+    [
+     86,
+     -545,
+     16
+    ],
+    [
+     74,
+     -520,
+     18
+    ],
+    [
+     62,
+     -501,
+     12
+    ],
+    [
+     108,
+     -497,
+     18
+    ],
+    [
+     134,
+     -473,
+     16
+    ],
+    [
+     147,
+     -444,
+     20
+    ],
+    [
+     136,
+     -406,
+     22
+    ],
+    [
+     156,
+     -508,
+     22
+    ]
+   ],
+   "end": 2240
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 68,
+   "toS": 96,
+   "left": -0.5
+  }
+ ]
+}
