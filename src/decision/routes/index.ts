@@ -163,6 +163,7 @@ import {CHINGFORD_LONDON_ROUTE_1} from './chingfordLondonRoute1';
 import {BOLTON_MANCHESTER_ROUTE_1} from './boltonManchesterRoute1';
 import {HORSFORTH_ROUTE_1} from './horsforthRoute1';
 import {BRADFORD_THORNBURY_ROUTE_1} from './bradfordThornburyRoute1';
+import {GREENFORD_HORSENDEN_LANE_ROUTE_1} from './greenfordHorsendenLaneRoute1';
 import {NOTTINGHAM_COLWICK_ROUTE_1} from './nottinghamColwickRoute1';
 import {LEICESTER_CANNOCK_STREET_ROUTE_1} from './leicesterCannockStreetRoute1';
 import {PORTSMOUTH_ROUTE_1} from './portsmouthRoute1';
@@ -254,6 +255,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   BOLTON_MANCHESTER_ROUTE_1,
   HORSFORTH_ROUTE_1,
   BRADFORD_THORNBURY_ROUTE_1,
+  GREENFORD_HORSENDEN_LANE_ROUTE_1,
   NOTTINGHAM_COLWICK_ROUTE_1,
   LEICESTER_CANNOCK_STREET_ROUTE_1,
   PORTSMOUTH_ROUTE_1,
