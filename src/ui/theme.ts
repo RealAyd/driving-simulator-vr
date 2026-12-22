@@ -1,3 +1,4 @@
+import {onLang,t} from '../i18n';
 /**
  * Light or dark menus (the home screen and the other screens; the driving view keeps its own look over the road).
  * public/theme.js sets it as the page loads: the daylight in Great Britain until the driver chooses here; the choice
@@ -13,8 +14,9 @@ export function setUpTheme(button:HTMLButtonElement):void{
     const theme=shown();
     button.setAttribute('aria-pressed',String(theme==='light'));
     button.setAttribute('aria-label',theme==='light'?'Light mode. Tap for dark mode':'Dark mode. Tap for light mode');
-    button.querySelector('span')!.textContent=theme==='light'?'Light':'Dark';
+    button.querySelector('span')!.textContent=t(theme==='light'?'ui.light':'ui.dark');
   };
+  onLang(render);
   button.addEventListener('click',()=>{
     const next:Theme=shown()==='light'?'dark':'light';
     try{localStorage.setItem(dpTheme()?.KEY??'dp.theme.v1',next)}catch{/* this visit only */}

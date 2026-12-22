@@ -1,6 +1,7 @@
 import {mpsToMph} from '../contracts';
 import type {SessionState} from '../app/session';
 import type {IndicatorState} from '../vehicle/indicators';
+import {setBothText} from '../i18n/text';
 
 const $=<T extends HTMLElement>(id:string)=>{
   const el=document.getElementById(id);
@@ -82,8 +83,12 @@ export class Hud{
   private readonly flashEl=$('hud-flash');
   private flashTimer=0;
 
+  /** The task as said (in English); on screen the learner's language is under it. */
+  task='';
+
   setTask(text:string,show=true):void{
-    $('hud-task').textContent=text;
+    this.task=text;
+    setBothText($('hud-task'),text);
     this.showTask(show);
   }
 

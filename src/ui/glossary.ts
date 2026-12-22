@@ -2,6 +2,8 @@
  * Driving test words in plain English, for anyone new to them (the briefings, the instructor and the report use
  * them). Opened from the home screen, a briefing and the report ("Words explained").
  */
+import {onLang,t,tx} from '../i18n';
+
 export const GLOSSARY:ReadonlyArray<{term:string;means:string}>=[
   {term:'Mirrors – Signal – Position – Speed – Look (MSPSL)',means:'The routine for every turn and change of lane, in this order: check your mirrors (the inside one first, then the one on the side you are turning to), signal, move to the right place in the road, slow down, and look into the new road before you go.'},
   {term:'Blind spot',means:'The area beside and just behind the car that your mirrors cannot show. You see it by looking over your shoulder.'},
@@ -29,24 +31,30 @@ export const GLOSSARY:ReadonlyArray<{term:string;means:string}>=[
   {term:'Highway Code',means:'The official rules for everyone using roads in Great Britain. Lessons tell you which rules they cover.'}
 ];
 
-/** Opens the "Words explained" dialog (made once). */
+/** Opens the "Words explained" dialog (made once; written again when the language changes). */
 export function openGlossary():void{
   let dialog=document.getElementById('glossary') as HTMLDialogElement|null;
   if(!dialog){
-    dialog=document.createElement('dialog');
-    dialog.id='glossary';dialog.className='glossary';
-    dialog.setAttribute('aria-labelledby','glossary-title');
-    const h=document.createElement('h2');h.id='glossary-title';h.textContent='Words explained';
-    const list=document.createElement('dl');
-    for(const g of GLOSSARY){
-      const dt=document.createElement('dt');dt.textContent=g.term;
-      const dd=document.createElement('dd');dd.textContent=g.means;
-      list.append(dt,dd);
-    }
-    const close=document.createElement('button');close.type='button';close.className='primary';close.textContent='Close';
-    close.addEventListener('click',()=>dialog!.close());
-    dialog.append(h,list,close);
-    document.body.append(dialog);
+    const made=dialog=document.createElement('dialog');
+    made.id='glossary';made.className='glossary';
+    made.setAttribute('aria-labelledby','glossary-title');
+    const write=()=>{
+      const h=document.createElement('h2');h.id='glossary-title';h.textContent=t('glossary.title');
+      const list=document.createElement('dl');
+      for(const g of GLOSSARY){
+        // (The English word stays: it is the one heard on test day. The learner's own under it.)
+        const dt=document.createElement('dt');dt.textContent=g.term;
+        const own=tx(g.term);
+        if(own!==g.term){const small=document.createElement('span');small.className='i18n-also';small.textContent=own;dt.append(small)}
+        const dd=document.createElement('dd');dd.textContent=tx(g.means);
+        list.append(dt,dd);
+      }
+      const close=document.createElement('button');close.type='button';close.className='primary';close.textContent=t('common.close');
+      close.addEventListener('click',()=>made.close());
+      made.replaceChildren(h,list,close);
+    };
+    write();onLang(write);
+    document.body.append(made);
   }
   if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
 }

@@ -69,7 +69,7 @@ export const SOURCES:Record<Part,{all:boolean;list:()=>string[]}>={
   tour:{all:true,list:()=>unique([HOME_TOUR,PLACE_TOUR,DRIVE_TOUR,SCENARIOS_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR].flatMap(tour=>tour.flatMap(s=>[s.title,s.text])))},
   glossary:{all:true,list:()=>unique(GLOSSARY.flatMap(g=>[g.term,g.means]))},
   decision:{all:true,list:()=>unique([...Object.values(ACTION_LABEL),'What first?','What next?','Your decision','Where will you stop?',
-    ...commits(),'Before the junction: your lane and signal.','Known test junction',TO_NEXT,BACK_TO_CENTRE,'The {who} was {seconds} s away.'])},
+    ...commits(),'No signal','Before the junction: your lane and signal.','Known test junction',TO_NEXT,BACK_TO_CENTRE,'The {who} was {seconds} s away.'])},
   lessons:{all:true,list:()=>unique([
     ...LESSONS.flatMap(l=>[l.title,l.summary,l.objective,...l.briefing,l.needs??'']),
     ...LESSONS_COMING.flatMap(l=>[l.title,l.summary]),

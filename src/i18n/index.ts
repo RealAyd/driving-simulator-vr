@@ -8,12 +8,14 @@
  *   (the examiner's instruction, a decision button).
  * - `tm(module,id,english)`: text of a data module keyed by its own stable ids (the guides), from the language's
  *   `modules[module][id]`.
+ * - `data-tx="English"` on an element in sim/index.html: words that stay English with the translation under them.
  * - `data-i18n="key"` on an element in sim/index.html (and `data-i18n-aria`, `data-i18n-ph` for aria-label and
  *   placeholder): `applyDom` writes them. The English in the page and in `en.ts` are kept the same by a unit test.
  *
  * The language is kept on this device (`dp-lang`); <html> carries `lang` and `dir` (rtl for Urdu).
  */
 import {EN,type Key} from './en';
+import {routeKey} from './key';
 
 export type {Key};
 export const LANGS=[
@@ -31,6 +33,8 @@ export interface Catalogue{
   ui:Readonly<Partial<Record<Key,string>>>;
   phrases:Readonly<Record<string,string>>;
   modules?:Readonly<Record<string,Readonly<Record<string,string>>>>;
+  /** The routes' own text, from the generated catalogue: by `routeKey(english)` (tools/i18n/route-strings.ts). */
+  routes?:Readonly<Record<string,string>>;
 }
 
 const LOADERS:Record<Exclude<Lang,'en'>,()=>Promise<{default:Catalogue}>>={
@@ -49,9 +53,10 @@ export const getLang=():Lang=>current;
 export const langDir=(lang:Lang=current):'ltr'|'rtl'=>LANGS.find(l=>l.code===lang)!.dir;
 
 export function t(key:Key,vars?:Vars):string{return fill(catalogue?.ui[key]??EN[key],vars)}
-export function tx(english:string,vars?:Vars):string{return fill(catalogue?.phrases[english]??english,vars)}
+const phrase=(english:string):string|undefined=>catalogue?.phrases[english]??(catalogue?.routes?catalogue.routes[routeKey(english)]:undefined);
+export function tx(english:string,vars?:Vars):string{return fill(phrase(english)??english,vars)}
 export function also(english:string,vars?:Vars):string|null{
-  const found=catalogue?.phrases[english];
+  const found=phrase(english);
   return found===undefined||found===english?null:fill(found,vars);
 }
 export function tm(module:string,id:string,english:string,vars?:Vars):string{return fill(catalogue?.modules?.[module]?.[id]??english,vars)}
@@ -96,6 +101,7 @@ const ATTRS=[['data-i18n-aria','aria-label'],['data-i18n-ph','placeholder'],['da
 /** Writes every marked element under `root` in the current language. */
 export function applyDom(root:ParentNode):void{
   for(const el of root.querySelectorAll<HTMLElement>('[data-i18n]'))el.textContent=t(el.dataset['i18n'] as Key);
+  for(const el of root.querySelectorAll<HTMLElement>('[data-tx]'))setBoth(el,el.dataset['tx']!);
   for(const [mark,attr] of ATTRS)for(const el of root.querySelectorAll<HTMLElement>(`[${mark}]`))el.setAttribute(attr,t(el.getAttribute(mark) as Key));
 }
 

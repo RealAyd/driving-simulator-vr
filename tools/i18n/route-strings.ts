@@ -4,10 +4,10 @@
  * decision), with how many times each is used. Run:
  *
  *   npx vite-node tools/i18n/route-strings.ts            # the counts
- *   npx vite-node tools/i18n/route-strings.ts --write    # and src/i18n/routes/strings.json
+ *   npx vite-node tools/i18n/route-strings.ts --write    # and tools/i18n/english/route-strings.json (not committed)
  */
 import {writeFileSync,mkdirSync} from 'node:fs';
-import {collectRouteStrings} from '../../src/i18n/routeStrings';
+import {collectRouteStrings,routeKey} from '../../src/i18n/routeStrings';
 
 const all=collectRouteStrings();
 const kinds=new Map<string,{distinct:number;uses:number;repeated:number;chars:number}>();
@@ -20,6 +20,8 @@ console.table(Object.fromEntries(kinds));
 console.log('distinct',all.length,'used more than once',all.filter(s=>s.uses>1).length);
 if(process.argv.includes('--top'))for(const s of all.slice(0,150))console.log(s.uses,s.kind,JSON.stringify(s.en));
 if(process.argv.includes('--write')){
-  mkdirSync('src/i18n/routes',{recursive:true});
-  writeFileSync('src/i18n/routes/strings.json',JSON.stringify(all.map(({en,kind,uses})=>({kind,uses,en})),null,1)+'\n');
+  // {key: {en, kind, uses}}: what a translator (or a translation run) fills in as src/i18n/<lang>/routes.generated.json,
+  // {key: translation}, read by `tx` through the catalogue's `routes`. Not kept in the repository: it is this tool's output.
+  mkdirSync('tools/i18n/english',{recursive:true});
+  writeFileSync('tools/i18n/english/route-strings.json',JSON.stringify(Object.fromEntries(all.map(({en,kind,uses})=>[routeKey(en),{kind,uses,en}])),null,1)+'\n');
 }

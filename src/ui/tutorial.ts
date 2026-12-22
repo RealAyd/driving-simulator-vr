@@ -5,6 +5,7 @@
  * is skipped. The highlighted part still works: tapping it ends the tour and does what it does. A tap anywhere else
  * just ends the tour, so it can never leave the screen stuck.
  */
+import {t,tx} from '../i18n';
 
 export interface TourStep{
   /** CSS selectors: the first one visible is pointed at. */
@@ -148,14 +149,14 @@ export class Tutorial{
     this.target=el;
     el.scrollIntoView({block:'nearest',inline:'nearest'});
     const last=this.index===this.steps.length-1;
-    const h=document.createElement('b');h.textContent=step.title;
-    const p=document.createElement('p');p.textContent=step.text;
+    const h=document.createElement('b');h.textContent=tx(step.title);
+    const p=document.createElement('p');p.textContent=tx(step.text);
     const count=document.createElement('span');count.className='tour-count';count.textContent=`${this.index+1} / ${this.steps.length}`;
-    const back=document.createElement('button');back.type='button';back.textContent='Back';back.disabled=this.index===0;
+    const back=document.createElement('button');back.type='button';back.textContent=t('tour.back');back.disabled=this.index===0;
     back.addEventListener('click',()=>{this.index=Math.max(0,this.index-1);this.show()});
-    const skip=document.createElement('button');skip.type='button';skip.textContent='Skip';skip.className='tour-skip';
+    const skip=document.createElement('button');skip.type='button';skip.textContent=t('tour.skip');skip.className='tour-skip';
     skip.addEventListener('click',()=>this.close());
-    const next=document.createElement('button');next.type='button';next.textContent=last?'Done':'Next';next.className='tour-next';
+    const next=document.createElement('button');next.type='button';next.textContent=t(last?'tour.done':'tour.next');next.className='tour-next';
     next.addEventListener('click',()=>this.next());
     const row=document.createElement('div');row.className='tour-row';row.append(count,skip,back,next);
     this.tip.replaceChildren(h,p,row);

@@ -3,13 +3,15 @@ import {actionLabel} from '../decision/actions';
 import type {PausedAt} from '../decision/runner';
 import {expand,nextStep,onModel,type Step} from '../decision/steps';
 import {gapLine,type JudgedGap} from '../decision/gap';
+import {setBoth,t,tx,type Key} from '../i18n';
+import {setBothText,txs} from '../i18n/text';
 import {commitQuestion,rightAnswer,type Commit,type CommitAnswer,type CommitLane,type CommitSignal,type CommitVerdict} from '../decision/commit';
 
 const byId=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 /** Remembered once the picture has been dragged during a decision. */
 const DRAGGED='dp-decision-dragged';
 const dragged=()=>{try{return localStorage.getItem(DRAGGED)==='1'}catch{return false}};
-const LEVEL:Record<string,string>={minor:'Minor',serious:'Serious',dangerous:'Dangerous',feedback:'Note'};
+const level=(l:string)=>t(`level.${l}` as Key);
 
 export interface DecisionPanelHooks{
   /** An observation button was pressed: show what it sees (the camera turns there for a moment). */
@@ -78,10 +80,11 @@ export class DecisionPanel{
   /** evidence: "Known test junction", where the challenge is at one. */
   show(at:PausedAt,practice:boolean,evidence:string|null=null):void{
     this.at=at;this.practice=practice;this.sequence=[];this.counts=[];
-    const named=byId('decision-evidence');named.textContent=evidence??'';named.hidden=!evidence;
-    byId('decision-step').textContent=practice?'Practice':`Scenario ${at.index+1} of ${at.of}`;
-    byId('decision-instruction').textContent=`“${at.challenge.instruction}”`;
-    byId('decision-state').textContent=at.place.state;
+    const named=byId('decision-evidence');named.textContent=evidence?tx(evidence):'';named.hidden=!evidence;
+    byId('decision-step').textContent=practice?t('decision.practice'):t('decision.scenarioOf',{n:at.index+1,of:at.of});
+    // (The examiner speaks English, as on the test: the learner's language under it.)
+    setBothText(byId('decision-instruction'),at.challenge.instruction,`“${at.challenge.instruction}”`);
+    byId('decision-state').textContent=txs(at.place.state);
     byId('decision-after').hidden=true;byId('decision-choose').hidden=false;
     // At a junction's first decision: the lane and the signal, asked once the mirrors are chosen.
     const commit=this.committed===at.challenge.id?null:this.hooks.commitFor(at);
@@ -105,14 +108,14 @@ export class DecisionPanel{
     byId('decision-commit').hidden=!c;byId('decision-choose').hidden=!!c;
     if(!c)return;
     const lanes=c.lanes>=2;
-    byId('decision-commit-ask').textContent=commitQuestion(c);
+    byId('decision-commit-ask').textContent=tx(commitQuestion(c));
     byId('decision-lanes').hidden=!lanes;
     for(const b of byId('decision-commit').querySelectorAll<HTMLButtonElement>('button[data-lane],button[data-signal]'))
       b.setAttribute('aria-checked',String(b.dataset['lane']?b.dataset['lane']===this.lane:b.dataset['signal']===this.signal));
     const ready=this.signal!==null&&(!lanes||this.lane!==null);
     const go=byId<HTMLButtonElement>('decision-commit-go');
     go.disabled=!ready;
-    go.textContent=ready?'Next':lanes?'Pick a lane and a signal':'Pick a signal';
+    go.textContent=t(ready?'decision.next':lanes?'decision.pickBoth':'decision.pickSignal');
   }
 
   private commit():void{
@@ -132,7 +135,7 @@ export class DecisionPanel{
     if(verdict&&this.practice){
       // Practice teaches on the spot; a mock test keeps it for the results.
       const out=byId('decision-commit-result');
-      out.textContent=verdict.line;out.classList.toggle('wrong',verdict.faults.length>0);out.hidden=false;
+      out.textContent=txs(verdict.line);out.classList.toggle('wrong',verdict.faults.length>0);out.hidden=false;
     }
     this.renderCommit();
     if(this.at&&!nextStep(this.at.stage,this.picked)){this.submit();return}
@@ -184,17 +187,17 @@ export class DecisionPanel{
 
   private render():void{
     const list=byId('decision-sequence');
-    list.replaceChildren(...this.shown().map(a=>{const li=document.createElement('li');li.textContent=this.label(a);return li}));
+    list.replaceChildren(...this.shown().map(a=>{const li=document.createElement('li');setBoth(li,this.label(a));return li}));
     list.hidden=this.sequence.length===0;
     byId<HTMLButtonElement>('decision-undo').hidden=this.sequence.length===0;
     const at=this.at,step=at?nextStep(at.stage,this.picked):null;
     if(!at||!step)return;
     // The lane and signal, once the mirrors are chosen.
     if(this.pending&&!step.target.startsWith('mirror-')){this.asking=this.pending;this.pending=null;this.renderCommit();return}
-    byId('decision-ask').textContent=step.ask;
+    byId('decision-ask').textContent=tx(step.ask);
     byId('decision-buttons').replaceChildren(...step.options.map(id=>{
       const b=document.createElement('button');
-      b.type='button';b.dataset['action']=id;b.textContent=this.label(id);
+      b.type='button';b.dataset['action']=id;setBoth(b,this.label(id));
       if(id===at.stage.go||id===at.stage.wait)b.classList.add('decide');
       b.addEventListener('click',()=>this.press(id));
       return b;
@@ -220,16 +223,16 @@ export class DecisionPanel{
     feedback.replaceChildren();
     if(this.practice&&this.at){
       const marked=verdict.faults.filter(f=>f.level!=='feedback');
-      note.textContent=marked.length===0?'Well judged.':`${marked.length} fault${marked.length===1?'':'s'}.`;
+      note.textContent=marked.length===0?t('decision.wellJudged'):t(marked.length===1?'decision.faults.one':'decision.faults.many',{n:marked.length});
       for(const f of verdict.faults){
         const li=document.createElement('li');li.className=`sev-${f.level}`;
-        const b=document.createElement('b');b.textContent=`${LEVEL[f.level]}: ${f.title}. `;
-        li.append(b,f.message);feedback.append(li);
+        const b=document.createElement('b');b.textContent=`${level(f.level)}: ${txs(f.title)}. `;
+        li.append(b,txs(f.message));feedback.append(li);
       }
       const gap=this.hooks.gap();
-      const right=document.createElement('li');right.className='right';right.textContent=[gap?gapLine(gap):'',this.at.stage.explain].filter(Boolean).join(' ');feedback.append(right);
+      const right=document.createElement('li');right.className='right';right.textContent=txs([gap?gapLine(gap):'',this.at.stage.explain].filter(Boolean).join(' '));feedback.append(right);
     }else{
-      note.textContent=verdict.intervened?'The examiner took control and stopped the car.':'Recorded.';
+      note.textContent=t(verdict.intervened?'decision.intervened':'decision.recorded');
       // (A mock test goes straight on; practice waits while the marking is read.)
       const at=this.at;
       this.onward=window.setTimeout(()=>{this.onward=0;if(this.at===at&&at){this.hide();this.hooks.continue()}},verdict.intervened?2200:700);

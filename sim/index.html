@@ -875,15 +875,28 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
 #home-routes{grid-column:1/-1;margin:-6px 0;justify-content:flex-start}
 .dash-credit{color:var(--soft);font-size:11px}
 @media(max-width:360px){#home-main .mode-card{padding:10px}#home-main .mode-card b{font-size:15px}#home-main .tile:has(canvas){width:46px;height:46px}}
+/* Languages: the picker, a second line under words that stay English, and right-to-left (Urdu). */
+.lang-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lang-picker button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:600;font-size:15px}
+.lang-picker button[aria-checked=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lang-first{width:min(340px,calc(100vw - 32px))}.lang-first .lang-picker{margin:0;flex-direction:column}
+.i18n-also{display:block;font-weight:500;font-size:.92em;opacity:.85}
+/* (Devanagari, Gurmukhi and Arabic script need more room above and below the line than Latin.) */
+html:lang(hi) body,html:lang(pa) body,html:lang(ur) body{line-height:1.65}
+html:lang(hi) button,html:lang(pa) button,html:lang(ur) button{line-height:1.5}
+/* (Right-to-left text; the driving screen keeps its sides: left is left on the road.) */
+html[dir=rtl] #hud,html[dir=rtl] #tour,html[dir=rtl] #sim-canvas{direction:ltr}
+html[dir=rtl] .tour-tip,html[dir=rtl] #hud-task,html[dir=rtl] #decision-panel,html[dir=rtl] #hud-status{direction:rtl}
+html[dir=rtl] .home-menu>button,html[dir=rtl] .home-menu>a,html[dir=rtl] .home-menu>details>summary{text-align:right}
 </style>
 </head>
 <body>
 <canvas id="sim-canvas" tabindex="0" aria-label="Driving simulator view"></canvas>
 
 <!-- Building a place or starting a drive takes a few seconds: shown over everything meanwhile. -->
-<div id="busy" class="busy" role="status" aria-live="polite" hidden><div class="busy-card"><span class="spinner" aria-hidden="true"></span><p id="busy-text">Loading…</p><b id="busy-pct">1%</b><div class="busy-track" role="progressbar" aria-label="Loading" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><span id="busy-bar"></span></div><small id="busy-step"></small><div class="tips" data-tips><b>On the driving test</b><p data-tip></p><div class="tip-dots" data-tip-dots aria-hidden="true"></div></div></div></div>
+<div id="busy" class="busy" role="status" aria-live="polite" hidden><div class="busy-card"><span class="spinner" aria-hidden="true"></span><p id="busy-text">Loading…</p><b id="busy-pct">1%</b><div class="busy-track" role="progressbar" aria-label="Loading" data-i18n-aria="ui.loadingBar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"><span id="busy-bar"></span></div><small id="busy-step"></small><div class="tips" data-tips><b>On the driving test</b><p data-tip></p><div class="tip-dots" data-tip-dots aria-hidden="true"></div></div></div></div>
 <section id="screen-loading" class="screen" role="status"><div class="card load-card">
-  <div class="load-head"><span class="spinner" aria-hidden="true"></span><h1>Loading…</h1></div>
+  <div class="load-head"><span class="spinner" aria-hidden="true"></span><h1 data-i18n="ui.loading">Loading…</h1></div>
   <div class="tips" data-tips><b>On the driving test</b><p data-tip></p><div class="tip-dots" data-tip-dots aria-hidden="true"></div></div>
 </div></section>
 <script>
@@ -977,76 +990,77 @@ start();
           </div>
         </section>
       </div>
-      <div id="learn-pane" class="tab-pane" hidden><h1 class="place-title">Learn</h1>
-        <button id="learn-next" type="button" class="next-up"><span class="next-up-txt"><small>Next</small><b id="learn-next-title"></b></span><span class="next-up-go">Start</span></button>
-        <h2 class="group">Chapters</h2><div id="chapter-list" class="learn-list" role="list"></div></div>
+      <div id="learn-pane" class="tab-pane" hidden><h1 class="place-title" data-i18n="tab.learn">Learn</h1>
+        <button id="learn-next" type="button" class="next-up"><span class="next-up-txt"><small data-i18n="ui.next">Next</small><b id="learn-next-title"></b></span><span class="next-up-go" data-i18n="ui.start">Start</span></button>
+        <h2 class="group" data-i18n="ui.chapters">Chapters</h2><div id="chapter-list" class="learn-list" role="list"></div></div>
       <div id="chapter-pane" class="tab-pane" hidden><button id="chapter-back" type="button" class="link">← Learn</button>
         <div id="chapter-hero" class="chapter-hero"></div>
         <h1 id="chapter-title" class="place-title"></h1><p id="chapter-progress" class="chapter-progress"></p>
-        <button id="chapter-next" type="button" class="next-up"><span class="next-up-txt"><small>Next</small><b id="chapter-next-title"></b></span><span class="next-up-go">Start</span></button>
-        <h2 class="group">All lessons</h2><div id="chapter-items" class="learn-list" role="list"></div></div>
-      <div id="drive-pane" class="tab-pane" hidden><h1 class="place-title">Drive</h1>
+        <button id="chapter-next" type="button" class="next-up"><span class="next-up-txt"><small data-i18n="ui.next">Next</small><b id="chapter-next-title"></b></span><span class="next-up-go" data-i18n="ui.start">Start</span></button>
+        <h2 class="group" data-i18n="ui.allLessons">All lessons</h2><div id="chapter-items" class="learn-list" role="list"></div></div>
+      <div id="drive-pane" class="tab-pane" hidden><h1 class="place-title" data-i18n="tab.drive">Drive</h1>
         <div id="drive-home">
-          <button id="drive-choose" type="button" class="next-up"><span class="next-up-txt"><small>Your test centre</small><b>Choose your test centre</b></span><span class="next-up-go">Choose</span></button>
-          <div id="drive-centre" class="centre-card" hidden><span class="centre-txt"><small>Your test centre</small><b id="drive-centre-name"></b><span id="drive-centre-detail"></span></span><button id="drive-change" type="button" class="link">Change</button></div>
+          <button id="drive-choose" type="button" class="next-up"><span class="next-up-txt"><small data-i18n="ui.yourTestCentre">Your test centre</small><b data-i18n="ui.chooseTestCentre">Choose your test centre</b></span><span class="next-up-go" data-i18n="ui.choose">Choose</span></button>
+          <div id="drive-centre" class="centre-card" hidden><span class="centre-txt"><small data-i18n="ui.yourTestCentre">Your test centre</small><b id="drive-centre-name"></b><span id="drive-centre-detail"></span></span><button id="drive-change" type="button" class="link" data-i18n="ui.change">Change</button></div>
           <div id="drive-actions" class="learn-list" role="list"></div>
-          <h2 class="group">More</h2><div id="drive-more" class="learn-list" role="list"></div>
+          <h2 class="group" data-i18n="ui.more">More</h2><div id="drive-more" class="learn-list" role="list"></div>
         </div>
         <div id="drive-picker" hidden>
           <button id="drive-picker-back" type="button" class="link">← Drive</button>
-          <div class="search-row"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="drive-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre or postcode" aria-label="Test centre or postcode"></div>
+          <div class="search-row"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="drive-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre or postcode" data-i18n-ph="ui.centreOrPostcode" aria-label="Test centre or postcode" data-i18n-aria="ui.centreOrPostcode"></div>
           <ul id="drive-results" class="area-results" hidden></ul><p id="drive-status" class="unit" role="status"></p>
-          <h2 class="group">All UK driving test centres</h2><div id="drive-browser" class="centre-browser"></div>
+          <h2 class="group" data-i18n="ui.allCentres">All UK driving test centres</h2><div id="drive-browser" class="centre-browser"></div>
         </div>
       </div>
-      <div id="me-pane" class="tab-pane" hidden><h1 class="place-title">Me</h1>
+      <div id="me-pane" class="tab-pane" hidden><h1 class="place-title" data-i18n="tab.me">Me</h1>
         <div class="me-account"><button id="me-account" type="button" class="me-row"><b id="me-account-title">Sign in</b><span id="me-account-sub"></span></button></div>
         <div id="me-rows" class="learn-list me-rows" role="list"></div>
-        <div id="home-menu" class="home-menu me-list"><button id="tutorial-home" type="button" class="tutorial-button">Tutorial</button><button id="words-home" type="button" class="tutorial-button">Words explained</button><button id="ways-home" type="button" class="tutorial-button">Ways to use it</button><a id="help-home" class="tutorial-button help-button" href="support.html" aria-label="Help and support"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Help</span></a><button id="theme-toggle" type="button" class="tutorial-button theme-toggle" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dark</span></button><button id="text-size" type="button" class="tutorial-button" aria-label="Text size: normal. Tap for larger text">A<span class="a2">A</span></button><button id="home-fullscreen" type="button" class="fs-button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
-        <details class="more keys-box"><summary>Keyboard controls</summary><div class="more-body"><div class="keys">
-          <span><kbd>W</kbd> <kbd>↑</kbd></span><span>Go</span>
-          <span><kbd>S</kbd> <kbd>↓</kbd> <kbd>Space</kbd></span><span>Brake</span>
-          <span><kbd>X</kbd></span><span>Drive / reverse</span>
-          <span><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd></span><span>Steer</span>
-          <span><kbd>[</kbd> <kbd>]</kbd></span><span>Signal left / right</span>
-          <span>Drag</span><span>Look around (mouse or swipe)</span>
-          <span><kbd>Q</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>E</kbd></span><span>Hold to look: shoulders and mirrors</span>
-          <span><kbd>C</kbd></span><span>Forward view</span>
-          <span><kbd>P</kbd> <kbd>Esc</kbd></span><span>Pause</span>
+        <div id="lang-picker"></div>
+        <div id="home-menu" class="home-menu me-list"><button id="tutorial-home" type="button" class="tutorial-button" data-i18n="ui.tutorial">Tutorial</button><button id="words-home" type="button" class="tutorial-button" data-i18n="glossary.title">Words explained</button><button id="ways-home" type="button" class="tutorial-button" data-i18n="ui.ways">Ways to use it</button><a id="help-home" class="tutorial-button help-button" href="support.html" aria-label="Help and support" data-i18n-aria="ui.helpSupport"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="ui.help">Help</span></a><button id="theme-toggle" type="button" class="tutorial-button theme-toggle" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dark</span></button><button id="text-size" type="button" class="tutorial-button" aria-label="Text size: normal. Tap for larger text">A<span class="a2">A</span></button><button id="home-fullscreen" type="button" class="fs-button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="ui.fullScreen">Full screen</span></button>
+        <details class="more keys-box"><summary data-i18n="ui.keyboard">Keyboard controls</summary><div class="more-body"><div class="keys">
+          <span><kbd>W</kbd> <kbd>↑</kbd></span><span data-i18n="ui.go">Go</span>
+          <span><kbd>S</kbd> <kbd>↓</kbd> <kbd>Space</kbd></span><span data-i18n="ui.brake">Brake</span>
+          <span><kbd>X</kbd></span><span data-i18n="ui.driveReverse">Drive / reverse</span>
+          <span><kbd>A</kbd> <kbd>D</kbd> <kbd>←</kbd> <kbd>→</kbd></span><span data-i18n="ui.steer">Steer</span>
+          <span><kbd>[</kbd> <kbd>]</kbd></span><span data-i18n="ui.signalLeftRight">Signal left / right</span>
+          <span data-i18n="ui.drag">Drag</span><span data-i18n="ui.lookAround">Look around (mouse or swipe)</span>
+          <span><kbd>Q</kbd> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>E</kbd></span><span data-i18n="ui.holdToLook">Hold to look: shoulders and mirrors</span>
+          <span><kbd>C</kbd></span><span data-i18n="ui.forwardView">Forward view</span>
+          <span><kbd>P</kbd> <kbd>Esc</kbd></span><span data-i18n="ui.pause">Pause</span>
         </div></div></details>
-        <button id="xr-button" type="button" hidden>VR headset</button>
-        <button id="about-open" type="button">About</button>
+        <button id="xr-button" type="button" hidden data-i18n="ui.vrHeadset">VR headset</button>
+        <button id="about-open" type="button" data-i18n="ui.about">About</button>
         </div>
       </div>
       <div id="place-list" hidden>
-        <button id="place-back" type="button" class="link">← Back</button>
+        <button id="place-back" type="button" class="link" data-i18n="ui.back">← Back</button>
         <h1 id="place-title" class="place-title"></h1>
       <div id="place-drive">
       <div class="area-search">
         <div class="mode-row">
-          <div class="mode-switch difficulty-row" role="group" aria-label="Level">
-            <button type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
-            <button type="button" data-difficulty="standard" aria-pressed="true">Standard</button>
-            <button type="button" data-difficulty="test" aria-pressed="false">Test day</button>
+          <div class="mode-switch difficulty-row" role="group" aria-label="Level" data-i18n-aria="ui.level">
+            <button type="button" data-difficulty="easy" aria-pressed="false" data-i18n="ui.easy">Easy</button>
+            <button type="button" data-difficulty="standard" aria-pressed="true" data-i18n="ui.standard">Standard</button>
+            <button type="button" data-difficulty="test" aria-pressed="false" data-i18n="ui.testDay">Test day</button>
           </div>
         </div>
         <div class="search-row">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="area-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre or postcode" aria-label="Test centre or postcode" aria-describedby="area-status">
+          <input id="area-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre or postcode" data-i18n-ph="ui.centreOrPostcode" aria-label="Test centre or postcode" data-i18n-aria="ui.centreOrPostcode" aria-describedby="area-status">
         </div>
         <ul id="area-results" class="area-results" hidden></ul>
         <p id="area-status" class="unit" role="status"></p>
-        <h2 class="group">All UK driving test centres</h2>
-        <div id="centre-browser" class="centre-browser" aria-label="All UK driving test centres, by letter"></div>
+        <h2 class="group" data-i18n="ui.allCentres">All UK driving test centres</h2>
+        <div id="centre-browser" class="centre-browser" aria-label="All UK driving test centres, by letter" data-i18n-aria="ui.centresByLetter"></div>
       </div>
-      <h2 class="group">Example</h2>
+      <h2 class="group" data-i18n="ui.example">Example</h2>
       <div class="choices">
         <button class="choice" type="button" data-exercise="goodmayes" style="--c:#a3e635"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg></span><span class="txt"><b>Goodmayes</b></span></button>
       </div>
       </div>
       <div id="decision-tests" hidden>
-      <div class="search-row"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="decision-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre" aria-label="Test centre"></div>
-      <p id="decision-none" class="unit" role="status" hidden>No test centre by that name yet</p>
+      <div class="search-row"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="decision-query" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Test centre" data-i18n-ph="ui.testCentre" aria-label="Test centre" data-i18n-aria="ui.testCentre"></div>
+      <p id="decision-none" class="unit" role="status" hidden data-i18n="ui.noCentre">No test centre by that name yet</p>
       <div class="choices">
         <button class="choice" type="button" data-decision-route="aylesbury-1" style="--c:#facc15"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Aylesbury route 1</b></span></button>
         <button class="choice" type="button" data-decision-route="aylesbury-2" style="--c:#facc15"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="txt"><b>Aylesbury route 2</b></span></button>
@@ -1221,7 +1235,7 @@ start();
       </div>
       </div>
       <div id="drills" hidden>
-      <h2 class="group">Drills</h2>
+      <h2 class="group" data-i18n="ui.drills">Drills</h2>
       <div class="choices drill-choices">
         <button class="choice" type="button" data-exercise="brentwood" style="--c:#a78bfa"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m14.8 7.2 1.6-1.9.4 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt"><b>Brentwood mini-roundabouts</b></span></button>
         <button class="choice" type="button" data-exercise="kings-road" style="--c:#22d3ee"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 10h14M8 21v-3M16 21v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="14" r="1.1" fill="currentColor"/><circle cx="15.5" cy="14" r="1.1" fill="currentColor"/></svg></span><span class="txt"><b>Kings Road zebra</b></span></button>
@@ -1230,7 +1244,7 @@ start();
       </div>
       </div>
       </div>
-          <nav id="tab-bar" class="tab-bar" aria-label="Sections"><button type="button" data-tab="home" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.2v-5.2H9.2V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Home</span></button><button type="button" data-tab="learn" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2C9.5 18.4 7 18 4 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v13.5" stroke="currentColor" stroke-width="2"/></svg><span>Learn</span></button><button type="button" data-tab="drive" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Drive</span></button><button type="button" data-tab="me" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.8 20c.8-3.8 3.6-6 7.2-6s6.4 2.2 7.2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Me</span></button></nav>
+          <nav id="tab-bar" class="tab-bar" aria-label="Sections" data-i18n-aria="ui.sections"><button type="button" data-tab="home" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.2v-5.2H9.2V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="tab.home">Home</span></button><button type="button" data-tab="learn" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5.5c3-1 5.5-.6 8 1.2 2.5-1.8 5-2.2 8-1.2V19c-3-1-5.5-.6-8 1.2C9.5 18.4 7 18 4 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v13.5" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="tab.learn">Learn</span></button><button type="button" data-tab="drive" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="tab.drive">Drive</span></button><button type="button" data-tab="me" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.8 20c.8-3.8 3.6-6 7.2-6s6.4 2.2 7.2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="tab.me">Me</span></button></nav>
     </div>
     <div id="exercise-detail" hidden>
       <div class="detail">
@@ -1239,58 +1253,58 @@ start();
           <h1 id="exercise-title" style="margin-top:8px"></h1>
           <div id="drive-map" hidden></div>
           <div id="lesson-list" class="lesson-list" role="list" hidden></div>
-          <button id="lesson-back" type="button" class="link" hidden>← All lessons</button>
+          <button id="lesson-back" type="button" class="link" hidden data-i18n="ui.backAllLessons">← All lessons</button>
           <div id="exercise-briefing" class="briefing-box"></div>
-          <div class="brief-links"><button id="briefing-more" type="button" class="link">More</button><button id="words-briefing" type="button" class="link">What do these words mean?</button></div>
+          <div class="brief-links"><button id="briefing-more" type="button" class="link" data-i18n="ui.more">More</button><button id="words-briefing" type="button" class="link" data-i18n="ui.whatWords">What do these words mean?</button></div>
         </div>
         <div class="detail-side">
-      <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" hidden><button type="button" data-run="lesson">Lesson</button><button type="button" data-run="free">Free drive</button><button type="button" data-run="test">Mock test</button></div>
+      <div id="run-modes" class="mode-switch run-modes" role="group" aria-label="What to drive" data-i18n-aria="ui.whatToDrive" hidden><button type="button" data-run="lesson" data-i18n="ui.lesson">Lesson</button><button type="button" data-run="free" data-i18n="ui.freeDrive">Free drive</button><button type="button" data-run="test" data-i18n="ui.mockTest">Mock test</button></div>
           <div id="route-evidence" class="route-evidence" hidden><p id="route-evidence-line"></p></div>
           <button id="start-practice" class="primary" type="button">Start practice</button>
-          <div id="start-from" class="start-from" role="group" aria-label="Start at scenario" hidden></div>
-          <button id="start-watch" type="button" class="wide" hidden>Watch first</button>
+          <div id="start-from" class="start-from" role="group" aria-label="Start at scenario" data-i18n-aria="ui.startAt" hidden></div>
+          <button id="start-watch" type="button" class="wide" hidden data-i18n="ui.watchFirst">Watch first</button>
           <p id="session-note" class="unit session-note" hidden></p>
           <p id="pad-screen-status" class="unit" role="status" hidden></p>
       <div id="intro-option" class="intro-option" hidden>
-        <button id="start-intro" type="button" class="wide">Try the views, parked</button>
+        <button id="start-intro" type="button" class="wide" data-i18n="ui.tryViews">Try the views, parked</button>
       </div>
-          <button id="see-place" type="button" class="wide" hidden>See the place</button>
-          <details id="drive-settings" class="more drive-settings"><summary>Settings</summary><div class="more-body">
+          <button id="see-place" type="button" class="wide" hidden data-i18n="ui.seePlace">See the place</button>
+          <details id="drive-settings" class="more drive-settings"><summary data-i18n="ui.settings">Settings</summary><div class="more-body">
       <fieldset id="steering-mode" class="steering">
-        <legend>Steering</legend>
-        <div class="opts"><label class="opt"><input type="radio" name="steering" value="assist"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 21 10 3M17 21 14 3M12 6v2M12 11v2M12 16v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span><b>Assisted</b></span></label><label class="opt"><input type="radio" name="steering" value="tilt"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5" transform="rotate(-12 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><b>Tilt the phone</b></span></label><label class="opt"><input type="radio" name="steering" value="buttons"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Buttons or keys</b></span></label></div>
+        <legend data-i18n="ui.steering">Steering</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="steering" value="assist"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 21 10 3M17 21 14 3M12 6v2M12 11v2M12 16v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span><b data-i18n="ui.assisted">Assisted</b></span></label><label class="opt"><input type="radio" name="steering" value="tilt"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2.5" transform="rotate(-12 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><b data-i18n="ui.tilt">Tilt the phone</b></span></label><label class="opt"><input type="radio" name="steering" value="buttons"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-i18n="ui.buttonsOrKeys">Buttons or keys</b></span></label></div>
         <p id="tilt-unavailable" class="unit warn" hidden></p>
         <div id="tilt-options" class="tilt-panel" hidden>
           <ol class="tilt-steps">
-            <li><button id="tilt-enable" type="button">Enable tilt</button></li>
-            <li><button id="tilt-calibrate" type="button" disabled>Calibrate</button></li>
+            <li><button id="tilt-enable" type="button" data-i18n="ui.enableTilt">Enable tilt</button></li>
+            <li><button id="tilt-calibrate" type="button" disabled data-i18n="ui.calibrate">Calibrate</button></li>
           </ol>
           <dl class="tilt-state" aria-live="polite">
-            <dt>Permission</dt><dd id="tilt-permission">not asked yet</dd>
-            <dt>Sensor</dt><dd id="tilt-readings">no readings</dd>
-            <dt>Screen</dt><dd id="tilt-landscape">–</dd>
-            <dt>Straight ahead</dt><dd id="tilt-calibrated">not calibrated</dd>
+            <dt data-i18n="ui.permission">Permission</dt><dd id="tilt-permission">not asked yet</dd>
+            <dt data-i18n="ui.sensor">Sensor</dt><dd id="tilt-readings">no readings</dd>
+            <dt data-i18n="ui.screen">Screen</dt><dd id="tilt-landscape">–</dd>
+            <dt data-i18n="ui.straightAhead">Straight ahead</dt><dd id="tilt-calibrated">not calibrated</dd>
           </dl>
           <div class="tilt-options">
             <div class="wheel" aria-hidden="true"><div id="tilt-preview" class="wheel-rim"><span></span></div></div>
-            <label>Sensitivity <select id="tilt-sensitivity"><option value="gentle">Gentle</option><option value="normal" selected>Normal</option><option value="sharp">Sharp</option></select></label>
+            <label>Sensitivity <select id="tilt-sensitivity"><option value="gentle" data-i18n="ui.gentle">Gentle</option><option value="normal" selected data-i18n="ui.normal">Normal</option><option value="sharp" data-i18n="ui.sharp">Sharp</option></select></label>
           </div>
         </div>
         <p id="tilt-status" class="unit" role="status"></p>
       </fieldset>
       <fieldset id="conditions" class="steering">
-        <legend>Conditions</legend>
-        <div class="opts"><label class="opt"><input type="radio" name="conditions" value="live"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><b>Live</b></span></label><label class="opt"><input type="radio" name="conditions" value="day"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Day</b></span></label><label class="opt"><input type="radio" name="conditions" value="night"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b>Night</b></span></label><label class="opt"><input type="radio" name="conditions" value="rain"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 17-1 3M13 17l-1 3M17 17l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Rain</b></span></label><label class="opt"><input type="radio" name="conditions" value="night-rain"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 3.5A5 5 0 0 0 19.5 9 5 5 0 0 1 13 5a5 5 0 0 1 3-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 15a3.5 3.5 0 0 1 .5-7 4.5 4.5 0 0 1 8.5 1.5A3 3 0 0 1 14 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7 18-1 3M11 18l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Night and rain</b></span></label></div>
+        <legend data-i18n="ui.conditions">Conditions</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="conditions" value="live"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span><b data-i18n="ui.live">Live</b></span></label><label class="opt"><input type="radio" name="conditions" value="day"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b data-i18n="ui.day">Day</b></span></label><label class="opt"><input type="radio" name="conditions" value="night"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span><b data-i18n="ui.night">Night</b></span></label><label class="opt"><input type="radio" name="conditions" value="rain"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.3 3.3 0 0 1 17 14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 17-1 3M13 17l-1 3M17 17l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b data-i18n="ui.rain">Rain</b></span></label><label class="opt"><input type="radio" name="conditions" value="night-rain"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 3.5A5 5 0 0 0 19.5 9 5 5 0 0 1 13 5a5 5 0 0 1 3-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 15a3.5 3.5 0 0 1 .5-7 4.5 4.5 0 0 1 8.5 1.5A3 3 0 0 1 14 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m7 18-1 3M11 18l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b data-i18n="ui.nightRain">Night and rain</b></span></label></div>
       </fieldset>
-      <label id="guide-option" class="guide-option" hidden><span>Show the pull-out path</span><input type="checkbox" id="guide-toggle"></label>
-      <label class="guide-option"><span>Body movement</span><input type="checkbox" id="body-toggle" checked></label>
-          <details id="viewer-details" class="more"><summary>Phone headset</summary><div class="more-body">
+      <label id="guide-option" class="guide-option" hidden><span data-i18n="ui.pullOutPath">Show the pull-out path</span><input type="checkbox" id="guide-toggle"></label>
+      <label class="guide-option"><span data-i18n="ui.bodyMovement">Body movement</span><input type="checkbox" id="body-toggle" checked></label>
+          <details id="viewer-details" class="more"><summary data-i18n="ui.phoneHeadset">Phone headset</summary><div class="more-body">
       <fieldset id="viewer-mode" class="steering viewer-panel">
         <p id="viewer-install" class="unit warn" hidden><b>Open Driving Practice from your Home Screen for the headset</b> (in Safari: Share › Add to Home Screen). In the browser its address bar shortens the screen, so the two pictures do not sit under the lenses.</p>
-        <button id="viewer-familiarise" type="button" class="wide">Sit in the car</button>
-        <button id="viewer-drive" type="button" class="wide" disabled>Drive with a controller</button>
+        <button id="viewer-familiarise" type="button" class="wide" data-i18n="ui.sitInCar">Sit in the car</button>
+        <button id="viewer-drive" type="button" class="wide" disabled data-i18n="ui.driveController">Drive with a controller</button>
         <p id="viewer-drive-status" class="unit" role="status"></p>
-        <button id="controller-check-open" type="button">Controller…</button>
+        <button id="controller-check-open" type="button" data-i18n="ui.controller">Controller…</button>
         <div class="viewer-row"><label>Viewer <select id="viewer-slot"></select></label> <button id="viewer-calibrate" type="button">Calibrate viewer…</button></div>
         <p id="viewer-summary" class="unit"></p>
         <div class="viewer-row"><label>Lit screen, long side <input id="viewer-screen-width" type="number" min="90" max="200" step="0.5" inputmode="decimal" style="width:5.5em"> mm</label> <button id="viewer-screen-estimate" type="button">Estimate</button></div>
@@ -1417,7 +1431,7 @@ start();
     <p id="controller-raw" class="unit mono"></p>
     <p id="controller-check-status" class="unit" role="status"></p>
     <label class="unit">Steering in the headset <select id="controller-steering"><option value="assist">Assisted (the car follows the lane)</option><option value="stick">Left stick</option><option value="buttons">Steer buttons (D-pad)</option></select></label>
-    <div class="viewer-row"><button id="controller-standard" type="button">Use the standard layout</button> <button id="controller-cancel" type="button">Cancel</button> <button id="controller-done" type="button" class="primary" disabled>Done</button></div>
+    <div class="viewer-row"><button id="controller-standard" type="button">Use the standard layout</button> <button id="controller-cancel" type="button" data-i18n="ui.cancel">Cancel</button> <button id="controller-done" type="button" class="primary" disabled>Done</button></div>
   </div>
 </section>
 
@@ -1445,12 +1459,12 @@ start();
 </section>
 
 <section id="screen-paused" class="screen" hidden>
-  <div class="card"><h1>Paused</h1><p id="paused-title" class="objective"></p>
-    <button id="resume-button" class="primary" type="button">Resume</button>
-    <button id="restart-button" type="button" class="wide">Restart</button>
-    <div id="pause-from" role="group" aria-label="Restart at scenario" hidden></div>
-    <button id="end-button" type="button" class="wide">Exit exercise</button>
-    <button id="about-open-paused" type="button" class="wide">About</button>
+  <div class="card"><h1 data-i18n="ui.paused">Paused</h1><p id="paused-title" class="objective"></p>
+    <button id="resume-button" class="primary" type="button" data-i18n="ui.resume">Resume</button>
+    <button id="restart-button" type="button" class="wide" data-i18n="ui.restart">Restart</button>
+    <div id="pause-from" role="group" aria-label="Restart at scenario" data-i18n-aria="ui.restartAt" hidden></div>
+    <button id="end-button" type="button" class="wide" data-i18n="ui.exitExercise">Exit exercise</button>
+    <button id="about-open-paused" type="button" class="wide" data-i18n="ui.about">About</button>
     <a id="help-paused" class="wide-link" href="support.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Help and support</a>
   </div>
 </section>
@@ -1464,12 +1478,12 @@ start();
     <ul id="results-findings" class="findings"></ul>
     <ul id="results-notes" class="notes"></ul>
     <p id="results-meta" class="unit"></p>
-    <button id="words-results" type="button" class="link">What do these words mean?</button>
-    <button id="vr-prompt" type="button" class="link" hidden>Have a headset? Try this drive in VR.</button>
+    <button id="words-results" type="button" class="link" data-i18n="ui.whatWords">What do these words mean?</button>
+    <button id="vr-prompt" type="button" class="link" hidden data-i18n="ui.tryVr">Have a headset? Try this drive in VR.</button>
     <button id="review-prompt" type="button" class="link" hidden></button>
     <button id="next-button" class="primary" type="button" hidden></button>
-    <button id="retry-button" class="primary" type="button">Try again</button>
-    <button id="menu-button" type="button" class="wide">Back to exercises</button>
+    <button id="retry-button" class="primary" type="button" data-i18n="ui.tryAgain">Try again</button>
+    <button id="menu-button" type="button" class="wide" data-i18n="ui.backToExercises">Back to exercises</button>
     <a id="help-results" class="wide-link" href="support.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><rect x="17" y="12" width="4" height="6" rx="1.5" fill="currentColor"/><path d="M19 18c0 2-2 3-5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Help and support</a>
   </div>
 </section>
@@ -1477,54 +1491,54 @@ start();
 <div id="place-view" hidden>
   <canvas id="place-view-canvas" aria-label="3D view of the place"></canvas>
   <p id="place-view-status" role="status"></p>
-  <button id="place-view-close" type="button">Close</button>
+  <button id="place-view-close" type="button" data-i18n="common.close">Close</button>
   <div class="tiles-credit"><img data-src="https://maps.gstatic.com/mapfiles/api-3/images/google_white5_hdpi.png" alt="Google" height="12"><span id="place-view-credit"></span></div>
 </div>
 <section id="screen-fullscreen" class="screen" hidden aria-labelledby="fullscreen-title">
   <div class="card">
-    <h1 id="fullscreen-title">Add to Home Screen for full screen</h1>
+    <h1 id="fullscreen-title" data-i18n="ui.addHome">Add to Home Screen for full screen</h1>
     <ol class="howto">
       <li>Tap <b>Share</b> <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> in Safari's toolbar (or the ••• menu, then Share).</li>
       <li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
       <li>Open <b>Driving Practice</b> from your Home Screen.</li>
     </ol>
-    <button id="fullscreen-close" class="primary" type="button">OK</button>
+    <button id="fullscreen-close" class="primary" type="button" data-i18n="ui.ok">OK</button>
   </div>
 </section>
 
-<dialog id="ways-dialog" class="ways-dialog" aria-labelledby="ways-title"><h2 id="ways-title">Three ways to use it</h2>
+<dialog id="ways-dialog" class="ways-dialog" aria-labelledby="ways-title"><h2 id="ways-title" data-i18n="ui.threeWays">Three ways to use it</h2>
       <ul class="ways">
-        <li><span aria-hidden="true">📱</span><b>Phone</b><small>Quick drills anywhere, on screen.</small></li>
-        <li><span aria-hidden="true">💻</span><b>Computer</b><small>A bigger view.</small></li>
-        <li><span aria-hidden="true">🥽</span><b>VR headset</b><small>The full experience. Turn your head to check mirrors and look over your shoulder.</small></li>
+        <li><span aria-hidden="true">📱</span><b data-i18n="ui.phone">Phone</b><small data-i18n="ui.phoneLine">Quick drills anywhere, on screen.</small></li>
+        <li><span aria-hidden="true">💻</span><b data-i18n="ui.computer">Computer</b><small data-i18n="ui.computerLine">A bigger view.</small></li>
+        <li><span aria-hidden="true">🥽</span><b data-i18n="ui.vrHeadset">VR headset</b><small data-i18n="ui.vrLine">The full experience. Turn your head to check mirrors and look over your shoulder.</small></li>
       </ul>
-  <form method="dialog" class="ways-actions"><button id="ways-guide" type="button">Use a headset</button><button class="primary" type="submit">Close</button></form></dialog>
+  <form method="dialog" class="ways-actions"><button id="ways-guide" type="button" data-i18n="ui.useHeadset">Use a headset</button><button class="primary" type="submit" data-i18n="common.close">Close</button></form></dialog>
 <dialog id="headset-dialog" class="ways-dialog" aria-labelledby="headset-title"><h2 id="headset-title">Get the most from the simulator</h2>
-  <h3>Phone headset</h3>
+  <h3 data-i18n="ui.phoneHeadset">Phone headset</h3>
   <ol class="guide-steps">
     <li>On an iPhone, add Driving Practice to your Home Screen first (Safari: Share › Add to Home Screen) and open it from there.</li>
-    <li>Choose a drive. Under the Start button, open <b>Phone headset</b>.</li>
-    <li>Tap <b>Sit in the car</b>, then put the phone in the headset. Turn your head to look around.</li>
-    <li>To drive, pair a game controller with your phone, tap <b>Controller…</b> to set it up, then <b>Drive with a controller</b>.</li>
+    <li>Choose a drive. Under the Start button, open <b data-i18n="ui.phoneHeadset">Phone headset</b>.</li>
+    <li>Tap <b data-i18n="ui.sitInCar">Sit in the car</b>, then put the phone in the headset. Turn your head to look around.</li>
+    <li>To drive, pair a game controller with your phone, tap <b data-i18n="ui.controller">Controller…</b> to set it up, then <b data-i18n="ui.driveController">Drive with a controller</b>.</li>
   </ol>
   <h3>Which headsets work</h3>
-  <p>Headsets that hold a phone. A stand-alone headset with its own browser shows a <b>VR headset</b> button on the home screen; that is still being tested.</p>
-  <form method="dialog"><button class="primary" type="submit">Close</button></form></dialog>
+  <p>Headsets that hold a phone. A stand-alone headset with its own browser shows a <b data-i18n="ui.vrHeadset">VR headset</b> button on the home screen; that is still being tested.</p>
+  <form method="dialog"><button class="primary" type="submit" data-i18n="common.close">Close</button></form></dialog>
 <section id="starting-up" hidden role="alert">
   <div class="card"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M3.8 11h5.9M14.3 11h5.9M12 14.2V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><b>Driving Practice</b></div>
     <h1 id="starting-title">The simulator is starting up</h1><p id="starting-text">Try again in a moment.</p>
-    <button id="starting-retry" class="primary" type="button">Retry</button>
+    <button id="starting-retry" class="primary" type="button" data-i18n="ui.retry">Retry</button>
     <p id="starting-checking" class="starting-checking" aria-live="polite"></p>
-    <p class="starting-links"><a href="support.html" target="_blank" rel="noopener">Contact support</a><a id="starting-back" hidden>Back to Driving Practice</a></p></div>
+    <p class="starting-links"><a href="support.html" target="_blank" rel="noopener" data-i18n="ui.contactSupport">Contact support</a><a id="starting-back" hidden>Back to Driving Practice</a></p></div>
 </section>
 <section id="screen-error" class="screen" hidden role="alert">
-  <div class="card"><h1>Something went wrong</h1><p id="error-message"></p>
-    <button id="error-reload" class="primary" type="button">Reload</button></div>
+  <div class="card"><h1 data-i18n="ui.wentWrong">Something went wrong</h1><p id="error-message"></p>
+    <button id="error-reload" class="primary" type="button" data-i18n="ui.reload">Reload</button></div>
 </section>
 
 <div id="rotate-hint" role="alertdialog" aria-labelledby="rotate-title" hidden>
   <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><rect x="20" y="6" width="24" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 48a22 22 0 0 0 30 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M36 54l5 4-2 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h2 id="rotate-title">Turn your phone sideways</h2>
+  <h2 id="rotate-title" data-i18n="ui.rotate">Turn your phone sideways</h2>
 </div>
 <div id="hud" hidden>
   <div id="hud-status"></div>
@@ -1533,10 +1547,10 @@ start();
   <div id="hud-bay" class="hud-pill" role="status" hidden></div>
   <div id="hud-ref" class="hud-pill" role="status" hidden></div>
   <div id="watch-bar" hidden><button id="watch-speed" class="hud-panel" type="button" aria-pressed="false">2×</button><button id="watch-skip" class="hud-panel" type="button">Your turn <span aria-hidden="true">››</span></button></div>
-  <div id="hud-turn" role="status" hidden>Your turn</div>
+  <div id="hud-turn" role="status" hidden data-i18n="ui.yourTurn">Your turn</div>
   <button id="skip-ahead" class="hud-panel" type="button" hidden>Skip ahead <span aria-hidden="true">››</span></button>
   <div id="skip-fade" aria-hidden="true" hidden></div>
-  <div id="hud-tip" role="status" aria-live="polite" hidden><span id="hud-tip-text"></span><button id="hud-tip-close" type="button" aria-label="Close the tip">×</button></div>
+  <div id="hud-tip" role="status" aria-live="polite" hidden><span id="hud-tip-text"></span><button id="hud-tip-close" type="button" aria-label="Close the tip" data-i18n-aria="ui.closeTip">×</button></div>
   <div id="hud-flash" role="alert" hidden></div>
   <div id="hud-view-label" class="hud-pill" aria-live="polite">View: Forward</div>
   <div id="hud-progress" class="hud-pill" hidden></div>
@@ -1544,11 +1558,11 @@ start();
   <button id="hud-photo" type="button" class="hud-round" aria-pressed="false" aria-label="Street photo of this spot" title="Street photo" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4.5 7.6 6H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.6L15 4.5zM12 9a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg></button>
   <figure id="street-photo" class="hud-panel" hidden><img hidden><p id="street-photo-status" role="status"></p><figcaption><a id="street-photo-credit" target="_blank" rel="noopener" hidden></a></figcaption><button id="street-photo-close" type="button" aria-label="Close the street photo">×</button></figure>
   <div id="hud-top" class="hud-panel">
-    <div id="hud-tilt"><div class="wheel" aria-hidden="true"><div id="hud-wheel" class="wheel-rim"><span></span></div></div><button id="hud-tilt-centre" type="button">Centre</button><span id="hud-tilt-state" class="unit"></span></div>
-    <button id="hud-fullscreen" type="button" class="icon fs-button" aria-label="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="hud-controls-toggle" type="button" aria-expanded="false" aria-controls="hud-controls">Controls</button><button id="hud-task-toggle" type="button">Task</button><button id="hud-sound" type="button" class="icon" aria-pressed="true" aria-label="Sound on. Tap to mute"><svg class="snd-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9h3l5-4v14l-5-4H4z"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span id="hud-fps">– fps</span><button id="hud-tutorial" type="button" class="icon" aria-label="Tutorial: what each button is for" title="Tutorial">?</button><button id="hud-pause" type="button">Pause</button>
+    <div id="hud-tilt"><div class="wheel" aria-hidden="true"><div id="hud-wheel" class="wheel-rim"><span></span></div></div><button id="hud-tilt-centre" type="button" data-i18n="ui.centre">Centre</button><span id="hud-tilt-state" class="unit"></span></div>
+    <button id="hud-fullscreen" type="button" class="icon fs-button" aria-label="Full screen" data-i18n-aria="ui.fullScreen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="hud-controls-toggle" type="button" aria-expanded="false" aria-controls="hud-controls" data-i18n="ui.controls">Controls</button><button id="hud-task-toggle" type="button" data-i18n="ui.task">Task</button><button id="hud-sound" type="button" class="icon" aria-pressed="true" aria-label="Sound on. Tap to mute"><svg class="snd-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9h3l5-4v14l-5-4H4z"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><span id="hud-fps">– fps</span><button id="hud-tutorial" type="button" class="icon" aria-label="Tutorial: what each button is for" data-i18n-aria="ui.tutorialAria" title="Tutorial">?</button><button id="hud-pause" type="button" data-i18n="ui.pause">Pause</button>
   </div>
   <!-- Lights, washers and wipers, demisters, horn, window (buttons made from CAR_CONTROLS). -->
-  <div id="hud-controls" class="hud-panel" role="group" aria-label="Car controls" hidden></div>
+  <div id="hud-controls" class="hud-panel" role="group" aria-label="Car controls" data-i18n-aria="ui.carControls" hidden></div>
   <!-- The examiner's tell me question: choose an answer (before driving). -->
   <div id="hud-question" class="hud-panel" role="dialog" aria-labelledby="hud-question-kind" hidden>
     <div id="hud-question-kind">Tell me</div>
@@ -1559,15 +1573,15 @@ start();
   </div>
   <div id="hud-left" class="hud-panel">
     <div id="hud-place"></div>
-    <div id="hud-speedbox"><span id="hud-limit" class="limit-sign" role="img" hidden></span><span id="hud-gear" class="gear-readout" aria-label="Gear">D</span><span id="hud-speed">0</span><span class="unit">mph</span></div>
-    <div id="hud-telltales" aria-label="Warning lights"></div>
+    <div id="hud-speedbox"><span id="hud-limit" class="limit-sign" role="img" hidden></span><span id="hud-gear" class="gear-readout" aria-label="Gear" data-i18n-aria="ui.gear">D</span><span id="hud-speed">0</span><span class="unit">mph</span></div>
+    <div id="hud-telltales" aria-label="Warning lights" data-i18n-aria="ui.warningLights"></div>
     <div id="steer-buttons">
-      <button type="button" data-hold="left" aria-label="Steer left">◀<small>Steer</small></button>
-      <button type="button" data-hold="right" aria-label="Steer right">▶<small>Steer</small></button>
+      <button type="button" data-hold="left" aria-label="Steer left" data-i18n-aria="ui.steerLeft">◀<small data-i18n="ui.steer">Steer</small></button>
+      <button type="button" data-hold="right" aria-label="Steer right" data-i18n-aria="ui.steerRight">▶<small data-i18n="ui.steer">Steer</small></button>
     </div>
   </div>
   <div id="hud-centre" class="hud-panel">
-    <div id="view-buttons" role="group" aria-label="Views">
+    <div id="view-buttons" role="group" aria-label="Views" data-i18n-aria="ui.views">
       <button type="button" data-view="left-shoulder">Left<br>shoulder</button>
       <button type="button" data-view="left-door">Left<br>mirror</button>
       <button type="button" data-view="interior">Interior<br>mirror</button>
@@ -1577,41 +1591,41 @@ start();
     </div>
     <div id="signal-buttons">
       <button id="hud-ind-left" type="button" class="signal"><span id="ind-left" class="ind">◀</span> Signal left</button>
-      <button id="look-around" type="button" aria-pressed="false" aria-label="360° observation">360°</button>
+      <button id="look-around" type="button" aria-pressed="false" aria-label="360° observation" data-i18n-aria="ui.observation360">360°</button>
       <button id="hud-ind-right" type="button" class="signal">Signal right <span id="ind-right" class="ind">▶</span></button>
     </div>
   </div>
   <!-- A decision mock test, paused at a decision: the buttons for it, the order chosen, then confirm and Continue. -->
   <div id="decision-panel" class="hud-panel" role="dialog" aria-labelledby="decision-instruction" hidden>
-    <button id="decision-minimise" type="button" class="dp-minimise" aria-label="Hide the scenario to see the whole road" title="See the whole road"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="dp-head"><span id="decision-step" class="dp-step"></span><div class="dp-examiner"><button id="decision-replay" type="button" class="dp-replay" aria-label="Replay instruction"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Replay</button></div><p id="decision-instruction" class="dp-instruction"></p><p id="decision-state" class="dp-state"></p><p id="decision-evidence" class="dp-evidence" hidden></p></div>
+    <button id="decision-minimise" type="button" class="dp-minimise" aria-label="Hide the scenario to see the whole road" title="See the whole road" data-i18n-aria="decision.hide.aria" data-i18n-title="decision.whole"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="dp-head"><span id="decision-step" class="dp-step"></span><div class="dp-examiner"><button id="decision-replay" type="button" class="dp-replay" aria-label="Replay instruction" data-i18n-aria="decision.replay.aria"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h3l5-4v14l-5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="decision.replay">Replay</span></button></div><p id="decision-instruction" class="dp-instruction"></p><p id="decision-state" class="dp-state"></p><p id="decision-evidence" class="dp-evidence" hidden></p></div>
     <div id="decision-commit" class="dp-commit" hidden>
       <p id="decision-commit-ask" class="dp-ask"></p>
-      <div id="decision-lanes" class="dp-choice" role="radiogroup" aria-label="Your lane"><button type="button" data-lane="left" role="radio" aria-checked="false">Left lane</button><button type="button" data-lane="right" role="radio" aria-checked="false">Right lane</button></div>
-      <div class="dp-choice dp-signals" role="radiogroup" aria-label="Your signal"><button type="button" data-signal="left" role="radio" aria-checked="false">Signal left</button><button type="button" data-signal="none" role="radio" aria-checked="false">No signal</button><button type="button" data-signal="right" role="radio" aria-checked="false">Signal right</button></div>
+      <div id="decision-lanes" class="dp-choice" role="radiogroup" aria-label="Your lane" data-i18n-aria="decision.lane.aria"><button type="button" data-lane="left" role="radio" aria-checked="false" data-tx="Left lane">Left lane</button><button type="button" data-lane="right" role="radio" aria-checked="false" data-tx="Right lane">Right lane</button></div>
+      <div class="dp-choice dp-signals" role="radiogroup" aria-label="Your signal" data-i18n-aria="decision.signal.aria"><button type="button" data-signal="left" role="radio" aria-checked="false" data-tx="Signal left">Signal left</button><button type="button" data-signal="none" role="radio" aria-checked="false" data-tx="No signal">No signal</button><button type="button" data-signal="right" role="radio" aria-checked="false" data-tx="Signal right">Signal right</button></div>
       <button id="decision-commit-go" type="button" class="primary" disabled></button>
     </div>
     <p id="decision-commit-result" class="dp-commit-result" role="status" hidden></p>
-    <ol id="decision-sequence" class="dp-seq" aria-label="Your order" hidden></ol>
+    <ol id="decision-sequence" class="dp-seq" aria-label="Your order" data-i18n-aria="decision.order.aria" hidden></ol>
     <div id="decision-choose" class="dp-choose">
-      <div class="dp-row"><p id="decision-ask" class="dp-ask"></p><button id="decision-undo" type="button" hidden>Undo</button></div>
+      <div class="dp-row"><p id="decision-ask" class="dp-ask"></p><button id="decision-undo" type="button" data-i18n="decision.undo" hidden>Undo</button></div>
       <div id="decision-buttons" class="dp-buttons"></div>
     </div>
-    <div id="decision-after" class="dp-after" hidden><p id="decision-note" class="dp-note" role="status"></p><ul id="decision-feedback" class="dp-feedback"></ul><button id="decision-continue" type="button" class="primary">Continue</button></div>
+    <div id="decision-after" class="dp-after" hidden><p id="decision-note" class="dp-note" role="status"></p><ul id="decision-feedback" class="dp-feedback"></ul><button id="decision-continue" type="button" class="primary" data-i18n="decision.continue">Continue</button></div>
   </div>
   <!-- While a decision is on screen: the picture can be dragged to look round the car (shown until the first drag). -->
   <div id="gap-label" role="status" hidden></div>
   <div id="spot-pins" aria-hidden="true"></div>
   <div id="decision-drag-hint" aria-hidden="true" hidden><svg viewBox="0 0 64 40" width="64" height="40"><path d="M10 20h44M10 20l7-6M10 20l7 6M54 20l-7-6M54 20l-7 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="20" r="6" fill="currentColor"/></svg></div>
   <!-- The challenge hidden to see the whole road: this tab brings it back. -->
-  <button id="decision-expand" class="hud-panel" type="button" aria-label="Show the scenario" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scenario</span></button>
+  <button id="decision-expand" class="hud-panel" type="button" aria-label="Show the scenario" data-i18n-aria="decision.show.aria" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="decision.scenario">Scenario</span></button>
   <div id="touch-controls" class="hud-panel">
     <button id="gear-toggle" type="button" class="gear" aria-pressed="false" aria-label="Gear: drive. Tap for reverse"><span class="gear-d">D</span><span class="gear-r">R</span></button>
-    <button type="button" data-hold="brake" aria-label="Brake">Brake</button>
-    <button type="button" data-hold="throttle" aria-label="Go, move off"><span class="go-label">Go</span><span class="reverse-label">Reverse</span></button>
+    <button type="button" data-hold="brake" aria-label="Brake" data-i18n-aria="ui.brake" data-i18n="ui.brake">Brake</button>
+    <button type="button" data-hold="throttle" aria-label="Go, move off" data-i18n-aria="ui.goMoveOff"><span class="go-label" data-i18n="ui.go">Go</span><span class="reverse-label" data-i18n="ui.reverse">Reverse</span></button>
   </div>
 </div>
 <script type="module" src="./main.ts"></script>
-<div id="recent-toast" class="recent-toast out" hidden><span class="dot" aria-hidden="true"></span><span class="txt"><b id="recent-what"></b><span id="recent-when"></span></span><button id="recent-close" type="button" aria-label="Close">×</button></div>
+<div id="recent-toast" class="recent-toast out" hidden><span class="dot" aria-hidden="true"></span><span class="txt"><b id="recent-what"></b><span id="recent-when"></span></span><button id="recent-close" type="button" aria-label="Close" data-i18n-aria="common.close">×</button></div>
 </body>
 </html>

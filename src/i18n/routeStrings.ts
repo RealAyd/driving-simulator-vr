@@ -1,4 +1,5 @@
 import {DECISION_ROUTES} from '../decision/routes';
+export {routeKey} from './key';
 
 /** A string a route shows, what it is, and how many places use it. */
 export interface RouteString{en:string;kind:'title'|'where'|'instruction'|'state'|'heading'|'faultTitle'|'faultMessage'|'explain'|'label'|'briefing'|'actor';uses:number}

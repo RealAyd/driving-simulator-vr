@@ -104,7 +104,7 @@ import {inApp} from './inApp';
 import {drillsDone,lessonsDone,markDrillDone,markLessonDone} from '../lessons/progress';
 import {cleanRuns,recordRun,streakLabel,weakSpot} from '../lessons/coaching';
 import {routeCentre} from '../decision/routeCentres';
-import {CHAPTERS,chapterProgress,manoeuvreDrill,nextToLearn,progressLabel,type Chapter,type ChapterItem} from '../lessons/chapters';
+import {CHAPTERS,chapterProgress,manoeuvreDrill,nextToLearn,type Chapter,type ChapterItem} from '../lessons/chapters';
 import {MANOEUVRE_BRIEFING,MANOEUVRE_NAMES,MOVE_OFF_WORDS,isBayPark,type ManoeuvreKind} from '../test/manoeuvres';
 import {BayHighlight} from '../world/carParkMesh';
 import {BayReferenceMarks} from '../world/bayReferenceMesh';
@@ -146,6 +146,9 @@ import {EventLog} from './eventLog';
 import {Session} from './session';
 import {Access,type DriveSummary,type PaidDrive} from '../access/access';
 import {setUpTheme} from '../ui/theme';
+import {askLanguageOnce,languagePicker} from '../ui/languagePicker';
+import {initLang,onLang,t as tr,tx} from '../i18n';
+import {txs} from '../i18n/text';
 import {reloadWhenStale} from './staleBuild';
 import {AdaptiveScale} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
@@ -289,11 +292,16 @@ export async function boot():Promise<void>{
     if(once?tutorial.startOnce('drive',DRIVE_TOUR,resume):(tutorial.start(DRIVE_TOUR,resume),true))clock.pause();
   };
   session.onChange(state=>{
-    if(state==='ready')setTimeout(()=>{if(session.state==='ready'&&!byId('home-main').hidden&&!byId('exercise-list').hidden)tutorial.startOnce('home',HOME_TOUR)},400);
+    // (The first time: the language, then the tour in it.)
+    if(state==='ready')setTimeout(()=>{const home=()=>session.state==='ready'&&!byId('home-main').hidden&&!byId('exercise-list').hidden;
+      if(home())void askLanguageOnce().then(()=>{if(home())tutorial.startOnce('home',HOME_TOUR)})},400);
     else if(state==='running')setTimeout(()=>driveTour(true),700);
     else tutorial.close();
   });
   byId('tutorial-home').addEventListener('click',()=>tutorial.start(byId('place-list').hidden?HOME_TOUR:PLACE_TOUR));
+  // The language: with the settings, and kept from the last visit.
+  byId('lang-picker').replaceWith(Object.assign(languagePicker(),{id:'lang-picker'}));
+  void initLang();
   byId('hud-tutorial').addEventListener('click',()=>driveTour(false));
   // Inside the Practical app: nothing sold, no VR offered (the page is marked for its styles).
   inApp();
@@ -1010,7 +1018,7 @@ export async function boot():Promise<void>{
       traffic:()=>(traffic?.cars??[]).filter(c=>c.visible).map(c=>({x:c.pose.position.x,z:c.pose.position.z,heading:c.pose.heading,speed:c.speed})),
       signals:()=>trafficSignals?.stops??[],parked:kerbCars,
       say:text=>{examinerVoice.say(text,true);hud.setTask(text)},show:text=>hud.setTask(text),
-      unsay:text=>{examinerVoice.unsay(text);if(byId('hud-task').textContent===text)hud.setTask(runtime?.examiner?.lastSaid??examiner?.lastSaid??'',false)},
+      unsay:text=>{examinerVoice.unsay(text);if(hud.task===text)hud.setTask(runtime?.examiner?.lastSaid??examiner?.lastSaid??'',false)},
       reminders:level.reminders,pulledUp:()=>{carParked=true}}):null;
     // The examiner tells the marking and the instructor about each direction.
     const listeners:ExaminerListener[]=[mockAssessor,instructor].filter((x):x is NonNullable<typeof x>=>!!x);
@@ -2290,7 +2298,7 @@ export async function boot():Promise<void>{
     target.replaceChildren(...parts.map((part,i)=>{
       const heading=i===0&&parts.length>1&&part.length<60&&!/[.:]$/.test(part);
       const el=document.createElement(heading?'h2':'p');
-      el.textContent=part;
+      el.textContent=txs(part);
       return el;
     }));
     // (More: only where there is more than the first paragraph, or it is longer than the three lines shown.)
@@ -2346,20 +2354,21 @@ export async function boot():Promise<void>{
     lessonList.hidden=!!lesson;lessonBack.hidden=!lesson;
     byId('exercise-briefing').hidden=!lesson;
     startButton.disabled=!lesson;
-    startButton.textContent=lesson?'Start lesson':'Choose a lesson';
+    startButton.textContent=tr(lesson?'learn.startLesson':'learn.chooseLesson');
     if(!lesson)return;
     // The very first lesson: the easiest level and assisted steering (both can be changed here).
     if(lesson.number===1&&lessonsDone().length===0){difficulty='easy';saveDifficulty(difficulty);showDifficulty();setSteeringMode('assist')}
     renderBriefing(byId('exercise-briefing'),[`Lesson ${lesson.number}: ${lesson.title}`,...lesson.briefing,lesson.rules].join('\n\n'));
   };
   lessonBack.addEventListener('click',()=>showLesson(null));
-  lessonList.replaceChildren(...LESSONS.map(l=>{
+  const listLessons=()=>lessonList.replaceChildren(...LESSONS.map(l=>{
     const b=document.createElement('button');b.type='button';b.dataset['lesson']=l.id;b.setAttribute('role','listitem');
     const n=document.createElement('span');n.className='n';n.textContent=String(l.number);
-    const t=document.createElement('b');t.textContent=l.title;
+    const t=document.createElement('b');t.textContent=tx(l.title);
     b.append(n,t);b.addEventListener('click',()=>showLesson(l));
     return b;
   }));
+  listLessons();
   let shownKey:string|null=null;
   /** Where each built place is on the Earth, for See the place. */
   const placeGeo=new Map<string,Geo>();
@@ -2527,11 +2536,13 @@ export async function boot():Promise<void>{
   setUpAreaSearch(byId<HTMLInputElement>('drive-query'),byId('drive-results'),byId('drive-status'),keepCentre);
   setUpCentreBrowser(byId('drive-browser'),keepCentre);
   // ---- Learn: chapters (src/lessons/chapters.ts), a chapter's lessons and drills, and the next one to do ----
+  /** "Not started", "2 of 5 done", "Done" (chapters.ts progressLabel), in the learner's language. */
+  const progressText=(p:{done:number;total:number})=>p.done===0?tr('learn.notStarted'):p.done===p.total?tr('learn.done'):tr('learn.doneOf',p);
   const isDone=(i:ChapterItem)=>i.kind==='lesson'?lessonsDone().includes(i.id):drillsDone().includes(i.kind==='drill'?i.exercise:manoeuvreDrill(i.manoeuvre));
   const itemTitle=(i:ChapterItem)=>{
-    if(i.kind!=='lesson')return {title:i.title,sub:i.kind==='drill'?`Drill · ${i.summary}`:i.summary};
+    if(i.kind!=='lesson')return {title:tx(i.title),sub:i.kind==='drill'?tr('learn.drillSub',{summary:tx(i.summary)}):tx(i.summary)};
     const l=LESSONS.find(x=>x.id===i.id)!;
-    return {title:l.title,sub:`Lesson ${l.number} · ${l.summary}`};
+    return {title:tx(l.title),sub:tr('learn.lessonSub',{n:l.number,summary:tx(l.summary)})};
   };
   /** Opens a lesson (at Goodmayes, its briefing) or a drill, ready to start; Back returns to where it was opened. */
   const openItem=(i:ChapterItem,from:string)=>{
@@ -2544,7 +2555,7 @@ export async function boot():Promise<void>{
       showLesson(LESSONS.find(x=>x.id==='manoeuvres')!);
       chosenManoeuvre=i.manoeuvre;
       lessonBack.hidden=true;
-      byId('exercise-title').textContent=i.title;
+      byId('exercise-title').textContent=tx(i.title);
       const b=MANOEUVRE_BRIEFING[i.manoeuvre],l=LESSONS.find(x=>x.id==='manoeuvres')!;
       renderBriefing(byId('exercise-briefing'),[i.title,b.say,...b.notes.map(n=>l.briefing[n]!),l.rules].join('\n\n'));
       byId('start-watch').hidden=!isBayPark(i.manoeuvre);
@@ -2554,9 +2565,9 @@ export async function boot():Promise<void>{
       if(l)showLesson(l);
       // (One lesson, opened from Learn: no list of the others.)
       lessonBack.hidden=true;
-      byId('exercise-title').textContent=l?`Lesson ${l.number}`:'';
+      byId('exercise-title').textContent=l?tr('learn.lesson',{n:l.number}):'';
     }
-    byId('exercise-back').textContent=`← ${from}`;
+    byId('exercise-back').textContent=`← ${from==='Learn'?tr('tab.learn'):tx(from)}`;
   };
   const row=(title:string,sub:string,lead:HTMLElement,done:boolean,go:()=>void)=>{
     const b=document.createElement('button');b.type='button';b.className='learn-row';b.setAttribute('role','listitem');b.classList.toggle('done',done);
@@ -2569,12 +2580,12 @@ export async function boot():Promise<void>{
   const showChapter=(c:Chapter,from:'learn'|'drive'='learn')=>{
     chapterFrom=from;
     byId('learn-pane').hidden=true;byId('chapter-pane').hidden=false;
-    byId('chapter-back').textContent=from==='drive'?'← Drive':'← Learn';
+    byId('chapter-back').textContent=`← ${tr(from==='drive'?'tab.drive':'tab.learn')}`;
     const p=chapterProgress(c,isDone);
     byId('chapter-pane').style.setProperty('--c',c.colour);
     byId('chapter-hero').innerHTML=CHAPTER_ICON[c.id]??'';
-    byId('chapter-title').textContent=c.title;
-    byId('chapter-progress').textContent=`${progressLabel(p)} · ${c.summary}`;
+    byId('chapter-title').textContent=tx(c.title);
+    byId('chapter-progress').textContent=`${progressText(p)} · ${tx(c.summary)}`;
     byId('chapter-next').hidden=!p.next;
     if(p.next)byId('chapter-next-title').textContent=itemTitle(p.next).title;
     byId('chapter-next').onclick=()=>{if(p.next)openItem(p.next,c.title)};
@@ -2586,6 +2597,8 @@ export async function boot():Promise<void>{
     byId('exercise-list').scrollIntoView({block:'start'});
   };
   byId('chapter-back').addEventListener('click',()=>showTab(chapterFrom));
+  // (Lists written once are written again in the new language.)
+  onLang(()=>{listLessons();renderLearn()});
   function renderLearn(){
     const next=nextToLearn(isDone);
     byId('learn-next').hidden=!next;
@@ -2593,7 +2606,7 @@ export async function boot():Promise<void>{
     byId('chapter-list').replaceChildren(...CHAPTERS.map(c=>{
       const tile=document.createElement('span');tile.className='tile';tile.innerHTML=CHAPTER_ICON[c.id]??'';
       const p=chapterProgress(c,isDone);
-      const r=row(c.title,progressLabel(p),tile,p.done===p.total,()=>showChapter(c));
+      const r=row(tx(c.title),progressText(p),tile,p.done===p.total,()=>showChapter(c));
       r.style.setProperty('--c',c.colour);
       return r;
     }));
