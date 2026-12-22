@@ -218,6 +218,9 @@ describe('How to do it: the tour',()=>{
   it('has one step about it, in the drive\'s tour (the Tutorial button), pointing at Pause where it is found',()=>{
     const steps=DRIVE_TOUR.filter(s=>s.title==='How to do it');
     expect(steps.map(s=>s.target)).toEqual(['#hud-pause']);
+    // (Only when a Tutorial button is pressed: left out of the tour that runs by itself on a first drive.)
+    expect(steps[0]!.asked).toBe(true);
+    expect(DRIVE_TOUR.filter(s=>s.asked).length).toBe(1);
     expect(steps[0]!.text).not.toMatch(/[—–]/);
     // (Straight after the Pause step.)
     expect(DRIVE_TOUR[DRIVE_TOUR.indexOf(steps[0]!)-1]!.title).toBe('Pause');

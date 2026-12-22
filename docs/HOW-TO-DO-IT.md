@@ -12,7 +12,8 @@ demonstration seen from behind the car. Opened with one button on a drive's star
   their voice clips are unchanged.
 - Turning right differs by mode on purpose: the lesson guide moves to just left of the middle, as the lessons coach;
   the Scenarios guide does not ask for it (`ownerRules.ts`).
-- The tour step about the guides is in the drive's tour (the ? Tutorial button), after Pause. Nothing pops up by itself
+- The tour step about the guides is in the drive's tour, after Pause, and shows only when the learner presses a
+  Tutorial button (`asked` in `tutorial.ts`): not in the tour that runs by itself on a first drive, and nothing pops up
   on the start sheet.
 - "From above" is a view of the guide only. The drive keeps its two views, and a guide opens from behind the car.
 

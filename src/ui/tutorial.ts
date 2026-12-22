@@ -11,6 +11,8 @@ export interface TourStep{
   target:string;
   title:string;
   text:string;
+  /** Shown only when the learner asked for the tour (a Tutorial button), not when it runs by itself the first time. */
+  asked?:true;
 }
 
 export const HOME_TOUR:readonly TourStep[]=[
@@ -50,7 +52,7 @@ export const DRIVE_TOUR:readonly TourStep[]=[
   {target:'#watch-skip',title:'Watch first',text:'Chosen on a bay park’s briefing: the instructor parks first, slowly, looking all round before each change of direction and over the shoulders while reversing, with the reference points shown as they come up. Then it is your turn from the same place. 2× plays it at double speed; Your turn hands over at once.'},
   {target:'#hud-fullscreen',title:'Full screen',text:'Use the whole phone screen.'},
   {target:'#hud-pause',title:'Pause',text:'Pause, restart, or end the drive and see your report.'},
-  {target:'#hud-pause',title:'How to do it',text:'Under Pause, and on the start screen before a drive: short step by step guides for this kind of drive. The order of the checks, each manoeuvre and the rules, shown with the car from behind.'},
+  {target:'#hud-pause',title:'How to do it',asked:true,text:'Under Pause, and on the start screen before a drive: short step by step guides for this kind of drive. The order of the checks, each manoeuvre and the rules, shown with the car from behind.'},
   {target:'#hud-tutorial',title:'See this again',text:'Tap ? at any time to replay this tour.'}
 ];
 
@@ -124,7 +126,7 @@ export class Tutorial{
   startOnce(key:string,steps:readonly TourStep[],onEnd:()=>void=()=>{}):boolean{
     if(navigator.webdriver)return false;
     try{if(localStorage.getItem(`dp-tour-${key}`))return false;localStorage.setItem(`dp-tour-${key}`,'seen')}catch{return false}
-    this.start(steps,onEnd);
+    this.start(steps.filter(s=>!s.asked),onEnd);
     return true;
   }
 
