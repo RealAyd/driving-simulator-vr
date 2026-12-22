@@ -72,7 +72,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 64 | Edinburgh (Musselburgh) | 0 | 0 | 7800 | blocked: the traced roads run out from Newhailes Industrial Estate like spokes (Newhailes Road west to Newcraighall Road and Whitehill Street, Edinburgh Road, Bridge Street) and are joined only by roads that are not traced; the best loops (by Clayknowes Crescent, Whitehill Farm Road, Eskview Terrace and Olive Bank Road, about 3.3 km; or by North High Street, Bridge Street and Olive Bank Road, about 2.2 km) are about 20 to 27% on traced roads, under the 50% bar (content/sources/pass2/edinburgh-musselburgh-evidence.json) |
 | 65 | Borehamwood (London) | 0 | 0 | 7798 | blocked: the one loop on traced roads that does not circle Stirling Corner (the signalled four-lane gyratory on the A1: Stirling Way, Ripon Way, Ashley Drive, Farriers Way, Barnet Lane and the first exit at Stirling Corner) is 2.2 km at 50% at best, with room for seven challenges 300 m apart, not eight; High Street, Allum Lane, Shenley Road and Elstree Way are 2 km out, and a loop to Elstree Way by Balmoral Drive and Manor Way is about 25% on traced roads (content/sources/pass2/borehamwood-london-evidence.json) |
 | 66 | Worthing | 0 | 0 | 7766 | built: route 1 (`worthing-1`), drive 6 of 6 |
-| 67 | Barnsley | 0 | 0 | 7765 | |
+| 67 | Barnsley | 0 | 0 | 7765 | built: route 1 (`barnsley-1`), drive 6 of 6 |
 | 68 | Wakefield | 0 | 0 | 7650 | |
 | 69 | Chippenham | 0 | 0 | 7641 | |
 | 70 | Bradford (Heaton) | 0 | 0 | 7594 | |

@@ -1762,5 +1762,13 @@
    "thorne-road-mini",
    "leger-way-roundabout"
   ]
+ },
+ "barnsley-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "pogmoor-right",
+   "gawber-road-lights"
+  ]
  }
 }

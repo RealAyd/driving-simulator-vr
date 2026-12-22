@@ -170,6 +170,7 @@ import {GATESHEAD_ROUTE_1} from './gatesheadRoute1';
 import {CHESTER_ROUTE_1} from './chesterRoute1';
 import {WORTHING_ROUTE_1} from './worthingRoute1';
 import {DONCASTER_ROUTE_1} from './doncasterRoute1';
+import {BARNSLEY_ROUTE_1} from './barnsleyRoute1';
 import {PETERBOROUGH_ROUTE_1} from './peterboroughRoute1';
 import {NORWICH_PEACHMAN_WAY_ROUTE_1} from './norwichPeachmanWayRoute1';
 import {WARWICK_WEDGENOCK_HOUSE_ROUTE_1} from './warwickWedgenockHouseRoute1';
@@ -269,6 +270,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   GATESHEAD_ROUTE_1,
   CHESTER_ROUTE_1,
   WORTHING_ROUTE_1,
-  DONCASTER_ROUTE_1];
+  DONCASTER_ROUTE_1,
+  BARNSLEY_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

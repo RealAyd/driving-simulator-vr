@@ -12,7 +12,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'cardiff-llanishen':'Cardiff (Llanishen)',upton:'Upton',bletchley:'Bletchley','chertsey-london':'Chertsey (London)',
   northampton:'Northampton',preston:'Preston','west-wickham-london':'West Wickham (London)',
   'derby-alvaston':'Derby (Alvaston)',durham:'Durham','herne-bay':'Herne Bay',pontefract:'Pontefract','sidcup-london':'Sidcup (London)','belvedere-london':'Belvedere (London)',
-  bodmin:'Bodmin',colchester:'Colchester',worthing:'Worthing',doncaster:'Doncaster','leeds-old-fire-station':'Leeds (The Old Fire Station)',warrington:'Warrington',worksop:'Worksop',stafford:'Stafford',
+  bodmin:'Bodmin',colchester:'Colchester',worthing:'Worthing',doncaster:'Doncaster',barnsley:'Barnsley','leeds-old-fire-station':'Leeds (The Old Fire Station)',warrington:'Warrington',worksop:'Worksop',stafford:'Stafford',
   'tolworth-london':'Tolworth (London)',chadderton:'Chadderton','leicester-wigston':'Leicester (Wigston)','burton-on-trent':'Burton on Trent',stevenage:'Stevenage','glasgow-baillieston':'Glasgow (Baillieston)',hull:'Hull',bedford:'Bedford',aylesbury:'Aylesbury',
   farnborough:'Farnborough','st-helens-liverpool':'St Helens (Liverpool)',chichester:'Chichester','kings-lynn':'Kings Lynn',
   tilbury:'Tilbury',wolverhampton:'Wolverhampton',
