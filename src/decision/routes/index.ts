@@ -185,6 +185,8 @@ import {DARLINGTON_ROUTE_1} from './darlingtonRoute1';
 import {BISHOPS_STORTFORD_ROUTE_1} from './bishopsStortfordRoute1';
 import {GLASGOW_SHIELDHALL_ROUTE_1} from './glasgowShieldhallRoute1';
 import {AIRDRIE_ROUTE_1} from './airdrieRoute1';
+import {NUNEATON_ROUTE_1} from './nuneatonRoute1';
+import {CHELTENHAM_ROUTE_1} from './cheltenhamRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -271,6 +273,8 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   DARLINGTON_ROUTE_1,
   BISHOPS_STORTFORD_ROUTE_1,
   GLASGOW_SHIELDHALL_ROUTE_1,
-  AIRDRIE_ROUTE_1];
+  AIRDRIE_ROUTE_1,
+  NUNEATON_ROUTE_1,
+  CHELTENHAM_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

@@ -47,7 +47,7 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Airdrie: Aitchison Street and Alexander Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-70,z:44,headingDeg:239},
   through:pts([[-200.0,140.0],[-380.0,290.0],[-577.0,403.0],[-791.0,540.0],[-855.0,655.0],[-380.0,340.0],[20.0,262.0],[300.0,125.0],[200.0,-108.0],[20.0,-12.0],[-75.0,48.0]]),
-  shifts:[{from:p(-710.4,592.9),to:p(-688.8,580.4),left:0.5}],
+  shifts:[{from:p(-671.3,570.2),to:p(-649.9,557.1),left:0.5}],
   actors:[
     {id:'deedes-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(DEEDES_CROSSING_PEDESTRIAN)},
     {id:'deedes-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DEEDES_CAR)},
@@ -186,14 +186,14 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Kippen Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-774.8,631.3),
-      starts:[{actor:'cyclist',at:p(-774.8,631.3),delay:0}],
-      endAt:p(-689.0,580.0),
+      instructAt:p(-735.9,608.2),
+      starts:[{actor:'cyclist',at:p(-735.9,608.2),delay:0}],
+      endAt:p(-650.2,556.7),
       selfCancel:false,
-      quiet:[{x:-689,z:580,radius:36}],
+      quiet:[{x:-650,z:557,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-710.7,592.5)},frame:{yaw:-15,pitch:28},state:'On Kippen Street.'},
-        stopped:{pause:{kind:'stop',at:p(-689.0,580.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-671.5,569.7)},frame:{yaw:-15,pitch:28},state:'On Kippen Street.'},
+        stopped:{pause:{kind:'stop',at:p(-650.2,556.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -242,14 +242,14 @@ export const AIRDRIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Kippen Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-689.0,580.0),
-      starts:[{actor:'cyclist',at:p(-774.8,631.3),delay:0}],
-      endAt:p(-658.8,562.4),
-      quiet:[{x:-689,z:580,radius:42}],
+      instructAt:p(-650.2,556.7),
+      starts:[{actor:'cyclist',at:p(-735.9,608.2),delay:0}],
+      endAt:p(-619.5,540.0),
+      quiet:[{x:-650,z:557,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-689.0,580.0)},when:{actor:'cyclist',at:p(-704.0,590.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-650.2,556.7)},when:{actor:'cyclist',at:p(-664.9,567.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-689.0,580.0)},when:{actor:'cyclist',at:p(-658.8,562.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-650.2,556.7)},when:{actor:'cyclist',at:p(-619.5,540.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

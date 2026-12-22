@@ -1752,5 +1752,34 @@
    "kings-inch-roundabout",
    "bogmoor-right"
   ]
+ },
+ "airdrie-1": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "alexander-lights",
+   "deedes-right",
+   "high-street-lights"
+  ]
+ },
+ "nuneaton-1": {
+  "share": 0.64,
+  "known": 5,
+  "challenges": [
+   "black-a-tree-mini",
+   "tomkinson-left",
+   "barpool-mini",
+   "beaumont-pull-up",
+   "vernons-left"
+  ]
+ },
+ "bishops-stortford-1": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "london-road-roundabout",
+   "crescent-right",
+   "south-road-roundabout"
+  ]
  }
 }

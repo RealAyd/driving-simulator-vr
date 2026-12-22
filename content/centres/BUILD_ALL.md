@@ -91,10 +91,10 @@ Each build session takes the next block of rows given to it and marks each row b
 | 83 | Bridgend | 0 | 0 | 6938 | |
 | 84 | St Albans | 0 | 0 | 6881 | built: route 1 (`st-albans-1`), drive 6 of 6 (76% on traced roads, 15 traces) |
 | 85 | Darlington | 0 | 0 | 6828 | built: route 1 (`darlington-1`), drive 6 of 6 (61% on traced roads, Yarm Road only, 16 traces) |
-| 86 | Bishops Stortford | 0 | 0 | 6826 | |
+| 86 | Bishops Stortford | 0 | 0 | 6826 | unlisted: route 1 built (`bishops-stortford-1`), drive 4 of 6: with traffic pattern 14 the car's planned way off the Hallingbury Road mini-roundabout passes a hand's width from a bus waiting at London Road's give way line, and the Skip ahead drive did not finish (content/packs/bishops-stortford/ROUTES.md) |
 | 87 | Glasgow (Shieldhall) | 0 | 0 | 6792 | built: route 1 (`glasgow-shieldhall-1`), drive 6 of 6 (60% on traced roads, 15 traces) |
-| 88 | Airdrie | 0 | 0 | 6673 | |
-| 89 | Nuneaton | 0 | 0 | 6634 | |
+| 88 | Airdrie | 0 | 0 | 6673 | built: route 1 (`airdrie-1`), drive 6 of 6 (61% on traced roads, 20 traces from 2024) |
+| 89 | Nuneaton | 0 | 0 | 6634 | built: route 1 (`nuneaton-1`), drive 6 of 6 (64% on traced roads, 38 traces; mix narrow: three emerging lefts, no lights) |
 | 90 | Cheltenham | 0 | 0 | 6545 | |
 | 91 | Gloucester | 0 | 0 | 6511 | |
 | 92 | Blyth | 0 | 0 | 6493 | |
