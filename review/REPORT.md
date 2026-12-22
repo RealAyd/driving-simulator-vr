@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-60 routes, 958 rows (one per challenge stage): **OK 829, Minor 96, Wrong 33**. Read-only: no route, scene or engine code was changed.
-60 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 36 are particular to a route.
+61 routes, 974 rows (one per challenge stage): **OK 842, Minor 98, Wrong 34**. Read-only: no route, scene or engine code was changed.
+61 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 37 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -90,7 +90,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-76-83` | speke-liverpool-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-76-83` | stoke-on-trent-newcastle-under-lyme-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-76-83` | taunton-1 | yes | 14 | 2 | 0 |
-| **Total** | 60 routes | | 829 | 96 | 33 |
+| `claude/build-rows-76-83` | york-1 | yes | 13 | 2 | 1 |
+| **Total** | 61 routes | | 842 | 98 | 34 |
 
 ## Every Wrong item
 
@@ -127,6 +128,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **nuneaton-1**, barpool-mini/approach (src/decision/routes/nuneatonRoute1.ts:190): The grey car is not a conflict: it comes the other way along Tomkinson Road and goes straight on past the learner, who turns left into Barpool Road. It is not "coming round from your right" and never crosses the learner's way. Use a car that turns right into Barpool Road.
 - **bishops-stortford-1**, pine-grove-right/clear (src/decision/routes/bishopsStortfordRoute1.ts:232): The right answer is go, "the grey car had gone by", but it is still 9 m away on the right and about to cross; its path then ends in the junction, so it vanishes in view. Run its path on along Pine Grove and set the clear point past the learner.
 - **speke-liverpool-1**, banks-pull-up/approach (src/decision/routes/spekeLiverpoolRoute1.ts:123): Stops on a bend (the road turns about 34 deg within 20 m either side), just past the Blackburne Street corner. HC 243: not on a bend. The answer says "on the straight".
+- **york-1**, jockey-roundabout/approach (src/decision/routes/yorkRoute1.ts:61): Exit number wrong. The scene's roundabout has three arms: from Monks Cross Drive the ways out are Jockey Lane (left), then Jockey Lane (right). The right turn is the second exit, not "the third exit" (instruction, title, where).
 
 ## Evidence share
 
@@ -188,3 +190,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **greenford-horsenden-lane-1**, horsenden-pull-up/approach (src/decision/routes/greenfordHorsendenLaneRoute1.ts:382): Stops 0.7 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
 - **stoke-on-trent-newcastle-under-lyme-1**, clayton-lane-pull-up/approach (src/decision/routes/stokeOnTrentNewcastleUnderLymeRoute1.ts:440): "On the straight" is not right: the road starts to bend (17 deg) at the stop, and the car is 0.6 m from the kerb.
 - **taunton-1**, nerrols-roundabout/approach (src/decision/routes/tauntonRoute1.ts:299): Exit and signal right. The app asks "Which lane?" (right), but the car stands astride the line between the two lanes.
+- **york-1**, monks-cross-crossing/approach (src/decision/routes/yorkRoute1.ts:467): Answer right, but the scene has only the signal stop lines here and no crossing on the road, so the pedestrian walks where no crossing is drawn.
