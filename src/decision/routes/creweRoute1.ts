@@ -2081,7 +2081,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "radius": 20
     },
     {
-     "x": 32,
+     "x": 33,
      "z": -15,
      "radius": 16
     },
@@ -2103,7 +2103,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "nelson-right-car",
       "at": {
-       "x": 32.4,
+       "x": 32.8,
        "z": -15.1
       }
      },
@@ -2125,8 +2125,8 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "nelson-right-car",
       "at": {
-       "x": -23.5,
-       "z": -14.3
+       "x": -22.9,
+       "z": -12.1
       }
      },
      "frame": {
