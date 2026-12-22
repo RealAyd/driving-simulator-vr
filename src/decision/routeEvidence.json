@@ -1824,5 +1824,13 @@
    "bullamoor-mini",
    "east-road-roundabout"
   ]
+ },
+ "west-didsbury-manchester-1": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "princess-lights-east",
+   "princess-lights-west"
+  ]
  }
 }

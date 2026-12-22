@@ -35,6 +35,6 @@ From Christie Way by Derwent Avenue to Barlow Moor Road, over the Princess Road 
 
 ### Drive
 
-`ROUTES=west-didsbury-manchester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **not finished**. **Not listed.**
+`ROUTES=west-didsbury-manchester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
 Fixed on the way (in the route): the start moved clear of a car parked on Christie Way.
