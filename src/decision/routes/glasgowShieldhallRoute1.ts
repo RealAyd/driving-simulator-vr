@@ -71,7 +71,7 @@ export const GLASGOW_SHIELDHALL_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       place:{
         approach:{pause:{kind:'moving',at:p(-387.9,-441.4)},frame:{yaw:0,pitch:22},state:'On Bogmoor Road, Renfrew Road ahead.'},
         line:{pause:{kind:'stop',at:p(-406.0,-454.0)},when:{actor:'renfrew-car',at:p(-394.6,-480.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-406.0,-454.0)},when:{actor:'renfrew-car',at:p(-384.5,-441.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-406.0,-454.0)},when:{actor:'renfrew-car',at:p(-416.1,-451.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

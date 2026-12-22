@@ -133,7 +133,7 @@ export const OXFORD_COWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       place:{
         approach:{pause:{kind:'moving',at:p(108.6,81.9)},frame:{yaw:0,pitch:22},state:'On Hollow Way, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(123.5,58.2)},when:{actor:'slade-car',at:p(145.0,64.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(123.5,58.2)},when:{actor:'slade-car',at:p(114.7,78.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(123.5,58.2)},when:{actor:'slade-car',at:p(122.7,35.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

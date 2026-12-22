@@ -412,7 +412,7 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(148.2,-53.2)},frame:{yaw:0,pitch:22},state:'On Princess Louise Road, Union Street ahead.'},
         line:{pause:{kind:'stop',at:p(167.2,-59.6)},when:{actor:'union-car',at:p(184.0,-35.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(167.2,-59.6)},when:{actor:'union-car',at:p(141.2,-47.7)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(167.2,-59.6)},when:{actor:'union-car',at:p(167.1,-81.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

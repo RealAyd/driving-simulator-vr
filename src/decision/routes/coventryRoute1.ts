@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the Coventry Road Exhall lights on Bayton Road. They are red.'}},
   'colliery-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-142.5,-1003.4)},when:{actor:'black-bank-car',at:p(-126.9,-1038.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Coventry Road Exhall to turn right into Colliery Lane.'}},
-  'bayton-north-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(382.2,-702.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bayton-north-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(341,-620.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bayton Road, at the edge of Bayton Road.'}},
   'stephenson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(282.7,-207.8)},when:{actor:'ring-car',at:p(262.2,-205.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Stephenson Road roundabout.'}}
@@ -390,11 +390,11 @@ export const COVENTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(279.6,-688.9),
       starts:[{actor:'bayton-car',at:p(279.6,-688.9),delay:0}],
       endAt:p(344.9,-623.2),
-      quiet:[{x:371,z:-843,radius:20},{x:381,z:-701,radius:14},{x:352,z:-642,radius:14}],
+      quiet:[{x:357,z:-658,radius:18},{x:341,z:-621,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(322.0,-674.3)},frame:{yaw:0,pitch:22},state:'On Bayton Road, Bayton Road ahead.'},
-        line:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(382.2,-702.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(394.0,-728.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(341,-620.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(347.9,-663.6)},when:{actor:'bayton-car',at:p(359.5,-667)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

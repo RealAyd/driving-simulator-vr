@@ -199,7 +199,7 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-253.5,308.8)},frame:{yaw:0,pitch:22},state:'On Tomkinson Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-231.8,312.2)},when:{actor:'barpool-car',at:p(-209.1,320.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-231.8,312.2)},when:{actor:'barpool-car',at:p(-255.7,311.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-231.8,312.2)},when:{actor:'barpool-car',at:p(-217.3,295.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
