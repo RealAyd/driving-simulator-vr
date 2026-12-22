@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-56 routes, 894 rows (one per challenge stage): **OK 772, Minor 90, Wrong 32**. Read-only: no route, scene or engine code was changed.
-56 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 34 are particular to a route.
+57 routes, 910 rows (one per challenge stage): **OK 787, Minor 91, Wrong 32**. Read-only: no route, scene or engine code was changed.
+57 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 34 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -86,7 +86,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-76-83` | bradford-thornbury-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-76-83` | bridgend-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-76-83` | greenford-horsenden-lane-1 | yes | 13 | 3 | 0 |
-| **Total** | 56 routes | | 772 | 90 | 32 |
+| `claude/build-rows-76-83` | newport-gwent-1 | yes | 15 | 1 | 0 |
+| **Total** | 57 routes | | 787 | 91 | 32 |
 
 ## Every Wrong item
 
@@ -142,6 +143,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - stirling-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - wrexham-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - cheltenham-1: 52% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
+- newport-gwent-1: 57% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 
 ## Every other Minor item
 
