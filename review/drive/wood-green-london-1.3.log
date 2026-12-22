@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > wood-green-london-1: with background traffic (pattern 4)
+wood-green-london-1 pattern 4: closest traffic 0.88 car traffic-27 at 66.5 s (-404.0, -71.3) heading 299 4.1 m/s (); the car (-398.3, -71.4) heading 116 6.8 m/s; stand 12.1 459.1 s (-146.2, 74.3) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 292066ms
+   ❯ decision routes: driven (4)
+     × wood-green-london-1: with background traffic (pattern 4) 292064ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > wood-green-london-1: with background traffic (pattern 4)
+AssertionError: leave-test-centre/right: exit-car at (-733.7, 37.9): expected 2.485343142333892 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  04:08:37
+   Duration  294.25s (tests 99%)
+
