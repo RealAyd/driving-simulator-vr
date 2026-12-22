@@ -1,0 +1,220 @@
+{
+ "centre": "Southend-on-Sea",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.54845,
+  "lon": 0.709
+ },
+ "address_checked": "2026-12-22",
+ "address": "Southend-on-Sea Driving Test Centre, The Tickfield Centre, Tickfield Industrial Estate, Tickfield Avenue, Southend-on-Sea SS2 6LL",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives The Tickfield Centre, Tickfield Industrial Estate, Tickfield Ave, Southend-on-Sea, SS2 6LL; DVSA's position (content/centres/test-centres.json, 4,797 tests, SS2 6LL) is on the south side of Tickfield Avenue by Penhurst Avenue; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/southend-on-sea (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/southend-on-sea",
+   "published": "traces 2025 to 2026; page updated 22 February 2025",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "East Street",
+    "Eastern Avenue",
+    "London Road",
+    "Sutton Road",
+    "Tickfield Avenue",
+    "Victoria Avenue",
+    "Queensway",
+    "Priory Crescent"
+   ],
+   "note": "10 GPS traces of real tests. The page lists the eight roads used most: East Street 10, Eastern Avenue 9, London Road 9, Sutton Road 9, Tickfield Avenue 8, Victoria Avenue 8, Queensway 7, Priory Crescent 6 (of 10)."
+  }
+ ],
+ "places": [
+  {
+   "name": "East Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.548943,
+    "lon": 0.707152,
+    "osm": "way/123958037"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Eastern Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.554055,
+    "lon": 0.71764,
+    "osm": "way/49072427"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.540433,
+    "lon": 0.705198,
+    "osm": "way/198963666"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Sutton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.546459,
+    "lon": 0.71667,
+    "osm": "way/28661537"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Tickfield Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.548534,
+    "lon": 0.708619,
+    "osm": "way/49591216"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Victoria Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.553475,
+    "lon": 0.701432,
+    "osm": "way/149579358"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 51.540679,
+    "lon": 0.717256,
+    "osm": "way/49550266"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Priory Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.551585,
+    "lon": 0.705635,
+    "osm": "way/872253920"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "Tickfield Avenue and East Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.549768,
+    "lon": 0.710082
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "East Street and Sutton Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.550719,
+    "lon": 0.714347
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Sutton Road and Eastern Avenue roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.554046,
+    "lon": 0.715851
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Priory Crescent and Victoria Avenue lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.550931,
+    "lon": 0.703251
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Victoria Avenue and East Street lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.548413,
+    "lon": 0.705078
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 10 recorded traces, few; the page lists only the eight used most) and 5 junctions where they meet. Nothing confirmed."
+}

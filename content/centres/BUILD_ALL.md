@@ -134,8 +134,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 126 | Erith (London) | 0 | 0 | 4921 | |
 | 127 | Lowestoft(Mobbs Way) | 0 | 0 | 4921 | |
 | 128 | Macclesfield | 0 | 0 | 4910 | |
-| 129 | Tunbridge Wells | 0 | 0 | 4887 | |
-| 130 | Basildon | 0 | 0 | 4862 | |
+| 129 | Tunbridge Wells | 0 | 0 | 4887 | built: route 1 (`tunbridge-wells-1`), drive 6 of 6 (evidence weak: 53% on traced roads) |
+| 130 | Basildon | 0 | 0 | 4862 | built: route 1 (`basildon-1`), drive 6 of 6 |
 | 131 | Southend-on-Sea | 0 | 0 | 4797 | |
 | 132 | Crewe | 0 | 0 | 4725 | |
 | 133 | Redditch | 0 | 0 | 4660 | |
