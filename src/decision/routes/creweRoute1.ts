@@ -17,8 +17,8 @@ export const CREWE_ROUTE_1:DecisionRoute={
  "scene": "crewe-route-1",
  "briefing": "Crewe, Nantwich Road and Edleston Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
  "start": {
-  "x": 35.78,
-  "z": 160.49,
+  "x": 65.72,
+  "z": 159.49,
   "headingDeg": 268
  },
  "through": [
@@ -70,22 +70,22 @@ export const CREWE_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 223.9,
+    "x": 224,
     "z": -478.8
    },
    "to": {
     "x": 232.5,
-    "z": -453.2
+    "z": -453.1
    },
    "left": 0.5
   },
   {
    "from": {
-    "x": -28.2,
+    "x": -28.1,
     "z": -15
    },
    "to": {
-    "x": -4.2,
+    "x": -4.1,
     "z": -15.8
    },
    "left": 0.4
@@ -93,10 +93,10 @@ export const CREWE_ROUTE_1:DecisionRoute={
   {
    "from": {
     "x": -133.9,
-    "z": -350.4
+    "z": -350.3
    },
    "to": {
-    "x": -136.6,
+    "x": -136.7,
     "z": -325.5
    },
    "left": 0.5
@@ -1521,7 +1521,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
     }
    ],
    "endAt": {
-    "x": -136.6,
+    "x": -136.7,
     "z": -325.5
    },
    "selfCancel": false,
@@ -1538,7 +1538,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
       "kind": "moving",
       "at": {
        "x": -133.9,
-       "z": -350.4
+       "z": -350.3
       }
      },
      "frame": {
@@ -1551,7 +1551,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -136.6,
+       "x": -136.7,
        "z": -325.5
       }
      },
@@ -1780,7 +1780,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
    "where": "Walthall Street, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": -136.6,
+    "x": -136.7,
     "z": -325.5
    },
    "starts": [
@@ -1809,7 +1809,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -136.6,
+       "x": -136.7,
        "z": -325.5
       }
      },
@@ -1817,7 +1817,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
       "actor": "cyclist",
       "at": {
        "x": -135.5,
-       "z": -346.6
+       "z": -346.7
       }
      },
      "frame": {
@@ -1830,7 +1830,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -136.6,
+       "x": -136.7,
        "z": -325.5
       }
      },

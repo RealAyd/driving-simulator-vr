@@ -14,8 +14,8 @@ used most. One source, so every road is likely. `content/sources/pass2/crewe-evi
 Near the centre the traced roads are Nile Street, Nelson Street, Brooklyn Street, Edleston Road and Nantwich Road;
 West Street, Middlewich Road and Crewe Road are 1 km or more out. A loop on those alone (Nile Street, Brooklyn Street,
 Nantwich Road, Edleston Road, back by Stalbridge Road and Nelson Street) is about 2.2 km, too short for eight
-challenges 300 m apart. Walthall Street (not among the eight) lengthens it west of the centre: 2.7 km, 50% on traced
-roads.
+challenges 300 m apart. Walthall Street (not among the eight) lengthens it west of the centre: 2.8 km, 50.3% on traced
+roads, started a little further east on Nile Street to reach the bar.
 
 ## 3. Build
 

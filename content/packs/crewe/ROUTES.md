@@ -12,7 +12,7 @@ How it was chosen and built: `HOW_WE_BUILT_IT.md`.
 Road 22, Nile Street 22), so a road outside those eight counts as untraced here even if tests use it. Every road is
 *likely*, none *confirmed*.
 
-## Nantwich Road and Edleston Road (scene `crewe-route-1`, 2.7 km)
+## Nantwich Road and Edleston Road (scene `crewe-route-1`, 2.8 km)
 
 West along Nile Street, left down Walthall Street, left along Nantwich Road, left at the lights up Edleston Road, over
 the Oak Street lights, right round High Street and Cross Street, west along Oak Street and Wistaston Road, left down
@@ -41,8 +41,8 @@ meets Edleston Road, just past Brooklyn Street (3): where two traced roads meet 
 
 ### Checker
 
-`node tools/centres/check_route.mjs crewe-1`: 2.7 km; **50%** on likely roads (Edleston Road 821 m, Nantwich Road
-298 m, Nile Street 157 m, and Nelson Street); 2 of 8 at known junctions; spacing met (closest 300 m, the pull-up and
+`node tools/centres/check_route.mjs crewe-1`: 2.8 km; **50%** (50.3% unrounded: just over the bar) on likely roads
+(Edleston Road 821 m, Nantwich Road 298 m, Nile Street 187 m, and Nelson Street); 2 of 8 at known junctions; spacing met (closest 300 m, the pull-up and
 move-off pair aside). All rules met.
 
 ### Drive
@@ -55,6 +55,7 @@ parked on Stalbridge Road, passed within 2.2 m) (`shifts`); the Oak Street light
 stop line (it was marked as running a red light there); the pull-up put on the north end of Walthall Street (cars are
 parked along the far kerb further down); background traffic kept off the side road beside the last challenge.
 
-**To know**: a loop with Brooklyn Street (traced) instead of Walthall Street's south end is shorter than eight
+**To know**: the route starts on Nile Street 65 m east of the centre's corner. Started 30 m nearer, the share is 49.8%
+(shown as 50% by the checker, but under the bar). A loop with Brooklyn Street (traced) instead of Walthall Street's south end is shorter than eight
 challenges need; the planner cannot turn left from Edleston Road at the Oak Street crossroads, so the way goes round by
 High Street and Cross Street.
