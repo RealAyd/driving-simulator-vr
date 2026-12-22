@@ -17,9 +17,9 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
  "scene": "west-didsbury-manchester-route-1",
  "briefing": "West Didsbury (Manchester), Barlow Moor Road, Palatine Road and Burton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
  "start": {
-  "x": -538.24,
-  "z": 104.79,
-  "headingDeg": 355
+  "x": -547.3,
+  "z": 90,
+  "headingDeg": 338
  },
  "through": [
   {
@@ -70,12 +70,12 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 775.9,
-    "z": 328.4
+    "x": 776.7,
+    "z": 327.4
    },
    "to": {
-    "x": 791,
-    "z": 308.4
+    "x": 791.8,
+    "z": 307.5
    },
    "left": 0.5
   }
@@ -864,27 +864,27 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
    "where": "Palatine Road, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": 731.6,
-    "z": 382.5
+    "x": 732.4,
+    "z": 381.6
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 731.6,
-      "z": 382.5
+      "x": 732.4,
+      "z": 381.6
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 791,
-    "z": 308.4
+    "x": 791.8,
+    "z": 307.5
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": 791,
+     "x": 792,
      "z": 308,
      "radius": 30
     }
@@ -894,8 +894,8 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 775.9,
-       "z": 328.4
+       "x": 776.7,
+       "z": 327.4
       }
      },
      "frame": {
@@ -908,8 +908,8 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 791,
-       "z": 308.4
+       "x": 791.8,
+       "z": 307.5
       }
      },
      "frame": {
@@ -1137,26 +1137,26 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
    "where": "Palatine Road, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": 791,
-    "z": 308.4
+    "x": 791.8,
+    "z": 307.5
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 731.6,
-      "z": 382.5
+      "x": 732.4,
+      "z": 381.6
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 811.4,
-    "z": 280
+    "x": 812.1,
+    "z": 279
    },
    "quiet": [
     {
-     "x": 791,
+     "x": 792,
      "z": 308,
      "radius": 34
     }
@@ -1166,15 +1166,15 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 791,
-       "z": 308.4
+       "x": 791.8,
+       "z": 307.5
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 779.1,
-       "z": 325.9
+       "x": 779.9,
+       "z": 325
       }
      },
      "frame": {
@@ -1187,15 +1187,15 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 791,
-       "z": 308.4
+       "x": 791.8,
+       "z": 307.5
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 813.2,
-       "z": 277.6
+       "x": 813.9,
+       "z": 276.6
       }
      },
      "frame": {
@@ -1413,27 +1413,27 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
    "where": "Burton Road, someone stepping out",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": 440.4,
-    "z": 97.9
+    "x": 439.8,
+    "z": 98.9
    },
    "starts": [
     {
      "actor": "burton-pedestrian",
      "at": {
-      "x": 440.4,
-      "z": 97.9
+      "x": 439.8,
+      "z": 98.9
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 379.1,
-    "z": 189.1
+    "x": 378.4,
+    "z": 190.2
    },
    "quiet": [
     {
-     "x": 409,
-     "z": 145,
+     "x": 408,
+     "z": 146,
      "radius": 24
     }
    ],
@@ -1442,15 +1442,15 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 429.3,
-       "z": 114.5
+       "x": 428.6,
+       "z": 115.5
       }
      },
      "when": {
       "actor": "burton-pedestrian",
       "at": {
-       "x": 409.2,
-       "z": 155.2
+       "x": 408.5,
+       "z": 156.2
       }
      },
      "frame": {
@@ -1465,15 +1465,15 @@ export const WEST_DIDSBURY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 412.5,
-       "z": 139.4
+       "x": 411.9,
+       "z": 140.4
       }
      },
      "when": {
       "actor": "burton-pedestrian",
       "at": {
-       "x": 399.2,
-       "z": 148.5
+       "x": 398.5,
+       "z": 149.5
       }
      },
      "frame": {
