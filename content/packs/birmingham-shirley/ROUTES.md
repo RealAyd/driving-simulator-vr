@@ -63,8 +63,8 @@ Road 845 m, Stratford Road 744 m, Union Road 613 m, Longmore Road 307 m); 4 of 8
 checks). The right-answers, traffic and Skip ahead drives each fail on one thing only: **roundabout lane path**: the
 car's planned way round the teardrop turning loop on Marshall Lake Road at Cranmore Road (52.400711, -1.814669), between
 challenges 4 and 5, puts a wheel on its island (the engine fix for roundabout lane layout is in progress in another
-session). Every pause, road user and answer is otherwise as depicted (right answers: a pass, no faults). **Not listed**
+session). Every pause, road user and answer is otherwise as depicted (right answers: a pass, no faults); in traffic pattern 4 the car was also held to a stop before the signal crossing's on-the-move decision (cars queuing at the red crossing), to keep clear once the island is fixed. **Not listed**
 (no button in `sim/index.html`) until the drive passes.
 
-Fixed on the way (in the route): the start moved 20 m along the service road (the car sat on the footway); the white car
+Fixed on the way (in the route): the red car at the start waits closer in (the checker's 4 s rule); the start moved 20 m along the service road (the car sat on the footway); the white car
 at Foxcote Drive now sets off past a car parked at the kerb there.
