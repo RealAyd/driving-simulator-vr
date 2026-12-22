@@ -183,8 +183,14 @@ Found and fixed on that setup, each with a rule test that fails without it:
 - Traffic drove on into a challenge once the wider circle of the car's next junction came round it (aberdeen-north-1 p4).
 - A road user stood for good behind the back end of a bus (grantham-somerby-4 p14, the drive never finished).
 
-The drives for the last three are still running. Open: birmingham-garretts-green-3 p4, a car standing in the Cooks Lane
-lights at the moment; the route fails without the engine too (pavement, and the learner's car touching traffic).
+Of the last three, tottenham-1 p4 and aberdeen-north-1 p4 now pass (1a492b0b); grantham-somerby-4 p14 is still running.
+
+Not new:
+
+- birmingham-garretts-green-3 p4: a car standing in the Cooks Lane lights at the moment. 29ab4f70 alone has the same fault at
+  the same place, and also touches the learner's car (0.00 m) and the pavement.
+- belvedere-london-2 p4: cuts a corner over the pavement with and without the engine (route data). A 45 s stand there on
+  6be3038a did not come back on 1a492b0b (the car drives through); what held it then was not traced.
 
 Round 2 (final code) follows.
 
