@@ -71,3 +71,5 @@ No new examiner sentences: every instruction is one already recorded.
 ## Review corrections (22 December 2026)
 
 Challenges 7 and 8: the pull-up stopped at the Phoenix Park bus stop, 12 m past the middle of Wissen Drive's mouth. It is now 13 m further on, 25 m from Wissen Drive and about 14 m past the bus stop, and the cyclist moves back in sooner, clear of a car parked opposite.
+
+The drive test now stands the parked cars where the app does (it had another set). The car's line is 0.5 m further right on the last turn, back into the test centre: in traffic pattern 14 the car ran wide there on to the pavement.

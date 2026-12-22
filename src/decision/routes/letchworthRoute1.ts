@@ -49,7 +49,7 @@ export const LETCHWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Letchworth, Baldock Road and Pixmore Avenue: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:3,z:12,headingDeg:162},
   through:pts([[60,47],[150,36],[215,105],[213,220],[120,340],[-100,480],[-400,655],[-580,600],[-585,250],[-595,0],[-600,-200],[-400,-330],[-150,-340],[-60,-100],[-30,39],[1,5]]),
-  shifts:[{from:p(-60.6,-94.1),to:p(-52.4,-70.3),left:.5},{from:p(5.7,15.3),to:p(10.4,24.7),left:-0.7}],
+  shifts:[{from:p(-60.6,-94.1),to:p(-52.4,-70.3),left:.5},{from:p(5.7,15.3),to:p(10.4,24.7),left:-0.7},{from:p(-1.0,28.4),to:p(4.7,26.3),left:-0.5}],
   actors:[
     {id:'baldock-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BALDOCK_CAR)},
     {id:'baldock-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(BALDOCK_CROSSING_PEDESTRIAN)},
