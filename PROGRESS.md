@@ -113,14 +113,14 @@ Regression round (other routes, 3 at a time):
 | bodmin-1 | 3 ⎯⎯⎯⎯⎯⎯⎯ |
 | colchester-2 | 2 ⎯⎯⎯⎯⎯⎯⎯ |
 | glasgow-baillieston-1 | 6 passed of 6 |
-| worksop-1 | running |
+| worksop-1 | 6 passed of 6 |
 | chadderton-2 | 4 ⎯⎯⎯⎯⎯⎯⎯ |
-| salisbury-1 | running |
-| sheffield-middlewood-road-1 | running |
-| morden-london-1 | queued |
-| bristol-avonmouth-2 | queued |
-| cardiff-llanishen-1 | queued |
-| aylesbury-1 | queued |
+| salisbury-1 | 2 ⎯⎯⎯⎯⎯⎯⎯ |
+| sheffield-middlewood-road-1 | 4 ⎯⎯⎯⎯⎯⎯⎯ |
+| morden-london-1 | 6 passed of 6 |
+| bristol-avonmouth-2 | running |
+| cardiff-llanishen-1 | running |
+| aylesbury-1 | running |
 | derby-alvaston-1 | queued |
 | pembroke-dock-1 | queued |
 | hull-1 | queued |
