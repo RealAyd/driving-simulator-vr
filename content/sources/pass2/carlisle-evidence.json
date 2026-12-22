@@ -1,0 +1,194 @@
+{
+ "centre": "Carlisle",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.89682,
+  "lon": -2.95344
+ },
+ "address_checked": "2026-12-22",
+ "address": "Port Road Business Park, Port Road, Carlisle CA2 7AF",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives Port Road Business Park, CA2 7AF; DVSA's position is on the business park's road. The older route lists found on other pages leave from Hillcrest Avenue (an old site) and are not used.",
+ "searches": [
+  "routepov.com/centres/carlisle (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/carlisle-driving-test-routes.html",
+   "why": "An older route list that leaves from Hillcrest Avenue, not the current site. No road counted from it."
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Cumbria/Carlisle",
+   "why": "An older route list that leaves from Hillcrest Avenue, not the current site. No road counted from it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/carlisle",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Infirmary Street",
+    "Church Street",
+    "Port Road",
+    "Bridge Street",
+    "Caldcotes",
+    "Port Road Business Park",
+    "Castle Way",
+    "Wigton Road"
+   ],
+   "note": "15 GPS traces of real tests, all starting and finishing at the centre. The page lists its eight most used roads: Infirmary Street 15 of 15, Church Street and Port Road 13, Bridge Street, Caldcotes and Port Road Business Park 12, Castle Way and Wigton Road 10."
+  }
+ ],
+ "places": [
+  {
+   "name": "Infirmary Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.894643,
+    "lon": -2.954141
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.894321,
+    "lon": -2.947643
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Port Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.894052,
+    "lon": -2.952323
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.894854,
+    "lon": -2.946311
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Caldcotes",
+   "kind": "road",
+   "map": {
+    "lat": 54.89407,
+    "lon": -2.950779
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Port Road Business Park",
+   "kind": "road",
+   "map": {
+    "lat": 54.896552,
+    "lon": -2.953005
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Castle Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.895715,
+    "lon": -2.942452
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Wigton Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.893679,
+    "lon": -2.948896
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Port Road Business Park at Port Road and Caldcotes",
+   "kind": "junction",
+   "map": {
+    "lat": 54.89408,
+    "lon": -2.95105
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Caldcotes roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.893928,
+    "lon": -2.948504
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Caldcotes, Church Street and Wigton Road, all traced, meet at the roundabout."
+  },
+  {
+   "name": "Newtown Road and Infirmary Street",
+   "kind": "junction",
+   "map": {
+    "lat": 54.894125,
+    "lon": -2.953987
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the traced Infirmary Street starts here, 120 m from the Cumberland Infirmary lights."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 likely roads, none confirmed; 3 likely junctions. One source."
+}

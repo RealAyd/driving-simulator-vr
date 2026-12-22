@@ -185,6 +185,7 @@ import {HEYSHAM_ROUTE_1} from './heyshamRoute1';
 import {LUDLOW_ROUTE_1} from './ludlowRoute1';
 import {STEETON_ROUTE_1} from './steetonRoute1';
 import {MERTHYR_TYDFIL_ROUTE_1} from './merthyrTydfilRoute1';
+import {CARLISLE_ROUTE_1} from './carlisleRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -271,6 +272,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   HEYSHAM_ROUTE_1,
   LUDLOW_ROUTE_1,
   STEETON_ROUTE_1,
-  MERTHYR_TYDFIL_ROUTE_1];
+  MERTHYR_TYDFIL_ROUTE_1,
+  CARLISLE_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
