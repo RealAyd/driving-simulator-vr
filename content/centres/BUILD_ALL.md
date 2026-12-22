@@ -166,7 +166,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 158 | Hereford | 0 | 0 | 3352 | |
 | 159 | Canterbury | 0 | 0 | 3322 | |
 | 160 | Rhyl | 0 | 0 | 3232 | |
-| 161 | Northwich | 0 | 0 | 3226 | |
+| 161 | Northwich | 0 | 0 | 3226 | built: route 1 (`northwich-1`), drive 6 of 6 |
 | 162 | Hastings (Ore) | 0 | 0 | 3065 | |
 | 163 | Workington | 0 | 0 | 3015 | |
 | 164 | Inverness (Longman Drive) | 0 | 0 | 2933 | |

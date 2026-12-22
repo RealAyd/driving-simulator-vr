@@ -1768,5 +1768,15 @@
    "woods-lane-roundabout",
    "brighton-hill-right"
   ]
+ },
+ "northwich-1": {
+  "share": 0.75,
+  "known": 4,
+  "challenges": [
+   "moss-left",
+   "chester-road-lights",
+   "winnington-lane-lights",
+   "penrhyn-left"
+  ]
  }
 }
