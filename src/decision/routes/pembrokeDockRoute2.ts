@@ -240,8 +240,9 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(238.5,-76.99),
       starts:[{actor:'essex-car',at:p(238.5,-76.99),delay:0}],
       endAt:p(290.59,-144.31),
-      // The mini-roundabout, Essex Road to the right, where the green car comes from, and Tremeyrick Street, where it goes.
-      quiet:[{x:264,z:-133,radius:16},{x:295,z:-150,radius:26},{x:320,z:-190,radius:26},{x:255,z:-105,radius:18}],
+      // The mini-roundabout, Essex Road to the right, where the green car comes from, and Tremeyrick Street, where it goes;
+      // and the road north from it (after a Skip ahead, traffic came down it across the green car's way).
+      quiet:[{x:264,z:-133,radius:16},{x:295,z:-150,radius:26},{x:320,z:-190,radius:26},{x:255,z:-105,radius:18},{x:262,z:-160,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(252.82,-102.98)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
         line:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(291.8,-142.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
