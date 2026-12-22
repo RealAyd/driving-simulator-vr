@@ -82,7 +82,7 @@ for(const w of ways){
       nodesRun.forEach((n,i)=>{const h=n.tags?.highway,kind=h==='stop'?'stop':h==='give_way'?'give-way':null;if(!kind)return;
         if(at[i]<=20)ends.start??=kind;else if(acc-at[i]<=20)ends.end??=kind});}
     roads.push({
-      id:roadId,...(w.tags.name?{name:w.tags.name}:{}),...(level?{level}:{}),...(Object.keys(ends).length?{ends}:{}),
+      id:roadId,...(w.tags.name?{name:w.tags.name}:{}),...(w.tags['driving_practice:splitter']==='no'?{splitter:'none'}:{}),...(level?{level}:{}),...(Object.keys(ends).length?{ends}:{}),
       ...(Number.isFinite(mph)&&/mph/.test(w.tags.maxspeed??'')?{speedLimitMph:mph,speedLimitSource:`OSM way ${w.id} maxspeed`}:{}),
       oneway,centreline:line,
       lanes:{count,width:Math.min(4.5,Math.max(2.5,width))},

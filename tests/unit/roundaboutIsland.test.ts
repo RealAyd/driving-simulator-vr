@@ -111,6 +111,21 @@ describe('roundabout island and ways round',()=>{
     expect(bollards[0]!.at.x).toBeLessThan(66);
   });
 
+  it('no splitter island is made up on a road marked as having none (a centre\'s map fix); the others are unchanged',()=>{
+    const pieces=oval(60,25,{count:2,width:3.5});
+    const east=road('east',[{x:60,z:0},{x:110,z:0}]),west=road('west',[{x:-60,z:0},{x:-110,z:0}]);
+    const location=(w:Road)=>({roads:[...pieces,east,w],junctions:[],buildings:[],blocks:[],furniture:[]}) as unknown as Location;
+    const ring=()=>({position:{x:0,z:0},radius:42,reach:60,roads:new Set(pieces)}) as Ring;
+    const plain=ringSplitters(location(west),ring(),0);
+    expect(plain.splitters.map(s=>s.road.id).sort()).toEqual(['east','west']);
+    // (As on Paisley 1's West Avenue: 3 m lanes, no island on the map, and one made up left the car turning off the
+    // ring no room between the kerb and its bollard.)
+    const marked=ringSplitters(location({...west,splitter:'none'}),ring(),0);
+    expect(marked.splitters.map(s=>s.road.id)).toEqual(['east']);
+    expect(marked.bollards.map(b=>b.id)).toEqual(plain.bollards.filter(b=>b.road.id==='east').map(b=>b.id));
+    expect(marked.bollards[0]!.at).toEqual(plain.bollards.find(b=>b.road.id==='east')!.at);
+  });
+
   it('on the way in, the island chevrons are not taken for the kerb, and the splitter bollard is passed on its left',()=>{
     // A ring 12 m to its middle line (two 3 m lanes, the island 9 m from its middle), a road coming in from the south.
     const ring=makeRingLanes(oval(12,12,{count:2,width:3}),[]),junction={id:'ring-0',kind:'mini-roundabout',position:{x:0,z:0},radius:16,discDiameter:14,entries:[],outline:ring.line};

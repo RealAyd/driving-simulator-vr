@@ -46,7 +46,7 @@ export function ringSplitters(location:Location,ring:Ring,i:number):{splitters:S
   const meets=(p:Vec2)=>Math.abs(project(lanes,p).left)<MEETS;
   // Splitters on two-way roads meeting the ring wide enough for one between their lanes.
   for(const road of location.roads){
-    if(road.oneway||ring.roads.has(road))continue;
+    if(road.oneway||ring.roads.has(road)||road.splitter==='none')continue;
     const L=length(road);
     for(const atEnd of [true,false]){
       const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
