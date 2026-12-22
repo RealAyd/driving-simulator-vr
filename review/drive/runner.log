@@ -397,3 +397,15 @@
 2026-12-22T08:01:56Z lane3 cardiff-llanishen-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T08:02:11Z lane2 enfield-innova-4 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=124 
 2026-12-22T08:02:11Z done enfield-innova-4 4/6 clean
+2026-12-22T08:02:47Z lane1 cardiff-llanishen-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T08:02:47Z done cardiff-llanishen-1 2/6 clean
+2026-12-22T08:04:02Z lane3 cardiff-llanishen-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:06:38Z lane3 cardiff-llanishen-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:06:40Z lane3 cardiff-llanishen-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:06:44Z lane3 cardiff-llanishen-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:07:14Z lane3 cardiff-llanishen-3 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:09:12Z lane1 cardiff-llanishen-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:09:32Z lane2 cardiff-llanishen-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:09:32Z done cardiff-llanishen-2 6/6 clean
+2026-12-22T08:11:12Z lane2 cardiff-llanishen-3 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:11:15Z lane2 cardiff-llanishen-4 check1 exit=0 Tests  1 passed | 5 skipped (6)
