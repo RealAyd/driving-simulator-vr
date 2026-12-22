@@ -1,0 +1,138 @@
+{
+ "centre": "Bishopbriggs",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.92325,
+  "lon": -4.19899
+ },
+ "address_checked": "2026-12-22",
+ "address": "Bishopbriggs Driving Test Centre, Crosshill Road, Bishopbriggs, Glasgow G64 2QA",
+ "address_note": "gov.uk's Find a driving test centre gives Crosshill Road, Bishopbriggs, Glasgow G64 2QA (read 22 December 2026). DVSA's position (content/centres/test-centres.json) is on a small site south of Crosshill Road, about 60 m east of the Cole Road roundabout and beside HMP Low Moss; OpenStreetMap has its access road (way 668862046) but no named test centre. All 20 of routepov.com's traces use Crosshill Road.",
+ "searches": [
+  "routepov.com/centres/bishopbriggs (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bishopbriggs",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Crosshill Road",
+    "Kirkintilloch Road",
+    "Robroyston Road",
+    "Auchinairn Road",
+    "Cole Road",
+    "Torrance Road",
+    "Auchinloch Road",
+    "Colston Road"
+   ],
+   "note": "20 GPS traces of real tests. Roads used most: Crosshill Road and Kirkintilloch Road 20 of 20, Robroyston Road 11, Auchinairn Road 9, Cole Road 8, Torrance Road 7, Auchinloch Road and Colston Road 6. The page lists only these eight."
+  }
+ ],
+ "places": [
+  {
+   "name": "Crosshill Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.924757,
+    "lon": -4.197613
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 20 traces."
+  },
+  {
+   "name": "Kirkintilloch Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.925605,
+    "lon": -4.20642
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 20 traces."
+  },
+  {
+   "name": "Cole Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.925133,
+    "lon": -4.200911
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 20 traces."
+  },
+  {
+   "name": "Torrance Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.928184,
+    "lon": -4.204074
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 20 traces."
+  },
+  {
+   "name": "Crosshill Road and Cole Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.924402,
+    "lon": -4.200656
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a roundabout), 60 m from the centre's way out."
+  },
+  {
+   "name": "Cadder Roundabout (Kirkintilloch Road and Crosshill Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.921078,
+    "lon": -4.210563
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a roundabout)."
+  },
+  {
+   "name": "Torrance Roundabout (Kirkintilloch Road, Torrance Road and Cole Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.928058,
+    "lon": -4.203958
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet (a roundabout)."
+  }
+ ],
+ "unmatched": [
+  "Robroyston Road",
+  "Auchinairn Road",
+  "Auchinloch Road",
+  "Colston Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 20 recorded traces; the page names only the eight used most) and 3 roundabouts where they meet. Nothing confirmed. No route built: the loop on the traced roads round the centre (Crosshill Road, Kirkintilloch Road, Cole Road; 2.4 km, all on traced roads) has only five places for a challenge 300 m apart (1.3 km of it is 60 mph road with no junctions), and the planned way round the Crosshill Road and Cole Road roundabout, which every way out of the centre passes, runs over its splitter-island bollards in every direction (the known roundabout lane path limit). Auchinairn Road, Robroyston Road and Colston Road are 2 to 4 km south."
+}

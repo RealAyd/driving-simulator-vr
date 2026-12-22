@@ -103,8 +103,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | |
 | 96 | Sevenoaks | 0 | 0 | 6386 | |
 | 97 | Nelson | 0 | 0 | 6366 | |
-| 98 | Lincoln | 0 | 0 | 6345 | |
-| 99 | Maidstone | 0 | 0 | 6330 | |
+| 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), drive 6 of 6 |
+| 99 | Maidstone | 0 | 0 | 6330 | blocked: the loop on the traced roads (Armstrong Road and Loose Road, by Sheals Crescent, Postley Road and Old Tovil Road) is 2.2 km, 66% on them, and holds seven challenges 300 m apart, not eight; a longer loop by Hayle Road and Upper Stone Street falls under 50%, and the other traced roads are the town-centre one-way system 1 km north (content/sources/pass2/maidstone-evidence.json) |
 | 100 | Hornchurch (London) | 0 | 0 | 6310 | |
 | 101 | Yeading (London) | 0 | 0 | 6289 | |
 | 102 | Blackpool | 0 | 0 | 6271 | |
@@ -121,8 +121,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 113 | Shrewsbury | 0 | 0 | 5712 | |
 | 114 | Widnes | 0 | 0 | 5673 | |
 | 115 | Telford | 0 | 0 | 5663 | |
-| 116 | Bishopbriggs | 0 | 0 | 5661 | |
-| 117 | Eastbourne | 0 | 0 | 5609 | |
+| 116 | Bishopbriggs | 0 | 0 | 5661 | blocked: the loop on the traced roads (Crosshill Road, Kirkintilloch Road, Cole Road; 2.4 km, all traced) has five places for a challenge 300 m apart (1.3 km of it is 60 mph road with no junctions), and the Crosshill Road and Cole Road roundabout, 60 m from the centre's way out, is planned over its splitter-island bollards in every direction (roundabout lane path) (content/sources/pass2/bishopbriggs-evidence.json) |
+| 117 | Eastbourne | 0 | 0 | 5609 | built: route 1 (`eastbourne-1`), drive 6 of 6 |
 | 118 | Hamilton | 0 | 0 | 5608 | |
 | 119 | Irvine | 0 | 0 | 5306 | |
 | 120 | Chorley | 0 | 0 | 5257 | |

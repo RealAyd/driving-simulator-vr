@@ -1061,7 +1061,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1071,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1722,6 +1722,23 @@
   "challenges": [
    "cheetham-hill-lights",
    "waterloo-pedestrian"
+  ]
+ },
+ "eastbourne-1": {
+  "share": 0.81,
+  "known": 3,
+  "challenges": [
+   "sovereign-roundabout",
+   "seaside-crossing",
+   "seaside-roundabout"
+  ]
+ },
+ "lincoln-1": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "sadler-right",
+   "doddington-right"
   ]
  }
 }

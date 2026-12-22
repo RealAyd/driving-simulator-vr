@@ -1,0 +1,159 @@
+{
+ "centre": "Maidstone",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.26086,
+  "lon": 0.52596
+ },
+ "address_checked": "2026-12-22",
+ "address": "Maidstone Driving Test Centre, Unit 1 North Court, South Park Business Village, Armstrong Road, Maidstone ME15 6JZ",
+ "address_note": "gov.uk's centre finder gives Unit 1 North Court, South Park Business Village, Armstrong Road, ME15 6JZ (checked 22 December 2026 by the session that scouted this row). DVSA's position (content/centres/test-centres.json) and OpenStreetMap's South Park Business Village are by the corner of Armstrong Road and Enterprise Road; all 16 of routepov.com's traces use Armstrong Road.",
+ "searches": [
+  "routepov.com/centres/maidstone (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/maidstone",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Armstrong Road",
+    "Loose Road",
+    "Andrew Broughton Way",
+    "Ashford Road",
+    "Mote Road",
+    "Wat Tyler Way",
+    "Bishops Way",
+    "Sittingbourne Road"
+   ],
+   "note": "16 GPS traces of real tests (a thin record). Roads used most: Armstrong Road 16 of 16, Loose Road 15, Andrew Broughton Way 12, Ashford Road, Mote Road and Wat Tyler Way 11, Bishops Way and Sittingbourne Road 10. The page lists only these eight."
+  }
+ ],
+ "places": [
+  {
+   "name": "Armstrong Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.261148,
+    "lon": 0.526794
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 16 traces."
+  },
+  {
+   "name": "Loose Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.261248,
+    "lon": 0.529703
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 16 traces."
+  },
+  {
+   "name": "Andrew Broughton Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.273224,
+    "lon": 0.52962
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 16 traces."
+  },
+  {
+   "name": "Ashford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.273149,
+    "lon": 0.529474
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 16 traces."
+  },
+  {
+   "name": "Mote Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.270428,
+    "lon": 0.525784
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 16 traces."
+  },
+  {
+   "name": "Wat Tyler Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.271074,
+    "lon": 0.527892
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 16 traces."
+  },
+  {
+   "name": "Bishops Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.271613,
+    "lon": 0.520743
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 16 traces."
+  },
+  {
+   "name": "Sittingbourne Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.27493,
+    "lon": 0.530543
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 16 traces."
+  },
+  {
+   "name": "Armstrong Road at Loose Road (lights, Park Way opposite)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.261646,
+    "lon": 0.529379
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 16 recorded traces, thin; the page names only the eight used most) and the lights where Armstrong Road meets Loose Road. Nothing confirmed. Six of the eight are the town-centre one-way system about 1 km north (Mote Road, Wat Tyler Way, Ashford Road, Andrew Broughton Way, Sittingbourne Road, Bishops Way). No route built: the loop on Armstrong Road and Loose Road (by Sheals Crescent, Postley Road and Old Tovil Road) is 2.2 km, 66% on traced roads, and holds seven challenges 300 m apart, not eight; a longer loop by Hayle Road and Upper Stone Street falls under 50%."
+}
