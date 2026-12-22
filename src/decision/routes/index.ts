@@ -182,6 +182,7 @@ import {IPSWICH_ROUTE_1} from './ipswichRoute1';
 import {WORCESTER_ROUTE_1} from './worcesterRoute1';
 import {WINCHESTER_ROUTE_1} from './winchesterRoute1';
 import {HEYSHAM_ROUTE_1} from './heyshamRoute1';
+import {LUDLOW_ROUTE_1} from './ludlowRoute1';
 import {STEETON_ROUTE_1} from './steetonRoute1';
 import {MERTHYR_TYDFIL_ROUTE_1} from './merthyrTydfilRoute1';
 
@@ -268,6 +269,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   WORCESTER_ROUTE_1,
   WINCHESTER_ROUTE_1,
   HEYSHAM_ROUTE_1,
+  LUDLOW_ROUTE_1,
   STEETON_ROUTE_1,
   MERTHYR_TYDFIL_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */

@@ -1752,6 +1752,15 @@
    "penrod-left"
   ]
  },
+ "ludlow-1": {
+  "share": 0.66,
+  "known": 3,
+  "challenges": [
+   "sheet-right",
+   "sheet-zebra",
+   "sheet-roundabout"
+  ]
+ },
  "merthyr-tydfil-1": {
   "share": 0.63,
   "known": 3,

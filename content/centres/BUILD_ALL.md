@@ -157,7 +157,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 149 | Merthyr Tydfil | 0 | 0 | 3703 | built: route 1 (`merthyr-tydfil-1`), drive 6 of 6 |
 | 150 | Carlisle | 0 | 0 | 3684 | |
 | 151 | Barnstaple | 0 | 0 | 3583 | |
-| 152 | Ludlow | 0 | 0 | 3529 | |
+| 152 | Ludlow | 0 | 0 | 3529 | built: route 1 (`ludlow-1`), drive 6 of 6 |
 | 153 | Ashford (Kent) | 0 | 0 | 3504 | |
 | 154 | Hinckley | 0 | 0 | 3465 | |
 | 155 | Buxton | 0 | 0 | 3449 | |
