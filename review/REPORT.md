@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-27 routes, 430 rows (one per challenge stage): **OK 367, Minor 47, Wrong 16**. Read-only: no route, scene or engine code was changed.
-27 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 20 are particular to a route.
+28 routes, 446 rows (one per challenge stage): **OK 381, Minor 48, Wrong 17**. Read-only: no route, scene or engine code was changed.
+28 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 20 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -57,7 +57,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-121-128` | letchworth-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-121-128` | kirkcaldy-1 | no | 13 | 1 | 2 |
 | `claude/build-rows-108-115` | grimsby-coldwater-1 | yes | 14 | 2 | 0 |
-| **Total** | 27 routes | | 367 | 47 | 16 |
+| `claude/build-rows-108-115` | shrewsbury-1 | yes | 14 | 1 | 1 |
+| **Total** | 28 routes | | 381 | 48 | 17 |
 
 ## Every Wrong item
 
@@ -77,6 +78,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **letchworth-1**, pixmore-pull-up/approach (src/decision/routes/letchworthRoute1.ts:440): Stops at the Phoenix Park bus stop (left; the pole is 0.6 m behind the car's middle), and 7 m past the mouth of Wissen Drive (left). HC 243: not at a bus stop, nor within 10 m of a junction.
 - **kirkcaldy-1**, leave-test-centre/clear (src/decision/routes/kirkcaldyRoute1.ts:62): The right answer is go, "the white car had gone by", but the white car is still 12 m away on the right and about 0.9 s from crossing the learner's way. Move the clear point to where it has passed.
 - **kirkcaldy-1**, randolph-pull-up/approach (src/decision/routes/kirkcaldyRoute1.ts:363): Stops 12.4 m from the middle of the Randolph Place junction ahead (right), 7 m from the front of the car to its mouth: inside HC 243's 10 m, and the road starts bending 30 deg just past it. Not "on the straight, clear of the junctions".
+- **shrewsbury-1**, battlefield-roundabout/approach (src/decision/routes/shrewsburyRoute1.ts:108): Not ahead: the third exit is to the right (100 deg turn, 222 deg round); Vanguard Way, the second, is the one ahead. "Third exit" is right, but the answer is no signal and a right signal is marked serious. HC 186: signal right.
 
 ## Evidence share
 
