@@ -321,7 +321,7 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(744.3,58.4),
       starts:[],
-      lights:p(833.1,-9.5),lightsAll:true,
+      lights:p(802.7,11.7),lightsAll:true,
       endAt:p(800.3,-25.1),
       quiet:[{x:812,z:0,radius:24},{x:802,z:-24,radius:14}],
       place:{

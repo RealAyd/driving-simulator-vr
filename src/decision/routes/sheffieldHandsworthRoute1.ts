@@ -343,7 +343,7 @@ export const SHEFFIELD_HANDSWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(1019.2,-7.4),
       starts:[],
-      lights:p(1006.7,-79.0),lightsAll:true,
+      lights:p(1022.3,-67.2),lightsAll:true,
       endAt:p(988.4,-84.8),
       quiet:[{x:1015,z:-82,radius:22},{x:988,z:-85,radius:14}],
       place:{

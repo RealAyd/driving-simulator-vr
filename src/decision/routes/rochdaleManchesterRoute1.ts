@@ -63,7 +63,7 @@ export const ROCHDALE_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(0.2,383.0),
       starts:[],
-      lights:p(65.3,424.8),lightsAll:true,
+      lights:p(41.6,406.6),lightsAll:true,
       endAt:p(78.2,381.3),
       quiet:[{x:60,z:415,radius:24},{x:80,z:380,radius:14}],
       place:{
@@ -168,7 +168,7 @@ export const ROCHDALE_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       instruction:'At the traffic lights, turn left, please.',
       instructAt:p(448.1,-475.3),
       starts:[],
-      lights:p(499.5,-580.0),lightsAll:true,
+      lights:p(482.8,-564.6),lightsAll:true,
       endAt:p(435.6,-569.8),
       quiet:[{x:488,z:-572,radius:24},{x:440,z:-570,radius:14}],
       place:{

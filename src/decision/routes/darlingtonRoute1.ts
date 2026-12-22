@@ -421,7 +421,8 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-584.9,-145.3),
       starts:[{actor:'harris-pedestrian',at:p(-584.9,-145.3),delay:0}],
       endAt:p(-460.2,-147.4),
-      quiet:[{x:-505,z:-146,radius:26}],
+      // (And past the parked car before it, with no room to meet a car.)
+      quiet:[{x:-505,z:-146,radius:26},{x:-600,z:-144,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(-564.9,-144.9)},when:{actor:'harris-pedestrian',at:p(-505.3,-150.5)},frame:{yaw:0,pitch:28},
           state:'On Harris Street.'},

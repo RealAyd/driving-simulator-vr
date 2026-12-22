@@ -237,7 +237,7 @@ export const ST_ALBANS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(-132.4,329.6),
       starts:[],
-      lights:p(-72.0,386.4),lightsAll:true,
+      lights:p(-92.2,365.7),lightsAll:true,
       endAt:p(-32.9,417.5),
       quiet:[{x:-72,z:386,radius:24}],
       place:{
@@ -405,7 +405,7 @@ export const ST_ALBANS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(151.7,202.5),
       starts:[],
-      lights:p(30.2,171.3),lightsAll:true,
+      lights:p(50.9,177.6),lightsAll:true,
       endAt:p(-19.1,162.5),
       quiet:[{x:30,z:171,radius:24}],
       place:{

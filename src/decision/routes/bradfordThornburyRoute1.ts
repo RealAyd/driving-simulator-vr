@@ -66,7 +66,8 @@ export const BRADFORD_THORNBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       starts:[],
       lights:p(219.9,-243.1),lightsAll:true,
       endAt:p(186.5,-214.7),
-      quiet:[{x:206,z:-250,radius:26},{x:216,z:-284,radius:22}],
+      // (And the start of Dick Lane: a cyclist setting off there kept ahead of the car to its next turn.)
+      quiet:[{x:206,z:-250,radius:26},{x:216,z:-284,radius:22},{x:180,z:-205,radius:25}],
       place:{
         approach:{pause:{kind:'moving',at:p(249.0,-231.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Mid Point.'},
         line:{pause:{kind:'stop',at:p(225.8,-240.7)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the lights.'},
@@ -187,7 +188,9 @@ export const BRADFORD_THORNBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instructAt:p(5.5,231.7),
       starts:[{actor:'dick-lane-car',at:p(5.5,231.7),delay:0}],
       endAt:p(-38.7,248.3),
-      quiet:[{x:-20,z:282,radius:22},{x:-42,z:315,radius:16},{x:-5,z:255,radius:14}],
+      // (Until round the tight corner into Derby Road, with no room to meet a car.)
+      quietUntil:p(-103.1,167.3),
+      quiet:[{x:-20,z:282,radius:22},{x:-42,z:315,radius:16},{x:-5,z:255,radius:14},{x:-90,z:161,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-6.1,257.2)},frame:{yaw:0,pitch:20},state:'On Dick Lane.'},
         centre:{pause:{kind:'stop',at:p(-15.1,274.9)},when:{actor:'dick-lane-car',at:p(-42.8,313.2)},frame:{yaw:0,pitch:32},
@@ -249,7 +252,8 @@ export const BRADFORD_THORNBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instructAt:p(-320.3,171.9),
       starts:[{actor:'leeds-road-car',at:p(-320.3,171.9),delay:0}],
       endAt:p(-334.8,91.2),
-      quiet:[{x:-357,z:124,radius:22},{x:-335,z:93,radius:16},{x:-382,z:152,radius:16}],
+      // (And Thornbury Street before it, one lane wide.)
+      quiet:[{x:-357,z:124,radius:22},{x:-335,z:93,radius:16},{x:-382,z:152,radius:16},{x:-270,z:229,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(-338.6,149.3)},frame:{yaw:0,pitch:22},state:'On Thornbury Street, Leeds Road ahead.'},
         line:{pause:{kind:'stop',at:p(-355.0,129.1)},when:{actor:'leeds-road-car',at:p(-331.4,92.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
