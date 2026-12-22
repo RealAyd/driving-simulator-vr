@@ -1791,5 +1791,14 @@
    "priorswood-left",
    "nerrols-roundabout"
   ]
+ },
+ "bridgend-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "stryd-lights",
+   "nant-right",
+   "angel-lights"
+  ]
  }
 }
