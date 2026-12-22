@@ -1,6 +1,7 @@
 import {beforeAll,describe,expect,it} from 'vitest';
 import type {Location,Pose,Vec2} from '../../src/contracts';
 import {Traffic,type TrafficOptions} from '../../src/actors/traffic';
+import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {DecisionRunner,JAM_AFTER} from '../../src/decision/runner';
 import {withPassedTraffic} from '../../src/decision/passing';
 import {decisionPath} from '../../src/decision/plan';
@@ -354,6 +355,23 @@ describe('the learner car boxed in by several background cars',()=>{
     }
   },120_000);
 
+  it('a road user held up late, too near its point to ease down gently, brakes harder and stops short of it',async()=>{
+    const authored=route('grantham-somerby-1'),{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!;
+    const r=withPassedTraffic(authored,()=>1,path),c=r.challenges.find(x=>x.id==='somerby-roundabout')!,when=c.place['approach']!.when!;
+    const def=r.actors.find(a=>a.id===when.actor)!;
+    const x=new PassingVehicle({...def,yieldsToLearner:false,body:def.kind==='pedestrian'||def.kind==='cyclist'?def.kind:'car'} as never) as PassingVehicle&{pace:number|null};
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:id=>id===when.actor?x as never:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>[]}) as unknown as
+      {heldBy:string;s(p:Vec2):number;actorAt(id:string,p:Vec2):number;paceFor(c:unknown,stage:string,s:number,v:number):void};
+    const at=runner.s(c.place['approach']!.pause.at),mark=runner.actorAt(when.actor,when.at);
+    // (As traced: the car, 3.3 m off its line at 2.9 m/s, held up by one on the roundabout with this one 30 m off at 10 m/s.)
+    x.setTiming(0);x.reset();x.startFrom(mark-32);
+    runner.heldBy='junction busy (traffic-22)';
+    for(let i=0;i<12/DT;i++){runner.paceFor(c,'approach',at-1.6,.3);x.fixedUpdate(DT)}
+    expect(x.speed).toBeLessThan(.05);
+    expect(x.travelled-mark).toBeLessThan(0);
+    expect(x.travelled-mark).toBeGreaterThan(-6);
+  },120_000);
+
   it('someone on foot waits short of their point while traffic holds the car up, for a moment on the move too',async()=>{
     const authored=route('stafford-2'),{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!;
     const r=withPassedTraffic(authored,()=>1,path),c=r.challenges.find(x=>x.id==='pans-crossing')!;
@@ -443,6 +461,30 @@ describe('the learner car boxed in by several background cars',()=>{
       least=Math.min(least,boxGap({x:h.position.x,z:h.position.z,heading:h.heading,halfWidth:.9,halfLength:2.15},{x:p.position.x,z:p.position.z,heading:p.heading,halfWidth:d.car.halfWidth,halfLength:d.car.halfLength}));
     }
     expect(least,d.why).toBeGreaterThan(.3);
+  },120_000);
+
+  it('traffic stopped at the edge of a scenario road user\'s way does not creep into it',async()=>{
+    const r=route('hendon-london-2'),{place}=await loadScene(r),way=r.actors.find(a=>a.id==='heywood-car')!.path,lengths=[0];
+    for(let i=1;i<way.length;i++)lengths.push(lengths[i-1]!+Math.hypot(way[i]!.x-way[i-1]!.x,way[i]!.z-way[i-1]!.z));
+    const at=(m:number):Pose=>{const i=Math.max(1,lengths.findIndex(l=>l>m)),a=way[i-1]!,b=way[i]!,u=(m-lengths[i-1]!)/(lengths[i]!-lengths[i-1]!);return {position:{x:a.x+(b.x-a.x)*u,y:0,z:a.z+(b.z-a.z)*u},heading:Math.atan2(b.x-a.x,-(b.z-a.z))}};
+    // (As traced: the background car goes on to it at 3.5 m/s with the other further off than it gives way to, coming at 8 m/s.)
+    const from=lengths[way.reduce((k,p,i)=>Math.hypot(p.x+217,p.z+324.5)<Math.hypot(way[k]!.x+217,way[k]!.z+324.5)?i:k,0)]!;
+    for(const off of [-6,-3,0,3,6]){
+      let m=from+off;
+      const heywood=()=>({id:'heywood-car',pose:at(m),speed:8,halfLength:2.15,halfWidth:.9,ahead:()=>Array.from({length:26},(_,i)=>at(m+1.5*(i+1)))});
+      const learner={pose:pose(-330,-331,92),speed:0},{t,d}=oneCar(place,'lanacre-avenue-4425853-0',1,{x:-288.8,z:-331.2},learner,[],()=>[],3,()=>[heywood()]);
+      exactly(t,d,{x:-288.8,z:-331.2},1.6);d.car.speed=3.5;
+      // (Straight on across it, in front of the other coming from ahead.)
+      const inside=t as unknown as {choose():unknown;legOf(r:unknown,d:1|-1):unknown;location:Location},on=inside.location.roads.find(x=>x.id==='lanacre-avenue-4425853-1');
+      inside.choose=()=>inside.legOf(on,1);
+      let least=Infinity;
+      for(let i=0;i<10/DT&&d.car.visible;i++){
+        m+=8*DT;t.fixedUpdate(DT);
+        const h=at(m),p=d.car.pose;
+        least=Math.min(least,boxGap({x:h.position.x,z:h.position.z,heading:h.heading,halfWidth:.9,halfLength:2.15},{x:p.position.x,z:p.position.z,heading:p.heading,halfWidth:d.car.halfWidth,halfLength:d.car.halfLength}));
+      }
+      expect.soft(least,`${off} ${d.why}`).toBeGreaterThan(.3);
+    }
   },120_000);
 
   it('puts no road user down on a background car at its point',async()=>{

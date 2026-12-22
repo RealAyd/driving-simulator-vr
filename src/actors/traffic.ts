@@ -116,6 +116,8 @@ const SAFE_GAP=4;
  * roundabout takes this car longer than SAFE_GAP (gone on to a mini-roundabout with one 4.5 s off, it met it half way round
  * and stopped with its nose in its path: Hendon 2, Heywood Avenue). */
 const OTHERS_GAP=7;
+/** This near the edge of a scenario road user's way (metres), a car stopped for it stays until it has gone by. */
+const EDGE=1.5;
 /** Holding back for the learner's car due through the end of its road (learnerWay): looked for from this far short of
  * it (metres: far enough to stop from its speed, braking steadily), the car's way within this far of the turn or
  * the junction's middle (metres), and stopped this far short of a turn off the road (as one turning right waits). */
@@ -972,10 +974,12 @@ export class Traffic implements SimModule{
         const clear=o.halfLength+car.halfWidth+1;
         if(t<car.halfLength||t>50||u<-clear||u>60)continue;
         const mine=(t-car.halfLength)/Math.max(car.speed,1),theirs=(u-clear)/o.speed,gone=(u+clear)/o.speed;
-        // (Through well before it comes, or it gone by before this car gets there: no matter.)
-        if(theirs>mine+2.5||gone<mine-.5)continue;
         // (Its nose a metre and more short of the other's side, however the ways cross.)
         const at=t-car.halfLength-Math.min(6,((o.halfLength>1?.9:.3)+1.2)/Math.abs(cross));
+        // (Through well before it comes, or it gone by before this car gets there: no matter. But at the edge of its way,
+        // it waits until the other has gone by: crawling, it reckoned it would be there later than it was, and crept on
+        // a little at a time until its nose stood in the other's way: Hendon 2, the Heywood Avenue mini-roundabout.)
+        if(theirs>mine+2.5||(gone<mine-.5&&at>EDGE))continue;
         if(at<gap){gap=Math.max(0,at);why=`crossing ${o.id}`;leadSpeed=0;following=false}
       }
       // Careful: never closing in on the learner at an angle (merging alongside it at a junction): stopped short where

@@ -4,6 +4,7 @@ import {SteeringAssist} from '../vehicle/steeringAssist';
 import {assessStage,summarise,type DecisionResult,type Stage,type StageVerdict} from './assess';
 import {ACTION_SIGNAL} from './actions';
 import {placeRoutePoints} from './routePoints';
+import {PACE_BRAKE} from '../actors/passingVehicle';
 import {pointAt} from './passing';
 import type {ChallengeDef,DecisionRoute,StagePlace} from './route';
 import {gapSeconds,metresToMeet,samples,type JudgedGap} from './gap';
@@ -36,6 +37,8 @@ export interface RunnerActor{
   startFrom?(travelled:number):void;
   /** Its speed held to at most this now (m/s), or null: paced to meet the car at the moment depicted. */
   pace?:number|null;
+  /** How hard it may brake down to its pace (m/s²). */
+  paceBrake?:number;
   /** Seen waiting at the start of its path before it moves (set while its challenge is in hand). */
   shownWaiting?:boolean;
   /** On the road (false once gone at the end of its path). */
@@ -185,6 +188,8 @@ const END_WAIT=30;
 const PACE_LEAST=.4,PACE_MARGIN=.6;
 /** The road user a stage waits for stands this far (metres) short of its point until the car is there. */
 const HOLD_SHORT=4;
+/** The hardest a road user brakes to its pace (m/s²): firmly, as drivers do for a junction. */
+const PACE_BRAKE_MOST=3;
 /** Someone on foot the stage waits for stands this far (metres) short of their point until the car is there. */
 const HOLD_ON_FOOT=.8;
 /** Coming up behind the car, held up on its path: looked for this far back, kept this far short of it (metres). */
@@ -526,6 +531,10 @@ export class DecisionRunner{
     // set off, it was 13 m past its point when the car, stopped again a metre short, came to it: Salisbury 1, Bishopdown
     // Road.)
     const heldShort=left<=MARK_NEAR&&/^traffic /.test(this.heldBy);
+    // (Eased down gently, but harder where that would take it past its point: the car held up only as it came to its line, one
+    // at 10 m/s, 30 m off, slid 2.5 m past it: Grantham Somerby 1, the Somerby roundabout.)
+    const going=x.speed??0;
+    x.paceBrake=Math.min(PACE_BRAKE_MOST,Math.max(PACE_BRAKE,going*going/(2*Math.max(.5,left-.5))));
     if(left<hold&&(place.pause.kind==='stop'?!arrived:(d>3||heldShort)&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // (And with no time of arrival to pace it by, it comes up no faster than it can stop short of its point, slowing at

@@ -21,6 +21,8 @@ const SIGNAL_TURN=.6;
 const TURNING=.15;
 /** Turning stretches this close (metres) are one manoeuvre (round a mini-roundabout's disc). */
 const WEAVE_GAP=6;
+/** Easing down to its pace (m/s²). */
+export const PACE_BRAKE=1.5;
 const MAX_DECEL={car:7.5,cyclist:4.5,pedestrian:3};
 /** Braking for red lights (m/s²): steady, as a driver does. */
 const LIGHTS_DECEL=2.5;
@@ -54,6 +56,8 @@ export class PassingVehicle implements SimModule{
   /** Its speed held to at most this now (m/s), or null: a decision test paces a road user to meet the learner's car
    * at the moment depicted. Set by the runner. */
   pace:number|null=null;
+  /** How hard it may brake down to its pace (m/s²): gently, unless it was already too near its point for that. Set by the runner. */
+  paceBrake=PACE_BRAKE;
   /** Traffic lights' stop lines (each with the heading of the traffic it stops, and its light now): a car or cyclist
    * stops short of one at red (or red and amber), and at amber unless too close to stop. Set by the app. */
   signals:(()=>ReadonlyArray<{lane:{x:number;z:number};heading:number;state:string}>)|null=null;
@@ -221,7 +225,7 @@ export class PassingVehicle implements SimModule{
       if(gap<Infinity)this.speed=Math.min(this.speed,Math.sqrt(2*4*Math.max(0,gap-STOP_GAP)));
     }
     let target=this.pace===null?this.cruise:Math.min(this.cruise,this.pace);
-    if(this.speed>target)this.speed=Math.max(target,this.speed-1.5*dt);
+    if(this.speed>target)this.speed=Math.max(target,this.speed-this.paceBrake*dt);
     if(this.def.yieldsToLearner&&this.learner&&this.followsLearner){
       const gap=this.gapToLearner();
       if(gap<Infinity){
@@ -304,7 +308,7 @@ export class PassingVehicle implements SimModule{
 
   reset():void{
     this.s=0;
-    this.pace=null;
+    this.pace=null;this.paceBrake=PACE_BRAKE;
     this.waited=0;
     this.speed=this.cruise;
     this.braking=false;
