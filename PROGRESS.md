@@ -97,6 +97,19 @@ list was counted as holding it, so with others going by by turns the one really 
 
 Unit tests for these: `tests/unit/trafficDecision.test.ts` (each fails without its rule).
 
+Also on this branch: a car coming to a junction stops short of where the learner car swings out of it
+(birmingham-south-yardley-1); a car backing up stops short of a road user behind it, and none is put down on traffic
+(stafford-2).
+
+### Still to do
+
+- Step 4: aberdeen-south-cove-2 wellington-roundabout-ahead; chichester-2 patterns 4 and 14 (oving-lights/approach
+  pedestrian 4.6 m off, portfield-roundabout/approach portfield-car 4.3 m off).
+- Step 3: enfield-innova-4 (never finishes in traffic). Step 5: the regression round on the final code.
+- After those: knaresborough-2 over the pavement at (120.4,113.4), 547 s, with no traffic too (steering after a stop
+  close to a tight corner; does the app steer the same way?); swindon-2 on claude/route-review-fixes (Skip ahead:
+  quiet circle at (20,91); patterns 4 and 14: stops 9.3 m short of the end, limit 8).
+
 Round 2 (final code) follows.
 
 ## Results (full 6 drive checks a route)
