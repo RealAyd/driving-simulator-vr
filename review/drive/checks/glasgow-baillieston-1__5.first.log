@@ -1,0 +1,40 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > glasgow-baillieston-1: with background traffic (pattern 14)
+glasgow-baillieston-1 pattern 14: closest traffic 0.66 car traffic-22 at 369.5 s (291.1, -284.8) heading 95 3.0 m/s (); the car (286.1, -282.2) heading 265 3.6 m/s; stand 10.5 275.3 s (548.8, 102.7) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 98368ms
+   ❯ decision routes: driven (4)
+     × glasgow-baillieston-1: with background traffic (pattern 14) 98366ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > glasgow-baillieston-1: with background traffic (pattern 14)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "splitter-4-springhill-parkway-62150245-start-bollard at 368.0 s (291.4, -281.5)",
++ ]
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:96:23
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+       |                       ^
+     97|   expect(Math.hypot(r.car.position.x-end.x,r.car.position.z-end.z),'at…
+     98| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:55:44
+   Duration  100.09s (tests 98%, import 1%, transform 1%)
+

@@ -155,3 +155,17 @@
 2026-12-22T00:55:43Z lane3 glasgow-baillieston-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T00:55:46Z lane2 burton-on-trent-3 check5 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T00:55:46Z done burton-on-trent-3 6/6 clean
+2026-12-22T00:57:03Z lane1 glasgow-baillieston-1 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:57:05Z lane1 glasgow-baillieston-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:57:10Z lane1 glasgow-baillieston-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:57:12Z lane2 glasgow-baillieston-1 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:57:46Z lane1 glasgow-baillieston-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:58:58Z lane3 glasgow-baillieston-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T00:58:58Z done glasgow-baillieston-1 5/6 clean
+2026-12-22T00:59:25Z lane2 glasgow-baillieston-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:59:27Z lane2 brentwood-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:59:35Z lane2 brentwood-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T01:00:04Z lane3 glasgow-baillieston-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T01:00:36Z lane1 glasgow-baillieston-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T01:00:36Z done glasgow-baillieston-2 6/6 clean
+2026-12-22T01:00:40Z lane2 brentwood-1 check3 exit=0 Tests  1 passed | 5 skipped (6)

@@ -54,3 +54,4 @@
 - colchester drive sent (2: pattern14 quiet-circle traffic). Corrected aylesbury-1 skip description (quiet circle).
 - farnborough drive sent.
 - burton drive sent (clean).
+- glasgow drive sent.
