@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'stratford-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(222.4,607.6)},when:{actor:'ring-car',at:p(216.0,634.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Stratford Road roundabout.'}},
   'foxcote-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(394.1,411.8)},when:{actor:'foxcote-car',at:p(420.5,405.0)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Foxcote Drive roundabout.'}},
   'longmore-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(775.8,33.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},state:'Approaching the Longmore Road lights on Marshall Lake Road. They are red.'}},
-  'union-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.8,-157.7)},when:{actor:'union-car',at:p(546.9,-180.2)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Union Road roundabout.'}}
+  'union-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(570.8,-157.7)},when:{actor:'union-car',at:p(549.8,-176.8)},frame:{yaw:-55,pitch:40,shift:-4},state:'At the give way line of the Union Road roundabout.'}}
 };
 
 export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -385,7 +385,7 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:553,z:-165,radius:16},{x:540,z:-188,radius:14},{x:530,z:-156,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(592.8,-144.7)},frame:{yaw:0,pitch:22},state:'On Longmore Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(570.8,-157.7)},when:{actor:'union-car',at:p(546.9,-180.2)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(570.8,-157.7)},when:{actor:'union-car',at:p(549.8,-176.8)},frame:{yaw:-55,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(570.8,-157.7)},when:{actor:'union-car',at:p(541.0,-156.4)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

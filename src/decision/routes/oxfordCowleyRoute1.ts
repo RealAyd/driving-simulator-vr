@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'hollow-way-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-46.5,349.3)},when:{actor:'hollow-way-car',at:p(-23.4,299.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hollow-way-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-46.5,349.3)},when:{actor:'hollow-way-car',at:p(-29.2,308.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of James Wolfe Road, at the edge of Hollow Way.'}},
   'slade-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(123.5,58.2)},when:{actor:'slade-car',at:p(145.0,64.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'slade-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(36.6,-147.2)},lights:'red',when:{actor:'slade-crossing-pedestrian',at:p(17.6,-187.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On The Slade, the crossing just ahead.'}},
-  'dene-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(3.4,237.7)},when:{actor:'dene-car',at:p(-20.1,288.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'dene-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(3.4,237.7)},when:{actor:'dene-car',at:p(-14.3,279)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Dene Road, at the edge of Hollow Way.'}}
 };
 
@@ -68,7 +68,7 @@ export const OXFORD_COWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-52,z:344,radius:18},{x:-33,z:314,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-30.0,360.6)},frame:{yaw:0,pitch:22},state:'On James Wolfe Road, Hollow Way ahead.'},
-        line:{pause:{kind:'stop',at:p(-46.5,349.3)},when:{actor:'hollow-way-car',at:p(-23.4,299.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-46.5,349.3)},when:{actor:'hollow-way-car',at:p(-29.2,308.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-46.5,349.3)},when:{actor:'hollow-way-car',at:p(-60.7,357.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
@@ -462,7 +462,7 @@ export const OXFORD_COWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:9,z:243,radius:18},{x:-11,z:274,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-10.4,223.3)},frame:{yaw:0,pitch:22},state:'On Dene Road, Hollow Way ahead.'},
-        line:{pause:{kind:'stop',at:p(3.4,237.7)},when:{actor:'dene-car',at:p(-20.1,288.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(3.4,237.7)},when:{actor:'dene-car',at:p(-14.3,279)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(3.4,237.7)},when:{actor:'dene-car',at:p(17.0,229.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
