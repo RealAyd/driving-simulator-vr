@@ -7,6 +7,7 @@ import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {roundMinis} from '../../src/world/miniRoundabout';
 import {centralReservations} from '../../src/world/dualCarriageway';
 import {kerbClear} from '../../src/decision/kerbClear';
+import {settleSpawn} from '../../src/world/settleSpawn';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {startRoads,decisionPath,junctionDiscs,ringWays,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
 import {layoutSignage} from '../../src/world/signage';
@@ -33,6 +34,8 @@ export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true
   place.blocks.push(...routeBlocks(route));
   prepareRoundabouts(place);centralReservations(place);
   if(clear)place.kerbClear=kerbClear(route.scene);
+  // (The start settled first, as the app does: which cars keep clear of it decides where all the others stand.)
+  settleSpawn(place);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
   const layout=layoutStreetscape(place)??layoutTownscape(place);
   const colliders=[...place.blocks,...(layout?.colliders??[]),...layoutSignage(place,layout).colliders];
