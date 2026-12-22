@@ -48,8 +48,8 @@ assessed: nothing comes from the right there), and ahead along Banks Road coming
 **Two right turns.** 4 and 8 are both right turns off a road, with different road users: someone on foot in the mouth
 of the side road (4), and an oncoming car (8).
 
-**Examiner wording.** "Pull up on the left at a convenient place" is said 30 m before Blackburne Street, so the
-learner has to choose a place past the junction (the stop is 40 m past it). "At the end of the road, turn right" for
+**Examiner wording.** "Pull up on the left at a convenient place" is said just after the turn at Blackburne
+Street, 62 m before the stop. "At the end of the road, turn right" for
 Banks Road is said on Window Lane 100 m before the give way line. "At the mini-roundabout, follow the road
 ahead" is said 235 m before it, by Priory Street: early, so that Banks Road from there to the mini-roundabout is the
 challenge's own (see the drive, below); no other mini-roundabout or turn the learner could take it for lies between. "Take the next road on the right" for York Street is said 70 m
@@ -57,9 +57,9 @@ before the turn, after Banks Way (on the left); for Skyhawk Avenue, 50 m before 
 left): close for 30 mph, as the checker's 300 m spacing leaves no earlier place the learner could not mistake. The turns that are driven, not assessed (left
 at the mini-roundabout into Banks Lane, the bend from York Street into Window Lane), have no spoken direction.
 
-**The pull-up** is on Banks Road between Blackburne Street and the mini-roundabout, where the left kerb is clear and
-no car is parked opposite: the first place tried, 35 m further on, had the cyclist passing 1.3 m from cars parked on
-the far side.
+**The pull-up** is on Banks Road between Blackburne Street and the mini-roundabout, on the straight 73 m past the
+junction, where the left kerb is clear and the cars parked opposite leave the cyclist room to pass. (It was 40 m past
+the junction, still on the bend.)
 
 **Known junctions** (2 of 8, *our reading*: the source names roads, not junctions): Skyhawk Avenue's end on Banks
 Road, where the centre's road meets the road on every trace (1 and 8). The Speke Road lights, the other known

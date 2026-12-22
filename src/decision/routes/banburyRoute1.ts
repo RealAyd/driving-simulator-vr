@@ -49,7 +49,7 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Banbury, Woodgreen Avenue and Park Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:116,z:224,headingDeg:132.7},
   through:pts([[188,200],[282,129],[384,109],[403,66],[300,4],[96,2],[-23,126],[-237,141],[-271,-71],[-182,-290],[-87,-383],[-33,-410],[64,-346],[115,-278],[88,-143],[25,-140],[-39,-99],[-109,-51],[-189,-56],[-246,24],[-192,178],[-55,337],[32,364],[100,287],[115,223]]),
-  shifts:[{from:p(414,51),to:p(406,27),left:-1},{from:p(-171,263),to:p(-174,244),left:-1.2},{from:p(-101,-401),to:p(-95,-390),left:-1.2},{from:p(22,-140),to:p(-6,-138),left:0.4},{from:p(-120,262),to:p(-116,281),left:-1.2},{from:p(-109,-51.4),to:p(-131,-52.7),left:0.25}],
+  shifts:[{from:p(414,51),to:p(406,27),left:-1},{from:p(-171,263),to:p(-174,244),left:-1.2},{from:p(-101,-401),to:p(-95,-390),left:-1.2},{from:p(22,-140),to:p(-6,-138),left:0.4},{from:p(-120,262),to:p(-116,281),left:-1.2},{from:p(-149.5,-52.9),to:p(-171.5,-52.9),left:.4}],
   actors:[
     {id:'mewburn-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MEWBURN_CAR)},
     {id:'stepping-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(STEPPING_PEDESTRIAN)},
@@ -371,14 +371,14 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Deacon Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-83.1,-50.7),
-      starts:[{actor:'cyclist',at:p(-83.1,-50.7),delay:0}],
-      endAt:p(-131,-52.5),
+      instructAt:p(-123.6,-52.2),
+      starts:[{actor:'cyclist',at:p(-123.6,-52.2),delay:0}],
+      endAt:p(-171.5,-52.9),
       selfCancel:false,
-      quiet:[{x:-131,z:-52,radius:40}],
+      quiet:[{x:-172,z:-53,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-109,-51.2)},frame:{yaw:-15,pitch:28},state:'On Deacon Way.'},
-        stopped:{pause:{kind:'stop',at:p(-131,-52.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-149.5,-52.9)},frame:{yaw:-15,pitch:28},state:'On Deacon Way.'},
+        stopped:{pause:{kind:'stop',at:p(-171.5,-52.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -427,14 +427,14 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Deacon Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-131,-52.5),
-      starts:[{actor:'cyclist',at:p(-83.1,-50.7),delay:0}],
-      endAt:p(-164,-53),
-      quiet:[{x:-131,z:-52,radius:46}],
+      instructAt:p(-171.5,-52.9),
+      starts:[{actor:'cyclist',at:p(-123.6,-52.2),delay:0}],
+      endAt:p(-204.4,-55.3),
+      quiet:[{x:-172,z:-53,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(-131,-52.5)},when:{actor:'cyclist',at:p(-115.9,-53.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-171.5,-52.9)},when:{actor:'cyclist',at:p(-156.5,-54.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-131,-52.5)},when:{actor:'cyclist',at:p(-162.7,-53)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-171.5,-52.9)},when:{actor:'cyclist',at:p(-203.1,-55.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -477,7 +477,7 @@ export const BANBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, ahead',
       where:'Woodgreen Avenue at the Broughton Road roundabout, second exit, Queensway',
       instruction:'At the roundabout, follow the road ahead, the second exit, please.',
-      instructAt:p(-211.1,142.8),
+      instructAt:p(-202.1,159.5),
       starts:[{actor:'return-car',at:p(-211.1,142.8),delay:0}],
       endAt:p(-127.4,244.9),
       quietUntil:p(115.1,224.5),

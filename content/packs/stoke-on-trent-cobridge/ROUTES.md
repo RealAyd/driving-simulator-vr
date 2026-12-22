@@ -50,4 +50,5 @@ move-off pair aside); the review checks pass. All rules met.
 `ROUTES=stoke-on-trent-cobridge-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6
 of 6** (run after the last change). **Listed.**
 
-Fixed on the way (in the route): the pull-up moved 30 m back, clear of a car parked on the far kerb.
+Fixed on the way (in the route): the pull-up moved 30 m back, clear of a car parked on the far kerb, and then 8 m on, 14 m clear of Elm
+Street.

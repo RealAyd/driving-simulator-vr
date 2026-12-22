@@ -52,5 +52,5 @@ rules met.
 (run after the last change). **Listed.**
 
 Fixed on the way (in the route): the pull-up moved from beside cars parked on the far kerb to a clear stretch before
-Bycroft Road, which the cyclist turns into; the first pedestrian moved clear of a parked car; the quiet circle at the
+Bycroft Road, which the cyclist turns into, and then 8 m back, 12 m clear of Braund Avenue; the first pedestrian moved clear of a parked car; the quiet circle at the
 Mansell Road turn made smaller, so a car waiting in Mansell Road's mouth is not held inside it (traffic pattern 14).

@@ -48,7 +48,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
   briefing:'Birmingham (Kings Heath), Alcester Road South and Stotfold Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:102.2,z:-21.6,headingDeg:263},
   through:pts([[8,50],[150,67],[312,40],[270,-160],[250,-270],[120,-330],[40,-250],[1,-100],[30,95],[100,255],[200,257],[305,200],[300,-10],[200,-37]]),
-  shifts:[{from:p(185.4,63.4),to:p(195.4,62.7),left:.5},{from:p(307.2,58.4),to:p(313.5,50.2),left:-.35}],
+  shifts:[{from:p(191.4,62.9),to:p(195.4,61.3),left:1.45},{from:p(307.2,58.4),to:p(313.5,50.2),left:-.35}],
   actors:[
     {id:'ars-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(ARS_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(STOTFOLD_CYCLIST)},
@@ -65,7 +65,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       title:'Emerging, left turn',
       where:'The end of Hawkhurst Road, left on to Alcester Road South',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(67.7,-15.6),
+      instructAt:p(88.6,-17.2),
       starts:[{actor:'ars-car',at:p(67.7,-15.6),delay:0}],
       endAt:p(4.0,30.6),
       quiet:[{x:-3,z:-7,radius:18},{x:-3,z:-40,radius:14}],
@@ -130,14 +130,14 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       title:'Pulling up on the left',
       where:'Stotfold Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(173.4,63.9),
+      instructAt:p(152.4,63.7),
       starts:[{actor:'cyclist',at:p(173.4,63.9),delay:0}],
-      endAt:p(195.4,62.7),
+      endAt:p(195.4,61.3),
       selfCancel:false,
       quiet:[{x:190,z:63,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(185.4,63.4)},frame:{yaw:-15,pitch:28},state:'On Stotfold Road.'},
-        stopped:{pause:{kind:'stop',at:p(195.4,62.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(174.4,64)},frame:{yaw:-15,pitch:28},state:'On Stotfold Road.'},
+        stopped:{pause:{kind:'stop',at:p(195.4,61.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -187,7 +187,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       title:'Moving off',
       where:'Stotfold Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(195.4,62.7),
+      instructAt:p(195.4,61.3),
       starts:[{actor:'cyclist',at:p(173.4,63.9),delay:0}],
       endAt:p(232.4,62.2),
       // (And the Henlow Road corner kept clear until the car is round it: traffic pattern 4 had a car turning into
@@ -195,9 +195,9 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       quietUntil:p(313.5,50.2),
       quiet:[{x:190,z:63,radius:46},{x:315,z:58,radius:16}],
       place:{
-        check:{pause:{kind:'stop',at:p(195.4,62.7)},when:{actor:'cyclist',at:p(177.4,66.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(195.4,61.3)},when:{actor:'cyclist',at:p(177.4,66.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(195.4,62.7)},when:{actor:'cyclist',at:p(229.4,62.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(195.4,61.3)},when:{actor:'cyclist',at:p(229.4,62.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

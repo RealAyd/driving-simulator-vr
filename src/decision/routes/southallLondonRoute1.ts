@@ -45,7 +45,7 @@ export const SOUTHALL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Southall (London), Allenby Road and Ruislip Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-235,z:246.3,headingDeg:319},
   through:pts([[-391.9,-100.5],[-106.4,-163.1],[390.2,-44.1],[335.1,188.8],[-50.3,262.2],[-195.8,305.1],[-230.0,253.0]]),
-  shifts:[{from:p(-267.4,202.2),to:p(-280.5,180.9),left:.5}],
+  shifts:[{from:p(-263.2,209),to:p(-276.7,188),left:.45}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'allenby-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ALLENBY_PEDESTRIAN)},
@@ -62,14 +62,14 @@ export const SOUTHALL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Pulling up on the left',
       where:'Allenby Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-246.0,236.0),
-      starts:[{actor:'cyclist',at:p(-246.0,236.0),delay:0}],
-      endAt:p(-280.5,180.9),
+      instructAt:p(-246,236),
+      starts:[{actor:'cyclist',at:p(-246,236),delay:0}],
+      endAt:p(-276.7,188),
       selfCancel:false,
-      quiet:[{x:-280,z:181,radius:36}],
+      quiet:[{x:-276,z:188,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-267.4,202.2)},frame:{yaw:-15,pitch:28},state:'On Allenby Road.'},
-        stopped:{pause:{kind:'stop',at:p(-280.5,180.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-263.2,209)},frame:{yaw:-15,pitch:28},state:'On Allenby Road.'},
+        stopped:{pause:{kind:'stop',at:p(-276.7,188)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -118,14 +118,14 @@ export const SOUTHALL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Moving off',
       where:'Allenby Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-280.5,180.9),
-      starts:[{actor:'cyclist',at:p(-246.0,236.0),delay:0}],
-      endAt:p(-299.1,151.3),
-      quiet:[{x:-280,z:181,radius:42}],
+      instructAt:p(-276.7,188),
+      starts:[{actor:'cyclist',at:p(-246,236),delay:0}],
+      endAt:p(-295,158.1),
+      quiet:[{x:-276,z:188,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-280.5,180.9)},when:{actor:'cyclist',at:p(-269.5,195.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-276.7,188)},when:{actor:'cyclist',at:p(-265.3,202.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-280.5,180.9)},when:{actor:'cyclist',at:p(-303.5,166.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-276.7,188)},when:{actor:'cyclist',at:p(-303.5,166.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

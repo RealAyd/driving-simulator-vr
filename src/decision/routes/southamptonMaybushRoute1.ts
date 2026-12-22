@@ -47,7 +47,7 @@ export const SOUTHAMPTON_MAYBUSH_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   briefing:'Southampton (Maybush), Upper Brownhill Road and Lord\'s Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-15.31,z:-22.44,headingDeg:55.69},
   through:pts([[70,-77],[50,-190],[-25,-320],[100,-380],[300,-460],[280,-577],[200,-700],[0,-700],[-145,-530],[-60,-400],[30,-221],[90,-112],[40,-62]]),
-  shifts:[{from:p(238.2,-434.8),to:p(261.4,-444.1),left:.7}],
+  shifts:[{from:p(227,-430.6),to:p(250,-440.2),left:.5}],
   actors:[
     {id:'green-lane-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GREEN_LANE_PEDESTRIAN)},
     {id:'romsey-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ROMSEY_CAR)},
@@ -176,12 +176,12 @@ export const SOUTHAMPTON_MAYBUSH_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(168.4,-407.4),
       starts:[{actor:'cyclist',at:p(168.4,-407.4),delay:0}],
-      endAt:p(261.4,-444.1),
+      endAt:p(250,-440.2),
       selfCancel:false,
-      quiet:[{x:224,z:-429,radius:70}],
+      quiet:[{x:213,z:-424,radius:70}],
       place:{
-        approach:{pause:{kind:'moving',at:p(238.2,-434.8)},frame:{yaw:-15,pitch:28},state:'On Upper Brownhill Road.'},
-        stopped:{pause:{kind:'stop',at:p(261.4,-444.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(227,-430.6)},frame:{yaw:-15,pitch:28},state:'On Upper Brownhill Road.'},
+        stopped:{pause:{kind:'stop',at:p(250,-440.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -230,14 +230,14 @@ export const SOUTHAMPTON_MAYBUSH_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Moving off',
       where:'Upper Brownhill Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(261.4,-444.1),
+      instructAt:p(250,-440.2),
       starts:[{actor:'cyclist',at:p(168.4,-407.4),delay:0}],
-      endAt:p(293.9,-456.9),
-      quiet:[{x:224,z:-429,radius:76}],
+      endAt:p(282.7,-452.6),
+      quiet:[{x:213,z:-424,radius:76}],
       place:{
-        check:{pause:{kind:'stop',at:p(261.4,-444.1)},when:{actor:'cyclist',at:p(245.3,-435.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(250,-440.2)},when:{actor:'cyclist',at:p(234.1,-431.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(261.4,-444.1)},when:{actor:'cyclist',at:p(291.7,-454.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(250,-440.2)},when:{actor:'cyclist',at:p(280.6,-450)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -281,7 +281,7 @@ export const SOUTHAMPTON_MAYBUSH_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Roundabout, turn left (first exit)',
       where:'Lord\'s Hill Centre West at the Lord\'s Hill Centre roundabout, left on to Lord\'s Hill Way',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(185.3,-734.3),
+      instructAt:p(170.7,-758),
       starts:[{actor:'centre-ring-car',at:p(185.3,-734.3),delay:0}],
       endAt:p(50.2,-747.1),
       quietUntil:p(24.5,-731.6),
@@ -413,9 +413,9 @@ export const SOUTHAMPTON_MAYBUSH_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:-20,z:-310,radius:22},{x:-31,z:-333,radius:16},{x:-3,z:-284,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-55.3,-374.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Romsey Road, the signal crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-19.6,-313.6)},lights:'red',when:{actor:'romsey-crossing-pedestrian',at:p(-19.6,-310.1)},panel:'right',frame:{yaw:0,pitch:30},
+        line:{pause:{kind:'stop',at:p(-23,-319.7)},lights:'red',when:{actor:'romsey-crossing-pedestrian',at:p(-19.6,-310.1)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-19.6,-313.6)},when:{actor:'romsey-crossing-pedestrian',at:p(-22.9,-308.3)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-23,-319.7)},when:{actor:'romsey-crossing-pedestrian',at:p(-22.9,-308.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing. The lights have turned green.'}
       },
       stages:[

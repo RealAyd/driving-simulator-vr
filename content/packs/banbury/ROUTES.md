@@ -51,7 +51,7 @@ road on the right, please." 6 "Pull up on the left at a convenient place, please
 please." 8 "At the roundabout, follow the road ahead, the second exit, please."
 
 Challenge places (lat, lon): 1 at 52.056864, -1.348558; 2 at 52.059051, -1.347775; 3 at 52.056800, -1.352242;
-4 at 52.062207, -1.352595; 5 at 52.062964, -1.350257; 6 at 52.059472, -1.352414; 7 at 52.059476, -1.352896;
+4 at 52.062207, -1.352595; 5 at 52.062964, -1.350257; 6 at 52.059475, -1.352684; 7 at 52.059475, -1.353006;
 8 at 52.056910, -1.352797.
 
 **The mix**: emerging left (1), someone stepping out (2), large roundabouts (3 and 4 turning right, at two different
@@ -68,7 +68,7 @@ Woodgreen Avenue): the owner may prefer another mix.
 **Turns driven with no challenge**: left from Mewburn Road into Kingsway, and the end of Kingsway (it meets Beargarden
 Road 18 m short of Broughton Road: two give way lines in a car's length, no clean place to stop and wait; Kingsway and
 Mewburn Road have cars parked on both kerbs, and background traffic is kept off them until the car is on Broughton
-Road); right from Park Road into Gillett Road and left into Deacon Way; left out of Deacon Way (110 m after the
+Road); right from Park Road into Gillett Road and left into Deacon Way; left out of Deacon Way (70 m after the
 pull-up); left into Mewburn Road and right into the centre at the end.
 
 **The right turn (5).** A car going on down Hilton Road to the roundabout could not be planned (the planner will not
@@ -76,9 +76,9 @@ take Hilton Road's way in to the roundabout). The green car turns left into Park
 off into Boxhedge Road West 70 m on: the learner still gives way to it. The direction is given 66 m before the turn,
 once the car is clear of The Fairway roundabout.
 
-**The pull-up**: on Deacon Way westbound, on the straight 55 m past the bend, just past the cars parked at the left
-kerb, 25 m before Beatrice Drive (on the right) and 60 m before Tithe Court (on the left); the nearest bus stop is on
-Woodgreen Avenue, 120 m on; no zig-zags. Gillett Road and Park Road were tried: on Gillett Road cars parked on the far
+**The pull-up**: on Deacon Way westbound, on the straight, at a clear kerb between Beatrice Drive (on the right, 11 m
+behind the car) and Tithe Court (on the left, 12 m ahead of it); the nearest bus stop is on Woodgreen Avenue, 80 m on;
+no zig-zags. (It was 2.1 m from the kerb, beside parked cars, before Beatrice Drive.) Gillett Road and Park Road were tried: on Gillett Road cars parked on the far
 kerb leave the cyclist no room to pass, and a pull-up on Park Road falls within 300 m of the right turn.
 
 **The car's line** (`shifts` in the route file) is moved 1 m to the right round the corner at the end of Kingsway and

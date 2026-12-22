@@ -44,7 +44,7 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   briefing:'Speke (Liverpool), Banks Road and Window Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:417.6,z:10.1,headingDeg:317.7},
   through:pts([[262.0,25.0],[77.0,103.0],[-72.0,229.0],[-348.0,205.0],[-469.0,126.0],[-420.0,0.0],[-338.0,-130.0],[-183.0,-62.0],[77.0,103.0],[262.0,25.0],[399.0,-12.0]]),
-  shifts:[{from:p(163.8,106.9),to:p(137.9,98.0),left:.5}],
+  shifts:[{from:p(134.4,97.9),to:p(106.7,101.3),left:.75}],
   actors:[
     {id:'banks-car',name:'white car',colour:'#f1f5f9',speed:8,path:pts(BANKS_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -125,14 +125,14 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Pulling up on the left',
       where:'Banks Road, past Blackburne Street',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(197.7,92.6),
-      starts:[{actor:'cyclist',at:p(197.7,92.6),delay:0}],
-      endAt:p(137.9,98.0),
+      instructAt:p(166.4,108.4),
+      starts:[{actor:'cyclist',at:p(166.4,108.4),delay:0}],
+      endAt:p(106.7,101.3),
       selfCancel:false,
-      quiet:[{x:152,z:101,radius:40}],
+      quiet:[{x:121,z:100,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(163.8,106.9)},frame:{yaw:-15,pitch:28},state:'On Banks Road.'},
-        stopped:{pause:{kind:'stop',at:p(137.9,98.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(134.4,97.9)},frame:{yaw:-15,pitch:28},state:'On Banks Road.'},
+        stopped:{pause:{kind:'stop',at:p(106.7,101.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -181,14 +181,14 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Moving off',
       where:'Banks Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(137.9,98.0),
-      starts:[{actor:'cyclist',at:p(197.7,92.6),delay:0}],
-      endAt:p(113.1,99.7),
-      quiet:[{x:152,z:101,radius:46}],
+      instructAt:p(106.7,101.3),
+      starts:[{actor:'cyclist',at:p(166.4,108.4),delay:0}],
+      endAt:p(81.9,103.7),
+      quiet:[{x:121,z:100,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(137.9,98.0)},when:{actor:'cyclist',at:p(155.7,100.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(106.7,101.3)},when:{actor:'cyclist',at:p(124.3,97.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(137.9,98.0)},when:{actor:'cyclist',at:p(108.1,100.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(106.7,101.3)},when:{actor:'cyclist',at:p(76.8,104.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

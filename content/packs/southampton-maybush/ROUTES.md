@@ -48,4 +48,5 @@ Fixed on the way (in the route): the white car at the Lord's Hill Centre roundab
 line (its planned way cut back through the car's entry; it is given the ring's own line, and the car stops 8 m short);
 with traffic, the car was held at the Lord's Hill Roundabout's exit on to Romsey Road until the drive ran out of time
 (quiet circles there until the car is 160 m down Romsey Road); a background car was beside the pulled-up car when the
-move-off stopped the scene (a wider quiet circle behind the pull-up).
+move-off stopped the scene (a wider quiet circle behind the pull-up). The pull-up is 13 m short of Gemini
+Close and past its bus stop; the car stops for the Romsey Road crossing short of its line.

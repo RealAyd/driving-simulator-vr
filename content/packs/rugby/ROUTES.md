@@ -41,3 +41,5 @@ All rules met.
 ### Drive
 
 `ROUTES=rugby-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
+
+The pull-up is 13 m past the Gilbert Avenue bus stop and 19 m short of Gilbert Avenue.

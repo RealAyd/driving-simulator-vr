@@ -45,7 +45,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   briefing:'Stoke-On-Trent (Cobridge), Elder Road, Waterloo Road and Nile Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:148.9,z:-150.9,headingDeg:154},
   through:pts([[271.5,400.2],[148.8,421.0],[30.1,130.0],[-224.3,-336.3],[26.9,-346.6],[138.9,-173.8]]),
-  shifts:[{from:p(182.2,-83.8),to:p(188.4,-59.6),left:.5}],
+  shifts:[{from:p(184.3,-76.1),to:p(190.6,-51.9),left:.55}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'waterloo-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(WATERLOO_CROSSING_PEDESTRIAN)},
@@ -61,14 +61,14 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Pulling up on the left',
       where:'Elder Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(156.6,-138.0),
-      starts:[{actor:'cyclist',at:p(156.6,-138.0),delay:0}],
-      endAt:p(188.4,-59.6),
+      instructAt:p(156.6,-138),
+      starts:[{actor:'cyclist',at:p(156.6,-138),delay:0}],
+      endAt:p(190.6,-51.9),
       selfCancel:false,
-      quiet:[{x:188,z:-60,radius:36}],
+      quiet:[{x:190,z:-52,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(182.2,-83.8)},frame:{yaw:-15,pitch:28},state:'On Elder Road.'},
-        stopped:{pause:{kind:'stop',at:p(188.4,-59.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(184.3,-76.1)},frame:{yaw:-15,pitch:28},state:'On Elder Road.'},
+        stopped:{pause:{kind:'stop',at:p(190.6,-51.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -117,14 +117,14 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Moving off',
       where:'Elder Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(188.4,-59.6),
-      starts:[{actor:'cyclist',at:p(156.6,-138.0),delay:0}],
-      endAt:p(194.3,-25.1),
-      quiet:[{x:188,z:-60,radius:42}],
+      instructAt:p(190.6,-51.9),
+      starts:[{actor:'cyclist',at:p(156.6,-138),delay:0}],
+      endAt:p(195.4,-17.2),
+      quiet:[{x:190,z:-52,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(188.4,-59.6)},when:{actor:'cyclist',at:p(182.2,-76.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(190.6,-51.9)},when:{actor:'cyclist',at:p(184.2,-68.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(188.4,-59.6)},when:{actor:'cyclist',at:p(194.2,-24.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(190.6,-51.9)},when:{actor:'cyclist',at:p(195.3,-16.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

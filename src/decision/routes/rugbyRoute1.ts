@@ -41,7 +41,7 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Rugby: Addison Road and Bilton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-36,z:41.1,headingDeg:307},
   through:pts([[-60,-140],[250,-255],[340,0],[195,400],[500,555],[850,340],[985,50],[800,-180],[500,-290],[300,-262],[140,-150],[0,60]]),
-  shifts:[{from:p(228.1,365.1),to:p(216.5,389.4),left:.5}],
+  shifts:[{from:p(221.6,378.6),to:p(210.5,403.1),left:.55}],
   actors:[
     {id:'somers-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SOMERS_PEDESTRIAN)},
     {id:'addison-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ADDISON_CAR)},
@@ -220,12 +220,12 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(246.1,323.8),
       starts:[{actor:'cyclist',at:p(246.1,323.8),delay:0}],
-      endAt:p(216.9,389.6),
+      endAt:p(210.5,403.1),
       selfCancel:false,
-      quiet:[{x:217,z:390,radius:36}],
+      quiet:[{x:211,z:404,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(228.1,365.1)},frame:{yaw:-15,pitch:28},state:'On Addison Road.'},
-        stopped:{pause:{kind:'stop',at:p(216.9,389.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(221.6,378.6)},frame:{yaw:-15,pitch:28},state:'On Addison Road.'},
+        stopped:{pause:{kind:'stop',at:p(210.5,403.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -274,15 +274,15 @@ export const RUGBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Addison Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(216.9,389.6),
+      instructAt:p(210.5,403.1),
       starts:[{actor:'cyclist',at:p(246.1,323.8),delay:0}],
-      endAt:p(202.2,419.1),
-      quietUntil:p(183.6,456.8),
-      quiet:[{x:217,z:390,radius:42}],
+      endAt:p(195.6,432.6),
+      quietUntil:p(177,470.3),
+      quiet:[{x:211,z:404,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(216.9,389.6)},when:{actor:'cyclist',at:p(225.8,369.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(210.5,403.1)},when:{actor:'cyclist',at:p(219.3,382.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(216.9,389.6)},when:{actor:'cyclist',at:p(201.5,420.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(210.5,403.1)},when:{actor:'cyclist',at:p(194.9,434.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

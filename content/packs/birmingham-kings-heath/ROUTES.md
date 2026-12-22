@@ -46,7 +46,8 @@ traced roads meet.
 
 `ROUTES=birmingham-kings-heath-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
-Fixed on the way (in the route): the pull-up moved into the gap between the cars parked on Stotfold Road; the car's
+Fixed on the way (in the route): the pull-up moved into the gap between the cars parked on Stotfold Road, pulled
+right in to the kerb, with the direction given 43 m before it; the car's
 way held 0.35 m to the right on the corner from Stotfold Road into Henlow Road (the lane path put a wheel on the
 pavement), with a quiet circle there until the car is round (traffic pattern 4 had a car turning into Stotfold Road);
 a quiet circle on the approach to the Alcester Road South crossing (pattern 14 had traffic queued there); the blue car
