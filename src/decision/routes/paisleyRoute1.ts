@@ -71,8 +71,7 @@ export const PAISLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Behind the car down Hillhead Drive, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'linwood-car',name:'black car',colour:'#1f2328',speed:10,path:pts(LINWOOD_CAR)},
-    // (At the road's speed down Griffin Avenue: slower, the car following it on the way caught it up.)
-    {id:'griffin-car',name:'blue car',colour:'#2563eb',speed:13,path:pts(GRIFFIN_CAR)},
+    {id:'griffin-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(GRIFFIN_CAR)},
     {id:'pegasus-car',name:'white van',colour:'#e5e7eb',speed:10,path:pts(PEGASUS_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)}
   ],
