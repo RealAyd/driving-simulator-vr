@@ -47,7 +47,7 @@ lanes. No challenge is on the way back.
 ### Checker
 
 `node tools/centres/check_route.mjs tunbridge-wells-1`: 3.1 km; **53%** on likely roads (Upper Grosvenor Road 1012 m,
-Goods Station Road 346 m, Grosvenor Road 256 m); 2 of 8 at known junctions; spacing met (closest 301 m, the pull-up
+Goods Station Road 346 m, Grosvenor Road 256 m); 2 of 8 at known junctions; spacing met (closest 302 m, the pull-up
 and move-off pair aside). All rules met.
 
 ### Drive
@@ -58,7 +58,12 @@ and move-off pair aside). All rules met.
 Fixed on the way (in the route): the pull-up moved along Norman Road twice (cars parked at the kerb; then, with Skip
 ahead, the car was put down at the Stanley Road corner, where a background car squeezed past it); the cyclist's way
 ended at the bottom of Norman Road (a background car following it round the corner touched it); the car met at the
-mini-roundabout sent on along Mount Ephraim, across the learner's way. After review: the pull-up on Norman Road moved
-25 m on, past the parked car beyond Beech Street, to 0.3 m from the kerb and over 10 m clear of both junctions (its
-back had been by the mouth of Beech Street, 1.8 m out); and a quiet circle where Chilston Road, Woodbury Park Road and
-Park Road meet (in traffic pattern 4 a car squeezed past the learner there).
+mini-roundabout sent on along Mount Ephraim, across the learner's way.
+
+After review: the pull-up on Norman Road moved 41 m on, past Beech Street, to 0.4 m from the kerb and over 10 m clear of
+both junctions (its back had been by the mouth of Beech Street, 1.8 m out), on a stretch no car is parked on in the
+app; the instruction at the Meadow Road lights comes 16 m later, to keep 300 m between them; quiet circles on Norman
+Road, Woodbury Park Road and at the Chilston Road junction, where background cars met the learner between parked cars.
+
+The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
+at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.

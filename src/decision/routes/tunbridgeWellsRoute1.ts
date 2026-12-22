@@ -71,19 +71,7 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "z": 256
   }
  ],
- "shifts": [
-  {
-   "from": {
-    "x": 164.9,
-    "z": 162.7
-   },
-   "to": {
-    "x": 164.3,
-    "z": 164.6
-   },
-   "left": 1.6
-  }
- ],
+ "shifts": [{"from": {"x": 159.2, "z": 180.4}, "to": {"x": 160.3, "z": 175.5}, "left": 1.72}],
  "actors": [
     {"id":"upper-grosvenor-pedestrian","name":"pedestrian","colour":"#7c3aed","speed":1.3,"kind":"pedestrian","path":pts(UPPER_GROSVENOR_PEDESTRIAN)},
     {"id":"quarry-zebra-pedestrian","name":"pedestrian","colour":"#b45309","speed":1.3,"kind":"pedestrian","waits":true,"path":pts(QUARRY_ZEBRA_PEDESTRIAN)},
@@ -829,22 +817,27 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
     {
      "actor": "cyclist",
      "at": {
-      "x": 202.2,
-      "z": 57.1
+      "x": 188.4,
+      "z": 92.5
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 166.2,
-    "z": 164
+    "x": 161.1,
+    "z": 178.5
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": 166,
-     "z": 164,
-     "radius": 30
+     "x": 200,
+     "z": 62,
+     "radius": 16
+    },
+    {
+     "x": 161,
+     "z": 178,
+     "radius": 16
     }
    ],
    "place": {
@@ -852,8 +845,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 173.1,
-       "z": 138
+       "x": 168.3,
+       "z": 152.9
       }
      },
      "frame": {
@@ -866,8 +859,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 166.2,
-       "z": 164
+       "x": 161.1,
+       "z": 178.5
       }
      },
      "frame": {
@@ -1095,28 +1088,28 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "where": "Norman Road, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": 166.2,
-    "z": 164
+    "x": 161.1,
+    "z": 178.5
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 202.2,
-      "z": 57.1
+      "x": 188.4,
+      "z": 92.5
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 158.4,
-    "z": 183.5
+    "x": 155.4,
+    "z": 191.2
    },
    "quiet": [
     {
-     "x": 166,
-     "z": 164,
-     "radius": 34
+     "x": 161,
+     "z": 178,
+     "radius": 16
     }
    ],
    "place": {
@@ -1124,15 +1117,15 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 166.2,
-       "z": 164
+       "x": 161.1,
+       "z": 178.5
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 169.7,
-       "z": 145.3
+       "x": 163.5,
+       "z": 161.8
       }
      },
      "frame": {
@@ -1145,15 +1138,15 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 166.2,
-       "z": 164
+       "x": 161.1,
+       "z": 178.5
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 158.8,
-       "z": 178.4
+       "x": 154.7,
+       "z": 189.3
       }
      },
      "frame": {
@@ -1371,8 +1364,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "where": "Goods Station Road, the lights at Meadow Road",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": -42,
-    "z": 305.9
+    "x": -54.4,
+    "z": 315.9
    },
    "starts": [],
    "lights": {
@@ -1642,7 +1635,21 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
     "x": -305.5,
     "z": 111.4
    },
+   "quietUntil": {
+    "x": -168,
+    "z": -132
+   },
    "quiet": [
+    {
+     "x": -316,
+     "z": -66,
+     "radius": 16
+    },
+    {
+     "x": -213,
+     "z": -98,
+     "radius": 18
+    },
     {
      "x": -305,
      "z": 153,
