@@ -40,7 +40,7 @@ traced roads meet; Rotary Way at Eller Lane (6) and Eller Lane at Carleton Road 
 reading*: the source names roads, not junctions).
 
 **Challenge positions** (lat, lon): 1 53.955465, -2.019922; 2 and 3 53.952486, -2.019254; 4 53.947732, -2.015114; 5
-53.937749, -2.013019; 6 53.950624, -2.031347; 7 53.952357, -2.025989; 8 53.954785, -2.024783.
+53.937749, -2.013019; 6 53.950624, -2.031347; 7 53.952357, -2.025989; 8 53.954786, -2.024782.
 
 ### Checker
 

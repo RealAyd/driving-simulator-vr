@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Quay Road, the crossing just ahead.'}},
   'hilderthorpe-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(625.5,-232.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Road. They are red.'}},
-  'enterprise-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(76.8,-28.5)},when:{actor:'enterprise-car',at:p(53.1,-1.3)},frame:{yaw:-10,pitch:30,shift:-4},
+  'enterprise-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(77.6,-27.6)},when:{actor:'enterprise-car',at:p(52.7,-0.8)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Bessingby Way to turn right into Enterprise Way.'}}
 };
 
@@ -47,7 +47,7 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Bridlington, Bessingby Way and Quay Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-32.9,z:-11.7,headingDeg:70},
   through:pts([[150,-130],[300,-420],[450,-655],[800,-500],[800,-402],[636,-330],[420,-177],[150,-130],[20,-29]]),
-  shifts:[{from:p(298.1,-545.8),to:p(295.3,-559.5),left:0.5},{from:p(78.6,-31.1),to:p(74.6,-25.5),left:0.35}],
+  shifts:[{from:p(298.1,-545.8),to:p(295.3,-559.5),left:0.5},{from:p(79.3,-30.6),to:p(75.5,-24.9),left:0.35}],
   actors:[
     {id:'bessingby-ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BESSINGBY_RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -470,15 +470,15 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Bessingby Way, right into Enterprise Way',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(115.1,-78.4),
-      starts:[{actor:'enterprise-car',at:p(115.1,-78.4),delay:0}],
-      endAt:p(36.6,-33.9),
-      quiet:[{x:76,z:-27,radius:20},{x:94,z:-51,radius:14}],
+      instructAt:p(114.9,-78.2),
+      starts:[{actor:'enterprise-car',at:p(114.9,-78.2),delay:0}],
+      endAt:p(37.3,-34.2),
+      quiet:[{x:77,z:-26,radius:20},{x:94,z:-50,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(97.1,-54.4)},frame:{yaw:0,pitch:20},state:'On Bessingby Way.'},
-        centre:{pause:{kind:'stop',at:p(76.8,-28.5)},when:{actor:'enterprise-car',at:p(53.1,-1.3)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(96.9,-54.2)},frame:{yaw:0,pitch:20},state:'On Bessingby Way.'},
+        centre:{pause:{kind:'stop',at:p(77.6,-27.6)},when:{actor:'enterprise-car',at:p(52.7,-0.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Enterprise Way.'},
-        clear:{pause:{kind:'stop',at:p(76.8,-28.5)},when:{actor:'enterprise-car',at:p(88.6,-47.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(77.6,-27.6)},when:{actor:'enterprise-car',at:p(88.2,-46.6)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

@@ -5,6 +5,8 @@ import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {drivingView,prepareRoundabouts} from '../../src/world/roundabouts';
 import {roundMinis} from '../../src/world/miniRoundabout';
+import {centralReservations} from '../../src/world/dualCarriageway';
+import {kerbClear} from '../../src/decision/kerbClear';
 import {surfaceAt} from '../../src/world/roadGeometry';
 import {startRoads,decisionPath,junctionDiscs,ringWays,routeBlocks,routeParking,streetFurniture} from '../../src/decision/plan';
 import {layoutSignage} from '../../src/world/signage';
@@ -23,13 +25,14 @@ const DT=1/60;
 
 /** A route's scene as the app has it: its roads (roundabouts prepared), the cars parked at its kerbs and those the
  * route parks. */
-export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1){
+export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1,clear=true){
   // (The app's own cars (main.ts): how long each is decides where the parked ones stand.)
   useVehicleSet('traffic');
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   place.blocks.push(...routeBlocks(route));
-  prepareRoundabouts(place);
+  prepareRoundabouts(place);centralReservations(place);
+  if(clear)place.kerbClear=kerbClear(route.scene);
   // (As the app has them: parked cars, and the fixed things the car must not touch.)
   const layout=layoutStreetscape(place)??layoutTownscape(place);
   const colliders=[...place.blocks,...(layout?.colliders??[]),...layoutSignage(place,layout).colliders];
@@ -87,6 +90,7 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     waveOn:id=>background?.waveOn(id),
     retire:id=>{background?.retire(id);retired.push(id)},
     signals:()=>lights.stops,
+    canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     holdLights:(at,aspect)=>lights.hold(at,aspect),
     setSignal:s=>signals.push(s),say:t=>said.push(t),freeze:on=>{frozen=on},
     paused:p=>{

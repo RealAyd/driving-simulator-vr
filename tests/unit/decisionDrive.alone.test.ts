@@ -22,6 +22,8 @@ const ROUTES=DECISION_ROUTES.filter(r=>wanted.includes(r.id));
     for(let i=1;i<route.challenges.length;i++){
       const c=route.challenges[i]!,r=await drive({},i,0,undefined,route);
       if(!r.result||r.pauses.length!==c.stages.length)wrong.push(`${c.id}: ${r.pauses.length} of ${c.stages.length} pauses`);
+      // (Touching anything fixed, the app's car stops there and never moves off.)
+      for(const h of r.fixedHits)wrong.push(`${c.id}: touches ${h}`);
       for(const p of r.pauses){
         const w=p.at.place.when;
         if(!w||p.at.challenge.passed)continue;

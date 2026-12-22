@@ -339,7 +339,7 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-952.1,-374.1),
       starts:[{actor:'eller-lane-ring-car',at:p(-952.1,-374.1),delay:0}],
-      endAt:p(-1002.6,-473.4),
+      endAt:p(-1002.8,-473.7),
       quiet:[{x:-1018,z:-433,radius:18},{x:-1015,z:-465,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-984.1,-405.4)},frame:{yaw:0,pitch:22},state:'On Rotary Way, the roundabout ahead.'},
@@ -460,14 +460,14 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Carleton Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-568.0,-809.8),
-      starts:[{actor:'carleton-pedestrian',at:p(-568.0,-809.8),delay:0}],
-      endAt:p(-562.0,-931.7),
+      instructAt:p(-568.1,-810.0),
+      starts:[{actor:'carleton-pedestrian',at:p(-568.1,-810.0),delay:0}],
+      endAt:p(-561.9,-931.9),
       quiet:[{x:-575,z:-889,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-572.8,-829.3)},when:{actor:'carleton-pedestrian',at:p(-581.4,-889.3)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-572.8,-829.4)},when:{actor:'carleton-pedestrian',at:p(-581.4,-889.6)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Carleton Road.'},
-        held:{pause:{kind:'stop',at:p(-577.0,-869.0)},when:{actor:'carleton-pedestrian',at:p(-569.4,-888.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-577.0,-869.1)},when:{actor:'carleton-pedestrian',at:p(-569.4,-888.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
