@@ -61,7 +61,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the service way.
   through:pts([[-470.8,4.1],[-475.7,60.3],[-609.7,48.2],[-542.2,-170.3],[-235.2,-412.2],[268.5,-229.4],[625,-104],[600,-118],[455,-140],[355,24],[-100,388],[-323.9,277.6],[-437.1,145.9],[-474,60.3],[-528,19]]),
   // Pulled in to the kerb on Griffin Lane (no side roads along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(324.0,80.0),to:p(312.7,98.8),left:.5}],
+  shifts:[{from:p(324.0,80.0),to:p(312.7,98.8),left:.5},{from:p(-486.8,-8.1),to:p(-493.6,-11.9),left:-.5}],
   actors:[
     {id:'smeaton-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(SMEATON_CAR)},
     {id:'rabans-cyclist',name:'cyclist',colour:'#f97316',speed:5.5,kind:'cyclist',path:pts(RABANS_CYCLIST)},
