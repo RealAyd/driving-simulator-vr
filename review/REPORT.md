@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-55 routes, 878 rows (one per challenge stage): **OK 759, Minor 87, Wrong 32**. Read-only: no route, scene or engine code was changed.
-55 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 32 are particular to a route.
+56 routes, 894 rows (one per challenge stage): **OK 772, Minor 90, Wrong 32**. Read-only: no route, scene or engine code was changed.
+56 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 34 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -85,7 +85,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-84-91` | bishops-stortford-1 | no | 14 | 1 | 1 |
 | `claude/build-rows-76-83` | bradford-thornbury-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-76-83` | bridgend-1 | yes | 15 | 1 | 0 |
-| **Total** | 55 routes | | 759 | 87 | 32 |
+| `claude/build-rows-76-83` | greenford-horsenden-lane-1 | yes | 13 | 3 | 0 |
+| **Total** | 56 routes | | 772 | 90 | 32 |
 
 ## Every Wrong item
 
@@ -176,3 +177,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **airdrie-1**, high-street-lights/approach (src/decision/routes/airdrieRoute1.ts:462): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **darlington-1**, yarm-pull-up/approach (src/decision/routes/darlingtonRoute1.ts:125): "Pull up on the left" is said while the car is still on the Salters Lane roundabout. Say it after the exit.
 - **glasgow-shieldhall-1**, shieldhall-lights/approach (src/decision/routes/glasgowShieldhallRoute1.ts:355): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.9 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
+- **greenford-horsenden-lane-1**, whitton-crossing/approach (src/decision/routes/greenfordHorsendenLaneRoute1.ts:253): Answer right, but the scene has only the signal stop lines here and no crossing on the road, so the pedestrian walks where no crossing is drawn.
+- **greenford-horsenden-lane-1**, horsenden-pull-up/approach (src/decision/routes/greenfordHorsendenLaneRoute1.ts:382): Stops 0.7 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
