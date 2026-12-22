@@ -1,0 +1,205 @@
+{
+ "centre": "Telford",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.71969,
+  "lon": -2.46515
+ },
+ "address_checked": "2026-12-22",
+ "address": "Telford Driving Test Centre, 35 Hortonwood, Telford TF1 7FR",
+ "address_note": "Settled on Hortonwood 35. DVSA's position (content/centres/test-centres.json, TF1 7FR, 5,663 tests) is on the north side of Hortonwood 35; routepov.com gives 35 Horton Wood, TF1 7FR, and all 29 of its recorded traces use Hortonwood 35 and Hortonwood 30. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/telford (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/telford",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Hortonwood 30",
+    "Hortonwood 35",
+    "Queensway",
+    "New Trench Road",
+    "Trench Lock",
+    "Crow Brook Roundabout",
+    "Hortonwood 37",
+    "Hadley Park Roundabout"
+   ],
+   "note": "29 GPS traces of real tests. Roads used most: Hortonwood 30 29 of 29, Hortonwood 35 29 of 29, Queensway 25 of 29, New Trench Road 20 of 29, Trench Lock 20 of 29, Crow Brook Roundabout 18 of 29, Hortonwood 37 17 of 29, Hadley Park Roundabout 16 of 29."
+  }
+ ],
+ "places": [
+  {
+   "name": "Hortonwood 30",
+   "kind": "road",
+   "map": {
+    "lat": 52.718352,
+    "lon": -2.463319
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 29 traces."
+  },
+  {
+   "name": "Hortonwood 35",
+   "kind": "road",
+   "map": {
+    "lat": 52.718918,
+    "lon": -2.46569
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 29 traces."
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 52.71207,
+    "lon": -2.470944
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "New Trench Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.713001,
+    "lon": -2.464112
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Trench Lock",
+   "kind": "road",
+   "map": {
+    "lat": 52.709328,
+    "lon": -2.469204
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crow Brook Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 52.720034,
+    "lon": -2.457837
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hortonwood 37",
+   "kind": "road",
+   "map": {
+    "lat": 52.718368,
+    "lon": -2.457242
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hadley Park Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 52.7171,
+    "lon": -2.475191
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Crow Brook Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.720087,
+    "lon": -2.45798
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on 18 of 29 traces."
+  },
+  {
+   "name": "Hadley Park Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.717046,
+    "lon": -2.474683
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on 16 of 29 traces."
+  },
+  {
+   "name": "Trench Lock lights (New Trench Road)",
+   "kind": "lights",
+   "map": {
+    "lat": 52.710996,
+    "lon": -2.469743
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where New Trench Road meets Trench Lock, both on 20 of 29 traces."
+  },
+  {
+   "name": "Hortonwood 35 at Hortonwood 30",
+   "kind": "junction",
+   "map": {
+    "lat": 52.717901,
+    "lon": -2.465674
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Orchard Farm Roundabout on Hortonwood 30",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.717766,
+    "lon": -2.470354
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Hortonwood 30, on all 29 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads in the scene from one source (routepov.com's 29 recorded traces) and 5 junctions on them (our reading). Nothing confirmed."
+}

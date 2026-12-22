@@ -1854,5 +1854,25 @@
    "park-green-lights",
    "green-right"
   ]
+ },
+ "telford-1": {
+  "share": 0.97,
+  "known": 5,
+  "challenges": [
+   "hortonwood-30-left",
+   "crow-brook-roundabout",
+   "trench-lock-lights",
+   "hadley-park-roundabout",
+   "orchard-farm-roundabout"
+  ]
+ },
+ "rotherham-1": {
+  "share": 0.82,
+  "known": 3,
+  "challenges": [
+   "car-hill-roundabout-left",
+   "car-hill-roundabout-right",
+   "mangham-way-right"
+  ]
  }
 }

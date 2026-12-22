@@ -1,0 +1,169 @@
+{
+ "centre": "Rotherham",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.44222,
+  "lon": -1.35813
+ },
+ "address_checked": "2026-12-22",
+ "address": "Rotherham Driving Test Centre, Mangham Way, off Mangham Road, Rotherham S61 4RL",
+ "address_note": "Settled on Mangham Way. DVSA's position (content/centres/test-centres.json, S61 4RL, 5,817 tests) is on Mangham Way; routepov.com gives Mangham Way, off Mangham Road, S61 4RL, and all 20 of its recorded traces use Mangham Way and Mangham Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/rotherham (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/rotherham",
+   "published": "routes last updated 10 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Mangham Road",
+    "Mangham Way",
+    "Taylors Lane",
+    "Centenary Way",
+    "College Road Roundabout",
+    "Greasbrough Road",
+    "Greasbrough Street",
+    "Car Hill"
+   ],
+   "note": "20 GPS traces of real tests. Roads used most: Mangham Road 20 of 20, Mangham Way 20 of 20, Taylors Lane 17 of 20, Centenary Way 15 of 20, College Road Roundabout 15 of 20, Greasbrough Road 13 of 20, Greasbrough Street 13 of 20, Car Hill 10 of 20."
+  }
+ ],
+ "places": [
+  {
+   "name": "Mangham Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.443826,
+    "lon": -1.355503
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 20 traces."
+  },
+  {
+   "name": "Mangham Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.443826,
+    "lon": -1.355503
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 20 traces."
+  },
+  {
+   "name": "Centenary Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.433182,
+    "lon": -1.361362
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "College Road Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 53.432916,
+    "lon": -1.363375
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greasbrough Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.442023,
+    "lon": -1.36133
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Greasbrough Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.442023,
+    "lon": -1.36133
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Car Hill",
+   "kind": "road",
+   "map": {
+    "lat": 53.444918,
+    "lon": -1.362515
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Car Hill roundabout (Mangham Road, Greasbrough Road, Car Hill)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.442125,
+    "lon": -1.361495
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Mangham Way at Mangham Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.443162,
+    "lon": -1.358262
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: both roads are on all 20 traces."
+  },
+  {
+   "name": "Greasbrough Road and Greasbrough Street fork",
+   "kind": "junction",
+   "map": {
+    "lat": 53.437476,
+    "lon": -1.360373
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Taylors Lane"
+ ],
+ "summary": "Likely: 7 roads in the scene from one source (routepov.com's 20 recorded traces) and 3 junctions on them (our reading). Nothing confirmed."
+}
