@@ -1,6 +1,6 @@
 # Oxford (Cowley) decision route
 
-**Evidence weak**: 54% of the length is on traced roads (under 60%), from one source of 8 traces. **Not listed**: the drive checks are 4 of 6 (below).
+**Evidence weak**: 54% of the length is on traced roads (under 60%), from one source of 8 traces. **Not listed**: the drive checks are 5 of 6 (below).
 
 One "Decisions only" practice route (the build-all order, 22 December 2026, row 95) from the Oxford (Cowley) test
 centre, James Wolfe Road, Cowley, Oxford OX4 2PY (checked on gov.uk's Find a driving test centre, 22 December 2026).
@@ -49,10 +49,9 @@ the pull-up and move-off pair aside); the review checks pass. All rules met.
 
 ### Drive
 
-`ROUTES=oxford-cowley-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **4 of 6**: the
-rules, the planned way, the right answers and traffic pattern 4 pass. Pattern 14 fails: a background bus on the
-mini-roundabout touches the scripted car coming round it (the quiet circles there did not keep it out). The Skip ahead
-run fails: with Peat Moors kept quiet until the car is through (a narrow street where pattern 14 had the car and an
+`ROUTES=oxford-cowley-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **5 of 6**: the
+rules, the planned way, the right answers and both traffic patterns pass (pattern 14 since the blue car goes on round
+the mini-roundabout past the learner). The Skip ahead run fails: with Peat Moors kept quiet until the car is through (a narrow street where pattern 14 had the car and an
 oncoming car stand face to face for 68 s), no stretch between challenges is long enough for Skip ahead to be offered,
 and the test expects one. **Not listed.**
 

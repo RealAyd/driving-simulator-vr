@@ -47,9 +47,8 @@ for) pass.
 
 ### Drive
 
-`ROUTES=blyth-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **4 of 6** on the last
-run (the rules, the planned way, the right answers and traffic pattern 4 pass). Pattern 14: a background car is inside
-the quiet circle of the Bridge Street lights when the scene stops. Skip ahead run: a background car backing for the
+`ROUTES=blyth-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **5 of 6** on the last
+run (the rules, the planned way, the right answers and both traffic patterns pass). Skip ahead run: a background car backing for the
 learner's car on Princess Louise Road comes within 0.1 m of it. Earlier runs failed elsewhere (a car standing nose to
 nose with the learner's at Broadway Circle's Princess Louise Road arm), so the traffic on this loop is not yet
 reliable. **Not listed.**
