@@ -126,7 +126,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 118 | Hamilton | 0 | 0 | 5608 | |
 | 119 | Irvine | 0 | 0 | 5306 | |
 | 120 | Chorley | 0 | 0 | 5257 | |
-| 121 | Heckmondwike | 0 | 0 | 5232 | |
+| 121 | Heckmondwike | 0 | 0 | 5232 | built: route 1 (`heckmondwike-1`), drive 6 of 6 (evidence weak: 52% on traced roads, 9 traces) |
 | 122 | Kirkcaldy | 0 | 0 | 5209 | |
 | 123 | Letchworth | 0 | 0 | 5032 | |
 | 124 | Halifax | 0 | 0 | 4959 | |

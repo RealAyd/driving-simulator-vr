@@ -1723,5 +1723,14 @@
    "cheetham-hill-lights",
    "waterloo-pedestrian"
   ]
+ },
+ "heckmondwike-1": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "cawley-right",
+   "church-lane-left",
+   "market-place-lights"
+  ]
  }
 }
