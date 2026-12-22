@@ -1,0 +1,180 @@
+{
+ "centre": "Lichfield",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.68153,
+  "lon": -1.83498
+ },
+ "address_checked": "2026-12-21",
+ "address": "Lichfield Driving Test Centre, Lower Sandford Street, Lichfield WS13 6RB",
+ "address_note": "Settled on Lower Sandford Street. DVSA's position (content/centres/test-centres.json, 8,490 tests) is on Lower Sandford Street; OpenStreetMap maps the DVSA building there (way 299700640, WS13 6RB); routepov.com gives Lower Sandford Street, WS13 6RB, and every one of its 14 traces uses the street. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/lichfield (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/lichfield",
+   "published": "undated (routes last updated 17 August 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Lower Sandford Street",
+    "Swan Road",
+    "The Friary",
+    "St John Street",
+    "Western By-Pass",
+    "Friary Road",
+    "Falkland Road",
+    "Station Road"
+   ],
+   "note": "14 GPS traces of real tests, 5.7 to 9.6 miles. Roads used most: Lower Sandford Street, Swan Road and The Friary 14 of 14, St John Street and Western By-Pass 12, Friary Road 11, Falkland Road and Station Road 10."
+  }
+ ],
+ "places": [
+  {
+   "name": "Lower Sandford Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.681963,
+    "lon": -1.834704,
+    "osm": "way/23108942"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 14 of 14 traces."
+  },
+  {
+   "name": "Swan Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.682461,
+    "lon": -1.832752,
+    "osm": "way/8003227"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 14."
+  },
+  {
+   "name": "The Friary",
+   "kind": "road",
+   "map": {
+    "lat": 52.678019,
+    "lon": -1.833302,
+    "osm": "way/4250648"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The inner ring road; on 14 of 14."
+  },
+  {
+   "name": "St John Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.68106,
+    "lon": -1.828115,
+    "osm": "way/36854951"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 14."
+  },
+  {
+   "name": "Western By-Pass",
+   "kind": "road",
+   "map": {
+    "lat": 52.680547,
+    "lon": -1.836667,
+    "osm": "way/133633997"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 14."
+  },
+  {
+   "name": "Friary Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.67783,
+    "lon": -1.833659,
+    "osm": "way/11342179"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 14."
+  },
+  {
+   "name": "Falkland Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.669618,
+    "lon": -1.834838,
+    "osm": "way/1167895749"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 14; south of the loop built."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.681127,
+    "lon": -1.824372,
+    "osm": "way/37190065"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 14; east of the loop built."
+  },
+  {
+   "name": "Lower Sandford Street at Walsall Road, by the Western By-Pass",
+   "kind": "junction",
+   "map": {
+    "lat": 52.680533,
+    "lon": -1.835911
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where the centre's road meets the by-pass end of Walsall Road, 30 m from the by-pass: two traced roads meet here."
+  },
+  {
+   "name": "The Friary at Swan Road (roundabout)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.681239,
+    "lon": -1.830834
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Two roads on every trace meet here."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source: 8 likely roads, 2 likely junctions (where traced roads meet). The inner ring (The Friary, St John Street, Western By-Pass) gives one loop at about three quarters on traced roads; a second route would need the longer roads south (Falkland Road) or east (Station Road)."
+}
