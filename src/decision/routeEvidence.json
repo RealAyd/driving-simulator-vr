@@ -1724,6 +1724,15 @@
    "waterloo-pedestrian"
   ]
  },
+ "winchester-1": {
+  "share": 0.74,
+  "known": 3,
+  "challenges": [
+   "centre-right",
+   "st-cross-lights",
+   "romsey-mini"
+  ]
+ },
  "steeton-1": {
   "share": 0.8,
   "known": 3,
