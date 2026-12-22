@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-85 routes, 1358 rows (one per challenge stage): **OK 1178, Minor 133, Wrong 47**. Read-only: no route, scene or engine code was changed.
-85 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
+86 routes, 1374 rows (one per challenge stage): **OK 1192, Minor 134, Wrong 48**. Read-only: no route, scene or engine code was changed.
+86 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -115,7 +115,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-52-53` | lichfield-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-44-51` | blackburn-with-darwen-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-44-51` | southampton-maybush-1 | yes | 12 | 1 | 3 |
-| **Total** | 85 routes | | 1178 | 133 | 47 |
+| `claude/build-rows-44-51` | coventry-1 | no | 14 | 1 | 1 |
+| **Total** | 86 routes | | 1192 | 134 | 48 |
 
 ## Every Wrong item
 
@@ -166,6 +167,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **southampton-maybush-1**, upper-brownhill-pull-up/approach (src/decision/routes/southamptonMaybushRoute1.ts:172): Stops 6.1 m short of the middle of Gemini Close (left), 1 m from its mouth to the front of the car: inside HC 243's 10 m and across the view out of it.
 - **southampton-maybush-1**, lords-hill-centre-roundabout/approach (src/decision/routes/southamptonMaybushRoute1.ts:279): The instruction names the wrong roundabout: "take the first exit" is said as the car reaches the Andromeda Road roundabout, where it takes the second exit; the first exit asked about is at the next one, 80 m on. Move the instruction past the first roundabout.
 - **southampton-maybush-1**, romsey-crossing/approach (src/decision/routes/southamptonMaybushRoute1.ts:405): "Wait at the line", but the car stops 4.4 m over the stop line with its nose on the crossing where the pedestrian is walking. EXAMINER-RULES section 2: over the stop line is a fault. Move the stop back about 7 m.
+- **coventry-1**, bayton-north-right/approach (src/decision/routes/coventryRoute1.ts:385): The blue car is not coming: when the scene stops it is 52 m away on the left, driving away up Bayton Road, already past. The learner is told to wait for it "coming from the right, close" and going is dangerous. Set its point on the right, before the junction.
 
 ## Evidence share
 
