@@ -60,7 +60,7 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-242,230],[-100,275],[385,455],[560.8,229.6],[564.8,-193.4],[478.5,-435],[223.1,-208.8],[-313,-16.4],[-320,175],[-243,235],[-275,247]]),
   // Kept wide of the kerb turning left at the mini-roundabout into Raeburn Avenue (the lane path cut the corner over the
   // pavement); pulled in to the kerb on Raeburn Avenue, short of the Elgar Avenue crossroads (room for the cyclist to pass).
-  shifts:[{from:p(487,450.8),to:p(506.3,446.2),left:.4},{from:p(507.7,442.9),to:p(512.4,423.8),left:-.6},{from:p(581.1,177.2),to:p(587.1,136.2),left:.5}],
+  shifts:[{from:p(487,450.8),to:p(506.3,446.2),left:.4},{from:p(511.2,433.2),to:p(512.4,423.8),left:-.6},{from:p(581.1,177.2),to:p(587.1,136.2),left:.5}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the signal crossing by Red Lion Road, from the pavement on the left across to the far one.
