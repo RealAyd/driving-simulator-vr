@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-43 routes, 686 rows (one per challenge stage): **OK 592, Minor 70, Wrong 24**. Read-only: no route, scene or engine code was changed.
-43 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
+44 routes, 702 rows (one per challenge stage): **OK 606, Minor 71, Wrong 25**. Read-only: no route, scene or engine code was changed.
+44 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -73,7 +73,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-100-107` | dundee-1 | no | 14 | 2 | 0 |
 | `claude/build-rows-100-107` | loughton-london-1 | no | 14 | 1 | 1 |
 | `claude/build-rows-92-99` | southall-london-1 | yes | 14 | 1 | 1 |
-| **Total** | 43 routes | | 592 | 70 | 24 |
+| `claude/build-rows-92-99` | stoke-on-trent-cobridge-1 | yes | 14 | 1 | 1 |
+| **Total** | 44 routes | | 606 | 71 | 25 |
 
 ## Every Wrong item
 
@@ -101,6 +102,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **yeovil-1**, thorne-roundabout/approach (src/decision/routes/yeovilRoute1.ts:232): Not ahead: Thorne Lane is to the right (116 deg turn, 234 deg round), past Higher Eastern Hill. "Second exit" is right, but the answer is no signal and a right signal is marked serious. HC 186: signal right.
 - **loughton-london-1**, traps-mini/approach (src/decision/routes/loughtonLondonRoute1.ts:425): Not ahead: from Border's Lane the road ahead is Alderton Hill (first exit); Traps Hill is to the right (61 deg turn, 216 deg round). "Follow the road ahead", no signal and "there is no road to the right here" are wrong. Say turn right, or second exit; signal right (HC 186).
 - **southall-london-1**, allenby-pull-up/approach (src/decision/routes/southallLondonRoute1.ts:60): Stops 10.1 m short of the middle of Braund Avenue (right), 5 m from the front of the car to its mouth: inside HC 243's 10 m.
+- **stoke-on-trent-cobridge-1**, elder-pull-up/approach (src/decision/routes/stokeOnTrentCobridgeRoute1.ts:59): Stops 11.4 m past the middle of Elm Street (right), 6 m from its mouth to the back of the car: inside HC 243's 10 m.
 
 ## Evidence share
 
