@@ -126,4 +126,19 @@ describe('the learner car boxed in by several background cars',()=>{
     expect(waved).toContain('stuck');
     expect(retired).toEqual(['stuck']);
   },120_000);
+
+  it('puts no road user down on a background car at its point',async()=>{
+    const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
+    let cars=[{id:'a',x:10,z:.2,heading:Math.PI/2,speed:1.8}];
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>cars}) as unknown as {clearAt(p:Vec2[],at:number):boolean};
+    const way=[{x:0,z:0},{x:40,z:0}];
+    expect(runner.clearAt(way,10)).toBe(false);
+    cars=[{...cars[0]!,x:13}];
+    expect(runner.clearAt(way,10)).toBe(false);
+    // (Gone on ahead of it, or by in the next lane: clear.)
+    cars=[{...cars[0]!,x:16}];
+    expect(runner.clearAt(way,10)).toBe(true);
+    cars=[{...cars[0]!,x:10,z:3.4}];
+    expect(runner.clearAt(way,10)).toBe(true);
+  },120_000);
 });
