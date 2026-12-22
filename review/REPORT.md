@@ -43,42 +43,42 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 | east-kilbride-1 | 15 | 3 | 2 | 6 passed (6) |
 | greenock-1 | 14 | 7 | 1 | 6 passed (6) |
 | bolton-manchester-1 | 15 | 1 | 0 | 6 passed (6) |
-| bredbury-manchester-1 | 15 | 1 | 0 | 1 passed | 5 skipped (6) |
-| bredbury-manchester-2 | 12 | 3 | 1 | 1 passed | 5 skipped (6) |
-| bristol-avonmouth-1 | 14 | 2 | 0 | 1 passed | 5 skipped (6) |
-| bristol-avonmouth-2 | 14 | 2 | 0 | 1 passed | 5 skipped (6) |
-| burgess-hill-1 | 15 | 2 | 1 | 1 passed | 5 skipped (6) |
-| chingford-london-1 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
-| clacton-on-sea-1 | 17 | 3 | 2 | 1 passed | 5 skipped (6) |
-| clacton-on-sea-2 | 19 | 2 | 1 | 1 passed | 5 skipped (6) |
-| glasgow-anniesland-1 | 16 | 4 | 1 | 1 passed | 5 skipped (6) |
-| goodmayes-london-1 | 14 | 3 | 1 | 1 passed | 5 skipped (6) |
-| guildford-1 | 16 | 3 | 1 | 1 passed | 5 skipped (6) |
-| horsforth-1 | 18 | 2 | 0 | 1 passed | 5 skipped (6) |
-| leicester-cannock-street-1 | 18 | 3 | 0 | 1 passed | 5 skipped (6) |
-| pinner-london-1 | 18 | 2 | 2 | 1 passed | 5 skipped (6) |
-| swindon-1 | 20 | 2 | 0 | 1 passed | 5 skipped (6) |
-| warwick-wedgenock-house-1 | 16 | 4 | 1 | 1 passed | 5 skipped (6) |
-| bodmin-3 | 18 | 1 | 0 | 1 passed | 5 skipped (6) |
-| bodmin-4 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
-| derby-alvaston-3 | 17 | 4 | 0 | 1 passed | 5 skipped (6) |
-| glasgow-baillieston-2 | 18 | 1 | 0 | 1 passed | 5 skipped (6) |
-| pembroke-dock-3 | 23 | 1 | 0 | 1 passed | 5 skipped (6) |
-| pembroke-dock-4 | 21 | 1 | 1 | 1 passed | 5 skipped (6) |
-| stevenage-2 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
-| tolworth-london-3 | - | - | - | 1 passed | 5 skipped (6) (scenarios: reviewer 1) |
-| tolworth-london-4 | - | - | - | 1 passed | 5 skipped (6) (scenarios: reviewer 1) |
-| west-wickham-london-3 | 18 | 3 | 1 | 1 passed | 5 skipped (6) |
-| west-wickham-london-4 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
-| burton-on-trent-2 | 18 | 2 | 0 | 1 passed | 5 skipped (6) |
-| burton-on-trent-3 | 18 | 3 | 0 | 1 passed | 5 skipped (6) |
-| aylesbury-3 | 13 | 3 | 0 | 1 passed | 5 skipped (6) |
-| aylesbury-4 | 10 | 6 | 0 | 1 passed | 5 skipped (6) |
-| belvedere-london-3 | 10 | 5 | 1 | 1 passed | 5 skipped (6) |
-| belvedere-london-4 | 13 | 3 | 0 | 1 passed | 5 skipped (6) |
-| bletchley-3 | 12 | 4 | 0 | 1 passed | 5 skipped (6) |
-| bletchley-4 | 11 | 4 | 1 | 1 passed | 5 skipped (6) |
-| pontefract-2 | 13 | 1 | 1 | 1 passed | 5 skipped (6) |
+| bredbury-manchester-1 | 15 | 1 | 0 | 6 passed (6) |
+| bredbury-manchester-2 | 12 | 3 | 1 | 6 passed (6) |
+| bristol-avonmouth-1 | 14 | 2 | 0 | 6 passed (6) |
+| bristol-avonmouth-2 | 14 | 2 | 0 | 6 passed (6) |
+| burgess-hill-1 | 15 | 2 | 1 | 6 passed (6) |
+| chingford-london-1 | 18 | 2 | 1 | 6 passed (6) |
+| clacton-on-sea-1 | 17 | 3 | 2 | 6 passed (6) |
+| clacton-on-sea-2 | 19 | 2 | 1 | 5 passed (6) |
+| glasgow-anniesland-1 | 16 | 4 | 1 | 6 passed (6) |
+| goodmayes-london-1 | 14 | 3 | 1 | 6 passed (6) |
+| guildford-1 | 16 | 3 | 1 | 6 passed (6) |
+| horsforth-1 | 18 | 2 | 0 | 6 passed (6) |
+| leicester-cannock-street-1 | 18 | 3 | 0 | 6 passed (6) |
+| pinner-london-1 | 18 | 2 | 2 | 6 passed (6) |
+| swindon-1 | 20 | 2 | 0 | 6 passed (6) |
+| warwick-wedgenock-house-1 | 16 | 4 | 1 | 6 passed (6) |
+| bodmin-3 | 18 | 1 | 0 | 6 passed (6) |
+| bodmin-4 | 18 | 2 | 1 | 6 passed (6) |
+| derby-alvaston-3 | 17 | 4 | 0 | 6 passed (6) |
+| glasgow-baillieston-2 | 18 | 1 | 0 | 6 passed (6) |
+| pembroke-dock-3 | 23 | 1 | 0 | 6 passed (6) |
+| pembroke-dock-4 | 21 | 1 | 1 | 6 passed (6) |
+| stevenage-2 | 18 | 2 | 1 | 6 passed (6) |
+| tolworth-london-3 | - | - | - | 6 passed (6) (scenarios: reviewer 1) |
+| tolworth-london-4 | - | - | - | 6 passed (6) (scenarios: reviewer 1) |
+| west-wickham-london-3 | 18 | 3 | 1 | 6 passed (6) |
+| west-wickham-london-4 | 18 | 2 | 1 | 6 passed (6) |
+| burton-on-trent-2 | 18 | 2 | 0 | 6 passed (6) |
+| burton-on-trent-3 | 18 | 3 | 0 | 6 passed (6) |
+| aylesbury-3 | 13 | 3 | 0 | 6 passed (6) |
+| aylesbury-4 | 10 | 6 | 0 | 6 passed (6) |
+| belvedere-london-3 | 10 | 5 | 1 | 6 passed (6) |
+| belvedere-london-4 | 13 | 3 | 0 | 6 passed (6) |
+| bletchley-3 | 12 | 4 | 0 | 6 passed (6) |
+| bletchley-4 | 11 | 4 | 1 | 6 passed (6) |
+| pontefract-2 | 13 | 1 | 1 | 6 passed (6) |
 | **Total** | 799 | 123 | 30 | |
 
 ## Every Wrong item
@@ -116,39 +116,4 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 
 ## Drive check failures
 
-- bredbury-manchester-1: 1 passed | 5 skipped (6) (log review/drives/bredbury-manchester-1.log)
-- bredbury-manchester-2: 1 passed | 5 skipped (6) (log review/drives/bredbury-manchester-2.log)
-- bristol-avonmouth-1: 1 passed | 5 skipped (6) (log review/drives/bristol-avonmouth-1.log)
-- bristol-avonmouth-2: 1 passed | 5 skipped (6) (log review/drives/bristol-avonmouth-2.log)
-- burgess-hill-1: 1 passed | 5 skipped (6) (log review/drives/burgess-hill-1.log)
-- chingford-london-1: 1 passed | 5 skipped (6) (log review/drives/chingford-london-1.log)
-- clacton-on-sea-1: 1 passed | 5 skipped (6) (log review/drives/clacton-on-sea-1.log)
-- clacton-on-sea-2: 1 passed | 5 skipped (6) (log review/drives/clacton-on-sea-2.log)
-- glasgow-anniesland-1: 1 passed | 5 skipped (6) (log review/drives/glasgow-anniesland-1.log)
-- goodmayes-london-1: 1 passed | 5 skipped (6) (log review/drives/goodmayes-london-1.log)
-- guildford-1: 1 passed | 5 skipped (6) (log review/drives/guildford-1.log)
-- horsforth-1: 1 passed | 5 skipped (6) (log review/drives/horsforth-1.log)
-- leicester-cannock-street-1: 1 passed | 5 skipped (6) (log review/drives/leicester-cannock-street-1.log)
-- pinner-london-1: 1 passed | 5 skipped (6) (log review/drives/pinner-london-1.log)
-- swindon-1: 1 passed | 5 skipped (6) (log review/drives/swindon-1.log)
-- warwick-wedgenock-house-1: 1 passed | 5 skipped (6) (log review/drives/warwick-wedgenock-house-1.log)
-- bodmin-3: 1 passed | 5 skipped (6) (log review/drives/bodmin-3.log)
-- bodmin-4: 1 passed | 5 skipped (6) (log review/drives/bodmin-4.log)
-- derby-alvaston-3: 1 passed | 5 skipped (6) (log review/drives/derby-alvaston-3.log)
-- glasgow-baillieston-2: 1 passed | 5 skipped (6) (log review/drives/glasgow-baillieston-2.log)
-- pembroke-dock-3: 1 passed | 5 skipped (6) (log review/drives/pembroke-dock-3.log)
-- pembroke-dock-4: 1 passed | 5 skipped (6) (log review/drives/pembroke-dock-4.log)
-- stevenage-2: 1 passed | 5 skipped (6) (log review/drives/stevenage-2.log)
-- tolworth-london-3: 1 passed | 5 skipped (6) (log review/drives/tolworth-london-3.log)
-- tolworth-london-4: 1 passed | 5 skipped (6) (log review/drives/tolworth-london-4.log)
-- west-wickham-london-3: 1 passed | 5 skipped (6) (log review/drives/west-wickham-london-3.log)
-- west-wickham-london-4: 1 passed | 5 skipped (6) (log review/drives/west-wickham-london-4.log)
-- burton-on-trent-2: 1 passed | 5 skipped (6) (log review/drives/burton-on-trent-2.log)
-- burton-on-trent-3: 1 passed | 5 skipped (6) (log review/drives/burton-on-trent-3.log)
-- aylesbury-3: 1 passed | 5 skipped (6) (log review/drives/aylesbury-3.log)
-- aylesbury-4: 1 passed | 5 skipped (6) (log review/drives/aylesbury-4.log)
-- belvedere-london-3: 1 passed | 5 skipped (6) (log review/drives/belvedere-london-3.log)
-- belvedere-london-4: 1 passed | 5 skipped (6) (log review/drives/belvedere-london-4.log)
-- bletchley-3: 1 passed | 5 skipped (6) (log review/drives/bletchley-3.log)
-- bletchley-4: 1 passed | 5 skipped (6) (log review/drives/bletchley-4.log)
-- pontefract-2: 1 passed | 5 skipped (6) (log review/drives/pontefract-2.log)
+- clacton-on-sea-2: 5 passed (6). "with background traffic (pattern 4)" fails, reproduced when re-run alone: traffic-0 at (-209,-591) inside the coppins-mini quiet circles when the scene stops (tests/unit/decisionDrive.centre.test.ts:102). Logs review/drives/clacton-on-sea-2.c4.log, .c4.rerun.log

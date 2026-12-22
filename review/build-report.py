@@ -6,9 +6,9 @@ order=open(f'{R}/routes-order.txt').read().split()
 def drive(rid):
     f=f'{R}/drives/{rid}.log'
     if not os.path.exists(f'{R}/drives/{rid}.done'): return 'running' if os.path.exists(f) else 'pending'
-    t=open(f).read(); m=re.search(r'Tests\s+(.*)',t)
+    t=open(f).read(); ms=re.findall(r'Tests\s+(.*)',t); m=ms[-1] if ms else None
     if 'No test files found' in t or not m: return 'no tests ran'
-    return m.group(1).strip()
+    return m.strip()
 secs={}
 for f in sorted(glob.glob(f'{R}/centres/*.md')):
     for s in re.split(r'(?m)^(?=## )',open(f).read()):
