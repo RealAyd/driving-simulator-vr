@@ -1438,6 +1438,14 @@
    "bond-end-mini"
   ]
  },
+ "knaresborough-3": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "car-park-clear",
+   "york-road-lights"
+  ]
+ },
  "norris-green-liverpool-1": {
   "share": 0.8,
   "known": 6,

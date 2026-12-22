@@ -72,3 +72,46 @@ round it at the kerb, pedestrians on straight lines across the crossings.
 
 Played in the app and every paused picture checked (camera angles are first choices), the centre's yard confirmed on site,
 then staging and the owner's drive.
+
+## Routes 3 and 4 (22 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: two more routes, each different from every route at the centre.
+
+- **Evidence first.** routepov.com's page is unchanged (eleven tests, the same eight roads); fskdriving.co.uk has no page
+  (404); the instructor's clips are still titles only. One new source: an instructor's guide (Fantoni Driving School, June
+  2025) names the roundabouts round St James's Retail Park, the town centre and High Street, and Waterside. A page that
+  lists most of the town's roads is a preview of paid routes: not used. So no source we may use names the roads across
+  between the tests' main roads, and both routes keep more than half their length on the named ones.
+- **Where they go.** Route 1 takes the bypass north and York Road west; route 2 the town centre. Route 3 takes Manse
+  Lane, York Road west, King James Road and the Aspin estate back to Wetherby Road (4.4 km, 55%, 2 of 8). Route 4 turns
+  right at the York Road lights, goes east to the Swallowtail Way estate and back by the A59 roundabout, Arnold Kellett
+  Way south and Grimbald Crag Way (5.7 km, 72%, 4 of 8 by the checker). Ruled out: a loop by Chain Lane to the north-east
+  (the estates do not join on the map), anything coming back east along York Road through the Wetherby Road lights (no
+  stop line there in the scene) and a southern loop by Calcutt and Thistle Hill (8 km, under half on named roads).
+- **Scenes.** One download, 4 km square (6 x 6 tiles, the centre's fixes applied), no new map fixes:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py wide.osm 54.004 -1.452 2000 6 --patches content/packs/knaresborough/osm-patches.json
+  node tools/scenes/build_scene.mjs knaresborough-route-3 "Knaresborough" 54.0025 -1.4540 820 wide.osm 54.00098,-1.44361 54.0011,-1.443921 620665306
+  node tools/scenes/build_scene.mjs knaresborough-route-4 "Knaresborough" 54.0038 -1.4432 900 wide.osm 54.00098,-1.44361 54.0011,-1.443921 620665306
+  ```
+
+- **Line and road users** as routes 1 and 2: the way planned through points and probed (stop lines, crossings,
+  roundabouts, side roads on each side, parked cars, and the car's corners against the carriageway); each car on a lane
+  path planned on the scene's roads and cut to length; the car and the cyclist passing the pull-ups on the car's own line
+  eased 2.4 m and 2 m out; the pedestrian on a straight line over the zebra. Two challenges have no road user: the right
+  answer is to go.
+- **Tuning.**
+
+| Found | Fix |
+|---|---|
+| Route 3, the first drive: the van out of Chain Lane stood at its own stop line for good while the lights were held for the car, and the drive never went on | A road user crossing at held lights comes by a way with no stop line: a van turning right off York Road's east-going side (route 3), a car along it (route 4) |
+| Route 4: the planner would not plan a way west along Grayling Grove to the mini-roundabout | The blue car's path made by hand: the road's middle, 1.6 m to its own side |
+| Route 4: "then take the next road on the left" in the mini-roundabout's direction failed the checker (it counts the roads before the mini-roundabout) | "the first road on the left": Goldfinch Street is the only one after the mini-roundabout |
+| Route 4: the car's corner over the kerb on the bend of Brimstone Drive at Copper Close (the probe) | The way moved 0.8 m off the kerb there |
+| Route 3, traffic pattern 4: a bus waiting at the mouth of Aspin Park Drive stood where the car swings round the sharp left turn into it, touching distance away | The mouth kept clear from the move-off until the car is on Aspin Park Drive (`quietUntil`) |
+| Route 4, the parked-cars check: the blue car's path into Cardinal Way ran past a car parked along it | The path ends short of that car |
+
+- **Voice.** Three directions have no recorded clip yet (spoken by the device until recorded): "At the traffic lights, go
+  straight ahead, please." and "At the traffic lights, turn left, then at the mini-roundabout, take the first exit,
+  please." (route 3), and "At the mini-roundabout, turn right, then take the first road on the left, please." (route 4).

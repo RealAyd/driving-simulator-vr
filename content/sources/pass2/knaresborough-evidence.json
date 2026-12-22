@@ -15,7 +15,8 @@
   "\"Knaresborough driving test centre St James Business Park test route roads roundabout tips\"",
   "\"Knaresborough driving test reddit OR forum test centre roundabout passed failed\"",
   "YouTube search: \"knaresborough driving test route\", \"knaresborough test centre mock test\", \"Knaresborough DTC\"",
-  "the owner's standard (11 December 2026): routepov.com/centres/knaresborough, fskdriving.co.uk/test-routes/knaresborough"
+  "the owner's standard (11 December 2026): routepov.com/centres/knaresborough, fskdriving.co.uk/test-routes/knaresborough",
+  "routes 3 and 4 (22 December 2026): routepov.com/centres/knaresborough and fskdriving.co.uk/test-routes/knaresborough read again; \"Knaresborough driving test routes\", \"Knaresborough driving test centre routes roads\", \"Knaresborough test route video\", \"Knaresborough driving test tips roundabouts\", \"Knaresborough driving test fail\""
  ],
  "sources": [
   {
@@ -41,7 +42,7 @@
    "read_on": "2026-12-11",
    "first_hand": true,
    "before_centre_moved": false,
-   "note": "Eleven GPS traces recorded on real tests from the current address (9.4 to 24 miles each), all starting and finishing at the centre. Its count of the roads the traces use: Grimbald Crag Way 11 of 11, Wetherby Road 11, York Place 10, York Road 10, Forest Lane Head 9, Harrogate Road 9, High Street 9, Knaresborough Road 8. Only the centre page was read: the site's robots file disallows /routes/, so the single traces were not opened.",
+   "note": "Eleven GPS traces recorded on real tests from the current address (9.4 to 24 miles each), all starting and finishing at the centre. Its count of the roads the traces use: Grimbald Crag Way 11 of 11, Wetherby Road 11, York Place 10, York Road 10, Forest Lane Head 9, Harrogate Road 9, High Street 9, Knaresborough Road 8. Only the centre page was read: the site's robots file disallows /routes/, so the single traces were not opened. Read again on 22 December 2026: unchanged (eleven traces, the same eight roads and counts, last updated 27 January 2025; the page lists no other roads).",
    "names": [
     "Grimbald Crag Way",
     "Wetherby Road",
@@ -62,7 +63,7 @@
    "read_on": "2026-12-11",
    "first_hand": true,
    "before_centre_moved": false,
-   "note": "Titles and search-result descriptions only (YouTube answers this machine's watch-page requests with 429, so descriptions, chapters and footage could not be read). Clips titled 'Knaresborough DTC: Wetherby Road/York Road junction', 'Double mini-roundabouts', 'Rudding Lane', 'Farnham', 'Queens Parade (Harrogate)', 'Fairways estate', 'Park Grove (One-Way/No Entry)', 'Level Crossings', 'One-Way Systems', 'Joining 60mph roads', 'Knaresborough Roundabouts' (the bigger roundabouts round the test area), and independent drives 'York A59', 'Goldsborough' and 'Other Routes' (from the test centre, following the signs for other routes). About eight years old; no move of the centre since is known (gov.uk and s1 give the same address), so they are used for roads, not for how tests leave.",
+   "note": "Titles and search-result descriptions only (YouTube answers this machine's watch-page requests with 429, so descriptions, chapters and footage could not be read). Clips titled 'Knaresborough DTC: Wetherby Road/York Road junction', 'Double mini-roundabouts', 'Rudding Lane', 'Farnham', 'Queens Parade (Harrogate)', 'Fairways estate', 'Park Grove (One-Way/No Entry)', 'Level Crossings', 'One-Way Systems', 'Joining 60mph roads', 'Knaresborough Roundabouts' (the bigger roundabouts round the test area), and independent drives 'York A59', 'Goldsborough' and 'Other Routes' (from the test centre, following the signs for other routes). About eight years old; no move of the centre since is known (gov.uk and s1 give the same address), so they are used for roads, not for how tests leave. Read again on 22 December 2026 as the playlist 'Knaresborough Problem Areas' (15 clips, 25 November 2018): the same titles; the clips themselves still could not be watched.",
    "names": [
     "Wetherby Road/York Road junction",
     "double mini-roundabouts",
@@ -133,6 +134,25 @@
     "A59 roundabouts",
     "A1(M)"
    ]
+  },
+  {
+   "id": "s7",
+   "kind": "instructor-page",
+   "author": "Fantoni Driving School (Dan Fantoni)",
+   "url": "https://fantonidrivingschool.co.uk/a-quick-guide-to-the-knaresborough-driving-test-routes/",
+   "published": "2025-06-21",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "note": "'A quick guide to the Knaresborough driving test routes', read in full. Names areas, not routes: the roundabouts around St James's Retail Park, 'including those around McDonald's' (on the map, McDonald's is beside the Grimbald Crag Road roundabout on Grimbald Crag Way, 150 m from the A658 roundabout); Knaresborough town centre and the High Street; villages such as Goldsborough and Scotton; gradients and restricted space around Waterside. Says DVSA does not publish its routes.",
+   "names": [
+    "St James's Retail Park roundabouts",
+    "the roundabouts around McDonald's",
+    "town centre and High Street",
+    "Goldsborough",
+    "Scotton",
+    "Waterside"
+   ]
   }
  ],
  "not_used": [
@@ -179,6 +199,26 @@
   {
    "url": "https://totaldrive.co.uk/driving-schools/driving-instructors-knaresborough/",
    "why": "instructor directory, no roads"
+  },
+  {
+   "url": "https://drivingtestexpert.com/test-centres/knaresborough/",
+   "why": "preview of paid routes (an app that sells routes): never used, though it lists roads"
+  },
+  {
+   "url": "https://drivebot.co.uk/test-centres/knaresborough",
+   "why": "a booking site's page with no author or date that contradicts itself (two unit numbers): not reliable enough to name roads"
+  },
+  {
+   "url": "https://lpodacademy.co.uk/intensive-driving-courses/knaresborough/",
+   "why": "gives a wrong address for the centre; names only 'the roundabouts near Bond End' and the A59"
+  },
+  {
+   "url": "https://examroutes.co.uk/27231/knaresborough-driving-test-2026-complete-route-guide/",
+   "why": "refuses automated reading (403); two more pages on the site the same"
+  },
+  {
+   "url": "https://fasttrackdrivinglessons.co.uk/driving-test-centres/knaresborough",
+   "why": "no roads named"
   }
  ],
  "places": [
@@ -249,10 +289,11 @@
     "osm": "way/223561095"
    },
    "sources": [
-    "s1"
+    "s1",
+    "s7"
    ],
-   "confidence": "likely",
-   "note": "The A59 through the town centre from the York Place lights north-west to the Bond End mini-roundabouts. s1: 9 of 11 tests."
+   "confidence": "confirmed",
+   "note": "The A59 through the town centre from the York Place lights north-west to the Bond End mini-roundabouts. s1: 9 of 11 tests. s7 names the town centre and the High Street."
   },
   {
    "name": "Harrogate Road",
@@ -391,6 +432,20 @@
    ],
    "confidence": "likely",
    "note": "Where Arnold Kellett Way (A658) meets York Road (A59), east of the town. Our reading of s2's 'Knaresborough Roundabouts' (the bigger roundabouts round the test area) and s6's A59 roundabouts: neither names this one."
+  },
+  {
+   "name": "St James Retail Park roundabouts",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.998928,
+    "lon": -1.444398,
+    "osm": "way/61420894"
+   },
+   "sources": [
+    "s7"
+   ],
+   "confidence": "likely",
+   "note": "The Grimbald Crag Road roundabout on Grimbald Crag Way, beside McDonald's, at the way in to St James Retail Park and the business park. s7 names the roundabouts around the retail park, 'including those around McDonald's'; the A658 roundabout 150 m south-east is the other one there. Placed at the Grimbald Crag Road roundabout."
   }
  ],
  "unmatched": [
@@ -403,5 +458,5 @@
   "Goldsborough (s2): a village about 4 km east on the A59, beyond reach",
   "A1(M) (s6): about 5 km east, beyond reach"
  ],
- "summary": "2 confirmed roads (Wetherby Road, York Road) and 9 likely roads (5 within reach), 0 confirmed and 4 likely junctions (the Wetherby Road and York Road lights, the Bond End mini-roundabouts, the way out of the test centre car park, the A59 and A658 roundabout). Two routes meeting the overlap rule look possible: one west through the town (Grimbald Crag Way, Wetherby Road, York Road, York Place, High Street), one east by Arnold Kellett Way and York Road back to Wetherby Road."
+ "summary": "3 confirmed roads (Wetherby Road, York Road, High Street) and 8 likely roads (4 within reach), 0 confirmed and 5 likely junctions (the Wetherby Road and York Road lights, the Bond End mini-roundabouts, the way out of the test centre car park, the A59 and A658 roundabout, the St James Retail Park roundabouts). Two routes meeting the overlap rule look possible: one west through the town (Grimbald Crag Way, Wetherby Road, York Road, York Place, High Street), one east by Arnold Kellett Way and York Road back to Wetherby Road. Routes 3 and 4 (22 December 2026): a second pass found one more usable source (s7) and no source for Manse Lane, King James Road, the Aspin estate, Farfield Avenue or the Swallowtail Way estate; a page that names many of those roads is a preview of paid routes and was not used."
 }
