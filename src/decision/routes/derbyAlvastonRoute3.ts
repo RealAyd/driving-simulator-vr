@@ -88,7 +88,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The way out, Belmore Way to the right, where the cyclist comes from, and to the left, where they go.
       quiet:[{x:-875.4,z:-1017.6,radius:16},{x:-853.4,z:-993.6,radius:22},{x:-828.4,z:-957.6,radius:24},{x:-889.4,z:-1047.6,radius:24}],
       place:{
-        line:{pause:{kind:'stop',at:p(-877.9,-1015.9)},when:{actor:'cyclist',at:p(-855.6,-994.9)},frame:{yaw:-60,pitch:32},
+        line:{pause:{kind:'stop',at:p(-877.9,-1015.9)},when:{actor:'cyclist',at:p(-852,-989.6)},frame:{yaw:-60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Belmore Way.'},
         clear:{pause:{kind:'stop',at:p(-877.9,-1015.9)},when:{actor:'cyclist',at:p(-890.3,-1048)},frame:{yaw:-20,pitch:32},
           state:'Still at the edge of Belmore Way.'}
