@@ -109,7 +109,8 @@ the car held up on its path.
 
 Listed cases of steps 1 to 4 on 450fcf8: running. durham-2 was 5 of 6 (pattern 4 stood 47.9 s at St John's Road: a car
 turning right and the learner car each waited for the other). A car that has waited 5 s to turn right now goes when what
-faces it stands still too. NOT YET CONFIRMED by a full drive; 450fcf8 is the last commit with Paisley 1 checked.
+faces it stands still too (323d3b3): durham-2 pattern 4 passes. Paisley 1 and all of durham-2 to run again on it.
+Also passing on 450fcf8: aberdeen-south-cove-2 pattern 4, chichester-2 pattern 4.
 
 ### Still to do
 
