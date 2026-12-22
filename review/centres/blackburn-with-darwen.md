@@ -19,7 +19,7 @@ Drive checks: run by the builder, not repeated here.
 | 12 | earcroft-pull-up / stopped | OK | Park, then cancel the signal. |
 | 13 | earcroft-move-off / check | OK | All-round look; the cyclist comes past from behind on the right, so waiting is right. |
 | 14 | earcroft-move-off / clear | Minor | `fresh-blind-spot` is `serious` with the cyclist gone and nothing else coming; DL25 would normally mark a driving fault (minor). Same in every route (one shared rule). |
-| 15 | commercial-return-pedestrian / approach | Wrong | The instruction is wrong for the junction: "Follow the road ahead" is said 14 m before a roundabout where the car turns right by the third exit (129 deg). Say the exit, or give the instruction after the roundabout. The pedestrian decision is right. (src/decision/routes/blackburnWithDarwenRoute1.ts:51) |
+| 15 | commercial-return-pedestrian / approach | Wrong | The instruction is wrong for the junction: "Follow the road ahead" is said 14 m before a roundabout where the car turns right by the third exit (129 deg). Say the exit, or give the instruction after the roundabout. The pedestrian decision is right. (src/decision/routes/blackburnWithDarwenRoute1.ts:433) |
 | 16 | commercial-return-pedestrian / held | OK | Goes once the pedestrian is across. |
 Route vs evidence: OK. 76% on traced roads by the checker; ROUTES.md and routeEvidence.json say the same.
 Counts: OK 14, Minor 1, Wrong 1

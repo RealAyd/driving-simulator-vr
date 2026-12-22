@@ -7,7 +7,7 @@ Drive checks: run by the builder, not repeated here.
 |---|---|---|---|
 | 1 | sotherby-left / approach | OK | Direction and road names match the scene; black car from the right on Sotherby Road, about 1.4 s away: wait. |
 | 2 | sotherby-left / clear | OK | Looks right and left again, then goes. |
-| 3 | telford-pedestrian / approach | Minor | "Follow the road ahead" is the last thing said before Telford Road ends, where the car turns left into South Bank Road. Answer right. (src/decision/routes/middlesbroughRoute1.ts:47) |
+| 3 | telford-pedestrian / approach | Minor | "Follow the road ahead" is the last thing said before Telford Road ends, where the car turns left into South Bank Road. Answer right. (src/decision/routes/middlesbroughRoute1.ts:119) |
 | 4 | telford-pedestrian / held | OK | Goes once the pedestrian is across. |
 | 5 | south-bank-pedestrian / approach | OK | Pedestrian steps off the kerb about 45 m ahead on South Bank Road; mirror, slow and stop. |
 | 6 | south-bank-pedestrian / held | OK | Goes once the pedestrian is across. |

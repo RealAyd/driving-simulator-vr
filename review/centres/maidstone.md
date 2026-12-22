@@ -15,7 +15,7 @@ Drive checks: run by the builder, not repeated here.
 | 8 | loose-move-off / clear | Minor | `fresh-blind-spot` is `serious` with the cyclist gone and nothing else coming; DL25 would normally mark a driving fault (minor). Same in every route (one shared rule). |
 | 9 | sheals-pedestrian / approach | OK | Pedestrian steps off the kerb about 45 m ahead on Sheals Crescent; mirror, slow and stop. |
 | 10 | sheals-pedestrian / held | OK | Goes once the pedestrian is across. |
-| 11 | tovil-pedestrian / approach | Minor | "Follow the road ahead" is said at the very point the scene stops, and Old Tovil Road ends 79 m on, where the car turns right into Loose Road with nothing said. (src/decision/routes/maidstoneRoute1.ts:53) |
+| 11 | tovil-pedestrian / approach | Minor | "Follow the road ahead" is said at the very point the scene stops, and Old Tovil Road ends 79 m on, where the car turns right into Loose Road with nothing said. (src/decision/routes/maidstoneRoute1.ts:337) |
 | 12 | tovil-pedestrian / held | OK | Goes once the pedestrian is across. |
 | 13 | armstrong-lights-right / approach | OK | Stop line on Loose Road matches the scene; direction and road name right; red, stop. |
 | 14 | armstrong-lights-right / clear | OK | Green and clear: check, then go. |
