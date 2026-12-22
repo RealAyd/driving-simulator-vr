@@ -42,13 +42,13 @@ Each build session takes the next block of rows given to it and marks each row b
 | 34 | Lee On The Solent | 0 | 0 | 10409 | |
 | 35 | Gosforth | 0 | 0 | 10234 | |
 | 36 | Sale (Manchester) | 0 | 0 | 9977 | |
-| 37 | Rochdale (Manchester) | 0 | 0 | 9790 | |
-| 38 | Barnet (London) | 0 | 0 | 9720 | |
-| 39 | Poole | 0 | 0 | 9639 | |
-| 40 | Birmingham (Shirley) | 0 | 0 | 9582 | |
-| 41 | Ashfield | 0 | 0 | 9507 | |
-| 42 | Sheffield (Handsworth) | 0 | 0 | 9283 | |
-| 43 | Slough (London) | 0 | 0 | 9181 | |
+| 37 | Rochdale (Manchester) | 0 | 0 | 9790 | built: route 1 (`rochdale-manchester-1`), drive 6 of 6 (second attempt: Kingsway north and Milnrow Road) |
+| 38 | Barnet (London) | 0 | 0 | 9720 | built: route 1 (`barnet-london-1`), drive 6 of 6 |
+| 39 | Poole | 0 | 0 | 9639 | blocked: the estate is boxed in by the A3049 Dorset Way (grade-separated) and the signalled Fleetsbridge Roundabout; the loop the planner can drive (Hatch Pond Road, Waterloo Road, Fleetsbridge, back by the Nuffield Road slip) is 2.4 km, too short for eight challenges 300 m apart, and the planner cannot go round Fleetsbridge from Fleets Lane or Wimborne Road to the Nuffield Road slip, nor enter the Adastral Road interchange (content/packs/poole/ROUTES.md) |
+| 40 | Birmingham (Shirley) | 0 | 0 | 9582 | unlisted: route 1 built (`birmingham-shirley-1`), drive 2 of 6: roundabout lane path (the car's planned way round the teardrop turning loop on Marshall Lake Road at Cranmore Road puts a wheel on its island) (content/packs/birmingham-shirley/ROUTES.md) |
+| 41 | Ashfield | 0 | 0 | 9507 | blocked: the current site (Sherwood House, off Coxmoor Road) sits by the signalled A38 Sherwood Way junction, which the planner cannot take from the A38 into Coxmoor Road; the loops it can drive (Coxmoor Road, Hamilton Road) are about 2.5 km, it cannot go round the Hamilton Road roundabout, and the most traced roads (Lammas, Priestsic, Alfreton, Sutton Roads) are 1.5 to 2.5 km west; drivingtesttips.biz lists are for the former Downing Street site (content/packs/ashfield/ROUTES.md) |
+| 42 | Sheffield (Handsworth) | 0 | 0 | 9283 | built: route 1 (`sheffield-handsworth-1`), drive 6 of 6 |
+| 43 | Slough (London) | 0 | 0 | 9181 | blocked: the loop the planner can drive from Waterside Drive (Station Road, Alderbury Road, Barton Road, Talbot Avenue, Langley Road) is 2.2 km, room for six challenges 300 m apart; it cannot come back north through the one-way pieces of the Langley Road and High Street junction, and Alderbury Road West does not reach St Mary's Road; drivingtesttips.biz lists are for the former Grays Place site (content/packs/slough-london/ROUTES.md) |
 | 44 | Coventry | 0 | 0 | 9102 | |
 | 45 | Sunderland | 0 | 0 | 9084 | |
 | 46 | Southampton (Maybush) | 0 | 0 | 8954 | |

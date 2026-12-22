@@ -1,0 +1,123 @@
+{
+ "centre": "Slough (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.50851,
+  "lon": -0.54587
+ },
+ "address_checked": "2026-12-21",
+ "address": "Slough Driving Test Centre, 12 Waterside Drive, Langley, Slough SL3 6EZ",
+ "address_note": "Settled on Waterside Drive, Langley: DVSA's position (content/centres/test-centres.json, SL3 6EZ) and routepov.com's address agree. drivingtesttips.biz's route lists start and end at Grays Place in Slough town centre: an older site, so they count only for roads further out. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/slough (2026-12-21)",
+  "drivingtesttips.biz Slough driving test routes (2026-12-21)"
+ ],
+ "not_used": [
+  "payhip route pack (paid)",
+  "intensivelessons.co.uk (template)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/slough",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Station Road",
+    "Waterside Drive",
+    "High Street",
+    "Uxbridge Road",
+    "Langley Road",
+    "Wellington Street",
+    "London Road",
+    "Sussex Place"
+   ],
+   "note": "32 GPS traces of real tests. Roads used most: Station Road and Waterside Drive 32 of 32, High Street 26, Uxbridge Road 24, Langley Road 22, Wellington Street 21, London Road 19, Sussex Place 18."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Slough test routes 1 to 4)",
+   "url": "https://www.drivingtesttips.biz/slough-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Grays Place",
+    "Stoke Road",
+    "William Street",
+    "Wellington Street",
+    "Uxbridge Road",
+    "Bath Road",
+    "Stoke Poges Lane",
+    "Farnham Road"
+   ],
+   "note": "Route lists from the former Grays Place site in the town centre: roads further out only."
+  }
+ ],
+ "places": [
+  {
+   "name": "Waterside Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.508875,
+    "lon": -0.545829
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 32 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.50734,
+    "lon": -0.54299
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Langley's Station Road; on all 32 traces."
+  },
+  {
+   "name": "Langley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.504,
+    "lon": -0.547
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.5015,
+    "lon": -0.5428
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Langley High Street."
+  }
+ ],
+ "unmatched": [
+  "Wellington Street (Slough town centre, outside the square; named by both sources)",
+  "Uxbridge Road (outside the square; named by both sources)",
+  "London Road",
+  "Sussex Place"
+ ],
+ "summary": "Likely: Waterside Drive, Station Road, Langley Road and High Street (Langley) from routepov.com's traces (one source from the current site). Wellington Street and Uxbridge Road, named by both sources, are 2 to 3 km west in Slough, not matched here."
+}

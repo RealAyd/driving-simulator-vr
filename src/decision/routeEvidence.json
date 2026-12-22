@@ -1444,5 +1444,45 @@
    "old-coach-left",
    "bosfield-place-turn"
   ]
+ },
+ "barnet-london-1": {
+  "share": 0.99,
+  "known": 5,
+  "challenges": [
+   "station-road-lights",
+   "potters-lane-right",
+   "meadway-lights",
+   "underhill-crossing",
+   "raydean-right"
+  ]
+ },
+ "birmingham-shirley-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "stratford-roundabout",
+   "longmore-lights",
+   "union-roundabout"
+  ]
+ },
+ "sheffield-handsworth-1": {
+  "share": 0.69,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "market-street-left",
+   "orgreave-right"
+  ]
+ },
+ "rochdale-manchester-1": {
+  "share": 0.89,
+  "known": 4,
+  "challenges": [
+   "kingsway-lights",
+   "milnrow-lights",
+   "channing-left",
+   "vavasour-mini"
+  ]
  }
 }

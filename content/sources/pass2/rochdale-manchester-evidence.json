@@ -1,0 +1,201 @@
+{
+ "centre": "Rochdale (Manchester)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.60992,
+  "lon": -2.13992
+ },
+ "address_checked": "2026-12-21",
+ "address": "Rochdale Driving Test Centre, Room G10, Globe House Business Centre, Moss Bridge Road, Rochdale OL16 5EB",
+ "address_note": "Settled on Moss Bridge Road by its Kingsway junction (routepov.com's address; DVSA's position, OL16 5EB, is 300 m west on York Street, read as the postcode's centre). drivingtesttips.biz's lists start 'DTC, roundabout left, Wallhead Road, lights, Kingsway' and end 'Kingsway, lights left, Wallhead Road, roundabout, DTC', by the Kingsway and Milnrow Road junction 1 km north-east: taken as an older site, so they count only for roads further out. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/rochdale-manchester (2026-12-21)",
+  "drivingtesttips.biz Rochdale driving test routes 1-4 (2026-12-21)"
+ ],
+ "not_used": [
+  "payhip route pack (paid)",
+  "intensivelessons.co.uk (template)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/rochdale-manchester",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Kingsway",
+    "Moss Bridge Road",
+    "Vavasour Street",
+    "Milnrow Road",
+    "Halifax Road",
+    "Oldham Road",
+    "Albert Royds Street",
+    "Edinburgh Way"
+   ],
+   "note": "29 GPS traces of real tests. Roads used most: Kingsway and Moss Bridge Road 26 of 29, Vavasour Street 21, Milnrow Road 20, Halifax Road and Oldham Road 18, Albert Royds Street and Edinburgh Way 17."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Rochdale test routes 1 to 4)",
+   "url": "https://drivingtesttips.biz/rochdale-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Wallhead Road",
+    "Kingsway",
+    "Milnrow Road",
+    "Moss Street",
+    "Channing Street",
+    "Church Road",
+    "Halifax Road",
+    "Albert Royds Street",
+    "Oldham Road"
+   ],
+   "note": "Four turn-by-turn lists, taken as from an older site by Wallhead Road: roads further out only. Route 3 comes back along Milnrow Road by Moss Street, Channing Street and Church Road."
+  }
+ ],
+ "places": [
+  {
+   "name": "Kingsway",
+   "kind": "road",
+   "map": {
+    "lat": 53.610388,
+    "lon": -2.134253
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Moss Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.607899,
+    "lon": -2.137666
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Vavasour Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.60919,
+    "lon": -2.13815
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Milnrow Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.613291,
+    "lon": -2.148093
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.6121,
+    "lon": -2.1422
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Channing Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.610201,
+    "lon": -2.141396
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Moss Bridge Road and Kingsway lights",
+   "kind": "lights",
+   "map": {
+    "lat": 53.607184,
+    "lon": -2.136015
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the centre's road meets Kingsway; both on 26 of 29 traces."
+  },
+  {
+   "name": "Kingsway and Milnrow Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 53.61621,
+    "lon": -2.12948
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Route lists 1 to 4 turn here; two traced roads meet."
+  },
+  {
+   "name": "Church Road and Channing Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.610209,
+    "lon": -2.141371
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route list 3: Channing Street, left Church Road (the other way)."
+  },
+  {
+   "name": "Vavasour Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.60918,
+    "lon": -2.13818
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Vavasour Street, on 21 of 29 traces."
+  }
+ ],
+ "unmatched": [
+  "Halifax Road",
+  "Oldham Road (south-west, at the square's edge)",
+  "Albert Royds Street",
+  "Edinburgh Way"
+ ],
+ "summary": "Confirmed: Kingsway and Milnrow Road and their junction. Likely: Moss Bridge Road, Vavasour Street, Church Road, Channing Street and 3 junctions. Two routes look possible (north-east by Kingsway and Milnrow Road; south-west by Oldham Road)."
+}
