@@ -80,7 +80,7 @@ export interface DemoState{car:Pose;actors:Record<string,Pose>;signal:'left'|'ri
 export interface DemoFrame{id:string;from:DemoState;to:DemoState;step:StepDemo}
 /** The state before and after each step of a guide, in order (a step the demonstration says nothing for changes nothing). */
 export function timeline(demo:Demo,stepIds:readonly string[]):DemoFrame[]{
-  let state:DemoState={car:demo.start,actors:Object.fromEntries((demo.actors??[]).map(a=>[a.id,a.at])),signal:'off',lights:LAYOUTS[demo.layout].lights?'green':null};
+  let state:DemoState={car:demo.start,actors:Object.fromEntries((demo.actors??[]).map(a=>[a.id,a.at])),signal:'off',lights:(LAYOUTS[demo.layout] as Layout).lights?'green':null};
   return stepIds.map(id=>{
     const step=demo.steps[id]??{};
     const to:DemoState={car:endPose(state.car,step.moves),

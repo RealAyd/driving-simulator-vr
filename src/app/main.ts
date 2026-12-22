@@ -51,7 +51,7 @@ import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {SHOW_ME,TELL_ME,pick,tellMeChoices,type ShowMeQuestion,type TellMeQuestion} from '../test/vehicleChecks';
 import {CAR_CONTROLS,CarControls,type CarControlId} from '../vehicle/carControls';
 import {CarControlsPanel,askTellMe,hideQuestion} from '../ui/carControlsPanel';
-import {DRIVE_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
+import {DRIVE_TOUR,START_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
 import {nextTip,type ControllerNames,type TipInput} from '../ui/controlTips';
 import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
 import {Instructor} from '../lessons/instructor';
@@ -151,6 +151,10 @@ import {AdaptiveScale} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {DECISION_ROUTES} from '../decision/routes';
+import {BEHIND_EYE,BEHIND_TILT} from '../cockpit/behindView';
+import {GUIDE_FOR_ITEM,type GuideMode} from '../guides/content';
+import {GuideStage} from '../guides/guideStage';
+import {GuidePanel} from '../ui/guidePanel';
 import {easeWheel} from '../cockpit/wheelSmoothing';
 import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
@@ -346,6 +350,7 @@ export async function boot():Promise<void>{
 
   const scene=new Scene(engine);
   configureScene(scene);
+  const guideStage=new GuideStage(engine,scene);
   // Day or night, dry or rain: from the address (?time=night, ?weather=rain), else the driver's own choice, else by day
   // (driving tests are) and dry or raining as it is now where the drive is (?weather=live asks for that even under test automation, which otherwise drives in
   // the day and dry, so its pictures do not change with the clock).
@@ -1797,7 +1802,6 @@ export async function boot():Promise<void>{
   // dashboard, about 24° below and 29° left of straight ahead: no mirror, shoulder or road view is there.
   const EYE=head.seat.eye;
   /** Behind the car in the headset: where the eye is (car-local, as the screen's behind view), tipped down this much (radians). */
-  const BEHIND_EYE={x:0,y:3.2,z:7.5},BEHIND_TILT=degToRad(12);
   /** A car-local direction tipped down by `a` radians (about the car's across axis). */
   const pitchDown=(v:{x:number;y:number;z:number},a:number)=>({x:v.x,y:v.y*Math.cos(a)+v.z*Math.sin(a),z:-v.y*Math.sin(a)+v.z*Math.cos(a)});
   const MENU_PANEL={x:EYE.x,y:EYE.y+.02,z:EYE.z-MENU.distance,w:MENU.w,h:MENU.h};
@@ -2388,6 +2392,8 @@ export async function boot():Promise<void>{
     if(!chosen)return;
     const scenario=scenarios.get(chosen.scenario)!;
     byId('exercise-title').textContent=scenario.title;
+    // (Once: where the guides are.)
+    setTimeout(()=>{if(session.state==='ready'&&!byId('exercise-detail').hidden&&!tutorial.active&&!guidePanel.open)tutorial.startOnce('start',START_TOUR)},900);
     renderBriefing(byId('exercise-briefing'),scenario.briefing);
     if(lessons){
       // Lessons done are ticked; the next one stands out.
@@ -2966,6 +2972,22 @@ export async function boot():Promise<void>{
   // In the phone viewer, keys act only through the controller check's bindings (so nothing acts twice).
   input.onAction=action=>{if(!viewer.active)onAction(action)};
 
+  // "How to do it": the guides for the kind of drive on the start screen, or the one paused. A lesson, drill or
+  // manoeuvre opens on its own guide. The drive under it is untouched: closing comes back to the same screen.
+  const guidePanel=new GuidePanel(guideStage,{opened:()=>{examinerVoice.stop();tutorial.close()},closed:()=>{engine.resize();canvas.blur()}});
+  const guideContext=():{mode:GuideMode;guide?:string}=>{
+    const paused=session.state==='paused'&&!!runtime;
+    const id=paused?runtime!.scenario.id:chosen?.scenario??'';
+    if(paused?!!decision:!!decisionAsked&&scenarios.get(id)?.locationId===decisionLocation)return {mode:'scenarios'};
+    const kind=driveKind(id);
+    if(kind==='mock test')return {mode:'mock'};
+    const item=chosenManoeuvre?`drill:manoeuvre-${chosenManoeuvre}`:kind==='lesson'?`lesson:${chosenLessonId??''}`:`drill:${shownKey??''}`;
+    const guide=GUIDE_FOR_ITEM[item];
+    if(kind==='free drive'||kind==='drill'&&!guide&&driveMode!=='lesson')return {mode:'free'};
+    return guide?{mode:'guided',guide}:{mode:'guided'};
+  };
+  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-guide-open]'))b.addEventListener('click',()=>{const c=guideContext();guidePanel.show(c.mode,c.guide)});
+  session.onChange(()=>guidePanel.close());
   byId('resume-button').addEventListener('click',resume);
   byId('restart-button').addEventListener('click',restart);
   byId('end-button').addEventListener('click',endAttempt);
@@ -3772,7 +3794,8 @@ export async function boot():Promise<void>{
         }
       }
     }
-    scene.render();
+    // ("How to do it" open: its demonstration is drawn instead of the drive, which stays as it was.)
+    if(guideStage.active)guideStage.render(dt);else scene.render();
     perfOverlay?.end();
   });
   window.addEventListener('resize',()=>{engine.resize();viewer.layout()});
@@ -3808,6 +3831,8 @@ gap:decision.runner.judged(),gapShown,
     act:(action:InputAction)=>onAction(action),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
+    /** "How to do it": what is open, the step shown, the camera and the demonstration's car. */
+    guide:()=>guidePanel.state(),
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
      * first; and the instances and textures. */
     meshStats:()=>{
