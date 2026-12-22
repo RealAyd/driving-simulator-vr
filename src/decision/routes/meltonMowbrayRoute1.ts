@@ -62,17 +62,6 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 326,
-    "z": -588.7
-   },
-   "to": {
-    "x": 322.4,
-    "z": -589.8
-   },
-   "left": 0.4
-  },
-  {
-   "from": {
     "x": 222.4,
     "z": 376.8
    },
@@ -912,6 +901,11 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      "x": 270,
      "z": -82,
      "radius": 24
+    },
+    {
+     "x": 312,
+     "z": -592,
+     "radius": 16
     }
    ],
    "place": {
@@ -1096,7 +1090,11 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      },
      "explain": "Go on: the pedestrian was across."
     }
-   ]
+   ],
+   "quietUntil": {
+    "x": 301.4,
+    "z": -589.6
+   }
   },
   {
    "id": "tennyson-zebra",
@@ -1125,6 +1123,46 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
     {
      "x": 59,
      "z": -549,
+     "radius": 18
+    },
+    {
+     "x": 30,
+     "z": -554,
+     "radius": 18
+    },
+    {
+     "x": 16,
+     "z": -582,
+     "radius": 18
+    },
+    {
+     "x": -1,
+     "z": -609,
+     "radius": 18
+    },
+    {
+     "x": -27,
+     "z": -626,
+     "radius": 18
+    },
+    {
+     "x": -59,
+     "z": -629,
+     "radius": 18
+    },
+    {
+     "x": -87,
+     "z": -617,
+     "radius": 18
+    },
+    {
+     "x": -112,
+     "z": -597,
+     "radius": 18
+    },
+    {
+     "x": -139,
+     "z": -579,
      "radius": 18
     }
    ],
@@ -1365,7 +1403,11 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      },
      "explain": "Look both ways along the crossing, then go: the pedestrian was across."
     }
-   ]
+   ],
+   "quietUntil": {
+    "x": -181.9,
+    "z": -569.1
+   }
   },
   {
    "id": "nottingham-left",
