@@ -60,7 +60,9 @@ export const PONTEFRACT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Colorado Way (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(-205.6,-2.9),to:p(-180.2,21.1),left:.5},{from:p(-161.7,-218.4),to:p(-149.3,-226.2),left:-1.1},
     // (Left from Champion Avenue into Merefield Way, wide of the corner's kerb, which the line clipped.)
-    {from:p(-311.2,-299.4),to:p(-312.7,-294.8),left:-.9}],
+    {from:p(-311.2,-299.4),to:p(-312.7,-294.8),left:-.9},
+    // (And the same left from Lee Way into Champion Avenue.)
+    {from:p(-149.7,-340.4),to:p(-156.2,-342.4),left:-.9}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
