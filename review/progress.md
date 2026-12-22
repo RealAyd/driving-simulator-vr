@@ -57,3 +57,4 @@
 - glasgow drive sent.
 - brentwood drive sent.
 - chelmsford drive sent.
+- 02:39Z machine restart; lanes restarted.
