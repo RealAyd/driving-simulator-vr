@@ -146,7 +146,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 138 | Boston | 0 | 0 | 4521 | built: route 1 (`boston-1`), drive 6 of 6 |
 | 139 | Livingston | 0 | 0 | 4486 | built: route 1 (`livingston-1`), drive 6 of 6 |
 | 140 | Dunfermline (Vine) | 0 | 0 | 4422 | built: route 1 (`dunfermline-vine-1`), drive 6 of 6 |
-| 141 | Folkestone | 0 | 0 | 4370 | |
+| 141 | Folkestone | 0 | 0 | 4370 | built: route 1 (`folkestone-1`), drive 6 of 6 |
 | 142 | Stirling | 0 | 0 | 4111 | built: route 1 (`stirling-1`), drive 6 of 6 |
 | 143 | Wrexham | 0 | 0 | 3942 | built: route 1 (`wrexham-1`), drive 6 of 6 |
 | 144 | High Wycombe | 0 | 0 | 3891 | |
