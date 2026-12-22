@@ -29,7 +29,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Mid Point. They are red.'}},
   'dick-lane-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(96.9,2.8)},when:{actor:'zebra-pedestrian',at:p(83.8,48.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Dick Lane, the crossing just ahead.'}},
-  'nottingham-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-17.2,278.4)},when:{actor:'dick-lane-car',at:p(-42.8,313.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'nottingham-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-15.1,274.9)},when:{actor:'dick-lane-car',at:p(-42.8,313.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Dick Lane to turn right into Nottingham Street.'}},
   'leeds-road-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-355.0,129.1)},when:{actor:'leeds-road-car',at:p(-331.4,92.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Thornbury Street, at the edge of Leeds Road.'}},
@@ -190,9 +190,9 @@ export const BRADFORD_THORNBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quiet:[{x:-20,z:282,radius:22},{x:-42,z:315,radius:16},{x:-5,z:255,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-6.1,257.2)},frame:{yaw:0,pitch:20},state:'On Dick Lane.'},
-        centre:{pause:{kind:'stop',at:p(-17.2,278.4)},when:{actor:'dick-lane-car',at:p(-42.8,313.2)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-15.1,274.9)},when:{actor:'dick-lane-car',at:p(-42.8,313.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Nottingham Street.'},
-        clear:{pause:{kind:'stop',at:p(-17.2,278.4)},when:{actor:'dick-lane-car',at:p(-7.6,252.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-15.1,274.9)},when:{actor:'dick-lane-car',at:p(-7.6,252.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
