@@ -34,13 +34,48 @@ export function roadKey(name){
   return words.join(' ');
 }
 
+/** Whether a source's name gives the kind of road (Road, Way, Lane ...). */
+export const hasKind=name=>KIND_WORDS.has(roadKey(name).split(' ').at(-1));
+
 /** Whether a source's road name is the map's: the same name and kind, or a source that gives no kind ("Somerby" for
- * Somerby Hill). */
+ * Somerby Hill; evidenceRoads takes that only where one road has the name). */
 export function sameRoad(source,map){
   const a=roadKey(source),b=roadKey(map);
   if(!a||!b)return false;
   if(a===b)return true;
-  if(KIND_WORDS.has(a.split(' ').at(-1)))return false;
+  if(hasKind(source))return false;
   const words=b.split(' ');
   return words.length>1&&KIND_WORDS.has(words.at(-1))&&words.slice(0,-1).join(' ')===a;
+}
+
+const metresTo=(line,p)=>{let m=Infinity;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1e-9,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));m=Math.min(m,Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z))}return m};
+/** Pieces of one road this near each other are one road: the map breaks a name at junctions and roundabouts. */
+const PIECES=100;
+/** A source's place is on a road this near (metres). */
+const ON_ROAD=60;
+
+/**
+ * The map's roads the evidence names, by road id. `roads`: the evidence's road places ({name, map}); `mapRoads`:
+ * {id, name, centreline}; `at(place)`: where the place is in the scene, or null (no place, or outside the scene).
+ * The map's own way first; then the name, taken at the place where the evidence has one (another road of the same
+ * name elsewhere is another road); a name with no kind of road only where one road has it.
+ */
+export function evidenceRoads(roads,mapRoads,at){
+  const out=new Map(),put=(r,p)=>{if(!out.has(r.id))out.set(r.id,p)};
+  for(const p of roads){const way=p.map?.osm?.replace('way/','');if(way)for(const r of mapRoads)if(String(r.id).split('-').at(-1)===way)put(r,p)}
+  for(const p of roads)for(const name of p.name.replace(/\(.*?\)/g,'').split(/\/|,| and /)){
+    let found=mapRoads.filter(r=>r.name&&sameRoad(name,r.name));
+    if(!hasKind(name)&&new Set(found.map(r=>roadKey(r.name))).size>1)continue;
+    const q=at(p);
+    if(q&&found.length){
+      const near=found.map(r=>({r,d:metresTo(r.centreline,q)})).sort((a,b)=>a.d-b.d)[0];
+      if(near.d<=ON_ROAD){
+        const one=[near.r],rest=new Set(found);rest.delete(near.r);
+        for(let i=0;i<one.length;i++)for(const r of [...rest])if(one[i].centreline.some(v=>metresTo(r.centreline,v)<=PIECES)||r.centreline.some(v=>metresTo(one[i].centreline,v)<=PIECES)){one.push(r);rest.delete(r)}
+        found=one;
+      }
+    }
+    for(const r of found)put(r,p);
+  }
+  return out;
 }

@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {belowNewBar,evidenceEntry,roadKey,sameRoad} from '../../tools/centres/routeEvidence.mjs';
+import {belowNewBar,evidenceEntry,evidenceRoads,roadKey,sameRoad} from '../../tools/centres/routeEvidence.mjs';
 import data from '../../src/decision/routeEvidence.json';
 import {DECISION_ROUTES} from '../../src/decision/routes';
 import {challengeEvidence,evidenceLine,routeEvidence} from '../../src/decision/evidence';
@@ -30,6 +30,21 @@ describe('route evidence generator',()=>{
     expect(sameRoad('Somerby','Somerby Hill')).toBe(true);
     expect(sameRoad('High','Higher Street')).toBe(false);
     expect(sameRoad('Road','High Road')).toBe(false);
+  });
+  it('takes the road at the source\'s place, not another of the same name, and a name with no kind only where it is one road',()=>{
+    const line=(x0:number,z:number,x1:number)=>[{x:x0,z},{x:x1,z}];
+    const map=[
+      {id:'high-street-1',name:'High Street',centreline:line(0,0,200)},{id:'high-street-2',name:'High Street',centreline:line(240,0,400)},
+      {id:'high-street-3',name:'High Street',centreline:line(0,900,200)},
+      {id:'mill-lane-4',name:'Mill Lane',centreline:line(0,300,200)},{id:'mill-road-5',name:'Mill Road',centreline:line(0,400,200)},
+      {id:'somerby-hill-6',name:'Somerby Hill',centreline:line(0,500,200)},{id:'service-7',centreline:line(0,600,200)}];
+    const ids=(roads:{name:string;map?:{osm?:string}}[],at:{x:number;z:number}|null=null)=>[...evidenceRoads(roads,map,()=>at).keys()].sort();
+    expect(ids([{name:'High Street'}])).toEqual(['high-street-1','high-street-2','high-street-3']);
+    expect(ids([{name:'High St'}],{x:50,z:5})).toEqual(['high-street-1','high-street-2']);
+    expect(ids([{name:'High Street'}],{x:50,z:5000})).toEqual(['high-street-1','high-street-2','high-street-3']);
+    expect(ids([{name:'Mill'}])).toEqual([]);
+    expect(ids([{name:'Somerby'}])).toEqual(['somerby-hill-6']);
+    expect(ids([{name:'The way in',map:{osm:'way/7'}}])).toEqual(['service-7']);
   });
   it('the generated file has an entry for routes in DECISION_ROUTES only, in shape, and nothing about sources',()=>{
     const ids=new Set(DECISION_ROUTES.map(r=>r.id));
