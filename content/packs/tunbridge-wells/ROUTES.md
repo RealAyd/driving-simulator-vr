@@ -47,7 +47,7 @@ lanes. No challenge is on the way back.
 ### Checker
 
 `node tools/centres/check_route.mjs tunbridge-wells-1`: 3.1 km; **53%** on likely roads (Upper Grosvenor Road 1012 m,
-Goods Station Road 346 m, Grosvenor Road 256 m); 2 of 8 at known junctions; spacing met (closest 326 m, the pull-up
+Goods Station Road 346 m, Grosvenor Road 256 m); 2 of 8 at known junctions; spacing met (closest 301 m, the pull-up
 and move-off pair aside). All rules met.
 
 ### Drive
@@ -58,4 +58,7 @@ and move-off pair aside). All rules met.
 Fixed on the way (in the route): the pull-up moved along Norman Road twice (cars parked at the kerb; then, with Skip
 ahead, the car was put down at the Stanley Road corner, where a background car squeezed past it); the cyclist's way
 ended at the bottom of Norman Road (a background car following it round the corner touched it); the car met at the
-mini-roundabout sent on along Mount Ephraim, across the learner's way.
+mini-roundabout sent on along Mount Ephraim, across the learner's way. After review: the pull-up on Norman Road moved
+25 m on, past the parked car beyond Beech Street, to 0.3 m from the kerb and over 10 m clear of both junctions (its
+back had been by the mouth of Beech Street, 1.8 m out); and a quiet circle where Chilston Road, Woodbury Park Road and
+Park Road meet (in traffic pattern 4 a car squeezed past the learner there).

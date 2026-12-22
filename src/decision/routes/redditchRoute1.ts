@@ -84,10 +84,9 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
  "challenges": [
   {
    "id": "hewell-roundabout",
-   "turn": "left",
-   "title": "Roundabout, left turn",
-   "where": "Elm Road at the Hewell Road roundabout, first exit, on to Hewell Road",
-   "instruction": "At the roundabout, take the first exit, please.",
+   "title": "Roundabout, ahead (second exit)",
+   "where": "Elm Road at the Hewell Road roundabout, second exit, on to Hewell Road",
+   "instruction": "At the roundabout, take the second exit, please.",
    "instructAt": {
     "x": 75.9,
     "z": -33.2
@@ -189,33 +188,29 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
      "safe": "wait",
      "rules": [
       {
-       "kind": "before",
-       "id": "mirrors-before-signal",
-       "action": "signal-left",
-       "needs": [
-        "mirror-interior",
-        "mirror-left"
-       ],
-       "fault": {
-        "level": "minor",
-        "heading": "Use of mirrors - signalling",
-        "title": "Signalled before the mirrors",
-        "message": "Mirrors first, then signal: you need to know who your signal is for."
-       }
-      },
-      {
        "kind": "required",
-       "id": "no-signal",
+       "id": "mirror",
        "anyOf": [
-        "signal-left"
+        "mirror-interior"
        ],
        "fault": {
         "level": "minor",
-        "heading": "Signals - necessary",
-        "title": "No signal for the first exit",
-        "message": "Signal left on the way in: you are taking the first exit, Hewell Road."
+        "heading": "Use of mirrors - change speed",
+        "title": "No mirror on the approach",
+        "message": "Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is."
        },
        "scope": "challenge"
+      },
+      {
+       "kind": "distractor",
+       "id": "signal-left",
+       "action": "signal-left",
+       "fault": {
+        "level": "serious",
+        "heading": "Signals - correctly",
+        "title": "Signalled left too soon",
+        "message": "A left signal on the approach says you are taking the first exit, Bowood Court: signal left only once you are past it."
+       }
       },
       {
        "kind": "distractor",
@@ -225,7 +220,7 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
         "level": "serious",
         "heading": "Signals - correctly",
         "title": "Signal for the wrong way",
-        "message": "You are turning left: a right signal tells everyone you are going the other way."
+        "message": "You are taking the second exit, not going right round: a right signal misleads everyone round you."
        }
       },
       {
@@ -277,29 +272,24 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
       }
      ],
      "neutral": [
-      "mirror-right",
-      "look-left"
+      "look-left",
+      "mirror-left",
+      "mirror-right"
      ],
      "accepted": [
       [
        "mirror-interior",
-       "mirror-left",
-       "signal-left",
        "look-right",
        "give-way"
       ],
       [
        "mirror-interior",
-       "mirror-left",
-       "signal-left",
        "look-right",
        "look-left",
        "give-way"
       ],
       [
        "mirror-interior",
-       "mirror-left",
-       "signal-left",
        "look-left",
        "look-right",
        "give-way"
@@ -309,7 +299,7 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
       "wait": "clear",
       "go": "clear"
      },
-     "explain": "Interior and left mirrors, then signal left: the first exit is Hewell Road. Give way: the grey car coming round from Hewell Road, on your right, was close."
+     "explain": "Interior mirror and no signal on the approach: the first exit is Bowood Court, and you were taking the second, Hewell Road. Give way: the grey car coming round from Hewell Road, on your right, was close."
     },
     {
      "id": "clear",
@@ -367,7 +357,7 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
         "level": "serious",
         "heading": "Signals - correctly",
         "title": "Signal for the wrong way",
-        "message": "You are going left: a right signal misleads everyone round you."
+        "message": "You are taking the second exit, Hewell Road: a right signal misleads everyone round you."
        }
       }
      ],
@@ -397,9 +387,9 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
   {
    "id": "windsor-roundabout",
    "turn": "right",
-   "title": "Roundabout, turn right (second exit)",
-   "where": "Hewell Road at the Windsor Road roundabout, the second exit, on to Windsor Road",
-   "instruction": "At the roundabout, take the second exit, please.",
+   "title": "Roundabout, turn right (third exit)",
+   "where": "Hewell Road at the Windsor Road roundabout, the third exit, on to Windsor Road",
+   "instruction": "At the roundabout, take the third exit, please.",
    "instructAt": {
     "x": -105.6,
     "z": -309.8
@@ -525,7 +515,7 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
         "level": "minor",
         "heading": "Signals - necessary",
         "title": "No signal for the right turn",
-        "message": "Signal right on the approach: you are going round past one exit to Windsor Road."
+        "message": "Signal right on the approach: you are going round past two exits to Windsor Road."
        },
        "scope": "challenge"
       },
@@ -621,7 +611,7 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
       "wait": "clear",
       "go": "clear"
      },
-     "explain": "Interior and right mirrors, then signal right: you were taking the second exit. Give way: the blue car coming round from Windsor Road, on your right, was close."
+     "explain": "Interior and right mirrors, then signal right: you were taking the third exit. Give way: the blue car coming round from Windsor Road, on your right, was close."
     },
     {
      "id": "clear",

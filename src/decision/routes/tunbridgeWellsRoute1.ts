@@ -74,14 +74,14 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 177.1,
-    "z": 126.7
+    "x": 164.9,
+    "z": 162.7
    },
    "to": {
-    "x": 172.4,
-    "z": 139.9
+    "x": 164.3,
+    "z": 164.6
    },
-   "left": 0.5
+   "left": 1.6
   }
  ],
  "actors": [
@@ -836,14 +836,14 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
     }
    ],
    "endAt": {
-    "x": 172.4,
-    "z": 139.9
+    "x": 166.2,
+    "z": 164
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": 172,
-     "z": 140,
+     "x": 166,
+     "z": 164,
      "radius": 30
     }
    ],
@@ -852,8 +852,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 180.3,
-       "z": 116.2
+       "x": 173.1,
+       "z": 138
       }
      },
      "frame": {
@@ -866,8 +866,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 172.4,
-       "z": 139.9
+       "x": 166.2,
+       "z": 164
       }
      },
      "frame": {
@@ -1095,8 +1095,8 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
    "where": "Norman Road, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": 172.4,
-    "z": 139.9
+    "x": 166.2,
+    "z": 164
    },
    "starts": [
     {
@@ -1109,13 +1109,13 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
     }
    ],
    "endAt": {
-    "x": 162.3,
-    "z": 173.3
+    "x": 158.4,
+    "z": 183.5
    },
    "quiet": [
     {
-     "x": 172,
-     "z": 140,
+     "x": 166,
+     "z": 164,
      "radius": 34
     }
    ],
@@ -1124,15 +1124,15 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 172.4,
-       "z": 139.9
+       "x": 166.2,
+       "z": 164
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 178.1,
-       "z": 119.6
+       "x": 169.7,
+       "z": 145.3
       }
      },
      "frame": {
@@ -1145,15 +1145,15 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 172.4,
-       "z": 139.9
+       "x": 166.2,
+       "z": 164
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 161.5,
-       "z": 176.2
+       "x": 158.8,
+       "z": 178.4
       }
      },
      "frame": {
@@ -1937,6 +1937,11 @@ export const TUNBRIDGE_WELLS_ROUTE_1:DecisionRoute={
     "z": -6.9
    },
    "quiet": [
+    {
+     "x": -134,
+     "z": -162,
+     "radius": 16
+    },
     {
      "x": 3,
      "z": -60,

@@ -17,8 +17,8 @@ Hill, over the lights on to Bromsgrove Road, right up Edward Street and right in
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Roundabout, left turn: Elm Road on to Hewell Road | A grey car coming round from Hewell Road | Mirrors, signal left; look right, give way; look right again, go |
-| 2 | Roundabout, turn right (second exit): Hewell Road on to Windsor Road | A blue car coming round from Windsor Road | Mirrors, signal right; look right, give way; look right again, go |
+| 1 | Roundabout, ahead (second exit, after Bowood Court): Elm Road on to Hewell Road | A grey car coming round from Hewell Road | Interior mirror, no signal; look right, give way; look right again, go |
+| 2 | Roundabout, turn right (third exit, after Wildmoor Close and Hewell Road): Hewell Road on to Windsor Road | A blue car coming round from Windsor Road | Mirrors, signal right; look right, give way; look right again, go |
 | 3 | Pull up on Windsor Road | A cyclist behind | Mirrors, signal; Park, cancel signal |
 | 4 | Move off | The cyclist coming past | Look all round, wait; again, go |
 | 5 | Emerging right: Windsor Road on to Birmingham Road | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
@@ -26,7 +26,7 @@ Hill, over the lights on to Bromsgrove Road, right up Edward Street and right in
 | 7 | Mini-roundabout, left turn: Clive Road on to Hewell Road | A black car from the right | Mirrors, signal left; look right, give way; look right again, go |
 | 8 | Pedestrian crossing: Unicorn Hill, the signal crossing | A pedestrian crossing, lights red | Interior mirror, stop; go on green |
 
-**The mix**: roundabouts (1, the first exit; 2, a right turn), the pull-up and move-off pair (3, 4), emerging right
+**The mix**: roundabouts (1, the second exit; 2, a right turn), the pull-up and move-off pair (3, 4), emerging right
 (5), a right turn across traffic (6), a mini-roundabout (7), a signal crossing (8). **Not here: emerging left**: the
 loop's two give ways at the end of a road are right turns (Windsor Road into Birmingham Road; Hewell Road into Unicorn
 Hill, too close to the mini-roundabout for the 300 m spacing).
