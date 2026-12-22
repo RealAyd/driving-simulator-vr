@@ -155,8 +155,8 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the mini-roundabout."
     },
@@ -448,8 +448,8 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the mini-roundabout."
     },
@@ -742,8 +742,8 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the end of Oak Grove, at the edge of Turker Lane."
     },
@@ -1881,9 +1881,9 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       }
      },
      "frame": {
-      "yaw": -45,
-      "pitch": 40,
-      "shift": -4
+      "yaw": -60,
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the East Road roundabout."
     },

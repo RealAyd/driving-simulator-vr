@@ -128,8 +128,8 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the mini-roundabout."
     },
@@ -1703,8 +1703,8 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the Alexandra Road roundabout."
     },
@@ -2010,8 +2010,8 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the mini-roundabout."
     },

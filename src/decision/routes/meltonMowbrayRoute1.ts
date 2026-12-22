@@ -1410,8 +1410,8 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the end of Kipling Drive, at the edge of Nottingham Road."
     },

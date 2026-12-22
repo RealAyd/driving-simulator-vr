@@ -148,8 +148,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the end of Thornbank Street, at the edge of Abbotsford Road."
     },
@@ -462,8 +462,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the Paton Street Roundabout."
     },
@@ -761,8 +761,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the Station Brae Roundabout."
     },
@@ -1613,8 +1613,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the end of Glenfield Crescent, at the edge of Glenfield Road West."
     },
@@ -2140,9 +2140,9 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       }
      },
      "frame": {
-      "yaw": -45,
-      "pitch": 40,
-      "shift": -4
+      "yaw": -60,
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the give way line of the Gala Water Roundabout."
     },
