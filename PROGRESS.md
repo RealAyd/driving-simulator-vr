@@ -101,6 +101,14 @@ Also on this branch: a car coming to a junction stops short of where the learner
 (birmingham-south-yardley-1); a car backing up stops short of a road user behind it, and none is put down on traffic
 (stafford-2).
 
+Paisley 1 (49a503f merged with this branch, locally, for a waiting learner): **6 passed of 6 on commit 450fcf8**. What it
+took, beyond the above: every kind of wait for the car named (a car "kept off" it was never waved on) and waits one after
+another counted together; a car edges by the standing car with 0.45 m to spare (another check held it to 0.7 m); a car
+nose to nose with a scenario's road user turns off out of the learner's sight; a scenario's cyclist or car waits behind
+the car held up on its path.
+
+Listed cases of steps 1 to 4 on 450fcf8: running.
+
 ### Still to do
 
 - Step 4: aberdeen-south-cove-2 wellington-roundabout-ahead; chichester-2 patterns 4 and 14 (oving-lights/approach
