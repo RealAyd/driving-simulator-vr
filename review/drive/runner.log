@@ -409,3 +409,4 @@
 2026-12-22T08:09:32Z done cardiff-llanishen-2 6/6 clean
 2026-12-22T08:11:12Z lane2 cardiff-llanishen-3 check6 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T08:11:15Z lane2 cardiff-llanishen-4 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:11:26Z lane2 cardiff-llanishen-4 check2 exit=0 Tests  1 passed | 5 skipped (6)
