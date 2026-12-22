@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-75 routes, 1198 rows (one per challenge stage): **OK 1040, Minor 119, Wrong 39**. Read-only: no route, scene or engine code was changed.
-75 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 44 are particular to a route.
+76 routes, 1214 rows (one per challenge stage): **OK 1054, Minor 120, Wrong 40**. Read-only: no route, scene or engine code was changed.
+76 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 44 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -105,7 +105,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-60-67` | edinburgh-musselburgh-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-60-67` | gateshead-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-60-67` | worthing-1 | yes | 15 | 1 | 0 |
-| **Total** | 75 routes | | 1040 | 119 | 39 |
+| `claude/build-rows-54-59` | banbury-1 | yes | 14 | 1 | 1 |
+| **Total** | 76 routes | | 1054 | 120 | 40 |
 
 ## Every Wrong item
 
@@ -148,6 +149,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **barnsley-1**, gawber-pull-up/approach (src/decision/routes/barnsleyRoute1.ts:238): Stops where a bus stands: the Gawber Road/Rowland Road bus stop pole (left) is 9.7 m ahead. HC 243: not at or near a bus stop.
 - **crawley-1**, bellevue-roundabout/approach (src/decision/routes/crawleyRoute1.ts:124): Exit number wrong for the scene. From Brighton Road the ways out are an unnamed one-way road (left, 20 mph), Brighton Road, then Bellevue Farm Road: the third exit, not "the second exit". If the unnamed road is not a public exit, take it out of the scene.
 - **doncaster-1**, leger-right/clear (src/decision/routes/doncasterRoute1.ts:63): The right answer is go, "the white car had gone by", but it is still 15 m away on the right, about 1.3 s from crossing the learner's way. Move the clear point to where it has passed.
+- **banbury-1**, deacon-pull-up/approach (src/decision/routes/banburyRoute1.ts:369): Stops 2.1 m from the kerb, on the middle line of Deacon Way just past a parked car, while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Find a clear stretch of kerb.
 
 ## Evidence share
 
