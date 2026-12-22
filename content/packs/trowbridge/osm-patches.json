@@ -1,3 +1,3 @@
 [
- {"op": "set-tag", "type": "way", "id": 238802574, "k": "name", "v": "Longfield Road", "why": "Three metres of the one-way system at Longfield Road have no name on the map, while the pieces before and after are Longfield Road: named the same, since the planner does not turn on to a short road with no name (src/test/route.ts, fit)."}
+ {"op": "set-tag", "type": "way", "id": 238802574, "k": "name", "v": "A361", "why": "Three metres of the one-way system at Longfield Road have a number (A361) but no name on the map: named by the number, since the planner does not turn on to a short road with no name (src/test/route.ts, fit)."}
 ]
