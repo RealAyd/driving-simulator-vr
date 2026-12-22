@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-25 routes, 398 rows (one per challenge stage): **OK 340, Minor 44, Wrong 14**. Read-only: no route, scene or engine code was changed.
-25 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 19 are particular to a route.
+26 routes, 414 rows (one per challenge stage): **OK 353, Minor 45, Wrong 16**. Read-only: no route, scene or engine code was changed.
+26 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 19 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -55,7 +55,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-121-128` | halifax-1 | yes | 12 | 3 | 1 |
 | `claude/build-rows-121-128` | heckmondwike-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-121-128` | letchworth-1 | yes | 13 | 2 | 1 |
-| **Total** | 25 routes | | 340 | 44 | 14 |
+| `claude/build-rows-121-128` | kirkcaldy-1 | no | 13 | 1 | 2 |
+| **Total** | 26 routes | | 353 | 45 | 16 |
 
 ## Every Wrong item
 
@@ -73,6 +74,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **nelson-1**, brunswick-pull-up/approach (src/decision/routes/nelsonRoute1.ts:414): Stops at the Audley Court bus stop (left): the pole is 5.9 m behind the car's middle. HC 243: not at or near a bus stop.
 - **halifax-1**, stretchgate-mini/approach (src/decision/routes/halifaxRoute1.ts:405): Marked as going ahead with no signal, but Stretchgate Lane is to the right (65 deg turn, 204 deg round). The road ahead is Sandbeds Road, the first exit. "Second exit" is right; it needs a right signal on the approach (HC 186), which is marked serious here.
 - **letchworth-1**, pixmore-pull-up/approach (src/decision/routes/letchworthRoute1.ts:440): Stops at the Phoenix Park bus stop (left; the pole is 0.6 m behind the car's middle), and 7 m past the mouth of Wissen Drive (left). HC 243: not at a bus stop, nor within 10 m of a junction.
+- **kirkcaldy-1**, leave-test-centre/clear (src/decision/routes/kirkcaldyRoute1.ts:62): The right answer is go, "the white car had gone by", but the white car is still 12 m away on the right and about 0.9 s from crossing the learner's way. Move the clear point to where it has passed.
+- **kirkcaldy-1**, randolph-pull-up/approach (src/decision/routes/kirkcaldyRoute1.ts:363): Stops 12.4 m from the middle of the Randolph Place junction ahead (right), 7 m from the front of the car to its mouth: inside HC 243's 10 m, and the road starts bending 30 deg just past it. Not "on the straight, clear of the junctions".
 
 ## Evidence share
 
