@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-81 routes, 1294 rows (one per challenge stage): **OK 1125, Minor 127, Wrong 42**. Read-only: no route, scene or engine code was changed.
-81 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 46 are particular to a route.
+82 routes, 1310 rows (one per challenge stage): **OK 1137, Minor 130, Wrong 43**. Read-only: no route, scene or engine code was changed.
+82 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -111,7 +111,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-54-59` | luton-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-54-59` | wanstead-london-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-54-59` | wednesbury-1 | yes | 14 | 1 | 1 |
-| **Total** | 81 routes | | 1125 | 127 | 42 |
+| `claude/build-rows-52-53` | birmingham-kings-heath-1 | yes | 12 | 3 | 1 |
+| **Total** | 82 routes | | 1137 | 130 | 43 |
 
 ## Every Wrong item
 
@@ -157,6 +158,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **banbury-1**, deacon-pull-up/approach (src/decision/routes/banburyRoute1.ts:369): Stops 2.1 m from the kerb, on the middle line of Deacon Way just past a parked car, while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Find a clear stretch of kerb.
 - **bury-st-edmunds-1**, tayfen-roundabout/approach (src/decision/routes/buryStEdmundsRoute1.ts:190): Exit number and signal wrong. In the scene Ipswich Street (two-way) is the first way out; Tayfen Road west is the second and straight on (5 deg). Say "second exit", interior mirror, no signal on the approach (HC 186); a left signal says Ipswich Street. ROUTES.md line 45 counts three arms: there are four.
 - **wednesbury-1**, wood-green-lights/approach (src/decision/routes/wednesburyRoute1.ts:362): The decision comes before the instruction: the scene stops at (195.5, -405.4) and asks for the signal, but "At the traffic lights, turn left" is only said at (180.3, -418.5), 20 m further on. Move instructAt back to well before the pause.
+- **birmingham-kings-heath-1**, stotfold-pull-up/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:128): Stops 1.2 m from the kerb while the state says "Stopped at the kerb" (EXAMINER-RULES section 7: over 90 cm is serious), and the instruction comes only 22 m before the stop.
 
 ## Evidence share
 
@@ -181,6 +183,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - speke-liverpool-1: 59% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - barnsley-1: 54% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - gateshead-1: 59% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
+- birmingham-kings-heath-1: 58% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 
 ## Every other Minor item
 
@@ -230,3 +233,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **gateshead-1**, knightside-mini/approach (src/decision/routes/gatesheadRoute1.ts:342): "Turn right" is doubtful: the exit is opposite the way in (182 deg round, 23 deg off straight at the junction, then the road curves right). Check whether "second exit" with no signal suits better (HC 186).
 - **bury-st-edmunds-1**, parkway-pull-up/approach (src/decision/routes/buryStEdmundsRoute1.ts:252): Stops 0.7 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
 - **luton-1**, brantwood-pull-up/approach (src/decision/routes/lutonRoute1.ts:383): Stops about 1 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
+- **birmingham-kings-heath-1**, ars-crossing/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:354): "Follow the road ahead" is said 5 m before the scene stops, itself 7 m short of the line. Crossing and answer right.
+- **birmingham-kings-heath-1**, maypole-roundabout/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:419): Exit right. The app asks "Which lane?" (left), but the car is nearer the middle of the three lanes.
