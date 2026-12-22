@@ -953,7 +953,10 @@ export class Traffic implements SimModule{
       if(wavedOn)d.wavedByLearner=d.wavedByLearner!-dt;
       if(this.options.careful&&Math.hypot(learner.pose.position.x-pos.x,learner.pose.position.z-pos.z)<12){
         // (More room from a learner standing still: one turning past its corner keeps well clear of it.)
-        const pad=wavedOn?.15:learner.speed<.3?.7:.45;
+        // (Not one edging by it the other way, which has CAREFUL_BY to spare: held to more than that here, it "crept past" at
+        // a standstill, the two nose to nose for good: Paisley 1, Hillhead Drive; Durham 2, St John's Road.)
+        const edgingBy=Math.cos(learner.pose.heading-car.pose.heading)<-.8;
+        const pad=wavedOn?.15:learner.speed<.3?(edgingBy?CAREFUL_BY-.05:.7):.45;
         // (Along its own way, round a bend or a roundabout as it will go, not straight on from where it points now.)
         const me=(k:number)=>{
           const q=this.at(d.leg,Math.min(d.leg.lengths.at(-1)!,d.s+k));
@@ -1536,6 +1539,9 @@ export class Traffic implements SimModule{
       if(d.waited>20&&!inView){car.visible=false;continue}
       // In (or on its way into) a junction kept clear, out of the learner's sight: it turns off.
       if(!inView&&this.options.keepClear&&(this.inQuiet(car.pose.position,10)||this.inQuiet(d.leg.points.at(-1)!)||(!!d.next&&this.inQuiet(d.next.points.at(-1)!)))){car.visible=false;continue}
+      // (Or stopped short of one, wherever on its way it is: a queue of them kept a scenario's own road user, come up
+      // behind it, from the junction the learner stood waiting at for it: Paisley 1, the Pegasus roundabout, 100 s.)
+      if(!inView&&d.why==='junction kept clear'&&car.speed<.5){car.visible=false;continue}
       // Stopped at a dead end (the end of a cul-de-sac, or the edge of the area), pulled in and parked: gone once out of
       // the learner's sight.
       car.parked=d.why==='dead end'&&car.speed<.2;

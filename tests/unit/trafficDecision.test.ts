@@ -63,6 +63,19 @@ describe('a junction kept clear for a challenge',()=>{
     }
   },120_000);
 
+  it('is not queued for out of the learner car\'s sight, in the way of a road user the moment waits for',()=>{
+    // (A junction part-way along its road, not at the end of it.)
+    const at={x:-58.8,z:60},circles=[{x:at.x,z:at.z,radius:15}],learner={pose:pose(at.x+40,at.z,0),speed:0};
+    const {t,d}=oneCar(cardiff,'parc-t-glas-262082807',-1,{x:at.x,z:at.z-60},learner,circles,()=>straight({x:at.x+40,z:at.z},{x:at.x+40,z:at.z-30}));
+    // (Facing away from it, over 30 m off: it cannot be seen. Facing it, it stays there, waiting.)
+    for(const [deg,stays] of [[270,true],[90,false]] as const){
+      learner.pose=pose(at.x+40,at.z,deg);
+      const car=d.car;
+      for(let i=0;i<8/DT&&car.visible&&!(stays&&d.why==='junction kept clear'&&car.speed<.1);i++)t.fixedUpdate(DT);
+      expect(car.visible,`facing ${deg}: ${d.why}`).toBe(stays);
+    }
+  },120_000);
+
   it('is not backed into by a car making room beside it',()=>{
     const circles=quiet('cardiff-llanishen-3','avenue-emerge'),learner={pose:pose(-58.8,-58,0),speed:0};
     const {t,d}=oneCar(cardiff,'parc-t-glas-262082807',-1,{x:-58.8,z:-67},learner,circles,()=>straight({x:-58.8,z:-58},{x:-58.8,z:-200}));
@@ -125,6 +138,18 @@ describe('the learner car boxed in by several background cars',()=>{
     for(;tick<JAM_AFTER*60-60&&!retired.length;tick++){runner.controls();runner.update()}
     expect(waved).toContain('stuck');
     expect(retired).toEqual(['stuck']);
+  },120_000);
+
+  it('a car with room to edge by the standing learner car does, not stopping nose to nose with it',async()=>{
+    const {place}=await loadScene(route('cardiff-llanishen-3')),learner={pose:pose(-58.8,-60,0),speed:0};
+    const {t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:-75},learner,[],()=>[]);
+    // (Its side 0.55 m clear of the learner's: more than the 0.45 m it needs, less than the 0.7 m kept from one standing.)
+    const half=d.car.halfWidth;
+    learner.pose=pose(d.car.pose.position.x-half-.9-.55,-60,0);
+    let least=Infinity;
+    for(let i=0;i<20/DT&&d.car.visible&&d.car.pose.position.z<-50;i++){t.fixedUpdate(DT);least=Math.min(least,boxGap({x:learner.pose.position.x,z:-60,heading:0,halfWidth:.9,halfLength:2.15},{x:d.car.pose.position.x,z:d.car.pose.position.z,heading:d.car.pose.heading,halfWidth:half,halfLength:d.car.halfLength}))}
+    expect(d.car.pose.position.z,d.why).toBeGreaterThan(-54);
+    expect(least).toBeGreaterThan(.25);
   },120_000);
 
   it('puts no road user down on a background car at its point',async()=>{
