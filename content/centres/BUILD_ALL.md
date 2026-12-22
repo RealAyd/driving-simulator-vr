@@ -92,7 +92,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 84 | St Albans | 0 | 0 | 6881 | built: route 1 (`st-albans-1`), drive 6 of 6 (76% on traced roads, 15 traces) |
 | 85 | Darlington | 0 | 0 | 6828 | built: route 1 (`darlington-1`), drive 6 of 6 (61% on traced roads, Yarm Road only, 16 traces) |
 | 86 | Bishops Stortford | 0 | 0 | 6826 | |
-| 87 | Glasgow (Shieldhall) | 0 | 0 | 6792 | |
+| 87 | Glasgow (Shieldhall) | 0 | 0 | 6792 | built: route 1 (`glasgow-shieldhall-1`), drive 6 of 6 (60% on traced roads, 15 traces) |
 | 88 | Airdrie | 0 | 0 | 6673 | |
 | 89 | Nuneaton | 0 | 0 | 6634 | |
 | 90 | Cheltenham | 0 | 0 | 6545 | |

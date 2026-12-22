@@ -1741,5 +1741,16 @@
    "geneva-lights",
    "mcmullen-roundabout"
   ]
+ },
+ "glasgow-shieldhall-1": {
+  "share": 0.6,
+  "known": 5,
+  "challenges": [
+   "renfrew-right",
+   "langlands-lights",
+   "shieldhall-lights",
+   "kings-inch-roundabout",
+   "bogmoor-right"
+  ]
  }
 }

@@ -1,0 +1,169 @@
+{
+ "centre": "Airdrie",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.866734,
+  "lon": -3.988896
+ },
+ "address_checked": "2026-12-22",
+ "address": "Airdrie Driving Test Centre, 7 Aitchison Street, Sword Street, Airdrie ML6 0DA",
+ "address_note": "gov.uk's Find a driving test centre (checked 22 December 2026) gives 7 Aitchison Street, Sword Street, Airdrie, ML6 0DA; its map pin is on Aitchison Street by Sword Street, where OpenStreetMap has a Driver and Vehicle Standards Agency office. routepov.com gives the same address, and all 20 of its traces use Aitchison Street; its routes were last updated on 29 October 2024, the oldest of this batch. DVSA's position in content/centres/test-centres.json matches. The site has not moved.",
+ "searches": [
+  "gov.uk Find a driving test centre (ML6 0DA, 2026-12-22)",
+  "routepov.com/centres/airdrie (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/airdrie",
+   "published": "routes last updated 29 October 2024",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Aitchison Street",
+    "Alexander Street",
+    "High Street",
+    "Deedes Street",
+    "Main Street",
+    "Carlisle Road",
+    "Rawyards Roundabout",
+    "Aitken Street"
+   ],
+   "note": "20 GPS traces of real tests. The page lists the eight roads used most, with the number of traces on each: Aitchison Street 20, Alexander Street 19, High Street 19, Deedes Street 17, Main Street 15, Carlisle Road 14, Rawyards Roundabout 14, Aitken Street 13."
+  }
+ ],
+ "places": [
+  {
+   "name": "Aitchison Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.866712,
+    "lon": -3.988872,
+    "osm": "way/225922518"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 20 traces."
+  },
+  {
+   "name": "Alexander Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.864812,
+    "lon": -3.987126,
+    "osm": "way/225922517"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 20 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.867465,
+    "lon": -3.986497,
+    "osm": "way/35412055"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 20 traces."
+  },
+  {
+   "name": "Deedes Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.862921,
+    "lon": -3.998461,
+    "osm": "way/13865695"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 20 traces."
+  },
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.861396,
+    "lon": -4.00296,
+    "osm": "way/22567488"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 20 traces."
+  },
+  {
+   "name": "Aitken Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.872592,
+    "lon": -3.976498,
+    "osm": "way/1146536445"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 20 traces."
+  },
+  {
+   "name": "Aitchison Street and Alexander Street lights",
+   "kind": "lights",
+   "map": {
+    "lat": 55.86391,
+    "lon": -3.995108
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Alexander Street and Deedes Street at Kennedy Drive",
+   "kind": "junction",
+   "map": {
+    "lat": 55.862886,
+    "lon": -3.998566
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where two traced roads meet, by the end of Kennedy Drive."
+  },
+  {
+   "name": "High Street, South Bridge Street and Chapel Street lights",
+   "kind": "lights",
+   "map": {
+    "lat": 55.868581,
+    "lon": -3.982653
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the east end of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Carlisle Road",
+  "Rawyards Roundabout"
+ ],
+ "summary": "Likely: 6 roads placed in the scene from one source (routepov.com's 20 recorded traces) and 3 junctions where they meet. Nothing confirmed. Not placed (outside the scene built): Carlisle Road, Rawyards Roundabout."
+}
