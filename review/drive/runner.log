@@ -216,3 +216,12 @@
 2026-12-22T02:07:05Z lane2 chelmsford-4 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T02:09:13Z lane3 chelmsford-3 check4 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T02:14:22Z lane2 chelmsford-4 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:23:02Z lane3 chelmsford-4 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:27:27Z lane1 chelmsford-3 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T02:27:27Z done chelmsford-3 5/6 clean
+2026-12-22T02:27:29Z lane1 gillingham-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:27:38Z lane1 gillingham-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:27:53Z lane2 chelmsford-4 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:31:53Z lane1 gillingham-1 check3 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T02:32:28Z lane3 chelmsford-4 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T02:32:28Z done chelmsford-4 5/6 clean

@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chelmsford-4: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+chelmsford-4 with skips: 7 skips, 412 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 284584ms
+   ❯ decision routes: driven (4)
+     × chelmsford-4: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 284582ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chelmsford-4: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: car traffic-15 at 355.1 s (-876.2, 451.9) heading 45 6.6 m/s (learner (creeping past)); the car (-871.5, 450.4) heading 229 0.0 m/s: expected 0.19658096071123732 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:143:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:23:02
+   Duration  286.22s (tests 99%)
+
