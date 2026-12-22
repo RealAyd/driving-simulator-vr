@@ -1765,5 +1765,14 @@
    "stephenson-left",
    "stephenson-right"
   ]
+ },
+ "stoke-on-trent-newcastle-under-lyme-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "lyme-drive-right",
+   "clayton-roundabout",
+   "seabridge-lights"
+  ]
  }
 }

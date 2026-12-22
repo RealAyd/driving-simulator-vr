@@ -85,7 +85,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 77 | Bradford (Thornbury) | 0 | 0 | 7107 | built: route 1 (`bradford-thornbury-1`), drive 6 of 6 |
 | 78 | Greenford (Horsenden Lane) | 0 | 0 | 7106 | built: route 1 (`greenford-horsenden-lane-1`), drive 6 of 6 |
 | 79 | Newport (Gwent) | 0 | 0 | 7106 | built: route 1 (`newport-gwent-1`), drive 6 of 6 |
-| 80 | Stoke-on-Trent (Newcastle-Under-Lyme) | 0 | 0 | 7098 | |
+| 80 | Stoke-on-Trent (Newcastle-Under-Lyme) | 0 | 0 | 7098 | built: route 1 (`stoke-on-trent-newcastle-under-lyme-1`), drive 6 of 6 |
 | 81 | Speke (Liverpool) | 0 | 0 | 6986 | |
 | 82 | Taunton | 0 | 0 | 6957 | |
 | 83 | Bridgend | 0 | 0 | 6938 | |
