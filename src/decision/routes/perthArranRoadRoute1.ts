@@ -66,6 +66,17 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
+    "x": 227.9,
+    "z": 563.9
+   },
+   "to": {
+    "x": 231.8,
+    "z": 564.1
+   },
+   "left": -0.6
+  },
+  {
+   "from": {
     "x": 333,
     "z": -214.7
    },

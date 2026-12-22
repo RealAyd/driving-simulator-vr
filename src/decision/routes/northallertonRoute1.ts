@@ -66,14 +66,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 15.9,
-    "z": -13.1
+    "x": 10.2,
+    "z": -11.3
    },
    "to": {
-    "x": -6,
-    "z": -1.1
+    "x": -1.4,
+    "z": -8.2
    },
-   "left": 0.7
+   "left": 1.2
   },
   {
    "from": {
