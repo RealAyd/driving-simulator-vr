@@ -516,9 +516,8 @@ export const COLCHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'abbot-car',at:p(-770.68,-716.02),delay:0}],
       endAt:p(-753.91,-795.27),
       // The mini-roundabout, Abbot's Road to the right, where the white car comes from, and Mersea Road north, where it
-      // goes, up to the next junction (traffic coming down it was in the mini-roundabout at the line).
-      quiet:[{x:-786,z:-780,radius:18},{x:-760,z:-790,radius:26},{x:-718,z:-809,radius:28},{x:-806,z:-815,radius:24},{x:-825,z:-858,radius:26},
-        {x:-850,z:-898,radius:22}],
+      // goes.
+      quiet:[{x:-786,z:-780,radius:18},{x:-760,z:-790,radius:26},{x:-718,z:-809,radius:28},{x:-806,z:-815,radius:24},{x:-825,z:-858,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-778.91,-741.49)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-786.1,-767.56)},when:{actor:'abbot-car',at:p(-766.3,-786.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

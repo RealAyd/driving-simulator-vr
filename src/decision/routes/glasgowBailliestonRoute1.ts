@@ -68,7 +68,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
     {from:p(-124.3,-277.5),to:p(-140.2,-276.9),left:.8},{from:p(-168.4,-267),to:p(-172.6,-272.2),left:-1.1},{from:p(-173.8,-272.3),to:p(-178.8,-272.1),left:1.1},
     {from:p(555.8,76.8),to:p(558.8,64.2),left:.3},
     {from:p(373,-63),to:p(362.5,-90),left:.5},
-    {from:p(553.5,58),to:p(549.5,52),left:-.9},{from:p(547.5,50.8),to:p(532,49.6),left:.6},{from:p(331.5,-254.2),to:p(318,-266.5),left:.6},{from:p(298.9,-268.9),to:p(291,-281.4),left:-.5},{from:p(289.5,-282.6),to:p(276,-283.5),left:1.2}],
+    {from:p(553.5,58),to:p(549.5,52),left:-.9},{from:p(547.5,50.8),to:p(532,49.6),left:.6},{from:p(331.5,-254.2),to:p(318,-266.5),left:.6},{from:p(298.9,-268.9),to:p(291,-281.4),left:-.5},{from:p(286,-282.1),to:p(276,-283.5),left:1}],
   actors:[
     {id:'parkway-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARKWAY_CAR)},
     // (Waits for the car: with traffic holding the car up on Springhill Parkway, a car only slowed went on past its point.)

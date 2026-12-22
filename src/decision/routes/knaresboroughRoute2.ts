@@ -64,9 +64,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
   // Pulled in to the kerb on Chain Lane (King's Road 40 m behind, Manor Drive 50 m ahead, and room for the cyclist to pass).
   // (And wide of the kerb's corner turning out of the car park, and of the street name sign between the Chain Lane
   // mini-roundabouts.)
-  shifts:[{from:p(94.8,-296.9),to:p(91.8,-274.2),left:.5},{from:p(819.8,563.4),to:p(806.9,565),left:-1.2},{from:p(14.3,-572.9),to:p(22.5,-570.6),left:-1.2},
-    // (Left from the York Road lights: wide of the corner's kerb, which the car's line clipped turning from the stop.)
-    {from:p(124.6,114.9),to:p(115.2,106.9),left:-.8}],
+  shifts:[{from:p(94.8,-296.9),to:p(91.8,-274.2),left:.5},{from:p(819.8,563.4),to:p(806.9,565),left:-1.2},{from:p(14.3,-572.9),to:p(22.5,-570.6),left:-1.2}],
   actors:[
     {id:'gcw-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(GCW_CAR)},
     {id:'york-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts(YORK_PEDESTRIAN)},
