@@ -184,6 +184,7 @@ import {HECKMONDWIKE_ROUTE_1} from './heckmondwikeRoute1';
 import {KIRKCALDY_ROUTE_1} from './kirkcaldyRoute1';
 import {LETCHWORTH_ROUTE_1} from './letchworthRoute1';
 import {HALIFAX_ROUTE_1} from './halifaxRoute1';
+import {BASINGSTOKE_ROUTE_1} from './basingstokeRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -269,6 +270,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   HECKMONDWIKE_ROUTE_1,
   KIRKCALDY_ROUTE_1,
   LETCHWORTH_ROUTE_1,
-  HALIFAX_ROUTE_1];
+  HALIFAX_ROUTE_1,
+  BASINGSTOKE_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

@@ -1758,5 +1758,15 @@
    "mount-pellon-right",
    "stretchgate-mini"
   ]
+ },
+ "basingstoke-1": {
+  "share": 0.96,
+  "known": 4,
+  "challenges": [
+   "sullivan-right",
+   "hatch-warren-right",
+   "woods-lane-roundabout",
+   "brighton-hill-right"
+  ]
  }
 }
