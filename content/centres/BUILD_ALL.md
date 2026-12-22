@@ -153,7 +153,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 145 | Newport (Isle of Wight) | 0 | 0 | 3875 | |
 | 146 | Steeton | 0 | 0 | 3840 | built: route 1 (`steeton-1`), drive 6 of 6 |
 | 147 | Winchester | 0 | 0 | 3839 | built: route 1 (`winchester-1`), drive 6 of 6 |
-| 148 | Heysham | 0 | 0 | 3735 | |
+| 148 | Heysham | 0 | 0 | 3735 | built: route 1 (`heysham-1`), drive 6 of 6 |
 | 149 | Merthyr Tydfil | 0 | 0 | 3703 | |
 | 150 | Carlisle | 0 | 0 | 3684 | |
 | 151 | Barnstaple | 0 | 0 | 3583 | |

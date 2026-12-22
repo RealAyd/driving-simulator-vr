@@ -1741,5 +1741,15 @@
    "skipton-lights",
    "station-lights"
   ]
+ },
+ "heysham-1": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "rothesay-lights",
+   "trumacar-roundabout",
+   "smithy-turn",
+   "penrod-left"
+  ]
  }
 }
