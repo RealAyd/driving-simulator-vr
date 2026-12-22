@@ -79,3 +79,53 @@ traffic-27 touches the ring-car at 582 s.
 
 Round 2 (final code) follows.
 
+## Results (full 6 drive checks a route)
+
+Round 2, on the final code (commit 026e5cb). Unit and server tests 7668 passed; tsc and build clean.
+
+The four routes reported:
+
+| route | result |
+|---|---|
+| brentwood-2 | 6 passed of 6 |
+| brentwood-4 | 6 passed of 6 |
+| worksop-2 | 6 passed of 6 |
+| chadderton-1 | 6 passed of 6 |
+
+Regression round (other routes, 3 at a time):
+
+| route | result |
+|---|---|
+| brentwood-1 | 6 passed of 6 |
+| brentwood-3 | 6 passed of 6 |
+| chelmsford-1 | 6 passed of 6 |
+| chelmsford-2 | running |
+| chelmsford-3 | running |
+| chelmsford-4 | running |
+| hendon-london-1 | queued |
+| hendon-london-2 | queued |
+| tolworth-london-1 | queued |
+| durham-3 | queued |
+| gillingham-3 | queued |
+| belvedere-london-3 | queued |
+| tilbury-1 | queued |
+| stafford-2 | queued |
+| bodmin-1 | queued |
+| colchester-2 | queued |
+| glasgow-baillieston-1 | queued |
+| worksop-1 | queued |
+| chadderton-2 | queued |
+| salisbury-1 | queued |
+| sheffield-middlewood-road-1 | queued |
+| morden-london-1 | queued |
+| bristol-avonmouth-2 | queued |
+| cardiff-llanishen-1 | queued |
+| aylesbury-1 | queued |
+| derby-alvaston-1 | queued |
+| pembroke-dock-1 | queued |
+| hull-1 | queued |
+| preston-1 | queued |
+| leeds-old-fire-station-1 | queued |
+| enfield-innova-1 | queued |
+| bredbury-manchester-1 | queued |
+| grantham-somerby-2 | queued |
