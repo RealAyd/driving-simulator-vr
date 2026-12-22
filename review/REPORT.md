@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-24 routes, 382 rows (one per challenge stage): **OK 327, Minor 42, Wrong 13**. Read-only: no route, scene or engine code was changed.
-24 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 18 are particular to a route.
+25 routes, 398 rows (one per challenge stage): **OK 340, Minor 44, Wrong 14**. Read-only: no route, scene or engine code was changed.
+25 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 19 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -54,7 +54,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-seven-challenges` | nelson-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-121-128` | halifax-1 | yes | 12 | 3 | 1 |
 | `claude/build-rows-121-128` | heckmondwike-1 | yes | 15 | 1 | 0 |
-| **Total** | 24 routes | | 327 | 42 | 13 |
+| `claude/build-rows-121-128` | letchworth-1 | yes | 13 | 2 | 1 |
+| **Total** | 25 routes | | 340 | 44 | 14 |
 
 ## Every Wrong item
 
@@ -71,6 +72,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **maidstone-1**, loose-pull-up/approach (src/decision/routes/maidstoneRoute1.ts:181): Stops 4 m from the kerb, in the right-hand of its two lanes on 4-lane Loose Road, while the state says "Stopped at the kerb". Also 8.1 m past the middle of Beech Hurst Close (right), inside HC 243's 10 m.
 - **nelson-1**, brunswick-pull-up/approach (src/decision/routes/nelsonRoute1.ts:414): Stops at the Audley Court bus stop (left): the pole is 5.9 m behind the car's middle. HC 243: not at or near a bus stop.
 - **halifax-1**, stretchgate-mini/approach (src/decision/routes/halifaxRoute1.ts:405): Marked as going ahead with no signal, but Stretchgate Lane is to the right (65 deg turn, 204 deg round). The road ahead is Sandbeds Road, the first exit. "Second exit" is right; it needs a right signal on the approach (HC 186), which is marked serious here.
+- **letchworth-1**, pixmore-pull-up/approach (src/decision/routes/letchworthRoute1.ts:440): Stops at the Phoenix Park bus stop (left; the pole is 0.6 m behind the car's middle), and 7 m past the mouth of Wissen Drive (left). HC 243: not at a bus stop, nor within 10 m of a junction.
 
 ## Evidence share
 
@@ -111,3 +113,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **nelson-1**, railway-right/approach (src/decision/routes/nelsonRoute1.ts:352): The waiting point is 19 m short of Railway Street in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **halifax-1**, pellon-new-pedestrian/approach (src/decision/routes/halifaxRoute1.ts:51): "Follow the road ahead" is said 80 m before the car turns left into Spring Hall Lane, with Pellon New Road going straight on. Answer about the pedestrian is right.
 - **halifax-1**, stretchgate-pedestrian/approach (src/decision/routes/halifaxRoute1.ts:56): "Follow the road ahead" is said before the car turns left into Cross Street West, with Stretchgate Lane going straight on. Answer right.
+- **letchworth-1**, hillshott-mini/approach (src/decision/routes/letchworthRoute1.ts:314): "At the mini-roundabout" is said 18 m before an earlier mini-roundabout (Gernon Road), so it names the wrong one first. The same words fit both.
