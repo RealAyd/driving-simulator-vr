@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-46 routes, 734 rows (one per challenge stage): **OK 634, Minor 73, Wrong 27**. Read-only: no route, scene or engine code was changed.
-46 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
+47 routes, 750 rows (one per challenge stage): **OK 646, Minor 77, Wrong 27**. Read-only: no route, scene or engine code was changed.
+47 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 30 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -76,7 +76,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-92-99` | stoke-on-trent-cobridge-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-92-99` | blyth-1 | no | 14 | 1 | 1 |
 | `claude/build-rows-92-99` | oxford-cowley-1 | no | 14 | 1 | 1 |
-| **Total** | 46 routes | | 634 | 73 | 27 |
+| `claude/build-rows-84-91` | airdrie-1 | yes | 12 | 4 | 0 |
+| **Total** | 47 routes | | 646 | 77 | 27 |
 
 ## Every Wrong item
 
@@ -156,3 +157,6 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **rotherham-1**, mangham-way-right/approach (src/decision/routes/rotherhamRoute1.ts:467): The waiting point is 15 m short of Mangham Way in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **yeovil-1**, abbots-meade-right/approach (src/decision/routes/yeovilRoute1.ts:482): The waiting point is 15 m short of Abbots Meade in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **dundee-1**, harefield-lights/approach (src/decision/routes/dundeeRoute1.ts:182): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.5 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
+- **airdrie-1**, deedes-right/approach (src/decision/routes/airdrieRoute1.ts:291): "At the end of the road, turn right" is heard before two right turns 15 m apart (at Glencraig Street, then Deedes Street); only the second is asked about. Say it after the first.
+- **airdrie-1**, bank-street-lights/approach (src/decision/routes/airdrieRoute1.ts:403): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.9 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
+- **airdrie-1**, high-street-lights/approach (src/decision/routes/airdrieRoute1.ts:462): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
