@@ -46,16 +46,21 @@ reading*: the source names roads, not junctions).
 
 ### Checker
 
-`node tools/centres/check_route.mjs scarborough-1`: 2.6 km; 76% on likely roads (Seamer Road 1,409 m, Hinderwell Road
-432 m, Lismore Road 138 m); 4 of 8 at known junctions; closest challenges 302 m apart, the pull-up and move-off pair
-aside. All rules met.
+`node tools/centres/check_route.mjs scarborough-1`: 2.6 km; 75% on likely roads (Seamer Road, Hinderwell Road and
+Lismore Road); 5 of 8 at known junctions, as it also counts the Seamer Road pedestrian (6), who is near one; closest
+challenges 302 m apart, the pull-up and move-off pair aside. All rules met.
 
 ### Drive
 
-`ROUTES=scarborough-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT PASSED YET
+`ROUTES=scarborough-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
+authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
+after the last change. **Listed.**
 
 **The pull-up** is on a straight of Seamer Road: no junction mouth, bus stop or parked car within 60 m, 0.4 m from the
 kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390 phone screen: every road user waited
 for is in the picture, clear of the panel.
+
+Fixed on the way: the car's line at the last left turn, by Phoenix Drive, was moved 0.6 m off the pavement, and the
+oncoming car at Hinderwell Road keeps nearer its own kerb.
 
 No new examiner sentences: every instruction is one already recorded.

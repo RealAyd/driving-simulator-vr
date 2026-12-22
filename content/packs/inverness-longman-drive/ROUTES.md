@@ -52,11 +52,15 @@ m, Henderson Drive 525 m, Lotland Street 375 m, Henderson Road 183 m); 3 of 8 at
 
 ### Drive
 
-`ROUTES=inverness-longman-drive-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT
-PASSED YET
+`ROUTES=inverness-longman-drive-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6
+of 6** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip
+ahead), run after the last change. **Listed.**
 
 **The pull-up** is on the open stretch of Longman Drive: no junction mouth, bus stop or parked car within 60 m, about
 0.2 m from the kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390 phone screen: every
 road user waited for is in the picture, clear of the panel.
+
+Fixed on the way: background traffic is kept out of the end of Henderson Drive while the car turns there (traffic
+pattern 14 had the two stand facing each other).
 
 No new examiner sentences: every instruction is one already recorded.

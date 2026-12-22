@@ -54,7 +54,9 @@ All rules met.
 
 ### Drive
 
-`ROUTES=dumfries-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT PASSED YET
+`ROUTES=dumfries-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
+authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
+after the last change. **Listed.**
 
 **The pull-up** is on a straight of Annan Road: the nearest junction mouth is 19 m ahead across the road, no bus stop
 within 60 m, about 0.35 m from the kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390

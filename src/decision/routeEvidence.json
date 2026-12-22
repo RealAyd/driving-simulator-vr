@@ -1778,5 +1778,43 @@
    "winnington-lane-lights",
    "penrhyn-left"
   ]
+ },
+ "hastings-ore-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "ridge-right",
+   "pilot-right",
+   "ivyhouse-left"
+  ]
+ },
+ "inverness-longman-drive-1": {
+  "share": 1,
+  "known": 3,
+  "challenges": [
+   "henderson-drive-right",
+   "lotland-right",
+   "longman-return-right"
+  ]
+ },
+ "dumfries-1": {
+  "share": 0.64,
+  "known": 3,
+  "challenges": [
+   "annan-mini",
+   "balmoral-right",
+   "annan-left"
+  ]
+ },
+ "scarborough-1": {
+  "share": 0.75,
+  "known": 5,
+  "challenges": [
+   "seamer-lights",
+   "asquith-left",
+   "rosebery-right",
+   "seamer-pedestrian",
+   "hinderwell-right"
+  ]
  }
 }

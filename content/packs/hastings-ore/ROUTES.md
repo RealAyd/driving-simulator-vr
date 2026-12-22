@@ -53,13 +53,17 @@ pair aside. All rules met.
 
 ### Drive
 
-`ROUTES=hastings-ore-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT PASSED YET (the
+`ROUTES=hastings-ore-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
 authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
-after the last change. Unlisted draft.
+after the last change. **Listed.**
 
 **The pull-up** is on a straight of Elphinstone Road: no junction mouth or bus stop within 60 m, 0.4 m from the kerb.
 (First placed on Ochiltree Road, which the map has only 3 m wide.)
 **The waiting pauses** were each looked at in the built app on an 844 x 390 phone screen: every road user waited for is
 in the picture, clear of the panel.
+
+Fixed on the way: background traffic is kept off Ochiltree Road (3 m wide on the map) while the car is on it: in
+traffic pattern 4 a car waiting in its mouth and the learner's turning in stood facing each other. One parked car on
+the way is left out (`src/decision/kerbClear.json`).
 
 No new examiner sentences: every instruction is one already recorded.
