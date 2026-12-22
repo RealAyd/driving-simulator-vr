@@ -180,7 +180,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 172 | Aberdeen North LGV | 0 | 0 | 2368 | skipped: lorry and bus tests only. gov.uk (22 December 2026) lists one Aberdeen North centre, at Davidson House, Balgownie Road, for car tests, and says LGV tests stay at the original Cloverhill site; car routes are under Aberdeen North (`aberdeen-north-1`) |
 | 173 | Walton LGV | 0 | 0 | 2320 | blocked: car tests are held there (Wighill Lane, Walton, Wetherby LS23 7DU: gov.uk, 22 December 2026), but no published evidence names a road: routepov.com has no page for it, and a web search found only a forum post naming areas (Wetherby, the Sandbeck estate, towards Harrogate) and a paid route list, which we do not use; a route would be map-only, below the evidence bar (the owner decides) |
 | 174 | Northallerton | 0 | 0 | 2314 | |
-| 175 | Launceston | 0 | 0 | 2286 | |
+| 175 | Launceston | 0 | 0 | 2286 | blocked: the centre (Suite 4 Sheers Barton Barns, Lawhitton, PL15 9NJ: gov.uk, 22 December 2026) is in the country on the B3362, 1.5 to 2.5 km from every road routepov.com's 31 traces name most (Snowdrop Crescent, Tavistock Road, Chestnut Drive, Hurdon Road and others, all in the town): the shortest way round without a U-turn is 4.0 km (B3362, A388 and an unnamed lane) with none of it on a traced road |
 | 176 | Galashiels | 0 | 0 | 2193 | |
 | 177 | Elgin | 0 | 0 | 2184 | |
 | 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | |
