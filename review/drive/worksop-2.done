@@ -1,0 +1,3 @@
+Tests 4 passed (6)
+FAIL rc=1: background traffic \(pattern 4\)
+FAIL rc=1: background traffic \(pattern 14\)

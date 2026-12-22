@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-22T04:51Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T04:56Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -73,7 +73,10 @@ FAIL rc=1: drives the right answers to a pass
 FAIL rc=1: background traffic \(pattern 4\)
 FAIL rc=1: background traffic \(pattern 14\)
 FAIL rc=1: with Skip ahead pressed; 2: Tests 6 passed (6); |
-| worksop | (scenarios by reviewer 1) |  1: pending; 2: pending; |
+| worksop | (scenarios by reviewer 1) |  1: Tests 5 passed (6)
+FAIL rc=1: with Skip ahead pressed; 2: Tests 4 passed (6)
+FAIL rc=1: background traffic \(pattern 4\)
+FAIL rc=1: background traffic \(pattern 14\); |
 
 ## Reviewer's notes on the Wrong items (each re-checked against the scene data by the lead reviewer)
 - All Wrong items below were re-checked from the dumps and scene geometry (bearings, ring order of exits, distances). Positions rest on OpenStreetMap-derived scene data, not a site survey.
