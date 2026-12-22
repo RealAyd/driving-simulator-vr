@@ -1,0 +1,9 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  05:34:53
+   Duration  2.27s (import 57%, transform 42%, tests 1%)
+

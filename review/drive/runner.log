@@ -355,3 +355,12 @@
 2026-12-22T05:29:37Z lane2 enfield-innova-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T05:31:42Z lane3 birmingham-garretts-green-4 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-22T05:31:42Z done birmingham-garretts-green-4 4/6 clean
+2026-12-22T05:32:27Z lane1 enfield-innova-1 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T05:32:27Z done enfield-innova-1 2/6 clean
+2026-12-22T05:32:41Z lane2 enfield-innova-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:34:53Z lane2 enfield-innova-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:34:56Z lane2 enfield-innova-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:35:40Z lane2 enfield-innova-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:38:48Z lane1 enfield-innova-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:40:07Z lane3 enfield-innova-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:40:07Z done enfield-innova-2 6/6 clean
