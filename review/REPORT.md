@@ -1,6 +1,6 @@
 # Scenario review: report
 
-Generated 2026-12-22T03:40:03Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
+Generated 2026-12-22T04:10:08Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
 
 Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule when ids clash, so a serious 'horn at pedestrian' becomes feedback where the approach stage also has 'horn'.
 
@@ -20,7 +20,7 @@ Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule 
 | gillingham | 23 | 6 | 3 | 1:checks:2passed,4notclean 2:checks:6passed,0notclean 3:checks:5passed,1notclean 4:checks:6passed,0notclean |
 | hendon-london | 11 | 3 | 2 | 1:checks:2passed,4notclean 2:checks:4passed,2notclean |
 | isleworth-fleming-way | 12 | 3 | 1 | 1:checks:2passed,4notclean 2:checks:6passed,0notclean |
-| grantham-somerby | 28 | 3 | 1 | 1:pending 2:pending 3:pending 4:pending |
+| grantham-somerby | 28 | 3 | 1 | 1:checks:5passed,1notclean 2:checks:6passed,0notclean 3:pending 4:pending |
 | birmingham-garretts-green | 29 | 2 | 1 | 1:pending 2:pending 3:pending 4:pending |
 | chesterfield | 13 | 2 | 1 | 1:pending 2:pending |
 | enfield-innova | 26 | 5 | 1 | 1:pending 2:pending 3:pending 4:pending |
