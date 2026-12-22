@@ -6,9 +6,10 @@ import {SOURCES,knownSources,type Part} from './sources';
 export interface Parts{ui:Readonly<Record<string,string>>;parts:Readonly<Record<Part,Readonly<Record<string,string>>>>}
 
 const holes=(s:string)=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]!).sort().join();
-/** Letters of another script than the language's own (Latin is always allowed: road terms stay English). */
+/** Letters of another script than the language's own (Latin is always allowed: road terms stay English; the danda
+ * "।" that ends a Punjabi sentence sits in the Devanagari block and is Punjabi's too). */
 const SCRIPT:Record<string,RegExp>={hi:/[\u0900-\u097F]/,ur:/[\u0600-\u06FF]/,pa:/[\u0A00-\u0A7F]/,fr:/[a-z]/i};
-const OTHER:Record<string,RegExp>={hi:/[\u0600-\u06FF\u0A00-\u0A7F]/,ur:/[\u0900-\u097F\u0A00-\u0A7F]/,pa:/[\u0900-\u097F\u0600-\u06FF]/,fr:/[\u0900-\u097F\u0600-\u06FF\u0A00-\u0A7F]/};
+const OTHER:Record<string,RegExp>={hi:/[\u0600-\u06FF\u0A00-\u0A7F]/,ur:/[\u0900-\u097F\u0A00-\u0A7F]/,pa:/[\u0900-\u0963\u0966-\u097F\u0600-\u06FF]/,fr:/[\u0900-\u097F\u0600-\u06FF\u0A00-\u0A7F]/};
 
 export function checkCatalogue(lang:string,c:Parts):string[]{
   const out:string[]=[];

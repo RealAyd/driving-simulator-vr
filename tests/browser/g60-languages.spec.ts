@@ -148,7 +148,10 @@ for(const lang of Object.keys(CATALOGUES) as Lang[]){
       // What was marked and the right decision there.
       await expect(page.locator('#decision-after')).toBeVisible();
       await expect(page.locator('#decision-feedback li.right')).toBeVisible();
-      if(lang!=='en'&&lang!=='fr')expect(await page.locator('#decision-feedback').textContent()).toMatch(/[^\x00-\x7F’“”]/);
+      // (The count in the learner's language; a route's own sentence not yet translated reads in English.)
+      const note=(await page.locator('#decision-note').textContent())!;
+      const counted=(key:'decision.faults.one'|'decision.faults.many')=>new RegExp(`^${ui(lang,key).replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace('\\{n\\}','\\d+').replace('{n}','\\d+')}$`);
+      expect(note===ui(lang,'decision.wellJudged')||counted('decision.faults.one').test(note)||counted('decision.faults.many').test(note),`"${note}"`).toBe(true);
       expect(await overflow(page,'#decision-panel')).toEqual([]);
       if(!marked++)await shot('marked');
       await page.click('#decision-continue');

@@ -33,7 +33,7 @@ function sentence(s:string):string|null{
   if(n.key!==s){const found=also(n.key,n.vars);if(found!==null)return found}
   // "The blue car was 3.1 s away." (src/decision/gap.ts): the road user's name and the seconds.
   const gap=/^The (.+) was (\d+(?:\.\d+)?) s away\.$/.exec(s);
-  if(gap)return also('The {who} was {seconds} s away.',{who:tx(gap[1]!),seconds:gap[2]!});
+  if(gap)return also('The {who} was {seconds} s away.',{who:upper(tx(gap[1]!)),seconds:gap[2]!});
   // "Lesson 3: Left turns": a lesson's heading on its briefing.
   const lesson=/^Lesson (\d+): (.+)$/.exec(s);
   if(lesson&&getLang()!=='en')return t('learn.lessonTitle',{n:lesson[1]!,title:tx(lesson[2]!)});
