@@ -299,6 +299,28 @@ describe('the learner car boxed in by several background cars',()=>{
     }
   },120_000);
 
+  it('a scenario cyclist the car stands waiting for at its stop is not kept behind it, each waiting for the other',async()=>{
+    const r=route('birmingham-garretts-green-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
+    const n=r.challenges.findIndex(c=>c.place['clear']?.when?.actor==='cyclist'&&c.place['clear'].pause.kind==='stop'),c=r.challenges[n]!,stop=c.place['clear']!.pause.at;
+    const make=(back:number)=>{
+      let car={x:0,z:0,heading:0,speed:0,steerAngle:0};
+      const bike={pose:{position:{x:0,z:0}},started:true,travelled:0,path:[] as Vec2[],pace:null as number|null,speed:3,setTiming:()=>{},reset:()=>{}};
+      const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>car,actor:id=>id==='cyclist'?bike:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>[]});
+      const inside=runner as unknown as {s(p:Vec2):number;challenge:number;stage:string;keepBehind(c:typeof car):void};
+      runner.begin();Object.assign(inside,{challenge:n,stage:'clear'});
+      const s=inside.s(stop)-back,p=runner.assist.pointAt(s),q=runner.assist.pointAt(s+1),h=Math.atan2(q.x-p.x,-(q.z-p.z));
+      runner.assist.placedAt(s);car={x:p.x,z:p.z,heading:h,speed:0,steerAngle:0};
+      // (Coming up 6 m behind it, its way through where the car stands.)
+      const on=(m:number)=>({x:p.x+Math.sin(h)*m,z:p.z-Math.cos(h)*m});
+      bike.path=[on(-6),on(20)];bike.pose.position=on(-6);
+      inside.keepBehind(car);
+      return bike.pace;
+    };
+    expect(make(0),'at its stop').toBeNull();
+    // (Held up short of it, the cyclist does wait behind.)
+    expect(make(6),'short of it').toBeLessThan(2.5);
+  },120_000);
+
   it('a car waiting to turn right goes once the learner car facing it has stood a while, not before, nor while it moves',async()=>{
     const {place}=await loadScene(route('durham-2')),learner={pose:pose(-827,895.7,220),speed:0};
     const {t,d}=oneCar(place,'browney-lane-27507788',1,{x:-831.3,z:896.3},learner,[],()=>[]);

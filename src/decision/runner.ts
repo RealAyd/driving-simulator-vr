@@ -840,8 +840,13 @@ export class DecisionRunner{
    * out round the car, it goes by.
    */
   private keepBehind(car:{x:number;z:number;heading:number;speed:number}):void{
+    // (Not the one the car, stood at its own stop, waits for: each would wait for the other, and the test never end:
+    // Garretts Green 2, the pull-up on Cockshut Hill.)
+    const c=this.route.challenges[this.challenge],place=!this.ending&&!this.released?c?.place[this.stage]:undefined;
+    const awaited=place?.pause.kind==='stop'&&car.speed<.05&&Math.abs(this.s(place.pause.at)-this.carS())<=1.2?place.when?.actor:undefined;
     const box={x:car.x,z:car.z,heading:car.heading,halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH};
     for(const a of this.route.actors){
+      if(a.id===awaited)continue;
       const x=this.scene.actor(a.id);
       if(a.kind==='pedestrian'||!x?.started||x.present===false||!('pace' in x))continue;
       const p=x.pose.position,cycle=a.kind==='cyclist',half=cycle?CYCLE_HALF:CAR_HALF;
