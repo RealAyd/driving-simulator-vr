@@ -1,0 +1,38 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > knaresborough-2: with background traffic (pattern 14)
+knaresborough-2 pattern 14: closest traffic 1.04 bus traffic-1 at 222.2 s (117.8, 103.0) heading 88 0.0 m/s (junction kept clear); the car (114.6, 106.8) heading 283 5.4 m/s; stand 24.8 79.8 s (579.0, 751.0) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 317803ms
+   ❯ decision routes: driven (4)
+     × knaresborough-2: with background traffic (pattern 14) 317801ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > knaresborough-2: with background traffic (pattern 14)
+AssertionError: 716.6 s (120.4, 113.5) pavement; 716.6 s (120.4, 113.6) pavement; 716.6 s (120.4, 113.7) pavement; 716.6 s (120.4, 113.8) pavement: expected 132 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 132
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:14:22
+   Duration  319.69s (tests 99%)
+

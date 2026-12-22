@@ -1,3 +1,42 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > pembroke-dock-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+pembroke-dock-2 with skips: 4 skips, 366 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 120907ms
+   ❯ decision routes: driven (4)
+     × pembroke-dock-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 120905ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > pembroke-dock-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "car traffic-6 heading 154 (crossing essex-car) and essex-car at 140.0 s (270.8, -136.1) and (273.1, -133.1)",
++   "car traffic-6 heading 154 (crossing essex-car) and essex-car at 140.1 s (270.8, -136.1) and (273.0, -133.1)",
++   "car traffic-6 heading 154 (crossing essex-car) and essex-car at 140.1 s (270.8, -136.1) and (272.9, -133.1)",
++ ]
+
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:103:20
+    101| function trafficRight(r:Run){
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+       |                    ^
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:143:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:03:34
+   Duration  122.88s (tests 99%, import 1%)
+

@@ -1,0 +1,1 @@
+FAIL rc=1: AssertionError: 547.0 s (120.4, 113.4) pavement; 547.0 s (120.4, 113.5) pavement; 547.0 s (120.4, 113.6) pavement; 547.0 s (120.4, 113.7) pavement: expected 133 to be +0 // Object.is equality
