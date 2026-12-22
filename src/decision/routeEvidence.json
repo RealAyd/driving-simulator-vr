@@ -1767,5 +1767,29 @@
    "harpers-roundabout",
    "lyons-roundabout"
   ]
+ },
+ "irvine-1": {
+  "share": 0.89,
+  "known": 2,
+  "challenges": [
+   "greenwood-south",
+   "riverside-left"
+  ]
+ },
+ "maidstone-1": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "loose-lights-left",
+   "armstrong-lights-right"
+  ]
+ },
+ "borehamwood-london-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "furzehill-roundabout",
+   "stirling-corner"
+  ]
  }
 }

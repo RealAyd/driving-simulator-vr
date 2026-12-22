@@ -9,7 +9,7 @@ export const CHALLENGES=8;
  * cannot fit eight challenges 300 m apart. A route is added here by name, with the reason in its ROUTES.md; every
  * other rule applies to it unchanged.
  */
-export const SEVEN_CHALLENGE_ROUTES=['irvine-1','maidstone-1','gloucester-1','borehamwood-london-1'];
+export const SEVEN_CHALLENGE_ROUTES=['borehamwood-london-1'];
 
 /** The number of challenges a route must have. */
 export const challengesFor=id=>SEVEN_CHALLENGE_ROUTES.includes(id)?7:CHALLENGES;

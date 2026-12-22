@@ -358,3 +358,36 @@ ${approach},
           explain:'Look right again, then go: the ${car} had gone by.'
         }
       ]`}
+/** A left turn into a side road with someone walking across its mouth (as Tolworth and Bolton). */
+export function sideped(c){const to=q(c.to);return `      stages:[
+${signalStage('left','mouth',`Signal left in good time for ${c.to}.`)},
+        {
+          id:'mouth',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
+          rules:[
+            {kind:'unsafe',id:'pedestrian',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Turned in at someone crossing',
+              message:'The pedestrian was crossing the end of ${to}. Someone already crossing a road you turn into has priority: wait for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the pedestrian was crossing the end of ${to}, and they have priority.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior','look-right'],
+          rules:[
+            {kind:'required',id:'check-turn',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into ${to}',
+              message:'Before you turn, look into ${to} again: someone else may be about to cross.'}},
+            {kind:'required',id:'mirror-left',anyOf:['mirror-left'],when:'go',fault:{level:'minor',heading:'Use of mirrors - change direction',title:'No left mirror before turning',
+              message:'Check the left mirror just before you turn: a cyclist may have come up beside you while you waited.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across and ${to} was clear: this was the time to turn.'}}
+          ],
+          accepted:[['look-left','mirror-left','go'],['mirror-left','look-left','go'],['look-right','look-left','mirror-left','go']],
+          next:{go:'done'},
+          explain:'Look into ${to} again and check the left mirror, then go: the pedestrian was across.'
+        }
+      ]`}

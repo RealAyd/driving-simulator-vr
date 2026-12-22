@@ -33,7 +33,7 @@ Others: `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.js
 
 Top: `slug, camel, n, id, CONST, name, scene, title, doc, start, through, challenges, shifts`. See `specs/*.spec.json` for the five routes built with it.
 
-Each challenge has `type` (`emerge`, `right`, `ped`, `zebra`, `crossing`, `lights`, `pullup`, `moveoff`, `mini`, `roundabout`), `id`, and `at` (the `s` of the junction, crossing or stopping place). Options: `I` (the `s` of the instruction), `end`, `dir`, `exit`, `road`, `to`, `from`, `name`, `instruction`, `title`, `run`, `ahead`, `behind`, `all`, `quietMore` (`[[x,z,r],...]` extra quiet circles), `quietAt` and `quietR` (replace the quiet circle), `quietUntilS`, `actorFrom` (`[x,z,hdg]`), `actorFromS`, `actorVia`, `actorExtra`. `shifts`: `[{fromS,toS,left}]`; a negative `left` eases the car to the right off a kerb at a tight corner.
+Each challenge has `type` (`emerge`, `right`, `sideped` (a left turn with someone crossing the side road; `at` is the turn), `ped`, `zebra`, `crossing`, `lights`, `pullup`, `moveoff`, `mini`, `roundabout`), `id`, and `at` (the `s` of the junction, crossing or stopping place). Options: `I` (the `s` of the instruction), `end`, `dir`, `exit`, `road`, `to`, `from`, `name`, `instruction`, `title`, `run`, `ahead`, `behind`, `all`, `quietMore` (`[[x,z,r],...]` extra quiet circles), `quietAt` and `quietR` (replace the quiet circle), `quietUntilS`, `actorFrom` (`[x,z,hdg]`), `actorFromS`, `look` (`sideped`: `[yaw,pitch]` of the camera, where a corner building hides the mouth), `actorVia`, `actorExtra`. (Where a road user would brush parked cars, give `actorVia`: it is then planned round them, as the car is.) `shifts`: `[{fromS,toS,left}]`; a negative `left` eases the car to the right off a kerb at a tight corner.
 
 ## Things that cost time
 
@@ -45,5 +45,4 @@ Each challenge has `type` (`emerge`, `right`, `ped`, `zebra`, `crossing`, `light
 
 ## specs/
 
-- `irvine.plan.json`, `maidstone.plan.json`: the loops found for rows 119 and 99 (start and through points only; no challenges yet). Their trial scenes were deleted: rebuild `irvine-route-1` at 55.6060, -4.6400 and `maidstone-route-1` at 51.2640, 0.5250, half 1100, from a fresh download.
-- `<centre>.spec.json`: the specs the five listed routes of rows 97 to 120 were generated from.
+- `<centre>.spec.json`: the specs the listed routes of rows 97 to 120, and Irvine, Maidstone, Gloucester and Borehamwood, were generated from.

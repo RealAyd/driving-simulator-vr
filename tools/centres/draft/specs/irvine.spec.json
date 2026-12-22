@@ -1,0 +1,157 @@
+{
+ "slug": "irvine",
+ "camel": "irvine",
+ "n": 1,
+ "id": "irvine-1",
+ "CONST": "IRVINE_ROUTE_1",
+ "name": "Irvine",
+ "scene": "irvine-route-1",
+ "title": "Irvine: Riverside Way and Long Drive",
+ "doc": "Irvine, Riverside Way and Long Drive: eight challenges on a loop from the test centre in Century Court: right on to Riverside Way, the second exit at the southern Greenwood Interchange roundabout, the first exit at the Newmoor Interchange, left into Riverside Way with someone crossing its end, pulling up and moving off, someone stepping out on Riverside Way, and right into Century Court across oncoming traffic.",
+ "start": {
+  "x": 121.5,
+  "z": 428.7,
+  "headingDeg": 70
+ },
+ "through": [
+  [
+   230,
+   428
+  ],
+  [
+   280,
+   345
+  ],
+  [
+   234,
+   0
+  ],
+  [
+   150,
+   -200
+  ],
+  [
+   -100,
+   -330
+  ],
+  [
+   -262,
+   -270
+  ],
+  [
+   -346,
+   40
+  ],
+  [
+   -100,
+   320
+  ],
+  [
+   100,
+   370
+  ],
+  [
+   168,
+   429
+  ],
+  [
+   128,
+   428
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "century-right",
+   "I": 2,
+   "at": 77,
+   "from": "Century Court",
+   "to": "Riverside Way",
+   "leaving": true
+  },
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "greenwood-south",
+   "I": 337,
+   "at": 503,
+   "road": "Long Drive",
+   "to": "Long Drive",
+   "name": "the southern Greenwood Interchange roundabout",
+   "actorFrom": [
+    353,
+    45,
+    265
+   ],
+   "actorVia": [
+    [
+     190.7,
+     42.8
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "newmoor-left",
+   "I": 897,
+   "at": 1078,
+   "road": "Long Drive",
+   "to": "Annick Road",
+   "name": "the Newmoor Interchange",
+   "actorFrom": [
+    0.4,
+    -526,
+    175
+   ],
+   "actorVia": [
+    [
+     -135,
+     -345
+    ],
+    [
+     -320,
+     -392
+    ]
+   ],
+   "run": 330
+  },
+  {
+   "type": "sideped",
+   "id": "riverside-left",
+   "I": 1207,
+   "at": 1305,
+   "road": "Annick Road",
+   "to": "Riverside Way"
+  },
+  {
+   "type": "pullup",
+   "id": "riverside-pull-up",
+   "I": 1607,
+   "stop": 1667,
+   "road": "Riverside Way"
+  },
+  {
+   "type": "moveoff",
+   "id": "riverside-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "riverside-pedestrian",
+   "I": 1977,
+   "at": 2053,
+   "road": "Riverside Way"
+  },
+  {
+   "type": "right",
+   "id": "century-court-right",
+   "at": 2458,
+   "I": 2387,
+   "road": "Riverside Way",
+   "to": "Century Court"
+  }
+ ],
+ "shifts": []
+}

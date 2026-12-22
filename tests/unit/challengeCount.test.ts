@@ -5,9 +5,9 @@ import {DECISION_ROUTES} from '../../src/decision/routes';
 describe('challenges a route',()=>{
   it('eight, and seven only for the routes named by the owner\'s decision',()=>{
     expect(CHALLENGES).toBe(8);
-    expect([...SEVEN_CHALLENGE_ROUTES].sort()).toEqual(['borehamwood-london-1','gloucester-1','irvine-1','maidstone-1']);
+    expect(SEVEN_CHALLENGE_ROUTES).toEqual(['borehamwood-london-1']);
     for(const id of SEVEN_CHALLENGE_ROUTES)expect(challengesFor(id)).toBe(7);
-    expect(challengesFor('irvine-2')).toBe(8);
+    expect(challengesFor('borehamwood-london-2')).toBe(8);
     expect(challengesFor('stafford-1')).toBe(8);
   });
   it('every route has the number its rule gives',()=>{

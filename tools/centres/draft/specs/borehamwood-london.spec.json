@@ -1,0 +1,187 @@
+{
+ "slug": "borehamwood-london",
+ "camel": "borehamwoodLondon",
+ "n": 1,
+ "id": "borehamwood-london-1",
+ "CONST": "BOREHAMWOOD_LONDON_ROUTE_1",
+ "name": "Borehamwood",
+ "scene": "borehamwood-london-route-1",
+ "title": "Borehamwood: Barnet Lane and Stirling Way",
+ "doc": "Borehamwood, Barnet Lane and Stirling Way: seven challenges (the loop fits no more: ROUTES.md) from the test centre in Stirling Court: left on to Stirling Way, the first exit at the Balmoral Drive roundabout, pulling up and moving off on Ashley Drive, the second exit at the Furzehill Road roundabout, the first exit at Stirling Corner, and left into Stirling Court with someone crossing its end.",
+ "start": {
+  "x": 192.6,
+  "z": -33.4,
+  "headingDeg": 108
+ },
+ "through": [
+  [
+   251,
+   -45
+  ],
+  [
+   200,
+   -139
+  ],
+  [
+   -20,
+   -107
+  ],
+  [
+   -210,
+   2
+  ],
+  [
+   -385,
+   155
+  ],
+  [
+   -270,
+   300
+  ],
+  [
+   -60,
+   360
+  ],
+  [
+   63,
+   392
+  ],
+  [
+   100,
+   290
+  ],
+  [
+   170,
+   150
+  ],
+  [
+   236,
+   2
+  ],
+  [
+   193,
+   -32.5
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "stirling-left",
+   "I": 2,
+   "at": 51,
+   "from": "Stirling Court",
+   "to": "Stirling Way",
+   "leaving": true,
+   "actorVia": [
+    [
+     300,
+     -240
+    ]
+   ],
+   "run": 230
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "balmoral-roundabout",
+   "I": 330,
+   "at": 412,
+   "road": "Ripon Way",
+   "to": "Ashley Drive",
+   "name": "the Balmoral Drive roundabout",
+   "actorFrom": [
+    27,
+    -240,
+    190
+   ],
+   "actorVia": [
+    [
+     -62,
+     -220
+    ]
+   ]
+  },
+  {
+   "type": "pullup",
+   "id": "ashley-pull-up",
+   "I": 634,
+   "stop": 695,
+   "road": "Ashley Drive"
+  },
+  {
+   "type": "moveoff",
+   "id": "ashley-move-off",
+   "quietUntilS": 968,
+   "quietMore": [
+    [
+     -402,
+     110,
+     22
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "furzehill-roundabout",
+   "I": 997,
+   "at": 1069,
+   "road": "Furzehill Road",
+   "to": "Barnet Lane",
+   "name": "the Furzehill Road roundabout",
+   "actorFrom": [
+    -440,
+    254,
+    75
+   ],
+   "actorVia": [
+    [
+     -317,
+     213
+    ],
+    [
+     -200,
+     175
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "stirling-corner",
+   "I": 1440,
+   "at": 1535,
+   "road": "Barnet Lane",
+   "to": "Stirling Way",
+   "name": "Stirling Corner",
+   "actorFrom": [
+    47,
+    464,
+    0
+   ],
+   "actorVia": [
+    [
+     135,
+     345
+    ]
+   ]
+  },
+  {
+   "type": "sideped",
+   "id": "stirling-court-left",
+   "I": 1890,
+   "at": 1995,
+   "road": "Stirling Way",
+   "to": "Stirling Court",
+   "end": 2018,
+   "look": [
+    35,
+    25
+   ]
+  }
+ ],
+ "shifts": []
+}

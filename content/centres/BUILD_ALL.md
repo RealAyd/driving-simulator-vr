@@ -70,7 +70,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 62 | Crawley | 0 | 0 | 7869 | |
 | 63 | Doncaster | 0 | 0 | 7865 | |
 | 64 | Edinburgh (Musselburgh) | 0 | 0 | 7800 | |
-| 65 | Borehamwood (London) | 0 | 0 | 7798 | |
+| 65 | Borehamwood (London) | 0 | 0 | 7798 | built: route 1 (`borehamwood-london-1`), drive 6 of 6; seven challenges (owner's decision); evidence weak (50% on traced roads) |
 | 66 | Worthing | 0 | 0 | 7766 | |
 | 67 | Barnsley | 0 | 0 | 7765 | |
 | 68 | Wakefield | 0 | 0 | 7650 | |
@@ -104,7 +104,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 96 | Sevenoaks | 0 | 0 | 6386 | |
 | 97 | Nelson | 0 | 0 | 6366 | built: route 1 (`nelson-1`), drive 6 of 6; evidence weak (54% on traced roads) |
 | 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), drive 6 of 6 |
-| 99 | Maidstone | 0 | 0 | 6330 | blocked: the loop on the traced roads (Armstrong Road and Loose Road, by Sheals Crescent, Postley Road and Old Tovil Road) is 2.2 km, 66% on them, and holds seven challenges 300 m apart, not eight; a longer loop by Hayle Road and Upper Stone Street falls under 50%, and the other traced roads are the town-centre one-way system 1 km north (content/sources/pass2/maidstone-evidence.json) |
+| 99 | Maidstone | 0 | 0 | 6330 | built: route 1 (`maidstone-1`), drive 6 of 6; 65% on traced roads (16 traces) |
 | 100 | Hornchurch (London) | 0 | 0 | 6310 | |
 | 101 | Yeading (London) | 0 | 0 | 6289 | |
 | 102 | Blackpool | 0 | 0 | 6271 | |
@@ -124,7 +124,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 116 | Bishopbriggs | 0 | 0 | 5661 | blocked: the loop on the traced roads (Crosshill Road, Kirkintilloch Road, Cole Road; 2.4 km, all traced) has five places for a challenge 300 m apart (1.3 km of it is 60 mph road with no junctions), and the Crosshill Road and Cole Road roundabout, 60 m from the centre's way out, is planned over its splitter-island bollards in every direction (roundabout lane path) (content/sources/pass2/bishopbriggs-evidence.json) |
 | 117 | Eastbourne | 0 | 0 | 5609 | built: route 1 (`eastbourne-1`), drive 6 of 6 |
 | 118 | Hamilton | 0 | 0 | 5608 | built: route 1 (`hamilton-1`), drive 6 of 6; evidence weak (57% on traced roads) |
-| 119 | Irvine | 0 | 0 | 5306 | blocked: the loop on the traced roads (Riverside Way, Long Drive through the Greenwood Interchange, Annick Road; 2.4 km, all traced, planned clear of the roundabouts' islands) holds seven challenges 300 m apart, not eight (1 km is 40 mph dual carriageway with nothing to decide but the roundabouts); the other traced roads are in the town centre 1.5 km west (content/sources/pass2/irvine-evidence.json) |
+| 119 | Irvine | 0 | 0 | 5306 | built: route 1 (`irvine-1`), drive 6 of 6; 89% on traced roads (12 traces) |
 | 120 | Chorley | 0 | 0 | 5257 | built: route 1 (`chorley-1`), drive 6 of 6; evidence weak (53% on traced roads) |
 | 121 | Heckmondwike | 0 | 0 | 5232 | |
 | 122 | Kirkcaldy | 0 | 0 | 5209 | |
