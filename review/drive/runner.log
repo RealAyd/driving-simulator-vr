@@ -194,3 +194,5 @@
 2026-12-22T01:13:47Z lane2 chelmsford-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T01:14:02Z lane2 chelmsford-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T01:14:08Z lane3 brentwood-4 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T01:15:15Z lane1 brentwood-4 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T01:15:15Z done brentwood-4 5/6 clean
