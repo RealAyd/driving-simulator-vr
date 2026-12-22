@@ -65,7 +65,7 @@ export const BELVEDERE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // car's middle ran over the pavement on its left); and up to 2 m left round the tight corner from Knee Hill into
   // Abbey Wood Road (as planned, it cut over the inside corner's pavement and its street name posts).
   shifts:[{from:p(-275.4,-459),to:p(-255.6,-461.7),left:.5},
-    {from:p(-989.1,-287.7),to:p(-988.1,-308.7),left:-.3},{from:p(-996.5,-376),to:p(-984,-391.5),left:2}],
+    {from:p(-989.1,-287.7),to:p(-988.1,-308.7),left:-.3},{from:p(-996.5,-376),to:p(-984,-391.5),left:2},{from:p(634.4,533.6),to:p(624.6,540.2),left:.4}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     // On the zebra on Woolwich Road, from the pavement on the car's side across to the far one.
