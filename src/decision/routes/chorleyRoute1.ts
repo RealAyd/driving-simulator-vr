@@ -49,7 +49,7 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Chorley: Eaves Lane and Harpers Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:4.9,z:12.9,headingDeg:274},
   through:pts([[-21,-200],[-4,-390],[-108,-442],[-330,-416],[-560,-399],[-653,253],[-561,578],[-415,738],[-167,654],[21.6,405],[-31,142],[-15,10.2]]),
-  shifts:[{from:p(-495.8,765.3),to:p(-480.5,759.8),left:-0.7},{from:p(-233.3,673.5),to:p(-209.7,665.3),left:.5}],
+  shifts:[{from:p(-495.8,765.3),to:p(-480.5,759.8),left:-0.7},{from:p(-225.7,670.9),to:p(-202.1,662.7),left:.5}],
   actors:[
     {id:'eaves-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(EAVES_RIGHT_CAR)},
     {id:'harpers-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HARPERS_ROUNDABOUT_CAR)},
@@ -381,14 +381,14 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Lyons Lane, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-271.2,686.3),
-      starts:[{actor:'cyclist',at:p(-271.2,686.3),delay:0}],
-      endAt:p(-209.7,665.3),
+      instructAt:p(-263.6,683.6),
+      starts:[{actor:'cyclist',at:p(-263.6,683.6),delay:0}],
+      endAt:p(-202.1,662.7),
       selfCancel:false,
-      quiet:[{x:-210,z:665,radius:36}],
+      quiet:[{x:-202,z:663,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-233.3,673.5)},frame:{yaw:-15,pitch:28},state:'On Lyons Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-209.7,665.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-225.7,670.9)},frame:{yaw:-15,pitch:28},state:'On Lyons Lane.'},
+        stopped:{pause:{kind:'stop',at:p(-202.1,662.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -437,15 +437,15 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Lyons Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-209.7,665.3),
-      starts:[{actor:'cyclist',at:p(-271.2,686.3),delay:0}],
-      endAt:p(-176.2,655.0),
-      quietUntil:p(-137.9,643.4),
-      quiet:[{x:-210,z:665,radius:42}],
+      instructAt:p(-202.1,662.7),
+      starts:[{actor:'cyclist',at:p(-263.6,683.6),delay:0}],
+      endAt:p(-168.5,652.7),
+      quietUntil:p(-130.3,640.9),
+      quiet:[{x:-202,z:663,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-209.7,665.3)},when:{actor:'cyclist',at:p(-229.1,673.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-202.1,662.7)},when:{actor:'cyclist',at:p(-221.4,670.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-209.7,665.3)},when:{actor:'cyclist',at:p(-176.3,655.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-202.1,662.7)},when:{actor:'cyclist',at:p(-168.7,652.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

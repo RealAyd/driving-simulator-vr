@@ -14,9 +14,9 @@ Up Enterprise Road, right on to Armstrong Road, left at the lights on to Loose R
 |---|---|---|---|
 | 1 | Emerging right: Enterprise Road on to Armstrong Road (51.26100, 0.52563) | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 2 | Traffic lights, left: Armstrong Road on to Loose Road (51.26162, 0.52917) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
-| 3 | Pull up on Loose Road (51.26416, 0.52814) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 4 | Move off (51.26419, 0.52813) | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 5 | Pedestrian stepping out: Postley Road (51.26531, 0.52384) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 3 | Pull up on Loose Road (51.26390, 0.52823) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Move off (51.26393, 0.52822) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 5 | Pedestrian stepping out: Postley Road (51.26532, 0.52384) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 6 | Pedestrian stepping out: Old Tovil Road (51.26648, 0.52672) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Traffic lights, right: Loose Road on to Armstrong Road (51.26179, 0.52934) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
 | 8 | Zebra crossing: Armstrong Road (51.26125, 0.52740) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
@@ -34,3 +34,5 @@ The same crossroads is used twice, from two arms: left out of Armstrong Road, th
 `ROUTES=maidstone-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (run in four parts side by side with `-t`, each check once). **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/maidstone/maidstone-route-1.png`.
+
+**Changed after review (22 December 2026):** the car keeps to the left of Loose Road's two lanes, and the pull-up moved 30 m back, at the kerb and 17 m short of Beech Hurst Close (it was in the outer lane, 3 m from it). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.

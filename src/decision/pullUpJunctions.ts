@@ -9,6 +9,7 @@ export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'brentwood-2/london-road-pull-up',
   'burton-on-trent-2/clays-pull-up',
   'chelmsford-2/melbourne-pull-up',
+  'chorley-1/lyons-pull-up',
   'grantham-somerby-2/somerby-pull-up',
   'hendon-london-2/montrose-pull-up',
   'herne-bay-2/margate-pull-up',

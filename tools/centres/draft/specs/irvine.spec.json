@@ -150,7 +150,8 @@
    "at": 2458,
    "I": 2387,
    "road": "Riverside Way",
-   "to": "Century Court"
+   "to": "Century Court",
+   "stop": 2449
   }
  ],
  "shifts": []

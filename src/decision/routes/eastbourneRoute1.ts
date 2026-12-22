@@ -47,7 +47,7 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Eastbourne: Royal Parade and Seaside: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:202.1,z:-230.1,headingDeg:78},
   through:pts([[330,-262],[243,25],[-30,235],[-330,440],[-500,455],[-590,290],[-470,60],[-290,-250],[-80,-520],[60,-590],[250,-440],[330,-262],[220,-246]]),
-  shifts:[{from:p(44.0,208.1),to:p(23.0,221.7),left:.5}],
+  shifts:[{from:p(66.3,194.7),to:p(45.1,208.1),left:.5}],
   actors:[
     {id:'sovereign-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SOVEREIGN_ROUNDABOUT_CAR)},
     {id:'royal-parade-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROYAL_PARADE_ZEBRA_PEDESTRIAN)},
@@ -188,14 +188,14 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Royal Parade, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(78.0,187.2),
-      starts:[{actor:'cyclist',at:p(78.0,187.2),delay:0}],
-      endAt:p(23.0,221.7),
+      instructAt:p(81.9,184.0),
+      starts:[{actor:'cyclist',at:p(81.9,184.0),delay:0}],
+      endAt:p(45.1,208.1),
       selfCancel:false,
-      quiet:[{x:23,z:222,radius:36}],
+      quiet:[{x:45,z:208,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(44.0,208.1)},frame:{yaw:-15,pitch:28},state:'On Royal Parade.'},
-        stopped:{pause:{kind:'stop',at:p(23.0,221.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(66.3,194.7)},frame:{yaw:-15,pitch:28},state:'On Royal Parade.'},
+        stopped:{pause:{kind:'stop',at:p(45.1,208.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -244,15 +244,15 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Royal Parade, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(23.0,221.7),
-      starts:[{actor:'cyclist',at:p(78.0,187.2),delay:0}],
-      endAt:p(-8.5,237.0),
-      quietUntil:p(-44.4,254.5),
-      quiet:[{x:23,z:222,radius:42}],
+      instructAt:p(45.1,208.1),
+      starts:[{actor:'cyclist',at:p(81.9,184.0),delay:0}],
+      endAt:p(14.7,225.2),
+      quietUntil:p(-21.1,243.1),
+      quiet:[{x:45,z:208,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(23.0,221.7)},when:{actor:'cyclist',at:p(40.0,209.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(45.1,208.1)},when:{actor:'cyclist',at:p(62.2,195.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(23.0,221.7)},when:{actor:'cyclist',at:p(-8.4,237.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(45.1,208.1)},when:{actor:'cyclist',at:p(14.8,225.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

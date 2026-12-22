@@ -28,7 +28,7 @@ ends at the centre).
 | 3 | Zebra crossing: Harpers Lane (53.66116, -2.62625) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 4 | Pedestrian crossing (lights): Clifford Street, the A6 (53.65531, -2.62854) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
 | 5 | Roundabout, left (first exit): Shepherds Way at the Lyons Lane roundabout (53.65071, -2.62627) | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |
-| 6 | Pull up on Lyons Lane (53.65152, -2.62178) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Pull up on Lyons Lane (53.65154, -2.62166) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Right turn across oncoming traffic: Eaves Lane into Rossall Road (53.65725, -2.61921) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
@@ -57,3 +57,5 @@ review checks pass. All rules met.
 **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/chorley/chorley-route-1.png`.
+
+**Changed after review (22 December 2026):** the pull-up on Lyons Lane moved 8 m on, 11 m past the mouth of Gordon Street (it was 3 m). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.

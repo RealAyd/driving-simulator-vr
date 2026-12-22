@@ -95,8 +95,8 @@
   {
    "type": "pullup",
    "id": "royal-parade-pull-up",
-   "I": 990,
-   "stop": 1055,
+   "I": 985,
+   "stop": 1029,
    "road": "Royal Parade"
   },
   {

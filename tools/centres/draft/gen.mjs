@@ -4,11 +4,15 @@ import {engine,dist,cumOf,at as atS,project,roadAt,hdg,r1} from './lib.mjs';
 import * as T from './templates.mjs';
 const spec=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),dry=process.argv.includes('--dry');
 const E=await engine();
-const {ringWays}=await E.L('/src/decision/plan.ts');
+const {ringWays,shifted}=await E.L('/src/decision/plan.ts');
 const base={id:spec.id,scene:spec.scene,start:spec.start,through:spec.through.map(([x,z])=>({x,z})),actors:[],challenges:[],shifts:[]};
 const {place,kerb,keepClear}=await E.loadScene(base);
-const path=E.decisionPath(place,base,keepClear);if(!path){console.error('cannot plan');process.exit(1)}
-const cum=cumOf(path),LEN=cum.at(-1);
+let path=E.decisionPath(place,base,keepClear);if(!path){console.error('cannot plan');process.exit(1)}
+let cum=cumOf(path);
+// (`lanes`: the car kept to another lane from one distance to another, `left` metres over; everything after is placed on that way.)
+const laneShifts=(spec.lanes??[]).map(h=>({from:atS(path,cum,h.fromS),to:atS(path,cum,h.toS),left:h.left}));
+if(laneShifts.length){path=shifted(path,laneShifts);cum=cumOf(path)}
+const LEN=cum.at(-1);
 const P=s=>atS(path,cum,s);
 const sig=new E.TrafficSignals(place);
 const rings=E.roundaboutRings(place),ways=ringWays(place,path);
@@ -47,6 +51,7 @@ const apt=(ap,s)=>{const q=atS(ap,cumOf(ap),s);return {x:q.x,z:q.z}};
 const CARS=[['white car','#e5e7eb'],['grey car','#9ca3af'],['blue car','#1d4ed8'],['red car','#b91c1c'],['black car','#1f2328'],['silver car','#cbd5e1']];let carN=0;
 const PEDS=['#b45309','#7c3aed','#0e7490','#be123c'];let pedN=0;
 const actors=[],chall=[],before=[],shifts=[],rows=[],marks=[],aheadKeys=[];
+for(const h of laneShifts)shifts.push(`{from:${pt(h.from)},to:${pt(h.to)},left:${h.left}}`);
 for(const h of spec.shifts??[])shifts.push(`{from:${pt(P(h.fromS))},to:${pt(P(h.toS))},left:${h.left}}`);
 const CN=id=>id.toUpperCase().replace(/-/g,'_');
 function vehicle(c,ap,doc,speed){const [name,colour]=CARS[carN++%CARS.length];const id=c.actorId??`${c.id}-car`;

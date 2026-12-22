@@ -28,7 +28,7 @@ ends at the centre).
 | 3 | Pedestrian stepping out: Union Street (55.77489, -4.04591) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 4 | Traffic lights, left: Union Street on to Wellhall Road (55.77764, -4.05334) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 5 | Mini-roundabout, left: Wellhall Road into Chantinghall Road (55.77547, -4.06058) | A blue car from the right | Mirrors, signal left; look right, give way; look right, go |
-| 6 | Pull up on Chantinghall Road (55.77260, -4.05909) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Pull up on Chantinghall Road (55.77272, -4.05918) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Traffic lights, right: Bent Road into Glebe Street (55.77138, -4.04756) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
 
@@ -55,3 +55,5 @@ Street mini-roundabout, 2 at Kemp Street and Auchincampbell Road, 3 by the Auchi
 **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/hamilton/hamilton-route-1.png`.
+
+**Changed after review (22 December 2026):** the pull-up on Chantinghall Road moved 15 m back, 16 m short of the mouth of Cameron Crescent (it was 1 m), and the direction at the Glebe Street lights is given 130 m earlier, so a car waiting at red on Dixon Street has gone before the scene stops. Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.

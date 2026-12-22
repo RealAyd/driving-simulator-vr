@@ -29,7 +29,7 @@ Street to Commercial Road. Departure 53.83443, -2.21065 (Commercial Road, by the
 | 4 | Pedestrian stepping out: Hargreaves Street (53.83317, -2.22366) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 5 | Traffic lights, left: Lomeshaye Road's western arm on to Manchester Road, heading north-east (53.83366, -2.22077) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 6 | Right turn across oncoming traffic: Broadway into Railway Street (53.83565, -2.21450) | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
-| 7 | Pull up on Brunswick Street (53.83421, -2.21163) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 7 | Pull up on Brunswick Street (53.83438, -2.21180) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 8 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 
 **The mix**: emerging left (1), a mini-roundabout (2), lights (3, 5), a pedestrian stepping out (4), a right turn across
@@ -61,3 +61,5 @@ and 5 at the Lomeshaye Road and Manchester Road lights); spacing met; the review
 **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/nelson/nelson-route-1.png`.
+
+**Changed after review (22 December 2026):** the pull-up on Brunswick Street moved 22 m back, 14 m from the Audley Court bus stop and 12 m from Audley Close (it was at the stop). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.

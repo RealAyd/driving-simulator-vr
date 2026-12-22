@@ -124,8 +124,8 @@
   {
    "type": "pullup",
    "id": "chantinghall-pull-up",
-   "I": 2400,
-   "stop": 2470,
+   "I": 2386,
+   "stop": 2455,
    "road": "Chantinghall Road"
   },
   {
@@ -137,7 +137,7 @@
    "dir": "right",
    "id": "glebe-lights",
    "at": 3452,
-   "I": 3380,
+   "I": 3250,
    "road": "Bent Road",
    "to": "Glebe Street",
    "all": true,

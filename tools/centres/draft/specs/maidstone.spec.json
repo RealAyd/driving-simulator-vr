@@ -90,8 +90,8 @@
   {
    "type": "pullup",
    "id": "loose-pull-up",
-   "I": 632,
-   "stop": 690,
+   "I": 620,
+   "stop": 660,
    "road": "Loose Road"
   },
   {
@@ -130,5 +130,12 @@
    "road": "Armstrong Road"
   }
  ],
- "shifts": []
+ "shifts": [],
+ "lanes": [
+  {
+   "fromS": 408,
+   "toS": 737,
+   "left": 3.6
+  }
+ ]
 }

@@ -19,7 +19,7 @@ Out of Century Court, right on to Riverside Way, left at the Long Drive roundabo
 | 5 | Pull up on Riverside Way (55.60620, -4.64532) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 6 | Move off (55.60618, -4.64534) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 7 | Pedestrian stepping out: Riverside Way (55.60323, -4.64332) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 8 | Right turn across oncoming traffic: Riverside Way into Century Court (55.60250, -4.63755) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
+| 8 | Right turn across oncoming traffic: Riverside Way into Century Court (55.60241, -4.63723) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
 **The mix**: emerging right (1), two roundabouts (2, 3), a left turn with someone crossing (4), the pull-up and move-off pair (5, 6), someone stepping out (7), a right turn across traffic (8). **Not here: traffic lights, a crossing, a mini-roundabout and emerging left**: the loop meets none (the nearest lights are over 600 m off it).
 
@@ -34,3 +34,5 @@ Exits are counted on the real roads: at the southern Greenwood roundabout from L
 `ROUTES=irvine-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (run in four parts side by side with `-t`, each check once). **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/irvine/irvine-route-1.png`.
+
+**Changed after review (22 December 2026):** the wait to turn right into Century Court moved 22 m on, to about 9 m from the junction (it was 30 m short). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.

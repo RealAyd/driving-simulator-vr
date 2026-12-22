@@ -45,7 +45,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Maidstone: Loose Road and Armstrong Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:39.7,z:455,headingDeg:2},
   through:pts([[200,292],[270,120],[210,-45],[40,-70],[-78,-150],[30,-230],[160,-150],[270,120],[200,292],[42,425]]),
-  shifts:[{from:p(227.4,5.2),to:p(218.4,-18.2),left:.5}],
+  shifts:[{from:p(300.5,251.2),to:p(198.5,-60.7),left:3.6},{from:p(231.4,34.9),to:p(224.7,10.9),left:.5}],
   actors:[
     {id:'armstrong-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ARMSTRONG_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -127,7 +127,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(228.0,283.8),
       starts:[],
       lights:p(297.0,263.5),
-      endAt:p(291.3,229.1),
+      endAt:p(287.8,229.9),
       quiet:[{x:307,z:262,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(270.6,271.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Armstrong Road.'},
@@ -183,14 +183,14 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Loose Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(235.6,37.1),
-      starts:[{actor:'cyclist',at:p(235.6,37.1),delay:0}],
-      endAt:p(218.4,-18.2),
+      instructAt:p(234.9,49.5),
+      starts:[{actor:'cyclist',at:p(234.9,49.5),delay:0}],
+      endAt:p(224.7,10.9),
       selfCancel:false,
-      quiet:[{x:218,z:-18,radius:36}],
+      quiet:[{x:225,z:11,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(227.4,5.2)},frame:{yaw:-15,pitch:28},state:'On Loose Road.'},
-        stopped:{pause:{kind:'stop',at:p(218.4,-18.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(231.4,34.9)},frame:{yaw:-15,pitch:28},state:'On Loose Road.'},
+        stopped:{pause:{kind:'stop',at:p(224.7,10.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -239,15 +239,15 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Loose Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(218.4,-18.2),
-      starts:[{actor:'cyclist',at:p(235.6,37.1),delay:0}],
-      endAt:p(204.0,-50.0),
-      quietUntil:p(184.2,-84.7),
-      quiet:[{x:218,z:-18,radius:42}],
+      instructAt:p(224.7,10.9),
+      starts:[{actor:'cyclist',at:p(234.9,49.5),delay:0}],
+      endAt:p(213.3,-22.2),
+      quietUntil:p(195.8,-58.1),
+      quiet:[{x:225,z:11,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(218.4,-18.2)},when:{actor:'cyclist',at:p(227.3,0.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(224.7,10.9)},when:{actor:'cyclist',at:p(231.6,30.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(218.4,-18.2)},when:{actor:'cyclist',at:p(204.1,-49.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(224.7,10.9)},when:{actor:'cyclist',at:p(213.5,-21.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -290,14 +290,14 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Postley Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-30.2,-75.7),
-      starts:[{actor:'sheals-pedestrian',at:p(-30.2,-75.7),delay:0}],
-      endAt:p(-81.0,-183.2),
-      quiet:[{x:-81,z:-146,radius:26}],
+      instructAt:p(-30.6,-76.0),
+      starts:[{actor:'sheals-pedestrian',at:p(-30.6,-76.0),delay:0}],
+      endAt:p(-81.0,-183.7),
+      quiet:[{x:-81,z:-147,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-61.7,-101.4)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-61.9,-101.8)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.7)},frame:{yaw:0,pitch:28},
           state:'On Postley Road.'},
-        held:{pause:{kind:'stop',at:p(-79.0,-130.5)},when:{actor:'sheals-pedestrian',at:p(-75.8,-146.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-79.2,-130.9)},when:{actor:'sheals-pedestrian',at:p(-75.8,-146.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -338,14 +338,14 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Old Tovil Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(72.3,-261.6),
-      starts:[{actor:'tovil-pedestrian',at:p(72.3,-261.6),delay:0}],
-      endAt:p(145.3,-261.4),
+      instructAt:p(72.7,-261.8),
+      starts:[{actor:'tovil-pedestrian',at:p(72.7,-261.8),delay:0}],
+      endAt:p(145.4,-260.9),
       quiet:[{x:120,z:-276,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(72.3,-261.6)},when:{actor:'tovil-pedestrian',at:p(120.1,-271.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(72.7,-261.8)},when:{actor:'tovil-pedestrian',at:p(120.6,-271.2)},frame:{yaw:0,pitch:28},
           state:'On Old Tovil Road.'},
-        held:{pause:{kind:'stop',at:p(103.9,-273.8)},when:{actor:'tovil-pedestrian',at:p(119.5,-278.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(104.3,-273.9)},when:{actor:'tovil-pedestrian',at:p(120.0,-278.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -387,7 +387,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Loose Road, right at the lights on to Armstrong Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(239.4,37.4),
+      instructAt:p(239.5,37.9),
       starts:[],
       lights:p(304.8,252.2),
       endAt:p(275.4,270.9),
@@ -445,8 +445,8 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Zebra crossing',
       where:'Armstrong Road, the zebra crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(241.0,281.7),
-      starts:[{actor:'armstrong-zebra-pedestrian',at:p(241.0,281.7),delay:0}],
+      instructAt:p(240.5,281.8),
+      starts:[{actor:'armstrong-zebra-pedestrian',at:p(240.5,281.8),delay:0}],
       endAt:p(134.6,314.4),
       quiet:[{x:159,z:308,radius:18}],
       place:{

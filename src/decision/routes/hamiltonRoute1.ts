@@ -47,7 +47,7 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hamilton: Union Street and Wellhall Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:369.5,z:375.5,headingDeg:290},
   through:pts([[405,233],[428,115],[300,61],[150,-70],[-45,-292],[-340,-480],[-600,-385],[-748,-50],[-650,250],[-330,130],[-100,175],[158,400],[281,394],[360,370]]),
-  shifts:[{from:p(403.0,70.7),to:p(381.9,57.8),left:-0.8},{from:p(-728.8,32.6),to:p(-718.8,55.5),left:.5}],
+  shifts:[{from:p(403.0,70.7),to:p(381.9,57.8),left:-0.8},{from:p(-734.6,18.8),to:p(-724.6,41.7),left:.5}],
   actors:[
     {id:'graham-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(GRAHAM_MINI_CAR)},
     {id:'auchincampbell-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(AUCHINCAMPBELL_RIGHT_CAR)},
@@ -359,14 +359,14 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Chantinghall Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-743.7,-9.8),
-      starts:[{actor:'cyclist',at:p(-743.7,-9.8),delay:0}],
-      endAt:p(-718.8,55.5),
+      instructAt:p(-745.7,-23.6),
+      starts:[{actor:'cyclist',at:p(-745.7,-23.6),delay:0}],
+      endAt:p(-724.6,41.7),
       selfCancel:false,
-      quiet:[{x:-719,z:55,radius:36}],
+      quiet:[{x:-725,z:42,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-728.8,32.6)},frame:{yaw:-15,pitch:28},state:'On Chantinghall Road.'},
-        stopped:{pause:{kind:'stop',at:p(-718.8,55.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-734.6,18.8)},frame:{yaw:-15,pitch:28},state:'On Chantinghall Road.'},
+        stopped:{pause:{kind:'stop',at:p(-724.6,41.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -415,15 +415,15 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Chantinghall Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-718.8,55.5),
-      starts:[{actor:'cyclist',at:p(-743.7,-9.8),delay:0}],
-      endAt:p(-706.9,88.4),
-      quietUntil:p(-692.2,125.6),
-      quiet:[{x:-719,z:55,radius:42}],
+      instructAt:p(-724.6,41.7),
+      starts:[{actor:'cyclist',at:p(-745.7,-23.6),delay:0}],
+      endAt:p(-712.2,74.4),
+      quietUntil:p(-698.0,111.8),
+      quiet:[{x:-725,z:42,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-718.8,55.5)},when:{actor:'cyclist',at:p(-728.4,36.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-724.6,41.7)},when:{actor:'cyclist',at:p(-734.1,22.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-718.8,55.5)},when:{actor:'cyclist',at:p(-706.9,88.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-724.6,41.7)},when:{actor:'cyclist',at:p(-712.3,74.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -467,7 +467,7 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Bent Road, right at the lights on to Glebe Street',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-61.2,178.1),
+      instructAt:p(-188.9,154.0),
       starts:[],
       lights:p(8.8,192.4),lightsAll:true,
       endAt:p(34.1,258.4),

@@ -25,6 +25,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `content/sources/pass2/<slug>-evidence.json`. Eight challenges, or seven for the routes the owner has allowed
    (named in `challengeCount.mjs`). Exits 1 when a rule is not met; a rule the area cannot meet is
    explained in `ROUTES.md`.
+   Pull-ups are measured too (`pullUpPlace.mjs`): 10 m from the mouth of any junction on either side, off bus stops, and
+   within 0.6 m of the kerb. `node tools/centres/pull_up_places.mjs [<route-id> …] [-v]` lists them on their own.
 
 5. **Drives.** `CENTRE=<slug> npx vitest run tests/unit/decisionDrive.centre.test.ts`: the authoring rules, and each
    route driven with the right answers, with traffic (patterns 4 and 14) and with Skip ahead. A route's own moments

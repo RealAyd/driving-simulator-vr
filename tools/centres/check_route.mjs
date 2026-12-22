@@ -1,6 +1,6 @@
 // Checks a decision route against ROUTE_TEMPLATE_RULES (sections 3 and 4) and its centre's evidence file:
 // length, the share on confirmed and likely roads, the challenges at known junctions, spacing, and the mix; and the
-// review checks: "next road" instructions and the gaps marked unsafe (reviewChecks).
+// review checks: "next road" instructions, the gaps marked unsafe (reviewChecks), and where pull-ups stop (pullUpPlace.mjs).
 //
 //   node tools/centres/check_route.mjs <route-id> [<route-id> …] [--evidence <slug>] [--origin <lat>,<lon>]
 //   node tools/centres/check_route.mjs --all --json src/decision/routeEvidence.json
@@ -19,6 +19,7 @@ import zlib from 'node:zlib';
 import {createServer} from 'vite';
 import {evidenceEntry,belowNewBar} from './routeEvidence.mjs';
 import {challengesFor} from './challengeCount.mjs';
+import {pullUpProblems} from './pullUpPlace.mjs';
 
 /** The routes built before the new bar (DECISION_ROUTES on 12 December 2026): below it is a warning, not a failure. */
 const EXISTING_ROUTES=new Set(['brentwood-1','brentwood-2','chelmsford-1','chelmsford-2','salisbury-1','salisbury-2','morden-london-1','morden-london-2','sheffield-middlewood-road-1','sheffield-middlewood-road-2','loughborough-1','loughborough-2','isleworth-fleming-way-1','isleworth-fleming-way-2','gillingham-1','gillingham-2','hendon-london-1','hendon-london-2','grantham-somerby-1','grantham-somerby-2','chesterfield-1','chesterfield-2','enfield-innova-1','enfield-innova-2','birmingham-garretts-green-1','birmingham-garretts-green-2','tottenham-1','tottenham-2','pembroke-dock-1','pembroke-dock-2','birmingham-south-yardley-1','birmingham-south-yardley-2','wood-green-london-1','wood-green-london-2','kettering-1','kettering-2','cardiff-llanishen-1','cardiff-llanishen-2','upton-1','upton-2','bletchley-1','bletchley-2','chertsey-london-1','chertsey-london-2','northampton-1','northampton-2','preston-1','preston-2','west-wickham-london-1','west-wickham-london-2','derby-alvaston-1','derby-alvaston-2','durham-1','durham-2','herne-bay-1','herne-bay-2','pontefract-1','sidcup-london-1','sidcup-london-2','bodmin-1','bodmin-2','colchester-1','colchester-2','leeds-old-fire-station-1','leeds-old-fire-station-2','warrington-1','warrington-2','belvedere-london-1','belvedere-london-2','worksop-1','worksop-2','stafford-1','stafford-2','tolworth-london-1','tolworth-london-2','chadderton-1','chadderton-2']);
@@ -232,7 +233,8 @@ for(const id of args){
     console.log(`  ${i+1}. ${c.id.padEnd(28)} ${type.padEnd(22)} ${String(Math.round(s)).padStart(5)} m${gap===null?'':` (+${Math.round(gap)})`}${at?`  at ${at.name}`:''}`);
     lastS=s;lastType=type;
   });
-  for(const r of reviewChecks(route,place,path,typesOf)){
+  // (Where each pull-up leaves the car: clear of junctions and bus stops, at the kerb.)
+  for(const r of [...reviewChecks(route,place,path,typesOf),...route.challenges.flatMap(c=>pullUpProblems(place,c,path))]){
     if(EXISTING_ROUTES.has(id))console.log(`  REVIEW: ${r}`);else problems.push(r);
   }
   if(route.challenges.length!==challengesFor(id))problems.push(`${route.challenges.length} challenges, not ${challengesFor(id)}`);

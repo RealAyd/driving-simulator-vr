@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'riverside-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-230.0,-367.9)},when:{actor:'riverside-left-pedestrian',at:p(-243.8,-359.7)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Riverside Way.'}},
-  'century-court-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(154.0,389.3)},when:{actor:'century-court-right-car',at:p(206.3,422.3)},frame:{yaw:-10,pitch:40,shift:-4},
+  'century-court-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(174.0,399.4)},when:{actor:'century-court-right-car',at:p(206.2,422.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Century Court.'}}
 };
 
@@ -476,12 +476,12 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(117.3,374.7),
       starts:[{actor:'century-court-right-car',at:p(117.3,374.7),delay:0}],
       endAt:p(168.6,431.5),
-      quiet:[{x:154,z:389,radius:14},{x:206,z:422,radius:22},{x:117,z:375,radius:16}],
+      quiet:[{x:174,z:399,radius:14},{x:206,z:422,radius:22},{x:117,z:375,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(131.6,380.5)},frame:{yaw:0,pitch:20},state:'On Riverside Way.'},
-        centre:{pause:{kind:'stop',at:p(154.0,389.3)},when:{actor:'century-court-right-car',at:p(206.3,422.3)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(152.6,388.6)},frame:{yaw:0,pitch:20},state:'On Riverside Way.'},
+        centre:{pause:{kind:'stop',at:p(174.0,399.4)},when:{actor:'century-court-right-car',at:p(206.2,422.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Century Court.'},
-        clear:{pause:{kind:'stop',at:p(154.0,389.3)},when:{actor:'century-court-right-car',at:p(133.5,383.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(174.0,399.4)},when:{actor:'century-court-right-car',at:p(154.0,392.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

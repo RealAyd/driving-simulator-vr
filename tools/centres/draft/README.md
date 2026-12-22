@@ -37,6 +37,8 @@ Each challenge has `type` (`emerge`, `right`, `sideped` (a left turn with someon
 
 ## Things that cost time
 
+- Pull-ups are measured by `tools/centres/pullUpPlace.mjs` (10 m from a junction mouth on either side, off bus stops, at the kerb): run `node tools/centres/pull_up_places.mjs <route-id> -v` after moving one.
+- On a road with two lanes each way the planner takes the outer one: `lanes` (`[{fromS,toS,left}]` in the spec) keeps the car in the left one.
 - A road user whose points are all on one road turns off at the first junction. Straight-through road users use the road's centreline offset into the left lane (`lane()` in gen.mjs).
 - A lights challenge's stop must be about 6.5 m back from the stop line, or the pause never comes.
 - Pulling up and pedestrians need both kerbs clear of parked cars; use the stretches `probe.mjs plan` prints.

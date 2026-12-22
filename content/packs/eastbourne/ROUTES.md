@@ -20,7 +20,7 @@ centre); return 50.78244, 0.31036 (Wartling Road, about 40 m east of the start: 
 |---|---|---|---|
 | 1 | Roundabout, right (fourth exit): Wartling Road at the Sovereign Roundabout, on to Royal Parade (50.78292, 0.31237) | A white car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 2 | Zebra crossing: Royal Parade (50.78012, 0.31043) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 3 | Pull up on Royal Parade (50.77831, 0.30722) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 3 | Pull up on Royal Parade (50.77843, 0.30754) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Traffic lights, right: Beamsley Road on to Seaside (50.77672, 0.29813) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
 | 6 | Pedestrian crossing (lights): Seaside, by Wartling Road (50.78069, 0.30111) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
@@ -50,3 +50,5 @@ the Seaside Roundabout); spacing met; the review checks pass. All rules met.
 **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/eastbourne/eastbourne-route-1.png`.
+
+**Changed after review (22 December 2026):** the pull-up on Royal Parade moved 26 m back, 17 m short of the mouth of Channel View Road (it stopped opposite it). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.

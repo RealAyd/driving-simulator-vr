@@ -47,7 +47,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Nelson: Netherfield Road and Manchester Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:154.7,z:-47.4,headingDeg:148},
   through:pts([[145,12],[80,-40],[-90,-35],[-245,110],[-400,97],[-560,125],[-690,100],[-715,-15],[-570,-10],[-470,10],[-440,-45],[-120,-175],[-50,-125],[10,-88],[80,-40],[145,12],[152,-42]]),
-  shifts:[{from:p(77.6,-45.0),to:p(90.3,-23.5),left:.5}],
+  shifts:[{from:p(65.7,-63.5),to:p(79.5,-42.6),left:.5}],
   actors:[
     {id:'netherfield-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(NETHERFIELD_LEFT_CAR)},
     {id:'lomeshaye-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LOMESHAYE_MINI_CAR)},
@@ -416,14 +416,14 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Brunswick Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(55.6,-77.1),
-      starts:[{actor:'cyclist',at:p(55.6,-77.1),delay:0}],
-      endAt:p(90.3,-23.5),
+      instructAt:p(55.0,-77.9),
+      starts:[{actor:'cyclist',at:p(55.0,-77.9),delay:0}],
+      endAt:p(79.5,-42.6),
       selfCancel:false,
-      quiet:[{x:90,z:-24,radius:36}],
+      quiet:[{x:80,z:-43,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(77.6,-45.0)},frame:{yaw:-15,pitch:28},state:'On Brunswick Street.'},
-        stopped:{pause:{kind:'stop',at:p(90.3,-23.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(65.7,-63.5)},frame:{yaw:-15,pitch:28},state:'On Brunswick Street.'},
+        stopped:{pause:{kind:'stop',at:p(79.5,-42.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -472,15 +472,15 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Brunswick Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(90.3,-23.5),
-      starts:[{actor:'cyclist',at:p(55.6,-77.1),delay:0}],
-      endAt:p(108.1,6.6),
+      instructAt:p(79.5,-42.6),
+      starts:[{actor:'cyclist',at:p(55.0,-77.9),delay:0}],
+      endAt:p(96.9,-12.3),
       quietUntil:p(172.4,-13.4),
-      quiet:[{x:90,z:-24,radius:42},{x:146,z:12,radius:45}],
+      quiet:[{x:80,z:-43,radius:42},{x:146,z:12,radius:45}],
       place:{
-        check:{pause:{kind:'stop',at:p(90.3,-23.5)},when:{actor:'cyclist',at:p(78.6,-40.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(79.5,-42.6)},when:{actor:'cyclist',at:p(67.1,-59.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(90.3,-23.5)},when:{actor:'cyclist',at:p(108.1,6.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(79.5,-42.6)},when:{actor:'cyclist',at:p(96.8,-12.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
