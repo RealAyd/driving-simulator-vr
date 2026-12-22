@@ -136,3 +136,7 @@
 2026-12-22T00:44:59Z lane3 burton-on-trent-1 check6 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T00:45:02Z lane3 burton-on-trent-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T00:45:06Z lane3 burton-on-trent-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:45:11Z lane1 burton-on-trent-1 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:45:11Z done burton-on-trent-1 6/6 clean
+2026-12-22T00:45:37Z lane2 farnborough-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:45:37Z done farnborough-2 6/6 clean
