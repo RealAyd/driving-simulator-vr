@@ -50,3 +50,4 @@
 - chadderton drive results sent (1: 5/6 pattern14 reproduces; 2: 2/6).
 - aylesbury drive results sent.
 - derby drive sent (all clean).
+- bodmin drive sent (bodmin-1 3/6 bollard hit Priory Road splitter). Use ./centre-drive.sh <centre>.

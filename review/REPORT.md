@@ -1,6 +1,6 @@
 # Scenario review: report
 
-Generated 2026-12-21T23:49:52Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
+Generated 2026-12-22T00:09:34Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
 
 Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule when ids clash, so a serious 'horn at pedestrian' becomes feedback where the approach stage also has 'horn'.
 
@@ -10,7 +10,7 @@ Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule 
 | chadderton | 13 | 1 | 2 | 1:checks:5passed,1notclean 2:checks:2passed,4notclean |
 | aylesbury | 24 | 7 | 1 | 1:checks:4passed,2notclean 2:checks:6passed,0notclean 3:checks:6passed,0notclean 4:checks:6passed,0notclean |
 | derby-alvaston | 19 | 5 | 0 | 1:checks:6passed,0notclean 2:checks:6passed,0notclean 3:checks:6passed,0notclean |
-| bodmin | 29 | 2 | 1 | 1:pending 2:pending 3:pending 4:pending |
+| bodmin | 29 | 2 | 1 | 1:checks:3passed,3notclean 2:checks:6passed,0notclean 3:checks:6passed,0notclean 4:checks:6passed,0notclean |
 | colchester | 14 | 2 | 0 | 1:pending 2:pending |
 | farnborough | 13 | 2 | 1 | 1:pending 2:pending |
 | burton-on-trent | 19 | 5 | 0 | 1:pending 2:pending 3:pending |

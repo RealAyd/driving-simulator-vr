@@ -78,3 +78,31 @@
 2026-12-21T23:49:05Z lane3 bodmin-1 check3 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-21T23:49:43Z lane1 derby-alvaston-3 check5 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-21T23:49:43Z done derby-alvaston-3 6/6 clean
+2026-12-21T23:51:52Z lane1 bodmin-1 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:51:55Z lane1 bodmin-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:52:01Z lane1 bodmin-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:52:52Z lane1 bodmin-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:55:16Z lane2 bodmin-1 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-21T23:55:53Z lane3 bodmin-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-21T23:55:53Z done bodmin-1 3/6 clean
+2026-12-21T23:56:23Z lane1 bodmin-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:56:25Z lane1 bodmin-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:56:34Z lane1 bodmin-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:57:23Z lane1 bodmin-3 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:57:44Z lane3 bodmin-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:58:37Z lane2 bodmin-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-21T23:58:37Z done bodmin-2 6/6 clean
+2026-12-22T00:00:24Z lane1 bodmin-3 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:00:26Z lane1 bodmin-4 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:00:40Z lane1 bodmin-4 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:00:46Z lane3 bodmin-3 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:01:19Z lane2 bodmin-3 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:01:19Z done bodmin-3 6/6 clean
+2026-12-22T00:02:35Z lane1 bodmin-4 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:06:23Z lane3 bodmin-4 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:06:26Z lane3 colchester-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:06:33Z lane3 colchester-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:07:58Z lane3 colchester-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:08:14Z lane2 bodmin-4 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:09:21Z lane1 bodmin-4 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:09:21Z done bodmin-4 6/6 clean
