@@ -1749,5 +1749,40 @@
    "scotchman-left",
    "toller-left"
   ]
+ },
+ "southport-liverpool-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "portland-right",
+   "eastbank-left"
+  ]
+ },
+ "rugby-1": {
+  "share": 0.87,
+  "known": 2,
+  "challenges": [
+   "addison-right",
+   "somers-right"
+  ]
+ },
+ "leighton-buzzard-stanbridge-road-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "leighton-road-pedestrian",
+   "leighton-road-pull-up"
+  ]
+ },
+ "edinburgh-currie-1": {
+  "share": 0.86,
+  "known": 5,
+  "challenges": [
+   "lanark-right",
+   "lanark-pedestrian",
+   "riccarton-mains-pull-up",
+   "riccarton-mains-move-off",
+   "riccarton-mains-left"
+  ]
  }
 }

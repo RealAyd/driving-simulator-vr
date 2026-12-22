@@ -185,6 +185,7 @@ import {BRADFORD_HEATON_ROUTE_1} from './bradfordHeatonRoute1';
 import {LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1} from './leightonBuzzardStanbridgeRoadRoute1';
 import {EDINBURGH_CURRIE_ROUTE_1} from './edinburghCurrieRoute1';
 import {SOUTHPORT_LIVERPOOL_ROUTE_1} from './southportLiverpoolRoute1';
+import {RUGBY_ROUTE_1} from './rugbyRoute1';
 import {WORCESTER_ROUTE_1} from './worcesterRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
@@ -273,6 +274,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   BRADFORD_HEATON_ROUTE_1,
   LEIGHTON_BUZZARD_STANBRIDGE_ROAD_ROUTE_1,
   EDINBURGH_CURRIE_ROUTE_1,
-  SOUTHPORT_LIVERPOOL_ROUTE_1];
+  SOUTHPORT_LIVERPOOL_ROUTE_1,
+  RUGBY_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
