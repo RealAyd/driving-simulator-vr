@@ -9,7 +9,7 @@ December 2026. A practice route, not a confirmed test route. How it was chosen a
 Boongate and Newark Road 14, Bishop's Road, Boongate Roundabout, Lincoln Road and Padholme Road East 13, Bourges
 Boulevard 12). So every road is *likely*, none *confirmed*.
 
-## Fengate, Bishop's Road and Boongate (scene `peterborough-route-1`, 3.9 km) — unlisted
+## Fengate, Bishop's Road and Boongate (scene `peterborough-route-1`, 3.9 km)
 
 West along Fengate and Bishop's Road, right at the Vineyard Road mini-roundabout, up St. John's Street to the
 Crawthorne Road roundabout, east along Boongate through the Boongate Roundabout to the Newark Road roundabout, down
@@ -36,13 +36,10 @@ pair (4, 5), lights (8). **Not here: a roundabout challenge, emerging left or ri
 
 ### Drive
 
-`ROUTES=peterborough-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **3 of 6** (the plan check, the Skip
-ahead drive and one more pass). **Unlisted** (no button).
+`ROUTES=peterborough-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6** after the roundabout lane layout fix of 22 December 2026 (island edge square to the ring, ways on and off fitted clear of the kerb corners and splitter bollards). Listed
+(button in `sim/index.html`).
 
-- Roundabout lane path: at the Boongate Roundabout (under Frank Perkins Parkway) the car's planned way round hits the
-  splitter island's nose (about 442.8, -507.0), in the right-answers drive and both traffic patterns.
-- In traffic pattern 4 a background car creeps past 0.25 m from the car waiting at the Crawthorne Road roundabout (the
-  limit is over 0.25 m); a quiet circle there may be needed once the roundabout is fixed.
+Before it, at the Boongate Roundabout the car's planned way round hit the splitter island's nose (about 442.8, -507.0).
 
 Notes: Star Road does not join Boongate in OpenStreetMap (it crosses it with no shared point), so the loop goes round
 by St. John's Street; driven the other way the planner stops just past the Fengate and Bishop's Road mini-roundabout.

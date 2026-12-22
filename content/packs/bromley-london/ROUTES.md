@@ -36,6 +36,10 @@ Lane 756 m); 2 of 8 at known junctions (3 and 7); spacing met. All rules met but
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=bromley-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**, unchanged: the Burnt Ash Lane to Plaistow Lane turn (pavement at -152.9, -23.0) is an ordinary one-way junction, not a roundabout. (A keep-left bollard the roundabout layout used to put there, taking the junction for an arm of the oval ring 66 m away, is gone.) Still unlisted.
+
+Before it:
+
 `ROUTES=bromley-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. **Unlisted** (no button).
 
 - A wheel on the pavement turning from Burnt Ash Lane on to Plaistow Lane (about -152.9, -23.0): the planned lane through

@@ -13,6 +13,12 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    signal at a way end). Record each in `content/packs/<slug>/osm-patches.json` with its reason (`patch_osm.py` lists
    the kinds), never by hand-editing the download, so the scene can be rebuilt the same.
 
+   One tag of our own: `driving_practice:splitter=no` on a two-way road that meets a roundabout, where the map has no
+   splitter island and the one the engine makes up by rule leaves the car no room to turn past its bollard (Paisley,
+   West Avenue). No splitter is made there; every other arm keeps its own. `no:start` or `no:end` takes it off only the
+   end at the way's first or last node, where the way meets a roundabout at both. Set it one arm at a time, with the
+   reason.
+
 2. **Scene.** `node tools/scenes/build_scene.mjs <slug>-route-N "<label>" <lat> <lon> <half> <scratch>/<slug>.osm [start lat,lon] [facing lat,lon] [service way ids]`.
    The scene records the point it is built round, for step 4.
 

@@ -6,5 +6,13 @@
   "k": "name",
   "v": "Driving Test Centre",
   "why": "The test centre's way in from West Avenue (its car park, along the north side of the building) has no name on the map: the route planner takes no turn on to an unnamed road, so no route could leave or return. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 30379572,
+  "k": "driving_practice:splitter",
+  "v": "no",
+  "why": "West Avenue meets the West Avenue roundabout with no splitter island on the map (an unclassified road, 3 m lanes, no island, no separate carriageways). The engine made one up, and its bollard left the car turning off the ring on to West Avenue, the only way to the test centre, no room between it and the kerb at the corner: every drive touched one or the other. Our own tag (tools/centres/README.md), 22 December 2026."
  }
 ]

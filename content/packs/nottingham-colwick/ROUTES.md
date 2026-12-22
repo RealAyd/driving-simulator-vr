@@ -40,6 +40,10 @@ at known junctions; spacing met. All rules met.
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=nottingham-colwick-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**, unchanged: the right turn from Private Road No. 1 on to Colwick Loop Road (pavement at -338.6, 283.3) is a dual-carriageway junction, not a roundabout. Still unlisted.
+
+Before it:
+
 `ROUTES=nottingham-colwick-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **not passing** (the plan check
 passes; the four drives fail on one fault). **Unlisted** (no button).
 

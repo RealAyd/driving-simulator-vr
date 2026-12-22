@@ -9,7 +9,7 @@ December 2026. A practice route, not a confirmed test route. How it was chosen a
 Avenue, Felixstowe Road, Ransomes Way and Wentworth Road 15, Fore Street 13, Bishops Hill, Derby Road and Fore Hamlet
 10). So every road is *likely*, none *confirmed*.
 
-## Central Avenue and Ransomes Way (scene `ipswich-route-1`, 2.6 km) — unlisted
+## Central Avenue and Ransomes Way (scene `ipswich-route-1`, 2.6 km)
 
 West along Wentworth Road and Central Avenue through its two roundabouts, south down Ransomes Way, and back east along
 Bluestem Road to the Central Avenue and Wentworth Road roundabout.
@@ -35,10 +35,11 @@ Bluestem Road to the Central Avenue and Wentworth Road roundabout.
 
 ### Drive
 
-`ROUTES=ipswich-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. **Unlisted** (no button).
+`ROUTES=ipswich-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6** after the roundabout lane layout fix of 22 December 2026 (island edge square to the ring, ways on and off fitted clear of the kerb corners and splitter bollards). Listed
+(button in `sim/index.html`).
 
-- Roundabout lane path: back at the Central Avenue and Wentworth Road roundabout the car's planned way round puts a
-  wheel on the island (about 52.7, 28.3), in every drive.
+Before it, back at the Central Avenue and Wentworth Road roundabout the car's planned way round put a wheel on the
+island (about 52.7, 28.3), in every drive.
 
 Fixed on the way: the black car's path started further back along Foxtail Road (it was past its point when the pause
 came).

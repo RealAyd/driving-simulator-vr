@@ -1,6 +1,6 @@
 import {forwardFromHeading,rightFromHeading,type Vec2} from '../contracts';
 import {aroundMini,miniAt,roundMinis,type MiniRoundabout} from '../world/miniRoundabout';
-import {ahead as ringAhead,aroundRing,onRing,project,ringLanes} from '../world/roundaboutLanes';
+import {ahead as ringAhead,aroundRing,islandRoom,onRing,project,ringLanes,type RingLanes} from '../world/roundaboutLanes';
 import {keepLeftOffset,pointAtAlong,roadHalfWidth} from '../world/roadGeometry';
 import type {KerbFootprint} from '../world/townscape';
 import type {RouteLeg} from './route';
@@ -108,6 +108,43 @@ function leaveMini(m:MiniRoundabout,round:Vec2[],to:Vec2|undefined,onRoad?:(x:nu
   return fits?[...round.slice(0,k+1),...eased]:round;
 }
 
+/** A splitter island's bollard as the lane passes it (metres, its half-width): it is passed square on, not turning. */
+const SPLITTER_BOLLARD=.15;
+/** How far the learner's car keeps from a splitter island's bollard (metres, its body from the bollard's middle: the
+ * bollard's half-width, 0.2 m, and a margin). */
+const BOLLARD_ROOM=.35;
+/** The sharpest bend a way on to or off a roundabout should have (1/metres: a 6 m radius), measured over about 6 m.
+ * Sharper, the steering assistance cuts the corner (it turns in early for a bend tighter than it can follow). */
+const RING_BEND=1/6;
+/** How far the car may stray from a way on to or off a roundabout following it round a corner (metres). */
+const RING_STRAY=.5;
+/** How far the learner's car's body keeps from a roundabout's island (metres): its chevrons stand at the edge. */
+const ISLAND_ROOM=.3;
+/** How badly a way on to or off a roundabout fits. Going wrong (`hard`), each point counts: with the car's middle off
+ * the carriageway, three; within RING_STRAY of its edge, one a side; with the car's body within BOLLARD_ROOM of a
+ * splitter's bollard, three; with a corner of it within ISLAND_ROOM of the island, three. Short of smooth (`soft`), each
+ * point: with a side of the car off the carriageway, one a side; on a bend sharper than RING_BEND, one. */
+function ringFit(pts:readonly Vec2[],ring:RingLanes,onRoad:(x:number,z:number)=>boolean):{hard:number;soft:number}{
+  let hard=0,soft=0;
+  for(let i=1;i<pts.length-1;i++){
+    const m=pts[i]!,n=pts[i+1]!,o=pts[i-1]!,dx=n.x-o.x,dz=n.z-o.z,l=Math.hypot(dx,dz)||1,fx=dx/l,fz=dz/l;
+    const off=(k:number)=>Number(!onRoad(m.x-fz*k,m.z+fx*k))+Number(!onRoad(m.x+fz*k,m.z-fx*k));
+    if(!onRoad(m.x,m.z))hard+=3;
+    hard+=off(RING_STRAY);soft+=off(HALF_WIDTH);
+    // (Heading at the island on the way on, then turning, the car's front corner swung over its chevrons.)
+    if([[1,1],[1,-1],[-1,1],[-1,-1]].some(([a,c])=>islandRoom(ring,{x:m.x+fx*HALF_LENGTH*a!-fz*HALF_WIDTH*c!,z:m.z+fz*HALF_LENGTH*a!+fx*HALF_WIDTH*c!})<ISLAND_ROOM))hard+=3;
+    for(const b of ring.bollards){
+      const bx=b.x-m.x,bz=b.z-m.z;
+      if(Math.max(Math.abs(bx*fx+bz*fz)-HALF_LENGTH,Math.abs(bx*fz-bz*fx)-HALF_WIDTH)<BOLLARD_ROOM)hard+=3;
+    }
+    // (The turn between the 3 m or so before the point and after it.)
+    const p=pts[Math.max(0,i-2)]!,q=pts[Math.min(pts.length-1,i+2)]!,ax=m.x-p.x,az=m.z-p.z,bx=q.x-m.x,bz=q.z-m.z;
+    const turn=Math.abs(Math.atan2(ax*bz-az*bx,ax*bx+az*bz)),span=(Math.hypot(ax,az)+Math.hypot(bx,bz))/2;
+    if(span>.5&&turn>RING_BEND*span)soft++;
+  }
+  return {hard,soft};
+}
+
 /** A roundabout shorter than this round its middle (metres; about 11 m radius) is driven in on the left lane. */
 const SMALL_RING=70;
 
@@ -153,6 +190,21 @@ function laneFor(leg:RouteLeg,next:RouteLeg|undefined,minis:readonly MiniRoundab
 export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<KerbFootprint>>,minis:readonly MiniRoundabout[]=[],
   onRoad?:(x:number,z:number)=>boolean):Vec2[]{
   const raw:Array<{x:number;z:number;dx:number;dz:number;lane:number;hi:number;lo:number;leg:number;edge:number;half:number;oneway:boolean}>=[];
+  // (Not what stands on a roundabout's island, such as its chevrons: the way round keeps clear of the island itself,
+  // and on the way to it they are not beside the road. Taken for something at the kerb, the island's chevrons straight
+  // ahead pulled the way in over towards the splitter island's bollard. And a splitter island's bollard passed by its
+  // own size (SPLITTER_BOLLARD), the lane's middle or a little to the left of it: kept as far from it as from a lamp
+  // column (a corner swinging out past it, turning), the way in came in beside the kerb, and turning on to the ring
+  // the car cut over the corner.)
+  const rings=minis.map(m=>ringLanes(m)).filter(r=>!!r);
+  // (On the way in to a roundabout, a splitter island's bollard is passed by its own size (SPLITTER_BOLLARD), the
+  // lane's middle or a little to the left of it, and as standing on the road's centre line: kept as far from it as
+  // from a lamp column, the way in came in beside the kerb, and turning on to the ring the car cut over the corner; and
+  // where the road bends there, measured from a point round the bend, it read as standing at the left kerb, and the
+  // way was pulled over on to it. On the way out, still turning, the car is kept as far from it as from a lamp column.)
+  const inward=new Map<object,Vec2>();
+  parked=parked.filter(c=>!rings.some(r=>islandRoom(r,c)<0));
+  for(const c of parked){const b=rings.flatMap(r=>r.bollards).find(b=>Math.hypot(b.x-c.x,b.z-c.z)<.3);if(b)inward.set(c,b.travel)}
   for(const [legIndex,leg] of legs.entries()){
     const n=Math.max(1,Math.ceil(Math.abs(leg.to-leg.from)/3)),lane=laneFor(leg,legs[legIndex+1],minis);
     for(let k=0;k<=n;k++){
@@ -163,13 +215,14 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
         // (On the centre line, such as a traffic island's bollard: passed on the right, keeping left.)
         if(Math.abs(along)>12||Math.abs(left)>4.5)continue;
         // The parked car's extent along the road and across it.
-        const hw=c.halfWidth??.9,hl=c.halfLength??2.2;
+        const t=inward.get(c),coming=!!t&&t.x*dx+t.z*dz>0;
+        const hw=coming?SPLITTER_BOLLARD:c.halfWidth??.9,hl=coming?SPLITTER_BOLLARD:c.halfLength??2.2;
         const f=c.heading===undefined?{x:dx,z:dz}:forwardFromHeading(c.heading),r=c.heading===undefined?{x:-dz,z:dx}:rightFromHeading(c.heading);
         const extAlong=hl*Math.abs(f.x*dx+f.z*dz)+hw*Math.abs(r.x*dx+r.z*dz);
         const extAcross=hl*Math.abs(f.x*dz-f.z*dx)+hw*Math.abs(r.x*dz-r.z*dx);
         if(Math.abs(along)>extAlong+HALF_LENGTH+ALONGSIDE)continue;
         const room=extAcross+HALF_WIDTH+CLEARANCE;
-        if(left>=.3)hi=Math.min(hi,left-room);else lo=Math.max(lo,left+room);
+        if(left>=.3&&!coming)hi=Math.min(hi,left-room);else lo=Math.max(lo,left+room);
       }
       // (How far left the car can go: to just short of the left kerb.)
       const edge=Math.max(lane,roadHalfWidth(leg.road)-HALF_WIDTH-KERB_ROOM);
@@ -322,7 +375,8 @@ export function routeLanePath(legs:RouteLeg[],parked:ReadonlyArray<Vec2&Partial<
         // (The way out's direction where the car joins it, not further on where it may bend.)
         const i=pts.indexOf(next as typeof pts[number]),before=pts[i-1]&&i>0?pts[i-1]!:next,after=pts[i+1]??next;
         const dir=(p:Vec2,q:Vec2)=>{const l=Math.hypot(q.x-p.x,q.z-p.z)||1;return {x:(q.x-p.x)/l,z:(q.z-p.z)/l}};
-        out.push(...aroundRing(ring,a2,next,dir(from2,a2),before!==next?dir(before,next):dir(next,after),undefined,undefined,ring.length>=SMALL_RING?start:undefined).points.slice(1));
+        out.push(...aroundRing(ring,a2,next,dir(from2,a2),before!==next?dir(before,next):dir(next,after),undefined,undefined,ring.length>=SMALL_RING?start:undefined,
+          onRoad&&(pts=>ringFit(pts,ring,onRoad))).points.slice(1));
         for(const p of kept)if(!onRing(ring,p,.5)&&p!==next)out.push({x:p.x,z:p.z});
         continue;
       }

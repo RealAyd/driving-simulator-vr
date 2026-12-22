@@ -58,6 +58,10 @@ pair aside); the mix lacks lights, a mini-roundabout, emerging right and a cross
 
 ### Drive test: 2 of 6 (not offered)
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=paisley-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. Unchanged: leaving the West Avenue roundabout for West Avenue the car touches the splitter island's bollard (-230.3, -121.8); a 3 m lane leaves no room between it and the kerb. Still unlisted (not in `src/decision/routes/index.ts`).
+
+Before it:
+
 `ROUTES=paisley-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`, 21 December 2026:
 
 - Authoring rules and the planned way clear of parked cars: pass.

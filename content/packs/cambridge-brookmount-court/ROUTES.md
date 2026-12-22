@@ -41,6 +41,10 @@ no lights for the turn.
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=cambridge-brookmount-court-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. The Science Park roundabout's bollard is no longer hit. Every drive fails on the left turn from Kings Hedges Road on to Milton Road (pavement at 136.6, 545.2), as recorded below; one traffic run also puts the car's middle on the kerb leaving the Science Park roundabout (355.4, 59.0). Still unlisted (not in `src/decision/routes/index.ts`).
+
+Before it:
+
 The right-answers drive reaches every pause as depicted and passes, but hits a fixed object, so the traffic and Skip
 ahead runs were not taken further. **Unlisted** (not in `src/decision/routes/index.ts`, no button) until these are fixed:
 

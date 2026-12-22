@@ -29,6 +29,10 @@ spacing met. All rules met.
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=worcester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6** (plan and authoring). The Wainwright Road roundabouts now pass in every drive; each drive then fails at an ordinary T-junction: turning right from Brindley Road into Stanier Road the car's middle goes over the kerb at (76.7, -101.7). The planned way there is the same as before the fix (the roundabout fault came first and hid it). Still unlisted.
+
+Before it:
+
 `ROUTES=worcester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. **Unlisted** (no button).
 
 - Roundabout lane path: at the Berkeley Way and Wainwright Road roundabouts (about 1103.6, 34.9) the car's planned way round puts a wheel on the island (about 1087.6, 27.0), in every drive.

@@ -47,6 +47,10 @@ move-off pair aside); the mix lacks the kinds above. All rules met.
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=featherstone-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **1 of 6**. At the Legs Lane and Cromwell Road roundabout the car no longer hits the splitter bollard, but still puts its middle on the pavement at (-228.6, 445.2). The red car's path along Cottage Lane still runs into parked cars. Still unlisted (not in `src/decision/routes/index.ts`).
+
+Before it:
+
 `ROUTES=featherstone-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **1 of 6** (the authoring rules).
 **Unlisted** (not in `src/decision/routes/index.ts`, no button) until these are fixed:
 

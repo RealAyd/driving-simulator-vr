@@ -1,6 +1,7 @@
 import type {Location,Road,Vec2} from '../contracts';
 import {insidePolygon} from './townscape';
 import {makeRingLanes,setRingLanes} from './roundaboutLanes';
+import {ringSplitters} from './splitters';
 
 /**
  * Roundabouts bigger than a mini: the map draws them as a ring of one-way roads round an island (OpenStreetMap's
@@ -113,7 +114,9 @@ export function drivingView(location:Location):Location{
       // Its lanes, and where each way out leaves it (a road starting at it, or a two-way road ending there).
       const near=(p:Vec2)=>Math.hypot(p.x-g.position.x,p.z-g.position.z)<g.reach+4;
       const outs=roads.flatMap(r=>[...(near(r.centreline[0]!)?[r.centreline[0]!]:[]),...(!r.oneway&&near(r.centreline.at(-1)!)?[r.centreline.at(-1)!]:[])]);
-      setRingLanes(ring,makeRingLanes([...g.roads],outs));
+      const lanes=makeRingLanes([...g.roads],outs);
+      lanes.bollards=ringSplitters(location,g,i).bollards.map(b=>({...b.at,travel:b.travel}));
+      setRingLanes(ring,lanes);
       return ring;
     })]};
   views.set(location,view);

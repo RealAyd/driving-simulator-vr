@@ -44,6 +44,10 @@ met (closest 332 m, the pull-up pair aside). All rules met.
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=reading-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **3 of 6**. The Whitley Wood Lane roundabout now passes (the right-answers drive passes). With traffic and with Skip ahead the car stands 50.6 s at (423.0, -309.1) (the limit is 47 s). Still unlisted (not in `src/decision/routes/index.ts`).
+
+Before it:
+
 `ROUTES=reading-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **not passing**. The first run stood for good
 at the Basingstoke Road crossing: the car stops 2 m short of where the pause was set, so the pause never came (fixed:
 the crossings' stop points moved to where the car stops, and their pedestrians wait at the kerb). Re-run, the right
