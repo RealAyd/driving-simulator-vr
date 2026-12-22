@@ -1,0 +1,5 @@
+Tests 2 passed (6)
+FAIL rc=1: drives the right answers to a pass
+FAIL rc=1: background traffic \(pattern 4\)
+FAIL rc=1: background traffic \(pattern 14\)
+FAIL rc=1: with Skip ahead pressed

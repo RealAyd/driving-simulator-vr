@@ -1,0 +1,38 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > northampton-1: with background traffic (pattern 14)
+northampton-1 pattern 14: closest traffic 0.71 car traffic-11 at 344.7 s (324.4, -15.9) heading 232 7.9 m/s (); the car (322.3, -17.7) heading 54 5.6 m/s; stand 12.8 328.6 s (250.6, 58.4) held by road user
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 82666ms
+   ❯ decision routes: driven (4)
+     × northampton-1: with background traffic (pattern 14) 82665ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > northampton-1: with background traffic (pattern 14)
+AssertionError: 226.6 s (-98.1, 564.2) pavement; 226.6 s (-98.0, 564.2) pavement; 226.6 s (-98.0, 564.2) pavement; 226.6 s (-97.9, 564.2) pavement: expected 9 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 9
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  01:46:17
+   Duration  84.77s (tests 98%, import 1%, transform 1%)
+
