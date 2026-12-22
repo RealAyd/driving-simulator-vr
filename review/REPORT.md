@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-22T02:56Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T03:17Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -50,9 +50,10 @@ FAIL rc=1: background traffic \(pattern 14\)
 FAIL rc=1: with Skip ahead pressed; |
 | sidcup-london | OK 12, Minor 3, Wrong 1. |  1: Tests 6 passed (6); 2: Tests 5 passed (6)
 FAIL rc=1: background traffic \(pattern 14\); |
-| st-helens-liverpool | OK 11, Minor 2, Wrong 3. |  1: pending; 2: pending; |
-| stevenage | OK 11, Minor 5, Wrong 0. |  1: Tests 6 passed (6); 2: pending; |
-| tilbury | OK 13, Minor 3, Wrong 0. |  1: pending; 2: pending; |
+| st-helens-liverpool | OK 11, Minor 2, Wrong 3. |  1: Tests 6 passed (6); 2: Tests 5 passed (6)
+FAIL rc=1: with Skip ahead pressed; |
+| stevenage | OK 11, Minor 5, Wrong 0. |  1: Tests 6 passed (6); 2: Tests 6 passed (6); |
+| tilbury | OK 13, Minor 3, Wrong 0. |  1: Tests 6 passed (6); 2: pending; |
 | tottenham | OK 11, Minor 3, Wrong 2. |  1: pending; 2: pending; |
 | upton | OK 12, Minor 3, Wrong 1. |  1: pending; 2: pending; |
 | warrington | OK 13, Minor 1, Wrong 2. |  1: pending; 2: pending; |
