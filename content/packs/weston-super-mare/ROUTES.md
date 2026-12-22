@@ -24,7 +24,7 @@ South down Sunnyside Road North, left along Brighton Road, left up Drove Road, l
 | 7 | Right turn across oncoming traffic: Drove Road into Addicott Road | A red car coming along Drove Road | Mirrors, signal right; wait; check in, go |
 | 8 | Emerging right: Addicott Road on to Sunnyside Road North | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
-**The mix**: someone stepping out (1), the pull-up and move-off pair (2, 3), a pedestrian crossing (4), traffic lights with a right turn (5), a roundabout (6, ahead, the second exit), a right turn across oncoming traffic (7) and emerging right (8). **Not here: a mini-roundabout and emerging left**: the scene's mini-roundabouts are on Clarendon Road, Devonshire Road and Lonsdale Avenue, off the traced roads; the left turn out of Brighton Road on to Drove Road (0.3 km in) is within 300 m of the pull-up, so it is driven without a challenge.
+**The mix**: someone stepping out (1), the pull-up and move-off pair (2, 3), a pedestrian crossing (4), traffic lights with a right turn (5), a roundabout (6, ahead, the second exit), a right turn across oncoming traffic (7) and emerging right (8). **Not here: a mini-roundabout and emerging left**: the scene's mini-roundabouts are on Clarendon Road, Oxford Street and Lonsdale Avenue, off the traced roads; the left turn out of Brighton Road on to Drove Road (0.3 km in) is within 300 m of the pull-up, so it is driven without a challenge.
 
 **Known junctions** (3 of 8): Hildesheim Bridge's west end at the Station Road roundabout (4), the Locking Road and Drove Road lights (5) and the Drove Road roundabout (6). *Our reading*: the traces name roads, not junctions.
 
