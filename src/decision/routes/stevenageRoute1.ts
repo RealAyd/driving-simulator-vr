@@ -150,7 +150,7 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'letchmore-mini',
       turn:'right',
       title:'Mini-roundabout, right turn',
-      where:'Letchmore Road at the Pound Avenue mini-roundabout, right, the third exit, down Letchmore Road',
+      where:'Letchmore Road at the Pound Avenue mini-roundabout, right, the second exit, down Letchmore Road',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(259.8,276.9),
       // (Set going as the car comes along Letchmore Road, so it is there whatever traffic held the car up on the way.)

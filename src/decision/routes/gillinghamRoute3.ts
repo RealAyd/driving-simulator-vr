@@ -75,7 +75,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car-2',name:'red car',colour:'#b91c1c',speed:9,path:pts(HOATH_RING_CAR_2)},
     // On the crossing over Hoath Way at the Bowaters roundabout's lights, from the kerb on the car's left, on the red.
-    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[113.6,-1101.3],[123.4,-1102.7]])}
+    {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[113.6,-1101.3],[125,-1102.9]])}
   ],
   challenges:[
     {
@@ -543,7 +543,7 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(113.6,-1061.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Hoath Way, the Bowaters roundabout\'s lights ahead.'},
         line:{pause:{kind:'stop',at:p(116.4,-1092.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(115,-1101.5)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the lights.'},
-        clear:{pause:{kind:'stop',at:p(116.4,-1092.3)},when:{actor:'crossing-pedestrian',at:p(122,-1102.5)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(116.4,-1092.3)},when:{actor:'crossing-pedestrian',at:p(124.5,-1102.9)},frame:{yaw:0,pitch:30},
           state:'Still at the lights. They have turned green.'}
       },
       stages:[

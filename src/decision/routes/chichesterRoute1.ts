@@ -8,7 +8,7 @@ import {BYPASS_CAR,CYCLIST,LONGACRES_CAR,MEADOW_CAR,PORTFIELD_CAR,RESORT_CAR,WES
 /**
  * Chichester, Portfield and Tangmere Road: eight challenges from the test centre at York House, City Fields Business
  * Park, Tangmere: right out of City Fields Way on to Meadow Way, the third exit at the Portfield Roundabout from the A27,
- * the first exits at the Resort Hotel and Westhampnett Road roundabouts, the third exit at the Portfield Roundabout from
+ * the first exit at the Resort Hotel roundabout, the second at the Westhampnett Road one, the third exit at the Portfield Roundabout from
  * Portfield Way, right out of Western Road on to Longacres Way, and pulling up and moving off on Shopwhyke Road. Chosen
  * from the map and the published evidence (content/packs/chichester/ROUTES.md). Scene chichester-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
@@ -262,10 +262,9 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'westhampnett-roundabout',
-      turn:'left',
-      title:'Roundabout, left turn',
-      where:'Westhampnett Road at its roundabout with Portfield Way, first exit, on to Portfield Way',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, ahead',
+      where:'Westhampnett Road at its roundabout with Portfield Way, second exit, on to Portfield Way',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-1705.7,211.3),
       // (Set going as the car comes down Westhampnett Road past the crossing, so it comes round whatever held the car up.)
       starts:[{actor:'westhampnett-car',at:p(-1705.7,211.3),delay:0}],
@@ -280,17 +279,19 @@ export const CHICHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'Signal left on the way in: you are taking the first exit, Portfield Way.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signalled left too early',
+              message:'For the second exit, going ahead, give no signal on the approach: signal left only once you pass the Sainsbury\'s entrance, the exit before yours.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are going on round past Portfield Way: everyone waiting at the other entries would be misled.'}},
             SPEED_UP
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left: the first exit is Portfield Way.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead, the second exit, Portfield Way.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

@@ -195,7 +195,7 @@ describe('turn buttons',()=>{
       'grantham-somerby-3:kfc-lights','grantham-somerby-3:barrowby-crossing','grantham-somerby-3:asda-roundabout',
       'grantham-somerby-4:sandon-lights','grantham-somerby-4:new-beacon-mini','grantham-somerby-4:harrowby-lane-zebra',
       'gillingham-4:london-road-crossing','gillingham-4:woodside-zebra',
-      'farnborough-1:aerospace-zebra','farnborough-1:queens-gate-lights',
+      'chichester-1:westhampnett-roundabout','huddersfield-2:bradford-roundabout','farnborough-1:aerospace-zebra','farnborough-1:queens-gate-lights',
       'farnborough-2:sulzers-roundabout','farnborough-2:arrow-mini','farnborough-2:aerospace-zebra',
       'st-helens-liverpool-1:higher-parr-crossing','st-helens-liverpool-2:phoenix-lights','st-helens-liverpool-2:linkway-crossing','st-helens-liverpool-2:parr-lights',
       'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',

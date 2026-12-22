@@ -295,8 +295,8 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'mogden-roundabout',
       title:'Roundabout, ahead',
-      where:'Mogden Lane at the Mogden Lane roundabout, second exit on to Whitton Dene',
-      instruction:'At the roundabout, take the second exit, please.',
+      where:'Mogden Lane at the Mogden Lane roundabout, third exit on to Whitton Dene',
+      instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(52.9,378.7),
       starts:[{actor:'ring-car',at:p(52.9,378.7),delay:0}],
       endAt:p(-54.9,411.8),
@@ -316,7 +316,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
               message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signalled left too early',
-              message:'For the second exit, going ahead, give no signal on the approach: signal left only once you pass Rugby Road, the exit before yours.'}},
+              message:'For the third exit, going ahead, give no signal on the approach: signal left only once you pass Rugby Road, the exit before yours.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are going round past Whitton Dene: everyone waiting at the other entries would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
@@ -324,7 +324,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead, the second exit.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead, the third exit.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

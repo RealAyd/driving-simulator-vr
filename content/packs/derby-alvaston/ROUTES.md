@@ -88,7 +88,7 @@ Nunsfield Drive (0.31) and the roundabouts' rings.
 ## Route 2: Radford Street and Harvey Road (scene `derby-alvaston-route-2`, 4.6 km)
 
 Out of the test centre right on to Belmore Way, the second exit at the Raynesway Park roundabout on to Raynesway, the
-second exit at Raynesway Island (traffic lights) on to London Road, left into Brighton Road, Bower Street and Radford
+right at Raynesway Island (traffic lights) into London Road, left into Brighton Road, Bower Street and Radford
 Street (pulling up and moving off), right at the Radford Street mini-roundabout into Benson Street, left into Coleman
 Street, left at the Harvey Road lights, Harvey Road over its signal crossing by Siddons Street and the one at Blue Peter
 Island, left round it on to Shardlow Road, and back by Raynesway Island, Raynesway and the Raynesway Park roundabout to
@@ -97,7 +97,7 @@ Belmore Way.
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Leaving the test centre, right on to Belmore Way | A white van coming along Belmore Way from the left, from the units at its dead end | Look both ways, signal right, give way; look right and left, go |
-| 2 | Raynesway Island from Raynesway, second exit on to London Road (right) | Red on the approach, then green | Mirrors, signal right, the right-hand lane, slow down, stop at the line; on green, look right round the roundabout and left, go |
+| 2 | Raynesway Island from Raynesway, right into London Road | Red on the approach, then green | Mirrors, signal right, the right-hand lane, slow down, stop at the line; on green, look right round the roundabout and left, go |
 | 3 | Pull up on Radford Street, short of Kiwi Drive | A grey car behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The grey car coming past | Mirror and blind spot, wait; again, go |
 | 5 | Radford Street mini-roundabout, right into Benson Street | A blue car coming along Benson Street from the right, ahead into Booth Street | Mirrors, signal right; look right, give way; look right and left, go |
@@ -208,7 +208,7 @@ first test run passed 5 of 6 (Skip ahead: a bus out of Bower Street met the car)
 ## Route 3: Shardlow Road and the Alvaston Bypass (scene `derby-alvaston-route-3`, 5.7 km)
 
 South-east down the A6 by the roads s5's title names, and back up the bypass: right out of the test centre on to
-Belmore Way, the Raynesway Park roundabout, Raynesway, the first exit at Raynesway Island (traffic lights) on to Shardlow
+Belmore Way, the Raynesway Park roundabout, Raynesway, left at Raynesway Island (traffic lights) into Shardlow
 Road, through Blue Peter Island, the signal crossing past Elvaston Lane, pulling up and moving off past Petersham Drive,
 through the Keldholme Lane roundabout, the first exit at Snelsmoor Island, the first exit at Thulston Island on to the
 Alvaston Bypass northbound, and the bypass's lights and crossing into the Raynesway Park roundabout, second exit on to
@@ -226,7 +226,7 @@ edge of Belmore Way at 52.902626, -1.429572). **Return**: from the Raynesway Par
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
 |---|---|---|---|---|---|
 | 1 | Leaving the test centre: emerging, right turn | The way out, right on to Belmore Way (52.902626, -1.429572) | A cyclist coming along Belmore Way from the right, close to the kerb | Mirrors, signal right; look right, give way; look right and left, go | The test centre's way out (s3, s4) |
-| 2 | Roundabout with traffic lights, first exit | Raynesway at Raynesway Island, on to Shardlow Road (52.897552, -1.428293) | Red | Interior and left mirrors, signal left in the left-hand lane, slow down, stop; on green, look right round the roundabout and left, go | s1 (Raynesway Island); s4: Raynesway 15 of 15, Shardlow Road 8 |
+| 2 | Roundabout with traffic lights, left turn | Raynesway at Raynesway Island, into Shardlow Road (52.897552, -1.428293) | Red | Interior and left mirrors, signal left in the left-hand lane, slow down, stop; on green, look right round the roundabout and left, go | s1 (Raynesway Island); s4: Raynesway 15 of 15, Shardlow Road 8 |
 | 3 | Pedestrian crossing at the traffic lights | Shardlow Road, the signal crossing past Elvaston Lane (52.893064, -1.424806) | Red; a pedestrian crossing from the car's left | Interior mirror, slow down, stop; on green, check the crossing, go | s1, s4, s5: Shardlow Road (confirmed) |
 | 4 | Pulling up on the left | Shardlow Road, past Petersham Drive (52.890641, -1.420581) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | s1, s4, s5: Shardlow Road |
 | 5 | Moving off | Shardlow Road, from the kerb (52.890641, -1.420581) | A silver car coming along from behind | Mirror and blind spot, wait; again, go | s1, s4, s5: Shardlow Road |

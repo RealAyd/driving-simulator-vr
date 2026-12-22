@@ -69,7 +69,7 @@ Skip ahead pressed whenever offered). No tuning was needed beyond what was set f
 
 Right out of Chestnut Street on to Sheepridge Road, left into Wiggan Lane, New House Road, right from Bradley Boulevard
 into Long Hill Road, ahead at the Robin Hood Road mini-roundabout, left at the end of Long Hill Road on to Bradford
-Road (A641), the first exit at the roundabout south of it, Bradford Road south, left into Ashbrow Road (pulling up and
+Road (A641), the second exit at the roundabout south of it, Bradford Road south, left into Ashbrow Road (pulling up and
 moving off), ahead at the Bradley Boulevard mini-roundabout, Ashbrow Road, Sheepridge Road, and right back into
 Chestnut Street.
 
@@ -79,7 +79,7 @@ Chestnut Street.
 | 2 | Left turn, someone crossing the side road: Sheepridge Road into Wiggan Lane | A pedestrian crossing the mouth of Wiggan Lane | Mirrors, signal left, slow down; give way; look into Wiggan Lane, go |
 | 3 | Right turn across oncoming traffic: Bradley Boulevard into Long Hill Road | A grey car coming up Bradley Boulevard | Mirrors, signal, position; wait; look into Long Hill Road, go |
 | 4 | Mini-roundabout, ahead: Long Hill Road at Robin Hood Road, second exit | A red car waiting at Robin Hood Road, on the left; nothing from the right | Interior mirror, no signal, look right, go without stopping |
-| 5 | Roundabout, first exit: Bradford Road (A641) south of Long Hill Road | A blue car coming round from the road by the shops, from the right | Mirrors, signal left; look right, give way; look right again, go |
+| 5 | Roundabout, ahead, second exit (the Asda entrance is the first): Bradford Road (A641) south of Long Hill Road | A blue car coming round from the road by the shops, from the right | Interior mirror, no signal; look right, give way; look right again, go |
 | 6 | Pull up on Ashbrow Road | A cyclist behind | Mirrors, signal; handbrake, neutral, cancel signal |
 | 7 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Right turn, someone crossing the side road: Sheepridge Road into Chestnut Street | A pedestrian crossing the mouth of Chestnut Street | Mirrors, signal, position; wait; look into Chestnut Street, go |

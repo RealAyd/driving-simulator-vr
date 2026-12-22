@@ -9,7 +9,7 @@ import {CYCLIST,LEFT_CAR,ONCOMING_CAR,RING_CAR,ROBIN_CAR} from './huddersfieldRo
  * Huddersfield, Long Hill Road and Bradford Road: eight challenges from the test centre at the Chestnut Centre,
  * Sheepridge: right out of Chestnut Street on to Sheepridge Road, left into Wiggan Lane over someone crossing its
  * mouth, right from Bradley Boulevard into Long Hill Road across oncoming traffic, ahead at the Robin Hood Road
- * mini-roundabout, the first exit at the Bradford Road (A641) roundabout, pulling up and moving off on Ashbrow Road, and
+ * mini-roundabout, the second exit at the Bradford Road (A641) roundabout, pulling up and moving off on Ashbrow Road, and
  * right back into Chestnut Street over someone crossing its mouth. Chosen from the map and the published evidence
  * (content/packs/huddersfield/ROUTES.md). Scene huddersfield-route-2 (OpenStreetMap). A practice route, not a confirmed
  * test route.
@@ -309,10 +309,9 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     },
     {
       id:'bradford-roundabout',
-      turn:'left',
-      title:'Roundabout, first exit',
-      where:'Bradford Road (A641) at the roundabout south of Long Hill Road, first exit, on along Bradford Road',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, ahead',
+      where:'Bradford Road (A641) at the roundabout south of Long Hill Road, second exit, on along Bradford Road',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-387.6,-278.9),
       // (Set going as the direction is given, so it comes round whatever traffic held the car up on the way.)
       starts:[{actor:'ring-car',at:p(-387.6,-278.9),delay:0}],
@@ -329,19 +328,20 @@ export const HUDDERSFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'Signal left on the approach: you are taking the first exit, on along Bradford Road.'}},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signalled left too early',
+              message:'For the second exit, going ahead, give no signal on the approach: signal left only once you pass the Asda entrance, the exit before yours.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are going on round past your exit: everyone waiting at the next entries would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left: you were taking the first exit.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead, the second exit.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

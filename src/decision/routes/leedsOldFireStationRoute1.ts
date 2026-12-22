@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(60.5,649.8)},when:{actor:'leave-car',at:p(56.3,662.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the test centre\'s way out, at the edge of Gipton Approach.'}},
   // (At the line: the corner hides Wykebeck Valley Road to the right until there.)
-  'oakwood-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(359.4,-139.9)},when:{actor:'mini-car',at:p(371,-159)},frame:{yaw:-45,pitch:40,shift:-4},
+  'oakwood-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(359.4,-139.9)},when:{actor:'mini-car',at:p(373,-161.6)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
   'oakwood-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(253.1,-491.5)},when:{actor:'ring-car',at:p(260.2,-511)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -159,8 +159,8 @@ export const LEEDS_OLD_FIRE_STATION_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       quiet:[{x:363,z:-148,radius:14},{x:376,z:-166,radius:16},{x:390,z:-186,radius:16},{x:342,z:-160,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(351.9,-113.9)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout on Wykebeck Valley Road.'},
-        line:{pause:{kind:'stop',at:p(359.4,-139.9)},when:{actor:'mini-car',at:p(371,-159)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(359.4,-139.9)},when:{actor:'mini-car',at:p(358.7,-126.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(359.4,-139.9)},when:{actor:'mini-car',at:p(373,-161.6)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(359.4,-139.9)},when:{actor:'mini-car',at:p(345.1,-155.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

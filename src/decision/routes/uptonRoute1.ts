@@ -7,7 +7,7 @@ import {CYCLIST,EMERGE_CAR,LEAVE_CAR,ONCOMING_CAR,RING_G_CAR,RING_S_CAR} from '.
 
 /**
  * Upton (Wirral), the Greasby Road roundabout and Leeswood Road: eight challenges from the test centre on Arrowe Park
- * Road: left out of the test centre on to Arrowe Park Road, the third exit at the Greasby Road roundabout into Old
+ * Road: left out of the test centre on to Arrowe Park Road, the fourth exit at the Greasby Road roundabout into Old
  * Greasby Road, right over the crossing at the Arrowe Park Road and Ford Road lights, the first exit at the Upton
  * roundabout by Sainsbury's on to Upton Road, right at the Houghton Road lights, pulling up and moving off on Leeswood
  * Road, and right out of Leeswood Road on to Arrowe Park Road, back to the test centre. Chosen from the map and the
@@ -132,8 +132,8 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'greasby-roundabout',
       turn:'right',
       title:'Roundabout, right turn',
-      where:'Upton Bypass at the Greasby Road roundabout, third exit into Old Greasby Road',
-      instruction:'At the roundabout, turn right, the third exit, please.',
+      where:'Upton Bypass at the Greasby Road roundabout, fourth exit into Old Greasby Road',
+      instruction:'At the roundabout, turn right, the fourth exit, please.',
       instructAt:p(-529,-106.6),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'ring-g-car',at:p(-565.1,-172),delay:0}],
@@ -161,7 +161,7 @@ export const UPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right: you are taking the third exit.'
+          explain:'Interior and right mirrors, then signal right: you are taking the fourth exit.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

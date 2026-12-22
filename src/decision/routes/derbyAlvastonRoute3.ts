@@ -7,7 +7,7 @@ import {CYCLIST,MOVE_OFF_CAR,RING_CAR,THULSTON_CAR} from './derbyAlvastonRoute3P
 
 /**
  * Derby (Alvaston), Shardlow Road and the Alvaston Bypass: eight challenges from the test centre off Belmore Way, right
- * out of the way out on to Belmore Way, the first exit at Raynesway Island (traffic lights) on to Shardlow Road, through
+ * out of the way out on to Belmore Way, left at Raynesway Island (traffic lights) into Shardlow Road, through
  * Blue Peter Island, the signal crossing on Shardlow Road, pulling up and moving off past Petersham Drive, through the
  * Keldholme Lane roundabout, the first exit at Snelsmoor Island, the first exit at Thulston Island on to the Alvaston
  * Bypass north, and the lights and crossing at the bypass's entry to the Raynesway Park roundabout, back to Belmore Way. Chosen from the map and the published evidence
@@ -88,7 +88,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       // The way out, Belmore Way to the right, where the cyclist comes from, and to the left, where they go.
       quiet:[{x:-875.4,z:-1017.6,radius:16},{x:-853.4,z:-993.6,radius:22},{x:-828.4,z:-957.6,radius:24},{x:-889.4,z:-1047.6,radius:24}],
       place:{
-        line:{pause:{kind:'stop',at:p(-877.9,-1015.9)},when:{actor:'cyclist',at:p(-852,-989.6)},frame:{yaw:-60,pitch:32},
+        line:{pause:{kind:'stop',at:p(-877.9,-1015.9)},when:{actor:'cyclist',at:p(-855.6,-994.9)},frame:{yaw:-60,pitch:32},
           state:'At the end of the test centre\'s way out, at the edge of Belmore Way.'},
         clear:{pause:{kind:'stop',at:p(-877.9,-1015.9)},when:{actor:'cyclist',at:p(-890.3,-1048)},frame:{yaw:-20,pitch:32},
           state:'Still at the edge of Belmore Way.'}
@@ -133,9 +133,9 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
     {
       id:'raynesway-island',
       turn:'left',
-      title:'Roundabout with traffic lights, first exit',
-      where:'Raynesway at Raynesway Island, first exit on to Shardlow Road',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout with traffic lights, left turn',
+      where:'Raynesway at Raynesway Island, left into Shardlow Road',
+      instruction:'At the roundabout, turn left into Shardlow Road, please.',
       instructAt:p(-726.8,-545.2),
       starts:[],
       lights:p(-795.4,-447.4),lightsAll:true,
@@ -154,10 +154,10 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
           neutral:['mirror-right'],
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'Shardlow Road is the first exit: signal left on the approach, so the traffic round the roundabout knows where you are going.'}},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'You are turning left into Shardlow Road: signal left on the approach, so the traffic round the roundabout knows where you are going.'}},
             {kind:'distractor',id:'lane-right',action:'lane-right',fault:{level:'minor',heading:'Positioning - lane discipline',title:'In the wrong lane',
-              message:'For the first exit, stay in the left-hand lane: the right-hand lanes are for London Road and beyond.'}},
+              message:'For Shardlow Road, stay in the left-hand lane: the right-hand lanes are for London Road and beyond.'}},
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights at the roundabout were red. Slow down in good time to stop at the line.'}},
@@ -336,7 +336,7 @@ export const DERBY_ALVASTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfte
       place:{
         check:{pause:{kind:'stop',at:p(-274.1,318.3)},when:{actor:'move-off-car',at:p(-298,297.9)},frame:{yaw:-160,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-274.1,318.3)},when:{actor:'move-off-car',at:p(-272.3,323)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-274.1,318.3)},when:{actor:'move-off-car',at:p(-258.7,334)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

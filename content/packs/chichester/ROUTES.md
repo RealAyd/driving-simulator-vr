@@ -64,7 +64,7 @@ A27 south third; the Meadow Way roundabout: from the A27 west, The Street first,
 
 West by the A27 and back by Tangmere Road: out on to City Fields Way and right on to Meadow Way, the first exit at the
 Meadow Way roundabout, the A27 west to the Portfield Roundabout (third exit), the old bypass road north to the Resort
-Hotel roundabout (first exit), Westhampnett Road south to its roundabout with Portfield Way (first exit), the Portfield
+Hotel roundabout (first exit), Westhampnett Road south to its roundabout with Portfield Way (second exit), the Portfield
 Roundabout again (third exit, the A27 south), off into Western Road, right on to Longacres Way, Shopwhyke Road (pulling
 up and moving off), Tangmere Road back through Tangmere, Meadow Way, and right into City Fields Way and the test centre.
 
@@ -73,7 +73,7 @@ up and moving off), Tangmere Road back through Tangmere, Meadow Way, and right i
 | 1 | Leaving the test centre: emerging, right turn | The end of City Fields Way, right on to Meadow Way (50.853373, -0.711923) | A white car coming down Meadow Way from the right | Mirrors, signal right; look right, give way; look right and left, go | gov.uk (City Fields Way); Meadow Way 15 of 15 tests (routepov) |
 | 2 | Roundabout, right turn (third exit) | The Portfield Roundabout from the A27 (50.841952, -0.754240) | A grey car coming round from Portfield Way, on the right | Mirrors, signal right (right lane asked); look right, give way; look right again, go | The Portfield Roundabout: 15 of 15 tests; YouTube title; old lists |
 | 3 | Roundabout, left turn (first exit) | The Resort Hotel roundabout from the old bypass road, on to Westhampnett Road (50.846048, -0.755747) | A red car coming round from Stane Street, on the right | Mirrors, signal left; look right, give way; look right again, go | Old lists (routes 1 and 4); Westhampnett Road 15 of 15 |
-| 4 | Roundabout, left turn (first exit) | Westhampnett Road at its roundabout with Portfield Way (50.843567, -0.758299) | A blue car coming round from the city side of Westhampnett Road, on the right | Mirrors, signal left; look right, give way; look right again, go | Old lists; Westhampnett Road 15 of 15 |
+| 4 | Roundabout, ahead (second exit; the Sainsbury's entrance is the first) | Westhampnett Road at its roundabout with Portfield Way (50.843567, -0.758299) | A blue car coming round from the city side of Westhampnett Road, on the right | Interior mirror, no signal; look right, give way; look right again, go | Old lists; Westhampnett Road 15 of 15 |
 | 5 | Roundabout, right turn (third exit) | The Portfield Roundabout from Portfield Way, on to the A27 south (50.842137, -0.755472) | A green car coming round from the A27 south, on the right | Mirrors, signal right (right lane asked); look right, give way; look right again, go | YouTube title (this exit); Portfield 15 of 15; Chichester Bypass 14 of 15 |
 | 6 | Emerging, right turn | The end of Western Road, right on to Longacres Way (50.840046, -0.750820) | A silver car coming up Longacres Way from the right | Mirrors, signal right; look right, give way; look right and left, go | Longacres Way 14 of 15 tests |
 | 7 | Pulling up on the left | Shopwhyke Road, past Eider Drive (50.838845, -0.745069) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Shopwhyke Road 14 of 15 tests |

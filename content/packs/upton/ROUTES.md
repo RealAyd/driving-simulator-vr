@@ -21,7 +21,7 @@ roundabout and "a busy roundabout between Greasby and Upton" from pupils' Upton 
 
 ## The Greasby Road roundabout and Leeswood Road (scene `upton-route-1`, 3.0 km)
 
-Out of the test centre, left on to Arrowe Park Road, second exit at the Upton roundabout on to the Upton Bypass, third
+Out of the test centre, left on to Arrowe Park Road, second exit at the Upton roundabout on to the Upton Bypass, fourth
 exit at the Greasby Road roundabout into Old Greasby Road, right at the Arrowe Park Road lights, back down Arrowe Park
 Road, first exit at the Upton roundabout on to Upton Road, right at the Houghton Road lights, Houghton Road, third exit
 at the small Leeswood Road roundabout, Leeswood Road (pulling up and moving off), right on to Arrowe Park Road and left
@@ -30,7 +30,7 @@ into the test centre.
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Leaving the test centre, left on to Arrowe Park Road | A orange car coming up Arrowe Park Road from the right | Look right, signal left, give way; look right and left, go |
-| 2 | Greasby Road roundabout, third exit into Old Greasby Road (from the Upton Bypass) | A black car coming round from Old Greasby Road, from the right, on its way out to Greasby Road | Mirrors, signal right; look right, give way; look right again, go |
+| 2 | Greasby Road roundabout, fourth exit into Old Greasby Road (from the Upton Bypass) | A black car coming round from Old Greasby Road, from the right, on its way out to Greasby Road | Mirrors, signal right; look right, give way; look right again, go |
 | 3 | Old Greasby Road at the Arrowe Park Road and Ford Road lights, right over the crossing on to Arrowe Park Road | Green; a pedestrian still on the crossing over Arrowe Park Road, in the car's lane | Mirrors, signal right; look, give way; check the crossing again, go |
 | 4 | The Upton roundabout by Sainsbury's, first exit on to Upton Road (from Arrowe Park Road) | A brown car coming round from the Upton Bypass, from the right, past the Upton Road exit | Mirrors, signal left; look right, give way; look right again, go |
 | 5 | Upton Road at the Houghton Road and Salacre Lane lights, right into Houghton Road | Green; a blue car coming along Upton Road the other way, going ahead | Mirrors, signal right, position; wait in the junction; look into Houghton Road, go |

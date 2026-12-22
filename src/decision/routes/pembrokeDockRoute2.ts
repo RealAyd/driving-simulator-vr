@@ -144,7 +144,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'western-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-101.46,220.49)},lights:'red',when:{actor:'western-pedestrian',at:p(-81.7,199.5)},panel:'right',frame:{yaw:0,pitch:50,shift:4},
     state:'Approaching the crossing. The lights are red.'}},
   // (At the line: the houses on the corner hide Essex Road to the right until there.)
-  'tremeyrick-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(291.8,-142.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'tremeyrick-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(287.5,-139.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the black car is in view coming round only from there.)
   'ferry-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(679.48,-494.09)},when:{actor:'ferry-car',at:p(708,-478.2)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -240,14 +240,14 @@ export const PEMBROKE_DOCK_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(238.5,-76.99),
       starts:[{actor:'essex-car',at:p(238.5,-76.99),delay:0}],
       endAt:p(290.59,-144.31),
-      // The mini-roundabout, Essex Road to the right, where the green car comes from, and Tremeyrick Street, where it goes.
+      // The mini-roundabout, Essex Road to the right, where the green car comes from; it goes round in front of the car and off to its right.
       quiet:[{x:264,z:-133,radius:16},{x:295,z:-150,radius:26},{x:320,z:-190,radius:26},{x:255,z:-105,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(252.82,-102.98)},frame:{yaw:0,pitch:22},state:'Approaching the mini-roundabout at 20 mph.'},
-        line:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(291.8,-142.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(251.1,-97.2)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(287.5,-139.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(260.76,-122)},when:{actor:'essex-car',at:p(259.4,-146)},frame:{yaw:-20,pitch:28},state:'Still at the give way line.'}
       },
-      stages:giveWayRight({turn:'right',who:'the green car',from:'down Essex Road',going:'turning into Tremeyrick Street',exitNote:' (Essex Road)'})
+      stages:giveWayRight({turn:'right',who:'the green car',from:'down Essex Road',going:'turning right at the mini-roundabout',exitNote:' (Essex Road)'})
     },
     {
       id:'ferry-roundabout',

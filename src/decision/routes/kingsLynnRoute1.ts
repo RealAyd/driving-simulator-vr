@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the Jubilee Roundabout.'}},
   'gayton-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1465.7,-663.6)},when:{actor:'gayton-car',at:p(1482.8,-663.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Gayton Road roundabout.'}},
-  'elvington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(974.9,-821.9)},frame:{yaw:-40,pitch:40,shift:-4},
+  'elvington-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(977.4,-832.9)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Elvington mini-roundabout.'}},
   'gayton-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.6,-1021.0)},lights:'red',when:{actor:'gayton-pedestrian',at:p(-366.2,-1017.9)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Gayton Road, the crossing at the Queen Mary Road lights just ahead, at red.'}},
@@ -278,8 +278,8 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:972,z:-814,radius:16},{x:985,z:-860,radius:20},{x:1010,z:-805,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(1006.8,-803.3)},frame:{yaw:0,pitch:22},state:'Approaching the Elvington mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(974.9,-821.9)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(991.7,-811.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(977.4,-832.9)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(986.2,-809.3)},when:{actor:'elvington-car',at:p(957.8,-813.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -307,7 +307,7 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic coming round from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming out of Elvington, on your right, was already on the mini-roundabout, going round to turn left along Gayton Road. The examiner had to stop the car.'}},
+              message:'The blue car coming out of Elvington, on your right, was already on the mini-roundabout, going round to turn right along Gayton Road, across your way. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The blue car was already at the mini-roundabout: creeping forward only puts the front of the car into its way.'}}
           ],
@@ -323,11 +323,11 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the blue car went round. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone off along Gayton Road behind you and nothing more was coming: this was the time to go.'}}
+              message:'The blue car had gone off along Gayton Road ahead of you and nothing more was coming: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone round and off along Gayton Road behind you.'
+          explain:'Look right again, then go: the blue car had gone round and off along Gayton Road ahead of you.'
         }
       ]
     },

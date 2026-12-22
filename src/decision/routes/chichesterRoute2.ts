@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Longacres Way, the crossing just ahead, at red.'}},
   'portfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1141.5,395.0)},when:{actor:'portfield-car',at:p(-1149.6,375.9)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the Portfield Roundabout.'}},
-  'st-james-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1808.3,502.7)},frame:{yaw:-40,pitch:40,shift:-4},
+  'st-james-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1814.3,506.2)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the St James\' Road mini-roundabout.'}},
   'oving-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1657.4,942.5)},when:{actor:'oving-car',at:p(-1673.7,952.4)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the Oving Road mini-roundabout.'}},
@@ -277,8 +277,8 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-1798,z:501,radius:16},{x:-1825,z:520,radius:22},{x:-1785,z:540,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1764.0,475.2)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1808.3,502.7)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1785.2,486.3)},frame:{yaw:10,pitch:36},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1814.3,506.2)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1788.0,493.2)},when:{actor:'james-car',at:p(-1785.8,516.2)},frame:{yaw:10,pitch:36},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -303,12 +303,12 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
-              message:'The orange car coming along Westhampnett Road from Spitalfield Lane, on your right, was going straight over the mini-roundabout, across your way. The examiner had to stop the car.'}},
+              message:'The orange car coming the other way along Westhampnett Road was already turning right into St James\' Road, across your way. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-right','look-left','give-way'],['look-right','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the orange car from the Spitalfield Lane side, on your right, was coming over the mini-roundabout.'
+          explain:'Give way: the orange car coming the other way was turning right into St James\' Road, across your way.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -317,12 +317,12 @@ export const CHICHESTER_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the orange car went round. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The orange car had gone on along Westhampnett Road and nothing more was coming from the right: this was the time to go.'}},
+              message:'The orange car had gone on down St James\' Road and nothing more was coming from the right: this was the time to go.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-right','look-left','go'],['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the orange car had gone on past you along Westhampnett Road.'
+          explain:'Look right again, then go: the orange car had gone on down St James\' Road.'
         }
       ]
     },
