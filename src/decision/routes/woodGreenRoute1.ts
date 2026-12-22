@@ -94,7 +94,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         line:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-pedestrian',at:p(-721.9,29.3)},panel:'right',frame:{yaw:40,pitch:32},
           state:'At the end of the test centre\'s way out, short of the footway on Lordship Lane.'},
-        right:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-car',at:p(-750.6,45.8)},frame:{yaw:-70,pitch:32},
+        right:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-car',at:p(-742.5,42)},frame:{yaw:-70,pitch:32},
           state:'Still at the way out.'},
         clear:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-car',at:p(-701.8,22.8)},frame:{yaw:-30,pitch:32},
           state:'Still at the way out.'}
