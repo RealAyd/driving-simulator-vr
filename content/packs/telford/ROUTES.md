@@ -44,3 +44,7 @@ reaching the car's way) pass.
 - With traffic, a background car crept past within 0.18 m of the car at the end of Hortonwood 35 (pattern 4); no stand over 29 s. Skip ahead was offered 5 times. To drive again once the roundabout lane path is fixed.
 
 Fixed on the way (in the route): the crossing on Trench Lock stops the car 4.5 m short of its stop line (stopped 7 m short of the crossing, the pause point was past where the car halts for the red light, and the car stood there for good); the pull-up on Hortonwood 37 moved 20 m on, clear of a car parked at the kerb.
+
+## With the roundabout fix (22 December 2026)
+
+The drive result above is from before the changes to this route and the engine's roundabout lane fix (claude/roundabout-lane-fix, not merged yet). With that fix in a scratch copy: **6 of 6**, tested on a scene rebuilt with the fix and this centre's `osm-patches.json`. That scene has a field this branch cannot read, so the scene here is still the old one: rebuild it with the command in HOW_WE_BUILT_IT.md (fetch the map with `--patches`) once the fix is merged, and drive again. For the rebuilt scene the pull-up on Hortonwood 37 moved 73 m back, clear of cars parked there (0.40 m from the kerb, 29 m past Hortonwood 7), and two cars met at roundabouts pass the parked cars wider. **Unlisted** until the fix is merged.

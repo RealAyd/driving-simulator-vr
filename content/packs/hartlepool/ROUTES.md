@@ -50,4 +50,6 @@ Fixed on the way (in the route): the pedestrian on Mainsforth Terrace moved 6 m 
 
 Challenge 5: the blue car turned into Southburn Terrace, the learner's own road; it now goes on along Stockton Road. Challenge 6: the lights on Burn Road are a pedestrian crossing with no junction, so it is now a crossing challenge with someone on it. The car's line moved 0.6 m to the right past the car parked on Mainsforth Terrace, and 0.5 m to the right leaving the Burn Road roundabout.
 
-The drive result below the table is from before these changes and the roundabout fix; the new one is on its way.
+## With the roundabout fix (22 December 2026)
+
+The drive result above is from before the changes to this route and the engine's roundabout lane fix (claude/roundabout-lane-fix, not merged yet). With that fix in a scratch copy: **6 of 6**, tested on the scene as built. Do not rebuild the scene: a fresh one parks cars differently and the car then hits two bollards. **Unlisted** until the fix is merged.

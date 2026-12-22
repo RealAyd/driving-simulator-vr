@@ -44,4 +44,6 @@ reaching the car's way) pass.
 - For information only, not kept in the route: with the car's way moved 1.5 m to the left over that entry (a `shifts` entry from 306 m to 320 m), the right-answers drive passes with nothing hit; a shift that large was not kept (the brief: avoid large shifts while the lane path is being fixed).
 - With traffic (pattern 4) a background car also came within 0.24 m of the car at the end of Mangham Way, 19 s in, and a cyclist held traffic for 47 s on Tenter Street; patterns 14 and Skip ahead did not finish. To drive again once the lane path is fixed.
 
+## With the roundabout fix (22 December 2026)
 
+The drive result above is from before the changes to this route and the engine's roundabout lane fix (claude/roundabout-lane-fix, not merged yet). With that fix in a scratch copy: **5 of 6 (traffic pattern 14 fails: the drive does not finish)**, tested on the scene as built (a rebuilt one is the same). The blue car met at Tenter Street now drives 250 m, not 450 m, so Skip ahead no longer lands on it; the car's line moved 0.3 m to the left on Mangham Road, where it passed a car with 0.24 m to spare. **Unlisted** until the fix is merged.

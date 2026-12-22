@@ -49,4 +49,6 @@ reaching the car's way) pass.
 
 Challenge 4: Thorne Lane is the second exit and lies to the right (about 100 degrees), so the right answer is now a right signal. The car's line moved 0.5 to 0.6 m to the right at three corners: leaving the Preston Road Roundabout, the bend on Western Avenue and the Larkhill Road mini-roundabout (a sign post).
 
-The drive result below the table is from before these changes and the roundabout fix; the new one is on its way.
+## With the roundabout fix (22 December 2026)
+
+The drive result above is from before the changes to this route and the engine's roundabout lane fix (claude/roundabout-lane-fix, not merged yet). With that fix in a scratch copy: **6 of 6**, tested on a scene rebuilt with the fix and this centre's `osm-patches.json`. That scene has a field this branch cannot read, so the scene here is still the old one: rebuild it with the command in HOW_WE_BUILT_IT.md (fetch the map with `--patches`) once the fix is merged, and drive again. Two more changes for the rebuilt scene: the car met at Abbots Meade stops short of a parked car, and background traffic is kept off the narrow end of Thorne Lane where the black car comes in. **Unlisted** until the fix is merged.
