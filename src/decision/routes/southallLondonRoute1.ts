@@ -332,7 +332,8 @@ export const SOUTHALL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       instructAt:p(313.6,-43.0),
       starts:[{actor:'mansell-car',at:p(313.6,-43.0),delay:0}],
       endAt:p(357.1,-3.9),
-      quiet:[{x:362,z:-45,radius:13},{x:395,z:-41,radius:14}],
+      quietUntil:p(299,149.4),
+      quiet:[{x:362,z:-45,radius:13},{x:395,z:-41,radius:14},{x:278,z:139,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(328.6,-42.5)},frame:{yaw:0,pitch:20},state:'On The Broadway.'},
         centre:{pause:{kind:'stop',at:p(361.5,-44.6)},when:{actor:'mansell-car',at:p(412.4,-40.5)},frame:{yaw:0,pitch:32},

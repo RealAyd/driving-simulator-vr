@@ -365,10 +365,10 @@ export const DONCASTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, left turn',
       where:'Barnby Dun Road at the Thorne Road mini-roundabout, left on to Thorne Road',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(-651.9,148.4),
+      instructAt:p(-622.7,107.8),
       starts:[{actor:'mini-car',at:p(-651.9,148.4),delay:0}],
       endAt:p(-653.2,204.2),
-      quiet:[{x:-684,z:205,radius:20},{x:-690,z:214,radius:18}],
+      quiet:[{x:-684,z:205,radius:20},{x:-690,z:214,radius:18},{x:-652,z:209,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-671.6,175.5)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout.'},
         line:{pause:{kind:'stop',at:p(-683.7,197.1)},when:{actor:'mini-car',at:p(-690.4,213.7)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},

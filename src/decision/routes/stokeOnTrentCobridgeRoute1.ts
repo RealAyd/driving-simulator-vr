@@ -390,7 +390,7 @@ export const STOKE_ON_TRENT_COBRIDGE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instructAt:p(-171.2,-428.2),
       starts:[{actor:'nile-car',at:p(-171.2,-428.2),delay:0}],
       endAt:p(-65.5,-435.7),
-      quiet:[{x:-105,z:-469,radius:18},{x:-78,z:-443,radius:14}],
+      quiet:[{x:-148,z:-514,radius:14},{x:-105,z:-469,radius:18},{x:-78,z:-443,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-128.7,-454.5)},frame:{yaw:0,pitch:22},state:'On Auckland Street, Nile Street ahead.'},
         line:{pause:{kind:'stop',at:p(-111.9,-465.3)},when:{actor:'nile-car',at:p(-73.6,-438.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
