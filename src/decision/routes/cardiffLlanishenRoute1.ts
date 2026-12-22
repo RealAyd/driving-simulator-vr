@@ -63,7 +63,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   // the turn from Caerphilly Road into Heathwood Road at the Birchgrove lights (an island between the two: the line
   // turned before its tip, over the pavement). And clear of the bollards on the Morrisons roundabout's splitter islands,
   // coming in from Tŷ Glas Road and from Caerphilly Road (the line cut the noses).
-  shifts:[{from:p(38,670.1),to:p(72.1,649.1),left:.35},{from:p(-261.1,849),to:p(-256,853),left:-3.2},
+  shifts:[{from:p(38,670.1),to:p(72.1,649.1),left:.35},{from:p(-261.1,849),to:p(-256,853),left:-1},
     {from:p(-447.8,-693.2),to:p(-452.5,-690.3),left:-1.5},{from:p(-469.6,-684.6),to:p(-470.8,-691.1),left:-1.4}],
   actors:[
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},
