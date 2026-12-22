@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > aberdeen-south-cove-2: with background traffic (pattern 4)
+aberdeen-south-cove-2 pattern 4: closest traffic 0.38 car traffic-8 at 74.5 s (-308.9, 367.0) heading 102 3.3 m/s (junction busy); the car (-306.3, 370.5) heading 18 0.0 m/s; stand 12.9 621.5 s (-360.9, 595.5) held by stop
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 174479ms
+   ❯ decision routes: driven (4)
+     × aberdeen-south-cove-2: with background traffic (pattern 4) 174477ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > aberdeen-south-cove-2: with background traffic (pattern 4)
+AssertionError: wellington-roundabout-ahead/approach: south-ring-car at (-364.7, 598.0): expected 10.233842130229 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  05:14:01
+   Duration  176.16s (tests 99%)
+
