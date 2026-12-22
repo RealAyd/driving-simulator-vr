@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-84 routes, 1342 rows (one per challenge stage): **OK 1166, Minor 132, Wrong 44**. Read-only: no route, scene or engine code was changed.
-84 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
+85 routes, 1358 rows (one per challenge stage): **OK 1178, Minor 133, Wrong 47**. Read-only: no route, scene or engine code was changed.
+85 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -114,7 +114,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-52-53` | birmingham-kings-heath-1 | yes | 12 | 3 | 1 |
 | `claude/build-rows-52-53` | lichfield-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-44-51` | blackburn-with-darwen-1 | yes | 14 | 1 | 1 |
-| **Total** | 84 routes | | 1166 | 132 | 44 |
+| `claude/build-rows-44-51` | southampton-maybush-1 | yes | 12 | 1 | 3 |
+| **Total** | 85 routes | | 1178 | 133 | 47 |
 
 ## Every Wrong item
 
@@ -162,6 +163,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **wednesbury-1**, wood-green-lights/approach (src/decision/routes/wednesburyRoute1.ts:362): The decision comes before the instruction: the scene stops at (195.5, -405.4) and asks for the signal, but "At the traffic lights, turn left" is only said at (180.3, -418.5), 20 m further on. Move instructAt back to well before the pause.
 - **birmingham-kings-heath-1**, stotfold-pull-up/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:128): Stops 1.2 m from the kerb while the state says "Stopped at the kerb" (EXAMINER-RULES section 7: over 90 cm is serious), and the instruction comes only 22 m before the stop.
 - **blackburn-with-darwen-1**, commercial-return-pedestrian/approach (src/decision/routes/blackburnWithDarwenRoute1.ts:51): The instruction is wrong for the junction: "Follow the road ahead" is said 14 m before a roundabout where the car turns right by the third exit (129 deg). Say the exit, or give the instruction after the roundabout. The pedestrian decision is right.
+- **southampton-maybush-1**, upper-brownhill-pull-up/approach (src/decision/routes/southamptonMaybushRoute1.ts:172): Stops 6.1 m short of the middle of Gemini Close (left), 1 m from its mouth to the front of the car: inside HC 243's 10 m and across the view out of it.
+- **southampton-maybush-1**, lords-hill-centre-roundabout/approach (src/decision/routes/southamptonMaybushRoute1.ts:279): The instruction names the wrong roundabout: "take the first exit" is said as the car reaches the Andromeda Road roundabout, where it takes the second exit; the first exit asked about is at the next one, 80 m on. Move the instruction past the first roundabout.
+- **southampton-maybush-1**, romsey-crossing/approach (src/decision/routes/southamptonMaybushRoute1.ts:405): "Wait at the line", but the car stops 4.4 m over the stop line with its nose on the crossing where the pedestrian is walking. EXAMINER-RULES section 2: over the stop line is a fault. Move the stop back about 7 m.
 
 ## Evidence share
 
