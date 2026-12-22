@@ -5,6 +5,7 @@ import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
 import {pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
 import {junctionMouths,mouthPoint,schoolFrontages} from './junctionControls';
 import {layoutRoundabouts} from './roundaboutLayout';
+import {islandRoom} from './roundaboutLanes';
 import {roundaboutRings} from './roundabouts';
 
 /**
@@ -99,6 +100,8 @@ const OCTAGON=.75,TRIANGLE=.86,SIGN_BOTTOM=2.1;
 const KEEP_LEFT=.45,KEEP_LEFT_BOTTOM=.75,BOLLARD=.2;
 /** Chevrons on a roundabout's island (diagram 515): the board's height and its lower edge above the island. */
 const CHEVRON_HEIGHT=.6,CHEVRON_BOTTOM=.5;
+/** How far a chevron board's posts stand inside a roundabout island's edge (metres). */
+const CHEVRON_IN=.5;
 /** Petrol station canopy: the depth of its edge fascia, and where the pump islands stand (share of its length out
  * from the middle; metres either side of the centre line). */
 export const CANOPY_FASCIA=.9,PUMP_ALONG=.32,PUMP_APART=1;
@@ -320,9 +323,18 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         }
         if(!best)continue;
         const c=island.centre,d=Math.hypot(best.x-c.x,best.z-c.z)||1,inset=Math.min(1.2,d*.3);
-        const at={x:best.x+(c.x-best.x)/d*inset,z:best.z+(c.z-best.z)/d*inset};
-        const width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
-        const posts=[-1,1].map(k=>({x:at.x+r.x*k*(width/2-.15),z:at.z+r.z*k*(width/2-.15),y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
+        const width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x},side=width/2-.15;
+        // (Both posts at least CHEVRON_IN inside the island's edge: the board square to the way in, where the island's
+        // edge runs away at an angle one post stood at the kerb, and a car turning on to the ring in front of it hit it.)
+        let at={x:best.x+(c.x-best.x)/d*inset,z:best.z+(c.z-best.z)/d*inset};
+        for(let k=0;k<6;k++){
+          const room=Math.max(...[-1,1].map(j=>islandRoom({island:island.outline},{x:at.x+r.x*j*side,z:at.z+r.z*j*side})));
+          const e=Math.hypot(c.x-at.x,c.z-at.z);
+          if(room<=-CHEVRON_IN+.01||e<.5)break;
+          const by=Math.min(e-.5,room+CHEVRON_IN);
+          at={x:at.x+(c.x-at.x)/e*by,z:at.z+(c.z-at.z)/e*by};
+        }
+        const posts=[-1,1].map(k=>({x:at.x+r.x*k*side,z:at.z+r.z*k*side,y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
         plan.panels.push({id:`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons`,face:{kind:'chevrons'},x:at.x,y:island.y+.12+CHEVRON_BOTTOM+CHEVRON_HEIGHT/2,z:at.z,
           normal:{x:-m.dir.x,z:-m.dir.z},width,height:CHEVRON_HEIGHT,twoSided:false,round:false,posts,
           placement:`estimated: on the island, facing the way in from ${road.name??road.id}`});

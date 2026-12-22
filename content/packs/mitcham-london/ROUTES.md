@@ -45,6 +45,10 @@ Way lights (8), each *our reading*.
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=mitcham-london-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. The Haling Park Road roundabout now passes. Every drive fails on the sharp left from Waddon Way on to Purley Way (wheel on the pavement at -333.9, -682.3), as recorded below. Still unlisted (not in `src/decision/routes/index.ts`).
+
+Before it:
+
 The right-answers drive reaches every pause as depicted but fails, so the traffic and Skip ahead runs were not taken
 further. **Unlisted** (not in `src/decision/routes/index.ts`, no button) until these are fixed:
 

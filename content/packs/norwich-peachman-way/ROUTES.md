@@ -39,6 +39,10 @@ rules met but the mix.
 
 ### Drive
 
+After the roundabout lane layout fix (22 December 2026), `ROUTES=norwich-peachman-way-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **2 of 6**. At the Maple Way roundabout the car keeps to the carriageway in the right-answers drive, but in both traffic patterns it waits at the give way line, sets off about a metre off its line and puts its middle on the kerb at the Maple Way first exit (361.2, 673.0) for a moment. Every drive also now clips the kerb by the small Brook Road roundabout at the start (-343.5, 99.7): on the way in, the island's chevrons had pulled the car's way over to the left, which kept it clear there. Still unlisted.
+
+Before it:
+
 `ROUTES=norwich-peachman-way-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **3 of 6**. **Unlisted** (no
 button).
 
