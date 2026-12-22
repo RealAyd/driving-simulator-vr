@@ -469,7 +469,7 @@ export class DecisionRunner{
    * the way, by traffic ahead, the car would otherwise find it already gone by): eased down to as little as PACE_LEAST
    * of its speed, never stopped. Free again once the moment has come.
    */
-  private paceFor(c:ChallengeDef,stage:string,s:number,speed:number):void{
+  private paceFor(c:ChallengeDef,stage:string,s:number,speed:number,later=false):void{
     if(c.passed)return;
     // (A stage with no road user to wait for, as an approach: the next stage's, already on its way.)
     const from=c.stages.findIndex(x=>x.id===stage);
@@ -483,7 +483,11 @@ export class DecisionRunner{
     // slower towards its point and never reach it; held, it would stand for good.)
     // (As the pause has it (`there`): stopped within 1.2 m of the line. Stopped a little further back, in a queue, it
     // creeps up the last of it first.)
-    const arrived=place.pause.kind==='stop'&&d<=1.2&&speed<.05;
+    // (Not for a later challenge at the same stop (`later`: moving off from where the car pulled up) while the one
+    // before it is still in hand: its road user waits short of its point until its own challenge is. Let go as the car
+    // stopped, it was past its point when the pull-up's own pause, waiting for traffic the car had followed in to
+    // clear, was over: Tolworth 1, Raeburn Avenue, the cyclist, with Skip ahead.)
+    const arrived=!later&&place.pause.kind==='stop'&&d<=1.2&&speed<.05;
     // (A car nearly at its point with the learner's not yet there, held up behind traffic: it stands and waits, rather than passing
     // the moment depicted before the car arrives. At a line, until the car has stopped there: braking its last metres to
     // the line, it is not yet there, and a road user let on would be past its point by the time it is.)
@@ -493,6 +497,9 @@ export class DecisionRunner{
     const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'?HOLD_ON_FOOT:0;
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
+    // (And comes up to there no faster than it can stop short, slowing at 1.5 m/s²: the car is already at the line, so
+    // there is no time of arrival to pace it by.)
+    if(later&&place.pause.kind==='stop'&&d<=1.2&&speed<.05){x.pace=Math.min(def.speed,Math.sqrt(2*1.5*Math.max(0,left-.5)));return}
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
     const v=Math.max(speed,2),brake=v*v/(2*BRAKING);
     const eta=place.pause.kind==='moving'?d/v:d<=brake?2*d/v:(d-brake)/v+v/BRAKING;
@@ -623,7 +630,7 @@ export class DecisionRunner{
     if(!this.ending){
       const c=this.route.challenges[this.challenge];
       if(c&&!this.released)this.paceFor(c,this.stage,s,car.speed);
-      for(const n of this.inHand())if(this.route.challenges.indexOf(n)>this.challenge)this.paceFor(n,n.stages[0]!.id,s,car.speed);
+      for(const n of this.inHand())if(this.route.challenges.indexOf(n)>this.challenge)this.paceFor(n,n.stages[0]!.id,s,car.speed,true);
     }
     this.showWaiting();
     this.holdLights();

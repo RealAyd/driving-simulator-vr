@@ -44,51 +44,24 @@ Branch `claude/engine-traffic-between-challenges`. Results so far (updated as ch
 
 (Single checks. The four routes' full 6 of 6 and the regression round follow.)
 
-## Results (full 6 drive checks a route)
+## Round 1 (commit 460fb53), stopped part way: what it found
 
-The four routes reported:
+- The four reported routes: 6 of 6 each.
+- brentwood-1, brentwood-3, chelmsford-1, chelmsford-4: 6 of 6.
+- chelmsford-2 (4 fail, `primrose-emerge/line` rainsford-car 2.43 m from its point) and hendon-london-1 (4 fail,
+  `gpw-oncoming` 1.97 m from the car): fail the same way on the base commit, with no traffic at all. Not from this change.
+- hendon-london-2: 3 with-traffic checks fail (ring-car at the Grahame Park Way roundabout). Base: pattern 14 passes;
+  pattern 4 and Skip ahead being compared.
+- tolworth-london-1: pattern 4 and Skip ahead failed (both pass on base). Causes found and fixed (below).
+- chelmsford-3: pattern 4 (traffic in a quiet circle) and Skip ahead (0.24 m edging past) failed. Base: Skip ahead
+  passes. Being worked on.
 
-| route | result |
-|---|---|
-| brentwood-2 | 6 passed of 6 |
-| brentwood-4 | 6 passed of 6 |
-| worksop-2 | 6 passed of 6 |
-| chadderton-1 | 6 passed of 6 |
+## Second step (after round 1)
 
-Regression round (other routes, 3 at a time):
+- The hold is narrower: not from inside a junction kept clear (a challenge's own), and not while the car will be well
+  gone before the traffic gets there.
+- Edging by the standing car keeps 0.45 m (0.3 came out at 0.24 with the car a little askew).
+- Runner: a later challenge's road user at the same stop (moving off from where the car pulled up) waits short of its
+  point until its own challenge is in hand (tolworth-london-1 Skip ahead: the cyclist was past its point when the
+  pull-up's pause, waiting for traffic to clear, was over).
 
-| route | result |
-|---|---|
-| brentwood-1 | 6 passed of 6 |
-| brentwood-3 | 6 passed of 6 |
-| chelmsford-1 | 6 passed of 6 |
-| chelmsford-2 | running |
-| chelmsford-3 | running |
-| chelmsford-4 | running |
-| hendon-london-1 | queued |
-| hendon-london-2 | queued |
-| tolworth-london-1 | queued |
-| durham-3 | queued |
-| gillingham-3 | queued |
-| belvedere-london-3 | queued |
-| tilbury-1 | queued |
-| stafford-2 | queued |
-| bodmin-1 | queued |
-| colchester-2 | queued |
-| glasgow-baillieston-1 | queued |
-| worksop-1 | queued |
-| chadderton-2 | queued |
-| salisbury-1 | queued |
-| sheffield-middlewood-road-1 | queued |
-| morden-london-1 | queued |
-| bristol-avonmouth-2 | queued |
-| cardiff-llanishen-1 | queued |
-| aylesbury-1 | queued |
-| derby-alvaston-1 | queued |
-| pembroke-dock-1 | queued |
-| hull-1 | queued |
-| preston-1 | queued |
-| leeds-old-fire-station-1 | queued |
-| enfield-innova-1 | queued |
-| bredbury-manchester-1 | queued |
-| grantham-somerby-2 | queued |

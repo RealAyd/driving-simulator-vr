@@ -116,8 +116,11 @@ const SAFE_GAP=4;
  * it (metres: far enough to stop from its speed, braking steadily), the car's way within this far of the turn or
  * the junction's middle (metres), and stopped this far short of a turn off the road (as one turning right waits). */
 const DUE_AHEAD=45,DUE_NEAR=4.5,DUE_TURN=1.5;
-/** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side). */
-const CAREFUL_BY=.3;
+/** The car is through and gone this long (seconds) after it is due there. */
+const DUE_GONE=2;
+/** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side: the car
+ * may stand a little askew, its corners nearer than its side). */
+const CAREFUL_BY=.45;
 const SPLIT_EASE=25;
 /** Traffic comes into and leaves a mini-roundabout this far out from its middle (of its radius). */
 const MINI_EDGE=.75;
@@ -1225,14 +1228,16 @@ export class Traffic implements SimModule{
       // car was on the next stretch of road as mapped, so not seen coming). At a junction without lines, its nose short
       // of the roads that meet there, braking in good time (it took the junction for the car's only from 10 m off, and
       // stopped in the middle of it: Chadderton 1, the Lees Street crossroads). Not once into the junction: it goes on
-      // out of it. (Ways out with lines, and roundabouts, have their own rules above.)
-      if(this.options.learnerWay&&d.leg.road&&remaining<DUE_AHEAD&&!wavedOn&&!d.waved){
+      // out of it. (Ways out with lines, and roundabouts, have their own rules above. Nor in a junction kept clear, a
+      // challenge's own: there it goes on out, as it always has, so the moment comes as depicted.)
+      if(this.options.learnerWay&&d.leg.road&&remaining<DUE_AHEAD&&!wavedOn&&!d.waved&&!this.inQuiet(pos)){
         const node=d.leg.endNode>=0?this.nodes[d.leg.endNode]!:null;
         const lined=!d.leg.exit&&this.mouths.has(`${d.leg.road.id}|${d.leg.dir>0?1:0}`);
         if(!lined&&!node?.junction&&(d.leg.exit||node)){
           const back=d.leg.exit?DUE_TURN:car.halfLength+1+Math.max(0,...this.ends[d.leg.endNode]!.filter(e=>e.road!==d.leg.road).map(e=>roadHalfWidth(e.road)));
-          const toHold=remaining-back;
-          if(toHold>-.5&&this.learnerDue(d.leg.points.at(-1)!,car.pose,learner)<SAFE_GAP){
+          const toHold=remaining-back,due=this.learnerDue(d.leg.points.at(-1)!,car.pose,learner);
+          // (Not while still so far off that the car will be well gone before this one gets there.)
+          if(toHold>-.5&&due<SAFE_GAP&&toHold/Math.max(car.speed,1)<due+DUE_GONE){
             target=Math.min(target,Math.sqrt(2*2.5*Math.max(0,toHold)));
             if(toHold<2)why='junction busy';
           }
@@ -1760,8 +1765,8 @@ export class Traffic implements SimModule{
       if(road&&Math.cos(o.pose.heading-d.car.pose.heading)<-.5&&sampleRoad(road,op.x,op.z).distance<roadHalfWidth(road)+1&&coming(op,o.pose.heading,o.speed,o.halfLength))return true;
     }
     // (The learner's car driven along its planned way: wherever that comes to the turn from, on this road as mapped or
-    // the next stretch of it.)
-    if(this.learnerDue(point,d.car.pose,learner)<SAFE_GAP)return true;
+    // the next stretch of it. Not from inside a junction kept clear, a challenge's own: there as it always was.)
+    if(!this.inQuiet(d.car.pose.position)&&this.learnerDue(point,d.car.pose,learner)<SAFE_GAP)return true;
     const lp=learner.pose.position,facing=Math.cos(learner.pose.heading-d.car.pose.heading)<-.5;
     return !!road&&facing&&sampleRoad(road,lp.x,lp.z).distance<roadHalfWidth(road)+1&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
   }
