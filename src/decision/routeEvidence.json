@@ -1723,5 +1723,16 @@
    "cheetham-hill-lights",
    "waterloo-pedestrian"
   ]
+ },
+ "bury-st-edmunds-1": {
+  "share": 0.86,
+  "known": 5,
+  "challenges": [
+   "tayfen-mini",
+   "station-hill-right",
+   "parkway-move-off",
+   "kings-roundabout",
+   "risbygate-roundabout"
+  ]
  }
 }
