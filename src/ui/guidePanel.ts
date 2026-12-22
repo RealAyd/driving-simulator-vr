@@ -1,4 +1,4 @@
-import {GUIDE_UI,guideById,guidesFor,type Guide,type GuideMode,type GuideUiKey} from '../guides/content';
+import {GUIDE_UI,guideById,guideKey,guidesFor,type Guide,type GuideMode,type GuideUiKey} from '../guides/content';
 import {DEMOS} from '../guides/demos';
 import {GUIDE_VIEWS,type GuideStage,type GuideView} from '../guides/guideStage';
 
@@ -12,7 +12,12 @@ const $=<T extends HTMLElement>(id:string)=>{
   if(!el)throw new Error(`Missing #${id} in sim/index.html`);
   return el as T;
 };
-const ui=(k:GuideUiKey)=>GUIDE_UI[k];
+/**
+ * The one place a guide's words reach the screen: a stable key (guides/content.ts guideKey) and its English. The
+ * languages work puts its `t(key)` here; nothing else in this file names a string.
+ */
+const say=(_key:string,english:string):string=>english;
+const ui=(k:GuideUiKey)=>say(guideKey.ui(k),GUIDE_UI[k]);
 const VIEW_LABEL:Record<GuideView,GuideUiKey>={behind:'view-behind',above:'view-above',seat:'view-seat'};
 const MODE_LABEL:Record<GuideMode,GuideUiKey>={scenarios:'mode-scenarios',mock:'mode-mock',guided:'mode-guided',free:'mode-free'};
 /** What the place shows while the list of guides is open (a car on a road, seen from behind). */
@@ -114,7 +119,7 @@ export class GuidePanel{
     this.list.hidden=false;this.one.hidden=true;this.all.hidden=true;
     this.list.replaceChildren(...guidesFor(this.mode).map(g=>{
       const b=document.createElement('button');
-      b.type='button';b.dataset['guide']=g.id;b.textContent=g.title;
+      b.type='button';b.dataset['guide']=g.id;b.textContent=say(guideKey.title(g.id),g.title);
       b.addEventListener('click',()=>this.showGuide(g));
       const li=document.createElement('li');li.append(b);
       return li;
@@ -128,16 +133,16 @@ export class GuidePanel{
   private showGuide(g:Guide):void{
     this.guide=g;
     this.root.dataset['pane']='guide';
-    this.title.textContent=g.title;
+    this.title.textContent=say(guideKey.title(g.id),g.title);
     this.list.hidden=true;this.one.hidden=false;this.all.hidden=false;
     this.steps.replaceChildren(...g.steps.map((s,i)=>{
       const b=document.createElement('button');
-      b.type='button';b.dataset['step']=s.id;b.textContent=s.text;
+      b.type='button';b.dataset['step']=s.id;b.textContent=say(guideKey.step(g.id,s.id),s.text);
       b.addEventListener('click',()=>this.go(i,true));
       const li=document.createElement('li');li.append(b);
       return li;
     }));
-    this.rules.replaceChildren(...g.rules.map(r=>{const li=document.createElement('li');li.dataset['rule']=r.id;li.textContent=r.text;return li}));
+    this.rules.replaceChildren(...g.rules.map(r=>{const li=document.createElement('li');li.dataset['rule']=r.id;li.textContent=say(guideKey.rule(g.id,r.id),r.text);return li}));
     this.stage.open(DEMOS[g.id]!,g.steps.map(s=>s.id));
     this.layout();
     this.running=false;

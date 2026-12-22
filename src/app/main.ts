@@ -2974,7 +2974,7 @@ export async function boot():Promise<void>{
 
   // "How to do it": the guides for the kind of drive on the start screen, or the one paused. A lesson, drill or
   // manoeuvre opens on its own guide. The drive under it is untouched: closing comes back to the same screen.
-  const guidePanel=new GuidePanel(guideStage,{opened:()=>{examinerVoice.stop();tutorial.close()},closed:()=>{engine.resize();canvas.blur()}});
+  const guidePanel=new GuidePanel(guideStage,{opened:()=>{examinerVoice.stop();tutorial.close()},closed:()=>{}});
   const guideContext=():{mode:GuideMode;guide?:string}=>{
     const paused=session.state==='paused'&&!!runtime;
     const id=paused?runtime!.scenario.id:chosen?.scenario??'';
@@ -3833,6 +3833,8 @@ gap:decision.runner.judged(),gapShown,
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** "How to do it": what is open, the step shown, the camera and the demonstration's car. */
     guide:()=>guidePanel.state(),
+    /** Diagnostics (review screenshots): a mode's guides, or one guide, opened as its button would. */
+    guideOpen:(mode:GuideMode,id?:string)=>guidePanel.show(mode,id),
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
      * first; and the instances and textures. */
     meshStats:()=>{

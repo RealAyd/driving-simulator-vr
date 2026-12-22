@@ -36,6 +36,7 @@ export class GuideStage{
   private duration=1;
   private clock=0;
   private yaw=0;
+  private north=0;
   private pose:Pose={x:0,z:0,h:0};
   view:GuideView='behind';
   /** Called when a step has finished playing. */
@@ -69,13 +70,14 @@ export class GuideStage{
     this.scene=scene;
     const layout:Layout=LAYOUTS[demo.layout];
     const grass=CreateGround('guide-grass',{width:600,height:600},scene);
-    grass.material=this.material('#5b8c3a');
+    grass.material=this.flat('#5b8c3a');
     for(const s of layout.shapes){
       const p=PAINT[s.paint];
       const m=s.kind==='rect'?CreateGround('guide-shape',{width:s.w,height:s.d},scene):CreateDisc('guide-shape',{radius:s.r,tessellation:48},scene);
       if(s.kind==='disc')m.rotation.x=-Math.PI/2;
-      m.position.set(s.x,p.y,s.z);
-      m.material=this.material(p.colour);
+      // (A disc a touch above the roads it lies over, so the two never flicker.)
+      m.position.set(s.x,p.y+(s.kind==='disc'?.012:0),s.z);
+      m.material=this.flat(p.colour);
     }
     for(const p of layout.parked??[])this.place(this.buildCar('#64748b').node,p);
     this.lamps=(layout.lights??[]).map(p=>this.buildLights(p));
@@ -84,7 +86,7 @@ export class GuideStage{
     this.actors=new Map((demo.actors??[]).map(a=>[a.id,a.kind==='car'?this.buildCar(a.colour).node:this.buildPerson(a.colour,a.kind==='cyclist')]));
     this.frames=timeline(demo,stepIds);
     this.index=0;this.t=1;this.clock=0;
-    this.yaw=demo.start.h;
+    this.yaw=this.north=demo.start.h;
     this.apply();
   }
 
@@ -168,8 +170,9 @@ export class GuideStage{
     // The camera: behind the car (turning with it, a moment late), from above, or from the driver's seat.
     const k=dt?Math.min(1,dt*4):1;
     this.yaw+=((this.pose.h-this.yaw+540)%360-180)*k;
-    const yaw=(this.view==='seat'?this.pose.h:this.yaw)*RAD,fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
-    const eye=this.view==='behind'?BEHIND_EYE:this.view==='above'?{x:0,y:24,z:10}:{x:.38,y:1.22,z:.1};
+    // (From above the picture keeps the way it faced at the start, so a turn or a park reads as on a plan.)
+    const yaw=(this.view==='seat'?this.pose.h:this.view==='above'?this.north:this.yaw)*RAD,fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
+    const eye=this.view==='behind'?BEHIND_EYE:this.view==='above'?{x:0,y:27,z:5}:{x:.38,y:1.22,z:.1};
     this.camera.position.set(this.pose.x+rx*eye.x-fx*eye.z,eye.y,this.pose.z+rz*eye.x-fz*eye.z);
     const ahead=this.view==='seat'?30:this.view==='above'?1:6,height=this.view==='seat'?1:this.view==='above'?0:1;
     this.camera.setTarget(new Vector3(this.pose.x+rx*eye.x*(this.view==='seat'?1:0)+fx*ahead,height,this.pose.z+rz*eye.x*(this.view==='seat'?1:0)+fz*ahead));
@@ -187,6 +190,12 @@ export class GuideStage{
     m.emissiveColor=Color3.FromHexString(colour).scale(.25);
     m.backFaceCulling=false;
     if(!own)this.materials.set(colour,m);
+    return m;
+  }
+  /** Paint on the ground: its own colour whatever way it faces the light. */
+  private flat(colour:string):StandardMaterial{
+    const m=this.material(`${colour}`,true);
+    m.disableLighting=true;m.emissiveColor=Color3.FromHexString(colour);
     return m;
   }
   private glow(m:StandardMaterial,colour:string):void{
