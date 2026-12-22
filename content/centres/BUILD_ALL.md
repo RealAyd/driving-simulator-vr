@@ -150,7 +150,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 142 | Stirling | 0 | 0 | 4111 | |
 | 143 | Wrexham | 0 | 0 | 3942 | |
 | 144 | High Wycombe | 0 | 0 | 3891 | |
-| 145 | Newport (Isle of Wight) | 0 | 0 | 3875 | built: route 1 (`newport-isle-of-wight-1`), drive 6 of 6 |
+| 145 | Newport (Isle of Wight) | 0 | 0 | 3875 | unlisted: route 1 built (`newport-isle-of-wight-1`), drive 5 of 6: with Skip ahead the car stands 90 s on Manners View behind a background car backing out of its way (content/packs/newport-isle-of-wight/ROUTES.md) |
 | 146 | Steeton | 0 | 0 | 3840 | built: route 1 (`steeton-1`), drive 6 of 6 |
 | 147 | Winchester | 0 | 0 | 3839 | built: route 1 (`winchester-1`), drive 6 of 6 |
 | 148 | Heysham | 0 | 0 | 3735 | built: route 1 (`heysham-1`), drive 6 of 6 |

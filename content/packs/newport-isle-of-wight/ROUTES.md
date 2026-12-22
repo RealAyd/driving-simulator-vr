@@ -24,19 +24,19 @@ the centre's way in).
 |---|---|---|---|
 | 1 | Emerging left: Monks Brook on to Dodnor Lane (50.71186, -1.29677) | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Traffic lights, left: Parkhurst Road on to Medina Way (50.70809, -1.29948) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
-| 3 | Mini-roundabout, right: the slip road at the River Way mini-roundabout (50.70361, -1.29368) | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
-| 4 | Pedestrian stepping out: River Way (50.70616, -1.29401) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 5 | Pull up on Manners View (50.70927, -1.29321) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 6 | Move off (50.70928, -1.29326) | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 7 | Mini-roundabout, right: Daish Way at the Dodnor Lane mini-roundabout (50.70958, -1.29848) | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
+| 3 | Mini-roundabout, right: the slip road at the River Way mini-roundabout (50.70362, -1.29374) | A grey car from the right | Mirrors, signal right; look right, give way; look right, go |
+| 4 | Pull up on River Way (50.70601, -1.29407) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 5 | Move off (50.70603, -1.29406) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 6 | Pedestrian stepping out: Manners View (50.70924, -1.29429) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 7 | Mini-roundabout, right: Daish Way at the Dodnor Lane mini-roundabout (50.70956, -1.29827) | A blue car from the right | Mirrors, signal right; look right, give way; look right, go |
 | 8 | Right turn across oncoming traffic: Dodnor Lane into Monks Brook (50.71181, -1.29698) | A red car coming towards | Mirrors, signal right; wait; check the side road, turn |
 
-**The mix**: emerging left (1), lights (2), mini-roundabouts (3, 7), a pedestrian stepping out (4), the pull-up and
-move-off pair (5, 6), a right turn across traffic (8). **Not here: a roundabout, emerging right and a pedestrian
-crossing challenge.** Two small roundabouts are driven with no challenge (Dodnor Lane by the lights, and River Way at
-Manners View): each is planned close to its splitter bollards, so the car's line is moved there. The room there is
-tight: at the River Way roundabout's entry 0.02 m more or less leaves a wheel on the footway or a bollard touched, so
-rerun the six drives after any change to the scene or the lane planner. No crossing is on the route.
+**The mix**: emerging left (1), lights (2), mini-roundabouts (3, 7), the pull-up and move-off pair (4, 5), a
+pedestrian stepping out (6), a right turn across traffic (8). **Not here: a roundabout, emerging right and a
+pedestrian crossing challenge.** Two small roundabouts are driven with no challenge (Dodnor Lane by the lights, and
+River Way at Manners View): each is planned close to its splitter bollards, so the car's line is moved there. The room
+there is tight: at the River Way roundabout's entry 0.02 m more or less leaves a wheel on the footway or a bollard
+touched, so rerun the six drives after any change to the scene or the lane planner. No crossing is on the route.
 
 Speed limits in the scene: 30 mph, except Parkhurst Road (40 mph) and Medina Way (70 mph on the map as far as the slip
 road's approach, then 40).
@@ -54,7 +54,11 @@ junctions; spacing met; the review checks pass. All rules met.
 
 ### Drive
 
-`ROUTES=newport-isle-of-wight-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of
-6**. **Listed.** The paused pictures have not been looked at on a screen.
+`ROUTES=newport-isle-of-wight-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **5 of
+6. Unlisted.** With Skip ahead the car stands 90 s on Manners View (the test allows 47 s), held by a background car
+that backs out of its way between parked cars. An earlier version with the pull-up instruction 3 m sooner drove 6 of 6
+but had two challenges just under 300 m apart. The two small roundabouts leave almost no room either, so small changes
+tip it. To list it: a way to keep traffic off Manners View from the move-off to the mini-roundabout, or a planner that
+rounds small roundabouts clear of the splitter bollards. The paused pictures have not been looked at on a screen.
 
 Route map: `content/sources/pass2/newport-isle-of-wight/newport-isle-of-wight-route-1.png`.

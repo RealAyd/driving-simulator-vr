@@ -31,8 +31,10 @@ See `ROUTES.md`. Found on the way:
 
 | Found | Fix |
 |---|---|
+| The Dodnor Lane mini-roundabout's give way pause was on the mini-roundabout itself | The line is where the car first reaches it |
+| The pull-up on Manners View was on a bend, over 1 m from the kerb | It is on River Way, nearly straight, clear of the side roads and the bus stop |
 | The planner went on past the slip road to Coppins Bridge | The slip road is named (map fix) |
 | The car's line round both small roundabouts touches a splitter bollard | The line is moved left by up to 0.75 m just at each (`shifts`); leaving the River Way roundabout it swings right first |
 | A wheel on the pavement turning left at the Medina Way lights and into the centre | The line is moved 0.5 m away from the kerb at each |
 | With traffic, the car touched splitter bollards when it arrived at a different speed | The line is moved a little earlier and further at each, clear of a parked car |
-| With traffic, cars squeezed past the car between parked cars on Daish Way | Traffic is kept off Manners View and Daish Way from the move-off to the mini-roundabout |
+| With traffic, cars squeezed past the car between parked cars on Daish Way | Traffic is kept off Manners View and Daish Way from the pedestrian to the mini-roundabout |
