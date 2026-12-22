@@ -64,7 +64,7 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // roundabout too early, over the kerb); pulled in to the kerb on Midfield Way, past the bus stop (no cars parked along
   // it: room for the cyclist to pass); kept wide of the kerb turning left out of Midfield Way and right into the way in.
   shifts:[{from:p(-320.3,-88.6),to:p(-324.9,-66.3),left:2.2},{from:p(-456.5,450.8),to:p(-474.3,452.2),left:.5},
-    {from:p(-368,442.5),to:p(-358.6,439.1),left:-.5},{from:p(284.9,-454.6),to:p(293,-461),left:-.75}],
+    {from:p(-368,442.5),to:p(-358.6,439.1),left:-.5},{from:p(284.9,-454.6),to:p(293,-461),left:-.35}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:7,path:pts(RING_CAR)},
