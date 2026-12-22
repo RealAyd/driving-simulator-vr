@@ -126,6 +126,19 @@ aberdeen-south-cove-2 p4 and p14 here; the regression round by the test session.
 On 450fcf8 also: chichester-2 p4 and p14, enfield-innova-3 p14 pass; chertsey-london-2 p4 and Skip ahead have clean
 traffic (only the known pavement contact fails).
 
+Since 890e8a6 (Paisley 1 6 of 6 on it), on 2248d6e: colchester-2 p4, salisbury-1 p14, stafford-2 p14 pass. rotherham-1 p14
+(another session's route) finishes and passes with aee3c83. Fixes made since, drives still to confirm:
+
+- clacton-on-sea-2 (0.23 m) and leeds-old-fire-station-1 p4 (a bus and the car touch), found by the test session on
+  890e8a6: 34cd0f3.
+- bristol-avonmouth-2 p4: 0.238 m on 2248d6e, the learner car backing towards the car beside it: a wider margin backing.
+- aberdeen-south-cove-2 p14: the bus is fixed; now wellington-roundabout-ahead, the grey car 9.8 m past its point (the
+  fault of step 4). Being traced; the runner change for it has a unit test that passes without it too, so it is not proven.
+
+Last round: 180 live routes, half here (even lines of the ids sorted with LC_ALL=C), half by the test session, all six
+checks each, on one final commit. Not listed on this branch, so never driven here: cambridge-brookmount-court-1,
+derby-alvaston-4, dudley-1, durham-4, farnborough-3, featherstone-1, mitcham-london-1, paisley-1, reading-1.
+
 ### Still to do
 
 - Step 4: aberdeen-south-cove-2 wellington-roundabout-ahead; chichester-2 patterns 4 and 14 (oving-lights/approach

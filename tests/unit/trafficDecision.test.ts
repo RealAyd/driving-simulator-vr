@@ -324,6 +324,25 @@ describe('the learner car boxed in by several background cars',()=>{
     expect(runner.closesBacking({x:0,z:0,heading:0})).toBe(false);
   },120_000);
 
+  it('a road user timed for the car at its line comes up no faster than it can stop, once traffic holds the car up',async()=>{
+    const authored=route('aberdeen-south-cove-2'),{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!;
+    const r=withPassedTraffic(authored,()=>1,path),c=r.challenges.find(x=>x.id==='wellington-roundabout-ahead')!;
+    const st=c.stages.find(x=>c.place[x.id]?.pause.kind==='stop'&&c.place[x.id]?.when)!;
+    expect(st,'a stop that waits for a road user').toBeTruthy();
+    const when=c.place[st.id]!.when!,way=r.actors.find(a=>a.id===when.actor)!.path.map(p=>({x:p.x,z:p.z}));
+    const x={pose:{position:way[0]!},started:true,travelled:0,path:way,pace:null as number|null,speed:9,setTiming:()=>{},reset:()=>{}};
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:id=>id===when.actor?x:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>[]}) as unknown as
+      {heldBy:string;s(p:Vec2):number;actorAt(id:string,p:Vec2):number;paceFor(c:unknown,stage:string,s:number,v:number):void};
+    // (As traced: the car slowing to its line behind a car on the roundabout; how far off its line, how fast, and how far the
+    // road user has to go.)
+    const at=runner.s(c.place[st.id]!.pause.at),mark=runner.actorAt(when.actor,when.at);
+    runner.heldBy='junction busy (traffic-18)';
+    for(const [off,v,left] of [[7,5.1,15],[3,3.5,8],[1.5,2.1,4.5]] as const){
+      x.travelled=mark-left;runner.paceFor(c,st.id,at-off,v);
+      expect(x.pace!*x.pace!/(2*1.5),`${left} m to go, the car ${off} m off at ${v} m/s`).toBeLessThanOrEqual(left);
+    }
+  },120_000);
+
   it('a road user at its point waits there while traffic holds the car just short of the moment',async()=>{
     // (The route as the app drives it: traffic waited for closer in, the first moment on the move.)
     const authored=route('salisbury-1'),{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!;

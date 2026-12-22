@@ -152,8 +152,9 @@ const RETIRE_NEXT=6;
 const MOVED_ON=4;
 /** Still held by it this long (seconds), the car backs up this far (metres) to make room. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
-/** Backing, the car's body comes no nearer than this to traffic beside it (metres). */
-const BACK_CLEARANCE=.4;
+/** Backing, the car's body comes no nearer than this to traffic beside it (metres: with the room it takes to stop, a hand's
+ * breadth at a walking pace, and the other moving up as it does; at 0.4 it was 0.24 m off when stopped). */
+const BACK_CLEARANCE=.7;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
 const RETURN_CLEAR=90;
 /** The car's planned way given to background traffic (plannedWay): this far ahead (metres: as far as a car
@@ -519,7 +520,10 @@ export class DecisionRunner{
     // 1.5 m/s²: the car already at the line of a later challenge; or standing short of its line or point, held by
     // traffic (waiting to go on to a roundabout, say). Paced there as if the car were about to arrive, it came on at
     // its full speed and slid 8 m past its point before it could be held: Hendon 2, the Grahame Park Way roundabout.)
-    if(def.kind!=='pedestrian'&&speed<.5&&(later?place.pause.kind==='stop'&&d<=1.2:/^(traffic |junction busy)/.test(this.heldBy))){
+    // (And, coming to a line, as soon as it is held so, not once it has stopped: timed for the car's arrival, it came on at
+    // 8 m/s as the car, let no further by a car on the roundabout, stopped 1.3 m short: Aberdeen South 2, Wellington Road.)
+    const heldUp=/^(traffic |junction busy)/.test(this.heldBy);
+    if(def.kind!=='pedestrian'&&(later?speed<.5&&place.pause.kind==='stop'&&d<=1.2:heldUp&&(speed<.5||place.pause.kind==='stop'))){
       x.pace=Math.min(def.speed,Math.sqrt(2*1.5*Math.max(0,left-.5)));return;
     }
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
