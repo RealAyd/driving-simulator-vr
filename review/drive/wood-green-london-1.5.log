@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > wood-green-london-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+wood-green-london-1 with skips: 3 skips, 312 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 177104ms
+   ❯ decision routes: driven (4)
+     × wood-green-london-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 177102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > wood-green-london-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: leave-test-centre/right: exit-car at (-733.7, 37.9): expected 2.485343142333892 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:142:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  04:19:09
+   Duration  179.15s (tests 99%, import 1%)
+

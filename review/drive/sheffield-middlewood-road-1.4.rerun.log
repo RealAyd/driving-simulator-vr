@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > sheffield-middlewood-road-1: with background traffic (pattern 14)
+sheffield-middlewood-road-1 pattern 14: closest traffic 0.25 car traffic-7 at 296.0 s (273.1, 330.0) heading 260 1.5 m/s (learner (creeping past)); the car (268.6, 328.0) heading 99 0.0 m/s; stand 19.9 299.5 s (268.6, 328.0) held by traffic traffic-7: car at (267.6, 331.1) heading 258, 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 399845ms
+   ❯ decision routes: driven (4)
+     × sheffield-middlewood-road-1: with background traffic (pattern 14) 399843ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > sheffield-middlewood-road-1: with background traffic (pattern 14)
+AssertionError: leave-test-centre/line: tc-car at (-38.7, -595.8): expected 31.228722434856135 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  04:30:24
+   Duration  401.76s (tests 100%)
+
