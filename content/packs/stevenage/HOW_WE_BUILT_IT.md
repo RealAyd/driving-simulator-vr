@@ -89,3 +89,46 @@ Shared files this build did not touch: `src/decision/routeCentres.ts` (`stevenag
 `sim/index.html`, `src/decision/routeEvidence.json` (`node tools/centres/check_route.mjs --all --json`),
 `public/integrations/centre-routes.json` and then `python3 -I tools/centres/centre_roads.py stevenage`, the voice
 recordings (`tools/voice/make_voice.mjs`), and the status in `content/centres/REQUESTED_QUEUE.md`.
+
+## 9. Route 3 (21 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: more routes, each different from every route at the centre.
+
+- **Evidence first.** routepov.com's 9 recorded tests from this centre name Drapers Way, High Street, Lytton Way, James
+  Way, Hitchin Road, Almonds Lane, Letchmore Road and Stevenage Road most; fskdriving.co.uk has no page (404); YouTube's
+  results could not be read from here. Routes 1 and 2 take the west and the east; route 3 takes the Old Town north-east
+  by Walkern Road and Almonds Lane, back by North Road.
+- **Scene.** A fresh download round the centre (the centre's fixes applied), the scene 1.5 km square:
+
+  ```
+  node tools/scenes/build_scene.mjs stevenage-route-3 "Stevenage" 51.91500 -0.20300 750 wide.osm 51.910240,-0.209130 51.910400,-0.209180 141257156,141257191,1507927518
+  ```
+
+- **Line and road users** as routes 1 and 2: the way planned through points and probed; the cars giving way at the
+  junctions on lane paths planned from the map; the cyclist on the car's own line eased out round it at the kerb;
+  pedestrians on straight lines across the zebras.
+
+| What the drive showed | Change |
+|---|---|
+| With traffic (pattern 14), traffic round the James Way mini-roundabout held the car on the High Street and Drapers Way, and it ended 29 m short of the end | The High Street kept clear from the mini-roundabout to Drapers Way while the car drives it (`quietUntil`), and the mini-roundabout's and Drapers Way's ends kept clear |
+
+## 10. Route 4 (21 December 2026)
+
+As route 3, south: Lytton Way (on all 9 recorded tests) and the new town's roundabouts.
+
+- **Scene.** The same download, Lytton Way's unnamed northbound pieces named first (`osm-patches.json`, twelve ways), the
+  scene 1.6 km square:
+
+  ```
+  python3 -I tools/centres/patch_osm.py wide.osm content/packs/stevenage/osm-patches.json wide4.osm
+  node tools/scenes/build_scene.mjs stevenage-route-4 "Stevenage" 51.90500 -0.20350 800 wide4.osm 51.910240,-0.209130 51.910400,-0.209180 141257156,141257191,1507927518
+  ```
+
+- **Line and road users** as routes 1 to 3: the way planned through points and probed (through points that snapped to the
+  other carriageway of Lytton Way taken out); each roundabout's road user on its ring's line from the arm before the
+  car's entry, round past it and off by the next exit; the pedestrian on a straight line across the signal crossing.
+
+| What the drive showed | Change |
+|---|---|
+| With traffic (pattern 14), a car just ahead of the learner's went on to the Fairlands Way roundabout and gave way there to the blue car coming round | The roundabout's direction given 55 m earlier, past the last side road, and Lytton Way kept clear from there to the roundabout |
+| With traffic (pattern 4, and with Skip ahead), cars held at junctions beyond the Monkswood Way and Six Hills roundabouts stood where the grey and green cars' paths ended | Both paths end 25 m sooner, the "clear" moment with them |

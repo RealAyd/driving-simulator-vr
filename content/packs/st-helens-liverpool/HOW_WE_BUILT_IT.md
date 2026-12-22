@@ -71,6 +71,55 @@ line eased out round it, pedestrians on straight lines across the crossings.
 | Route 2: turning left out of Shaw Street on to Corporation Street, the line cut across the kerb's corner | The turn moved 2.6 m out (`shifts`) |
 | Route 2: the cyclist passing the car at the kerb on Hall Street came within 2.15 m of a car parked opposite | The pull-up moved 15 m back, between the cars parked opposite, and the cyclist eases out over a shorter stretch |
 
+## Route 3 (21 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: more routes, each different from every route at the centre.
+
+- **Evidence first.** routepov.com's 10 recorded tests from this centre name Navigation Road, Parr Street, Linkway East,
+  Atlas Street, College Street, Park Road, Peasley Cross and Pocket Nook Street most; fskdriving.co.uk has no page (404);
+  YouTube's results could not be read from here. Routes 1 and 2 take the town centre and the south; route 3 takes Park
+  Road north-east and the east of the town, back by Parr Street and Atlas Street.
+- **Scene.** A fresh download (5 x 5 tiles, the centre's fixes applied, one more added: the unnamed end of Boardmans
+  Lane, way 923158406, named so the planner can take it), the scene 1.52 km square centred on Park Road:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py wide.osm 53.452903 -2.729518 1800 5 --patches content/packs/st-helens-liverpool/osm-patches.json
+  node tools/scenes/build_scene.mjs st-helens-liverpool-route-3 "St Helens (Liverpool)" 53.45580 -2.71490 760 wide.osm 53.456550,-2.724012 53.456487,-2.723786 1106462592,1106462593
+  ```
+
+- **Line and road users** as routes 1 and 2: the way planned through points and probed; the white car on route 1's path
+  along Pocket Nook Street; the cyclist on the car's own line eased 2 m out round it at the kerb; pedestrians on straight
+  lines across the toucan crossing and the mouth of Navigation Road.
+- **Tuning.** The first line, back by Park Road north and the Pocket Nook Street slip, had 49% of its length on the
+  evidence's roads: the way back moved to Parr Street and Atlas Street (both on the evidence), 50%.
+
+## Route 4 (21 December 2026)
+
+As route 3, on the evidence's roads south and west of the centre: Atlas Street, Parr Street, Peasley Cross, Linkway East,
+Cannington and Linkway West, back through the town centre.
+
+- **Scene.** The same download, with one more fix (the unnamed link from Atlas Street to Parr Street's westbound
+  carriageway, way 153587567, named so the planner can take it), the scene 1.52 km square centred on Chalon Way:
+
+  ```
+  node tools/scenes/build_scene.mjs st-helens-liverpool-route-4 "St Helens (Liverpool)" 53.45150 -2.73200 760 wide.osm 53.456550,-2.724012 53.456487,-2.723786 1106462592,1106462593
+  ```
+
+- **Line and road users** as route 3: the cars at the roundabouts on their lanes and round each ring on its own line; the
+  cars at the two road ends on their lanes; the cyclist on the car's line eased 2 m out round it at the kerb.
+- **Tuning.**
+
+| Found | Fix |
+|---|---|
+| Without the link fix the planner could not turn right from Atlas Street on to Parr Street and looped east and back | The link named (above) |
+| Turning right from Canal Street on to Chalon Way West the line clipped the traffic island on the inside of the turn | The way moved 1.0 m out through the turn |
+| The pull-up first came on Chalon Way East's bend | Moved to the straight on Chalon Way West, the mini-roundabout's direction given with the turn before it |
+| With traffic, pattern 4: traffic held short of the kept-clear circle behind the pull-up held the cyclist up, so it was not where the move-off moment shows it | That circle dropped (only the pull-up itself kept clear) |
+| With traffic, pattern 14: the car and a car coming the other way held each other up turning at the Canal Street junction (50 s) | The junction kept clear from the mini-roundabout's direction on |
+| With Skip ahead: traffic held short of Corporation Street's kept-clear circles waited for the car at the end of Shaw Street, and the car for it (77 s) | At both road ends, only the road behind the car kept clear |
+| With Skip ahead: the cyclist reached the move-off moment early | It starts 90 m further back |
+
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), the centre's car park confirmed on

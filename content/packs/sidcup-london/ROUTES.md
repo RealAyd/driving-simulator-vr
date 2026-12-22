@@ -1,6 +1,6 @@
 # Sidcup decision routes
 
-Two "Decisions only" practice routes from the Sidcup (London) test centre at 2 Crayside, Five Arches Business Estate,
+Four "Decisions only" practice routes from the Sidcup (London) test centre at 2 Crayside, Five Arches Business Estate,
 Maidstone Road, Sidcup DA14 5AG (DVSA's centre data as quoted on passrates.uk, matched by drivingtesttips.biz's centre
 page; gov.uk's centre finder refused this machine: *to recheck on the gov.uk centre finder*). Two routes per centre (the
 owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data and the published
@@ -265,6 +265,60 @@ traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a
 depicted, nothing hit, nothing off the road, no red light run; the closest scripted road user the cyclist passing the car
 pulled up (2.5 m). Fixed on the way: turning off Chislehurst Road into Frognal Avenue (one lane, 3 m) the car's line ran
 over the kerb on the corner and then the footway; moved 1.3 m left through the turn.
+
+## Route 4: Rectory Lane and Bexley Lane (scene `sidcup-london-route-4`, 6.6 km)
+
+North, through the estates between Foots Cray and Albany Park. Right out of the way out on to Maidstone Road, right at the
+Foots Cray lights into Rectory Lane, right into Bexley Lane and up it over its zebra crossing by Heatherside Road, right
+into Longmead Drive, Kimberley Drive to its roundabout, the third exit on to Maylands Drive, left into Royal Road, left on
+to Bexley Lane, back down Bexley Lane and along Rectory Lane (pulling up and moving off), left at the Foots Cray lights
+and Maidstone Road back to the way in. Route map: `content/sources/pass2/sidcup-london/sidcup-london-route-4.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Foots Cray High Street, right at the Foots Cray lights into Rectory Lane (51.418573, 0.118223) | Red | Mirrors, signal right, stop at the line; on green, look across to Sidcup Hill and into Rectory Lane, go |
+| 2 | Rectory Lane, right into Bexley Lane (51.425100, 0.113735) | A grey car coming along Rectory Lane the other way | Mirrors, signal right, position; give way; check Bexley Lane, go |
+| 3 | Bexley Lane, the zebra crossing by Heatherside Road (51.431275, 0.120453) | A pedestrian stepping on from the car's side | Interior mirror, slow down; give way; look both ways along it, go |
+| 4 | Kimberley Drive at its roundabout, third exit on to Maylands Drive (51.431940, 0.127384) | A blue car coming round from Maylands Drive on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 5 | The end of Royal Road, left on to Bexley Lane (51.431991, 0.120892) | A red car coming down Bexley Lane from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look both ways again, go |
+| 6 | Pull up on Rectory Lane, south-east of Bexley Lane (51.424164, 0.115585) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 7 | Move off | The cyclist coming past, on along Rectory Lane | Mirror and blind spot, wait; again, go |
+| 8 | Rectory Lane, left at the Foots Cray lights on to Foots Cray High Street (51.418804, 0.118184) | Red | Mirrors, signal left, stop at the line; on green, check the crossing and the left side, go |
+
+**The mix**: traffic lights (1, 8), right turns (1 at lights, 2 into a side road), a zebra crossing (3), a roundabout
+(4), emerging left (5) and the pull-up and move-off pair (6, 7). **Not on route 4: a mini-roundabout and emerging right**
+(route 3 has both: the Church Road mini-roundabout and right out of the way out).
+
+**Known junctions**: 2 of 8 by the checker: the Foots Cray lights, met from two arms (1 right from Foots Cray High Street,
+8 left from Rectory Lane). Route 1 also turns right there into Rectory Lane; route 4 is the first to come back out of
+Rectory Lane there.
+
+**Overlap**: 90% of 6.6 km on likely roads (Rectory Lane 2.12 km, Bexley Lane 2.08, Longmead Drive 0.44, Foots Cray High
+Street 0.36, Maylands Drive 0.30, Maidstone Road). Not named by any source: Kimberley Drive (0.31 km) and Royal Road.
+
+**Different from routes 1 to 3**:
+- **Leaving**: right out of the way out as routes 2 and 3, but not a challenge on route 4.
+- **The Foots Cray lights**: route 4 turns right into Rectory Lane (as route 1) and comes back left out of it (no route
+  before).
+- **Rectory Lane**: route 1 drives it to the Knoll Road mini-roundabout; route 4 turns off it into Bexley Lane.
+- Route 4's alone: Bexley Lane and its zebra, Longmead Drive, Kimberley Drive and its roundabout, Maylands Drive and Royal
+  Road; pulling up on Rectory Lane.
+
+### Checker (route 4)
+
+`node tools/centres/check_route.mjs sidcup-london-4`: passes (6.6 km, 90% on likely roads, 2 of 8 at known junctions,
+spacing met); not on the route: a mini-roundabout and emerging right, as above.
+
+### Drives (route 4)
+
+`ROUTES=sidcup-london-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (21
+December, 779 s): the rules; the way and every road user clear of the parked cars; driven with the right answers with no
+traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults, every pause as
+depicted, nothing hit, nothing off the road, no red light run; the closest scripted road user the grey car passing the
+car waiting to turn into Bexley Lane (2.3 m). Fixed on the way (`HOW_WE_BUILT_IT.md`): five corners and bends where the
+line left the carriageway, the Kimberley Drive splitter islands, the pull-up moved off Longmead Drive's parked cars, and
+Rectory Lane's narrow bends kept clear of oncoming traffic while the car is on them. Listed: "Sidcup route 4" on the
+decision routes screen.
 
 ## Open items
 

@@ -1,6 +1,6 @@
 # Stafford decision routes
 
-Two "Decisions only" practice routes from the Stafford test centre at Unit 7, Greyfriars Business Park, Frank Foley Way,
+Four "Decisions only" practice routes from the Stafford test centre at Unit 7, Greyfriars Business Park, Frank Foley Way,
 Stafford ST16 2RF (gov.uk's Find a driving test centre, searched for ST16 2RF on 9 December 2026; matched by DVSA's
 centre data on passrates.uk, drivingtesttips.biz's centre page and Drive Johnson's). Two routes per centre (the owner's
 decision, 8 December 2026). Built from OpenStreetMap data and the published evidence in
@@ -177,6 +177,113 @@ no red light run.
 Fixed on the way (`HOW_WE_BUILT_IT.md`, route 2): the corners into Greyfriars Place and the way in, the chevron board at
 the end of Foregate Street, and traffic kept off Foregate Street and Gaol Square, the Timberfields estate and Pans Road
 while the challenges before them are in hand.
+
+## Evidence read for routes 3 and 4 (21 December 2026, the owner's standard point 1)
+
+routepov.com/centres/stafford: 12 GPS traces of real tests from this centre (6.4 to 11 miles, about 21 minutes, updated
+13 November 2026); the roads they use most: Frank Foley Way and Greyfriars Way 12 of 12, Beaconside 9, Greyfriars 9,
+Queensway 8, Foregate Street 7, Sandon Road 6, Stone Road 6 (single traces not read). fskdriving.co.uk/test-routes/stafford:
+no page (404). YouTube: the search results could not be read from this machine, so no video is counted. What it adds:
+every test leaves and comes back by Greyfriars Way, and Queensway, the town's ring road, is used on most.
+
+## Route 3: Queensway and Corporation Street (scene `stafford-route-3`, 4.4 km)
+
+South-east round the ring road and back from the north-east. Out along Greyfriars Way, Greyfriars Place and Pans Road,
+Foregate Street, ahead at the Gaol Square lights, Queensway east over the Saint Georges Parkway lights, the first exit at
+the Lammascote Road roundabout lights, left at the Weston Road lights into Corporation Street (pulling up and moving off),
+Corporation Street north-west to its end, left on to Sandon Road, Browning Street, right at the Greyfriars lights, left
+into Greyfriars Place and Greyfriars Way back. Route map: `content/sources/pass2/stafford/stafford-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Foregate Street, ahead at the Gaol Square lights (52.810030, -2.119675) | Red | Interior mirror, slow down, stop at the line; on green, look across the square, go |
+| 2 | Queensway, ahead at the Saint Georges Parkway lights (52.809591, -2.115852) | Red | Interior mirror, slow down, stop at the line; on green, look into Saint Georges Parkway, go |
+| 3 | Queensway at the Lammascote Road roundabout lights, first exit, on to Lammascote Road (52.807001, -2.109745) | Red | Mirrors, signal left, stop at the line; on green, look right round the roundabout and check the left side, go |
+| 4 | Lammascote Road, left at the Weston Road lights into Corporation Street (52.806155, -2.106104) | Red | Mirrors, signal left, stop at the line; on green, check the crossing and the left side, go |
+| 5 | Pull up on Corporation Street, north of Weston Road (52.808406, -2.105450) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past, on along Corporation Street | Mirror and blind spot, wait; again, go |
+| 7 | The end of Corporation Street, left on to Sandon Road (52.814887, -2.116828) | A blue car coming down Sandon Road from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look both ways again, go |
+| 8 | Greyfriars, left into Greyfriars Place (52.814393, -2.122683) | A pedestrian walking across the mouth of Greyfriars Place | Mirrors, signal left; give way to them; check and go |
+
+**The mix**: traffic lights (1 to 4: ahead twice, the first exit at a roundabout's lights, a left turn), the pull-up and
+move-off pair (5, 6), emerging left (7) and a left turn into a side road with someone crossing its mouth (8). **Not on
+route 3: a mini-roundabout, emerging right, a right turn into a side road and a pedestrian crossing** (route 1 has the
+mini-roundabout, emerging right out of Parkside Avenue, the right turn into Parkside Avenue and the signal crossing on
+Stone Road). The ring road's roundabouts are all on traffic lights, so route 3 meets them as lights.
+
+**Known junctions**: 3 of 8 by the checker: Gaol Square (1), the Weston Road lights (4) and Greyfriars Place at
+Greyfriars (8).
+
+**Overlap**: 91% of 4.4 km on likely roads (Corporation Street 1.31 km, Queensway 0.78, Greyfriars Way 0.45, Greyfriars
+Place 0.39, Lammascote Road 0.25, Sandon Road 0.23, Foregate Street 0.19, Browning Street 0.19).
+
+**Different from routes 1 and 2**:
+- **Leaving**: as route 2 (Greyfriars Way, Greyfriars Place and Pans Road to Foregate Street), with no challenge there.
+- **Coming back**: route 1 comes back down Sandon Road and right into Browning Street at its mini-roundabout; route 3
+  joins Sandon Road from Corporation Street, and turns left off Greyfriars into Greyfriars Place where route 1 comes out.
+- Route 3's alone: Queensway, the Lammascote Road roundabout, the Weston Road lights and Corporation Street.
+
+### Checker (route 3)
+
+`node tools/centres/check_route.mjs stafford-3`: passes (4.4 km, 91% on likely roads, 3 of 8 at known junctions, spacing
+met); not on the route: a mini-roundabout, emerging right, a right turn and a crossing, as above.
+
+### Drives (route 3)
+
+`ROUTES=stafford-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (22
+December, 1210 s, the fifth run): the rules; the way and every road user clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Listed: "Stafford route 3" on the decision
+routes screen.
+
+## Route 4: Eccleshall Road and Holmcroft Road (scene `stafford-route-4`, 4.8 km)
+
+North-west and back down Stone Road. Out along Greyfriars Way and Greyfriars Place, left on to Greyfriars, the first exit
+at the Greyfriars roundabout on to Eccleshall Road, over its zebra crossing, along it (pulling up and moving off), right
+into Crab Lane, Carder Avenue and Woodlands Road, right out on to First Avenue, Holmcroft Road, right at the North Avenue
+lights on to Stone Road, south over its signal crossing, ahead at the Greyfriars roundabout, Greyfriars, left into
+Greyfriars Place and Greyfriars Way back. Route map: `content/sources/pass2/stafford/stafford-route-4.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Greyfriars at the Greyfriars roundabout, first exit, on to Eccleshall Road (52.815542, -2.123300) | A blue car coming round from Stone Road | Mirrors, signal left; look right, give way; look right again, go |
+| 2 | Eccleshall Road, the zebra crossing (52.818391, -2.130447) | A pedestrian stepping on from the car's side | Interior mirror, slow down; give way; look both ways along it, go |
+| 3 | Pull up on Eccleshall Road, between Holmcroft Road and Meakin Grove (52.821317, -2.135776) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | The cyclist coming past, on along Eccleshall Road | Mirror and blind spot, wait; again, go |
+| 5 | Eccleshall Road, right into Crab Lane (52.824632, -2.141390) | A grey car coming along Eccleshall Road the other way | Mirrors, signal right, position; give way; check Crab Lane, go |
+| 6 | The end of Woodlands Road, right on to First Avenue (52.826303, -2.132204) | A red car coming up First Avenue from the right, out round the parked cars | Mirrors, signal right; look both ways, give way; look both ways again, go |
+| 7 | Holmcroft Road, right at the North Avenue lights on to Stone Road (52.823348, -2.127893) | Red | Mirrors, signal right, stop at the line; on green, look across to North Avenue and along Stone Road, go |
+| 8 | Stone Road, the signal crossing by Tillington Street (52.817160, -2.123771) | Red; a pedestrian crossing from the far kerb into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+
+**The mix**: a roundabout (1), a zebra crossing (2), the pull-up and move-off pair (3, 4), a right turn into a side road
+(5), emerging right (6), a right turn at lights (7) and a pedestrian crossing at lights (8). **Not on route 4: a
+mini-roundabout and emerging left** (route 1 has the Browning Street mini-roundabout, and routes 1 and 3 emerge left).
+
+**Known junctions**: 3 of 8 by the checker: Greyfriars Place at Greyfriars, by the Greyfriars roundabout (1), the
+Eccleshall Road and Crab Lane junction (5) and the Stone Road, North Avenue and Holmcroft Road lights (7).
+
+**Overlap**: 72% of 4.8 km on likely roads (Eccleshall Road 1.56 km, Stone Road 0.90, Greyfriars Way 0.44, Greyfriars
+0.20, Crab Lane 0.14, Holmcroft Road). Not named by any source: Woodlands Road (0.43 km), First Avenue (0.42) and Carder
+Avenue (0.21), the way across from Crab Lane to Holmcroft Road.
+
+**Different from routes 1 to 3**:
+- **The Greyfriars roundabout**: route 1 goes ahead on to Stone Road; route 4 takes the first exit on to Eccleshall Road,
+  and comes back into it from Stone Road.
+- **The North Avenue lights**: route 1 drives through them north on Stone Road with a crossing challenge; route 4 comes to
+  them along Holmcroft Road and turns right.
+- **Stone Road**: route 1 drives it north; route 4 south, with its own crossing challenge further south.
+- Route 4's alone: Eccleshall Road, Crab Lane, Carder Avenue, Woodlands Road, First Avenue and Holmcroft Road.
+
+### Checker (route 4)
+
+`node tools/centres/check_route.mjs stafford-4`: passes (4.8 km, 72% on likely roads, 3 of 8 at known junctions, spacing
+met); not on the route: a mini-roundabout and emerging left, as above.
+
+### Drives (route 4)
+
+`ROUTES=stafford-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (21
+December, 555 s, the third run): the rules; the way and every road user clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Listed: "Stafford route 4" on the decision
+routes screen.
 
 ## Open items
 

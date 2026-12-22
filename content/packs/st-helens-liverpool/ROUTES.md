@@ -1,6 +1,6 @@
 # St Helens (Liverpool) decision routes
 
-Two "Decisions only" practice routes from the St Helens (Liverpool) test centre, 1 Navigation Road, off Pocket Nook
+Four "Decisions only" practice routes from the St Helens (Liverpool) test centre, 1 Navigation Road, off Pocket Nook
 Street, St Helens, Liverpool WA9 1NS (gov.uk's Find a driving test centre, searched for WA9 1NS on 12 December 2026: car,
 motorcycle module 1 and 2, ADI part 2 and 3 tests). A requested centre (Premium, 12 December 2026), built on 12 December
 2026 to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`, point 7 as the owner set it that day: at least 50% of
@@ -156,3 +156,127 @@ junctions, spacing met. One note: no mini-roundabout, emerging left or right tur
 6 of 6 passed (13 December 2026): the decision rules, the planned way clear of the cars parked at the kerbs, the right
 answers driven to a pass with every pause as depicted and nothing hit, with background traffic (patterns 4 and 14), and
 with Skip ahead pressed whenever offered.
+
+## Evidence read for routes 3 and 4 (21 December 2026, the owner's standard point 1)
+
+routepov.com/centres/st-helens: 10 GPS traces of real tests from this centre (5.1 to 9.0 miles, about 18 minutes,
+updated 3 November 2026); the roads they use most: Navigation Road 10 of 10, Parr Street 8, Linkway East 7, Atlas Street,
+College Street, Park Road, Peasley Cross and Pocket Nook Street 6 each (single traces not read).
+fskdriving.co.uk/test-routes/st-helens: no page (404). YouTube: the search results could not be read from this machine,
+so no video is counted. Nothing new beyond the evidence file: routes 3 and 4 are built on its roads and junctions.
+
+## Route 3: Park Road and Boardmans Lane (scene `st-helens-liverpool-route-3`, 4.0 km)
+
+East and back. Out of the test centre and down Navigation Road, left on to Pocket Nook Street, Park Road north-east over
+its toucan crossing by Blackhorse Street, right at the Blackbrook Road lights, Boardmans Lane south (pulling up and moving
+off), right at the Delves Close lights on to Chancery Lane, Parr Stocks Road and Ashcroft Street west, Parr Street west,
+right at the Atlas Street lights, Atlas Street north, right at the Standish Street lights on to Pocket Nook Street and
+left into Navigation Road. Route map: `content/sources/pass2/st-helens-liverpool/st-helens-liverpool-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | The end of Navigation Road, left on to Pocket Nook Street (53.455974, -2.724035) | A white car coming along Pocket Nook Street from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look both ways again, go |
+| 2 | Park Road, the toucan crossing by Blackhorse Street (53.456000, -2.716247) | Red; a pedestrian crossing from the far kerb into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 3 | Park Road, right at the Blackbrook Road lights on to Park Road east (53.458410, -2.708742) | Red | Mirrors, signal right, stop at the line; on green, look down Blackbrook Road and into Park Road east, go |
+| 4 | Pull up on Boardmans Lane, between the toucan crossing and Deerfield Close (53.456920, -2.705151) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | The cyclist coming past, on along Boardmans Lane | Mirror and blind spot, wait; again, go |
+| 6 | Boardmans Lane, right at the Delves Close lights on to Chancery Lane (53.453551, -2.704981) | Red | Mirrors, signal right, stop at the line; on green, look both ways along Chancery Lane, go |
+| 7 | Parr Street, right at the Atlas Street lights into Atlas Street (53.452974, -2.724540) | Red, in the right-turn lane | Mirrors, signal right, stop at the line; on green, look both ways along Parr Street and at the crossing, go |
+| 8 | Pocket Nook Street, left into Navigation Road (53.455980, -2.724073) | A pedestrian walking across the mouth of Navigation Road | Mirrors, signal left; give way to them; check and go |
+
+**The mix**: emerging left (1), a pedestrian crossing at lights (2), right turns at lights (3, 6, 7), the pull-up and
+move-off pair (4, 5) and a left turn into a side road with someone crossing its mouth (8). **Not on route 3: a
+roundabout, a mini-roundabout and emerging right** (routes 1 and 2 have all three: Peasley Cross and Cannington
+roundabouts, the College Street mini-roundabout, and right out of Navigation Road and the way out). The east of the town is
+traffic lights at every main junction, so route 3 turns right at three of them.
+
+**Known junctions**: 3 of 8 by the checker: the end of Navigation Road at Pocket Nook Street (1, and 8 coming back), and
+the Parr Street and Atlas Street lights (7).
+
+**Overlap**: 50% of 4.0 km on confirmed or likely roads (Park Road 0.83 km, Pocket Nook Street 0.39, Atlas Street 0.33,
+Parr Street 0.31, Navigation Road). Not named by any source: Boardmans Lane (0.72 km), Parr Stocks Road (0.45), Chancery
+Lane (0.41) and Ashcroft Street (0.25), the way round the east of the town and back.
+
+**Different from routes 1 and 2**:
+- **Leaving**: left out of Navigation Road (route 1 turns right there; route 2's challenge is the way out).
+- **Park Road**: routes 1 and 2 drive its southern end north to Pocket Nook Street; route 3 drives it north-east from
+  Pocket Nook Street to Blackbrook Road, the first route there.
+- **Parr Street**: routes 1 and 2 drive it east; route 3 drives it west and turns right at the Atlas Street lights.
+- Route 3's alone: the Blackbrook Road lights, Boardmans Lane, Chancery Lane, Parr Stocks Road, Ashcroft Street and
+  Atlas Street.
+
+**Map fix**: the last 24 m of Boardmans Lane, down to Chancery Lane (way 923158406), is unnamed on the map, too short
+for the planner to take; `osm-patches.json` names it Boardmans Lane.
+
+### Checker (route 3)
+
+`node tools/centres/check_route.mjs st-helens-liverpool-3`: passes (4.0 km, 50% on confirmed or likely roads, 3 of 8 at
+known junctions, spacing met); not on the route: a roundabout, a mini-roundabout and emerging right, as above.
+
+### Drives (route 3)
+
+`ROUTES=st-helens-liverpool-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6
+passed (21 December, 569 s): the rules; the way and every road user clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults,
+every pause as depicted, nothing hit, nothing off the road, no red light run; the closest scripted road user the cyclist
+passing the car pulled up (2.4 m). Listed: "St Helens route 3" on the decision routes screen.
+
+## Route 4: Linkway and Chalon Way (scene `st-helens-liverpool-route-4`, 3.9 km)
+
+South-west and back through the town centre. Out of the test centre, right on to Pocket Nook Street, left at the Standish
+Street lights into Atlas Street, Parr Street west, Peasley Cross roundabout on to Linkway East, ahead at Cannington
+roundabout on to Linkway West, right at the Canal Street lights, ahead at the Chalon Way mini-roundabout, Chalon Way
+(pulling up and moving off), Shaw Street, left on to Corporation Street, Hall Street, right on to Standish Street, ahead
+at the lights on to Pocket Nook Street and left into Navigation Road. Route map:
+`content/sources/pass2/st-helens-liverpool/st-helens-liverpool-route-4.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: Pocket Nook Street, left at the Standish Street lights into Atlas Street (53.456000, -2.724782) | Red | Mirrors, signal left, stop at the line; on green, check the crossing and the left side, go |
+| 2 | Parr Street at Peasley Cross roundabout, second exit, on to Linkway East (53.451769, -2.727520) | A blue car coming round from Linkway East | Interior mirror, no signal; look right, give way; look right again, go |
+| 3 | Linkway East at Cannington roundabout, ahead on to Linkway West (53.447664, -2.732573) | A green car coming round from Linkway West | Interior mirror, no signal; look right, give way; look right again, go |
+| 4 | Chalon Way West, ahead at the mini-roundabout by Water Street (53.451202, -2.739392) | A red car coming round from Chalon Way to the right, going into Water Street | Interior mirror, no signal; look right, give way; look right again, go |
+| 5 | Pull up on Chalon Way West, on the straight before Chalon Way East (53.451213, -2.736575) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past, on along Chalon Way | Mirror and blind spot, wait; again, go |
+| 7 | The end of Shaw Street, left on to Corporation Street (53.453332, -2.730549) | A white van coming along Corporation Street from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look both ways again, go |
+| 8 | The end of Hall Street, right on to Standish Street (53.456288, -2.728018) | A grey car coming along Standish Street from the right | Mirrors, signal right; look both ways, give way; look both ways again, go |
+
+**The mix**: traffic lights (1), roundabouts (2, 3), a mini-roundabout (4), the pull-up and move-off pair (5, 6), emerging
+left (7) and emerging right (8). **Not on route 4: a right turn across traffic into a side road and a pedestrian
+crossing** (route 1 has the right turn into Navigation Road and the Higher Parr Street crossing; route 3 the toucan
+crossing on Park Road).
+
+**Known junctions**: 3 of 8 by the checker: the Standish Street lights by the end of Navigation Road (1), Peasley Cross
+roundabout (2) and Cannington roundabout (3).
+
+**Overlap**: 62% of 3.9 km on confirmed or likely roads (Linkway West 0.64 km, Linkway East 0.54, Atlas Street 0.35,
+Parr Street 0.22, Pocket Nook Street, Standish Street, Navigation Road). Not named by any source: Hall Street (0.35 km),
+Shaw Street (0.30), Chalon Way West and East (0.54) and Corporation Street.
+
+**Different from routes 1 to 3**:
+- **Leaving**: route 1 turns right on to Pocket Nook Street and goes ahead at the Standish Street lights; route 4 turns
+  left there into Atlas Street.
+- **Peasley Cross roundabout**: route 1 comes to it down Phoenix Brow and takes the first exit; route 2 comes up Linkway
+  East and takes the fourth; route 4 comes along Parr Street and takes the second, on to Linkway East.
+- **Cannington roundabout**: route 2 takes the third exit on to Milverny Way; route 4 goes ahead on to Linkway West.
+- Route 4's alone: Linkway West, the Canal Street lights, Chalon Way and its mini-roundabout, Shaw Street, and Hall Street
+  to Standish Street.
+
+**Map fix**: the link from Atlas Street southbound across to Parr Street's westbound carriageway (way 153587567) is
+unnamed on the map, too short for the planner to take; `osm-patches.json` names it Atlas Street.
+
+### Checker (route 4)
+
+`node tools/centres/check_route.mjs st-helens-liverpool-4`: passes (3.9 km, 62% on confirmed or likely roads, 3 of 8 at
+known junctions, spacing met); not on the route: a right turn into a side road and a crossing, as above.
+
+### Drives (route 4)
+
+`ROUTES=st-helens-liverpool-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6
+passed (21 December, third run, 797 s): the rules; the way and every road user clear of the parked cars; driven with the
+right answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no
+faults, every pause as depicted, nothing hit, nothing off the road, no red light run; the closest scripted road user the
+cyclist passing the car pulled up (2.4 m). Fixed on the way (`HOW_WE_BUILT_IT.md`): traffic held short of a kept-clear
+circle behind the pull-up delayed the cyclist; the car and traffic held each other up at the Canal Street turn and, with
+Skip ahead, at the end of Shaw Street; the cyclist now starts further back. Listed: "St Helens route 4" on the decision
+routes screen.

@@ -1,6 +1,6 @@
 # Leeds (The Old Fire Station) decision routes
 
-Two "Decisions only" practice routes from the Leeds (The Old Fire Station) test centre, The Old Fire Station, Gipton
+Four "Decisions only" practice routes from the Leeds (The Old Fire Station) test centre, The Old Fire Station, Gipton
 Approach, Leeds LS9 6NL (gov.uk's centre finder, 5 December 2026). Two routes per centre (the owner's decision, 8 December
 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data and the published evidence in
 `content/sources/pass2/leeds-old-fire-station-evidence.json`, December 2026. Practice routes, not confirmed test routes. How they were chosen and built: `HOW_WE_BUILT_IT.md`. The format: `../ROUTE_FORMAT.md`.
@@ -246,6 +246,62 @@ every pause as depicted, nothing hit, nothing off the road, no red light run; th
 passing the car pulled up (2.5 m). Fixed on the way: the corners into and out of the remapped car park, and (pattern 14)
 a background car that stopped short of a kept-clear circle just past the end of Gipton Approach and held the blue car up
 behind it for 93 s: nothing is kept clear ahead of the blue car now.
+
+## Route 4: Osmondthorpe Lane and Halton Moor (scene `leeds-old-fire-station-route-4`, 4.7 km)
+
+South, where routes 1 and 3 go north and route 2 east. Out of the car park through the gap to the south-west
+carriageway of Gipton Approach, right at the York Road lights, left at the Osmondthorpe Lane lights, down Osmondthorpe
+Lane (pulling up and moving off), round on to Halton Moor Road, left into Halton Moor Avenue, north over its signal
+crossing by Neville Road, left on to Selby Road, ahead over York Road at the Selby Road lights, up Wykebeck Valley Road
+and right into Gipton Approach, back down to the car park. Route map:
+`content/sources/pass2/leeds-old-fire-station/leeds-old-fire-station-route-4.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: Gipton Approach, right at the York Road lights (53.802006, -1.493586) | Red | Mirrors, signal right, stop at the line; on green, look both ways along York Road, go |
+| 2 | York Road, left at the Osmondthorpe Lane lights (53.801397, -1.497291) | Red | Mirrors, signal left, stop at the line; on green, check the crossing and the left side, go |
+| 3 | Pull up on Osmondthorpe Lane, between Ings Road and Rookwood Street (53.796825, -1.498887) | A cyclist behind | Choose the straight clear of the junctions, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | The cyclist coming past, on down Osmondthorpe Lane | Mirror and blind spot, wait; again, go |
+| 5 | Halton Moor Road, left into Halton Moor Avenue (53.789808, -1.494388) | A pedestrian walking along the footway across its mouth | Mirrors, signal left; give way; check the road and the left mirror, turn |
+| 6 | Halton Moor Avenue, the signal crossing by Neville Road (53.796778, -1.487989) | Red; a pedestrian crossing from the far side into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
+| 7 | The end of Halton Moor Avenue, left on to Selby Road (53.799406, -1.481413) | A grey car coming along Selby Road from the right | Mirrors, signal left; look right, give way; look both ways, go |
+| 8 | Selby Road, ahead over York Road at the lights (53.801626, -1.487040) | Red | Interior mirror, slow down, stop at the line; on green, look both ways, go |
+
+**The mix**: traffic lights (1, 2, 8), a right turn at lights (1), a pedestrian crossing at lights (6), emerging left
+(7), a left turn into a side road with a pedestrian (5) and the pull-up and move-off pair (3, 4). **Not on route 4: a
+roundabout, a mini-roundabout and emerging right.** South of York Road the roads are Osmondthorpe Lane, Halton Moor
+Avenue and Selby Road, with lights, crossings and side roads; the roundabouts and the mini-roundabouts are north of the
+centre, on routes 1 and 3 (and the Brander Road mini-roundabout, inside the Gipton estate, is on roads no source names).
+
+**Known junctions**: 2 of 8 by the checker: the York Road / Gipton Approach lights (1) and the York Road / Selby Road
+lights (8). The other named junctions south of the centre are on route 2 (the end of Wykebeck Valley Road on York Road).
+
+**Overlap**: 69% of 4.7 km on likely roads (Halton Moor Avenue 1.42 km, Gipton Approach 0.60, Selby Road 0.49, York Road
+0.31, Wykebeck Valley Road 0.30, Halton Moor Road 0.10). Not named by any source: Osmondthorpe Lane (1.29 km), the link
+from the lists' Halton Moor roads to York Road.
+
+**Different from routes 1 to 3**:
+- **Leaving** by the gap across Gipton Approach to the York Road lights: no other route leaves this way.
+- **The York Road / Gipton Approach lights**: route 2 turns right into Gipton Approach there (its challenge 8); route 4
+  comes out of Gipton Approach and turns right on to York Road (1).
+- **The York Road / Selby Road lights**: route 2 drives through them westbound on York Road (its challenge 7); route 4
+  comes out of Selby Road and goes ahead across York Road (8).
+- **Wykebeck Valley Road north and the right turn into Gipton Approach**: route 1's way back (its challenge 8); driven
+  here without a challenge.
+- Route 4's alone: York Road west to Osmondthorpe Lane, Osmondthorpe Lane, Halton Moor Road and Avenue, and Selby Road.
+
+### Checker (route 4)
+
+`node tools/centres/check_route.mjs leeds-old-fire-station-4`: passes (4.7 km, 69% on likely roads, 2 of 8 at known
+junctions, spacing met); not on the route: a roundabout, a mini-roundabout and emerging right, as above.
+
+### Drives (route 4)
+
+`ROUTES=leeds-old-fire-station-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6
+passed (21 December, 876 s): the rules; the way and every road user clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults,
+every pause as depicted, nothing hit, nothing off the road, no red light run; the closest scripted road user the cyclist
+passing the car pulled up (2.5 m).
 
 ## Open items
 

@@ -775,6 +775,14 @@
    "cray-road-lights"
   ]
  },
+ "sidcup-london-4": {
+  "share": 0.9,
+  "known": 2,
+  "challenges": [
+   "rectory-lane-lights",
+   "foots-cray-lights-left"
+  ]
+ },
  "bodmin-1": {
   "share": 0.96,
   "known": 6,
@@ -865,6 +873,14 @@
    "coldcotes-roundabout"
   ]
  },
+ "leeds-old-fire-station-4": {
+  "share": 0.69,
+  "known": 2,
+  "challenges": [
+   "leave-test-centre",
+   "selby-york-lights"
+  ]
+ },
  "warrington-1": {
   "share": 0.93,
   "known": 2,
@@ -934,6 +950,24 @@
    "claylands-roundabout"
   ]
  },
+ "worksop-3": {
+  "share": 0.89,
+  "known": 3,
+  "challenges": [
+   "claylands-end-left",
+   "raymoth-lights",
+   "claylands-left"
+  ]
+ },
+ "worksop-4": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "shireoaks-roundabout",
+   "a57-sandy-lane-roundabout",
+   "a57-common-roundabout"
+  ]
+ },
  "stafford-1": {
   "share": 0.82,
   "known": 4,
@@ -953,6 +987,24 @@
    "broad-eye-roundabout",
    "doxey-roundabout",
    "greyfriars-way-emerge"
+  ]
+ },
+ "stafford-3": {
+  "share": 0.91,
+  "known": 3,
+  "challenges": [
+   "gaol-square-lights",
+   "weston-lights",
+   "greyfriars-place-left"
+  ]
+ },
+ "stafford-4": {
+  "share": 0.72,
+  "known": 3,
+  "challenges": [
+   "greyfriars-roundabout",
+   "crab-lane-right",
+   "holmcroft-lights"
   ]
  },
  "tolworth-london-1": {
@@ -1110,6 +1162,23 @@
    "test-centre-right"
   ]
  },
+ "stevenage-3": {
+  "share": 0.99,
+  "known": 3,
+  "challenges": [
+   "drapers-emerge",
+   "walkern-mini",
+   "james-way-mini"
+  ]
+ },
+ "stevenage-4": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "primett-emerge",
+   "trinity-roundabout"
+  ]
+ },
  "glasgow-baillieston-1": {
   "share": 0.75,
   "known": 5,
@@ -1240,6 +1309,24 @@
    "cannington-roundabout",
    "peasley-roundabout",
    "parr-lights"
+  ]
+ },
+ "st-helens-liverpool-3": {
+  "share": 0.5,
+  "known": 3,
+  "challenges": [
+   "navigation-emerge",
+   "atlas-lights",
+   "navigation-left"
+  ]
+ },
+ "st-helens-liverpool-4": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "standish-lights",
+   "peasley-roundabout",
+   "cannington-roundabout"
   ]
  },
  "chichester-1": {

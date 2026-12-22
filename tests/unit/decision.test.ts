@@ -197,7 +197,7 @@ describe('turn buttons',()=>{
       'gillingham-4:london-road-crossing','gillingham-4:woodside-zebra',
       'farnborough-1:aerospace-zebra','farnborough-1:queens-gate-lights',
       'farnborough-2:sulzers-roundabout','farnborough-2:arrow-mini','farnborough-2:aerospace-zebra',
-      'st-helens-liverpool-1:higher-parr-crossing','st-helens-liverpool-2:phoenix-lights','st-helens-liverpool-2:linkway-crossing','st-helens-liverpool-2:parr-lights',
+      'st-helens-liverpool-1:higher-parr-crossing','st-helens-liverpool-2:phoenix-lights','st-helens-liverpool-2:linkway-crossing','st-helens-liverpool-2:parr-lights','st-helens-liverpool-3:park-road-crossing','st-helens-liverpool-4:peasley-roundabout','st-helens-liverpool-4:cannington-roundabout','st-helens-liverpool-4:chalon-mini','stafford-3:gaol-square-lights','stafford-3:queensway-lights','stafford-4:eccleshall-zebra','stafford-4:stone-road-crossing','stevenage-3:walkern-mini','stevenage-3:walkern-zebra','stevenage-3:north-road-zebra','stevenage-3:james-way-mini','stevenage-4:fairlands-return','stevenage-4:lytton-crossing','worksop-3:valley-road-zebra',
       'chichester-2:longacres-crossing','chichester-2:portfield-roundabout',
       'kings-lynn-1:elvington-mini','kings-lynn-1:gayton-road-crossing',
       'kings-lynn-2:goodwins-mini','kings-lynn-2:elvington-mini',
@@ -214,7 +214,8 @@ describe('turn buttons',()=>{
       'guildford-1:woking-roundabout','huddersfield-1:ashbrow-mini','huddersfield-2:long-hill-mini','uxbridge-london-1:greenway-zebra','atherton-manchester-1:nelson-mini','atherton-manchester-1:wigan-roundabout','bolton-manchester-1:weston-pedestrian','bolton-manchester-1:bradford-road-lights','bolton-manchester-1:manchester-crossing','bolton-manchester-1:grecian-pedestrian','chingford-london-1:station-zebra','chingford-london-1:four-wents-mini','chingford-london-1:whitehall-zebra','chingford-london-1:station-pedestrian','pinner-london-1:joel-pedestrian','pinner-london-1:joel-zebra','glasgow-anniesland-1:southbrae-lights','glasgow-anniesland-1:anniesland-pedestrian','atherton-manchester-2:mealhouse-crossing','uxbridge-london-2:rockingham-zebra','aberdeen-south-cove-2:charleston-zebra','aberdeen-south-cove-2:wellington-roundabout-ahead','aberdeen-north-1:ellon-crossing','aberdeen-north-1:scotstown-crossing','goodmayes-london-1:high-road-crossing',
       'derby-alvaston-3:shardlow-crossing','derby-alvaston-3:raynesway-park-lights',
       'northampton-3:harlestone-roundabout','northampton-3:harlestone-crossing','leeds-old-fire-station-3:harehills-crossing',
-      'sidcup-london-3:foots-cray-lights','sidcup-london-3:church-road-mini','sidcup-london-3:chislehurst-crossing']);
+      'leeds-old-fire-station-4:halton-moor-crossing','leeds-old-fire-station-4:selby-york-lights',
+      'sidcup-london-3:foots-cray-lights','sidcup-london-3:church-road-mini','sidcup-london-3:chislehurst-crossing','sidcup-london-4:bexley-lane-zebra']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

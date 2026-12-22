@@ -14,5 +14,21 @@
   "k": "name",
   "v": "Driving Test Centre",
   "why": "The car park's way out to Navigation Road (way 1106462592, meeting it 55 m north of Pocket Nook Street, 53.456352, -2.723575): unnamed on the map, named so the planner can take it and the drive can leave by it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 923158406,
+  "k": "name",
+  "v": "Boardmans Lane",
+  "why": "The last 24 m of Boardmans Lane, from its end at the alley by Delves Close down to Chancery Lane (way 923158406, 53.453554, -2.704973): unnamed on the map, so too short for the planner to take; named as the road it carries on (route 3, 21 December 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 153587567,
+  "k": "name",
+  "v": "Atlas Street",
+  "why": "The link from Atlas Street southbound across to Parr Street's westbound carriageway (way 153587567, 53.452988, -2.724797): unnamed on the map, so too short for the planner to take; named as the road it leads from (route 4, 21 December 2026)."
  }
 ]

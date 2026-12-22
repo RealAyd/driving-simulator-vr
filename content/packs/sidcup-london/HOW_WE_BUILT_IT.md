@@ -173,3 +173,33 @@ By `../ROUTE34_BUILD_BRIEF.md`: more routes, each different from every route at 
 | Found | Fix |
 |---|---|
 | Off Chislehurst Road into Frognal Avenue (one lane, 3 m wide) the car's line ran over the corner's kerb and then the footway (its lane path sat 1.2 m left of a one-lane road's middle, and the junction's surface leaves a kerb wedge between the two roads) | The way moved 1.3 m left from the crossing through the bend |
+
+## Route 4 (21 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`, as route 3.
+
+- **Evidence first.** The same reading as route 3 (routepov.com's 30 recorded tests; no fskdriving.co.uk page; YouTube
+  not readable from here). Route 4 takes the estates north of Foots Cray: Rectory Lane, Bexley Lane, Longmead Drive,
+  Kimberley Drive, Maylands Drive and Royal Road are all on the published lists except Kimberley Drive and Royal Road.
+- **Scene.** The same download as route 3, the scene 2.1 km square centred on Rectory Lane:
+
+  ```
+  node tools/scenes/build_scene.mjs sidcup-london-route-4 "Sidcup (London)" 51.42620 0.12250 1050 wide.osm 51.418644,0.122715 51.418537,0.123018 7954471,189950831,37248795
+  ```
+
+- **Line and road users** as route 3: the way planned through points and probed; the grey, blue and red cars' paths a
+  road's centreline moved into its lane (the blue car's round the ring on the ring's own line); the cyclist's eased 2 m
+  out round the car at the kerb; the pedestrian on the zebra's line.
+- **Tuning from the drives.**
+
+| Found | Fix |
+|---|---|
+| Out of the way out on to Maidstone Road the car's line clipped the footway between the way out and the way in | The way moved 1.0 m left through the turn |
+| Down Kimberley Drive the line ran over its splitter island's bollard, and out on to Maylands Drive over the next one | The way moved 1.5 m left down to the roundabout, and 0.6 m left round it and out |
+| Harefield Road to Onslow Drive is a hairpin round an island: the line ran over its tip | Rerouted: Maylands Drive on to Royal Road instead |
+| Out of Bexley Lane left into Rectory Lane the line ran over the kerb on the inside of the corner | The way moved 1.0 m right through the turn |
+| On Rectory Lane's S-bends (the carriageway narrows there in the scene) the line ran off the right-hand edge | The way moved 1.3 m left through both bends |
+| Longmead Drive, where the car first pulled up, has cars parked along its left kerb: the line in to the kerb and the cyclist's past it ran into them | The pull-up moved to Rectory Lane on the way back (nothing parked along it) |
+| The blue car's lane on Maylands Drive has cars parked along it | Its path starts and ends clear of them |
+| With traffic, pattern 4: on a narrow bend on Rectory Lane a car coming the other way crept past the car 0.1 m away; pattern 14: a cyclist did the same on the S-bend, and a car waiting to turn into Bexley Lane and the car turning out of it held each other up for 90 s | The narrow bends and the end of Bexley Lane kept clear of background traffic while the car is on them (`quietUntil` on challenges 1, 5 and 7) |
+| With Skip ahead: a background car already on the Kimberley Drive roundabout sat inside its kept-clear circle at the pause | The circle dropped; only St Andrew's Road's mouth kept clear |

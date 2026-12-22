@@ -111,6 +111,58 @@ Tuning from the drives (`CENTRE=stafford ROUTES=stafford-2 npx vitest run tests/
 | With traffic, a car met the car face to face on Timberfields Road, and another crept past it on Pans Road after the Doxey roundabout | The estate's roads kept clear from the pull-up until the car is coming back down Timberfields Road; Pans Road kept clear past its bend |
 | With Skip ahead, a car on Broad Eye's link road stood inside the Broad Eye roundabout's quiet circle as the scene stopped | That circle made smaller |
 
+## Route 3 (21 December 2026)
+
+By `../ROUTE34_BUILD_BRIEF.md`: more routes, each different from every route at the centre.
+
+- **Evidence first.** routepov.com's 12 recorded tests from this centre name Frank Foley Way, Greyfriars Way,
+  Beaconside, Greyfriars, Queensway, Foregate Street, Sandon Road and Stone Road most; fskdriving.co.uk has no page (404);
+  YouTube's results could not be read from here. Route 1 takes the north, route 2 the west; route 3 takes Queensway and
+  the east.
+- **Scene.** A fresh download (6 x 6 tiles, the centre's fixes applied), the scene 1.52 km square centred on Gaol Square:
+
+  ```
+  python3 -I tools/centres/fetch_osm.py wide.osm 52.815 -2.120 2200 6 --patches content/packs/stafford/osm-patches.json
+  node tools/scenes/build_scene.mjs stafford-route-3 "Stafford" 52.81000 -2.11500 760 wide.osm 52.81262,-2.124168 52.812809,-2.124213 708453440
+  ```
+
+- **Line and road users** as routes 1 and 2: the way planned through points and probed; the blue car on Sandon Road's
+  lane; the cyclist on the car's line eased 2 m out round it at the kerb; the pedestrian on a straight line across the
+  mouth of Greyfriars Place.
+- **Choices.** The ring road's roundabouts (Gaol Square, Lammascote Road) are on traffic lights, so they are lights
+  challenges; route 2's opening decisions (Greyfriars Place and the Pans Road lights) are driven, not asked again.
+- **Tuning.**
+
+| Found | Fix |
+|---|---|
+| Turning back into the test centre's road at the end, the line clipped the footway on the inside of the corner | The way moved 1.0 m out through the turn |
+| The pull-up's direction came 300 m after the Weston Road lights' (the minimum, read as under it) | Moved 5 m on |
+| With traffic (pattern 4), a car on Greyfriars Way came within touching distance of the car on its way back to the centre | Greyfriars Way kept clear from Greyfriars Place to the test centre's road (`quietUntil` on challenge 8) |
+| With traffic (pattern 14), a bus queued behind the blue car where it waits at the end of Corporation Street | Sandon Road kept clear there too |
+| With traffic (pattern 14) and with Skip ahead, a car caught in the short link into Greyfriars Place (cars parked along it) met the car face to face, and neither could pass: the drive never finished | The link, the junction at its west end, Greyfriars Place north of it and Greyfriars Way kept clear from challenge 7 on, so the link is empty before its mouth is kept clear for challenge 8, and nothing waits at the junction in the car's way |
+
+## Route 4 (21 December 2026)
+
+As route 3, north-west: Eccleshall Road and Crab Lane, Holmcroft Road and Stone Road, all on the published lists.
+
+- **Scene.** The same download, the scene 2 km square centred on Holmcroft Road:
+
+  ```
+  node tools/scenes/build_scene.mjs stafford-route-4 "Stafford" 52.81900 -2.13100 1000 wide.osm 52.81262,-2.124168 52.812809,-2.124213 708453440
+  ```
+
+- **Line and road users** as route 3: the blue car round the Greyfriars roundabout on its ring's line; the grey and red
+  cars on their lanes (the red car out round the cars parked on its side of First Avenue); the cyclist on the car's line
+  eased 2 m out at the kerb; pedestrians on straight lines across the zebra and the signal crossing.
+- **Tuning.**
+
+| Found | Fix |
+|---|---|
+| Turning back into the test centre's road at the end, the line clipped the footway on the inside of the corner | The way moved 1.0 m out through the turn (as route 3) |
+| The red car's lane on First Avenue has cars parked along it | Its path moved out round them, just over the middle of the road |
+| With traffic (pattern 4), the car stood 90 s at the start waiting to join Greyfriars, and (with Skip ahead) 62 s at the end of Woodlands Road | The Greyfriars roundabout's direction given from the start, with Greyfriars kept clear 25 m round the roundabout; First Avenue kept clear 25 m either side of Woodlands Road |
+| With Skip ahead, the red car was held in a queue far up First Avenue and the car stood 74 s at the end of Woodlands Road waiting for it | The red car's path starts 125 m later, past where the queue forms |
+
 ## Still to do
 
 Played in the app and every paused picture checked (camera angles are first choices), then staging and the owner's

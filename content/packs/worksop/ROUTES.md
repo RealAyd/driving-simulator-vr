@@ -1,6 +1,6 @@
 # Worksop decision routes
 
-Two "Decisions only" practice routes from the Worksop test centre at Unit 4, The Point, Coach Road, Shireoaks, Worksop
+Four "Decisions only" practice routes from the Worksop test centre at Unit 4, The Point, Coach Road, Shireoaks, Worksop
 S81 8BW (DVSA's centre data as quoted on passrates.uk, matched by drivingtesttips.biz's centre page, driveJohnson's and
 Total Drive; gov.uk's centre finder could not be opened from this machine: *to recheck on the gov.uk centre finder*).
 Two routes per centre (the owner's decision, 8 December 2026; `../ROUTE2_BUILD_BRIEF.md`). Built from OpenStreetMap data
@@ -162,6 +162,128 @@ spacing met); the mix as above.
 clear of parked cars, the drive without traffic, traffic patterns 4 and 14, and Skip ahead). Without traffic: a pass
 with no faults, 16 of 16 pauses as depicted, nothing hit, nothing off the road, no red light run; closest scripted road
 user 2.7 m (the cyclist passing the car at the kerb).
+
+## Evidence read for routes 3 and 4 (21 December 2026, the owner's standard point 1)
+
+routepov.com/centres/worksop: 25 GPS traces of real tests from this centre (6.4 to 20 miles, about 11 miles and 27
+minutes on average, updated 19 October 2026); the roads they use most: Shireoaks Common 25 of 25, Gateford Road 21,
+Coach Road 19, Tranker Lane 18, Retford Road 14, Cheapside 13, Claylands Avenue 13, Newcastle Avenue 13 (single traces
+not read). These are recorded from the current centre, so they also settle what the lists could not: tests leave and
+come back by Coach Road and Shireoaks Common. fskdriving.co.uk/test-routes/worksop: no page (404). YouTube: the search
+results could not be read from this machine, so no video is counted. Retford Road, Cheapside and Newcastle Avenue are in
+the town centre, 3 km from the centre, beyond a scene the engine can build with the centre in it. Tranker Lane is cut in
+two by the A57 on the map (no way through for a car).
+
+## Route 3: Raymoth Lane and Valley Road (scene `worksop-route-3`, 8.1 km)
+
+East, where routes 1 and 2 go south and north. Right out of the service road on to Coach Road, Shireoaks Common, ahead
+at the A57 roundabout into Claylands Avenue, left at its end on to Gateford Road, right at the Raymoth Lane lights,
+Raymoth Lane east, right into Valley Road (pulling up and moving off, then its zebra crossing), Stanley Street, James
+Street, right at its end on to Gateford Road, left into Claylands Avenue, west along it, right at the A57 roundabout on
+to Shireoaks Common, right into Coach Road and left into the service road. Route map:
+`content/sources/pass2/worksop/worksop-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | The end of Claylands Avenue, left on to Gateford Road (53.319021, -1.132069) | A white car coming up Gateford Road from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look both ways again, go |
+| 2 | Gateford Road, right at the Raymoth Lane lights into Raymoth Lane (53.324932, -1.133632) | Red | Mirrors, signal right, stop at the line; on green, look ahead and into Raymoth Lane, go |
+| 3 | Raymoth Lane, right into Valley Road (53.325354, -1.128603) | A grey car coming along Raymoth Lane the other way | Mirrors, signal right, position; wait; look into Valley Road, go |
+| 4 | Pull up on Valley Road, between Nene Walk and Raines Avenue (53.322867, -1.128407) | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 5 | Move off | The cyclist coming past, on down Valley Road | Mirror and blind spot, wait; again, go |
+| 6 | Valley Road, the zebra crossing by Raines Avenue (53.317791, -1.126454) | A pedestrian stepping on to the zebra | Interior mirror, slow down, stop; when they are across, check and go |
+| 7 | The end of James Street, right on to Gateford Road (53.314652, -1.129531) | A blue car coming down Gateford Road from the right | Mirrors, signal right; look right, give way; look both ways again, go |
+| 8 | Gateford Road, left into Claylands Avenue (53.318889, -1.131839) | A pedestrian walking across the mouth of Claylands Avenue | Mirrors, signal left; give way to them; check and go |
+
+**The mix**: emerging left (1) and right (7), traffic lights with a right turn (2), a right turn across oncoming
+traffic (3), the pull-up and move-off pair (4, 5), a zebra (6) and a left turn with someone crossing the side road (8).
+**Not on route 3: a roundabout and a mini-roundabout** (routes 1 and 2 have the A57 roundabouts and the Sandy Lane
+mini-roundabout; route 4 has three roundabouts). Route 3 drives through the A57 roundabout both ways.
+
+**Known junctions**: 3 of 8: Gateford Road at Claylands Avenue (1, and 8 coming back) and the Gateford Road lights at
+Raymoth Lane (2).
+
+**Overlap**: 89% of 8.1 km on likely roads (Claylands Avenue 3.66 km both ways, Gateford Road 1.23, Coach Road 0.60,
+Shireoaks Common 0.48, Raymoth Lane 0.37). Not named by any source: Valley Road (1.08 km), Stanley Street and James
+Street, the way round the east and back.
+
+**Different from routes 1 and 2**:
+- **The end of Claylands Avenue**: route 1 turns right there (no challenge); route 3 turns left, with a challenge.
+- **The Raymoth Lane lights**: route 2 drives through them south with no challenge; route 3 turns right there from the
+  south, its first lights challenge with a turn.
+- **Gateford Road at Claylands Avenue**: route 2's challenge 7 is the right turn in from the north across an oncoming
+  car; route 3's challenge 8 is the left turn in from the south with someone crossing.
+- Route 3's alone: Raymoth Lane east of the lights, Valley Road and its zebra, Stanley Street and James Street.
+
+### Checker (route 3)
+
+`node tools/centres/check_route.mjs worksop-3`: passes (8.1 km, 89% on likely roads, 3 of 8 at known junctions, spacing
+met); not on the route: a roundabout and a mini-roundabout, as above.
+
+### Drives (route 3)
+
+`ROUTES=worksop-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (22
+December, 907 s): the rules; the way and every road user clear of the parked cars; driven with the right answers with
+no traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults, 16 of 16 pauses
+as depicted, nothing hit, nothing off the road, no red light run; closest scripted road user 2.35 m (the cyclist passing
+the car at the kerb). Listed: "Worksop route 3" on the decision routes screen.
+
+## Route 4: Shireoaks Row and Rhodesia (scene `worksop-route-4`, 6.8 km)
+
+West and south, then back up the A57. Right out of the service road on to Coach Road, left at its end on to Shireoaks
+Common, Shireoaks Row, left at its end on to Shireoaks Road, east under the A57 into Rhodesia (pulling up and moving
+off), the third exit at the Shireoaks Road roundabout, Sandy Lane to the A57 roundabout, the third exit on to the A57
+north, the first exit at the A57 roundabout at Shireoaks Common, left into Coach Road and left into the service road.
+Route map: `content/sources/pass2/worksop/worksop-route-4.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | The end of Coach Road, left on to Shireoaks Common (53.325389, -1.156982) | A white car coming along Shireoaks Common from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look both ways again, go |
+| 2 | The end of Shireoaks Row, left on to Shireoaks Road (53.322646, -1.170578) | A grey car coming along Thorpe Lane from the right, on into Shireoaks Road | Mirrors, signal left; look right, give way; look both ways again, go |
+| 3 | Pull up on Shireoaks Road in Rhodesia, past Dormer Drive (53.314329, -1.148047) | A cyclist behind | Choose the straight clear of the side roads, mirrors, signal; handbrake, neutral, cancel signal |
+| 4 | Move off | The cyclist coming past, on along Shireoaks Road | Mirror and blind spot, wait; again, go |
+| 5 | The Shireoaks Road roundabout, third exit on to Sandy Lane (53.311931, -1.141185) | A blue car coming round from Sandy Lane, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 6 | The A57 roundabout at Sandy Lane, third exit on to the A57 north (53.310718, -1.142006) | A red car coming round from the A57 north, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 7 | The A57 roundabout at Shireoaks Common from the A57 south, first exit (53.323423, -1.154791) | A black car coming round from Claylands Avenue, on the right, off on to Shireoaks Common ahead | Mirrors, signal left; look right, give way; look right again, go |
+| 8 | Shireoaks Common, left into Coach Road (53.325322, -1.156632) | A pedestrian walking across the mouth of Coach Road | Mirrors, signal left; give way to them; check and go |
+
+**The mix**: emerging left (1, 2), the pull-up and move-off pair (3, 4), roundabouts (5, 6, 7) and a left turn with
+someone crossing the side road (8). **Not on route 4: traffic lights, a crossing, a mini-roundabout, emerging right and
+a right turn across oncoming traffic** (route 1 has the Babbage Way lights and crossing and the Sandy Lane
+mini-roundabout; route 3 the Raymoth Lane lights, the Valley Road zebra, emerging right and the right turn into Valley
+Road). West of the A57 the roads are country lanes and estate roads with no lights or crossings.
+
+**Known junctions**: 3 of 8: the Shireoaks Road roundabout (5), the A57 roundabout at Sandy Lane (6; the checker
+counts it by the Shireoaks Road roundabout, 200 m away) and the A57 roundabout at Shireoaks Common (7).
+
+**Overlap**: 57% of 6.8 km on likely roads (Shireoaks Road 2.50 km, Shireoaks Common 1.15, Coach Road 0.60, Shireoaks
+Row 0.27, Sandy Lane 0.24). Not on any source: the A57 between the two roundabouts (1.0 km, named only by its number on
+the map).
+
+**Different from routes 1 to 3**:
+- **The end of Coach Road**: routes 1 to 3 turn right there towards the A57 with no challenge; route 4 turns left,
+  with a challenge.
+- **Shireoaks Row and Shireoaks Road**: route 1 drives them west and north back to the centre with no challenge; route 4
+  drives them the other way, with challenges at the end of Shireoaks Row and in Rhodesia.
+- **The Shireoaks Road roundabout**: route 1 goes ahead through it from Sandy Lane; route 4 comes in from Shireoaks Road
+  and takes the third exit.
+- **The A57 roundabout at Shireoaks Common**: route 1 comes in from Shireoaks Common, route 2 from Shireoaks Common and
+  Claylands Avenue; route 4 comes in from the A57 south, the first route to.
+- **Coach Road**: route 1's challenge 8 is the right turn in from the west across an oncoming car; route 4's is the
+  left turn in from the A57 side, with someone crossing.
+- Route 4's alone: the A57 roundabout at Sandy Lane and the A57 north from it.
+
+### Checker (route 4)
+
+`node tools/centres/check_route.mjs worksop-4`: passes (6.8 km, 57% on likely roads, 3 of 8 at known junctions,
+spacing met); not on the route: lights, a mini-roundabout, emerging right, a right turn and a crossing, as above.
+
+### Drives (route 4)
+
+`ROUTES=worksop-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (22
+December, 516 s, the second run): the rules; the way and every road user clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults,
+16 of 16 pauses as depicted, nothing hit, nothing off the road; closest scripted road user 2.39 m (the cyclist passing
+the car at the kerb). Listed: "Worksop route 4" on the decision routes screen.
 
 ## Open items
 

@@ -1,6 +1,6 @@
 # Stevenage decision routes
 
-Two "Decisions only" practice routes from the Stevenage test centre, 3 Drapers Way, Stevenage SG1 3DT (gov.uk's Find a
+Four "Decisions only" practice routes from the Stevenage test centre, 3 Drapers Way, Stevenage SG1 3DT (gov.uk's Find a
 driving test centre, searched for SG1 3DT on 14 December 2026: car tests). A requested centre (Premium), built on 14
 December 2026 to the owner's review standard (`../OWNER_REVIEW_STANDARD.md`), from OpenStreetMap data and the published
 evidence in `content/sources/pass2/stevenage-evidence.json`. A practice route, not a confirmed test route. How they were
@@ -194,3 +194,114 @@ to a pass, each pause as depicted, nothing hit, never off the road; with backgro
 with Skip ahead. Sish Lane is kept clear of traffic from the crossing to Barclay Crescent while the car drives it: with
 traffic, a car coming out round the cars parked on its far side met the car there. `npx vitest run
 tests/unit/decision.test.ts` passes.
+
+## Evidence read for routes 3 and 4 (21 December 2026, the owner's standard point 1)
+
+routepov.com/centres/stevenage: 9 GPS traces of real tests from this centre (5.1 to 12 miles, about 7.6 miles and 19
+minutes on average, updated 3 November 2026); the roads they use most: Drapers Way 9 of 9, High Street 9, Lytton Way 9,
+James Way 7, Hitchin Road 6, Almonds Lane 5, Letchmore Road 5, Stevenage Road 5 (single traces not read).
+fskdriving.co.uk/test-routes/stevenage: no page (404). YouTube: the search results could not be read from this machine,
+so no video is counted. Routes 3 and 4 take in the recorded roads routes 1 and 2 leave out: Almonds Lane (route 3) and
+Lytton Way's roundabouts (route 4).
+
+## Route 3: Walkern Road and North Road (scene `stevenage-route-3`, 4.0 km)
+
+North-east and back through the Old Town. Out of the car park, Primett Road and Drapers Way, left on to the High Street,
+right at the James Way mini-roundabout, Walkern Road east over its mini-roundabout by Church Lane and its zebra crossing,
+Almonds Lane north (pulling up and moving off), Rectory Lane west, left out on to North Road, south over its zebra by
+Burymead, the High Street, ahead at the James Way mini-roundabout, Drapers Way and Primett Road back into the car park.
+Route map: `content/sources/pass2/stevenage/stevenage-route-3.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | The end of Drapers Way, left on to the High Street (51.910968, -0.208090) | A white van coming down the High Street from the right | Mirrors, signal left; look right, give way; look both ways again, go |
+| 2 | Walkern Road, ahead at the mini-roundabout by Church Lane (51.913083, -0.206990) | A blue car coming from the right | Interior mirror, no signal; look right, give way; look again, go |
+| 3 | Walkern Road, the zebra crossing (51.914942, -0.199145) | A pedestrian stepping on to the zebra | Interior mirror, slow down, stop; when they are across, check and go |
+| 4 | Pull up on Almonds Lane (51.916455, -0.195900) | A cyclist behind | Mirrors, signal left; handbrake, neutral, cancel signal |
+| 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 6 | The end of Rectory Lane, left on to North Road (51.921250, -0.208540) | A grey car coming down North Road from the right | Mirrors, signal left; look right, give way; look both ways again, go |
+| 7 | North Road, the zebra crossing by Burymead (51.918609, -0.208493) | A pedestrian stepping on to the zebra | Interior mirror, slow down, stop; when they are across, check and go |
+| 8 | The High Street, ahead at the James Way mini-roundabout (51.913133, -0.208828) | A red car coming from the right | Interior mirror, no signal; look right, give way; look again, go |
+
+**The mix**: emerging left (1, 6), mini-roundabouts (2, 8), zebras (3, 7) and the pull-up and move-off pair (4, 5). **Not
+on route 3: traffic lights, a roundabout, emerging right and a right turn across oncoming traffic** (route 1 has the
+Lytton Way roundabout, emerging right and the right turn into the car park; route 2 has the Sish Lane lights; route 4
+is the roundabouts).
+
+**Known junctions**: 3 of 8 by the checker: the end of Drapers Way at the High Street (1) and the James Way
+mini-roundabout (8; challenge 2 counts by it too, 130 m away, so 2 strictly).
+
+**Overlap**: 99% of 4.0 km on confirmed or likely roads (Walkern Road 0.98 km, Rectory Lane 0.85, High Street 0.71,
+North Road 0.67, Almonds Lane 0.46, Drapers Way and Primett Road).
+
+**Different from routes 1 and 2**:
+- **Leaving**: by Drapers Way (routes 1 and 2 leave by Primett Road); its end is a challenge for the first time.
+- **The James Way mini-roundabout**: route 1 drives through it with no challenge; route 3 gives way there coming back.
+- Route 3's alone: Walkern Road, its mini-roundabout and zebra, Almonds Lane (on 5 of the 9 recorded tests), Rectory
+  Lane, North Road and its zebra.
+
+### Checker (route 3)
+
+`node tools/centres/check_route.mjs stevenage-3`: passes (4.0 km, 99% on confirmed or likely roads, 3 of 8 at known
+junctions, spacing met); not on the route: lights, a roundabout, emerging right and a right turn, as above.
+
+### Drives (route 3)
+
+`ROUTES=stevenage-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (21
+December, 505 s): the rules; the way and every road user clear of the parked cars; driven with the right answers with no
+traffic, with traffic patterns 4 and 14, and with Skip ahead. Listed: "Stevenage route 3" on the decision routes screen.
+
+## Route 4: Fairlands Way and Six Hills Way (scene `stevenage-route-4`, 4.1 km)
+
+The new town's roundabouts. Out of the car park and down Primett Road, left at its end on to Lytton Way, through the
+Trinity Road roundabout, first exit at the Fairlands Way roundabout, Fairlands Way east, right at the St George's Way
+roundabout, St George's Way south, right at the Monkswood Way roundabout on to Six Hills Way, right at the Six Hills
+roundabout on to Lytton Way, north over its signal crossing, ahead at the Fairlands Way roundabout, right at the Trinity
+Road roundabout, and Trinity Road, the High Street, Drapers Way and Primett Road back into the car park. Route map:
+`content/sources/pass2/stevenage/stevenage-route-4.png`.
+
+| # | Challenge | Road users | Right answer |
+|---|---|---|---|
+| 1 | Leaving the test centre: the end of Primett Road, left on to Lytton Way (51.908653, -0.208771) | A white van coming down Lytton Way from the right, in the lane the car joins | Mirrors, signal left; look right, give way; look both ways again, go |
+| 2 | The Fairlands Way roundabout from Lytton Way, first exit (51.905072, -0.207044) | A blue car coming round from Fairlands Way west, on the right | Mirrors, signal left; look right, give way; look right again, go |
+| 3 | The St George's Way roundabout from Fairlands Way, right on to St George's Way (51.905410, -0.201099) | A red car coming round from St George's Way, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 4 | The Monkswood Way roundabout from St George's Way, right on to Six Hills Way (51.899688, -0.198672) | A grey car coming round from Six Hills Way west, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 5 | The Six Hills roundabout from Six Hills Way, right on to Lytton Way (51.898815, -0.202118) | A green car coming round from Danestrete, on the right | Mirrors, signal right; look right, give way; look right again, go |
+| 6 | Lytton Way, the signal crossing south of the town centre (51.901339, -0.206038) | Red; a pedestrian crossing | Interior mirror, slow down, wait at the line; check both ways, go |
+| 7 | The Fairlands Way roundabout from Lytton Way south, ahead on Lytton Way (51.904189, -0.207028) | A black car coming round from Fairlands Way east, on the right | Interior mirror, no signal; look right, give way; look right again, go |
+| 8 | The Trinity Road roundabout from Lytton Way, right on to Trinity Road (51.907161, -0.208293) | A silver car coming round from Trinity Road, on the right | Mirrors, signal right; look right, give way; look right again, go |
+
+**The mix**: roundabouts (2, 3, 4, 5, 7, 8: left, ahead and right), emerging left (1) and a pedestrian crossing at
+lights (6). **Not on route 4: a mini-roundabout, emerging right, a right turn across oncoming traffic, and the pull-up
+and move-off pair** (routes 1 to 3 have them all). Lytton Way and the roads off it are the new town's grade-separated
+distributors: roundabouts at every junction, no side turnings, nowhere to pull up.
+
+**Known junctions**: 2 of 8 by the checker: the end of Primett Road at Lytton Way (1) and the Trinity Road roundabout
+(8). The Fairlands Way roundabout (2 and 7) is on Lytton Way, the road on all 9 recorded tests.
+
+**Overlap**: 91% of 4.1 km on confirmed or likely roads (Lytton Way 1.47 km, St George's Way 0.63, Fairlands Way 0.52,
+High Street 0.37, Primett Road 0.33, Six Hills Way 0.24, Trinity Road 0.15).
+
+**Different from routes 1 to 3**:
+- **Leaving**: down Primett Road to Lytton Way (route 2 drives it to the Lytton Way roundabout with no challenge; route
+  4's challenge is the end of the road, left).
+- **The Trinity Road roundabout**: route 1's challenge 3 is from Trinity Road; route 4 drives through it from Lytton Way
+  going out and turns right there from Lytton Way coming back.
+- Route 4's alone: the Fairlands Way, St George's Way, Monkswood Way and Six Hills roundabouts, Fairlands Way, St
+  George's Way, Six Hills Way, and Lytton Way south of Trinity Road with its signal crossing.
+
+**Map fix**: twelve short northbound pieces of Lytton Way (dual carriageway) are unnamed on the map, too short for the
+planner to take; `osm-patches.json` names them Lytton Way.
+
+### Checker (route 4)
+
+`node tools/centres/check_route.mjs stevenage-4`: passes (4.1 km, 91% on confirmed or likely roads, 2 of 8 at known
+junctions, spacing met); not on the route: a mini-roundabout, emerging right, a right turn and the pull-up pair, as
+above.
+
+### Drives (route 4)
+
+`ROUTES=stevenage-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (22
+December, 465 s, the fourth run): the rules; the way and every road user clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead. Listed: "Stevenage route 4" on the
+decision routes screen.
