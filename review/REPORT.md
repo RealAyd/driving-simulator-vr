@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-11 routes, 176 rows (one per challenge stage): **OK 153, Minor 18, Wrong 5**. Read-only: no route, scene or engine code was changed.
-11 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 7 are particular to a route.
+12 routes, 192 rows (one per challenge stage): **OK 167, Minor 19, Wrong 6**. Read-only: no route, scene or engine code was changed.
+12 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 7 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -40,8 +40,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-137-144` | dunfermline-vine-1 | yes | 13 | 3 | 0 |
 | `claude/build-rows-137-144` | folkestone-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-137-144` | high-wycombe-1 | yes | 13 | 2 | 1 |
+| `claude/build-rows-137-144` | livingston-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 11 routes | | 153 | 18 | 5 |
+| **Total** | 12 routes | | 167 | 19 | 6 |
 
 ## Every Wrong item
 
@@ -50,6 +51,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **tunbridge-wells-1**, norman-pull-up/approach (src/decision/routes/tunbridgeWellsRoute1.ts:819): Stops 6.7 m past the middle of Beech Street (left), 1.5 m from its mouth to the back of the car: inside HC 243's 10 m. Also 1.8 m from the kerb. The right answer says "clear of the junctions". Needs a place at least 10 m clear, at the kerb.
 - **dorchester-1**, middle-farm-roundabout/approach (src/decision/routes/dorchesterRoute1.ts:376): Gap too big to be marked. The orange car is 63 m off, about 5.1 s from the learner's way when asked (7.9 s as written). EXAMINER-RULES section 4: under 4 s is too small at a roundabout, 4 to 6 s is never marked, yet going is dangerous. Bring the car to under 4 s.
 - **high-wycombe-1**, marlow-pull-up/approach (src/decision/routes/highWycombeRoute1.ts:366): Stops 1.8 m from the kerb (3 lanes of 3.2 m, car 2.1 m left of the middle) while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Pull in to within 45 cm.
+- **livingston-1**, cousland-mini/approach (src/decision/routes/livingstonRoute1.ts:107): Not a right turn. From Grange Road, Cousland Road's far arm is 24 deg off straight on (181 deg round, second exit); the only turn is the arm to the left. "Turn right" and a required right signal are wrong: say second exit or follow the road ahead, no signal (HC 186).
 
 ## Evidence share
 
@@ -66,6 +68,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - dunfermline-vine-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - folkestone-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - high-wycombe-1: 87% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- livingston-1: 83% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
