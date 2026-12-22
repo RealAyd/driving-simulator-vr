@@ -1,0 +1,1 @@
+FAIL rc=1: AssertionError: car traffic-20 at 138.6 s (119.2, 66.9) heading 22 1.4 m/s (learner (creeping past)); the car (123.0, 64.5) heading 219 0.0 m/s: expected 0.22668308534570225 to be greater than 0.25

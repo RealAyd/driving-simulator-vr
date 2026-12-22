@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > st-helens-liverpool-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+st-helens-liverpool-2 with skips: 6 skips, 333 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 123913ms
+   ❯ decision routes: driven (4)
+     × st-helens-liverpool-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 123909ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > st-helens-liverpool-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: car traffic-20 at 138.6 s (119.2, 66.9) heading 22 1.4 m/s (learner (creeping past)); the car (123.0, 64.5) heading 219 0.0 m/s: expected 0.22668308534570225 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:143:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  04:42:57
+   Duration  125.73s (tests 99%, import 1%, transform 1%)
+

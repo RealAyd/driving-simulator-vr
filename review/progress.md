@@ -50,3 +50,5 @@
 - 02:45 update 3 sent to parent: pembroke-dock, pontefract, preston, salisbury. Use review/drive/summary.sh for result lines. Not yet reported: sheffield onwards.
 - 02:56 container restarted; check.sh restarted 3 workers; background wait re-created. Finished but not yet reported to parent: sheffield-1 2/6, sidcup-1 6/6, sidcup-2 5/6, stevenage-1 6/6 (see summary.sh).
 - 03:41 update 4 sent to parent: sheffield, sidcup, st-helens, stevenage, tilbury, tottenham, upton. Not yet reported: warrington onwards (12 routes).
+
+- 04:52Z drive update 5 sent to parent (warrington, west-wickham, wolverhampton, wood-green; 31 reruns all identical). Remaining: worksop-1, worksop-2 + reruns for tottenham-2, upton-1, warrington-2, west-wickham-2, wood-green-1. Then final message with totals + final push.
