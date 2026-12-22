@@ -1,0 +1,38 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > cardiff-llanishen-1: with background traffic (pattern 14)
+cardiff-llanishen-1 pattern 14: closest traffic 0.30 car traffic-25 at 1010.1 s (-92.0, -654.0) heading 350 4.0 m/s (); the car (-89.0, -650.0) heading 168 0.0 m/s; stand 45.0 301.3 s (-440.4, -561.2) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 595034ms
+   ❯ decision routes: driven (4)
+     × cardiff-llanishen-1: with background traffic (pattern 14) 595032ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > cardiff-llanishen-1: with background traffic (pattern 14)
+AssertionError: 490.7 s (-255.7, 859.0) pavement; 490.7 s (-255.6, 859.0) pavement; 490.7 s (-255.5, 858.9) pavement; 490.8 s (-255.5, 858.9) pavement: expected 33 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 33
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  07:43:36
+   Duration  596.89s (tests 100%)
+
