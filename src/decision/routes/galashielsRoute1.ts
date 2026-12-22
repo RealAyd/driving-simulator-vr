@@ -1656,8 +1656,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
       }
      },
      "frame": {
-      "yaw": -60,
-      "pitch": 30,
+      "yaw": -85,
+      "pitch": 40,
       "shift": 4
      },
      "state": "At the end of Glenfield Crescent, at the edge of Glenfield Road West."

@@ -35,6 +35,6 @@ Down Croft Street and Thornbank Street, right up Abbotsford Road, by Braw Lads B
 
 ### Drive
 
-`ROUTES=galashiels-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **4 of 6** before the last fix; not yet driven again in full. **Not listed.**
+`ROUTES=galashiels-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
-Fixed on the way (in the route): the way held 1.5 m, 1.2 m and 0.9 m further left past three splitter bollards (Braw Lads Brae, the A7 and Currie Road), where it ran near the middle of the road.
+Fixed on the way (in the route): the way held 1.5 m, 1.2 m and 0.9 m further left past three splitter bollards (Braw Lads Brae, the A7 and Currie Road), where it ran near the middle of the road; 1.2 m further right past a parked car on Currie Road; the camera at Glenfield Crescent turned so a corner house does not hide the car coming.

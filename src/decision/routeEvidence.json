@@ -1797,5 +1797,14 @@
    "caledon-right",
    "caledon-roundabout"
   ]
+ },
+ "galashiels-1": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "abbotsford-right",
+   "station-brae-roundabout",
+   "gala-water-roundabout"
+  ]
  }
 }
