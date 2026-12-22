@@ -66,7 +66,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 58 | Banbury | 0 | 0 | 8241 | |
 | 59 | Bury (Manchester) | 0 | 0 | 8136 | |
 | 60 | Gateshead | 0 | 0 | 8109 | built: route 1 (`gateshead-1`), drive 6 of 6 |
-| 61 | Chester | 0 | 0 | 8026 | |
+| 61 | Chester | 0 | 0 | 8026 | built: route 1 (`chester-1`), drive 6 of 6 |
 | 62 | Crawley | 0 | 0 | 7869 | |
 | 63 | Doncaster | 0 | 0 | 7865 | |
 | 64 | Edinburgh (Musselburgh) | 0 | 0 | 7800 | |

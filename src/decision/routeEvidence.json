@@ -1732,5 +1732,14 @@
    "dunston-bank-lights",
    "waterside-right"
   ]
+ },
+ "chester-1": {
+  "share": 0.75,
+  "known": 3,
+  "challenges": [
+   "dunkirk-way-lights-left",
+   "dunkirk-roundabout",
+   "chester-gates-lights-right"
+  ]
  }
 }
