@@ -109,7 +109,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 101 | Yeading (London) | 0 | 0 | 6289 | built: route 1 (`yeading-london-1`), drive 6 of 6; 68% counts Willow Tree Lane for its whole length and the roundabout ring by The Parkway (our reading); Willow Tree Lane and Cygnet Way are driven out and back (content/packs/yeading-london/ROUTES.md) |
 | 102 | Blackpool | 0 | 0 | 6271 | built: route 1 (`blackpool-1`), drive 6 of 6; the current site (The Pavilions, Avroe Crescent, since 15 April 2026); ends on Avroe Crescent about 80 m short (content/packs/blackpool/ROUTES.md) |
 | 103 | Newton Abbot | 0 | 0 | 6263 | |
-| 104 | Loughton (London) | 0 | 0 | 6009 | |
+| 104 | Loughton (London) | 0 | 0 | 6009 | unlisted: route 1 built (`loughton-london-1`), drive 5 of 6: in traffic pattern 4 a background car off Barrington Green stands in the quiet circle of the Chigwell Lane lights as the car waits to turn right (content/packs/loughton-london/ROUTES.md) |
 | 105 | Camborne | 0 | 0 | 5967 | |
 | 106 | Dundee | 0 | 0 | 5851 | |
 | 107 | Scunthorpe | 0 | 0 | 5837 | built: route 1 (`scunthorpe-1`), drive 6 of 6 (evidence weak: 57% on traced roads, one source); ends on the centre's road, 80 m in from Warren Road (content/packs/scunthorpe/ROUTES.md) |
