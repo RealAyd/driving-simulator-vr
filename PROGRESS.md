@@ -1,5 +1,10 @@
 # Engine fault: the car and background traffic between challenges
 
+> **Every drive result below up to 4584e22f was with the wrong parked cars.** The app uses its "traffic" car set
+> (`useVehicleSet('traffic')`, `src/app/main.ts`); the drives did not set it, so the parked cars stood elsewhere. Fixed in
+> `tests/unit/decisionDrive.ts` (from 5329ad8e on claude/release-corrections-1). The causes and fixes stand (each has a
+> unit test), but no route counts as passing until it is driven again. First: Paisley 1 and the nine regressions.
+
 Branch `claude/engine-traffic-between-challenges`. Results so far (updated as checks finish).
 
 ## Causes (all in `src/actors/traffic.ts`, the traffic's side of the yielding)
