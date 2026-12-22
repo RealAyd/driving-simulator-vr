@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-45 routes, 718 rows (one per challenge stage): **OK 620, Minor 72, Wrong 26**. Read-only: no route, scene or engine code was changed.
-45 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
+46 routes, 734 rows (one per challenge stage): **OK 634, Minor 73, Wrong 27**. Read-only: no route, scene or engine code was changed.
+46 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -75,7 +75,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-92-99` | southall-london-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-92-99` | stoke-on-trent-cobridge-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-92-99` | blyth-1 | no | 14 | 1 | 1 |
-| **Total** | 45 routes | | 620 | 72 | 26 |
+| `claude/build-rows-92-99` | oxford-cowley-1 | no | 14 | 1 | 1 |
+| **Total** | 46 routes | | 634 | 73 | 27 |
 
 ## Every Wrong item
 
@@ -105,6 +106,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **southall-london-1**, allenby-pull-up/approach (src/decision/routes/southallLondonRoute1.ts:60): Stops 10.1 m short of the middle of Braund Avenue (right), 5 m from the front of the car to its mouth: inside HC 243's 10 m.
 - **stoke-on-trent-cobridge-1**, elder-pull-up/approach (src/decision/routes/stokeOnTrentCobridgeRoute1.ts:59): Stops 11.4 m past the middle of Elm Street (right), 6 m from its mouth to the back of the car: inside HC 243's 10 m.
 - **blyth-1**, union-left/approach (src/decision/routes/blythRoute1.ts:403): The black car is not a conflict: its path turns off Union Street into Princess Louise Road, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Union Street.
+- **oxford-cowley-1**, slade-mini/approach (src/decision/routes/oxfordCowleyRoute1.ts:124): The blue car is not a conflict: it comes from Horspath Driftway and leaves by Hollow Way behind the learner, so it never crosses in front (nearest about 3 m). Going is marked dangerous. It should go round past the learner.
 
 ## Evidence share
 
