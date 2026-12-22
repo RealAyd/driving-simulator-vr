@@ -156,7 +156,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 148 | Heysham | 0 | 0 | 3735 | built: route 1 (`heysham-1`), drive 6 of 6 |
 | 149 | Merthyr Tydfil | 0 | 0 | 3703 | built: route 1 (`merthyr-tydfil-1`), drive 6 of 6 |
 | 150 | Carlisle | 0 | 0 | 3684 | built: route 1 (`carlisle-1`), drive 6 of 6; evidence weak (52% on traced roads) |
-| 151 | Barnstaple | 0 | 0 | 3583 | |
+| 151 | Barnstaple | 0 | 0 | 3583 | built: route 1 (`barnstaple-1`), drive 6 of 6 |
 | 152 | Ludlow | 0 | 0 | 3529 | built: route 1 (`ludlow-1`), drive 6 of 6 |
 | 153 | Ashford (Kent) | 0 | 0 | 3504 | |
 | 154 | Hinckley | 0 | 0 | 3465 | |

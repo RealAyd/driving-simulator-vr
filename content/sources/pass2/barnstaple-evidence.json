@@ -1,0 +1,196 @@
+{
+ "centre": "Barnstaple",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.08502,
+  "lon": -4.08258
+ },
+ "address_checked": "2026-12-22",
+ "address": "Unit 1A, Benning Court (off Riverside Road), Pottington Industrial Estate, Barnstaple EX31 1AB",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives Unit 1A, Benning Court, off Riverside Road, EX31 1AB; the map has Benning Court there, by DVSA's position. The older route lists found on other pages leave from Portmarsh Lane (an old site) and are not used.",
+ "searches": [
+  "routepov.com/centres/barnstaple (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/barnstaple-driving-test-routes.html",
+   "why": "An older route list that leaves from Portmarsh Lane, not the current site. No road counted from it."
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Devon/Barnstaple",
+   "why": "An older route list that leaves from Portmarsh Lane, not the current site. No road counted from it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/barnstaple",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Barnstaple Western Bypass",
+    "Benning Court",
+    "Pilland Way",
+    "Riverside Road",
+    "Upcott Avenue",
+    "Pilton Causeway",
+    "Ashleigh Road",
+    "Braunton Road"
+   ],
+   "note": "10 GPS traces of real tests, all starting and finishing at the centre. The page lists its eight most used roads: Barnstaple Western Bypass, Benning Court, Pilland Way, Riverside Road and Upcott Avenue 10 of 10, Pilton Causeway 9, Ashleigh Road and Braunton Road 7."
+  }
+ ],
+ "places": [
+  {
+   "name": "Barnstaple Western Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 51.08471,
+    "lon": -4.073995
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Benning Court",
+   "kind": "road",
+   "map": {
+    "lat": 51.085302,
+    "lon": -4.083085
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Pilland Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.085407,
+    "lon": -4.077932
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Riverside Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.084974,
+    "lon": -4.080636
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Upcott Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.086568,
+    "lon": -4.081865
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Pilton Causeway",
+   "kind": "road",
+   "map": {
+    "lat": 51.083132,
+    "lon": -4.061592
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Braunton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.088259,
+    "lon": -4.080428
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Benning Court at Riverside Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.085649,
+    "lon": -4.082966
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Western Bypass and Braunton Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.085667,
+    "lon": -4.073428
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet at the lights."
+  },
+  {
+   "name": "Rolle Street roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.082716,
+    "lon": -4.061882
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the traced Pilton Causeway starts here."
+  },
+  {
+   "name": "Pilland Way at Riverside Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.084463,
+    "lon": -4.078762
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Ashleigh Road"
+ ],
+ "summary": "7 likely roads, none confirmed (Ashleigh Road is not on the map in this area by that name); 4 likely junctions. One source."
+}

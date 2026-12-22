@@ -1770,6 +1770,18 @@
    "centre-turn"
   ]
  },
+ "barnstaple-1": {
+  "share": 0.8,
+  "known": 6,
+  "challenges": [
+   "riverside-right",
+   "riverside-pull-up",
+   "riverside-move-off",
+   "bypass-lights",
+   "rolle-roundabout",
+   "pilland-right"
+  ]
+ },
  "carlisle-1": {
   "share": 0.52,
   "known": 2,

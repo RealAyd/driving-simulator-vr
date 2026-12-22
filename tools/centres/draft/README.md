@@ -20,7 +20,8 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
    Bollard check: the car's box along the planned line against fixed things (`HIT`, and `near` under 0.25 m) and off the carriageway. Do this before placing challenges; a hit on a splitter island means another way round.
 6. `node tools/centres/draft/gen.mjs <spec.json> [--dry]`
    Route generator. Writes `src/decision/routes/<camel>Route<N>.ts` and `...Paths.ts` and `<spec>.out.json` (table rows, marks, ahead keys). `--dry` only prints the gaps between challenges and warnings. The challenge templates are in `templates.mjs`.
-7. `node tools/centres/draft/drive.mjs <route-id> [traffic 0|1] [seed|-] [skip]`
+7. `node tools/centres/draft/drive.mjs <route-id> [traffic 0|30] [seed|-] [skip]`
+   `traffic` is the number of background road users: the test uses 30, with seeds 4 and 14 (and 4 with skip).
    One headless drive with every check of `tests/unit/decisionDrive.centre.test.ts`, each failure on its own line. Quicker than the test for finding what is wrong; the test's 6 of 6 is still the rule for listing.
 8. `python3 tools/centres/draft/wire.py <slug> <Name> <CONST> <camel> <colour> <listed 0|1> <spec.out.json> [label]`
    Adds the route to `index.ts`, its ahead keys to `decision.test.ts` and, when listed, the button and the centre name.
