@@ -52,4 +52,5 @@ Beachborough Road lights (5); Shorncliffe Road at Earls Avenue (8).
 Fixed on the way: the car's line moved 0.6 m at the entry to the first roundabout, where a wheel touched the pavement;
 the roundabouts' quiet circles drawn inside the ring; at the Beachborough Road lights the decision is taken a little
 nearer the line and the quiet circle is smaller (in traffic pattern 14 a car just ahead, turning left as well, was
-still in the junction).
+still in the junction). The camera at the give way lines is turned further right than on earlier routes, so the car
+waited for is in the picture.

@@ -1061,7 +1061,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1071,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1722,6 +1722,94 @@
   "challenges": [
    "cheetham-hill-lights",
    "waterloo-pedestrian"
+  ]
+ },
+ "dorchester-1": {
+  "share": 0.74,
+  "known": 5,
+  "challenges": [
+   "peverell-roundabout",
+   "bridport-crossing",
+   "windsor-right",
+   "bridport-right",
+   "middle-farm-roundabout"
+  ]
+ },
+ "boston-1": {
+  "share": 0.91,
+  "known": 5,
+  "challenges": [
+   "spalding-left",
+   "liquorpond-roundabout",
+   "queen-street-lights",
+   "london-road-roundabout",
+   "spalding-crossing"
+  ]
+ },
+ "livingston-1": {
+  "share": 0.83,
+  "known": 5,
+  "challenges": [
+   "cousland-mini",
+   "cousland-crossing",
+   "houstoun-west-roundabout",
+   "houstoun-east-roundabout",
+   "grange-lights"
+  ]
+ },
+ "dunfermline-vine-1": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "scotland-mini",
+   "old-kirk-mini",
+   "appin-mini",
+   "halbeath-crossing",
+   "halbeath-lights"
+  ]
+ },
+ "folkestone-1": {
+  "share": 0.96,
+  "known": 6,
+  "challenges": [
+   "bouverie-left",
+   "castle-hill-south-roundabout",
+   "castle-hill-north-roundabout",
+   "cheriton-crossing",
+   "beachborough-lights",
+   "earls-right"
+  ]
+ },
+ "stirling-1": {
+  "share": 0.88,
+  "known": 5,
+  "challenges": [
+   "clifford-mini",
+   "randolph-crossing",
+   "st-ninians-roundabout",
+   "craigs-roundabout",
+   "st-ninians-lights"
+  ]
+ },
+ "wrexham-1": {
+  "share": 0.88,
+  "known": 4,
+  "challenges": [
+   "croesnewydd-roundabout",
+   "croesnewydd-crossing",
+   "centenary-lights",
+   "croesnewydd-right"
+  ]
+ },
+ "high-wycombe-1": {
+  "share": 0.87,
+  "known": 5,
+  "challenges": [
+   "crest-road-lights",
+   "holmers-farm-roundabout",
+   "cressex-lights",
+   "marlow-mini",
+   "marlow-hill-lights"
   ]
  }
 }

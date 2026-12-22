@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'clifford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1.4,164.0)},when:{actor:'clifford-mini-car',at:p(-18.5,212.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'clifford-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1.4,164.0)},when:{actor:'clifford-mini-car',at:p(-18.5,212.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'randolph-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-67.3,491.4)},lights:'red',panel:'right',when:{actor:'randolph-crossing-pedestrian',at:p(-65.6,533.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Randolph Terrace, the crossing just ahead.'}},
-  'st-ninians-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(103.5,1137.4)},when:{actor:'st-ninians-roundabout-car',at:p(111.3,1165.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'st-ninians-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(103.5,1137.4)},when:{actor:'st-ninians-roundabout-car',at:p(111.3,1165.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'burghmuir-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(316.0,674.8)},lights:'red',panel:'right',when:{actor:'burghmuir-crossing-pedestrian',at:p(342.1,641.6)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Burghmuir Road, the crossing just ahead.'}},
-  'craigs-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(420.9,-502.1)},when:{actor:'craigs-roundabout-car',at:p(448.0,-502.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'craigs-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(420.9,-502.1)},when:{actor:'craigs-roundabout-car',at:p(448.0,-502.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'st-ninians-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(153.0,-507.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Wellgreen Road. They are red.'}}

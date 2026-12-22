@@ -28,17 +28,17 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'scotland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-190.4,74.8)},when:{actor:'scotland-mini-car',at:p(-238.4,92.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'scotland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-190.4,74.8)},when:{actor:'scotland-mini-car',at:p(-238.4,92.0)},frame:{yaw:-20,pitch:32,shift:-3},
     state:'At the give way line of the mini-roundabout.'}},
-  'old-kirk-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-461.0,191.2)},when:{actor:'old-kirk-mini-car',at:p(-512.1,198.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'old-kirk-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-461.0,191.2)},when:{actor:'old-kirk-mini-car',at:p(-512.1,198.0)},frame:{yaw:-20,pitch:32,shift:-3},
     state:'At the give way line of the mini-roundabout.'}},
-  'appin-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1133.2,190.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'appin-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1162.2,220.5)},when:{actor:'appin-mini-car',at:p(-1133.2,190.7)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'halbeath-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-577.0,-83.7)},lights:'red',panel:'right',when:{actor:'halbeath-crossing-pedestrian',at:p(-540.3,-104.7)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Halbeath Road, the crossing just ahead.'}},
   'halbeath-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(194.3,-261.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Halbeath Road. They are red.'}},
-  'garvock-bank-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(240.2,6.2)},when:{actor:'garvock-bank-right-car',at:p(182.6,20.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'garvock-bank-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(240.2,6.2)},when:{actor:'garvock-bank-right-car',at:p(182.6,20.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Halbeath Drive, at the edge of Garvock Bank.'}}
 };
 

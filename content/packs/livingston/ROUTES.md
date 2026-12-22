@@ -51,4 +51,5 @@ Road and Grange Road lights (8).
 
 Fixed on the way: the roundabouts' quiet circles drawn inside the ring, clear of the entry lines (a car waiting at one
 counted as in the junction in hand); the car's line moved 0.6 m at the turn into the centre, where a wheel touched the
-pavement.
+pavement. The camera at the give way lines is turned further right than on earlier routes, so the car waited for is in
+the picture.

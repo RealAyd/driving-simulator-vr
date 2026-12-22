@@ -49,4 +49,5 @@ loop turns right all the way round.
 
 Fixed on the way: the car's line moved 0.6 m away from the outer kerb leaving the Croesnewydd Road roundabout, where a
 wheel touched the pavement (1 m touched the splitter bollard); a quiet circle where Llys David Lord meets Villiers
-Street (with Skip ahead, a car waiting there touched the car turning).
+Street (with Skip ahead, a car waiting there touched the car turning). The camera at the give way lines is turned
+further right than on earlier routes, so the car waited for is in the picture.

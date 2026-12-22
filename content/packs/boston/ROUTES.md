@@ -22,7 +22,7 @@ at the A16 roundabout and back up Spalding Road to Redstone Road.
 | 1 | Emerging, left turn: The end of Redstone Road, left on to Spalding Road | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go | 52.96783, -0.02867 |
 | 2 | Roundabout, turn left (first exit): Spalding Road at the Liquorpond Street roundabout, left on to Liquorpond Street | A blue car coming round from the right | Mirrors, signal left; look right, give way; look right again, go | 52.97393, -0.02787 |
 | 3 | Traffic lights, ahead: Liquorpond Street, the George Street and Queen Street lights, ahead | Red lights, then green | Interior mirror, slow and stop at the line; look right and left, go | 52.97471, -0.02916 |
-| 4 | Zebra crossing: Market Place, the zebra crossing | A pedestrian on the zebra | Interior mirror, slow and stop; look both ways, go | 52.97742, -0.02395 |
+| 4 | Zebra crossing: Market Place, the zebra crossing | A pedestrian on the zebra | Interior mirror, slow and stop; look both ways, go | 52.97741, -0.02376 |
 | 5 | Pulling up on the left: London Road, on the straight | A cyclist behind | Mirrors, place, signal left; Park, cancel the signal | 52.97084, -0.02580 |
 | 6 | Moving off: London Road, from the kerb | The cyclist coming past | All-round checks, wait; again, go | 52.97064, -0.02596 |
 | 7 | Roundabout, turn right (third exit): London Road at the A16 roundabout, right on to Spalding Road | A black car coming round from the right | Mirrors, signal right; look right, give way; look right again, go | 52.96567, -0.02717 |
@@ -54,4 +54,7 @@ Spalding Road signal crossing (8).
 `ROUTES=boston-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
 Fixed on the way: the pull-up moved 75 m back along London Road, clear of a parked car the car swung out for; the
-zebra stop moved back so the car stands clear of the person crossing.
+zebra stop moved back so the car stands clear of the person crossing. After looking at every paused picture in the
+app: the zebra decision is taken 20 m from the crossing rather than 33 m, since a bend hid it, and the roundabouts'
+quiet circles were drawn inside the ring. The camera at the give way lines is turned further right than on earlier
+routes, so the car waited for is in the picture.

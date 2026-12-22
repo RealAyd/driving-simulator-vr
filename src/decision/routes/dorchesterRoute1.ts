@@ -28,17 +28,17 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'peverell-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(25.6,85.8)},when:{actor:'peverell-roundabout-car',at:p(0.8,99.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'peverell-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(25.6,85.8)},when:{actor:'peverell-roundabout-car',at:p(0.8,99.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'bridport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(976.4,86.3)},lights:'red',panel:'right',when:{actor:'bridport-crossing-pedestrian',at:p(1017.9,83.4)},frame:{yaw:0,pitch:44,shift:4},
+  'bridport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(977.4,86.7)},lights:'red',panel:'right',when:{actor:'bridport-crossing-pedestrian',at:p(1017.9,83.4)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Bridport Road, the crossing just ahead.'}},
   'windsor-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(1372.5,108.1)},when:{actor:'windsor-right-car',at:p(1422.6,125.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Damers Road to turn right into Windsor Road.'}},
-  'bridport-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1455.7,-2.5)},when:{actor:'bridport-right-car',at:p(1512.8,-25.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bridport-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1455.7,-2.5)},when:{actor:'bridport-right-car',at:p(1512.8,-25.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Gloucester Road, at the edge of Bridport Road.'}},
-  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1027.6,-33.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'whitfield-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1037.9,-0.4)},when:{actor:'whitfield-left-car',at:p(1027.6,-33.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Wessex Road, at the edge of Whitfield Road.'}},
-  'middle-farm-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(871.2,99.7)},when:{actor:'middle-farm-roundabout-car',at:p(841.2,44.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'middle-farm-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(871.2,99.7)},when:{actor:'middle-farm-roundabout-car',at:p(841.2,44.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -73,7 +73,7 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(14.6,54.8)},frame:{yaw:0,pitch:22},state:'On Peverell Avenue West, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(25.6,85.8)},when:{actor:'peverell-roundabout-car',at:p(0.8,99.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(25.6,85.8)},when:{actor:'peverell-roundabout-car',at:p(61.8,103.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(25.6,85.8)},when:{actor:'peverell-roundabout-car',at:p(45.3,100.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -127,15 +127,15 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Bridport Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(948.7,77.3),
-      starts:[{actor:'bridport-crossing-pedestrian',at:p(948.7,77.3),delay:0}],
+      instructAt:p(949.7,77.0),
+      starts:[{actor:'bridport-crossing-pedestrian',at:p(949.7,77.0),delay:0}],
       lights:p(1015.5,85.6),
       endAt:p(1052.1,81.8),
       quiet:[{x:1018,z:87,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(976.4,86.3)},lights:'red',frame:{yaw:0,pitch:24},state:'On Bridport Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(1009.0,85.9)},lights:'red',when:{actor:'bridport-crossing-pedestrian',at:p(1018.2,85.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(1009.0,85.9)},lights:'red',when:{actor:'bridport-crossing-pedestrian',at:p(1018.7,90.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(977.4,86.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On Bridport Road, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(1010.1,85.8)},lights:'red',when:{actor:'bridport-crossing-pedestrian',at:p(1018.2,85.8)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(1010.1,85.8)},lights:'red',when:{actor:'bridport-crossing-pedestrian',at:p(1018.7,90.5)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
       stages:[
         {
@@ -385,7 +385,7 @@ export const DORCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(904.1,98.1)},frame:{yaw:0,pitch:22},state:'On Bridport Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(871.2,99.7)},when:{actor:'middle-farm-roundabout-car',at:p(841.2,44.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(871.2,99.7)},when:{actor:'middle-farm-roundabout-car',at:p(859.1,106.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(871.2,99.7)},when:{actor:'middle-farm-roundabout-car',at:p(857.9,107.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'croesnewydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(168.3,-39.4)},when:{actor:'croesnewydd-roundabout-car',at:p(191.0,-22.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'croesnewydd-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(168.3,-39.4)},when:{actor:'croesnewydd-roundabout-car',at:p(191.0,-22.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'croesnewydd-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(604.9,228.8)},lights:'red',panel:'right',when:{actor:'croesnewydd-crossing-pedestrian',at:p(644.8,242.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Croesnewydd Road, the crossing just ahead.'}},
-  'bradley-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(925.8,544.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bradley-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(932.9,489.4)},when:{actor:'bradley-right-car',at:p(925.8,544.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Villiers Street, at the edge of Bradley Road.'}},
   'centenary-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(551.3,624.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ruthin Road. They are red.'}},

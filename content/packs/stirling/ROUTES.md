@@ -52,4 +52,5 @@ roundabout (no challenge there).
 
 `ROUTES=stirling-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
-Nothing had to be moved after the first drive.
+No position had to be moved after the first drive. The camera at the give way lines is turned further right than on
+earlier routes, so the car waited for is in the picture.

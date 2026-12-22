@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'bouverie-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-36.2,124.9)},when:{actor:'bouverie-left-car',at:p(-69.8,134.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bouverie-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-36.2,124.9)},when:{actor:'bouverie-left-car',at:p(-69.8,134.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Trinity Road, at the edge of Bouverie Road West.'}},
-  'castle-hill-south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(264.4,108.7)},when:{actor:'castle-hill-south-roundabout-car',at:p(283.1,130.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'castle-hill-south-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(264.4,108.7)},when:{actor:'castle-hill-south-roundabout-car',at:p(283.1,130.7)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'castle-hill-north-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,-213.7)},when:{actor:'castle-hill-north-roundabout-car',at:p(192.0,-227.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'castle-hill-north-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,-213.7)},when:{actor:'castle-hill-north-roundabout-car',at:p(192.0,-227.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'cheriton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-440.7,-634.6)},lights:'red',panel:'right',when:{actor:'cheriton-crossing-pedestrian',at:p(-480.9,-647.9)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Cheriton Road, the crossing just ahead.'}},

@@ -53,4 +53,5 @@ Marlow Hill lights (8).
 `ROUTES=high-wycombe-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
 Fixed on the way: the last challenge moved from the School Close lights to the Marlow Hill lights before them (88 m
-apart, the first set changed to red under the car as the second was held for the challenge).
+apart, the first set changed to red under the car as the second was held for the challenge). The camera at the give
+way lines is turned further right than on earlier routes, so the car waited for is in the picture.

@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'spalding-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(104.3,276.5)},when:{actor:'spalding-left-car',at:p(119.7,309.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'spalding-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(104.3,276.5)},when:{actor:'spalding-left-car',at:p(119.7,309.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Redstone Road, at the edge of Spalding Road.'}},
-  'liquorpond-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-403.3)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'liquorpond-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-403.3)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'queen-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(71.6,-490.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Liquorpond Street. They are red.'}},
-  'market-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(421.0,-791.5)},panel:'right',when:{actor:'market-zebra-pedestrian',at:p(455.1,-771.5)},frame:{yaw:0,pitch:44,shift:4},
+  'market-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(433.8,-790.6)},panel:'right',when:{actor:'market-zebra-pedestrian',at:p(455.1,-771.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Market Place, the crossing just ahead.'}},
-  'london-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.0,516.9)},when:{actor:'london-road-roundabout-car',at:p(188.7,493.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'london-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.0,516.9)},when:{actor:'london-road-roundabout-car',at:p(188.7,493.6)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'spalding-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(159.6,424.0)},lights:'red',panel:'right',when:{actor:'spalding-crossing-pedestrian',at:p(141.7,385.3)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Spalding Road, the crossing just ahead.'}}
@@ -132,7 +132,7 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(73.8,-218.6),
       starts:[{actor:'liquorpond-roundabout-car',at:p(73.8,-218.6),delay:0}],
       endAt:p(151.5,-433.6),
-      quiet:[{x:175,z:-413,radius:26},{x:189,z:-408,radius:14}],
+      quiet:[{x:175,z:-413,radius:13},{x:210,z:-421,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(144.4,-373.4)},frame:{yaw:0,pitch:22},state:'On Spalding Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(158.0,-403.3)},when:{actor:'liquorpond-roundabout-car',at:p(183.9,-405.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -251,12 +251,12 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Zebra crossing',
       where:'Market Place, the zebra crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(401.0,-769.9),
-      starts:[{actor:'market-zebra-pedestrian',at:p(401.0,-769.9),delay:0}],
+      instructAt:p(408.4,-780.6),
+      starts:[{actor:'market-zebra-pedestrian',at:p(408.4,-780.6),delay:0}],
       endAt:p(471.8,-741.7),
       quiet:[{x:454,z:-771,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(421.0,-791.5)},frame:{yaw:0,pitch:24},state:'On Market Place, the crossing ahead.'},
+        approach:{pause:{kind:'moving',at:p(433.8,-790.6)},frame:{yaw:0,pitch:24},state:'On Market Place, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(448.8,-778.4)},when:{actor:'market-zebra-pedestrian',at:p(454.4,-771.1)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(448.8,-778.4)},when:{actor:'market-zebra-pedestrian',at:p(451.8,-769.6)},frame:{yaw:0,pitch:30},state:'Still at the crossing.'}
       },
@@ -421,7 +421,7 @@ export const BOSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(281.9,364.4),
       starts:[{actor:'london-road-roundabout-car',at:p(281.9,364.4),delay:0}],
       endAt:p(175.4,489.1),
-      quiet:[{x:185,z:522,radius:30},{x:186,z:488,radius:14}],
+      quiet:[{x:185,z:522,radius:19},{x:182,z:481,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(231.6,497.7)},frame:{yaw:0,pitch:22},state:'On London Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(205.0,516.9)},when:{actor:'london-road-roundabout-car',at:p(188.7,493.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'cousland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-59.5,607.9)},when:{actor:'cousland-mini-car',at:p(-96.6,642.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'cousland-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-59.5,607.9)},when:{actor:'cousland-mini-car',at:p(-96.6,642.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'cousland-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-121.5,674.9)},lights:'red',panel:'right',when:{actor:'cousland-crossing-pedestrian',at:p(-149.5,706.5)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Cousland Road, the crossing just ahead.'}},
-  'houstoun-west-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-975.8,169.1)},when:{actor:'houstoun-west-roundabout-car',at:p(-976.0,141.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'houstoun-west-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-975.8,169.1)},when:{actor:'houstoun-west-roundabout-car',at:p(-976.0,141.6)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'houstoun-east-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-781.2,-13.8)},when:{actor:'houstoun-east-roundabout-car',at:p(-753.3,-12.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'houstoun-east-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-781.2,-13.8)},when:{actor:'houstoun-east-roundabout-car',at:p(-753.3,-12.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'grange-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-290.6,-298.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Houstoun Road. They are red.'}}

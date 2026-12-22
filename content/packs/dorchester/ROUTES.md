@@ -21,7 +21,7 @@ along Peverell Avenue East and West to the centre.
 | # | Challenge | Road users | Right answer | Where |
 |---|---|---|---|---|
 | 1 | Roundabout, turn left (first exit): Peverell Avenue West at the Bridport Road roundabout, left on to Bridport Road | A white car coming round from the right | Mirrors, signal left; look right, give way; look right again, go | 50.71238, -2.47094 |
-| 2 | Pedestrian crossing: Bridport Road, the signal crossing | Red lights, a pedestrian crossing | Interior mirror, slow and stop; look both ways, go | 50.71237, -2.45745 |
+| 2 | Pedestrian crossing: Bridport Road, the signal crossing | Red lights, a pedestrian crossing | Interior mirror, slow and stop; look both ways, go | 50.71237, -2.45743 |
 | 3 | Right turn across oncoming traffic: Damers Road, right into Windsor Road | A blue car coming towards the car | Mirrors, signal right; wait; check the side road, go | 50.71218, -2.45183 |
 | 4 | Emerging, right turn: The end of Gloucester Road, right on to Bridport Road | A black car from the right | Mirrors, signal right; look right, give way; look right and left, go | 50.71317, -2.45065 |
 | 5 | Emerging, left turn: The end of Wessex Road, left on to Whitfield Road | A green car from the right | Mirrors, signal left; look right, give way; look right and left, go | 50.71315, -2.45658 |
@@ -53,5 +53,8 @@ Peverell Avenue East (6).
 `ROUTES=dorchester-1 npx vitest run tests/unit/decisionDrive.centre.test.ts`: **6 of 6**. **Listed.**
 
 Fixed on the way: a quiet circle where Marie Road meets Damers Road opposite Gloucester Road (both traffic patterns
-had a car waiting there touch the car turning right); the crossing stop moved back so the car stands where the lights
-hold it.
+had a car waiting there touch the car turning right). The camera at the give way lines is turned further right than on
+earlier routes, so the car waited for is in the picture. **Timing matters here:** the first committed version, with
+the crossing stop and two roundabout clear points 1 to 17 m elsewhere, failed traffic pattern 4 (a car came within
+0.09 m at the loop round the Buttermarket on Bridport Road). The present positions pass all six, but nothing keeps
+that loop clear of traffic, so run all six again after any change to this route.
