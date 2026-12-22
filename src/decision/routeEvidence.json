@@ -1753,5 +1753,16 @@
    "parsonage-mini",
    "kenyon-emerge"
   ]
+ },
+ "luton-1": {
+  "share": 0.82,
+  "known": 5,
+  "challenges": [
+   "stuart-place-emerge",
+   "dumfries-emerge",
+   "castle-lights",
+   "castle-roundabout",
+   "adelaide-right"
+  ]
  }
 }
