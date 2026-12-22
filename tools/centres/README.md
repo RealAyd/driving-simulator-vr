@@ -22,7 +22,8 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
 
 4. **Rules.** `node tools/centres/check_route.mjs <slug>-1`: length, the share on confirmed and likely roads,
    each challenge's kind and the known junction it is at, spacing, and the mix, against
-   `content/sources/pass2/<slug>-evidence.json`. Exits 1 when a rule is not met; a rule the area cannot meet is
+   `content/sources/pass2/<slug>-evidence.json`. Eight challenges, or seven for the routes the owner has allowed
+   (named in `challengeCount.mjs`). Exits 1 when a rule is not met; a rule the area cannot meet is
    explained in `ROUTES.md`.
 
 5. **Drives.** `CENTRE=<slug> npx vitest run tests/unit/decisionDrive.centre.test.ts`: the authoring rules, and each

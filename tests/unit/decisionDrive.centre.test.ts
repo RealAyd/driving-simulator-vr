@@ -7,6 +7,7 @@ import {withPassedTraffic} from '../../src/decision/passing';
 import type {DecisionRoute} from '../../src/decision/route';
 import {BACK_TO_CENTRE,JAM_AFTER,TO_NEXT} from '../../src/decision/runner';
 import {drive,loadScene,segDistance} from './decisionDrive';
+import {challengesFor} from '../../tools/centres/challengeCount.mjs';
 
 /**
  * Any centre's decision routes, checked and driven headless as the pilots were: the authoring rules, the planned way
@@ -41,8 +42,9 @@ const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
 (ROUTES.length?describe:describe.skip)(`decision routes${centre?` for ${centre}`:''}: as authored`,()=>{
   for(const route of ROUTES){
     // (Eight a route; Brentwood 1, the roundabouts pilot, has twelve: every roundabout it drives through is tested.)
-    const count=route.id==='brentwood-1'?12:8;
-    it(`${route.id}: ${count===8?'eight':'twelve'} challenges, the decision rules every route keeps`,()=>{
+    // (Seven for the few routes named in tools/centres/challengeCount.mjs.)
+    const count=route.id==='brentwood-1'?12:challengesFor(route.id);
+    it(`${route.id}: ${count===7?'seven':count===8?'eight':'twelve'} challenges, the decision rules every route keeps`,()=>{
       expect(route.challenges).toHaveLength(count);
       expect(new Set(route.challenges.map(c=>c.id)).size).toBe(count);
       for(const c of route.challenges){
