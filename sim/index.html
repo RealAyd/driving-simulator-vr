@@ -292,7 +292,7 @@ html[data-theme="light"] .board-join button{color:#fff}
 #screen-account[data-mode=paywall] .not-paywall{display:none}
 #screen-account:not([data-mode=paywall]) .only-paywall{display:none}
 /* Inside the Practical app: nothing sold or priced, no link or sign-in to Practical, no VR offered. */
-html.in-app :is(#view-passes,#offer-banner,#pack-list,#pack-scope,#practical-box,.other-app,#xr-button,#viewer-details,#vr-prompt,#ways-home,#ways-paywall,.invite-box,.legal-links a[href$="refunds.html"]){display:none!important}
+html.in-app :is(#view-passes,#offer-banner,#pack-list,#pay-reviews,#pack-scope,#practical-box,.other-app,#xr-button,#viewer-details,#vr-prompt,#ways-home,#ways-paywall,.invite-box,.legal-links a[href$="refunds.html"]){display:none!important}
 html:not(.in-app) .inapp-only{display:none}
 .ways{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
 .ways li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start;text-align:left}
@@ -818,6 +818,11 @@ html[data-theme="light"] .free-badge{color:#15803d}
 .review b{display:block;font-size:16px;color:var(--ink)}
 .review p{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink);opacity:.88}
 .review figcaption{font-size:13px;font-weight:600;color:var(--soft)}
+/* On the paywall, under the passes: one short review at a time, all the same height. */
+.pay-reviews{margin:14px 0 0}.pay-reviews .reviews-source{margin:0 0 6px}
+.pay-reviews .review-list{grid-auto-columns:min(88%,320px);align-items:stretch;gap:10px}
+.pay-reviews .review{gap:6px;padding:12px 14px;border-radius:14px}
+.pay-reviews .stars{font-size:14px}.pay-reviews .review p{margin:0;font-size:14px;line-height:1.4}.pay-reviews figcaption{margin-top:auto}
 /* The Driving Practice app (step-by-step scenarios), for those who prefer it. */
 .pack-scope{margin:12px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);font-size:14.5px;line-height:1.45;color:var(--ink)}.pack-scope a{color:inherit;font-weight:700}
 .other-app{margin:16px 0 0;padding:18px;border-radius:18px;border:1px solid var(--accent);background:var(--accent-soft)}
@@ -1335,6 +1340,15 @@ start();
       </ul></div>
       <p id="pack-scope" class="pack-scope">These passes are for this simulator only. They do not open the Driving Practice mobile app. For full access to the app and the simulator, <a href="https://app.drivingpractice.live/get-premium" target="_blank" rel="noopener">get Premium in the Practical app</a>.</p>
       <div id="pack-list" class="pack-list"></div>
+      <section id="pay-reviews" class="reviews pay-reviews only-paywall" aria-label="Reviews of the Driving Practice app">
+        <p class="reviews-source">Reviews of the Driving Practice app</p>
+        <div class="review-list" tabindex="0" aria-label="Reviews (scroll sideways)">
+          <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>“The simulator was particularly impressive – a really cool feature that made the experience both engaging and practical.”</p></blockquote><figcaption>Shireen.F · 6 December</figcaption></figure>
+          <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>“The mock tests are incredibly helpful and the routes and 3D driving features make practicing and building confidence so much easier.”</p></blockquote><figcaption>TamsDrake · 14 December</figcaption></figure>
+          <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>“The web simulator link is a really useful addition for practising hazard awareness and decision-making interactively…”</p></blockquote><figcaption>Ore.Ade · 12 December</figcaption></figure>
+          <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><p>“Very good app to use for learning driving”</p></blockquote><figcaption>Emmanuel2027 · 15 October</figcaption></figure>
+        </div>
+      </section>
       <div class="invite-box">
         <b>Invite a friend: you both get 2 free drives</b>
         <div class="invite-row"><input id="invite-link" type="text" readonly aria-label="Your invite link"><button id="invite-share" type="button">Share</button></div>

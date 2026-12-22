@@ -2679,11 +2679,10 @@ export async function boot():Promise<void>{
   byId('view-passes').addEventListener('click',()=>paidAccess.viewPasses());
   byId('invite-home').addEventListener('click',()=>paidAccess.invite());
   byId('offer-banner').addEventListener('click',()=>paidAccess.viewPasses());
-  // The reviews: one after another every 5 s, round again after the last; a touch, a hover or a scroll of their own
+  // The reviews (home and the paywall): one after another every 5 s, round again after the last; a touch, a hover or a scroll of their own
   // pauses it for a while (not while the page is hidden). With reduced motion they still move on, without sliding.
   {
-    const list=document.querySelector<HTMLElement>('.review-list');
-    if(list){
+    for(const list of document.querySelectorAll<HTMLElement>('.review-list')){
       const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
       let pausedUntil=0,at=0;
       const pause=()=>{pausedUntil=Date.now()+12_000};

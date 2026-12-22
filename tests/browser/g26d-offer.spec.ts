@@ -29,6 +29,9 @@ test('G26d: Black Friday banner while the week pass is on sale; it opens the pas
   const week=page.locator('#pack-list [data-pack=black-friday-week]');
   for(const t of ['Limited Time Discount','Weekly Unlimited Pass','Save up to 80%','15 drives used to cost £24.99','Cancel anytime','£4.99','/week'])await expect(week).toContainText(t);
   await expect(page.locator('#pack-list [data-pack=monthly] .price')).toHaveText('£10.99/month');
+  // What learners say, under the passes.
+  await expect(page.locator('#pack-list + #pay-reviews .review')).toHaveCount(4);
+  await expect(page.locator('#pay-reviews')).toBeVisible();
 });
 
 test('G26d: signed out, the banner asks to sign up first',async({page})=>{
@@ -56,4 +59,5 @@ test('G26d: with a pass running, no banner; View passes shows the account with h
   await expect(page.locator('#account-balance')).toHaveText('Unlimited');
   await expect(page.locator('#account-balance-unit')).toHaveText(/^until \d{1,2} \w{3}$/);
   await expect(page.locator('#pack-list')).toBeHidden();
+  await expect(page.locator('#pay-reviews')).toBeHidden();
 });
