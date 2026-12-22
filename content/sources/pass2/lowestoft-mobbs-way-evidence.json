@@ -1,0 +1,175 @@
+{
+ "centre": "Lowestoft (Mobbs Way)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.48694,
+  "lon": 1.71489
+ },
+ "address_checked": "2026-12-22",
+ "address": "Lowestoft (Mobbs Way) Driving Test Centre, Unit 3 Oakland House Business Centre, Mobbs Way, Oulton Broad, Lowestoft NR32 3AL",
+ "address_note": "Settled on Mobbs Way. gov.uk's Find a driving test centre (22 December 2026) lists Lowestoft (Mobbs Way) at Unit 3 Oakland House Business Centre, Mobbs Way, Oulton Broad; DVSA's position (content/centres/test-centres.json, 4,921 tests) is on Mobbs Way, and routepov.com gives the same address, with Mobbs Way and Gorleston Road on all 9 traces.",
+ "searches": [
+  "routepov.com/centres/lowestoft (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/lowestoft",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Gorleston Road",
+    "Mobbs Way",
+    "Millennium Way",
+    "Oulton Road",
+    "Yarmouth Road",
+    "Bridge Road",
+    "Flixton Road",
+    "Hall Lane"
+   ],
+   "note": "9 GPS traces of real tests. Roads used most: Gorleston Road 9, Mobbs Way 9, Millennium Way 6, Oulton Road 6, Yarmouth Road 6, Bridge Road 5, Flixton Road 5, Hall Lane 5 (of 9)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Gorleston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.488564,
+    "lon": 1.718144
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 9 traces."
+  },
+  {
+   "name": "Mobbs Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.487104,
+    "lon": 1.71503
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 9 traces."
+  },
+  {
+   "name": "Millennium Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.493059,
+    "lon": 1.726831
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "Oulton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.489405,
+    "lon": 1.726298
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.477953,
+    "lon": 1.715449
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Flixton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.494933,
+    "lon": 1.707616
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Hall Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.494127,
+    "lon": 1.714344
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Mobbs Way at Gorleston Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.487578,
+    "lon": 1.718184
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on every trace meet."
+  },
+  {
+   "name": "Millennium Way roundabout (Oulton Road, Millennium Way, Peto Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.488276,
+    "lon": 1.727328
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Millennium Way lights at Somerleyton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.493128,
+    "lon": 1.726786
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Millennium Way, on 6 of 9 traces."
+  }
+ ],
+ "unmatched": [
+  "Yarmouth Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 9 recorded traces: thin; only the eight most used roads are published) and 3 junctions on them. Nothing confirmed. Yarmouth Road is outside the scene."
+}

@@ -1,0 +1,163 @@
+{
+ "centre": "Erith (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.50372,
+  "lon": 0.1629
+ },
+ "address_checked": "2026-12-22",
+ "address": "Erith (London) Driving Test Centre, Crabtree Manorway North, Erith DA17 6LJ",
+ "address_note": "Settled on Crabtree Manorway North. gov.uk's Find a driving test centre (22 December 2026) lists Erith (London) at Crabtree, Manor Way North, Erith (DA17 6LJ); DVSA's position (content/centres/test-centres.json, 4,921 tests) is at the north end of Crabtree Manorway North; routepov.com gives the same address, with that road on all 37 traces. A different centre from Belvedere (London), Woolwich Road, already built.",
+ "searches": [
+  "routepov.com/centres/erith (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/erith",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Anderson Way",
+    "Crabtree Manorway North",
+    "Picardy Manorway",
+    "Lower Road",
+    "Bronze Age Way",
+    "Erith Road",
+    "Bedonwell Road",
+    "Eastern Way"
+   ],
+   "note": "37 GPS traces of real tests. Roads used most: Anderson Way 37, Crabtree Manorway North 37, Picardy Manorway 37, Lower Road 29, Bronze Age Way 22, Erith Road 22, Bedonwell Road 18, Eastern Way 16 (of 37)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Anderson Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.497408,
+    "lon": 0.159238
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 37 traces."
+  },
+  {
+   "name": "Crabtree Manorway North",
+   "kind": "road",
+   "map": {
+    "lat": 51.501213,
+    "lon": 0.163235
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 37 traces."
+  },
+  {
+   "name": "Picardy Manorway",
+   "kind": "road",
+   "map": {
+    "lat": 51.498157,
+    "lon": 0.155262
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 37 traces."
+  },
+  {
+   "name": "Lower Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.490405,
+    "lon": 0.159859
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 29 of 37 traces."
+  },
+  {
+   "name": "Bronze Age Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.49387,
+    "lon": 0.161218
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 37 traces."
+  },
+  {
+   "name": "Eastern Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.497536,
+    "lon": 0.152778
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 37 traces."
+  },
+  {
+   "name": "Anderson Way roundabout (Crabtree Manorway North, Anderson Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.496997,
+    "lon": 0.161666
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on every trace meet."
+  },
+  {
+   "name": "Lower Road lights at Bronze Age Way",
+   "kind": "junction",
+   "map": {
+    "lat": 51.489574,
+    "lon": 0.166186
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Picardy Manorway roundabout (Anderson Way, Bronze Age Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.497107,
+    "lon": 0.157528
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Erith Road",
+  "Bedonwell Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 37 recorded traces; only the eight most used roads are published) and 3 junctions where they meet. Nothing confirmed. Erith Road and Bedonwell Road are outside the scene."
+}
