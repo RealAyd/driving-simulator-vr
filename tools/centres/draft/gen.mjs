@@ -88,7 +88,7 @@ for(const c of spec.challenges){
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},${frame(0,22)},state:'${st(`On ${c.from}, ${c.to} ahead.`)}'}`,
         `line:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(-60,26)},state:'At the give way line.'}`,
         `clear:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wc)}},${frame(c.dir==='left'?10:-10,26)},state:'Still at the give way line.'}`);
-    before.push(`  '${c.id}':{first:'approach',second:'line',place:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(-60,40,-4)},\n    state:'${st(`At the end of ${c.from}, at the edge of ${c.to}.`)}'}}`);
+    before.push(`  '${c.id}':{first:'approach',second:'line',place:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(-75,26,0)},\n    state:'${st(`At the end of ${c.from}, at the edge of ${c.to}.`)}'}}`);
     body=T.emerge(c);mark(c,lineS,`emerging-${c.dir}`);c._end=end;
     rows.push([`Emerging ${c.dir}: ${c.from} on to ${c.to}`,`A ${c.actorName} from the right`,`Mirrors, signal ${c.dir}; look right, give way; look right and left, go`]);
     console.log(`  line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)} m along its path (${Math.round(total)} m planned)`);
@@ -210,7 +210,7 @@ for(const c of spec.challenges){
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},${frame(0,22)},state:'${st(`On ${c.road}, the ${what} ahead.`)}'}`,
         `line:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(-60,28)},state:'At the give way line.'}`,
         `clear:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wc)}},${frame(-10,28)},state:'Still at the give way line.'}`);
-    before.push(`  '${c.id}':{first:'approach',second:'line',place:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(-60,40,-4)},\n    state:'At the give way line of the ${what}.'}}`);
+    before.push(`  '${c.id}':{first:'approach',second:'line',place:{pause:{kind:'stop',at:${pt(P(lineS))}},when:{actor:'${id}',at:${pt(wl)}},${frame(-75,26,0)},\n    state:'At the give way line of the ${what}.'}}`);
     body=T.ring(c);mark(c,lineS,what);c._end=end;if(!c.dir)aheadKeys.push(c.id);
     rows.push([`${mini?'Mini-roundabout':'Roundabout'}, ${c.dir??'ahead'}: ${c.road} at ${c.name}`,`A ${c.actorName} from the right`,`${c.dir?`Mirrors, signal ${c.dir}`:'Interior mirror, no signal'}; look right, give way; look right, go`]);
     console.log(`  centre ${Math.round(sM)} line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)}`);

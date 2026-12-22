@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'mobbs-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.7,-25.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'mobbs-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.7,-25.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of the way out of the test centre, at the edge of Mobbs Way.'}},
   'gorleston-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(213.9,-263.7)},lights:'red',when:{actor:'gorleston-crossing-pedestrian',at:p(206.0,-309.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Gorleston Road, the crossing just ahead.'}},
-  'hall-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(286.3,-616.8)},when:{actor:'hall-lane-roundabout-car',at:p(311.1,-625.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hall-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(286.3,-616.8)},when:{actor:'hall-lane-roundabout-car',at:p(311.1,-625.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'millennium-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(768.7,-697.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Somerleyton Road. They are red.'}},
-  'peto-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(878.1,-159.0)},when:{actor:'peto-roundabout-car',at:p(855.5,-148.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'peto-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(878.1,-159.0)},when:{actor:'peto-roundabout-car',at:p(855.5,-148.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'mobbs-into-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(232.9,-78.7)},when:{actor:'mobbs-into-right-car',at:p(236.9,-40.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Mobbs Way.'}}

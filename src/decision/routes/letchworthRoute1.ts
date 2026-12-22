@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'baldock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(236.1,256.9)},when:{actor:'baldock-car',at:p(213.9,276.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'baldock-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(236.1,256.9)},when:{actor:'baldock-car',at:p(213.9,276.9)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Jackmans Place, at the edge of Baldock Road.'}},
   'baldock-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-262.3,605.2)},lights:'red',when:{actor:'baldock-crossing-pedestrian',at:p(-299.8,627.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Baldock Road, the crossing just ahead.'}},
   'norton-way-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-539.2,713.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Baldock Road. They are red.'}},
-  'pixmore-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-589.0,335.8)},when:{actor:'pixmore-way-ring-car',at:p(-567.4,323.5)},frame:{yaw:-45,pitch:40,shift:-4},
+  'pixmore-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-589.0,335.8)},when:{actor:'pixmore-way-ring-car',at:p(-567.4,323.5)},frame:{yaw:-45,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
-  'hillshott-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-589.2,103.4)},when:{actor:'mini-car',at:p(-568.6,93.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hillshott-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-589.2,103.4)},when:{actor:'mini-car',at:p(-568.6,93.9)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'pixmore-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-194.6,-384.8)},when:{actor:'pixmore-car',at:p(-158.5,-393.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Birds Hill to turn right into Pixmore Avenue.'}}

@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-78.2,-21.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-78.2,-21.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of the test centre\'s way out, at the edge of Randolph Place.'}},
-  'gallatown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-407.3,167.7)},when:{actor:'gallatown-ring-car',at:p(-420.9,149.8)},frame:{yaw:-45,pitch:40,shift:-4},
+  'gallatown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-407.3,167.7)},when:{actor:'gallatown-ring-car',at:p(-420.9,149.8)},frame:{yaw:-45,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'oswald-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-410.8,405.9)},when:{actor:'oswald-car',at:p(-419.3,443.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Rosslyn Street to turn right into Oswald Road.'}},

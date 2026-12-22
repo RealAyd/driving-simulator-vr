@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'pellon-new-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-4.8,-40.3)},when:{actor:'pellon-new-car',at:p(22.9,-34.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'pellon-new-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-4.8,-40.3)},when:{actor:'pellon-new-car',at:p(22.9,-34.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Cross Street West, at the edge of Pellon New Road.'}},
-  'mount-pellon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(62.4,-25.4)},when:{actor:'mount-pellon-car',at:p(30.6,-33.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'mount-pellon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(62.4,-25.4)},when:{actor:'mount-pellon-car',at:p(30.6,-33.6)},frame:{yaw:-60,pitch:22,shift:-4},
     state:'At the end of Mount Pellon, at the edge of Pellon New Road.'}},
-  'rye-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-565.9,17.8)},when:{actor:'mini-car',at:p(-585.0,12.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'rye-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-565.9,17.8)},when:{actor:'mini-car',at:p(-585.0,12.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
-  'stretchgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-263.1,95.0)},when:{actor:'stretchgate-mini-car',at:p(-251.5,109.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stretchgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-263.1,95.0)},when:{actor:'stretchgate-mini-car',at:p(-251.5,109.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}}
 };
 

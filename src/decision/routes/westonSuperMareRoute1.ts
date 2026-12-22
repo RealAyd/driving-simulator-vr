@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Hildesheim Bridge, the crossing just ahead.'}},
   'locking-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(401.6,-544.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Locking Road. They are red.'}},
-  'drove-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(353.2,-266.5)},when:{actor:'ring-car',at:p(328.5,-253.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'drove-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(353.2,-266.5)},when:{actor:'ring-car',at:p(328.5,-253.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'addicott-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(261.3,94.7)},when:{actor:'addicott-car',at:p(242.9,144.6)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Drove Road to turn right into Addicott Road.'}},
-  'sunnyside-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(45.8,79.0)},when:{actor:'sunnyside-car',at:p(23.7,38.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sunnyside-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(45.8,79.0)},when:{actor:'sunnyside-car',at:p(23.7,38.6)},frame:{yaw:-65,pitch:26,shift:0},
     state:'At the end of Addicott Road, at the edge of Sunnyside Road North.'}}
 };
 

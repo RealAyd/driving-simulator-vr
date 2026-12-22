@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'battlefield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(451.3,-12.7)},when:{actor:'ring-car',at:p(455.4,15.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'battlefield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(451.3,-12.7)},when:{actor:'ring-car',at:p(455.4,15.3)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'harlescott-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(294.0,227.0)},when:{actor:'harlescott-car',at:p(256.4,205.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'harlescott-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(294.0,227.0)},when:{actor:'harlescott-car',at:p(256.4,205.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Battlefield Way, at the edge of Harlescott Lane.'}},
-  'ellesmere-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-364.5,-69.0)},when:{actor:'ellesmere-ring-car',at:p(-342.3,-84.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ellesmere-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-364.5,-69.0)},when:{actor:'ellesmere-ring-car',at:p(-342.3,-84.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'archers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-120.7,-134.4)},when:{actor:'archers-ring-car',at:p(-95.4,-121.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'archers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-120.7,-134.4)},when:{actor:'archers-ring-car',at:p(-95.4,-121.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}}
 };
 

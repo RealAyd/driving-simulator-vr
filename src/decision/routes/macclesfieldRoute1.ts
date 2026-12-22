@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'green-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(42.3,-194.3)},when:{actor:'green-left-car',at:p(69.9,-191.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'green-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(42.3,-194.3)},when:{actor:'green-left-car',at:p(69.9,-191.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Green Street, at the edge of Buxton Road.'}},
   'hibel-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-318.4,-593.7)},lights:'red',when:{actor:'hibel-crossing-pedestrian',at:p(-364.4,-583.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Hibel Road, the crossing just ahead.'}},
-  'union-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-447.8,181.7)},when:{actor:'union-roundabout-car',at:p(-455.1,205.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'union-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-447.8,181.7)},when:{actor:'union-roundabout-car',at:p(-455.1,205.8)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'park-green-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-216.1,246.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Park Street. They are red.'}},

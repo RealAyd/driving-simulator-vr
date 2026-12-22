@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'car-hill-roundabout-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-340.7,-251.7)},when:{actor:'ring-car',at:p(-368.1,-258.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'car-hill-roundabout-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-340.7,-251.7)},when:{actor:'ring-car',at:p(-368.1,-258.4)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'hope-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-449.3,574.4)},when:{actor:'hope-car',at:p(-476.2,620.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Greasbrough Street to turn right into Hope Street.'}},
-  'tenter-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-715.0,562.8)},when:{actor:'tenter-car',at:p(-743.9,575.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'tenter-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-715.0,562.8)},when:{actor:'tenter-car',at:p(-743.9,575.6)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the end of Hope Street, at the edge of Tenter Street.'}},
-  'car-hill-roundabout-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-365.1,-208.8)},when:{actor:'ring-car-back',at:p(-350.8,-236.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'car-hill-roundabout-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-365.1,-208.8)},when:{actor:'ring-car-back',at:p(-350.8,-236.4)},frame:{yaw:-55,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'mangham-way-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-164.1,-351.4)},when:{actor:'mangham-way-car',at:p(-112.0,-360.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Mangham Road to turn right into Mangham Way.'}}

@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'caledon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(89.1,40.9)},when:{actor:'caledon-right-car',at:p(49.0,52.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'caledon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(89.1,40.9)},when:{actor:'caledon-right-car',at:p(49.0,52.9)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Roseland Hall, at the edge of Caledon Green.'}},
-  'beancross-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(448.3,647.3)},when:{actor:'beancross-roundabout-car',at:p(458.4,669.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'beancross-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(448.3,647.3)},when:{actor:'beancross-roundabout-car',at:p(458.4,669.7)},frame:{yaw:-60,pitch:22,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'newlands-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(645.1,525.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Newlands Road. They are red.'}},
-  'wood-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(936.9,-268.7)},when:{actor:'wood-roundabout-car',at:p(938.3,-294.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'wood-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(936.9,-268.7)},when:{actor:'wood-roundabout-car',at:p(938.3,-294.9)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'dundas-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(1011.7,-721.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'dundas-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(1011.7,-721.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Dundas Street, at the edge of Union Road.'}},
   'station-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1120.8,-990.8)},lights:'red',when:{actor:'station-crossing-pedestrian',at:p(1082.9,-1009.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Road, the crossing just ahead.'}}

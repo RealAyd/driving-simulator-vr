@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'ditchfield-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(206.1,-20.9)},when:{actor:'ditchfield-car',at:p(249.7,-23.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ditchfield-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(206.1,-20.9)},when:{actor:'ditchfield-car',at:p(249.7,-23.5)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Everite Road, at the edge of Ditchfield Road.'}},
   'hale-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(657.6,119.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ditchfield Road. They are red.'}},
-  'marshgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(434.7,574.8)},when:{actor:'mini-car',at:p(410.8,579.3)},frame:{yaw:-70,pitch:40,shift:-4},
+  'marshgate-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(434.7,574.8)},when:{actor:'mini-car',at:p(410.8,579.3)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'ditchfield-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(718.0,196.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Saint Michael\'s Road. They are red.'}},

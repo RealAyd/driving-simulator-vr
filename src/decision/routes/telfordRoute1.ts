@@ -28,17 +28,17 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'hortonwood-30-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(23.1,-2.3)},when:{actor:'hortonwood-30-car',at:p(-6.0,10.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hortonwood-30-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(23.1,-2.3)},when:{actor:'hortonwood-30-car',at:p(-6.0,10.7)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Hortonwood 35, at the edge of Hortonwood 30.'}},
-  'crow-brook-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(518.5,-226.0)},when:{actor:'ring-car',at:p(546.7,-212.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'crow-brook-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(518.5,-226.0)},when:{actor:'ring-car',at:p(546.7,-212.0)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'trench-lock-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-210.8,769.5)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on New Trench Road. They are red.'}},
   'trench-lock-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.5,845.2)},lights:'red',when:{actor:'trench-lock-crossing-pedestrian',at:p(-363.4,807.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Trench Lock, the crossing just ahead.'}},
-  'hadley-park-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-553.7,137.2)},when:{actor:'hadley-ring-car',at:p(-549.8,113.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hadley-park-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-553.7,137.2)},when:{actor:'hadley-ring-car',at:p(-549.8,113.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'orchard-farm-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-313.9,30.1)},when:{actor:'orchard-ring-car',at:p(-287.0,47.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'orchard-farm-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-313.9,30.1)},when:{actor:'orchard-ring-car',at:p(-287.0,47.6)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -49,7 +49,7 @@ export const TELFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Telford, Hortonwood 30 and Queensway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:57.28,z:-209.4,headingDeg:269.89},
   through:pts([[21.0,-102.0],[355.0,-172.0],[591.0,-41.0],[295.0,416.0],[-122.0,729.0],[-399.0,379.0],[-405.0,52.0],[-155.0,15.0],[21.0,-71.0],[100.0,-211.0]]),
-  shifts:[{from:p(606.5,33.9),to:p(612.8,58.1),left:.5}],
+  shifts:[{from:p(592.2,-37.8),to:p(598.1,-13.5),left:.95}],
   actors:[
     {id:'hortonwood-30-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HORTONWOOD_30_CAR)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
@@ -191,14 +191,14 @@ export const TELFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Hortonwood 37, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(592.2,-39.6),
-      starts:[{actor:'cyclist',at:p(592.2,-39.6),delay:0}],
-      endAt:p(612.8,58.1),
+      instructAt:p(587.9,-51.1),
+      starts:[{actor:'cyclist',at:p(587.9,-51.1),delay:0}],
+      endAt:p(598.1,-13.5),
       selfCancel:false,
-      quiet:[{x:608,z:41,radius:40}],
+      quiet:[{x:594,z:-30,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(606.5,33.9)},frame:{yaw:-15,pitch:28},state:'On Hortonwood 37.'},
-        stopped:{pause:{kind:'stop',at:p(612.8,58.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(592.2,-37.8)},frame:{yaw:-15,pitch:28},state:'On Hortonwood 37.'},
+        stopped:{pause:{kind:'stop',at:p(598.1,-13.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -247,14 +247,14 @@ export const TELFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Hortonwood 37, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(612.8,58.1),
-      starts:[{actor:'cyclist',at:p(592.2,-39.6),delay:0}],
-      endAt:p(619.3,92.5),
-      quiet:[{x:608,z:41,radius:46}],
+      instructAt:p(598.1,-13.5),
+      starts:[{actor:'cyclist',at:p(587.9,-51.1),delay:0}],
+      endAt:p(603.4,21.1),
+      quiet:[{x:594,z:-30,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(612.8,58.1)},when:{actor:'cyclist',at:p(607.2,40.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(598.1,-13.5)},when:{actor:'cyclist',at:p(592.0,-33.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(612.8,58.1)},when:{actor:'cyclist',at:p(618.6,89.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(598.1,-13.5)},when:{actor:'cyclist',at:p(603.3,20.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

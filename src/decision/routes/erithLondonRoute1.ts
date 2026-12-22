@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'anderson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-86.0,750.5)},when:{actor:'anderson-roundabout-car',at:p(-110.7,752.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'anderson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-86.0,750.5)},when:{actor:'anderson-roundabout-car',at:p(-110.7,752.7)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'bronze-age-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-315.0,715.3)},when:{actor:'bronze-age-roundabout-car',at:p(-335.3,704.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bronze-age-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-315.0,715.3)},when:{actor:'bronze-age-roundabout-car',at:p(-335.3,704.2)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'norman-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-539.6,616.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Picardy Manorway. They are red.'}},

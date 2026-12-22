@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'preston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-441.2,449.9)},when:{actor:'ring-car',at:p(-463.8,424.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'preston-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-441.2,449.9)},when:{actor:'ring-car',at:p(-463.8,424.6)},frame:{yaw:-60,pitch:22,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'thorne-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-260.1,-811.3)},when:{actor:'thorne-ring-car',at:p(-231.0,-811.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'thorne-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-260.1,-811.3)},when:{actor:'thorne-ring-car',at:p(-231.0,-811.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'larkhill-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(100.7,-862.8)},when:{actor:'mini-car',at:p(124.0,-848.9)},frame:{yaw:-70,pitch:40,shift:-4},
+  'larkhill-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(100.7,-862.8)},when:{actor:'mini-car',at:p(124.0,-848.9)},frame:{yaw:-65,pitch:26,shift:0},
     state:'At the give way line of the mini-roundabout.'}},
   'larkhill-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(393.2,-335.6)},lights:'red',when:{actor:'larkhill-crossing-pedestrian',at:p(419.7,-301.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Larkhill Road, the crossing just ahead.'}},

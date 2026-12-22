@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'burn-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-341.3,122.2)},when:{actor:'ring-car',at:p(-353.2,98.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'burn-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-341.3,122.2)},when:{actor:'ring-car',at:p(-353.2,98.0)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'york-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'york-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-637.7,199.6)},when:{actor:'york-ring-car',at:p(-666.6,187.3)},frame:{yaw:-55,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
   'oxford-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-610.5,465.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stockton Road. They are red.'}},
-  'southburn-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-492.2,108.3)},when:{actor:'southburn-car',at:p(-452.2,99.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'southburn-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-492.2,108.3)},when:{actor:'southburn-car',at:p(-452.2,99.3)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Southburn Terrace, at the edge of Stockton Road.'}},
   'burn-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-194.7,143.1)},lights:'red',when:{actor:'burn-road-crossing-pedestrian',at:p(-140.8,157.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Burn Road, the crossing just ahead.'}}
