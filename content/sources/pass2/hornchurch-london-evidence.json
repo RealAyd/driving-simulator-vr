@@ -1,0 +1,137 @@
+{
+ "centre": "Hornchurch (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.55926,
+  "lon": 0.22091
+ },
+ "address_checked": "2026-12-22",
+ "address": "Hornchurch Driving Test Centre, 75 Station Lane, Hornchurch RM12 6JX",
+ "address_note": "Settled on Station Lane. DVSA's position (content/centres/test-centres.json, postcode RM12 6JX, 6,310 tests) is on Station Lane; routepov.com gives 75 Station Lane, RM12 6JX, and says all 16 of its recorded traces start and finish at the centre. gov.uk's centre finder could not be read from this machine (its service host did not answer: to recheck there).",
+ "searches": [
+  "routepov.com/centres/hornchurch (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22: the form page opens, the results service could not be reached)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hornchurch",
+   "published": "routes last updated 20 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Station Lane",
+    "High Street",
+    "Upper Rainham Road",
+    "Hornchurch Road",
+    "Roneo Corner",
+    "Elm Park Avenue",
+    "North Street",
+    "The Broadway"
+   ],
+   "note": "16 GPS traces of real tests, 5.9 to 11 miles. Roads used most: Station Lane 16 of 16, High Street 15, Upper Rainham Road 9, Hornchurch Road and Roneo Corner 8, Elm Park Avenue, North Street and The Broadway 7."
+  }
+ ],
+ "places": [
+  {
+   "name": "Station Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.560087,
+    "lon": 0.220563
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 16 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.562988,
+    "lon": 0.215029
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 16 traces."
+  },
+  {
+   "name": "North Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.563303,
+    "lon": 0.220173
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hornchurch Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.562854,
+    "lon": 0.211373
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Lane at High Street (the one-way triangle)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.561326,
+    "lon": 0.221054
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two most traced roads meet."
+  },
+  {
+   "name": "High Street at North Street (lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.56236,
+    "lon": 0.220173
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "High Street, Hornchurch Road and Abbs Cross Lane (lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.562927,
+    "lon": 0.212809
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: High Street becomes Hornchurch Road here, both traced."
+  }
+ ],
+ "unmatched": [
+  "Upper Rainham Road",
+  "Roneo Corner",
+  "Elm Park Avenue",
+  "The Broadway"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 16 recorded traces) and 3 junctions on them. Nothing confirmed."
+}
