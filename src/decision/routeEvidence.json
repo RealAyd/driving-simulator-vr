@@ -1751,5 +1751,14 @@
    "smithy-turn",
    "penrod-left"
   ]
+ },
+ "merthyr-tydfil-1": {
+  "share": 0.63,
+  "known": 3,
+  "challenges": [
+   "merthyr-left",
+   "pentrebach-roundabout",
+   "centre-turn"
+  ]
  }
 }
