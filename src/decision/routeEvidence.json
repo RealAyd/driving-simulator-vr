@@ -1061,7 +1061,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1071,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1733,6 +1733,15 @@
    "parkway-move-off",
    "kings-roundabout",
    "risbygate-roundabout"
+  ]
+ },
+ "wednesbury-1": {
+  "share": 0.71,
+  "known": 3,
+  "challenges": [
+   "knowles-emerge",
+   "crankhall-right",
+   "wood-green-lights"
   ]
  }
 }

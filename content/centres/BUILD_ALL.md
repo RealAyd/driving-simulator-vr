@@ -61,7 +61,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 53 | Birmingham (Kings Heath) | 0 | 0 | 8488 | |
 | 54 | Bury St Edmunds | 0 | 0 | 8452 | built: route 1 (`bury-st-edmunds-1`), drive 6 of 6 |
 | 55 | Wanstead (London) | 0 | 0 | 8370 | |
-| 56 | Wednesbury | 0 | 0 | 8335 | |
+| 56 | Wednesbury | 0 | 0 | 8335 | built: route 1 (`wednesbury-1`), drive 6 of 6 |
 | 57 | Luton | 0 | 0 | 8304 | |
 | 58 | Banbury | 0 | 0 | 8241 | |
 | 59 | Bury (Manchester) | 0 | 0 | 8136 | |
