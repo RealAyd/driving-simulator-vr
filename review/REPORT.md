@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-10 routes, 160 rows (one per challenge stage): **OK 140, Minor 16, Wrong 4**. Read-only: no route, scene or engine code was changed.
-10 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 6 are particular to a route.
+11 routes, 176 rows (one per challenge stage): **OK 153, Minor 18, Wrong 5**. Read-only: no route, scene or engine code was changed.
+11 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 7 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -39,8 +39,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-137-144` | dorchester-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-137-144` | dunfermline-vine-1 | yes | 13 | 3 | 0 |
 | `claude/build-rows-137-144` | folkestone-1 | yes | 15 | 1 | 0 |
+| `claude/build-rows-137-144` | high-wycombe-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 10 routes | | 140 | 16 | 4 |
+| **Total** | 11 routes | | 153 | 18 | 5 |
 
 ## Every Wrong item
 
@@ -48,6 +49,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **redditch-1**, windsor-roundabout/approach (src/decision/routes/redditchRoute1.ts:398): Exit number wrong. From Hewell Road the ways out are Wildmoor Close, Hewell Road, then Windsor Road: the third exit, not "the second exit" (instruction, title, where, "round past one exit"). Signalling right is correct.
 - **tunbridge-wells-1**, norman-pull-up/approach (src/decision/routes/tunbridgeWellsRoute1.ts:819): Stops 6.7 m past the middle of Beech Street (left), 1.5 m from its mouth to the back of the car: inside HC 243's 10 m. Also 1.8 m from the kerb. The right answer says "clear of the junctions". Needs a place at least 10 m clear, at the kerb.
 - **dorchester-1**, middle-farm-roundabout/approach (src/decision/routes/dorchesterRoute1.ts:376): Gap too big to be marked. The orange car is 63 m off, about 5.1 s from the learner's way when asked (7.9 s as written). EXAMINER-RULES section 4: under 4 s is too small at a roundabout, 4 to 6 s is never marked, yet going is dangerous. Bring the car to under 4 s.
+- **high-wycombe-1**, marlow-pull-up/approach (src/decision/routes/highWycombeRoute1.ts:366): Stops 1.8 m from the kerb (3 lanes of 3.2 m, car 2.1 m left of the middle) while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Pull in to within 45 cm.
 
 ## Evidence share
 
@@ -63,6 +65,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - dorchester-1: 74% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - dunfermline-vine-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - folkestone-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- high-wycombe-1: 87% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
@@ -72,3 +75,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **boston-1**, market-zebra/approach (src/decision/routes/bostonRoute1.ts:250): State says "the crossing just ahead", but the zebra is round a right-hand bend of about 75 deg, 40 m off to the right when the scene stops. Answer right.
 - **dunfermline-vine-1**, garvock-pull-up/approach (src/decision/routes/dunfermlineVineRoute1.ts:191): Stops 0.8 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
 - **dunfermline-vine-1**, halbeath-lights/approach (src/decision/routes/dunfermlineVineRoute1.ts:420): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 1 m behind the car's middle); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
+- **high-wycombe-1**, crest-road-lights/approach (src/decision/routes/highWycombeRoute1.ts:61): The app asks "Which lane?" with left as the answer, but on this 4-lane road the car is driven in the right-hand of its two lanes.
