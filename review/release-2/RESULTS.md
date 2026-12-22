@@ -4,6 +4,8 @@ Branch `claude/release-premium-2` at `df1ad923`. No file of the release changed;
 Per route: `ROUTES=<id> npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000` (log in `logs/<id>.log`).
 A route passes only at 6 of 6.
 
+Commit: every drive and `check_route` ran on `df1ad92`. The release branch later moved to `7b7d474` (two commits: `src/decision/routes/westWickhamRoute4.ts`, the hidden route, and one list entry in `tests/unit/decision.test.ts`); `git diff df1ad92 7b7d474` touches neither the 12 routes nor the drive test, so the checkout stayed on `df1ad92` for all runs.
+
 Checks: 1 as authored (challenges, decision rules) · 2 planned way clear of parked cars · 3 driven, no traffic · 4 traffic pattern 4 · 5 traffic pattern 14 · 6 Skip ahead.
 
 | Route | 1 | 2 | 3 | 4 | 5 | 6 | Result | Failing assertion (first line), where, when |
