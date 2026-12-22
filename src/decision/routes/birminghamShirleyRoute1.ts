@@ -252,10 +252,9 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
     },
     {
       id:'foxcote-roundabout',
-      turn:'left',
-      title:'Roundabout, first exit',
-      where:'Marshall Lake Road at the Foxcote Drive roundabout, first exit on Marshall Lake Road',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, ahead',
+      where:'Marshall Lake Road at the Foxcote Drive roundabout, ahead along Marshall Lake Road',
+      instruction:'At the roundabout, follow the road ahead, please.',
       instructAt:p(380.1,446.8),
       starts:[{actor:'foxcote-car',at:p(380.1,446.8),delay:0}],
       endAt:p(427.7,371.4),
@@ -269,18 +268,18 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'For the first exit, signal left on the approach, so everyone at the roundabout knows you are leaving on to Marshall Lake Road.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you come to the roundabout: you are about to slow down.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
+              message:'Slow down on the approach to a roundabout: you must be able to stop at the line for traffic from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left for the first exit.'
+          explain:'Interior mirror on the approach; no signal to go ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -300,8 +299,8 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-left','give-way','go'],
-          neutral:['look-left','mirror-left'],
+          buttons:['look-right','look-left','mirror-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-left','mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the white car went by. Look right again just before you go.'}},
@@ -376,9 +375,9 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
     {
       id:'union-roundabout',
       turn:'left',
-      title:'Roundabout, first exit',
-      where:'Longmore Road at the Union Road roundabout, first exit on to Union Road',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, turn left',
+      where:'Longmore Road at the Union Road roundabout, left on to Union Road',
+      instruction:'At the roundabout, turn left, please.',
       instructAt:p(616.6,-126.5),
       starts:[{actor:'union-car',at:p(616.6,-126.5),delay:0}],
       endAt:p(518.2,-156.4),
@@ -396,14 +395,14 @@ export const BIRMINGHAM_SHIRLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'For the first exit, signal left on the approach, so everyone at the roundabout knows you are leaving on to Union Road.'}},
+              message:'Signal left on the approach, so everyone at the roundabout knows you are turning left on to Union Road.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left for the first exit.'
+          explain:'Interior and left mirrors, then signal left to turn left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

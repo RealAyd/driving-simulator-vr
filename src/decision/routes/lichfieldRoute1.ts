@@ -359,10 +359,9 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
 ,
     {
       id:'swan-road-roundabout',
-      turn:'left',
-      title:'Roundabout, turn left (first exit)',
-      where:'The Friary at the Swan Road roundabout, the first exit on along The Friary',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, ahead',
+      where:'The Friary at the Swan Road roundabout, ahead along The Friary',
+      instruction:'At the roundabout, follow the road ahead, please.',
       instructAt:p(143.3,-581.2),
       starts:[{actor:'ring-car',at:p(143.3,-581.2),delay:0}],
       endAt:p(67.6,-513.3),
@@ -376,19 +375,18 @@ export const LICHFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'Signal left on the approach: you are taking the first exit, along The Friary.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A right signal says you are going on round past your exit: everyone waiting at the next entries would be misled.'}},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you come to the roundabout: you are about to slow down.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+              message:'Slow down on the approach to a roundabout: you must be able to stop at the line for traffic from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left: you were taking the first exit.'
+          explain:'Interior mirror on the approach; no signal to go ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

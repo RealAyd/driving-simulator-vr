@@ -29,9 +29,9 @@ along Union Road.
 | 1 | Leaving the test centre, emerging left: service road on to the Stratford Road | 52.404379, -1.822271 | A red car coming south | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Pedestrian crossing at the traffic lights: Stratford Road south of Shakespeare Drive | 52.401737, -1.821912 | A pedestrian on the crossing | Interior mirror, slow; wait at the line; look both ways, go on green |
 | 3 | Roundabout, first exit: Stratford Road roundabout on to Marshall Lake Road | 52.397960, -1.819361 | A blue car round from the A34 south | Mirrors, signal left; look right, give way; look right, go |
-| 4 | Roundabout, first exit: Foxcote Drive roundabout | 52.398986, -1.816403 | A white car round from Foxcote Drive | Mirrors, signal left; look right, give way; look right, go |
+| 4 | Roundabout, ahead: Foxcote Drive roundabout (not counted by number: Chalford Way, into Solihull Retail Park, which the scene leaves out, comes first) | 52.398986, -1.816403 | A white car round from Foxcote Drive | Interior mirror, no signal; look right, give way; look right, go |
 | 5 | Traffic lights, left turn: Marshall Lake Road on to Longmore Road | 52.402475, -1.811041 | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
-| 6 | Roundabout, first exit: Union Road roundabout from Longmore Road | 52.404136, -1.812921 | A black car round from Longmore Road | Mirrors, signal left; look right, give way; look right, go |
+| 6 | Roundabout, turn left: Union Road roundabout from Longmore Road (not counted by number: a pub's car park entrance, which the scene leaves out, comes first) | 52.404136, -1.812921 | A black car round from Longmore Road | Mirrors, signal left; look right, give way; look right, go |
 | 7 | Pull up on Union Road | 52.404796, -1.817543 | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 8 | Move off | 52.404895, -1.818185 | The cyclist coming past | Mirror and blind spot, wait; again, go |
 

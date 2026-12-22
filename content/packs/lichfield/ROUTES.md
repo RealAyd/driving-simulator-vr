@@ -23,7 +23,7 @@ Lower Sandford Street.
 | 3 | Pull up on Birmingham Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Traffic lights, left: Birmingham Road into St John Street | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
-| 6 | Roundabout, first exit: The Friary at Swan Road | A white car coming round from the right | Mirrors, signal left; look right, give way; go |
+| 6 | Roundabout, ahead: The Friary at Swan Road (not counted by number: the way in to Lichfield College, which the scene leaves out, comes before the car's exit) | A white car coming round from the right | Interior mirror, no signal; look right, give way; go |
 | 7 | Pedestrian stepping out: The Friary | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 8 | Right turn: Western By-Pass into Walsall Road | An oncoming white car | Mirrors, signal right, position; wait; look into Walsall Road, go |
 

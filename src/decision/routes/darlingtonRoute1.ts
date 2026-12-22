@@ -463,9 +463,9 @@ export const DARLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'mcmullen-roundabout',
-      title:'Roundabout, ahead (second exit)',
+      title:'Roundabout, ahead',
       where:'Yarm Road at the McMullen Road roundabout, ahead on to Yarm Road',
-      instruction:'At the roundabout, take the second exit, please.',
+      instruction:'At the roundabout, follow the road ahead, please.',
       instructAt:p(-266.3,-345.8),
       starts:[{actor:'ring-car',at:p(-266.3,-345.8),delay:0}],
       endAt:p(-138.3,-314.6),

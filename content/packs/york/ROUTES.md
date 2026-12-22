@@ -13,7 +13,7 @@ Road 23, New Lane 20, Ring Road 18, Huntington Road and Monks Cross Link 15, Hew
 ## Jockey Lane and New Lane (scene `york-route-1`, 3.7 km)
 
 South down Monks Cross Drive, right at the Jockey Lane roundabout, west along Jockey Lane, left at the New Lane
-mini-roundabout, south down New Lane, left at the lights on to Malton Road, the first exit at the Malton Road
+mini-roundabout, south down New Lane, left at the lights on to Malton Road, left at the Malton Road
 roundabout on to Jockey Lane, north up Jockey Lane, and ahead at the Jockey Lane roundabout back on to Monks Cross
 Drive.
 
@@ -25,14 +25,14 @@ Drive.
 | 4 | Pull up on New Lane | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Traffic lights, left turn: New Lane on to Malton Road | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
-| 7 | Roundabout, turn left (first exit): Malton Road on to Jockey Lane | A blue car coming round from the right | Mirrors, signal left; look right, give way; look right again, go |
+| 7 | Roundabout, turn left: Malton Road on to Jockey Lane (not counted by number: the way in to Martello Way, which the scene leaves out, comes first) | A blue car coming round from the right | Mirrors, signal left; look right, give way; look right again, go |
 | 8 | Signal crossing: Monks Cross Drive | A pedestrian crossing | Slow, stop at the line; go once clear and green |
 
 **The Jockey Lane roundabout (1)** is named by its road, not counted: the scene leaves out two one-way service exits that
 are there on the road (an unnamed one, OSM way 10829787, and Julia Avenue, way 146221159), and Jockey Lane leaves it both
 ways. New examiner sentence (needs a voice clip): "At the roundabout, turn right into Jockey Lane, please."
 
-**The mix**: a roundabout turning right (1) and by the first exit (7), a pedestrian stepping out (2), a
+**The mix**: a roundabout turning right (1) and left (7), a pedestrian stepping out (2), a
 mini-roundabout (3), the pull-up and move-off pair (4, 5), lights (6) and a pedestrian crossing (8). **Not here:
 emerging left, emerging right and a right turn across oncoming traffic**: every junction on the traced roads round
 Monks Cross is a roundabout, a mini-roundabout or lights; the give way junctions are the ends of residential closes

@@ -401,9 +401,9 @@ export const YORK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'malton-roundabout',
       turn:'left',
-      title:'Roundabout, turn left (first exit)',
-      where:'Malton Road at the Jockey Lane roundabout, the first exit, on to Jockey Lane',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, turn left',
+      where:'Malton Road at the Jockey Lane roundabout, left on to Jockey Lane',
+      instruction:'At the roundabout, turn left, please.',
       instructAt:p(46.7,487.1),
       starts:[{actor:'malton-car',at:p(46.7,487.1),delay:0}],
       endAt:p(163.6,296.4),
@@ -421,7 +421,7 @@ export const YORK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'Signal left on the approach: you are taking the first exit, on to Jockey Lane.'}},
+              message:'Signal left on the approach: you are turning left on to Jockey Lane.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are going on round past your exit: everyone waiting at the next entries would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
@@ -429,7 +429,7 @@ export const YORK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left: you were taking the first exit.'
+          explain:'Interior and left mirrors, then signal left: you were turning left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
