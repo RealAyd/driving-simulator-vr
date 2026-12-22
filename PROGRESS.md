@@ -140,6 +140,10 @@ Since 890e8a6 (Paisley 1 6 of 6 on it), on 2248d6e: colchester-2 p4, salisbury-1
 clacton-on-sea-2 p14 and Skip ahead pass on the base commit, and the bus contact at Leeds is not on it: both came from this
 branch.
 
+Full drives on b2dbd6f (the learner car also checks where its body will really go): clacton-on-sea-2 p4, p14 and Skip
+ahead, leeds-old-fire-station-1 p4, aberdeen-south-cove-2 p14, norris-green-liverpool-1 p4, salisbury-1 p4: all pass.
+Running: bristol-avonmouth-2 p4, hendon-london-2 p4, enfield-innova-4 p4, Paisley 1 (all six).
+
 Last round: 180 live routes, half here (even lines of the ids sorted with LC_ALL=C), half by the test session, all six
 checks each, on one final commit. Not listed on this branch, so never driven here: cambridge-brookmount-court-1,
 derby-alvaston-4, dudley-1, durham-4, farnborough-3, featherstone-1, mitcham-london-1, paisley-1, reading-1.
