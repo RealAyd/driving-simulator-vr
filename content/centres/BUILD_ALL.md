@@ -112,7 +112,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 104 | Loughton (London) | 0 | 0 | 6009 | |
 | 105 | Camborne | 0 | 0 | 5967 | |
 | 106 | Dundee | 0 | 0 | 5851 | |
-| 107 | Scunthorpe | 0 | 0 | 5837 | |
+| 107 | Scunthorpe | 0 | 0 | 5837 | built: route 1 (`scunthorpe-1`), drive 6 of 6 (evidence weak: 57% on traced roads, one source); ends on the centre's road, 80 m in from Warren Road (content/packs/scunthorpe/ROUTES.md) |
 | 108 | Rotherham | 0 | 0 | 5817 | |
 | 109 | Weston-super-Mare | 0 | 0 | 5807 | |
 | 110 | Grimsby Coldwater | 0 | 0 | 5754 | |

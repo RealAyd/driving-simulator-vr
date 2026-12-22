@@ -1732,5 +1732,14 @@
    "north-street-lights",
    "arm-pedestrian"
   ]
+ },
+ "scunthorpe-1": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "centre-exit",
+   "frodingham-crossing",
+   "warren-mini"
+  ]
  }
 }
