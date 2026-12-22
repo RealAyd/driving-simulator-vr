@@ -320,7 +320,7 @@ export const FOLKESTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-833.6,-758.5),lightsAll:true,
       endAt:p(-839.8,-721.4),
-      quiet:[{x:-842,z:-763,radius:10}],
+      quiet:[{x:-842,z:-763,radius:7}],
       place:{
         approach:{pause:{kind:'moving',at:p(-818.8,-754.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Cheriton Road.'},
         line:{pause:{kind:'stop',at:p(-828.4,-757.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},

@@ -21,7 +21,7 @@ Desborough Avenue mini-roundabout and the Marlow Hill lights, and right down Mar
 |---|---|---|---|---|
 | 1 | Traffic lights, ahead: John Hall Way, the Crest Road lights, ahead | Red lights, then green | Interior mirror, slow and stop at the line; look right and left, go | 51.61396, -0.77206 |
 | 2 | Roundabout, turn right (third exit): John Hall Way at the Holmers Farm Way roundabout, right on to Cressex Link | A white car coming round from the right | Mirrors, signal right; look right, give way; look right again, go | 51.61359, -0.77861 |
-| 3 | Traffic lights, right turn: Cressex Link, right at the lights on to Cressex Road | Red lights, then green | Mirrors, signal right; stop at the line; look right and left, go | 51.61593, -0.77843 |
+| 3 | Traffic lights, right turn: Cressex Link, right at the lights on to Cressex Road | Red lights, then green | Mirrors, signal right; stop at the line; look right and left, go | 51.61602, -0.77841 |
 | 4 | Zebra crossing: Cressex Road, the zebra crossing | A pedestrian on the zebra | Interior mirror, slow and stop; look both ways, go | 51.61622, -0.77525 |
 | 5 | Mini-roundabout, left turn: Cressex Road at the Marlow Road mini-roundabout, left on to Marlow Road | A blue car coming round from the right | Mirrors, signal left; look right, give way; look right again, go | 51.61552, -0.76852 |
 | 6 | Pulling up on the left: Marlow Road, on the straight | A cyclist behind | Mirrors, place, signal left; Park, cancel the signal | 51.61660, -0.76747 |

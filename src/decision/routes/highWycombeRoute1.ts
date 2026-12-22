@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on John Hall Way. They are red.'}},
   'holmers-farm-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-546.1,-38.2)},when:{actor:'holmers-farm-roundabout-car',at:p(-549.7,-66.6)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'cressex-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-533.7,-298.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'cressex-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-532.4,-308.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Cressex Link. They are red.'}},
   'cressex-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-313.9,-331.0)},panel:'right',when:{actor:'cressex-zebra-pedestrian',at:p(-271.3,-332.7)},frame:{yaw:0,pitch:44,shift:4},
     state:'On Cressex Road, the crossing just ahead.'}},
@@ -190,9 +190,9 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       starts:[],
       lights:p(-531.5,-328.4),lightsAll:true,
       endAt:p(-494.6,-338.1),
-      quiet:[{x:-529,z:-338,radius:24}],
+      quiet:[{x:-529,z:-338,radius:8}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-533.7,-298.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Cressex Link.'},
+        approach:{pause:{kind:'moving',at:p(-532.4,-308.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Cressex Link.'},
         line:{pause:{kind:'stop',at:p(-531.7,-323.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
         clear:{pause:{kind:'stop',at:p(-531.7,-323.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
