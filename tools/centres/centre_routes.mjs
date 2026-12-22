@@ -9,7 +9,8 @@
 import fs from 'node:fs';
 import {createServer} from 'vite';
 
-const RETIRED=[];
+// Taken out of the app, by route id, with the name it was listed under.
+const RETIRED={'enfield-innova-4':'Enfield route 4'};
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
 const {DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts');
 const {ROUTE_CENTRE}=await vite.ssrLoadModule('/src/decision/routeCentres.ts');
@@ -28,7 +29,7 @@ const centres=new Map();
 for(const route of DECISION_ROUTES){
   const key=route.id.replace(/-\d+$/,''),centre=ROUTE_CENTRE[key];
   if(!centre){console.log(`skipped ${route.id}: no centre in routeCentres.ts`);continue}
-  const name=label(route.id);
+  const name=label(route.id)??RETIRED[route.id];
   if(!name){console.log(`skipped ${route.id}: no button in sim/index.html (not offered)`);continue}
   const {place,keepClear}=await loadScene(route);
   const path=decisionPath(place,route,keepClear);
@@ -37,7 +38,7 @@ for(const route of DECISION_ROUTES){
   for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=dist(a,b),r=roadAt(place.roads,{x:(a.x+b.x)/2,z:(a.z+b.z)/2});total+=l;
     if(r?.name)byRoad.set(r.name,(byRoad.get(r.name)??0)+l)}
   const entry={route_id:route.id,name,title:route.title,main_roads:[...byRoad].sort((x,y)=>y[1]-x[1]).slice(0,5).map(([n])=>n),
-    length_km:+(total/1000).toFixed(1),retired:RETIRED.includes(route.id)};
+    length_km:+(total/1000).toFixed(1),retired:route.id in RETIRED};
   if(!centres.has(centre))centres.set(centre,{centre,key,routes:[]});
   centres.get(centre).routes.push(entry);
 }
