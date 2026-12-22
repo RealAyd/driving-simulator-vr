@@ -1917,7 +1917,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": 0,
-      "pitch": 28
+      "pitch": 28,
+      "shift": -4
      },
      "state": "On Currie Road."
     },

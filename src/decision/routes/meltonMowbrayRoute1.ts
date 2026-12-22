@@ -921,9 +921,11 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": 0,
-      "pitch": 28
+      "pitch": 28,
+      "shift": 4
      },
-     "state": "On Scalford Road."
+     "state": "On Scalford Road.",
+     "panel": "right"
     },
     "held": {
      "pause": {
@@ -1134,7 +1136,7 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      "panel": "right",
      "frame": {
       "yaw": 0,
-      "pitch": 44,
+      "pitch": 28,
       "shift": 4
      },
      "state": "On Tennyson Way, the crossing just ahead."
@@ -1712,9 +1714,11 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": 0,
-      "pitch": 28
+      "pitch": 28,
+      "shift": 4
      },
-     "state": "On Nottingham Road."
+     "state": "On Nottingham Road.",
+     "panel": "right"
     },
     "held": {
      "pause": {

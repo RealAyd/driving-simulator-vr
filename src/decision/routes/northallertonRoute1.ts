@@ -66,14 +66,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 14,
-    "z": -12.5
+    "x": 15.9,
+    "z": -13.1
    },
    "to": {
-    "x": -5.4,
-    "z": -3
+    "x": -6,
+    "z": -1.1
    },
-   "left": 0.35
+   "left": 0.7
   },
   {
    "from": {
@@ -1602,7 +1602,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      "panel": "right",
      "frame": {
       "yaw": 0,
-      "pitch": 44,
+      "pitch": 28,
       "shift": 4
      },
      "state": "On High Street, the crossing just ahead."
