@@ -230,3 +230,25 @@
 2026-12-22T02:36:07Z lane2 gillingham-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T02:37:32Z lane2 gillingham-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T02:37:33Z lane3 gillingham-1 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T02:42:59Z lane2 gillingham-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:43:39Z lane3 gillingham-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:43:42Z lane3 gillingham-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:43:51Z lane3 gillingham-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:45:02Z lane2 gillingham-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:45:02Z done gillingham-2 6/6 clean
+2026-12-22T02:45:55Z lane3 gillingham-3 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:47:14Z lane1 gillingham-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T02:47:14Z done gillingham-1 2/6 clean
+2026-12-22T02:50:26Z lane1 gillingham-3 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:50:29Z lane1 gillingham-4 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:50:36Z lane1 gillingham-4 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:50:54Z lane3 gillingham-3 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:53:04Z lane1 gillingham-4 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:56:16Z lane3 gillingham-4 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:56:38Z lane2 gillingham-3 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T02:56:38Z done gillingham-3 5/6 clean
+2026-12-22T02:56:40Z lane2 hendon-london-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:56:49Z lane2 hendon-london-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:58:28Z lane1 gillingham-4 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:58:59Z lane3 gillingham-4 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T02:58:59Z done gillingham-4 6/6 clean

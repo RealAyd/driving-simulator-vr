@@ -1,0 +1,42 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > gillingham-3: with background traffic (pattern 4)
+gillingham-3 pattern 4: closest traffic 0.32 bus traffic-0 at 63.2 s (166.9, -995.2) heading 168 0.1 m/s (learner (creeping past)); the car (164.1, -992.4) heading 24 0.0 m/s; stand 30.2 79.0 s (162.7, -989.4) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 351276ms
+   ❯ decision routes: driven (4)
+     × gillingham-3: with background traffic (pattern 4) 351275ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > gillingham-3: with background traffic (pattern 4)
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "car traffic-16 heading 98 (junction busy) and ring-car at 208.7 s (158.5, -92.1) and (154.0, -92.3)",
++   "car traffic-16 heading 98 (junction busy) and ring-car at 208.8 s (158.5, -92.1) and (154.2, -92.3)",
++   "car traffic-16 heading 98 (junction busy) and ring-car at 208.8 s (158.5, -92.1) and (154.3, -92.3)",
++ ]
+
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:103:20
+    101| function trafficRight(r:Run){
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+       |                    ^
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:50:45
+   Duration  353.00s (tests 100%)
+

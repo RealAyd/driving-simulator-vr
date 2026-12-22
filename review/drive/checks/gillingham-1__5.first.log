@@ -4,9 +4,9 @@
 stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > gillingham-1: with background traffic (pattern 14)
 gillingham-1 pattern 14: closest traffic 0.84 bus traffic-1 at 91.2 s (346.3, 480.2) heading 277 0.0 m/s (learner); the car (339.4, 482.2) heading 289 8.5 m/s; stand 10.9 424.6 s (-91.5, -268.2) held by 
 
- ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 235243ms
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 222693ms
    ❯ decision routes: driven (4)
-     × gillingham-1: with background traffic (pattern 14) 235241ms
+     × gillingham-1: with background traffic (pattern 14) 222692ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
@@ -33,6 +33,6 @@ AssertionError: 351.8 s (99.2, -826.4) pavement; 351.9 s (99.2, -826.4) pavement
 
  Test Files  1 failed (1)
       Tests  1 failed | 5 skipped (6)
-   Start at  02:31:53
-   Duration  236.66s (tests 99%)
+   Start at  02:39:44
+   Duration  225.55s (tests 99%, transform 1%, import 1%)
 

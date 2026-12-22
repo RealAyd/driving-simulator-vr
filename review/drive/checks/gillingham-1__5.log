@@ -1,3 +1,38 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > gillingham-1: with background traffic (pattern 14)
+gillingham-1 pattern 14: closest traffic 0.84 bus traffic-1 at 91.2 s (346.3, 480.2) heading 277 0.0 m/s (learner); the car (339.4, 482.2) heading 289 8.5 m/s; stand 10.9 424.6 s (-91.5, -268.2) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 221844ms
+   ❯ decision routes: driven (4)
+     × gillingham-1: with background traffic (pattern 14) 221842ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > gillingham-1: with background traffic (pattern 14)
+AssertionError: 351.8 s (99.2, -826.4) pavement; 351.9 s (99.2, -826.4) pavement: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:43:30
+   Duration  223.68s (tests 99%)
+
