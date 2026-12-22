@@ -151,6 +151,7 @@ import {AdaptiveScale} from '../engine/renderScale';
 import {DecisionRunner,type DecisionRunResult,type RunnerScene} from '../decision/runner';
 import type {DecisionRoute} from '../decision/route';
 import {DECISION_ROUTES} from '../decision/routes';
+import {LISTED_ROUTES} from '../decision/listedRoutes';
 import {easeWheel} from '../cockpit/wheelSmoothing';
 import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads,streetFurniture} from '../decision/plan';
 import {commitFor,rightAnswer} from '../decision/commit';
@@ -2512,7 +2513,7 @@ export async function boot():Promise<void>{
         button.dataset.mapRoute=r.id;
         return button;
       }),
-      driveRow('Test Route Scenarios',`Practice routes: stop and choose what to do. ${DECISION_ROUTES.length} routes, ${new Set(DECISION_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
+      driveRow('Test Route Scenarios',`Practice routes: stop and choose what to do. ${LISTED_ROUTES.length} routes, ${new Set(LISTED_ROUTES.map(r=>routeCentre(r.id))).size} test centres`,'#10b981',DRIVE_ICON.route,()=>{
         byId('drive-pane').hidden=true;byId('place-back').hidden=false;showHome('test',true)}));
     illustrations.watch();
     byId('drive-more').replaceChildren(

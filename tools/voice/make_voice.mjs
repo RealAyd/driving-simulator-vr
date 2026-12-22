@@ -72,4 +72,4 @@ async function voiceSet(dir,voice,phrases){
 }
 
 await voiceSet(root,process.env.INSTRUCTOR_VOICE??country.voices.instructor,allPhrases());
-await voiceSet(`${root}/examiner`,process.env.EXAMINER_VOICE??country.voices.examiner,examinerPhrases());
+await voiceSet(`${root}/examiner`,process.env.EXAMINER_VOICE??country.voices.examiner,examinerPhrases(country.id));

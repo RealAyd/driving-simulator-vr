@@ -1,0 +1,284 @@
+{
+ "centre": "Tallaght",
+ "country": "ie",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.29627,
+  "lon": -6.36203
+ },
+ "address_checked": "2026-12-22",
+ "address": "Tallaght Driving Test Centre, Premier Business Park, 52 Broomhill Road, Tallaght, Dublin 24, D24 VE8E",
+ "address_note": "From content/centres/ie-test-centres.json (a third-party copy of the RSA's directory dated 8 October 2026; rsa.ie refuses automated requests, so the RSA's own page was not read: to check by hand, content/centres/IE_CENTRES.md). Source s1 gives the centre as on Broomhill Road, off Airton Road, which agrees. Older forum posts speak of a centre on Mayberry Road: an earlier site, not used.",
+ "searches": [
+  "Tallaght driving test routes roads (2026-12-22)",
+  "Tallaght driving test centre route Airton Road Belgard Road roundabout instructor tips (2026-12-22)",
+  "boards.ie Tallaght driving test route Broomhill Road Airton Road Belgard Square roundabout Cookstown (2026-12-22)",
+  "\"Cookstown Road\" Tallaght \"Belgard Square North\" hospital junction (2026-12-22, for a road name only)"
+ ],
+ "not_used": [
+  {
+   "url": "https://rsa-prototypes.pages.dev/tallaght-test-centre-premier-business-park-52-broomhill-road-tallaght-d24-ve8e",
+   "author": "\"RSA School of Motoring\" (a driving school's page on a prototype address; not the Road Safety Authority)",
+   "read_on": "2026-12-22",
+   "names": ["N81 (Tallaght Bypass)", "Belgard Road", "Old Bawn Road", "Broomhill Road", "Fortunestown Lane", "Cookstown Road", "Blessington Road", "The Square roundabout", "Belgard Road roundabouts"],
+   "why": "Low credibility, so not counted towards any road: the page sits on a prototype address (pages.dev), calls its own list an approximate route, and names a junction of Belgard Road and Broomhill Road, two roads that do not meet. Had it been counted, Belgard Road, Broomhill Road and Cookstown Road would be confirmed (two authors)."
+  },
+  {
+   "url": "https://www.pinnacledrivingschool.ie/?p=2173",
+   "author": "Pinnacle Driving School (the same author as s1: counts once)",
+   "read_on": "2026-12-22",
+   "names": ["Broomhill Road", "Airton Road", "Greenhills Road", "Belgard Road", "Cookstown Industrial Estate", "Tallaght Village"],
+   "why": "The same author as s1, a summary of it. It says a route pack is to go on sale: only the free page s1 was read."
+  },
+  {
+   "url": "https://www.boards.ie/discussion/2057697940/licence-route-for-tallaght-tips",
+   "author": "boards.ie forum threads (also discussion 2054989406 and 2055324759)",
+   "read_on": "2026-12-22",
+   "names": [],
+   "why": "Could not be read (HTTP 403 to automated requests). The search results' summaries speak of areas only (Castletymon, Tymon North, Glenview, Springfield, Cookstown, Belgard, Kilnamanagh) and of the earlier centre on Mayberry Road."
+  },
+  {
+   "url": "https://nationaldrivinglessons.blogspot.com/2021/07/a-guide-for-beginners-to-get-insights.html",
+   "author": "National Driving School (blog, 13 July 2021)",
+   "read_on": "2026-12-22",
+   "names": [],
+   "why": "Names no road or junction."
+  },
+  {
+   "url": "https://drive-learn-web.pages.dev/test-centres/tallaght/",
+   "author": "unknown",
+   "read_on": "2026-12-22",
+   "names": [],
+   "why": "Could not be reached from this machine. By its title it offers routes from an app: not to be used if they are sold."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "Pinnacle Driving School (a driving school's free route-list page)",
+   "url": "https://pinnacledrivingschool.ie/driving-test-routes/",
+   "published": "undated (footer: 2026)",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Broomhill Road",
+    "Airton Road",
+    "Belgard Road",
+    "Belgard Square North",
+    "Belgard Square East",
+    "Cookstown Road",
+    "Cookstown Way",
+    "Second Avenue",
+    "Old Belgard Road",
+    "Cookstown Industrial Estate",
+    "Mayberry Road",
+    "Treepark Road",
+    "Parkhill Road",
+    "Redwood Rise",
+    "Redwood Park",
+    "Redwood Avenue",
+    "Redwood View",
+    "Redwood Lawns",
+    "Redwood Drive",
+    "Redwood Way",
+    "Redwood Court",
+    "Greenhills Road",
+    "Bancroft Road",
+    "Bancroft Park",
+    "Castletymon Road",
+    "St Aongus Road",
+    "St Aongus Crescent",
+    "St Aongus Park",
+    "Tymon North Avenue",
+    "Tymon North Road",
+    "Tymon North Park",
+    "Tymonville Park",
+    "Tymonville Road",
+    "Tymonville Avenue",
+    "Glenview Park",
+    "Blessington Road",
+    "Tallaght Main Road"
+   ],
+   "note": "Four route lists from the centre on Broomhill Road (its current address, so not about the earlier site). Read for road and junction names only; no list is copied, in whole or in order. Belgard Road, Airton Road, Belgard Square North and Cookstown Road are each in two of the four lists. It names the junction of Broomhill Road and Airton Road, the traffic lights where Airton Road meets Belgard Road, a roundabout at Belgard Square East and Belgard Square North, and a roundabout on Belgard Square North gone straight ahead at (which one is not clear). It does not name Monarch Avenue (opened October 2025 by the map) or the roundabout where Belgard Road meets Belgard Square North."
+  }
+ ],
+ "places": [
+  {
+   "name": "Broomhill Road",
+   "kind": "road",
+   "map": {"lat": 53.29668, "lon": -6.361543, "osm": "way/22735818"},
+   "sources": ["s1"],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Airton Road",
+   "kind": "road",
+   "map": {"lat": 53.293893, "lon": -6.360641, "osm": "way/60523195"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Belgard Road",
+   "kind": "road",
+   "map": {"lat": 53.292143, "lon": -6.368642},
+   "sources": ["s1"],
+   "confidence": "likely",
+   "note": "The R113, a dual carriageway. Position: the stretch between Airton Road and Belgard Square North."
+  },
+  {
+   "name": "Belgard Square North",
+   "kind": "road",
+   "map": {"lat": 53.290526, "lon": -6.369168},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Belgard Square East",
+   "kind": "road",
+   "map": {"lat": 53.287421, "lon": -6.368783, "osm": "way/405039149"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cookstown Road",
+   "kind": "road",
+   "map": {"lat": 53.290598, "lon": -6.373901},
+   "sources": ["s1"],
+   "confidence": "likely",
+   "note": "Position: the link from Belgard Square North to the Fourth Avenue and Monarch Avenue lights, which the map leaves unnamed. South Dublin County Council's scheme for it (Belgard North Link Road) describes it as Cookstown Road extended to Belgard Square North, and our copy of the map names it so (content/packs/ie-tallaght/osm-patches.json). The map's own Cookstown Road is further north-west, in the industrial estate. To confirm: that the source means this stretch."
+  },
+  {
+   "name": "Cookstown Way",
+   "kind": "road",
+   "map": {"lat": 53.290036, "lon": -6.379837, "osm": "way/833560720"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Second Avenue",
+   "kind": "road",
+   "map": {"lat": 53.294392, "lon": -6.379571, "osm": "way/3237018"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Belgard Road",
+   "kind": "road",
+   "map": {"lat": 53.300798, "lon": -6.376377, "osm": "way/1007657344"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mayberry Road",
+   "kind": "road",
+   "map": {"lat": 53.298251, "lon": -6.364554, "osm": "way/7661773"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Treepark Road",
+   "kind": "road",
+   "map": {"lat": 53.305475, "lon": -6.355518, "osm": "way/22735920"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Parkhill Road",
+   "kind": "road",
+   "map": {"lat": 53.300357, "lon": -6.372297, "osm": "way/28545247"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Redwood Rise, Redwood Park, Redwood Avenue, Redwood View, Redwood Lawns, Redwood Drive, Redwood Way and Redwood Court",
+   "kind": "road",
+   "map": {"lat": 53.2987, "lon": -6.363653, "osm": "way/37562164"},
+   "sources": ["s1"],
+   "confidence": "likely",
+   "note": "The Kilnamanagh estate north of Mayberry Road (30 km/h): where the source puts the reverse and the turnabout."
+  },
+  {
+   "name": "Greenhills Road",
+   "kind": "road",
+   "map": {"lat": 53.308146, "lon": -6.346746, "osm": "way/3819252"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bancroft Road and Bancroft Park",
+   "kind": "road",
+   "map": {"lat": 53.289564, "lon": -6.353789, "osm": "way/37596357"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castletymon Road",
+   "kind": "road",
+   "map": {"lat": 53.300728, "lon": -6.349445, "osm": "way/791334125"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tymon North Road, Tymon North Avenue and Tymon North Park",
+   "kind": "road",
+   "map": {"lat": 53.297161, "lon": -6.346913, "osm": "way/57714904"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tymonville Road, Tymonville Park and Tymonville Avenue",
+   "kind": "road",
+   "map": {"lat": 53.298694, "lon": -6.352057, "osm": "way/37562128"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Aongus Park",
+   "kind": "road",
+   "map": {"lat": 53.296246, "lon": -6.344671, "osm": "way/37596377"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Glenview Park",
+   "kind": "road",
+   "map": {"lat": 53.287195, "lon": -6.34817, "osm": "way/37594278"},
+   "sources": ["s1"],
+   "confidence": "likely"
+  },
+  {
+   "name": "Broomhill Road and Airton Road junction",
+   "kind": "junction",
+   "map": {"lat": 53.29375, "lon": -6.362084},
+   "sources": ["s1"],
+   "confidence": "likely",
+   "note": "The way out of the centre's road and back into it. No sign is mapped at it."
+  },
+  {
+   "name": "Airton Road and Belgard Road traffic lights",
+   "kind": "junction",
+   "map": {"lat": 53.293032, "lon": -6.368972},
+   "sources": ["s1"],
+   "confidence": "likely",
+   "note": "Now a crossroads with Monarch Avenue (opened October 2025 by the map), which the source does not name."
+  },
+  {
+   "name": "Belgard Square North and Belgard Square East roundabout",
+   "kind": "roundabout",
+   "map": {"lat": 53.290306, "lon": -6.370355},
+   "sources": ["s1"],
+   "confidence": "likely"
+  }
+ ],
+ "unmatched": [
+  "St Aongus Road",
+  "St Aongus Crescent",
+  "Blessington Road",
+  "Tallaght Main Road"
+ ],
+ "unmatched_note": "Not found by these names in our map download (about 2 km round the centre; no other lookup was made). The map has Old Blessington Road, Main Street and Main Road in Tallaght village.",
+ "summary": "Thin: one usable source (a driving school's free route-list page, undated). Likely: 20 roads or groups of roads and 3 junctions from it. Nothing confirmed: the only second author found is on a prototype address and was not counted. A route on Broomhill Road, Airton Road, Belgard Road, Belgard Square North and Cookstown Road can meet the overlap rule on likely roads alone; whether that is enough for Ireland's first route is the owner's decision."
+}

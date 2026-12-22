@@ -118,8 +118,10 @@ export function rsaHeadingOf(c:MarkedChallenge,stage:Stage|undefined,f:RecordedF
     // Went when someone had the right of way: from not looking (Observation), or having looked (Right of way).
     const asked=stage.buttons.some(b=>LOOKS.includes(b));
     const looked=[...before,...sequence.slice(0,(f.at??sequence.length)+1)].some(a=>LOOKS.includes(a));
-    if(asked)return looked?'right-of-way':'observation';
-    if(RSA_HEADING_OF[f.heading]==='observation')return 'right-of-way';
+    // (A red light or another control passed stays under its own heading, looked or not.)
+    const table=RSA_HEADING_OF[f.heading];
+    if(asked&&(table==='observation'||table==='right-of-way'))return looked?'right-of-way':'observation';
+    if(table==='observation')return 'right-of-way';
   }
   if(rule?.kind==='hesitation')return 'progress';
   return RSA_HEADING_OF[f.heading]??'anticipation';

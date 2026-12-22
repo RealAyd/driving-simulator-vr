@@ -69,6 +69,11 @@ describe('the RSA scheme on a decision',()=>{
     const earlier=counted(mark(YIELD,'line',['mirror-interior','mirror-right','signal-right','go'],[],['look-right']))[0]!;
     expect(earlier.rsa).toBe('right-of-way');
   });
+  it('through a red light is Traffic controls, looked or not',()=>{
+    const st:Stage={...LINE,rules:[{kind:'unsafe',id:'red',action:'go',fault:fault('dangerous','Response to signals - traffic lights')}]};
+    expect(counted(mark({id:'l',stages:[st]},'line',['go']))[0]).toMatchObject({rsa:'traffic-controls',heading:'Traffic controls',level:'dangerous'});
+    expect(counted(mark({id:'l',stages:[st]},'line',['look-right','go']))[0]!.rsa).toBe('traffic-controls');
+  });
   it('a missed door mirror is Observation; a missed interior mirror is Mirrors',()=>{
     const door=counted(mark(YIELD,'line',['mirror-interior','signal-right','look-right','look-left','give-way']))[0]!;
     expect(door).toMatchObject({ruleId:'mirrors-before-signal',rsa:'observation',level:'minor'});

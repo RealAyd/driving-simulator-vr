@@ -1,0 +1,33 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 840923808,
+  "k": "name",
+  "v": "Cookstown Road",
+  "why": "The link from Belgard Square North to the Fourth Avenue and Monarch Avenue lights: unnamed on the map. South Dublin County Council's scheme for it (Belgard North Link Road) describes it as Cookstown Road extended to Belgard Square North. Named with the two short ways below so the road reads as one."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 28531961,
+  "k": "name",
+  "v": "Cookstown Road",
+  "why": "Cookstown Road south of the Fourth Avenue and Monarch Avenue lights: a short unnamed way (34 m) the route planner will not route through."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1442810210,
+  "k": "name",
+  "v": "Cookstown Road",
+  "why": "Cookstown Road at the Fourth Avenue and Monarch Avenue lights: a short unnamed way (31 m) the route planner will not route through."
+ },
+ {
+  "op": "drop-tag",
+  "type": "node",
+  "id": 755778132,
+  "k": "highway",
+  "why": "Monarch Avenue's signal crossing by Belgard Road: the signal mapped at the service road's mouth, 8 m east of the crossing, was read as a stop line both ways there, so eastbound traffic stopped past the crossing. Without it the crossing gets its own stop line on each side."
+ }
+]

@@ -141,7 +141,7 @@ Landed (Great Britain is unchanged: its scheme hands every fault back as it was,
 - **Irish variants built** (worked examples in `tests/unit/irelandMarking.test.ts`): no double marking (one fault for
   a decision, the most serious; the rest stay as notes); one Position fault for a manoeuvre; going without having
   looked is Observation, having looked is Right of way; a missed door mirror or blind spot is Observation, a missed
-  interior mirror is Mirrors; Mirrors has no Grade 3; a wrong or early signal is a Misleading signal (a left signal
+  interior mirror is Mirrors; Mirrors has no Grade 3; a red light passed is Traffic controls, looked or not; a wrong or early signal is a Misleading signal (a left signal
   on the way in to a roundabout for a later exit); waiting on a safe gap turning right at lights is Grade 2 Progress;
   roundabout lanes by the clock (`roundaboutLaneByClock`, `exitClock`, `roundaboutPlanByClock`).
 - **Country config.** `gapBands` (the owner's figures, the same for both countries until Irish ones are set) and
@@ -169,6 +169,40 @@ Follow-ups (not expressible in the scenario engine today, or waiting on a decisi
 10. Irish gap bands (the RSA publishes no figures; Great Britain's are in use).
 11. The DL25 to RSA heading table (`RSA_HEADING_OF`), to check against the RSA guidelines: the horn (Vehicle
     controls), normal stops (Position), awareness and planning (Reacting and anticipating).
+
+### Phase 1 status, third part: the first route (branch `claude/ireland-marking-route`, 22 December 2026)
+
+Landed:
+- **`ie-tallaght-1`** ("Tallaght: Belgard Road and Cookstown Road", 2.7 km, 8 challenges) on a new scene
+  `ie-tallaght-route-1` (760 m half-size; `ie-tallaght` is untouched). Emerging right at a yield line, pulling up and
+  moving off, a two-lane roundabout taken by the clock (second exit, right lane), a right turn at lights across
+  oncoming traffic, lights from red straight to green, a signal crossing, and a left turn with someone crossing the
+  side road. Tester's wording in our own words; no speeds stated. Marked by the RSA scheme.
+- **Not offered.** `LISTED_ROUTES` (`src/decision/listedRoutes.ts`) is `DECISION_ROUTES` of the live countries; the
+  Drive tab's count reads it. The Irish route has no button and no centre entry; it opens only by
+  `/?go=scenario/ie-tallaght-1` or `window.__drivingPractice.openDecision('ie-tallaght-1')`
+  (`tests/unit/irelandRoute.test.ts`). Two tests that walked every route now walk the listed ones
+  (`countrySeam`, `routeCentres`).
+- **Voice.** `examinerPhrases(country)` takes each country's own routes, so the British recording list is as it was.
+- **Checks.** `check_route.mjs ie-tallaght-1` passes; the 6 drive checks pass. Numbers, sources and map fixes:
+  `content/packs/ie-tallaght/ROUTES.md`, `HOW_WE_BUILT_IT.md`, `osm-patches.json`,
+  `content/sources/pass2/ie-tallaght-evidence.json`.
+
+Follow-ups:
+- On a two-lane roundabout the car's own line takes the right lane for a second exit straight ahead
+  (`src/world/roundaboutLanes.ts`); by the clock that is the left lane. This route avoids it; the rule must read the
+  country before an Irish route goes straight on by a second exit.
+- The car's line off a roundabout into a two-way road with an island kinks (worked round with `shifts`).
+- The route ends 65 m into Broomhill Road, not at the centre (the planner ends within 80 m of the last junction).
+- The paused pictures have not been looked at in the app; no voice is recorded.
+
+**Needs the owner's yes (added):**
+12. The route's evidence is one public source (a driving school's free route-list page), nothing confirmed: marked
+    "map-based, evidence below the bar" in its ROUTES.md. Whether that is acceptable for Ireland.
+13. The link road from Belgard Square North to the Monarch Avenue lights is unnamed on the map; our copy names it
+    "Cookstown Road" (street plates and the route's title) on weak evidence. Confirm the name or choose another.
+14. To check on the ground: the sign at the end of Broomhill Road (the map has none, so the scene draws a yield line
+    without a sign; a STOP sign would change challenge 1), and the centre's own way out.
 
 ## Phase 2: South Africa (K53, Code B)
 
