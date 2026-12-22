@@ -124,6 +124,10 @@ describe('roundabout island and ways round',()=>{
     expect(marked.splitters.map(s=>s.road.id)).toEqual(['east']);
     expect(marked.bollards.map(b=>b.id)).toEqual(plain.bollards.filter(b=>b.road.id==='east').map(b=>b.id));
     expect(marked.bollards[0]!.at).toEqual(plain.bollards.find(b=>b.road.id==='east')!.at);
+    // Marked at one end only (`no:start` or `no:end`): none at that end, and still one at the other. (West starts at
+    // the ring.)
+    expect(ringSplitters(location({...west,splitter:'none-at-start'}),ring(),0).splitters.map(s=>s.road.id)).toEqual(['east']);
+    expect(ringSplitters(location({...west,splitter:'none-at-end'}),ring(),0).splitters.map(s=>s.road.id).sort()).toEqual(['east','west']);
   });
 
   it('on the way in, the island chevrons are not taken for the kerb, and the splitter bollard is passed on its left',()=>{

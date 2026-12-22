@@ -42,6 +42,16 @@ const DRIVEN={primary:3.5,secondary:3.3,tertiary:3.2,unclassified:3,residential:
 const miniNodes=new Set([...nodes.values()].filter(n=>n.tags.highway==='mini_roundabout'&&inside(P(n))).map(n=>n.id));
 const slug=s=>(s??'road').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'road';
 const roads=[],roadNodes=new Map(); // road id -> node ids along it (for crossings)
+// A centre's map fix (tools/centres/README.md): no splitter island made up where the way meets a roundabout, at either
+// end (driving_practice:splitter=no) or only at the way's first or last node (no:start, no:end), on the piece of it
+// that ends there.
+const noSplitter=(w,run)=>{
+  const tag=w.tags['driving_practice:splitter'];
+  if(tag==='no')return {splitter:'none'};
+  if(tag==='no:start'&&run[0].id===w.nds[0])return {splitter:'none-at-start'};
+  if(tag==='no:end'&&run.at(-1).id===w.nds.at(-1))return {splitter:'none-at-end'};
+  return {};
+};
 for(const w of ways){
   // A plain service road (a car park's way in, say) that is an arm of a mini-roundabout is built too: traffic comes
   // out of it on to the roundabout, and a learner has to see it.
@@ -82,7 +92,7 @@ for(const w of ways){
       nodesRun.forEach((n,i)=>{const h=n.tags?.highway,kind=h==='stop'?'stop':h==='give_way'?'give-way':null;if(!kind)return;
         if(at[i]<=20)ends.start??=kind;else if(acc-at[i]<=20)ends.end??=kind});}
     roads.push({
-      id:roadId,...(w.tags.name?{name:w.tags.name}:{}),...(w.tags['driving_practice:splitter']==='no'?{splitter:'none'}:{}),...(level?{level}:{}),...(Object.keys(ends).length?{ends}:{}),
+      id:roadId,...(w.tags.name?{name:w.tags.name}:{}),...noSplitter(w,nodesRun),...(level?{level}:{}),...(Object.keys(ends).length?{ends}:{}),
       ...(Number.isFinite(mph)&&/mph/.test(w.tags.maxspeed??'')?{speedLimitMph:mph,speedLimitSource:`OSM way ${w.id} maxspeed`}:{}),
       oneway,centreline:line,
       lanes:{count,width:Math.min(4.5,Math.max(2.5,width))},
