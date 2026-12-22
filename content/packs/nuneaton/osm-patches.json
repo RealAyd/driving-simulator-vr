@@ -1,0 +1,18 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 33706226,
+  "k": "name",
+  "v": "Vernons Lane",
+  "why": "The 58 m of road between Vernons Lane's western part (past the test centre) and the junction with Beaumont Road and Vernons Lane's north-eastern part (ways 33706226 and 71181134): unnamed on the map, between two parts both named Vernons Lane. The route planner does not drive an unnamed road, so nothing could leave the test centre towards Beaumont Road. Named \"Vernons Lane\" in our copy, as the road on either side."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 71181134,
+  "k": "name",
+  "v": "Vernons Lane",
+  "why": "The 58 m of road between Vernons Lane's western part (past the test centre) and the junction with Beaumont Road and Vernons Lane's north-eastern part (ways 33706226 and 71181134): unnamed on the map, between two parts both named Vernons Lane. The route planner does not drive an unnamed road, so nothing could leave the test centre towards Beaumont Road. Named \"Vernons Lane\" in our copy, as the road on either side."
+ }
+]

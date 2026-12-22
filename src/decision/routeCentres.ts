@@ -27,7 +27,8 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'bury-st-edmunds':'Bury St Edmunds',wednesbury:'Wednesbury',banbury:'Banbury','wanstead-london':'Wanstead (London)',luton:'Luton','bury-manchester':'Bury (Manchester)',
   worthing:'Worthing',doncaster:'Doncaster',barnsley:'Barnsley',crawley:'Crawley','edinburgh-musselburgh':'Edinburgh (Musselburgh)','gateshead':'Gateshead',chester:'Chester',
   'chippenham':'Chippenham','wakefield':'Wakefield','bradford-heaton':'Bradford (Heaton)','leighton-buzzard-stanbridge-road':'Leighton Buzzard (Stanbridge Road)','edinburgh-currie':'Edinburgh (Currie)','southport-liverpool':'Southport (Liverpool)',rugby:'Rugby',
-  york:'York','bradford-thornbury':'Bradford (Thornbury)','greenford-horsenden-lane':'Greenford (Horsenden Lane)','newport-gwent':'Newport (Gwent)','stoke-on-trent-newcastle-under-lyme':'Stoke-on-Trent (Newcastle-Under-Lyme)','speke-liverpool':'Speke (Liverpool)',taunton:'Taunton','bridgend':'Bridgend'
+  york:'York','bradford-thornbury':'Bradford (Thornbury)','greenford-horsenden-lane':'Greenford (Horsenden Lane)','newport-gwent':'Newport (Gwent)','stoke-on-trent-newcastle-under-lyme':'Stoke-on-Trent (Newcastle-Under-Lyme)','speke-liverpool':'Speke (Liverpool)',taunton:'Taunton','bridgend':'Bridgend',
+  'st-albans':'St Albans',darlington:'Darlington','glasgow-shieldhall':'Glasgow (Shieldhall)',airdrie:'Airdrie',nuneaton:'Nuneaton',cheltenham:'Cheltenham'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

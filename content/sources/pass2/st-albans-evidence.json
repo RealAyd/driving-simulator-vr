@@ -1,0 +1,194 @@
+{
+ "centre": "St Albans",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.753053,
+  "lon": -0.33463
+ },
+ "address_checked": "2026-12-22",
+ "address": "St Albans Driving Test Centre, Beauver House, 6 Bricket Road, St Albans AL1 3JX",
+ "address_note": "gov.uk's Find a driving test centre (checked 22 December 2026) gives Beauver House, 6 Bricket Road, St Albans, AL1 3JX, and its map pin is on Bricket Road; routepov.com gives the same address, and all 15 of its traces use Bricket Road. DVSA's position in content/centres/test-centres.json matches. The site has not moved. The route starts and ends on Bricket Road beside the centre.",
+ "searches": [
+  "gov.uk Find a driving test centre (AL1 3JX, 2026-12-22)",
+  "routepov.com/centres/st-albans (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/st-albans",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bricket Road",
+    "Hatfield Road",
+    "Victoria Street",
+    "London Road",
+    "St Peter's Street",
+    "Holywell Hill",
+    "Marlborough Road",
+    "St Stephen's Hill"
+   ],
+   "note": "15 GPS traces of real tests. The page lists the eight roads used most, with the number of traces on each: Bricket Road 15, Hatfield Road 13, Victoria Street 13, London Road 7, St Peter's Street 7, Holywell Hill 6, Marlborough Road 6, St Stephen's Hill 6."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bricket Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.753138,
+    "lon": -0.335076,
+    "osm": "way/3625371"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Hatfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.754114,
+    "lon": -0.334049,
+    "osm": "way/604738610"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Victoria Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.751473,
+    "lon": -0.335674,
+    "osm": "way/847054"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.750118,
+    "lon": -0.336486,
+    "osm": "way/3542444"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "St Peter's Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.753973,
+    "lon": -0.336893,
+    "osm": "way/1033662008"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Holywell Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.750893,
+    "lon": -0.339796,
+    "osm": "way/200192804"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "Marlborough Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.751259,
+    "lon": -0.334804,
+    "osm": "way/3545697"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "St Stephen's Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.74435,
+    "lon": -0.344553,
+    "osm": "way/865501005"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "Hatfield Road and Upper Marlborough Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.753937,
+    "lon": -0.333377
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where the way from Bricket Road joins Hatfield Road (two traced roads, 60 m of Upper Marlborough Road between them)."
+  },
+  {
+   "name": "Hatfield Road and St Peter's Street roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.754665,
+    "lon": -0.336149
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Victoria Street and Bricket Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.751557,
+    "lon": -0.335873
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads placed in the scene from one source (routepov.com's 15 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}
