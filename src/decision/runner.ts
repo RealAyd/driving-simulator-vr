@@ -179,6 +179,10 @@ const PACE_LEAST=.4,PACE_MARGIN=.6;
 const HOLD_SHORT=4;
 /** Someone on foot the stage waits for stands this far (metres) short of their point until the car is there. */
 const HOLD_ON_FOOT=.8;
+/** Coming up behind the car, held up on its path: looked for this far back, kept this far short of it (metres). */
+const BEHIND_REACH=30,KEEP_BEHIND=2.5;
+/** Half a cycle's length (metres). */
+const CYCLE_HALF=.9;
 /** On the move, how far short of its point (metres) the road user a moment waits for may be when it comes. */
 const MARK_NEAR=1;
 /** The fastest a road user eased to meet the car still stops within HOLD_SHORT (slowing at 1.5 m/s², with half a metre spare). */
@@ -654,6 +658,7 @@ export class DecisionRunner{
       if(c&&!this.released)this.paceFor(c,this.stage,s,car.speed);
       for(const n of this.inHand())if(this.route.challenges.indexOf(n)>this.challenge)this.paceFor(n,n.stages[0]!.id,s,car.speed,true);
     }
+    this.keepBehind(car);
     this.showWaiting();
     this.holdLights();
     // At the end of the route: pulled up at its end, or stood a moment short of it (behind traffic there).
@@ -750,6 +755,30 @@ export class DecisionRunner{
     this.scene.freeze(true);
     const stage=c.stages.find(x=>x.id===this.stage)!;
     this.scene.paused({challenge:c,stage,place,index:this.challenge,of:this.route.challenges.length});
+  }
+
+  /**
+   * A road user on wheels coming up behind the car, its path running through where the car is, keeps behind it: it slows
+   * to the car's speed, or stops, KEEP_BEHIND short of it. (It keeps to its path and would otherwise ride into the car
+   * where traffic holds that up short of the moment: Paisley 1, the cyclist on Hillhead Drive.) Where its path goes
+   * out round the car, it goes by.
+   */
+  private keepBehind(car:{x:number;z:number;heading:number;speed:number}):void{
+    const box={x:car.x,z:car.z,heading:car.heading,halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH};
+    for(const a of this.route.actors){
+      const x=this.scene.actor(a.id);
+      if(a.kind==='pedestrian'||!x?.started||x.present===false||!('pace' in x))continue;
+      const p=x.pose.position,cycle=a.kind==='cyclist',half=cycle?CYCLE_HALF:CAR_HALF;
+      if(Math.hypot(p.x-car.x,p.z-car.z)>BEHIND_REACH||(p.x-car.x)*Math.sin(car.heading)-(p.z-car.z)*Math.cos(car.heading)>0)continue;
+      for(let d=0;d<=BEHIND_REACH;d+=.5){
+        const q=pointAt(x.path,x.travelled+half+d),b=pointAt(x.path,x.travelled+half+d-.5),l=Math.hypot(q.x-b.x,q.z-b.z);
+        if(l===0)break;
+        const heading=Math.atan2(q.x-b.x,-(q.z-b.z));
+        if(boxGap({x:q.x,z:q.z,heading,halfWidth:cycle?.35:HALF_WIDTH,halfLength:.1},box)>.25)continue;
+        if(Math.cos(heading-car.heading)>.5)x.pace=Math.min(x.pace??Infinity,Math.max(0,car.speed)+Math.sqrt(2*1.5*Math.max(0,d-KEEP_BEHIND)));
+        break;
+      }
+    }
   }
 
   /** Whether a road user put down at `at` (metres along its path) has no background traffic there: put down on one just

@@ -181,6 +181,25 @@ describe('the learner car boxed in by several background cars',()=>{
     }
   },120_000);
 
+  it('a scenario cyclist waits behind the car held up on its path, and goes by one whose path is round it',async()=>{
+    const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
+    for(const [side,by] of [[0,false],[1.8,true]] as const){
+      const way=[{x:side,z:40},{x:side,z:-40}],bike={pose:{position:{x:side,z:40}},started:true,travelled:0,path:way,pace:null as number|null,speed:6,setTiming:()=>{},reset:()=>{}};
+      const only={...r,actors:[{id:'bike',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist' as const,path:way}]};
+      const car={x:0,z:0,heading:0,speed:0,steerAngle:0};
+      const runner=new DecisionRunner(only,path,LEARNER_CAR,{car:()=>car,actor:()=>bike,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>[]}) as unknown as {keepBehind(c:typeof car):void};
+      for(let i=0;i<20/DT;i++){
+        bike.pace=null;runner.keepBehind(car);
+        const want=Math.min(6.5,bike.pace??Infinity);
+        bike.speed=want<bike.speed?Math.max(want,bike.speed-1.5*DT):want;
+        bike.travelled=Math.min(80,bike.travelled+bike.speed*DT);bike.pose.position.z=40-bike.travelled;
+      }
+      // (Its front to the car's back: 2.15 m of car, 0.9 m of cycle.)
+      if(by)expect(bike.pose.position.z).toBeLessThan(-30);
+      else{expect(bike.pose.position.z-2.15-.9).toBeGreaterThan(1.5);expect(bike.pose.position.z).toBeLessThan(8)}
+    }
+  },120_000);
+
   it('puts no road user down on a background car at its point',async()=>{
     const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
     let cars=[{id:'a',x:10,z:.2,heading:Math.PI/2,speed:1.8}];
