@@ -1757,5 +1757,13 @@
    "malton-roundabout",
    "monks-cross-crossing"
   ]
+ },
+ "newport-gwent-1": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "stephenson-left",
+   "stephenson-right"
+  ]
  }
 }
