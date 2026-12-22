@@ -549,9 +549,12 @@ describe('the learner car boxed in by several background cars',()=>{
     // (As traced: 12.1 m from the middle of the bus.)
     const at={x:997,z:1298.9},way=[{x:997-20,z:1298.9-20},at,{x:1010.3,z:1317}],x={pose:{position:at},started:true,travelled:Math.hypot(20,20),path:way,pace:null as number|null,speed:0,setTiming:()=>{},reset:()=>{}};
     const bus={id:'bus',x:1004.1,z:1308.7,heading:154*Math.PI/180,speed:0,halfLength:5.75,halfWidth:1.275,why:'behind other'};
-    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:id=>id==='ring-car'?x as never:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>retired.length?[]:[bus],retire:id=>{retired.push(id)}});
-    runner.begin();
-    for(let tick=0;tick<60*60&&!retired.length;tick++)runner.update();
+    let stood={x:0,z:0,heading:0};
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({...stood,speed:0,steerAngle:0}),actor:id=>id==='ring-car'?x as never:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>retired.length?[]:[bus],retire:id=>{retired.push(id)}});
+    const p=runner.assist.pointAt(20),q=runner.assist.pointAt(21);
+    stood={x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,-(q.z-p.z))};
+    runner.begin();runner.assist.placedAt(20);
+    for(let tick=0;tick<60*60&&!retired.length;tick++){runner.controls();runner.update()}
     expect(Math.hypot(bus.x-at.x,bus.z-at.z)).toBeGreaterThan(12);
     expect(retired).toEqual(['bus']);
   },120_000);
