@@ -95,8 +95,11 @@ export async function downloadArea(lat:number,lon:number,fetcher:typeof fetch=fe
 
 /** The location built from map data (what a pack holds, and what the phone builds where there is none). */
 /** `start`: where the drive starts (the nearest road to it), when not at the middle of the area. */
-export function locationFromMap(request:AreaRequest,xml:string,half:number,start?:{lat:number;lon:number},include:readonly string[]=[]){
-  return buildCentre({xml,id:`area-${slug(request.label)}`,name:request.label,lat:request.lat,lon:request.lon,half,include,...(start?{start}:{})});
+/** `country`: whose units, road classes and markings the streets are built with (Great Britain when not given). */
+export function locationFromMap(request:AreaRequest,xml:string,half:number,start?:{lat:number;lon:number},include:readonly string[]=[],country?:CountryId){
+  const c=country&&country!=='gb'?countryConfig(country):null;
+  return buildCentre({xml,id:`area-${slug(request.label)}`,name:request.label,lat:request.lat,lon:request.lon,half,include,...(start?{start}:{}),
+    ...(c?{country:c.id,units:c.units,roadClasses:c.roadClasses,edgeLineOn:c.edgeLineOn}:{})});
 }
 
 /** Builds the area: a test centre's pack where there is one, otherwise from the OSM API on the phone. */
@@ -155,7 +158,7 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
   return {location,scenario,mockTest,lesson,summary,origin};
 }
 
-/** A UK postcode (full), e.g. "IG3 9QJ". */
-export const isPostcode=(s:string)=>/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(s.trim());
-/** The start of a postcode ("IG3", "IG3 9"). */
-export const isPartialPostcode=(s:string)=>/^[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]?)?$/i.test(s.trim());
+/** A full postcode of the country as typed: a UK postcode ("IG3 9QJ") when none is given, an Eircode ("D24 KX53") in Ireland. */
+export const isPostcode=(s:string,country?:CountryId)=>countryConfig(country).postcode.full.test(s.trim());
+/** The start of a postcode ("IG3", "IG3 9"; "D24", "D24 KX"). */
+export const isPartialPostcode=(s:string,country?:CountryId)=>countryConfig(country).postcode.partial.test(s.trim());

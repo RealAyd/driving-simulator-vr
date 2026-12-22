@@ -114,7 +114,7 @@ import {BayFraming} from '../cockpit/bayFraming';
 import {BAY_REVERSE_LOOKAHEAD,bayPaths} from '../world/carPark';
 import {bayReading} from '../examiner/rules';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
-import {countryConfig,countryOf,formatSpeed,type SimModule} from '../contracts';
+import {assumedLimitAt,countryConfig,countryOf,formatSpeed,type SimModule} from '../contracts';
 import {SteeringAssist} from '../vehicle/steeringAssist';
 import {VehicleController,type ControlSource} from '../vehicle/vehicleController';
 import {buildWorld} from '../world/buildWorld';
@@ -920,6 +920,8 @@ export async function boot():Promise<void>{
     for(const p of passers)dynamicFootprints.push({id:p.id,shape:()=>({kind:'box',pose:p.pose,...p.size}),active:()=>p.present});
     // Traffic lights from the map (generated areas): they run, traffic obeys them, a mock test marks the learner.
     // Exercises that set their own signals (scenario `signals`) keep those instead.
+    // Sentences the device speaks are in the country's voice (recorded clips are British until others are recorded).
+    examinerVoice.setLocale(countryConfig(countryOf(place)).voiceLocale);
     const trafficSignals=place.signals.length>0&&Object.keys(scenario.signals).length===0?new TrafficSignals(place):null;
     // (A scenario's own road users stop at red too.)
     if(trafficSignals)for(const p of passers)p.signals=()=>trafficSignals.stops;
@@ -3743,7 +3745,7 @@ export async function boot():Promise<void>{
         hudProgress.hidden=!text}
       // The speed limit sign: the mapped limit, or the usual limit in towns (30 mph in GB) on a real street with none mapped.
       hud.setUnits(label.units);
-      hud.setLimit(label.speedLimit??(label.road?countryConfig(countryOf(place)).builtUpLimit:null),vehicle.state.speed);
+      hud.setLimit(label.speedLimit??(label.road?assumedLimitAt(place,place.roads.find(r=>r.name===label.road)):null),vehicle.state.speed);
       lastPlace=label;
     }
     // A large area: the roads, houses and parked cars near the car built (a few milliseconds' work a frame), those

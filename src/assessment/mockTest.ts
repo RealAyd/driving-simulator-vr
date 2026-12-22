@@ -1,4 +1,4 @@
-import {INFO,IMPROVE,countryConfig,countryOf,formatSpeed,mphToMps,roadLimitMps,speedFrom,type AttemptResult,type Location,type Pose,type Seconds,type SimEvent,type SimModule,type Severity} from '../contracts';
+import {INFO,IMPROVE,assumedLimitAt,countryConfig,countryOf,formatSpeed,mphToMps,roadLimitMps,speedFrom,type AttemptResult,type Location,type Pose,type Seconds,type SimEvent,type SimModule,type Severity} from '../contracts';
 import {FindingLog} from './findingLog';
 import {verdict} from '../examiner/rules';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
@@ -455,7 +455,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     const near=this.input.location.roads.reduce((best,r)=>{const s=sampleRoad(r,x,z);return !best||s.distance<best.s.distance?{r,s}:best},null as null|{r:Location['roads'][number];s:ReturnType<typeof sampleRoad>});
     // (Where none is mapped: the usual limit in towns.)
     const country=countryConfig(countryOf(this.input.location));
-    const limit=(near?roadLimitMps(near.r):null)??speedFrom(country.units,country.builtUpLimit);
+    const limit=(near?roadLimitMps(near.r):null)??speedFrom(country.units,assumedLimitAt(this.input.location,near?.r));
     const over=speed-limit;
     if(over>OVER_LIMIT.fault){
       this.speeding??={since:now,worst:0,incident:++this.speedIncidents};

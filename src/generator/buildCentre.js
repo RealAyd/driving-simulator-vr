@@ -31,7 +31,7 @@ export function parseMaxspeed(tag,units='mph'){
  * object and a one-line summary; throws if there is no road near the point. `include`: service roads (way ids) to
  * build as well (a test centre's way in).
  */
-export function buildCentre({xml,id,name,lat:LAT,lon:LON,half:HALF=450,sourceNote='downloaded',date=new Date().toISOString().slice(0,10),start:START=null,include:INCLUDE=[],country:COUNTRY='gb',units:UNITS='mph'}){
+export function buildCentre({xml,id,name,lat:LAT,lon:LON,half:HALF=450,sourceNote='downloaded',date=new Date().toISOString().slice(0,10),start:START=null,include:INCLUDE=[],country:COUNTRY='gb',units:UNITS='mph',roadClasses:CLASSES=null,edgeLineOn:EDGED=[]}){
 const KX=111320*Math.cos(LAT*Math.PI/180),KY=111320;
 const xy=(lat,lon)=>({x:+((lon-LON)*KX).toFixed(2),z:+(-(lat-LAT)*KY).toFixed(2)});
 const r2=v=>+v.toFixed(2);
@@ -75,6 +75,8 @@ for(const w of ways){
   const lanesTag=parseInt(w.tags.lanes??'',10);
   const count=Math.min(4,Math.max(1,Number.isFinite(lanesTag)?lanesTag:oneway?1:2));
   const limit=parseMaxspeed(w.tags.maxspeed,UNITS);
+  // The road's class, in a country that classes its roads (its default limit and edge lines go by it).
+  const roadClass=CLASSES?.[w.tags.highway]??null;
   runs.forEach((nodesRun,k)=>{
     const roadId=`${slug(w.tags.name??w.tags.ref??w.tags.highway)}-${w.id}${runs.length>1?`-${k}`:''}`;
     const centreline=nodesRun.map(P);
@@ -94,12 +96,13 @@ for(const w of ways){
         if(at[i]<=20)ends.start??=kind;else if(acc-at[i]<=20)ends.end??=kind});}
     roads.push({
       id:roadId,...(w.tags.name?{name:w.tags.name}:{}),...(level?{level}:{}),...(Object.keys(ends).length?{ends}:{}),
+      ...(roadClass?{roadClass}:{}),
       ...(Object.keys(limit).length?{...limit,speedLimitSource:`OSM way ${w.id} maxspeed`}:{}),
       oneway,centreline:line,
       lanes:{count,width:Math.min(4.5,Math.max(2.5,width))},
       surfaceHeight:0,pavementWidth:w.tags.highway==='living_street'?1.5:2,kerbHeight:.12,
       // Residential streets in the UK mostly have no centre line; through roads have a dashed one.
-      markings:{centre:count>=2&&!oneway&&!['residential','living_street','unclassified'].includes(w.tags.highway)?'dashed':'none',centreFrom:0,edges:false},
+      markings:{centre:count>=2&&!oneway&&!['residential','living_street','unclassified'].includes(w.tags.highway)?'dashed':'none',centreFrom:0,edges:!!roadClass&&EDGED.includes(roadClass)},
       _way:w.id,_class:w.tags.highway
     });
     roadNodes.set(roadId,nodesRun.map(n=>n.id));

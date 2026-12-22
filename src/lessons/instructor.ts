@@ -1,6 +1,6 @@
 import {judgeMoveOff,judgeTurn} from '../assessment/routine';
 import {MANOEUVRE_COACHING,MANOEUVRE_NAMES,type ManoeuvreFault,type ManoeuvreKind} from '../test/manoeuvres';
-import {IMPROVE,INFO,countryConfig,countryOf,roadLimitIn,unitLabel,type SpeedUnits,type Location,type Seconds,type SimEvent,type SimModule,type Vec2} from '../contracts';
+import {IMPROVE,INFO,assumedLimitAt,countryConfig,countryOf,roadLimitIn,unitLabel,type SpeedUnits,type Location,type Seconds,type SimEvent,type SimModule,type Vec2} from '../contracts';
 import type {EventLog} from '../app/eventLog';
 import type {ExaminerListener} from '../test/examiner';
 import type {RouteStep} from '../test/route';
@@ -422,10 +422,9 @@ export class Instructor implements SimModule,ExaminerListener{
   private get units():SpeedUnits{return countryConfig(countryOf(this.input.location)).units}
   /** The speed limit where the car is, in the country's units (where none is mapped: the usual limit in towns, 30 mph in GB). */
   private limitHere(l:{x:number;z:number}):number{
-    const usual=countryConfig(countryOf(this.input.location)).builtUpLimit;
     let best:{limit:number;d:number}|null=null;
-    for(const r of this.input.location.roads){const d=sampleRoad(r,l.x,l.z).distance;if(!best||d<best.d)best={limit:roadLimitIn(r,this.units)??usual,d}}
-    return best?.limit??usual;
+    for(const r of this.input.location.roads){const d=sampleRoad(r,l.x,l.z).distance;if(!best||d<best.d)best={limit:roadLimitIn(r,this.units)??assumedLimitAt(this.input.location,r),d}}
+    return best?.limit??assumedLimitAt(this.input.location);
   }
 
   /** The lesson report notes: what went well, what to work on. */

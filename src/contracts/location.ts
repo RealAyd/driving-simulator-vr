@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CountryIdSchema,type SpeedUnits} from './country';
+import {CountryIdSchema,ROAD_CLASSES,assumedLimit,countryConfig,countryOf,type SpeedUnits} from './country';
 import {kmhToMps,mphToMps,speedIn,type MetresPerSecond} from './units';
 
 /**
@@ -18,6 +18,8 @@ export const RoadSchema=z.object({
   speedLimitMph:z.number().int().min(5).max(70).optional(),
   /** Speed limit in km/h, for countries that sign in km/h (read it, with speedLimitMph, through `roadLimitMps`). */
   speedLimitKmh:z.number().int().min(5).max(130).optional(),
+  /** The road's class in a country whose default limits or markings go by it (Ireland); none in Great Britain. */
+  roadClass:z.enum(ROAD_CLASSES).optional(),
   /** Where the speed limit comes from (for example an OpenStreetMap way's maxspeed tag). */
   speedLimitSource:z.string().optional(),
   /** One-way roads carry traffic only along the centreline direction. */
@@ -274,6 +276,11 @@ export const LocationSchema=z.object({
   placeName:z.string().optional(),
   /** The country whose rules, units and signs apply (src/contracts/country.ts); none means Great Britain. */
   country:CountryIdSchema.optional(),
+  /**
+   * False for open country: a road with no mapped limit then takes its class's default (src/contracts/country.ts
+   * `assumedLimit`). Absent or true: a town, where the built-up limit is assumed (every place so far).
+   */
+  builtUp:z.boolean().optional(),
   fidelity:Fidelity,
   drivingSide:z.enum(['left','right']),
   description:z.string().default(''),
@@ -338,6 +345,11 @@ export type Frontage=z.infer<typeof FrontageSchema>;
 /** A road's mapped speed limit in metres per second, whichever unit it was mapped in; null where none is mapped. */
 export function roadLimitMps(road:Pick<Road,'speedLimitMph'|'speedLimitKmh'>):MetresPerSecond|null{
   return road.speedLimitMph?mphToMps(road.speedLimitMph):road.speedLimitKmh?kmhToMps(road.speedLimitKmh):null;
+}
+
+/** The limit to assume, in the location's units, on `road` where none is mapped (a town's usual limit, or the road class's default). */
+export function assumedLimitAt(location:{country?:z.infer<typeof CountryIdSchema>|undefined;builtUp?:boolean|undefined},road?:Pick<Road,'roadClass'>|null):number{
+  return assumedLimit(countryConfig(countryOf(location)),road?.roadClass,location.builtUp!==false);
 }
 
 /** A road's mapped speed limit as signed in `units` (the mapped number where it was mapped in that unit); null where none. */

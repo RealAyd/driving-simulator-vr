@@ -2,7 +2,7 @@ import {
   Color3,CreateBox,CreateCylinder,CreateDisc,CreateGround,CreateRibbon,CreateSphere,DynamicTexture,Mesh,DirectionalLight,HemisphericLight,StandardMaterial,TransformNode,Vector3,
   VertexData,Scene
 } from '../engine/babylon';
-import {degToRad,type Location,type Road} from '../contracts';
+import {countryConfig,countryOf,degToRad,type Location,type Road} from '../contracts';
 import {rotationYFromHeading} from '../engine/babylonAdapter';
 import type {QualityProfile} from '../engine/quality';
 import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad} from './roadGeometry';
@@ -162,6 +162,11 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
   const white=material(scene,'road-white',new Color3(.95,.95,.93));
   white.emissiveColor=new Color3(.25,.25,.25);
   paintOnRoad(white);
+  // Edge lines in the country's style: white and continuous (GB), or yellow and broken (Ireland). The yellow paint is
+  // only made where it is used.
+  const brokenYellowEdges=countryConfig(countryOf(location)).edgeLine==='yellow-broken';
+  const edgePaint=brokenYellowEdges?material(scene,'road-edge-yellow',new Color3(.95,.78,.12)):white;
+  if(brokenYellowEdges)paintOnRoad(edgePaint);
 
   // Subdivided: one huge two-triangle plane loses depth precision where it is clipped near the camera, and the grass
   // 2 cm below then shows through the road (seen in software rendering from some viewpoints).
@@ -250,11 +255,11 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
       if(c.roadId!==road.id||c.zigzagMarks===0)return false;
       return Math.abs(sampleRoad(road,x,z).along-c.along)<c.width/2+c.giveWayOffset+.3+c.zigzagMarks*2+.5;
     });
-    const lines=(offset:number,dash:number,gap:number,width:number)=>{
+    const lines=(offset:number,dash:number,gap:number,width:number,paint=white)=>{
       for(const line of markings(scene,road,offset,dash,gap,width,lineY))
         if(inJunction(line.position.x,line.position.z,.5)||onOtherCarriageway(location,line.position.x,line.position.z,road.id)
           ||(offset===0&&zigzagged(line.position.x,line.position.z))||(inCell&&!inCell(line.position.x,line.position.z)))line.dispose();
-        else{line.parent=root;add(white,line)}
+        else{line.parent=root;add(paint,line)}
     };
     // A one-way road of two lanes or more (a roundabout's ring, a slip road): lane lines between its lanes (diagram
     // 1005: short dashes, long gaps); no centre line.
@@ -262,7 +267,8 @@ export function buildWorld(scene:Scene,location:Location,quality:QualityProfile,
     else if(road.markings.centre==='dashed')lines(0,3,6,.1);   // UK centre/lane line: short dash, long gap
     else if(road.markings.centre==='hazard')lines(0,6,3,.15);  // hazard warning line
     else if(road.markings.centre==='solid')lines(0,0,0,.1);
-    if(road.markings.edges)for(const side of [-1,1])lines(side*(half-.2),0,0,.1);
+    // (Ireland's broken yellow edge line: 2 m marks, 2 m gaps.)
+    if(road.markings.edges)for(const side of [-1,1]){if(brokenYellowEdges)lines(side*(half-.2),2,2,.1,edgePaint);else lines(side*(half-.2),0,0,.1)}
   };
   let roads:CellStream|null=null;
   if(!stream)for(const road of location.roads)drawRoad(road,add);
