@@ -9,6 +9,8 @@ const base={id:spec.id,scene:spec.scene,start:spec.start,through:spec.through.ma
 const {place,kerb,keepClear}=await E.loadScene(base);
 const path=E.decisionPath(place,base,keepClear);if(!path){console.error('cannot plan');process.exit(1)}
 const cum=cumOf(path),LEN=cum.at(-1);
+// The start put on the planned line itself: a start nearer the route's last metres than its first (a loop that comes back up its first road) is taken for the end.
+spec.start={...spec.start,x:r1(path[0].x),z:r1(path[0].z)};
 const P=s=>atS(path,cum,s);
 const sig=new E.TrafficSignals(place);
 const rings=E.roundaboutRings(place),ways=ringWays(place,path);

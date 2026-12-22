@@ -1061,7 +1061,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1071,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1757,6 +1757,15 @@
    "pellon-new-right",
    "mount-pellon-right",
    "stretchgate-mini"
+  ]
+ },
+ "basingstoke-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "sullivan-mini",
+   "brighton-hill-lights",
+   "sullivan-right"
   ]
  }
 }

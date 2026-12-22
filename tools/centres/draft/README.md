@@ -27,7 +27,7 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
 9. `tools/centres/draft/finish.sh <slug> <build-dir>`
    Route map PNG, the route's entry merged into `src/decision/routeEvidence.json`, and the ROUTES.md table (`table.py`). Expects `spec.json` and `spec.out.json` in the build dir.
 
-Others: `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.json` from a short spec (see its docstring); `sentences.mjs <route-id>...` lists instructions no other route says and whether a voice clip exists; `govuk.py <postcode>` prints the centres gov.uk lists; `lib.mjs` is shared helpers.
+Others: `leg.mjs <leg.json>` drives one stretch with several sets of shifts in seconds a try (the planned line can touch a bollard the driven car clears, and the other way round); `shiftfind.mjs <plan.json> <fromS> <toS>` searches for small shifts that clear a tight place; `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.json` from a short spec (see its docstring); `sentences.mjs <route-id>...` lists instructions no other route says and whether a voice clip exists; `govuk.py <postcode>` prints the centres gov.uk lists; `lib.mjs` is shared helpers.
 
 ## The spec for gen.mjs
 

@@ -1,0 +1,42 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1424962978,
+  "k": "name",
+  "v": "Somerleyton Road",
+  "why": "A short unnamed link of this road (its arm at the Hall Lane roundabout): the route planner will not route through an unnamed way under 40 m, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1424962979,
+  "k": "name",
+  "v": "Oulton Street",
+  "why": "A short unnamed link of this road (its arm at the Hall Lane roundabout): the route planner will not route through an unnamed way under 40 m, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1424962980,
+  "k": "name",
+  "v": "Hall Lane",
+  "why": "A short unnamed link of this road (its arm at the Hall Lane roundabout): the route planner will not route through an unnamed way under 40 m, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1424962984,
+  "k": "name",
+  "v": "Gorleston Road",
+  "why": "A short unnamed link of this road (its arm at the Hall Lane roundabout): the route planner will not route through an unnamed way under 40 m, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 688365167,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in from Mobbs Way has no name on the map: named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ }
+]
