@@ -1,0 +1,194 @@
+{
+ "centre": "Abergavenny",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.81597,
+  "lon": -3.01062
+ },
+ "address_checked": "2026-12-22",
+ "address": "Abergavenny Driving Test Centre, Station Road, Abergavenny NP7 5HT",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Station Road, Abergavenny, NP7 5HT (with a note that for one week in March 2026 tests ran from the rugby club at Bailey Park instead); DVSA's position (content/centres/test-centres.json, 4,650 tests, NP7 5HT) is on the south side of Station Road, where OpenStreetMap has the building \"Abergavenny driving test centre\"; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/abergavenny (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/abergavenny",
+   "published": "traces 2025 to 2026; page updated 2 December 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Avenue Road",
+    "Chapel Road",
+    "Cross Street",
+    "Hereford Road",
+    "Merthyr Road",
+    "Monk Street",
+    "Monmouth Road",
+    "Old Hereford Road"
+   ],
+   "note": "5 GPS traces of real tests. The page lists the eight roads used most: Avenue Road 5, Chapel Road 5, Cross Street 5, Hereford Road 5, Merthyr Road 5, Monk Street 5, Monmouth Road 5, Old Hereford Road 5 (of 5)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Avenue Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.82723,
+    "lon": -3.023283,
+    "osm": "way/69575624"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Chapel Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.825399,
+    "lon": -3.025859,
+    "osm": "way/891587569"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Cross Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.820512,
+    "lon": -3.016498,
+    "osm": "way/69575625"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Hereford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.824432,
+    "lon": -3.01432,
+    "osm": "way/148394973"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Merthyr Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.82297,
+    "lon": -3.025466,
+    "osm": "way/22951984"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Monk Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.821585,
+    "lon": -3.016273,
+    "osm": "way/27275930"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Monmouth Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.81709,
+    "lon": -3.01312,
+    "osm": "way/1055334933"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Old Hereford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.827219,
+    "lon": -3.021292,
+    "osm": "way/1188998805"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Station Road and Monmouth Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.815762,
+    "lon": -3.012373
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the centre's road meets a traced road."
+  },
+  {
+   "name": "Cross Street and Monk Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.821195,
+    "lon": -3.017208
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Monk Street and Hereford Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.822578,
+    "lon": -3.01545
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 5 recorded traces, very few; the page lists only eight roads, each on all five) and 3 junctions where they meet. Nothing confirmed."
+}
