@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-7 routes, 112 rows (one per challenge stage): **OK 98, Minor 11, Wrong 3**. Read-only: no route, scene or engine code was changed.
-7 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 4 are particular to a route.
+8 routes, 128 rows (one per challenge stage): **OK 112, Minor 12, Wrong 4**. Read-only: no route, scene or engine code was changed.
+8 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 4 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -36,14 +36,16 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-129-136` | tunbridge-wells-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-129-136` | southend-on-sea-1 | no | 13 | 3 | 0 |
 | `claude/build-rows-137-144` | boston-1 | yes | 14 | 2 | 0 |
+| `claude/build-rows-137-144` | dorchester-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 7 routes | | 98 | 11 | 3 |
+| **Total** | 8 routes | | 112 | 12 | 4 |
 
 ## Every Wrong item
 
 - **redditch-1**, hewell-roundabout/approach (src/decision/routes/redditchRoute1.ts:86): Exit number wrong. From Elm Road the scene has Bowood Court as the first way out (38 deg round), then Hewell Road (97 deg). "Take the first exit", "the first exit is Hewell Road" and the title should be the second exit.
 - **redditch-1**, windsor-roundabout/approach (src/decision/routes/redditchRoute1.ts:398): Exit number wrong. From Hewell Road the ways out are Wildmoor Close, Hewell Road, then Windsor Road: the third exit, not "the second exit" (instruction, title, where, "round past one exit"). Signalling right is correct.
 - **tunbridge-wells-1**, norman-pull-up/approach (src/decision/routes/tunbridgeWellsRoute1.ts:819): Stops 6.7 m past the middle of Beech Street (left), 1.5 m from its mouth to the back of the car: inside HC 243's 10 m. Also 1.8 m from the kerb. The right answer says "clear of the junctions". Needs a place at least 10 m clear, at the kerb.
+- **dorchester-1**, middle-farm-roundabout/approach (src/decision/routes/dorchesterRoute1.ts:376): Gap too big to be marked. The orange car is 63 m off, about 5.1 s from the learner's way when asked (7.9 s as written). EXAMINER-RULES section 4: under 4 s is too small at a roundabout, 4 to 6 s is never marked, yet going is dangerous. Bring the car to under 4 s.
 
 ## Evidence share
 
@@ -56,6 +58,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - tunbridge-wells-1: 53% on traced roads by the checker; ROUTES.md says the same. It carries "evidence weak" at the top. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - southend-on-sea-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - boston-1: 91% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- dorchester-1: 74% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
