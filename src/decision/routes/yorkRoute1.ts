@@ -60,9 +60,9 @@ export const YORK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'jockey-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (third exit)',
+      title:'Roundabout, turn right',
       where:'Monks Cross Drive at the Jockey Lane roundabout, right on to Jockey Lane',
-      instruction:'At the roundabout, take the third exit, please.',
+      instruction:'At the roundabout, turn right into Jockey Lane, please.',
       instructAt:p(235.6,-383.5),
       starts:[{actor:'ring-car',at:p(235.6,-383.5),delay:0}],
       endAt:p(224.9,-241.3),
@@ -81,7 +81,7 @@ export const YORK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the third exit.'}},
+              message:'Signal right on the approach: you are turning right into Jockey Lane.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],

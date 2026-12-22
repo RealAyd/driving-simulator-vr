@@ -16,7 +16,7 @@ turn: down Monks Cross Drive, west along Jockey Lane, south down New Lane, north
 Jockey Lane's dual carriageway. Every junction on it is a roundabout, a mini-roundabout or lights: the retail park has
 no give way junction on the traced roads, so there is no emerging and no right turn across traffic. The loop goes
 round this way so that both left turns (the mini-roundabout, the lights) and the Malton Road roundabout's first exit
-are plain; the one right turn is the Jockey Lane roundabout's third exit. The other way round would turn right at the
+are plain; the one right turn is at the Jockey Lane roundabout. The other way round would turn right at the
 lights off Malton Road and right at the Malton Road roundabout.
 
 The drive starts on Monks Cross Drive beside the test centre, south of the small roundabout the centre's car park

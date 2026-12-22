@@ -19,7 +19,7 @@ Drive.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Roundabout, turn right (third exit): Monks Cross Drive on to Jockey Lane | A white car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
+| 1 | Roundabout, turn right: Monks Cross Drive on to Jockey Lane | A white car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
 | 2 | Pedestrian stepping out: Jockey Lane | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 3 | Mini-roundabout, turn left: Jockey Lane on to New Lane | A red car coming down New Lane from the right | Mirrors, signal left; look right, give way; look right again, go |
 | 4 | Pull up on New Lane | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
@@ -27,6 +27,10 @@ Drive.
 | 6 | Traffic lights, left turn: New Lane on to Malton Road | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 7 | Roundabout, turn left (first exit): Malton Road on to Jockey Lane | A blue car coming round from the right | Mirrors, signal left; look right, give way; look right again, go |
 | 8 | Signal crossing: Monks Cross Drive | A pedestrian crossing | Slow, stop at the line; go once clear and green |
+
+**The Jockey Lane roundabout (1)** is named by its road, not counted: the scene leaves out two one-way service exits that
+are there on the road (an unnamed one, OSM way 10829787, and Julia Avenue, way 146221159), and Jockey Lane leaves it both
+ways. New examiner sentence (needs a voice clip): "At the roundabout, turn right into Jockey Lane, please."
 
 **The mix**: a roundabout turning right (1) and by the first exit (7), a pedestrian stepping out (2), a
 mini-roundabout (3), the pull-up and move-off pair (4, 5), lights (6) and a pedestrian crossing (8). **Not here:
