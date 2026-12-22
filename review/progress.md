@@ -47,3 +47,4 @@
 - 00:48 check-in: machine up 2h18 (background wait seems to keep it alive). leicester-wigston-2 6/6. No rerun results yet. Next fallback check-in 02:49Z. Reported to parent so far: kettering only.
 - 01:27 interim drive report sent to parent (kettering, knaresborough, leeds, leicester-wigston done; kings-lynn-1 check 6 and loughborough-1 running; loughborough-2 5/6, kings-lynn-2 3/6). Reruns reproduce exactly (deterministic). leicester-wigston-1.4 = traffic-17 at (786,71) in a quiet zone or met (trafficRight).
 - 02:05 update 2 sent to parent: kings-lynn, loughborough, morden, norris-green, northampton drive results (and earlier ones). kings-lynn-1 closed by hand (check 6 log passed; orphan from the hand-over). Third worker restarted. Not yet reported: pembroke-dock onwards.
+- 02:45 update 3 sent to parent: pembroke-dock, pontefract, preston, salisbury. Use review/drive/summary.sh for result lines. Not yet reported: sheffield onwards.
