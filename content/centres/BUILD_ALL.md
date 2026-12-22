@@ -182,7 +182,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 174 | Northallerton | 0 | 0 | 2314 | |
 | 175 | Launceston | 0 | 0 | 2286 | blocked: the centre (Suite 4 Sheers Barton Barns, Lawhitton, PL15 9NJ: gov.uk, 22 December 2026) is in the country on the B3362, 1.5 to 2.5 km from every road routepov.com's 31 traces name most (Snowdrop Crescent, Tavistock Road, Chestnut Drive, Hurdon Road and others, all in the town): the shortest way round without a U-turn is 4.0 km (B3362, A388 and an unnamed lane) with none of it on a traced road |
 | 176 | Galashiels | 0 | 0 | 2193 | built: route 1 (`galashiels-1`), drive 6 of 6 (evidence weak: 58% on traced roads) |
-| 177 | Elgin | 0 | 0 | 2184 | |
+| 177 | Elgin | 0 | 0 | 2184 | built: route 1 (`elgin-1`), drive 6 of 6 (84% on traced roads; built in place of row 172) |
 | 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | |
 | 179 | Carmarthen | 0 | 0 | 2053 | |
 | 180 | Ayr | 0 | 0 | 2015 | |

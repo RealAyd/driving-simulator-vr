@@ -33,6 +33,6 @@ Along Boroughbriggs Road, left down Haugh Road, along Alexandra Road, up Cumming
 
 ### Drive
 
-`ROUTES=elgin-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **5 of 6** before the last fix; not yet driven again in full. **Not listed.**
+`ROUTES=elgin-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
-Fixed on the way (in the route): only the camera frames.
+Fixed on the way (in the route): the way held 0.8 m further left where the divided part of Haugh Road joins the rest (a car squeezed past the waiting learner); the camera at the North Street crossing lowered so the instruction does not cover the person crossing.

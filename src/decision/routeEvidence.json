@@ -1806,5 +1806,15 @@
    "station-brae-roundabout",
    "gala-water-roundabout"
   ]
+ },
+ "elgin-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "haugh-mini-left",
+   "north-street-pedestrian",
+   "alexandra-roundabout",
+   "haugh-mini-right"
+  ]
  }
 }
