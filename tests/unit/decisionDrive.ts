@@ -90,7 +90,6 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
     waveOn:id=>background?.waveOn(id),
     retire:id=>{background?.retire(id);retired.push(id)},
     signals:()=>lights.stops,
-    canStand:at=>!obstacles.firstCollision({position:{x:at.x,y:0,z:at.z},heading:at.heading},1.05,2.3),
     holdLights:(at,aspect)=>lights.hold(at,aspect),
     setSignal:s=>signals.push(s),say:t=>said.push(t),freeze:on=>{frozen=on},
     paused:p=>{
