@@ -318,7 +318,10 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       starts:[{actor:'bnr-pedestrian',at:p(-1206.9,-310.8),delay:0}],
       lights:p(-1251.9,-313.6),lightsAll:true,
       endAt:p(-1267.4,-264.3),
-      quiet:[{x:-1267,z:-290,radius:16},{x:-1219,z:-311,radius:18},{x:-1267,z:-264,radius:18},{x:-1262,z:-305,radius:24}],
+      quiet:[{x:-1267,z:-290,radius:16},{x:-1219,z:-311,radius:18},{x:-1267,z:-264,radius:18},{x:-1262,z:-305,radius:24},
+        // (The side road on the left further down, where traffic turning in can stand across the way.)
+        {x:-1268,z:-185,radius:18}],
+      quietUntil:p(-1264.5,-168),
       place:{
         approach:{pause:{kind:'moving',at:p(-1218.9,-310.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Birmingham New Road lights on Parkfield Road at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-1246.9,-311.7)},lights:'red',when:{actor:'bnr-pedestrian',at:p(-1267.7,-290.3)},frame:{yaw:0,pitch:30},state:'Stopped at the crossing.'},
