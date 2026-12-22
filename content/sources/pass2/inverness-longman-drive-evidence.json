@@ -1,0 +1,175 @@
+{
+ "centre": "Inverness (Longman Drive)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.49256,
+  "lon": -4.22904
+ },
+ "address_checked": "2026-12-22",
+ "address": "Inverness (Longman Drive) Driving Test Centre, 4 Longman Drive, Inverness IV1 1SU",
+ "address_note": "Settled on Longman Drive. gov.uk's Find a driving test centre (22 December 2026) gives 4 Longman Drive, Inverness, IV1 1SU, and DVSA's position (content/centres/test-centres.json, 2,933 tests) is there. routepov.com's page still prints an address on Seafield Road (IV1 1SG), but Longman Drive is on all 15 of its traces and Seafield Road is not among the eight roads used most, so the traces are read as starting from Longman Drive.",
+ "searches": [
+  "routepov.com/centres/inverness (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/inverness",
+   "published": "routes last updated 17 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Longman Drive",
+    "Henderson Drive",
+    "Henderson Road",
+    "Shore Street",
+    "Lotland Street",
+    "Chapel Street",
+    "Shore Street Roundabout",
+    "Raigmore Interchange"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Longman Drive 15, Henderson Drive 13, Henderson Road 13, Shore Street 13, Lotland Street 12, Chapel Street 10, Shore Street Roundabout 10, Raigmore Interchange 9 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Longman Drive",
+   "kind": "road",
+   "map": {
+    "lat": 57.491199,
+    "lon": -4.218787
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Henderson Drive",
+   "kind": "road",
+   "map": {
+    "lat": 57.49163,
+    "lon": -4.222442
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Henderson Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.488468,
+    "lon": -4.222115
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Shore Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.485579,
+    "lon": -4.229299
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Lotland Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.489676,
+    "lon": -4.22968
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Chapel Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.482436,
+    "lon": -4.230505
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Shore Street Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 57.48255,
+    "lon": -4.23089
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Longman Drive at Henderson Drive",
+   "kind": "junction",
+   "map": {
+    "lat": 57.493184,
+    "lon": -4.220869
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Henderson Road at Lotland Street",
+   "kind": "junction",
+   "map": {
+    "lat": 57.488655,
+    "lon": -4.226912
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Lotland Street at Longman Drive",
+   "kind": "junction",
+   "map": {
+    "lat": 57.488905,
+    "lon": -4.231924
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Raigmore Interchange"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces; only the eight most used roads are published) and 3 junctions where they meet. Nothing confirmed."
+}

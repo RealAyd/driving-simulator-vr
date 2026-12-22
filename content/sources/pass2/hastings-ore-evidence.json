@@ -1,0 +1,114 @@
+{
+ "centre": "Hastings (Ore)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.88091,
+  "lon": 0.59809
+ },
+ "address_checked": "2026-12-22",
+ "address": "Hastings (Ore) Driving Test Centre, Brookway Business Park, Ivyhouse Lane, Ore, Hastings TN35 4NN",
+ "address_note": "Settled on Ivyhouse Lane. gov.uk's Find a driving test centre (22 December 2026) gives Brookway Business Park, Ivy House Lane, Ore, Hastings, TN35 4NN; DVSA's position (content/centres/test-centres.json, 3,065 tests) is there, and routepov.com gives the same address, with The Ridge on 36 of 37 traces.",
+ "searches": [
+  "routepov.com/centres/hastings (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hastings",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "The Ridge",
+    "Sedlescombe Road North",
+    "Elphinstone Road",
+    "St Helen's Road",
+    "London Road",
+    "The Ridge West",
+    "Bohemia Road",
+    "Ivyhouse Lane"
+   ],
+   "note": "37 GPS traces of real tests. Roads used most: The Ridge 36, Sedlescombe Road North 27, Elphinstone Road 25, St Helen's Road 25, London Road 18, The Ridge West 17, Bohemia Road 16, Ivyhouse Lane 16 (of 37)."
+  }
+ ],
+ "places": [
+  {
+   "name": "The Ridge",
+   "kind": "road",
+   "map": {
+    "lat": 50.880773,
+    "lon": 0.589448
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 36 of 37 traces."
+  },
+  {
+   "name": "Elphinstone Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.875084,
+    "lon": 0.586031
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 37 traces."
+  },
+  {
+   "name": "Ivyhouse Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.885203,
+    "lon": 0.599033
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 37 traces."
+  },
+  {
+   "name": "Ivyhouse Lane at The Ridge",
+   "kind": "junction",
+   "map": {
+    "lat": 50.876977,
+    "lon": 0.599502
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Pilot Road at The Ridge",
+   "kind": "junction",
+   "map": {
+    "lat": 50.879608,
+    "lon": 0.591937
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on The Ridge, on 36 of 37 traces."
+  }
+ ],
+ "unmatched": [
+  "Sedlescombe Road North",
+  "St Helen's Road",
+  "London Road",
+  "The Ridge West",
+  "Bohemia Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 37 recorded traces; only the eight most used roads are published) and 2 junctions on them. Nothing confirmed."
+}

@@ -186,6 +186,12 @@ import {LETCHWORTH_ROUTE_1} from './letchworthRoute1';
 import {HALIFAX_ROUTE_1} from './halifaxRoute1';
 import {BASINGSTOKE_ROUTE_1} from './basingstokeRoute1';
 import {NORTHWICH_ROUTE_1} from './northwichRoute1';
+import {HASTINGS_ORE_ROUTE_1} from './hastingsOreRoute1';
+import {BRIDLINGTON_ROUTE_1} from './bridlingtonRoute1';
+import {INVERNESS_LONGMAN_DRIVE_ROUTE_1} from './invernessLongmanDriveRoute1';
+import {SCARBOROUGH_ROUTE_1} from './scarboroughRoute1';
+import {DUMFRIES_ROUTE_1} from './dumfriesRoute1';
+import {SKIPTON_ROUTE_1} from './skiptonRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -273,6 +279,12 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   LETCHWORTH_ROUTE_1,
   HALIFAX_ROUTE_1,
   BASINGSTOKE_ROUTE_1,
-  NORTHWICH_ROUTE_1];
+  NORTHWICH_ROUTE_1,
+  HASTINGS_ORE_ROUTE_1,
+  BRIDLINGTON_ROUTE_1,
+  INVERNESS_LONGMAN_DRIVE_ROUTE_1,
+  SCARBOROUGH_ROUTE_1,
+  DUMFRIES_ROUTE_1,
+  SKIPTON_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

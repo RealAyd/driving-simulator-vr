@@ -1,0 +1,164 @@
+{
+ "centre": "Scarborough",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.26165,
+  "lon": -0.417
+ },
+ "address_checked": "2026-12-22",
+ "address": "Scarborough Driving Test Centre, 10/11 Falsgrave Community Resource Centre, Seamer Road, Scarborough YO12 4AY",
+ "address_note": "Settled on the Falsgrave Community Resource Centre. gov.uk's Find a driving test centre (22 December 2026) gives 10/11 Falsegrave Community Resource Centre, Scarborough, YO12 4AY; DVSA's position (content/centres/test-centres.json, 2,658 tests) is there, by the Lismore Road junction with Seamer Road, and routepov.com gives the same address, with Seamer Road on all 27 traces.",
+ "searches": [
+  "routepov.com/centres/scarborough (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/scarborough",
+   "published": "routes last updated 30 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Seamer Road",
+    "Falsgrave Road",
+    "Filey Road",
+    "Seamer Road Corner",
+    "Ramshill Road",
+    "Lismore Road",
+    "Queen Margaret's Road",
+    "Hinderwell Road"
+   ],
+   "note": "27 GPS traces of real tests. Roads used most: Seamer Road 27, Falsgrave Road 18, Filey Road 18, Seamer Road Corner 18, Ramshill Road 13, Lismore Road 12, Queen Margaret's Road 12, Hinderwell Road 11 (of 27)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Seamer Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.266894,
+    "lon": -0.416375
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 27 traces."
+  },
+  {
+   "name": "Filey Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.269767,
+    "lon": -0.400821
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 27 traces."
+  },
+  {
+   "name": "Lismore Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.262001,
+    "lon": -0.417526
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 27 traces."
+  },
+  {
+   "name": "Queen Margaret's Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.267812,
+    "lon": -0.411424
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 27 traces."
+  },
+  {
+   "name": "Hinderwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.263848,
+    "lon": -0.418717
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 27 traces."
+  },
+  {
+   "name": "Lismore Road lights at Seamer Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.261479,
+    "lon": -0.416795
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Asquith Avenue at Seamer Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.268981,
+    "lon": -0.415962
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Seamer Road, on all 27 traces."
+  },
+  {
+   "name": "Rosebery Avenue at Seamer Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.270263,
+    "lon": -0.41585
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Seamer Road, on all 27 traces."
+  },
+  {
+   "name": "Seamer Road at Hinderwell Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.265282,
+    "lon": -0.416343
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Falsgrave Road",
+  "Seamer Road Corner",
+  "Ramshill Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 27 recorded traces; only the eight most used roads are published) and 4 junctions on them. Nothing confirmed."
+}

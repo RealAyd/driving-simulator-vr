@@ -1,0 +1,152 @@
+{
+ "centre": "Skipton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.95581,
+  "lon": -2.02442
+ },
+ "address_checked": "2026-12-22",
+ "address": "Skipton Driving Test Centre, Foundry House, Carleton Road, Skipton BD23 2BE",
+ "address_note": "Settled on Carleton Road. gov.uk's Find a driving test centre (22 December 2026) gives Foundry House, Carleton Road, Skipton, BD23 2BE; DVSA's position (content/centres/test-centres.json, 2,812 tests) is there, and routepov.com gives the same address, with Carleton Road on all 15 traces.",
+ "searches": [
+  "routepov.com/centres/skipton (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/skipton",
+   "published": "routes last updated 21 February 2025",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Carleton Road",
+    "Keighley Road",
+    "Skipton Bypass",
+    "Otley Road",
+    "Rotary Way",
+    "Newmarket Street",
+    "Grassington Road",
+    "Broughton Road"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Carleton Road 15, Keighley Road 15, Skipton Bypass 14, Otley Road 12, Rotary Way 12, Newmarket Street 11, Grassington Road 10, Broughton Road 9 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Carleton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.95436,
+    "lon": -2.024753
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Keighley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.949651,
+    "lon": -2.01711
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Rotary Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.942144,
+    "lon": -2.017568
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Broughton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.957908,
+    "lon": -2.033347
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Carleton Road lights at Keighley Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.955465,
+    "lon": -2.019922
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on every trace meet."
+  },
+  {
+   "name": "Keighley Road at Rotary Way",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.937749,
+    "lon": -2.013019
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Rotary Way at Eller Lane",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.950624,
+    "lon": -2.031347
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Rotary Way, on 12 of 15 traces."
+  },
+  {
+   "name": "Eller Lane at Carleton Road",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.952357,
+    "lon": -2.025989
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Carleton Road, on all 15 traces."
+  }
+ ],
+ "unmatched": [
+  "Skipton Bypass",
+  "Otley Road",
+  "Newmarket Street",
+  "Grassington Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces; only the eight most used roads are published) and 4 junctions on them. Nothing confirmed."
+}
