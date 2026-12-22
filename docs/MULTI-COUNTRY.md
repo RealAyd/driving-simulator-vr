@@ -1,0 +1,94 @@
+# Multi-country plan
+
+Order (the owner, 22 December 2026): Ireland, then South Africa, then Australia. All three drive on the left, as
+Great Britain does, so the car, the roads, the roundabouts' direction and the cockpit carry over unchanged.
+
+Sources: the marking guides pack (21 December 2026). Put rules and thresholds in as facts and write every on-screen
+word in our own words: none of the publishers grants commercial reuse of its text (the NSW guide is non-commercial
+only; the RSA, K53 and VicRoads documents state no terms).
+
+## Phase 0: one country seam (needed before any second country)
+
+| Step | What | Where | Size |
+|---|---|---|---|
+| 0.1 | A `Country` config: units, light sequence, sign set, voice, currency, time zone, geocoder, marking scheme, wording | new `src/contracts/country.ts`, seeded from `src/migration/countries.mjs` | small |
+| 0.2 | A `country` on centres, locations, scenes and routes (default `gb`) | `content/centres/*.json`, `src/contracts/location.ts`, `src/decision/route.ts`, `routeCentres.ts` | small |
+| 0.3 | Speed limits stored unit-free (m/s or km/h), shown in the country's unit | `speedLimitMph` in `location.ts`; HUD, speedometer, place label, sign faces | medium |
+| 0.4 | Thresholds in m/s; text that says a speed goes through one formatter | `rubric.ts`, `mockTest.ts`, `instructor.ts`, `assessor.ts`, `runner.ts`, route `state` text (about 170 files) | medium |
+| 0.5 | Marking as data: a scheme gives the levels, the headings and the verdict | `src/examiner/rules.ts` `verdict()`, `src/ui/markSheet.ts`, and the copy in `server/src/board.ts` | medium |
+| 0.6 | Copy from the country: "DVSA", "UK", "Highway Code", "test centre" | `sim/index.html`, `src/app/main.ts`, `tutorial.ts`, `glossary.ts` | medium |
+
+GB keeps working at every step: the GB config reproduces today's values, and the existing tests must pass unchanged.
+
+## Phase 1: Ireland (RSA)
+
+**Marking.** Three grades. Grade 1 is not recorded against the pass. The test fails on any Grade 3, 4 of the same
+Grade 2 fault, 6 or more Grade 2 under one heading, or 9 or more Grade 2 in all (RSA guidelines p5). 20 headings
+(Rules/Checks, Position, Observations, React/Anticipate, Mirrors, Clearance, Overtake, Signals, Misleading Signal,
+Courtesy, Alighting, Progress, Vehicle Controls, Speed, Traffic Controls, Right of Way, Reverse, Turnabout, Parking;
+Motorcycles not used). Engine rules to add:
+- One fault per manoeuvre for Position; a yield fault from poor looking goes to Observations; no double marking.
+- A missed external mirror check on a car is Observations, not Mirrors. Mirrors has no Grade 3.
+- Roundabout lanes by the clock: exits up to 12 o'clock from the left lane, later exits from the right lane, move
+  left after passing the exit before yours. An early left signal for a later exit is a misleading signal.
+- Progress at lights: each missed safe gap turning right is a Grade 2; missing the whole cycle is a Grade 3.
+- Hard shoulder use to let traffic pass is not a fault; not using a bus lane is never a fault.
+
+**Test.** Reverse around a corner (left kerb, about 3 car lengths on), turnabout, hill start, park (forward or
+reverse), rules and hand-signal questions, technical checks (a quiz, as show me / tell me is today).
+
+**World.** km/h everywhere; Irish OSM `maxspeed` is a plain number (today it is thrown away:
+`src/generator/buildCentre.js` keeps only "mph"). Default limits by road type (urban 50, local 60 or 80, regional and
+national 80 or 100, motorway 120 km/h; check the 2025 changes). No red-and-amber phase. Signs: km/h roundels, yellow
+diamond warnings, bilingual YIELD / GÉILL SLÍ and place names. Yellow edge lines on national and regional roads.
+
+**Centres and routes.** About 50 RSA test centres (`content/centres/ie-test-centres.json`), Eircode search through a
+geocoder that covers Ireland (postcodes.io is GB only). Then routes per centre, in today's route format, checked by
+`check_route.mjs` with Irish rules (roundabout lanes, the RSA gap bands).
+
+**Voice.** Azure `en-IE` voices; examiner wording through the existing `options.words` hook in `src/test/examiner.ts`.
+
+**Needs the owner's yes (and others' where named):**
+1. Prices in euro: Stripe EUR Payment Links, the ledger's `currency`, Irish VAT through EU OSS (billing change).
+2. A `country` in the Practical link contract (results, centre-demand), agreed with the Practical-app agent first.
+3. Irish terms and privacy pages (EU consumer law, GDPR), and a board per country (`Europe/Dublin`).
+4. Whether to ask the RSA before naming headings exactly as their sheet does.
+
+## Phase 2: South Africa (K53, Code B)
+
+**Marking.** Penalty points. Yard test: fail over 50 points, over 20 minutes, or any immediate-fail item. Road test:
+fail over 8 points per minute driven (20 to 45 minutes). Immediate fails include rolling back, touching an obstacle,
+a traffic offence and dangerous action. Some items count each time, others once.
+
+**Test.** A yard test (pre-trip inspection, alley docking left and right, parallel parking left and right, incline
+start, turn in the road within 12 m) and a road test whose route must include a 4-way stop, 4 or more stop or light
+junctions, 2 yield junctions, 2 or more right turns, a lane change and an emergency stop, at least 65 per cent urban.
+
+**Engine rules to add.** Scripted observation at every stop (mirrors, blind spots, then the stop routine: parking
+brake and neutral where needed), 4-way stops (first to arrive goes first), stop streets, push-pull steering (needs a
+proxy outside VR), 2-second following distance, roundabout signal left on approach only for the first exit, no
+red-and-amber phase. The yard test is a new kind of scene (a closed test ground).
+
+**Check first.** The K53 manual is from 2006: look for later Gazette amendments before building.
+
+## Phase 3: Australia (by state)
+
+One shared engine with a per-state scoring profile (data). Start with Queensland (Q-SAFE, April 2026, the most
+complete manual and the route quotas map onto route building), then NSW, Victoria, WA.
+
+- **Common:** signal 5 s before moving off, head check before every move off, lane change and merge (scored
+  explicitly), full stop at stop lines, zero speeding tolerance, following gap in seconds, kerb mounting a fail.
+- **Differs by state:** how faults add up (QLD: 9 non-critical, or 1 repeated, or 1 critical; NSW: 90 per cent of
+  25 zones and no fail item; VIC: critical errors per stage; WA: no published number), and thresholds (gap 2 to 3 s,
+  "too slow" at 10 or 20 km/h under).
+- **Road rules:** give way to vehicles already on the roundabout, signal by exit (left under halfway, none straight,
+  right past halfway then left to leave), zip merge, keep left over 80 km/h, school zones 40 km/h by time, left on red
+  only where signed, legal U-turns, hook turns (Melbourne), children's crossings.
+- SA, NT and Tasmania: sources not yet verified.
+
+## Across every country
+
+- Head checks are scored explicitly outside GB: VR uses head pose; desktop and mobile need a "look" control.
+- Each country's marking scheme gets its own unit tests, written from the source's examples, before its routes.
+- A country goes live only after its own review round, as the GB Premium routes did, and production needs the
+  owner's go-ahead each time.
