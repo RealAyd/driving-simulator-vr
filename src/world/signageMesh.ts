@@ -1,7 +1,7 @@
 import {Color3,DynamicTexture,StandardMaterial,Texture,type Mesh,type Scene,type TransformNode} from '../engine/babylon';
 import {box,flatFace,Geometry,prism,type RGB,type V3} from './streetscapeMesh';
 import type {Region} from './sceneryTextures';
-import {CANOPY_FASCIA,PUMP_ALONG,PUMP_APART,type Canopy,type Shelter,type SignFace,type SignPanel,type SignPlan} from './signage';
+import {CANOPY_FASCIA,PUMP_ALONG,PUMP_APART,type Canopy,type Shelter,type SignFace,type SignPanel,type SignPlan,type YieldWording} from './signage';
 import {hex} from './streetscapeMesh';
 
 /**
@@ -163,7 +163,7 @@ function drawLettering(text:string,background:string,colour:string,weight:string
 }
 
 /** Sides and the angle of the first corner (counter-clockwise from the right, y up) of each sign shape. */
-const SHAPES={octagon:{n:8,start:Math.PI/8},'triangle-up':{n:3,start:Math.PI/2},'triangle-down':{n:3,start:-Math.PI/2}} as const;
+const SHAPES={octagon:{n:8,start:Math.PI/8},'triangle-up':{n:3,start:Math.PI/2},'triangle-down':{n:3,start:-Math.PI/2},diamond:{n:4,start:Math.PI/2}} as const;
 /** A shape's outline on the canvas, inscribed in the face's circle and scaled by `k` towards the centre. */
 function shapePath(ctx:CanvasRenderingContext2D,w:number,h:number,shape:keyof typeof SHAPES,k:number){
   const {n,start}=SHAPES[shape];
@@ -189,6 +189,48 @@ function drawGiveWay(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.font=fit('GIVE',Math.round(h*.11),w*.4);ctx.fillText('GIVE',w/2,h*.33);
   ctx.font=fit('WAY',Math.round(h*.11),w*.32);ctx.fillText('WAY',w/2,h*.45);
 }
+/** Ireland's yield sign: a red-bordered white triangle, point down, YIELD (or GÉILL SLÍ, on two lines) in black. */
+function drawYield(wording:YieldWording){
+  return (ctx:CanvasRenderingContext2D,w:number,h:number)=>{
+    ctx.fillStyle='#c8102e';shapePath(ctx,w,h,'triangle-down',1);ctx.fill();
+    ctx.fillStyle='#fff';shapePath(ctx,w,h,'triangle-down',.72);ctx.fill();
+    ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';
+    const lines=wording.split(' ');
+    if(lines.length===1){ctx.font=fit(wording,Math.round(h*.12),w*.42);ctx.fillText(wording,w/2,h*.36);return}
+    ctx.font=fit(lines[0]!,Math.round(h*.1),w*.42);ctx.fillText(lines[0]!,w/2,h*.33);
+    ctx.font=fit(lines[1]!,Math.round(h*.1),w*.3);ctx.fillText(lines[1]!,w/2,h*.45);
+  };
+}
+/** An Irish speed limit: the number in a red ring with km/h beneath it. */
+function drawSpeedLimitIrish(limit:number){
+  return (ctx:CanvasRenderingContext2D,w:number,h:number)=>{
+    const c=w/2,R=w/2;
+    ctx.fillStyle='#e8e8e8';ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c,c,R-1,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#c8102e';ctx.lineWidth=R*.2;ctx.beginPath();ctx.arc(c,c,R*.89,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font=fit(String(limit),Math.round(h*.36),w*.54);ctx.fillText(String(limit),c,c-h*.06);
+    ctx.font=fit('km/h',Math.round(h*.14),w*.4,'600');ctx.fillText('km/h',c,c+h*.21);
+  };
+}
+/** The ground of an Irish warning sign: a yellow square on its corner with a black border. */
+function warningDiamond(ctx:CanvasRenderingContext2D,w:number,h:number){
+  ctx.fillStyle='#ffd100';shapePath(ctx,w,h,'diamond',1);ctx.fill();
+  ctx.fillStyle='#111';shapePath(ctx,w,h,'diamond',.95);ctx.fill();
+  ctx.fillStyle='#ffd100';shapePath(ctx,w,h,'diamond',.87);ctx.fill();
+}
+/** School ahead, Ireland: two children walking, black on a yellow diamond. */
+function drawSchoolIrish(ctx:CanvasRenderingContext2D,w:number,h:number){
+  warningDiamond(ctx,w,h);
+  walkingChildren(ctx,w,h,h*.33);
+}
+/** Roundabout ahead, Ireland: three black arrows circulating clockwise on a yellow diamond. */
+function drawRoundaboutAheadIrish(ctx:CanvasRenderingContext2D,w:number,h:number){
+  warningDiamond(ctx,w,h);
+  circulatingArrows(ctx,w/2,h/2,w*.15,w*.05,'#111');
+}
+/** Chevron board, Ireland (bends and roundabout islands): black chevrons pointing left on yellow. */
+function drawChevronsIrish(ctx:CanvasRenderingContext2D,w:number,h:number){chevronBoard(ctx,w,h,'#ffd100')}
 /**
  * Speed limit (diagram 670): the number in a red ring; the national limit (diagram 671): a black diagonal band, in GB
  * (mph) only. A km/h sign is the number in the ring.
@@ -213,6 +255,10 @@ function drawSpeedLimit(limit:number,units:'mph'|'kmh'){
 function drawSchool(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.fillStyle='#c8102e';shapePath(ctx,w,h,'triangle-up',1);ctx.fill();
   ctx.fillStyle='#fff';shapePath(ctx,w,h,'triangle-up',.72);ctx.fill();
+  walkingChildren(ctx,w,h,h*.4);
+}
+/** Two children walking, the taller one's head at `top`. */
+function walkingChildren(ctx:CanvasRenderingContext2D,w:number,h:number,top:number){
   ctx.fillStyle='#111';ctx.strokeStyle='#111';ctx.lineCap='round';
   const child=(x:number,top:number,s:number)=>{
     ctx.beginPath();ctx.arc(x,top,s*.11,0,Math.PI*2);ctx.fill();
@@ -221,7 +267,7 @@ function drawSchool(ctx:CanvasRenderingContext2D,w:number,h:number){
     ctx.beginPath();ctx.moveTo(x-s*.04,top+s*.5);ctx.lineTo(x-s*.2,top+s*.78);ctx.moveTo(x-s*.04,top+s*.5);ctx.lineTo(x+s*.12,top+s*.78);ctx.stroke();
     ctx.beginPath();ctx.moveTo(x,top+s*.22);ctx.lineTo(x+s*.18,top+s*.42);ctx.moveTo(x,top+s*.22);ctx.lineTo(x-s*.18,top+s*.4);ctx.stroke();
   };
-  child(w*.43,h*.4,h*.32);child(w*.58,h*.44,h*.27);
+  child(w*.43,top,h*.32);child(w*.58,top+h*.04,h*.27);
 }
 
 /** Roundabout ahead (diagram 510): three black arrows circulating clockwise, in a red-bordered warning triangle. */
@@ -243,8 +289,9 @@ function drawKeepLeft(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.restore();
 }
 /** Chevrons on a roundabout's island (diagram 515): black chevrons pointing left (the way round) on white. */
-function drawChevrons(ctx:CanvasRenderingContext2D,w:number,h:number){
-  ctx.fillStyle='#fbfbf7';ctx.fillRect(0,0,w,h);
+function drawChevrons(ctx:CanvasRenderingContext2D,w:number,h:number){chevronBoard(ctx,w,h,'#fbfbf7')}
+function chevronBoard(ctx:CanvasRenderingContext2D,w:number,h:number,ground:string){
+  ctx.fillStyle=ground;ctx.fillRect(0,0,w,h);
   ctx.fillStyle='#111';
   const n=Math.max(3,Math.round(w/h*1.2)),step=w/n,t=step*.32;
   for(let k=0;k<n;k++){
@@ -305,12 +352,12 @@ function faceEntry(face:SignFace,panel:SignPanel):Entry{
     case 'cross':return {key:'cross',w:120,h:120,draw:drawCross};
     case 'hanging':return {key:`hanging:${face.text}`,w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:drawHanging(face.text)};
     case 'stop':return {key:'stop',w:150,h:150,draw:drawStop};
-    case 'give-way':return {key:'give-way',w:172,h:172,draw:drawGiveWay};
-    case 'speed-limit':return {key:`speed-limit:${face.limit}${face.units==='mph'?'':face.units}`,w:128,h:128,draw:drawSpeedLimit(face.limit,face.units)};
-    case 'school':return {key:'school',w:172,h:172,draw:drawSchool};
-    case 'roundabout-ahead':return {key:'roundabout-ahead',w:172,h:172,draw:drawRoundaboutAhead};
+    case 'give-way':return face.set==='ie'?{key:`yield:${face.wording??'YIELD'}`,w:172,h:172,draw:drawYield(face.wording??'YIELD')}:{key:'give-way',w:172,h:172,draw:drawGiveWay};
+    case 'speed-limit':return face.set==='ie'?{key:`speed-limit-ie:${face.limit}`,w:128,h:128,draw:drawSpeedLimitIrish(face.limit)}:{key:`speed-limit:${face.limit}${face.units==='mph'?'':face.units}`,w:128,h:128,draw:drawSpeedLimit(face.limit,face.units)};
+    case 'school':return face.set==='ie'?{key:'school-ie',w:172,h:172,draw:drawSchoolIrish}:{key:'school',w:172,h:172,draw:drawSchool};
+    case 'roundabout-ahead':return face.set==='ie'?{key:'roundabout-ahead-ie',w:172,h:172,draw:drawRoundaboutAheadIrish}:{key:'roundabout-ahead',w:172,h:172,draw:drawRoundaboutAhead};
     case 'keep-left':return {key:'keep-left',w:96,h:96,draw:drawKeepLeft};
-    case 'chevrons':return {key:`chevrons:${panel.width}`,w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:drawChevrons};
+    case 'chevrons':return {key:`chevrons${face.set==='ie'?'-ie':''}:${panel.width}`,w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:face.set==='ie'?drawChevronsIrish:drawChevrons};
   }
 }
 

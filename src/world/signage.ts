@@ -33,10 +33,16 @@ export type SignFace=
   |{kind:'cross'}
   /** A pub's hanging sign: its name on a dark board. */
   |{kind:'hanging';text:string}
-  /** Regulatory and warning signs (TSRGD diagrams 601.1, 602, 670/671, 545). */
-  |{kind:'stop'}|{kind:'give-way'}|{kind:'speed-limit';limit:number;units:SpeedUnits}|{kind:'school'}
+  /**
+   * Regulatory and warning signs (TSRGD diagrams 601.1, 602, 670/671, 545). `set: 'ie'` marks the Irish face of a sign
+   * that differs there (the country's `signSet`); none is the GB face. In Ireland the give way sign reads YIELD
+   * (GÉILL SLÍ in Irish-speaking districts), a speed limit has km/h under the number, and warnings are yellow diamonds.
+   */
+  |{kind:'stop'}|{kind:'give-way';set?:'ie';wording?:YieldWording}|{kind:'speed-limit';limit:number;units:SpeedUnits;set?:'ie'}|{kind:'school';set?:'ie'}
   /** At roundabouts: the warning ahead (diagram 510), keep left at a splitter's nose (610), chevrons on the island (515). */
-  |{kind:'roundabout-ahead'}|{kind:'keep-left'}|{kind:'chevrons'};
+  |{kind:'roundabout-ahead';set?:'ie'}|{kind:'keep-left'}|{kind:'chevrons';set?:'ie'};
+/** The words on an Irish yield sign. */
+export type YieldWording='YIELD'|'GÉILL SLÍ';
 
 export interface Post{x:number;z:number;y:number;height:number;radius:number}
 
@@ -53,7 +59,7 @@ export interface SignPanel{
   /** Circular sign (drawn as a disc). */
   round:boolean;
   /** Other sign shapes, inscribed in a circle `width` across. */
-  shape?:'octagon'|'triangle-up'|'triangle-down';
+  shape?:'octagon'|'triangle-up'|'triangle-down'|'diamond';
   /** Largest width the panel may take (fascias are sized to their lettering). */
   maxWidth?:number;
   posts:Post[];
@@ -95,6 +101,8 @@ const PLATE_BOTTOM=1.8;
 const DISC=.6,DISC_BOTTOM=2.1;
 /** STOP (750 mm octagon), GIVE WAY and warning triangles (about 750 mm a side): their circle, and lower edge. */
 const OCTAGON=.75,TRIANGLE=.86,SIGN_BOTTOM=2.1;
+/** An Irish warning sign: a square on its corner, this far corner to corner. */
+const DIAMOND=.85;
 /** A keep-left sign (diagram 610) on a splitter's bollard: its disc, lower edge, and the bollard's radius. */
 const KEEP_LEFT=.45,KEEP_LEFT_BOTTOM=.75,BOLLARD=.2;
 /** Chevrons on a roundabout's island (diagram 515): the board's height and its lower edge above the island. */
@@ -228,7 +236,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
 
   // ---- Upright signs facing traffic on the left of a road, a little way back from a point on it. ----
   const standing=(id:string,face:SignFace,road:Location['roads'][number],at:(back:number)=>{x:number;z:number;dir:Vec2},
-    backs:number[],size:number,shape:'octagon'|'triangle-up'|'triangle-down'|'round',why:string,side:1|-1=1)=>{
+    backs:number[],size:number,shape:'octagon'|'triangle-up'|'triangle-down'|'diamond'|'round',why:string,side:1|-1=1)=>{
     const half=roadHalfWidth(road);
     for(const back of backs){
       const p=at(back),l0=left(p.dir),l={x:l0.x*side,z:l0.z*side};
@@ -247,15 +255,21 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
     }
     return false;
   };
+  // The country's faces: Ireland's differ for give way (YIELD), speed limits (km/h on the face) and warnings (yellow
+  // diamonds); the GB faces carry no `set`, as before countries.
+  const country=countryConfig(countryOf(location)),irish=country.signSet==='ie',ie=irish?{set:'ie' as const}:{};
+  const warning=irish?{size:DIAMOND,shape:'diamond' as const}:{size:TRIANGLE,shape:'triangle-up' as const};
   // STOP and GIVE WAY signs, beside the line, where the map has one (unsigned give way lines have none).
   for(const m of junctionMouths(location)){
     if(!m.signed)continue;
-    standing(`${m.id}-sign`,{kind:m.kind},m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8],m.kind==='stop'?OCTAGON:TRIANGLE,
-      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`);
+    // (No Irish-speaking districts are mapped yet: every Irish yield sign reads YIELD.)
+    const face:SignFace=m.kind==='stop'?{kind:'stop'}:irish?{kind:'give-way',set:'ie',wording:'YIELD'}:{kind:'give-way'};
+    standing(`${m.id}-sign`,face,m.road,b=>mouthPoint(m,b,0),[1,2,3,4,5,6,8],m.kind==='stop'?OCTAGON:TRIANGLE,
+      m.kind==='stop'?'octagon':'triangle-down',`${m.kind==='stop'?'STOP':irish?'YIELD':'GIVE WAY'} at the ${m.road.name??m.road.id} mouth`);
   }
   // Speed limit signs where one road runs on into another with a different mapped limit, facing traffic entering it
   // (both sides of the road on a two-way road, as terminal signs are).
-  const units=countryConfig(countryOf(location)).units;
+  const units=country.units;
   for(const road of location.roads){
     const limit=roadLimitIn(road,units);
     if(!limit)continue;
@@ -268,7 +282,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       if(!before)continue;
       // Traffic entering the road (its direction of travel), the sign standing `back` metres in from the end.
       const enter=(back:number)=>{const p=pointAtAlong(road,atEnd?length-back:back);return {x:p.x,z:p.z,dir:atEnd?{x:-p.direction.x,z:-p.direction.z}:p.direction}};
-      const face:SignFace={kind:'speed-limit',limit,units};
+      const face:SignFace={kind:'speed-limit',limit,units,...ie};
       const why=`${limit} ${unitLabel(units)} from ${roadLimitIn(before,units)} ${unitLabel(units)} on ${road.name??road.id}`;
       standing(`speed-${road.id}-${atEnd?'end':'start'}-l`,face,road,enter,[4,6,8,10,12],DISC,'round',why);
       if(!road.oneway)standing(`speed-${road.id}-${atEnd?'end':'start'}-r`,face,road,enter,[4,6,8,10,12],DISC,'round',why,-1);
@@ -281,8 +295,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       if(f.road.oneway&&dir<0)continue;
       const signAt=f.along-dir*(f.length/2+25);
       if(signAt<5||signAt>length-5)continue;
-      standing(`${f.id}-warning-${dir}`,{kind:'school'},f.road,b=>{const p=pointAtAlong(f.road,signAt-dir*b);return {x:p.x,z:p.z,dir:{x:p.direction.x*dir,z:p.direction.z*dir}}},
-        [0,3,6,9],TRIANGLE,'triangle-up',`school ahead on ${f.road.name??f.road.id}`);
+      standing(`${f.id}-warning-${dir}`,{kind:'school',...ie},f.road,b=>{const p=pointAtAlong(f.road,signAt-dir*b);return {x:p.x,z:p.z,dir:{x:p.direction.x*dir,z:p.direction.z*dir}}},
+        [0,3,6,9],warning.size,warning.shape,`school ahead on ${f.road.name??f.road.id}`);
     }
   }
 
@@ -311,7 +325,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         const edge=Math.max(0,ring.reach+roadHalfWidth(road)-Math.hypot(end.x-ring.position.x,end.z-ring.position.z));
         const far=(roadLimitMps(road)??mphToMps(30))>mphToMps(40)?[110,100,120,90]:[60,70,50,80,45];
         const backs=far.map(b=>b+edge).filter(b=>b<length-5);
-        if(backs.length)standing(`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-ahead`,{kind:'roundabout-ahead'},road,toward,backs,TRIANGLE,'triangle-up',
+        if(backs.length)standing(`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-ahead`,{kind:'roundabout-ahead',...ie},road,toward,backs,warning.size,warning.shape,
           `roundabout ahead on ${road.name??road.id}`);
         // Chevrons on the island, where the way in points at it.
         if(!island||island.ring.radius-island.half<3)continue;
@@ -326,7 +340,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         const at={x:best.x+(c.x-best.x)/d*inset,z:best.z+(c.z-best.z)/d*inset};
         const width=island.ring.radius>14?2.4:1.6,r={x:-m.dir.z,z:m.dir.x};
         const posts=[-1,1].map(k=>({x:at.x+r.x*k*(width/2-.15),z:at.z+r.z*k*(width/2-.15),y:island.y+.12,height:CHEVRON_BOTTOM+CHEVRON_HEIGHT,radius:.04}));
-        plan.panels.push({id:`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons`,face:{kind:'chevrons'},x:at.x,y:island.y+.12+CHEVRON_BOTTOM+CHEVRON_HEIGHT/2,z:at.z,
+        plan.panels.push({id:`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons`,face:{kind:'chevrons',...ie},x:at.x,y:island.y+.12+CHEVRON_BOTTOM+CHEVRON_HEIGHT/2,z:at.z,
           normal:{x:-m.dir.x,z:-m.dir.z},width,height:CHEVRON_HEIGHT,twoSided:false,round:false,posts,
           placement:`estimated: on the island, facing the way in from ${road.name??road.id}`});
         posts.forEach((p,k)=>collider(`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-chevrons-${k}`,p,.1,CHEVRON_BOTTOM+CHEVRON_HEIGHT));
