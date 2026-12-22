@@ -106,3 +106,13 @@
 2026-12-22T00:08:14Z lane2 bodmin-4 check5 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T00:09:21Z lane1 bodmin-4 check6 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T00:09:21Z done bodmin-4 6/6 clean
+2026-12-22T00:11:37Z lane1 colchester-1 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:11:39Z lane1 colchester-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:11:47Z lane1 colchester-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:12:13Z lane3 colchester-1 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:12:38Z lane2 colchester-1 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:12:38Z done colchester-1 6/6 clean
+2026-12-22T00:13:03Z lane1 colchester-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:14:39Z lane1 colchester-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:14:42Z lane1 farnborough-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:14:48Z lane1 farnborough-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
