@@ -44,3 +44,5 @@ and Pogmoor Road, 3 at the Gawber Road lights); spacing met; the review checks m
 `ROUTES=barnsley-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
 authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, and Skip ahead).
 **Listed.**
+
+The pull-up is 16 m past Ashfield Close and 29 m short of the Gawber Road/Rowland Road bus stop.

@@ -372,7 +372,7 @@ export const MILL_HILL_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       place:{
         approach:{pause:{kind:'moving',at:p(723.1,262.6)},frame:{yaw:0,pitch:22},state:'On Copthall Drive, Bunn\'s Lane ahead.'},
         line:{pause:{kind:'stop',at:p(723.5,290.6)},when:{actor:'bunns-car',at:p(682.8,307.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(723.5,290.6)},when:{actor:'bunns-car',at:p(710.8,302.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(723.5,290.6)},when:{actor:'bunns-car',at:p(731.4,297.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

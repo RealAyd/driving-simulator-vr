@@ -241,7 +241,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       place:{
         approach:{pause:{kind:'moving',at:p(422.6,-569.7)},frame:{yaw:0,pitch:22},state:'On Gilbey Avenue, Pine Grove ahead.'},
         line:{pause:{kind:'stop',at:p(443.1,-577.5)},when:{actor:'pine-grove-car',at:p(458.0,-554.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(443.1,-577.5)},when:{actor:'pine-grove-car',at:p(451.1,-574.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(443.1,-577.5)},when:{actor:'pine-grove-car',at:p(447,-586.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

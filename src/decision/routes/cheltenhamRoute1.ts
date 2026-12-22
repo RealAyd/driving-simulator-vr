@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Prestbury Road, the crossing just ahead.'}},
   'cromwell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(207.4,-483.6)},when:{actor:'prestbury-car',at:p(237.9,-506.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Prestbury Road to turn right into Cromwell Road.'}},
-  'hewlett-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(418.2,219.9)},when:{actor:'hewlett-car',at:p(366.7,213.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hewlett-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(418.2,219.9)},when:{actor:'hewlett-car',at:p(375.4,215.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Cleeve View Road, at the edge of Hewlett Road.'}},
   'all-saints-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-79.4,266.7)},when:{actor:'all-saints-car',at:p(-80.2,291.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Winstonian Road, at the edge of All Saints\' Road.'}}
@@ -365,8 +365,8 @@ export const CHELTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:414,z:227,radius:18},{x:367,z:213,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(423.7,198.6)},frame:{yaw:0,pitch:22},state:'On Cleeve View Road, Hewlett Road ahead.'},
-        line:{pause:{kind:'stop',at:p(418.2,219.9)},when:{actor:'hewlett-car',at:p(366.7,213.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(418.2,219.9)},when:{actor:'hewlett-car',at:p(404.8,223.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(418.2,219.9)},when:{actor:'hewlett-car',at:p(375.4,215.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(418.2,219.9)},when:{actor:'hewlett-car',at:p(424.2,228.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -471,14 +471,14 @@ export const CHELTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Winstonian Road, left on to All Saints\' Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-130.3,260.2),
+      instructAt:p(-112.5,251.7),
       starts:[{actor:'all-saints-car',at:p(-130.3,260.2),delay:0}],
       endAt:p(-60.2,221.0),
       quiet:[{x:-72,z:266,radius:18},{x:-80,z:292,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-99.7,258.1)},frame:{yaw:0,pitch:22},state:'On Winstonian Road, All Saints\' Road ahead.'},
         line:{pause:{kind:'stop',at:p(-79.4,266.7)},when:{actor:'all-saints-car',at:p(-80.2,291.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-79.4,266.7)},when:{actor:'all-saints-car',at:p(-44.4,276.7)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-79.4,266.7)},when:{actor:'all-saints-car',at:p(-67.6,248.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

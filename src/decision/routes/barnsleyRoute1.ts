@@ -29,7 +29,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'pogmoor-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-70.4,-90.0)},when:{actor:'pogmoor-car',at:p(-14.8,-130.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'pogmoor-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-70.4,-90.0)},when:{actor:'pogmoor-car',at:p(-34.7,-118.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of West Road, at the edge of Pogmoor Road.'}},
   'gawber-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(433.1,-420.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Pogmoor Road. They are red.'}},
@@ -46,7 +46,7 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Barnsley: Pogmoor Road and Gawber Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:62.68,z:3.9,headingDeg:293.76},
   through:pts([[-40.0,-68.0],[200.0,-250.0],[400.0,-390.0],[454.0,-449.0],[300.0,-525.0],[109.0,-632.0],[-100.0,-675.0],[-320.0,-699.0],[-430.0,-570.0],[-327.0,-317.0],[-233.0,-158.0],[-150.0,-75.0],[-40.0,-68.0],[120.0,17.0]]),
-  shifts:[{from:p(166.2,-598.6),to:p(146.2,-609.9),left:.5}],
+  shifts:[{from:p(182.8,-589.3),to:p(162.5,-600.1),left:.55}],
   actors:[
     {id:'pogmoor-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(POGMOOR_CAR)},
     {id:'pogmoor-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(POGMOOR_PEDESTRIAN)},
@@ -65,11 +65,11 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-16.7,-47.5),
       starts:[{actor:'pogmoor-car',at:p(-16.7,-47.5),delay:0}],
       endAt:p(-46.5,-115.1),
-      quiet:[{x:-74,z:-95,radius:18},{x:-15,z:-130,radius:16}],
+      quiet:[{x:-74,z:-95,radius:18},{x:-35,z:-119,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-53.2,-76.2)},frame:{yaw:0,pitch:22},state:'On West Road, Pogmoor Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-70.4,-90.0)},when:{actor:'pogmoor-car',at:p(-14.8,-130.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-70.4,-90.0)},when:{actor:'pogmoor-car',at:p(-64.9,-101.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-70.4,-90.0)},when:{actor:'pogmoor-car',at:p(-34.7,-118.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-70.4,-90.0)},when:{actor:'pogmoor-car',at:p(-82.2,-92.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -240,14 +240,14 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Gawber Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(221.9,-567.0),
-      starts:[{actor:'cyclist',at:p(221.9,-567.0),delay:6}],
-      endAt:p(146.2,-609.9),
+      instructAt:p(221.9,-567),
+      starts:[{actor:'cyclist',at:p(221.9,-567),delay:6}],
+      endAt:p(162.5,-600.1),
       selfCancel:false,
-      quiet:[{x:146,z:-610,radius:36}],
+      quiet:[{x:163,z:-601,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(166.2,-598.6)},frame:{yaw:-15,pitch:28},state:'On Gawber Road.'},
-        stopped:{pause:{kind:'stop',at:p(146.2,-609.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(182.8,-589.3)},frame:{yaw:-15,pitch:28},state:'On Gawber Road.'},
+        stopped:{pause:{kind:'stop',at:p(162.5,-600.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -296,15 +296,15 @@ export const BARNSLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Gawber Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(146.2,-609.9),
-      starts:[{actor:'cyclist',at:p(221.9,-567.0),delay:6}],
-      endAt:p(118.2,-625.5),
-      quietUntil:p(88.8,-640.3),
-      quiet:[{x:146,z:-610,radius:42},{x:92,z:-639,radius:18}],
+      instructAt:p(162.5,-600.1),
+      starts:[{actor:'cyclist',at:p(221.9,-567),delay:6}],
+      endAt:p(134.8,-616.2),
+      quietUntil:p(106,-632.2),
+      quiet:[{x:163,z:-601,radius:42},{x:109,z:-631,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(146.2,-609.9)},when:{actor:'cyclist',at:p(160.1,-604.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(162.5,-600.1)},when:{actor:'cyclist',at:p(176.7,-594.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(146.2,-609.9)},when:{actor:'cyclist',at:p(113.1,-628.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(162.5,-600.1)},when:{actor:'cyclist',at:p(129.7,-619.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

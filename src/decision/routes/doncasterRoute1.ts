@@ -72,7 +72,7 @@ export const DONCASTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(-57.8,52.4)},frame:{yaw:0,pitch:22},state:'On Shaw Wood Way, Leger Way ahead.'},
         line:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-53.1,-23.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-76.6,29.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-78.3,44.5)},when:{actor:'leger-car',at:p(-86.2,50)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
