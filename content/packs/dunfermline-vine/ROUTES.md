@@ -45,7 +45,7 @@ mini-roundabout (2); Appin Crescent at Garvock Hill mini-roundabout (5); Halbeat
 
 ### Checker
 
-`node tools/centres/check_route.mjs dunfermline-vine-1`: 3.3 km; **96%** on confirmed or likely roads, **96%** on the roads the traces use most; 5 of 8 at known junctions. All rules met. Roads: Halbeath Road 1366 m, Garvock Hill 1303 m, Halbeath Drive 276 m, Garvock Bank 139 m, Strathmore Drive 54 m, Appin Crescent 47 m, Cherrybank 24 m, Driving Test Centre 19 m.
+`node tools/centres/check_route.mjs dunfermline-vine-1`: 3.3 km; **96%** on traced roads (the eight the traces use most), 96% on those and the published route sheets' roads; 5 of 8 at known junctions. All rules met. Roads: Halbeath Road 1366 m, Garvock Hill 1303 m, Halbeath Drive 276 m, Garvock Bank 139 m, Strathmore Drive 54 m, Appin Crescent 47 m, Cherrybank 24 m, Driving Test Centre 19 m.
 
 ### Drive
 
@@ -55,4 +55,5 @@ Fixed on the way: the pull-up moved clear of the parked cars on Garvock Hill; th
 turn into the centre, where a wheel touched the pavement; the route ends in the way in, short of the car park's
 one-way loop, which is too tight for the car. The camera at the give way lines is turned further right than on earlier
 routes, so the car waited for is in the picture. At the first two mini-roundabouts it looks ahead, where the car comes
-from.
+from. After review: the car stops 0.4 m from the kerb on Garvock Hill (it was 0.8 m), and the car at the Old Kirk Road
+mini-roundabout is met closer in, 3 s away rather than 4.

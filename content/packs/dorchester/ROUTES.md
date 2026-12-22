@@ -1,5 +1,8 @@
 # Dorchester decision route
 
+**Evidence weak: 50% of the route is on traced roads** (49.7% before rounding; the bar is 50%; under 60% is said
+here).
+
 One "Decisions only" practice route (the build-all order, row 137) from the Dorchester test centre, 66 Peverell Avenue
 West, Poundbury, Dorchester DT1 3SU (gov.uk's centre finder, read 22 December 2026). Built from OpenStreetMap data and
 the published evidence in `content/sources/pass2/dorchester-evidence.json`, December 2026. A practice route, not a
@@ -46,7 +49,7 @@ Peverell Avenue East (6).
 
 ### Checker
 
-`node tools/centres/check_route.mjs dorchester-1`: 4.0 km; **74%** on confirmed or likely roads, **50%** on the roads the traces use most; 5 of 8 at known junctions. All rules met. Roads: Bridport Road 1404 m, Peverell Avenue East 535 m, Peverell Avenue West 381 m, Wessex Road 328 m, Poundbury Crescent 227 m, Damers Road 217 m, Windsor Road 179 m, Marie Road 171 m.
+`node tools/centres/check_route.mjs dorchester-1`: 4.0 km; **50%** on traced roads (the eight the traces use most), 74% on those and the published route sheets' roads; 5 of 8 at known junctions. All rules met. Roads: Bridport Road 1404 m, Peverell Avenue East 535 m, Peverell Avenue West 381 m, Wessex Road 328 m, Poundbury Crescent 227 m, Damers Road 217 m, Windsor Road 179 m, Marie Road 171 m.
 
 ### Drive
 
@@ -54,7 +57,8 @@ Peverell Avenue East (6).
 
 Fixed on the way: a quiet circle where Marie Road meets Damers Road opposite Gloucester Road (both traffic patterns
 had a car waiting there touch the car turning right). The camera at the give way lines is turned further right than on
-earlier routes, so the car waited for is in the picture. **Timing matters here:** the first committed version, with
-the crossing stop and two roundabout clear points 1 to 17 m elsewhere, failed traffic pattern 4 (a car came within
-0.09 m at the loop round the Buttermarket on Bridport Road). The present positions pass all six, but nothing keeps
-that loop clear of traffic, so run all six again after any change to this route.
+earlier routes, so the car waited for is in the picture. After review: the car at the Middle Farm Way roundabout is
+met closer in, 3.5 s away rather than 5. **Timing matters here:** the first committed version, with the crossing stop
+and two roundabout clear points 1 to 17 m elsewhere, failed traffic pattern 4 (a car came within 0.09 m at the loop
+round the Buttermarket on Bridport Road). The present positions pass all six, but nothing keeps that loop clear of
+traffic, so run all six again after any change to this route.

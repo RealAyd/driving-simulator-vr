@@ -11,14 +11,14 @@ the only source that names roads and may be used, so every road is *likely*, non
 
 ## Cousland Road, Livingston Road and Houstoun Road (scene `livingston-route-1`, 3.8 km)
 
-Along Grange Road, right at the mini-roundabout on to Cousland Road, over its signal crossing to the Cousland
+Along Grange Road, ahead at the mini-roundabout on to Cousland Road, over its signal crossing to the Cousland
 Interchange, down Livingston Road to the Houstoun Interchange, right at the first roundabout and ahead at the second
 on to Houstoun Road, right at the lights into Grange Road and back to the centre.
 
 | # | Challenge | Road users | Right answer | Where |
 |---|---|---|---|---|
 | 1 | Pedestrian stepping out: Grange Road, someone stepping out | A pedestrian crossing | Interior mirror, slow and stop; go once across | 55.90467, -3.50078 |
-| 2 | Mini-roundabout, right turn: Grange Road at the Cousland Road mini-roundabout, right on to Cousland Road | A white car coming round from the right | Mirrors, signal right; look right, give way; look right again, go | 55.90072, -3.50238 |
+| 2 | Mini-roundabout, ahead: Grange Road at the Cousland Road mini-roundabout, ahead on to Cousland Road | A white car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go | 55.90072, -3.50238 |
 | 3 | Pedestrian crossing: Cousland Road, the signal crossing | Red lights, a pedestrian crossing | Interior mirror, slow and stop; look both ways, go | 55.90012, -3.50338 |
 | 4 | Roundabout, turn right (second exit): The Livingston Road slip road at the first Houstoun Interchange roundabout, right on to Houstoun Road | A blue car coming round from the right | Mirrors, signal right; look right, give way; look right again, go | 55.90466, -3.51707 |
 | 5 | Roundabout, ahead (second exit): Houstoun Road at the second Houstoun Interchange roundabout, ahead | A black car coming round from the right | Interior mirror, no signal; look right, give way; look right again, go | 55.90630, -3.51395 |
@@ -43,7 +43,7 @@ Road and Grange Road lights (8).
 
 ### Checker
 
-`node tools/centres/check_route.mjs livingston-1`: 3.8 km; **83%** on confirmed or likely roads, **83%** on the roads the traces use most; 5 of 8 at known junctions. All rules met. Roads: Grange Road 1070 m, Houstoun Road 777 m, Livingston Road 550 m, Cousland Road 479 m, Cousland Interchange 291 m, primary-link-23382549 228 m, primary-link-306222493 133 m, Houstoun Interchange 122 m.
+`node tools/centres/check_route.mjs livingston-1`: 3.8 km; **83%** on traced roads (the eight the traces use most), 83% on those and the published route sheets' roads; 5 of 8 at known junctions. All rules met. Roads: Grange Road 1070 m, Houstoun Road 777 m, Livingston Road 550 m, Cousland Road 479 m, Cousland Interchange 291 m, primary-link-23382549 228 m, primary-link-306222493 133 m, Houstoun Interchange 122 m.
 
 ### Drive
 
@@ -52,4 +52,5 @@ Road and Grange Road lights (8).
 Fixed on the way: the roundabouts' quiet circles drawn inside the ring, clear of the entry lines (a car waiting at one
 counted as in the junction in hand); the car's line moved 0.6 m at the turn into the centre, where a wheel touched the
 pavement. The camera at the give way lines is turned further right than on earlier routes, so the car waited for is in
-the picture.
+the picture. After review: the mini-roundabout is asked as ahead, not a right turn (the way out is about 20 degrees
+off straight on, and the only other exit is on the left).

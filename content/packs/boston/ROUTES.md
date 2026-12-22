@@ -1,5 +1,7 @@
 # Boston decision route
 
+**Evidence weak: 53% of the route is on traced roads** (the bar is 50%; under 60% is said here).
+
 One "Decisions only" practice route (the build-all order, row 138) from the Boston test centre, Redstone Industrial
 Estate, Unit 2, Plot 3, Boston PE21 8AL (gov.uk's centre finder, read 22 December 2026). Built from OpenStreetMap data
 and the published evidence in `content/sources/pass2/boston-evidence.json`, December 2026. A practice route, not a
@@ -47,7 +49,7 @@ Spalding Road signal crossing (8).
 
 ### Checker
 
-`node tools/centres/check_route.mjs boston-1`: 4.1 km; **91%** on confirmed or likely roads, **53%** on the roads the traces use most; 5 of 8 at known junctions. All rules met. Roads: Spalding Road 913 m, Redstone Road 711 m, High Street 604 m, London Road 477 m, West Street 381 m, Queen Street 186 m, South Square 139 m, Liquorpond Street 130 m.
+`node tools/centres/check_route.mjs boston-1`: 4.1 km; **53%** on traced roads (the eight the traces use most), 91% on those and the published route sheets' roads; 5 of 8 at known junctions. All rules met. Roads: Spalding Road 913 m, Redstone Road 711 m, High Street 604 m, London Road 477 m, West Street 381 m, Queen Street 186 m, South Square 139 m, Liquorpond Street 130 m.
 
 ### Drive
 
@@ -57,4 +59,5 @@ Fixed on the way: the pull-up moved 75 m back along London Road, clear of a park
 zebra stop moved back so the car stands clear of the person crossing. After looking at every paused picture in the
 app: the zebra decision is taken 20 m from the crossing rather than 33 m, since a bend hid it, and the roundabouts'
 quiet circles were drawn inside the ring. The camera at the give way lines is turned further right than on earlier
-routes, so the car waited for is in the picture.
+routes, so the car waited for is in the picture. After review: the car stops a little closer to the kerb on London
+Road (under 0.4 m).

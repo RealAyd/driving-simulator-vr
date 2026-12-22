@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {COUSLAND_CROSSING_PEDESTRIAN,COUSLAND_MINI_CAR,GRANGE_PEDESTRIAN,HOUSTOUN_CYCLIST,HOUSTOUN_EAST_ROUNDABOUT_CAR,HOUSTOUN_WEST_ROUNDABOUT_CAR} from './livingstonRoute1Paths';
 
 /**
- * Livingston, Cousland Road, Livingston Road and Houstoun Road: eight challenges on a loop from the test centre on Grange Road: someone stepping out on Grange Road, right at the Cousland Road mini-roundabout, the Cousland Road signal crossing, the two Houstoun Interchange roundabouts, pulling up and moving off on Houstoun Road, and right at the Houstoun Road and Grange Road lights. Chosen from the map and the published evidence (content/packs/livingston/ROUTES.md).
+ * Livingston, Cousland Road, Livingston Road and Houstoun Road: eight challenges on a loop from the test centre on Grange Road: someone stepping out on Grange Road, ahead at the Cousland Road mini-roundabout, the Cousland Road signal crossing, the two Houstoun Interchange roundabouts, pulling up and moving off on Houstoun Road, and right at the Houstoun Road and Grange Road lights. Chosen from the map and the published evidence (content/packs/livingston/ROUTES.md).
  * Scene livingston-route-1 (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -105,10 +105,9 @@ export const LIVINGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'cousland-mini',
-      turn:'right',
-      title:'Mini-roundabout, right turn',
-      where:'Grange Road at the Cousland Road mini-roundabout, right on to Cousland Road',
-      instruction:'At the mini-roundabout, turn right, please.',
+      title:'Mini-roundabout, ahead',
+      where:'Grange Road at the Cousland Road mini-roundabout, ahead on to Cousland Road',
+      instruction:'At the mini-roundabout, follow the road ahead, please.',
       instructAt:p(70.6,422.8),
       starts:[{actor:'cousland-mini-car',at:p(70.6,422.8),delay:0}],
       endAt:p(-81.5,633.4),
@@ -121,17 +120,20 @@ export const LIVINGSTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the second exit.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
+              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
+              message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

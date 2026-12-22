@@ -49,7 +49,7 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'High Wycombe, John Hall Way, Cressex Road and Marlow Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:51.7,z:-30,headingDeg:325},
   through:pts([[44.8,-39.8],[10,-71.6],[-20.1,-84.6],[-52.7,-88.9],[-92.8,-81.4],[-121.2,-70.1],[-156.6,-54.1],[-219.7,-30],[-325.1,-9.1],[-447.6,-15.2],[-531.3,-32.4],[-549.9,-144.2],[-534.8,-273.4],[-459.7,-335.5],[-320.3,-331.6],[-181.9,-316],[-44.8,-290],[92.2,-264],[170.2,-262.9],[195.5,-316.7],[258.3,-410.4],[324.3,-479.9],[383.2,-540.8],[485.4,-558.7],[573.5,-555.4],[611.8,-577.1],[649.2,-590.9],[644,-548.3],[583.1,-425.3],[520.6,-298.7],[486.8,-246],[403.2,-158.6],[315.5,-102.8],[290.7,-89.7],[217.6,-51.6]]),
-  shifts:[{from:p(224.4,-373.2),to:p(239.8,-392.8),left:0.5}],
+  shifts:[{from:p(224.4,-373.2),to:p(239.8,-392.8),left:2}],
   actors:[
     {id:'holmers-farm-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(HOLMERS_FARM_ROUNDABOUT_CAR)},
     {id:'cressex-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRESSEX_ZEBRA_PEDESTRIAN)},
@@ -370,12 +370,12 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(200.9,-332.5),
       starts:[{actor:'marlow-cyclist',at:p(200.9,-332.5),delay:0}],
-      endAt:p(239.4,-393.1),
+      endAt:p(238.4,-394.2),
       selfCancel:false,
       quiet:[{x:229,z:-381,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(224.0,-373.4)},frame:{yaw:-15,pitch:28},state:'On Marlow Road.'},
-        stopped:{pause:{kind:'stop',at:p(239.4,-393.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        stopped:{pause:{kind:'stop',at:p(238.4,-394.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -424,13 +424,13 @@ export const HIGH_WYCOMBE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Moving off',
       where:'Marlow Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(239.4,-393.1),
-      starts:[{actor:'marlow-cyclist',at:p(239.4,-393.1),delay:0}],
+      instructAt:p(238.4,-394.2),
+      starts:[{actor:'marlow-cyclist',at:p(238.4,-394.2),delay:0}],
       endAt:p(263.5,-418.4),
       quiet:[{x:229,z:-381,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(239.4,-393.1)},when:{actor:'marlow-cyclist',at:p(229.7,-379.0)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(239.4,-393.1)},when:{actor:'marlow-cyclist',at:p(262.0,-416.8)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
+        check:{pause:{kind:'stop',at:p(238.4,-394.2)},when:{actor:'marlow-cyclist',at:p(229.7,-379.0)},frame:{yaw:-155,pitch:26},state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(238.4,-394.2)},when:{actor:'marlow-cyclist',at:p(262.0,-416.8)},frame:{yaw:-170,pitch:26},state:'Still at the kerb.'}
       },
       stages:[
         {

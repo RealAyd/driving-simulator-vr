@@ -43,7 +43,7 @@ Beachborough Road lights (5); Shorncliffe Road at Earls Avenue (8).
 
 ### Checker
 
-`node tools/centres/check_route.mjs folkestone-1`: 3.8 km; **96%** on confirmed or likely roads, **65%** on the roads the traces use most; 6 of 8 at known junctions. All rules met. Roads: Cheriton Road 1369 m, Shorncliffe Road 918 m, Castle Hill Avenue 343 m, Bouverie Road West 307 m, Beachborough Road 229 m, Trinity Road 200 m, Earls Avenue 192 m, Jointon Road 101 m.
+`node tools/centres/check_route.mjs folkestone-1`: 3.8 km; **65%** on traced roads (the eight the traces use most), 96% on those and the published route sheets' roads; 6 of 8 at known junctions. All rules met. Roads: Cheriton Road 1369 m, Shorncliffe Road 918 m, Castle Hill Avenue 343 m, Bouverie Road West 307 m, Beachborough Road 229 m, Trinity Road 200 m, Earls Avenue 192 m, Jointon Road 101 m.
 
 ### Drive
 

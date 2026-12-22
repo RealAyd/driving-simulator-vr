@@ -25,7 +25,7 @@ Desborough Avenue mini-roundabout and the Marlow Hill lights, and right down Mar
 | 4 | Zebra crossing: Cressex Road, the zebra crossing | A pedestrian on the zebra | Interior mirror, slow and stop; look both ways, go | 51.61622, -0.77525 |
 | 5 | Mini-roundabout, left turn: Cressex Road at the Marlow Road mini-roundabout, left on to Marlow Road | A blue car coming round from the right | Mirrors, signal left; look right, give way; look right again, go | 51.61552, -0.76852 |
 | 6 | Pulling up on the left: Marlow Road, on the straight | A cyclist behind | Mirrors, place, signal left; Park, cancel the signal | 51.61660, -0.76747 |
-| 7 | Moving off: Marlow Road, from the kerb | The cyclist coming past | All-round checks, wait; again, go | 51.61678, -0.76725 |
+| 7 | Moving off: Marlow Road, from the kerb | The cyclist coming past | All-round checks, wait; again, go | 51.61679, -0.76726 |
 | 8 | Traffic lights, ahead: Marlow Road, the Marlow Hill lights, ahead | Red lights, then green | Interior mirror, slow and stop at the line; look right and left, go | 51.61821, -0.76280 |
 
 Starts at 51.61352, -0.76996, ends at 51.61369, -0.76752. It ends on Marlow Hill about 220 m short of the centre,
@@ -46,7 +46,7 @@ Marlow Hill lights (8).
 
 ### Checker
 
-`node tools/centres/check_route.mjs high-wycombe-1`: 3.1 km; **87%** on confirmed or likely roads, **64%** on the roads the traces use most; 5 of 8 at known junctions. All rules met. Roads: Marlow Hill 771 m, Cressex Road 690 m, John Hall Way 630 m, Marlow Road 578 m, Cressex Link 279 m, unclassified-240352071 18 m, a4010-1497377201 16 m, a4010-1493937143 16 m.
+`node tools/centres/check_route.mjs high-wycombe-1`: 3.1 km; **65%** on traced roads (the eight the traces use most), 87% on those and the published route sheets' roads; 5 of 8 at known junctions. All rules met. Roads: Marlow Hill 771 m, Cressex Road 690 m, John Hall Way 630 m, Marlow Road 578 m, Cressex Link 279 m, unclassified-240352071 18 m, a4010-1497377201 16 m, a4010-1493937143 16 m.
 
 ### Drive
 
@@ -54,4 +54,5 @@ Marlow Hill lights (8).
 
 Fixed on the way: the last challenge moved from the School Close lights to the Marlow Hill lights before them (88 m
 apart, the first set changed to red under the car as the second was held for the challenge). The camera at the give
-way lines is turned further right than on earlier routes, so the car waited for is in the picture.
+way lines is turned further right than on earlier routes, so the car waited for is in the picture. After review: the
+car now pulls in to 0.4 m from the kerb on Marlow Road (it has three lanes there, and the car had stopped 1.8 m out).

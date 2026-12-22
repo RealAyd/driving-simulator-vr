@@ -1781,14 +1781,12 @@
   ]
  },
  "stirling-1": {
-  "share": 0.88,
-  "known": 5,
+  "share": 0.83,
+  "known": 3,
   "challenges": [
    "clifford-mini",
-   "randolph-crossing",
-   "st-ninians-roundabout",
-   "craigs-roundabout",
-   "st-ninians-lights"
+   "lennox-right",
+   "wellgreen-lights"
   ]
  },
  "wrexham-1": {

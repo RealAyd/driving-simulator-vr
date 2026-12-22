@@ -11,9 +11,9 @@ address seen on one page in pass 1 is not the listed one. `content/sources/pass2
 
 ## 2. Choose
 
-St Ninians Road (all 15 traces), Newhouse, Randolph Terrace, Wellgreen (9 each), Wellgreen Road (11) and Main Street
-(8) are all on it, joined by Burghmuir Road from the route sheets. The Craigs Roundabout has lanes marked in a spiral
-on the road; the challenge there takes the first exit from the left-hand lane, which is right either way.
+St Ninians Road (all 15 traces), Newhouse and Randolph Terrace (9 each) both ways, and Wellgreen Road (11), closed by
+Lennox Avenue and Williamfield Avenue at the south end and Upper Craigs at the north. The first loop went by Main
+Street and Burghmuir Road: more roundabouts, but 43% on traced roads, under the bar.
 
 ## 3. Build
 

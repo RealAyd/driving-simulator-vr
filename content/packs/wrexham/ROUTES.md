@@ -41,7 +41,7 @@ loop turns right all the way round.
 
 ### Checker
 
-`node tools/centres/check_route.mjs wrexham-1`: 3.3 km; **88%** on confirmed or likely roads, **88%** on the roads the traces use most; 4 of 8 at known junctions. All rules met. Roads: Croesnewydd Road 1404 m, Ruthin Road 1122 m, Llys David Lord 182 m, Bradley Road 182 m, Watery Road 158 m, Villiers Street 110 m, Driving Test Centre 78 m, Croesnewydd Road Roundabout 45 m.
+`node tools/centres/check_route.mjs wrexham-1`: 3.3 km; **88%** on traced roads (the eight the traces use most), 88% on those and the published route sheets' roads; 4 of 8 at known junctions. All rules met. Roads: Croesnewydd Road 1404 m, Ruthin Road 1122 m, Llys David Lord 182 m, Bradley Road 182 m, Watery Road 158 m, Villiers Street 110 m, Driving Test Centre 78 m, Croesnewydd Road Roundabout 45 m.
 
 ### Drive
 
