@@ -172,7 +172,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 164 | Inverness (Longman Drive) | 0 | 0 | 2933 | built: route 1 (`inverness-longman-drive-1`), drive 6 of 6 |
 | 165 | Skipton | 0 | 0 | 2812 | draft (`skipton-1`), unlisted until its drive checks pass |
 | 166 | Dumfries | 0 | 0 | 2798 | built: route 1 (`dumfries-1`), drive 6 of 6 |
-| 167 | Bridlington | 0 | 0 | 2766 | draft (`bridlington-1`), unlisted until its drive checks pass |
+| 167 | Bridlington | 0 | 0 | 2766 | built: route 1 (`bridlington-1`), drive 6 of 6 |
 | 168 | Scarborough | 0 | 0 | 2658 | built: route 1 (`scarborough-1`), drive 6 of 6 |
 | 169 | Perth (Arran Road) | 0 | 0 | 2606 | |
 | 170 | Trowbridge | 0 | 0 | 2547 | |

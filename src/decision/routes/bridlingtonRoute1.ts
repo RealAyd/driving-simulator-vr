@@ -238,7 +238,8 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(521.8,-666.2),
       starts:[{actor:'quay-car',at:p(521.8,-666.2),delay:0}],
       endAt:p(635.4,-634.5),
-      quiet:[{x:606,z:-681,radius:20},{x:625,z:-649,radius:14}],
+      quietUntil:p(658.4,-598.8),
+      quiet:[{x:606,z:-681,radius:20},{x:625,z:-649,radius:14},{x:637,z:-628,radius:16},{x:640,z:-605,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(565.5,-670.5)},frame:{yaw:0,pitch:22},state:'On Saint John\'s Avenue, Quay Road ahead.'},
         line:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.6,-653.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -424,7 +425,8 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(373.8,-190.9),
       starts:[{actor:'bessingby-pedestrian',at:p(373.8,-190.9),delay:0}],
       endAt:p(257.4,-236.4),
-      quiet:[{x:299,z:-220,radius:26}],
+      quietUntil:p(154.0,-195.3),
+      quiet:[{x:299,z:-220,radius:26},{x:166,z:-228,radius:16},{x:157,z:-205,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(355.2,-198.1)},when:{actor:'bessingby-pedestrian',at:p(297.1,-214.4)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Bessingby Road.'},

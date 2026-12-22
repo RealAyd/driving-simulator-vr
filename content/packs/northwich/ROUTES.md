@@ -41,13 +41,13 @@ Road (2) and the Winnington Lane lights at Moss Road (7), where traced roads mee
 roads, not junctions).
 
 **Challenge positions** (lat, lon): 1 53.259356, -2.527429; 2 53.255620, -2.526983; 3 53.256922, -2.521910;
-4 53.258651, -2.518164; 5 and 6 53.262260, -2.521424; 7 53.263335, -2.528710; 8 53.259430, -2.527593.
+4 53.258651, -2.518164; 5 and 6 53.262434, -2.523640; 7 53.263335, -2.528710; 8 53.259430, -2.527593.
 
 ### Checker
 
 `node tools/centres/check_route.mjs northwich-1`: 3.1 km; 75% on likely roads. **67% counting only the traced roads
 themselves**: the checker reads Winnington Street (255 m) as Winnington Lane. 4 of 8 at known junctions; closest
-challenges 340 m apart, the pull-up and move-off pair aside. All rules met.
+challenges 302 m apart, the pull-up and move-off pair aside. All rules met.
 
 ### Drive
 
@@ -55,8 +55,11 @@ challenges 340 m apart, the pull-up and move-off pair aside. All rules met.
 authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
 after the last change. **Listed.**
 
-**The pull-up** is on a straight of Winnington Lane: the nearest junction mouth is 57 m behind it, no bus stop within
-60 m, about 0.4 m from the kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390 phone
-screen: every road user waited for is in the picture, clear of the panel.
+**The pull-up** is on a straight of Winnington Lane: the nearest junction mouth is 26 m behind it across the road, no
+bus stop within 60 m, about 0.4 m from the kerb. **The waiting pauses** were each looked at in the built app on an 844
+x 390 phone screen: every road user waited for is in the picture, clear of the panel.
+
+Fixed on the way: the pull-up was moved 150 m on. With the app's own parked cars, traffic pattern 14 had a car just
+ahead of the learner turning into Penrhyn Road too, stopped in the junction for the same pedestrian.
 
 No new examiner sentences: every instruction is one already recorded.

@@ -52,10 +52,17 @@ closest challenges 301 m apart, the pull-up and move-off pair aside. All rules m
 
 ### Drive
 
-`ROUTES=bridlington-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT PASSED YET
+`ROUTES=bridlington-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
+authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
+after the last change. **Listed.**
 
 **The pull-up** is on Saint John's Avenue: the nearest junction mouth is 50 m behind across the road, no bus stop
 within 60 m, about 0.4 m from the kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390
 phone screen: every road user waited for is in the picture, clear of the panel.
+
+Fixed on the way, all from traffic patterns 4 and 14: background traffic is kept out of the S-bend on Saint John's
+Avenue, the split of Quay Road before its small roundabout and the splits either side of the Bessingby Road roundabout
+until the car is through, where it had stood facing another car. The oncoming car at Enterprise Way keeps nearer its
+own kerb, and one parked car there is left out (`src/decision/kerbClear.json`).
 
 No new examiner sentences: every instruction is one already recorded.

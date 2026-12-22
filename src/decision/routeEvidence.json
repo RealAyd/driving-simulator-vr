@@ -1816,5 +1816,14 @@
    "seamer-pedestrian",
    "hinderwell-right"
   ]
+ },
+ "bridlington-1": {
+  "share": 0.93,
+  "known": 3,
+  "challenges": [
+   "bessingby-roundabout",
+   "quay-right",
+   "enterprise-right"
+  ]
  }
 }
