@@ -12,21 +12,27 @@
 //
 // The bar (the owner's decision, 12 December 2026): at least 50% on confirmed or likely roads and at least 2 of 8
 // challenges at known junctions, with a varied mix of challenge types rotated across the centre's routes. NOT MET for a route not in EXISTING_ROUTES; for those it is a warning.
+// Review findings on routes already live when a check was added are listed in tools/centres/liveFindings.json: shown
+// as REVIEW, not failed (a live route is changed only with the owner's go-ahead). Take one out once it is put right.
+// --findings <file> writes every route's review findings, to compare.
 // --all checks every route in DECISION_ROUTES; --json <file> also writes what the app shows of each route's evidence
 // (tools/centres/routeEvidence.mjs): routes without an evidence file are left out.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {createServer} from 'vite';
 import {evidenceEntry,belowNewBar} from './routeEvidence.mjs';
+import {MEET,MEET_BESIDE,MEET_ON_FOOT,metresToWay,notGoneBy,notPast} from './roadUsers.mjs';
 
 /** The routes built before the new bar (DECISION_ROUTES on 12 December 2026): below it is a warning, not a failure. */
 const EXISTING_ROUTES=new Set(['brentwood-1','brentwood-2','chelmsford-1','chelmsford-2','salisbury-1','salisbury-2','morden-london-1','morden-london-2','sheffield-middlewood-road-1','sheffield-middlewood-road-2','loughborough-1','loughborough-2','isleworth-fleming-way-1','isleworth-fleming-way-2','gillingham-1','gillingham-2','hendon-london-1','hendon-london-2','grantham-somerby-1','grantham-somerby-2','chesterfield-1','chesterfield-2','enfield-innova-1','enfield-innova-2','birmingham-garretts-green-1','birmingham-garretts-green-2','tottenham-1','tottenham-2','pembroke-dock-1','pembroke-dock-2','birmingham-south-yardley-1','birmingham-south-yardley-2','wood-green-london-1','wood-green-london-2','kettering-1','kettering-2','cardiff-llanishen-1','cardiff-llanishen-2','upton-1','upton-2','bletchley-1','bletchley-2','chertsey-london-1','chertsey-london-2','northampton-1','northampton-2','preston-1','preston-2','west-wickham-london-1','west-wickham-london-2','derby-alvaston-1','derby-alvaston-2','durham-1','durham-2','herne-bay-1','herne-bay-2','pontefract-1','sidcup-london-1','sidcup-london-2','bodmin-1','bodmin-2','colchester-1','colchester-2','leeds-old-fire-station-1','leeds-old-fire-station-2','warrington-1','warrington-2','belvedere-london-1','belvedere-london-2','worksop-1','worksop-2','stafford-1','stafford-2','tolworth-london-1','tolworth-london-2','chadderton-1','chadderton-2']);
 
 const args=process.argv.slice(2);
 const opt=k=>{const i=args.indexOf(k);return i<0?null:args.splice(i,2)[1]};
-const evidenceArg=opt('--evidence'),originArg=opt('--origin'),jsonArg=opt('--json');
+const evidenceArg=opt('--evidence'),originArg=opt('--origin'),jsonArg=opt('--json'),findingsArg=opt('--findings');
 const allArg=args.includes('--all');if(allArg)args.splice(args.indexOf('--all'),1);
 if(!args.length&&!allArg){console.error('Usage: node tools/centres/check_route.mjs <route-id> [...] [--all] [--json <file>] [--evidence <slug>] [--origin <lat>,<lon>]');process.exit(2)}
+
+const LIVE_FINDINGS=JSON.parse(fs.readFileSync('tools/centres/liveFindings.json','utf8'));
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
 const {DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts');
@@ -71,14 +77,17 @@ function onPath(cum,path,p,from=0,to=Infinity){
  * - "Take the next road on the left/right" is said after every earlier road on that side.
  * - A road user the learner waits for reaches the learner's way, and going is not marked unsafe for a gap that
  *   EXAMINER-RULES section 4 calls the learner's choice (4 s at a roundabout or turning left, 5 s turning right).
+ * - Where going is right because the road user waited for has gone by, it is past the learner's way.
  */
-function reviewChecks(route,place,path,typesOf){
+function reviewChecks(route,place,path,typesOf,placed){
   const out=[],cum=[0];
   for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1],path[i]));
   // (A one-way road's last point is where its traffic comes out: nobody can turn in there.)
   const ends=place.roads.flatMap(rd=>[[rd.centreline[0],rd.centreline[1]],...(rd.oneway?[]:[[rd.centreline.at(-1),rd.centreline.at(-2)]])]
     .filter(([e,n])=>n&&place.roads.some(o=>o!==rd&&o.name!==rd.name&&o.centreline.some((q,i)=>i>0&&segDist(e,o.centreline[i-1],q)<3)))
     .map(([e,n])=>({road:rd,e,n})));
+  // The car's way on from where it waits, to the challenge's end (at least 35 m, as src/decision/passing.ts looks).
+  const wayOn=(at,end)=>{const s=placed.get(at),to=Math.max(s+35,placed.get(end));return path.filter((q,i)=>cum[i]>=s&&cum[i]<=to)};
   let sAt=0;
   for(const c of route.challenges){
     // (Each challenge from where the last one was: a route can pass a place twice.)
@@ -118,21 +127,18 @@ function reviewChecks(route,place,path,typesOf){
       const unsafe=st.rules.find(r=>r.kind==='unsafe'&&r.action===st.go&&(r.fault.level==='dangerous'||r.fault.level==='serious'));
       if(!unsafe)continue;
       const actor=route.actors.find(a=>a.id===sp.when.actor);if(!actor||actor.kind==='pedestrian'||!actor.speed)continue;
-      // The actor's way from where it is at the pause, to where it first comes within 4 m of the car's way here.
-      const ap=actor.path;let k0=0,kd=Infinity;
-      ap.forEach((q,k)=>{const d=dist(q,sp.when.at);if(d<kd){kd=d;k0=k}});
-      let along=0,met=null,prev=sp.when.at;
-      for(let k=k0+1;k<ap.length&&met===null;k++){
-        for(let f=1;f<=8&&met===null;f++){
-          const q={x:ap[k-1].x+(ap[k].x-ap[k-1].x)*f/8,z:ap[k-1].z+(ap[k].z-ap[k-1].z)*f/8};
-          along+=dist(prev,q);prev=q;
-          const o=onPath(cum,path,q,Math.max(0,i0.s-10),iE.s+40);
-          if(o&&o.d<4)met=along;
-        }
-      }
+      // The actor's way from where it is at the pause, to where it first meets the car's way on from there.
+      const met=metresToWay(wayOn(sp.pause.at,c.endAt),actor.path,sp.when.at,kinds.includes('move-off')?MEET_BESIDE:MEET);
       if(met===null)out.push(`${c.id}/${st.id}: ${actor.name} never reaches the car's way, yet going is marked ${unsafe.fault.level}`);
       else if(met/actor.speed>=need)out.push(`${c.id}/${st.id}: ${actor.name} is about ${(met/actor.speed).toFixed(1)} s away (${Math.round(met)} m at ${actor.speed} m/s), yet going is marked ${unsafe.fault.level} (EXAMINER-RULES section 4: ${need} s or more is the learner's choice)`);
     }
+    c.stages.forEach((st,i)=>{
+      const w=c.place[st.id]?.when,actor=w&&route.actors.find(a=>a.id===w.actor);
+      if(st.safe!=='go'||!actor||!c.stages.slice(0,i).some(b=>c.place[b.id]?.when?.actor===w.actor))return;
+      const stop=c.place[st.id].pause.at;
+      const wrong=kinds.includes('move-off')?notPast(stop,actor.path,w.at):notGoneBy(wayOn(stop,c.endAt),actor.path,w.at,actor.kind==='pedestrian'?MEET_ON_FOOT:MEET);
+      if(wrong)out.push(`${c.id}/${st.id}: going is right because the ${actor.name} had gone by, but ${wrong}`);
+    });
   }
   return out;
 }
@@ -140,7 +146,7 @@ const segDist=(p,a,b)=>{const ex=b.x-a.x,ez=b.z-a.z,l=ex*ex+ez*ez||1e-9,t=Math.m
 
 let failed=false;
 const usedKnown=new Map();
-const out={},belowBar=[];
+const out={},belowBar=[],findings={};
 for(const id of args){
   const route=DECISION_ROUTES.find(r=>r.id===id);
   if(!route){console.error(`No route ${id} in src/decision/routes/index.ts`);failed=true;continue}
@@ -231,8 +237,9 @@ for(const id of args){
     console.log(`  ${i+1}. ${c.id.padEnd(28)} ${type.padEnd(22)} ${String(Math.round(s)).padStart(5)} m${gap===null?'':` (+${Math.round(gap)})`}${at?`  at ${at.name}`:''}`);
     lastS=s;lastType=type;
   });
-  for(const r of reviewChecks(route,place,path,typesOf)){
-    if(EXISTING_ROUTES.has(id))console.log(`  REVIEW: ${r}`);else problems.push(r);
+  for(const r of reviewChecks(route,place,path,typesOf,placed)){
+    (findings[id]??=[]).push(r);
+    if(EXISTING_ROUTES.has(id)||LIVE_FINDINGS[id]?.includes(r))console.log(`  REVIEW: ${r}`);else problems.push(r);
   }
   if(route.challenges.length!==8)problems.push(`${route.challenges.length} challenges, not 8`);
   if(junctionsKnown){console.log(`  At known junctions: ${known} of ${route.challenges.length}`);if(known<2)problems.push(`${known} of 8 at known junctions (at least 2)`)}
@@ -252,6 +259,7 @@ for(const id of args){
 }
 if(belowBar.length)console.log(`\nBelow the new bar (existing routes, warnings): ${belowBar.map(b=>`${b.id} ${Math.round(b.share*100)}% ${b.known??'?'}/8`).join(', ')}`);
 if(jsonArg){fs.writeFileSync(jsonArg,JSON.stringify(out,null,1)+'\n');console.log(`\nWrote ${Object.keys(out).length} routes to ${jsonArg}`)}
+if(findingsArg){fs.writeFileSync(findingsArg,JSON.stringify(findings,null,1)+'\n');console.log(`\nWrote the review findings of ${Object.keys(findings).length} routes to ${findingsArg}`)}
 if(usedKnown.size)console.log(`\nKnown junctions used: ${[...usedKnown].map(([n,r])=>`${n} (${[...new Set(r)].join(', ')})`).join('; ')}`);
 await vite.close();
 process.exit(failed?1:0);

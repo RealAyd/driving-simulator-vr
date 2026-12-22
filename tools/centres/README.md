@@ -25,6 +25,11 @@ The steps the pilot centres (Salisbury, Sheffield (Middlewood Road), Morden) too
    `content/sources/pass2/<slug>-evidence.json`. Exits 1 when a rule is not met; a rule the area cannot meet is
    explained in `ROUTES.md`.
 
+   It also checks each road user waited for (`tools/centres/roadUsers.mjs`): it crosses or joins the car's way (within
+   2 m, as the app's gap figure has it), and where going is right because it has gone by, it is past the car's way.
+   What this finds on routes already live is listed in `tools/centres/liveFindings.json`: shown as REVIEW, not failed.
+   Take a line out once that route is put right.
+
 5. **Drives.** `CENTRE=<slug> npx vitest run tests/unit/decisionDrive.centre.test.ts`: the authoring rules, and each
    route driven with the right answers, with traffic (patterns 4 and 14) and with Skip ahead. A route's own moments
    (the cyclist close behind as the car moves off) can be checked in a test file of the centre's own.
