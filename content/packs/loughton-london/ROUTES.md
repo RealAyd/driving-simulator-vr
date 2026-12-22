@@ -16,7 +16,7 @@ none *confirmed*.
 ## Church Hill and Border's Lane (scene `loughton-london-route-1`, 4.1 km)
 
 North-east up Church Hill, right at the mini-roundabout into Rectory Lane, down Rectory Lane to the Chigwell Lane
-lights, right into Border's Lane, west along Border's Lane, ahead at the mini-roundabout on to Traps Hill, and right
+lights, right into Border's Lane, west along Border's Lane, right at the mini-roundabout (the second exit) on to Traps Hill, and right
 out of Traps Hill on to High Road.
 
 **Starts and ends short of the centre's way in.** The drive starts on Church Hill, 110 m north-east of the centre's
@@ -34,7 +34,7 @@ on that stretch is therefore not a challenge.
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Traffic lights, right turn: Rectory Lane into Border's Lane | A grey car coming up Chigwell Lane on its green | Mirrors, signal right, position; wait; check in, go |
 | 6 | Pedestrian crossing at the traffic lights: Border's Lane | A pedestrian on the crossing, lights at red | Interior mirror, slow; wait; check both ways, go on green |
-| 7 | Mini-roundabout, ahead: Border's Lane on to Traps Hill | A red car coming down Traps Hill, turning right into Alderton Hill | Interior mirror, no signal; look right, give way; look right again, go |
+| 7 | Mini-roundabout, right (second exit): Border's Lane on to Traps Hill | A red car coming down Traps Hill, turning right into Alderton Hill | Mirrors, signal right; look right, give way; look right again, go |
 | 8 | Emerging right: Traps Hill on to High Road | A blue car coming down High Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
 **The mix**: a pedestrian stepping out (1), mini-roundabouts (2, 7), the pull-up and move-off pair (3, 4), lights with a
