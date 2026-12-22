@@ -170,6 +170,25 @@ describe('the learner car boxed in by several background cars',()=>{
     expect(retired).toEqual(['stuck']);
   },120_000);
 
+  it('is not kept there for good by backing to make room and coming on again to the same spot',async()=>{
+    const r=route('hull-1'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!,retired:string[]=[];
+    let at={x:0,z:0,heading:0},speed=0,s=20;
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({...at,speed,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},
+      traffic:()=>retired.length?[]:[{id:'nose',...nose,speed:0,why:'backing for learner'}],retire:id=>{retired.push(id)}});
+    const put=()=>{const p=runner.assist.pointAt(s),q=runner.assist.pointAt(s+1);at={x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,-(q.z-p.z))}};
+    put();
+    const nose={x:at.x+Math.sin(at.heading)*5,z:at.z-Math.cos(at.heading)*5,heading:at.heading+Math.PI};
+    runner.begin();runner.assist.placedAt(s);
+    // (Stands 10 s, then 3 m back and 3 m on again at 1.5 m/s, over and over.)
+    let t=0;
+    for(;t<90&&!retired.length;t+=DT){
+      const k=t%14;speed=k<10?0:k<12?-1.5:1.5;s+=speed*DT;put();
+      runner.controls();runner.update();
+    }
+    expect(retired).toEqual(['nose']);
+    expect(t).toBeLessThan(60);
+  },120_000);
+
   it('does not stand on for one after another, each counted from nothing',async()=>{
     const r=route('hull-1'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!,retired:string[]=[];
     const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({...at,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},

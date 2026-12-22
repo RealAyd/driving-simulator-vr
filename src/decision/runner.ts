@@ -148,6 +148,8 @@ const STREAM_RADIUS=24;
 const RETIRE_AFTER=25;
 /** And after this long (seconds), once the car has stood RETIRE_AFTER already. */
 const RETIRE_NEXT=6;
+/** Got this much further on (path metres) than where it was held, the car has moved on. */
+const MOVED_ON=4;
 /** Still held by it this long (seconds), the car backs up this far (metres) to make room. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
 /** Backing, the car's body comes no nearer than this to traffic beside it (metres). */
@@ -321,7 +323,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.heldFor=0;this.waved=false;this.stuckFor.clear();this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
+    this.heldFor=0;this.waved=false;this.stuckFor.clear();this.heldAt=null;this.jamTime=0;this.jamWho='';this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
     this.standing.clear();this.standAt.clear();this.actorStand.clear();
   }
 
@@ -338,7 +340,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckFor.clear();this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckFor.clear();this.heldAt=null;this.jamTime=0;this.jamWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
@@ -540,6 +542,8 @@ export class DecisionRunner{
   private heldWho='';
   /** Every background road user the car stands for now (not only the first of them, heldBy). */
   private readonly holders:string[]=[];
+  /** Where the car was (path metres) when it was first held standing by traffic, until it has moved on from there. */
+  private heldAt:number|null=null;
   /** Seconds each of them has stood in the car's way waiting for it, since the car last moved on. */
   private readonly stuckFor=new Map<string,number>();
   private actorStuck=0;
@@ -618,7 +622,13 @@ export class DecisionRunner{
       // Stuck with it longer still (no room behind to back into either): as a last resort it turns off, rather than
       // the test standing still for good.
       if(held)for(const id of waiting)this.stuckFor.set(id,(this.stuckFor.get(id)??0)+1/60);
-      if(car0.speed>1)this.stuckFor.clear();
+      // (Counted until the car has got further on than it had when it was first held, not whenever it moves: backing to make
+      // room and coming on again to the same spot, it started each count again and stood nose to nose with one car for
+      // good, 20 s at a time: Rotherham 1, pattern 14.)
+      const s0=this.carS();
+      if(held&&car0.speed<.1&&this.heldAt===null)this.heldAt=s0;
+      const movedOn=this.heldAt!==null?s0>this.heldAt+MOVED_ON:car0.speed>1;
+      if(movedOn){this.stuckFor.clear();this.heldAt=null}
       // (Stood that long in all, the next one stuck with it goes sooner: one after another, each counted from nothing, kept
       // it standing on and on.)
       const after=this.jamTime>RETIRE_AFTER?RETIRE_NEXT:RETIRE_AFTER;
@@ -633,13 +643,13 @@ export class DecisionRunner{
       // (Counted until the car moves on: one creeping to and fro, now and then not waiting as such, still counts.)
       if(forActor&&held!==this.actorStuckWho){this.actorStuckWho=held;this.actorStuck=0}
       else if(this.actorStuckWho&&held===this.actorStuckWho)this.actorStuck+=1/60;
-      if(car0.speed>1){this.actorStuck=0;this.actorStuckWho=''}
+      if(movedOn){this.actorStuck=0;this.actorStuckWho=''}
       if(this.actorStuckWho&&this.actorStuck>RETIRE_AFTER){this.scene.retire?.(this.actorStuckWho);this.actorStuck=0;this.actorStuckWho=''}
       // (Held by background traffic, standing, a long while whatever it waits for (a jam of traffic at a junction ahead):
       // the one holding it turns off as a last resort, rather than the test standing still for good. Counted from when
       // the car stopped, whoever holds it: two in a knot, holding it by turns, otherwise restarted the count, and the car
       // stood on past it: Avonmouth 2, pattern 14.)
-      if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(car0.speed>1){this.jamTime=0;this.jamWho=''}
+      if(held&&car0.speed<.1){this.jamTime+=1/60;this.jamWho=held}else if(movedOn){this.jamTime=0;this.jamWho=''}
       if(this.jamWho&&this.jamTime>JAM_AFTER){this.scene.retire?.(this.jamWho);this.jamTime=0;this.jamWho=''}
       // (Held standing by traffic, whoever holds it from one moment to the next: counted until the car moves on.)
       this.streamTime=held&&car0.speed<.1?this.streamTime+1/60:car0.speed>1?0:this.streamTime;
