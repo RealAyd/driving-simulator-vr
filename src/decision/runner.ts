@@ -116,6 +116,10 @@ const WAVE_AFTER=8;
 const ACTOR_KNOT=8;
 /** How far short of a moment on the move (m) a background car standing in its junction ahead of the car turns off. */
 const LEAD_CLEAR=60;
+/** Coming to a moment timed by a road user of the route's own, the car holds back this far short of its point (metres:
+ * stopping at a line; on the move) while background traffic is still in the junction's picture, looked at from this
+ * near (metres). */
+const PICTURE_SHORT={stop:4,moving:12} as const,PICTURE_NEAR=45;
 /** Stood this long (s) at red lights no challenge is about: they change for the car. */
 const RED_WAIT=12;
 /** Past its own lights by this much (metres), a challenge in hand no longer keeps other lights from changing for the car. */
@@ -384,6 +388,9 @@ export class DecisionRunner{
     // moment waits for reached its point, and the moment came late, that road user past it: Brentwood 1, Queen's Road
     // roundabout, pattern 14.)
     if(stop!==null&&!this.ending&&car.speed<.05&&s>=stop-1.2)v=lim(v,0,'stop');
+    // Background traffic still in the picture of the moment ahead: let clear first, the car holding back short of it.
+    const picture=this.pictureHold();
+    if(picture)v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,picture.at-s)),`picture not clear (${picture.by.id})`);
     // Road users ahead on the way: the route's own (by where they are), and background traffic (by its outline: one
     // alongside, cutting in or turning across is kept clear of too).
     for(const a of this.route.actors){
@@ -501,7 +508,7 @@ export class DecisionRunner{
     // 1.5 m/s²: the car already at the line of a later challenge; or standing short of its line or point, held by
     // traffic (waiting to go on to a roundabout, say). Paced there as if the car were about to arrive, it came on at
     // its full speed and slid 8 m past its point before it could be held: Hendon 2, the Grahame Park Way roundabout.)
-    if(def.kind!=='pedestrian'&&speed<.5&&(later?place.pause.kind==='stop'&&d<=1.2:/^(traffic |junction busy)/.test(this.heldBy))){
+    if(def.kind!=='pedestrian'&&speed<.5&&(later?place.pause.kind==='stop'&&d<=1.2:/^(traffic |junction busy|picture not clear)/.test(this.heldBy))){
       x.pace=Math.min(def.speed,Math.sqrt(2*1.5*Math.max(0,left-.5)));return;
     }
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
@@ -613,6 +620,8 @@ export class DecisionRunner{
       const m=q.why?.match(/^(?:blocked by|facing|crossing) (\S+)/);
       if(m&&this.route.actors.some(a=>a.id===m[1])&&(this.standing.get(q.id)??0)>ACTOR_KNOT){this.scene.retire?.(q.id);this.standing.set(q.id,0)}
     }
+    // (Or stood a while in the junction the car holds back from (pictureHold), whatever keeps it there: it turns off.)
+    {const h=this.pictureHold();if(h&&(this.standing.get(h.by.id)??0)>ACTOR_KNOT){this.scene.retire?.(h.by.id);this.standing.set(h.by.id,0)}}
     // And the other way about: one of the route's own stood a while behind a background road user standing just ahead
     // on its way (that one waiting for the car, the car for it): the background one turns off, so the moment comes
     // rather than the test standing for good. (Not one the runner holds short of its point, nor one at its path's end.)
@@ -732,6 +741,28 @@ export class DecisionRunner{
     this.scene.freeze(true);
     const stage=c.stages.find(x=>x.id===this.stage)!;
     this.scene.paused({challenge:c,stage,place,index:this.challenge,of:this.route.challenges.length});
+  }
+
+  /**
+   * Background traffic in the junction of the challenge in hand as the car comes to a moment timed by one of the
+   * route's own road users: where the car holds back until it has gone (path metres), and who it is. Traffic already
+   * ahead of the car as the junction was kept clear goes on into it; turning there, or caught by that road user, it was
+   * in the picture as the scene stopped (Stafford 2, Salisbury 1, Colchester 2, Chertsey 2, Cardiff 3). Not one going
+   * away ahead of the car (it leads it through), nor once the car is past where it would hold.
+   */
+  private pictureHold():{at:number;by:{id:string}}|null{
+    const c=this.route.challenges[this.challenge];
+    if(!c||this.ending||this.released||c.passed||this.phase!=='drive')return null;
+    const place=c.place[this.stage];
+    if(!place?.when)return null;
+    const car=this.scene.car(),s=this.carS(),at=this.s(place.pause.at)-PICTURE_SHORT[place.pause.kind==='stop'?'stop':'moving'];
+    if(s>at+1||at-s>PICTURE_NEAR)return null;
+    const fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
+    const by=(this.scene.traffic?.()??[]).find(q=>{
+      const dx=q.x-car.x,dz=q.z-car.z,d=Math.hypot(dx,dz);
+      return d<PICTURE_NEAR&&dx*fx+dz*fz>0&&(Math.sin(q.heading)*dx-Math.cos(q.heading)*dz)/(d||1)<.5&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius);
+    });
+    return by?{at,by}:null;
   }
 
   /** Background traffic in the challenge's quiet circles ahead of the car (not queued behind it), that will clear: not
