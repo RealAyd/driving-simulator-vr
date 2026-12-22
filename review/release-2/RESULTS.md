@@ -10,6 +10,9 @@ Checks: 1 as authored (challenges, decision rules) · 2 planned way clear of par
 
 | Route | 1 | 2 | 3 | 4 | 5 | 6 | Result | Failing assertion (first line), where, when |
 |---|---|---|---|---|---|---|---|---|
+| aberdeen-south-cove-1 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (04:48–04:53 UTC) |
+| aberdeen-south-cove-2 | pass | pass | pass | **fail** | pass | pass | **fail 5/6** | Pattern 4: `AssertionError: wellington-roundabout-ahead/approach: south-ring-car at (-364.7, 598.0): expected 10.233842130229 to be less than 2` (drivenRight, the actor the pause waits for is 10.2 m from its point). Run 04:48–04:56 UTC with two other routes. Re-run alone: pending |
+| birmingham-kingstanding-2 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (04:48–04:52 UTC) |
 
 ## check_route
 
