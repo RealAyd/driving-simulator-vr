@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-67 routes, 1070 rows (one per challenge stage): **OK 928, Minor 107, Wrong 35**. Read-only: no route, scene or engine code was changed.
-67 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 40 are particular to a route.
+68 routes, 1086 rows (one per challenge stage): **OK 941, Minor 110, Wrong 35**. Read-only: no route, scene or engine code was changed.
+68 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 42 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -97,7 +97,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-68-75` | leighton-buzzard-stanbridge-road-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-68-75` | rugby-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-68-75` | southport-liverpool-1 | yes | 15 | 1 | 0 |
-| **Total** | 67 routes | | 928 | 107 | 35 |
+| `claude/build-rows-68-75` | wakefield-1 | yes | 13 | 3 | 0 |
+| **Total** | 68 routes | | 941 | 110 | 35 |
 
 ## Every Wrong item
 
@@ -201,3 +202,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **edinburgh-currie-1**, riccarton-mains-pull-up/approach (src/decision/routes/edinburghCurrieRoute1.ts:310): "Pull up on the left" is said as the car enters the roundabout, which it goes round by the third exit with nothing said. Say it after the exit.
 - **leighton-buzzard-stanbridge-road-1**, leighton-road-pull-up/approach (src/decision/routes/leightonBuzzardStanbridgeRoadRoute1.ts:374): Stops 8.5 m past the Cherrycourt Way bus stop pole (left): clear of where a bus stands but near it (HC 243). Better 10 m or more further on.
 - **rugby-1**, somers-right/approach (src/decision/routes/rugbyRoute1.ts:436): The waiting point is 15 m short of Somers Road in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
+- **wakefield-1**, dewsbury-pull-up/approach (src/decision/routes/wakefieldRoute1.ts:214): "On the straight" is not right: Dewsbury Road is on a long gentle bend here (29 deg over 40 m). HC 243: avoid stopping on a bend.
+- **wakefield-1**, wilfred-right/approach (src/decision/routes/wakefieldRoute1.ts:418): The waiting point is 14 m short of The Wilfred in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
