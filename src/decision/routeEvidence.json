@@ -1795,5 +1795,54 @@
    "caledon-right",
    "beancross-roundabout"
   ]
+ },
+ "shrewsbury-1": {
+  "share": 0.69,
+  "known": 4,
+  "challenges": [
+   "stafford-pedestrian",
+   "battlefield-roundabout",
+   "ellesmere-roundabout",
+   "archers-roundabout"
+  ]
+ },
+ "weston-super-mare-1": {
+  "share": 0.77,
+  "known": 3,
+  "challenges": [
+   "hildesheim-crossing",
+   "locking-road-lights",
+   "drove-roundabout"
+  ]
+ },
+ "widnes-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "ditchfield-right",
+   "hale-road-lights",
+   "marshgate-mini",
+   "ditchfield-road-lights"
+  ]
+ },
+ "hartlepool-1": {
+  "share": 0.76,
+  "known": 4,
+  "challenges": [
+   "burn-road-roundabout",
+   "york-road-roundabout",
+   "oxford-road-lights",
+   "burn-road-lights"
+  ]
+ },
+ "yeovil-1": {
+  "share": 0.64,
+  "known": 4,
+  "challenges": [
+   "preston-roundabout",
+   "thorne-roundabout",
+   "larkhill-mini",
+   "preston-road-lights"
+  ]
  }
 }

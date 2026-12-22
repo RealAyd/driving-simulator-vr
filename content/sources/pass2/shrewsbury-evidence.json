@@ -1,0 +1,171 @@
+{
+ "centre": "Shrewsbury",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.74598,
+  "lon": -2.73646
+ },
+ "address_checked": "2026-12-22",
+ "address": "Shrewsbury Driving Test Centre, Stafford Drive, Battlefield Enterprise Park, Shrewsbury SY1 3BF",
+ "address_note": "Settled on Stafford Drive. DVSA's position (content/centres/test-centres.json, SY1 3BF, 5,712 tests) is on the north side of Stafford Drive; routepov.com gives Stafford Drive, Battlefield Enterprise Park, SY1 3BF, and all 30 of its recorded traces use Stafford Drive and Knights Way. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/shrewsbury (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/shrewsbury",
+   "published": "routes last updated 15 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Knights Way",
+    "Stafford Drive",
+    "Battlefield Way",
+    "Ellesmere Road",
+    "Battlefield Link Road",
+    "Battlefield Roundabout",
+    "Ellesmere Road Roundabout",
+    "Heathgates"
+   ],
+   "note": "30 GPS traces of real tests. Roads used most: Knights Way 30 of 30, Stafford Drive 30 of 30, Battlefield Way 29 of 30, Ellesmere Road 26 of 30, Battlefield Link Road 25 of 30, Battlefield Roundabout 21 of 30, Ellesmere Road Roundabout 18 of 30, Heathgates 15 of 30."
+  }
+ ],
+ "places": [
+  {
+   "name": "Knights Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.745347,
+    "lon": -2.741313
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 30 traces."
+  },
+  {
+   "name": "Stafford Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.746239,
+    "lon": -2.735584
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 30 traces."
+  },
+  {
+   "name": "Battlefield Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.744059,
+    "lon": -2.73278
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ellesmere Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.749872,
+    "lon": -2.745154
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Battlefield Link Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.747065,
+    "lon": -2.738945
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ellesmere Road Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 52.745002,
+    "lon": -2.745637
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Battlefield Way roundabout (Knights Way, Battlefield Way, Vanguard Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.743922,
+    "lon": -2.732975
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Ellesmere Road Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.744929,
+    "lon": -2.745289
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on 18 of 30 traces."
+  },
+  {
+   "name": "Archers Way roundabout on Knights Way",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.745289,
+    "lon": -2.741466
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Knights Way, on all 30 traces."
+  },
+  {
+   "name": "Stafford Drive at the Knights Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.745437,
+    "lon": -2.735645
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Battlefield Roundabout",
+  "Heathgates"
+ ],
+ "summary": "Likely: 6 roads in the scene from one source (routepov.com's 30 recorded traces) and 4 junctions on them (our reading). Nothing confirmed."
+}
