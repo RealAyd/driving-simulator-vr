@@ -102,7 +102,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | |
 | 96 | Sevenoaks | 0 | 0 | 6386 | |
-| 97 | Nelson | 0 | 0 | 6366 | |
+| 97 | Nelson | 0 | 0 | 6366 | built: route 1 (`nelson-1`), drive 6 of 6; evidence weak (54% on traced roads) |
 | 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), drive 6 of 6 |
 | 99 | Maidstone | 0 | 0 | 6330 | blocked: the loop on the traced roads (Armstrong Road and Loose Road, by Sheals Crescent, Postley Road and Old Tovil Road) is 2.2 km, 66% on them, and holds seven challenges 300 m apart, not eight; a longer loop by Hayle Road and Upper Stone Street falls under 50%, and the other traced roads are the town-centre one-way system 1 km north (content/sources/pass2/maidstone-evidence.json) |
 | 100 | Hornchurch (London) | 0 | 0 | 6310 | |
@@ -125,7 +125,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 117 | Eastbourne | 0 | 0 | 5609 | built: route 1 (`eastbourne-1`), drive 6 of 6 |
 | 118 | Hamilton | 0 | 0 | 5608 | |
 | 119 | Irvine | 0 | 0 | 5306 | blocked: the loop on the traced roads (Riverside Way, Long Drive through the Greenwood Interchange, Annick Road; 2.4 km, all traced, planned clear of the roundabouts' islands) holds seven challenges 300 m apart, not eight (1 km is 40 mph dual carriageway with nothing to decide but the roundabouts); the other traced roads are in the town centre 1.5 km west (content/sources/pass2/irvine-evidence.json) |
-| 120 | Chorley | 0 | 0 | 5257 | |
+| 120 | Chorley | 0 | 0 | 5257 | built: route 1 (`chorley-1`), drive 6 of 6; evidence weak (53% on traced roads) |
 | 121 | Heckmondwike | 0 | 0 | 5232 | |
 | 122 | Kirkcaldy | 0 | 0 | 5209 | |
 | 123 | Letchworth | 0 | 0 | 5032 | |
