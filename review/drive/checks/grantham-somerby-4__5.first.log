@@ -1,0 +1,40 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > grantham-somerby-4: with background traffic (pattern 14)
+grantham-somerby-4 pattern 14: closest traffic 0.75 car traffic-18 at 1101.8 s (1018.7, 1248.1) heading 212 7.4 m/s (); the car (1013.8, 1250.9) heading 216 1.7 m/s; stand 19.3 655.6 s (77.3, -956.7) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 469200ms
+   ❯ decision routes: driven (4)
+     × grantham-somerby-4: with background traffic (pattern 14) 469198ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > grantham-somerby-4: with background traffic (pattern 14)
+AssertionError: expected [ 'traffic-22 (-1100, -1281)' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "traffic-22 (-1100, -1281)",
++ ]
+
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:102:40
+    100|  * cleared after JAM_AFTER seconds, so a stand can reach that and no m…
+    101| function trafficRight(r:Run){
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+       |                                        ^
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  04:30:39
+   Duration  471.35s (tests 100%)
+
