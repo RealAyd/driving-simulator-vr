@@ -41,6 +41,9 @@ const {DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts'
 const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
 const {roundaboutRings}=await vite.ssrLoadModule('/src/world/roundabouts.ts');
+const {TrafficSignals}=await vite.ssrLoadModule('/src/world/trafficSignals.ts');
+// (As TrafficSignals.hold looks for the stop line to hold.)
+const HOLD_WITHIN=15;
 const {placeRoutePoints}=await vite.ssrLoadModule('/src/decision/routePoints.ts');
 // (Kept open to the end: the drive harness loads node modules as it goes.)
 if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)));
@@ -80,6 +83,7 @@ function onPath(cum,path,p,from=0,to=Infinity){
  * - A road user the learner waits for reaches the learner's way, and going is not marked unsafe for a gap that
  *   EXAMINER-RULES section 4 calls the learner's choice (4 s at a roundabout or turning left, 5 s turning right).
  * - Where going is right because the road user waited for has gone by, it is past the learner's way.
+ * - A challenge's `lights` point is near enough a stop line for the simulator to hold those lights for the car.
  */
 function reviewChecks(route,place,path,typesOf,placed){
   const out=[],cum=[0];
@@ -90,8 +94,10 @@ function reviewChecks(route,place,path,typesOf,placed){
     .map(([e,n])=>({road:rd,e,n})));
   // The car's way on from where it waits, to the challenge's end (at least 35 m, as src/decision/passing.ts looks).
   const wayOn=(at,end)=>{const s=placed.get(at),to=Math.max(s+35,placed.get(end));return path.filter((q,i)=>cum[i]>=s&&cum[i]<=to)};
+  const stopLines=route.challenges.some(c=>c.lights)?new TrafficSignals(place).stops.map(q=>q.lane):[];
   let sAt=0;
   for(const c of route.challenges){
+    if(c.lights&&!stopLines.some(q=>dist(q,c.lights)<HOLD_WITHIN))out.push(`${c.id}: no stop line within ${HOLD_WITHIN} m of its lights point, so the lights are not held for the car`);
     // (Each challenge from where the last one was: a route can pass a place twice.)
     const i0=onPath(cum,path,c.instructAt,Math.max(0,sAt-50)),iE=onPath(cum,path,c.endAt,i0.s);sAt=i0.s;
     const m=/next (?:road|turning|street) on the (left|right)/i.exec(c.instruction??'');
