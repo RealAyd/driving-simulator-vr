@@ -118,7 +118,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 110 | Grimsby Coldwater | 0 | 0 | 5754 | built: route 1 (`grimsby-coldwater-1`), drive 6 of 6 |
 | 111 | Yeovil | 0 | 0 | 5754 | unlisted: route 1 built (`yeovil-1`), drive 2 of 6: roundabout lane path (at the Preston Road Roundabout the car's planned way touches the splitter bollard going in and puts a wheel on the pavement coming out into Western Avenue; a sign post touched at the Larkhill Road mini-roundabout) (content/packs/yeovil/ROUTES.md) |
 | 112 | Hartlepool | 0 | 0 | 5725 | unlisted: route 1 built (`hartlepool-1`), drive 2 of 6: roundabout lane path (the car's planned way puts a wheel on the pavement leaving the Burn Road roundabout for Stockton Road and touches the splitter bollards at the York Road roundabout) and a parked car touched turning out of Burn Road on to Mainsforth Terrace (content/packs/hartlepool/ROUTES.md) |
-| 113 | Shrewsbury | 0 | 0 | 5712 | |
+| 113 | Shrewsbury | 0 | 0 | 5712 | built: route 1 (`shrewsbury-1`), drive 6 of 6 |
 | 114 | Widnes | 0 | 0 | 5673 | |
 | 115 | Telford | 0 | 0 | 5663 | |
 | 116 | Bishopbriggs | 0 | 0 | 5661 | |

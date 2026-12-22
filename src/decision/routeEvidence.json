@@ -1771,5 +1771,15 @@
    "oxford-road-lights",
    "burn-road-lights"
   ]
+ },
+ "shrewsbury-1": {
+  "share": 0.69,
+  "known": 4,
+  "challenges": [
+   "stafford-pedestrian",
+   "battlefield-roundabout",
+   "ellesmere-roundabout",
+   "archers-roundabout"
+  ]
  }
 }

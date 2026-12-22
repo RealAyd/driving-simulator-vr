@@ -185,6 +185,7 @@ import {WESTON_SUPER_MARE_ROUTE_1} from './westonSuperMareRoute1';
 import {GRIMSBY_COLDWATER_ROUTE_1} from './grimsbyColdwaterRoute1';
 import {YEOVIL_ROUTE_1} from './yeovilRoute1';
 import {HARTLEPOOL_ROUTE_1} from './hartlepoolRoute1';
+import {SHREWSBURY_ROUTE_1} from './shrewsburyRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -271,6 +272,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   WESTON_SUPER_MARE_ROUTE_1,
   GRIMSBY_COLDWATER_ROUTE_1,
   YEOVIL_ROUTE_1,
-  HARTLEPOOL_ROUTE_1];
+  HARTLEPOOL_ROUTE_1,
+  SHREWSBURY_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
