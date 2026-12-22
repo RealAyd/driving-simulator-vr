@@ -10,6 +10,20 @@ import {phraseFile,sentences} from '../audio/phrases';
 /** Sentences made ready ahead of the one being spoken. */
 const AHEAD=4;
 
+/**
+ * The most natural voice the device has for a locale: neural / premium / enhanced ones first (Edge "Sonia Online
+ * (Natural)", Apple "Serena (Premium)", "Daniel (Enhanced)"), then known good voices (Google's UK voice; for Ireland,
+ * Edge's Emily and Connor and Apple's Moira), then any voice of the locale. Where the device has none for the locale: a
+ * British one for another English-speaking country, then any English voice.
+ */
+export function pickDeviceVoice<V extends {name:string;lang:string;localService?:boolean}>(all:readonly V[],locale='en-GB'):V|null{
+  const of=(tag:string)=>all.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(tag.toLowerCase()));
+  const score=(v:V)=>(/natural|neural|premium/i.test(v.name)?40:0)+(/enhanced/i.test(v.name)?30:0)
+    +((/^en-ie$/i.test(locale)&&/^en[-_]ie/i.test(v.lang)?/Emily|Connor|Moira/i:/Sonia|Libby|Serena|Daniel|Kate|Arthur|Martha|Ryan|Google UK/i).test(v.name)?10:0)+(v.localService?1:0);
+  const best=(voices:V[])=>voices.sort((a,b)=>score(b)-score(a))[0]??null;
+  return best(of(locale))??(locale.toLowerCase()==='en-gb'?null:best(of('en-GB')))??all.find(v=>v.lang.startsWith('en'))??null;
+}
+
 export class ExaminerVoice{
   private unlocked=false;
   private voice:SpeechSynthesisVoice|null=null;
@@ -36,16 +50,18 @@ export class ExaminerVoice{
 
   private get synth():SpeechSynthesis|null{return (globalThis as {speechSynthesis?:SpeechSynthesis}).speechSynthesis??null}
 
-  private pickVoice(){
-    const voices=(this.synth?.getVoices()??[]).filter(v=>v.lang.replace('_','-').toLowerCase().startsWith('en-gb'));
-    // The most natural British voice the device has: neural / premium / enhanced ones first (Edge "Sonia Online
-    // (Natural)", Apple "Serena (Premium)", "Daniel (Enhanced)"), then Google's UK voice, then any British voice.
-    const score=(v:SpeechSynthesisVoice)=>(/natural|neural|premium/i.test(v.name)?40:0)+(/enhanced/i.test(v.name)?30:0)
-      +(/Sonia|Libby|Serena|Daniel|Kate|Arthur|Martha|Ryan|Google UK/i.test(v.name)?10:0)+(v.localService?1:0);
-    this.voice=voices.sort((a,b)=>score(b)-score(a))[0]
-      ??(this.synth?.getVoices()??[]).find(v=>v.lang.startsWith('en'))??null;
+  /** The locale the device's voice is picked for (the country's `voiceLocale`); British until a drive sets another. */
+  private locale='en-GB';
+  /** The country's voice locale for sentences the device speaks (recorded clips are not changed by it). */
+  setLocale(locale:string):void{
+    if(locale===this.locale)return;
+    this.locale=locale;
+    this.pickVoice();
   }
 
+  private pickVoice(){
+    this.voice=pickDeviceVoice(this.synth?.getVoices()??[],this.locale);
+  }
   private get clips():Set<string>{return this.sets.get(this.base)?.files??new Set()}
 
   /** The voice in use. */
@@ -266,7 +282,7 @@ export class ExaminerVoice{
     return new Promise<void>(resolve=>{
       const u=new SpeechSynthesisUtterance(sentence);
       if(this.voice)u.voice=this.voice;
-      u.lang=this.voice?.lang??'en-GB';
+      u.lang=this.voice?.lang??this.locale;
       u.rate=.97;
       // Stuck (some phones stop speaking after an interruption without saying so): given up on and cancelled.
       const timer=setTimeout(()=>{synth.cancel();finish()},3000+sentence.length*120);
