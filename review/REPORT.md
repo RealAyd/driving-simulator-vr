@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-83 routes, 1326 rows (one per challenge stage): **OK 1152, Minor 131, Wrong 43**. Read-only: no route, scene or engine code was changed.
-83 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
+84 routes, 1342 rows (one per challenge stage): **OK 1166, Minor 132, Wrong 44**. Read-only: no route, scene or engine code was changed.
+84 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -113,7 +113,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-54-59` | wednesbury-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-52-53` | birmingham-kings-heath-1 | yes | 12 | 3 | 1 |
 | `claude/build-rows-52-53` | lichfield-1 | yes | 15 | 1 | 0 |
-| **Total** | 83 routes | | 1152 | 131 | 43 |
+| `claude/build-rows-44-51` | blackburn-with-darwen-1 | yes | 14 | 1 | 1 |
+| **Total** | 84 routes | | 1166 | 132 | 44 |
 
 ## Every Wrong item
 
@@ -160,6 +161,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **bury-st-edmunds-1**, tayfen-roundabout/approach (src/decision/routes/buryStEdmundsRoute1.ts:190): Exit number and signal wrong. In the scene Ipswich Street (two-way) is the first way out; Tayfen Road west is the second and straight on (5 deg). Say "second exit", interior mirror, no signal on the approach (HC 186); a left signal says Ipswich Street. ROUTES.md line 45 counts three arms: there are four.
 - **wednesbury-1**, wood-green-lights/approach (src/decision/routes/wednesburyRoute1.ts:362): The decision comes before the instruction: the scene stops at (195.5, -405.4) and asks for the signal, but "At the traffic lights, turn left" is only said at (180.3, -418.5), 20 m further on. Move instructAt back to well before the pause.
 - **birmingham-kings-heath-1**, stotfold-pull-up/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:128): Stops 1.2 m from the kerb while the state says "Stopped at the kerb" (EXAMINER-RULES section 7: over 90 cm is serious), and the instruction comes only 22 m before the stop.
+- **blackburn-with-darwen-1**, commercial-return-pedestrian/approach (src/decision/routes/blackburnWithDarwenRoute1.ts:51): The instruction is wrong for the junction: "Follow the road ahead" is said 14 m before a roundabout where the car turns right by the third exit (129 deg). Say the exit, or give the instruction after the roundabout. The pedestrian decision is right.
 
 ## Evidence share
 
