@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'riverside-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-782.8,-113.9)},when:{actor:'riverside-right-car',at:p(-749.9,-105.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'riverside-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-782.8,-113.9)},when:{actor:'riverside-right-car',at:p(-751.2,-106.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Benning Court, at the edge of Riverside Road.'}},
   'bypass-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-129.0,-91.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on the Western Bypass. They are red.'}},
-  'rolle-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(688.4,196.2)},when:{actor:'rolle-roundabout-car',at:p(701.3,218.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'rolle-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(688.4,196.2)},when:{actor:'rolle-roundabout-car',at:p(697.3,213.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'braunton-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(436.0,49.1)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Fair View. They are red.'}},
-  'pilland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-478.5,5.4)},when:{actor:'pilland-right-car',at:p(-511.5,-1.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'pilland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-478.5,5.4)},when:{actor:'pilland-right-car',at:p(-510.2,-1.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Pilland Way, at the edge of Riverside Road.'}}
 };
 
@@ -47,7 +47,7 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Barnstaple route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-787,z:-36,headingDeg:25},
   through:pts([[-774,-66],[-791,-90],[-778,-119],[-650,-55],[-480,12],[-300,80],[-200,-15],[-140,-10],[-110,-100],[-50,-100],[200,5],[410,80],[600,150],[690,195],[730,160],[755,120],[765,-20],[757,-80],[700,-70],[600,-120],[500,-70],[440,30],[405,80],[200,5],[0,-75],[-110,-130],[-250,-185],[-330,-210],[-395,-130],[-480,5],[-600,-45],[-775,-120],[-782,-112],[-791,-90],[-774,-66]]),
-  shifts:[{from:p(-153.3,-16.8),to:p(-148.0,-21.7),left:-0.9},{from:p(756.2,-83.8),to:p(749.6,-81.8),left:0.8},{from:p(-770.0,-115.1),to:p(-779.6,-114.2),left:-0.5},{from:p(-515.9,-3.4),to:p(-492.7,5.8),left:.5}],
+  shifts:[{from:p(-153.3,-16.8),to:p(-148.0,-21.7),left:-0.9},{from:p(756.2,-83.8),to:p(749.6,-81.8),left:0.8},{from:p(-770.0,-115.1),to:p(-779.6,-114.2),left:-0.5},{from:p(-531.4,-10.5),to:p(-508.3,-1.0),left:0.5}],
   actors:[
     {id:'riverside-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RIVERSIDE_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -65,11 +65,11 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-778.5,-76.7),
       starts:[{actor:'riverside-right-car',at:p(-778.5,-76.7),delay:0}],
       endAt:p(-730.3,-99.4),
-      quiet:[{x:-783,z:-114,radius:18},{x:-750,z:-106,radius:14}],
+      quiet:[{x:-783,z:-114,radius:18},{x:-751,z:-106,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-790.4,-97.6)},frame:{yaw:0,pitch:22},state:'On Benning Court, Riverside Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-782.8,-113.9)},when:{actor:'riverside-right-car',at:p(-749.9,-105.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-782.8,-113.9)},when:{actor:'riverside-right-car',at:p(-798.9,-129.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-782.8,-113.9)},when:{actor:'riverside-right-car',at:p(-751.2,-106.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-782.8,-113.9)},when:{actor:'riverside-right-car',at:p(-800.2,-130.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -126,14 +126,14 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Riverside Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-549.9,-18.2),
-      starts:[{actor:'cyclist',at:p(-549.9,-18.2),delay:0}],
-      endAt:p(-492.7,5.8),
+      instructAt:p(-552.6,-19.4),
+      starts:[{actor:'cyclist',at:p(-552.6,-19.4),delay:0}],
+      endAt:p(-508.3,-1.0),
       selfCancel:false,
-      quiet:[{x:-493,z:6,radius:36}],
+      quiet:[{x:-508,z:-1,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-515.9,-3.4)},frame:{yaw:-15,pitch:28},state:'On Riverside Road.'},
-        stopped:{pause:{kind:'stop',at:p(-492.7,5.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-531.4,-10.5)},frame:{yaw:-15,pitch:28},state:'On Riverside Road.'},
+        stopped:{pause:{kind:'stop',at:p(-508.3,-1.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -182,15 +182,15 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Riverside Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-492.7,5.8),
-      starts:[{actor:'cyclist',at:p(-549.9,-18.2),delay:0}],
-      endAt:p(-460.5,19.6),
-      quietUntil:p(-423.5,34.6),
-      quiet:[{x:-493,z:6,radius:42}],
+      instructAt:p(-508.3,-1.0),
+      starts:[{actor:'cyclist',at:p(-552.6,-19.4),delay:0}],
+      endAt:p(-476.4,13.5),
+      quietUntil:p(-439.3,28.3),
+      quiet:[{x:-508,z:-1,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-492.7,5.8)},when:{actor:'cyclist',at:p(-512.7,-0.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-508.3,-1.0)},when:{actor:'cyclist',at:p(-528.2,-7.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-492.7,5.8)},when:{actor:'cyclist',at:p(-460.8,19.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-508.3,-1.0)},when:{actor:'cyclist',at:p(-476.5,13.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -299,8 +299,8 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:697,z:206,radius:8},{x:674,z:186,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(665.6,180.1)},frame:{yaw:0,pitch:22},state:'On Rolle Street, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(688.4,196.2)},when:{actor:'rolle-roundabout-car',at:p(701.3,218.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(688.4,196.2)},when:{actor:'rolle-roundabout-car',at:p(704.6,183.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(688.4,196.2)},when:{actor:'rolle-roundabout-car',at:p(697.3,213.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(688.4,196.2)},when:{actor:'rolle-roundabout-car',at:p(707.6,177.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -407,7 +407,7 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(420.0,71.5),lightsAll:true,
       endAt:p(382.7,69.8),
-      quiet:[{x:430,z:56,radius:12}],
+      quiet:[{x:413,z:80,radius:7},{x:430,z:56,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(436.0,49.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Fair View.'},
         line:{pause:{kind:'stop',at:p(423.8,66.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
@@ -465,11 +465,11 @@ export const BARNSTAPLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-446.3,-59.7),
       starts:[{actor:'pilland-right-car',at:p(-446.3,-59.7),delay:0}],
       endAt:p(-529.0,-7.7),
-      quiet:[{x:-478,z:5,radius:18},{x:-512,z:-2,radius:14}],
+      quiet:[{x:-478,z:5,radius:18},{x:-510,z:-1,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-471.4,-11.1)},frame:{yaw:0,pitch:22},state:'On Pilland Way, Riverside Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-478.5,5.4)},when:{actor:'pilland-right-car',at:p(-511.5,-1.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-478.5,5.4)},when:{actor:'pilland-right-car',at:p(-461.2,19.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-478.5,5.4)},when:{actor:'pilland-right-car',at:p(-510.2,-1.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-478.5,5.4)},when:{actor:'pilland-right-car',at:p(-459.8,19.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

@@ -20,10 +20,10 @@ the centre: the route ends where it starts).
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Pull up on Steeton Grove (53.90061, -1.95092) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 2 | Move off (53.90061, -1.95087) | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 3 | Emerging right: Steeton Grove on to Station Road (53.89979, -1.94545) | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 4 | Traffic lights, right: Station Road on to Skipton Road (53.89587, -1.94806) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
+| 1 | Emerging right: Steeton Grove on to Station Road (53.89979, -1.94545) | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 2 | Traffic lights, right: Station Road on to Skipton Road (53.89587, -1.94806) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
+| 3 | Pull up on Skipton Road (53.89601, -1.95174) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Move off (53.89601, -1.95178) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Right turn across oncoming traffic: Skipton Road into Thornhill Road (53.89587, -1.95696) | A grey car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Pedestrian stepping out: Halsteads Way (53.89748, -1.95484) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Emerging left: Clough Avenue on to Skipton Road (53.89611, -1.95251) | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |

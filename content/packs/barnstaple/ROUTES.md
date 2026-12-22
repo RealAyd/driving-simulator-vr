@@ -23,8 +23,8 @@ centre).
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Emerging right: Benning Court on to Riverside Road (51.08559, -4.08305) | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 2 | Pull up on Riverside Road (51.08451, -4.07890) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 3 | Move off (51.08450, -4.07886) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 2 | Pull up on Riverside Road (51.08458, -4.07913) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 3 | Move off (51.08456, -4.07909) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Traffic lights, right: the Western Bypass on to Braunton Road (51.08556, -4.07357) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
 | 5 | Roundabout, left: Rolle Street at the Rolle Street roundabout (51.08281, -4.06201) | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 6 | Pedestrian stepping out: Pilton Quay (51.08528, -4.06245) | A pedestrian crossing | Interior mirror, slow and stop; go once across |

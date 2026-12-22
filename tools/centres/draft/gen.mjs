@@ -197,7 +197,7 @@ for(const c of spec.challenges){
       ap=plan(a0,a0.h,[{x:a1.x,z:a1.z}]);
     }
     if(!ap){W(`${c.id}: the road user's path cannot be planned`);continue}
-    const meet=crossAt(ap,lineS+1,mini?sM+3:lineS+2.65+14)??meetAt(ap,lineS+2,mini?sM+3:lineS+2.65+14);if(meet===null){W(`${c.id}: road user never meets the car's way; its path ${resample(ap,8).map(q=>`(${q.x.toFixed(0)},${q.z.toFixed(0)})`).join('')}`);continue}
+    const meet=(c.near?null:crossAt(ap,lineS+1,mini?sM+3:lineS+2.65+14))??meetAt(ap,lineS+2,mini?sM+3:lineS+2.65+14);if(meet===null){W(`${c.id}: road user never meets the car's way; its path ${resample(ap,8).map(q=>`(${q.x.toFixed(0)},${q.z.toFixed(0)})`).join('')}`);continue}
     ap=resample(ap.filter((_,i)=>cumOf(ap)[i]<=meet+(c.run??90)));
     const wl=apt(ap,Math.max(0,meet-2.8*speed)),wc=apt(ap,meet+(c.clear??22));
     chk(c,meet-2.8*speed>30,`road user starts only ${Math.round(meet-2.8*speed)} m before its point`);
