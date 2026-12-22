@@ -33,6 +33,6 @@ Down Nottingham Road, left at the lights on to Norman Way, left up Scalford Road
 
 ### Drive
 
-`ROUTES=melton-mowbray-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **not finished**. **Not listed.**
+`ROUTES=melton-mowbray-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
-Fixed on the way (in the route): the pedestrian moved out from behind the panel and the zebra into the picture (camera frames).
+Fixed on the way (in the route): background traffic kept off the end of Tennyson Way and its narrow stretch, where parked cars leave no room to meet it (one drive never finished); the pedestrian moved out from behind the panel and the zebra into the picture (camera frames).

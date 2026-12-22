@@ -1849,5 +1849,13 @@
    "hilperton-roundabout",
    "church-street-lights"
   ]
+ },
+ "melton-mowbray-1": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "norman-lights",
+   "test-centre-right"
+  ]
  }
 }

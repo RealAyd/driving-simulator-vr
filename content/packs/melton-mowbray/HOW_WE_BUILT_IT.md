@@ -18,5 +18,5 @@ on OpenStreetMap data fetched 22 December 2026. The way in to the centre (OSM wa
 
 ## 4. Check and drive
 
-Looking at every pause in the app for a hidden road user: not finished. The way's gap to every splitter bollard was measured
+Every pause was looked at in the app for a hidden road user. The way's gap to every splitter bollard was measured
 before driving. Results: `ROUTES.md`.
