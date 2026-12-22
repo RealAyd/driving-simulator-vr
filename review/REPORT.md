@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-21 routes, 334 rows (one per challenge stage): **OK 287, Minor 36, Wrong 11**. Read-only: no route, scene or engine code was changed.
-21 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 15 are particular to a route.
+22 routes, 350 rows (one per challenge stage): **OK 300, Minor 38, Wrong 12**. Read-only: no route, scene or engine code was changed.
+22 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 16 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -51,7 +51,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-seven-challenges` | irvine-1 | yes | 14 | 1 | 1 |
 | `claude/build-seven-challenges` | lincoln-1 | yes | 15 | 1 | 0 |
 | `claude/build-seven-challenges` | maidstone-1 | yes | 12 | 3 | 1 |
-| **Total** | 21 routes | | 287 | 36 | 11 |
+| `claude/build-seven-challenges` | nelson-1 | yes | 13 | 2 | 1 |
+| **Total** | 22 routes | | 300 | 38 | 12 |
 
 ## Every Wrong item
 
@@ -66,6 +67,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **hamilton-1**, chantinghall-pull-up/approach (src/decision/routes/hamiltonRoute1.ts:357): Stops 6 m short of the middle of Cameron Crescent (left), about 1 m from its mouth to the front of the car: inside HC 243's 10 m and across the view out of it.
 - **irvine-1**, century-court-right/approach (src/decision/routes/irvineRoute1.ts:471): Wrong place: "Waiting to turn right into Century Court" stops the car 30 m short of Century Court, in the running lane. Move the stop to about 8 m from the junction.
 - **maidstone-1**, loose-pull-up/approach (src/decision/routes/maidstoneRoute1.ts:181): Stops 4 m from the kerb, in the right-hand of its two lanes on 4-lane Loose Road, while the state says "Stopped at the kerb". Also 8.1 m past the middle of Beech Hurst Close (right), inside HC 243's 10 m.
+- **nelson-1**, brunswick-pull-up/approach (src/decision/routes/nelsonRoute1.ts:414): Stops at the Audley Court bus stop (left): the pole is 5.9 m behind the car's middle. HC 243: not at or near a bus stop.
 
 ## Evidence share
 
@@ -103,3 +105,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **hamilton-1**, wellhall-lights/approach (src/decision/routes/hamiltonRoute1.ts:236): Direction and answer are right, but the stop puts the car on the signal crossing (the car's middle is on it); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **maidstone-1**, loose-move-off/check (src/decision/routes/maidstoneRoute1.ts:237): Same spot as the pull-up: "Stopped at the kerb" while standing in the second lane. Fixing the pull-up fixes this.
 - **maidstone-1**, tovil-pedestrian/approach (src/decision/routes/maidstoneRoute1.ts:53): "Follow the road ahead" is said at the very point the scene stops, and Old Tovil Road ends 79 m on, where the car turns right into Loose Road with nothing said.
+- **nelson-1**, railway-right/approach (src/decision/routes/nelsonRoute1.ts:352): The waiting point is 19 m short of Railway Street in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
