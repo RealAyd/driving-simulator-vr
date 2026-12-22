@@ -64,7 +64,9 @@ export function evidenceRoads(roads,mapRoads,at){
   const out=new Map(),put=(r,p)=>{if(!out.has(r.id))out.set(r.id,p)};
   for(const p of roads){const way=p.map?.osm?.replace('way/','');if(way)for(const r of mapRoads)if(String(r.id).split('-').at(-1)===way)put(r,p)}
   for(const p of roads)for(const name of p.name.replace(/\(.*?\)/g,'').split(/\/|,| and /)){
-    let found=mapRoads.filter(r=>r.name&&sameRoad(name,r.name));
+    // (The name in full first: Temeside is the road Temeside, not Temeside Gardens.)
+    const full=mapRoads.filter(r=>r.name&&roadKey(r.name)===roadKey(name));
+    let found=full.length?full:mapRoads.filter(r=>r.name&&sameRoad(name,r.name));
     if(!hasKind(name)&&new Set(found.map(r=>roadKey(r.name))).size>1)continue;
     const q=at(p);
     if(q&&found.length){

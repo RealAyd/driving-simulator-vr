@@ -37,12 +37,14 @@ describe('route evidence generator',()=>{
       {id:'high-street-1',name:'High Street',centreline:line(0,0,200)},{id:'high-street-2',name:'High Street',centreline:line(240,0,400)},
       {id:'high-street-3',name:'High Street',centreline:line(0,900,200)},
       {id:'mill-lane-4',name:'Mill Lane',centreline:line(0,300,200)},{id:'mill-road-5',name:'Mill Road',centreline:line(0,400,200)},
-      {id:'somerby-hill-6',name:'Somerby Hill',centreline:line(0,500,200)},{id:'service-7',centreline:line(0,600,200)}];
+      {id:'somerby-hill-6',name:'Somerby Hill',centreline:line(0,500,200)},{id:'service-7',centreline:line(0,600,200)},
+      {id:'temeside-8',name:'Temeside',centreline:line(0,700,200)},{id:'temeside-gardens-9',name:'Temeside Gardens',centreline:line(0,800,200)}];
     const ids=(roads:{name:string;map?:{osm?:string}}[],at:{x:number;z:number}|null=null)=>[...evidenceRoads(roads,map,()=>at).keys()].sort();
     expect(ids([{name:'High Street'}])).toEqual(['high-street-1','high-street-2','high-street-3']);
     expect(ids([{name:'High St'}],{x:50,z:5})).toEqual(['high-street-1','high-street-2']);
     expect(ids([{name:'High Street'}],{x:50,z:5000})).toEqual(['high-street-1','high-street-2','high-street-3']);
     expect(ids([{name:'Mill'}])).toEqual([]);
+    expect(ids([{name:'Temeside'}])).toEqual(['temeside-8']);
     expect(ids([{name:'Somerby'}])).toEqual(['somerby-hill-6']);
     expect(ids([{name:'The way in',map:{osm:'way/7'}}])).toEqual(['service-7']);
   });
