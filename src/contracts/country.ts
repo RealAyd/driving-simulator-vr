@@ -72,5 +72,8 @@ export function countryConfig(id:string|null|undefined=DEFAULT_COUNTRY):Country{
   return (id&&(COUNTRY_CONFIGS as Record<string,Country>)[id])||COUNTRY_CONFIGS[DEFAULT_COUNTRY];
 }
 
+/** The country of a centre, location, scene or route: its own `country`, or Great Britain where it has none. */
+export const countryOf=(item:{country?:CountryId|undefined}|null|undefined):CountryId=>item?.country??DEFAULT_COUNTRY;
+
 /** Whether lights show red and amber together before green. */
 export const hasRedAmber=(country:Country)=>country.lightSequence.includes('red-amber');

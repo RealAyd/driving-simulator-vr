@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {CountryIdSchema} from './country';
 
 /**
  * Location definition (the physical environment). Scenarios and assessment
@@ -268,6 +269,8 @@ export const LocationSchema=z.object({
   name:z.string().min(1),
   /** Town shown in the location label (real places only; omitted for representative streets). */
   placeName:z.string().optional(),
+  /** The country whose rules, units and signs apply (src/contracts/country.ts); none means Great Britain. */
+  country:CountryIdSchema.optional(),
   fidelity:Fidelity,
   drivingSide:z.enum(['left','right']),
   description:z.string().default(''),

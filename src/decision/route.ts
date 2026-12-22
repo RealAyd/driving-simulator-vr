@@ -1,4 +1,4 @@
-import type {Vec2} from '../contracts';
+import type {CountryId,Vec2} from '../contracts';
 import type {ChallengeLogic} from './assess';
 
 /**
@@ -9,6 +9,8 @@ import type {ChallengeLogic} from './assess';
 export interface DecisionRoute{
   id:string;
   title:string;
+  /** The country the route is in (src/contracts/country.ts); none means Great Britain. */
+  country?:CountryId;
   /** The scene built in advance (tools/scenes/build_scene.mjs) under public/scenes/. */
   scene:string;
   briefing:string;

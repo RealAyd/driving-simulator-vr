@@ -1,4 +1,4 @@
-import {parseLocation,parseScenario,type Block,type Location,type Scenario} from '../contracts';
+import {parseLocation,parseScenario,type Block,type CountryId,type Location,type Scenario} from '../contracts';
 import {buildCentre,centreBbox} from './buildCentre.js';
 import {versioned} from '../assets/versioned';
 
@@ -46,7 +46,9 @@ const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$
  * A test centre's streets built in advance (tools/centres/build_all.mjs), served gzipped beside the app: one small
  * download and no building on the phone. Areas not built in advance (postcodes, places) are built from the OSM API.
  */
-export interface CentrePack{version:1;centre:string;half:number;date:string;summary:string;location:unknown;origin?:{lat:number;lon:number}}
+export interface CentrePack{version:1;centre:string;half:number;date:string;summary:string;location:unknown;origin?:{lat:number;lon:number};
+  /** The country the centre or scene is in (src/contracts/country.ts); none means Great Britain. */
+  country?:CountryId}
 /** The file a test centre's pack is served as (under centres/). */
 export const centreFile=(centre:string)=>`${slug(centre)}.json.gz`;
 
@@ -117,6 +119,8 @@ export async function buildArea(asked:AreaRequest,progress:(step:string,percent:
     built='Built just now from OpenStreetMap data';
   }
   const location=parseLocation(raw);
+  // A pack's country applies to its streets where the streets do not name one (Great Britain where neither does).
+  if(pack?.country&&!location.country)location.country=pack.country;
   if(request.stage&&!request.stage.lived)location.streetParking=0;
   if(request.stage?.blocks)location.blocks.push(...request.stage.blocks);
   const scenario=parseScenario({

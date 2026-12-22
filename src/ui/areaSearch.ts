@@ -1,3 +1,4 @@
+import type {CountryId} from '../contracts';
 import {isPartialPostcode,isPostcode,type AreaRequest} from '../generator/area';
 
 /**
@@ -10,7 +11,9 @@ export interface TestCentre{name:string;lat:number;lon:number;passRate:number|nu
   /** How the position was found: the centre itself on the map, the street in its name, or only its town (approximate). */
   located:'centre'|'street'|'town';
   /** The centre's postcode, where known: typing it finds the centre. */
-  postcode?:string}
+  postcode?:string;
+  /** The centre's country (src/contracts/country.ts); none means Great Britain. */
+  country?:CountryId}
 
 const files=import.meta.glob('../../content/centres/*.json',{eager:true,import:'default'}) as Record<string,TestCentre[]>;
 export const TEST_CENTRES:TestCentre[]=Object.values(files).flat();
