@@ -1761,5 +1761,15 @@
    "larkhill-mini",
    "preston-road-lights"
   ]
+ },
+ "hartlepool-1": {
+  "share": 0.76,
+  "known": 4,
+  "challenges": [
+   "burn-road-roundabout",
+   "york-road-roundabout",
+   "oxford-road-lights",
+   "burn-road-lights"
+  ]
  }
 }

@@ -1,0 +1,171 @@
+{
+ "centre": "Hartlepool",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.6771,
+  "lon": -1.20125
+ },
+ "address_checked": "2026-12-22",
+ "address": "Hartlepool Driving Test Centre, Unit 20, Newburn Bridge Industrial Estate, Mainsforth Terrace, Hartlepool TS25 1TZ",
+ "address_note": "Settled off Mainsforth Terrace, by Ainsley Street. DVSA's position (content/centres/test-centres.json, TS25 1TZ, 5,725 tests) is 20 m east of Mainsforth Terrace, on Ainsley Street (the estate's way in); routepov.com gives Unit 20, Newburn Bridge Industrial Estate, Mainsforth Terrace, TS25 1TZ, and 33 of its 35 recorded traces use Mainsforth Terrace. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/hartlepool (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hartlepool",
+   "published": "routes last updated 9 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Mainsforth Terrace",
+    "Stockton Road",
+    "Burn Road",
+    "Church Square",
+    "Church Street",
+    "Hart Lane",
+    "Easington Road",
+    "Catcote Road"
+   ],
+   "note": "35 GPS traces of real tests. Roads used most: Mainsforth Terrace 33 of 35, Stockton Road 25 of 35, Burn Road 24 of 35, Church Square 23 of 35, Church Street 22 of 35, Hart Lane 22 of 35, Easington Road 21 of 35, Catcote Road 18 of 35."
+  }
+ ],
+ "places": [
+  {
+   "name": "Mainsforth Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 54.684105,
+    "lon": -1.201597
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stockton Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.671762,
+    "lon": -1.215629
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Burn Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.678584,
+    "lon": -1.207538
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Square",
+   "kind": "road",
+   "map": {
+    "lat": 54.685748,
+    "lon": -1.208962
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.685781,
+    "lon": -1.208801
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Burn Road roundabout (Burn Road, Stockton Road, Belle Vue Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.679033,
+    "lon": -1.211782
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "York Road roundabout on Stockton Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.678069,
+    "lon": -1.216255
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Stockton Road, on 25 of 35 traces."
+  },
+  {
+   "name": "Burn Road at Mainsforth Terrace",
+   "kind": "junction",
+   "map": {
+    "lat": 54.679254,
+    "lon": -1.201401
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Stockton Road and Oxford Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.675472,
+    "lon": -1.21538
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Stockton Road, on 25 of 35 traces."
+  },
+  {
+   "name": "Burn Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.678653,
+    "lon": -1.208578
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Burn Road, on 24 of 35 traces."
+  }
+ ],
+ "unmatched": [
+  "Hart Lane",
+  "Easington Road",
+  "Catcote Road"
+ ],
+ "summary": "Likely: 5 roads in the scene from one source (routepov.com's 35 recorded traces) and 5 junctions on them (our reading). Nothing confirmed."
+}
