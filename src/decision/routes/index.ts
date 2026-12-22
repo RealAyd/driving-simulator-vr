@@ -160,6 +160,10 @@ import {ATHERTON_ROUTE_1} from './athertonRoute1';
 import {GLASGOW_ANNIESLAND_ROUTE_1} from './glasgowAnnieslandRoute1';
 import {PINNER_ROUTE_1} from './pinnerRoute1';
 import {CHINGFORD_LONDON_ROUTE_1} from './chingfordLondonRoute1';
+import {BARNET_LONDON_ROUTE_1} from './barnetLondonRoute1';
+import {BIRMINGHAM_SHIRLEY_ROUTE_1} from './birminghamShirleyRoute1';
+import {SHEFFIELD_HANDSWORTH_ROUTE_1} from './sheffieldHandsworthRoute1';
+import {ROCHDALE_MANCHESTER_ROUTE_1} from './rochdaleManchesterRoute1';
 import {BOLTON_MANCHESTER_ROUTE_1} from './boltonManchesterRoute1';
 import {HORSFORTH_ROUTE_1} from './horsforthRoute1';
 import {NOTTINGHAM_COLWICK_ROUTE_1} from './nottinghamColwickRoute1';
@@ -261,6 +265,10 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   BROMLEY_LONDON_ROUTE_1,
   CHEETHAM_HILL_MANCHESTER_ROUTE_1,
   IPSWICH_ROUTE_1,
-  WORCESTER_ROUTE_1];
+  WORCESTER_ROUTE_1,
+  BARNET_LONDON_ROUTE_1,
+  BIRMINGHAM_SHIRLEY_ROUTE_1,
+  SHEFFIELD_HANDSWORTH_ROUTE_1,
+  ROCHDALE_MANCHESTER_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

@@ -1,0 +1,295 @@
+{
+ "centre": "Birmingham (Shirley)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.4043,
+  "lon": -1.82202
+ },
+ "address_checked": "2026-12-21",
+ "address": "Shirley Driving Test Centre, 401 Stratford Road, Shirley, Solihull B90 4AA",
+ "address_note": "Settled on the Stratford Road (A34) by Union Road. DVSA's position (content/centres/test-centres.json, B90 4AA) is there; routepov.com gives 401 Stratford Road; drivingtesttips.biz's route lists start 'DTC, right, service road, left Stratford Road' or 'DTC, left, service road, left Union Road' and end 'Stratford Road, lights right, Union Road, DTC'. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/shirley (2026-12-21)",
+  "drivingtesttips.biz Birmingham Shirley driving test routes 1-5 (2026-12-21)"
+ ],
+ "not_used": [
+  "payhip and squarespace route packs (paid)",
+  "a Google Business instructor listing (no roads)",
+  "template pages naming no routes"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/shirley",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Stratford Road",
+    "Union Road",
+    "Haslucks Green Road",
+    "Robin Hood Island",
+    "Drawbridge Road",
+    "Highfield Road",
+    "Longmore Road",
+    "Peterbrook Road"
+   ],
+   "note": "10 GPS traces of real tests. Roads used most: Stratford Road 10 of 10, Union Road 9, Haslucks Green Road and Robin Hood Island 5, Drawbridge Road, Highfield Road, Longmore Road and Peterbrook Road 4."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Birmingham Shirley test routes 1 to 5)",
+   "url": "https://www.drivingtesttips.biz/birmingham-shirley-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Stratford Road",
+    "Union Road",
+    "Longmore Road",
+    "Marshall Lake Road",
+    "Cranmore Road",
+    "Cranmore Boulevard",
+    "School Road",
+    "Bills Lane",
+    "Queens Avenue",
+    "Oberon Drive",
+    "Shakespeare Drive",
+    "Haslucks Green Road",
+    "Tanworth Lane",
+    "Dog Kennel Lane",
+    "Widney Lane",
+    "Blossomfield Road"
+   ],
+   "note": "Five turn-by-turn route lists, with the junctions: out of the centre by its service road left on to Stratford Road (routes 2 and 5); Stratford Road roundabout, left on to Marshall Lake Road (route 2); Marshall Lake Road, left on to Longmore Road (route 4); Longmore Road, left on to Union Road (route 4); Union Road roundabout with Longmore Road (route 1); back by Stratford Road, lights right into Union Road (route 5)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Stratford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.403629,
+    "lon": -1.822191
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road (the A34); on all 10 traces."
+  },
+  {
+   "name": "Union Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.404947,
+    "lon": -1.818437
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Longmore Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.40549,
+    "lon": -1.81561
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Haslucks Green Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.408746,
+    "lon": -1.838859
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Marshall Lake Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.400891,
+    "lon": -1.814029
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "School Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.405789,
+    "lon": -1.825454
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bills Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.405484,
+    "lon": -1.828169
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queens Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.403413,
+    "lon": -1.828829
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shakespeare Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.401445,
+    "lon": -1.82477
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dog Kennel Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.391695,
+    "lon": -1.816927
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Peterbrook Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.399527,
+    "lon": -1.851019
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Drawbridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.398912,
+    "lon": -1.850729
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The centre's service road and Stratford Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.403629,
+    "lon": -1.822191
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 2 and 5: out of the centre, right along the service road, left on to Stratford Road."
+  },
+  {
+   "name": "Stratford Road roundabout with Marshall Lake Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.397502,
+    "lon": -1.818643
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 2: Stratford Road, at the roundabout left on to Marshall Lake Road."
+  },
+  {
+   "name": "Marshall Lake Road and Longmore Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 52.40291,
+    "lon": -1.810147
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 4: Marshall Lake Road, left on to Longmore Road."
+  },
+  {
+   "name": "Union Road and Longmore Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.404419,
+    "lon": -1.813607
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Routes 1 and 4: Union Road roundabout with Longmore Road; two traced roads meet (our reading for s1)."
+  },
+  {
+   "name": "Stratford Road and Union Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 52.405246,
+    "lon": -1.822589
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Route 5 ends: Stratford Road, lights right into Union Road; the two most traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Robin Hood Island (2 km north, outside the scene)",
+  "Highfield Road (Hall Green, outside the scene)"
+ ],
+ "summary": "Confirmed: 4 roads (Stratford Road, Union Road, Longmore Road, Haslucks Green Road) and 2 junctions named by both sources. Likely: 8 roads and 3 junctions from one source each. Two routes with little overlap look possible (south-east by Marshall Lake Road; west by School Road, Bills Lane and Shakespeare Drive)."
+}

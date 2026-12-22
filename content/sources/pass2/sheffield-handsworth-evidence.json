@@ -1,0 +1,200 @@
+{
+ "centre": "Sheffield (Handsworth)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.36902,
+  "lon": -1.36514
+ },
+ "address_checked": "2026-12-21",
+ "address": "Sheffield (Handsworth) Driving Test Centre, Orgreave Way, Handsworth, Sheffield S13 9LT",
+ "address_note": "Settled on Orgreave Way off Retford Road: DVSA's position (content/centres/test-centres.json, S13 9LT) and routepov.com's address agree. drivingtesttips.biz's route lists start and end on Richmond Park Road, 2 km west: an older site, so they count only for roads further out (none of them on this route). gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/sheffield-handsworth (2026-12-21)",
+  "drivingtesttips.biz Sheffield Handsworth driving test routes 1-3 (2026-12-21)"
+ ],
+ "not_used": [
+  "payhip route pack (paid)",
+  "intensivelessons.co.uk (template)",
+  "a Reddit thread (pass 1 learner entry; not opened: a mirror site)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/sheffield-handsworth",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Retford Road",
+    "Orgreave Way",
+    "Handsworth Road",
+    "Market Street",
+    "Orgreave Drive",
+    "Beaver Hill Road",
+    "Rotherham Road",
+    "Mosborough Parkway"
+   ],
+   "note": "40 GPS traces of real tests. Roads used most: Retford Road 40 of 40, Orgreave Way 37, Handsworth Road 29, Market Street and Orgreave Drive 27, Beaver Hill Road 25, Rotherham Road 23, Mosborough Parkway 21."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Sheffield Handsworth test routes 1 to 3)",
+   "url": "https://drivingtesttips.biz/sheffield-handsworth-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Richmond Park Road",
+    "Handsworth Road",
+    "Beaver Hill Road",
+    "Market Street",
+    "Retford Road",
+    "Rotherham Road",
+    "Mosborough Parkway",
+    "Coisley Hill"
+   ],
+   "note": "Three turn-by-turn lists from the former Richmond Park Road site: roads further out only."
+  }
+ ],
+ "places": [
+  {
+   "name": "Retford Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.369182,
+    "lon": -1.367194
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On all 40 traces."
+  },
+  {
+   "name": "Orgreave Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.368294,
+    "lon": -1.364454
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Beaver Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.363575,
+    "lon": -1.371058
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Market Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.358718,
+    "lon": -1.368287
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Orgreave Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.370141,
+    "lon": -1.365585
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rotherham Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.373481,
+    "lon": -1.372878
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Handsworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.373,
+    "lon": -1.389875
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Orgreave Way and Retford Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.368001,
+    "lon": -1.36529
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the centre's road meets the road on all 40 traces."
+  },
+  {
+   "name": "Beaver Hill Road and Market Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.358545,
+    "lon": -1.36658
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Retford Road and Beaver Hill Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.370255,
+    "lon": -1.37076
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Mosborough Parkway (south-east, outside the square)"
+ ],
+ "summary": "Confirmed: 5 roads (Retford Road, Beaver Hill Road, Market Street, Rotherham Road, Handsworth Road). Likely: Orgreave Way, Orgreave Drive and 3 junctions where traced roads meet (our reading). Two routes look possible (south by Beaver Hill Road and Market Street; north by Orgreave Drive and Rotherham Road)."
+}
