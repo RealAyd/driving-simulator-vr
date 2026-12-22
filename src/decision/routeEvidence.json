@@ -19,11 +19,12 @@
  },
  "brentwood-3": {
   "share": 0.91,
-  "known": 7,
+  "known": 8,
   "challenges": [
    "crescent-emerge",
    "western-mini",
    "north-road-pull-up",
+   "north-road-move-off",
    "hunter-zebra",
    "weald-crossing",
    "queens-roundabout",
