@@ -73,12 +73,12 @@ Each build session takes the next block of rows given to it and marks each row b
 | 65 | Borehamwood (London) | 0 | 0 | 7798 | |
 | 66 | Worthing | 0 | 0 | 7766 | |
 | 67 | Barnsley | 0 | 0 | 7765 | |
-| 68 | Wakefield | 0 | 0 | 7650 | |
-| 69 | Chippenham | 0 | 0 | 7641 | |
-| 70 | Bradford (Heaton) | 0 | 0 | 7594 | |
+| 68 | Wakefield | 0 | 0 | 7650 | built: route 1 (`wakefield-1`), drive 6 of 6 |
+| 69 | Chippenham | 0 | 0 | 7641 | built: route 1 (`chippenham-1`), drive 6 of 6 |
+| 70 | Bradford (Heaton) | 0 | 0 | 7594 | built: route 1 (`bradford-heaton-1`), drive 6 of 6 |
 | 71 | Leighton Buzzard (Stanbridge Road) | 0 | 0 | 7529 | |
 | 72 | Edinburgh (Currie) | 0 | 0 | 7475 | |
-| 73 | Leeds | 0 | 0 | 7346 | |
+| 73 | Leeds | 0 | 0 | 7346 | blocked: the site has gone: gov.uk's centre finder (read 22 December 2026) lists no "Leeds" centre, only Leeds (The Old Fire Station), LS9 6NL (routes 1 and 2 built) and Leeds (Colton Mill), LS15 9JN; the 7,346 tests are the old Harehills site's, and routepov.com has no page for it |
 | 74 | Southport (Liverpool) | 0 | 0 | 7231 | |
 | 75 | Rugby | 0 | 0 | 7174 | |
 | 76 | York | 0 | 0 | 7121 | |

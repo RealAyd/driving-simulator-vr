@@ -1,0 +1,189 @@
+{
+ "centre": "Bradford (Heaton)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.80889,
+  "lon": -1.78401
+ },
+ "address_checked": "2026-12-22",
+ "address": "Bradford (Heaton) Driving Test Centre, 15 Farfield Street, Heaton, Bradford BD9 5AS",
+ "address_note": "Settled on Farfield Street. gov.uk's centre finder (read 22 December 2026) gives 15 Farfield Street, Heaton, Bradford, BD9 5AS, as routepov.com does, and all 15 of its recorded traces use Farfield Street. DVSA's position (content/centres/test-centres.json, 7,594 tests) is on Farfield Street.",
+ "searches": [
+  "routepov.com/centres/bradford-heaton (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bradford-heaton",
+   "published": "routes last updated 23 June 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Farfield Street",
+    "Scotchman Road",
+    "Heaton Road",
+    "Toller Lane",
+    "Bradford Road",
+    "Bingley Road",
+    "Duckworth Lane",
+    "Emm Lane"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Farfield Street 15, Scotchman Road 15, Heaton Road 13, Toller Lane 12, Bradford Road 10, Bingley Road 8, Duckworth Lane 8, Emm Lane 8 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Farfield Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.809687,
+    "lon": -1.784244
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Scotchman Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.810121,
+    "lon": -1.784451
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Heaton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.811689,
+    "lon": -1.781373
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Toller Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.806347,
+    "lon": -1.786096
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Duckworth Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.80623,
+    "lon": -1.787199
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Emm Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.815426,
+    "lon": -1.782839
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Farfield Street and Scotchman Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.810094,
+    "lon": -1.784629
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Scotchman Road and Toller Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.809322,
+    "lon": -1.791382
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Heaton Road and Scotchman Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.811351,
+    "lon": -1.780772
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Duckworth Lane and Toller Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.806286,
+    "lon": -1.78702
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Emm Lane and Heaton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.815508,
+    "lon": -1.785046
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Bradford Road",
+  "Bingley Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 5 junctions where they meet. Nothing confirmed."
+}

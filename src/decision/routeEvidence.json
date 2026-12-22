@@ -1061,7 +1061,8 @@
    "wellington-roundabout",
    "park-right"
   ]
- }, "burton-on-trent-3": {
+ },
+ "burton-on-trent-3": {
   "share": 0.54,
   "known": 3,
   "challenges": [
@@ -1070,7 +1071,6 @@
    "crossroads-left"
   ]
  },
-
  "stevenage-1": {
   "share": 0.98,
   "known": 6,
@@ -1722,6 +1722,32 @@
   "challenges": [
    "cheetham-hill-lights",
    "waterloo-pedestrian"
+  ]
+ },
+ "chippenham-1": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "bumpers-way-pedestrian",
+   "bristol-road-pedestrian"
+  ]
+ },
+ "wakefield-1": {
+  "share": 0.7,
+  "known": 4,
+  "challenges": [
+   "albert-right",
+   "goldsmith-pedestrian",
+   "flanshaw-way-pedestrian",
+   "wilfred-right"
+  ]
+ },
+ "bradford-heaton-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "scotchman-left",
+   "toller-left"
   ]
  }
 }
