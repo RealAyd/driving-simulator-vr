@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn left into Asquith Avenue.'}},
   'rosebery-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(74.8,-958.8)},when:{actor:'rosebery-car',at:p(79.0,-930.7)},frame:{yaw:-45,pitch:20},
     state:'At the end of Rosebery Avenue, at the edge of Seamer Road.'}},
-  'hinderwell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(42.7,-404.3)},when:{actor:'hinderwell-car',at:p(51.9,-369.5)},frame:{yaw:-10,pitch:30,shift:-4},
+  'hinderwell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(42.2,-404.1)},when:{actor:'hinderwell-car',at:p(51.7,-369.5)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Seamer Road to turn right into Hinderwell Road.'}}
 };
 
@@ -45,7 +45,7 @@ export const SCARBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Scarborough, Seamer Road and Hinderwell Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-33.3,z:-24.8,headingDeg:180},
   through:pts([[3.7,19],[23,-60],[57,-300],[65,-780],[-20,-825],[-100,-870],[-20,-948],[75,-900],[28,-500],[12.9,-381.4],[-111.6,-244.7],[-89.5,-69.1],[-79,5.5],[-54.6,55.1],[-35.2,23.2],[3.7,19]]),
-  shifts:[{from:p(56.3,-283.8),to:p(56.6,-308.8),left:0.5},{from:p(-69.2,36.2),to:p(-50.7,42.7),left:-0.6}],
+  shifts:[{from:p(56.3,-283.8),to:p(56.6,-308.8),left:0.5},{from:p(-68.9,37.3),to:p(-50.1,41.6),left:-0.6}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'asquith-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ASQUITH_LEFT_PEDESTRIAN)},
@@ -404,13 +404,13 @@ export const SCARBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Take the next road on the right, please.',
       instructAt:p(28.8,-465.5),
       starts:[{actor:'hinderwell-car',at:p(28.8,-465.5),delay:0}],
-      endAt:p(9.7,-378.5),
-      quiet:[{x:43,z:-403,radius:20},{x:35,z:-431,radius:14}],
+      endAt:p(8.8,-378.0),
+      quiet:[{x:43,z:-402,radius:20},{x:35,z:-431,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(33.6,-436.0)},frame:{yaw:0,pitch:20},state:'On Seamer Road.'},
-        centre:{pause:{kind:'stop',at:p(42.7,-404.3)},when:{actor:'hinderwell-car',at:p(51.9,-369.5)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(42.2,-404.1)},when:{actor:'hinderwell-car',at:p(51.7,-369.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Hinderwell Road.'},
-        clear:{pause:{kind:'stop',at:p(42.7,-404.3)},when:{actor:'hinderwell-car',at:p(32.5,-424.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(42.2,-404.1)},when:{actor:'hinderwell-car',at:p(32.2,-424.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -463,14 +463,14 @@ export const SCARBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Hinderwell Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-115.4,-208.7),
-      starts:[{actor:'hinderwell-pedestrian',at:p(-115.4,-208.7),delay:0}],
-      endAt:p(-89.4,-86.6),
-      quiet:[{x:-97,z:-131,radius:26}],
+      instructAt:p(-115.0,-208.0),
+      starts:[{actor:'hinderwell-pedestrian',at:p(-115.0,-208.0),delay:0}],
+      endAt:p(-89.6,-86.2),
+      quiet:[{x:-95,z:-131,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-110.9,-189.3)},when:{actor:'hinderwell-pedestrian',at:p(-91.6,-132.1)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-112.5,-188.2)},when:{actor:'hinderwell-pedestrian',at:p(-89.7,-132.3)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Hinderwell Road.'},
-        held:{pause:{kind:'stop',at:p(-102.0,-150.4)},when:{actor:'hinderwell-pedestrian',at:p(-103.3,-129.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-101.3,-149.8)},when:{actor:'hinderwell-pedestrian',at:p(-101.3,-129.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

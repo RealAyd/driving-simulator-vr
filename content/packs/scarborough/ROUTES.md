@@ -42,7 +42,7 @@ traced roads meet, and Asquith Avenue (4) and Rosebery Avenue (5) at Seamer Road
 reading*: the source names roads, not junctions).
 
 **Challenge positions** (lat, lon): 1 54.261479, -0.416795; 2 and 3 54.264424, -0.416129; 4 54.268981, -0.415962; 5
-54.270263, -0.415850; 6 54.267805, -0.416117; 7 54.265282, -0.416343; 8 54.262826, -0.418499.
+54.270263, -0.415850; 6 54.267805, -0.416117; 7 54.265280, -0.416351; 8 54.262824, -0.418469.
 
 ### Checker
 
@@ -52,9 +52,7 @@ aside. All rules met.
 
 ### Drive
 
-`ROUTES=scarborough-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
-authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
-after the last change. **Listed.**
+`ROUTES=scarborough-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT PASSED YET
 
 **The pull-up** is on a straight of Seamer Road: no junction mouth, bus stop or parked car within 60 m, 0.4 m from the
 kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390 phone screen: every road user waited

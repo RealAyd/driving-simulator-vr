@@ -32,9 +32,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Ivyhouse Lane, at the edge of The Ridge.'}},
   'ridge-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-287.2,226.9)},when:{actor:'ridge-zebra-pedestrian',at:p(-326.1,208.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On The Ridge, the crossing just ahead.'}},
-  'pilot-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-432.2,145.0)},when:{actor:'pilot-car',at:p(-406.8,152.6)},frame:{yaw:-75,pitch:20},
+  'pilot-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-432.0,145.0)},when:{actor:'pilot-car',at:p(-406.6,152.7)},frame:{yaw:-75,pitch:20},
     state:'At the end of Pilot Road, at the edge of The Ridge.'}},
-  'ivyhouse-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(85.4,445.4)},when:{actor:'ivyhouse-left-pedestrian',at:p(95.9,438.4)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
+  'ivyhouse-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(85.6,445.4)},when:{actor:'ivyhouse-left-pedestrian',at:p(95.8,438.7)},panel:'right',frame:{yaw:15,pitch:40,shift:-2},
     state:'Waiting to turn left into Ivyhouse Lane.'}}
 };
 
@@ -349,12 +349,12 @@ export const HASTINGS_ORE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(-426.5,211.6),
       starts:[{actor:'pilot-car',at:p(-426.5,211.6),delay:0}],
-      endAt:p(-385.7,162.0),
-      quiet:[{x:-428,z:138,radius:20},{x:-403,z:155,radius:14}],
+      endAt:p(-385.5,162.1),
+      quiet:[{x:-427,z:138,radius:20},{x:-402,z:155,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-428.3,178.7)},frame:{yaw:0,pitch:22},state:'On Pilot Road, The Ridge ahead.'},
-        line:{pause:{kind:'stop',at:p(-432.2,145.0)},when:{actor:'pilot-car',at:p(-406.8,152.6)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-432.2,145.0)},when:{actor:'pilot-car',at:p(-450.6,124.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-427.2,178.7)},frame:{yaw:0,pitch:22},state:'On Pilot Road, The Ridge ahead.'},
+        line:{pause:{kind:'stop',at:p(-432.0,145.0)},when:{actor:'pilot-car',at:p(-406.6,152.7)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-432.0,145.0)},when:{actor:'pilot-car',at:p(-450.4,124.6)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -410,14 +410,14 @@ export const HASTINGS_ORE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pedestrian stepping out',
       where:'The Ridge, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-236.4,257.4),
-      starts:[{actor:'ridge-pedestrian',at:p(-236.4,257.4),delay:0}],
-      endAt:p(-142.4,339.5),
+      instructAt:p(-236.2,257.5),
+      starts:[{actor:'ridge-pedestrian',at:p(-236.2,257.5),delay:0}],
+      endAt:p(-142.3,339.6),
       quiet:[{x:-178,z:312,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-221.3,270.6)},when:{actor:'ridge-pedestrian',at:p(-173.9,307.6)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-221.2,270.7)},when:{actor:'ridge-pedestrian',at:p(-173.8,307.7)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On The Ridge.'},
-        held:{pause:{kind:'stop',at:p(-192.6,298.4)},when:{actor:'ridge-pedestrian',at:p(-182.0,316.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-192.5,298.5)},when:{actor:'ridge-pedestrian',at:p(-181.9,316.5)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -459,15 +459,15 @@ export const HASTINGS_ORE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Left turn, someone crossing the side road',
       where:'The Ridge, left into Ivyhouse Lane',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(21.4,425.2),
-      starts:[{actor:'ivyhouse-left-pedestrian',at:p(21.4,425.2),delay:0}],
-      endAt:p(101.6,419.3),
-      quiet:[{x:92,z:446,radius:16}],
+      instructAt:p(21.5,425.3),
+      starts:[{actor:'ivyhouse-left-pedestrian',at:p(21.5,425.3),delay:0}],
+      endAt:p(101.5,419.6),
+      quiet:[{x:91,z:446,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(54.1,440.2)},frame:{yaw:0,pitch:22},state:'On The Ridge, Ivyhouse Lane ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(85.4,445.4)},when:{actor:'ivyhouse-left-pedestrian',at:p(95.9,438.4)},frame:{yaw:15,pitch:30},
+        approach:{pause:{kind:'moving',at:p(54.2,440.2)},frame:{yaw:0,pitch:22},state:'On The Ridge, Ivyhouse Lane ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(85.6,445.4)},when:{actor:'ivyhouse-left-pedestrian',at:p(95.8,438.7)},frame:{yaw:15,pitch:30},
           state:'Waiting to turn left into Ivyhouse Lane.'},
-        clear:{pause:{kind:'stop',at:p(85.4,445.4)},when:{actor:'ivyhouse-left-pedestrian',at:p(100.7,439.7)},frame:{yaw:15,pitch:30},
+        clear:{pause:{kind:'stop',at:p(85.6,445.4)},when:{actor:'ivyhouse-left-pedestrian',at:p(100.6,440.1)},frame:{yaw:15,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[

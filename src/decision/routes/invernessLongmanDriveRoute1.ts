@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'longman-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(303.4,-265.7)},when:{actor:'longman-car',at:p(328.5,-247.6)},frame:{yaw:-55,pitch:20},
+  'longman-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(303.4,-265.7)},when:{actor:'longman-car',at:p(328.3,-247.8)},frame:{yaw:-55,pitch:20},
     state:'At the end of the road from the test centre, at the edge of Longman Drive.'}},
-  'henderson-drive-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(488.8,-69.4)},when:{actor:'henderson-drive-car',at:p(511.2,-39.9)},frame:{yaw:-10,pitch:30,shift:-4},
+  'henderson-drive-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(488.8,-69.4)},when:{actor:'henderson-drive-car',at:p(511.9,-41.1)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Longman Drive to turn right into Henderson Drive.'}},
-  'lotland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(127.3,434.8)},when:{actor:'lotland-car',at:p(102.3,415.8)},frame:{yaw:-55,pitch:20},
+  'lotland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(127.5,434.7)},when:{actor:'lotland-car',at:p(102.3,415.8)},frame:{yaw:-55,pitch:20},
     state:'At the end of Henderson Road, at the edge of Lotland Street.'}},
-  'longman-return-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-172.5,406.8)},when:{actor:'longman-return-car',at:p(-192.3,385.4)},frame:{yaw:-60,pitch:20},
+  'longman-return-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-172.7,406.6)},when:{actor:'longman-return-car',at:p(-192.5,385.0)},frame:{yaw:-60,pitch:20},
     state:'At the end of Lotland Street, at the edge of Longman Drive.'}}
 };
 
@@ -45,7 +45,7 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   briefing:'Inverness (Longman Drive), Longman Drive and Henderson Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-49.5,z:-38.4,headingDeg:70},
   through:pts([[0,-53.5],[309,-270],[400,-167],[492,-62],[392,116],[299,420],[119.4,438],[-38,321],[-180,411],[-222,240],[-86.8,-64.9],[-54.8,-35],[33,-64]]),
-  shifts:[{from:p(-190.3,98.7),to:p(-178.9,76.4),left:0.5}],
+  shifts:[{from:p(-190.7,99.5),to:p(-179.3,77.3),left:0.5}],
   actors:[
     {id:'longman-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(LONGMAN_PEDESTRIAN)},
     {id:'longman-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LONGMAN_CAR)},
@@ -116,8 +116,8 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:310,z:-271,radius:20},{x:332,z:-244,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(274.7,-247.6)},frame:{yaw:0,pitch:22},state:'On the road from the test centre, Longman Drive ahead.'},
-        line:{pause:{kind:'stop',at:p(303.4,-265.7)},when:{actor:'longman-car',at:p(328.5,-247.6)},frame:{yaw:-55,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(303.4,-265.7)},when:{actor:'longman-car',at:p(294.8,-287.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(303.4,-265.7)},when:{actor:'longman-car',at:p(328.3,-247.8)},frame:{yaw:-55,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(303.4,-265.7)},when:{actor:'longman-car',at:p(294.5,-287.4)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -180,9 +180,9 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quiet:[{x:490,z:-68,radius:20},{x:470,z:-90,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(467.2,-94.3)},frame:{yaw:0,pitch:20},state:'On Longman Drive.'},
-        centre:{pause:{kind:'stop',at:p(488.8,-69.4)},when:{actor:'henderson-drive-car',at:p(511.2,-39.9)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(488.8,-69.4)},when:{actor:'henderson-drive-car',at:p(511.9,-41.1)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Henderson Drive.'},
-        clear:{pause:{kind:'stop',at:p(488.8,-69.4)},when:{actor:'henderson-drive-car',at:p(473.6,-84.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(488.8,-69.4)},when:{actor:'henderson-drive-car',at:p(473.3,-84.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -238,7 +238,7 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instructAt:p(383.9,145.3),
       starts:[{actor:'henderson-pedestrian',at:p(383.9,145.3),delay:0}],
       endAt:p(347.6,265.0),
-      quietUntil:p(272.1,413.0),
+      quietUntil:p(271.9,412.7),
       quiet:[{x:361,z:222,radius:26},{x:299,z:420,radius:26},{x:322,z:427,radius:14},{x:277,z:414,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(378.1,164.5)},when:{actor:'henderson-pedestrian',at:p(366.3,223.6)},panel:'right',frame:{yaw:0,pitch:28},
@@ -285,14 +285,14 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Emerging, right turn',
       where:'The end of Henderson Road, right on to Lotland Street',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(190.3,413.6),
-      starts:[{actor:'lotland-car',at:p(190.3,413.6),delay:0}],
-      endAt:p(86.0,398.7),
+      instructAt:p(189.7,411.9),
+      starts:[{actor:'lotland-car',at:p(189.7,411.9),delay:0}],
+      endAt:p(86.1,398.9),
       quiet:[{x:121,z:440,radius:20},{x:99,z:412,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(158.2,421.1)},frame:{yaw:0,pitch:22},state:'On Henderson Road, Lotland Street ahead.'},
-        line:{pause:{kind:'stop',at:p(127.3,434.8)},when:{actor:'lotland-car',at:p(102.3,415.8)},frame:{yaw:-55,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(127.3,434.8)},when:{actor:'lotland-car',at:p(132.8,457.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(157.6,419.4)},frame:{yaw:0,pitch:22},state:'On Henderson Road, Lotland Street ahead.'},
+        line:{pause:{kind:'stop',at:p(127.5,434.7)},when:{actor:'lotland-car',at:p(102.3,415.8)},frame:{yaw:-55,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(127.5,434.7)},when:{actor:'lotland-car',at:p(131.0,458.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -349,14 +349,14 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Emerging, right turn',
       where:'The end of Lotland Street, right on to Longman Drive',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-118.6,367.2),
-      starts:[{actor:'longman-return-car',at:p(-118.6,367.2),delay:0}],
-      endAt:p(-205.4,366.0),
+      instructAt:p(-119.1,366.5),
+      starts:[{actor:'longman-return-car',at:p(-119.1,366.5),delay:0}],
+      endAt:p(-205.6,365.5),
       quiet:[{x:-180,z:411,radius:20},{x:-195,z:381,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-145.6,386.1)},frame:{yaw:0,pitch:22},state:'On Lotland Street, Longman Drive ahead.'},
-        line:{pause:{kind:'stop',at:p(-172.5,406.8)},when:{actor:'longman-return-car',at:p(-192.3,385.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-172.5,406.8)},when:{actor:'longman-return-car',at:p(-165.1,429.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-145.8,385.9)},frame:{yaw:0,pitch:22},state:'On Lotland Street, Longman Drive ahead.'},
+        line:{pause:{kind:'stop',at:p(-172.7,406.6)},when:{actor:'longman-return-car',at:p(-192.5,385.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-172.7,406.6)},when:{actor:'longman-return-car',at:p(-165.4,429.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -413,14 +413,14 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Pulling up on the left',
       where:'Longman Drive, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-217.6,168.2),
-      starts:[{actor:'cyclist',at:p(-217.6,168.2),delay:0}],
-      endAt:p(-178.9,76.4),
+      instructAt:p(-217.7,169.2),
+      starts:[{actor:'cyclist',at:p(-217.7,169.2),delay:0}],
+      endAt:p(-179.3,77.3),
       selfCancel:false,
-      quiet:[{x:-187,z:92,radius:40}],
+      quiet:[{x:-188,z:93,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-190.3,98.7)},frame:{yaw:-15,pitch:28},state:'On Longman Drive.'},
-        stopped:{pause:{kind:'stop',at:p(-178.9,76.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-190.7,99.5)},frame:{yaw:-15,pitch:28},state:'On Longman Drive.'},
+        stopped:{pause:{kind:'stop',at:p(-179.3,77.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -469,14 +469,14 @@ export const INVERNESS_LONGMAN_DRIVE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Moving off',
       where:'Longman Drive, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-178.9,76.4),
-      starts:[{actor:'cyclist',at:p(-217.6,168.2),delay:0}],
-      endAt:p(-162.8,45.4),
-      quiet:[{x:-187,z:92,radius:46}],
+      instructAt:p(-179.3,77.3),
+      starts:[{actor:'cyclist',at:p(-217.7,169.2),delay:0}],
+      endAt:p(-163.2,46.2),
+      quiet:[{x:-188,z:93,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(-178.9,76.4)},when:{actor:'cyclist',at:p(-186.2,92.9)},frame:{yaw:-155,pitch:21},
+        check:{pause:{kind:'stop',at:p(-179.3,77.3)},when:{actor:'cyclist',at:p(-186.7,93.7)},frame:{yaw:-155,pitch:21},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-178.9,76.4)},when:{actor:'cyclist',at:p(-163.9,48.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-179.3,77.3)},when:{actor:'cyclist',at:p(-164.3,49.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

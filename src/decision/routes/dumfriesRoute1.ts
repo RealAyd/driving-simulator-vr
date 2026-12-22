@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'balmoral-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(129.2,-433.9)},when:{actor:'balmoral-car',at:p(166.6,-434.8)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Lockerbie Road to turn right into Balmoral Avenue.'}},
-  'annan-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(113.5,-135.7)},when:{actor:'annan-car',at:p(89.2,-128.7)},frame:{yaw:-45,pitch:20},
+  'annan-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(113.5,-135.7)},when:{actor:'annan-car',at:p(88.7,-128.7)},frame:{yaw:-45,pitch:20},
     state:'At the end of Balmoral Road, at the edge of Annan Road.'}}
 };
 
@@ -403,14 +403,14 @@ export const DUMFRIES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Balmoral Road, left on to Annan Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(125.8,-189.8),
-      starts:[{actor:'annan-car',at:p(125.8,-189.8),delay:0}],
-      endAt:p(167.8,-128.3),
-      quiet:[{x:114,z:-127,radius:20},{x:81,z:-129,radius:14}],
+      instructAt:p(126.4,-188.1),
+      starts:[{actor:'annan-car',at:p(126.4,-188.1),delay:0}],
+      endAt:p(167.9,-128.3),
+      quiet:[{x:114,z:-127,radius:20},{x:80,z:-129,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(110.9,-169.6)},frame:{yaw:0,pitch:22},state:'On Balmoral Road, Annan Road ahead.'},
-        line:{pause:{kind:'stop',at:p(113.5,-135.7)},when:{actor:'annan-car',at:p(89.2,-128.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(113.5,-135.7)},when:{actor:'annan-car',at:p(137.6,-129.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(110.9,-169.5)},frame:{yaw:0,pitch:22},state:'On Balmoral Road, Annan Road ahead.'},
+        line:{pause:{kind:'stop',at:p(113.5,-135.7)},when:{actor:'annan-car',at:p(88.7,-128.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(113.5,-135.7)},when:{actor:'annan-car',at:p(137.1,-129.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -466,14 +466,14 @@ export const DUMFRIES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Brooms Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(106.5,-32.0),
-      starts:[{actor:'brooms-pedestrian',at:p(106.5,-32.0),delay:0}],
-      endAt:p(3.8,39.1),
-      quiet:[{x:42,z:15,radius:26}],
+      instructAt:p(106.0,-31.7),
+      starts:[{actor:'brooms-pedestrian',at:p(106.0,-31.7),delay:0}],
+      endAt:p(3.4,39.4),
+      quiet:[{x:42,z:16,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(90.4,-20.1)},when:{actor:'brooms-pedestrian',at:p(45.6,20.3)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(90.0,-19.7)},when:{actor:'brooms-pedestrian',at:p(45.2,20.6)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Brooms Road.'},
-        held:{pause:{kind:'stop',at:p(58.2,3.6)},when:{actor:'brooms-pedestrian',at:p(38.5,10.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(57.8,4.0)},when:{actor:'brooms-pedestrian',at:p(38.1,10.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

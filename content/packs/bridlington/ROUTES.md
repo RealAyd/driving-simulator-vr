@@ -12,7 +12,7 @@ Way 7, Bessingby Hill 5, Quay Road 5, Saint John's Avenue 5, Station Avenue 5, B
 and were not read. Seven traces is a thin base: the roads are likely, but the counts could move with more traces.
 
 **Start and finish.** On Enterprise Way by the test centre (54.081235, -0.211914); the drive ends on Enterprise Way
-about 35 m short of it (54.081311, -0.211418), where the planner's last leg stops.
+about 35 m short of it (54.081305, -0.211415), where the planner's last leg stops.
 
 ## Bessingby Way and Quay Road (scene `bridlington-route-1`, 3.0 km)
 
@@ -41,8 +41,8 @@ Enterprise Way is driven without a challenge (it is within 300 m of the roundabo
 and Enterprise Way at Bessingby Way (8), where traced roads meet (*our reading*: the source names roads, not
 junctions).
 
-**Challenge positions** (lat, lon): 1 54.083323, -0.208853; 2 and 3 54.084824, -0.206920; 4 54.087208, -0.202240; 5
-54.085645, -0.199259; 6 54.082998, -0.201840; 7 54.083100, -0.206799; 8 54.081378, -0.210221.
+**Challenge positions** (lat, lon): 1 54.083323, -0.208853; 2 and 3 54.086156, -0.206889; 4 54.087206, -0.202238; 5
+54.085645, -0.199259; 6 54.082998, -0.201840; 7 54.083106, -0.206827; 8 54.081386, -0.210234.
 
 ### Checker
 

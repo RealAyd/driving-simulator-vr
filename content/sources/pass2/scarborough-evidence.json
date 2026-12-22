@@ -145,8 +145,8 @@
    "name": "Seamer Road at Hinderwell Road",
    "kind": "junction",
    "map": {
-    "lat": 54.265282,
-    "lon": -0.416343
+    "lat": 54.26528,
+    "lon": -0.416351
    },
    "sources": [
     "s1"

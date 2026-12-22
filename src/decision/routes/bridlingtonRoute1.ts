@@ -30,13 +30,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'bessingby-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.0,-244.1)},when:{actor:'bessingby-ring-car',at:p(190.0,-252.4)},frame:{yaw:-40,pitch:16},
     state:'At the give way line of the roundabout.'}},
-  'quay-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.8,-676.6)},when:{actor:'quay-car',at:p(622.4,-653.3)},frame:{yaw:-45,pitch:20},
+  'quay-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.6,-653.1)},frame:{yaw:-45,pitch:20},
     state:'At the end of Saint John\'s Avenue, at the edge of Quay Road.'}},
   'quay-road-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(757.4,-525.9)},lights:'red',when:{actor:'quay-road-crossing-pedestrian',at:p(795.9,-506.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Quay Road, the crossing just ahead.'}},
   'hilderthorpe-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(625.5,-232.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Road. They are red.'}},
-  'enterprise-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(77.6,-27.6)},when:{actor:'enterprise-car',at:p(52.9,-0.6)},frame:{yaw:-10,pitch:30,shift:-4},
+  'enterprise-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(76.8,-28.5)},when:{actor:'enterprise-car',at:p(53.1,-1.3)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Bessingby Way to turn right into Enterprise Way.'}}
 };
 
@@ -47,7 +47,7 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Bridlington, Bessingby Way and Quay Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-32.9,z:-11.7,headingDeg:70},
   through:pts([[150,-130],[300,-420],[450,-655],[800,-500],[800,-402],[636,-330],[420,-177],[150,-130],[20,-29]]),
-  shifts:[{from:p(287.8,-386.8),to:p(293.2,-411.2),left:0.5}],
+  shifts:[{from:p(298.1,-545.8),to:p(295.3,-559.5),left:0.5},{from:p(78.6,-31.1),to:p(74.6,-25.5),left:0.35}],
   actors:[
     {id:'bessingby-ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BESSINGBY_RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -126,15 +126,15 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Saint John\'s Avenue, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(266.1,-315.0),
-      starts:[{actor:'cyclist',at:p(266.1,-315.0),delay:0}],
-      endAt:p(293.2,-411.2),
+      instructAt:p(306.5,-460.4),
+      starts:[{actor:'cyclist',at:p(306.5,-460.4),delay:0}],
+      endAt:p(295.3,-559.5),
       selfCancel:false,
-      quietUntil:p(410.8,-649.2),
-      quiet:[{x:289,z:-394,radius:40},{x:300,z:-630,radius:30}],
+      quietUntil:p(411.5,-650.7),
+      quiet:[{x:299,z:-542,radius:40},{x:300,z:-630,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(287.8,-386.8)},frame:{yaw:-15,pitch:28},state:'On Saint John\'s Avenue.'},
-        stopped:{pause:{kind:'stop',at:p(293.2,-411.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(300.4,-535.0)},frame:{yaw:-15,pitch:28},state:'On Saint John\'s Avenue.'},
+        stopped:{pause:{kind:'stop',at:p(295.3,-559.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -183,15 +183,15 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Saint John\'s Avenue, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(293.2,-411.2),
-      starts:[{actor:'cyclist',at:p(266.1,-315.0),delay:0}],
-      endAt:p(303.0,-444.8),
-      quietUntil:p(410.8,-649.2),
-      quiet:[{x:289,z:-394,radius:46},{x:300,z:-630,radius:30}],
+      instructAt:p(295.3,-559.5),
+      starts:[{actor:'cyclist',at:p(306.5,-460.4),delay:0}],
+      endAt:p(291.6,-594.3),
+      quietUntil:p(411.5,-650.7),
+      quiet:[{x:299,z:-542,radius:46},{x:300,z:-630,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(293.2,-411.2)},when:{actor:'cyclist',at:p(290.2,-393.4)},frame:{yaw:-155,pitch:21},
+        check:{pause:{kind:'stop',at:p(295.3,-559.5)},when:{actor:'cyclist',at:p(299.9,-542.1)},frame:{yaw:-155,pitch:21},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(293.2,-411.2)},when:{actor:'cyclist',at:p(302.3,-441.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(295.3,-559.5)},when:{actor:'cyclist',at:p(292.4,-591.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -235,14 +235,14 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Saint John\'s Avenue, right on to Quay Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(511.9,-663.5),
-      starts:[{actor:'quay-car',at:p(511.9,-663.5),delay:0}],
-      endAt:p(635.3,-634.7),
+      instructAt:p(521.8,-666.2),
+      starts:[{actor:'quay-car',at:p(521.8,-666.2),delay:0}],
+      endAt:p(635.4,-634.5),
       quiet:[{x:606,z:-681,radius:20},{x:625,z:-649,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(565.4,-670.5)},frame:{yaw:0,pitch:22},state:'On Saint John\'s Avenue, Quay Road ahead.'},
-        line:{pause:{kind:'stop',at:p(598.8,-676.6)},when:{actor:'quay-car',at:p(622.4,-653.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(598.8,-676.6)},when:{actor:'quay-car',at:p(595.0,-697.4)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(565.5,-670.5)},frame:{yaw:0,pitch:22},state:'On Saint John\'s Avenue, Quay Road ahead.'},
+        line:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(622.6,-653.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(598.9,-676.4)},when:{actor:'quay-car',at:p(595.2,-697.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -298,8 +298,8 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Quay Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(750.1,-531.2),
-      starts:[{actor:'quay-road-crossing-pedestrian',at:p(750.1,-531.2),delay:0}],
+      instructAt:p(754.2,-528.3),
+      starts:[{actor:'quay-road-crossing-pedestrian',at:p(754.2,-528.3),delay:0}],
       lights:p(792.63,-501.23),
       endAt:p(824.5,-482.4),
       quiet:[{x:794,z:-503,radius:18}],
@@ -421,14 +421,14 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Bessingby Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(375.7,-190.3),
-      starts:[{actor:'bessingby-pedestrian',at:p(375.7,-190.3),delay:0}],
-      endAt:p(259.2,-235.7),
-      quiet:[{x:301,z:-219,radius:26}],
+      instructAt:p(373.8,-190.9),
+      starts:[{actor:'bessingby-pedestrian',at:p(373.8,-190.9),delay:0}],
+      endAt:p(257.4,-236.4),
+      quiet:[{x:299,z:-220,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(357.0,-197.4)},when:{actor:'bessingby-pedestrian',at:p(298.9,-213.7)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(355.2,-198.1)},when:{actor:'bessingby-pedestrian',at:p(297.1,-214.4)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Bessingby Road.'},
-        held:{pause:{kind:'stop',at:p(319.7,-212.0)},when:{actor:'bessingby-pedestrian',at:p(303.3,-224.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(317.9,-212.7)},when:{actor:'bessingby-pedestrian',at:p(301.5,-225.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -470,15 +470,15 @@ export const BRIDLINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Bessingby Way, right into Enterprise Way',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(114.9,-78.2),
-      starts:[{actor:'enterprise-car',at:p(114.9,-78.2),delay:0}],
-      endAt:p(37.4,-33.8),
-      quiet:[{x:77,z:-27,radius:20},{x:94,z:-51,radius:14}],
+      instructAt:p(115.1,-78.4),
+      starts:[{actor:'enterprise-car',at:p(115.1,-78.4),delay:0}],
+      endAt:p(36.6,-33.9),
+      quiet:[{x:76,z:-27,radius:20},{x:94,z:-51,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(96.7,-54.5)},frame:{yaw:0,pitch:20},state:'On Bessingby Way.'},
-        centre:{pause:{kind:'stop',at:p(77.6,-27.6)},when:{actor:'enterprise-car',at:p(52.9,-0.6)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(97.1,-54.4)},frame:{yaw:0,pitch:20},state:'On Bessingby Way.'},
+        centre:{pause:{kind:'stop',at:p(76.8,-28.5)},when:{actor:'enterprise-car',at:p(53.1,-1.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Enterprise Way.'},
-        clear:{pause:{kind:'stop',at:p(77.6,-27.6)},when:{actor:'enterprise-car',at:p(88.7,-46.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(76.8,-28.5)},when:{actor:'enterprise-car',at:p(88.6,-47.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

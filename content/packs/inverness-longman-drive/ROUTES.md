@@ -42,7 +42,7 @@ every turn is a right.
 Street at Longman Drive (6), where traced roads meet (*our reading*: the source names roads, not junctions).
 
 **Challenge positions** (lat, lon): 1 57.493194, -4.228286; 2 57.494947, -4.223969; 3 57.493184, -4.220869; 4
-57.490567, -4.223014; 5 57.488655, -4.226912; 6 57.488905, -4.231924; 7 and 8 57.491873, -4.232030.
+57.490567, -4.223014; 5 57.488655, -4.226910; 6 57.488908, -4.231927; 7 and 8 57.491866, -4.232037.
 
 ### Checker
 

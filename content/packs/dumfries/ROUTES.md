@@ -44,7 +44,7 @@ instruction says "turn right" with no exit number. The right turn into Balmoral 
 right: Balmoral Road is the first.
 
 **Challenge positions** (lat, lon): 1 55.070217, -3.593544; 2 and 3 55.070342, -3.598176; 4 55.071782, -3.602615; 5
-55.072694, -3.599031; 6 55.073147, -3.594682; 7 55.070469, -3.594929; 8 55.069111, -3.596050.
+55.072694, -3.599031; 6 55.073147, -3.594682; 7 55.070469, -3.594929; 8 55.069108, -3.596057.
 
 ### Checker
 

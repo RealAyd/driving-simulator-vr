@@ -145,8 +145,8 @@
    "name": "Enterprise Way at Bessingby Way",
    "kind": "junction",
    "map": {
-    "lat": 54.081378,
-    "lon": -0.210221
+    "lat": 54.081386,
+    "lon": -0.210234
    },
    "sources": [
     "s1"
@@ -158,8 +158,8 @@
    "name": "Saint John's Avenue at Quay Road",
    "kind": "junction",
    "map": {
-    "lat": 54.087208,
-    "lon": -0.20224
+    "lat": 54.087206,
+    "lon": -0.202238
    },
    "sources": [
     "s1"
