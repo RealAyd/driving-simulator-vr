@@ -142,7 +142,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 134 | Abergavenny | 0 | 0 | 4650 | |
 | 135 | Redhill Aerodrome | 0 | 0 | 4619 | |
 | 136 | Grangemouth | 0 | 0 | 4615 | |
-| 137 | Dorchester | 0 | 0 | 4561 | |
+| 137 | Dorchester | 0 | 0 | 4561 | built: route 1 (`dorchester-1`), drive 6 of 6 |
 | 138 | Boston | 0 | 0 | 4521 | |
 | 139 | Livingston | 0 | 0 | 4486 | |
 | 140 | Dunfermline (Vine) | 0 | 0 | 4422 | |

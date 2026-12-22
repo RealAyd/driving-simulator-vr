@@ -1,0 +1,4 @@
+[
+ {"op":"set-tag","type":"way","id":416716195,"k":"name","v":"Driving Test Centre","why":"The centre's car park entrance off Peverell Avenue West has no name on the map: named so the planner can turn into it."},
+ {"op":"set-tag","type":"way","id":203037305,"k":"name","v":"Driving Test Centre","why":"The car park's own way, on from the entrance: the same place."}
+]
