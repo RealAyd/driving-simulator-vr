@@ -44,7 +44,7 @@ export const TAUNTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Taunton, Venture Way and Priorswood Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:285,z:203.5,headingDeg:261.7},
   through:pts([[165.0,119.0],[47.0,44.0],[-114.0,196.0],[-178.0,189.0],[-229.0,107.0],[-290.0,79.0],[-200.0,8.0],[50.0,-150.0],[218.0,-215.0],[235.0,-127.0],[250.0,-50.0],[200.0,-7.0],[165.0,119.0],[250.0,208.6]]),
-  shifts:[{from:p(160.5,86.8),to:p(165.3,114.4),left:.5}],
+  shifts:[{from:p(160.5,86.8),to:p(165.3,114.4),left:.5},{from:p(181.5,216.1),to:p(181.5,216.1),left:-.4}],
   actors:[
     {id:'west-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WEST_CAR)},
     {id:'south-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SOUTH_CAR)},

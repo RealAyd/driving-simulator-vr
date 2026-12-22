@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on London Road. They are red.'}},
   'victoria-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(79.1,184.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Victoria Street. They are red.'}},
-  'bricket-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-193.4,112.0)},when:{actor:'victoria-car',at:p(-225.1,96.8)},frame:{yaw:-10,pitch:40,shift:-4},
+  'bricket-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-189.7,113.2)},when:{actor:'victoria-car',at:p(-225.1,96.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting on Victoria Street to turn right into Bricket Road.'}}
 };
 
@@ -471,9 +471,9 @@ export const ST_ALBANS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-199,z:106,radius:20},{x:-225,z:97,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-173.2,120.6)},frame:{yaw:0,pitch:20},state:'On Victoria Street.'},
-        centre:{pause:{kind:'stop',at:p(-193.4,112.0)},when:{actor:'victoria-car',at:p(-225.1,96.8)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-189.7,113.2)},when:{actor:'victoria-car',at:p(-225.1,96.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Bricket Road.'},
-        clear:{pause:{kind:'stop',at:p(-193.4,112.0)},when:{actor:'victoria-car',at:p(-173.9,116.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-189.7,113.2)},when:{actor:'victoria-car',at:p(-173.9,116.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
