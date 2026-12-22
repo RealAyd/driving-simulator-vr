@@ -1,0 +1,136 @@
+{
+ "centre": "Southall (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.52585,
+  "lon": -0.36536
+ },
+ "address_checked": "2026-12-22",
+ "address": "Southall (London) Driving Test Centre, 295 Allenby Road, Southall UB1 2HD",
+ "address_note": "Checked on gov.uk's Find a driving test centre (22 December 2026): 295 Allenby Road, Southall, UB1 2HD. It matches DVSA's position (content/centres/test-centres.json, 6,461 tests) and routepov.com's address.",
+ "searches": [
+  "routepov.com/centres/southall (2026-12-22)",
+  "gov.uk find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/southall",
+   "published": "15 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ruislip Road",
+    "Allenby Road",
+    "The Broadway",
+    "Uxbridge Road",
+    "Western Avenue",
+    "Greenford Road",
+    "Church Road",
+    "Mornington Road"
+   ],
+   "note": "27 GPS traces of real tests. Roads used most: Ruislip Road 27 of 27, Allenby Road 25, The Broadway 24, Uxbridge Road 22, Western Avenue 21, Greenford Road 18, Church Road 14, Mornington Road 14."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ruislip Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.52956,
+    "lon": -0.363282
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Allenby Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.528994,
+    "lon": -0.367411
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "The Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 51.528491,
+    "lon": -0.35612
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mornington Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.525742,
+    "lon": -0.362473
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Allenby Road at Ruislip Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.531833,
+    "lon": -0.366198
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Allenby Road and Mornington Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.524727,
+    "lon": -0.364321
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Mornington Road at Ruislip Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.528931,
+    "lon": -0.360524
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Uxbridge Road",
+  "Western Avenue",
+  "Greenford Road",
+  "Church Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 27 recorded traces); Ruislip Road, Allenby Road, The Broadway and Mornington Road are round the centre, and three junctions where they meet. Nothing confirmed. Uxbridge Road, Western Avenue (A40), Greenford Road and Church Road are further out."
+}

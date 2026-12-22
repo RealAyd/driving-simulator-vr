@@ -97,11 +97,11 @@ Each build session takes the next block of rows given to it and marks each row b
 | 89 | Nuneaton | 0 | 0 | 6634 | built: route 1 (`nuneaton-1`), drive 6 of 6 (64% on traced roads, 38 traces; mix narrow: three emerging lefts, no lights) |
 | 90 | Cheltenham | 0 | 0 | 6545 | built: route 1 (`cheltenham-1`), drive 6 of 6 (52% on traced roads, 22 traces) |
 | 91 | Gloucester | 0 | 0 | 6511 | blocked: the planner cannot drive from Bristol Road through the Cole Avenue and Secunda Way junction (its carriageways there are unnamed one-way links), so Cole Avenue and the traced roads beyond cannot be reached; the loop left south of it (Merlin Drive, Bristol Road to the Tesco roundabout, back by Olympus Park) is 2.3 km and fits seven challenges 300 m apart, not eight (content/sources/pass2/gloucester-evidence.json) |
-| 92 | Blyth | 0 | 0 | 6493 | |
-| 93 | Southall (London) | 0 | 0 | 6461 | |
-| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
-| 95 | Oxford (Cowley) | 0 | 0 | 6449 | |
-| 96 | Sevenoaks | 0 | 0 | 6386 | |
+| 92 | Blyth | 0 | 0 | 6493 | unlisted: route 1 built (`blyth-1`, 61% on traced roads), drive 4 of 6: background traffic is not yet reliable on the loop (pattern 14: a car inside the quiet circle of the Bridge Street lights when the scene stops; Skip ahead run: a car backing for the learner's car on Princess Louise Road within 0.1 m), and only 1 of 8 challenges is at a known junction (Broadway Circle) (content/packs/blyth/ROUTES.md) |
+| 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), drive 6 of 6 |
+| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | built: route 1 (`stoke-on-trent-cobridge-1`), drive 6 of 6 |
+| 95 | Oxford (Cowley) | 0 | 0 | 6449 | unlisted: route 1 built (`oxford-cowley-1`, 54% on traced roads: evidence weak), drive 4 of 6: in traffic pattern 14 a background bus on the Horspath Driftway mini-roundabout touches the scripted car, and the Skip ahead run is offered no skip; the route ends on Hollow Way at the James Wolfe Road junction (the planner cannot turn into it) (content/packs/oxford-cowley/ROUTES.md) |
+| 96 | Sevenoaks | 0 | 0 | 6386 | blocked: no loop on the traced roads reaches 50%: they run out from the town like spokes (London Road, High Street and Dartford Road, Oak Lane, Seal Hollow Road), the planner cannot turn right from Argyle Road on to London Road at the lights nor between High Street and London Road at their fork, and the two loops it can drive (by Pembroke Road, Dartford Road, St. Botolph's Road or Vine Avenue, Tubs Hill and London Road, 2.0 and 2.2 km) are 41% and 46% on traced roads (content/sources/pass2/sevenoaks-evidence.json) |
 | 97 | Nelson | 0 | 0 | 6366 | |
 | 98 | Lincoln | 0 | 0 | 6345 | |
 | 99 | Maidstone | 0 | 0 | 6330 | |

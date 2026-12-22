@@ -1,0 +1,134 @@
+{
+ "centre": "Oxford (Cowley)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.74094,
+  "lon": -1.20239
+ },
+ "address_checked": "2026-12-22",
+ "address": "Oxford (Cowley) Driving Test Centre, James Wolfe Road, Cowley, Oxford OX4 2PY",
+ "address_note": "Checked on gov.uk's Find a driving test centre (22 December 2026): James Wolfe Road, Cowley, Oxford, OX4 2PY. It matches DVSA's position (content/centres/test-centres.json, 6,449 tests) and routepov.com's address.",
+ "searches": [
+  "routepov.com/centres/oxford (2026-12-22)",
+  "gov.uk find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/oxford",
+   "published": "3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "James Wolfe Road",
+    "Oxford Road",
+    "Hollow Way",
+    "Eastern By-pass Road",
+    "London Road",
+    "The Slade",
+    "Windmill Road",
+    "Horspath Driftway"
+   ],
+   "note": "8 GPS traces of real tests. Roads used most: James Wolfe Road 8 of 8, Oxford Road 8, Hollow Way 7, Eastern By-pass Road 5, London Road 5, The Slade 5, Windmill Road 5, Horspath Driftway 4."
+  }
+ ],
+ "places": [
+  {
+   "name": "James Wolfe Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.741524,
+    "lon": -1.20297
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road, a spur off Hollow Way."
+  },
+  {
+   "name": "Hollow Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.743158,
+    "lon": -1.202607
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eastern By-pass Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.742287,
+    "lon": -1.19499
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Slade",
+   "kind": "road",
+   "map": {
+    "lat": 51.747282,
+    "lon": -1.203188
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Horspath Driftway",
+   "kind": "road",
+   "map": {
+    "lat": 51.743545,
+    "lon": -1.199778
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "James Wolfe Road at Hollow Way",
+   "kind": "junction",
+   "map": {
+    "lat": 51.741901,
+    "lon": -1.203884
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet; every trace passes it."
+  },
+  {
+   "name": "Hollow Way, The Slade and Horspath Driftway mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.744523,
+    "lon": -1.201236
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Oxford Road",
+  "London Road",
+  "Windmill Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 8 recorded traces), five of them round the centre, and two junctions where they meet. Nothing confirmed. Oxford Road, London Road and Windmill Road are further out; the Eastern By-pass Road is a 50 mph dual carriageway."
+}

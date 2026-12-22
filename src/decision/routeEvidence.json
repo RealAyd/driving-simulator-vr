@@ -1880,5 +1880,36 @@
    "pittville-mini",
    "hewlett-right"
   ]
+ },
+ "blyth-1": {
+  "share": 0.61,
+  "known": 1,
+  "challenges": [
+   "broadway-circle"
+  ]
+ },
+ "southall-london-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "ruislip-pedestrian",
+   "mornington-mini"
+  ]
+ },
+ "stoke-on-trent-cobridge-1": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "waterloo-lights",
+   "elder-right"
+  ]
+ },
+ "oxford-cowley-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "hollow-way-right",
+   "slade-mini"
+  ]
  }
 }
