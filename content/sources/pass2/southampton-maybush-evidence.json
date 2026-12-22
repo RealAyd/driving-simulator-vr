@@ -1,0 +1,219 @@
+{
+ "centre": "Southampton (Maybush)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.93369,
+  "lon": -1.45286
+ },
+ "address_checked": "2026-12-21",
+ "address": "Southampton (Maybush) Driving Test Centre, Green Lane, Maybush, Southampton SO16 9FP",
+ "address_note": "Settled on Green Lane, Maybush. DVSA's position (content/centres/test-centres.json, 8,954 tests, SO16 9FP) is on Green Lane; routepov.com gives Green Lane, Maybush, and all 15 of its recorded traces use Green Lane and Romsey Road; drivingtesttips.biz's Maybush route list starts and ends every route on Green Lane. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/southampton-maybush (2026-12-21)",
+  "drivingtesttips.biz/southampton-maybush-driving-test-routes.html (2026-12-21)"
+ ],
+ "not_used": [
+  "passmefast.co.uk, passrates.uk, drivejohnsons.co.uk, intensivelessons.co.uk: templates naming no roads tied to this site",
+  "payhip.com: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/southampton-maybush",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Green Lane",
+    "Romsey Road",
+    "Coxford Road",
+    "Shirley High Street",
+    "Wimpson Lane",
+    "Millbrook Roundabout",
+    "Hill Lane",
+    "Lord's Hill Way"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Green Lane and Romsey Road 15 of 15, Coxford Road, Shirley High Street and Wimpson Lane 11, Millbrook Roundabout 10, Hill Lane and Lord's Hill Way 9."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (route list, Southampton Maybush 1 to 4)",
+   "url": "https://www.drivingtesttips.biz/southampton-maybush-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Green Lane",
+    "Romsey Road",
+    "Jupiter Road",
+    "Upper Brownhill Road",
+    "Aldermoor Road",
+    "Coxford Road",
+    "Rownhams Road",
+    "Wimpson Lane",
+    "Kendal Avenue",
+    "Tebourba Way",
+    "Hill Lane",
+    "Shirley High Street"
+   ],
+   "note": "4 written routes, each leaving and returning by Green Lane and Romsey Road; routes 1 and 2 use Upper Brownhill Road by Jupiter Road. Read for road and junction names only."
+  }
+ ],
+ "places": [
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.933043,
+    "lon": -1.454998
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road; on all 15 traces and every written route."
+  },
+  {
+   "name": "Romsey Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.935675,
+    "lon": -1.452418
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Wimpson Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.927402,
+    "lon": -1.450009
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Coxford Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.932343,
+    "lon": -1.444308
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Upper Brownhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.937283,
+    "lon": -1.450722
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rownhams Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.935073,
+    "lon": -1.447158
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Aldermoor Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.93908,
+    "lon": -1.442882
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lord's Hill Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.939978,
+    "lon": -1.453145
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Green Lane at Romsey Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.934597,
+    "lon": -1.451406
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Every route leaves and returns here."
+  },
+  {
+   "name": "Romsey Road at Upper Brownhill Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.936699,
+    "lon": -1.45333
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the written routes (by Jupiter Road)."
+  },
+  {
+   "name": "Lord's Hill Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.939098,
+    "lon": -1.455825
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where Lord's Hill Way meets Romsey Road, both traced."
+  }
+ ],
+ "unmatched": [
+  "Shirley High Street",
+  "Millbrook Roundabout",
+  "Hill Lane",
+  "Kendal Avenue",
+  "Tebourba Way",
+  "Jupiter Road (Jupiter Close on the map)"
+ ],
+ "summary": "Confirmed: 4 roads (Green Lane, Romsey Road, Wimpson Lane, Coxford Road) and 1 junction (Green Lane at Romsey Road), from routepov.com's 15 recorded traces and drivingtesttips.biz's written routes; likely: 4 roads and 2 junctions. A second route by Romsey Road south-east and Wimpson Lane looks possible, though the planner cannot turn between Romsey Road and Rownhams Road at their lights (too sharp)."
+}

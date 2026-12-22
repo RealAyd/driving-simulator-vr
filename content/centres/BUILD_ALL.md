@@ -49,14 +49,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 41 | Ashfield | 0 | 0 | 9507 | blocked: the current site (Sherwood House, off Coxmoor Road) sits by the signalled A38 Sherwood Way junction, which the planner cannot take from the A38 into Coxmoor Road; the loops it can drive (Coxmoor Road, Hamilton Road) are about 2.5 km, it cannot go round the Hamilton Road roundabout, and the most traced roads (Lammas, Priestsic, Alfreton, Sutton Roads) are 1.5 to 2.5 km west; drivingtesttips.biz lists are for the former Downing Street site (content/packs/ashfield/ROUTES.md) |
 | 42 | Sheffield (Handsworth) | 0 | 0 | 9283 | built: route 1 (`sheffield-handsworth-1`), drive 6 of 6 |
 | 43 | Slough (London) | 0 | 0 | 9181 | blocked: the loop the planner can drive from Waterside Drive (Station Road, Alderbury Road, Barton Road, Talbot Avenue, Langley Road) is 2.2 km, room for six challenges 300 m apart; it cannot come back north through the one-way pieces of the Langley Road and High Street junction, and Alderbury Road West does not reach St Mary's Road; drivingtesttips.biz lists are for the former Grays Place site (content/packs/slough-london/ROUTES.md) |
-| 44 | Coventry | 0 | 0 | 9102 | |
-| 45 | Sunderland | 0 | 0 | 9084 | |
-| 46 | Southampton (Maybush) | 0 | 0 | 8954 | |
-| 47 | Middlesbrough | 0 | 0 | 8952 | |
-| 48 | Blackburn with Darwen | 0 | 0 | 8885 | |
-| 49 | Exeter | 0 | 0 | 8714 | |
-| 50 | Mill Hill (London) | 0 | 0 | 8688 | |
-| 51 | Llantrisant | 0 | 0 | 8554 | |
+| 44 | Coventry | 0 | 0 | 9102 | unlisted: route 1 built (`coventry-1`), drive 2 of 6: roundabout lane path (the car's planned way in and out of the Stephenson Road roundabout on Bayton Road hits the splitter islands' bollards) (content/packs/coventry/ROUTES.md) |
+| 45 | Sunderland | 0 | 0 | 9084 | blocked: the traced roads round Riverbank Road are dual carriageway (Castletown Way, Wessington Way, Northern Spire, Cowies Way); in a 1.1 km scene Wessington Way has no way off east, so the loops without a U-turn are 0.8 km (Riverbank Road, North Hylton Road, Castletown Way: too short), about 15 to 35% on traced roads (by North Hylton Road and Riverside Road, or Castle View and Craigavon Road), or about 5 km over the Northern Spire; drivingtesttips.biz's list is for the old Tunstall Vale site |
+| 46 | Southampton (Maybush) | 0 | 0 | 8954 | built: route 1 (`southampton-maybush-1`), drive 6 of 6 |
+| 47 | Middlesbrough | 0 | 0 | 8952 | unlisted: route 1 built (`middlesbrough-1`), drive 2 of 6: a wheel on the pavement turning right from Sotherby Road into Telford Road (the planned lane cuts the corner), and with traffic pattern 4 the drive did not finish in the time allowed (content/packs/middlesbrough/ROUTES.md) |
+| 48 | Blackburn with Darwen | 0 | 0 | 8885 | built: route 1 (`blackburn-with-darwen-1`), drive 6 of 6 (one source: 16 traces) |
+| 49 | Exeter | 0 | 0 | 8714 | blocked: Thorverton Road is a cul-de-sac on the map, and the loop on the traced roads (Silverton Road, Hennock Road East, Bad Homburg Way, back by Yeoford Way) is 1.85 km, too short for eight challenges 300 m apart; a longer loop needs going all the way round the A379 Matford roundabout; drivingtesttips.biz's list is for the Pynes Hill site |
+| 50 | Mill Hill (London) | 0 | 0 | 8688 | unlisted: route 1 built (`mill-hill-london-1`), drive 2 of 6: roundabout lane path (the car's planned way over the Lyndhurst Avenue mini-roundabout on Bunn's Lane puts a wheel on the pavement) (content/packs/mill-hill-london/ROUTES.md) |
+| 51 | Llantrisant | 0 | 0 | 8554 | blocked: the loop on the traced roads (School Road out to the Miskin mini-roundabout, back by the B4264) is 1.9 km, too short for eight challenges 300 m apart; Windsor Drive's pieces cannot be planned through, and the longer loops by Heol Isaf Hendy or Llantrisant Road are well under 50% on traced roads |
 | 52 | Lichfield | 0 | 0 | 8490 | |
 | 53 | Birmingham (Kings Heath) | 0 | 0 | 8488 | |
 | 54 | Bury St Edmunds | 0 | 0 | 8452 | |

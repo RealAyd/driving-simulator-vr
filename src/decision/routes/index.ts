@@ -161,6 +161,11 @@ import {BARNET_LONDON_ROUTE_1} from './barnetLondonRoute1';
 import {BIRMINGHAM_SHIRLEY_ROUTE_1} from './birminghamShirleyRoute1';
 import {SHEFFIELD_HANDSWORTH_ROUTE_1} from './sheffieldHandsworthRoute1';
 import {ROCHDALE_MANCHESTER_ROUTE_1} from './rochdaleManchesterRoute1';
+import {COVENTRY_ROUTE_1} from './coventryRoute1';
+import {SOUTHAMPTON_MAYBUSH_ROUTE_1} from './southamptonMaybushRoute1';
+import {MIDDLESBROUGH_ROUTE_1} from './middlesbroughRoute1';
+import {BLACKBURN_WITH_DARWEN_ROUTE_1} from './blackburnWithDarwenRoute1';
+import {MILL_HILL_LONDON_ROUTE_1} from './millHillLondonRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -226,6 +231,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   ABERDEEN_NORTH_ROUTE_1,
   ATHERTON_ROUTE_1,ATHERTON_ROUTE_2,
   GREENOCK_ROUTE_1,EAST_KILBRIDE_ROUTE_1,
-  BARNET_LONDON_ROUTE_1,BIRMINGHAM_SHIRLEY_ROUTE_1,SHEFFIELD_HANDSWORTH_ROUTE_1,ROCHDALE_MANCHESTER_ROUTE_1];
+  BARNET_LONDON_ROUTE_1,BIRMINGHAM_SHIRLEY_ROUTE_1,SHEFFIELD_HANDSWORTH_ROUTE_1,ROCHDALE_MANCHESTER_ROUTE_1,
+  COVENTRY_ROUTE_1,SOUTHAMPTON_MAYBUSH_ROUTE_1,MIDDLESBROUGH_ROUTE_1,BLACKBURN_WITH_DARWEN_ROUTE_1,MILL_HILL_LONDON_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

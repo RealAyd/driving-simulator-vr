@@ -1,0 +1,203 @@
+{
+ "centre": "Middlesbrough",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.57153,
+  "lon": -1.1896
+ },
+ "address_checked": "2026-12-21",
+ "address": "Middlesbrough Driving Test Centre, Maxwell Road, South Bank, Middlesbrough TS3 8TE",
+ "address_note": "Settled on Maxwell Road. DVSA's position (content/centres/test-centres.json, 8,952 tests, TS3 8TE) is on Maxwell Road; routepov.com gives Maxwell Road and 31 of its 34 recorded traces use it; drivingtesttips.biz's route list starts every route on Maxwell Road. The Marton Road (TS4) address some pages give is not this site. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/middlesbrough (2026-12-21)",
+  "drivingtesttips.biz/middlesbrough-driving-test-routes.html (2026-12-21)"
+ ],
+ "not_used": [
+  "intensivelessons.co.uk, passmefast.co.uk, myfourwheels.co.uk, drivingtestpass.pages.dev, passrates.uk: templates",
+  "payhip.com: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/middlesbrough",
+   "published": "undated (routes last updated 27 August 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Sotherby Road",
+    "Cargo Fleet Lane",
+    "Maxwell Road",
+    "Trunk Road",
+    "Normanby Road",
+    "Cargo Fleet Lane Roundabout",
+    "High Street",
+    "Skipper's Lane"
+   ],
+   "note": "34 GPS traces of real tests. Roads used most: Sotherby Road 33 of 34, Cargo Fleet Lane 32, Maxwell Road 31, Trunk Road 27, Normanby Road 23, Cargo Fleet Lane Roundabout 21, High Street and Skipper's Lane 20."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (route list, Middlesbrough)",
+   "url": "https://www.drivingtesttips.biz/middlesbrough-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Maxwell Road",
+    "Sotherby Road",
+    "Queensway",
+    "South Bank Road",
+    "Cargo Fleet Lane",
+    "Skipper's Lane",
+    "Trunk Road",
+    "Normanby Road",
+    "High Street",
+    "Wallis Road"
+   ],
+   "note": "5 written routes, each leaving and returning by Maxwell Road and Sotherby Road; route 1 goes by Queensway and South Bank Road to Cargo Fleet Lane. Read for road and junction names only."
+  }
+ ],
+ "places": [
+  {
+   "name": "Maxwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.572231,
+    "lon": -1.190328
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Sotherby Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.571503,
+    "lon": -1.194326
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Cargo Fleet Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.572195,
+    "lon": -1.202075
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Skipper's Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.571979,
+    "lon": -1.178752
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Trunk Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.568745,
+    "lon": -1.175653
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "South Bank Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.573587,
+    "lon": -1.198123
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 54.572653,
+    "lon": -1.194714
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wallis Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.571844,
+    "lon": -1.183401
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Maxwell Road at Sotherby Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.572572,
+    "lon": -1.190638
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Every route leaves and returns here."
+  },
+  {
+   "name": "South Bank Road and Cargo Fleet Lane lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.573884,
+    "lon": -1.202881
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Written route 1 turns here; Cargo Fleet Lane traced."
+  }
+ ],
+ "unmatched": [
+  "Normanby Road",
+  "Cargo Fleet Lane Roundabout",
+  "High Street"
+ ],
+ "summary": "Confirmed: 5 roads (Maxwell Road, Sotherby Road, Cargo Fleet Lane, Skipper's Lane, Trunk Road) and 2 junctions, from routepov.com's 34 recorded traces and drivingtesttips.biz's written routes; likely: 3 roads. A second route east by Skipper's Lane and Wallis Road looks possible (short); Queensway has no junction with Sotherby Road on the map."
+}

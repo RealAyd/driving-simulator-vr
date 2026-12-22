@@ -1,0 +1,202 @@
+{
+ "centre": "Coventry",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.46363,
+  "lon": -1.47582
+ },
+ "address_checked": "2026-12-21",
+ "address": "Coventry Driving Test Centre, 42 Bayton Road, Bayton Road Industrial Estate, Exhall, Coventry CV7 9EJ",
+ "address_note": "Settled on Bayton Road, Exhall. DVSA's position (content/centres/test-centres.json, 9,102 tests, CV7 9EJ) is on Bayton Road; routepov.com gives 42 Bayton Road, Bayton Road Industrial Estate, and all 21 of its recorded traces use Bayton Road; drivingtesttips.biz's route list (headed new) starts every route 'DTC left Bayton Rd'. The Cheylesmore address one page gives (CV3) is the older site and is not used. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/coventry (2026-12-21)",
+  "drivingtesttips.biz/coventry-driving-test-routes-new.html (2026-12-21)"
+ ],
+ "not_used": [
+  "intensivelessons.co.uk, myfourwheels.co.uk, drivingtestpass.pages.dev: templates naming no roads tied to this site",
+  "payhip.com: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/coventry",
+   "published": "undated (routes last updated 19 October 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bayton Road",
+    "Coventry Road Exhall",
+    "Longford Road",
+    "Bedworth Road",
+    "Coventry Road",
+    "Sergeant Simon Valentine Way",
+    "Bulkington Road",
+    "Alderman's Green Road"
+   ],
+   "note": "21 GPS traces of real tests. Roads used most: Bayton Road 21 of 21, Coventry Road Exhall 18, Longford Road 16, Bedworth Road and Coventry Road 15, Sergeant Simon Valentine Way 13, Bulkington Road 11, Alderman's Green Road 10."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (route list, Coventry 'new')",
+   "url": "https://www.drivingtesttips.biz/coventry-driving-test-routes-new.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Bayton Road",
+    "Coventry Road Exhall",
+    "Black Bank",
+    "School Lane",
+    "Longford Road",
+    "Ash Green Lane",
+    "Bedworth Bypass"
+   ],
+   "note": "5 written routes; every one leaves left on Bayton Road and turns right at the lights on to Coventry Road Exhall towards Black Bank. Read for road and junction names only."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bayton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.463513,
+    "lon": -1.478179
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road; on all 21 traces and every written route."
+  },
+  {
+   "name": "Coventry Road Exhall",
+   "kind": "road",
+   "map": {
+    "lat": 52.465876,
+    "lon": -1.482307
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Longford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.459588,
+    "lon": -1.484077
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "School Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.464169,
+    "lon": -1.487615
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Black Bank",
+   "kind": "road",
+   "map": {
+    "lat": 52.473422,
+    "lon": -1.477442
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bedworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.455545,
+    "lon": -1.484814
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bayton Road and Coventry Road Exhall lights",
+   "kind": "lights",
+   "map": {
+    "lat": 52.463325,
+    "lon": -1.483163
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Every written route turns right here; traced roads meet."
+  },
+  {
+   "name": "Coventry Road Exhall at Black Bank and Colliery Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.472694,
+    "lon": -1.477869
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Coventry Road Exhall becomes Black Bank here, on the written routes."
+  },
+  {
+   "name": "Bayton Road bend at Bayton Road north",
+   "kind": "junction",
+   "map": {
+    "lat": 52.469541,
+    "lon": -1.470556
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Bayton Road, every trace."
+  },
+  {
+   "name": "Stephenson Road roundabout (Bayton Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.465364,
+    "lon": -1.471869
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Bayton Road by the centre."
+  }
+ ],
+ "unmatched": [
+  "Coventry Road",
+  "Sergeant Simon Valentine Way",
+  "Bulkington Road",
+  "Alderman's Green Road",
+  "Ash Green Lane",
+  "Bedworth Bypass"
+ ],
+ "summary": "Confirmed: 3 roads (Bayton Road, Coventry Road Exhall, Longford Road) and 1 junction (the Bayton Road and Coventry Road Exhall lights), from routepov.com's 21 recorded traces and drivingtesttips.biz's written routes; likely: 3 roads and 3 junctions. Two routes meeting the overlap rule look possible (north by Coventry Road Exhall, south by Longford Road and Blackhorse Road)."
+}
