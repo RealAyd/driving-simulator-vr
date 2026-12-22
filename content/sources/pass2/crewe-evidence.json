@@ -1,0 +1,207 @@
+{
+ "centre": "Crewe",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.08991,
+  "lon": -2.4437
+ },
+ "address_checked": "2026-12-22",
+ "address": "Crewe Driving Test Centre, 6 Nile Street, Crewe CW2 7LL",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives 6 Nile Street, Crewe, CW2 7LL; DVSA's position (content/centres/test-centres.json, 4,725 tests, CW2 7LL) is at the corner of Nile Street and Nelson Street, where OpenStreetMap has a building named DVSA Driving Test Centre; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/crewe (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/crewe",
+   "published": "traces 2025 to 2026; page updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Nantwich Road",
+    "Crewe Road",
+    "West Street",
+    "Nelson Street",
+    "Brooklyn Street",
+    "Edleston Road",
+    "Middlewich Road",
+    "Nile Street"
+   ],
+   "note": "45 GPS traces of real tests. The page lists the eight roads used most: Nantwich Road 38, Crewe Road 37, West Street 29, Nelson Street 25, Brooklyn Street 23, Edleston Road 22, Middlewich Road 22, Nile Street 22 (of 45)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Nantwich Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.084989,
+    "lon": -2.453545,
+    "osm": "way/124779339"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 38 of 45 traces."
+  },
+  {
+   "name": "Crewe Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.080592,
+    "lon": -2.434719,
+    "osm": "way/1109780764"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 45 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "West Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.100388,
+    "lon": -2.444554,
+    "osm": "way/4768480"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 29 of 45 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Nelson Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.091001,
+    "lon": -2.443634,
+    "osm": "way/4764733"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 45 traces."
+  },
+  {
+   "name": "Brooklyn Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.08941,
+    "lon": -2.442318,
+    "osm": "way/4765023"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 45 traces."
+  },
+  {
+   "name": "Edleston Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.089104,
+    "lon": -2.441171,
+    "osm": "way/443234546"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 45 traces."
+  },
+  {
+   "name": "Middlewich Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.110249,
+    "lon": -2.48213,
+    "osm": "way/1289227123"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 45 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Nile Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.089733,
+    "lon": -2.444765,
+    "osm": "way/289203520"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 45 traces."
+  },
+  {
+   "name": "Nile Street and Nelson Street (by the test centre)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.089763,
+    "lon": -2.443535
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Nantwich Road and Edleston Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.088411,
+    "lon": -2.441057
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Nantwich Road and Brooklyn Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.088092,
+    "lon": -2.442324
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Nile Street and Brooklyn Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.08979,
+    "lon": -2.442324
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 45 recorded traces; the page lists only the eight used most) and 4 junctions where they meet. Nothing confirmed."
+}

@@ -111,8 +111,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "radius": 20
     },
     {
-     "x": -47,
-     "z": 50,
+     "x": 13,
+     "z": 17,
      "radius": 16
     }
    ],
@@ -128,8 +128,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "east-street-right-car",
       "at": {
-       "x": -47.2,
-       "z": 49.6
+       "x": 13.1,
+       "z": 16.8
       }
      },
      "frame": {
@@ -150,8 +150,8 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "east-street-right-car",
       "at": {
-       "x": 9.1,
-       "z": 15.4
+       "x": -43.1,
+       "z": 51.1
       }
      },
      "frame": {
