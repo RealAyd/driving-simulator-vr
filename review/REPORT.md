@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-8 routes, 128 rows (one per challenge stage): **OK 112, Minor 12, Wrong 4**. Read-only: no route, scene or engine code was changed.
-8 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 4 are particular to a route.
+9 routes, 144 rows (one per challenge stage): **OK 125, Minor 15, Wrong 4**. Read-only: no route, scene or engine code was changed.
+9 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 6 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -37,8 +37,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-129-136` | southend-on-sea-1 | no | 13 | 3 | 0 |
 | `claude/build-rows-137-144` | boston-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-137-144` | dorchester-1 | yes | 14 | 1 | 1 |
+| `claude/build-rows-137-144` | dunfermline-vine-1 | yes | 13 | 3 | 0 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 8 routes | | 112 | 12 | 4 |
+| **Total** | 9 routes | | 125 | 15 | 4 |
 
 ## Every Wrong item
 
@@ -59,6 +60,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - southend-on-sea-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - boston-1: 91% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - dorchester-1: 74% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- dunfermline-vine-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
@@ -66,3 +68,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **southend-on-sea-1**, priory-pull-up/approach (src/decision/routes/southendOnSeaRoute1.ts:975): "On the straight" is not right: the road bends about 17 deg at the stop, 9 m past where the two one-way halves join, and the car is 0.6 m from the kerb.
 - **southend-on-sea-1**, east-street-lights/approach (src/decision/routes/southendOnSeaRoute1.ts:1767): Direction right. The app asks "Which lane?" (left), but on this 4-lane road the car is driven in the right-hand of its two lanes and turns left across the other.
 - **boston-1**, market-zebra/approach (src/decision/routes/bostonRoute1.ts:250): State says "the crossing just ahead", but the zebra is round a right-hand bend of about 75 deg, 40 m off to the right when the scene stops. Answer right.
+- **dunfermline-vine-1**, garvock-pull-up/approach (src/decision/routes/dunfermlineVineRoute1.ts:191): Stops 0.8 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
+- **dunfermline-vine-1**, halbeath-lights/approach (src/decision/routes/dunfermlineVineRoute1.ts:420): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 1 m behind the car's middle); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
