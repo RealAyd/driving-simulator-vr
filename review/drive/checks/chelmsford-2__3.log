@@ -1,0 +1,28 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 436515ms
+   ❯ decision routes: driven (4)
+     × chelmsford-2: drives the right answers to a pass, each pause as depicted, nothing hit 436513ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chelmsford-2: drives the right answers to a pass, each pause as depicted, nothing hit
+AssertionError: primrose-emerge/line: rainsford-car at (194.9, -46.7): expected 2.4285346042701113 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:127:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  01:30:24
+   Duration  438.23s (tests 100%)
+

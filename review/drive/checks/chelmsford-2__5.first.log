@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chelmsford-2: with background traffic (pattern 14)
+chelmsford-2 pattern 14: closest traffic 0.00 car traffic-14 at 521.8 s (-434.7, -1088.4) heading 168 0.0 m/s (learner); the car (-438.0, -1089.2) heading 78 9.1 m/s; stand 23.9 547.2 s (-432.4, -1090.4) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 756525ms
+   ❯ decision routes: driven (4)
+     × chelmsford-2: with background traffic (pattern 14) 756523ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chelmsford-2: with background traffic (pattern 14)
+AssertionError: primrose-emerge/line: rainsford-car at (194.9, -46.7): expected 2.3879890681856555 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  01:23:57
+   Duration  758.43s (tests 100%)
+
