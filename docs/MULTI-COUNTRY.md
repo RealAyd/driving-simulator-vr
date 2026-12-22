@@ -20,6 +20,35 @@ only; the RSA, K53 and VicRoads documents state no terms).
 
 GB keeps working at every step: the GB config reproduces today's values, and the existing tests must pass unchanged.
 
+### Phase 0 status (branch `claude/country-seam`)
+
+Landed:
+- `src/contracts/country.ts`: `COUNTRY_CONFIGS` (`gb`, `ie`), `countryConfig(id)`, `countryOf(item)` (none means `gb`).
+- `country` (optional, `gb` when absent) on locations (schema), test centres (`TestCentre`), centre and scene packs
+  (`CentrePack`) and routes (`DecisionRoute`). No existing data changed.
+- Speed limits: roads may carry `speedLimitKmh` beside `speedLimitMph`; read them through `roadLimitMps` /
+  `roadLimitIn`. The HUD (`hud.setUnits`), place label, speed limit signs, traffic, instructor and mock test use the
+  location's units. `parseMaxspeed` in `buildCentre.js`: GB keeps the mph-only rule; in a km/h country a plain number
+  is km/h. `buildCentre` takes `country` and `units` (GB packs are built as before, with no `country` written).
+- `formatSpeed(mps, units)` in `src/contracts/units.ts` is the one way to put a speed in text. Mock test speed
+  thresholds are in m/s.
+- `src/examiner/marking.ts`: `DVSA` (behind `verdict()`, the DL25 sheet) and `RSA` (data and tests only).
+  `server/src/marking.ts` is the server's copy of the pass rule, kept in step by `tests/unit/serverMarking.test.ts`.
+- The authority name comes from the config in the mock test objective and the decision results' disclaimer.
+
+Follow-ups:
+- Route text: about 170 files under `src/decision/routes/` say speeds in mph in their `state` text; move them to
+  `formatSpeed` (or unit-free wording) when a km/h country gets routes.
+- Speed text still in mph: the instructor's turn and roundabout advice (and its pre-recorded phrases in
+  `src/audio/phrases.ts`), `assessor.ts`, `routeSummary.ts`, `manoeuvres.ts` (emergency stop), the controller
+  hint in `main.ts` (`assistedSpeedMph`), and the tutorial's speedometer step.
+- Traffic lights: `trafficSignals.ts` always runs red and amber; read `lightSequence` from the country.
+- Sign faces: `signSet` is not read yet (Irish signs: yellow diamond warnings, bilingual YIELD / GÉILL SLÍ).
+- Voice: `src/test/voice.ts` picks en-GB voices; read `voiceLocale`.
+- Boards: `server/src/board.ts` uses Europe/London; read `timeZone` once there is a board per country.
+- Geocoder: `ie` has none chosen (postcodes.io is GB only).
+- RSA headings: engine rule ids are not mapped to them yet, and their labels wait on decision 4 below.
+
 ## Phase 1: Ireland (RSA)
 
 **Marking.** Three grades. Grade 1 is not recorded against the pass. The test fails on any Grade 3, 4 of the same
