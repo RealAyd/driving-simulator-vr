@@ -13,7 +13,7 @@ this machine (22 December 2026); YouTube was not searched.
 ## St Cross Road and Romsey Road (scene `winchester-route-1`, 4.2 km)
 
 Out of the test centre and right down Christchurch Road, left along Lower Stanmore Lane, left at the lights up St
-Cross Road and Southgate Street, left along High Street, over the mini-roundabout into Romsey Road, left along St
+Cross Road and Southgate Street, left along High Street, left at the mini-roundabout into Romsey Road, left along St
 James' Lane, right down Christchurch Road and right into the centre. Departure 51.05698, -1.32287; return 51.05683,
 -1.32290 (the route ends in the centre's way in).
 
@@ -23,7 +23,7 @@ James' Lane, right down Christchurch Road and right into the centre. Departure 5
 | 2 | Pedestrian stepping out: Christchurch Road (51.05277, -1.32397) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 3 | Traffic lights, left: Lower Stanmore Lane on to St Cross Road (51.05076, -1.32275) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 | 4 | Zebra crossing: St Cross Road (51.06001, -1.31858) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 5 | Mini-roundabout, ahead: High Street at the Romsey Road mini-roundabout (51.06364, -1.31929) | A grey car from the right | Interior mirror, no signal; look right, give way; look right, go |
+| 5 | Mini-roundabout, left: High Street at the Romsey Road mini-roundabout (51.06365, -1.31936) | A grey car from the right | Mirrors, signal left; look right, give way; look right, go |
 | 6 | Pull up on Romsey Road (51.06270, -1.32521) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 7 | Move off (51.06269, -1.32525) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 8 | Pedestrian stepping out: Christchurch Road (51.05778, -1.32171) | A pedestrian crossing | Interior mirror, slow and stop; go once across |

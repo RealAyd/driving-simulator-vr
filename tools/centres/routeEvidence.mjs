@@ -27,7 +27,10 @@ const KIND_WORDS=new Set(['road','avenue','street','lane','drive','close','way',
 /** A road's name as it is compared: lower case, no road number, "the" or punctuation, and the short forms written out
  * (Rd, Ave, St at the end). The kind of road stays: Middleton Way is not Middleton Road. */
 export function roadKey(name){
-  const words=name.toLowerCase().replace(/\(.*?\)/g,'').replace(/\b[abm]\d+[a-z]?\b/g,'').replace(/\bdyke\b/g,'dike').replace(/[’']/g,'').replace(/\bthe\b/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+  const plain=name.toLowerCase().replace(/\(.*?\)/g,''),number=/^\s*([abm]\d+[a-z]?)\s*$/.exec(plain);
+  // (A road with only a number: the number is its name.)
+  if(number)return number[1];
+  const words=plain.replace(/\b[abm]\d+[a-z]?\b/g,'').replace(/\bdyke\b/g,'dike').replace(/[’']/g,'').replace(/\bthe\b/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);
   const last=words.length-1;
   if(last>0&&KINDS[words[last]])words[last]=KINDS[words[last]];
   if(last>0&&words[0]==='st')words[0]='saint';
@@ -49,8 +52,10 @@ export function sameRoad(source,map){
 }
 
 const metresTo=(line,p)=>{let m=Infinity;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1e-9,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l));m=Math.min(m,Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z))}return m};
-/** Pieces of one road this near each other are one road: the map breaks a name at junctions and roundabouts. */
-const PIECES=100;
+/** Pieces of the same name this near each other are one road (metres). The map breaks a road at roundabouts, junctions
+ * and short stretches of another name: measured over the centres, one road's gaps run to about 770 m, and two roads that
+ * share a name are mostly 1 km or more apart. */
+const PIECES=800;
 /** A source's place is on a road this near (metres). */
 const ON_ROAD=60;
 
@@ -65,7 +70,8 @@ export function evidenceRoads(roads,mapRoads,at){
   for(const p of roads){const way=p.map?.osm?.replace('way/','');if(way)for(const r of mapRoads)if(String(r.id).split('-').at(-1)===way)put(r,p)}
   for(const p of roads)for(const name of p.name.replace(/\(.*?\)/g,'').split(/\/|,| and /)){
     // (The name in full first: Temeside is the road Temeside, not Temeside Gardens.)
-    const full=mapRoads.filter(r=>r.name&&roadKey(r.name)===roadKey(name));
+    const key=roadKey(name);if(!key)continue;
+    const full=mapRoads.filter(r=>r.name&&roadKey(r.name)===key);
     let found=full.length?full:mapRoads.filter(r=>r.name&&sameRoad(name,r.name));
     if(!hasKind(name)&&new Set(found.map(r=>roadKey(r.name))).size>1)continue;
     const q=at(p);

@@ -23,6 +23,8 @@ describe('route evidence generator',()=>{
   });
   it('allows short forms, road numbers and spellings, and a source that gives no kind of road',()=>{
     expect(roadKey('A52 Somerby Hill')).toBe('somerby hill');
+    expect(sameRoad('A690 (Durham Road)','A690')).toBe(true);
+    expect(sameRoad('A690','A167')).toBe(false);
     expect(sameRoad('Middleton Rd','Middleton Road')).toBe(true);
     expect(sameRoad('St. George\u2019s Ave','St George\'s Avenue')).toBe(true);
     expect(sameRoad('St Marks St','Saint Mark\'s Street')).toBe(true);
@@ -34,8 +36,8 @@ describe('route evidence generator',()=>{
   it('takes the road at the source\'s place, not another of the same name, and a name with no kind only where it is one road',()=>{
     const line=(x0:number,z:number,x1:number)=>[{x:x0,z},{x:x1,z}];
     const map=[
-      {id:'high-street-1',name:'High Street',centreline:line(0,0,200)},{id:'high-street-2',name:'High Street',centreline:line(240,0,400)},
-      {id:'high-street-3',name:'High Street',centreline:line(0,900,200)},
+      {id:'high-street-1',name:'High Street',centreline:line(0,0,200)},{id:'high-street-2',name:'High Street',centreline:line(700,0,900)},
+      {id:'high-street-3',name:'High Street',centreline:line(0,1500,200)},
       {id:'mill-lane-4',name:'Mill Lane',centreline:line(0,300,200)},{id:'mill-road-5',name:'Mill Road',centreline:line(0,400,200)},
       {id:'somerby-hill-6',name:'Somerby Hill',centreline:line(0,500,200)},{id:'service-7',centreline:line(0,600,200)},
       {id:'temeside-8',name:'Temeside',centreline:line(0,700,200)},{id:'temeside-gardens-9',name:'Temeside Gardens',centreline:line(0,800,200)}];

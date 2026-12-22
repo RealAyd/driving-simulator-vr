@@ -31,3 +31,4 @@ See `ROUTES.md`. Found on the way:
 |---|---|
 | At the Weeping Cross Lane end there is no road on the right for the road user to come along | A pedestrian stepping out on Temeside instead |
 | A wheel on the pavement turning into Weeping Cross Lane | The line is moved 0.5 m away from the kerb |
+| At Steventon Road the road user was still in the junction at the clear moment | Timed to where the two ways cross: clear 24 m after |

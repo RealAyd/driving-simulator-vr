@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'sheet-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(630.0,118.7)},when:{actor:'sheet-right-car',at:p(597.4,118.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sheet-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(630.0,118.7)},when:{actor:'sheet-right-car',at:p(599.0,119.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Eco Park Road, at the edge of Sheet Road.'}},
   'sheet-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(451.5,91.9)},when:{actor:'sheet-zebra-pedestrian',at:p(401.1,86.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Sheet Road, the crossing just ahead.'}},
-  'steventon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(14.8,338.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'steventon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(13.1,314.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Temeside, at the edge of Steventon Road.'}},
-  'sheet-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(512.6,95.6)},when:{actor:'sheet-roundabout-car',at:p(517.7,119.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sheet-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(512.6,95.6)},when:{actor:'sheet-roundabout-car',at:p(515.3,115.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -45,7 +45,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Ludlow route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:690,z:-92,headingDeg:265},
   through:pts([[629,30],[629,115],[400,82],[9,24],[-263,-168],[-466,-232],[-545,-248],[-541,-116],[-560,80],[-400,95],[-100,222],[0,284],[25,389],[34,434],[109,407],[391,366],[423,250],[430,90],[560,105],[629,120],[629,30],[600,-20]]),
-  shifts:[{from:p(-541.3,-251.3),to:p(-545.6,-245.8),left:-0.5},{from:p(-41.5,4.6),to:p(-62.7,-8.6),left:.5}],
+  shifts:[{from:p(-541.3,-251.3),to:p(-545.6,-245.8),left:-0.5},{from:p(-41.5,4.6),to:p(-62.7,-8.6),left:0.5}],
   actors:[
     {id:'sheet-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SHEET_RIGHT_CAR)},
     {id:'sheet-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SHEET_ZEBRA_PEDESTRIAN)},
@@ -65,11 +65,11 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(619.1,-4.5),
       starts:[{actor:'sheet-right-car',at:p(619.1,-4.5),delay:0}],
       endAt:p(578.2,118.9),
-      quiet:[{x:630,z:119,radius:18},{x:597,z:119,radius:14}],
+      quiet:[{x:630,z:119,radius:18},{x:599,z:119,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(630.1,100.7)},frame:{yaw:0,pitch:22},state:'On Eco Park Road, Sheet Road ahead.'},
-        line:{pause:{kind:'stop',at:p(630.0,118.7)},when:{actor:'sheet-right-car',at:p(597.4,118.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(630.0,118.7)},when:{actor:'sheet-right-car',at:p(650.7,130.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(630.0,118.7)},when:{actor:'sheet-right-car',at:p(599.0,119.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(630.0,118.7)},when:{actor:'sheet-right-car',at:p(652.3,130.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -348,11 +348,11 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-62.0,247.8),
       starts:[{actor:'steventon-right-car',at:p(-62.0,247.8),delay:0}],
       endAt:p(16.1,335.8),
-      quiet:[{x:-2,z:283,radius:18},{x:15,z:339,radius:14}],
+      quiet:[{x:-2,z:283,radius:18},{x:13,z:315,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-19.3,277.0)},frame:{yaw:0,pitch:22},state:'On Temeside, Steventon Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(14.8,338.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(4.5,285.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(13.1,314.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(-5.4,263.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -462,8 +462,8 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:534,z:109,radius:24},{x:495,z:97,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(484.7,96.3)},frame:{yaw:0,pitch:22},state:'On Sheet Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(512.6,95.6)},when:{actor:'sheet-roundabout-car',at:p(517.7,119.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(512.6,95.6)},when:{actor:'sheet-roundabout-car',at:p(529.9,82.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(512.6,95.6)},when:{actor:'sheet-roundabout-car',at:p(515.3,115.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(512.6,95.6)},when:{actor:'sheet-roundabout-car',at:p(531.5,78.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

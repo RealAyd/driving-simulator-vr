@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'centre-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(114.5,242.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'centre-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(121.0,221.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre, at the edge of Christchurch Road.'}},
   'st-cross-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(80.1,811.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Lower Stanmore Lane. They are red.'}},
   'st-cross-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(389.4,-173.7)},when:{actor:'st-cross-zebra-pedestrian',at:p(389.5,-224.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On St Cross Road, the crossing just ahead.'}},
-  'romsey-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(342.4,-619.4)},when:{actor:'romsey-mini-car',at:p(319.8,-641.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'romsey-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(338.0,-620.4)},when:{actor:'romsey-mini-car',at:p(321.3,-637.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}}
 };
 
@@ -45,7 +45,7 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Winchester route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:92,z:122,headingDeg:180},
   through:pts([[95,180],[125,205],[75,350],[2,640],[20,814],[100,817],[243,400],[362,-20],[405,-250],[485,-500],[440,-580],[300,-616],[100,-567],[-150,-494],[-235,-440],[-150,-398],[0,-370],[112,-325],[184,-294],[150,-126],[147,0],[140,160],[105,185],[92,135]]),
-  shifts:[{from:p(-44.3,783.6),to:p(-39.8,789.3),left:-0.4},{from:p(-47.2,-521.0),to:p(-71.0,-513.6),left:.5}],
+  shifts:[{from:p(-44.3,783.6),to:p(-39.8,789.3),left:-0.4},{from:p(-47.2,-521.0),to:p(-71.0,-513.6),left:0.5}],
   actors:[
     {id:'centre-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CENTRE_RIGHT_CAR)},
     {id:'christchurch-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHRISTCHURCH_PEDESTRIAN)},
@@ -64,11 +64,11 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(92.9,162.0),
       starts:[{actor:'centre-right-car',at:p(92.9,162.0),delay:0}],
       endAt:p(116.1,240.4),
-      quiet:[{x:123,z:189,radius:18},{x:115,z:242,radius:14}],
+      quiet:[{x:123,z:189,radius:18},{x:121,z:222,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(105.5,184.5)},frame:{yaw:0,pitch:22},state:'On the test centre, Christchurch Road ahead.'},
-        line:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(114.5,242.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(130.9,190.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(121.0,221.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(123.0,188.9)},when:{actor:'centre-right-car',at:p(137.3,169.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -291,35 +291,33 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'romsey-mini',
-      title:'Mini-roundabout, ahead',
-      where:'High Street at the Romsey Road mini-roundabout, ahead on to Romsey Road',
-      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      turn:'left',
+      title:'Mini-roundabout, turn left',
+      where:'High Street at the Romsey Road mini-roundabout, left on to Romsey Road',
+      instruction:'At the mini-roundabout, turn left, please.',
       instructAt:p(386.7,-597.1),
       starts:[{actor:'romsey-mini-car',at:p(386.7,-597.1),delay:0}],
       endAt:p(294.6,-612.1),
-      quiet:[{x:326,z:-623,radius:16},{x:360,z:-614,radius:14}],
+      quiet:[{x:326,z:-623,radius:16},{x:355,z:-615,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(368.7,-610.3)},frame:{yaw:0,pitch:22},state:'On High Street, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(342.4,-619.4)},when:{actor:'romsey-mini-car',at:p(319.8,-641.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(342.4,-619.4)},when:{actor:'romsey-mini-car',at:p(312.3,-616.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(364.8,-612.7)},frame:{yaw:0,pitch:22},state:'On High Street, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(338.0,-620.4)},when:{actor:'romsey-mini-car',at:p(321.3,-637.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(338.0,-620.4)},when:{actor:'romsey-mini-car',at:p(308.6,-615.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
-              message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach: you are turning left at the mini-roundabout.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

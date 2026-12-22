@@ -31,5 +31,7 @@ See `ROUTES.md`. Found on the way:
 |---|---|
 | Turning right into the centre, the oncoming car passed 1 m from the waiting car, round cars parked at the kerb | Not used as a challenge: a pedestrian stepping out on Christchurch Road instead |
 | Turning right from St James' Lane: one lane wide at the waiting place | Not used |
+| Romsey Road leaves the mini-roundabout about 40 degrees to the left, and Upper High Street as far to the right: "follow the road ahead" did not say which | The examiner says turn left, and the learner signals left |
+| The car from the right reached the learner's way later than the picture said (5.8 s), and had only just gone at the clear moment | Timed to where the two ways cross: 3.4 s before, 24 m after |
 | The mini-roundabout's road user started on Romsey Road | Its start is given on Sussex Street, to the right |
 | A wheel on the pavement turning into Lower Stanmore Lane | The line is moved 0.4 m away from the kerb |
