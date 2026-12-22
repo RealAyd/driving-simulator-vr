@@ -35,7 +35,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'pepperbox-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(37.6,94.1)},when:{actor:'mini-car',at:p(27.9,79.8)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (At the line: the houses and hedges on the corner hide Cowleaze to the right until there.)
-  'buffer-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-279.3,-418)},frame:{yaw:-70,pitch:40,shift:-4},
+  'buffer-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-270.8,-413.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of The Buffer, at the edge of Cowleaze.'}},
   // (At the line: the island's planting hides the traffic coming round from Mead Way until there.)
   'sparcells-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(134.5,-216.3)},when:{actor:'sparcells-car',at:p(132.6,-196.7)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -222,7 +222,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-249,z:-400,radius:14},{x:-280,z:-418,radius:26},{x:-215,z:-396,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-264.8,-373.1)},frame:{yaw:0,pitch:22},state:'Coming to the end of The Buffer.'},
-        line:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-279.3,-418)},frame:{yaw:-70,pitch:28},state:'At the end of The Buffer.'},
+        line:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-270.8,-413.8)},frame:{yaw:-70,pitch:28},state:'At the end of The Buffer.'},
         clear:{pause:{kind:'stop',at:p(-253.2,-394.8)},when:{actor:'buffer-car',at:p(-215.5,-395.7)},frame:{yaw:-20,pitch:28},state:'Still at the end of The Buffer.'}
       },
       stages:[

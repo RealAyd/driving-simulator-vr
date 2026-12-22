@@ -113,3 +113,30 @@ Added items (from the coordinating session):
 | huddersfield-1 (drive) | woodhouse-mini: traffic met the car on Fartown Green Road (pattern 4 stand at (-235,405); pattern 14 traffic-17 in the quiet circle) | Fixed (drive to confirm) | Both passed before the pull-up moved (baseline run at ad1c80e): the drive's timing changed. Quiet circles added on Fartown Green Road back to Ballroyd Road | |
 | chadderton-1 (drive) | pattern 14: traffic-15 within 0.02 m of the car | Engine | Not route data: at 181.8 s the car turns left from Grimshaw Lane into Greengate at the Lees Street crossroads (-267.5,-1061.9), no challenge in hand (mainway-right's direction comes 175 m on), and traffic-15 drives up Greengate into the crossroads at 6.1 m/s ("junction busy") as the car turns in. The junction just ahead is meant to be kept for the car (runner nextJunctions); the traffic car did not wait. Route unchanged by this review | 5/6 (pattern 14) |
 | bodmin-1 (drive) | the car hits the bollard of the island at the start of Priory Road, off the Turf Street mini-roundabout (3/6) | Fixed (drive to confirm) | Confirmed: off the mini-roundabout's south corner the planned line turns hard left on to Priory Road and passed 1.37 m from the bollard (0.47 m for the car's side). A shift of 0.6 m left over the island's length: now 1.91 m, the island's edge 1.31 m | |
+
+Checker findings (tools/centres/check_route.mjs from claude/review-engine-fixes a630f613, run on this branch: 25 of the 41 left; the rest were already fixed here). Gaps: each road user's point moved along its own path so the checker reads about 2.7 to 3.2 s (about 3.2 to 3.7 s to the car's way itself); the checker then passes every one.
+
+| Route | Item | Verdict | Change | Drive |
+|---|---|---|---|---|
+| pembroke-dock-3 | pembroke-mini 5.3 s, admiralty-mini 4.5 s | Fixed | (-71.1,-257.2), (-325.4,-434.2) | |
+| bristol-avonmouth-2 | leave-test-centre 5.6 s | Fixed | (521.6,-943.5) | |
+| wolverhampton-2 | leave-test-centre 7.1 s | Fixed | (-302.8,66.7) | |
+| knaresborough-1 | car-park-emerge 4.9 s | Fixed | (-58.4,127.4) | |
+| swindon-2 | buffer-emerge 4.0 s | Fixed | (-270.8,-413.8) | |
+| aberdeen-south-cove-1 / -2 | wellington-emerge 4.1 s | Fixed | (-309.9,-139.3) / (-293.8,342.2) | |
+| chingford-london-1 | rangers-left 4.7 s (four-wents-mini already fixed here) | Fixed | (399.1,-382.4) | |
+| bolton-manchester-1 | manchester-left 4.2 s | Fixed | (404.6,66.6) | |
+| horsforth-1 | horsforth-roundabout 4.1 s | Fixed | (352.2,159.9) | |
+| chelmsford-2 | primrose-emerge 5.5 s, chignal-lights 5.4 s | Fixed | (202,-47.4), (-773.9,-200.4) | |
+| morden-london-2 | cannon-hill-lights 6.0 s | Fixed | (-517.7,-478.3) | |
+| grantham-somerby-2 | somerby-move-off 4.4 s | Fixed | (144,175.7) | |
+| herne-bay-2 | reculver-emerge 4.1 s | Fixed | (-20.9,81.2) | |
+| belvedere-london-2 | leave-test-centre cyclist 4.8 s | Fixed | (-68.6,-160.5) | |
+| tolworth-london-2 | kingsdowne-roundabout 4.2 s | Fixed | (-293.3,-491.9) | |
+| chadderton-2 | eaves-mini 4.0 s | Fixed | (645.8,234.6) | |
+| chesterfield-2 | st-margarets-turn: "next road on the right" before Tennyson Avenue | Fixed | Tennyson Avenue is one way in to Saltergate (no entry), 13 m after the direction: the direction (and the start of the black car) moved 21 m on, past it, to (7.9,506.6) | |
+| durham-1 | browney-turn: said at the mouth of Central Avenue (right) | Fixed | Moved 21 m on, past it, to (-77,367.8); Browney Lane is 84 m on | |
+| sheffield-middlewood-road-2 | southey-green-right: Avisford Road first | Fixed | Avisford Road (right) and Parson Cross Road (left) cross Halifax Road 12 m after the direction: now "Take the second road on the right, please." | |
+| chertsey-london-1 | pound-turn: "next road" before Bridge Road | Disputed (checker) | London Street, Bridge Road and Pound Road are one-way carriageways round a small gyratory; the Bridge Road end it names, (438.4,-290.4), is the westbound carriageway joining London Street's other side, not a road the car can turn into. Pound Road is the first on the right | |
+| west-wickham-london-4 | leave-test-centre: the orange car never reaches the car's way | Not fixed: needs re-staging | Confirmed: the car turns left out of Rose Walk on to the Glebe Way service road (way 544183178), 11 m short of the main carriageway the orange car drives (9 to 12 m apart all along, joining at (275.6,586)); a through point cannot pick between them. Needs the route on the main road (a scene patch, changing the whole Glebe Way stretch) or a different hazard | |
+| bletchley-4 | church-green-right never reaches | Not fixed (as above) | | |

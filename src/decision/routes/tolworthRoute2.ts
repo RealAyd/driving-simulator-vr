@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(287,-215.7)},when:{actor:'leave-car',at:p(307.5,-212.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Douglas Road, at the edge of Ewell Road.'}},
   // (At the line: the roundabout's island hides the traffic coming round until there.)
-  'kingsdowne-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-299.8,-499.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kingsdowne-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-293.3,-491.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Upper Brighton Road roundabout.'}},
   'brighton-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-246.3,-140.1)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-245.8,-110.8)},frame:{yaw:0,pitch:52,shift:-6},
     state:'Approaching the crossing on Upper Brighton Road. The lights are red.'}},
@@ -155,7 +155,7 @@ export const TOLWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-275,z:-480,radius:12},{x:-290,z:-495,radius:14},{x:-325,z:-530,radius:24},{x:-270,z:-505,radius:16},{x:-280,z:-462,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-250.6,-471.8)},frame:{yaw:0,pitch:22},state:'Approaching the Upper Brighton Road roundabout.'},
-        line:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-299.8,-499.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-293.3,-491.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-271.5,-479.6)},when:{actor:'ring-car',at:p(-275.4,-449.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

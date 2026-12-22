@@ -43,7 +43,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Cove Road to the right until there.)
   'charleston-drive-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-197.7,-108.9)},when:{actor:'cove-west-car',at:p(-229.3,-104.8)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Charleston Drive, at the edge of Cove Road.'}},
-  'wellington-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-310.4,-109.6)},when:{actor:'wellington-car',at:p(-306.2,-150.6)},frame:{yaw:-70,pitch:40,shift:-4},
+  'wellington-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-310.4,-109.6)},when:{actor:'wellington-car',at:p(-309.9,-139.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Cove Road, at the edge of Wellington Road.'}}
 };
 
@@ -534,7 +534,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:-320,z:-110,radius:20},{x:-306,z:-150,radius:26},{x:-330,z:-75,radius:22},{x:-350,z:-115,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-288.1,-107.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cove Road.'},
-        line:{pause:{kind:'stop',at:p(-310.4,-109.6)},when:{actor:'wellington-car',at:p(-306.2,-150.6)},frame:{yaw:-70,pitch:26},state:'At the end of Cove Road.'},
+        line:{pause:{kind:'stop',at:p(-310.4,-109.6)},when:{actor:'wellington-car',at:p(-309.9,-139.3)},frame:{yaw:-70,pitch:26},state:'At the end of Cove Road.'},
         clear:{pause:{kind:'stop',at:p(-310.4,-109.6)},when:{actor:'wellington-car',at:p(-328.1,-82.7)},frame:{yaw:30,pitch:26},state:'Still at the end of Cove Road.'}
       },
       stages:[

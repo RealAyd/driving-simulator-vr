@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'whitehall-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(201.6,352.1)},when:{actor:'whitehall-zebra-pedestrian',at:p(238.7,344.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Whitehall Road, the crossing just ahead.'}},
-  'rangers-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(419.1,-379.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'rangers-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(399.1,-382.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Forest Side, at the edge of Ranger\'s Road.'}}
 };
 
@@ -424,7 +424,7 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:372,z:-385,radius:20},{x:400,z:-380,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(384.0,-334.9)},frame:{yaw:0,pitch:22},state:'On Forest Side, Ranger\'s Road ahead.'},
-        line:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(419.1,-379.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(399.1,-382.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(334.0,-384.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

@@ -41,7 +41,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the Charleston Road North lights on the A956. They are red.'}},
   'charleston-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(363.3,45.4)},when:{actor:'zebra-pedestrian',at:p(378.1,70.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Charleston Road, the zebra crossing just ahead.'}},
-  'wellington-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-295.4,375.4)},when:{actor:'wellington-car',at:p(-291.1,333.7)},frame:{yaw:-70,pitch:40,shift:-4},
+  'wellington-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-295.4,375.4)},when:{actor:'wellington-car',at:p(-293.8,342.2)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Cove Road, at the edge of Wellington Road.'}},
   // (At the line: the roundabout's west side, where the grey car comes round, is in view only close in.)
   'wellington-roundabout-ahead':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-359.9,596.7)},when:{actor:'south-ring-car',at:p(-384.5,598.1)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -454,7 +454,7 @@ export const ABERDEEN_SOUTH_COVE_ROUTE_2:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:-305,z:375,radius:20},{x:-291,z:335,radius:26},{x:-315,z:410,radius:22},{x:-335,z:370,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-273.1,377.7)},frame:{yaw:0,pitch:22},state:'Approaching the end of Cove Road.'},
-        line:{pause:{kind:'stop',at:p(-295.4,375.4)},when:{actor:'wellington-car',at:p(-291.1,333.7)},frame:{yaw:-70,pitch:26},state:'At the end of Cove Road.'},
+        line:{pause:{kind:'stop',at:p(-295.4,375.4)},when:{actor:'wellington-car',at:p(-293.8,342.2)},frame:{yaw:-70,pitch:26},state:'At the end of Cove Road.'},
         clear:{pause:{kind:'stop',at:p(-295.4,375.4)},when:{actor:'wellington-car',at:p(-312.9,401.6)},frame:{yaw:30,pitch:26},state:'Still at the end of Cove Road.'}
       },
       stages:[

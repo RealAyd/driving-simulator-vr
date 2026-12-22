@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'broadgate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-256.7,581.9)},when:{actor:'ring-car',at:p(-253,601.5)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Broadgate roundabout.'}},
   // (At the line: the houses on the corner hide Thompson Lane until there.)
-  'eaves-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(654.1,237.9)},frame:{yaw:-40,pitch:40,shift:-4},
+  'eaves-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(645.8,234.6)},frame:{yaw:-40,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'eaves-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(534.8,-2.3)},lights:'red',when:{actor:'eaves-pedestrian',at:p(513,-22.6)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Eaves Lane, the crossing at the Broadway lights just ahead, at red.'}},
@@ -231,7 +231,7 @@ export const CHADDERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:630,z:224,radius:16},{x:660,z:240,radius:22},{x:645,z:195,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(595.8,220.9)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(654.1,237.9)},frame:{yaw:-40,pitch:34},
+        line:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(645.8,234.6)},frame:{yaw:-40,pitch:34},
           state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(620.8,221.6)},when:{actor:'mini-car',at:p(643,199.2)},frame:{yaw:10,pitch:36},
           state:'Still at the give way line.'}

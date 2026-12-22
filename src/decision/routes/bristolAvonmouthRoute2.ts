@@ -31,7 +31,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the planting on the corner hides Merebank Road to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(535.6,-970.1)},when:{actor:'merebank-car',at:p(506.3,-929.1)},frame:{yaw:-70,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(535.6,-970.1)},when:{actor:'merebank-car',at:p(521.6,-943.5)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the way out of the test centre, at the edge of Merebank Road.'}},
   // (At the line: the island's planting hides the traffic coming round from Poplar Way East until there.)
   'cabot-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(769.2,-1221.4)},when:{actor:'ring-car',at:p(782.4,-1223.1)},frame:{yaw:-50,pitch:40,shift:-4},
@@ -94,7 +94,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:538,z:-967,radius:14},{x:510,z:-932,radius:28},{x:575,z:-990,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(532.8,-972.9)},frame:{yaw:0,pitch:22},state:'Driving out of the test centre.'},
-        line:{pause:{kind:'stop',at:p(535.6,-970.1)},when:{actor:'merebank-car',at:p(506.3,-929.1)},frame:{yaw:-70,pitch:26},state:'At the edge of Merebank Road.'},
+        line:{pause:{kind:'stop',at:p(535.6,-970.1)},when:{actor:'merebank-car',at:p(521.6,-943.5)},frame:{yaw:-70,pitch:26},state:'At the edge of Merebank Road.'},
         clear:{pause:{kind:'stop',at:p(535.6,-970.1)},when:{actor:'merebank-car',at:p(578.1,-993.1)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Merebank Road.'}
       },
       stages:[

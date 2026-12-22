@@ -270,9 +270,9 @@ export const CHESTERFIELD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Right turn across oncoming traffic',
       where:'Saltergate, right into St Margaret\'s Drive',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(28.5,513.9),
+      instructAt:p(7.9,506.6),
       // (Set going as the car comes up to wait, so it is there whatever held the car up on the way.)
-      starts:[{actor:'saltergate-car',at:p(28.5,513.9),delay:0}],
+      starts:[{actor:'saltergate-car',at:p(7.9,506.6),delay:0}],
       endAt:p(-43.7,468.2),
       // The junction, Saltergate to the west, where the grey car comes from, and St Margaret's Drive.
       // (And St Margaret's Drive, Cross Street and Queen Street, narrow and one-way in part, where traffic coming down

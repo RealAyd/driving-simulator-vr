@@ -42,7 +42,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the houses on the corner hide Reculver Road until there.)
   'grange-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(334,-288.9)},when:{actor:'reculver-car',at:p(318.7,-257.9)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Grange Road.'}},
-  'reculver-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-3.6,106.2)},when:{actor:'emerge-car',at:p(-26.7,70.1)},frame:{yaw:-70,pitch:40,shift:-4},
+  'reculver-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-3.6,106.2)},when:{actor:'emerge-car',at:p(-20.9,81.2)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Reculver Road.'}},
   // (At the line: the roundabout's island hides the traffic coming off the slip road until there.)
   'flyover-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(109.9,331.2)},when:{actor:'ring-car',at:p(122,348.2)},frame:{yaw:-60,pitch:40,shift:-4},
@@ -455,7 +455,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-12,z:106,radius:16},{x:-25,z:70,radius:26},{x:-45,z:35,radius:24},{x:-22,z:145,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(14,94)},frame:{yaw:0,pitch:22},state:'Approaching the end of Reculver Road.'},
-        line:{pause:{kind:'stop',at:p(-3.6,106.2)},when:{actor:'emerge-car',at:p(-26.7,70.1)},frame:{yaw:-70,pitch:26},state:'At the end of Reculver Road.'},
+        line:{pause:{kind:'stop',at:p(-3.6,106.2)},when:{actor:'emerge-car',at:p(-20.9,81.2)},frame:{yaw:-70,pitch:26},state:'At the end of Reculver Road.'},
         clear:{pause:{kind:'stop',at:p(-3.6,106.2)},when:{actor:'emerge-car',at:p(-22.7,146.7)},frame:{yaw:-20,pitch:26},state:'Still at the end of Reculver Road.'}
       },
       stages:[

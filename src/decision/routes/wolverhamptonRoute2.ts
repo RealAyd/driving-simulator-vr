@@ -32,7 +32,7 @@ void PED_HORN;void HORN;void WRONG_LEFT;void WRONG_RIGHT;void SPEED_UP;void MIRR
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts), taken where the junction and
  * what is coming are both in view. */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-295.5,58.0)},when:{actor:'spring-car',at:p(-291.0,88.5)},frame:{yaw:-70,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-295.5,58.0)},when:{actor:'spring-car',at:p(-302.8,66.7)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the estate road, at the edge of Spring Road.'}},
   'parkfield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-304.5,-221.5)},lights:'red',when:{actor:'parkfield-pedestrian',at:p(-309.8,-258.4)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Manor Road, the Parkfield Road lights just ahead, at red.'}},
@@ -78,7 +78,7 @@ export const WOLVERHAMPTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-296,z:58,radius:14},{x:-292,z:96,radius:24},{x:-288,z:33,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-325.5,58.7)},frame:{yaw:0,pitch:22},state:'Driving out along the estate road.'},
-        line:{pause:{kind:'stop',at:p(-295.5,58.0)},when:{actor:'spring-car',at:p(-291.0,88.5)},frame:{yaw:-70,pitch:28},state:'At the edge of Spring Road.'},
+        line:{pause:{kind:'stop',at:p(-295.5,58.0)},when:{actor:'spring-car',at:p(-302.8,66.7)},frame:{yaw:-70,pitch:28},state:'At the edge of Spring Road.'},
         clear:{pause:{kind:'stop',at:p(-295.5,58.0)},when:{actor:'spring-car',at:p(-308.8,65.8)},frame:{yaw:-15,pitch:28},state:'Still at the edge of Spring Road.'}
       },
       stages:[

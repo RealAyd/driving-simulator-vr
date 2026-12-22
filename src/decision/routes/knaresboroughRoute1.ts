@@ -34,7 +34,7 @@ const RED_SLOW:Fault={level:'minor',heading:'Use of mirrors - change speed',titl
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the units on the corner hide Grimbald Crag Close to the right until there.)
-  'car-park-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-66.5,148.8)},when:{actor:'close-car',at:p(-49.9,115)},frame:{yaw:-70,pitch:40,shift:-4},
+  'car-park-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-66.5,148.8)},when:{actor:'close-car',at:p(-58.4,127.4)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of the car park\'s way out, at the edge of Grimbald Crag Close.'}},
   'a59-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(666.5,-424.4)},when:{actor:'ring-car',at:p(680,-418.7)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the A59 and A658 roundabout.'}},
@@ -93,7 +93,7 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:-70,z:146,radius:14},{x:-50,z:118,radius:24},{x:-95,z:178,radius:20},{x:-205,z:349,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-55.1,156.8)},frame:{yaw:0,pitch:22},state:'On the car park\'s way out, Grimbald Crag Close ahead.'},
-        line:{pause:{kind:'stop',at:p(-66.5,148.8)},when:{actor:'close-car',at:p(-49.9,115)},frame:{yaw:-70,pitch:26},state:'At the edge of Grimbald Crag Close.'},
+        line:{pause:{kind:'stop',at:p(-66.5,148.8)},when:{actor:'close-car',at:p(-58.4,127.4)},frame:{yaw:-70,pitch:26},state:'At the edge of Grimbald Crag Close.'},
         clear:{pause:{kind:'stop',at:p(-66.5,148.8)},when:{actor:'close-car',at:p(-90.8,170.5)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Grimbald Crag Close.'}
       },
       stages:[

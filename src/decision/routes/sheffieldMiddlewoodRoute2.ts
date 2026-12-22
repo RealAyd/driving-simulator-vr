@@ -227,7 +227,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_2:DecisionRoute=withTurnButtons(withBefo
       turn:'right',
       title:'Right turn into a side road',
       where:'Halifax Road, right into Southey Green Road',
-      instruction:'Take the next road on the right, please.',
+      instruction:'Take the second road on the right, please.',
       instructAt:p(327.2,-968.3),
       starts:[{actor:'halifax-car',at:p(327.2,-968.3),delay:0}],
       endAt:p(437.2,-987.8),
