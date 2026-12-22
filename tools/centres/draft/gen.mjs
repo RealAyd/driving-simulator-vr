@@ -216,6 +216,7 @@ for(const c of spec.challenges){
     console.log(`  centre ${Math.round(sM)} line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)}`);
   }else{W(`${c.id}: unknown type ${c.type}`);continue}
   if(c.quietMore&&c.type!=='lights'&&c.type!=='moveoff')head=head.replace(/(      quiet:\[.*)\],\n/,(m,g)=>`${g}${c.quietMore.map(([x,z,r])=>`,{x:${x},z:${z},radius:${r}}`).join('')}],\n`);
+  if(c.quietUntilS&&c.type!=='moveoff')head=head.replace(/\n      quiet:\[/,`\n      quietUntil:${pt(P(c.quietUntilS))},$&`);
   chall.push(`    {\n      id:'${c.id}',\n${head}\n${body}\n    }`);
 }
 // spacing and the long gap

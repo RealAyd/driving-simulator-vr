@@ -1,13 +1,15 @@
-// node drive.mjs <route-id> [traffic=0] [seed] [skip]   : one headless drive, every check of the drive test reported.
-import {engine} from './lib.mjs';
+// [SHIFTS='[[fromS,toS,left],...]'] node drive.mjs <route-id> [traffic=0] [seed] [skip]   : one headless drive (SHIFTS tries other shifts than the route's own), every check of the drive test reported.
+import {engine,cumOf,at} from './lib.mjs';
 const [id,trafficArg='0',seedArg,skipArg]=process.argv.slice(2);
 const E=await engine();
 const {DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');
 const {drive,loadScene}=await E.L('/tests/unit/decisionDrive.ts');
 const {withPassedTraffic}=await E.L('/src/decision/passing.ts');
 const {TO_NEXT,BACK_TO_CENTRE,JAM_AFTER}=await E.L('/src/decision/runner.ts');
-const authored=DECISION_ROUTES.find(r=>r.id===id);
+let authored=DECISION_ROUTES.find(r=>r.id===id);
 const {place,keepClear}=await loadScene(authored);
+if(process.env.SHIFTS){const bare={...authored,shifts:[]},b=E.decisionPath(place,bare,keepClear),c=cumOf(b),pt=s=>{const q=at(b,c,s);return {x:q.x,z:q.z}};
+  authored={...authored,shifts:[...(authored.shifts??[]).filter(h=>h.left===.5&&authored.challenges.some(k=>k.id.includes('pull-up'))&&h===(authored.shifts??[]).at(-1)),...JSON.parse(process.env.SHIFTS).map(([a,z,left])=>({from:pt(a),to:pt(z),left}))]}}
 const path=E.decisionPath(place,authored,keepClear);
 const route=withPassedTraffic(authored,()=>1,path);
 const traffic=Number(trafficArg),t0=Date.now();

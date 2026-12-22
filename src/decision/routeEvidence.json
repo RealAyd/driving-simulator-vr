@@ -1777,5 +1777,15 @@
    "peto-roundabout",
    "mobbs-into-right"
   ]
+ },
+ "erith-london-1": {
+  "share": 0.92,
+  "known": 4,
+  "challenges": [
+   "anderson-roundabout",
+   "bronze-age-roundabout",
+   "norman-lights",
+   "picardy-crossing"
+  ]
  }
 }

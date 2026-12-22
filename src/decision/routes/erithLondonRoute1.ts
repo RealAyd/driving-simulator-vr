@@ -45,7 +45,7 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Erith: Picardy Manorway and Crabtree Manorway North: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:45.8,z:178.4,headingDeg:191},
   through:pts([[0,400],[-85,745],[-200,720],[-600,630],[-200,720],[-48,592],[0,400],[39,205],[46,145]]),
-  shifts:[{from:p(-109.8,753.2),to:p(-102.3,755.9),left:0.3},{from:p(26.2,259.9),to:p(31.1,235.3),left:.5}],
+  shifts:[{from:p(-117.4,750.6),to:p(-107.9,753.9),left:0.75},{from:p(26.2,259.9),to:p(31.1,235.3),left:.5}],
   actors:[
     {id:'crabtree-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRABTREE_PEDESTRIAN)},
     {id:'anderson-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ANDERSON_ROUNDABOUT_CAR)},
