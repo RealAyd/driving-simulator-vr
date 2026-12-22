@@ -1,4 +1,5 @@
 import type {Account,Drive} from './store.js';
+import {impossiblePass} from './marking.js';
 
 /**
  * Leaderboards: one per test centre, per week (Monday to Sunday, UK time), from finished mock tests. Points reward
@@ -55,8 +56,8 @@ export function pointsOf(d:Drive):number|null{
   if(!t?.finished||!d.owner||!d.endedAt)return null;
   const seconds=d.result?.seconds??0,took=(d.endedAt.getTime()-d.startedAt.getTime())/1000;
   if(seconds<POINTS.minSeconds||took<POINTS.minSeconds)return null;
-  // (A pass has no serious or dangerous fault and at most 15 driving faults: anything else was not a real result.)
-  if(t.passed&&(t.serious>0||t.dangerous>0||t.driving>15))return null;
+  // (A pass the marking scheme's own rule does not allow was not a real result.)
+  if(impossiblePass(t))return null;
   return Math.max(0,POINTS.finished+(t.passed?POINTS.pass:0)-t.driving*POINTS.perFault);
 }
 

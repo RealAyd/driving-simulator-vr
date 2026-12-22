@@ -6,34 +6,12 @@ import type {Severity} from '../contracts';
  */
 export const EXAMINER_RULES='examiner-1.0';
 
-/** DVSA: more than this many driving faults is a fail; so is any serious or dangerous fault. */
-export const MAX_DRIVING_FAULTS=15;
 /** A drill is passed after this many clean Test runs in a row. */
 export const CLEAN_RUNS_TO_PASS=3;
-/**
- * The habit rule (the same driving fault this many times becomes one serious fault), as examiners mark a habit.
- * Off (null) until the owner confirms it: it would turn some passes into fails.
- */
-export const HABIT_SERIOUS_AT:number|null=null;
 
-export interface Mark{heading:string;severity:Severity}
-export interface Verdict{driving:number;serious:number;dangerous:number;passed:boolean;
-  /** Headings whose driving faults became serious under the habit rule. */
-  habits:string[]}
-
-/** Pass or fail by the real rule: more than 15 driving faults, or any serious or dangerous fault, fails. */
-export function verdict(marks:readonly Mark[],habitAt:number|null=HABIT_SERIOUS_AT):Verdict{
-  let driving=0,serious=0,dangerous=0;
-  const perHeading=new Map<string,number>();
-  for(const m of marks){
-    if(m.severity==='minor'){driving++;perHeading.set(m.heading,(perHeading.get(m.heading)??0)+1)}
-    else if(m.severity==='serious')serious++;
-    else if(m.severity==='dangerous')dangerous++;
-  }
-  const habits=habitAt===null?[]:[...perHeading].filter(([,n])=>n>=habitAt).map(([h])=>h);
-  serious+=habits.length;
-  return {driving,serious,dangerous,habits,passed:driving<=MAX_DRIVING_FAULTS&&serious===0&&dangerous===0};
-}
+// The verdict is the DVSA marking scheme's (src/examiner/marking.ts), kept here under its old names.
+export {MAX_DRIVING_FAULTS,HABIT_SERIOUS_AT,dvsaVerdict as verdict,type Mark,type Verdict} from './marking';
+import type {Mark} from './marking';
 
 /** A clean run: no fault of any grade (advice is not a fault). */
 export const isClean=(marks:readonly Mark[])=>marks.every(m=>m.severity==='advice');

@@ -1,4 +1,5 @@
 import type {AttemptResult,Finding,Severity,Vec2} from '../contracts';
+import {DVSA} from '../examiner/marking';
 
 /**
  * The mock test report in the shape of the DVSA driving test report (DL25): the sections in the sheet's order, a
@@ -6,35 +7,8 @@ import type {AttemptResult,Finding,Severity,Vec2} from '../contracts';
  * the drive with each fault where it happened.
  */
 
-/** DL25 sections, in the sheet's order, and the marking rules recorded under each. */
-export const DL25_SECTIONS:ReadonlyArray<{label:string;rules:readonly string[]}>=[
-  {label:'Controlled stop – promptness',rules:['controlled-stop-promptness']},
-  {label:'Controlled stop – control',rules:['controlled-stop-control']},
-  {label:'Reverse / right – control',rules:['reverse-right-control']},
-  {label:'Reverse / right – observation',rules:['reverse-right-observation']},
-  {label:'Reverse park – control',rules:['reverse-park-control']},
-  {label:'Reverse park – observation',rules:['reverse-park-observation']},
-  {label:'Vehicle checks',rules:['vehicle-checks']},
-  {label:'Move off – safely',rules:['moving-off-safety']},
-  {label:'Use of mirrors – signalling',rules:['mirrors-signalling']},
-  {label:'Use of mirrors – change direction',rules:['mirrors-change-direction']},
-  {label:'Use of mirrors – change speed',rules:['mirrors-change-speed']},
-  {label:'Signals – necessary',rules:['signals-necessary']},
-  {label:'Signals – correctly',rules:['signals-correctly']},
-  {label:'Signals – timed',rules:['signals-timed']},
-  {label:'Response to signs/signals – traffic signs',rules:['traffic-signs']},
-  {label:'Response to signs/signals – traffic lights',rules:['traffic-lights']},
-  {label:'Use of speed',rules:['speed-limit']},
-  {label:'Following distance',rules:['following-distance']},
-  {label:'Progress – undue hesitation',rules:['traffic-lights-hesitation']},
-  {label:'Junctions – approach speed',rules:['junctions-approach-speed']},
-  {label:'Junctions – observation',rules:['junctions-observation']},
-  {label:'Control – steering',rules:['positioning-pavement','control-off-road']},
-  {label:'Positioning – normal driving',rules:['positioning-normal']},
-  {label:'Positioning – lane discipline',rules:['positioning-lane-discipline']},
-  {label:'Position / normal stops',rules:['normal-stops']},
-  {label:'Awareness and planning',rules:['control-collision']}
-];
+/** DL25 sections, in the sheet's order, and the marking rules recorded under each (the DVSA scheme's headings). */
+export const DL25_SECTIONS:ReadonlyArray<{label:string;rules:readonly string[]}>=DVSA.headings;
 
 export interface SheetRow{label:string;driving:number;serious:number;dangerous:number}
 
