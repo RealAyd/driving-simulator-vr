@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > enfield-innova-3: with background traffic (pattern 14)
+enfield-innova-3 pattern 14: closest traffic 0.15 car traffic-21 at 261.0 s (-61.9, -1487.0) heading 88 1.5 m/s (learner (creeping past)); the car (-57.9, -1484.3) heading 290 0.0 m/s; stand 24.8 274.2 s (-57.9, -1484.3) held by traffic traffic-24: car at (-68.1, -1486.2) heading 88, learner (creeping past)
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 1510204ms
+   ❯ decision routes: driven (4)
+     × enfield-innova-3: with background traffic (pattern 14) 1510203ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > enfield-innova-3: with background traffic (pattern 14)
+AssertionError: car traffic-21 at 261.0 s (-61.9, -1487.0) heading 88 1.5 m/s (learner (creeping past)); the car (-57.9, -1484.3) heading 290 0.0 m/s: expected 0.15299298371349412 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  05:40:07
+   Duration  1512.10s (tests 100%)
+
