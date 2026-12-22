@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-86 routes, 1374 rows (one per challenge stage): **OK 1192, Minor 134, Wrong 48**. Read-only: no route, scene or engine code was changed.
-86 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 48 are particular to a route.
+87 routes, 1390 rows (one per challenge stage): **OK 1206, Minor 136, Wrong 48**. Read-only: no route, scene or engine code was changed.
+87 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 49 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -116,7 +116,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-44-51` | blackburn-with-darwen-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-44-51` | southampton-maybush-1 | yes | 12 | 1 | 3 |
 | `claude/build-rows-44-51` | coventry-1 | no | 14 | 1 | 1 |
-| **Total** | 86 routes | | 1192 | 134 | 48 |
+| `claude/build-rows-44-51` | middlesbrough-1 | no | 14 | 2 | 0 |
+| **Total** | 87 routes | | 1206 | 136 | 48 |
 
 ## Every Wrong item
 
@@ -244,3 +245,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **luton-1**, brantwood-pull-up/approach (src/decision/routes/lutonRoute1.ts:383): Stops about 1 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
 - **birmingham-kings-heath-1**, ars-crossing/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:354): "Follow the road ahead" is said 5 m before the scene stops, itself 7 m short of the line. Crossing and answer right.
 - **birmingham-kings-heath-1**, maypole-roundabout/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:419): Exit right. The app asks "Which lane?" (left), but the car is nearer the middle of the three lanes.
+- **middlesbrough-1**, telford-pedestrian/approach (src/decision/routes/middlesbroughRoute1.ts:47): "Follow the road ahead" is the last thing said before Telford Road ends, where the car turns left into South Bank Road. Answer right.
