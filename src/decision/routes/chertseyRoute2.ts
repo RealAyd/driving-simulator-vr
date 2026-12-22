@@ -61,7 +61,7 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Bridge Road's lane and cut across the island). Pulled in to the kerb on Chilsey Green Road, short of Frithwald Road
   // (no cars parked along it: room for the cyclist). And kept left along Guildford Road's short link down to the A320,
   // off its kerb.
-  shifts:[{from:p(-18.7,419.95),to:p(-28,423.5),left:.8},{from:p(-31,426.3),to:p(-39,426.9),left:-.4},{from:p(-41,428.2),to:p(-55.1,437.3),left:1.2},{from:p(-18,176.6),to:p(-18.5,156.8),left:4.9},{from:p(-213.7,-84),to:p(-224.2,-102),left:.5},
+  shifts:[{from:p(-18.7,419.95),to:p(-28,423.5),left:.8},{from:p(-18,176.6),to:p(-18.5,156.8),left:4.9},{from:p(-213.7,-84),to:p(-224.2,-102),left:.5},
     // (Round the Staines Road roundabout into St Ann's Road: in from the edge of the road.)
     {from:p(-124.4,-691),to:p(-109,-688.2),left:1.4},{from:p(328,-496.3),to:p(338.3,-480),left:1.1}],
   actors:[
