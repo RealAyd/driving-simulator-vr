@@ -410,6 +410,24 @@ describe('the learner car boxed in by several background cars',()=>{
     }
   },120_000);
 
+  it('traffic does not go on to a mini-roundabout in front of a scenario road user that will be there as it goes round',async()=>{
+    const r=route('hendon-london-2'),{place}=await loadScene(r),way=r.actors.find(a=>a.id==='heywood-car')!.path,lengths=[0];
+    for(let i=1;i<way.length;i++)lengths.push(lengths[i-1]!+Math.hypot(way[i]!.x-way[i-1]!.x,way[i]!.z-way[i-1]!.z));
+    const at=(m:number):Pose=>{const i=Math.max(1,lengths.findIndex(l=>l>m)),a=way[i-1]!,b=way[i]!,u=(m-lengths[i-1]!)/(lengths[i]!-lengths[i-1]!);return {position:{x:a.x+(b.x-a.x)*u,y:0,z:a.z+(b.z-a.z)*u},heading:Math.atan2(b.x-a.x,-(b.z-a.z))}};
+    // (As traced: 8 m/s, about 60 m short of the roundabout as the background car set off; then on round it.)
+    let m=lengths[way.reduce((k,p,i)=>Math.hypot(p.x+222.5,p.z+324.8)<Math.hypot(way[k]!.x+222.5,way[k]!.z+324.8)?i:k,0)]!;
+    const heywood=()=>({id:'heywood-car',pose:at(m),speed:8,halfLength:2.15,halfWidth:.9,ahead:()=>Array.from({length:26},(_,i)=>at(m+1.5*(i+1)))});
+    const learner={pose:pose(-330,-331,92),speed:0},{t,d}=oneCar(place,'lanacre-avenue-4425853-0',1,{x:-292.4,z:-331.4},learner,[],()=>[],3,()=>[heywood()]);
+    exactly(t,d,{x:-292.4,z:-331.4},1.6);d.car.speed=0;
+    let least=Infinity;
+    for(let i=0;i<9/DT&&d.car.visible;i++){
+      m+=8*DT;t.fixedUpdate(DT);
+      const h=at(m),p=d.car.pose;
+      least=Math.min(least,boxGap({x:h.position.x,z:h.position.z,heading:h.heading,halfWidth:.9,halfLength:2.15},{x:p.position.x,z:p.position.z,heading:p.heading,halfWidth:d.car.halfWidth,halfLength:d.car.halfLength}));
+    }
+    expect(least,d.why).toBeGreaterThan(.3);
+  },120_000);
+
   it('puts no road user down on a background car at its point',async()=>{
     const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
     let cars=[{id:'a',x:10,z:.2,heading:Math.PI/2,speed:1.8}];

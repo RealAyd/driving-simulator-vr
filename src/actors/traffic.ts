@@ -112,6 +112,10 @@ const ACCEL=1.6,BRAKE=4.5,GAP=7;
 const IDM={a:ACCEL,b:2.2,T:1.4,s0:2.5};
 /** A gap in the main road's traffic taken out of a side road or across the oncoming lane (seconds). */
 const SAFE_GAP=4;
+/** And in front of a scenario's own road user, on a decision test's streets: it gives way to no one, and going round a
+ * roundabout takes this car longer than SAFE_GAP (gone on to a mini-roundabout with one 4.5 s off, it met it half way round
+ * and stopped with its nose in its path: Hendon 2, Heywood Avenue). */
+const OTHERS_GAP=7;
 /** Holding back for the learner's car due through the end of its road (learnerWay): looked for from this far short of
  * it (metres: far enough to stop from its speed, braking steadily), the car's way within this far of the turn or
  * the junction's middle (metres), and stopped this far short of a turn off the road (as one turning right waits). */
@@ -1213,7 +1217,7 @@ export class Traffic implements SimModule{
         const ofx=Math.sin(o.pose.heading),ofz=-Math.cos(o.pose.heading);
         if(Math.cos(o.pose.heading-car.pose.heading)>.7&&(op.x-pos.x)*fwd.x+(op.z-pos.z)*fwd.z<0)return false;
         if(r<reach+o.halfLength)return true;
-        return (ofx*dx+ofz*dz)/(r||1)>.5&&r<80&&(r-reach-o.halfLength)/o.speed<SAFE_GAP;
+        return (ofx*dx+ofz*dz)/(r||1)>.5&&r<80&&(r-reach-o.halfLength)/o.speed<(this.options.careful?OTHERS_GAP:SAFE_GAP);
       });
       if(d.leg.road&&remaining<20){
         const node=d.leg.endNode>=0?this.nodes[d.leg.endNode]!:null;
