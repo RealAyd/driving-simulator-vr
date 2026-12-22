@@ -49,3 +49,4 @@
 - 02:05 update 2 sent to parent: kings-lynn, loughborough, morden, norris-green, northampton drive results (and earlier ones). kings-lynn-1 closed by hand (check 6 log passed; orphan from the hand-over). Third worker restarted. Not yet reported: pembroke-dock onwards.
 - 02:45 update 3 sent to parent: pembroke-dock, pontefract, preston, salisbury. Use review/drive/summary.sh for result lines. Not yet reported: sheffield onwards.
 - 02:56 container restarted; check.sh restarted 3 workers; background wait re-created. Finished but not yet reported to parent: sheffield-1 2/6, sidcup-1 6/6, sidcup-2 5/6, stevenage-1 6/6 (see summary.sh).
+- 03:41 update 4 sent to parent: sheffield, sidcup, st-helens, stevenage, tilbury, tottenham, upton. Not yet reported: warrington onwards (12 routes).

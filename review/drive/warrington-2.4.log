@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > warrington-2: with background traffic (pattern 14)
+warrington-2 pattern 14: closest traffic 0.00 car traffic-12 at 58.8 s (231.0, 152.8) heading 13 3.0 m/s (learner); the car (234.4, 149.7) heading 215 4.7 m/s; stand 13.8 105.8 s (197.8, 313.5) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 218732ms
+   ❯ decision routes: driven (4)
+     × warrington-2: with background traffic (pattern 14) 218730ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > warrington-2: with background traffic (pattern 14)
+AssertionError: car traffic-12 at 58.8 s (231.0, 152.8) heading 13 3.0 m/s (learner); the car (234.4, 149.7) heading 215 4.7 m/s: expected 0 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:34:51
+   Duration  221.55s (tests 99%, import 1%)
+

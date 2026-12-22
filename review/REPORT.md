@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-22T03:37Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T03:40Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -55,7 +55,8 @@ FAIL rc=1: with Skip ahead pressed; |
 | stevenage | OK 11, Minor 5, Wrong 0. |  1: Tests 6 passed (6); 2: Tests 6 passed (6); |
 | tilbury | OK 13, Minor 3, Wrong 0. |  1: Tests 6 passed (6); 2: Tests 6 passed (6); |
 | tottenham | OK 11, Minor 3, Wrong 2. |  1: Tests 5 passed (6)
-FAIL rc=1: background traffic \(pattern 14\); 2: pending; |
+FAIL rc=1: background traffic \(pattern 14\); 2: Tests 5 passed (6)
+FAIL rc=1: background traffic \(pattern 4\); |
 | upton | OK 12, Minor 3, Wrong 1. |  1: Tests 2 passed (6)
 FAIL rc=1: drives the right answers to a pass
 FAIL rc=1: background traffic \(pattern 4\)
