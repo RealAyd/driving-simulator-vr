@@ -266,3 +266,17 @@
 2026-12-22T03:18:11Z lane1 hendon-london-2 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-22T03:19:46Z lane2 hendon-london-2 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-22T03:19:46Z done hendon-london-2 4/6 clean
+2026-12-22T03:22:06Z lane3 isleworth-fleming-way-1 check3 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:32:24Z lane3 isleworth-fleming-way-1 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:32:26Z lane3 isleworth-fleming-way-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:32:36Z lane3 isleworth-fleming-way-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:33:35Z lane3 isleworth-fleming-way-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:33:48Z lane1 isleworth-fleming-way-1 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:36:29Z lane2 isleworth-fleming-way-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:36:29Z done isleworth-fleming-way-1 2/6 clean
+2026-12-22T03:36:39Z lane3 isleworth-fleming-way-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:36:42Z lane3 grantham-somerby-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:36:55Z lane3 grantham-somerby-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:37:13Z lane1 isleworth-fleming-way-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:38:20Z lane2 isleworth-fleming-way-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:38:20Z done isleworth-fleming-way-2 6/6 clean

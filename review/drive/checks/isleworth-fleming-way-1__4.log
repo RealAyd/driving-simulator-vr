@@ -1,3 +1,38 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > isleworth-fleming-way-1: with background traffic (pattern 4)
+isleworth-fleming-way-1 pattern 4: closest traffic 1.16 bus traffic-0 at 445.0 s (-75.3, 414.4) heading 72 4.3 m/s (); the car (-70.0, 416.0) heading 251 10.4 m/s; stand 25.5 169.4 s (661.4, -285.9) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 476924ms
+   ❯ decision routes: driven (4)
+     × isleworth-fleming-way-1: with background traffic (pattern 4) 476923ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > isleworth-fleming-way-1: with background traffic (pattern 4)
+AssertionError: 440.3 s (-39.5, 413.5) pavement; 440.3 s (-39.6, 413.4) pavement; 440.3 s (-39.6, 413.4) pavement; 440.4 s (-39.6, 413.3) pavement: expected 6 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:25:49
+   Duration  478.78s (tests 100%)
+
