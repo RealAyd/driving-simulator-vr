@@ -33,6 +33,6 @@ Up East Road, right at the mini-roundabout along Bullamoor Road, ahead at the Va
 
 ### Drive
 
-`ROUTES=northallerton-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **not finished**. **Not listed.**
+`ROUTES=northallerton-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
-Fixed on the way (in the route): the way held 1.2 m further left going on to the Friarage Street roundabout (it ran at the splitter bollard, and three traffic drives failed there).
+Fixed on the way (in the route): the way held 1.2 m further left going on to the Friarage Street roundabout (it ran at the splitter bollard, and three traffic drives failed there), and 0.25 m on the bend from Forest Road into Oak Grove.

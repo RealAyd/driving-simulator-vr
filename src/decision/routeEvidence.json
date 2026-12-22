@@ -1816,5 +1816,13 @@
    "alexandra-roundabout",
    "haugh-mini-right"
   ]
+ },
+ "northallerton-1": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "bullamoor-mini",
+   "east-road-roundabout"
+  ]
  }
 }
