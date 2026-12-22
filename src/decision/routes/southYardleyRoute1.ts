@@ -64,7 +64,9 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(-295.4,-588.6),to:p(-297.1,-558.8),left:.5},
     // Coming back up Woodcock Lane North, ahead over the Clay Lane mini-roundabout: kept in towards the middle on the way
     // out on to Clay Lane, clear of the 20 mph sign's post at the kerb (the line swung out to it).
-    {from:p(-341.61,-16.29),to:p(-338.06,-24.77),left:-1}],
+    {from:p(-341.61,-16.29),to:p(-338.06,-24.77),left:-1},
+    // Out of the Clay Lane mini-roundabout into Gilbertstone Avenue, clear of the speed limit sign's post on the corner.
+    {from:p(-322.6,-262.9),to:p(-319.9,-260),left:-.6}],
   actors:[
     {id:'clay-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(CLAY_N_CAR)},
     // Across the mouth of Gilbertstone Avenue at the lights, from the kerb on the car's left, on the red.
