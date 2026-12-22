@@ -59,7 +59,7 @@ export const GILLINGHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Featherby Road, past Chilham Road (no cars parked for 30 m behind and 70 m ahead).
   shifts:[{from:p(-89.5,-295.2),to:p(-91.8,-268.4),left:.35},
     // (Right from Beechings Way into the link to Featherby Road, both one lane: off the inside corner, which the line cut.)
-    {from:p(96.8,-828.7),to:p(101,-820.1),left:.5}],
+    {from:p(94.9,-828.9),to:p(98.6,-813.2),left:1.4}],
   actors:[
     {id:'courteney-van',name:'blue van',colour:'#1e4a7a',speed:9,path:pts(COURTENEY_VAN)},
     {id:'courteney-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(COURTENEY_CAR)},
