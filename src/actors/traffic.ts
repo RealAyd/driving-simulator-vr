@@ -569,17 +569,21 @@ export class Traffic implements SimModule{
     // or round a mini-roundabout for the scenario's own road user going round it) just as the learner came to the
     // moment, in the picture (Morden 2 at Churston Drive and the Cannon Hill Lane lights, Salisbury 1 at Bishopdown).
     if(from&&this.options.keepClear&&this.inQuiet(end)&&this.leadsLearner(from,learner)){
-      const dir=endDir(leg);
-      const ahead=pick.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
+      const dir=endDir(leg),node=leg.endNode>=0?this.nodes[leg.endNode]!:null,ring=leg.endNode>=0&&!!this.ringAt(leg.endNode);
+      // (Round a roundabout, big or mini, any way out that goes on will do, even one closed to others, near the junction
+      // kept clear: out by it, it is going away. Kept off those, it went 81 m round Durham's Cock roundabout, past an exit
+      // 25 m round, and turned right round Colchester's Abbots mini-roundabout, stopping in it, with a way straight on.)
+      const ways=node?.junction&&best.length?best:pick;
+      const ahead=ways.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
       if(ahead.length)pick=ahead;
-      // (Round a bigger roundabout, out by the exit it comes to soonest: with no road straight on, or a long way round to
-      // it, it was still going round, coming towards the learner, as the learner stopped at the line: Chertsey 2, the
-      // Staines roundabout; Hull 1, Ferry Lane; Durham 2, the Cock roundabout.)
-      if(leg.endNode>=0&&this.ringAt(leg.endNode)){
-        // (Even one closed to others, near the junction kept clear: out by it, it is going away. Kept off those, it went
-        // 81 m round Durham's Cock roundabout, past an exit 25 m round.)
-        const ways=(best.length?best:pick).map(o=>({o,round:this.connector(leg,this.probeStart(o.road,o.dir)).lengths.at(-1)!}));
-        pick=[ways.reduce((a,b)=>b.round<a.round?b:a).o];
+      // (Round a bigger roundabout, out by the exit it comes to soonest, as round a mini one with no way straight on: with a
+      // long way round, it was still going round, coming towards the learner, as the learner stopped at the line:
+      // Chertsey 2, the Staines roundabout; Hull 1, Ferry Lane; Durham 2, the Cock roundabout.)
+      if(node?.junction&&(ring||!ahead.length)){
+        // (By the way it would really go, from the roundabout's edge; looked at only, so the traffic's chances are as they were.)
+        const seed=this.seed,rounds=ways.map(o=>({o,round:this.connector(leg,o.make()).lengths.at(-1)!}));
+        this.seed=seed;
+        pick=[rounds.reduce((a,b)=>b.round<a.round?b:a).o];
       }
     }
     return pick[Math.floor(this.rand()*pick.length)]!.make();
@@ -625,12 +629,6 @@ export class Traffic implements SimModule{
     // (Its last two points, so that a way back almost the way it came counts as none, as for a car there.)
     const c=road.centreline,a=dir>0?c.at(-2)!:c[1]!,b=dir>0?c.at(-1)!:c[0]!;
     return {points:[a,b],lengths:[0,Math.hypot(b.x-a.x,b.z-a.z)],road,dir,cruise:0,lane:0,endNode:dir>0?nb:na};
-  }
-
-  /** The start of a road driven one way, as a leg (to ask how far round a roundabout it is to it). */
-  private probeStart(road:Road,dir:1|-1):Leg{
-    const c=road.centreline,a=dir>0?c[0]!:c.at(-1)!,b=dir>0?c[1]!:c.at(-2)!;
-    return {points:[a,b],lengths:[0,Math.hypot(b.x-a.x,b.z-a.z)],road,dir,cruise:mph(30),lane:0,endNode:-1};
   }
 
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */

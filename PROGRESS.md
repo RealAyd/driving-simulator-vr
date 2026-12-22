@@ -112,6 +112,12 @@ turning right and the learner car each waited for the other). A car that has wai
 faces it stands still too (323d3b3): durham-2 pattern 4 passes. Paisley 1 and all of durham-2 to run again on it.
 Also passing on 450fcf8: aberdeen-south-cove-2 pattern 4, chichester-2 pattern 4.
 
+The test session's results on 450fcf8 (checks that pass on base 1a915868 and failed on 6e944ac): belvedere-london-3 p14,
+durham-3 Skip ahead, salisbury-1 p14, derby-alvaston-1 p4 pass; bristol-avonmouth-2 p4 and p14 running. Still failing:
+colchester-2 p4 (a car leading the learner car turned right round the Abbots mini-roundabout: a leader now goes straight
+on there, or out by the soonest exit, as at bigger roundabouts) and salisbury-1 p4 (being traced). Drives of both on the
+new code running, NOT YET CONFIRMED. chichester-2 pattern 14 passes on 450fcf8.
+
 ### Still to do
 
 - Step 4: aberdeen-south-cove-2 wellington-roundabout-ahead; chichester-2 patterns 4 and 14 (oving-lights/approach

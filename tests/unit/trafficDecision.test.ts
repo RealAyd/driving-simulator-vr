@@ -63,6 +63,14 @@ describe('a junction kept clear for a challenge',()=>{
     }
   },120_000);
 
+  it('is gone straight on through by a car leading the learner on to its mini-roundabout, not turned right round',async()=>{
+    const {place}=await loadScene(route('colchester-2')),circles=quiet('colchester-2','abbots-mini'),line={x:-786.1,z:-767.6},from={x:-770.7,z:-716};
+    const learner={pose:pose(from.x,from.z,343),speed:9};
+    const {t,d}=oneCar(place,'mersea-road-729751323',1,line,learner,circles,()=>straight(from,{x:-806,z:-835}));
+    const inside=t as unknown as {choose(leg:unknown,kind:string,learner:unknown,from:Pose):{road:{id:string}}|null};
+    for(let i=0;i<20;i++)expect(inside.choose(d.leg,'car',learner,pose(-784,-761,343))?.road.id).toBe('mersea-road-61688365');
+  },120_000);
+
   it('is not backed into by a car making room beside it',()=>{
     const circles=quiet('cardiff-llanishen-3','avenue-emerge'),learner={pose:pose(-58.8,-58,0),speed:0};
     const {t,d}=oneCar(cardiff,'parc-t-glas-262082807',-1,{x:-58.8,z:-67},learner,circles,()=>straight({x:-58.8,z:-58},{x:-58.8,z:-200}));
