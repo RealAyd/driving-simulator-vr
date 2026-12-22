@@ -1,13 +1,13 @@
 import type {Vec2} from '../../contracts';
 import type {DecisionRoute} from '../route';
-import {BYTHESEA_PEDESTRIAN,COUNTY_WAY_CROSSING_PEDESTRIAN,CYCLIST,HILPERTON_ROUNDABOUT_CAR,ORCHARD_LEFT_CAR} from './trowbridgeRoute1Paths';
+import {BYTHESEA_CROSSING_PEDESTRIAN,COUNTY_WAY_CROSSING_PEDESTRIAN,CYCLIST,HILPERTON_ROUNDABOUT_CAR,ORCHARD_LEFT_CAR} from './trowbridgeRoute1Paths';
 
 /**
- * Trowbridge, County Way, Union Street and Stallard Street: eight challenges from the test centre by Weavers Drive into the town: left out of Haden Road on to Orchard Road, the lights on the one-way system at Longfield Road, the signal crossing on County Way, the second exit at the Hilperton Road Roundabout, right at the lights from Union Street into Church Street, pulling up and moving off on Wicker Hill, and someone stepping out on Bythesea Road, where it ends. Chosen from the map and the published evidence
+ * Trowbridge, County Way, Union Street and Stallard Street: eight challenges from the test centre by Weavers Drive into the town: left out of Haden Road on to Orchard Road, the lights on the one-way system at Longfield Road, the signal crossing on County Way, the second exit at the Hilperton Road Roundabout, right at the lights from Union Street into Church Street, pulling up and moving off on Wicker Hill, and the signal crossing on Bythesea Road, where it ends. Chosen from the map and the published evidence
  * (content/packs/trowbridge/ROUTES.md). Scene trowbridge-route-1 (OpenStreetMap). A practice route, not a confirmed test route.
  *
  * Each challenge is the finished form of one already in use (its stages as withTurnButtons and withBeforeAfter leave
- * them: one decision before and one after), placed on this route's planned way: emerge-left as chingford-london-1/rangers-left, lights-ahead as warwick-wedgenock-house-1/saltisford-lights, signal-crossing as bolton-manchester-1/manchester-crossing, rbt-ahead as atherton-manchester-1/wigan-roundabout, lights-right as warwick-wedgenock-house-1/wedgnock-lights, pull-up as chingford-london-1/forest-side-pull-up, ped as chingford-london-1/station-pedestrian, move-off as chingford-london-1/forest-side-move-off.
+ * them: one decision before and one after), placed on this route's planned way: emerge-left as chingford-london-1/rangers-left, lights-ahead as warwick-wedgenock-house-1/saltisford-lights, signal-crossing as bolton-manchester-1/manchester-crossing, rbt-ahead as atherton-manchester-1/wigan-roundabout, lights-right as warwick-wedgenock-house-1/wedgnock-lights, pull-up as chingford-london-1/forest-side-pull-up, move-off as chingford-london-1/forest-side-move-off.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
 
@@ -97,7 +97,7 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
     {"id":"county-way-crossing-pedestrian","name":"pedestrian","colour":"#7c3aed","speed":1.3,"kind":"pedestrian","waits":true,"path":pts(COUNTY_WAY_CROSSING_PEDESTRIAN)},
     {"id":"hilperton-roundabout-car","name":"black car","colour":"#1f2328","speed":8,"path":pts(HILPERTON_ROUNDABOUT_CAR)},
     {"id":"cyclist","name":"cyclist","colour":"#15803d","speed":6.5,"kind":"cyclist","path":pts(CYCLIST)},
-    {"id":"bythesea-pedestrian","name":"pedestrian","colour":"#b45309","speed":1.3,"kind":"pedestrian","path":pts(BYTHESEA_PEDESTRIAN)}
+    {"id":"bythesea-crossing-pedestrian","name":"pedestrian","colour":"#b45309","speed":1.3,"kind":"pedestrian","waits":true,"path":pts(BYTHESEA_CROSSING_PEDESTRIAN)}
   ],
  "challenges": [
   {
@@ -413,26 +413,26 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
   {
    "id": "longfield-lights",
    "title": "Traffic lights, ahead",
-   "where": "Longfield Road, the lights on the one-way system at Castle Street",
+   "where": "Longfield Road, the lights on the one-way system at Bythesea Road",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": -61.2,
-    "z": 137.2
+    "x": -31.1,
+    "z": 169.3
    },
    "starts": [],
    "lights": {
-    "x": -25.2,
-    "z": 90.9
+    "x": -64.3,
+    "z": 107.8
    },
    "lightsAll": true,
    "endAt": {
-    "x": -1,
-    "z": 96.9
+    "x": 1.7,
+    "z": 97.3
    },
    "quiet": [
     {
-     "x": -17,
-     "z": 93,
+     "x": -61,
+     "z": 101,
      "radius": 24
     }
    ],
@@ -441,8 +441,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -51.5,
-       "z": 92.8
+       "x": -63.2,
+       "z": 133.9
       }
      },
      "lights": "red",
@@ -457,8 +457,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -31.1,
-       "z": 89.8
+       "x": -66.2,
+       "z": 113.5
       }
      },
      "lights": "red",
@@ -683,8 +683,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
     }
    ],
    "lights": {
-    "x": 238.8,
-    "z": 67.4
+    "x": 231.3,
+    "z": 72.3
    },
    "endAt": {
     "x": 261,
@@ -726,8 +726,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 234.6,
-       "z": 70.2
+       "x": 227,
+       "z": 75.1
       }
      },
      "lights": "red",
@@ -2029,33 +2029,37 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
    ]
   },
   {
-   "id": "bythesea-pedestrian",
-   "title": "Pedestrian stepping out",
-   "where": "Bythesea Road, someone stepping out",
+   "id": "bythesea-crossing",
+   "title": "Pedestrian crossing",
+   "where": "Bythesea Road, the signal crossing",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": -330.3,
-    "z": -161.6
+    "x": -331.4,
+    "z": -164.7
    },
    "starts": [
     {
-     "actor": "bythesea-pedestrian",
+     "actor": "bythesea-crossing-pedestrian",
      "at": {
-      "x": -330.3,
-      "z": -161.6
+      "x": -331.4,
+      "z": -164.7
      },
      "delay": 0
     }
    ],
+   "lights": {
+    "x": -293.9,
+    "z": -103.4
+   },
    "endAt": {
-    "x": -234.7,
-    "z": -15.1
+    "x": -278.1,
+    "z": -80.3
    },
    "quiet": [
     {
-     "x": -264,
-     "z": -59,
-     "radius": 24
+     "x": -292,
+     "z": -101,
+     "radius": 18
     }
    ],
    "place": {
@@ -2063,69 +2067,72 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -284.7,
-       "z": -90
+       "x": -319.5,
+       "z": -142.9
       }
      },
+     "lights": "red",
      "when": {
-      "actor": "bythesea-pedestrian",
+      "actor": "bythesea-crossing-pedestrian",
       "at": {
-       "x": -254.7,
-       "z": -55.8
+       "x": -288.7,
+       "z": -103.3
       }
      },
+     "panel": "right",
      "frame": {
       "yaw": 0,
       "pitch": 28,
       "shift": 4
      },
-     "state": "On Bythesea Road.",
-     "panel": "right"
+     "state": "On Bythesea Road, the crossing just ahead."
     },
-    "held": {
+    "clear": {
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -268,
-       "z": -65
+       "x": -296.8,
+       "z": -107.7
       }
      },
+     "lights": "red",
      "when": {
-      "actor": "bythesea-pedestrian",
+      "actor": "bythesea-crossing-pedestrian",
       "at": {
-       "x": -264.8,
-       "z": -49.3
+       "x": -299,
+       "z": -96.3
       }
      },
      "frame": {
       "yaw": 0,
-      "pitch": 26
+      "pitch": 30
      },
-     "state": "Stopped short of where the pedestrian crossed."
+     "state": "Still at the crossing."
     }
    },
    "stages": [
     {
      "id": "approach",
-     "safe": "wait",
-     "go": "go",
-     "wait": "give-way",
      "buttons": [
       "mirror-interior",
       "mirror-left",
+      "mirror-right",
+      "slow-down",
+      "speed-up",
       "horn",
-      "flash-lights",
+      "look-right",
+      "look-left",
       "give-way",
       "go"
      ],
-     "neutral": [
-      "mirror-left"
-     ],
+     "go": "go",
+     "wait": "give-way",
+     "safe": "wait",
      "rules": [
       {
        "kind": "before",
-       "id": "mirror-before-waiting",
-       "action": "give-way",
+       "id": "mirror-before-slowing",
+       "action": "slow-down",
        "needs": [
         "mirror-interior"
        ],
@@ -2137,14 +2144,28 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
        }
       },
       {
-       "kind": "unsafe",
-       "id": "drove-at-pedestrian",
-       "action": "go",
+       "kind": "required",
+       "id": "no-slowing",
+       "anyOf": [
+        "slow-down",
+        "give-way"
+       ],
+       "fault": {
+        "level": "serious",
+        "heading": "Response to signals - traffic lights",
+        "title": "Did not slow for the red light",
+        "message": "The crossing lights were red. Slow down in good time to stop at the line."
+       }
+      },
+      {
+       "kind": "distractor",
+       "id": "speed-up",
+       "action": "speed-up",
        "fault": {
         "level": "dangerous",
-        "heading": "Awareness and planning",
-        "title": "Drove on at someone stepping out",
-        "message": "The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car."
+        "heading": "Pedestrian crossings",
+        "title": "Sped up at a crossing",
+        "message": "Someone was crossing. Speeding up to get through first puts them at risk."
        }
       },
       {
@@ -2159,86 +2180,126 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
        }
       },
       {
-       "kind": "distractor",
-       "id": "flash",
-       "action": "flash-lights",
+       "kind": "unsafe",
+       "id": "line",
+       "action": "go",
        "fault": {
-        "level": "serious",
-        "heading": "Response to signals - other road users",
-        "title": "Flashed headlights at the pedestrian",
-        "message": "Flashing your headlights means only \"I am here\": the pedestrian could take it as a signal to cross, or to stop in the road."
+        "level": "dangerous",
+        "heading": "Pedestrian crossings",
+        "title": "Drove on with someone crossing",
+        "message": "The pedestrian was on the crossing in front of you. The examiner had to stop the car."
        }
       }
+     ],
+     "neutral": [
+      "mirror-left",
+      "mirror-right",
+      "look-right",
+      "look-left"
      ],
      "accepted": [
       [
        "mirror-interior",
+       "slow-down",
+       "give-way"
+      ],
+      [
+       "mirror-interior",
+       "slow-down",
+       "look-left",
+       "give-way"
+      ],
+      [
+       "mirror-interior",
+       "slow-down",
+       "look-right",
        "give-way"
       ],
       [
        "mirror-interior",
        "mirror-left",
+       "slow-down",
+       "give-way"
+      ],
+      [
+       "mirror-interior",
+       "mirror-left",
+       "slow-down",
+       "look-left",
+       "give-way"
+      ],
+      [
+       "mirror-interior",
+       "mirror-left",
+       "slow-down",
+       "look-right",
        "give-way"
       ]
      ],
      "next": {
-      "wait": "held",
-      "go": "held"
+      "wait": "clear",
+      "go": "clear"
      },
-     "explain": "Interior mirror, then slow down and stop: someone was stepping off the kerb ahead."
+     "explain": "Interior mirror, then slow down: the crossing lights were red. Wait: the pedestrian was on the crossing in front of you."
     },
     {
-     "id": "held",
+     "id": "clear",
      "safe": "go",
      "go": "go",
      "wait": "give-way",
      "buttons": [
+      "look-right",
+      "look-left",
       "mirror-interior",
-      "mirror-left",
-      "horn",
       "give-way",
       "go"
      ],
      "neutral": [
-      "mirror-interior",
-      "mirror-left"
+      "mirror-interior"
      ],
      "rules": [
+      {
+       "kind": "required",
+       "id": "check-crossing",
+       "anyOf": [
+        "look-right",
+        "look-left"
+       ],
+       "when": "go",
+       "fault": {
+        "level": "minor",
+        "heading": "Pedestrian crossings",
+        "title": "No check before going",
+        "message": "Before you drive over the crossing, look both ways along it for anyone else about to step on."
+       }
+      },
       {
        "kind": "hesitation",
        "id": "hesitation",
        "fault": {
         "level": "minor",
         "heading": "Progress - undue hesitation",
-        "title": "Waited with the way clear",
-        "message": "The pedestrian was across: this was the time to go on."
-       }
-      },
-      {
-       "kind": "distractor",
-       "id": "horn",
-       "action": "horn",
-       "fault": {
-        "level": "serious",
-        "heading": "Use of horn",
-        "title": "Horn at a pedestrian",
-        "message": "Sounding the horn at someone crossing can startle them into a fall. Wait for them to cross."
+        "title": "Waited at a clear crossing",
+        "message": "The pedestrian was across and no one else was waiting: this was the time to go."
        }
       }
      ],
      "accepted": [
       [
+       "look-right",
+       "look-left",
        "go"
       ],
       [
-       "mirror-interior",
+       "look-left",
+       "look-right",
        "go"
       ]
      ],
      "next": {
       "go": "done"
      },
-     "explain": "Go on: the pedestrian was across."
+     "explain": "Look both ways along the crossing, then go: the pedestrian was across."
     }
    ]
   }

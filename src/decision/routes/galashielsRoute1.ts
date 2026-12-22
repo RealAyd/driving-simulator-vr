@@ -1922,13 +1922,13 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
     }
    ],
    "endAt": {
-    "x": -13.8,
-    "z": -2.7
+    "x": 30.6,
+    "z": 26
    },
    "quiet": [
     {
-     "x": 31,
-     "z": 26,
+     "x": 78,
+     "z": 51,
      "radius": 24
     }
    ],
@@ -1937,15 +1937,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 63.6,
-       "z": 42.8
+       "x": 109.2,
+       "z": 69.6
       }
      },
      "when": {
       "actor": "currie-pedestrian",
       "at": {
-       "x": 26.9,
-       "z": 17
+       "x": 73.4,
+       "z": 41.2
       }
      },
      "frame": {
@@ -1959,15 +1959,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 37,
-       "z": 29
+       "x": 83.9,
+       "z": 53.6
       }
      },
      "when": {
       "actor": "currie-pedestrian",
       "at": {
-       "x": 20.4,
-       "z": 27.2
+       "x": 67.9,
+       "z": 51.9
       }
      },
      "frame": {
@@ -2148,6 +2148,11 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
     {
      "x": -142,
      "z": -132,
+     "radius": 14
+    },
+    {
+     "x": -182,
+     "z": -176,
      "radius": 14
     },
     {

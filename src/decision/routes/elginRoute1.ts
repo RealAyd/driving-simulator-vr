@@ -50,6 +50,17 @@ export const ELGIN_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
+    "x": -567.3,
+    "z": 543.6
+   },
+   "to": {
+    "x": -570.3,
+    "z": 543.4
+   },
+   "left": 0.8
+  },
+  {
+   "from": {
     "x": -409,
     "z": 515.2
    },
@@ -967,7 +978,7 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "panel": "right",
      "frame": {
       "yaw": 0,
-      "pitch": 28,
+      "pitch": 22,
       "shift": 4
      },
      "state": "On North Street, the crossing just ahead."
