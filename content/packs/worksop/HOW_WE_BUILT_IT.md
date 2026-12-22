@@ -123,6 +123,7 @@ By `../ROUTE34_BUILD_BRIEF.md`: more routes, each different from every route at 
 | The first line came back by Turner Road, one way the other way: the planner went round James Street twice | Back by James Street to Gateford Road instead |
 | The first loop went north by the A57 and the Gateford roundabout, all route 2's roads | Out by Claylands Avenue and Gateford Road north instead |
 | At the Raymoth Lane lights the car stood 2 m short of the stop given (the lights' own stop line), so the lights never changed | The stop moved to where the car stands, and the lights named by the car's own stop line |
+| The review checker: "the next road on the left" for Claylands Avenue was said before Claylands Lane, also on the left | The direction given just past Claylands Lane |
 
 ## Route 4 (21 December 2026)
 

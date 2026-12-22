@@ -519,9 +519,9 @@ export const WORKSOP_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Turning left into Claylands Avenue',
       where:'Gateford Road, left into Claylands Avenue',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(785.9,421.9),
+      instructAt:p(773.2,354.0),
       // (Set going as the direction is given: paced to come to the mouth of Claylands Avenue as the car gets there.)
-      starts:[{actor:'claylands-walker',at:p(785.9,421.9),delay:0}],
+      starts:[{actor:'claylands-walker',at:p(773.2,354.0),delay:0}],
       endAt:p(692.5,303.4),
       // Gateford Road up to Claylands Avenue, its mouth, the footway across it, and Claylands Avenue.
       quiet:[{x:767,z:323.8,radius:14},{x:750.1,z:292.8,radius:14},{x:692.5,z:303.4,radius:14}],

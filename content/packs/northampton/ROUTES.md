@@ -253,7 +253,7 @@ junctions, spacing met; mini-roundabout not on the route, as above).
 ### Drives (route 3)
 
 `ROUTES=northampton-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (21
-December, 754 s): the rules; the way and every road user clear of the parked cars; driven with the right answers with no
+December, 754 s; again on 22 December, 691 s, after bringing challenge 4's red car nearer): the rules; the way and every road user clear of the parked cars; driven with the right answers with no
 traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults, every pause as
 depicted (each road user within 0.5 m of its point), nothing hit, nothing off the road, no red light run; the closest
 scripted road user the cyclist passing the car pulled up (2.5 m). Fixed on the way: the red car's path round a car

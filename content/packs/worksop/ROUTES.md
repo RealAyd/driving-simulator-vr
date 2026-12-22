@@ -222,7 +222,7 @@ met); not on the route: a roundabout and a mini-roundabout, as above.
 ### Drives (route 3)
 
 `ROUTES=worksop-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: 6 of 6 passed (22
-December, 907 s): the rules; the way and every road user clear of the parked cars; driven with the right answers with
+December, 906 s, rerun after moving challenge 8's direction past Claylands Lane): the rules; the way and every road user clear of the parked cars; driven with the right answers with
 no traffic, with traffic patterns 4 and 14, and with Skip ahead. Without traffic: a pass with no faults, 16 of 16 pauses
 as depicted, nothing hit, nothing off the road, no red light run; closest scripted road user 2.35 m (the cyclist passing
 the car at the kerb). Listed: "Worksop route 3" on the decision routes screen.

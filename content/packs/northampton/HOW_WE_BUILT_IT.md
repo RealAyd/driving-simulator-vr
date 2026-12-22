@@ -139,6 +139,7 @@ By `../ROUTE34_BUILD_BRIEF.md`: two more routes, each different from every route
 |---|---|
 | The red car's lane path on Cotswold Avenue ran 1.2 m from a car parked at its kerb by the end of Chiltern Avenue | Its path moved out round the parked car to just right of the centreline, then on the car's own way past the junction |
 | Pattern 14: the car stood 46 s at the end of Longmynd Drive and a car on Edgehill Road crept past it within 0.23 m (narrow, cars parked along it) | Longmynd Drive's top, Edgehill Road and Cotswold Avenue to Harlestone Road kept clear of background traffic from the turn into Longmynd Drive (`quietUntil`, `quiet`) |
+| The review checker (EXAMINER-RULES section 4): at the end of Chiltern Avenue the red car was 4.0 s away when the scene stopped, yet going was marked dangerous (4 s or more is the learner's choice) | The scene stops with the red car 13 m nearer, about 2.4 s away |
 
 ## Route 4 (21 December 2026): not built
 

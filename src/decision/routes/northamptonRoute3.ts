@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'chiltern-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-208.1,518.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Chiltern Avenue lights on Bants Lane. They are red.'}},
   // (At the line: the houses and hedges on the corner hide Cotswold Avenue to the right until there.)
-  'cotswold-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-564.9,136)},when:{actor:'cotswold-car',at:p(-545.7,105.8)},frame:{yaw:-70,pitch:40,shift:-4},
+  'cotswold-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-564.9,136)},when:{actor:'cotswold-car',at:p(-556.3,115.7)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Chiltern Avenue.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'longmynd-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-801.5,210.1)},when:{actor:'oncoming-car',at:p(-819,194.2)},frame:{yaw:0,pitch:40,shift:-4},
@@ -278,7 +278,7 @@ export const NORTHAMPTON_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-566,z:132,radius:16},{x:-530,z:95,radius:24},{x:-596,z:156,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-542.6,161.6)},frame:{yaw:0,pitch:22},state:'Approaching the end of Chiltern Avenue.'},
-        line:{pause:{kind:'stop',at:p(-564.9,136)},when:{actor:'cotswold-car',at:p(-545.7,105.8)},frame:{yaw:-70,pitch:26},state:'At the end of Chiltern Avenue.'},
+        line:{pause:{kind:'stop',at:p(-564.9,136)},when:{actor:'cotswold-car',at:p(-556.3,115.7)},frame:{yaw:-70,pitch:26},state:'At the end of Chiltern Avenue.'},
         clear:{pause:{kind:'stop',at:p(-564.9,136)},when:{actor:'cotswold-car',at:p(-588.2,145.2)},frame:{yaw:-30,pitch:26},state:'Still at the end of Chiltern Avenue.'}
       },
       stages:[
