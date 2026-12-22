@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-40 routes, 638 rows (one per challenge stage): **OK 550, Minor 66, Wrong 22**. Read-only: no route, scene or engine code was changed.
-40 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 26 are particular to a route.
+41 routes, 654 rows (one per challenge stage): **OK 564, Minor 68, Wrong 22**. Read-only: no route, scene or engine code was changed.
+41 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -70,7 +70,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-100-107` | newton-abbot-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-100-107` | scunthorpe-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-100-107` | yeading-london-1 | yes | 15 | 1 | 0 |
-| **Total** | 40 routes | | 550 | 66 | 22 |
+| `claude/build-rows-100-107` | dundee-1 | no | 14 | 2 | 0 |
+| **Total** | 41 routes | | 564 | 68 | 22 |
 
 ## Every Wrong item
 
@@ -144,3 +145,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **rotherham-1**, hope-right/approach (src/decision/routes/rotherhamRoute1.ts:174): The waiting point is 15 m short of Hope Street in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **rotherham-1**, mangham-way-right/approach (src/decision/routes/rotherhamRoute1.ts:467): The waiting point is 15 m short of Mangham Way in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **yeovil-1**, abbots-meade-right/approach (src/decision/routes/yeovilRoute1.ts:482): The waiting point is 15 m short of Abbots Meade in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
+- **dundee-1**, harefield-lights/approach (src/decision/routes/dundeeRoute1.ts:182): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.5 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
