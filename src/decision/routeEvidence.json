@@ -1750,5 +1750,14 @@
    "squires-gate-lights",
    "amy-johnson-roundabout"
   ]
+ },
+ "yeading-london-1": {
+  "share": 0.68,
+  "known": 3,
+  "challenges": [
+   "parkway-roundabout",
+   "parkway-roundabout-back",
+   "cygnet-mini"
+  ]
  }
 }

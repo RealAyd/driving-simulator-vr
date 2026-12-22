@@ -183,6 +183,7 @@ import {WORCESTER_ROUTE_1} from './worcesterRoute1';
 import {HORNCHURCH_LONDON_ROUTE_1} from './hornchurchLondonRoute1';
 import {SCUNTHORPE_ROUTE_1} from './scunthorpeRoute1';
 import {BLACKPOOL_ROUTE_1} from './blackpoolRoute1';
+import {YEADING_LONDON_ROUTE_1} from './yeadingLondonRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -267,6 +268,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   WORCESTER_ROUTE_1,
   HORNCHURCH_LONDON_ROUTE_1,
   SCUNTHORPE_ROUTE_1,
-  BLACKPOOL_ROUTE_1];
+  BLACKPOOL_ROUTE_1,
+  YEADING_LONDON_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
