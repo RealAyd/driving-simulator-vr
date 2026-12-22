@@ -296,7 +296,9 @@ export const GLASGOW_SHIELDHALL_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instructAt:p(183.9,36.3),
       starts:[{actor:'langlands-zebra-pedestrian',at:p(183.9,36.3),delay:0}],
       endAt:p(87.1,14.4),
-      quiet:[{x:113,z:24,radius:18}],
+      // (And the tight turn into Hardgate Road after it, no room to meet a car there.)
+      quiet:[{x:113,z:24,radius:18},{x:-151,z:-37,radius:24}],
+      quietUntil:p(-164.7,-12.6),
       place:{
         approach:{pause:{kind:'moving',at:p(158.2,41.2)},frame:{yaw:0,pitch:24},state:'On Langlands Drive, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(120.8,27.2)},when:{actor:'langlands-zebra-pedestrian',at:p(113.7,23.4)},frame:{yaw:0,pitch:30},
