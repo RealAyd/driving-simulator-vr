@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'graham-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(456.3,183.8)},when:{actor:'graham-mini-car',at:p(479.5,189.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'graham-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(456.3,183.8)},when:{actor:'graham-mini-car',at:p(479.5,189.4)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the mini-roundabout.'}},
-  'auchincampbell-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(97.1,19.0)},when:{actor:'auchincampbell-right-car',at:p(110.2,-10.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'auchincampbell-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(97.1,19.0)},when:{actor:'auchincampbell-right-car',at:p(110.2,-10.4)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the end of Kemp Street, at the edge of Auchincampbell Road.'}},
   'wellhall-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-348.0,-487.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Union Street. They are red.'}},
-  'chantinghall-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-812.4,-264.0)},when:{actor:'chantinghall-mini-car',at:p(-830.6,-276.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'chantinghall-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-812.4,-264.0)},when:{actor:'chantinghall-mini-car',at:p(-830.6,-276.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the mini-roundabout.'}},
   'glebe-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-18.1,186.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Bent Road. They are red.'}}
@@ -194,7 +194,7 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(77.6,-223.7),
       quiet:[{x:106,z:-200,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(143.6,-167.0)},when:{actor:'union-pedestrian',at:p(104.7,-198.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(134.5,-174.9)},when:{actor:'union-pedestrian',at:p(104.7,-198.4)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Union Street.'},
         held:{pause:{kind:'stop',at:p(117.9,-189.3)},when:{actor:'union-pedestrian',at:p(109.2,-203.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -421,7 +421,7 @@ export const HAMILTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-698.0,111.8),
       quiet:[{x:-725,z:42,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-724.6,41.7)},when:{actor:'cyclist',at:p(-734.1,22.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-724.6,41.7)},when:{actor:'cyclist',at:p(-734.1,22.9)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-724.6,41.7)},when:{actor:'cyclist',at:p(-712.3,74.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

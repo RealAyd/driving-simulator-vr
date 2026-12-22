@@ -68,7 +68,12 @@
    "at": 77,
    "from": "Century Court",
    "to": "Riverside Way",
-   "leaving": true
+   "leaving": true,
+   "view": {
+    "yaw": -45,
+    "pitch": 36,
+    "shift": 2
+   }
   },
   {
    "type": "roundabout",
@@ -89,7 +94,12 @@
      190.7,
      42.8
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "roundabout",
@@ -116,7 +126,12 @@
      -392
     ]
    ],
-   "run": 330
+   "run": 330,
+   "view": {
+    "yaw": -65,
+    "pitch": 40,
+    "shift": 6
+   }
   },
   {
    "type": "sideped",
@@ -135,7 +150,11 @@
   },
   {
    "type": "moveoff",
-   "id": "riverside-move-off"
+   "id": "riverside-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "ped",

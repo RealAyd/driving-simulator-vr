@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(385.2,-291.0)},when:{actor:'sovereign-roundabout-car',at:p(401.1,-272.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(385.2,-291.0)},when:{actor:'sovereign-roundabout-car',at:p(401.1,-272.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'royal-parade-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(276.4,-11.3)},when:{actor:'royal-parade-zebra-pedestrian',at:p(246.0,29.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'royal-parade-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(276.4,-11.3)},when:{actor:'royal-parade-zebra-pedestrian',at:p(246.0,29.1)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Royal Parade, the crossing just ahead.'}},
   'seaside-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-599.2,409.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Beamsley Road. They are red.'}},
   'seaside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-424.6,-11.2)},lights:'red',when:{actor:'seaside-crossing-pedestrian',at:p(-408.1,-51.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Seaside, the crossing just ahead.'}},
-  'seaside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-2.3,-614.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'seaside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-2.3,-614.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -250,7 +250,7 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-20.8,242.9),
       quiet:[{x:45,z:208,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(45.4,207.9)},when:{actor:'cyclist',at:p(62.5,195.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(45.4,207.9)},when:{actor:'cyclist',at:p(62.5,195.5)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(45.4,207.9)},when:{actor:'cyclist',at:p(15.2,225.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -485,7 +485,7 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(211.7,-463.1),
       quiet:[{x:182,z:-486,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(143.1,-516.6)},when:{actor:'lottbridge-pedestrian',at:p(183.5,-487.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(152.5,-509.2)},when:{actor:'lottbridge-pedestrian',at:p(183.5,-487.1)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Lottbridge Drove.'},
         held:{pause:{kind:'stop',at:p(169.9,-495.6)},when:{actor:'lottbridge-pedestrian',at:p(179.2,-481.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

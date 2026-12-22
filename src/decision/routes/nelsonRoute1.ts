@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'netherfield-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(37.6,-96.3)},when:{actor:'netherfield-left-car',at:p(56.6,-117.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'netherfield-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(37.6,-96.3)},when:{actor:'netherfield-left-car',at:p(56.6,-117.6)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of Brunswick Street, at the edge of Netherfield Road.'}},
-  'lomeshaye-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-288.0,175.5)},when:{actor:'lomeshaye-mini-car',at:p(-315.4,163.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'lomeshaye-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-288.0,175.5)},when:{actor:'lomeshaye-mini-car',at:p(-315.4,163.7)},frame:{yaw:-35,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'manchester-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-467.0,62.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Lomeshaye Road. They are red.'}},
@@ -251,7 +251,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-718.3,59.9),
       quiet:[{x:-700,z:92,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-675.0,135.3)},when:{actor:'hargreaves-pedestrian',at:p(-702.0,93.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-681.3,125.1)},when:{actor:'hargreaves-pedestrian',at:p(-702.0,93.2)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Hargreaves Street.'},
         held:{pause:{kind:'stop',at:p(-692.1,105.9)},when:{actor:'hargreaves-pedestrian',at:p(-695.9,89.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -478,7 +478,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(172.4,-13.4),
       quiet:[{x:80,z:-43,radius:42},{x:146,z:12,radius:45}],
       place:{
-        check:{pause:{kind:'stop',at:p(79.5,-42.6)},when:{actor:'cyclist',at:p(67.1,-59.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(79.5,-42.6)},when:{actor:'cyclist',at:p(67.1,-59.7)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(79.5,-42.6)},when:{actor:'cyclist',at:p(96.8,-12.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

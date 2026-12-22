@@ -100,7 +100,12 @@
      50,
      -609
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "lights",
@@ -120,7 +125,11 @@
   },
   {
    "type": "moveoff",
-   "id": "bristol-move-off"
+   "id": "bristol-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "crossing",
@@ -174,7 +183,12 @@
      -508,
      22
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -5,
+    "pitch": 44,
+    "shift": 4
+   }
   },
   {
    "type": "mini",
@@ -260,7 +274,12 @@
      24
     ]
    ],
-   "quietUntilS": 1640
+   "quietUntilS": 1640,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "ped",
@@ -325,7 +344,12 @@
      22
     ]
    ],
-   "quietUntilS": 2050
+   "quietUntilS": 2050,
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": -10
+   }
   },
   {
    "type": "lights",

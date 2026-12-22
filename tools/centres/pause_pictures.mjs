@@ -62,9 +62,10 @@ async function route(id){
       if(!await until(async()=>{const d=await app('decision()');return d?.state==='paused'&&d.at?.challenge===c.id&&d.at?.stage===st.id},150)){report.push({key,verdict:'fault',why:'the pause never came'});break}
       const when=c.place[st.id].when,actor=when&&r.actors.find(a=>a.id===when.actor),frame=c.place[st.id].frame;
       // (The lane and signal are asked first, from above, on some: that picture is the approach's, not the road user's.)
-      await app(`decisionFrame(${JSON.stringify(frame)})`);await page.waitForTimeout(300);await still();
+      if(st.safe!=='go'){await app(`decisionFrame(${JSON.stringify(frame)})`);await page.waitForTimeout(300);await still()}
       await page.screenshot({path:path.join(dir,`${c.id}-${st.id}.png`)});
-      if(actor){
+      // (Where the answer is to go, the road user has gone by: not seeing it is right.)
+      if(actor&&st.safe!=='go'){
         const kind=actor.kind??'car',marker=await page.evaluate(()=>{const e=document.getElementById('gap-label');return !!e&&!e.hidden});
         const panel=await page.evaluate(()=>{const e=document.getElementById('decision-panel');if(!e||e.hidden)return null;const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height}});
         const first=await see(actor.id,kind,panel),looks=[];

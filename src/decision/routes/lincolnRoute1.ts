@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'sadler-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-342.6,-140.2)},when:{actor:'sadler-right-car',at:p(-308.9,-134.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sadler-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-342.6,-140.2)},when:{actor:'sadler-right-car',at:p(-308.9,-134.9)},frame:{yaw:-50,pitch:40,shift:2},
     state:'At the end of Earlsfield Close, at the edge of Sadler Road.'}},
-  'doddington-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(187.9,-226.1)},when:{actor:'doddington-right-car',at:p(234.0,-215.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'doddington-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(187.9,-226.1)},when:{actor:'doddington-right-car',at:p(234.0,-215.1)},frame:{yaw:-45,pitch:40,shift:2},
     state:'At the end of Sadler Road, at the edge of Doddington Road.'}},
   'whisby-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(781.9,5.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Doddington Road. They are red.'}},
-  'whisby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(482.3,199.5)},lights:'red',when:{actor:'whisby-crossing-pedestrian',at:p(437.6,207.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'whisby-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(482.3,199.5)},lights:'red',when:{actor:'whisby-crossing-pedestrian',at:p(437.6,207.7)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Whisby Road, the crossing just ahead.'}},
-  'kingsley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-452.4,290.9)},when:{actor:'kingsley-roundabout-car',at:p(-467.5,272.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kingsley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-452.4,290.9)},when:{actor:'kingsley-roundabout-car',at:p(-467.5,272.2)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -376,7 +376,7 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-22.0,242.7),
       quiet:[{x:53,z:237,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(52.7,236.7)},when:{actor:'cyclist',at:p(73.5,233.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(52.7,236.7)},when:{actor:'cyclist',at:p(73.5,233.2)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(52.7,236.7)},when:{actor:'cyclist',at:p(18.0,239.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -488,7 +488,7 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-548.8,41.5),
       quiet:[{x:-532,z:74,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-510.5,119.5)},when:{actor:'kingsley-pedestrian',at:p(-533.4,75.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-515.3,108.6)},when:{actor:'kingsley-pedestrian',at:p(-533.4,75.1)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Kingsley Road.'},
         held:{pause:{kind:'stop',at:p(-524.5,88.6)},when:{actor:'kingsley-pedestrian',at:p(-527.1,71.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

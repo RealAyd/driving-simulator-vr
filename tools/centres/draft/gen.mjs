@@ -118,7 +118,7 @@ for(const c of spec.challenges){
   }else if(c.type==='ped'){
     const X=P(c.at),L={x:X.dz,z:-X.dx},off=[-5.2,-1.7,1.8,5.3,8.8].map(o=>c.side==='right'?3.6-o:o),pp=off.map(o=>({x:X.x-L.x*o,z:X.z-L.z*o}));
     const id=`${c.id}`,colour=PEDS[pedN++%PEDS.length];actors.push({id,name:'pedestrian',colour,speed:1.3,kind:'pedestrian',path:pp,doc:`Across ${c.road} from the ${c.side==='right'?'far':'near'} footway.`});
-    const approachS=c.at-50,heldS=c.at-16,I=c.I??c.at-62,end=c.end??c.at+37;c.I=I;
+    const approachS=c.at-(c.see??38),heldS=c.at-16,I=c.I??c.at-62,end=c.end??c.at+37;c.I=I;
     {const near=kerb.filter(k=>pp.some((q,i)=>i>0&&polyDist([pp[i-1],q],k)<k.halfWidth+1.2));if(near.length)W(`${c.id}: the pedestrian's path passes ${near.length} parked car(s)`)}
     head=`      title:'Pedestrian stepping out',\n      where:'${st(`${c.road}, someone stepping out`)}',\n      instruction:'Follow the road ahead, please.',\n      instructAt:${pt(P(I))},\n      starts:[{actor:'${id}',at:${pt(P(I))},delay:0}],\n      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(X.x)},z:${Math.round(X.z)},radius:26}],\n`+
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},when:{actor:'${id}',at:${pt(pp[1])}},${frame(0,28)},\n          state:'${st(`On ${c.road}.`)}'}`,
@@ -233,6 +233,9 @@ for(const c of spec.challenges){
     console.log(`  centre ${Math.round(sM)} line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)}`);
   }else{W(`${c.id}: unknown type ${c.type}`);continue}
   if(c.quietMore&&c.type!=='lights'&&c.type!=='moveoff')head=head.replace(/(      quiet:\[.*)\],\n/,(m,g)=>`${g}${c.quietMore.map(([x,z,r])=>`,{x:${x},z:${z},radius:${r}}`).join('')}],\n`);
+  // (`view`: the camera of the pause it waits at, where the usual one does not show the road user: fit_frames.mjs.)
+  if(c.view){const f=`frame:{yaw:${c.view.yaw},pitch:${c.view.pitch}${c.view.shift?`,shift:${c.view.shift}`:''}}`,set=t=>t.replace(/frame:\{[^}]*\}/,f);
+    if(before.at(-1)?.startsWith(`  '${c.id}':`))before.push(set(before.pop()));else head=set(head)}
   // (A narrow stretch just past it, with no room to meet traffic: kept clear until the car is through.)
   if(c.quietUntilS&&c.type!=='moveoff')head=head.replace(/(\n      quiet:\[)/,`\n      quietUntil:${pt(P(c.quietUntilS))},$1`);
   chall.push(`    {\n      id:'${c.id}',\n${head}\n${body}\n    }`);

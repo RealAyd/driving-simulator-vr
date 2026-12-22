@@ -94,7 +94,12 @@
    "to": "Netherfield Road",
    "leaving": true,
    "run": 150,
-   "end": 300
+   "end": 300,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "mini",
@@ -105,7 +110,12 @@
    "road": "Hibson Road",
    "to": "Lomeshaye Road",
    "name": "the Lomeshaye Road mini-roundabout",
-   "run": 35
+   "run": 35,
+   "view": {
+    "yaw": -35,
+    "pitch": 40,
+    "shift": -4
+   }
   },
   {
    "type": "lights",
@@ -126,7 +136,12 @@
    "id": "hargreaves-pedestrian",
    "at": 1302,
    "I": 1240,
-   "road": "Hargreaves Street"
+   "road": "Hargreaves Street",
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
   },
   {
    "type": "lights",
@@ -170,7 +185,11 @@
      45
     ]
    ],
-   "quietUntilS": 2645
+   "quietUntilS": 2645,
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   }
  ]
 }

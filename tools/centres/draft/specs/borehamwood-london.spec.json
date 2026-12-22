@@ -79,7 +79,12 @@
      -240
     ]
    ],
-   "run": 230
+   "run": 230,
+   "view": {
+    "yaw": -65,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "roundabout",
@@ -101,7 +106,12 @@
      -62,
      -220
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "pullup",
@@ -120,7 +130,11 @@
      110,
      22
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "roundabout",
@@ -145,7 +159,12 @@
      -200,
      175
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "roundabout",
@@ -167,7 +186,12 @@
      135,
      345
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "sideped",
@@ -180,7 +204,12 @@
    "look": [
     35,
     25
-   ]
+   ],
+   "view": {
+    "yaw": 35,
+    "pitch": 28,
+    "shift": 2
+   }
   }
  ],
  "shifts": []

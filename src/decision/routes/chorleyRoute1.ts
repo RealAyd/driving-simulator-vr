@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'eaves-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-29.5,10.5)},when:{actor:'eaves-right-car',at:p(-33.9,-22.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'eaves-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-29.5,10.5)},when:{actor:'eaves-right-car',at:p(-33.9,-22.9)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of Rossall Road, at the edge of Eaves Lane.'}},
-  'harpers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-12.8,-446.3)},when:{actor:'harpers-roundabout-car',at:p(-2.6,-469.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'harpers-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-12.8,-446.3)},when:{actor:'harpers-roundabout-car',at:p(-2.6,-469.5)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'harpers-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-462.7,-408.3)},when:{actor:'harpers-zebra-pedestrian',at:p(-513.3,-403.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'harpers-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-462.7,-408.3)},when:{actor:'harpers-zebra-pedestrian',at:p(-513.3,-403.0)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Harpers Lane, the crossing just ahead.'}},
-  'clifford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-670.0,210.1)},lights:'red',when:{actor:'clifford-crossing-pedestrian',at:p(-647.7,251.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'clifford-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-670.0,210.1)},lights:'red',when:{actor:'clifford-crossing-pedestrian',at:p(-647.7,251.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:4},
     state:'On Clifford Street, the crossing just ahead.'}},
-  'lyons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-504.5,755.9)},when:{actor:'lyons-roundabout-car',at:p(-519.9,772.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'lyons-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-504.5,755.9)},when:{actor:'lyons-roundabout-car',at:p(-519.9,772.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
   'rossall-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-40.1,29.7)},when:{actor:'rossall-right-car',at:p(-34.0,-21.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Rossall Road.'}}
@@ -443,7 +443,7 @@ export const CHORLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-129.5,640.6),
       quiet:[{x:-201,z:662,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-201.3,662.4)},when:{actor:'cyclist',at:p(-220.6,670.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-201.3,662.4)},when:{actor:'cyclist',at:p(-220.6,670.6)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-201.3,662.4)},when:{actor:'cyclist',at:p(-167.8,652.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

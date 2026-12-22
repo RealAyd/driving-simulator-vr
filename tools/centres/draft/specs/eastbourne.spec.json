@@ -84,13 +84,23 @@
      250,
      -440
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "zebra",
    "id": "royal-parade-zebra",
    "at": 760,
-   "road": "Royal Parade"
+   "road": "Royal Parade",
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 6
+   }
   },
   {
    "type": "pullup",
@@ -101,7 +111,11 @@
   },
   {
    "type": "moveoff",
-   "id": "royal-parade-move-off"
+   "id": "royal-parade-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "lights",
@@ -134,14 +148,24 @@
      -100,
      -695
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "ped",
    "id": "lottbridge-pedestrian",
    "at": 3330,
    "I": 3268,
-   "road": "Lottbridge Drove"
+   "road": "Lottbridge Drove",
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
   }
  ]
 }

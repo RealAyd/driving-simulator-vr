@@ -76,7 +76,12 @@
     ]
    ],
    "lead": 122,
-   "run": 85
+   "run": 85,
+   "view": {
+    "yaw": -50,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "lights",
@@ -96,7 +101,11 @@
   },
   {
    "type": "moveoff",
-   "id": "loose-move-off"
+   "id": "loose-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "ped",
@@ -127,7 +136,12 @@
    "id": "armstrong-zebra",
    "I": 2003,
    "at": 2089,
-   "road": "Armstrong Road"
+   "road": "Armstrong Road",
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 6
+   }
   }
  ],
  "shifts": [],

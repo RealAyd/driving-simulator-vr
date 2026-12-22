@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'stirling-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(234.0,-19.3)},when:{actor:'stirling-left-car',at:p(232.9,9.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stirling-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(234.0,-19.3)},when:{actor:'stirling-left-car',at:p(232.9,9.7)},frame:{yaw:-65,pitch:40,shift:4},
     state:'At the end of Stirling Court, at the edge of Stirling Way.'}},
-  'balmoral-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(19.4,-205.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'balmoral-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(19.4,-205.7)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'furzehill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-344.4,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-360.9,228.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'furzehill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-344.4,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-360.9,228.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'stirling-corner':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(45.5,406.2)},when:{actor:'stirling-corner-car',at:p(45.1,426.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stirling-corner':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(45.5,406.2)},when:{actor:'stirling-corner-car',at:p(45.1,426.3)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'stirling-court-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(237.5,-8.5)},when:{actor:'stirling-court-left-pedestrian',at:p(226.5,-20.6)},panel:'right',frame:{yaw:35,pitch:25},
+  'stirling-court-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(237.5,-8.5)},when:{actor:'stirling-court-left-pedestrian',at:p(226.5,-20.6)},panel:'right',frame:{yaw:35,pitch:28,shift:2},
     state:'Waiting to turn left into Stirling Court.'}}
 };
 
@@ -251,7 +251,7 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       quietUntil:p(-387.7,128.6),
       quiet:[{x:-187,z:-7,radius:42},{x:-402,z:110,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(-187.1,-7.4)},when:{actor:'cyclist',at:p(-169.2,-18.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-187.1,-7.4)},when:{actor:'cyclist',at:p(-169.2,-18.5)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-187.1,-7.4)},when:{actor:'cyclist',at:p(-218.3,8.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

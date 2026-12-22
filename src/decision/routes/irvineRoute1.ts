@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'century-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(175.5,411.2)},when:{actor:'century-right-car',at:p(224.9,429.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'century-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(175.5,411.2)},when:{actor:'century-right-car',at:p(224.9,429.8)},frame:{yaw:-45,pitch:36,shift:2},
     state:'At the end of Century Court, at the edge of Riverside Way.'}},
-  'greenwood-south':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(229.1,127.3)},when:{actor:'greenwood-south-car',at:p(251.9,119.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'greenwood-south':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(229.1,127.3)},when:{actor:'greenwood-south-car',at:p(251.9,119.2)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'newmoor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-7.1,-286.8)},when:{actor:'newmoor-left-car',at:p(16.2,-291.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'newmoor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-7.1,-286.8)},when:{actor:'newmoor-left-car',at:p(16.2,-291.2)},frame:{yaw:-65,pitch:40,shift:6},
     state:'At the give way line of the roundabout.'}},
   'riverside-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-229.0,-367.6)},when:{actor:'riverside-left-pedestrian',at:p(-243.6,-360.7)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Riverside Way.'}},
@@ -379,7 +379,7 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-348.3,49.4),
       quiet:[{x:-334,z:-23,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-333.7,-23.0)},when:{actor:'cyclist',at:p(-325.6,-42.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-333.7,-23.0)},when:{actor:'cyclist',at:p(-325.6,-42.3)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-333.7,-23.0)},when:{actor:'cyclist',at:p(-345.7,9.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -429,7 +429,7 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-175.0,319.4),
       quiet:[{x:-210,z:308,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-254.0,284.8)},when:{actor:'riverside-pedestrian',at:p(-209.5,306.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-244.3,291.9)},when:{actor:'riverside-pedestrian',at:p(-209.5,306.2)},frame:{yaw:0,pitch:28},
           state:'On Riverside Way.'},
         held:{pause:{kind:'stop',at:p(-225.0,302.3)},when:{actor:'riverside-pedestrian',at:p(-211.7,312.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

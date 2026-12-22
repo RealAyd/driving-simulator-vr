@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'armstrong-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(43.6,333.8)},when:{actor:'armstrong-right-car',at:p(77.9,324.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'armstrong-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(43.6,333.8)},when:{actor:'armstrong-right-car',at:p(77.9,324.5)},frame:{yaw:-50,pitch:40,shift:2},
     state:'At the end of Enterprise Road, at the edge of Armstrong Road.'}},
   'loose-lights-left':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(270.6,271.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Armstrong Road. They are red.'}},
   'armstrong-lights-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(294.3,226.8)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Loose Road. They are red.'}},
-  'armstrong-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(206.3,291.3)},when:{actor:'armstrong-zebra-pedestrian',at:p(160.1,313.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'armstrong-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(206.3,291.3)},when:{actor:'armstrong-zebra-pedestrian',at:p(160.1,313.7)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Armstrong Road, the crossing just ahead.'}}
 };
 
@@ -245,7 +245,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(195.8,-58.1),
       quiet:[{x:225,z:11,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(224.7,10.9)},when:{actor:'cyclist',at:p(231.6,30.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(224.7,10.9)},when:{actor:'cyclist',at:p(231.6,30.6)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(224.7,10.9)},when:{actor:'cyclist',at:p(213.5,-21.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -295,7 +295,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-81.0,-183.7),
       quiet:[{x:-81,z:-147,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-61.9,-101.8)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.7)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-69.0,-111.5)},when:{actor:'sheals-pedestrian',at:p(-82.8,-146.7)},frame:{yaw:0,pitch:28},
           state:'On Postley Road.'},
         held:{pause:{kind:'stop',at:p(-79.2,-130.9)},when:{actor:'sheals-pedestrian',at:p(-75.8,-146.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -343,7 +343,7 @@ export const MAIDSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(145.4,-260.9),
       quiet:[{x:120,z:-276,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(72.7,-261.8)},when:{actor:'tovil-pedestrian',at:p(120.6,-271.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(83.4,-267.2)},when:{actor:'tovil-pedestrian',at:p(120.6,-271.2)},frame:{yaw:0,pitch:28},
           state:'On Old Tovil Road.'},
         held:{pause:{kind:'stop',at:p(104.3,-273.9)},when:{actor:'tovil-pedestrian',at:p(120.0,-278.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

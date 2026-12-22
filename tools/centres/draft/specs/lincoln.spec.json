@@ -72,7 +72,12 @@
    "at": 106,
    "from": "Earlsfield Close",
    "to": "Sadler Road",
-   "leaving": true
+   "leaving": true,
+   "view": {
+    "yaw": -50,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "emerge",
@@ -82,7 +87,12 @@
    "at": 920,
    "from": "Sadler Road",
    "to": "Doddington Road",
-   "speed": 13
+   "speed": 13,
+   "view": {
+    "yaw": -45,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "lights",
@@ -112,7 +122,12 @@
    "id": "whisby-crossing",
    "at": 2083,
    "I": 1990,
-   "road": "Whisby Road"
+   "road": "Whisby Road",
+   "view": {
+    "yaw": -5,
+    "pitch": 44,
+    "shift": 4
+   }
   },
   {
    "type": "pullup",
@@ -123,7 +138,11 @@
   },
   {
    "type": "moveoff",
-   "id": "whisby-move-off"
+   "id": "whisby-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "roundabout",
@@ -148,14 +167,24 @@
      268,
      22
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "ped",
    "id": "kingsley-pedestrian",
    "at": 3292,
    "I": 3230,
-   "road": "Kingsley Road"
+   "road": "Kingsley Road",
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
   }
  ]
 }
