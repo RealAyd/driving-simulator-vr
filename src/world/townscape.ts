@@ -283,6 +283,13 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     }
   }
   if(location.streetParking>0)parkAtKerbs(location,out);
+  // (Taken away after the rest are placed, so those stand where they always have.)
+  const clear=location.kerbClear;
+  if(clear?.length){
+    const inWay=(p:Vec2)=>clear.some(c=>Math.hypot(c.x-p.x,c.z-p.z)<.5);
+    out.cars=out.cars.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c)));
+    out.colliders=out.colliders.filter(c=>!(c.id.startsWith('kerb-car')&&inWay(c.position)));
+  }
   return out;
 }
 

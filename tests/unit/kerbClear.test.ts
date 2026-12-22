@@ -1,0 +1,55 @@
+import {describe,expect,it} from 'vitest';
+import {decisionPath} from '../../src/decision/plan';
+import {DECISION_ROUTES} from '../../src/decision/routes';
+import kept from '../../src/decision/kerbClear.json';
+import type {DecisionRoute} from '../../src/decision/route';
+import type {KerbFootprint} from '../../src/world/townscape';
+import {loadScene,segDistance} from './decisionDrive';
+
+type P={x:number;z:number};
+const env=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env??{};
+const wanted=env['KERB']?.split(',').map(s=>s.trim());
+const routes=DECISION_ROUTES.filter(r=>wanted&&(wanted.includes('all')||wanted.includes(r.id)));
+/** Room the learner's car needs either side of its planned way (it cuts a little inside it), and a road user of its path. */
+const LEARNER=1.35,USER=1.1;
+
+/** The parked cars standing in the way of a line: as the drive checks measure it (to the car's middle), or its box within `room`. */
+function inWay(kerb:readonly KerbFootprint[],line:readonly P[],room:number):KerbFootprint[]{
+  return kerb.filter(k=>{
+    const fx=Math.sin(k.heading),fz=-Math.cos(k.heading);
+    const spine=[-1,-.5,0,.5,1].map(t=>({x:k.x+fx*t*(k.halfLength-k.halfWidth),z:k.z+fz*t*(k.halfLength-k.halfWidth)}));
+    return line.some((p,i)=>{
+      if(!i)return false;
+      const a=line[i-1]!;
+      if(Math.min(Math.hypot(a.x-k.x,a.z-k.z),Math.hypot(p.x-k.x,p.z-k.z))>12+Math.hypot(a.x-p.x,a.z-p.z))return false;
+      return segDistance(a,p,k)<k.halfWidth+1.2||spine.some(q=>segDistance(a,p,q)<k.halfWidth+room);
+    });
+  });
+}
+async function standing(route:DecisionRoute):Promise<{taken:P[];of:number}>{
+  const {place,kerb,furniture}=await loadScene(route,false);
+  let left=kerb;const taken:P[]=[];
+  // (Planned again without those taken away: the way passes parked cars wide, so it changes a little.)
+  for(let n=0;n<8;n++){
+    const path=decisionPath(place,route,[...left,...furniture])!;
+    const gone=new Set([...inWay(left,path,LEARNER),...route.actors.flatMap(a=>inWay(left,a.path,a.kind==='pedestrian'?.4:USER))]);
+    if(!gone.size)break;
+    taken.push(...[...gone].map(k=>({x:k.x,z:k.z})));left=left.filter(k=>!gone.has(k));
+  }
+  return {taken,of:kerb.length};
+}
+
+describe('parked cars taken out of the way of decision routes',()=>{
+  it('names scenes the routes use, each place once',()=>{
+    const scenes=new Set(DECISION_ROUTES.map(r=>r.scene));
+    for(const [scene,at] of Object.entries(kept as unknown as Record<string,[number,number][]>)){
+      expect(scenes.has(scene),scene).toBe(true);
+      expect(new Set(at.map(String)).size,scene).toBe(at.length);
+    }
+  });
+  for(const route of routes)it(`${route.id}: those in the way`,async()=>{
+    const {taken,of}=await standing(route);
+    const {appendFileSync}=await import(/* @vite-ignore */ 'node:fs' as string);
+    appendFileSync(env['OUT']??'kerbClear.jsonl',JSON.stringify({route:route.id,scene:route.scene,of,at:taken.map(p=>[+p.x.toFixed(1),+p.z.toFixed(1)])})+'\n');
+  },300_000);
+});
