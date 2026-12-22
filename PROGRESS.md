@@ -105,18 +105,18 @@ Regression round (other routes, 3 at a time):
 | hendon-london-1 | 4 ⎯⎯⎯⎯⎯⎯⎯ |
 | hendon-london-2 | 1 ⎯⎯⎯⎯⎯⎯⎯ |
 | tolworth-london-1 | 6 passed of 6 |
-| durham-3 | running |
-| gillingham-3 | running |
-| belvedere-london-3 | running |
-| tilbury-1 | queued |
-| stafford-2 | queued |
-| bodmin-1 | queued |
-| colchester-2 | queued |
-| glasgow-baillieston-1 | queued |
-| worksop-1 | queued |
-| chadderton-2 | queued |
-| salisbury-1 | queued |
-| sheffield-middlewood-road-1 | queued |
+| durham-3 | 1 ⎯⎯⎯⎯⎯⎯⎯ |
+| gillingham-3 | 1 ⎯⎯⎯⎯⎯⎯⎯ |
+| belvedere-london-3 | 1 ⎯⎯⎯⎯⎯⎯⎯ |
+| tilbury-1 | 6 passed of 6 |
+| stafford-2 | 1 ⎯⎯⎯⎯⎯⎯⎯ |
+| bodmin-1 | 3 ⎯⎯⎯⎯⎯⎯⎯ |
+| colchester-2 | 2 ⎯⎯⎯⎯⎯⎯⎯ |
+| glasgow-baillieston-1 | 6 passed of 6 |
+| worksop-1 | running |
+| chadderton-2 | 4 ⎯⎯⎯⎯⎯⎯⎯ |
+| salisbury-1 | running |
+| sheffield-middlewood-road-1 | running |
 | morden-london-1 | queued |
 | bristol-avonmouth-2 | queued |
 | cardiff-llanishen-1 | queued |
