@@ -112,6 +112,12 @@ const ACCEL=1.6,BRAKE=4.5,GAP=7;
 const IDM={a:ACCEL,b:2.2,T:1.4,s0:2.5};
 /** A gap in the main road's traffic taken out of a side road or across the oncoming lane (seconds). */
 const SAFE_GAP=4;
+/** Holding back for the learner's car due through the end of its road (learnerWay): looked for from this far short of
+ * it (metres: far enough to stop from its speed, braking steadily), the car's way within this far of the turn or
+ * the junction's middle (metres), and stopped this far short of a turn off the road (as one turning right waits). */
+const DUE_AHEAD=45,DUE_NEAR=4.5,DUE_TURN=1.5;
+/** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side). */
+const CAREFUL_BY=.3;
 const SPLIT_EASE=25;
 /** Traffic comes into and leaves a mini-roundabout this far out from its middle (of its radius). */
 const MINI_EDGE=.75;
@@ -204,6 +210,9 @@ export interface TrafficOptions{
   careful?:boolean;
   /** Roads kept to the learner (ids): a decision test's start road, the test centre's own. */
   offLimits?:ReadonlySet<string>;
+  /** Where the learner's car is about to drive (a decision test, the car driven along its planned way): points along
+   * it from the car on, a few metres apart. Traffic holds back from a turn or a junction the car is due through. */
+  learnerWay?:()=>ReadonlyArray<Vec2>;
   /** Other road users on the roads (a scenario's own): followed, or waited for when across the way, as traffic is. */
   others?:()=>ReadonlyArray<{id:string;pose:Pose;speed:number;halfLength:number;halfWidth?:number;
     /** Where it is about to drive (its path ahead): kept out of, as its body is. */
@@ -952,7 +961,10 @@ export class Traffic implements SimModule{
       // Coming the other way (moving, or waiting out in the road): parked cars on this side are passed after it.
       // Counted 15 m nearer than it is: a learner can be slow through a narrow gap, so traffic waits in good time.
       // (Not a learner getting nowhere, waiting for traffic to come by.)
-      if(this.learnerIdle<5&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&learnerAlong<60&&Math.abs(learnerLeft)<4)oncoming.push({along:learnerAlong-15});
+      // (Careful: on a bend too, where it is on this road but off the straight line ahead: measured across the road where
+      // it is. Missed there, this car pulled out round a parked car into its lane: Worksop 2, Lady Walk.)
+      const learnerOnRoad=!!this.options.careful&&!!d.leg.road&&Math.abs(learnerAcross)<roadHalfWidth(d.leg.road)+.5;
+      if(this.learnerIdle<5&&Math.cos(learner.pose.heading-car.pose.heading)<-.5&&learnerAlong>0&&learnerAlong<60&&(Math.abs(learnerLeft)<4||learnerOnRoad))oncoming.push({along:learnerAlong-15});
       // A scenario's own road user on wheels coming this way, or about to (its way ahead round a corner into this
       // road): parked cars on this side are passed after it too. It keeps to its path and gives way to no one but the
       // learner, so this car must not be out in its lane when it comes: Brentwood 2, Mascalls Gardens.
@@ -994,7 +1006,9 @@ export class Traffic implements SimModule{
       // The learner standing (or edging to and fro, getting nowhere) beside its way on the right, facing it, with room
       // to get by on this side (as `roomBy` reckons it when letting the learner by): crept past at a walking pace, not
       // stopped short of (each waiting for the other).
-      const spareBy=this.learnerIdle>12?0:.03;
+      // (Careful: with CAREFUL_BY to spare, however long it has stood: edging by with a hand's width, it went past the car
+      // 0.17 m off as the car backed to make room: Worksop 2, Kingfisher Walk.)
+      const spareBy=this.options.careful?CAREFUL_BY:this.learnerIdle>12?0:.03;
       const byOnLeft=d.leg.road!==null&&(Math.abs(learner.speed)<.5||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&
         learnerAlong>0&&learnerAlong<30&&learnerLeft<0&&d.lat-learnerAcross>=car.halfWidth+.9+spareBy;
       if(d.creep){/* edging by: the learner is not in its way */}
@@ -1093,7 +1107,7 @@ export class Traffic implements SimModule{
         // routes are checked against their traffic as it was.)
         const learnerBox={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
         const creepPast=(Math.abs(learner.speed)<.3||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&(!boxesOverlap(
-          {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},learnerBox)
+          {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.options.careful?CAREFUL_BY:this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},learnerBox)
           ||!this.options.careful&&along<0&&side>car.halfWidth&&car.speed<1);
         if(turning?learnerOnWay<car.halfLength+2.5:along>-1&&along<car.halfLength+3.2&&side<car.halfWidth+1.25){
           if(creepPast||d.creep){target=Math.min(target,1.5);why='learner (creeping past)'}
@@ -1204,6 +1218,25 @@ export class Traffic implements SimModule{
           if(toEdge<8&&!(ring&&toEdge<-.5)){target=Math.min(target,Math.max(0,(toEdge-.5)*.6));if(toEdge<2)why='junction busy'}
         }
         else if(busy&&remaining<7&&!mouth&&!d.waved){target=0;why='junction busy'}
+      }
+      // The learner's car, driven along its planned way, due through the end of this road (learnerWay): this car holds
+      // back until it has gone. Turning off the road, it waits at the turn, in its lane (it swings round in the middle of
+      // the road there, across the lane the car comes down: Brentwood 2, London Road; Brentwood 4, Warley Gap, where the
+      // car was on the next stretch of road as mapped, so not seen coming). At a junction without lines, its nose short
+      // of the roads that meet there, braking in good time (it took the junction for the car's only from 10 m off, and
+      // stopped in the middle of it: Chadderton 1, the Lees Street crossroads). Not once into the junction: it goes on
+      // out of it. (Ways out with lines, and roundabouts, have their own rules above.)
+      if(this.options.learnerWay&&d.leg.road&&remaining<DUE_AHEAD&&!wavedOn&&!d.waved){
+        const node=d.leg.endNode>=0?this.nodes[d.leg.endNode]!:null;
+        const lined=!d.leg.exit&&this.mouths.has(`${d.leg.road.id}|${d.leg.dir>0?1:0}`);
+        if(!lined&&!node?.junction&&(d.leg.exit||node)){
+          const back=d.leg.exit?DUE_TURN:car.halfLength+1+Math.max(0,...this.ends[d.leg.endNode]!.filter(e=>e.road!==d.leg.road).map(e=>roadHalfWidth(e.road)));
+          const toHold=remaining-back;
+          if(toHold>-.5&&this.learnerDue(d.leg.points.at(-1)!,car.pose,learner)<SAFE_GAP){
+            target=Math.min(target,Math.sqrt(2*2.5*Math.max(0,toHold)));
+            if(toHold<2)why='junction busy';
+          }
+        }
       }
       // A dead end (a cul-de-sac, or the edge of the area): stop short of it, pulled in and parked, and go only once the
       // learner cannot see (below).
@@ -1686,6 +1719,26 @@ export class Traffic implements SimModule{
   }
 
   /** Oncoming traffic (or the learner) that makes turning right off the main road unsafe now. */
+  /**
+   * How soon the learner's car, driven along its planned way (options.learnerWay), is at a point (seconds, at its speed
+   * now; within DUE_NEAR of it). Infinity: its way does not come there, it is standing, or the car asking (`from`) is
+   * itself ahead of it on that way, going its way: that one leads it there, and is followed.
+   */
+  private learnerDue(point:Vec2,from:Pose,learner:{pose:Pose;speed:number}):number{
+    const way=this.options.learnerWay?.()??[],speed=Math.abs(learner.speed);
+    if(speed<.5)return Infinity;
+    let s=0;
+    for(let i=0;i<way.length;i++){
+      const p=way[i]!,q=way[i-1];
+      if(q){
+        const l=Math.hypot(p.x-q.x,p.z-q.z);s+=l;
+        if(Math.hypot(p.x-from.position.x,p.z-from.position.z)<2.5&&(p.x-q.x)*Math.sin(from.heading)-(p.z-q.z)*Math.cos(from.heading)>.5*l)return Infinity;
+      }
+      if(Math.hypot(p.x-point.x,p.z-point.z)<DUE_NEAR)return s/speed;
+    }
+    return Infinity;
+  }
+
   private oncomingComing(d:Driver,learner:{pose:Pose;speed:number}):boolean{
     const point=d.leg.points.at(-1)!,road=d.leg.road;
     const coming=(p:Vec2,heading:number,speed:number,halfLength:number)=>{
@@ -1702,6 +1755,9 @@ export class Traffic implements SimModule{
       const op=o.pose.position;
       if(road&&Math.cos(o.pose.heading-d.car.pose.heading)<-.5&&sampleRoad(road,op.x,op.z).distance<roadHalfWidth(road)+1&&coming(op,o.pose.heading,o.speed,o.halfLength))return true;
     }
+    // (The learner's car driven along its planned way: wherever that comes to the turn from, on this road as mapped or
+    // the next stretch of it.)
+    if(this.learnerDue(point,d.car.pose,learner)<SAFE_GAP)return true;
     const lp=learner.pose.position,facing=Math.cos(learner.pose.heading-d.car.pose.heading)<-.5;
     return !!road&&facing&&sampleRoad(road,lp.x,lp.z).distance<roadHalfWidth(road)+1&&coming(lp,learner.pose.heading,Math.abs(learner.speed),2.15);
   }

@@ -148,6 +148,9 @@ const RETIRE_AFTER=25;
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
 const RETURN_CLEAR=90;
+/** The car's planned way given to background traffic (plannedWay): this far ahead (metres: about five seconds at
+ * cruising speed), in steps of this many metres. */
+const WAY_AHEAD=60,WAY_STEP=3;
 /** Skip ahead (the learner's choice, on a long way between challenges): offered with more than SKIP_MIN path metres
  * to go to where the car would be put, SKIP_LEAD before the next challenge comes in hand (or the end of the route). */
 const SKIP_MIN=80,SKIP_LEAD=30,SKIP_END=70;
@@ -810,6 +813,22 @@ export class DecisionRunner{
   }
   private next:ReadonlyArray<{x:number;z:number;radius:number}>=[];
   private nextAt:{x:number;z:number}|null=null;
+
+  /** Where the car is about to drive: its planned way from where it is, WAY_STEP metres apart, WAY_AHEAD metres on.
+   * Background traffic holds back from a turn or a junction the car is due through (traffic.ts, learnerWay), between
+   * challenges as in them. Empty while the scene stands still for a decision, and once the test is over. Worked out
+   * once a step. */
+  plannedWay():ReadonlyArray<Vec2>{
+    if(this.phase!=='drive')return [];
+    const car=this.scene.car();
+    if(this.wayAt&&this.wayAt.x===car.x&&this.wayAt.z===car.z)return this.way;
+    this.wayAt={x:car.x,z:car.z};
+    const s=this.carS(),out:Vec2[]=[];
+    for(let d=0;d<=WAY_AHEAD;d+=WAY_STEP)out.push(this.assist.pointAt(s+d));
+    return this.way=out;
+  }
+  private way:ReadonlyArray<Vec2>=[];
+  private wayAt:{x:number;z:number}|null=null;
 
   /** The challenges in hand: from a little before each direction is given until the car is past it. (Worked out once
    * a step: traffic asks often.) */
