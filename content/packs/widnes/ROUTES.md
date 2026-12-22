@@ -45,3 +45,5 @@ Fixed on the way (in the route): the car's way moved 0.5 m to the right for 12 m
 ## Review corrections (22 December 2026)
 
 Challenge 3: the white car left by Hale Road behind the learner and never crossed the learner's way. It now comes round and leaves by Hale Road ahead. The learner's stop is 2.4 m further back, at the give way line, clear of it. The car's line moved 0.3 m to the left after the tight bend at the end of Ditton Road (with Skip ahead it passed a stopped car with 0.23 m to spare).
+
+The drive test now stands the parked cars where the app does (it had another set), and with them traffic passed the car 0.17 m and 0.21 m away on two left turns (the limit is 0.25 m). The car's line is now eased about 0.3 m to the left out of both.
