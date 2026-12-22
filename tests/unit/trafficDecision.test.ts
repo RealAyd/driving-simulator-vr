@@ -1,0 +1,98 @@
+import {beforeAll,describe,expect,it} from 'vitest';
+import type {Location,Pose,Vec2} from '../../src/contracts';
+import {Traffic} from '../../src/actors/traffic';
+import {DecisionRunner,JAM_AFTER} from '../../src/decision/runner';
+import {decisionPath} from '../../src/decision/plan';
+import {DECISION_ROUTES} from '../../src/decision/routes';
+import {LEARNER_CAR} from '../../src/vehicle/kinematics';
+import {loadScene} from './decisionDrive';
+
+/**
+ * Background traffic on a decision test's streets, one rule at a time: each case set up where it was found (one car put
+ * on a route's own roads, the learner's car driven or standing), so it takes a second rather than a whole drive.
+ */
+const DT=1/60,route=(id:string)=>DECISION_ROUTES.find(r=>r.id===id)!;
+type Circle={x:number;z:number;radius:number};
+interface Placed{car:Traffic['cars'][number];leg:{points:Vec2[];lengths:number[];road:{id:string}|null;exit:unknown};s:number;lat:number;backing?:object;why?:string}
+
+/** One background car on road `road`, `dir` along it, at about `at`; the learner's car as given each step. */
+function oneCar(place:Location,road:string,dir:1|-1,at:Vec2,learner:{pose:Pose;speed:number},circles:Circle[],way:()=>Vec2[],seed=3){
+  const t=new Traffic(place,{count:1,seed,parked:[],learner:()=>learner,keepClear:()=>circles,learnerWay:way,oncoming:true,careful:true,motorbikes:false,range:180});
+  const inside=t as unknown as {drivers:Placed[];location:Location;legOf(r:unknown,d:1|-1):Placed['leg'];place(d:Placed):void};
+  const on=inside.location.roads.find(r=>r.id===road),d=inside.drivers[0]!;
+  // (To the end of the road, not off it into a side road on the way.)
+  let leg=inside.legOf(on,dir);
+  while(leg.exit)leg=inside.legOf(on,dir);
+  let best=Infinity;
+  leg.points.forEach((p,i)=>{const o=Math.hypot(p.x-at.x,p.z-at.z);if(o<best){best=o;d.s=leg.lengths[i]!}});
+  Object.assign(d,{leg,lat:(leg as unknown as {lane:number}).lane,next:null,upcoming:undefined,signal:undefined,backing:undefined,waited:0});
+  d.car.visible=true;d.car.speed=6;inside.place(d);
+  return {t,d};
+}
+const pose=(x:number,z:number,deg:number):Pose=>({position:{x,y:0,z},heading:deg*Math.PI/180});
+const inCircles=(p:{x:number;z:number},c:Circle[])=>c.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<q.radius);
+const quiet=(id:string,challenge:string)=>[...route(id).challenges.find(c=>c.id===challenge)!.quiet];
+/** The way from a to b, 3 m apart. */
+const straight=(a:Vec2,b:Vec2)=>{const l=Math.hypot(b.x-a.x,b.z-a.z);return Array.from({length:Math.floor(l/3)+1},(_,i)=>({x:a.x+(b.x-a.x)*i*3/l,z:a.z+(b.z-a.z)*i*3/l}))};
+
+describe('a junction kept clear for a challenge',()=>{
+  let stafford:Location,chertsey:Location,cardiff:Location,durham:Location;
+  beforeAll(async()=>{[stafford,chertsey,cardiff,durham]=await Promise.all(['stafford-2','chertsey-london-2','cardiff-llanishen-3','durham-2'].map(async id=>(await loadScene(route(id))).place)) as [Location,Location,Location,Location]},120_000);
+
+  it('is not entered by a car on another road that points the way the learner points',()=>{
+    const circles=quiet('stafford-2','broad-eye-roundabout'),learner={pose:pose(228.7,235.1,222),speed:0};
+    const {t,d}=oneCar(stafford,'broad-street-80542730',1,{x:236.9,z:344.3},learner,circles,()=>straight({x:228.7,z:235.1},{x:128.3,z:346.6}));
+    expect(Math.cos(d.car.pose.heading-learner.pose.heading)).toBeGreaterThan(.7);
+    for(let i=0;i<20/DT;i++){t.fixedUpdate(DT);expect(inCircles(d.car.pose.position,circles),d.why).toBe(false)}
+    expect(d.why).toBe('junction kept clear');
+  },120_000);
+
+  it('is left by the soonest exit by a car leading the learner on to its roundabout',()=>{
+    for(const [place,id,challenge,road,line,deg] of [
+      [chertsey,'chertsey-london-2','staines-roundabout','chilsey-green-road-152994692',{x:-400.2,z:-419.2},321],
+      [durham,'durham-2','cock-roundabout','a167-527093234',{x:703.8,z:-103.4},352]] as const){
+      const circles=quiet(id,challenge),a=deg*Math.PI/180,back=(m:number)=>({x:line.x-Math.sin(a)*m,z:line.z+Math.cos(a)*m});
+      const learner={pose:pose(back(45).x,back(45).z,deg),speed:9};
+      for(const seed of [1,2,3,4,5,6]){
+        const {t,d}=oneCar(place,road,1,line,learner,circles,()=>straight(back(45),back(-60)),seed);
+        const inside=t as unknown as {choose(leg:unknown,kind:string,learner:unknown,from:Pose):{road:{id:string}}|null;connector(a:unknown,b:unknown):{lengths:number[]}};
+        const round=(to:unknown)=>inside.connector(d.leg,to).lengths.at(-1)!;
+        // (The way on it chooses, coming to the end of its road ahead of the learner: under a third of the way round.)
+        expect(round(inside.choose(d.leg,'car',learner,pose(back(3).x,back(3).z,deg))),`${id} ${seed}`).toBeLessThan(30);
+      }
+    }
+  },120_000);
+
+  it('is not backed into by a car making room beside it',()=>{
+    const circles=quiet('cardiff-llanishen-3','avenue-emerge'),learner={pose:pose(-58.8,-58,0),speed:0};
+    const {t,d}=oneCar(cardiff,'parc-t-glas-262082807',-1,{x:-58.8,z:-67},learner,circles,()=>straight({x:-58.8,z:-58},{x:-58.8,z:-200}));
+    d.car.speed=0;d.backing={for:'learner',moved:0,extra:24};
+    const from=d.car.pose.position.z;
+    expect(inCircles(d.car.pose.position,circles)).toBe(false);
+    for(let i=0;i<10/DT;i++){t.fixedUpdate(DT);expect(inCircles(d.car.pose.position,circles)).toBe(false)}
+    expect(Math.abs(d.car.pose.position.z-from)).toBeLessThan(8);
+  },120_000);
+});
+
+describe('the learner car boxed in by several background cars',()=>{
+  it('has the one waiting for it moved on, though others go by in front of it by turns',async()=>{
+    const r=route('hull-1'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!,retired:string[]=[],waved:string[]=[];
+    let tick=0,at={x:0,z:0,heading:0};
+    // (So far on, forward metres, and so far to the right of the standing car.)
+    const from=(on:number,right:number)=>({x:at.x+Math.sin(at.heading)*on+Math.cos(at.heading)*right,z:at.z-Math.cos(at.heading)*on+Math.sin(at.heading)*right});
+    // One nose to nose with it, waiting for it; two more that take turns to be in front of it.
+    const traffic=()=>[...[0,1].filter(k=>Math.floor(tick/120)%2===k).map(k=>({id:`by-${k}`,...from(5,0),heading:at.heading+Math.PI/2,speed:.4,why:'giving way'})),
+      // (And one behind: no room to back into.)
+      {id:'behind',...from(-5,0),heading:at.heading,speed:0,why:'behind learner'},
+      ...retired.includes('stuck')?[]:[{id:'stuck',...from(5,1.2),heading:at.heading+Math.PI,speed:0,why:'learner (creeping past)'}]];
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({...at,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},
+      traffic,waveOn:id=>waved.push(id),retire:id=>{retired.push(id)}});
+    // (Some way along: with road behind it.)
+    const p=runner.assist.pointAt(20),q=runner.assist.pointAt(21);
+    at={x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,-(q.z-p.z))};
+    runner.begin();runner.assist.placedAt(20);
+    for(;tick<JAM_AFTER*60-60&&!retired.length;tick++){runner.controls();runner.update()}
+    expect(waved).toContain('stuck');
+    expect(retired).toEqual(['stuck']);
+  },120_000);
+});

@@ -148,9 +148,9 @@ const RETIRE_AFTER=25;
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
 const RETURN_CLEAR=90;
-/** The car's planned way given to background traffic (plannedWay): this far ahead (metres: about five seconds at
- * cruising speed), in steps of this many metres. */
-const WAY_AHEAD=60,WAY_STEP=3;
+/** The car's planned way given to background traffic (plannedWay): this far ahead (metres: as far as a car
+ * going its way ahead of it is let on through a junction kept clear), in steps of this many metres. */
+const WAY_AHEAD=150,WAY_STEP=3;
 /** Skip ahead (the learner's choice, on a long way between challenges): offered with more than SKIP_MIN path metres
  * to go to where the car would be put, SKIP_LEAD before the next challenge comes in hand (or the end of the route). */
 const SKIP_MIN=80,SKIP_LEAD=30,SKIP_END=70;
@@ -311,7 +311,7 @@ export class DecisionRunner{
   skipped():void{
     if(this.skipAt!==null)this.assist.placedAt(this.skipAt);
     this.skipAt=null;
-    this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
+    this.heldFor=0;this.waved=false;this.stuckFor.clear();this.endWait=0;this.backStand=0;this.clearing=0;this.redWait=0;this.greenAt=null;
     this.standing.clear();this.standAt.clear();this.actorStand.clear();
   }
 
@@ -328,7 +328,7 @@ export class DecisionRunner{
    * challenge `from` on. The car must already be at `startPose`. */
   begin(only:number|null=null,from=0):void{
     this.only=only;this.challenge=only??from;this.stage=this.route.challenges[this.challenge]!.stages[0]!.id;
-    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckTime=0;this.stuckWho='';this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
+    this.phase='drive';this.released=false;this.leaving=-1;this.said=-1;this.clearing=0;this.handAt=null;this.backTo=null;this.heldFor=0;this.waved=false;this.stuckFor.clear();this.endWait=0;this.backStand=0;this.started.clear();this.actorStand.clear();this.startBlocked.clear();this.records.length=0;this.last=null;this.ending=false;this.redWait=0;this.greenAt=null;
     for(const a of this.route.actors){const x=this.scene.actor(a.id);if(x){x.setTiming(1e9);x.reset()}}
     this.assist.setPath(this.path);
     if(only)this.assist.placedAt(this.startS(only));
@@ -396,6 +396,7 @@ export class DecisionRunner{
       }
     }
     const cycleSpeeds=new Map<string,number>();
+    this.holders.length=0;
     for(const q of this.scene.traffic?.()??[]){
       // (A cyclist, by its size: its speed now, to tell next step whether it is slowing.)
       const cycle=(q.halfWidth??.9)<.5&&(q.halfLength??2.2)<1.3,was=this.cycleSpeeds.get(q.id);
@@ -422,6 +423,7 @@ export class DecisionRunner{
         if(Math.min(boxGap(me,other),boxGap(me,soon))<margin){
           // (Stopped a car's length short of where it would touch; at once, where it already nearly does.)
           v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,d-TRAFFIC_GAP)),`traffic ${q.id}`);
+          if(d<=TRAFFIC_GAP)this.holders.push(q.id);
           break;
         }
       }
@@ -522,6 +524,10 @@ export class DecisionRunner{
   /** At each stop line now at amber: whether the car was too close to stop when it changed (on through). */
   private readonly amberGo=new Map<string,boolean>();
   private heldWho='';
+  /** Every background road user the car stands for now (not only the first of them, heldBy). */
+  private readonly holders:string[]=[];
+  /** Seconds each of them has stood in the car's way waiting for it, since the car last moved on. */
+  private readonly stuckFor=new Map<string,number>();
   private actorStuck=0;
   /** Seconds each of the route's road users has stood (started, not held, not at its path's end). */
   private readonly actorStand=new Map<string,number>();
@@ -533,8 +539,6 @@ export class DecisionRunner{
   private backStand=0;
   private actorStuckWho='';
   private waved=false;
-  private stuckWho='';
-  private stuckTime=0;
   /** Backing up to here (path metres) to make room, or null. */
   private backTo:number|null=null;
 
@@ -576,7 +580,12 @@ export class DecisionRunner{
     {
       // (Only one waiting in turn for the car: one queuing at red lights, or behind another, is simply waited behind.)
       const held=this.heldBy.match(/^traffic (\S+)$|^junction busy \((\S+)\)$/)?.slice(1).find(Boolean)??'',car0=this.scene.car();
-      const by=held&&/learner/.test((this.scene.traffic?.()??[]).find(q=>q.id===held)?.why??'')?held:'';
+      // (Whichever of those it stands for is waiting for the car, not only the first of them: with others going by in front
+      // of it by turns, the count started again with each, and the car stood 90 s out in the mouth of a side road, nose
+      // to nose with one turning in to it: Durham 2, St John's Road, pattern 14.)
+      const why0=new Map((this.scene.traffic?.()??[]).map(q=>[q.id,q.why??'']));
+      const waiting=[...new Set([this.heldWho,held,...this.holders])].filter(id=>id&&(id===held||this.holders.includes(id))&&/learner/.test(why0.get(id)??''));
+      const by=held?waiting[0]??'':'';
       this.heldFor=by&&by===this.heldWho&&car0.speed<.1?this.heldFor+1/60:0;this.heldWho=by;
       if(by&&this.heldFor>WAVE_AFTER&&!this.waved){this.scene.waveOn?.(by);this.waved=true}
       // Still face to face a while later (it cannot get by either): the car backs up a little to make room.
@@ -584,8 +593,10 @@ export class DecisionRunner{
       if(!by&&car0.speed>1)this.waved=false;
       // Stuck with it longer still (no room behind to back into either): as a last resort it turns off, rather than
       // the test standing still for good.
-      if(by){this.stuckTime=by===this.stuckWho?this.stuckTime+1/60:0;this.stuckWho=by}else if(car0.speed>1){this.stuckTime=0;this.stuckWho=''}
-      if(by&&this.stuckTime>RETIRE_AFTER){this.scene.retire?.(by);this.stuckTime=0}
+      if(held)for(const id of waiting)this.stuckFor.set(id,(this.stuckFor.get(id)??0)+1/60);
+      if(car0.speed>1)this.stuckFor.clear();
+      const stuck=waiting.find(id=>(this.stuckFor.get(id)??0)>RETIRE_AFTER);
+      if(held&&stuck){this.scene.retire?.(stuck);this.stuckFor.delete(stuck)}
       // (One itself waiting for one of the route's own road users, standing (a car waiting at a junction's mouth, for the
       // car): neither goes; it turns off too, as a last resort.)
       const why=(this.scene.traffic?.()??[]).find(q=>q.id===held)?.why??'';

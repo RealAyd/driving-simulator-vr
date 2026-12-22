@@ -77,6 +77,26 @@ turning left into Caversham Road at 671.6 s, sweeps its front corner within 0.03
 road's give way line (the runner checks its planned line, which is clear; its body mid-turn is a little off it), and
 traffic-27 touches the ring-car at 582 s.
 
+## Third step (after round 2)
+
+The cases reported for step 1 (a background car inside a challenge's quiet circle at the pause) come from the base
+commit; traced there, three causes, all in `src/actors/traffic.ts`:
+
+1. A car "leading the learner" is let into a junction kept clear. It was judged by the two headings alone, so a car on
+   another road pointing the same way was let in (stafford-2, broad-eye-roundabout). Now: on the car's planned way,
+   going along it (`plannedWay` gives 150 m of it).
+2. A car that really leads went most of the way round the roundabout (the soonest exits are closed to traffic near a
+   quiet circle), so it came back towards the car as it stopped at the line (chertsey-london-2, hull-1, durham-2). Now
+   it takes the exit it comes to soonest.
+3. A car backing up to make room backed into the circle (cardiff-llanishen-3). Now it stops short of it, as going
+   forwards.
+
+Step 3, the car held too long (`src/decision/runner.ts`): with several background cars in its way, only the first in the
+list was counted as holding it, so with others going by by turns the one really stuck with it was never waved on
+(durham-2 pattern 14, 90 s). Now each car it stands for is counted by itself.
+
+Unit tests for these: `tests/unit/trafficDecision.test.ts` (each fails without its rule).
+
 Round 2 (final code) follows.
 
 ## Results (full 6 drive checks a route)

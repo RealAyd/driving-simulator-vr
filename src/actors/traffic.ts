@@ -116,6 +116,8 @@ const SAFE_GAP=4;
  * it (metres: far enough to stop from its speed, braking steadily), the car's way within this far of the turn or
  * the junction's middle (metres), and stopped this far short of a turn off the road (as one turning right waits). */
 const DUE_AHEAD=45,DUE_NEAR=4.5,DUE_TURN=1.5;
+/** Leading the learner's car: this near its planned way (metres; learnerWay), in its lane or the next one going its way. */
+const LEAD_NEAR=3.5;
 /** The car is through and gone this long (seconds) after it is due there. */
 const DUE_GONE=2;
 /** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side: the car
@@ -319,8 +321,26 @@ export class Traffic implements SimModule{
     return dx*Math.sin(learner.pose.heading)-dz*Math.cos(learner.pose.heading)>0&&Math.hypot(dx,dz)<260;
   }
 
-  /** Going the learner's way just ahead of it (within 150 m): it leads the learner through a junction kept clear. */
+  /** Going the learner's way just ahead of it (within 150 m): it leads the learner through a junction kept clear.
+   * Where the learner's way is known (learnerWay): on that way, going along it. By the headings of the two alone, a car
+   * on another road pointing the same way as the learner's for a moment, a hundred metres off, was let into the
+   * junction and stood there, facing the learner, as the challenge paused: Stafford 2, the Broad Eye roundabout. */
   private leadsLearner(pose:Pose,learner:{pose:Pose}):boolean{
+    const way=this.options.learnerWay?.()??[];
+    if(way.length>1){
+      const {x,z}=pose.position,fx=Math.sin(pose.heading),fz=-Math.cos(pose.heading);
+      return way.some((q,i)=>{
+        const p=way[i-1];
+        if(!p)return false;
+        const dx=q.x-p.x,dz=q.z-p.z,l2=dx*dx+dz*dz;
+        if(l2===0||(dx*fx+dz*fz)/Math.sqrt(l2)<.7)return false;
+        const t=((x-p.x)*dx+(z-p.z)*dz)/l2;
+        // (Beside or ahead of the learner, not behind it.)
+        if(i===1&&t<0)return false;
+        const u=Math.max(0,Math.min(1,t));
+        return Math.hypot(p.x+dx*u-x,p.z+dz*u-z)<LEAD_NEAR;
+      });
+    }
     const lp=learner.pose.position,dx=pose.position.x-lp.x,dz=pose.position.z-lp.z;
     return Math.cos(pose.heading-learner.pose.heading)>.7&&dx*Math.sin(learner.pose.heading)-dz*Math.cos(learner.pose.heading)>0&&Math.hypot(dx,dz)<150;
   }
@@ -547,6 +567,15 @@ export class Traffic implements SimModule{
       const dir=endDir(leg);
       const ahead=pick.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
       if(ahead.length)pick=ahead;
+      // (Round a bigger roundabout, out by the exit it comes to soonest: with no road straight on, or a long way round to
+      // it, it was still going round, coming towards the learner, as the learner stopped at the line: Chertsey 2, the
+      // Staines roundabout; Hull 1, Ferry Lane; Durham 2, the Cock roundabout.)
+      if(leg.endNode>=0&&this.ringAt(leg.endNode)){
+        // (Even one closed to others, near the junction kept clear: out by it, it is going away. Kept off those, it went
+        // 81 m round Durham's Cock roundabout, past an exit 25 m round.)
+        const ways=(best.length?best:pick).map(o=>({o,round:this.connector(leg,this.probeStart(o.road,o.dir)).lengths.at(-1)!}));
+        pick=[ways.reduce((a,b)=>b.round<a.round?b:a).o];
+      }
     }
     return pick[Math.floor(this.rand()*pick.length)]!.make();
   }
@@ -591,6 +620,12 @@ export class Traffic implements SimModule{
     // (Its last two points, so that a way back almost the way it came counts as none, as for a car there.)
     const c=road.centreline,a=dir>0?c.at(-2)!:c[1]!,b=dir>0?c.at(-1)!:c[0]!;
     return {points:[a,b],lengths:[0,Math.hypot(b.x-a.x,b.z-a.z)],road,dir,cruise:0,lane:0,endNode:dir>0?nb:na};
+  }
+
+  /** The start of a road driven one way, as a leg (to ask how far round a roundabout it is to it). */
+  private probeStart(road:Road,dir:1|-1):Leg{
+    const c=road.centreline,a=dir>0?c[0]!:c.at(-1)!,b=dir>0?c[1]!:c.at(-2)!;
+    return {points:[a,b],lengths:[0,Math.hypot(b.x-a.x,b.z-a.z)],road,dir,cruise:mph(30),lane:0,endNode:-1};
   }
 
   /** The ways on at the end of a leg (none: a dead end, such as a road leaving the area, or only a U-turn). */
@@ -1660,6 +1695,12 @@ export class Traffic implements SimModule{
     if(b.for!=='learner'){
       const dx=learner.pose.position.x-pos.x,dz=learner.pose.position.z-pos.z,along=dx*fwd.x+dz*fwd.z;
       if(along<0&&-along<car.halfLength+5&&Math.abs(dx*fwd.z-dz*fwd.x)<2.4)stuck=true;
+    }
+    // (Nor back into a junction kept clear, its body's length short of it as it waits going forwards: backed in from a road
+    // beside it, it stood in the junction's mouth as the challenge paused: Cardiff 3, Parc Ty Glas.)
+    if(this.options.keepClear&&!stuck){
+      const q=this.at(d.leg,Math.max(0,d.s-BACK_SPEED*dt)),back={x:q.x+q.dir.z*d.lat,z:q.z-q.dir.x*d.lat};
+      if([car.halfLength+1,0].some(m=>!this.inQuiet(pos,m)&&this.inQuiet(back,m)))stuck=true;
     }
     // (Held up behind: waits a moment for what is behind to back too, then makes do with the room there is.)
     b.stuck=stuck?(b.stuck??0)+dt:0;
