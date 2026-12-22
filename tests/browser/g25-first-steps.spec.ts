@@ -13,12 +13,12 @@ test('G25: home: three cards, the menu, guided practice with lessons and drills,
   await page.goto('./');
   await expect(page.locator('#screen-start')).toBeVisible({timeout:60_000});
   await expect(page.locator('.home-tagline')).toHaveText('Learn Faster Pass First Time');
-  await expect(page.locator('#home-main .mode-card b')).toHaveText(['Test Route Scenarios','Mock Tests','Guided Practice','Free Drive']);
+  await expect(page.locator('#home-main .mode-card b')).toHaveText(['Test Route Scenarios','Mock test','Guided Practice','Free Drive']);
   // (A preview copy is not paid: no free-try badge and no passes.)
   await expect(page.locator('#free-badge')).toBeHidden();
   await expect(page.locator('#view-passes')).toBeHidden();
   // Real reviews of the Driving Practice app, and the way to it.
-  await expect(page.locator('.review')).toHaveCount(5);
+  await expect(page.locator('.review')).toHaveCount(8);
   await expect(page.locator('#other-app-link')).toHaveAttribute('href','https://drivingpractice.live/app');
   await page.screenshot({path:testInfo.outputPath('g25-home.png'),fullPage:true});
 
