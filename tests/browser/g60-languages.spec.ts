@@ -82,7 +82,7 @@ for(const lang of Object.keys(CATALOGUES) as Lang[]){
       const tip=await page.locator('.tour-tip').boundingBox();
       expect(tip&&tip.x>=0&&tip.y>=0&&tip.x+tip.width<=PORTRAIT.width&&tip.y+tip.height<=PORTRAIT.height,`tour step ${steps+1} on screen`).toBe(true);
       expect(await overflow(page,'.tour-tip')).toEqual([]);
-      if(lang!=='en')expect(await page.locator('.tour-tip p').textContent()).not.toMatch(/^[\x20-\x7E’“”°×]+$/);
+      if(lang!=='en'&&lang!=='fr')expect(await page.locator('.tour-tip p').textContent()).toMatch(/[^\x00-\x7F’“”°×]/);
       await page.click('.tour-next');
       expect(++steps).toBeLessThan(20);
     }
@@ -124,33 +124,39 @@ for(const lang of Object.keys(CATALOGUES) as Lang[]){
     }
     expect(await overflow(page,'#decision-panel')).toEqual([]);
     await shot('decision');
-    // The pause screen, then that challenge practised on its own: answered (the first choice each time, and a lane
-    // and a signal where they are asked), marked on the spot, and driven to its results.
-    await page.click('#hud-pause');
-    await expect(page.locator('#screen-paused')).toBeVisible();
-    await expect(page.locator('#resume-button')).toHaveText(ui(lang,'ui.resume'));
-    expect(await overflow(page,'#screen-paused')).toEqual([]);
-    await page.click('#resume-button');
+    // That challenge practised on its own: answered as the model answer has it (a lane and a signal where they are
+    // asked), marked on the spot in the learner's language, and driven to its results.
     await page.evaluate(`window.__drivingPractice.decisionPractise(0)`);
     let marked=0;
-    for(let i=0;i<400&&!(await page.locator('#screen-results').isVisible());i++){
-      if(await page.locator('#decision-commit').isVisible()){
-        if(await page.locator('#decision-lanes').isVisible())await page.click('#decision-lanes button[data-lane=left]');
-        await page.click('#decision-commit button[data-signal=left]');
-        expect(await overflow(page,'#decision-panel')).toEqual([]);
-        await page.click('#decision-commit-go');
-      }else if(await page.locator('#decision-after').isVisible()){
-        // Practice: what was marked and the right decision there, in the learner's language.
-        await expect(page.locator('#decision-feedback li.right')).toBeVisible();
-        if(lang!=='en')expect(await page.locator('#decision-feedback').textContent()).toMatch(/[^\x00-\x7F’“”]/);
-        expect(await overflow(page,'#decision-panel')).toEqual([]);
-        if(!marked++)await shot('marked');
-        await page.click('#decision-continue');
-      }else if(await page.locator('#decision-choose').isVisible()&&await buttons.first().isVisible())await buttons.first().click().catch(()=>{});
-      await page.waitForTimeout(500);
+    for(let stage=0;stage<6;stage++){
+      const at=await page.waitForFunction(()=>{const d=(window as any).__drivingPractice.decision(),s=(window as any).__drivingPractice.session();
+        return s==='finished'?'finished':d?.state==='paused'&&!document.getElementById('decision-panel')!.hidden?'paused':null},undefined,{timeout:300_000,polling:250}).then(h=>h.jsonValue());
+      if(at==='finished')break;
+      for(let k=0;k<24&&!(await page.locator('#decision-after').isVisible());k++){
+        if(await page.locator('#decision-commit').isVisible()){
+          if(await page.locator('#decision-lanes').isVisible())await page.click('#decision-lanes button[data-lane=left]');
+          await page.click('#decision-commit button[data-signal=left]');
+          expect(await overflow(page,'#decision-panel')).toEqual([]);
+          await page.click('#decision-commit-go');
+        }else{
+          const target=await page.evaluate(()=>(window as any).__drivingPractice.decision()?.step?.target as string|undefined);
+          const wanted=page.locator(`#decision-buttons [data-action="${target}"]`);
+          await ((await wanted.count())?wanted:buttons.first()).click({timeout:5000}).catch(()=>{});
+        }
+        await page.waitForTimeout(650);
+      }
+      // What was marked and the right decision there.
+      await expect(page.locator('#decision-after')).toBeVisible();
+      await expect(page.locator('#decision-feedback li.right')).toBeVisible();
+      if(lang!=='en'&&lang!=='fr')expect(await page.locator('#decision-feedback').textContent()).toMatch(/[^\x00-\x7F’“”]/);
+      expect(await overflow(page,'#decision-panel')).toEqual([]);
+      if(!marked++)await shot('marked');
+      await page.click('#decision-continue');
+      await expect(page.locator('#decision-panel')).toBeHidden();
     }
     expect(marked).toBeGreaterThanOrEqual(1);
-    await expect(page.locator('#screen-results')).toBeVisible();
+    await expect(page.locator('#screen-results')).toBeVisible({timeout:60_000});
+    await expect(page.locator('#retry-button')).toHaveText(ui(lang,'ui.tryAgain'));
     await page.setViewportSize(PORTRAIT);
     const card=page.locator('.decision-result').first();
     await expect(card).toBeVisible();

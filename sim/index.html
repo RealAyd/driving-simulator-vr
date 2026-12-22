@@ -884,6 +884,10 @@ html[data-text=larger] .card,html[data-text=larger] #hud-task,html[data-text=lar
 /* (Devanagari, Gurmukhi and Arabic script need more room above and below the line than Latin.) */
 html:lang(hi) body,html:lang(pa) body,html:lang(ur) body{line-height:1.65}
 html:lang(hi) button,html:lang(pa) button,html:lang(ur) button{line-height:1.5}
+/* (Urdu in a Naskh face: it fits a button's height; Nastaliq runs into the line above and below.) */
+:lang(ur){font-family:"Noto Naskh Arabic","Noto Sans Arabic","Geeza Pro","Segoe UI","Tahoma",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+/* (A line still in English inside a right-to-left screen reads left to right, its full stop at its end.) */
+html[dir=rtl] :is(p,li,dd,dt,h1,h2,h3,small,figcaption,.me-row span,.learn-row span){unicode-bidi:plaintext}
 /* (Right-to-left text; the driving screen keeps its sides: left is left on the road.) */
 html[dir=rtl] #hud,html[dir=rtl] #tour,html[dir=rtl] #sim-canvas{direction:ltr}
 html[dir=rtl] .tour-tip,html[dir=rtl] #hud-task,html[dir=rtl] #decision-panel,html[dir=rtl] #hud-status{direction:rtl}
