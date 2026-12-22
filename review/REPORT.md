@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-71 routes, 1134 rows (one per challenge stage): **OK 983, Minor 113, Wrong 38**. Read-only: no route, scene or engine code was changed.
-71 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 42 are particular to a route.
+72 routes, 1150 rows (one per challenge stage): **OK 997, Minor 114, Wrong 39**. Read-only: no route, scene or engine code was changed.
+72 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 42 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -101,7 +101,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-60-67` | barnsley-1 | yes | 13 | 1 | 2 |
 | `claude/build-rows-60-67` | chester-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-60-67` | crawley-1 | yes | 14 | 1 | 1 |
-| **Total** | 71 routes | | 983 | 113 | 38 |
+| `claude/build-rows-60-67` | doncaster-1 | yes | 14 | 1 | 1 |
+| **Total** | 72 routes | | 997 | 114 | 39 |
 
 ## Every Wrong item
 
@@ -143,6 +144,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **barnsley-1**, pogmoor-right/clear (src/decision/routes/barnsleyRoute1.ts:60): The right answer is go, "the white car had gone by", but it is still 12 m away on the right, about 1 s from crossing the learner's way. Move the clear point to where it has passed.
 - **barnsley-1**, gawber-pull-up/approach (src/decision/routes/barnsleyRoute1.ts:238): Stops where a bus stands: the Gawber Road/Rowland Road bus stop pole (left) is 9.7 m ahead. HC 243: not at or near a bus stop.
 - **crawley-1**, bellevue-roundabout/approach (src/decision/routes/crawleyRoute1.ts:124): Exit number wrong for the scene. From Brighton Road the ways out are an unnamed one-way road (left, 20 mph), Brighton Road, then Bellevue Farm Road: the third exit, not "the second exit". If the unnamed road is not a public exit, take it out of the scene.
+- **doncaster-1**, leger-right/clear (src/decision/routes/doncasterRoute1.ts:63): The right answer is go, "the white car had gone by", but it is still 15 m away on the right, about 1.3 s from crossing the learner's way. Move the clear point to where it has passed.
 
 ## Evidence share
 
