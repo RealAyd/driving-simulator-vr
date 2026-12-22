@@ -6,13 +6,14 @@ import {DecisionRunner,JAM_AFTER} from '../../src/decision/runner';
 import {withPassedTraffic} from '../../src/decision/passing';
 import {decisionPath} from '../../src/decision/plan';
 import {DECISION_ROUTES} from '../../src/decision/routes';
-import {LEARNER_CAR} from '../../src/vehicle/kinematics';
+import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {gapBetween as boxGap,loadScene} from './decisionDrive';
 
 /**
  * Background traffic on a decision test's streets, one rule at a time: each case set up where it was found (one car put
  * on a route's own roads, the learner's car driven or standing), so it takes a second rather than a whole drive.
  */
+const HALF={width:.9,length:2.15};
 const DT=1/60,route=(id:string)=>DECISION_ROUTES.find(r=>r.id===id)!;
 type Circle={x:number;z:number;radius:number};
 interface Placed{car:Traffic['cars'][number];leg:{points:Vec2[];lengths:number[];road:{id:string}|null;exit:unknown};s:number;lat:number;backing?:object;why?:string}
@@ -323,6 +324,25 @@ describe('the learner car boxed in by several background cars',()=>{
     // (One alongside in the next lane, straight on; one it is drawing away from.)
     expect(make([{id:'by',x:2.4,z:-3,heading:Math.PI,speed:0}]).bodyMeets({x:0,z:0,heading:0,steerAngle:0})).toBeNull();
     expect(make([{id:'by',x:2,z:3.5,heading:0,speed:0}]).bodyMeets({x:0,z:0,heading:0,steerAngle:0})).toBeNull();
+  },120_000);
+
+  it('the learner car about to touch a car coming round to it brakes firmly, and stops clear of it',async()=>{
+    const r=route('leeds-old-fire-station-1'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
+    // (As traced: turning tightly at 2.4 m/s, the other easing up to where it stops.)
+    let state:VehicleState={position:{x:-23.57,y:0,z:-151.53},heading:89*Math.PI/180,speed:2.69,steerAngle:-30*Math.PI/180},t=0;
+    const box=()=>{const k=Math.min(1,t/.8);return {id:'round',x:-16.73-.67*k,z:-153.56+.79*k,heading:220*Math.PI/180,speed:k<1?1.3:0,why:'learner'}};
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:state.position.x,z:state.position.z,heading:state.heading,speed:state.speed,steerAngle:state.steerAngle}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>[box()]});
+    let s=0,best=Infinity;
+    for(let d=0;d<path.length*4;d+=.5){const p=runner.assist.pointAt(d),q=runner.assist.pointAt(d+1),o=Math.hypot(p.x-state.position.x,p.z-state.position.z)+(Math.cos(Math.atan2(q.x-p.x,-(q.z-p.z))-state.heading)<.5?9:0);if(o<best){best=o;s=d}}
+    runner.begin(6);runner.assist.placedAt(s);
+    let least=Infinity;
+    for(;t<3;t+=DT){
+      state=stepVehicle(state,runner.controls(),LEARNER_CAR,DT);
+      const o=box();
+      least=Math.min(least,boxGap({x:state.position.x,z:state.position.z,heading:state.heading,halfWidth:HALF.width,halfLength:HALF.length},{...o,halfWidth:.9,halfLength:2.2}));
+    }
+    expect(best).toBeLessThan(1.5);
+    expect(least).toBeGreaterThan(.25);
   },120_000);
 
   it('the learner car does not back, at an angle, on to the car beside it',async()=>{

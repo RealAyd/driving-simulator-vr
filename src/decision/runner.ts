@@ -158,6 +158,8 @@ const BACK_AFTER=12,BACK_DISTANCE=3.5;
 /** The car's body as it will really go: kept this far from traffic (metres), looked at this far ahead in steps of this many
  * metres, and stopped this far short. */
 const BODY_BY=.32,BODY_AHEAD=2.5,BODY_STEP=.25,BODY_STOP=.5;
+/** Braked for this hard (a share of full braking) once its body is about to touch. */
+const BODY_BRAKE=.6;
 /** Backing, the car's body comes no nearer than this to traffic beside it (metres: with the room it takes to stop, a hand's
  * breadth at a walking pace, and the other moving up as it does; at 0.4 it was 0.24 m off when stopped). */
 const BACK_CLEARANCE=.7;
@@ -450,10 +452,12 @@ export class DecisionRunner{
       }
     }
     this.cycleSpeeds=cycleSpeeds;
+    let aboutToTouch=false;
     // And its body as it will really go, turning as its wheels stand now: mid-turn it strays a little off its planned line,
     // and its front corner swung past a car standing at a line 0.15 m off (Norris Green 1; Hendon 2, Caversham Road).
     {
       const touch=this.bodyMeets(car);
+      aboutToTouch=!!touch&&touch.at<=BODY_STOP;
       if(touch){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,touch.at-BODY_STOP)),`traffic ${touch.id}`);if(touch.at<=BODY_STOP&&!this.holders.includes(touch.id))this.holders.push(touch.id)}
     }
     // A mini-roundabout or roundabout on the way (one the car is not already on): given way to traffic on it, or coming
@@ -490,6 +494,9 @@ export class DecisionRunner{
     }
     const want=(v-car.speed)*2.5;
     if(v<.05&&car.speed<.6)return {throttle:0,brake:1,steer};
+    // (About to touch: braked for firmly. Eased off as for a line, it ran on from 1.8 m/s to 0.11 m from a car coming
+    // round to it: Leeds, Coldcotes Circus.)
+    if(aboutToTouch)return {throttle:0,brake:BODY_BRAKE,steer};
     return want>=0?{throttle:Math.min(1,want/2.4+.04),brake:0,steer}:{throttle:0,brake:Math.min(1,Math.max(0,(-want-.35)/7.5)),steer};
   }
 
