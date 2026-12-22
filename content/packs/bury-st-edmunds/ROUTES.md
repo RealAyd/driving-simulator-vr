@@ -22,7 +22,7 @@ fit this one. *To confirm on site.*
 ## Tayfen Road and Parkway (scene `bury-st-edmunds-route-1`, 3.5 km)
 
 Out on to St Andrews Street North, right at the Tayfen Road mini-roundabout, up Station Hill, right on to Out Northgate,
-round the Northgate roundabout on to Tayfen Road, the first exit at the Station Hill roundabout, along Tayfen Road to
+round the Northgate roundabout on to Tayfen Road, the second exit at the Station Hill roundabout, along Tayfen Road to
 Parkway North, down Parkway South to the Kings Road roundabout and all the way round, back to the Risbygate roundabout,
 along Risbygate Street, up St Andrews Street North, left at the mini-roundabout, and down Parkway North into the car park.
 
@@ -30,7 +30,7 @@ along Risbygate Street, up St Andrews Street North, left at the mini-roundabout,
 |---|---|---|---|
 | 1 | Mini-roundabout, right turn: St Andrews Street North on to Tayfen Road | A white car from Tayfen Road, on the right | Mirrors, signal right; look right, give way; look right, go |
 | 2 | Emerging, right turn: Station Hill on to Out Northgate | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 3 | Roundabout, left turn (first exit): Tayfen Road at the Station Hill roundabout | A blue car coming round from Station Hill | Mirrors, signal left; look right, give way; look right, go |
+| 3 | Roundabout, ahead (second exit): Tayfen Road at the Station Hill roundabout | A blue car coming round from Station Hill | Interior mirror, no signal; look right, give way; look right, go |
 | 4 | Pull up on Parkway North | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 6 | Roundabout, all the way round (fourth exit): the Kings Road roundabout on Parkway South | A black car coming round from Kings Road | Mirrors, signal right; look right, give way; look right, go |
@@ -38,12 +38,12 @@ along Risbygate Street, up St Andrews Street North, left at the mini-roundabout,
 | 8 | Pedestrian crossing: the signal crossing on Parkway North by Tayfen Road | A pedestrian crossing (lights red) | Interior mirror, slow; wait at the line; look both ways, go |
 
 Examiner's directions, word for word: 1 "At the mini-roundabout, turn right, please." 2 "At the end of the road, turn
-right, please." 3 "At the roundabout, take the first exit, please." 4 "Pull up on the left at a convenient place,
+right, please." 3 "At the roundabout, take the second exit, please." 4 "Pull up on the left at a convenient place,
 please." 5 "Move off when you're ready, please." 6 "At the roundabout, take the fourth exit, please." 7 "At the
 roundabout, take the third exit, please." 8 "Follow the road ahead, please."
 
-Exits are counted as on the road: the Station Hill roundabout has three arms (Tayfen Road west is the first from Tayfen
-Road east); the Kings Road roundabout four (King's Road east is two-way next to the roundabout, so it is an exit); the
+Exits are counted as on the road: the Station Hill roundabout has four arms (from Tayfen Road east: Ipswich Street,
+then Tayfen Road west, straight on, the second exit); the Kings Road roundabout four (King's Road east is two-way next to the roundabout, so it is an exit); the
 Risbygate roundabout four (Risbygate Street west, Parkway North, Risbygate Street east, from Parkway South).
 
 Challenge places (lat, lon): 1 at 52.250382, 0.711270; 2 at 52.253333, 0.714522; 3 at 52.251442, 0.712998;

@@ -364,7 +364,7 @@ export const WEDNESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Woden Road East at the Wood Green Road lights, left on to Wood Green Road',
       instruction:'At the traffic lights, turn left, please.',
-      instructAt:p(180.3,-418.5),
+      instructAt:p(221.2,-382.9),
       starts:[],
       lights:p(161.7,-436.7),
       endAt:p(133.1,-418.9),

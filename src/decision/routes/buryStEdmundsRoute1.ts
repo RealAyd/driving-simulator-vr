@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CROSSING_PEDESTRIAN,CYCLIST,KINGS_CAR,NORTHGATE_CAR,RING_CAR,RISBYGATE_CAR,TAYFEN_CAR} from './buryStEdmundsRoute1Paths';
 
 /**
- * Bury St Edmunds, Tayfen Road and Parkway: eight challenges on a loop from the test centre by Triton House, St Andrews Street North: right at the Tayfen Road mini-roundabout, right out of Station Hill on to Out Northgate, the first exit at the Station Hill roundabout, pulling up and moving off on Parkway North, all the way round the King's Road roundabout, the third exit at the Risbygate roundabout, and the signal crossing on Parkway North on the way back. Chosen from the map and the published evidence (content/packs/bury-st-edmunds/ROUTES.md). Scene bury-st-edmunds-route-1
+ * Bury St Edmunds, Tayfen Road and Parkway: eight challenges on a loop from the test centre by Triton House, St Andrews Street North: right at the Tayfen Road mini-roundabout, right out of Station Hill on to Out Northgate, the second exit at the Station Hill roundabout, pulling up and moving off on Parkway North, all the way round the King's Road roundabout, the third exit at the Risbygate roundabout, and the signal crossing on Parkway North on the way back. Chosen from the map and the published evidence (content/packs/bury-st-edmunds/ROUTES.md). Scene bury-st-edmunds-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -188,10 +188,9 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     },
     {
       id:'tayfen-roundabout',
-      turn:'left',
-      title:'Roundabout, left turn (first exit)',
-      where:'Tayfen Road at the Station Hill roundabout, first exit, Tayfen Road west',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, ahead (second exit)',
+      where:'Tayfen Road at the Station Hill roundabout, second exit to stay on Tayfen Road',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(188.1,-288.1),
       starts:[{actor:'ring-car',at:p(188.1,-288.1),delay:0}],
       endAt:p(104.4,-246.8),
@@ -204,17 +203,20 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal',
-              message:'Signal left on the way in: you are taking the first exit, Tayfen Road west.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you come to the roundabout: you are about to slow down.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong exit',
+              message:'A left signal on the way in says you are taking the first exit, Ipswich Street. You were going ahead: signal left only once you pass it.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Slow down on the approach to a roundabout: you must be able to stop at the line for traffic from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          explain:'Interior mirror on the approach; no signal to go ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -244,7 +246,7 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone off along Tayfen Road ahead of you.'
+          explain:'Look right again, then go: the blue car had gone off along Tayfen Road ahead of you. Signal left once you pass Ipswich Street, the exit before yours.'
         }
       ]
     },

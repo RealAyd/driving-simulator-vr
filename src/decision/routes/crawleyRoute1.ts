@@ -123,10 +123,10 @@ export const CRAWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'bellevue-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (second exit)',
-      where:'Brighton Road at the Bellevue Farm Road roundabout, second exit into Bellevue Farm Road',
-      instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(237.0,-263.8),
+      title:'Roundabout, turn right (third exit)',
+      where:'Brighton Road at the Bellevue Farm Road roundabout, third exit into Bellevue Farm Road',
+      instruction:'At the roundabout, take the third exit, please.',
+      instructAt:p(237,-263.8),
       starts:[{actor:'bellevue-car',at:p(237.0,-263.8),delay:0}],
       endAt:p(371.3,-336.4),
       quiet:[{x:316,z:-330,radius:56},{x:282,z:-300,radius:16},{x:334,z:-310,radius:24},{x:359,z:-332,radius:24},{x:393,z:-333,radius:24}],
@@ -143,7 +143,7 @@ export const CRAWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the second exit.'}},
+              message:'Signal right on the approach: you are taking the third exit.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],

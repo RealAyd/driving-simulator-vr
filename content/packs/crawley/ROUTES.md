@@ -12,14 +12,14 @@ Haslett Avenue East 18). So every road is *likely*, none *confirmed*.
 
 ## Brighton Road and Bellevue Farm Road (scene `crawley-route-1`, 2.4 km)
 
-North along Brighton Road, second exit at the Horsham Road roundabout, right (second exit) at the Bellevue Farm Road
+North along Brighton Road, second exit at the Horsham Road roundabout, right (third exit) at the Bellevue Farm Road
 roundabout, Bellevue Farm Road round the estate, back by Grace Holland Avenue and Bellevue Farm Road, first exit at the
 roundabout, second exit at the Horsham Road roundabout, and right into The Pavillions.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Roundabout, ahead (second exit): Brighton Road at the Horsham Road roundabout | A white car coming round | Interior mirror; look right, give way; look right, go |
-| 2 | Roundabout, turn right (second exit): Brighton Road into Bellevue Farm Road | A grey car coming round | Mirrors, signal right; look right, give way; look right, go |
+| 2 | Roundabout, turn right (third exit): Brighton Road into Bellevue Farm Road | A grey car coming round | Mirrors, signal right; look right, give way; look right, go |
 | 3 | Pull up on Bellevue Farm Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 4 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Pedestrian stepping out: Bellevue Farm Road, the east side of the loop | A pedestrian crossing | Interior mirror, slow and stop; go once across |
