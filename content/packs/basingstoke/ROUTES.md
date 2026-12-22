@@ -30,7 +30,7 @@ Out of Brighton Hill and left on to Sullivan Road, right at the Brighton Way min
 
 **Real layout.** The Brighton Hill Roundabout has lights on its approaches and on its ring; the challenge is the stop line at the top of Brighton Way. The Harrow Way is the fifth exit, so the examiner says to turn right rather than counting. The Viables Roundabout is driven round but not a challenge: it comes too soon after the crossing on The Harrow Way (under 300 m).
 
-**Challenge positions** (lat, lon): 1 51.24603, -1.11377; 2 51.24924, -1.11146; 3 51.24906, -1.10054; 4 51.24671, -1.10100; 5 51.24444, -1.10298; 6 51.24597, -1.10506; 7 51.24600, -1.10503; 8 51.24790, -1.10925.
+**Challenge positions** (lat, lon): 1 51.24603, -1.11377; 2 51.24924, -1.11146; 3 51.24906, -1.10054; 4 51.24671, -1.10100; 5 51.24444, -1.10298; 6 51.24775, -1.10345; 7 51.24778, -1.10345; 8 51.24790, -1.10925.
 
 ### Checker
 
@@ -42,6 +42,6 @@ The checker's share counts the 104 m on Brighton Hill, the test centre's own est
 
 `ROUTES=basingstoke-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run after the last change. **Listed.**
 
-Fixed on the way (in the route): the instruction for the Brighton Hill lights is given 70 m earlier than first planned, so that a car ahead has cleared the lights before the scene stops.
+Fixed on the way (in the route): the instruction for the Brighton Hill lights is given 70 m earlier than first planned, so that a car ahead has cleared the lights before the scene stops. The pull-up was moved 200 m on along Sullivan Road, from 6 m short of the mouth of Tallis Gardens to a stretch clear of junctions and parked cars.
 
 No new examiner sentences: every instruction is one already recorded.
