@@ -354,6 +354,23 @@ describe('the learner car boxed in by several background cars',()=>{
     }
   },120_000);
 
+  it('someone on foot waits short of their point while traffic holds the car up, for a moment on the move too',async()=>{
+    const authored=route('stafford-2'),{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!;
+    const r=withPassedTraffic(authored,()=>1,path),c=r.challenges.find(x=>x.id==='pans-crossing')!;
+    const st=c.stages.find(x=>c.place[x.id]?.pause.kind==='moving'&&c.place[x.id]?.when)!;
+    expect(st,'a moment on the move that waits for someone on foot').toBeTruthy();
+    const when=c.place[st.id]!.when!,way=r.actors.find(a=>a.id===when.actor)!.path.map(p=>({x:p.x,z:p.z}));
+    const x={pose:{position:way[0]!},started:true,travelled:0,path:way,pace:null as number|null,speed:.2,setTiming:()=>{},reset:()=>{}};
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:id=>id===when.actor?x:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>[]}) as unknown as
+      {heldBy:string;s(p:Vec2):number;actorAt(id:string,p:Vec2):number;paceFor(c:unknown,stage:string,s:number,v:number):void};
+    // (As logged: the car stopped 26 m short behind traffic, the pedestrian half a metre short of their point.)
+    const at=runner.s(c.place[st.id]!.pause.at);
+    x.travelled=runner.actorAt(when.actor,when.at)-.5;
+    runner.heldBy='traffic traffic-10';runner.paceFor(c,st.id,at-26,0);expect(x.pace).toBe(0);
+    // (Free to go on, they come up to it as the car does.)
+    runner.heldBy='';runner.paceFor(c,st.id,at-8,8);expect(x.pace).not.toBe(0);
+  },120_000);
+
   it('a road user at its point waits there while traffic holds the car just short of the moment',async()=>{
     // (The route as the app drives it: traffic waited for closer in, the first moment on the move.)
     const authored=route('salisbury-1'),{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!;

@@ -518,7 +518,10 @@ export class DecisionRunner{
     // (Someone on foot stops in a step: held at the point itself, and only for a car stopping at a line. For one on
     // the move they are paced, not held: let go a moment before the car is there, from standing they would not cover
     // the last of it in time, and the moment would come only once the car had reached the line.)
-    const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'?HOLD_ON_FOOT:0;
+    // (Someone on foot, for a moment on the move, only while traffic holds the car up: with no such hold they walked on across
+    // the road and away as the car crept up behind traffic, 26 m off: Stafford 2, the Pans Road lights.)
+    const byTraffic=/^(traffic |junction busy)/.test(this.heldBy);
+    const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'||byTraffic?HOLD_ON_FOOT:0;
     // (Nor, already as good as there, while the car, almost at its point on the move, is held by traffic: let go as the car
     // set off, it was 13 m past its point when the car, stopped again a metre short, came to it: Salisbury 1, Bishopdown
     // Road.)
