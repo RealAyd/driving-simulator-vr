@@ -30,13 +30,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'sullivan-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-17.4,-11.1)},when:{actor:'sullivan-car',at:p(13.8,-6.7)},frame:{yaw:-45,pitch:20},
     state:'At the end of Brighton Hill, at the edge of Sullivan Road.'}},
-  'hatch-warren-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(637.3,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.7)},frame:{yaw:-45,pitch:20},
+  'hatch-warren-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(637.1,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.8)},frame:{yaw:-45,pitch:20},
     state:'At the end of Sullivan Road, at the edge of Hatch Warren Way.'}},
   'woods-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:16},
     state:'At the give way line of the roundabout.'}},
   'brighton-way-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-202.8,-4.8)},lights:'red',when:{actor:'brighton-way-crossing-pedestrian',at:p(-176.3,-39.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Brighton Way, the crossing just ahead.'}},
-  'brighton-hill-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-16.8,-22.4)},when:{actor:'brighton-hill-car',at:p(15.2,-6.4)},frame:{yaw:-10,pitch:30,shift:-4},
+  'brighton-hill-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-16.8,-22.3)},when:{actor:'brighton-hill-car',at:p(15.3,-6.3)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Sullivan Road to turn right into Brighton Hill.'}}
 };
 
@@ -47,7 +47,7 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Basingstoke, Sullivan Road, Hatch Warren Way and Brighton Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-40,z:13,headingDeg:43},
   through:pts([[200,-250],[264.9,-371.2],[624.7,-250.5],[489.4,-8.7],[440,421],[262,638],[0,620],[-350,250],[-150,-55],[-60,-55],[-48,22]]),
-  shifts:[{from:p(-46.4,603.8),to:p(-64.8,586.9),left:0.5}],
+  shifts:[{from:p(-47.5,602.8),to:p(-65.9,585.9),left:0.5}],
   actors:[
     {id:'sullivan-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SULLIVAN_CAR)},
     {id:'sullivan-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SULLIVAN_PEDESTRIAN)},
@@ -127,14 +127,15 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Sullivan Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(279.0,-398.1),
-      starts:[{actor:'sullivan-pedestrian',at:p(279.0,-398.1),delay:0}],
-      endAt:p(385.4,-431.7),
-      quiet:[{x:342,z:-440,radius:26}],
+      instructAt:p(299.2,-423.0),
+      starts:[{actor:'sullivan-pedestrian',at:p(299.2,-423.0),delay:0}],
+      endAt:p(416.1,-416.6),
+      quietUntil:p(617.6,-232.0),
+      quiet:[{x:375,z:-436,radius:26},{x:629,z:-296,radius:24},{x:628,z:-264,radius:20}],
       place:{
-        approach:{pause:{kind:'moving',at:p(289.7,-414.9)},when:{actor:'sullivan-pedestrian',at:p(341.2,-446.1)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(316.6,-432.4)},when:{actor:'sullivan-pedestrian',at:p(377.5,-441.1)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Sullivan Road.'},
-        held:{pause:{kind:'stop',at:p(322.2,-437.1)},when:{actor:'sullivan-pedestrian',at:p(342.6,-434.2)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(355.7,-439.4)},when:{actor:'sullivan-pedestrian',at:p(373.0,-430.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -176,14 +177,14 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Sullivan Road, right on to Hatch Warren Way',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(577.9,82.2),
-      starts:[{actor:'hatch-warren-car',at:p(577.9,82.2),delay:0}],
+      instructAt:p(577.8,82.1),
+      starts:[{actor:'hatch-warren-car',at:p(577.8,82.1),delay:0}],
       endAt:p(620.9,164.0),
       quiet:[{x:645,z:117,radius:20},{x:627,z:146,radius:14},{x:600,z:94,radius:26},{x:552,z:68,radius:28},{x:515,z:45,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(606.7,98.3)},frame:{yaw:0,pitch:22},state:'On Sullivan Road, Hatch Warren Way ahead.'},
-        line:{pause:{kind:'stop',at:p(637.3,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(637.3,112.9)},when:{actor:'hatch-warren-car',at:p(654.5,96.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(606.5,98.3)},frame:{yaw:0,pitch:22},state:'On Sullivan Road, Hatch Warren Way ahead.'},
+        line:{pause:{kind:'stop',at:p(637.1,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(637.1,112.9)},when:{actor:'hatch-warren-car',at:p(654.4,96.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -302,14 +303,14 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Brighton Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(9.0,654.3),
-      starts:[{actor:'cyclist',at:p(9.0,654.3),delay:0}],
-      endAt:p(-64.8,586.9),
+      instructAt:p(7.9,653.4),
+      starts:[{actor:'cyclist',at:p(7.9,653.4),delay:0}],
+      endAt:p(-65.9,585.9),
       selfCancel:false,
-      quiet:[{x:-52,z:599,radius:40}],
+      quiet:[{x:-53,z:598,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-46.4,603.8)},frame:{yaw:-15,pitch:28},state:'On Brighton Way.'},
-        stopped:{pause:{kind:'stop',at:p(-64.8,586.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-47.5,602.8)},frame:{yaw:-15,pitch:28},state:'On Brighton Way.'},
+        stopped:{pause:{kind:'stop',at:p(-65.9,585.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -358,14 +359,14 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Brighton Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-64.8,586.9),
-      starts:[{actor:'cyclist',at:p(9.0,654.3),delay:0}],
-      endAt:p(-90.6,563.2),
-      quiet:[{x:-52,z:599,radius:46}],
+      instructAt:p(-65.9,585.9),
+      starts:[{actor:'cyclist',at:p(7.9,653.4),delay:0}],
+      endAt:p(-91.6,562.2),
+      quiet:[{x:-53,z:598,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(-64.8,586.9)},when:{actor:'cyclist',at:p(-51.0,598.4)},frame:{yaw:-155,pitch:21},
+        check:{pause:{kind:'stop',at:p(-65.9,585.9)},when:{actor:'cyclist',at:p(-52.0,597.4)},frame:{yaw:-155,pitch:21},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-64.8,586.9)},when:{actor:'cyclist',at:p(-88.2,565.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-65.9,585.9)},when:{actor:'cyclist',at:p(-89.2,564.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -473,15 +474,15 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Sullivan Road, right into Brighton Hill',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-67.4,-64.7),
-      starts:[{actor:'brighton-hill-car',at:p(-67.4,-64.7),delay:0}],
-      endAt:p(-37.2,11.2),
-      quiet:[{x:-16,z:-21,radius:20},{x:-38,z:-40,radius:14}],
+      instructAt:p(-66.2,-66.0),
+      starts:[{actor:'brighton-hill-car',at:p(-66.2,-66.0),delay:0}],
+      endAt:p(-36.9,11.3),
+      quiet:[{x:-16,z:-22,radius:20},{x:-38,z:-40,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-41.9,-43.8)},frame:{yaw:0,pitch:20},state:'On Sullivan Road.'},
-        centre:{pause:{kind:'stop',at:p(-16.8,-22.4)},when:{actor:'brighton-hill-car',at:p(15.2,-6.4)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-41.8,-43.8)},frame:{yaw:0,pitch:20},state:'On Sullivan Road.'},
+        centre:{pause:{kind:'stop',at:p(-16.8,-22.3)},when:{actor:'brighton-hill-car',at:p(15.3,-6.3)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Brighton Hill.'},
-        clear:{pause:{kind:'stop',at:p(-16.8,-22.4)},when:{actor:'brighton-hill-car',at:p(-34.9,-33.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-16.8,-22.3)},when:{actor:'brighton-hill-car',at:p(-34.9,-33.6)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

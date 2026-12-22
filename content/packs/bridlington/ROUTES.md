@@ -54,8 +54,8 @@ closest challenges 301 m apart, the pull-up and move-off pair aside. All rules m
 
 `ROUTES=bridlington-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT PASSED YET
 
-**The pull-up** is on Saint John's Avenue: the nearest junction mouth is 45 m ahead across the road, no bus stop
-within 60 m, 0.4 m from the kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390 phone
-screen: every road user waited for is in the picture, clear of the panel.
+**The pull-up** is on Saint John's Avenue: the nearest junction mouth is 50 m behind across the road, no bus stop
+within 60 m, about 0.4 m from the kerb. **The waiting pauses** were each looked at in the built app on an 844 x 390
+phone screen: every road user waited for is in the picture, clear of the panel.
 
 No new examiner sentences: every instruction is one already recorded.
