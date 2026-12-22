@@ -720,7 +720,8 @@ export class DecisionRunner{
       if(t<ACTOR_KNOT)continue;
       const p=x.pose.position,i=Math.max(1,x.path.findIndex((_,k)=>k>0&&along(x.path,x.path[k]!)>x.travelled)),u=x.path[i]!,v=x.path[i-1]!;
       const dl=Math.hypot(u.x-v.x,u.z-v.z)||1,dx=(u.x-v.x)/dl,dz=(u.z-v.z)/dl;
-      const ahead=(this.scene.traffic?.()??[]).filter(q=>q.speed<.5&&Math.hypot(q.x-p.x,q.z-p.z)<12&&(q.x-p.x)*dx+(q.z-p.z)*dz>0);
+      // (A bus by its end, not its middle: 12.1 m off, its back end stood in the way for good: Grantham Somerby 4.)
+      const ahead=(this.scene.traffic?.()??[]).filter(q=>q.speed<.5&&Math.hypot(q.x-p.x,q.z-p.z)<12+Math.max(0,(q.halfLength??2.2)-2.2)&&(q.x-p.x)*dx+(q.z-p.z)*dz>0);
       for(const q of ahead)this.scene.retire?.(q.id);
       if(ahead.length)this.actorStand.set(a.id,0);
     }
@@ -909,7 +910,7 @@ export class DecisionRunner{
 
   /** Where background traffic keeps out now: the quiet circles of each challenge in hand (from a little before its
    * direction is given until the car is past it). */
-  keepClear():ReadonlyArray<{x:number;z:number;radius:number}>{
+  keepClear():ReadonlyArray<{x:number;z:number;radius:number;junction?:number}>{
     if(this.phase==='finished')return [];
     // (And the junctions just ahead of the car: traffic coming to one waits for the car to go through, rather than a
     // stream of it crossing in front of the car standing at the line.)
@@ -941,18 +942,18 @@ export class DecisionRunner{
 
   /** The junctions just ahead of the car, kept clear of traffic coming to them (it waits short of them for the car to
    * go through: the car is never kept standing at a junction by a stream of it). Worked out once a step. */
-  private nextJunctions():ReadonlyArray<{x:number;z:number;radius:number}>{
+  private nextJunctions():ReadonlyArray<{x:number;z:number;radius:number;junction:number}>{
     const car=this.scene.car();
     if(this.nextAt&&this.nextAt.x===car.x&&this.nextAt.z===car.z)return this.next;
     this.nextAt={x:car.x,z:car.z};
-    const s=this.carS(),out:Array<{x:number;z:number;radius:number}>=[];
+    const s=this.carS(),out:Array<{x:number;z:number;radius:number;junction:number}>=[];
     for(const j of this.scene.junctions?.()??[])for(let d=0;d<=RETURN_CLEAR;d+=3){
       const p=this.assist.pointAt(s+d);
-      if(Math.hypot(p.x-j.x,p.z-j.z)<j.radius+2){out.push({x:j.x,z:j.z,radius:j.radius+10});break}
+      if(Math.hypot(p.x-j.x,p.z-j.z)<j.radius+2){out.push({x:j.x,z:j.z,radius:j.radius+10,junction:j.radius});break}
     }
     return this.next=out;
   }
-  private next:ReadonlyArray<{x:number;z:number;radius:number}>=[];
+  private next:ReadonlyArray<{x:number;z:number;radius:number;junction:number}>=[];
   private nextAt:{x:number;z:number}|null=null;
 
   /** Where the car is about to drive: its planned way from where it is, WAY_STEP metres apart, WAY_AHEAD metres on.

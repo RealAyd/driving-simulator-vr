@@ -6,6 +6,8 @@ import {DecisionRunner,JAM_AFTER} from '../../src/decision/runner';
 import {withPassedTraffic} from '../../src/decision/passing';
 import {decisionPath} from '../../src/decision/plan';
 import {DECISION_ROUTES} from '../../src/decision/routes';
+import {roundMinis} from '../../src/world/miniRoundabout';
+import {drivingView} from '../../src/world/roundabouts';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
 import {gapBetween as boxGap,loadScene} from './decisionDrive';
 
@@ -103,6 +105,15 @@ describe('a junction kept clear for a challenge',()=>{
     expect(inside.besideAtLights(pose(0,-10,0),learner)).toBe(false);
     lights('green');
     expect(inside.besideAtLights(pose(-3.65,-10,0),learner)).toBe(false);
+  },120_000);
+
+  it('is not entered from the road up to the learner car\'s next junction, whose wider circle has come round the car',async()=>{
+    const {place}=await loadScene(route('aberdeen-north-1')),own=quiet('aberdeen-north-1','ellon-lights'),next={x:300,z:383,radius:32,junction:22};
+    // (As traced: waiting on Ellon Road, 41 m from the middle of the first, just inside the wider one.)
+    const learner={pose:pose(198.8,401.9,66),speed:3.6},{t,d}=oneCar(place,'ellon-road-6243246',1,{x:290.8,z:412},learner,[...own,next],()=>straight({x:198.8,z:401.9},{x:270,z:372}));
+    d.car.speed=3;
+    for(let i=0;i<15/DT;i++){t.fixedUpdate(DT);expect(inCircles(d.car.pose.position,own),`${i} ${d.why}`).toBe(false)}
+    expect(d.why).toBe('junction kept clear');
   },120_000);
 
   it('is left, by a car in it, by a way that does not set off towards the learner car',async()=>{
@@ -505,6 +516,44 @@ describe('the learner car boxed in by several background cars',()=>{
       }
       expect.soft(least,`${off} ${d.why}`).toBeGreaterThan(.3);
     }
+  },120_000);
+
+  it('traffic leaving a mini-roundabout ahead of a scenario road user coming round behind it drives on out, not stopping in its way',async()=>{
+    const r=route('tottenham-1'),{place}=await loadScene(r),def=r.actors.find(a=>a.id==='mini-car')!;
+    const learner={pose:pose(310.3,678,73),speed:0};
+    const mini=new PassingVehicle({...def,path:roundMinis(def.path,drivingView(place).junctions),yieldsToLearner:false,body:'car'} as never);
+    mini.setTiming(0);mini.reset();
+    let best=Infinity,from=0;
+    for(let m=0;m<400;m+=.25){mini.startFrom(m);const p=mini.pose.position,o=Math.hypot(p.x-325.2,p.z-671.3)+(Math.cos(mini.pose.heading-9*Math.PI/180)<.5?9:0);if(o<best){best=o;from=m}}
+    expect(best).toBeLessThan(1.5);
+    mini.startFrom(from);(mini as unknown as {speed:number}).speed=4.1;
+    const {t,d}=oneCar(place,'white-hart-lane-387376044',-1,{x:323.6,z:673},learner,[],()=>[],3,()=>[{id:'mini-car',pose:mini.pose,speed:mini.speed,halfLength:2.15,halfWidth:.9,ahead:()=>mini.pathAhead(Math.max(10,mini.speed*5))}]);
+    mini.traffic=()=>t.cars.filter(c=>c.visible).map(c=>({pose:c.pose,halfWidth:c.halfWidth,halfLength:c.halfLength,speed:c.speed}));
+    // (As traced: 3 m from the end of its way round, on to Creighton Road.)
+    const inside=t as unknown as {connector(a:unknown,b:unknown):Placed['leg'];legOf(r:unknown,d:1|-1):Placed['leg'];location:Location;place(d:Placed):void};
+    const out=inside.legOf(inside.location.roads.find(x=>x.id==='creighton-road-387386673'),-1),round=inside.connector(d.leg,out);
+    Object.assign(d,{leg:round,next:out,s:round.lengths.at(-1)!-1.6,lat:1.6});d.car.speed=4.5;inside.place(d);
+    let least=Infinity,slowest=9;
+    for(let i=0;i<4/DT;i++){
+      t.fixedUpdate(DT);mini.fixedUpdate(DT);
+      const p=d.car.pose,q=mini.pose;
+      slowest=Math.min(slowest,d.car.speed);
+      least=Math.min(least,boxGap({x:q.position.x,z:q.position.z,heading:q.heading,halfWidth:.9,halfLength:2.15},{x:p.position.x,z:p.position.z,heading:p.heading,halfWidth:d.car.halfWidth,halfLength:d.car.halfLength}));
+    }
+    expect(least,`${slowest} ${d.why}`).toBeGreaterThan(.3);
+    expect(slowest).toBeGreaterThan(1);
+  },120_000);
+
+  it('a scenario road user stuck behind the back end of a long bus is not left there for good',async()=>{
+    const r=route('grantham-somerby-4'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!,retired:string[]=[];
+    // (As traced: 12.1 m from the middle of the bus.)
+    const at={x:997,z:1298.9},way=[{x:997-20,z:1298.9-20},at,{x:1010.3,z:1317}],x={pose:{position:at},started:true,travelled:Math.hypot(20,20),path:way,pace:null as number|null,speed:0,setTiming:()=>{},reset:()=>{}};
+    const bus={id:'bus',x:1004.1,z:1308.7,heading:154*Math.PI/180,speed:0,halfLength:5.75,halfWidth:1.275,why:'behind other'};
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:id=>id==='ring-car'?x as never:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>retired.length?[]:[bus],retire:id=>{retired.push(id)}});
+    runner.begin();
+    for(let tick=0;tick<60*60&&!retired.length;tick++)runner.update();
+    expect(Math.hypot(bus.x-at.x,bus.z-at.z)).toBeGreaterThan(12);
+    expect(retired).toEqual(['bus']);
   },120_000);
 
   it('puts no road user down on a background car at its point',async()=>{
