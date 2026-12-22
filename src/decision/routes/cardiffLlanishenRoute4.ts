@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'thornhill-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(157.7,-196.6)},when:{actor:'zebra-pedestrian',at:p(160.3,-219)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Thornhill Road, the zebra crossing just ahead.'}},
   // (At the line: the houses on the corner hide Heol y Deri to the right until there.)
-  'deri-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-865.5,-73.4)},when:{actor:'deri-car',at:p(-901.4,-101.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'deri-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-865.5,-73.4)},when:{actor:'deri-car',at:p(-887,-85.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line at the end of Heol Llanishen Fach.'}},
   'beulah-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(143.1,126.1)},when:{actor:'ring-car-2',at:p(150.1,131)},frame:{yaw:-50,pitch:40,shift:-4},
     state:'At the give way line of the Morrisons roundabout.'}},
@@ -281,7 +281,7 @@ export const CARDIFF_LLANISHEN_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-872,z:-70,radius:14},{x:-905,z:-110,radius:24},{x:-845,z:-35,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-848.2,-86.9)},frame:{yaw:0,pitch:22},state:'On Heol Llanishen Fach, the end of the road ahead.'},
-        line:{pause:{kind:'stop',at:p(-865.5,-73.4)},when:{actor:'deri-car',at:p(-901.4,-101.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-865.5,-73.4)},when:{actor:'deri-car',at:p(-887,-85.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-865.5,-73.4)},when:{actor:'deri-car',at:p(-839.6,-31.4)},frame:{yaw:-20,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

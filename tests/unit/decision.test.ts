@@ -212,7 +212,8 @@ describe('turn buttons',()=>{
       'norris-green-liverpool-1:townsend-crossroads','norris-green-liverpool-2:townsend-crossroads','norris-green-liverpool-2:broadway-roundabout',
       'norris-green-liverpool-2:lorenzo-lights','birmingham-kingstanding-1:dyas-crossing','birmingham-kingstanding-2:old-oscott-roundabout',
       'guildford-1:woking-roundabout','huddersfield-1:ashbrow-mini','huddersfield-2:long-hill-mini','uxbridge-london-1:greenway-zebra','atherton-manchester-1:nelson-mini','atherton-manchester-1:wigan-roundabout','atherton-manchester-2:mealhouse-crossing','uxbridge-london-2:rockingham-zebra','aberdeen-south-cove-2:charleston-zebra','aberdeen-south-cove-2:wellington-roundabout-ahead','aberdeen-north-1:ellon-crossing','aberdeen-north-1:scotstown-crossing','goodmayes-london-1:high-road-crossing',
-      'derby-alvaston-3:shardlow-crossing','tolworth-london-3:ditton-lights','derby-alvaston-3:raynesway-park-lights']);
+      'derby-alvaston-3:shardlow-crossing','tolworth-london-3:ditton-lights','derby-alvaston-3:raynesway-park-lights',
+      'worksop-2:claylands-roundabout','chelmsford-2:north-avenue-roundabout','chelmsford-4:odeon-roundabout','birmingham-garretts-green-4:sheldon-roundabout-back','kings-lynn-1:goodwins-mini','st-helens-liverpool-2:cannington-roundabout','st-helens-liverpool-2:peasley-roundabout']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
   });

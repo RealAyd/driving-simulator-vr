@@ -460,9 +460,9 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'hilden-roundabout',
       turn:'left',
-      title:'Roundabout, left turn',
-      where:'Orford Road at the Hilden Place roundabout, first exit on to Orford Green',
-      instruction:'At the roundabout, take the first exit, please.',
+      title:'Roundabout, left turn (second exit)',
+      where:'Orford Road at the Hilden Place roundabout, second exit on to Orford Green',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-263.2,370.6),
       // (Set going as the car comes up to the roundabout, so it comes round whatever held the car up on the way.)
       starts:[{actor:'ring-car',at:p(-251.4,322.3),delay:0}],
@@ -479,18 +479,19 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'For the first exit, signal left on the approach, so everyone at the roundabout knows you are leaving at Orford Green.'}},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know what is behind.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal too early',
+              message:'A left signal on the approach says you are leaving at the first exit, Smith Drive. Orford Green is the second: signal left once you pass Smith Drive.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-right']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left for the first exit.'
+          explain:'Interior mirror and no signal yet: Orford Green is the second exit, so signal left once you pass Smith Drive, the first.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

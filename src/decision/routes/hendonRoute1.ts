@@ -524,7 +524,7 @@ export const HENDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-800,-536.4)},frame:{yaw:0,pitch:20},state:'On Grahame Park Way at 30 mph, Heritage Avenue ahead on the right.'},
         centre:{pause:{kind:'moving',at:p(-762.3,-537.7)},when:{actor:'gpw-oncoming',at:p(-707.9,-544)},frame:{yaw:0,pitch:32},
           state:'Coming to turn right into Heritage Avenue.'},
-        clear:{pause:{kind:'stop',at:p(-736.5,-540.6)},when:{actor:'gpw-oncoming',at:p(-766.3,-534.4)},frame:{yaw:-30,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-736.5,-540.6)},when:{actor:'gpw-oncoming',at:p(-766.1,-533.2)},frame:{yaw:-30,pitch:32},
           state:'Waiting to turn right.'}
       },
       stages:[

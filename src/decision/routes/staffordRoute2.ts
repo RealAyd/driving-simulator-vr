@@ -37,13 +37,13 @@ const BEFORE:Record<string,BeforeMerge>={
   'pans-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(161.1,-191.7)},when:{actor:'pans-pedestrian',at:p(175.9,-162.7)},frame:{yaw:-5,pitch:44,shift:-3},
     state:'On Greyfriars Place, the Pans Road lights ahead on green.'}},
   // (At the line: the island and the buildings on the corner hide Broad Eye to the right until there.)
-  'broad-eye-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(188.5,328.5)},when:{actor:'ring-car',at:p(143.5,331.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'broad-eye-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(188.5,328.5)},when:{actor:'ring-car',at:p(166.2,339.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Broad Eye roundabout.'}},
   // (At the line: the houses on the corner hide Doxey Road to the right until there.)
-  'timberfields-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-192.4,161.4)},when:{actor:'emerge-car',at:p(-246.7,175)},frame:{yaw:-75,pitch:40,shift:-4},
+  'timberfields-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-192.4,161.4)},when:{actor:'emerge-car',at:p(-223.4,171.4)},frame:{yaw:-75,pitch:40,shift:-4},
     state:'At the end of Timberfields Road.'}},
   // (At the line: the island hides the traffic coming round from Doxey Road until there.)
-  'doxey-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-18.8,195.2)},when:{actor:'rbt-car',at:p(-7,227.4)},frame:{yaw:-70,pitch:40,shift:-4},
+  'doxey-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-18.8,195.2)},when:{actor:'rbt-car',at:p(-8.4,217.3)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the give way line of the Doxey roundabout.'}},
   // (At the line: the buildings on the corner hide the arm of Greyfriars Place to the right until there.)
   'greyfriars-way-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(94.2,-466.7)},when:{actor:'arm-car-2',at:p(122.5,-481)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -243,7 +243,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:188,z:333,radius:12},{x:168,z:342,radius:10},{x:135,z:328,radius:20},{x:195,z:352,radius:16},{x:215,z:349,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(187.5,305.8)},frame:{yaw:0,pitch:22},state:'On Chell Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(188.5,328.5)},when:{actor:'ring-car',at:p(143.5,331.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(188.5,328.5)},when:{actor:'ring-car',at:p(166.2,339.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(188.5,328.5)},when:{actor:'ring-car',at:p(213.5,348.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -425,7 +425,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-192,z:168,radius:16},{x:-245,z:176,radius:24},{x:-150,z:170,radius:22},{x:-210,z:125,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-195.9,142.8)},frame:{yaw:0,pitch:22},state:'Approaching the end of Timberfields Road.'},
-        line:{pause:{kind:'stop',at:p(-192.4,161.4)},when:{actor:'emerge-car',at:p(-246.7,175)},frame:{yaw:-75,pitch:28},state:'At the end of Timberfields Road.'},
+        line:{pause:{kind:'stop',at:p(-192.4,161.4)},when:{actor:'emerge-car',at:p(-223.4,171.4)},frame:{yaw:-75,pitch:28},state:'At the end of Timberfields Road.'},
         clear:{pause:{kind:'stop',at:p(-192.4,161.4)},when:{actor:'emerge-car',at:p(-155.4,169.3)},frame:{yaw:-10,pitch:28},state:'Still at the end of Timberfields Road.'}
       },
       stages:[
@@ -496,7 +496,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {x:35,z:90,radius:20},{x:40,z:40,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-43.7,194.9)},frame:{yaw:0,pitch:22},state:'On Doxey Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-18.8,195.2)},when:{actor:'rbt-car',at:p(-7,227.4)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-18.8,195.2)},when:{actor:'rbt-car',at:p(-8.4,217.3)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-18.8,195.2)},when:{actor:'rbt-car',at:p(13.1,166.8)},frame:{yaw:10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

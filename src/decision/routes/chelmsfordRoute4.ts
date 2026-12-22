@@ -247,10 +247,9 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'odeon-roundabout',
-      turn:'left',
-      title:'Roundabout, left turn',
-      where:'Parkway at the Odeon Roundabout, from the west, first exit, on along Parkway east',
-      instruction:'At the roundabout, turn left, the first exit, please.',
+      title:'Roundabout, second exit',
+      where:'Parkway at the Odeon Roundabout, from the west, second exit, ahead on Parkway east',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(587.1,-524.1),
       // (Set going as the car comes along Parkway, so it comes round whatever held the car up at the crossing on the way.)
       starts:[{actor:'odeon-car',at:p(587.1,-524.1),delay:0}],
@@ -266,24 +265,25 @@ export const CHELMSFORD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-right'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the first exit',
-              message:'Signal left on the way in for the first exit, Parkway east.'}},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know what is behind.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A left signal on the approach says you are taking the first exit, High Bridge Road. For the second exit, give none until you pass it.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A right signal says you are going on round past the exits to the right: everyone round you would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-right']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left for the first exit.'
+          explain:'Interior mirror and no signal yet: for the second exit, ahead on Parkway east, signal left only once you pass the first, High Bridge Road.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','creep','give-way','go'],
+          neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},

@@ -65,7 +65,7 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[394,-384],[341,-341],[-75,-458],[-525,-405],[-620,-262],[-520,-210],[40,-45],[651,-174],[525,-270],[390,-377],[378,-399]]),
   // Pulled in to the kerb on Brynn Street (no side road on the left along this stretch, and room for the cyclist to pass).
   // (And out from the chevron boards' posts going round The Landings in the right-hand lane: they stand in it.)
-  shifts:[{from:p(-354.5,-272.4),to:p(-362.1,-249.9),left:.5},{from:p(-649.0,-232.4),to:p(-649.6,-241.7),left:.6}],
+  shifts:[{from:p(-361.6,-249.8),to:p(-371,-223.4),left:.5},{from:p(-649.0,-232.4),to:p(-649.6,-241.7),left:.6}],
   actors:[
     {id:'pocket-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(POCKET_CAR)},
     {id:'mini-car',name:'red car',colour:'#dc2626',speed:7,path:pts(MINI_CAR)},
@@ -220,18 +220,18 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'brynn-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Brynn Street, south of Cansfield Street',
+      where:'Brynn Street, past Tolver Street',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-335.2,-329.5),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(-362.1,-249.9),
+      endAt:p(-371,-223.4),
       selfCancel:false,
       // The pull-up, and the stretch of Brynn Street behind it.
-      quiet:[{x:-362,z:-250,radius:34},{x:-354,z:-276,radius:30}],
+      quiet:[{x:-371,z:-223,radius:34},{x:-360,z:-256,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-343.1,-306.1)},frame:{yaw:-15,pitch:28},state:'On Brynn Street, past Cansfield Street.'},
-        stopped:{pause:{kind:'stop',at:p(-362.1,-249.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-356.8,-264)},frame:{yaw:-15,pitch:28},state:'On Brynn Street, past Cansfield Street.'},
+        stopped:{pause:{kind:'stop',at:p(-371,-223.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -280,15 +280,15 @@ export const ST_HELENS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Brynn Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-362.1,-249.9),
+      instructAt:p(-371,-223.4),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(-362.1,-249.9),delay:0}],
-      endAt:p(-368.7,-230.2),
-      quiet:[{x:-362,z:-250,radius:40},{x:-354,z:-276,radius:30}],
+      starts:[{actor:'cyclist',at:p(-371,-223.4),delay:0}],
+      endAt:p(-377.7,-203.5),
+      quiet:[{x:-371,z:-223,radius:40},{x:-360,z:-256,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-362.1,-249.9)},when:{actor:'cyclist',at:p(-357.6,-266.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-371,-223.4)},when:{actor:'cyclist',at:p(-367.8,-238.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-362.1,-249.9)},when:{actor:'cyclist',at:p(-369.9,-229.7)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-371,-223.4)},when:{actor:'cyclist',at:p(-378.7,-203.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

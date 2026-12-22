@@ -64,7 +64,7 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // splitter islands' noses at the two Weir Hall Avenue roundabouts (lanes about 2.3 m wide beside them).
   // Leaving the first west, kept in towards the island round the ring and left past the bollard just along: the car
   // cut the exit's inside kerb corner.
-  shifts:[{from:p(-53.8,-196.4),to:p(-31.2,-185.8),left:.35},{from:p(89.3,537.1),to:p(84.4,539.3),left:-1},
+  shifts:[{from:p(-23.6,-182.2),to:p(-2.7,-172.5),left:.35},{from:p(89.3,537.1),to:p(84.4,539.3),left:-1},
     {from:p(72.8,140.2),to:p(72.3,150.2),left:1},
     {from:p(65.5,174.9),to:p(61.05,171.89),left:-2},{from:p(56.77,166.44),to:p(48,166.4),left:.9},
     {from:p(-57.5,166.6),to:p(-67.5,166.7),left:.7},{from:p(-95.1,172.4),to:p(-104.2,173.1),left:.5}],
@@ -86,7 +86,8 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Leaving the test centre, right turn',
       where:'Selby Road, right into Oak Avenue',
-      instruction:'Take the next road on the right, please.',
+      // (Dalbys Crescent, 41 m from the start, is the first road on the right.)
+      instruction:'Take the second road on the right, please.',
       instructAt:p(332.93,450.92),
       // (Set going as the car comes to wait, so it is there whatever held the car up on the way.)
       starts:[{actor:'selby-car',at:p(333.3,495.9),delay:0}],
@@ -294,13 +295,13 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(-77.1,-205.2),
       starts:[{actor:'cyclist',at:p(-77.1,-205.2),delay:0}],
-      endAt:p(-31.2,-185.8),
+      endAt:p(-2.7,-172.5),
       selfCancel:false,
       // The pull-up, and Pentyre Avenue on the way to it.
-      quiet:[{x:-31,z:-186,radius:34},{x:-117,z:-206,radius:14}],
+      quiet:[{x:-3,z:-172,radius:34},{x:-117,z:-206,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-53.8,-196.4)},frame:{yaw:-15,pitch:28},state:'On Wilbury Way at 30 mph.'},
-        stopped:{pause:{kind:'stop',at:p(-31.2,-185.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-23.6,-182.2)},frame:{yaw:-15,pitch:28},state:'On Wilbury Way at 30 mph.'},
+        stopped:{pause:{kind:'stop',at:p(-2.7,-172.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -349,17 +350,17 @@ export const TOTTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Wilbury Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-31.2,-185.8),
+      instructAt:p(-2.7,-172.5),
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(-77.1,-205.2),delay:0}],
-      endAt:p(9.7,-167.1),
+      endAt:p(13.7,-165.2),
       // (And Weir Hall Road, narrow with cars parked, kept quiet until the car is past the Amersham Avenue mini-roundabout.)
       quietUntil:p(74.1,74.3),
-      quiet:[{x:-31,z:-186,radius:50},{x:23,z:-159,radius:18},{x:79,z:-110,radius:30},{x:76,z:-50,radius:35},{x:76,z:10,radius:32},{x:73,z:58,radius:18}],
+      quiet:[{x:-3,z:-172,radius:50},{x:23,z:-159,radius:18},{x:79,z:-110,radius:30},{x:76,z:-50,radius:35},{x:76,z:10,radius:32},{x:73,z:58,radius:18}],
       place:{
-        check:{pause:{kind:'stop',at:p(-31.2,-185.8)},when:{actor:'cyclist',at:p(-44.9,-189.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-2.7,-172.5)},when:{actor:'cyclist',at:p(-16.7,-175.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-31.2,-185.8)},when:{actor:'cyclist',at:p(-0.8,-171.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-2.7,-172.5)},when:{actor:'cyclist',at:p(14.2,-164)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

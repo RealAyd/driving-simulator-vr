@@ -60,7 +60,7 @@ export const LOUGHBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     [495.6,-1194.6]]),
   // Pulled in to the kerb on Park Road, between Charnwood Road and Herrick Road (no cars parked along it).
   // And kept off the kerb's corner turning right out of Woodgate on to Leicester Road, on the way back.
-  shifts:[{from:p(107.3,863.4),to:p(108.9,883.4),left:.35},{from:p(209.2,-74.8),to:p(213.8,-80.8),left:.6}],
+  shifts:[{from:p(107.3,863.4),to:p(108.9,883.4),left:.35},{from:p(209.2,-74.8),to:p(213.8,-80.8),left:1.2}],
   actors:[
     {id:'boulevard-car',name:'orange car',colour:'#cc5a14',speed:8,path:pts(BOULEVARD_CAR)},
     {id:'lights-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(LIGHTS_CAR)},

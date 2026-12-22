@@ -91,7 +91,7 @@ centre's way in.
 
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
-| 1 | Leaving the test centre, right out of the way out on to Maidstone Road | An orange car coming along Maidstone Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 1 | Leaving the test centre, right out of the way out on to Maidstone Road | An orange car coming along Maidstone Road from the left, in the lane the car turns into | Mirrors, signal right; look left, give way; look left and right, go |
 | 2 | Foots Cray High Street at the Foots Cray lights, left into Cray Road (traffic lights) | Red, then green | Mirrors, signal left, slow down; wait at the line; on green look right and check the left mirror, go |
 | 3 | Crittall's Corner, second exit (ahead) on to Sevenoaks Way | A black car coming round off the Sidcup By-pass slip road, from the right, going off on Edgington Way | Interior mirror, no signal; look right, give way; look right again, go |
 | 4 | Sevenoaks Way, the signal crossing by Kemnal Technology College | Lights red, a pedestrian crossing from the island on the right | Interior mirror, stop; on green interior mirror, go |

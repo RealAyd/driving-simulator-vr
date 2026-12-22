@@ -89,7 +89,7 @@ ring), to be driven again by the main session:
 
 ## Holywell Cross and Saltergate (route 2, scene `chesterfield-route-2`, 3.2 km)
 
-Out of Approach Road right on to Sheffield Road, south to the Holywell Cross mini-roundabout, ahead into Holywell
+Out of Approach Road right on to Sheffield Road, south to the Holywell Cross mini-roundabout, first exit into Holywell
 Street, round on to Saltergate, west along Saltergate over the crossing at the lights, right into St Margaret's Drive,
 Cross Street and Queen Street, right on to Newbold Road, left at the Holywell Cross mini-roundabout on to Sheffield
 Road, pulling up and moving off, and north up Sheffield Road, left into Approach Road.
@@ -97,7 +97,7 @@ Road, pulling up and moving off, and north up Sheffield Road, left into Approach
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Leaving the test centre, right on to Sheffield Road | A green car coming down Sheffield Road from the left, in the lane the car joins | Look both ways, signal right, give way; look right and left again, go |
-| 2 | The Holywell Cross mini-roundabout, ahead into Holywell Street (from Sheffield Road) | A blue car coming down Newbold Road, from the right, turning across into Holywell Street | Interior mirror, no signal; look right, give way; look right again, go |
+| 2 | The Holywell Cross mini-roundabout, first exit into Holywell Street (from Sheffield Road) | A blue car coming down Newbold Road, from the right, turning across into Holywell Street | Mirrors, signal left; look right, give way; look right again, go |
 | 3 | Saltergate, the crossing at the lights | Red; a pedestrian crossing from the right into the car's lane | Interior mirror, slow down, wait at the line; check both ways, go |
 | 4 | Saltergate, right into St Margaret's Drive | A grey car coming along Saltergate towards the car | Mirrors, signal right, position; wait in the road; look into St Margaret's Drive, go |
 | 5 | Queen Street, right on to Newbold Road | A red car coming along Newbold Road from the right | Look right, signal right, give way; look right and left, go |

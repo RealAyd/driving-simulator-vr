@@ -369,7 +369,7 @@ export const ISLEWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The pull-up, and Harlequin Close on the way to it.
       quiet:[{x:-370,z:500,radius:34},{x:-276,z:454,radius:12}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-329.8,496.3)},frame:{yaw:-15,pitch:28},state:'On Whitton Dene at 30 mph, round the bend.'},
+        approach:{pause:{kind:'moving',at:p(-329.8,496.3)},frame:{yaw:-15,pitch:28},state:'On Whitton Dene at 20 mph, round the bend.'},
         stopped:{pause:{kind:'stop',at:p(-369.5,500.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[

@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (At the line, as North Avenue in Chelmsford: the black car is in view coming round only from there.)
   'beverley-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-278,25.5)},when:{actor:'bev-car',at:p(-255.3,8.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Beverley roundabout.'}},
-  'cannon-hill-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-474.7,-410.9)},when:{actor:'grand-car',at:p(-534.8,-502.9)},frame:{yaw:0,pitch:44,shift:-4},
+  'cannon-hill-lights':{first:'approach',second:'centre',place:{pause:{kind:'moving',at:p(-474.7,-410.9)},when:{actor:'grand-car',at:p(-517.7,-478.3)},frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Cannon Hill Lane lights on green.'}},
   'churston-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-216.4,-548.8)},when:{actor:'camborne-car',at:p(-180.8,-534.5)},frame:{yaw:-45,pitch:30},
     state:'Approaching the mini-roundabout.'}},
@@ -181,7 +181,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left'],
           rules:[
             {kind:'unsafe',id:'zebra',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on to the zebra with someone crossing',
-              message:'The pedestrian was on the zebra crossing in front of you. Give way to anyone on a zebra, even one with an island in the middle: it is one crossing. The examiner had to stop the car.'}},
+              message:'The pedestrian was on the zebra crossing in front of you, on your half of it: with an island in the middle, each half is a crossing of its own, and they were on yours. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
           accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],

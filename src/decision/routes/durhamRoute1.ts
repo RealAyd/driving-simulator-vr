@@ -508,9 +508,9 @@ export const DURHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'The A690 in Meadowfield, right into Browney Lane',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-96.7,375.6),
+      instructAt:p(-77,367.8),
       // (Set going as the car comes along the A690, so it is there whatever held the car up on the way.)
-      starts:[{actor:'oncoming-car',at:p(-96.7,375.6),delay:0}],
+      starts:[{actor:'oncoming-car',at:p(-77,367.8),delay:0}],
       // (The signal crossing 35 m before the turn, held green both ways: the decision is the oncoming car, not the lights.)
       lights:p(-38.7,352.4),lightsAll:true,
       endAt:p(19.1,352.6),

@@ -32,7 +32,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: the buildings on the corner hide Maidstone Road to the right until there.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(294.5,-450.2)},when:{actor:'leave-car',at:p(307.6,-426.2)},frame:{yaw:-70,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(294.5,-450.2)},when:{actor:'leave-car',at:p(307.6,-426.2)},frame:{yaw:55,pitch:40,shift:-4},
     state:'At the end of the test centre\'s way out, at the edge of Maidstone Road.'}},
   'foots-cray-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(58.2,-578.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Foots Cray lights. They are red.'}},
@@ -86,11 +86,11 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down the way out, so it is there whatever the start.)
       starts:[{actor:'leave-car',at:p(325.2,-496.5),delay:0}],
       endAt:p(251,-461.6),
-      // The way out, Maidstone Road to the right, where the orange car comes from, and to the left, where it goes.
+      // The way out, Maidstone Road to the left, where the orange car comes from, and to the right, where it goes.
       quiet:[{x:295,z:-447,radius:16},{x:318,z:-420,radius:24},{x:342,z:-394,radius:24},{x:262,z:-462,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(311.8,-479.5)},frame:{yaw:0,pitch:22},state:'Driving out of the test centre.'},
-        line:{pause:{kind:'stop',at:p(294.5,-450.2)},when:{actor:'leave-car',at:p(307.6,-426.2)},frame:{yaw:-70,pitch:26},state:'At the edge of Maidstone Road.'},
+        line:{pause:{kind:'stop',at:p(294.5,-450.2)},when:{actor:'leave-car',at:p(307.6,-426.2)},frame:{yaw:55,pitch:26},state:'At the edge of Maidstone Road.'},
         clear:{pause:{kind:'stop',at:p(294.5,-450.2)},when:{actor:'leave-car',at:p(259.2,-461)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Maidstone Road.'}
       },
       stages:[
@@ -111,34 +111,34 @@ export const SIDCUP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
           buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          neutral:['look-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: the traffic in the near lane of Maidstone Road, which you cross, comes from the right.'}},
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
+              message:'Look left too: turning right, you join the far lane of Maidstone Road, and its traffic comes from the left.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
-              message:'The orange car coming along Maidstone Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+              message:'The orange car coming along Maidstone Road from the left was close, in the lane you were turning into. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the orange car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the orange car\'s way.'}}
+              message:'The view left was already clear enough to see it coming: creeping forward only puts the front of the car out as the orange car comes.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the orange car coming along Maidstone Road from the right was close, in the lane you cross.'
+          explain:'Give way: the orange car coming along Maidstone Road from the left was close, in the lane you turn into.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the orange car went by. Look right again just before you go.'}},
-            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too: turning right, you join the far lane, and its traffic comes from the left.'}},
+            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
+              message:'Your last look left was before the orange car went by. Look left again just before you go.'}},
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too: turning right, you cross the near lane, and its traffic comes from the right.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The orange car had gone by and Maidstone Road was clear both ways: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-left','look-right','look-left','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the orange car had gone by and Maidstone Road was clear both ways.'
+          explain:'Look left and right again, then go: the orange car had gone by and Maidstone Road was clear both ways.'
         }
       ]
     },

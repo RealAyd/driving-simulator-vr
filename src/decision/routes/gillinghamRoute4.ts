@@ -44,7 +44,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'woodside-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-349.0,868.4)},when:{actor:'zebra-pedestrian',at:p(-402.2,864.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Woodside, the zebra crossing just ahead.'}},
-  'hoath-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-878.0,161.3)},when:{actor:'ring-car',at:p(-894.7,124.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hoath-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-878.0,161.3)},when:{actor:'ring-car',at:p(-882.9,141.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Hoath Way roundabout.'}}
 };
 
@@ -66,7 +66,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the London Road signal crossing, from the kerb on the car's left, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-441.3,-838.4],[-444.5,-826.8]])},
     {id:'oncoming-car',name:'grey car',colour:'#6b7280',speed:9,path:pts(ONCOMING_CAR)},
-    {id:'mini-car',name:'green car',colour:'#15803d',speed:7,path:pts(MINI_CAR),signals:[{from:p(-160,889),to:p(-75,840),side:'right'}]},
+    {id:'mini-car',name:'green car',colour:'#15803d',speed:7,path:pts(MINI_CAR),signals:[{from:p(-160,889),to:p(-94.8,905.6),side:'right'}]},
     // Waiting at the Woodside zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-402.4,865.6],[-401.0,855.6]])},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -291,12 +291,12 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-59.7,816.3),
       starts:[{actor:'mini-car',at:p(-59.7,816.3),delay:0}],
       endAt:p(-130.6,894.7),
-      // The mini-roundabout, Woodside to the right, where the green car comes from, and Maidstone Road behind, where it goes.
-      quiet:[{x:-96,z:897,radius:14},{x:-125,z:893,radius:20},{x:-80,z:860,radius:16}],
+      // The mini-roundabout, Woodside to the right, where the green car comes from, and Maidstone Road south, where it goes.
+      quiet:[{x:-96,z:897,radius:14},{x:-125,z:893,radius:20},{x:-80,z:860,radius:16},{x:-100,z:925,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-74.5,846.0)},frame:{yaw:0,pitch:22},state:'On Maidstone Road at 25 mph, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-87.4,885.9)},when:{actor:'mini-car',at:p(-109.4,894.6)},frame:{yaw:-50,pitch:30},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-87.4,885.9)},when:{actor:'mini-car',at:p(-74.7,834.7)},frame:{yaw:-20,pitch:30},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-87.4,885.9)},when:{actor:'mini-car',at:p(-101,929.2)},frame:{yaw:-20,pitch:30},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -336,7 +336,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the green car went round. Look right again, into Woodside, just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The green car had gone on up Maidstone Road and nothing more was coming out of Woodside: this was the time to go.'}},
+              message:'The green car had gone on down Maidstone Road and nothing more was coming out of Woodside: this was the time to go.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
@@ -534,7 +534,7 @@ export const GILLINGHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-883,z:150,radius:12},{x:-893,z:126,radius:14},{x:-912,z:118,radius:14},{x:-893,z:174,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-854.0,154.5)},frame:{yaw:0,pitch:22},state:'Approaching the Hoath Way roundabout.'},
-        line:{pause:{kind:'stop',at:p(-878.0,161.3)},when:{actor:'ring-car',at:p(-894.7,124.4)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-878.0,161.3)},when:{actor:'ring-car',at:p(-882.9,141.5)},frame:{yaw:-70,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-878.0,161.3)},when:{actor:'ring-car',at:p(-895.4,179.3)},frame:{yaw:-30,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

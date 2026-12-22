@@ -45,7 +45,7 @@ const BEFORE:Record<string,BeforeMerge>={
   // (In the road: waiting to turn, with the oncoming car in view.)
   'stockwell-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-783.5,-774.3)},when:{actor:'boroughbridge-car',at:p(-774.8,-792.9)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Boroughbridge Road to turn right into Stockwell Road.'}},
-  'chain-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(15.6,-573.9)},frame:{yaw:-40,pitch:40,shift:-4},
+  'chain-lane-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(15.6,-573.9)},frame:{yaw:40,pitch:40,shift:-4},
     state:'At the give way line of the first Chain Lane mini-roundabout.'}}
 };
 
@@ -427,7 +427,7 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
       quiet:[{x:16,z:-569,radius:12},{x:34,z:-570,radius:12},{x:8,z:-595,radius:18},{x:-8,z:-553,radius:14},{x:48,z:-580,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-32.1,-545.8)},frame:{yaw:0,pitch:22},state:'On Stockwell Lane, the Chain Lane mini-roundabouts ahead.'},
-        line:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(15.6,-573.9)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(15.6,-573.9)},frame:{yaw:40,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(6.2,-563)},when:{actor:'halfpenny-car',at:p(-3.5,-555.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -439,9 +439,9 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
             {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
               message:'Check the interior mirror as you slow for the mini-roundabouts: you need to know how close the traffic behind is.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going straight on, then right: a left signal says you are turning into Halfpenny Lane\'s side of the junction, the wrong way.'}},
+              message:'You are going straight on, then right: a left signal says you are turning into Halfpenny Lane.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabouts',
-              message:'Slow down for a mini-roundabout: the blue car was already coming to it from Halfpenny Lane, on the right.'}}
+              message:'Slow down for a mini-roundabout: the blue car was already coming on to it from Halfpenny Lane, on the left.'}}
           ],
           accepted:[['mirror-interior'],['mirror-interior','mirror-right']],
           next:{then:'line'},
@@ -450,32 +450,34 @@ export const KNARESBOROUGH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
           buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          neutral:['look-right'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: at a mini-roundabout you give way to traffic coming round from the right.'}},
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-left'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking left',
+              message:'Look left too: the blue car from Halfpenny Lane, on your left, was already on the mini-roundabout, across your way.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming down Halfpenny Lane, on your right, was already on the mini-roundabout, going round to Stockwell Lane. The examiner had to stop the car.'}},
+              message:'The blue car coming down Halfpenny Lane, on your left, was already on the mini-roundabout, going round to Stockwell Lane. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
               message:'The blue car was already at the mini-roundabout: creeping forward only puts the front of the car into its way.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['look-left','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car from Halfpenny Lane, on your right, was already on the mini-roundabout.'
+          explain:'Give way: the blue car from Halfpenny Lane, on your left, was already on the mini-roundabout.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went round. Look right again, up Halfpenny Lane, just before you go.'}},
+            {kind:'required',id:'fresh-look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look left',
+              message:'Your last look left was before the blue car went round. Look left again, up Halfpenny Lane, just before you go.'}},
+            {kind:'required',id:'look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look right',
+              message:'Look right too before you go: at a mini-roundabout the traffic from the right has priority.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The blue car had gone off along Stockwell Lane behind you and nothing more was coming: this was the time to go.'}}
           ],
-          accepted:[['look-right','go'],['look-right','look-left','go'],['look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone round and off along Stockwell Lane behind you.'
+          explain:'Look left and right again, then go: the blue car had gone round and off along Stockwell Lane behind you.'
         }
       ]
     },

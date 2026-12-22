@@ -28,7 +28,10 @@ for(const r of DECISION_ROUTES){
       const ax=e.x-from.x,az=e.z-from.z,along=ax*fx+az*fz,across=ax*-fz+az*fx;
       if(!n||along<-5||along>L+12||Math.abs(across)>25)return false;
       if(!loc.roads.some(o=>o!==rd&&o.name!==rd.name&&o.centreline.some((q,i)=>i>0&&segD(e,o.centreline[i-1],q)<3)))return false;
-      return (n.x-e.x)*-fz+(n.z-e.z)*fx<0;
+      // (Not the car's own road going on, where the map splits it at a junction across the way: it runs along the way.)
+      const nx=n.x-e.x,nz=n.z-e.z,nl=Math.hypot(nx,nz)||1;
+      if(Math.abs((nx*fx+nz*fz)/nl)>.85)return false;
+      return nx*-fz+nz*fx<0;
     }));
     if(left)found.push(`${r.id}/${c.id}`);
   }

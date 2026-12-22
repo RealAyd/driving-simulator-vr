@@ -56,8 +56,8 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
   // roundabout, Station Road, Fidlas Road south to the mini-roundabout, Tŷ Glas Avenue west, Parc Tŷ Glas south, and
   // Lambourne Crescent to the finish.
   through:pts([[-59,200],[-150,-87],[-330,-140],[-200,-247],[200,-360],[360,-345],[480,-230],[400,-143],[0,-89],[-59,150],[-110,348],[-90,414]]),
-  // 1 m left into the Heol Hir roundabout (the line touched the keep-left bollard at the island's nose); 1.2 m left through the Station Road / Fidlas Road junction (as planned, the line ran over the pavement at the island); and pulled in to the kerb on Fidlas Road (room for the cyclist to pass).
-  shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(302,-415),to:p(316,-413),left:1.2},{from:p(326.2,-392),to:p(346,-372.4),left:.5}],
+  // 1 m left into the Heol Hir roundabout (the line touched the keep-left bollard at the island's nose); and pulled in to the kerb on Fidlas Road (room for the cyclist to pass).
+  shifts:[{from:p(71.6,-344.3),to:p(79.7,-350),left:1},{from:p(326.2,-392),to:p(346,-372.4),left:.5}],
   actors:[
     {id:'parc-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PARC_CAR)},
     {id:'avenue-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(AVENUE_CAR)},
@@ -517,7 +517,8 @@ export const CARDIFF_LLANISHEN_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeA
       turn:'left',
       title:'Turning left into a side road',
       where:'Parc Tŷ Glas, left into Lambourne Crescent, back to the test centre',
-      instruction:'Take the next road on the left, please.',
+      // (Cleeve Drive, 15 m on, is the first road on the left.)
+      instruction:'Take the second road on the left, please.',
       instructAt:p(-56.2,322.1),
       // (Set going as the car comes along Parc Tŷ Glas towards Lambourne Crescent.)
       starts:[{actor:'lambourne-pedestrian',at:p(-59.3,331.5),delay:0}],

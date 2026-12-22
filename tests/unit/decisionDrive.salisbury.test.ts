@@ -39,7 +39,10 @@ const AHEAD=new Set(['castle-street-lights','castle-street-mini']);
 describe('Salisbury decision routes as authored',()=>{
   for(const route of ROUTES)for(const c of route.challenges){
     it(`${route.id} ${c.id}: every accepted sequence is fault-free, and pressing every button does not pass`,()=>{
-      for(const st of c.stages)for(const seq of st.accepted)expect(assessStage(c,st.id,seq).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);
+      // (Each stage marked with the model answers before it, as decisionDrive.centre.test.ts does: a signal given at the
+      // first stage counts at the last.)
+      const history=new Map<string,readonly string[]>();
+      for(const st of c.stages){for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);history.set(st.id,st.accepted[0]!)}
       const worst=c.stages.flatMap(st=>assessStage(c,st.id,st.buttons).faults.map(f=>f.level));
       expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
     });

@@ -40,7 +40,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'quarryheads-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(1235.7,-1472.9)},when:{actor:'emerge-car',at:p(1224,-1432.9)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Quarryheads Lane.'}},
   // (At the line: the traffic coming down the A167 is in view only from the entry.)
-  'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(170,242.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'cock-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the Cock o\' the North roundabout.'}},
   // (In the road: the oncoming car, not the map, sets when the car gets there.)
   'st-johns-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-1359.1,1327.9)},when:{actor:'oncoming-car',at:p(-1369.9,1281.9)},frame:{yaw:0,pitch:40,shift:-4},
@@ -457,7 +457,7 @@ export const DURHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:181.3,z:287.2,radius:22},{x:205,z:283,radius:10},{x:170,z:248,radius:18},{x:189,z:318,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(215.6,269.5)},frame:{yaw:0,pitch:22},state:'On South Road, the Cock o\' the North roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(170,242.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(181,264.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(205.8,282.2)},when:{actor:'cock-car',at:p(187.9,320)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[

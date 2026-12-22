@@ -200,8 +200,9 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       turn:'right',
       title:'Mini-roundabout, right turn',
       where:'Red Lodge Road, right at the mini-roundabout on to The Avenue',
-      instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(-195.3,-249.4),
+      // (Given on Station Road, before the station lights, where the way turns right into Red Lodge Road.)
+      instruction:'At the traffic lights, turn right, then at the mini-roundabout, turn right, please.',
+      instructAt:p(-207.2,-150.6),
       // (Set going as the car comes up to the line, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'avenue-car',at:p(-132.6,-337.6),delay:0}],
       endAt:p(-104.9,-388.3),

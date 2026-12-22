@@ -448,7 +448,7 @@ export const KETTERING_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-34.4,-698.5)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-14.6,-678.6)},lights:'red',when:{actor:'london-pedestrian',at:p(-9.8,-673.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-14.6,-678.6)},lights:'red',when:{actor:'london-pedestrian',at:p(-12.4,-670.9)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-14.6,-678.6)},lights:'red',when:{actor:'london-pedestrian',at:p(-14.8,-668.7)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[

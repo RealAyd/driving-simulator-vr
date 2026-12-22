@@ -511,10 +511,9 @@ export const WORKSOP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'claylands-roundabout',
-      turn:'right',
-      title:'Roundabout, right turn',
-      where:'Claylands Avenue at the A57 roundabout, right on to Shireoaks Common',
-      instruction:'At the roundabout, turn right, please.',
+      title:'Roundabout, second exit',
+      where:'Claylands Avenue at the A57 roundabout, second exit, ahead on to Shireoaks Common',
+      instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(-396,-676.6),
       // (Set going as the car comes along Claylands Avenue, so it comes round whatever traffic held the car up on the way.)
       starts:[{actor:'claylands-ring-car',at:p(-317.2,-671.5),delay:0}],
@@ -530,23 +529,25 @@ export const WORKSOP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left','speed-up'],
-          neutral:['mirror-left'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Turning right at a roundabout, signal right on the approach, so everyone at it knows you are going round.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT},
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know what is behind.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A left signal on the approach says you are taking the first exit, on to the A57 south. For the second exit, give none until you pass it.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are going round past the second exit: everyone waiting at the other entries would be misled.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
               message:'Approach a roundabout at a speed you can stop from at the line: traffic was coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-right']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior mirror and no signal yet: for the second exit, ahead, signal left only once you pass the first.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','creep','give-way','go'],
+          neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a roundabout you give way to traffic coming round from the right.'}},
@@ -561,8 +562,8 @@ export const WORKSOP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the white car went by. Look right again just before you go.'}},

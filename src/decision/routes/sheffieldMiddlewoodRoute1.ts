@@ -80,7 +80,10 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       where:'The test centre\'s car park, right on to Winn Gardens',
       instruction:'When you\'re ready, drive out of the car park and turn right, please.',
       instructAt:p(-71.8,-616.6),
-      starts:[{actor:'tc-pedestrian',at:p(-71.8,-616.6),delay:0},{actor:'tc-car',at:p(-71.8,-616.6),delay:2}],
+      // (The brown car set going as the car comes to the edge of the road (started nearer, so it comes along as the car
+      // stops there): set going earlier, it came on unpaced while the car waited at the footway for the pedestrian, the
+      // moment's road user then, and had gone by before the car reached the edge of the road.)
+      starts:[{actor:'tc-pedestrian',at:p(-71.8,-616.6),delay:0},{actor:'tc-car',at:p(-53.6,-590.9),delay:0}],
       endAt:p(-65.3,-573.8),
       // The way out, Winn Gardens both ways, and Middlewood Road where the brown car turns in.
       quiet:[{x:-52,z:-588,radius:26},{x:-82,z:-566,radius:24},{x:-120,z:-595,radius:30}],

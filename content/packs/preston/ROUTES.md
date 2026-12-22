@@ -71,7 +71,7 @@ Way, right into Chain Caul Way and left into Chain Caul Road, finishing on Chain
 |---|---|---|---|
 | 1 | Leaving the test centre, left out of Hardy Close on to Chain Caul Way | A blue car coming along Chain Caul Way from the right | Mirrors, signal left; give way; look right and left, go |
 | 2 | Nelson Way roundabout, right (third exit) on to Nelson Way | A black car coming round from Nelson Way, from the right | Mirrors, signal right; give way; look right again, go |
-| 3 | Watery Lane, the signal crossing past the Pedders Way lights | Red; a pedestrian crossing from the left-hand kerb to the central reserve | Interior mirror, slow down; wait at the line; look both ways, go |
+| 3 | Watery Lane, the signal crossing past the Pedders Way lights | Red; a pedestrian crossing from the left-hand kerb to the central reserve | Interior mirror, slow down; wait at the line before the junction (no stop line at the crossing); look both ways, go |
 | 4 | Watery Lane at the Port Way lights, right into Port Way | Red, then green | Mirrors, signal right; wait at the red; right mirror on green, go |
 | 5 | Pull up on Mariners Way, on the straight west of the Port Way roundabout | A cyclist behind | Choose the straight clear of the entrances, mirrors, signal; handbrake, neutral, cancel signal |
 | 6 | Move off | The cyclist coming past, on towards the Navigation Way roundabout | Mirror and blind spot, wait; again, go |

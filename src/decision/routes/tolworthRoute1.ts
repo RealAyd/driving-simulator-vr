@@ -393,8 +393,9 @@ export const TOLWORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Left turn, someone crossing the side road',
       where:'Raeburn Avenue, left into Alexandra Drive',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(525.3,-349.6),
-      starts:[{actor:'mouth-pedestrian',at:p(525.3,-349.6),delay:0}],
+      // (Given past Edith Gardens, the road on the left before Alexandra Drive.)
+      instructAt:p(522.3,-361.2),
+      starts:[{actor:'mouth-pedestrian',at:p(522.3,-361.2),delay:0}],
       endAt:p(482.4,-431.1),
       // The end of Alexandra Drive, and Raeburn Avenue past it.
       quiet:[{x:505,z:-418,radius:20},{x:515,z:-430,radius:16}],

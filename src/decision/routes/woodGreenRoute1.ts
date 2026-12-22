@@ -66,9 +66,9 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     // Along the footway from the bus stop just east of the way out, across its mouth in front of the car.
     {id:'exit-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-716.96,26.98],[-729.64,32.92]])},
-    {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
+    {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:7,path:pts(EXIT_CAR)},
     // On the crossing on Lordship Lane, from the kerb on the car's left, across in front of it.
-    {id:'boreham-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-152.2,65.4],[-154.4,70.2]])},
+    {id:'boreham-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-152.2,65.4],[-154.4,70.2],[-155.8,73.3]])},
     // Behind the car along Lordship Lane, out round it at the kerb, and left into Kevelioc Road.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // (Paced to come up to the mini-roundabout as the car stops at the line, as a driver easing up to it would.)
@@ -94,7 +94,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         line:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-pedestrian',at:p(-721.9,29.3)},panel:'right',frame:{yaw:40,pitch:32},
           state:'At the end of the test centre\'s way out, short of the footway on Lordship Lane.'},
-        right:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-car',at:p(-750.6,45.8)},frame:{yaw:-70,pitch:32},
+        right:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-car',at:p(-742.5,42)},frame:{yaw:-70,pitch:32},
           state:'Still at the way out.'},
         clear:{pause:{kind:'stop',at:p(-723.3,26)},when:{actor:'exit-car',at:p(-701.8,22.8)},frame:{yaw:-30,pitch:32},
           state:'Still at the way out.'}
@@ -166,7 +166,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-183.2,51.9)},lights:'red',frame:{yaw:0,pitch:24},state:'On Lordship Lane at 20 mph, the signal crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-164.9,62.2)},lights:'red',when:{actor:'boreham-pedestrian',at:p(-152.8,66.6)},panel:'right',frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-164.9,62.2)},when:{actor:'boreham-pedestrian',at:p(-154.2,69.8)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-164.9,62.2)},when:{actor:'boreham-pedestrian',at:p(-155.8,73.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing. The lights have turned green.'}
       },
       stages:[

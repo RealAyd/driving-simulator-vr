@@ -143,8 +143,8 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'princes-way-roundabout',
       turn:'right',
       title:'Roundabout, right turn',
-      where:'V7 Saxon Street at the Princes Way roundabout, third exit on to Princes Way',
-      instruction:'At the roundabout, turn right, the third exit, please.',
+      where:'V7 Saxon Street at the Princes Way roundabout, second exit on to Princes Way',
+      instruction:'At the roundabout, turn right, the second exit, please.',
       instructAt:p(69.3,-234.7),
       // (Set going as the car comes up Saxon Street, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'ring-car',at:p(69.3,-234.7),delay:0}],

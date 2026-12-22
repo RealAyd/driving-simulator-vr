@@ -296,13 +296,13 @@ Map: `content/sources/pass2/birmingham-garretts-green/birmingham-garretts-green-
 | 4 | Pulling up on the left | Billingsley Road (52.470037, -1.789569) | None close | Choose a place clear of the side roads and parked cars, mirrors, signal; handbrake, neutral, cancel signal | Billingsley Road (s1) |
 | 5 | Moving off | Billingsley Road, from the kerb (52.470037, -1.789569) | A cyclist coming past from behind | Mirror and blind spot, wait; again, go | s1 |
 | 6 | Emerging, right turn | The end of Averill Road, on to Hengham Road (52.473145, -1.790643) | A blue car coming along Hengham Road from the right | Mirrors, signal right; look right, give way; look right, left and right, go | Averill Road and Hengham Road (s1) |
-| 7 | Roundabout, right turn (third exit) | Hengham Road at the Sheldon Heath Road roundabout, on to Garretts Green Lane (52.470324, -1.783950) | A red car coming round from Garretts Green Lane south-west, on the right | Mirrors, signal right; look right, give way; look right again, go | s1 (known); s5 |
+| 7 | Roundabout, ahead (third exit) | Hengham Road at the Sheldon Heath Road roundabout, on to Garretts Green Lane (52.470324, -1.783950) | A red car coming round from Garretts Green Lane south-west, on the right | Interior mirror, no signal; look right, give way; look right again, go | s1 (known); s5 |
 | 8 | Mini-roundabout, first exit | Garretts Green Lane at the Mickleton Avenue mini-roundabout, northbound (52.471510, -1.780442) | A grey car coming out of Mickleton Avenue, turning right round the disc | Mirrors, signal left; look right, give way; look right and left, go | s1 (known) |
 
 **Exits as on the road.** The Sheldon Heath Road roundabout has seven arms (clockwise from north: Hollyfaste Road,
 Garretts Green Lane north-east, Sheldon Heath Road south-east, Brinsley Road, Garretts Green Lane south-west, Hengham
 Road, Sheldon Heath Road north-west): from Garretts Green Lane north-east, Hengham Road is the fourth exit; from Hengham
-Road, Garretts Green Lane north-east is the third. The Mickleton Avenue mini-roundabout has three arms: southbound,
+Road, Garretts Green Lane north-east is the third, straight ahead (no signal on the approach). The Mickleton Avenue mini-roundabout has three arms: southbound,
 Garretts Green Lane is the second exit (Mickleton Avenue the first); northbound it is the first exit, so the instruction
 is "take the first exit" and the signal is left.
 

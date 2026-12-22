@@ -196,7 +196,7 @@ Every instruction on both routes is already said on another route: no new voice 
 ready, drive out of the test centre and turn right, please.", "At the roundabout, take the first exit, please.", "Pull up
 on the left at a convenient place, please.", "Move off when you're ready, please.", "At the traffic lights, turn left,
 please.", "Follow the road ahead, please.", "At the roundabout, take the first exit, please.", "Take the next road on the
-right, please." Route 2: "When you're ready, drive out of the test centre, and at the end of the road turn left, please.",
+right, please." Route 2: "When you're ready, drive out of the test centre and turn right, then at the end of the road, turn left, please.",
 "At the mini-roundabout, turn right, please.", "Pull up on the left at a convenient place, please.", "Move off when
 you're ready, please.", "At the traffic lights, turn right, please.", "Follow the road ahead, please.", "At the traffic
 lights, turn right, please.", "Take the next road on the left, please."

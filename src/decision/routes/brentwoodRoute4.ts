@@ -511,7 +511,8 @@ export const BRENTWOOD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Turning left into a side road',
       where:'Warley Hill, left into Junction Road',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(206.5,-391.3),
+      // (Given past Lorne Road, the road on the left before Junction Road.)
+      instructAt:p(212.6,-428.5),
       // (Set going as the car comes up Warley Hill towards Junction Road.)
       starts:[{actor:'junction-pedestrian',at:p(209.6,-411.1),delay:0}],
       endAt:p(185.5,-499.7),

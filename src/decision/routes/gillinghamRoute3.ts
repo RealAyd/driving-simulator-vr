@@ -218,8 +218,9 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'hempstead-mini',
-      title:'Mini-roundabout, ahead',
-      where:'Hempstead Road at the Hempstead Valley Drive mini-roundabout, second exit, ahead on Hempstead Road',
+      turn:'right',
+      title:'Mini-roundabout, right turn',
+      where:'Hempstead Road at the Hempstead Valley Drive mini-roundabout, second exit, right towards Hempstead Road',
       instruction:'At the mini-roundabout, take the second exit, please.',
       instructAt:p(-237.3,500.9),
       // (Set going as the direction is given, so it is there whatever traffic held the car up on the way.)
@@ -238,20 +239,19 @@ export const GILLINGHAM_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: the second exit here, of two, is to the right.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
               message:'A left signal says you are taking Hempstead Valley Drive, the first exit: the green car coming along Hempstead Road would be misled.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'You are going ahead on Hempstead Road, the second exit: a right signal says you are going round past it.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
               message:'Slow down for a mini-roundabout: the green car coming along Hempstead Road was going round it, across your way.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead, the second exit.'
+          explain:'Interior and right mirrors, then signal right: the second exit is to the right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',

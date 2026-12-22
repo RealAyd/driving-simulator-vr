@@ -44,9 +44,9 @@ right (1) and left (5), a right turn across oncoming traffic (8) and the pull-up
 roundabout**: the nearest, Bradley Bar on Bradford Road, is 1.2 km north-west of the centre, past every road the evidence
 names near it on this side; route 2 has the Bradford Road roundabout.
 
-**Pull-up.** Bradley Boulevard has cars parked on the car's side 40 m before the stop and 115 m after it; the stop is
-on the clear stretch between, before Sheepridge Grove (no side road on the left on the way to the stop, so "stop past
-/ at the junction" is not asked: `tools/centres/pull_up_junctions.mjs`).
+**Pull-up.** Bradley Boulevard, past Sheepridge Grove (36 m on, on the right) and 67 m past the Sheepridge Grove bus
+stop on the car's side, 30 m short of the next car parked there (no side road on the left on the way to the stop, so
+"stop past / at the junction" is not asked: `tools/centres/pull_up_junctions.mjs`).
 
 **Known junctions** (2 of 8, the bar): the Bradford Road / Fartown Green Road lights (6) and the Fartown Green Road /
 Woodhouse Hill / Alder Street mini-roundabout (7). The way out and back (1, 8) are at the current centre, which the
@@ -94,8 +94,8 @@ on route 1 (its 5 and 6). Bradford Road's puffin crossing is 60 m past the round
 (emerging left, likely) 140 m before it: under the 300 m spacing, so the roundabout, a likely junction that route 1
 does not have, was chosen.
 
-**Pull-up.** Ashbrow Road has cars parked on the car's side 70 m before the stop and 45 m after it; the stop is on the
-clear stretch between.
+**Pull-up.** Ashbrow Road, 137 m past the Central Avenue bus stop, 27 m past the last car parked on the car's side and
+33 m short of the Ashbrow Road branch on the left (no bus stop, side road or parked car within 25 m).
 
 **Shared with route 1, and what is new there.** The way out (route 1: a car from the right; here a car from the left,
 in the lane joined); Sheepridge Road and Wiggan Lane (route 1 drives them; here the Wiggan Lane corner is a challenge);

@@ -319,7 +319,8 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Turning right, oncoming traffic',
       where:'Barn Lane, right into Richmond Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(282.3,488.8),
+      // (Given past Wentworth Road, the road on the right before Richmond Road.)
+      instructAt:p(305.7,496.2),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'barn-car',at:p(389.7,499),delay:0}],
       endAt:p(428.3,540),

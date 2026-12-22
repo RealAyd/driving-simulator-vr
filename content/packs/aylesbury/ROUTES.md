@@ -1,11 +1,11 @@
 # Aylesbury decision routes
 
-Two "Decisions only" practice routes from the Aylesbury test centre at Unit 9 Ground Floor, Bell Business Park,
+Four "Decisions only" practice routes from the Aylesbury test centre at Unit 9 Ground Floor, Bell Business Park,
 Aylesbury HP19 8JR (gov.uk's Find a driving test centre, searched for HP19 8JR on 11 December 2026: car and motorcycle
-module 2 tests). Two routes per centre (the owner's decision, 8 December 2026). Built from OpenStreetMap data and the
+module 2 tests). Two routes per centre (the owner's decision, 8 December 2026), and two more (11 December 2026). Built from OpenStreetMap data and the
 published evidence in `content/sources/pass2/aylesbury-evidence.json`, 11 December 2026, to the owner's review standard
 (`../OWNER_REVIEW_STANDARD.md`). Practice routes, not confirmed test routes. How they were chosen and built:
-`HOW_WE_BUILT_IT.md`. Route maps: `content/sources/pass2/aylesbury/aylesbury-route-1.png` and `aylesbury-route-2.png`.
+`HOW_WE_BUILT_IT.md`. Route maps: `content/sources/pass2/aylesbury/aylesbury-route-1.png`, `aylesbury-route-2.png`, `aylesbury-route-3.png` and `aylesbury-route-4.png`.
 
 **The address.** The centre moved from Walton Grove to Bell Business Park on 11 September 2017 (DVSA's notice, s4).
 gov.uk, routepov.com, intensivelessons.co.uk and DVSA's notice all give Unit 9 Ground Floor, Bell Business Park, HP19
@@ -211,6 +211,147 @@ spacing met; one note: no lights, crossing, mini-roundabout or emerging right (r
 
 `CENTRE=aylesbury ROUTES=aylesbury-2 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=1200000`:
 6 of 6 passed (12 December, 643 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
+
+## Route 3: Smeaton Close and Rabans Lane west (scene `aylesbury-route-3`, 4.1 km)
+
+West, where route 1 goes north-east and route 2 south: out of the business park and right on to Smeaton Close, Smeaton
+Close's main stretch south-east to the Trenchard Street roundabout (third exit), Coldharbour Way west, the Brunel Road
+roundabout (driven through), Brunel Road north-west, left at the Rabans Lane mini-roundabout, Rabans Lane south-west,
+round Bessemer Crescent and Edison Road, left out of Edison Road on to Rabans Lane, back to the mini-roundabout (right,
+driven), Brunel Road south-east (pulling up and moving off), the Coldharbour Way roundabout on to Arncott Way, right
+into Chelsea Road, round Hampstead Close and back along Arncott Way, the first exit at the Coldharbour Way roundabout on
+to Brunel Road, and back into Smeaton Close's arm.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The service way out, right on to Smeaton Close (51.822299, -0.842673) | A white car coming up Smeaton Close from the right, turning in past the car | Mirrors, signal right; look right, give way; look right and left, go | gov.uk (s0); Smeaton Close 21 of 21 (s1) |
+| 2 | Roundabout, right turn (third exit) | Smeaton Close at the Trenchard Street roundabout, on to Coldharbour Way west (51.819230, -0.838746) | None close (the way is clear) | Right lane, mirrors, signal right; look right, go | Smeaton Close and Coldharbour Way 21/21 (s1); the roundabout is a known junction (our reading) |
+| 3 | Mini-roundabout, left turn | Brunel Road at the Rabans Lane mini-roundabout, on to Rabans Lane (51.822586, -0.845521) | A red car coming down Rabans Lane, on the right, going on down Brunel Road | Mirrors, signal left; look right, give way; look right again, go | Brunel Road 21/21, Rabans Lane 18/21 (s1); route 1 turns right here from the same arm |
+| 4 | Emerging, left turn | Edison Road, left on to Rabans Lane (51.821787, -0.847963) | A white van coming along Rabans Lane from the right | Mirrors, signal left; look right, give way; look right and left, go | Rabans Lane 18/21 (s1); Edison Road not named by any source |
+| 5 | Pulling up on the left | Brunel Road, on the straight down to the Coldharbour Way roundabout (51.821905, -0.844261) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Brunel Road 21/21 (s1) |
+| 6 | Moving off | Brunel Road, from the kerb | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | as 5 |
+| 7 | Right turn across oncoming traffic | Arncott Way, right into Chelsea Road (51.819766, -0.845666) | A green car coming along Arncott Way towards the car | Mirrors, signal right; wait; look, go | Not named by any source (our choice, for a right turn the other routes lack off a quiet road) |
+| 8 | Roundabout, left turn (first exit) | Arncott Way at the Coldharbour Way roundabout, on to Brunel Road (51.820294, -0.841844) | None close (the way is clear) | Left lane, mirrors, signal left; look right, go | Brunel Road and Coldharbour Way 21/21 (s1); s2 names the roundabout (video chapter 0:52) |
+
+**The mix** (rule 4): roundabouts (2, 8), a mini-roundabout (3), emerging right and left (1, 4), a right turn across
+oncoming traffic (7) and the pull-up and move-off pair (5, 6). Not on route 3: traffic lights and a pedestrian
+crossing; route 1 has both.
+
+**Known junctions** (rule 3): 4 of 8 by the checker: the Trenchard Street roundabout (2), the Rabans Lane
+mini-roundabout (3), the pull-up beside it on Brunel Road (5) and the Brunel Road roundabout (8). Met.
+
+**Overlap** (rule 3): 58% of 4.1 km on confirmed or likely roads (Brunel Road 0.90 km, Smeaton Close 0.65 km, Rabans
+Lane 0.44 km, Coldharbour Way 0.36 km). Not named by any source: Arncott Way (0.66 km), Bessemer Crescent, Edison Road
+and Chelsea Road. Above the 50% bar; the lowest of Aylesbury's routes, because the roads round the centre that sources
+name are already routes 1 and 2's.
+
+**Different from routes 1 and 2** (the owner's rule on shared roads).
+- **Smeaton Close's main stretch** to the Trenchard Street roundabout: route 3 alone (routes 1 and 2 use its arm).
+- **The Trenchard Street roundabout**: routes 1 and 2 go straight through it on Coldharbour Way; route 3 comes in from
+  Smeaton Close and takes the third exit (challenge 2).
+- **The Rabans Lane mini-roundabout**: route 1 turns right there from Brunel Road (traffic from Rabans Lane, a cyclist);
+  route 3 turns left (challenge 3, a red car from Rabans Lane) and comes back through it.
+- **The Brunel Road roundabout**: route 1 takes the third exit from Coldharbour Way; route 3 drives it through going out
+  and takes the first exit from Arncott Way coming back (challenge 8).
+- **Brunel Road and the arm**: on every route (the way to and from the centre); route 3's pull-up is its own, on Brunel
+  Road south-east of the mini-roundabout.
+- Everything else is route 3's alone: Rabans Lane south-west of the mini-roundabout, Bessemer Crescent, Edison Road,
+  Arncott Way, Chelsea Road and Hampstead Close.
+
+### Checker
+
+`node tools/centres/check_route.mjs aylesbury-3`: 4.1 km, 58% on confirmed or likely roads, 4 of 8 at known junctions,
+spacing met; one note: no lights or crossing (route 1 has them).
+
+### Choices
+
+- **Why this route.** The roads to the west of the centre (Rabans Lane south-west and the industrial estate off it,
+  Arncott Way) are the only area within a route's reach that routes 1 and 2 leave alone. Smeaton Close's main stretch
+  and the Trenchard Street roundabout lift the share on evidence's roads above the bar (an earlier line by Edison and
+  Bessemer alone had 48%).
+- **The two roundabouts are clear** (2, 8): a car scripted round them could not be timed to the car's arrival with
+  traffic about; with the way clear the decision is to go without stopping.
+- **The pull-up** is on Brunel Road, on the straight down to the Coldharbour Way roundabout (an earlier choice, in the
+  industrial estate, had parked cars on both sides and the cyclist's way out round the car went through them).
+- **Edison Road and Bessemer Crescent** are driven as a loop so that the emerging turn comes out of Edison Road on to
+  Rabans Lane with the van from the right.
+- **Lines moved off the kerb or bollards** (the scene's shifts): the entry to the Trenchard Street roundabout (0.6 m
+  left, clear of the splitter island's bollard), the corner from Bessemer Crescent into Edison Road (0.8 m), Arncott
+  Way's bend by Hampstead Close (0.8 m) and the corner from Smeaton Close into the service way (0.7 m).
+
+### Drives
+
+`CENTRE=aylesbury ROUTES=aylesbury-3 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`:
+6 of 6 passed (21 December, 364 s): the rules; the path and every actor clear of the parked cars; driven with the right
+answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
+
+## Route 4: Bicester Road and Belgrave Road (scene `aylesbury-route-4`, 3.7 km)
+
+North, past where route 1 turns east: out by Smeaton Close's arm and right on to Brunel Road, right at the Rabans Lane
+mini-roundabout (driven), Rabans Lane north-east, left at the Bicester Road mini-roundabout on to the A41, right at the
+Jackson Road lights, Jackson Road and Belgrave Road east, right into Grafton Road, right on to Meadowcroft, the third
+exit at the Bicester Road roundabout (driven), Bicester Road west, left at the mini-roundabout (driven), Rabans Lane
+south-west (pulling up and moving off), left at the Brunel Road mini-roundabout, Brunel Road south-east and back into
+Smeaton Close's arm.
+
+| # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
+|---|---|---|---|---|---|
+| 1 | Leaving the test centre: emerging, right turn | The end of Smeaton Close's arm, right on to Brunel Road (51.821256, -0.842751) | A white car coming down Brunel Road from the right | Mirrors, signal right; look right, give way; look right and left, go | Smeaton Close and Brunel Road 21/21 (s1); a known junction (our reading); route 2 turns left here |
+| 2 | Mini-roundabout, left turn | Rabans Lane at the Bicester Road mini-roundabout, on to the A41 (51.825901, -0.839059) | A red car coming along Bicester Road from the right, going on ahead of the car | Mirrors, signal left; look right, give way; look right again, go | Bicester Road 20/21, Rabans Lane 18/21 (s1); route 1 turns right here from the same arm |
+| 3 | Traffic lights, right turn | Bicester Road, right at the Jackson Road lights (51.827944, -0.843963) | Red, then green | Mirrors, signal right; stop at the line; on green, look, go | Bicester Road (s1); the lights and Jackson Road not named by any source |
+| 4 | Right turn across oncoming traffic | Belgrave Road, right into Grafton Road (51.828012, -0.835789) | A blue car coming along Belgrave Road towards the car | Mirrors, signal right; wait; look, go | Not named by any source (our choice: a right turn off a quiet road) |
+| 5 | Emerging, right turn | Grafton Road, right on to Meadowcroft (51.825721, -0.835353) | A silver car coming up Meadowcroft from the right | Mirrors, signal right; look right, give way; look right and left, go | Not named by any source; it leads to Bicester Road (s1) |
+| 6 | Pulling up on the left | Rabans Lane, between Intalbury Avenue and Faraday Road (51.824735, -0.841145) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | Rabans Lane 18/21 (s1) |
+| 7 | Moving off | Rabans Lane, from the kerb | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | as 6 |
+| 8 | Mini-roundabout, left turn | Rabans Lane at the Brunel Road mini-roundabout, on to Brunel Road (51.822586, -0.845527) | A yellow car coming from Rabans Lane west, on the right, turning on to Brunel Road ahead of the car | Mirrors, signal left; look right, give way; look right again, go | Brunel Road 21/21, Rabans Lane 18/21 (s1), both 10/10 (s2) |
+
+**The mix** (rule 4): traffic lights (3), mini-roundabouts (2, 8), emerging right (1, 5), a right turn across oncoming
+traffic (4) and the pull-up and move-off pair (6, 7). Not on route 4: a roundabout, emerging left and a pedestrian
+crossing; routes 1 to 3 have them.
+
+**Known junctions** (rule 3): 3 of 8 by the checker: the Smeaton Close and Brunel Road junction (1) and both Rabans
+Lane mini-roundabouts (2, 8). Met.
+
+**Overlap** (rule 3): 70% of 3.7 km on confirmed or likely roads (Rabans Lane 1.16 km, Bicester Road 0.68 km, Brunel
+Road 0.48 km, Smeaton Close 0.30 km). Not named by any source: Belgrave Road (0.50 km), Grafton Road (0.34 km),
+Jackson Road and Meadowcroft.
+
+**Different from routes 1 to 3** (the owner's rule on shared roads).
+- **Rabans Lane**: route 1 drives it north-east to Bicester Road, route 3 its west end; route 4 drives it both ways.
+  The decisions differ: route 1 turns right on to it at the Brunel Road mini-roundabout and right off it at the
+  Bicester Road one; route 4 drives the first through, turns left at the second (challenge 2), pulls up on it coming
+  back (6, 7) and turns left off it at the Brunel Road mini-roundabout (8), an approach no other route makes.
+- **Bicester Road**: route 1 drives it east from Rabans Lane to the Haydon Road roundabout; route 4 drives it west from
+  Rabans Lane to the Jackson Road lights (route 4's alone), and comes back along route 1's stretch from the Meadowcroft
+  roundabout the other way, with no decision on it.
+- **The Smeaton Close and Brunel Road junction**: route 2 turns left out of the arm (traffic from the right); route 4
+  turns right (challenge 1). Route 2 also turns into the arm from Brunel Road north-west; route 4 comes back from the
+  same side and drives it through.
+- Everything else is route 4's alone: Jackson Road, Belgrave Road, Grafton Road and Meadowcroft.
+
+### Checker
+
+`node tools/centres/check_route.mjs aylesbury-4`: 3.7 km, 70% on confirmed or likely roads, 3 of 8 at known junctions,
+spacing met; one note: no roundabout, emerging left or crossing (the other routes have them).
+
+### Choices
+
+- **Why this route.** North of Bicester Road is the only side of the centre no route had used, and Rabans Lane and
+  Bicester Road (both on almost every recorded test, s1) lead to it. The Jackson Road lights are the nearest traffic
+  lights on that side.
+- **The Bicester Road roundabout is driven, not a challenge**: Meadowcroft reaches the roundabout 60 m after the end of
+  Grafton Road, too close for a direction of its own after the emerging turn there (5). The roundabout is route 1's
+  Meadowcroft roundabout, driven through on Bicester Road there.
+- **The pull-up** is on Rabans Lane, 80 m past Intalbury Avenue and 64 m before Faraday Road, with no side road between,
+  pulled in 0.5 m to the kerb for the cyclist to pass.
+- **The blue car's path** (challenge 4) is Belgrave Road's westbound lane taken from the road's centreline: the planner
+  turned it off down Grafton Road every time.
+
+### Drives
+
+`CENTRE=aylesbury ROUTES=aylesbury-4 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`:
+6 of 6 passed (21 December, 367 s): the rules; the path and every actor clear of the parked cars; driven with the right
 answers with no traffic, with traffic patterns 4 and 14, and with Skip ahead.
 
 ## Examiner sentences

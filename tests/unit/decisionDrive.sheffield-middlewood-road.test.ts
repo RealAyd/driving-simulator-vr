@@ -67,7 +67,10 @@ describe('Sheffield (Middlewood Road) decision challenges as authored',()=>{
   const ahead=new Set(['middlewood-crossing','leppings-lights']);
   for(const route of ROUTES)for(const c of route.challenges){
     it(`${route.id} ${c.id}: accepted orders fault-free, every button known, every button pressed fails, turns show both signals and all mirrors`,()=>{
-      for(const st of c.stages)for(const seq of st.accepted)expect(assessStage(c,st.id,seq).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);
+      // (Each stage marked with the model answers before it, as decisionDrive.centre.test.ts does: a signal given at the
+      // first stage counts at the last.)
+      const history=new Map<string,readonly string[]>();
+      for(const st of c.stages){for(const seq of st.accepted)expect(assessStage(c,st.id,seq,history).faults,`${st.id}: ${seq.join(', ')}`).toEqual([]);history.set(st.id,st.accepted[0]!)}
       const worst=c.stages.flatMap(st=>assessStage(c,st.id,st.buttons).faults.map(f=>f.level));
       expect(worst.some(l=>l==='serious'||l==='dangerous')).toBe(true);
       for(const st of c.stages)for(const b of st.buttons)expect(assessStage(c,st.id,[b]).faults.some(f=>f.ruleId.startsWith('unnecessary-')),`${st.id}: ${b}`).toBe(false);

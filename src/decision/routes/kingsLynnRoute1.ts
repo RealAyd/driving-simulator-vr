@@ -46,7 +46,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Gayton Road, the crossing at the Queen Mary Road lights just ahead, at red.'}},
   'tennyson-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-993.9,-1012.4)},lights:'red',when:{actor:'tennyson-pedestrian',at:p(-1028.3,-990.5)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Gaywood Road, the Tennyson Avenue lights just ahead, at red.'}},
-  'goodwins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1231.8,124.7)},frame:{yaw:-40,pitch:40,shift:-4},
+  'goodwins-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1235.1,112.9)},frame:{yaw:-55,pitch:40,shift:-4},
     state:'At the give way line of the Vancouver Avenue mini-roundabout.'}},
   'south-gates-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1650.3,343.9)},when:{actor:'south-gates-car',at:p(-1667.9,338.7)},frame:{yaw:-45,pitch:40,shift:-4},
     state:'At the give way line of the South Gates Roundabout.'}}
@@ -285,20 +285,19 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-left','mirror-right','signal-left'],
           rules:[
             {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
               message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'minor',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going straight on along Gayton Road: a left signal says you are turning into Elvington.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going straight on: a right signal says you are going round past your exit.'}},
+              message:'You are going straight on along Gayton Road: a right signal says you are turning into Elvington.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up to the mini-roundabout',
               message:'Slow down for a mini-roundabout: the blue car was already coming to it from the right.'}}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-left','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal: you were going straight on.'
+          explain:'Interior mirror: Gayton Road ahead is the first exit, so a left signal is right, and none is fine too.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -467,63 +466,64 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'goodwins-mini',
-      turn:'right',
-      title:'Mini-roundabout, right turn',
-      where:'Goodwins Road at the Vancouver Avenue mini-roundabout, right into Vancouver Avenue',
-      instruction:'At the mini-roundabout, turn right, please.',
+      title:'Mini-roundabout, first exit',
+      where:'Goodwins Road at the Vancouver Avenue mini-roundabout, first exit, ahead into Vancouver Avenue',
+      instruction:'At the mini-roundabout, take the first exit, please.',
       instructAt:p(-1222.6,-27.6),
-      // (Set going as the car comes down Goodwins Road, so it comes whatever held the car up.)
+      // (Set going as the car comes down Goodwins Road, so it comes along Goodwins Road from the west whatever held the car up.)
       starts:[{actor:'vancouver-car',at:p(-1222.6,-27.6),delay:0}],
       endAt:p(-1245.0,140.0),
       quiet:[{x:-1227,z:121,radius:16},{x:-1290,z:160,radius:22},{x:-1250,z:90,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1202.0,89.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
-        line:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1231.8,124.7)},frame:{yaw:-40,pitch:34},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1215.7,105.9)},frame:{yaw:10,pitch:36},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1235.1,112.9)},frame:{yaw:-55,pitch:34},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1252.4,144.5)},frame:{yaw:-20,pitch:36},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          neutral:['mirror-left','mirror-right','signal-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach to turn right at a mini-roundabout.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
+              message:'Vancouver Avenue, just right of straight on, is the first exit: a right signal says you are going round to Goodwins Road west.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left'],['mirror-interior','mirror-left','signal-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right for Vancouver Avenue.'
+          explain:'Interior mirror: Vancouver Avenue is the first exit, nearly straight on, so a left signal is right, and none is fine too.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
+          neutral:['look-left','mirror-interior'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: at a mini-roundabout you give way to traffic from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the orange car',
-              message:'The orange car coming along Vancouver Avenue, on your right, was going round the mini-roundabout into Goodwins Road, across your way. The examiner had to stop the car.'}},
+              message:'The orange car coming along Goodwins Road from the west, on your right, was going round the mini-roundabout into Vancouver Avenue, across your way. The examiner had to stop the car.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-right','look-left','give-way'],['look-right','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the orange car coming along Vancouver Avenue, on your right, was coming round the mini-roundabout.'
+          explain:'Give way: the orange car coming along Goodwins Road from the west, on your right, was coming round the mini-roundabout.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go','horn'],
+          neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Your last look right was before the orange car went round. Look right again just before you go.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The orange car had gone up Goodwins Road and nothing more was coming from the right: this was the time to go.'}},
+              message:'The orange car had gone into Vancouver Avenue and nothing more was coming from the right: this was the time to go.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:HORN}
           ],
           accepted:[['look-right','look-left','go'],['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the orange car had gone up Goodwins Road past you.'
+          explain:'Look right again, then go: the orange car had gone into Vancouver Avenue ahead of you.'
         }
       ]
     },

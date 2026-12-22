@@ -525,7 +525,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(214.5,204.7),
       quiet:[{x:151,z:176,radius:50}],
       place:{
-        check:{pause:{kind:'stop',at:p(151.9,173.8)},when:{actor:'hill-car',at:p(133.8,169.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(151.9,173.8)},when:{actor:'hill-car',at:p(144,175.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(151.9,173.8)},when:{actor:'hill-car',at:p(183.4,190.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

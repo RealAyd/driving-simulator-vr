@@ -106,7 +106,7 @@ into Coach Road, and the corner cut over the middle of both roads turning right 
 North, where route 1 goes south: right out of the service road on to Coach Road, Shireoaks Common, left at the A57
 roundabout on to the A57, round the Gateford roundabout (signal-controlled) on to Gateford Road, east, right into Lady
 Walk (pulling up and moving off), Fulmar Way and Kingfisher Walk through Gateford Park, right out on to Gateford Road,
-through the Ashes Park Avenue and Raymoth Lane lights, south to Claylands Avenue, right into it, west along it, right
+through the Ashes Park Avenue and Raymoth Lane lights, south to Claylands Avenue, right into it, west along it, ahead
 at the A57 roundabout on to Shireoaks Common, right into Coach Road and left into the service road.
 
 | # | Challenge | Road users | Right answer |
@@ -118,7 +118,7 @@ at the A57 roundabout on to Shireoaks Common, right into Coach Road and left int
 | 5 | Fulmar Way, left on to Kingfisher Walk | A blue car coming up Kingfisher Walk from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 6 | Kingfisher Walk, right on to Gateford Road | A red car coming along Gateford Road from the right | Mirrors, signal right; look right, give way; look right and left, go |
 | 7 | Gateford Road, right into Claylands Avenue | An orange car coming up Gateford Road towards the car | Mirrors, signal right, position; wait; look into Claylands Avenue, go |
-| 8 | A57 roundabout from Claylands Avenue, right on to Shireoaks Common | A white car coming round from the A57 north, on the right, off on the A57 south | Mirrors, signal right; look right, give way; look right again, go |
+| 8 | A57 roundabout from Claylands Avenue, second exit, ahead on to Shireoaks Common | A white car coming round from the A57 north, on the right, off on the A57 south | Interior mirror, no signal; look right, give way; look right again, go |
 
 **The mix**: roundabouts (1, 8), emerging left (5) and right (6), right turns across oncoming traffic (2, 7) and the
 pull-up and move-off pair (3, 4). **Not on this route: traffic lights, a pedestrian crossing and a mini-roundabout**

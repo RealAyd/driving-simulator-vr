@@ -49,8 +49,8 @@ the test centre.
 |---|---|---|---|---|---|
 | 1 | Emerging, right turn | The end of Navigation Road, right on to Pocket Nook Street (53.455974, -2.724034) | A white car coming along Pocket Nook Street from the right | Mirrors, signal right; look right, give way; look right and left, go | Navigation Road 10 of 10, Pocket Nook Street 6 (routepov.com) |
 | 2 | Mini-roundabout, right turn (second exit) | College Street at its mini-roundabout, back from The Landings (53.455319, -2.738396) | A red car coming in from Corporation Street, on the right | Mirrors, signal right; look right, give way; look right again, go | College Street 6, The Landings (routepov.com, Testroute) |
-| 3 | Pulling up on the left | Brynn Street, south of Cansfield Street (53.455148, -2.734980) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | None (the town-centre one-way loop) |
-| 4 | Moving off | Brynn Street, from the kerb (53.455148, -2.734980) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 3 |
+| 3 | Pulling up on the left | Brynn Street, 33 m past the Tolver Street crossroads (53.454910, -2.735114) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | None (the town-centre one-way loop) |
+| 4 | Moving off | Brynn Street, from the kerb (53.454910, -2.735114) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 3 |
 | 5 | Emerging, left turn | The end of Hall Street, left on to Corporation Street (53.453490, -2.731550) | A blue car coming along Corporation Street from the right | Mirrors, signal left; look right, give way; look right and left, go | None (the way back to Phoenix Brow) |
 | 6 | Roundabout, left turn (first exit) | Phoenix Brow at Peasley Cross roundabout (53.452086, -2.727602) | A green car coming round from the west, on the right | Mirrors, signal left; look right, give way; look right again, go | Peasley Cross 6, Parr Street 8 (routepov.com) |
 | 7 | Pedestrian crossing (signals) | Higher Parr Street, the signal crossing (53.453634, -2.721919) | A pedestrian crossing from the car's left | Interior mirror, slow down; wait; check both ways, go | Parr Street 8 (routepov.com); Higher Parr Street not named |
@@ -103,8 +103,8 @@ with Skip ahead pressed whenever offered.
 South and back: right out of the test centre on to Navigation Road, right on to Pocket Nook Street, ahead at the Standish
 Street lights, left into Hall Street (pulling up and moving off), Shaw Street, left on to Corporation Street, ahead at the
 Phoenix Brow lights, Peasley Cross roundabout (third exit), Linkway East over its signal crossing, Cannington roundabout
-(third exit), round by Milverny Way and its small roundabout, back round Cannington, Linkway East, Peasley Cross
-roundabout (fourth exit), Parr Street through the Atlas Street lights and ahead at the Higher Parr Street lights, Park
+(second exit, ahead), round by Milverny Way and its small roundabout, back round Cannington, Linkway East, Peasley Cross
+roundabout (third exit, ahead), Parr Street through the Atlas Street lights and ahead at the Higher Parr Street lights, Park
 Road north, Pocket Nook Street west, right into Navigation Road and back into the test centre.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
@@ -114,8 +114,8 @@ Road north, Pocket Nook Street west, right into Navigation Road and back into th
 | 3 | Moving off | Hall Street, from the kerb (53.455591, -2.728728) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 2 |
 | 4 | Traffic lights, ahead | Phoenix Brow at the Parr Street lights (53.453056, -2.727465) | Red, then green | Interior mirror, stop; on green, look along Parr Street, go | Phoenix Brow, Parr Street 8 (routepov.com) |
 | 5 | Pedestrian crossing (signals) | Linkway East, south of Peasley Cross (53.450999, -2.727907) | A pedestrian crossing from the car's left | Interior mirror, slow down; wait; check both ways, go | Linkway East 7 (routepov.com) |
-| 6 | Roundabout, right turn (third exit) | Linkway East at Cannington roundabout (53.447793, -2.731992) | A red car coming round from the north side, on the right | Mirrors, signal right; look right, give way; look right again, go | Linkway East 7, Cannington (routepov.com, Testroute) |
-| 7 | Roundabout, right turn (fourth exit) | Linkway East at Peasley Cross roundabout, coming back (53.451406, -2.727815) | A green car coming round from the east, on the right | Mirrors, signal right; look right, give way; look right again, go | Peasley Cross 6, Parr Street 8 (routepov.com) |
+| 6 | Roundabout, ahead (second exit) | Linkway East at Cannington roundabout (53.447793, -2.731992) | A red car coming round from the north side, on the right | Interior mirror, no signal; look right, give way; look right again, go | Linkway East 7, Cannington (routepov.com, Testroute) |
+| 7 | Roundabout, ahead (third exit) | Linkway East at Peasley Cross roundabout, coming back (53.451406, -2.727815) | A green car coming round from the east, on the right | Interior mirror, no signal; look right, give way; look right again, go | Peasley Cross 6, Parr Street 8 (routepov.com) |
 | 8 | Traffic lights, ahead | Parr Street at the Higher Parr Street lights (53.453068, -2.723550) | Red, then green | Interior mirror, stop; on green, look into Higher Parr Street, go | Parr Street 8, Atlas Street 6 (routepov.com) |
 
 **The mix** (point 7): two roundabouts (6, 7), lights (4, 8), a signal crossing (5), emerging right out of the test
@@ -144,7 +144,7 @@ junctions, spacing met. One note: no mini-roundabout, emerging left or right tur
 - **Cannington roundabout**: Linkway East joins the ring along its east side; the give way line is 15 m before they meet,
   with the red car coming round 11 m off.
 - **Peasley Cross roundabout** is a challenge on both routes, from different ways in (route 1 from Phoenix Brow, first
-  exit; route 2 from Linkway East, fourth exit).
+  exit; route 2 from Linkway East, third exit).
 - **The Linkway East crossings**: the one going south is the challenge; the one coming north, 70 m before Peasley Cross,
   is driven through.
 - **Shared roads with route 1**: Parr Street, Park Road and Pocket Nook Street, both routes the same way (the only way
