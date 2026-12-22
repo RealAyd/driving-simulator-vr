@@ -463,3 +463,15 @@
 2026-12-22T08:44:01Z lane3 durham-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T08:44:54Z lane2 chertsey-london-2 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-22T08:44:54Z done chertsey-london-2 2/6 clean
+2026-12-22T08:46:16Z lane2 durham-1 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:46:19Z lane2 durham-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:46:28Z lane2 durham-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:46:54Z lane1 durham-1 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:47:53Z lane3 durham-1 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:47:53Z done durham-1 6/6 clean
+2026-12-22T08:48:26Z lane2 durham-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:50:41Z lane2 durham-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:50:43Z lane2 durham-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:51:08Z lane2 durham-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T09:01:15Z lane2 durham-3 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T09:02:58Z lane1 durham-2 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
