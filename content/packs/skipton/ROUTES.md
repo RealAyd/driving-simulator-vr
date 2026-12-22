@@ -39,21 +39,26 @@ which the planner cannot reach from Keighley Road through the Swadford Street ro
 traced roads meet; Rotary Way at Eller Lane (6) and Eller Lane at Carleton Road (7), each on a traced road (*our
 reading*: the source names roads, not junctions).
 
-**Challenge positions** (lat, lon): 1 53.955465, -2.019922; 2 and 3 53.952486, -2.019254; 4 53.947732, -2.015114; 5
+**Challenge positions** (lat, lon): 1 53.955465, -2.019922; 2 and 3 53.952307, -2.019215; 4 53.947590, -2.014929; 5
 53.937749, -2.013019; 6 53.950624, -2.031347; 7 53.952357, -2.025989; 8 53.954786, -2.024782.
 
 ### Checker
 
 `node tools/centres/check_route.mjs skipton-1`: 5.4 km; **86%** on likely roads (Keighley Road 2,157 m, Rotary Way
-1,756 m, Carleton Road 716 m); 4 of 8 at known junctions; closest challenges 303 m apart, the pull-up and move-off
+1,756 m, Carleton Road 716 m); 4 of 8 at known junctions; closest challenges 315 m apart, the pull-up and move-off
 pair aside. All rules met.
 
 ### Drive
 
-`ROUTES=skipton-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: NOT PASSED YET
+`ROUTES=skipton-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
+authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
+after the last change. **Listed.**
 
-**The pull-up** is on a straight of Keighley Road: the nearest junction mouth is 57 m ahead across the road, no bus
-stop or parked car within 60 m, about 0.35 m from the kerb. **The waiting pauses** were each looked at in the built
-app on an 844 x 390 phone screen: every road user waited for is in the picture, clear of the panel.
+**The pull-up** is on a straight of Keighley Road: the nearest junction mouth is 45 m ahead across the road, no bus
+stop or parked car within 60 m, 0.4 m from the kerb. **The waiting pauses** were each looked at in the built app on an
+844 x 390 phone screen: every road user waited for is in the picture, clear of the panel.
+
+Fixed on the way: the pull-up and the Keighley Road pedestrian were moved 20 m on: in traffic pattern 14 the car
+coming round at Eller Lane ran into a background car queueing out of the same exit.
 
 No new examiner sentences: every instruction is one already recorded.

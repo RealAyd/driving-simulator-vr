@@ -45,7 +45,7 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Skipton, Keighley Road and Rotary Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-521.8,z:-992.6,headingDeg:70},
   through:pts([[-420,-1027],[-300,-952],[-222,-880],[-215,-600],[-60,-290],[20,-140],[150,100],[215,400],[236,600],[245,800],[205,960],[140,960],[-120,480],[-330,160],[-700,-190],[-960,-390],[-960,-500],[-750,-555],[-600,-680],[-570,-830],[-545,-970],[-480,-1003],[-420,-1027]]),
-  shifts:[{from:p(-215.1,-657.8),to:p(-213.2,-632.9),left:0.5},{from:p(225.4,521.0),to:p(233.7,553.8),left:0.9}],
+  shifts:[{from:p(-213.8,-637.9),to:p(-210.6,-613.1),left:0.5},{from:p(225.4,521.0),to:p(233.7,553.8),left:0.9}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'keighley-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(KEIGHLEY_PEDESTRIAN)},
@@ -120,14 +120,14 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Keighley Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-217.3,-732.8),
-      starts:[{actor:'cyclist',at:p(-217.3,-732.8),delay:0}],
-      endAt:p(-213.2,-632.9),
+      instructAt:p(-216.7,-712.8),
+      starts:[{actor:'cyclist',at:p(-216.7,-712.8),delay:0}],
+      endAt:p(-210.6,-613.1),
       selfCancel:false,
-      quiet:[{x:-215,z:-651,radius:40}],
+      quiet:[{x:-213,z:-631,radius:40}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-215.1,-657.8)},frame:{yaw:-15,pitch:28},state:'On Keighley Road.'},
-        stopped:{pause:{kind:'stop',at:p(-213.2,-632.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-213.8,-637.9)},frame:{yaw:-15,pitch:28},state:'On Keighley Road.'},
+        stopped:{pause:{kind:'stop',at:p(-210.6,-613.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -176,14 +176,14 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Keighley Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-213.2,-632.9),
-      starts:[{actor:'cyclist',at:p(-217.3,-732.8),delay:0}],
-      endAt:p(-208.6,-598.2),
-      quiet:[{x:-215,z:-651,radius:46}],
+      instructAt:p(-210.6,-613.1),
+      starts:[{actor:'cyclist',at:p(-216.7,-712.8),delay:0}],
+      endAt:p(-206.0,-578.4),
+      quiet:[{x:-213,z:-631,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(-213.2,-632.9)},when:{actor:'cyclist',at:p(-215.7,-650.8)},frame:{yaw:-155,pitch:21},
+        check:{pause:{kind:'stop',at:p(-210.6,-613.1)},when:{actor:'cyclist',at:p(-213.9,-630.8)},frame:{yaw:-155,pitch:21},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-213.2,-632.9)},when:{actor:'cyclist',at:p(-209.3,-601.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-210.6,-613.1)},when:{actor:'cyclist',at:p(-206.7,-581.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -226,14 +226,14 @@ export const SKIPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Keighley Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(8.1,-166.2),
-      starts:[{actor:'keighley-pedestrian',at:p(8.1,-166.2),delay:0}],
-      endAt:p(83.6,-66.8),
-      quiet:[{x:58,z:-104,radius:26}],
+      instructAt:p(19.8,-150.0),
+      starts:[{actor:'keighley-pedestrian',at:p(19.8,-150.0),delay:0}],
+      endAt:p(94.2,-49.9),
+      quiet:[{x:70,z:-88,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(19.8,-150.0)},when:{actor:'keighley-pedestrian',at:p(62.6,-107.6)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(32.3,-134.3)},when:{actor:'keighley-pedestrian',at:p(75.2,-91.1)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Keighley Road.'},
-        held:{pause:{kind:'stop',at:p(45.2,-119.1)},when:{actor:'keighley-pedestrian',at:p(53.5,-99.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(58.1,-103.8)},when:{actor:'keighley-pedestrian',at:p(65.1,-84.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

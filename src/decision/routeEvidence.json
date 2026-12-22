@@ -1825,5 +1825,15 @@
    "quay-right",
    "enterprise-right"
   ]
+ },
+ "skipton-1": {
+  "share": 0.86,
+  "known": 4,
+  "challenges": [
+   "keighley-lights",
+   "rotary-way-roundabout",
+   "eller-lane-roundabout",
+   "carleton-mini"
+  ]
  }
 }

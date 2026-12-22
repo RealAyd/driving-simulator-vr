@@ -170,7 +170,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 162 | Hastings (Ore) | 0 | 0 | 3065 | built: route 1 (`hastings-ore-1`), drive 6 of 6 |
 | 163 | Workington | 0 | 0 | 3015 | blocked: the centre is now at Moss Bay House, 40 Peart Road, Derwent Howe CA14 3YT (gov.uk, 22 December 2026); the only published traces (9, routepov.com) are from the old site at Allerdale House CA14 3YJ and use roads about 1.5 km away (Jane Street, Oxford Street, William Street), so no loop from the current centre reaches the 50% bar |
 | 164 | Inverness (Longman Drive) | 0 | 0 | 2933 | built: route 1 (`inverness-longman-drive-1`), drive 6 of 6 |
-| 165 | Skipton | 0 | 0 | 2812 | draft (`skipton-1`), unlisted until its drive checks pass |
+| 165 | Skipton | 0 | 0 | 2812 | built: route 1 (`skipton-1`), drive 6 of 6 |
 | 166 | Dumfries | 0 | 0 | 2798 | built: route 1 (`dumfries-1`), drive 6 of 6 |
 | 167 | Bridlington | 0 | 0 | 2766 | built: route 1 (`bridlington-1`), drive 6 of 6 |
 | 168 | Scarborough | 0 | 0 | 2658 | built: route 1 (`scarborough-1`), drive 6 of 6 |
