@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-87 routes, 1390 rows (one per challenge stage): **OK 1206, Minor 136, Wrong 48**. Read-only: no route, scene or engine code was changed.
-87 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 49 are particular to a route.
+88 routes, 1406 rows (one per challenge stage): **OK 1218, Minor 139, Wrong 49**. Read-only: no route, scene or engine code was changed.
+88 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 51 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -117,7 +117,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-44-51` | southampton-maybush-1 | yes | 12 | 1 | 3 |
 | `claude/build-rows-44-51` | coventry-1 | no | 14 | 1 | 1 |
 | `claude/build-rows-44-51` | middlesbrough-1 | no | 14 | 2 | 0 |
-| **Total** | 87 routes | | 1206 | 136 | 48 |
+| `claude/build-rows-44-51` | mill-hill-london-1 | no | 12 | 3 | 1 |
+| **Total** | 88 routes | | 1218 | 139 | 49 |
 
 ## Every Wrong item
 
@@ -169,6 +170,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **southampton-maybush-1**, lords-hill-centre-roundabout/approach (src/decision/routes/southamptonMaybushRoute1.ts:279): The instruction names the wrong roundabout: "take the first exit" is said as the car reaches the Andromeda Road roundabout, where it takes the second exit; the first exit asked about is at the next one, 80 m on. Move the instruction past the first roundabout.
 - **southampton-maybush-1**, romsey-crossing/approach (src/decision/routes/southamptonMaybushRoute1.ts:405): "Wait at the line", but the car stops 4.4 m over the stop line with its nose on the crossing where the pedestrian is walking. EXAMINER-RULES section 2: over the stop line is a fault. Move the stop back about 7 m.
 - **coventry-1**, bayton-north-right/approach (src/decision/routes/coventryRoute1.ts:385): The blue car is not coming: when the scene stops it is 52 m away on the left, driving away up Bayton Road, already past. The learner is told to wait for it "coming from the right, close" and going is dangerous. Set its point on the right, before the junction.
+- **mill-hill-london-1**, copthall-right/clear (src/decision/routes/millHillLondonRoute1.ts:363): The right answer is go, "the red car had gone by", but it is still 17 m away on the right: its path ends there, so it never passes and vanishes in view. Run its path on along Bunn's Lane past the learner.
 
 ## Evidence share
 
@@ -246,3 +248,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **birmingham-kings-heath-1**, ars-crossing/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:354): "Follow the road ahead" is said 5 m before the scene stops, itself 7 m short of the line. Crossing and answer right.
 - **birmingham-kings-heath-1**, maypole-roundabout/approach (src/decision/routes/birminghamKingsHeathRoute1.ts:419): Exit right. The app asks "Which lane?" (left), but the car is nearer the middle of the three lanes.
 - **middlesbrough-1**, telford-pedestrian/approach (src/decision/routes/middlesbroughRoute1.ts:47): "Follow the road ahead" is the last thing said before Telford Road ends, where the car turns left into South Bank Road. Answer right.
+- **mill-hill-london-1**, broadway-crossing/approach (src/decision/routes/millHillLondonRoute1.ts:167): Answer right, but the car stops with its front 1.8 m over the stop line and its nose on the crossing.
+- **mill-hill-london-1**, broadway-north-crossing/approach (src/decision/routes/millHillLondonRoute1.ts:233): Answer right, but the car stops with its front 0.9 m over the stop line, and the instruction comes only 7 m before the scene stops.
