@@ -51,3 +51,4 @@
 - aylesbury drive results sent.
 - derby drive sent (all clean).
 - bodmin drive sent (bodmin-1 3/6 bollard hit Priory Road splitter). Use ./centre-drive.sh <centre>.
+- colchester drive sent (2: pattern14 quiet-circle traffic). Corrected aylesbury-1 skip description (quiet circle).

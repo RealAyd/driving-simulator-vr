@@ -1,0 +1,40 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > colchester-2: with background traffic (pattern 14)
+colchester-2 pattern 14: closest traffic 0.79 car traffic-21 at 278.7 s (855.4, 306.6) heading 328 12.7 m/s (); the car (860.3, 309.6) heading 151 11.1 m/s; stand 21.3 260.4 s (718.7, 236.5) held by road user
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 252560ms
+   ❯ decision routes: driven (4)
+     × colchester-2: with background traffic (pattern 14) 252558ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > colchester-2: with background traffic (pattern 14)
+AssertionError: expected [ 'traffic-0 (-783, -786)' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "traffic-0 (-783, -786)",
++ ]
+
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:102:40
+    100|  * cleared after JAM_AFTER seconds, so a stand can reach that and no m…
+    101| function trafficRight(r:Run){
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+       |                                        ^
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:12:39
+   Duration  254.78s (tests 99%)
+
