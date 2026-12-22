@@ -77,12 +77,12 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
   },
   {
    "from": {
-    "x": 113.1,
-    "z": -336.8
+    "x": 113.2,
+    "z": -336.9
    },
    "to": {
     "x": 106,
-    "z": -312.9
+    "z": -313
    },
    "left": 0.5
   }
@@ -442,8 +442,8 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "valley-mini-car",
       "at": {
-       "x": 438.1,
-       "z": 29.8
+       "x": 438.4,
+       "z": 29.7
       }
      },
      "frame": {
@@ -464,7 +464,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "valley-mini-car",
       "at": {
-       "x": 456.3,
+       "x": 456.2,
        "z": 6.9
       }
      },
@@ -695,27 +695,27 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
    "where": "The end of Oak Grove, left on to Turker Lane",
    "instruction": "At the end of the road, turn left, please.",
    "instructAt": {
-    "x": 422.2,
-    "z": -405.4
+    "x": 422.1,
+    "z": -405.5
    },
    "starts": [
     {
      "actor": "turker-left-car",
      "at": {
-      "x": 422.2,
-      "z": -405.4
+      "x": 422.1,
+      "z": -405.5
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 351.1,
-    "z": -485.6
+    "x": 350,
+    "z": -484.6
    },
    "quiet": [
     {
-     "x": 408,
-     "z": -482,
+     "x": 407,
+     "z": -481,
      "radius": 20
     },
     {
@@ -729,15 +729,15 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 412.6,
-       "z": -476.7
+       "x": 412.4,
+       "z": -476.8
       }
      },
      "when": {
       "actor": "turker-left-car",
       "at": {
-       "x": 438.1,
-       "z": -484.1
+       "x": 437.6,
+       "z": -484
       }
      },
      "frame": {
@@ -751,15 +751,15 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 412.6,
-       "z": -476.7
+       "x": 412.4,
+       "z": -476.8
       }
      },
      "when": {
       "actor": "turker-left-car",
       "at": {
-       "x": 376.2,
-       "z": -482.8
+       "x": 375.6,
+       "z": -482.3
       }
      },
      "frame": {
@@ -1006,21 +1006,21 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
     "x": 124.9,
-    "z": -400.7
+    "z": -400.8
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
       "x": 124.9,
-      "z": -400.7
+      "z": -400.8
      },
      "delay": 0
     }
    ],
    "endAt": {
     "x": 106,
-    "z": -312.9
+    "z": -313
    },
    "selfCancel": false,
    "quiet": [
@@ -1035,8 +1035,8 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 113.1,
-       "z": -336.8
+       "x": 113.2,
+       "z": -336.9
       }
      },
      "frame": {
@@ -1050,7 +1050,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       "kind": "stop",
       "at": {
        "x": 106,
-       "z": -312.9
+       "z": -313
       }
      },
      "frame": {
@@ -1279,14 +1279,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
     "x": 106,
-    "z": -312.9
+    "z": -313
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
       "x": 124.9,
-      "z": -400.7
+      "z": -400.8
      },
      "delay": 0
     }
@@ -1308,14 +1308,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       "kind": "stop",
       "at": {
        "x": 106,
-       "z": -312.9
+       "z": -313
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
        "x": 111.2,
-       "z": -333.3
+       "z": -333.4
       }
      },
      "frame": {
@@ -1329,14 +1329,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
       "kind": "stop",
       "at": {
        "x": 106,
-       "z": -312.9
+       "z": -313
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
        "x": 94.1,
-       "z": -276.8
+       "z": -276.9
       }
      },
      "frame": {
@@ -1831,14 +1831,14 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
    "instruction": "At the roundabout, take the first exit, please.",
    "instructAt": {
     "x": 50.7,
-    "z": 412.5
+    "z": 412.4
    },
    "starts": [
     {
      "actor": "east-road-roundabout-car",
      "at": {
       "x": 50.7,
-      "z": 412.5
+      "z": 412.4
      },
      "delay": 0
     }
@@ -2142,7 +2142,7 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
     "x": 220.9,
-    "z": 409.4
+    "z": 409.5
    },
    "starts": [],
    "lights": {

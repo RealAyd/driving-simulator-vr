@@ -17,8 +17,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
  "scene": "trowbridge-route-1",
  "briefing": "Trowbridge, County Way, Union Street and Stallard Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app's assessment, not a DVSA result.",
  "start": {
-  "x": 299.76,
-  "z": 460.43,
+  "x": 300.7,
+  "z": 458.74,
   "headingDeg": 300
  },
  "through": [
@@ -82,12 +82,23 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": -181,
-    "z": -369.9
+    "x": 78.8,
+    "z": -555.7
    },
    "to": {
-    "x": -204.4,
-    "z": -361.2
+    "x": 70.5,
+    "z": -547.9
+   },
+   "left": 0.3
+  },
+  {
+   "from": {
+    "x": -182.4,
+    "z": -369.5
+   },
+   "to": {
+    "x": -205.7,
+    "z": -360.7
    },
    "left": 0.5
   }
@@ -108,21 +119,21 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
    "instruction": "At the end of the road, turn left, please.",
    "instructAt": {
     "x": 79.1,
-    "z": 402.9
+    "z": 403.1
    },
    "starts": [
     {
      "actor": "orchard-left-car",
      "at": {
       "x": 79.1,
-      "z": 402.9
+      "z": 403.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 36.3,
-    "z": 317.2
+    "x": 36.4,
+    "z": 316.7
    },
    "quiet": [
     {
@@ -131,8 +142,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "radius": 20
     },
     {
-     "x": 103,
-     "z": 337,
+     "x": 102,
+     "z": 335,
      "radius": 16
     }
    ],
@@ -141,15 +152,15 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 81.3,
+       "x": 80.5,
        "z": 353.1
       }
      },
      "when": {
       "actor": "orchard-left-car",
       "at": {
-       "x": 103.3,
-       "z": 336.6
+       "x": 101.9,
+       "z": 335
       }
      },
      "frame": {
@@ -163,14 +174,14 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 81.3,
+       "x": 80.5,
        "z": 353.1
       }
      },
      "when": {
       "actor": "orchard-left-car",
       "at": {
-       "x": 45.1,
+       "x": 44.8,
        "z": 343.6
       }
      },
@@ -669,15 +680,15 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
    "where": "County Way, the signal crossing",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": 192.7,
-    "z": 93.7
+    "x": 193.4,
+    "z": 93.4
    },
    "starts": [
     {
      "actor": "county-way-crossing-pedestrian",
      "at": {
-      "x": 192.7,
-      "z": 93.7
+      "x": 193.4,
+      "z": 93.4
      },
      "delay": 0
     }
@@ -1485,27 +1496,27 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
    "where": "Wicker Hill, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": -128.3,
-    "z": -385.4
+    "x": -129.6,
+    "z": -385
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -128.3,
-      "z": -385.4
+      "x": -129.6,
+      "z": -385
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -204.4,
-    "z": -361.2
+    "x": -205.7,
+    "z": -360.7
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": -204,
+     "x": -206,
      "z": -361,
      "radius": 30
     }
@@ -1515,8 +1526,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -181,
-       "z": -369.9
+       "x": -182.4,
+       "z": -369.5
       }
      },
      "frame": {
@@ -1529,8 +1540,8 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -204.4,
-       "z": -361.2
+       "x": -205.7,
+       "z": -360.7
       }
      },
      "frame": {
@@ -1758,26 +1769,26 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
    "where": "Wicker Hill, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": -204.4,
-    "z": -361.2
+    "x": -205.7,
+    "z": -360.7
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -128.3,
-      "z": -385.4
+      "x": -129.6,
+      "z": -385
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -236.8,
-    "z": -348
+    "x": -238.2,
+    "z": -347.5
    },
    "quiet": [
     {
-     "x": -204,
+     "x": -206,
      "z": -361,
      "radius": 34
     }
@@ -1787,15 +1798,15 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -204.4,
-       "z": -361.2
+       "x": -205.7,
+       "z": -360.7
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -185,
-       "z": -369.7
+       "x": -186.4,
+       "z": -369.3
       }
      },
      "frame": {
@@ -1808,15 +1819,15 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -204.4,
-       "z": -361.2
+       "x": -205.7,
+       "z": -360.7
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -239.7,
-       "z": -347.2
+       "x": -241.1,
+       "z": -346.9
       }
      },
      "frame": {

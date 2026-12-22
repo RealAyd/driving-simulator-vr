@@ -50,12 +50,12 @@ export const ELGIN_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": -567.3,
-    "z": 543.6
+    "x": -569.5,
+    "z": 543.4
    },
    "to": {
-    "x": -570.3,
-    "z": 543.4
+    "x": -572.5,
+    "z": 543.1
    },
    "left": 0.8
   },
@@ -65,7 +65,7 @@ export const ELGIN_ROUTE_1:DecisionRoute={
     "z": 515.2
    },
    "to": {
-    "x": -385.3,
+    "x": -385.2,
     "z": 507.5
    },
    "left": 0.5
@@ -87,22 +87,22 @@ export const ELGIN_ROUTE_1:DecisionRoute={
    "where": "Boroughbriggs Road at the Haugh Road mini-roundabout, left into Haugh Road",
    "instruction": "At the mini-roundabout, turn left, please.",
    "instructAt": {
-    "x": -605.3,
-    "z": 316.5
+    "x": -605.4,
+    "z": 316.3
    },
    "starts": [
     {
      "actor": "haugh-mini-left-car",
      "at": {
-      "x": -605.3,
-      "z": 316.5
+      "x": -605.4,
+      "z": 316.3
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -665.3,
-    "z": 382.3
+    "x": -663.5,
+    "z": 381.6
    },
    "quiet": [
     {
@@ -133,7 +133,7 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "haugh-mini-left-car",
       "at": {
-       "x": -690.1,
+       "x": -690,
        "z": 331.7
       }
      },
@@ -155,8 +155,8 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "haugh-mini-left-car",
       "at": {
-       "x": -673.3,
-       "z": 363.9
+       "x": -672.2,
+       "z": 363.6
       }
      },
      "frame": {
@@ -381,21 +381,21 @@ export const ELGIN_ROUTE_1:DecisionRoute={
    "where": "Alexandra Road, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": -477.4,
+    "x": -477.3,
     "z": 530
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -477.4,
+      "x": -477.3,
       "z": 530
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -385.3,
+    "x": -385.2,
     "z": 507.5
    },
    "selfCancel": false,
@@ -425,7 +425,7 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -385.3,
+       "x": -385.2,
        "z": 507.5
       }
      },
@@ -654,21 +654,21 @@ export const ELGIN_ROUTE_1:DecisionRoute={
    "where": "Alexandra Road, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": -385.3,
+    "x": -385.2,
     "z": 507.5
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -477.4,
+      "x": -477.3,
       "z": 530
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -351.7,
+    "x": -351.6,
     "z": 497.7
    },
    "quiet": [
@@ -683,15 +683,15 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -385.3,
+       "x": -385.2,
        "z": 507.5
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -405,
-       "z": 514.7
+       "x": -405.1,
+       "z": 514.6
       }
      },
      "frame": {
@@ -704,15 +704,15 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -385.3,
+       "x": -385.2,
        "z": 507.5
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -348.9,
-       "z": 496.7
+       "x": -348.8,
+       "z": 496.6
       }
      },
      "frame": {
@@ -931,25 +931,25 @@ export const ELGIN_ROUTE_1:DecisionRoute={
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
     "x": -348.1,
-    "z": -60.1
+    "z": -60
    },
    "starts": [
     {
      "actor": "north-street-crossing-pedestrian",
      "at": {
       "x": -348.1,
-      "z": -60.1
+      "z": -60
      },
      "delay": 0
     }
    ],
    "lights": {
-    "x": -361.2,
-    "z": -130.8
+    "x": -361.4,
+    "z": -130.7
    },
    "endAt": {
-    "x": -375.5,
-    "z": -148
+    "x": -376.5,
+    "z": -146.3
    },
    "quiet": [
     {
@@ -964,15 +964,15 @@ export const ELGIN_ROUTE_1:DecisionRoute={
       "kind": "moving",
       "at": {
        "x": -352.8,
-       "z": -84.6
+       "z": -84.5
       }
      },
      "lights": "red",
      "when": {
       "actor": "north-street-crossing-pedestrian",
       "at": {
-       "x": -365.8,
-       "z": -133.3
+       "x": -366.1,
+       "z": -132.9
       }
      },
      "panel": "right",
@@ -988,15 +988,15 @@ export const ELGIN_ROUTE_1:DecisionRoute={
       "kind": "stop",
       "at": {
        "x": -360.5,
-       "z": -125.8
+       "z": -125.7
       }
      },
      "lights": "red",
      "when": {
       "actor": "north-street-crossing-pedestrian",
       "at": {
-       "x": -353.4,
-       "z": -134.8
+       "x": -353.8,
+       "z": -135.2
       }
      },
      "frame": {
@@ -1447,27 +1447,27 @@ export const ELGIN_ROUTE_1:DecisionRoute={
    "where": "North Street, someone stepping out",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": -324.3,
-    "z": 35.7
+    "x": -323.8,
+    "z": 37.9
    },
    "starts": [
     {
      "actor": "north-street-pedestrian",
      "at": {
-      "x": -324.3,
-      "z": 35.7
+      "x": -323.8,
+      "z": 37.9
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -302.3,
-    "z": 143.5
+    "x": -301.9,
+    "z": 145.7
    },
    "quiet": [
     {
-     "x": -313,
-     "z": 92,
+     "x": -312,
+     "z": 94,
      "radius": 24
     }
    ],
@@ -1476,15 +1476,15 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -320,
-       "z": 55.2
+       "x": -319.5,
+       "z": 57.4
       }
      },
      "when": {
       "actor": "north-street-pedestrian",
       "at": {
-       "x": -305.4,
-       "z": 98.2
+       "x": -304.9,
+       "z": 100.4
       }
      },
      "frame": {
@@ -1499,15 +1499,15 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -314.1,
-       "z": 84.7
+       "x": -313.7,
+       "z": 86.8
       }
      },
      "when": {
       "actor": "north-street-pedestrian",
       "at": {
-       "x": -317.1,
-       "z": 100.6
+       "x": -316.7,
+       "z": 102.7
       }
      },
      "frame": {
@@ -1676,13 +1676,13 @@ export const ELGIN_ROUTE_1:DecisionRoute={
     }
    ],
    "endAt": {
-    "x": -246,
-    "z": 455.5
+    "x": -243.9,
+    "z": 454.5
    },
    "quiet": [
     {
-     "x": -208,
-     "z": 432,
+     "x": -207,
+     "z": 430,
      "radius": 16
     },
     {
@@ -1999,7 +1999,7 @@ export const ELGIN_ROUTE_1:DecisionRoute={
     },
     {
      "x": -651,
-     "z": 333,
+     "z": 334,
      "radius": 14
     }
    ],
@@ -2015,8 +2015,8 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "haugh-mini-right-car",
       "at": {
-       "x": -650.8,
-       "z": 333.4
+       "x": -650.7,
+       "z": 333.5
       }
      },
      "frame": {
@@ -2037,8 +2037,8 @@ export const ELGIN_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "haugh-mini-right-car",
       "at": {
-       "x": -693,
-       "z": 332.4
+       "x": -693.4,
+       "z": 333.2
       }
      },
      "frame": {

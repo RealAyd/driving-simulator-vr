@@ -107,34 +107,34 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
   },
   {
    "from": {
-    "x": -61.1,
-    "z": -41
+    "x": 151.3,
+    "z": 89
    },
    "to": {
-    "x": -70.4,
-    "z": -48.5
+    "x": 141.4,
+    "z": 87.3
    },
-   "left": 0.5
+   "left": -0.8
   },
   {
    "from": {
-    "x": -204.4,
-    "z": 125.8
+    "x": -204.9,
+    "z": 125.3
    },
    "to": {
-    "x": -196,
-    "z": 120.2
+    "x": -196.5,
+    "z": 120.8
    },
    "left": 0.3
   },
   {
    "from": {
-    "x": 160.3,
-    "z": -168.5
+    "x": 159.7,
+    "z": -168.9
    },
    "to": {
-    "x": 181.8,
-    "z": -155.8
+    "x": 181.2,
+    "z": -156.1
    },
    "left": 0.5
   }
@@ -156,15 +156,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
    "where": "The end of Thornbank Street, right on to Abbotsford Road",
    "instruction": "At the end of the road, turn right, please.",
    "instructAt": {
-    "x": 45,
-    "z": 287.7
+    "x": 45.2,
+    "z": 287.9
    },
    "starts": [
     {
      "actor": "abbotsford-right-car",
      "at": {
-      "x": 45,
-      "z": 287.7
+      "x": 45.2,
+      "z": 287.9
      },
      "delay": 0
     }
@@ -533,7 +533,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "paton-roundabout-car",
       "at": {
-       "x": -257.2,
+       "x": -257.3,
        "z": -63.4
       }
      },
@@ -1071,27 +1071,27 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
    "where": "Melrose Road, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": 100.4,
-    "z": -204.7
+    "x": 99.8,
+    "z": -205.1
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 100.4,
-      "z": -204.7
+      "x": 99.8,
+      "z": -205.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 181.8,
-    "z": -155.8
+    "x": 181.2,
+    "z": -156.1
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": 182,
+     "x": 181,
      "z": -156,
      "radius": 30
     }
@@ -1101,8 +1101,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 160.3,
-       "z": -168.5
+       "x": 159.7,
+       "z": -168.9
       }
      },
      "frame": {
@@ -1115,8 +1115,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 181.8,
-       "z": -155.8
+       "x": 181.2,
+       "z": -156.1
       }
      },
      "frame": {
@@ -1344,26 +1344,26 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
    "where": "Melrose Road, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": 181.8,
-    "z": -155.8
+    "x": 181.2,
+    "z": -156.1
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 100.4,
-      "z": -204.7
+      "x": 99.8,
+      "z": -205.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 212,
-    "z": -138
+    "x": 211.4,
+    "z": -138.4
    },
    "quiet": [
     {
-     "x": 182,
+     "x": 181,
      "z": -156,
      "radius": 34
     }
@@ -1373,15 +1373,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 181.8,
-       "z": -155.8
+       "x": 181.2,
+       "z": -156.1
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 163.1,
-       "z": -165.7
+       "x": 162.6,
+       "z": -166.1
       }
      },
      "frame": {
@@ -1394,15 +1394,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 181.8,
-       "z": -155.8
+       "x": 181.2,
+       "z": -156.1
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 214.6,
-       "z": -136.5
+       "x": 214,
+       "z": -136.8
       }
      },
      "frame": {
@@ -1646,7 +1646,7 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
     },
     {
      "x": 316,
-     "z": 144,
+     "z": 143,
      "radius": 16
     }
    ],
@@ -1662,8 +1662,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "glenfield-right-car",
       "at": {
-       "x": 315.9,
-       "z": 144.3
+       "x": 316,
+       "z": 143.3
       }
      },
      "frame": {
@@ -1684,8 +1684,8 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "glenfield-right-car",
       "at": {
-       "x": 373.4,
-       "z": 164.4
+       "x": 373.3,
+       "z": 164.3
       }
      },
      "frame": {
@@ -1930,27 +1930,27 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
    "where": "Currie Road, someone stepping out",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": 131.5,
-    "z": 83
+    "x": 131.8,
+    "z": 85.1
    },
    "starts": [
     {
      "actor": "currie-pedestrian",
      "at": {
-      "x": 131.5,
-      "z": 83
+      "x": 131.8,
+      "z": 85.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 30.6,
-    "z": 26
+    "x": 32.1,
+    "z": 26.1
    },
    "quiet": [
     {
      "x": 78,
-     "z": 51,
+     "z": 52,
      "radius": 24
     }
    ],
@@ -1959,15 +1959,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": 109.2,
-       "z": 69.6
+       "x": 110.3,
+       "z": 70.4
       }
      },
      "when": {
       "actor": "currie-pedestrian",
       "at": {
-       "x": 73.4,
-       "z": 41.2
+       "x": 74.6,
+       "z": 42.6
       }
      },
      "frame": {
@@ -1981,15 +1981,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": 83.9,
-       "z": 53.6
+       "x": 84.4,
+       "z": 55.3
       }
      },
      "when": {
       "actor": "currie-pedestrian",
       "at": {
-       "x": 67.9,
-       "z": 51.9
+       "x": 68.4,
+       "z": 52.8
       }
      },
      "frame": {
@@ -2144,15 +2144,15 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
    "where": "Currie Road at the Gala Water Roundabout, first exit, over the bridge",
    "instruction": "At the roundabout, take the first exit, please.",
    "instructAt": {
-    "x": -117.6,
-    "z": -90.9
+    "x": -117.7,
+    "z": -90.7
    },
    "starts": [
     {
      "actor": "gala-water-roundabout-car",
      "at": {
-      "x": -117.6,
-      "z": -90.9
+      "x": -117.7,
+      "z": -90.7
      },
      "delay": 0
     }

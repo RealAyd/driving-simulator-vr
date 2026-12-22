@@ -1760,8 +1760,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
    },
    "lightsAll": true,
    "endAt": {
-    "x": -187.6,
-    "z": -59.2
+    "x": -186.4,
+    "z": -59.8
    },
    "quiet": [
     {
@@ -1992,27 +1992,27 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
    "where": "Arran Road, right into Kilda Road",
    "instruction": "Take the next road on the right, please.",
    "instructAt": {
-    "x": -302,
-    "z": -469.4
+    "x": -301.8,
+    "z": -469.1
    },
    "starts": [
     {
      "actor": "kilda-right-car",
      "at": {
-      "x": -302,
-      "z": -469.4
+      "x": -301.8,
+      "z": -469.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -288.6,
-    "z": -559.9
+    "x": -288.3,
+    "z": -560
    },
    "quiet": [
     {
-     "x": -320,
-     "z": -549,
+     "x": -319,
+     "z": -548,
      "radius": 20
     },
     {
@@ -2026,15 +2026,15 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -320.9,
-       "z": -538
+       "x": -320.5,
+       "z": -537.9
       }
      },
      "when": {
       "actor": "kilda-right-car",
       "at": {
-       "x": -331.1,
-       "z": -576.5
+       "x": -330.9,
+       "z": -576.1
       }
      },
      "frame": {
@@ -2048,15 +2048,15 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -320.9,
-       "z": -538
+       "x": -320.5,
+       "z": -537.9
       }
      },
      "when": {
       "actor": "kilda-right-car",
       "at": {
-       "x": -313.1,
-       "z": -523.6
+       "x": -312.9,
+       "z": -523.1
       }
      },
      "frame": {

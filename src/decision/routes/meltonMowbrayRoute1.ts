@@ -1672,27 +1672,27 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
    "where": "Nottingham Road, someone stepping out",
    "instruction": "Follow the road ahead, please.",
    "instructAt": {
-    "x": -192.1,
-    "z": -170.4
+    "x": -192.5,
+    "z": -172
    },
    "starts": [
     {
      "actor": "nottingham-pedestrian",
      "at": {
-      "x": -192.1,
-      "z": -170.4
+      "x": -192.5,
+      "z": -172
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -163.9,
-    "z": -64.1
+    "x": -164.3,
+    "z": -65.7
    },
    "quiet": [
     {
      "x": -178,
-     "z": -115,
+     "z": -117,
      "radius": 24
     }
    ],
@@ -1701,15 +1701,15 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -187,
-       "z": -151.1
+       "x": -187.5,
+       "z": -152.7
       }
      },
      "when": {
       "actor": "nottingham-pedestrian",
       "at": {
-       "x": -169.8,
-       "z": -109.1
+       "x": -170.2,
+       "z": -110.7
       }
      },
      "frame": {
@@ -1724,15 +1724,15 @@ export const MELTON_MOWBRAY_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -179.7,
-       "z": -122
+       "x": -180.1,
+       "z": -123.6
       }
      },
      "when": {
       "actor": "nottingham-pedestrian",
       "at": {
-       "x": -181.4,
-       "z": -106
+       "x": -181.8,
+       "z": -107.6
       }
      },
      "frame": {
