@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > upton-1: with background traffic (pattern 4)
+upton-1 pattern 4: closest traffic 1.13 car traffic-18 at 369.1 s (58.4, 256.6) heading 77 6.7 m/s (); the car (60.1, 259.2) heading 257 11.1 m/s; stand 12.0 349.9 s (239.3, 242.3) held by road user
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 99892ms
+   ❯ decision routes: driven (4)
+     × upton-1: with background traffic (pattern 4) 99891ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > upton-1: with background traffic (pattern 4)
+AssertionError: oncoming-car at 288.4 s (329.2, 39.9): expected 1.7566561391435196 to be greater than 2.2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:93:34
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+       |                                  ^
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  04:55:06
+   Duration  101.43s (tests 99%, import 1%, transform 1%)
+

@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > worksop-2: with background traffic (pattern 4)
+worksop-2 pattern 4: closest traffic 0.17 car traffic-13 at 456.6 s (626.5, -870.6) heading 224 1.5 m/s (learner (creeping past)); the car (622.7, -869.5) heading 42 0.0 m/s; stand 45.0 707.7 s (1023.0, -320.9) held by traffic traffic-27: car at (1024.6, -308.5) heading 173, junction busy
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 479806ms
+   ❯ decision routes: driven (4)
+     × worksop-2: with background traffic (pattern 4) 479804ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > worksop-2: with background traffic (pattern 4)
+AssertionError: car traffic-13 at 456.6 s (626.5, -870.6) heading 224 1.5 m/s (learner (creeping past)); the car (622.7, -869.5) heading 42 0.0 m/s: expected 0.16851722246731604 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  05:20:41
+   Duration  481.75s (tests 100%)
+
