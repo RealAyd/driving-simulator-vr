@@ -313,7 +313,10 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       instructAt:p(-252.2,88.2),
       starts:[{actor:'cyclist',at:p(-233.9,43.9),delay:0}],
       endAt:p(-260.2,121.0),
-      quiet:[{x:-252,z:90,radius:46}],
+      // (Kept until the King's Road roundabout's direction, with that roundabout's circles: traffic already on its way in
+      // when those came on was still coming round as the car stopped at its line.)
+      quietUntil:p(-254.2,389.0),
+      quiet:[{x:-252,z:90,radius:46},{x:-247,z:488,radius:12},{x:-220,z:491,radius:14},{x:-238,z:528,radius:20},{x:-292,z:500,radius:18}],
       place:{
         check:{pause:{kind:'stop',at:p(-252.2,88.2)},when:{actor:'cyclist',at:p(-248.7,73.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -361,10 +364,10 @@ export const BURY_ST_EDMUNDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       title:'Roundabout, all the way round (fourth exit)',
       where:'Parkway South at the King\'s Road roundabout, fourth exit, back along Parkway South',
       instruction:'At the roundabout, take the fourth exit, please.',
-      instructAt:p(-252.8,414.0),
-      starts:[{actor:'kings-car',at:p(-252.8,414.0),delay:0}],
+      instructAt:p(-254.2,389.0),
+      starts:[{actor:'kings-car',at:p(-254.2,389.0),delay:0}],
       endAt:p(-256.0,451.0),
-      quiet:[{x:-247,z:488,radius:22},{x:-262,z:494,radius:14},{x:-220,z:491,radius:14},{x:-238,z:528,radius:20},{x:-292,z:500,radius:18}],
+      quiet:[{x:-247,z:488,radius:12},{x:-220,z:491,radius:14},{x:-238,z:528,radius:20},{x:-292,z:500,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-250.7,443.9)},frame:{yaw:0,pitch:22},state:'On Parkway South, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-246.1,471.4)},when:{actor:'kings-car',at:p(-256.7,487.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
