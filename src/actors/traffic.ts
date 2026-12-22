@@ -116,8 +116,10 @@ const SAFE_GAP=4;
  * it (metres: far enough to stop from its speed, braking steadily), the car's way within this far of the turn or
  * the junction's middle (metres), and stopped this far short of a turn off the road (as one turning right waits). */
 const DUE_AHEAD=45,DUE_NEAR=4.5,DUE_TURN=1.5;
-/** Leading the learner's car: this near its planned way (metres; learnerWay), in its lane or the next one going its way. */
-const LEAD_NEAR=3.5;
+/** Leading the learner's car: this near its planned way (metres; learnerWay), in its lane or the next one going its way (a lane is
+ * about 3.65 m: at 3.5 a bus beside the car was let in one moment and held back the next, and crept in: Aberdeen South 2,
+ * the Charleston Road North lights). */
+const LEAD_NEAR=4.5;
 /** The car is through and gone this long (seconds) after it is due there. */
 const DUE_GONE=2;
 /** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side: the car

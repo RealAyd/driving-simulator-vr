@@ -71,6 +71,16 @@ describe('a junction kept clear for a challenge',()=>{
     for(let i=0;i<20;i++)expect(inside.choose(d.leg,'car',learner,pose(-784,-761,343))?.road.id).toBe('mersea-road-61688365');
   },120_000);
 
+  it('is led on to from the lane beside the learner car too, but not by one coming the other way',()=>{
+    const learner={pose:pose(188.5,328.7,0),speed:9},way=straight({x:188.5,z:328.7},{x:188.5,z:200});
+    const {t}=oneCar(stafford,'broad-street-80542730',1,{x:236.9,z:344.3},learner,[],()=>way);
+    const inside=t as unknown as {leadsLearner(p:Pose,l:unknown):boolean};
+    for(const off of [0,3.65,-3.65])expect(inside.leadsLearner(pose(188.5+off,310,0),learner),`${off} m to the side`).toBe(true);
+    expect(inside.leadsLearner(pose(188.5+3.65,310,180),learner)).toBe(false);
+    expect(inside.leadsLearner(pose(188.5+8,310,0),learner)).toBe(false);
+    expect(inside.leadsLearner(pose(188.5,345,0),learner)).toBe(false);
+  },120_000);
+
   it('is not backed into by a car making room beside it',()=>{
     const circles=quiet('cardiff-llanishen-3','avenue-emerge'),learner={pose:pose(-58.8,-58,0),speed:0};
     const {t,d}=oneCar(cardiff,'parc-t-glas-262082807',-1,{x:-58.8,z:-67},learner,circles,()=>straight({x:-58.8,z:-58},{x:-58.8,z:-200}));
