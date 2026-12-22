@@ -1,0 +1,364 @@
+{
+ "centre": "Wanstead (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.58046,
+  "lon": 0.02384
+ },
+ "address_checked": "2026-12-22",
+ "address": "Wanstead Driving Test Centre, 2 Devon House, Hermon Hill, Wanstead, London E11 2AW",
+ "address_note": "DVSA's position (content/centres/test-centres.json, 8,370 tests, E11 2AW) is at Devon House on Hermon Hill, 50 m north-east of the High Street lights; OpenStreetMap has \"DVSA Wanstead\", 2 Devon House, Hermon Hill, E11 2AW there (node 8869627866). routepov.com gives the same address, and all 10 of its traces start and finish there. The free route lists (drivingtesttips.biz) are for an OLDER site: they leave by \"DTC, EOR left Nelson Rd\" and come back by \"Hermon Hill, 3rd left Nelson Rd, right DTC\", \"Wellesley Rd 2nd right DTC\" or \"High St 3rd right DTC\", none of which fits a yard on Hermon Hill by the lights. By ROUTE_TEMPLATE_RULES section 2 they are not used for how the route leaves and returns (Nelson Road, Rodney Road, Wellesley Road, Nightingale Lane are not counted), only for roads and junctions further out. The centre's yard (way 851780125, gated, access=private on the map) opens on to Hermon Hill 35 m north-east of the lights: the drive starts and finishes in it. gov.uk's centre finder could not be read from this machine (its results need the form): to recheck there.",
+ "searches": [
+  "routepov.com/centres/wanstead (2026-12-22)",
+  "pass 1 route-list pages (2026-12-22)"
+ ],
+ "not_used": [
+  "payhip.com (paid)",
+  "intensivelessons.co.uk (copies drivingtesttips.biz), passmefast.co.uk, rateddriving.com, booklearnpass.co.uk, wansteaddrivingtestcentreuk.blogspot.com (template pages, no roads)",
+  "wansteadium.com (news, no routes)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wanstead",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "High Street",
+    "Hollybush Hill",
+    "Hermon Hill",
+    "Snaresbrook Road",
+    "Charlie Brown's Roundabout",
+    "Chigwell Road",
+    "Green Man Roundabout",
+    "High Road"
+   ],
+   "note": "10 GPS traces of real tests from 2 Devon House, Hermon Hill (6.6 to 11 miles). Roads used most: High Street 10 of 10, Hollybush Hill 7, Hermon Hill 5, Snaresbrook Road 5, Charlie Brown's Roundabout 4, Chigwell Road 4, Green Man Roundabout 4, High Road 4."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (turn-by-turn route lists, routes 1 to 9)",
+   "url": "https://www.drivingtesttips.biz/wanstead-driving-test-routes.html",
+   "published": "undated (from DVSA's route sheets, before it stopped publishing them)",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Hermon Hill",
+    "High Street",
+    "Hollybush Hill",
+    "New Wanstead",
+    "Snaresbrook Road",
+    "Woodford Road",
+    "Woodford New Road",
+    "Whipps Cross Road",
+    "Cambridge Park",
+    "Blake Hall Road",
+    "Overton Drive",
+    "The Green",
+    "Eastern Avenue",
+    "Chigwell Road",
+    "George Lane",
+    "Grosvenor Road",
+    "Leicester Road",
+    "Grove Park",
+    "Elmcroft Avenue",
+    "Limes Avenue",
+    "Onslow Gardens",
+    "Ashbourne Avenue",
+    "Colvin Gardens",
+    "Charnwood Drive",
+    "Beehive Lane",
+    "Woodford Avenue",
+    "Redbridge Lane West"
+   ],
+   "note": "Nine routes from an older site (out by Nelson Road, back by Nelson Road, Wellesley Road or a turn off High Street). Second and third pages: wanstead-driving-test-routes-4-6.html, -7-9.html. Used for road and junction names further out only, never for the way out and back; no route copied."
+  }
+ ],
+ "places": [
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.579265,
+    "lon": 0.024693
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Hollybush Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.576849,
+    "lon": 0.017537
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Hermon Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.582221,
+    "lon": 0.024722
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's road; on 5 of 10 traces."
+  },
+  {
+   "name": "Snaresbrook Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.583245,
+    "lon": 0.016612
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Chigwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.590341,
+    "lon": 0.031357
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 4 of 10 traces; north of the scene."
+  },
+  {
+   "name": "New Wanstead",
+   "kind": "road",
+   "map": {
+    "lat": 51.578753,
+    "lon": 0.021614
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 8 (\"Hollybush Hill / New Wanstead T/L right High St\"): a road further out from the old site, and the fourth arm of the lights by the current one."
+  },
+  {
+   "name": "Cambridge Park",
+   "kind": "road",
+   "map": {
+    "lat": 51.574648,
+    "lon": 0.025343
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 5, 6 and 9."
+  },
+  {
+   "name": "Grosvenor Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.57913,
+    "lon": 0.027801
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 2."
+  },
+  {
+   "name": "Leicester Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.579113,
+    "lon": 0.031935
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grove Park",
+   "kind": "road",
+   "map": {
+    "lat": 51.577711,
+    "lon": 0.028162
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Green",
+   "kind": "road",
+   "map": {
+    "lat": 51.57498,
+    "lon": 0.028365
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.58585,
+    "lon": 0.020371
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Blake Hall Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.572375,
+    "lon": 0.023406
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Eastern Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.576238,
+    "lon": 0.032514
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Green Man Roundabout",
+   "kind": "junction",
+   "map": {
+    "lat": 51.572914,
+    "lon": 0.01654
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 10 traces; the route lists reach Hollybush Hill by it (\"Whipps Cross Rd, roundabout left Hollybush Hill\") without naming it. Placed at its Hollybush Hill entry (the lights)."
+  },
+  {
+   "name": "The High Street lights at Hermon Hill and New Wanstead",
+   "kind": "junction",
+   "map": {
+    "lat": 51.580226,
+    "lon": 0.023132
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 3, 4 and 6: \"Hermon Hill T/L right High St\", \"T/L left High St\". Beside the current site; routepov's two most used roads meet here."
+  },
+  {
+   "name": "The High Street lights at Hollybush Hill",
+   "kind": "junction",
+   "map": {
+    "lat": 51.581942,
+    "lon": 0.020226
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 3 and 4 (\"High St T/L right Hollybush Hill\"), route 2 (\"Hollybush Hill T/L right High St\")."
+  },
+  {
+   "name": "The Hollybush Hill lights at New Wanstead",
+   "kind": "junction",
+   "map": {
+    "lat": 51.574325,
+    "lon": 0.017523
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 8: \"Hollybush Hill / New Wanstead T/L right High St\"."
+  },
+  {
+   "name": "The High Street lights at Cambridge Park and The Green",
+   "kind": "junction",
+   "map": {
+    "lat": 51.575609,
+    "lon": 0.027989
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 9 (\"Cambridge Park 2nd T/L left High St\"), route 5 (\"The Green T/L ahead High St\")."
+  },
+  {
+   "name": "The Snaresbrook Road lights at Hollybush Hill",
+   "kind": "junction",
+   "map": {
+    "lat": 51.5832,
+    "lon": 0.020183
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 2 and 7: \"Woodford Rd T/L right Snaresbrook Rd\"; route 9 back by it."
+  }
+ ],
+ "unmatched": [
+  "Charlie Brown's Roundabout",
+  "High Road",
+  "Woodford New Road",
+  "Whipps Cross Road",
+  "George Lane",
+  "Overton Drive",
+  "Elmcroft Avenue",
+  "Limes Avenue",
+  "Onslow Gardens",
+  "Ashbourne Avenue",
+  "Colvin Gardens",
+  "Charnwood Drive",
+  "Beehive Lane",
+  "Woodford Avenue",
+  "Redbridge Lane West",
+  "Nelson Road (the old site's way out: not used)",
+  "Wellesley Road (the old site's way back: not used)"
+ ],
+ "summary": "Confirmed: High Street, Hollybush Hill, Hermon Hill, Snaresbrook Road and Chigwell Road (routepov.com's 10 traces from the current site, and the route lists). Likely: New Wanstead, Cambridge Park, Grosvenor Road, Leicester Road, Grove Park, The Green, Woodford Road, Blake Hall Road, Eastern Avenue and the Green Man Roundabout (one source), and 5 sets of lights from the route lists. The route lists are for an older site and count for roads further out only; routepov.com's traces are for the current site at Devon House."
+}

@@ -59,12 +59,12 @@ Each build session takes the next block of rows given to it and marks each row b
 | 51 | Llantrisant | 0 | 0 | 8554 | blocked: the loop on the traced roads (School Road out to the Miskin mini-roundabout, back by the B4264) is 1.9 km, too short for eight challenges 300 m apart; Windsor Drive's pieces cannot be planned through, and the longer loops by Heol Isaf Hendy or Llantrisant Road are well under 50% on traced roads |
 | 52 | Lichfield | 0 | 0 | 8490 | built: route 1 (`lichfield-1`), drive 6 of 6 |
 | 53 | Birmingham (Kings Heath) | 0 | 0 | 8488 | built: route 1 (`birmingham-kings-heath-1`), drive 6 of 6 |
-| 54 | Bury St Edmunds | 0 | 0 | 8452 | in progress: scene and a 3.2 km loop found, route not written (content/packs/bury-st-edmunds/ROUTES.md) |
-| 55 | Wanstead (London) | 0 | 0 | 8370 | |
-| 56 | Wednesbury | 0 | 0 | 8335 | |
-| 57 | Luton | 0 | 0 | 8304 | |
-| 58 | Banbury | 0 | 0 | 8241 | |
-| 59 | Bury (Manchester) | 0 | 0 | 8136 | |
+| 54 | Bury St Edmunds | 0 | 0 | 8452 | built: route 1 (`bury-st-edmunds-1`), drive 6 of 6 |
+| 55 | Wanstead (London) | 0 | 0 | 8370 | built: route 1 (`wanstead-london-1`), drive 6 of 6 |
+| 56 | Wednesbury | 0 | 0 | 8335 | built: route 1 (`wednesbury-1`), drive 6 of 6 |
+| 57 | Luton | 0 | 0 | 8304 | built: route 1 (`luton-1`), drive 6 of 6 |
+| 58 | Banbury | 0 | 0 | 8241 | built: route 1 (`banbury-1`), drive 6 of 6 |
+| 59 | Bury (Manchester) | 0 | 0 | 8136 | built: route 1 (`bury-manchester-1`), drive 6 of 6 |
 | 60 | Gateshead | 0 | 0 | 8109 | |
 | 61 | Chester | 0 | 0 | 8026 | |
 | 62 | Crawley | 0 | 0 | 7869 | |

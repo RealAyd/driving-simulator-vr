@@ -23,7 +23,8 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'east-kilbride':'East Kilbride',
   'barnet-london':'Barnet (London)','birmingham-shirley':'Birmingham (Shirley)','sheffield-handsworth':'Sheffield (Handsworth)','rochdale-manchester':'Rochdale (Manchester)',
   coventry:'Coventry','southampton-maybush':'Southampton (Maybush)',middlesbrough:'Middlesbrough','blackburn-with-darwen':'Blackburn with Darwen','mill-hill-london':'Mill Hill (London)',
-  lichfield:'Lichfield','birmingham-kings-heath':'Birmingham (Kings Heath)'
+  lichfield:'Lichfield','birmingham-kings-heath':'Birmingham (Kings Heath)',
+  'bury-st-edmunds':'Bury St Edmunds',wednesbury:'Wednesbury',banbury:'Banbury','wanstead-london':'Wanstead (London)',luton:'Luton','bury-manchester':'Bury (Manchester)'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

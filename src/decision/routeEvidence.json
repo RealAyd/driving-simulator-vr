@@ -1549,5 +1549,66 @@
    "swan-road-roundabout",
    "walsall-road-right"
   ]
+ },
+ "bury-st-edmunds-1": {
+  "share": 0.86,
+  "known": 5,
+  "challenges": [
+   "tayfen-mini",
+   "station-hill-right",
+   "parkway-move-off",
+   "kings-roundabout",
+   "risbygate-roundabout"
+  ]
+ },
+ "wednesbury-1": {
+  "share": 0.71,
+  "known": 3,
+  "challenges": [
+   "knowles-emerge",
+   "crankhall-right",
+   "wood-green-lights"
+  ]
+ },
+ "bury-manchester-1": {
+  "share": 0.78,
+  "known": 4,
+  "challenges": [
+   "smith-emerge",
+   "bell-lane-lights",
+   "parsonage-mini",
+   "kenyon-emerge"
+  ]
+ },
+ "luton-1": {
+  "share": 0.82,
+  "known": 5,
+  "challenges": [
+   "stuart-place-emerge",
+   "dumfries-emerge",
+   "castle-lights",
+   "castle-roundabout",
+   "adelaide-right"
+  ]
+ },
+ "wanstead-london-1": {
+  "share": 0.75,
+  "known": 4,
+  "challenges": [
+   "yard-emerge",
+   "spratt-hall-right",
+   "green-man-lights",
+   "high-street-lights"
+  ]
+ },
+ "banbury-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "broughton-pedestrian",
+   "broughton-roundabout",
+   "fairway-roundabout",
+   "woodgreen-roundabout"
+  ]
  }
 }

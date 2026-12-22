@@ -1,0 +1,34 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 189079152,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The aisle through St Andrews Long Stay car park, beside Triton House, St Andrews Street North (the test centre, IP33 1TJ), leading to its way out: unnamed on the map, named so the planner can take it and the drive can start and finish in the car park (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 26367326,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park's exit-only way east towards St Andrews Street North: unnamed on the map, named so the planner can take it and the drive can start and finish in the car park (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 628209007,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The last stretch of the car park's way out on to St Andrews Street North (route lists have tests leave by turning left on to St Andrews Street North): unnamed on the map, named so the planner can take it and the drive can start and finish in the car park (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 26367338,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The car park's one-way way in from Parkway North (route lists have tests come back by Parkway North and turn into the centre), where the drive finishes: unnamed on the map, named so the planner can take it and the drive can start and finish in the car park (the owner's decision on unnamed ways into a centre, 21 November 2026)."
+ }
+]
