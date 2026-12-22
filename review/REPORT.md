@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-13 routes, 208 rows (one per challenge stage): **OK 182, Minor 20, Wrong 6**. Read-only: no route, scene or engine code was changed.
-13 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 7 are particular to a route.
+14 routes, 224 rows (one per challenge stage): **OK 195, Minor 23, Wrong 6**. Read-only: no route, scene or engine code was changed.
+14 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 9 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -42,8 +42,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-137-144` | high-wycombe-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-137-144` | livingston-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-137-144` | stirling-1 | yes | 15 | 1 | 0 |
+| `claude/build-rows-137-144` | wrexham-1 | yes | 13 | 3 | 0 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 13 routes | | 182 | 20 | 6 |
+| **Total** | 14 routes | | 195 | 23 | 6 |
 
 ## Every Wrong item
 
@@ -71,6 +72,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - high-wycombe-1: 87% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - livingston-1: 83% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - stirling-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- wrexham-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
@@ -81,3 +83,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **dunfermline-vine-1**, garvock-pull-up/approach (src/decision/routes/dunfermlineVineRoute1.ts:191): Stops 0.8 m from the kerb while the state says "Stopped at the kerb"; EXAMINER-RULES section 7 allows 45 cm.
 - **dunfermline-vine-1**, halbeath-lights/approach (src/decision/routes/dunfermlineVineRoute1.ts:420): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 1 m behind the car's middle); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **high-wycombe-1**, crest-road-lights/approach (src/decision/routes/highWycombeRoute1.ts:61): The app asks "Which lane?" with left as the answer, but on this 4-lane road the car is driven in the right-hand of its two lanes.
+- **wrexham-1**, croesnewydd-roundabout/approach (src/decision/routes/wrexhamRoute1.ts:62): "Turn right" is doubtful: the exit is opposite the way in (178 deg round), with the road bending about 45 deg over the junction. "Second exit" is right; check whether no signal suits better (HC 186).
+- **wrexham-1**, croesnewydd-crossing/approach (src/decision/routes/wrexhamRoute1.ts:124): Answer right, but the scene has only the signal stop lines here and no crossing on the road, so the pedestrian walks where no crossing is drawn. The person also crosses 2 m on the car's side of the stop line.
