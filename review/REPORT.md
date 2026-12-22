@@ -63,22 +63,22 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 | bodmin-4 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
 | derby-alvaston-3 | 17 | 4 | 0 | 1 passed | 5 skipped (6) |
 | glasgow-baillieston-2 | 18 | 1 | 0 | 1 passed | 5 skipped (6) |
-| pembroke-dock-3 | 23 | 1 | 0 | pending |
-| pembroke-dock-4 | 21 | 1 | 1 | pending |
+| pembroke-dock-3 | 23 | 1 | 0 | 1 passed | 5 skipped (6) |
+| pembroke-dock-4 | 21 | 1 | 1 | 1 passed | 5 skipped (6) |
 | stevenage-2 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
-| tolworth-london-3 | - | - | - | pending (scenarios: reviewer 1) |
-| tolworth-london-4 | - | - | - | pending (scenarios: reviewer 1) |
+| tolworth-london-3 | - | - | - | 1 passed | 5 skipped (6) (scenarios: reviewer 1) |
+| tolworth-london-4 | - | - | - | 1 passed | 5 skipped (6) (scenarios: reviewer 1) |
 | west-wickham-london-3 | 18 | 3 | 1 | 1 passed | 5 skipped (6) |
-| west-wickham-london-4 | 18 | 2 | 1 | pending |
-| burton-on-trent-2 | 18 | 2 | 0 | pending |
-| burton-on-trent-3 | 18 | 3 | 0 | pending |
-| aylesbury-3 | 13 | 3 | 0 | pending |
-| aylesbury-4 | 10 | 6 | 0 | pending |
-| belvedere-london-3 | 10 | 5 | 1 | pending |
-| belvedere-london-4 | 13 | 3 | 0 | pending |
-| bletchley-3 | 12 | 4 | 0 | pending |
-| bletchley-4 | 11 | 4 | 1 | pending |
-| pontefract-2 | 13 | 1 | 1 | pending |
+| west-wickham-london-4 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
+| burton-on-trent-2 | 18 | 2 | 0 | 1 passed | 5 skipped (6) |
+| burton-on-trent-3 | 18 | 3 | 0 | 1 passed | 5 skipped (6) |
+| aylesbury-3 | 13 | 3 | 0 | 1 passed | 5 skipped (6) |
+| aylesbury-4 | 10 | 6 | 0 | 1 passed | 5 skipped (6) |
+| belvedere-london-3 | 10 | 5 | 1 | 1 passed | 5 skipped (6) |
+| belvedere-london-4 | 13 | 3 | 0 | 1 passed | 5 skipped (6) |
+| bletchley-3 | 12 | 4 | 0 | 1 passed | 5 skipped (6) |
+| bletchley-4 | 11 | 4 | 1 | 1 passed | 5 skipped (6) |
+| pontefract-2 | 13 | 1 | 1 | 1 passed | 5 skipped (6) |
 | **Total** | 799 | 123 | 30 | |
 
 ## Every Wrong item
@@ -136,5 +136,19 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 - bodmin-4: 1 passed | 5 skipped (6) (log review/drives/bodmin-4.log)
 - derby-alvaston-3: 1 passed | 5 skipped (6) (log review/drives/derby-alvaston-3.log)
 - glasgow-baillieston-2: 1 passed | 5 skipped (6) (log review/drives/glasgow-baillieston-2.log)
+- pembroke-dock-3: 1 passed | 5 skipped (6) (log review/drives/pembroke-dock-3.log)
+- pembroke-dock-4: 1 passed | 5 skipped (6) (log review/drives/pembroke-dock-4.log)
 - stevenage-2: 1 passed | 5 skipped (6) (log review/drives/stevenage-2.log)
+- tolworth-london-3: 1 passed | 5 skipped (6) (log review/drives/tolworth-london-3.log)
+- tolworth-london-4: 1 passed | 5 skipped (6) (log review/drives/tolworth-london-4.log)
 - west-wickham-london-3: 1 passed | 5 skipped (6) (log review/drives/west-wickham-london-3.log)
+- west-wickham-london-4: 1 passed | 5 skipped (6) (log review/drives/west-wickham-london-4.log)
+- burton-on-trent-2: 1 passed | 5 skipped (6) (log review/drives/burton-on-trent-2.log)
+- burton-on-trent-3: 1 passed | 5 skipped (6) (log review/drives/burton-on-trent-3.log)
+- aylesbury-3: 1 passed | 5 skipped (6) (log review/drives/aylesbury-3.log)
+- aylesbury-4: 1 passed | 5 skipped (6) (log review/drives/aylesbury-4.log)
+- belvedere-london-3: 1 passed | 5 skipped (6) (log review/drives/belvedere-london-3.log)
+- belvedere-london-4: 1 passed | 5 skipped (6) (log review/drives/belvedere-london-4.log)
+- bletchley-3: 1 passed | 5 skipped (6) (log review/drives/bletchley-3.log)
+- bletchley-4: 1 passed | 5 skipped (6) (log review/drives/bletchley-4.log)
+- pontefract-2: 1 passed | 5 skipped (6) (log review/drives/pontefract-2.log)
