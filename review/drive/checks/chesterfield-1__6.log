@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chesterfield-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+chesterfield-1 with skips: 6 skips, 480 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 165915ms
+   ❯ decision routes: driven (4)
+     × chesterfield-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 165913ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chesterfield-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: car traffic-8 at 110.7 s (295.9, -230.4) heading 101 1.4 m/s (learner (creeping past)); the car (297.8, -227.3) heading 302 0.0 m/s: expected 0.0900474317269524 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:143:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  05:14:32
+   Duration  168.09s (tests 99%, import 1%, transform 1%)
+

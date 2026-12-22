@@ -334,3 +334,17 @@
 2026-12-22T05:06:07Z lane1 chesterfield-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T05:06:17Z lane1 chesterfield-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T05:07:49Z lane1 chesterfield-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:10:47Z lane2 birmingham-garretts-green-4 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T05:11:41Z lane1 chesterfield-1 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:14:17Z lane2 chesterfield-1 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:14:20Z lane2 chesterfield-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:14:25Z lane2 chesterfield-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:15:15Z lane2 chesterfield-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:17:10Z lane2 chesterfield-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:17:20Z lane1 chesterfield-1 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T05:17:20Z done chesterfield-1 5/6 clean
+2026-12-22T05:18:53Z lane1 chesterfield-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:18:55Z lane1 enfield-innova-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:19:00Z lane2 chesterfield-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:19:00Z done chesterfield-2 6/6 clean
+2026-12-22T05:19:02Z lane1 enfield-innova-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
