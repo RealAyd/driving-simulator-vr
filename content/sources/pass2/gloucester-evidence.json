@@ -1,0 +1,130 @@
+{
+ "centre": "Gloucester",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.833567,
+  "lon": -2.276855
+ },
+ "address_checked": "2026-12-22",
+ "address": "Gloucester Driving Test Centre, Falcon Close, Green Farm Business Park, Quedgeley GL2 4LY",
+ "address_note": "gov.uk's Find a driving test centre (checked 22 December 2026) gives Falcon Close, Green Farm Business Park, Quedgeley, GL2 4LY; its map pin is on an unnamed road off Falcon Close. routepov.com gives the same address, and all 31 of its traces use Falcon Close, Merlin Drive and Bristol Road. DVSA's position in content/centres/test-centres.json matches. The site has not moved.",
+ "searches": [
+  "gov.uk Find a driving test centre (GL2 4LY, 2026-12-22)",
+  "routepov.com/centres/gloucester (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/gloucester",
+   "published": "routes last updated 3 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bristol Road",
+    "Falcon Close",
+    "Merlin Drive",
+    "Cole Avenue",
+    "Southern Avenue",
+    "Finlay Road",
+    "Stroud Road",
+    "Eastern Avenue"
+   ],
+   "note": "31 GPS traces of real tests. The page lists the eight roads used most, with the number of traces on each: Bristol Road 31, Falcon Close 31, Merlin Drive 31, Cole Avenue 27, Southern Avenue 26, Finlay Road 20, Stroud Road 19, Eastern Avenue 17."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bristol Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.833408,
+    "lon": -2.275667,
+    "osm": "way/511297944"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 31 of 31 traces."
+  },
+  {
+   "name": "Falcon Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.833317,
+    "lon": -2.277015,
+    "osm": "way/4213316"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 31 of 31 traces."
+  },
+  {
+   "name": "Merlin Drive",
+   "kind": "road",
+   "map": {
+    "lat": 51.834059,
+    "lon": -2.276506,
+    "osm": "way/491651331"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 31 of 31 traces."
+  },
+  {
+   "name": "Cole Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.835557,
+    "lon": -2.271806,
+    "osm": "way/8348389"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 31 traces."
+  },
+  {
+   "name": "Merlin Drive and Bristol Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.833829,
+    "lon": -2.275402
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bristol Road, Cole Avenue and Secunda Way junction",
+   "kind": "lights",
+   "map": {
+    "lat": 51.83603,
+    "lon": -2.272
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where two traced roads meet. The planner cannot drive through it (its carriageways there are unnamed one-way links)."
+  }
+ ],
+ "unmatched": [
+  "Southern Avenue",
+  "Finlay Road",
+  "Stroud Road",
+  "Eastern Avenue"
+ ],
+ "summary": "Likely: 4 roads placed in the scene (Bristol Road, Falcon Close, Merlin Drive, Cole Avenue) from one source (routepov.com's 31 recorded traces) and 2 junctions. Nothing confirmed. Route 1 not built (22 December 2026): the planner cannot drive from Bristol Road through the Cole Avenue and Secunda Way junction, so Cole Avenue and the traced roads beyond it cannot be reached; the loop left south of the junction (Merlin Drive, Bristol Road to the Tesco roundabout, back by Olympus Park) is 2.3 km and about 55% on traced roads but fits seven challenges 300 m apart, not eight. Not placed (outside the scene built): Southern Avenue, Finlay Road, Stroud Road, Eastern Avenue."
+}

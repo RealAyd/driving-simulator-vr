@@ -95,8 +95,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 87 | Glasgow (Shieldhall) | 0 | 0 | 6792 | built: route 1 (`glasgow-shieldhall-1`), drive 6 of 6 (60% on traced roads, 15 traces) |
 | 88 | Airdrie | 0 | 0 | 6673 | built: route 1 (`airdrie-1`), drive 6 of 6 (61% on traced roads, 20 traces from 2024) |
 | 89 | Nuneaton | 0 | 0 | 6634 | built: route 1 (`nuneaton-1`), drive 6 of 6 (64% on traced roads, 38 traces; mix narrow: three emerging lefts, no lights) |
-| 90 | Cheltenham | 0 | 0 | 6545 | |
-| 91 | Gloucester | 0 | 0 | 6511 | |
+| 90 | Cheltenham | 0 | 0 | 6545 | built: route 1 (`cheltenham-1`), drive 6 of 6 (52% on traced roads, 22 traces) |
+| 91 | Gloucester | 0 | 0 | 6511 | blocked: the planner cannot drive from Bristol Road through the Cole Avenue and Secunda Way junction (its carriageways there are unnamed one-way links), so Cole Avenue and the traced roads beyond cannot be reached; the loop left south of it (Merlin Drive, Bristol Road to the Tesco roundabout, back by Olympus Park) is 2.3 km and fits seven challenges 300 m apart, not eight (content/sources/pass2/gloucester-evidence.json) |
 | 92 | Blyth | 0 | 0 | 6493 | |
 | 93 | Southall (London) | 0 | 0 | 6461 | |
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
