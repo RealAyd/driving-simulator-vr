@@ -103,7 +103,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | |
 | 96 | Sevenoaks | 0 | 0 | 6386 | |
 | 97 | Nelson | 0 | 0 | 6366 | built: route 1 (`nelson-1`), drive 6 of 6; evidence weak (54% on traced roads) |
-| 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), drive 6 of 6 |
+| 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), drive 5 of 6 with the app's parked cars, not to go live until it is 6 (content/centres/CHECKS-STILL-NEEDED.md) |
 | 99 | Maidstone | 0 | 0 | 6330 | built: route 1 (`maidstone-1`), drive 6 of 6; 65% on traced roads (16 traces) |
 | 100 | Hornchurch (London) | 0 | 0 | 6310 | built: route 1 (`hornchurch-london-1`), drive 6 of 6; ends about 105 m short of the centre on Station Lane (content/packs/hornchurch-london/ROUTES.md) |
 | 101 | Yeading (London) | 0 | 0 | 6289 | built: route 1 (`yeading-london-1`), drive 6 of 6; 68% counts Willow Tree Lane for its whole length and the roundabout ring by The Parkway (our reading); Willow Tree Lane and Cygnet Way are driven out and back (content/packs/yeading-london/ROUTES.md) |

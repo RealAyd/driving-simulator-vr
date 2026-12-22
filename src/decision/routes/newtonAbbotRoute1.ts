@@ -195,7 +195,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (Let go once the car is in Chapel Road: held any longer, a car coming out of Quay Terrace stood at its mouth,
       // just short of the circle, where the car turns in next.)
       quietUntil:p(-375.7,-186.6),
-      quiet:[{x:-373,z:-177,radius:22},{x:-345,z:-172,radius:14},{x:-402,z:-178,radius:16}],
+      quiet:[{x:-372,z:-212,radius:14},{x:-373,z:-177,radius:22},{x:-345,z:-172,radius:14},{x:-402,z:-178,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-339.8,-169.8)},frame:{yaw:0,pitch:20},state:'On Queen Street.'},
         centre:{pause:{kind:'stop',at:p(-366.7,-171.5)},when:{actor:'queen-car',at:p(-403.7,-176.6)},frame:{yaw:0,pitch:32},
@@ -257,7 +257,7 @@ export const NEWTON_ABBOT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (Set going from close in: the direction is given well back, before the bridge.)
       starts:[{actor:'quay-pedestrian',at:p(-31.8,-231.7),delay:0}],
       endAt:p(-30.6,-336.6),
-      quiet:[{x:-20,z:-307,radius:26}],
+      quiet:[{x:-164,z:-214,radius:16},{x:-20,z:-307,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-11.8,-255.6)},when:{actor:'quay-pedestrian',at:p(-25.4,-305.3)},frame:{yaw:0,pitch:28},
           state:'On Quay Road.'},

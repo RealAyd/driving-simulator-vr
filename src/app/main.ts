@@ -120,6 +120,8 @@ import {VehicleController,type ControlSource} from '../vehicle/vehicleController
 import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
+import {kerbClear} from '../decision/kerbClear';
+import {settleSpawn} from '../world/settleSpawn';
 import {buildStreetscape,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
@@ -401,11 +403,9 @@ export async function boot():Promise<void>{
   // Set as the place's own start before its streets are laid out, so parked cars keep clear of where the car is.
   const settled=new WeakSet<typeof place>();
   const settleStart=(l:typeof place)=>{
-    if(l.roads.length<20||settled.has(l))return;
+    if(settled.has(l))return;
     settled.add(l);
-    const net=new RoadNetwork(l),b=net.startNear(l.spawn.position.x,l.spawn.position.z,degToRad(l.spawn.headingDeg));
-    const on=net.locate(b.x,b.z,b.heading);
-    l.spawn={position:{x:b.x,z:b.z},headingDeg:(b.heading*180/Math.PI+360)%360,roadId:on?.road.id??l.spawn.roadId};
+    settleSpawn(l);
   };
   const spawnOf=(l:typeof place):Pose=>{
     settleStart(l);
@@ -2768,6 +2768,7 @@ export async function boot():Promise<void>{
         // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
         // that just ends is closed off with a hedge.
         if(!request.scene)closeRoadEnds(l);
+        else l.kerbClear=kerbClear(request.scene);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);

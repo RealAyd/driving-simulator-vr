@@ -59,3 +59,4 @@ Not asked of the learner here: the Common Edge Road and School Road lights, the 
 and the Amy Johnson Way lights are driven through with no challenge (the car waits at red by itself).
 
 The pedestrian's pause on Common Edge Road is 38 m off (at 53 m they were too small to see on a phone); **6 of 6** after that.
+The way is eased 0.3 m right round the corner at (-544, -178) in the scene, where the car's middle touched the pavement.

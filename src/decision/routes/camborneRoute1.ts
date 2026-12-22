@@ -69,7 +69,7 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-251.2,145.0),
       starts:[{actor:'wilson-car',at:p(-251.2,145.0),delay:0}],
       endAt:p(-151.3,85.2),
-      quiet:[{x:-135,z:108,radius:14},{x:-160,z:121,radius:12}],
+      quiet:[{x:-225,z:142,radius:19},{x:-135,z:108,radius:14},{x:-160,z:121,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-172.0,124.6)},frame:{yaw:0,pitch:22},state:'On Carn Brea Lane, Wilson Way ahead.'},
         line:{pause:{kind:'stop',at:p(-140.4,113.0)},when:{actor:'wilson-car',at:p(-117.3,122.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -264,7 +264,7 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(360.9,-236.7),
       // (And the next lights, 200 m on, where the car turns right again with nothing asked: kept clear until it is through.)
       quietUntil:p(398.8,-58.0),
-      quiet:[{x:353,z:-259,radius:24},{x:420,z:-70,radius:22}],
+      quiet:[{x:330,z:-258,radius:12},{x:368,z:-262,radius:14},{x:420,z:-70,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(319.3,-256.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Agar Road.'},
         line:{pause:{kind:'stop',at:p(337.2,-259.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},

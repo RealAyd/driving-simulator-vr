@@ -240,7 +240,7 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instructAt:p(-225.0,-21.1),
       starts:[{actor:'yeading-lane-car',at:p(-225.0,-21.1),delay:0}],
       endAt:p(-322.8,126.8),
-      quiet:[{x:-322,z:160,radius:20},{x:-321,z:130,radius:14},{x:-330,z:190,radius:14}],
+      quiet:[{x:-227,z:-90,radius:16},{x:-322,z:160,radius:20},{x:-321,z:130,radius:14},{x:-330,z:190,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-291.9,132.0)},frame:{yaw:0,pitch:22},state:'On Yeading Fork, Yeading Lane ahead.'},
         line:{pause:{kind:'stop',at:p(-317.0,158.3)},when:{actor:'yeading-lane-car',at:p(-320.8,132.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

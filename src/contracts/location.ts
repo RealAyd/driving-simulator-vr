@@ -302,6 +302,8 @@ export const LocationSchema=z.object({
    * parking is allowed (0 = none). Generated areas only: the assessed exercises place their parked cars themselves.
    */
   streetParking:z.number().min(0).max(1).default(0),
+  /** Where no car is parked at the kerb: it would stand in the way of a decision route's car or road users. */
+  kerbClear:z.array(z.object({x:z.number(),z:z.number()})).optional(),
   models:z.array(PlacedModelSchema).default([]),
   bays:z.array(BaySchema).default([]),
   streetscape:StreetscapeSchema.optional(),

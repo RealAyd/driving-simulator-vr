@@ -373,8 +373,8 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(52.7,236.7),
       starts:[{actor:'cyclist',at:p(122.4,230.2),delay:0}],
       endAt:p(17.8,239.3),
-      quietUntil:p(-22.0,242.7),
-      quiet:[{x:53,z:237,radius:42}],
+      quietUntil:p(-240,257.5),
+      quiet:[{x:-217,z:258,radius:12},{x:53,z:237,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(52.7,236.7)},when:{actor:'cyclist',at:p(73.5,233.2)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
@@ -425,7 +425,7 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-404.1,267.9),
       starts:[{actor:'kingsley-roundabout-car',at:p(-404.1,267.9),delay:0}],
       endAt:p(-488.4,242.7),
-      quiet:[{x:-482,z:291,radius:29},{x:-438,z:280,radius:14},{x:-404,z:268,radius:22}],
+      quiet:[{x:-482,z:291,radius:29},{x:-404,z:268,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-429.4,275.2)},frame:{yaw:0,pitch:22},state:'On Whisby Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-452.4,290.9)},when:{actor:'kingsley-roundabout-car',at:p(-467.5,272.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

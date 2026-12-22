@@ -47,7 +47,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Nelson: Netherfield Road and Manchester Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:154.7,z:-47.4,headingDeg:148},
   through:pts([[145,12],[80,-40],[-90,-35],[-245,110],[-400,97],[-560,125],[-690,100],[-715,-15],[-570,-10],[-470,10],[-440,-45],[-120,-175],[-50,-125],[10,-88],[80,-40],[145,12],[152,-42]]),
-  shifts:[{from:p(65.7,-63.5),to:p(79.5,-42.6),left:.5}],
+  shifts:[{from:p(-21.8,-77.5),to:p(-12.6,-75.3),left:.25},{from:p(65.7,-63.5),to:p(79.5,-42.6),left:.5}],
   actors:[
     {id:'netherfield-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(NETHERFIELD_LEFT_CAR)},
     {id:'lomeshaye-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LOMESHAYE_MINI_CAR)},

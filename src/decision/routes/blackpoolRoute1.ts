@@ -49,7 +49,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // The Pavilions, Avroe Crescent, Amy Johnson Way south and east, its southern loop, Vickers Way, Common Edge Road
   // north, Squires Gate Lane west, Amy Johnson Way south through its roundabout and back into Avroe Crescent.
   through:pts([[-540,106.9],[-454.1,129.7],[-344.7,232],[-263.5,239.5],[-101.7,314.2],[19.2,259.9],[300.6,274.5],[542.9,230.5],[306.3,-306.3],[101.7,-386.7],[-199.1,-287.2],[-547.2,-138.8],[-481.5,40.5],[-540,106.9]]),
-  shifts:[{from:p(-112.6,315.9),to:p(-88.7,308.7),left:.5}],
+  shifts:[{from:p(-539.8,-180.5),to:p(-544.6,-175.2),left:-.3},{from:p(-112.6,315.9),to:p(-88.7,308.7),left:.5}],
   actors:[
     {id:'avroe-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(AVROE_CAR)},
     {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)},
@@ -489,7 +489,7 @@ export const BLACKPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-543.5,-162.4),
       starts:[{actor:'ring-car',at:p(-538.8,-141.7),delay:0}],
       endAt:p(-492.4,5.6),
-      quiet:[{x:-508,z:-53,radius:10},{x:-516,z:-78,radius:10}],
+      quiet:[{x:-499,z:-25,radius:18},{x:-508,z:-53,radius:10},{x:-516,z:-78,radius:10}],
       place:{
         approach:{pause:{kind:'moving',at:p(-526.4,-103.7)},frame:{yaw:0,pitch:22},state:'On Amy Johnson Way, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-510.0,-67.4)},when:{actor:'ring-car',at:p(-511.9,-46.6)},frame:{yaw:-80,pitch:28},state:'At the give way line.'},

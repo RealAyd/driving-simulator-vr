@@ -47,7 +47,7 @@ Close and Sadler Road, 2 at Sadler Road and Doddington Road); spacing met; the r
 
 ### Drive
 
-`ROUTES=lincoln-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**.
+`ROUTES=lincoln-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **5 of 6** with the app's parked cars (it was 6 of 6 with the earlier set): see `content/centres/CHECKS-STILL-NEEDED.md`.
 **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/lincoln/lincoln-route-1.png`.

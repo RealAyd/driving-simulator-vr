@@ -45,7 +45,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Scunthorpe: Normanby Road and Frodingham Road',
   scene:'scunthorpe-route-1',
   briefing:'Scunthorpe, Normanby Road and Frodingham Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:188.2,z:-463.0,headingDeg:91},
+  start:{x:181.56,z:-463.11,headingDeg:91},
   through:pts([[210,-375],[150,-279],[115,-65],[85,97],[-10,185],[-80,265],[-282,370],[-185,135],[-215,-230],[-65,-233],[150,-279],[210,-375],[195,-462]]),
   // (Kept to the left of its lane coming off the mini-roundabout on to Normanby Road, a turn of nearly 120 degrees: clear of
   // a car waiting to come on to it; and pulled in to the kerb on Frodingham Road.)
@@ -66,7 +66,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Leaving the test centre: emerging, right turn',
       where:'The test centre road, right on to Warren Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(194,-462.9),
+      instructAt:p(189.5,-462.9),
       starts:[{actor:'warren-car',at:p(211.6,-359.8),delay:0}],
       endAt:p(161.7,-277.6),
       // (And the junction at the end of Warren Road, where a bus waiting to come out leaves no room to turn, until the car is round.)
