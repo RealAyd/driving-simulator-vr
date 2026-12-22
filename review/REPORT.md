@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-5 routes, 80 rows (one per challenge stage): **OK 71, Minor 6, Wrong 3**. Read-only: no route, scene or engine code was changed.
-5 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 1 are particular to a route.
+6 routes, 96 rows (one per challenge stage): **OK 84, Minor 9, Wrong 3**. Read-only: no route, scene or engine code was changed.
+6 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 3 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -34,8 +34,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-129-136` | crewe-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-129-136` | redditch-1 | yes | 12 | 2 | 2 |
 | `claude/build-rows-129-136` | tunbridge-wells-1 | yes | 14 | 1 | 1 |
+| `claude/build-rows-129-136` | southend-on-sea-1 | no | 13 | 3 | 0 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 5 routes | | 71 | 6 | 3 |
+| **Total** | 6 routes | | 84 | 9 | 3 |
 
 ## Every Wrong item
 
@@ -52,7 +53,10 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - crewe-1: 50% on traced roads by the checker; ROUTES.md says the same. It carries "evidence weak" at the top. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - redditch-1: 61% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - tunbridge-wells-1: 53% on traced roads by the checker; ROUTES.md says the same. It carries "evidence weak" at the top. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- southend-on-sea-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
 - **redditch-1**, unicorn-crossing/approach (src/decision/routes/redditchRoute1.ts:2126): "Follow the road ahead" is said 1 m before the car turns right from Hewell Road into Unicorn Hill. Say it after the turn. Crossing, lights and answer are right.
+- **southend-on-sea-1**, priory-pull-up/approach (src/decision/routes/southendOnSeaRoute1.ts:975): "On the straight" is not right: the road bends about 17 deg at the stop, 9 m past where the two one-way halves join, and the car is 0.6 m from the kerb.
+- **southend-on-sea-1**, east-street-lights/approach (src/decision/routes/southendOnSeaRoute1.ts:1767): Direction right. The app asks "Which lane?" (left), but on this 4-lane road the car is driven in the right-hand of its two lanes and turns left across the other.
