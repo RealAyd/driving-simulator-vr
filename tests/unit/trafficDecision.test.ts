@@ -337,7 +337,7 @@ describe('the learner car boxed in by several background cars',()=>{
     // road user has to go.)
     const at=runner.s(c.place[st.id]!.pause.at),mark=runner.actorAt(when.actor,when.at);
     runner.heldBy='junction busy (traffic-18)';
-    for(const [off,v,left] of [[7,5.1,15],[3,3.5,8],[1.5,2.1,4.5]] as const){
+    for(const [off,v,left] of [[5,4.2,30.3],[3.1,3.1,25.8],[1.8,2,21.3],[1.3,.3,16.8]] as const){
       x.travelled=mark-left;runner.paceFor(c,st.id,at-off,v);
       expect(x.pace!*x.pace!/(2*1.5),`${left} m to go, the car ${off} m off at ${v} m/s`).toBeLessThanOrEqual(left);
     }

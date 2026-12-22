@@ -132,8 +132,13 @@ Since 890e8a6 (Paisley 1 6 of 6 on it), on 2248d6e: colchester-2 p4, salisbury-1
 - clacton-on-sea-2 (0.23 m) and leeds-old-fire-station-1 p4 (a bus and the car touch), found by the test session on
   890e8a6: 34cd0f3.
 - bristol-avonmouth-2 p4: 0.238 m on 2248d6e, the learner car backing towards the car beside it: a wider margin backing.
-- aberdeen-south-cove-2 p14: the bus is fixed; now wellington-roundabout-ahead, the grey car 9.8 m past its point (the
-  fault of step 4). Being traced; the runner change for it has a unit test that passes without it too, so it is not proven.
+- aberdeen-south-cove-2 p14: the bus is fixed (2248d6e). wellington-roundabout-ahead (the fault of step 4): the runner asked
+  the grey car for its full 9 m/s until 21 m from its point, as traffic held the car 1.3 m short of its line, and stopping
+  takes 27 m. It now slows as soon as traffic holds the car (b50c730): logged stopping 0.4 m short of its point. The full
+  drive is still to run.
+
+clacton-on-sea-2 p14 and Skip ahead pass on the base commit, and the bus contact at Leeds is not on it: both came from this
+branch.
 
 Last round: 180 live routes, half here (even lines of the ids sorted with LC_ALL=C), half by the test session, all six
 checks each, on one final commit. Not listed on this branch, so never driven here: cambridge-brookmount-court-1,
