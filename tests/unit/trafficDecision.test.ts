@@ -313,6 +313,17 @@ describe('the learner car boxed in by several background cars',()=>{
     }
   },120_000);
 
+  it('the learner car sees where its body swings to, turning past a standing car, not only its planned line',async()=>{
+    const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
+    const make=(cars:object[])=>new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>cars as never}) as unknown as {bodyMeets(c:{x:number;z:number;heading:number;steerAngle:number}):{id:string;at:number}|null};
+    // (As traced: turning left, its front right corner coming round to a car standing at its line.)
+    const norris=make([{id:'traffic-28',x:33.1,z:221.5,heading:277*Math.PI/180,speed:0}]);
+    expect(norris.bodyMeets({x:33.2,z:218.3,heading:118*Math.PI/180,steerAngle:.3})?.id).toBe('traffic-28');
+    // (One alongside in the next lane, straight on; one it is drawing away from.)
+    expect(make([{id:'by',x:2.4,z:-3,heading:Math.PI,speed:0}]).bodyMeets({x:0,z:0,heading:0,steerAngle:0})).toBeNull();
+    expect(make([{id:'by',x:2,z:3.5,heading:0,speed:0}]).bodyMeets({x:0,z:0,heading:0,steerAngle:0})).toBeNull();
+  },120_000);
+
   it('the learner car does not back, at an angle, on to the car beside it',async()=>{
     const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
     let cars=[{id:'a',x:2.2,z:3,heading:Math.PI,speed:0}];

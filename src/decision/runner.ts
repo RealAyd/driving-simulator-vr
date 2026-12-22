@@ -152,6 +152,9 @@ const RETIRE_NEXT=6;
 const MOVED_ON=4;
 /** Still held by it this long (seconds), the car backs up this far (metres) to make room. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
+/** The car's body as it will really go: kept this far from traffic (metres), looked at this far ahead in steps of this many
+ * metres, and stopped this far short. */
+const BODY_BY=.32,BODY_AHEAD=2.5,BODY_STEP=.25,BODY_STOP=.5;
 /** Backing, the car's body comes no nearer than this to traffic beside it (metres: with the room it takes to stop, a hand's
  * breadth at a walking pace, and the other moving up as it does; at 0.4 it was 0.24 m off when stopped). */
 const BACK_CLEARANCE=.7;
@@ -263,7 +266,7 @@ export class DecisionRunner{
   private readonly leaves:ReadonlyArray<{from:number;to:number}>;
 
   /** `rings`: the car's way round each roundabout on the path (path metres; plan.ts ringWays). */
-  constructor(readonly route:DecisionRoute,readonly path:Vec2[],params:VehicleParams,private readonly scene:RunnerScene,
+  constructor(readonly route:DecisionRoute,readonly path:Vec2[],private readonly params:VehicleParams,private readonly scene:RunnerScene,
     rings:ReadonlyArray<{on:number;off:number;left?:number}>=[]){
     this.assist=new SteeringAssist(path,params);
     for(const [p,s] of placeRoutePoints(route,path))this.at.set(p,s);
@@ -442,6 +445,12 @@ export class DecisionRunner{
       }
     }
     this.cycleSpeeds=cycleSpeeds;
+    // And its body as it will really go, turning as its wheels stand now: mid-turn it strays a little off its planned line,
+    // and its front corner swung past a car standing at a line 0.15 m off (Norris Green 1; Hendon 2, Caversham Road).
+    {
+      const touch=this.bodyMeets(car);
+      if(touch){v=lim(v,Math.sqrt(2*BRAKING*Math.max(0,touch.at-BODY_STOP)),`traffic ${touch.id}`);if(touch.at<=BODY_STOP&&!this.holders.includes(touch.id))this.holders.push(touch.id)}
+    }
     // A mini-roundabout or roundabout on the way (one the car is not already on): given way to traffic on it, or coming
     // on to it, before going on. (One standing on it a while is waiting for the car, so is not waited for.)
     for(const j of this.scene.junctions?.()??[]){
@@ -563,6 +572,22 @@ export class DecisionRunner{
   private waved=false;
   /** Backing up to here (path metres) to make room, or null. */
   private backTo:number|null=null;
+
+  /** The first traffic the car's body, driven on as its front wheels stand now, comes within BODY_BY of (and nearer than it is
+   * now), and how far on that is (metres, up to BODY_AHEAD), or null. */
+  private bodyMeets(car:{x:number;z:number;heading:number;steerAngle:number}):{id:string;at:number}|null{
+    const near=(this.scene.traffic?.()??[]).filter(q=>Math.hypot(q.x-car.x,q.z-car.z)<BODY_AHEAD+HALF_LENGTH+(q.halfLength??2.2)+1)
+      .map(q=>({id:q.id,box:{x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2}}));
+    if(!near.length)return null;
+    const at={x:car.x,z:car.z,heading:car.heading,halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH},now=near.map(o=>boxGap(at,o.box));
+    for(let d=BODY_STEP;d<=BODY_AHEAD;d+=BODY_STEP){
+      at.heading+=BODY_STEP/this.params.wheelbase*Math.tan(car.steerAngle);
+      at.x+=Math.sin(at.heading)*BODY_STEP;at.z-=Math.cos(at.heading)*BODY_STEP;
+      const k=near.findIndex((o,i)=>{const g=boxGap(at,o.box);return g<BODY_BY&&g<now[i]!-.02});
+      if(k>=0)return {id:near[k]!.id,at:d};
+    }
+    return null;
+  }
 
   /** Whether backing a little further, straight back as it stands, would bring the car's body nearer to traffic beside it than
    * BACK_CLEARANCE: backed at an angle towards the one it was making room for, it came within 0.24 m (Avonmouth 2). */
