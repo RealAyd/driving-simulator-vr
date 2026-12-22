@@ -51,7 +51,7 @@ import {FreeDriveAssist} from '../test/freeDriveAssist';
 import {SHOW_ME,TELL_ME,pick,tellMeChoices,type ShowMeQuestion,type TellMeQuestion} from '../test/vehicleChecks';
 import {CAR_CONTROLS,CarControls,type CarControlId} from '../vehicle/carControls';
 import {CarControlsPanel,askTellMe,hideQuestion} from '../ui/carControlsPanel';
-import {DRIVE_TOUR,START_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
+import {DRIVE_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
 import {nextTip,type ControllerNames,type TipInput} from '../ui/controlTips';
 import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
 import {Instructor} from '../lessons/instructor';
@@ -2392,8 +2392,6 @@ export async function boot():Promise<void>{
     if(!chosen)return;
     const scenario=scenarios.get(chosen.scenario)!;
     byId('exercise-title').textContent=scenario.title;
-    // (Once: where the guides are.)
-    setTimeout(()=>{if(session.state==='ready'&&!byId('exercise-detail').hidden&&!tutorial.active&&!guidePanel.open)tutorial.startOnce('start',START_TOUR)},900);
     renderBriefing(byId('exercise-briefing'),scenario.briefing);
     if(lessons){
       // Lessons done are ticked; the next one stands out.

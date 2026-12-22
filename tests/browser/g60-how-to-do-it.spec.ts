@@ -5,7 +5,7 @@ import {pick} from './home';
 // through with Next, Back and Replay beside its demonstration, and the camera is behind the car unless switched.
 const read=(page:Page,expr:string)=>page.evaluate(`window.__drivingPractice.${expr}`) as Promise<any>;
 const guide=(page:Page)=>read(page,'guide()');
-const quiet=(page:Page)=>page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-start','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'])localStorage.setItem(k,'1')}catch{}});
+const quiet=(page:Page)=>page.addInitScript(()=>{try{for(const k of ['dp-tips-seen','dp-tour-home','dp-tour-place','dp-tour-drive','dp-tour-scenarios','dp-tour-decision','dp-tour-scenario-view'])localStorage.setItem(k,'1')}catch{}});
 
 /** The camera is the outside view behind the car: at the drive's behind-view spot (7.5 m back, 3.2 m up), a little late on a turn. */
 async function expectBehind(page:Page){

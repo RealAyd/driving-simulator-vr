@@ -9,7 +9,7 @@ import {CHAPTERS,itemKey} from '../../src/lessons/chapters';
 import {LESSONS} from '../../src/lessons/syllabus';
 import {ANGLE_ALLOWED,BAY_CORRECTIONS_ALLOWED,GAPS,KERB_ALLOWED,KERB_GOOD,KERB_SERIOUS,MAX_DRIVING_FAULTS,CLEAN_RUNS_TO_PASS,judgeAngle,judgeBay,judgeKerbGap} from '../../src/examiner/rules';
 import {STOP_PROMPT,STOP_SERIOUS} from '../../src/test/manoeuvres';
-import {START_TOUR} from '../../src/ui/tutorial';
+import {DRIVE_TOUR} from '../../src/ui/tutorial';
 
 const allText=(id:string)=>{const g=guideById(id)!;return [g.title,...g.steps.map(s=>s.text),...g.rules.map(r=>r.text)].join(' ')};
 
@@ -215,8 +215,14 @@ describe('How to do it: the demonstrations',()=>{
 });
 
 describe('How to do it: the tour',()=>{
-  it('has one step pointing at it',()=>{
-    expect(START_TOUR.map(s=>s.target)).toEqual(['#guide-open']);
-    expect(START_TOUR[0]!.text).not.toMatch(/[—–]/);
+  it('has one step about it, in the drive\'s tour (the Tutorial button), pointing at Pause where it is found',()=>{
+    const steps=DRIVE_TOUR.filter(s=>s.title==='How to do it');
+    expect(steps.map(s=>s.target)).toEqual(['#hud-pause']);
+    expect(steps[0]!.text).not.toMatch(/[—–]/);
+    // (Straight after the Pause step.)
+    expect(DRIVE_TOUR[DRIVE_TOUR.indexOf(steps[0]!)-1]!.title).toBe('Pause');
+  });
+  it('signals when moving off and pulling up in every mode, as the Scenarios rule has it',()=>{
+    for(const g of GUIDES)for(const s of g.steps)expect(s.text,`${g.id}/${s.id}`).not.toMatch(/if it helps/);
   });
 });

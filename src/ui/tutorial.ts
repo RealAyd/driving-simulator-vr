@@ -32,11 +32,6 @@ export const PLACE_TOUR:readonly TourStep[]=[
   {target:'#drills',title:'Drills',text:'Short scored drills: mini-roundabouts, zebra crossings, moving off safely. More are on the way.'}
 ];
 
-/** The start screen of a drive, once: where the guides are. */
-export const START_TOUR:readonly TourStep[]=[
-  {target:'#guide-open',title:'How to do it',text:'Short step by step guides for this kind of drive: the order of the checks, each manoeuvre and the rules, shown with the car from behind. Also under Pause while you drive.'}
-];
-
 export const DRIVE_TOUR:readonly TourStep[]=[
   {target:'#touch-controls [data-hold=throttle]',title:'Go',text:'Hold to accelerate. Let go and the car slows gently. Your speed is up to you: keep to the limit shown at the top left.'},
   {target:'#touch-controls [data-hold=brake]',title:'Brake',text:'Hold to brake: gently to slow down, longer to stop.'},
@@ -55,6 +50,7 @@ export const DRIVE_TOUR:readonly TourStep[]=[
   {target:'#watch-skip',title:'Watch first',text:'Chosen on a bay park’s briefing: the instructor parks first, slowly, looking all round before each change of direction and over the shoulders while reversing, with the reference points shown as they come up. Then it is your turn from the same place. 2× plays it at double speed; Your turn hands over at once.'},
   {target:'#hud-fullscreen',title:'Full screen',text:'Use the whole phone screen.'},
   {target:'#hud-pause',title:'Pause',text:'Pause, restart, or end the drive and see your report.'},
+  {target:'#hud-pause',title:'How to do it',text:'Under Pause, and on the start screen before a drive: short step by step guides for this kind of drive. The order of the checks, each manoeuvre and the rules, shown with the car from behind.'},
   {target:'#hud-tutorial',title:'See this again',text:'Tap ? at any time to replay this tour.'}
 ];
 

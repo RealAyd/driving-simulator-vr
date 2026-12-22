@@ -3,6 +3,19 @@
 Short step by step guides for each practice mode: the order of the checks, each manoeuvre and the rules, with a 3D
 demonstration seen from behind the car. Opened with one button on a drive's start screen and one in the pause menu.
 
+## Decisions (the owner, 22 December 2026)
+
+- The mock test guides cover only what the app's mock test has: no bay park, independent driving or hill start. The bay
+  parks are under Guided Practice.
+- Moving off and pulling up are signalled in every mode's guide ("Signal right.", "Signal left."), as the Scenarios rule
+  has it. `src/assessment/movingOff.ts` never faults a right signal when nobody is about. The lesson briefings and
+  their voice clips are unchanged.
+- Turning right differs by mode on purpose: the lesson guide moves to just left of the middle, as the lessons coach;
+  the Scenarios guide does not ask for it (`ownerRules.ts`).
+- The tour step about the guides is in the drive's tour (the ? Tutorial button), after Pause. Nothing pops up by itself
+  on the start sheet.
+- "From above" is a view of the guide only. The drive keeps its two views, and a guide opens from behind the car.
+
 ## Where things are
 
 | File | What it holds |

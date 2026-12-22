@@ -342,7 +342,7 @@ export const GUIDES:readonly Guide[]=[
     ['right-again','Look right again just before you go.'],
     ['go','Move off only when nobody has to slow down or steer round you.'],
     ['pull-up','To pull up: interior mirror, then left mirror.'],
-    ['signal','Signal left if it helps someone.'],
+    ['signal','Signal left.'],
     ['place','Choose a safe, legal place, and stop close to the kerb.']
   ],[
     ['fresh','A look all round made a while ago does not count: look right again.'],
@@ -355,7 +355,7 @@ export const GUIDES:readonly Guide[]=[
     ['blind-left','Look over your left shoulder.'],
     ['blind-right','Look over your right shoulder: is a cyclist coming?'],
     ['mirror-right','Check the right mirror.'],
-    ['signal','Signal right if it helps someone.'],
+    ['signal','Signal right.'],
     ['go','Go when it is clear. If someone is coming, wait and look again.']
   ],[
     ['hidden','The blind spot hides what the mirrors cannot show.'],
