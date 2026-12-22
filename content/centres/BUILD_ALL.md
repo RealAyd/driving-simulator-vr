@@ -111,7 +111,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 103 | Newton Abbot | 0 | 0 | 6263 | built: route 1 (`newton-abbot-1`), drive 6 of 6 (evidence weak: 52% on traced roads, one source); Penn Inn Roundabout (lights on the ring) left out (content/packs/newton-abbot/ROUTES.md) |
 | 104 | Loughton (London) | 0 | 0 | 6009 | unlisted: route 1 built (`loughton-london-1`), drive 5 of 6: in traffic pattern 4 a background car off Barrington Green stands in the quiet circle of the Chigwell Lane lights as the car waits to turn right (content/packs/loughton-london/ROUTES.md) |
 | 105 | Camborne | 0 | 0 | 5967 | built: route 1 (`camborne-1`), drive 6 of 6; small shifts (0.5 m and 0.3 m) at the Wilson Way and Dudnance Lane roundabout to clear the island bollards: take out and drive again once the engine fix lands (content/packs/camborne/ROUTES.md) |
-| 106 | Dundee | 0 | 0 | 5851 | |
+| 106 | Dundee | 0 | 0 | 5851 | Route 1 built, **unlisted** (22 Dec 2026): Dunsinane Avenue and Harefield Road, 3.9 km, 95% on traced roads (35 traces, one source), 5 of 8 at known junctions; checker passes; drive 2 of 6: leaving the small Coupar Angus Road and Dunsinane Avenue roundabout the car's middle crosses the pavement's corner for 0.2 s, with the splitter's bollard on the other side (the roundabout lane path limit). `content/packs/dundee/ROUTES.md` |
 | 107 | Scunthorpe | 0 | 0 | 5837 | built: route 1 (`scunthorpe-1`), drive 6 of 6 (evidence weak: 57% on traced roads, one source); ends on the centre's road, 80 m in from Warren Road (content/packs/scunthorpe/ROUTES.md) |
 | 108 | Rotherham | 0 | 0 | 5817 | |
 | 109 | Weston-super-Mare | 0 | 0 | 5807 | |
