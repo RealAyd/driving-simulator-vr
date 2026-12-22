@@ -1,11 +1,13 @@
-// node clear.mjs <spec.json>  : the planned way checked for touching fixed things and leaving the carriageway (the car's box on the line).
+// node clear.mjs <spec.json>  : the planned way (with the spec's shifts) checked for touching fixed things and leaving the carriageway (the car's box on the line).
 import fs from 'node:fs';
 import {engine,cumOf,at} from './lib.mjs';
 const spec=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const E=await engine();const {surfaceAt}=await E.L('/src/world/roadGeometry.ts');
 const route={id:'c',scene:spec.scene,start:spec.start,through:spec.through.map(([x,z])=>({x,z})),actors:[],challenges:[],shifts:[]};
 const {place,keepClear,obstacles}=await E.loadScene(route);
-const path=E.decisionPath(place,route,keepClear);if(!path){console.log('CANNOT PLAN');process.exit(1)}
+let path=E.decisionPath(place,route,keepClear);if(!path){console.log('CANNOT PLAN');process.exit(1)}
+// The spec's shifts ({fromS,toS,left}) are applied, as gen.mjs writes them.
+if(spec.shifts?.length){const c0=cumOf(path),pt=s=>{const q=at(path,c0,s);return {x:q.x,z:q.z}};route.shifts=spec.shifts.map(h=>({from:pt(h.fromS),to:pt(h.toS),left:h.left}));path=E.decisionPath(place,route,keepClear)}
 const cum=cumOf(path);const seen=new Set();let off=0,offAt=[];
 for(let s=0;s<cum.at(-1);s+=.5){const q=at(path,cum,s),h=Math.atan2(q.dx,-q.dz);
   const hit=obstacles.firstCollision({position:{x:q.x,y:0,z:q.z},heading:h},.9,2.15);

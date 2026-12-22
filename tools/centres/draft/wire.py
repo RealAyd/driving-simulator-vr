@@ -9,7 +9,7 @@ imp=f"import {{{const}}} from './{camel}Route1';\n"
 if imp not in s:
     i=s.index('\n',s.rindex("import {"))+1;s=s[:i]+imp+s[i:]
 if f'  {const}]' not in s and f'  {const},' not in s:
-    s=re.sub(r"(\n  [A-Z0-9_]+)\];\n/\*\* The decision mock test routes",lambda m:f"{m.group(1)},\n  {const}];\n/** The decision mock test routes",s,1)
+    s=re.sub(r"(\n  [A-Z0-9_]+)\];\n/\*\* The decision mock test routes",lambda m:f"{m.group(1)},\n  {const}];\n/** The decision mock test routes",s,count=1)
 open(p,'w').write(s)
 keys=json.load(open(outf))['aheadKeys']
 p='tests/unit/decision.test.ts';s=open(p).read()
@@ -21,7 +21,7 @@ if listed=='1':
     p='src/decision/routeCentres.ts';s=open(p).read()
     key=slug if re.fullmatch(r'[a-z]+',slug) else f"'{slug}'"
     if f"{key}:'" not in s:
-        s=re.sub(r"'\n\};",lambda m:f"',{key}:'{name}'\n}};",s,1);open(p,'w').write(s)
+        s=re.sub(r"'\n\};",lambda m:f"',{key}:'{name}'\n}};",s,count=1);open(p,'w').write(s)
     p='sim/index.html';s=open(p).read()
     if f'data-decision-route="{rid}"' not in s:
         m=re.search(r'\n( *<button class="choice" type="button" data-decision-route="warwick-wedgenock-house-1"[^\n]*)\n',s)

@@ -17,7 +17,7 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
 4. `node tools/centres/draft/probe.mjs plan <plan.json> [out.json]`
    plan.json: `{scene, start:{x,z,headingDeg}, through:[[x,z],...]}`. Prints the length, the roads by `s`, stop lines, crossings, mini-roundabouts, roundabouts, side roads, and the stretches with both kerbs clear of parked cars (for pulling up and pedestrians). If it cannot plan, it says which through point fails.
 5. `node tools/centres/draft/clear.mjs <plan.json or spec.json>`
-   Bollard check: the car's box along the planned line against fixed things (`HIT`, and `near` under 0.25 m) and off the carriageway. Do this before placing challenges; a hit on a splitter island means another way round.
+   Bollard check (with the spec's `shifts`): the car's box along the planned line against fixed things (`HIT`, and `near` under 0.25 m) and off the carriageway. Do this before placing challenges; a hit on a splitter island means another way round, or the other way round the loop so the roundabout is left by its first exit. `shiftscan.mjs <plan.json> <fromS> <toS> [lefts]` tries sideways shifts on one stretch.
 6. `node tools/centres/draft/gen.mjs <spec.json> [--dry]`
    Route generator. Writes `src/decision/routes/<camel>Route<N>.ts` and `...Paths.ts` and `<spec>.out.json` (table rows, marks, ahead keys). `--dry` only prints the gaps between challenges and warnings. The challenge templates are in `templates.mjs`.
 7. `node tools/centres/draft/drive.mjs <route-id> [traffic 0|1] [seed|-] [skip]`
@@ -33,7 +33,7 @@ Others: `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.js
 
 Top: `slug, camel, n, id, CONST, name, scene, title, doc, start, through, challenges, shifts`. See `specs/*.spec.json` for the five routes built with it.
 
-Each challenge has `type` (`emerge`, `right`, `ped`, `zebra`, `crossing`, `lights`, `pullup`, `moveoff`, `mini`, `roundabout`), `id`, and `at` (the `s` of the junction, crossing or stopping place). Options: `I` (the `s` of the instruction), `end`, `dir`, `exit`, `road`, `to`, `from`, `name`, `instruction`, `title`, `run`, `ahead`, `behind`, `all`, `quietMore` (`[[x,z,r],...]` extra quiet circles), `quietAt` and `quietR` (replace the quiet circle), `quietUntilS`, `actorFrom` (`[x,z,hdg]`), `actorFromS`, `actorVia`, `actorExtra`. `shifts`: `[{fromS,toS,left}]`; a negative `left` eases the car to the right off a kerb at a tight corner.
+Each challenge has `type` (`emerge`, `right`, `ped`, `zebra`, `crossing`, `lights`, `pullup`, `moveoff`, `mini`, `roundabout`), `id`, and `at` (the `s` of the junction, crossing or stopping place). Options: `I` (the `s` of the instruction), `end`, `dir`, `exit`, `road`, `to`, `from`, `name`, `instruction`, `title`, `run`, `ahead`, `behind`, `all`, `quietMore` (`[[x,z,r],...]` extra quiet circles), `quietAt` and `quietR` (replace the quiet circle), `quietUntilS`, `actorFrom` (`[x,z,hdg]`), `actorFromS`, `actorVia`, `actorExtra`, `lead` and `onward` (how far before and past the junction a road user met emerging right drives). A `lights` challenge at a signalled roundabout takes its own `title`, `instruction` and `signalMsg`. `shifts`: `[{fromS,toS,left}]`; a negative `left` eases the car to the right off a kerb at a tight corner.
 
 ## Things that cost time
 

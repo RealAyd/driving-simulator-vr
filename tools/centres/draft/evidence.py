@@ -27,7 +27,7 @@ for name,count in sp['roads']:
 for j in sp.get('junctions',[]):
     places.append({"name":j['name'],"kind":j['kind'],"map":{"lat":round(lat0-j['z']/111320,6),"lon":round(lon0+j['x']/KX,6)},"sources":["s1"],"confidence":"likely","note":j.get('note','Our reading: two traced roads meet.')})
 out={"centre":sp['centre'],"status":"ok","centre_position":{"lat":sp['lat'],"lon":sp['lon']},"address_checked":sp.get('checked',"2026-12-22"),"address":sp['address'],"address_note":sp['address_note'],
- "searches":[f"{sp['url'].replace('https://','')} (2026-12-22)"],"not_used":[],
+ "searches":[f"{sp['url'].replace('https://','')} (2026-12-22)","gov.uk Find a driving test centre (2026-12-22)"],"not_used":[],
  "sources":[{"id":"s1","kind":"route-list","author":"routepov.com (recorded test traces, centre page)","url":sp['url'],"published":sp.get('published',"undated"),"read_on":"2026-12-22","first_hand":True,"before_centre_moved":False,"names":names,"note":sp['note']}],
  "places":places,"unmatched":unmatched,"summary":sp['summary']}
 json.dump(out,open(f"content/sources/pass2/{sp['slug']}-evidence.json",'w'),indent=1,ensure_ascii=False);open(f"content/sources/pass2/{sp['slug']}-evidence.json",'a').write('\n')

@@ -204,7 +204,7 @@ const lightsWait=`        {
         }`;
 export function lights(c){
   if(c.dir)return `      stages:[
-${signalStage(c.dir,'line',`Signal ${c.dir} in good time: you are turning ${c.dir} at the lights.`)},
+${signalStage(c.dir,'line',c.signalMsg??`Signal ${c.dir} in good time: you are turning ${c.dir} at the lights.`)},
 ${lightsWait}
       ]`;
   return `      stages:[

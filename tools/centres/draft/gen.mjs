@@ -69,8 +69,10 @@ for(const c of spec.challenges){
     const speed=c.speed??9;let ap;
     if(c.dir==='left'){const back=Math.min(95,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
       const on=Math.min(c.run??150,sign>0?cc.at(-1)-J.s-2:J.s-2);ap=c.actorVia?plan(atS(ch,cc,J.s-sign*back),hdg(atS(ch,cc,J.s-sign*back).dx*sign,atS(ch,cc,J.s-sign*back).dz*sign),c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s-sign*back,J.s+sign*on);
-    }else{const back=Math.min(95,sign>0?cc.at(-1)-J.s-2:J.s-2),on=Math.min(90,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
-      ap=lane(ch,cc,major,J.s+sign*back,J.s-sign*on)}
+    }else{const back=Math.min(c.lead??95,sign>0?cc.at(-1)-J.s-2:J.s-2),on=Math.min(c.onward??90,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
+      ap=lane(ch,cc,major,J.s+sign*back,J.s-sign*on,c.actorExtra??0)}
+    // (actorFrom [x,z,hdg] with actorVia: planned from there, where the major road's own line does not run on through the junction.)
+    if(c.actorFrom)ap=plan({x:c.actorFrom[0],z:c.actorFrom[1]},c.actorFrom[2],c.actorVia.map(([x,z])=>({x,z})));
     if(!ap){W(`${c.id}: the road user's path cannot be planned`);continue}
     const meet=c.dir==='left'?meetAt(ap,lineS-2,c.at+45):meetAt(ap,lineS,c.at+18,1.5);if(meet===null){let m=1e9,ms=0;const cc2=cumOf(ap);for(let q=0;q<cc2.at(-1);q+=1){const o=project(path,cum,atS(ap,cc2,q),lineS,c.at+18);if(o&&o.d<m){m=o.d;ms=q}}W(`${c.id}: road user never meets the car's way (nearest ${m.toFixed(1)} m at ${ms} m along; its path (${ap[0].x.toFixed(0)},${ap[0].z.toFixed(0)}) to (${ap.at(-1).x.toFixed(0)},${ap.at(-1).z.toFixed(0)}), ${Math.round(cc2.at(-1))} m; line ${Math.round(lineS)} at (${P(lineS).x.toFixed(0)},${P(lineS).z.toFixed(0)}))`);continue}
     const Tm=c.dir==='left'?2.8:3.4;ap=ap.slice();const total=cumOf(ap).at(-1);
@@ -144,7 +146,7 @@ for(const c of spec.challenges){
     const stopS=sL-6.5,approachS=stopS-21,I=c.I??approachS-20,end=c.end??sL+(c.dir?42:35);c.I=I;
     chk(c,I<approachS-8,`instruction ${Math.round(approachS-I)} m before the approach pause`);
     const q=c.quietAt??[grp.position.x,grp.position.z];
-    head=`${c.dir?`      turn:'${c.dir}',\n`:''}      title:'Traffic lights, ${c.dir?`${c.dir} turn`:'ahead'}',\n      where:'${st(c.dir?`${c.road}, ${c.dir} at the lights on to ${c.to}`:`${c.road}, the lights at ${c.to}`)}',\n      instruction:'${c.dir?`At the lights, turn ${c.dir}, please.`:'Follow the road ahead, please.'}',\n      instructAt:${pt(P(I))},\n      starts:[],\n      lights:p(${Lp.x.toFixed(1)},${Lp.z.toFixed(1)}),${c.all?'lightsAll:true,':''}\n      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(q[0])},z:${Math.round(q[1])},radius:${c.quietR??24}}${(c.quietMore??[]).map(([x,z,r])=>`,{x:${x},z:${z},radius:${r}}`).join('')}],\n`+
+    head=`${c.dir?`      turn:'${c.dir}',\n`:''}      title:'${c.title??`Traffic lights, ${c.dir?`${c.dir} turn`:'ahead'}`}',\n      where:'${st(c.dir?`${c.road}, ${c.dir} at the lights on to ${c.to}`:`${c.road}, the lights at ${c.to}`)}',\n      instruction:'${c.instruction??(c.dir?`At the traffic lights, turn ${c.dir}, please.`:'Follow the road ahead, please.')}',\n      instructAt:${pt(P(I))},\n      starts:[],\n      lights:p(${Lp.x.toFixed(1)},${Lp.z.toFixed(1)}),${c.all?'lightsAll:true,':''}\n      endAt:${pt(P(end))},\n      quiet:[{x:${Math.round(q[0])},z:${Math.round(q[1])},radius:${c.quietR??24}}${(c.quietMore??[]).map(([x,z,r])=>`,{x:${x},z:${z},radius:${r}}`).join('')}],\n`+
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},lights:'red',${frame(0,24)},state:'${st(`Approaching the lights on ${c.road}.`)}'}`,
         `line:{pause:{kind:'stop',at:${pt(P(stopS))}},lights:'red',${frame(0,30)},state:'Stopped at the stop line.'}`,
         `clear:{pause:{kind:'stop',at:${pt(P(stopS))}},lights:'red',${frame(10,30)},state:'At the stop line. The lights have turned green.'}`);
