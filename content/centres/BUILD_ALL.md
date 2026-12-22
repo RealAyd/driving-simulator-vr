@@ -141,7 +141,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 133 | Redditch | 0 | 0 | 4660 | |
 | 134 | Abergavenny | 0 | 0 | 4650 | |
 | 135 | Redhill Aerodrome | 0 | 0 | 4619 | |
-| 136 | Grangemouth | 0 | 0 | 4615 | |
+| 136 | Grangemouth | 0 | 0 | 4615 | built: route 1 (`grangemouth-1`), drive 6 of 6 (evidence weak: 56% on traced roads, 25 traces) |
 | 137 | Dorchester | 0 | 0 | 4561 | |
 | 138 | Boston | 0 | 0 | 4521 | |
 | 139 | Livingston | 0 | 0 | 4486 | |
