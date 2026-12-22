@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-70 routes, 1118 rows (one per challenge stage): **OK 969, Minor 112, Wrong 37**. Read-only: no route, scene or engine code was changed.
-70 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 42 are particular to a route.
+71 routes, 1134 rows (one per challenge stage): **OK 983, Minor 113, Wrong 38**. Read-only: no route, scene or engine code was changed.
+71 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 42 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -100,7 +100,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-68-75` | wakefield-1 | yes | 13 | 3 | 0 |
 | `claude/build-rows-60-67` | barnsley-1 | yes | 13 | 1 | 2 |
 | `claude/build-rows-60-67` | chester-1 | yes | 15 | 1 | 0 |
-| **Total** | 70 routes | | 969 | 112 | 37 |
+| `claude/build-rows-60-67` | crawley-1 | yes | 14 | 1 | 1 |
+| **Total** | 71 routes | | 983 | 113 | 38 |
 
 ## Every Wrong item
 
@@ -141,6 +142,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **rugby-1**, addison-pull-up/approach (src/decision/routes/rugbyRoute1.ts:216): Stops at the Gilbert Avenue bus stop (left; the pole is 2.1 m ahead of the car's middle). HC 243: not at a bus stop.
 - **barnsley-1**, pogmoor-right/clear (src/decision/routes/barnsleyRoute1.ts:60): The right answer is go, "the white car had gone by", but it is still 12 m away on the right, about 1 s from crossing the learner's way. Move the clear point to where it has passed.
 - **barnsley-1**, gawber-pull-up/approach (src/decision/routes/barnsleyRoute1.ts:238): Stops where a bus stands: the Gawber Road/Rowland Road bus stop pole (left) is 9.7 m ahead. HC 243: not at or near a bus stop.
+- **crawley-1**, bellevue-roundabout/approach (src/decision/routes/crawleyRoute1.ts:124): Exit number wrong for the scene. From Brighton Road the ways out are an unnamed one-way road (left, 20 mph), Brighton Road, then Bellevue Farm Road: the third exit, not "the second exit". If the unnamed road is not a public exit, take it out of the scene.
 
 ## Evidence share
 
