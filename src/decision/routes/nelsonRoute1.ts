@@ -249,7 +249,8 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-669.2,145.8),
       starts:[{actor:'hargreaves-pedestrian',at:p(-669.2,145.8),delay:0}],
       endAt:p(-718.3,59.9),
-      quiet:[{x:-700,z:92,radius:26}],
+      quietUntil:p(-614.1,-48.5),
+      quiet:[{x:-700,z:92,radius:26},{x:-722,z:-8,radius:24},{x:-702,z:-33,radius:24},{x:-684,z:-52,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-681.3,125.1)},when:{actor:'hargreaves-pedestrian',at:p(-702.0,93.2)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Hargreaves Street.'},
