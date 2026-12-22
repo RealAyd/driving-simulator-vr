@@ -1261,6 +1261,11 @@ export const TROWBRIDGE_ROUTE_1:DecisionRoute={
      "x": -5,
      "z": -452,
      "radius": 24
+    },
+    {
+     "x": 70,
+     "z": -556,
+     "radius": 14
     }
    ],
    "place": {
