@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > enfield-innova-4: with background traffic (pattern 4)
+enfield-innova-4 pattern 4: closest traffic 0.57 car traffic-19 at 178.6 s (1433.1, -1405.4) heading 184 0.0 m/s (learner); the car (1435.0, -1400.7) heading 187 0.4 m/s; stand 24.7 62.3 s (1286.2, -1823.8) held by traffic traffic-1: bus at (1300.7, -1838.0) heading 220, letting learner by
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 2701132ms
+   ❯ decision routes: driven (4)
+     × enfield-innova-4: with background traffic (pattern 4) 2701131ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > enfield-innova-4: with background traffic (pattern 4)
+Error: Test timed out in 2400000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/unit/decisionDrive.centre.test.ts:130:30
+    128|       expect(r.said.filter(t=>t!==TO_NEXT&&t!==BACK_TO_CENTRE)).toEqua…
+    129|     },1_800_000);
+    130|     for(const seed of [4,14])it(`${id}: with background traffic (patte…
+       |                              ^
+    131|       const route=await asDriven(authored);
+    132|       const r=await drive({},null,30,seed,route);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  06:46:13
+   Duration  2703.09s (tests 100%)
+

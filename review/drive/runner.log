@@ -383,3 +383,10 @@
 2026-12-22T07:01:51Z lane3 birmingham-south-yardley-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T07:02:08Z lane3 birmingham-south-yardley-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T07:07:00Z lane3 birmingham-south-yardley-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:18:09Z lane3 birmingham-south-yardley-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:28:34Z lane3 birmingham-south-yardley-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:31:16Z lane1 enfield-innova-4 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T07:31:19Z lane1 cardiff-llanishen-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:31:40Z lane1 cardiff-llanishen-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:31:56Z lane3 birmingham-south-yardley-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T07:31:56Z done birmingham-south-yardley-2 6/6 clean
