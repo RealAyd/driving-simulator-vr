@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'mobbs-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.7,-25.4)},frame:{yaw:-75,pitch:26,shift:0},
+  'mobbs-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.5,-26.9)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of the way out of the test centre, at the edge of Mobbs Way.'}},
   'gorleston-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(213.9,-263.7)},lights:'red',when:{actor:'gorleston-crossing-pedestrian',at:p(206.0,-309.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Gorleston Road, the crossing just ahead.'}},
@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Somerleyton Road. They are red.'}},
   'peto-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(878.1,-159.0)},when:{actor:'peto-roundabout-car',at:p(855.5,-148.4)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'mobbs-into-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(232.9,-78.7)},when:{actor:'mobbs-into-right-car',at:p(236.9,-40.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'mobbs-into-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(233.0,-77.6)},when:{actor:'mobbs-into-right-car',at:p(237.0,-40.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Mobbs Way.'}}
 };
 
@@ -49,7 +49,7 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
   briefing:'Lowestoft: Gorleston Road and Millennium Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:25.5,z:55.2,headingDeg:346},
   through:pts([[100,-45],[215,-200],[290,-590],[574,-680],[850,-400],[790,-389],[726,-426],[594,-299],[300,-272],[214,-200],[100,-45],[15,7],[25,45]]),
-  shifts:[{from:p(217.6,-255.9),to:p(218.1,-248.9),left:0.35},{from:p(771.7,-265.8),to:p(772.9,-290.8),left:.5}],
+  shifts:[{from:p(217.6,-256.4),to:p(218.0,-249.4),left:0.35},{from:p(771.7,-265.4),to:p(772.9,-290.3),left:.5}],
   actors:[
     {id:'mobbs-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOBBS_RIGHT_CAR)},
     {id:'gorleston-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GORLESTON_CROSSING_PEDESTRIAN)},
@@ -71,7 +71,7 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:10,z:-10,radius:18},{x:41,z:-25,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(14.0,7.6)},frame:{yaw:0,pitch:22},state:'On the way out of the test centre, Mobbs Way ahead.'},
-        line:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.7,-25.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(40.5,-26.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(10.0,-10.0)},when:{actor:'mobbs-right-car',at:p(-12.0,-10.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
@@ -316,7 +316,7 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(875.4,-223.9),
       starts:[{actor:'peto-roundabout-car',at:p(875.4,-223.9),delay:0}],
-      endAt:p(828.0,-153.7),
+      endAt:p(828.4,-154.0),
       quiet:[{x:869,z:-132,radius:27},{x:876,z:-177,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(875.0,-186.9)},frame:{yaw:0,pitch:22},state:'On Millennium Way, the roundabout ahead.'},
@@ -376,14 +376,14 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Pulling up on the left',
       where:'Oulton Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(772.6,-246.9),
-      starts:[{actor:'cyclist',at:p(772.6,-246.9),delay:0}],
-      endAt:p(772.9,-290.8),
+      instructAt:p(772.7,-246.4),
+      starts:[{actor:'cyclist',at:p(772.7,-246.4),delay:0}],
+      endAt:p(772.9,-290.3),
       selfCancel:false,
-      quiet:[{x:773,z:-291,radius:36}],
+      quiet:[{x:773,z:-290,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(771.7,-265.8)},frame:{yaw:-15,pitch:28},state:'On Oulton Road.'},
-        stopped:{pause:{kind:'stop',at:p(772.9,-290.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(771.7,-265.4)},frame:{yaw:-15,pitch:28},state:'On Oulton Road.'},
+        stopped:{pause:{kind:'stop',at:p(772.9,-290.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -432,15 +432,15 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Moving off',
       where:'Oulton Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(772.9,-290.8),
-      starts:[{actor:'cyclist',at:p(772.6,-246.9),delay:0}],
-      endAt:p(776.8,-325.6),
-      quietUntil:p(783.1,-365.1),
-      quiet:[{x:773,z:-291,radius:42}],
+      instructAt:p(772.9,-290.3),
+      starts:[{actor:'cyclist',at:p(772.7,-246.4),delay:0}],
+      endAt:p(776.8,-325.1),
+      quietUntil:p(783.0,-364.6),
+      quiet:[{x:773,z:-290,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(772.9,-290.8)},when:{actor:'cyclist',at:p(772.9,-269.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(772.9,-290.3)},when:{actor:'cyclist',at:p(772.9,-269.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(772.9,-290.8)},when:{actor:'cyclist',at:p(776.8,-325.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(772.9,-290.3)},when:{actor:'cyclist',at:p(776.8,-325.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -484,15 +484,15 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       title:'Right turn across oncoming traffic',
       where:'Gorleston Road, right into Mobbs Way',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(225.8,-147.3),
-      starts:[{actor:'mobbs-into-right-car',at:p(225.8,-147.3),delay:0}],
-      endAt:p(205.0,-65.6),
-      quiet:[{x:233,z:-79,radius:14},{x:237,z:-40,radius:22},{x:226,z:-147,radius:16}],
+      instructAt:p(225.8,-147.8),
+      starts:[{actor:'mobbs-into-right-car',at:p(225.8,-147.8),delay:0}],
+      endAt:p(205.8,-64.8),
+      quiet:[{x:233,z:-78,radius:14},{x:237,z:-40,radius:22},{x:226,z:-148,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(230.4,-102.5)},frame:{yaw:0,pitch:20},state:'On Gorleston Road.'},
-        centre:{pause:{kind:'stop',at:p(232.9,-78.7)},when:{actor:'mobbs-into-right-car',at:p(236.9,-40.0)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(230.4,-101.5)},frame:{yaw:0,pitch:20},state:'On Gorleston Road.'},
+        centre:{pause:{kind:'stop',at:p(233.0,-77.6)},when:{actor:'mobbs-into-right-car',at:p(237.0,-40.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Mobbs Way.'},
-        clear:{pause:{kind:'stop',at:p(232.9,-78.7)},when:{actor:'mobbs-into-right-car',at:p(227.5,-99.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(233.0,-77.6)},when:{actor:'mobbs-into-right-car',at:p(227.6,-98.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

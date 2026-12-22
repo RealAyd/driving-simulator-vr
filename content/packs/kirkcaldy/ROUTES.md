@@ -84,3 +84,5 @@ No new examiner sentences: every instruction is one already recorded.
 ## Review corrections (22 December 2026)
 
 Challenge 1: the white car is now past the learner when the last stage says it has gone by (it was 12 m short). Challenges 6 and 7: the pull-up stops 8 m sooner, 20 m from the middle of the Randolph Place junction and on the straight before its bend.
+
+The drive test now stands the parked cars where the app does (it had another set). The cars met on Randolph Place and the cyclist drive out round the cars parked there, and the car's own line is 0.3 m further left past two cars parked by School Lane.

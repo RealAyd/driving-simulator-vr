@@ -42,6 +42,6 @@ Right on to Mobbs Way, left on to Gorleston Road, the third exit at the Hall Lan
 
 `ROUTES=lowestoft-mobbs-way-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run after the last change. **Listed.**
 
-Fixed on the way (in the route): the start was put exactly on the car's line; the car met turning out of the centre starts 77 m away, past a car parked on Mobbs Way; and the car's line moved 0.35 m to the left just after the turn from Gloucester Avenue on to Gorleston Road (with Skip ahead it passed a stopped bus with 0.2 m to spare).
+Fixed on the way (in the route): the start was put exactly on the car's line; the car met turning out of the centre starts 77 m away and drives out round the three cars parked on Mobbs Way (as the app parks them); and the car's line moved 0.35 m to the left just after the turn from Gloucester Avenue on to Gorleston Road (with Skip ahead it passed a stopped bus with 0.2 m to spare).
 
 No new examiner sentences: every instruction is one already recorded.

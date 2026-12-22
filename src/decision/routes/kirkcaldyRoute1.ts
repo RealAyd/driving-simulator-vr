@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-78.2,-21.8)},frame:{yaw:-75,pitch:26,shift:0},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-78.3,-21.7)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of the test centre\'s way out, at the edge of Randolph Place.'}},
   'gallatown-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-407.3,167.7)},when:{actor:'gallatown-ring-car',at:p(-420.9,149.8)},frame:{yaw:-45,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
@@ -47,7 +47,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Kirkcaldy, Randolph Road and Rosslyn Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-19.5,z:5.7,headingDeg:224},
   through:pts([[-80,-20],[-170,0],[-300,95],[-418,330],[-470,430],[-490,480],[-600,545],[-680,640],[-520,725],[-440,600],[-390,570],[-200,540],[33,250],[-12,-4]]),
-  shifts:[{from:p(-49.2,467.7),to:p(-27.0,456.2),left:.5},{from:p(-95.4,-35.9),to:p(-104.4,-43.8),left:1.02},{from:p(-125.2,-46.2),to:p(-128.4,-43.9),left:-0.5},{from:p(-699.8,589.1),to:p(-708.2,597.2),left:-0.5},{from:p(-428.6,531.6),to:p(-416.0,537.6),left:-0.6}],
+  shifts:[{from:p(-479.8,430.6),to:p(-502.6,463.8),left:0.3},{from:p(-49.2,467.7),to:p(-27.0,456.2),left:.5},{from:p(-95.4,-35.9),to:p(-104.4,-43.8),left:1.02},{from:p(-125.2,-46.2),to:p(-128.4,-43.9),left:-0.5},{from:p(-699.8,589.1),to:p(-708.2,597.2),left:-0.5},{from:p(-428.6,531.6),to:p(-416.0,537.6),left:-0.6}],
   actors:[
     {id:'randolph-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(RANDOLPH_CAR)},
     {id:'gallatown-ring-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(GALLATOWN_RING_CAR)},
@@ -70,8 +70,8 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:-33,z:20,radius:20},{x:-82,z:-25,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-21.9,8.2)},frame:{yaw:0,pitch:22},state:'Driving out of the test centre, Randolph Place ahead.'},
-        line:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-78.2,-21.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-21.3,30.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-78.3,-21.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-27.5,14.0)},when:{actor:'randolph-car',at:p(-22.3,31.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -426,7 +426,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(0.1,435.9),
       quiet:[{x:-43,z:464,radius:46},{x:-192,z:537,radius:45},{x:-107,z:497,radius:45}],
       place:{
-        check:{pause:{kind:'stop',at:p(-27.0,456.2)},when:{actor:'cyclist',at:p(-45.0,467.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-27.0,456.2)},when:{actor:'cyclist',at:p(-45.1,466.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-27.0,456.2)},when:{actor:'cyclist',at:p(-0.4,436.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -480,7 +480,7 @@ export const KIRKCALDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(-7.2,48.7)},frame:{yaw:0,pitch:20},state:'On Randolph Place.'},
         centre:{pause:{kind:'stop',at:p(-30.1,25.0)},when:{actor:'oncoming-car',at:p(-56.3,-0.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre.'},
-        clear:{pause:{kind:'stop',at:p(-30.1,25.0)},when:{actor:'oncoming-car',at:p(-13.5,38.4)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-30.1,25.0)},when:{actor:'oncoming-car',at:p(-14.7,39.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

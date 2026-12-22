@@ -5,7 +5,7 @@ import * as T from './templates.mjs';
 const spec=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),dry=process.argv.includes('--dry');
 const E=await engine();
 const {ringWays}=await E.L('/src/decision/plan.ts');
-const base={id:spec.id,scene:spec.scene,start:spec.start,through:spec.through.map(([x,z])=>({x,z})),actors:[],challenges:[],shifts:[]};
+const base={id:spec.id,scene:spec.scene,start:spec.start,through:spec.through.map(([x,z])=>({x,z})),actors:[],challenges:[],shifts:[],...(spec.parked?{parked:spec.parked}:{})};
 const {place,kerb,keepClear}=await E.loadScene(base);
 const path=E.decisionPath(place,base,keepClear);if(!path){console.error('cannot plan');process.exit(1)}
 const cum=cumOf(path),LEN=cum.at(-1);
@@ -160,7 +160,7 @@ for(const c of spec.challenges){
     const approachS=c.stop-25,Sp=P(c.stop),sh={x:Sp.x+Sp.dz*.5,z:Sp.z-Sp.dx*.5};
     const from=Math.max(2,c.I-80),to=Math.min(LEN-2,c.stop+150),cp=[];
     const smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
-    for(let s=from;s<=to;s+=5){const q=P(s),o=1.9*Math.min(smooth((s-(c.stop-(c.easeFrom??30)))/15),smooth((c.stop+32-s)/15));cp.push({x:q.x-q.dz*o,z:q.z+q.dx*o})}
+    for(let s=from;s<=to;s+=5){const q=P(s),o=1.9*Math.min(smooth((s-(c.stop-(c.easeFrom??30)))/15),smooth((c.stop+(c.easeTo??32)-s)/15));cp.push({x:q.x-q.dz*o,z:q.z+q.dx*o})}
     actors.push({id:c.cyclist??'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:cp,doc:`Along ${c.road} behind the car, out round it at the kerb, and on.`});
     {const near=kerb.filter(k=>cp.some((q,i)=>i>0&&polyDist([cp[i-1],q],k)<k.halfWidth+1.2));if(near.length)W(`${c.id}: the cyclist's path passes ${near.length} parked car(s): ${near.map(k=>`(${k.x.toFixed(0)},${k.z.toFixed(0)})`).join(' ')}`)}
     shifts.push(`{from:${pt(P(c.stop-(c.pullIn??25)))},to:${pt(sh)},left:.5}`);lastPull={c,cp,sh};
@@ -254,7 +254,7 @@ export const ${spec.CONST}:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'${st(spec.title)}: scenarios\\n\\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\\n\\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\\'s assessment, not a DVSA result.',
   start:{x:${spec.start.x},z:${spec.start.z},headingDeg:${spec.start.headingDeg}},
   through:pts(${JSON.stringify(spec.through)}),
-  shifts:[${shifts.join(',')}],
+${spec.parked?`  parked:[${spec.parked.map(v=>`{x:${v.x},z:${v.z},headingDeg:${v.headingDeg},kind:'${v.kind}'}`).join(',')}],\n`:''}  shifts:[${shifts.join(',')}],
   actors:[
 ${actors.map(a=>`    {id:'${a.id}',name:'${a.name}',colour:'${a.colour}',speed:${a.speed},${a.kind?`kind:'${a.kind}',`:''}path:pts(${CN(a.id)})}`).join(',\n')}
   ],

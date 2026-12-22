@@ -45,7 +45,7 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Erith: Picardy Manorway and Crabtree Manorway North: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:45.8,z:178.4,headingDeg:191},
   through:pts([[0,400],[-85,745],[-200,720],[-600,630],[-200,720],[-48,592],[0,400],[39,205],[46,145]]),
-  shifts:[{from:p(-117.4,750.6),to:p(-107.9,753.9),left:0.75},{from:p(26.2,259.9),to:p(31.1,235.3),left:.5}],
+  shifts:[{from:p(-117.2,750.7),to:p(-105.8,754.6),left:0.8},{from:p(18.6,300.8),to:p(22.1,276.0),left:.5}],
   actors:[
     {id:'crabtree-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CRABTREE_PEDESTRIAN)},
     {id:'anderson-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ANDERSON_ROUNDABOUT_CAR)},
@@ -111,7 +111,7 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-67.6,679.6),
       starts:[{actor:'anderson-roundabout-car',at:p(-67.6,679.6),delay:0}],
-      endAt:p(-121.0,750.6),
+      endAt:p(-120.9,750.4),
       quiet:[{x:-89,z:764,radius:12},{x:-82,z:733,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-78.5,723.5)},frame:{yaw:0,pitch:22},state:'On Crabtree Manorway North, the roundabout ahead.'},
@@ -170,8 +170,8 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Roundabout, ahead (third exit)',
       where:'Anderson Way at the Bronze Age Way roundabout, ahead on to Picardy Manorway',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(-278.0,698.9),
-      starts:[{actor:'bronze-age-roundabout-car',at:p(-278.0,698.9),delay:0}],
+      instructAt:p(-277.3,697.7),
+      starts:[{actor:'bronze-age-roundabout-car',at:p(-277.3,697.7),delay:0}],
       endAt:p(-375.4,685.5),
       quiet:[{x:-343,z:725,radius:29},{x:-301,z:705,radius:14}],
       place:{
@@ -359,14 +359,14 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pedestrian stepping out',
       where:'Anderson Way, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-281.2,697.2),
-      starts:[{actor:'anderson-pedestrian',at:p(-281.2,697.2),delay:0}],
-      endAt:p(-186.6,724.5),
-      quiet:[{x:-222,z:713,radius:26}],
+      instructAt:p(-282.0,697.2),
+      starts:[{actor:'anderson-pedestrian',at:p(-282.0,697.2),delay:0}],
+      endAt:p(-187.3,724.2),
+      quiet:[{x:-222,z:712,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-269.3,697.9)},when:{actor:'anderson-pedestrian',at:p(-221.1,711.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-270.1,697.7)},when:{actor:'anderson-pedestrian',at:p(-221.8,710.7)},frame:{yaw:0,pitch:28},
           state:'On Anderson Way.'},
-        held:{pause:{kind:'stop',at:p(-236.6,707.0)},when:{actor:'anderson-pedestrian',at:p(-223.3,717.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-237.3,706.7)},when:{actor:'anderson-pedestrian',at:p(-224.1,717.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -408,14 +408,14 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Pulling up on the left',
       where:'Crabtree Manorway North, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(22.2,280.5),
-      starts:[{actor:'cyclist',at:p(22.2,280.5),delay:0}],
-      endAt:p(31.1,235.3),
+      instructAt:p(14.6,321.5),
+      starts:[{actor:'cyclist',at:p(14.6,321.5),delay:0}],
+      endAt:p(22.1,276.0),
       selfCancel:false,
-      quiet:[{x:31,z:235,radius:36}],
+      quiet:[{x:22,z:276,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(26.2,259.9)},frame:{yaw:-15,pitch:28},state:'On Crabtree Manorway North.'},
-        stopped:{pause:{kind:'stop',at:p(31.1,235.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(18.6,300.8)},frame:{yaw:-15,pitch:28},state:'On Crabtree Manorway North.'},
+        stopped:{pause:{kind:'stop',at:p(22.1,276.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -464,15 +464,15 @@ export const ERITH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       title:'Moving off',
       where:'Crabtree Manorway North, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(31.1,235.3),
-      starts:[{actor:'cyclist',at:p(22.2,280.5),delay:0}],
-      endAt:p(38.6,201.2),
-      quietUntil:p(44.4,163.2),
-      quiet:[{x:31,z:235,radius:42}],
+      instructAt:p(22.1,276.0),
+      starts:[{actor:'cyclist',at:p(14.6,321.5),delay:0}],
+      endAt:p(31.9,242.4),
+      quietUntil:p(38.4,203.0),
+      quiet:[{x:22,z:276,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(31.1,235.3)},when:{actor:'cyclist',at:p(28.2,256.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(22.1,276.0)},when:{actor:'cyclist',at:p(20.3,297.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(31.1,235.3)},when:{actor:'cyclist',at:p(38.6,201.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(22.1,276.0)},when:{actor:'cyclist',at:p(31.9,242.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

@@ -1,4 +1,5 @@
 /** The decision route driven headless as the app drives it (tests/unit/decisionDrive.test.ts). */
+import {useVehicleSet} from '../../src/assets/carSpecs';
 import {parseLocation,type PassingVehicleActorDef} from '../../src/contracts';
 import {PassingVehicle} from '../../src/actors/passingVehicle';
 import {LEARNER_CAR,stepVehicle,type VehicleState} from '../../src/vehicle/kinematics';
@@ -23,6 +24,8 @@ const DT=1/60;
 /** A route's scene as the app has it: its roads (roundabouts prepared), the cars parked at its kerbs and those the
  * route parks. */
 export async function loadScene(route:DecisionRoute=BRENTWOOD_ROUTE_1){
+  // (The app's own cars (main.ts): how long each is decides where the parked ones stand.)
+  useVehicleSet('traffic');
   const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
   const place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${route.scene}.json.gz`)).toString()).location);
   place.blocks.push(...routeBlocks(route));
