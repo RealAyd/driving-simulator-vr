@@ -181,6 +181,7 @@ import {CHEETHAM_HILL_MANCHESTER_ROUTE_1} from './cheethamHillManchesterRoute1';
 import {IPSWICH_ROUTE_1} from './ipswichRoute1';
 import {WORCESTER_ROUTE_1} from './worcesterRoute1';
 import {WINCHESTER_ROUTE_1} from './winchesterRoute1';
+import {NEWPORT_ISLE_OF_WIGHT_ROUTE_1} from './newportIsleOfWightRoute1';
 import {HEYSHAM_ROUTE_1} from './heyshamRoute1';
 import {LUDLOW_ROUTE_1} from './ludlowRoute1';
 import {STEETON_ROUTE_1} from './steetonRoute1';
@@ -270,6 +271,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   IPSWICH_ROUTE_1,
   WORCESTER_ROUTE_1,
   WINCHESTER_ROUTE_1,
+  NEWPORT_ISLE_OF_WIGHT_ROUTE_1,
   HEYSHAM_ROUTE_1,
   LUDLOW_ROUTE_1,
   STEETON_ROUTE_1,

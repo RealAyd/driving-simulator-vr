@@ -1733,6 +1733,17 @@
    "romsey-mini"
   ]
  },
+ "newport-isle-of-wight-1": {
+  "share": 0.78,
+  "known": 5,
+  "challenges": [
+   "dodnor-left",
+   "medina-lights",
+   "river-mini",
+   "daish-mini",
+   "monks-turn"
+  ]
+ },
  "steeton-1": {
   "share": 0.8,
   "known": 3,
