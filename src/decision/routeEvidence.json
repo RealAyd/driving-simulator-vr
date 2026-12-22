@@ -1774,5 +1774,13 @@
    "clayton-roundabout",
    "seabridge-lights"
   ]
+ },
+ "speke-liverpool-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "skyhawk-left",
+   "skyhawk-right"
+  ]
  }
 }

@@ -1,0 +1,9 @@
+[
+  {
+    "op": "drop-tag",
+    "type": "way",
+    "id": 4380538,
+    "k": "access",
+    "why": "Skyhawk Avenue, the test centre's own road from Banks Road into Dakota Business Park, is tagged access=no (it is behind the business park's gate), and the scene builder leaves such ways out; every test leaves and returns by it. The access tag dropped in our copy so the car can start and finish on it."
+  }
+]
