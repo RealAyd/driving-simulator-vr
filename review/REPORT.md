@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-22T01:25Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T01:45Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -18,10 +18,15 @@ FAIL rc=1: background traffic \(pattern 14\); |
 FAIL rc=1: background traffic \(pattern 4\); 2: Tests 6 passed (6); |
 | leicester-wigston | OK 15, Minor 1, Wrong 0. |  1: Tests 5 passed (6)
 FAIL rc=1: background traffic \(pattern 14\); 2: Tests 6 passed (6); |
-| loughborough | OK 15, Minor 1, Wrong 0. |  1: pending; 2: Tests 5 passed (6)
+| loughborough | OK 15, Minor 1, Wrong 0. |  1: Tests 2 passed (6)
+FAIL rc=1: drives the right answers to a pass
+FAIL rc=1: background traffic \(pattern 4\)
+FAIL rc=1: background traffic \(pattern 14\)
+FAIL rc=1: with Skip ahead pressed; 2: Tests 5 passed (6)
 FAIL rc=1: background traffic \(pattern 4\); |
-| morden-london | OK 14, Minor 1, Wrong 1. |  1: pending; 2: pending; |
-| norris-green-liverpool | OK 13, Minor 3, Wrong 0. |  1: pending; 2: pending; |
+| morden-london | OK 14, Minor 1, Wrong 1. |  1: Tests 6 passed (6); 2: Tests 6 passed (6); |
+| norris-green-liverpool | OK 13, Minor 3, Wrong 0. |  1: Tests 5 passed (6)
+FAIL rc=1: background traffic \(pattern 4\); 2: pending; |
 | northampton | OK 12, Minor 4, Wrong 0. |  1: pending; 2: pending; |
 | pembroke-dock | OK 27, Minor 3, Wrong 2. |  1: pending; 2: pending; 3: pending; 4: pending; |
 | pontefract | OK 14, Minor 1, Wrong 1. |  1: pending; 2: pending; |
