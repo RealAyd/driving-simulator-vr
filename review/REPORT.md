@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-68 routes, 1086 rows (one per challenge stage): **OK 941, Minor 110, Wrong 35**. Read-only: no route, scene or engine code was changed.
-68 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 42 are particular to a route.
+69 routes, 1102 rows (one per challenge stage): **OK 954, Minor 111, Wrong 37**. Read-only: no route, scene or engine code was changed.
+69 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 42 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -98,7 +98,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-68-75` | rugby-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-68-75` | southport-liverpool-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-68-75` | wakefield-1 | yes | 13 | 3 | 0 |
-| **Total** | 68 routes | | 941 | 110 | 35 |
+| `claude/build-rows-60-67` | barnsley-1 | yes | 13 | 1 | 2 |
+| **Total** | 69 routes | | 954 | 111 | 37 |
 
 ## Every Wrong item
 
@@ -137,6 +138,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **speke-liverpool-1**, banks-pull-up/approach (src/decision/routes/spekeLiverpoolRoute1.ts:123): Stops on a bend (the road turns about 34 deg within 20 m either side), just past the Blackburne Street corner. HC 243: not on a bend. The answer says "on the straight".
 - **york-1**, jockey-roundabout/approach (src/decision/routes/yorkRoute1.ts:61): Exit number wrong. The scene's roundabout has three arms: from Monks Cross Drive the ways out are Jockey Lane (left), then Jockey Lane (right). The right turn is the second exit, not "the third exit" (instruction, title, where).
 - **rugby-1**, addison-pull-up/approach (src/decision/routes/rugbyRoute1.ts:216): Stops at the Gilbert Avenue bus stop (left; the pole is 2.1 m ahead of the car's middle). HC 243: not at a bus stop.
+- **barnsley-1**, pogmoor-right/clear (src/decision/routes/barnsleyRoute1.ts:60): The right answer is go, "the white car had gone by", but it is still 12 m away on the right, about 1 s from crossing the learner's way. Move the clear point to where it has passed.
+- **barnsley-1**, gawber-pull-up/approach (src/decision/routes/barnsleyRoute1.ts:238): Stops where a bus stands: the Gawber Road/Rowland Road bus stop pole (left) is 9.7 m ahead. HC 243: not at or near a bus stop.
 
 ## Evidence share
 
@@ -159,6 +162,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - cheltenham-1: 52% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - newport-gwent-1: 57% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - speke-liverpool-1: 59% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
+- barnsley-1: 54% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 
 ## Every other Minor item
 
