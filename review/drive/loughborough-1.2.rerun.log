@@ -1,0 +1,35 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 723300ms
+   ❯ decision routes: driven (4)
+     × loughborough-1: drives the right answers to a pass, each pause as depicted, nothing hit 723299ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > loughborough-1: drives the right answers to a pass, each pause as depicted, nothing hit
+AssertionError: 753.3 s (214.2, -80.6) pavement; 753.3 s (214.2, -80.7) pavement; 753.3 s (214.3, -80.7) pavement; 753.3 s (214.3, -80.7) pavement: expected 6 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 6
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:127:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:29:42
+   Duration  724.94s (tests 100%)
+

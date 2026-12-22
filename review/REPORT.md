@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-22T02:23Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T02:43Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -41,8 +41,8 @@ FAIL rc=1: drives the right answers to a pass
 FAIL rc=1: background traffic \(pattern 4\)
 FAIL rc=1: background traffic \(pattern 14\)
 FAIL rc=1: with Skip ahead pressed; 2: Tests 6 passed (6); |
-| preston | OK 12, Minor 3, Wrong 1. |  1: pending; 2: pending; |
-| salisbury | OK 12, Minor 4, Wrong 0. |  1: pending; 2: pending; |
+| preston | OK 12, Minor 3, Wrong 1. |  1: Tests 6 passed (6); 2: Tests 6 passed (6); |
+| salisbury | OK 12, Minor 4, Wrong 0. |  1: Tests 6 passed (6); 2: Tests 6 passed (6); |
 | sheffield-middlewood-road | OK 6, Minor 2, Wrong 0. |  1: pending; |
 | sidcup-london | OK 12, Minor 3, Wrong 1. |  1: pending; 2: pending; |
 | st-helens-liverpool | OK 11, Minor 2, Wrong 3. |  1: pending; 2: pending; |

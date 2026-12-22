@@ -1,0 +1,28 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 163486ms
+   ❯ decision routes: driven (4)
+     × sheffield-middlewood-road-1: drives the right answers to a pass, each pause as depicted, nothing hit 163483ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > sheffield-middlewood-road-1: drives the right answers to a pass, each pause as depicted, nothing hit
+AssertionError: leave-test-centre/line: tc-car at (-38.7, -595.8): expected 31.228722434856135 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:127:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:35:41
+   Duration  165.31s (tests 99%, import 1%)
+

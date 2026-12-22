@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > leeds-old-fire-station-1: with background traffic (pattern 4)
+leeds-old-fire-station-1 pattern 4: closest traffic 0.25 car traffic-14 at 504.2 s (48.7, -169.1) heading 298 0.9 m/s (learner (creeping past)); the car (49.5, -171.7) heading 132 0.0 m/s; stand 28.2 511.0 s (49.5, -171.7) held by traffic traffic-6: car at (53.3, -164.1) heading 318, learner (creeping past)
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 256258ms
+   ❯ decision routes: driven (4)
+     × leeds-old-fire-station-1: with background traffic (pattern 4) 256256ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > leeds-old-fire-station-1: with background traffic (pattern 4)
+AssertionError: car traffic-14 at 504.2 s (48.7, -169.1) heading 298 0.9 m/s (learner (creeping past)); the car (49.5, -171.7) heading 132 0.0 m/s: expected 0.24833602913568953 to be greater than 0.25
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:104:48
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+       |                                                ^
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+    106| }
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:19:42
+   Duration  257.92s (tests 99%)
+
