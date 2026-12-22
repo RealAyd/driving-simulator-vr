@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-91 routes, 1454 rows (one per challenge stage): **OK 1263, Minor 142, Wrong 49**. Read-only: no route, scene or engine code was changed.
-91 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 51 are particular to a route.
+92 routes, 1470 rows (one per challenge stage): **OK 1278, Minor 143, Wrong 49**. Read-only: no route, scene or engine code was changed.
+92 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 51 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -121,7 +121,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-37-43` | barnet-london-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-37-43` | rochdale-manchester-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-37-43` | sheffield-handsworth-1 | yes | 15 | 1 | 0 |
-| **Total** | 91 routes | | 1263 | 142 | 49 |
+| `claude/build-rows-37-43` | birmingham-shirley-1 | no | 15 | 1 | 0 |
+| **Total** | 92 routes | | 1278 | 143 | 49 |
 
 ## Every Wrong item
 
@@ -199,6 +200,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - barnsley-1: 54% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - gateshead-1: 59% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - birmingham-kings-heath-1: 58% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
+- birmingham-shirley-1: 91% by the checker and routeEvidence.json; ROUTES.md line 56 says 90%.
 
 ## Every other Minor item
 
