@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-17 routes, 270 rows (one per challenge stage): **OK 234, Minor 28, Wrong 8**. Read-only: no route, scene or engine code was changed.
-17 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 11 are particular to a route.
+18 routes, 286 rows (one per challenge stage): **OK 246, Minor 31, Wrong 9**. Read-only: no route, scene or engine code was changed.
+18 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 13 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -47,7 +47,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-seven-challenges` | borehamwood-london-1 | yes | 13 | 1 | 0 |
 | `claude/build-seven-challenges` | chorley-1 | yes | 12 | 3 | 1 |
 | `claude/build-seven-challenges` | eastbourne-1 | yes | 14 | 1 | 1 |
-| **Total** | 17 routes | | 234 | 28 | 8 |
+| `claude/build-seven-challenges` | hamilton-1 | yes | 12 | 3 | 1 |
+| **Total** | 18 routes | | 246 | 31 | 9 |
 
 ## Every Wrong item
 
@@ -59,6 +60,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **livingston-1**, cousland-mini/approach (src/decision/routes/livingstonRoute1.ts:107): Not a right turn. From Grange Road, Cousland Road's far arm is 24 deg off straight on (181 deg round, second exit); the only turn is the arm to the left. "Turn right" and a required right signal are wrong: say second exit or follow the road ahead, no signal (HC 186).
 - **chorley-1**, lyons-pull-up/approach (src/decision/routes/chorleyRoute1.ts:379): Stops 8.2 m past the middle of Gordon Street (left), 3 m from its mouth to the back of the car: inside HC 243's 10 m, though the answer says "clear of the junctions".
 - **eastbourne-1**, royal-parade-pull-up/approach (src/decision/routes/eastbourneRoute1.ts:186): Stops at the mouth of Channel View Road, opposite it (the junction is 3.4 m behind the car's middle, on the right). HC 243: not opposite or within 10 m of a junction.
+- **hamilton-1**, chantinghall-pull-up/approach (src/decision/routes/hamiltonRoute1.ts:357): Stops 6 m short of the middle of Cameron Crescent (left), about 1 m from its mouth to the front of the car: inside HC 243's 10 m and across the view out of it.
 
 ## Evidence share
 
@@ -92,3 +94,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **wrexham-1**, croesnewydd-crossing/approach (src/decision/routes/wrexhamRoute1.ts:124): Answer right, but the scene has only the signal stop lines here and no crossing on the road, so the pedestrian walks where no crossing is drawn. The person also crosses 2 m on the car's side of the stop line.
 - **chorley-1**, lyons-roundabout/approach (src/decision/routes/chorleyRoute1.ts:317): Exit right. The app asks "Which lane?" (left), but the car stands astride the line between the two lanes of Shepherds Way.
 - **chorley-1**, rossall-right/approach (src/decision/routes/chorleyRoute1.ts:487): The waiting point is 19 m short of Rossall Road in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
+- **hamilton-1**, graham-mini/approach (src/decision/routes/hamiltonRoute1.ts:60): "Second exit" and no signal are right, but "you were going ahead" and "ahead on to Graham Street" are not: the exit bears left about 65 deg.
+- **hamilton-1**, wellhall-lights/approach (src/decision/routes/hamiltonRoute1.ts:236): Direction and answer are right, but the stop puts the car on the signal crossing (the car's middle is on it); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
