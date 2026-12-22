@@ -180,6 +180,8 @@ import {BROMLEY_LONDON_ROUTE_1} from './bromleyLondonRoute1';
 import {CHEETHAM_HILL_MANCHESTER_ROUTE_1} from './cheethamHillManchesterRoute1';
 import {IPSWICH_ROUTE_1} from './ipswichRoute1';
 import {WORCESTER_ROUTE_1} from './worcesterRoute1';
+import {ST_ALBANS_ROUTE_1} from './stAlbansRoute1';
+import {DARLINGTON_ROUTE_1} from './darlingtonRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -261,6 +263,8 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   BROMLEY_LONDON_ROUTE_1,
   CHEETHAM_HILL_MANCHESTER_ROUTE_1,
   IPSWICH_ROUTE_1,
-  WORCESTER_ROUTE_1];
+  WORCESTER_ROUTE_1,
+  ST_ALBANS_ROUTE_1,
+  DARLINGTON_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

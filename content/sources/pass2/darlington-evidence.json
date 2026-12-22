@@ -1,0 +1,117 @@
+{
+ "centre": "Darlington",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.518793,
+  "lon": -1.512449
+ },
+ "address_checked": "2026-12-22",
+ "address": "Darlington Driving Test Centre, DVSA, High Point Business Park, Yarm Road, Darlington DL1 4PW",
+ "address_note": "gov.uk's Find a driving test centre (checked 22 December 2026) gives DVSA, High Point Business Park, Yarm Road, Darlington, DL1 4PW; its map pin is in the business park's car park, south of Yarm Road, joined to it by an unnamed service road (named \"Driving Test Centre\" in our copy of the map). routepov.com gives the same address, and all 16 of its traces use Yarm Road. DVSA's position in content/centres/test-centres.json is about 350 m south-east of gov.uk's pin; gov.uk's is used. The site has not moved.",
+ "searches": [
+  "gov.uk Find a driving test centre (DL1 4PW, 2026-12-22)",
+  "routepov.com/centres/darlington (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/darlington",
+   "published": "routes last updated 27 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Yarm Road",
+    "St Cuthberts Way",
+    "Neasham Road",
+    "Coniscliffe Road",
+    "Grange Road",
+    "Haughton Road",
+    "Parkgate",
+    "Blands Corner"
+   ],
+   "note": "16 GPS traces of real tests. The page lists the eight roads used most, with the number of traces on each: Yarm Road 16, St Cuthberts Way 9, Neasham Road 7, Coniscliffe Road 6, Grange Road 6, Haughton Road 6, Parkgate 6, Blands Corner 5."
+  }
+ ],
+ "places": [
+  {
+   "name": "Yarm Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.519521,
+    "lon": -1.511334,
+    "osm": "way/38708704"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 16 traces."
+  },
+  {
+   "name": "Yarm Road and the test centre's road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.519623,
+    "lon": -1.511564
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where the centre's road joins the traced road every trace uses."
+  },
+  {
+   "name": "Yarm Road, McMullen Road and Salters Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.52142,
+    "lon": -1.517631
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the traced road, on the way to and from the centre."
+  },
+  {
+   "name": "Yarm Road and Geneva Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 54.522821,
+    "lon": -1.52865
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the traced road."
+  },
+  {
+   "name": "Yarm Road and Estoril Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.521824,
+    "lon": -1.521268
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the traced road."
+  }
+ ],
+ "unmatched": [
+  "St Cuthberts Way",
+  "Neasham Road",
+  "Coniscliffe Road",
+  "Grange Road",
+  "Haughton Road",
+  "Parkgate",
+  "Blands Corner"
+ ],
+ "summary": "Likely: 1 roads placed in the scene from one source (routepov.com's 16 recorded traces) and 4 junctions where they meet. Nothing confirmed. Not placed (outside the scene built): St Cuthberts Way, Neasham Road, Coniscliffe Road, Grange Road, Haughton Road, Parkgate, Blands Corner."
+}

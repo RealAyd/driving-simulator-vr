@@ -89,8 +89,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 81 | Speke (Liverpool) | 0 | 0 | 6986 | |
 | 82 | Taunton | 0 | 0 | 6957 | |
 | 83 | Bridgend | 0 | 0 | 6938 | |
-| 84 | St Albans | 0 | 0 | 6881 | |
-| 85 | Darlington | 0 | 0 | 6828 | |
+| 84 | St Albans | 0 | 0 | 6881 | built: route 1 (`st-albans-1`), drive 6 of 6 (76% on traced roads, 15 traces) |
+| 85 | Darlington | 0 | 0 | 6828 | built: route 1 (`darlington-1`), drive 6 of 6 (61% on traced roads, Yarm Road only, 16 traces) |
 | 86 | Bishops Stortford | 0 | 0 | 6826 | |
 | 87 | Glasgow (Shieldhall) | 0 | 0 | 6792 | |
 | 88 | Airdrie | 0 | 0 | 6673 | |
