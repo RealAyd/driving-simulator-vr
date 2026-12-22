@@ -237,7 +237,7 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-323.6,-779.0),
       starts:[{actor:'thorne-ring-car',at:p(-323.6,-779.0),delay:0}],
       endAt:p(-203.5,-794.7),
-      quiet:[{x:-241,z:-829,radius:11},{x:-262,z:-808,radius:10}],
+      quiet:[{x:-241,z:-829,radius:11},{x:-262,z:-808,radius:10},{x:-190,z:-793,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-281.0,-788.9)},frame:{yaw:0,pitch:22},state:'On Thorne Lane, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-260.1,-811.3)},when:{actor:'thorne-ring-car',at:p(-231.0,-811.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
