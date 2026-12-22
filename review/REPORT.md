@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-29 routes, 462 rows (one per challenge stage): **OK 393, Minor 51, Wrong 18**. Read-only: no route, scene or engine code was changed.
-29 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 22 are particular to a route.
+30 routes, 478 rows (one per challenge stage): **OK 406, Minor 53, Wrong 19**. Read-only: no route, scene or engine code was changed.
+30 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 23 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -59,7 +59,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-108-115` | grimsby-coldwater-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-108-115` | shrewsbury-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-108-115` | weston-super-mare-1 | yes | 12 | 3 | 1 |
-| **Total** | 29 routes | | 393 | 51 | 18 |
+| `claude/build-rows-108-115` | widnes-1 | yes | 13 | 2 | 1 |
+| **Total** | 30 routes | | 406 | 53 | 19 |
 
 ## Every Wrong item
 
@@ -81,6 +82,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **kirkcaldy-1**, randolph-pull-up/approach (src/decision/routes/kirkcaldyRoute1.ts:363): Stops 12.4 m from the middle of the Randolph Place junction ahead (right), 7 m from the front of the car to its mouth: inside HC 243's 10 m, and the road starts bending 30 deg just past it. Not "on the straight, clear of the junctions".
 - **shrewsbury-1**, battlefield-roundabout/approach (src/decision/routes/shrewsburyRoute1.ts:108): Not ahead: the third exit is to the right (100 deg turn, 222 deg round); Vanguard Way, the second, is the one ahead. "Third exit" is right, but the answer is no signal and a right signal is marked serious. HC 186: signal right.
 - **weston-super-mare-1**, sunnyside-right/approach (src/decision/routes/westonSuperMareRoute1.ts:464): The blue car is not a conflict: its path turns off Sunnyside Road North into Addicott Road, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Sunnyside Road North.
+- **widnes-1**, marshgate-mini/approach (src/decision/routes/widnesRoute1.ts:183): The white car is not a conflict: it comes from Marshgate and leaves by Hale Road behind the learner, before the learner's way in, so it never crosses in front (nearest about 3 m). Going is marked dangerous. It should go round past the learner.
 
 ## Evidence share
 
@@ -125,3 +127,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **grimsby-coldwater-1**, centre-right/approach (src/decision/routes/grimsbyColdwaterRoute1.ts:469): The waiting point is 15 m short of the test centre's way in in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **weston-super-mare-1**, hildesheim-crossing/approach (src/decision/routes/westonSuperMareRoute1.ts:216): "Follow the road ahead" is the last thing said before the roundabout 10 m past the crossing, where the car takes the third exit. The crossing decision is right.
 - **weston-super-mare-1**, addicott-right/approach (src/decision/routes/westonSuperMareRoute1.ts:404): The waiting point is 15 m short of Addicott Road in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
+- **widnes-1**, centre-right/approach (src/decision/routes/widnesRoute1.ts:463): The waiting point is 15 m short of the test centre's way in in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
