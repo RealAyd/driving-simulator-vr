@@ -49,26 +49,26 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 | bristol-avonmouth-2 | 14 | 2 | 0 | 1 passed | 5 skipped (6) |
 | burgess-hill-1 | 15 | 2 | 1 | 1 passed | 5 skipped (6) |
 | chingford-london-1 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
-| clacton-on-sea-1 | 17 | 3 | 2 | pending |
+| clacton-on-sea-1 | 17 | 3 | 2 | 1 passed | 5 skipped (6) |
 | clacton-on-sea-2 | 19 | 2 | 1 | 1 passed | 5 skipped (6) |
 | glasgow-anniesland-1 | 16 | 4 | 1 | 1 passed | 5 skipped (6) |
-| goodmayes-london-1 | 14 | 3 | 1 | pending |
+| goodmayes-london-1 | 14 | 3 | 1 | 1 passed | 5 skipped (6) |
 | guildford-1 | 16 | 3 | 1 | 1 passed | 5 skipped (6) |
 | horsforth-1 | 18 | 2 | 0 | 1 passed | 5 skipped (6) |
-| leicester-cannock-street-1 | 18 | 3 | 0 | pending |
+| leicester-cannock-street-1 | 18 | 3 | 0 | 1 passed | 5 skipped (6) |
 | pinner-london-1 | 18 | 2 | 2 | 1 passed | 5 skipped (6) |
-| swindon-1 | 20 | 2 | 0 | pending |
-| warwick-wedgenock-house-1 | 16 | 4 | 1 | pending |
+| swindon-1 | 20 | 2 | 0 | 1 passed | 5 skipped (6) |
+| warwick-wedgenock-house-1 | 16 | 4 | 1 | 1 passed | 5 skipped (6) |
 | bodmin-3 | 18 | 1 | 0 | 1 passed | 5 skipped (6) |
-| bodmin-4 | 18 | 2 | 1 | pending |
-| derby-alvaston-3 | 17 | 4 | 0 | pending |
-| glasgow-baillieston-2 | 18 | 1 | 0 | pending |
+| bodmin-4 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
+| derby-alvaston-3 | 17 | 4 | 0 | 1 passed | 5 skipped (6) |
+| glasgow-baillieston-2 | 18 | 1 | 0 | 1 passed | 5 skipped (6) |
 | pembroke-dock-3 | 23 | 1 | 0 | pending |
 | pembroke-dock-4 | 21 | 1 | 1 | pending |
-| stevenage-2 | 18 | 2 | 1 | pending |
+| stevenage-2 | 18 | 2 | 1 | 1 passed | 5 skipped (6) |
 | tolworth-london-3 | - | - | - | pending (scenarios: reviewer 1) |
 | tolworth-london-4 | - | - | - | pending (scenarios: reviewer 1) |
-| west-wickham-london-3 | 18 | 3 | 1 | pending |
+| west-wickham-london-3 | 18 | 3 | 1 | 1 passed | 5 skipped (6) |
 | west-wickham-london-4 | 18 | 2 | 1 | pending |
 | burton-on-trent-2 | 18 | 2 | 0 | pending |
 | burton-on-trent-3 | 18 | 3 | 0 | pending |
@@ -122,9 +122,19 @@ Per-scenario tables: review/centres/<centre>.md. Drive checks: `ROUTES=<id> npx 
 - bristol-avonmouth-2: 1 passed | 5 skipped (6) (log review/drives/bristol-avonmouth-2.log)
 - burgess-hill-1: 1 passed | 5 skipped (6) (log review/drives/burgess-hill-1.log)
 - chingford-london-1: 1 passed | 5 skipped (6) (log review/drives/chingford-london-1.log)
+- clacton-on-sea-1: 1 passed | 5 skipped (6) (log review/drives/clacton-on-sea-1.log)
 - clacton-on-sea-2: 1 passed | 5 skipped (6) (log review/drives/clacton-on-sea-2.log)
 - glasgow-anniesland-1: 1 passed | 5 skipped (6) (log review/drives/glasgow-anniesland-1.log)
+- goodmayes-london-1: 1 passed | 5 skipped (6) (log review/drives/goodmayes-london-1.log)
 - guildford-1: 1 passed | 5 skipped (6) (log review/drives/guildford-1.log)
 - horsforth-1: 1 passed | 5 skipped (6) (log review/drives/horsforth-1.log)
+- leicester-cannock-street-1: 1 passed | 5 skipped (6) (log review/drives/leicester-cannock-street-1.log)
 - pinner-london-1: 1 passed | 5 skipped (6) (log review/drives/pinner-london-1.log)
+- swindon-1: 1 passed | 5 skipped (6) (log review/drives/swindon-1.log)
+- warwick-wedgenock-house-1: 1 passed | 5 skipped (6) (log review/drives/warwick-wedgenock-house-1.log)
 - bodmin-3: 1 passed | 5 skipped (6) (log review/drives/bodmin-3.log)
+- bodmin-4: 1 passed | 5 skipped (6) (log review/drives/bodmin-4.log)
+- derby-alvaston-3: 1 passed | 5 skipped (6) (log review/drives/derby-alvaston-3.log)
+- glasgow-baillieston-2: 1 passed | 5 skipped (6) (log review/drives/glasgow-baillieston-2.log)
+- stevenage-2: 1 passed | 5 skipped (6) (log review/drives/stevenage-2.log)
+- west-wickham-london-3: 1 passed | 5 skipped (6) (log review/drives/west-wickham-london-3.log)
