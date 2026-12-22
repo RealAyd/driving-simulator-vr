@@ -149,7 +149,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 141 | Folkestone | 0 | 0 | 4370 | built: route 1 (`folkestone-1`), drive 6 of 6 |
 | 142 | Stirling | 0 | 0 | 4111 | built: route 1 (`stirling-1`), drive 6 of 6 |
 | 143 | Wrexham | 0 | 0 | 3942 | built: route 1 (`wrexham-1`), drive 6 of 6 |
-| 144 | High Wycombe | 0 | 0 | 3891 | |
+| 144 | High Wycombe | 0 | 0 | 3891 | built: route 1 (`high-wycombe-1`), drive 6 of 6 |
 | 145 | Newport (Isle of Wight) | 0 | 0 | 3875 | |
 | 146 | Steeton | 0 | 0 | 3840 | |
 | 147 | Winchester | 0 | 0 | 3839 | |
