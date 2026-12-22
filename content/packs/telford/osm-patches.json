@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 55517212,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "Hortonwood 30 meets the roundabout at its first node with no splitter island on the map (two-way, 3 m lanes). The engine made one up, and leaving the roundabout the car touched its bollard on every drive. Only this end: the way's other end, at the Crow Brook Roundabout, keeps its splitter, which the car passes cleanly. Our own tag (tools/centres/README.md), 22 December 2026."
+ }
+]
