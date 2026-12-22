@@ -1,6 +1,6 @@
 # Independent review: decision routes, 24 centres (branch reliability/starting-up)
 
-Generated 2026-12-22T03:40Z. Nothing was changed in routes, engine or car code; nothing committed.
+Generated 2026-12-22T04:01Z. Nothing was changed in routes, engine or car code; nothing committed.
 
 ## Summary
 
@@ -62,8 +62,11 @@ FAIL rc=1: drives the right answers to a pass
 FAIL rc=1: background traffic \(pattern 4\)
 FAIL rc=1: background traffic \(pattern 14\)
 FAIL rc=1: with Skip ahead pressed; 2: Tests 6 passed (6); |
-| warrington | OK 13, Minor 1, Wrong 2. |  1: pending; 2: pending; |
-| west-wickham-london | OK 25, Minor 2, Wrong 5. |  1: pending; 2: pending; 3: pending; 4: pending; |
+| warrington | OK 13, Minor 1, Wrong 2. |  1: Tests 6 passed (6); 2: Tests 4 passed (6)
+FAIL rc=1: background traffic \(pattern 4\)
+FAIL rc=1: background traffic \(pattern 14\); |
+| west-wickham-london | OK 25, Minor 2, Wrong 5. |  1: Tests 6 passed (6); 2: Tests 5 passed (6)
+FAIL rc=1: background traffic \(pattern 14\); 3: pending; 4: pending; |
 | wolverhampton | OK 8, Minor 7, Wrong 1. |  1: pending; 2: pending; |
 | wood-green-london | OK 11, Minor 2, Wrong 3. |  1: pending; 2: pending; |
 | worksop | (scenarios by reviewer 1) |  1: pending; 2: pending; |

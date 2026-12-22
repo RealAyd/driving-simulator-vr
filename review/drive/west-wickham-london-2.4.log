@@ -1,0 +1,42 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > west-wickham-london-2: with background traffic (pattern 14)
+west-wickham-london-2 pattern 14: closest traffic 0.31 car traffic-17 at 284.5 s (12.1, -299.2) heading 53 3.5 m/s (); the car (10.9, -295.4) heading 227 0.0 m/s; stand 20.5 290.6 s (10.9, -295.3) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 158984ms
+   ❯ decision routes: driven (4)
+     × west-wickham-london-2: with background traffic (pattern 14) 158982ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > west-wickham-london-2: with background traffic (pattern 14)
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "car traffic-8 heading 13 (crossing station-pedestrian) and station-pedestrian at 80.7 s (-228.1, 133.4) and (-228.9, 131.2)",
++   "car traffic-8 heading 13 (crossing station-pedestrian) and station-pedestrian at 80.8 s (-228.1, 133.3) and (-228.9, 131.2)",
++   "car traffic-8 heading 13 (crossing station-pedestrian) and station-pedestrian at 80.8 s (-228.1, 133.3) and (-228.9, 131.3)",
++ ]
+
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:103:20
+    101| function trafficRight(r:Run){
+    102|   expect(r.pauses.flatMap(p=>p.quiet)).toEqual([]);
+    103|   expect(r.metWho).toEqual([]);
+       |                    ^
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:45:52
+   Duration  160.75s (tests 99%, import 1%)
+

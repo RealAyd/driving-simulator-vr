@@ -1,3 +1,38 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > loughborough-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+loughborough-1 with skips: 5 skips, 416 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 495426ms
+   ❯ decision routes: driven (4)
+     × loughborough-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 495423ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > loughborough-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: 93.7 s at (6.2, 188.3): expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:95:39
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+       |                                       ^
+     96|   expect(r.fixedHits).toEqual([]);
+     97|   expect(Math.hypot(r.car.position.x-end.x,r.car.position.z-end.z),'at…
+ ❯ tests/unit/decisionDrive.centre.test.ts:142:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:37:41
+   Duration  497.34s (tests 100%)
+
