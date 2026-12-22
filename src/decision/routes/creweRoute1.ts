@@ -81,23 +81,23 @@ export const CREWE_ROUTE_1:DecisionRoute={
   },
   {
    "from": {
-    "x": -28.1,
+    "x": -28.3,
     "z": -15
    },
    "to": {
-    "x": -4.1,
-    "z": -15.8
+    "x": -4.3,
+    "z": -15
    },
    "left": 0.4
   },
   {
    "from": {
-    "x": -133.9,
-    "z": -350.3
+    "x": -126.8,
+    "z": -399.8
    },
    "to": {
-    "x": -136.7,
-    "z": -325.5
+    "x": -130.2,
+    "z": -375
    },
    "left": 0.5
   }
@@ -164,8 +164,8 @@ export const CREWE_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the end of Nile Street, at the edge of Walthall Street."
     },
@@ -474,8 +474,8 @@ export const CREWE_ROUTE_1:DecisionRoute={
      },
      "frame": {
       "yaw": -60,
-      "pitch": 40,
-      "shift": -4
+      "pitch": 30,
+      "shift": 4
      },
      "state": "At the end of Walthall Street, at the edge of Nantwich Road."
     },
@@ -1026,7 +1026,7 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "panel": "right",
      "frame": {
       "yaw": 0,
-      "pitch": 44,
+      "pitch": 28,
       "shift": 4
      },
      "state": "On Edleston Road, the crossing just ahead."
@@ -1507,28 +1507,28 @@ export const CREWE_ROUTE_1:DecisionRoute={
    "where": "Walthall Street, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": -123,
-    "z": -424.5
+    "x": -84.5,
+    "z": -437.1
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -123,
-      "z": -424.5
+      "x": -84.5,
+      "z": -437.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -136.7,
-    "z": -325.5
+    "x": -130.2,
+    "z": -375
    },
    "selfCancel": false,
    "quiet": [
     {
-     "x": -137,
-     "z": -325,
+     "x": -130,
+     "z": -375,
      "radius": 30
     }
    ],
@@ -1537,8 +1537,8 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "moving",
       "at": {
-       "x": -133.9,
-       "z": -350.3
+       "x": -126.8,
+       "z": -399.8
       }
      },
      "frame": {
@@ -1551,8 +1551,8 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -136.7,
-       "z": -325.5
+       "x": -130.2,
+       "z": -375
       }
      },
      "frame": {
@@ -1780,27 +1780,27 @@ export const CREWE_ROUTE_1:DecisionRoute={
    "where": "Walthall Street, from the kerb",
    "instruction": "Move off when you're ready, please.",
    "instructAt": {
-    "x": -136.7,
-    "z": -325.5
+    "x": -130.2,
+    "z": -375
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": -123,
-      "z": -424.5
+      "x": -84.5,
+      "z": -437.1
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": -140.9,
-    "z": -290.8
+    "x": -136.6,
+    "z": -340.7
    },
    "quiet": [
     {
-     "x": -137,
-     "z": -325,
+     "x": -130,
+     "z": -375,
      "radius": 34
     }
    ],
@@ -1809,15 +1809,15 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -136.7,
-       "z": -325.5
+       "x": -130.2,
+       "z": -375
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -135.5,
-       "z": -346.7
+       "x": -128.3,
+       "z": -396
       }
      },
      "frame": {
@@ -1830,15 +1830,15 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -136.7,
-       "z": -325.5
+       "x": -130.2,
+       "z": -375
       }
      },
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": -141.3,
-       "z": -287.8
+       "x": -137,
+       "z": -337.7
       }
      },
      "frame": {
@@ -2057,31 +2057,31 @@ export const CREWE_ROUTE_1:DecisionRoute={
    "where": "Stalbridge Road, right into Nelson Street",
    "instruction": "Take the next road on the right, please.",
    "instructAt": {
-    "x": -83.7,
+    "x": -84.6,
     "z": -13
    },
    "starts": [
     {
      "actor": "nelson-right-car",
      "at": {
-      "x": -83.7,
+      "x": -84.6,
       "z": -13
      },
      "delay": 0
     }
    ],
    "endAt": {
-    "x": 4.1,
-    "z": 21.8
+    "x": 4.2,
+    "z": 22.3
    },
    "quiet": [
     {
-     "x": 4,
+     "x": 3,
      "z": -11,
      "radius": 20
     },
     {
-     "x": 34,
+     "x": 32,
      "z": -15,
      "radius": 16
     },
@@ -2096,15 +2096,15 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -5.8,
-       "z": -15.7
+       "x": -6.6,
+       "z": -15.1
       }
      },
      "when": {
       "actor": "nelson-right-car",
       "at": {
-       "x": 33.9,
-       "z": -15.3
+       "x": 32.4,
+       "z": -15.1
       }
      },
      "frame": {
@@ -2118,15 +2118,15 @@ export const CREWE_ROUTE_1:DecisionRoute={
      "pause": {
       "kind": "stop",
       "at": {
-       "x": -5.8,
-       "z": -15.7
+       "x": -6.6,
+       "z": -15.1
       }
      },
      "when": {
       "actor": "nelson-right-car",
       "at": {
-       "x": -21.9,
-       "z": -14
+       "x": -23.5,
+       "z": -14.3
       }
      },
      "frame": {
