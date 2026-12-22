@@ -36,12 +36,12 @@ Right on to Caledon Green, left at the roundabout down Beancross Road, left at t
 
 ### Checker
 
-`node tools/centres/check_route.mjs grangemouth-1`: 5.4 km; **56%** on likely roads; 2 of 8 at known junctions; spacing met (closest 301 m, the pull-up and move-off pair aside). All rules met. Longest roads: Earl's Road 1322 m, Beancross Road 941 m, Newlands Road 773 m, Union Road 433 m, Newhouse Road 414 m, Dundas Street 316 m, Station Road 309 m, Roseland Hall 216 m.
+`node tools/centres/check_route.mjs grangemouth-1`: 5.4 km; **56%** on likely roads; 2 of 8 at known junctions; spacing met (closest 301 m, the pull-up and move-off pair aside). All rules met. Longest roads: Earl's Road 1322 m, Beancross Road 941 m, Newlands Road 773 m, Union Road 433 m, Newhouse Road 414 m, Dundas Street 316 m, Station Road 309 m, Roseland Hall 219 m.
 
 ### Drive
 
 `ROUTES=grangemouth-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run after the last change. **Listed.**
 
-Fixed on the way (in the route): the start was moved back along Roseland Hall and put exactly on the car's line; the car's line moved 0.3 to 0.6 m to the left at the Caledon Green roundabout, out and back, clear of its splitter bollards; and background traffic is kept off the neck of South Lumley Street at the Wood Street roundabout, where it stopped nose to nose with the car. Known limit: at the Caledon Green roundabout the left wheels touch the kerb for about a second each way; the arms are too narrow between the kerb and the bollards for the car's way to clear both.
+Fixed on the way (in the route): the start was moved back along Roseland Hall and put exactly on the car's line; the car's line moved 0.3 to 0.6 m to the left at the Caledon Green roundabout, out and back, clear of its splitter bollards; the route parks one car on Caledon Green 26 m past the roundabout, which keeps the kerb nearer it clear (as the app parks them, two stood too close to the roundabout for the car to get out round them); and background traffic is kept off the neck of South Lumley Street at the Wood Street roundabout, where it stopped nose to nose with the car. Known limit: at the Caledon Green roundabout the left wheels touch the kerb for about a second each way; the arms are too narrow between the kerb and the bollards for the car's way to clear both.
 
 No new examiner sentences: every instruction is one already recorded.

@@ -36,7 +36,7 @@ Right on to Mobbs Way, left on to Gorleston Road, the third exit at the Hall Lan
 
 ### Checker
 
-`node tools/centres/check_route.mjs lowestoft-mobbs-way-1`: 3.5 km; **58%** on likely roads; 4 of 8 at known junctions; spacing met (closest 306 m, the pull-up and move-off pair aside). All rules met. Longest roads: Gorleston Road 747 m, Gloucester Avenue 589 m, Millennium Way 554 m, Somerleyton Road 513 m, Mobbs Way 455 m, Oulton Road 286 m, Driving Test Centre 154 m, trunk-50907009 85 m.
+`node tools/centres/check_route.mjs lowestoft-mobbs-way-1`: 3.5 km; **58%** on likely roads; 4 of 8 at known junctions; spacing met (closest 306 m, the pull-up and move-off pair aside). All rules met. Longest roads: Gorleston Road 747 m, Gloucester Avenue 589 m, Millennium Way 554 m, Somerleyton Road 513 m, Mobbs Way 455 m, Oulton Road 287 m, Driving Test Centre 154 m, trunk-50907009 85 m.
 
 ### Drive
 

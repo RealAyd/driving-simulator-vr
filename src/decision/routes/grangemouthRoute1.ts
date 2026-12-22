@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'caledon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(89.1,40.9)},when:{actor:'caledon-right-car',at:p(49.0,52.9)},frame:{yaw:-75,pitch:26,shift:0},
+  'caledon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(91.7,40.6)},when:{actor:'caledon-right-car',at:p(60.2,51.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Roseland Hall, at the edge of Caledon Green.'}},
   'beancross-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(448.3,647.3)},when:{actor:'beancross-roundabout-car',at:p(458.4,669.7)},frame:{yaw:-60,pitch:22,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Newlands Road. They are red.'}},
   'wood-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(936.9,-268.7)},when:{actor:'wood-roundabout-car',at:p(938.3,-294.9)},frame:{yaw:-60,pitch:26,shift:0},
     state:'At the give way line of the roundabout.'}},
-  'dundas-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(1011.7,-721.2)},frame:{yaw:-75,pitch:26,shift:0},
+  'dundas-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(1012.0,-721.1)},frame:{yaw:-75,pitch:26,shift:0},
     state:'At the end of Dundas Street, at the edge of Union Road.'}},
   'station-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(1120.8,-990.8)},lights:'red',when:{actor:'station-crossing-pedestrian',at:p(1082.9,-1009.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Station Road, the crossing just ahead.'}}
@@ -47,9 +47,10 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Grangemouth: Beancross Road and Earl\'s Road',
   scene:'grangemouth-route-1',
   briefing:'Grangemouth: Beancross Road and Earl\'s Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:7.6,z:-58.8,headingDeg:147},
+  start:{x:7.7,z:-58.8,headingDeg:147},
   through:pts([[90,45],[0,85],[200,350],[347,524],[470,650],[690,497],[1100,205],[1045,-110],[969,-440],[1010,-965],[950,-1013],[200,-320],[-80,20],[60,55],[31,-20]]),
-  shifts:[{from:p(5.4,74.8),to:p(-2.6,78.9),left:0.5},{from:p(-35.9,74.6),to:p(-25.4,73.0),left:0.33},{from:p(1.8,73.6),to:p(5.3,71.8),left:0.6},{from:p(559.3,-619.8),to:p(541.7,-602.0),left:.5}],
+  parked:[{x:16.6,z:65.2,headingDeg:62,kind:'car'}],
+  shifts:[{from:p(5.7,74.7),to:p(-2.4,78.8),left:0.5},{from:p(-36.2,74.5),to:p(-25.6,73.0),left:0.33},{from:p(0.7,74.2),to:p(4.3,72.6),left:0.52},{from:p(562.4,-622.7),to:p(544.7,-605.0),left:.5}],
   actors:[
     {id:'caledon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CALEDON_RIGHT_CAR)},
     {id:'beancross-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BEANCROSS_ROUNDABOUT_CAR)},
@@ -67,12 +68,12 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(14.2,-48.7),
       starts:[{actor:'caledon-right-car',at:p(14.2,-48.7),delay:0}],
-      endAt:p(45.1,56.3),
-      quiet:[{x:89,z:41,radius:18},{x:49,z:53,radius:14}],
+      endAt:p(49.3,55.7),
+      quiet:[{x:92,z:41,radius:18},{x:60,z:51,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(82.7,24.1)},frame:{yaw:0,pitch:22},state:'On Roseland Hall, Caledon Green ahead.'},
-        line:{pause:{kind:'stop',at:p(89.1,40.9)},when:{actor:'caledon-right-car',at:p(49.0,52.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(89.1,40.9)},when:{actor:'caledon-right-car',at:p(103.1,45.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(84.2,24.7)},frame:{yaw:0,pitch:22},state:'On Roseland Hall, Caledon Green ahead.'},
+        line:{pause:{kind:'stop',at:p(91.7,40.6)},when:{actor:'caledon-right-car',at:p(60.2,51.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(91.7,40.6)},when:{actor:'caledon-right-car',at:p(114.4,44.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -129,8 +130,8 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left (first exit)',
       where:'Beancross Road at Beancross Roundabout, left on to Newlands Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(403.9,586.9),
-      starts:[{actor:'beancross-roundabout-car',at:p(403.9,586.9),delay:0}],
+      instructAt:p(401.4,583.4),
+      starts:[{actor:'beancross-roundabout-car',at:p(401.4,583.4),delay:0}],
       endAt:p(486.0,636.8),
       quiet:[{x:458,z:659,radius:13},{x:435,z:635,radius:14}],
       place:{
@@ -190,7 +191,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'Newlands Road, the lights at Central Avenue',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(636.5,531.9),
+      instructAt:p(633.0,534.3),
       starts:[],
       lights:p(667.6,509.8),
       endAt:p(696.5,490.0),
@@ -251,8 +252,8 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, ahead (second exit)',
       where:'South Marshall Street at the Wood Street roundabout, ahead on to South Lumley Street',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(986.8,-213.0),
-      starts:[{actor:'wood-roundabout-car',at:p(986.8,-213.0),delay:0}],
+      instructAt:p(989.5,-209.7),
+      starts:[{actor:'wood-roundabout-car',at:p(989.5,-209.7),delay:0}],
       endAt:p(940.2,-315.9),
       quiet:[{x:931,z:-282,radius:13},{x:951,z:-257,radius:14},{x:945,z:-330,radius:22}],
       place:{
@@ -316,14 +317,14 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Dundas Street, left on to Union Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(960.8,-661.4),
-      starts:[{actor:'dundas-left-car',at:p(960.8,-661.4),delay:0}],
-      endAt:p(948.2,-760.0),
+      instructAt:p(959.4,-657.4),
+      starts:[{actor:'dundas-left-car',at:p(959.4,-657.4),delay:0}],
+      endAt:p(949.4,-755.9),
       quiet:[{x:983,z:-723,radius:18},{x:1012,z:-721,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(977.0,-706.4)},frame:{yaw:0,pitch:22},state:'On Dundas Street, Union Road ahead.'},
-        line:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(1011.7,-721.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(958.9,-742.4)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(1012.0,-721.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(983.1,-723.3)},when:{actor:'dundas-left-car',at:p(959.1,-742.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -444,14 +445,14 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Earl\'s Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(573.7,-633.6),
-      starts:[{actor:'cyclist',at:p(573.7,-633.6),delay:0}],
-      endAt:p(541.7,-602.0),
+      instructAt:p(576.8,-636.6),
+      starts:[{actor:'cyclist',at:p(576.8,-636.6),delay:0}],
+      endAt:p(544.7,-605.0),
       selfCancel:false,
-      quiet:[{x:542,z:-602,radius:36}],
+      quiet:[{x:545,z:-605,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(559.3,-619.8)},frame:{yaw:-15,pitch:28},state:'On Earl\'s Road.'},
-        stopped:{pause:{kind:'stop',at:p(541.7,-602.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(562.4,-622.7)},frame:{yaw:-15,pitch:28},state:'On Earl\'s Road.'},
+        stopped:{pause:{kind:'stop',at:p(544.7,-605.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -500,15 +501,15 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Earl\'s Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(541.7,-602.0),
-      starts:[{actor:'cyclist',at:p(573.7,-633.6),delay:0}],
-      endAt:p(516.1,-578.1),
-      quietUntil:p(487.3,-550.4),
-      quiet:[{x:542,z:-602,radius:42}],
+      instructAt:p(544.7,-605.0),
+      starts:[{actor:'cyclist',at:p(576.8,-636.6),delay:0}],
+      endAt:p(519.2,-581.0),
+      quietUntil:p(490.4,-553.3),
+      quiet:[{x:545,z:-605,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(541.7,-602.0)},when:{actor:'cyclist',at:p(555.6,-617.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(544.7,-605.0)},when:{actor:'cyclist',at:p(558.6,-620.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(541.7,-602.0)},when:{actor:'cyclist',at:p(516.2,-578.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(544.7,-605.0)},when:{actor:'cyclist',at:p(519.3,-581.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
