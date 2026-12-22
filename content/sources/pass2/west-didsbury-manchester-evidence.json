@@ -174,7 +174,8 @@
       "sources": [
         "s2"
       ],
-      "confidence": "likely"
+      "confidence": "not-counted",
+      "note": "Not counted for the route: named only by lesson pages, on none of the eight roads the recorded traces use most."
     },
     {
       "name": "Palatine Road",
@@ -187,7 +188,8 @@
       "sources": [
         "s3"
       ],
-      "confidence": "likely"
+      "confidence": "not-counted",
+      "note": "Not counted for the route: named only by lesson pages, on none of the eight roads the recorded traces use most."
     },
     {
       "name": "Wilmslow Road",

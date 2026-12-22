@@ -120,6 +120,7 @@ import {VehicleController,type ControlSource} from '../vehicle/vehicleController
 import {buildWorld} from '../world/buildWorld';
 import {layoutStreetscape} from '../world/streetscape';
 import {kerbFootprints,layoutTownscape,type KerbFootprint} from '../world/townscape';
+import {kerbClear} from '../decision/kerbClear';
 import {buildStreetscape,sectionKey,type BuiltStreetscape} from '../world/streetscapeMesh';
 import type {StreamRange} from '../world/cellStream';
 import {CompositeCollisions,pointToBox,type DynamicFootprint} from '../world/collisions';
@@ -2768,6 +2769,7 @@ export async function boot():Promise<void>{
         // Streets from map data (not a scene built for a decision route, which is as its route was checked): a road
         // that just ends is closed off with a hedge.
         if(!request.scene)closeRoadEnds(l);
+        else l.kerbClear=kerbClear(request.scene);
         locations.set(l.id,l);
         scenarios.set(sc.id,sc);
         scenarios.set(mockTest.id,mockTest);

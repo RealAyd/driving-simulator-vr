@@ -66,7 +66,18 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
  "shifts": [
   {
    "from": {
-    "x": 227.9,
+    "x": -349.2,
+    "z": -127.6
+   },
+   "to": {
+    "x": -352,
+    "z": -130.4
+   },
+   "left": 0.9
+  },
+  {
+   "from": {
+    "x": 227.8,
     "z": 563.9
    },
    "to": {
@@ -345,14 +356,14 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
    "instruction": "At the roundabout, take the first exit, please.",
    "instructAt": {
     "x": 179.6,
-    "z": 517.2
+    "z": 517.3
    },
    "starts": [
     {
      "actor": "gowans-roundabout-car",
      "at": {
       "x": 179.6,
-      "z": 517.2
+      "z": 517.3
      },
      "delay": 0
     }
@@ -1200,15 +1211,15 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
    "where": "Bute Drive, on the straight",
    "instruction": "Pull up on the left at a convenient place, please.",
    "instructAt": {
-    "x": 389.7,
-    "z": -173.8
+    "x": 389.8,
+    "z": -173.7
    },
    "starts": [
     {
      "actor": "cyclist",
      "at": {
-      "x": 389.7,
-      "z": -173.8
+      "x": 389.8,
+      "z": -173.7
      },
      "delay": 0
     }
@@ -1480,8 +1491,8 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
     {
      "actor": "cyclist",
      "at": {
-      "x": 389.7,
-      "z": -173.8
+      "x": 389.8,
+      "z": -173.7
      },
      "delay": 0
     }
@@ -1509,7 +1520,7 @@ export const PERTH_ARRAN_ROAD_ROUTE_1:DecisionRoute={
      "when": {
       "actor": "cyclist",
       "at": {
-       "x": 330.5,
+       "x": 330.6,
        "z": -217.9
       }
      },
