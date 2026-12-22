@@ -107,8 +107,8 @@ kbd{font:600 11px ui-monospace,SFMono-Regular,monospace;background:var(--surface
 details.more{border:1px solid var(--line);border-radius:14px;background:rgba(15,23,42,.4)}
 details.more>summary{cursor:pointer;list-style:none;padding:10px 14px;font-size:13px;font-weight:600;color:var(--soft);display:flex;justify-content:space-between;align-items:center}
 details.more>summary::-webkit-details-marker{display:none}
-details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
-details.more[open]>summary::after{transform:rotate(-135deg)}
+details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-2px) rotate(45deg);margin-right:4px;transition:transform .2s}
+details.more[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 details.more>.more-body{padding:0 14px 12px}
 
 /* ---- Home: exercises as cards ---- */
@@ -119,7 +119,7 @@ details.more>.more-body{padding:0 14px 12px}
 .brand p{margin:0!important;font-size:13px}
 .group{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);margin:16px 0 8px;font-weight:700}
 .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);width:100%;margin:0;font-weight:400}
+.choice{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);width:100%;margin:0;font-weight:400}
 .choice:hover{background:rgba(51,65,85,.55);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
 .choice .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
 .choice .txt{display:grid;gap:2px;min-width:0}
@@ -147,6 +147,7 @@ body.phone .keys-box{display:none}
 .area-results b{font-weight:600;font-size:14px}
 .area-results small{color:var(--soft);font-size:12px;white-space:nowrap}
 #area-status:empty{display:none}
+#place-list .centre-browser{margin-top:-6px}
 .centre-browser{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:4px}
 .centre-group[open]{grid-column:1/-1}
 .centre-list{max-height:260px;margin:0 8px 8px}
@@ -955,11 +956,14 @@ start();
           <h3 id="reviews-title">What learners say</h3>
           <p class="reviews-source">Reviews of the Driving Practice app</p>
           <div class="review-list" tabindex="0" aria-label="Reviews (scroll sideways)">
+            <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“A must have app for driving test preparation!”</b><p>This is a fantastic app for anyone preparing for their driving test! The mock tests are incredibly helpful and the routes and 3D driving features make practicing and building confidence so much easier. It’s an excellent way to familiarise yourself with what to expect before the actual test. Definitely recommend to anyone learning to drive.</p></blockquote><figcaption>TamsDrake · 14 December</figcaption></figure>
+            <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“Great, Logical &amp; Easy To Use”</b><p>The app has a great, logical flow for practical test prep. The Practise Ladder breaks skills down into manageable steps, and moving into the Test Routes Scenarios effectively bridges the gap to real-world test conditions and tricky junctions. The web simulator link is a really useful addition for practising hazard awareness and decision-making interactively, though integrating it directly into the app would make the transition feel even smoother. Overall, a very solid and helpful tool for learner drivers.</p></blockquote><figcaption>Ore.Ade · 12 December</figcaption></figure>
+            <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“A must for passing your driving test!”</b><p>I found the app really easy to navigate and use, with a good range of useful and realistic driving scenarios. The simulator was particularly impressive – a really cool feature that made the experience both engaging and practical. I found it useful for understanding different driving situations and applying what I’d learned in a safe environment. Overall, a well-designed, user-friendly app that offers a genuinely useful learning experience.</p></blockquote><figcaption>Shireen.F · 6 December</figcaption></figure>
+            <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“Awesome”</b><p>Very good app to use for learning driving</p></blockquote><figcaption>Emmanuel2027 · 15 October</figcaption></figure>
             <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“Absolute lifesaver for practical preparations”</b><p>The app features actual up to date scenarios. It is worth every penny if you want to pass on first try, download it.</p></blockquote><figcaption>OLUWATOYIN AB · 18 September</figcaption></figure>
             <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“Incredible App 👍🏻”</b><p>I particularly like the focus on practical, real-life situations rather than simply testing your knowledge of road signs and rules.</p></blockquote><figcaption>Grande205 · 17 September</figcaption></figure>
             <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“Does what it says it does”</b><p>It’s very practical and intuitive. Just like driving a real car but on my mobile app. I like the flow where I have to select each steps, just like I would do when I am driving and then it rates me.</p></blockquote><figcaption>Shezvar · 31 August</figcaption></figure>
             <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“The best”</b><p>Thank you, this really helps with awareness.</p></blockquote><figcaption>Beki94xxx · 31 August</figcaption></figure>
-            <figure class="review"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote><b>“Awesome”</b><p>Very good app to use for learning driving</p></blockquote><figcaption>Emmanuel2027 · 15 October</figcaption></figure>
           </div>
         </section>
         <section class="other-app" aria-labelledby="other-app-title">
