@@ -1751,5 +1751,15 @@
    "moody-roundabout",
    "pyewipe-roundabout"
   ]
+ },
+ "yeovil-1": {
+  "share": 0.64,
+  "known": 4,
+  "challenges": [
+   "preston-roundabout",
+   "thorne-roundabout",
+   "larkhill-mini",
+   "preston-road-lights"
+  ]
  }
 }
