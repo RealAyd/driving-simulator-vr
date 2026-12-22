@@ -22,29 +22,29 @@ mini-roundabout into Sullivan Road, and right into Brighton Hill.
 | # | Challenge | Road users | Right answer |
 |---|---|---|---|
 | 1 | Emerging right: Brighton Hill on to Sullivan Road | A white car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 2 | Pull up on Sullivan Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 4 | Pedestrian stepping out: Sullivan Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 5 | Emerging right: Sullivan Road on to Hatch Warren Way | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 6 | Roundabout, turn right (third exit): Hatch Warren Way at the Woods Lane Roundabout, right, the third exit, on to Brighton Way | A black car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
+| 2 | Pedestrian stepping out: Sullivan Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 3 | Emerging right: Sullivan Road on to Hatch Warren Way | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 4 | Roundabout, turn right (third exit): Hatch Warren Way at the Woods Lane Roundabout, right, the third exit, on to Brighton Way | A black car coming round from the right | Mirrors, signal right; look right, give way; look right again, go |
+| 5 | Pull up on Brighton Way | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 7 | Pedestrian crossing (signals): Brighton Way | A pedestrian on the crossing | Interior mirror, slow down; wait; look both ways, go |
 | 8 | Right turn across oncoming traffic: Sullivan Road into Brighton Hill | An orange car coming along Sullivan Road | Mirrors, signal right; wait; check in, go |
 
-**The mix**: emerging right (1, 5), the pull-up and move-off pair (2, 3), a pedestrian stepping out (4), a large
-roundabout (6), a signal crossing (7) and a right turn across oncoming traffic (8). **Not here: traffic lights at a
+**The mix**: emerging right (1, 3), a pedestrian stepping out (2), a large roundabout (4), the pull-up and move-off pair
+(5, 6), a signal crossing (7) and a right turn across oncoming traffic (8). **Not here: traffic lights at a
 junction, a mini-roundabout challenge and emerging left**: the area's junction lights are all on the Brighton Hill
 Roundabout and Winchester Road, a signalled gyratory off this loop; the two mini-roundabouts on Brighton Way are driven
 through without a challenge (each is within 300 m of one); the loop is clockwise, so its give-way ends are right turns.
 
 **Known junctions** (4 of 8 challenges, at 3 places): Brighton Hill at Sullivan Road, by the test centre (1, 8);
-Sullivan Road at Hatch Warren Way (5) and the Woods Lane Roundabout (6), where traced roads meet (*our reading*: the
+Sullivan Road at Hatch Warren Way (3) and the Woods Lane Roundabout (4), where traced roads meet (*our reading*: the
 source names roads, not junctions).
 
 **Real layout.** At the Woods Lane Roundabout the car comes from Hatch Warren Way: Woods Lane is the first exit,
 Cliddesden Lane the second, Brighton Way the third.
 
-**Challenge positions** (lat, lon): 1 51.245360, -1.112710; 2 and 3 51.248525, -1.108745; 4 51.248382, -1.104021;
-5 51.244245, -1.103315; 6 51.238570, -1.109707; 7 51.245583, -1.114946; 8 51.245461, -1.112701.
+**Challenge positions** (lat, lon): 1 51.245360, -1.112710; 2 51.249214, -1.107554; 3 51.244245, -1.103315;
+4 51.238570, -1.109707; 5 and 6 51.239988, -1.113390; 7 51.245583, -1.114946; 8 51.245461, -1.112701.
 
 ### Checker
 
@@ -59,6 +59,10 @@ pair aside); the review checks pass (gaps of 2.6 to 3.0 s where going is marked 
 authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead), run
 after the last change. **Listed.**
 
-The pull-up was placed on the one long stretch of Sullivan Road clear of parked cars.
+**The pull-up** is on a straight of Brighton Way: no junction mouth on either side, bus stop or parked car within 70 m,
+and about 0.2 m from the kerb. (First placed on Sullivan Road, 6.8 m from the mouth of Ravel Close; moved after review.)
+**The waiting pauses** were each looked at in the built app on an 844 x 390 phone screen: every road user waited for is
+in the picture, clear of the panel (the give way and roundabout cameras were lowered to 16 to 20 degrees, which had cut
+the approaching car off the top).
 
 No new examiner sentences: every instruction is one already recorded.

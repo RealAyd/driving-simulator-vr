@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {BRIGHTON_HILL_CAR,BRIGHTON_WAY_CROSSING_PEDESTRIAN,CYCLIST,HATCH_WARREN_CAR,SULLIVAN_CAR,SULLIVAN_PEDESTRIAN,WOODS_LANE_RING_CAR} from './basingstokeRoute1Paths';
 
 /**
- * Basingstoke: Sullivan Road, Hatch Warren Way and Brighton Way: eight challenges on a loop from the test centre at Brighton Hill: right out of Brighton Hill on to Sullivan Road, pulling up and moving off on Sullivan Road, someone stepping out on Sullivan Road, right out of Sullivan Road on to Hatch Warren Way, the third exit at the Woods Lane Roundabout, the signal crossing on Brighton Way, and right into Brighton Hill across oncoming traffic. Chosen from the map and the published evidence (content/packs/basingstoke/ROUTES.md). Scene basingstoke-route-1
+ * Basingstoke: Sullivan Road, Hatch Warren Way and Brighton Way: eight challenges on a loop from the test centre at Brighton Hill: right out of Brighton Hill on to Sullivan Road, someone stepping out on Sullivan Road, right out of Sullivan Road on to Hatch Warren Way, the third exit at the Woods Lane Roundabout, pulling up and moving off on Brighton Way, the signal crossing on Brighton Way, and right into Brighton Hill across oncoming traffic. Chosen from the map and the published evidence (content/packs/basingstoke/ROUTES.md). Scene basingstoke-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'sullivan-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-17.4,-11.1)},when:{actor:'sullivan-car',at:p(13.8,-6.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sullivan-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-17.4,-11.1)},when:{actor:'sullivan-car',at:p(13.8,-6.7)},frame:{yaw:-45,pitch:20},
     state:'At the end of Brighton Hill, at the edge of Sullivan Road.'}},
-  'hatch-warren-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(637.3,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hatch-warren-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(637.3,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.7)},frame:{yaw:-45,pitch:20},
     state:'At the end of Sullivan Road, at the edge of Hatch Warren Way.'}},
-  'woods-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(169.3,741.8)},frame:{yaw:-45,pitch:40,shift:-4},
+  'woods-lane-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:16},
     state:'At the give way line of the roundabout.'}},
   'brighton-way-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-202.8,-4.8)},lights:'red',when:{actor:'brighton-way-crossing-pedestrian',at:p(-176.3,-39.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Brighton Way, the crossing just ahead.'}},
-  'brighton-hill-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-16.8,-22.4)},when:{actor:'brighton-hill-car',at:p(15.2,-6.4)},frame:{yaw:-10,pitch:40,shift:-4},
+  'brighton-hill-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-16.8,-22.4)},when:{actor:'brighton-hill-car',at:p(15.2,-6.4)},frame:{yaw:-10,pitch:30,shift:-4},
     state:'Waiting on Sullivan Road to turn right into Brighton Hill.'}}
 };
 
@@ -47,13 +47,13 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Basingstoke, Sullivan Road, Hatch Warren Way and Brighton Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-40,z:13,headingDeg:43},
   through:pts([[200,-250],[264.9,-371.2],[624.7,-250.5],[489.4,-8.7],[440,421],[262,638],[0,620],[-350,250],[-150,-55],[-60,-55],[-48,22]]),
-  shifts:[{from:p(246.9,-341.5),to:p(258.9,-363.5),left:.5}],
+  shifts:[{from:p(-46.4,603.8),to:p(-64.8,586.9),left:0.5}],
   actors:[
     {id:'sullivan-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SULLIVAN_CAR)},
-    {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'sullivan-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SULLIVAN_PEDESTRIAN)},
     {id:'hatch-warren-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HATCH_WARREN_CAR)},
     {id:'woods-lane-ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(WOODS_LANE_RING_CAR)},
+    {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'brighton-way-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(BRIGHTON_WAY_CROSSING_PEDESTRIAN)},
     {id:'brighton-hill-car',name:'orange car',colour:'#ea580c',speed:10,path:pts(BRIGHTON_HILL_CAR)}
   ],
@@ -123,125 +123,18 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'sullivan-pull-up',
-      turn:'left',
-      title:'Pulling up on the left',
-      where:'Sullivan Road, on the straight',
-      instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(212.1,-275.2),
-      starts:[{actor:'cyclist',at:p(212.1,-275.2),delay:0}],
-      endAt:p(258.9,-363.5),
-      selfCancel:false,
-      quiet:[{x:250,z:-348,radius:40}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(246.9,-341.5)},frame:{yaw:-15,pitch:28},state:'On Sullivan Road.'},
-        stopped:{pause:{kind:'stop',at:p(258.9,-363.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','signal-left','signal-right','stop-at-junction','stop-past-junction'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
-              message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
-            {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
-              message:'Choose where to stop before you pull in: on the straight, well clear of the junctions.'}},
-            {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
-              message:'Never stop within 10 metres of a junction: drivers turning in and out of the side road could not see past you.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
-          ],
-          accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
-          next:{then:'stopped'},
-          explain:'Choose a place on the straight, clear of the junctions; mirrors, then signal left.'
-        },
-        {
-          id:'stopped',safe:'approach',
-          buttons:['handbrake','neutral','signal-off','hazards','horn'],
-          rules:[
-            {kind:'required',id:'handbrake',anyOf:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Handbrake not on',
-              message:'Put the handbrake on when you stop: the car must not roll.'}},
-            {kind:'required',id:'neutral',anyOf:['neutral'],fault:{level:'minor',heading:'Control - gears',title:'Left in gear',
-              message:'Select neutral once the handbrake is on.'}},
-            {kind:'required',id:'cancel',anyOf:['signal-off'],fault:{level:'minor',heading:'Signals - correctly',title:'Signal left on',
-              message:'Cancel the signal once you have stopped: left on, others may wait, thinking you are about to turn.'}},
-            {kind:'before',id:'handbrake-first',action:'neutral',needs:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Neutral before the handbrake',
-              message:'Handbrake first, then neutral: in that order the car cannot roll.'}},
-            {kind:'distractor',id:'hazards',action:'hazards',fault:{level:'feedback',heading:'Signals - correctly',title:'Hazard lights not needed',
-              message:'Hazard lights are for warning of a hazard or an obstruction, not for a normal stop at the kerb.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
-          ],
-          accepted:[['handbrake','neutral','signal-off'],['handbrake','signal-off','neutral'],['signal-off','handbrake','neutral']],
-          next:{then:'done'},
-          explain:'Handbrake on, neutral, and cancel the signal.'
-        }
-      ]
-    },
-    {
-      id:'sullivan-move-off',
-      turn:'right',
-      title:'Moving off',
-      where:'Sullivan Road, from the kerb',
-      instruction:'Move off when you\'re ready, please.',
-      instructAt:p(258.9,-363.5),
-      starts:[{actor:'cyclist',at:p(212.1,-275.2),delay:0}],
-      endAt:p(276.3,-393.8),
-      quiet:[{x:250,z:-348,radius:46}],
-      place:{
-        check:{pause:{kind:'stop',at:p(258.9,-363.5)},when:{actor:'cyclist',at:p(251.0,-347.3)},frame:{yaw:-155,pitch:26},
-          state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(258.9,-363.5)},when:{actor:'cyclist',at:p(274.9,-391.1)},frame:{yaw:-170,pitch:26},
-          state:'Still at the kerb.'}
-      },
-      stages:[
-        {
-          id:'check',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','signal-left','give-way','go'],
-          neutral:['signal-right'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['mirror-right','blind-spot-right'],any:true,fault:{level:'minor',heading:'Move off - safety',title:'Waited without looking',
-              message:'Waiting was right, but check the mirror and blind spot first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-into-cyclist',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off into the cyclist',
-              message:'The cyclist was just behind you, coming past. Let them go by before you move off. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
-              message:'You are moving off to the right, away from the kerb: a left signal misleads the cyclist behind.'}}
-          ],
-          accepted:[['mirror-interior','mirror-right','give-way'],['mirror-right','blind-spot-right','give-way'],['mirror-interior','mirror-right','blind-spot-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Mirror and blind spot, then wait: the cyclist was coming past.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','give-way','go'],
-          neutral:['mirror-interior','signal-right'],
-          rules:[
-            {kind:'required',id:'fresh-blind-spot',anyOf:['blind-spot-right'],when:'go',fault:{level:'serious',heading:'Move off - safety',title:'No blind spot check before moving off',
-              message:'Look over your right shoulder just before you move off: another cyclist or a motorcyclist can be there, out of the mirror\'s view.'}},
-            {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
-              message:'Check the right mirror as well as your blind spot before moving off.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
-              message:'The cyclist had gone by and nothing else was coming: this was the time to move off.'}}
-          ],
-          accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
-          next:{go:'done'},
-          explain:'Right mirror and blind spot again, then move off: the cyclist had gone by.'
-        }
-      ]
-    },
-    {
       id:'sullivan-pedestrian',
       title:'Pedestrian stepping out',
       where:'Sullivan Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(512.4,-372.8),
-      starts:[{actor:'sullivan-pedestrian',at:p(512.4,-372.8),delay:0}],
-      endAt:p(618.6,-315.1),
-      quiet:[{x:588,z:-348,radius:26}],
+      instructAt:p(279.0,-398.1),
+      starts:[{actor:'sullivan-pedestrian',at:p(279.0,-398.1),delay:0}],
+      endAt:p(385.4,-431.7),
+      quiet:[{x:342,z:-440,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(530.9,-365.4)},when:{actor:'sullivan-pedestrian',at:p(591.0,-352.7)},panel:'right',frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(289.7,-414.9)},when:{actor:'sullivan-pedestrian',at:p(341.2,-446.1)},panel:'right',frame:{yaw:0,pitch:28},
           state:'On Sullivan Road.'},
-        held:{pause:{kind:'stop',at:p(569.2,-354.1)},when:{actor:'sullivan-pedestrian',at:p(585.1,-342.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(322.2,-437.1)},when:{actor:'sullivan-pedestrian',at:p(342.6,-434.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -286,7 +179,7 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(577.9,82.2),
       starts:[{actor:'hatch-warren-car',at:p(577.9,82.2),delay:0}],
       endAt:p(620.9,164.0),
-      quiet:[{x:645,z:117,radius:20},{x:627,z:146,radius:14}],
+      quiet:[{x:645,z:117,radius:20},{x:627,z:146,radius:14},{x:600,z:94,radius:26},{x:552,z:68,radius:28},{x:515,z:45,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(606.7,98.3)},frame:{yaw:0,pitch:22},state:'On Sullivan Road, Hatch Warren Way ahead.'},
         line:{pause:{kind:'stop',at:p(637.3,112.9)},when:{actor:'hatch-warren-car',at:p(629.4,141.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -353,8 +246,8 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:190,z:759,radius:18},{x:134,z:761,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(202.9,717.7)},frame:{yaw:0,pitch:22},state:'On Hatch Warren Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(169.3,741.8)},frame:{yaw:-45,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(196.9,771.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(170.0,742.1)},frame:{yaw:-65,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(191.8,744.8)},when:{actor:'woods-lane-ring-car',at:p(194.5,775.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -400,6 +293,113 @@ export const BASINGSTOKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look right again, then go: the black car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'brighton-way-pull-up',
+      turn:'left',
+      title:'Pulling up on the left',
+      where:'Brighton Way, on the straight',
+      instruction:'Pull up on the left at a convenient place, please.',
+      instructAt:p(9.0,654.3),
+      starts:[{actor:'cyclist',at:p(9.0,654.3),delay:0}],
+      endAt:p(-64.8,586.9),
+      selfCancel:false,
+      quiet:[{x:-52,z:599,radius:40}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-46.4,603.8)},frame:{yaw:-15,pitch:28},state:'On Brighton Way.'},
+        stopped:{pause:{kind:'stop',at:p(-64.8,586.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','signal-left','signal-right','stop-at-junction','stop-past-junction'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal to pull in',
+              message:'Signal left before you pull in, so anyone behind knows you are stopping.'}},
+            {kind:'required',id:'place',anyOf:['stop-past-junction'],fault:{level:'serious',heading:'Normal stops',title:'No safe place chosen',
+              message:'Choose where to stop before you pull in: on the straight, well clear of the junctions.'}},
+            {kind:'distractor',id:'at-junction',action:'stop-at-junction',fault:{level:'serious',heading:'Normal stops',title:'Stopped at a junction',
+              message:'Never stop within 10 metres of a junction: drivers turning in and out of the side road could not see past you.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'A right signal says you are turning right: to pull in on the left, signal left.'}}
+          ],
+          accepted:[['mirror-interior','mirror-left','stop-past-junction','signal-left'],['stop-past-junction','mirror-interior','mirror-left','signal-left']],
+          next:{then:'stopped'},
+          explain:'Choose a place on the straight, clear of the junctions; mirrors, then signal left.'
+        },
+        {
+          id:'stopped',safe:'approach',
+          buttons:['handbrake','neutral','signal-off','hazards','horn'],
+          rules:[
+            {kind:'required',id:'handbrake',anyOf:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Handbrake not on',
+              message:'Put the handbrake on when you stop: the car must not roll.'}},
+            {kind:'required',id:'neutral',anyOf:['neutral'],fault:{level:'minor',heading:'Control - gears',title:'Left in gear',
+              message:'Select neutral once the handbrake is on.'}},
+            {kind:'required',id:'cancel',anyOf:['signal-off'],fault:{level:'minor',heading:'Signals - correctly',title:'Signal left on',
+              message:'Cancel the signal once you have stopped: left on, others may wait, thinking you are about to turn.'}},
+            {kind:'before',id:'handbrake-first',action:'neutral',needs:['handbrake'],fault:{level:'minor',heading:'Control - parking brake',title:'Neutral before the handbrake',
+              message:'Handbrake first, then neutral: in that order the car cannot roll.'}},
+            {kind:'distractor',id:'hazards',action:'hazards',fault:{level:'feedback',heading:'Signals - correctly',title:'Hazard lights not needed',
+              message:'Hazard lights are for warning of a hazard or an obstruction, not for a normal stop at the kerb.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:HORN}
+          ],
+          accepted:[['handbrake','neutral','signal-off'],['handbrake','signal-off','neutral'],['signal-off','handbrake','neutral']],
+          next:{then:'done'},
+          explain:'Handbrake on, neutral, and cancel the signal.'
+        }
+      ]
+    },
+    {
+      id:'brighton-way-move-off',
+      turn:'right',
+      title:'Moving off',
+      where:'Brighton Way, from the kerb',
+      instruction:'Move off when you\'re ready, please.',
+      instructAt:p(-64.8,586.9),
+      starts:[{actor:'cyclist',at:p(9.0,654.3),delay:0}],
+      endAt:p(-90.6,563.2),
+      quiet:[{x:-52,z:599,radius:46}],
+      place:{
+        check:{pause:{kind:'stop',at:p(-64.8,586.9)},when:{actor:'cyclist',at:p(-51.0,598.4)},frame:{yaw:-155,pitch:21},
+          state:'Stopped at the kerb, handbrake on.'},
+        clear:{pause:{kind:'stop',at:p(-64.8,586.9)},when:{actor:'cyclist',at:p(-88.2,565.0)},frame:{yaw:-170,pitch:26},
+          state:'Still at the kerb.'}
+      },
+      stages:[
+        {
+          id:'check',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','signal-left','give-way','go'],
+          neutral:['signal-right'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['mirror-right','blind-spot-right'],any:true,fault:{level:'minor',heading:'Move off - safety',title:'Waited without looking',
+              message:'Waiting was right, but check the mirror and blind spot first so you know what you are waiting for.'}},
+            {kind:'unsafe',id:'pulled-into-cyclist',action:'go',fault:{level:'dangerous',heading:'Move off - safety',title:'Moved off into the cyclist',
+              message:'The cyclist was just behind you, coming past. Let them go by before you move off. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for the wrong way',
+              message:'You are moving off to the right, away from the kerb: a left signal misleads the cyclist behind.'}}
+          ],
+          accepted:[['mirror-interior','mirror-right','give-way'],['mirror-right','blind-spot-right','give-way'],['mirror-interior','mirror-right','blind-spot-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Mirror and blind spot, then wait: the cyclist was coming past.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-right','blind-spot-right','signal-right','give-way','go'],
+          neutral:['mirror-interior','signal-right'],
+          rules:[
+            {kind:'required',id:'fresh-blind-spot',anyOf:['blind-spot-right'],when:'go',fault:{level:'serious',heading:'Move off - safety',title:'No blind spot check before moving off',
+              message:'Look over your right shoulder just before you move off: another cyclist or a motorcyclist can be there, out of the mirror\'s view.'}},
+            {kind:'before',id:'mirror-first',action:'go',needs:['mirror-right'],fault:{level:'minor',heading:'Move off - safety',title:'No right mirror',
+              message:'Check the right mirror as well as your blind spot before moving off.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe chance to move off',
+              message:'The cyclist had gone by and nothing else was coming: this was the time to move off.'}}
+          ],
+          accepted:[['mirror-right','blind-spot-right','go'],['mirror-interior','mirror-right','blind-spot-right','go'],['mirror-right','blind-spot-right','signal-right','go']],
+          next:{go:'done'},
+          explain:'Right mirror and blind spot again, then move off: the cyclist had gone by.'
         }
       ]
     },
