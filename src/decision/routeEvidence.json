@@ -1768,5 +1768,14 @@
    "agar-right",
    "dudnance-roundabout"
   ]
+ },
+ "newton-abbot-1": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "torquay-lights",
+   "chapel-right",
+   "brunel-mini"
+  ]
  }
 }
