@@ -6,3 +6,4 @@ aylesbury-1
 bedford-1
 clacton-on-sea-2
 huddersfield-1
+bodmin-1

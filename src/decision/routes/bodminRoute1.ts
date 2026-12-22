@@ -62,7 +62,9 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // the pavement there), pulled in to the kerb on St Nicholas Street, past St. Petroc's Close, and kept left of the
   // bollards on the splitter islands into the Launceston Road and Gilbert Road roundabouts on Priory Road.
   shifts:[{from:p(-237.2,92),to:p(-244.6,72.2),left:-1.3},{from:p(-857.9,-515.3),to:p(-865.4,-554.6),left:.6},
-    {from:p(-409.2,-580.4),to:p(-393.4,-574.2),left:.6},{from:p(-277.5,-510.4),to:p(-258,-506.1),left:1}],
+    {from:p(-409.2,-580.4),to:p(-393.4,-574.2),left:.6},{from:p(-277.5,-510.4),to:p(-258,-506.1),left:1},
+    // (Off the Turf Street mini-roundabout on to Priory Road, in its lane clear of the island at its mouth.)
+    {from:p(-368.9,-556.9),to:p(-356.8,-545.7),left:.6}],
   actors:[
     {id:'leave-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(LEAVE_CAR)},
     {id:'omaha-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(OMAHA_CAR)},
