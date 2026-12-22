@@ -1774,5 +1774,15 @@
    "green-man-lights",
    "high-street-lights"
   ]
+ },
+ "banbury-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "broughton-pedestrian",
+   "broughton-roundabout",
+   "fairway-roundabout",
+   "woodgreen-roundabout"
+  ]
  }
 }
