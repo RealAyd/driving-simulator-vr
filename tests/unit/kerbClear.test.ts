@@ -29,10 +29,12 @@ function inWay(kerb:readonly KerbFootprint[],line:readonly P[],room:number):Kerb
 async function standing(route:DecisionRoute):Promise<{taken:P[];of:number}>{
   const {place,kerb,furniture}=await loadScene(route,false);
   let left=kerb;const taken:P[]=[];
+  const h=route.start.headingDeg*Math.PI/180,start=[-2.3,2.3].map(d=>({x:route.start.x+Math.sin(h)*d,z:route.start.z-Math.cos(h)*d}));
   // (Planned again without those taken away: the way passes parked cars wide, so it changes a little.)
   for(let n=0;n<8;n++){
     const path=decisionPath(place,route,[...left,...furniture])!;
-    const gone=new Set([...inWay(left,path,LEARNER),...route.actors.flatMap(a=>inWay(left,a.path,a.kind==='pedestrian'?.4:USER))]);
+    // (And the start itself: the way is planned round a car parked on it, but the learner's car is put down there.)
+    const gone=new Set([...inWay(left,path,LEARNER),...inWay(left,start,LEARNER),...route.actors.flatMap(a=>inWay(left,a.path,a.kind==='pedestrian'?.4:USER))]);
     if(!gone.size)break;
     taken.push(...[...gone].map(k=>({x:k.x,z:k.z})));left=left.filter(k=>!gone.has(k));
   }
