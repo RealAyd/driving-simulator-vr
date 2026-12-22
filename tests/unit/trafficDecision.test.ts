@@ -248,6 +248,19 @@ describe('the learner car boxed in by several background cars',()=>{
     expect(waiting(8,0)).toBe(false);
   },120_000);
 
+  it('traffic stood a while against a scenario road user turns off, whichever way it is kept from it',async()=>{
+    const r=route('salisbury-1'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!,who=r.actors[0]!.id;
+    for(const [why,goes] of [[`kept off ${who}`,true],[`crossing ${who}`,true],['kept off learner',false],['lights',false]] as const){
+      const retired:string[]=[];
+      const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({...at,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},
+        traffic:()=>[{id:'stood',x:at.x+80,z:at.z+80,heading:0,speed:0,why}],retire:id=>{retired.push(id)}});
+      const p=runner.assist.pointAt(20),q=runner.assist.pointAt(21),at={x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,-(q.z-p.z))};
+      runner.begin();runner.assist.placedAt(20);
+      for(let i=0;i<10*60;i++){runner.controls();runner.update()}
+      expect(retired,why).toEqual(goes?['stood']:[]);
+    }
+  },120_000);
+
   it('puts no road user down on a background car at its point',async()=>{
     const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
     let cars=[{id:'a',x:10,z:.2,heading:Math.PI/2,speed:1.8}];

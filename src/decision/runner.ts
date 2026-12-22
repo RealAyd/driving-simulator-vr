@@ -630,9 +630,10 @@ export class DecisionRunner{
     }
     // A background road user stood a while blocked by, face to face with, or waiting to cross one of the route's own
     // (each waiting for the other, as on a narrow road or across a junction): it turns off, so the moment depicted still
-    // comes.
+    // comes. (Or kept off its body: stood so 20 s in the mini-roundabout, in the picture as the moment came: Salisbury 1,
+    // Bishopdown Road.)
     for(const q of this.scene.traffic?.()??[]){
-      const m=q.why?.match(/^(?:blocked by|facing|crossing) (\S+)/);
+      const m=q.why?.match(/^(?:blocked by|facing|crossing|kept off) (\S+)/);
       if(m&&this.route.actors.some(a=>a.id===m[1])&&(this.standing.get(q.id)??0)>ACTOR_KNOT){this.scene.retire?.(q.id);this.standing.set(q.id,0)}
     }
     // And the other way about: one of the route's own stood a while behind a background road user standing just ahead
@@ -795,7 +796,7 @@ export class DecisionRunner{
    * a car queued behind the brown car standing in Mascalls Lane as the Brook Street lights turn green). */
   private trafficAhead(c:ChallengeDef):boolean{
     const car=this.scene.car(),fx=Math.sin(car.heading),fz=-Math.cos(car.heading);
-    const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
+    const forActor=(why:string|undefined)=>{const who=why?.match(/^(?:behind|crossing|blocked by|facing|waiting for|kept off) (\S+)/)?.[1];return !!who&&this.route.actors.some(a=>a.id===who)};
     return (this.scene.traffic?.()??[]).some(q=>(q.x-car.x)*fx+(q.z-car.z)*fz>3&&!(q.speed<.3&&forActor(q.why))&&c.quiet.some(z=>Math.hypot(q.x-z.x,q.z-z.z)<z.radius));
   }
   private clearing=0;
