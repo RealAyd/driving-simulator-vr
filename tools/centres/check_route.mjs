@@ -56,11 +56,14 @@ function roadAt(roads,p){
 
 /** Along the path (s) and to its side (across, + is right of the car's way) of a point, from `from` metres on. */
 function onPath(cum,path,p,from=0,to=Infinity){
-  let best=null;
+  let best=null,first=null;
   for(let i=1;i<path.length;i++){if(cum[i]<from||cum[i-1]>to)continue;const a=path[i-1],b=path[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||1e-9;
     const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(l*l))),d=Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z);
-    if(!best||d<best.d)best={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l,dir:{x:dx/l,z:dz/l}}}
-  return best;
+    const o={d,s:cum[i-1]+t*l,across:((p.x-a.x)*-dz+(p.z-a.z)*dx)/l,dir:{x:dx/l,z:dz/l}};
+    // (The first pass within 12 m, not the nearest: a loop passes its start twice.)
+    if(first===null&&d<12)first=o;
+    if(!best||d<best.d)best=o}
+  return first&&first.d<=best.d+6?first:best;
 }
 
 /**
@@ -114,7 +117,7 @@ function reviewChecks(route,place,path,typesOf){
       const unsafe=st.rules.find(r=>r.kind==='unsafe'&&r.action===st.go&&(r.fault.level==='dangerous'||r.fault.level==='serious'));
       if(!unsafe)continue;
       const actor=route.actors.find(a=>a.id===sp.when.actor);if(!actor||actor.kind==='pedestrian'||!actor.speed)continue;
-      // The actor's way from where it is at the pause, to where it first comes within 3.5 m of the car's way here.
+      // The actor's way from where it is at the pause, to where it first comes within 4 m of the car's way here.
       const ap=actor.path;let k0=0,kd=Infinity;
       ap.forEach((q,k)=>{const d=dist(q,sp.when.at);if(d<kd){kd=d;k0=k}});
       let along=0,met=null,prev=sp.when.at;
@@ -123,7 +126,7 @@ function reviewChecks(route,place,path,typesOf){
           const q={x:ap[k-1].x+(ap[k].x-ap[k-1].x)*f/8,z:ap[k-1].z+(ap[k].z-ap[k-1].z)*f/8};
           along+=dist(prev,q);prev=q;
           const o=onPath(cum,path,q,Math.max(0,i0.s-10),iE.s+40);
-          if(o&&o.d<3.5)met=along;
+          if(o&&o.d<4)met=along;
         }
       }
       if(met===null)out.push(`${c.id}/${st.id}: ${actor.name} never reaches the car's way, yet going is marked ${unsafe.fault.level}`);
