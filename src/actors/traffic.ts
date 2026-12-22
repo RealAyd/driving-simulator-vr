@@ -144,6 +144,9 @@ const OTHER_STANDING=12;
  * users. Checked at each of these in turn, so one already inside the outer is still kept from coming nearer.
  */
 const KEEP_OFF={learner:[.3,.18,.08],other:[.15,.06],
+  /** From the learner's car on a decision test's streets: at an angle, corner to side, 0.3 m of this leaves 0.23 m (a cycle
+   * settling back to its lane at a line, the learner's car stood askew beside it: Clacton 2, Anchor Road). */
+  careful:[.4,.3,.18,.08],
   /** From the way a scenario's road user is about to go: it keeps to its path and gives way to no one but the learner,
    * so a car standing a hand's width off that path, or pulling into it just ahead, was run into (Isleworth's bus at
    * Worton Road, Chesterfield, Brentwood, Enfield). */
@@ -981,7 +984,7 @@ export class Traffic implements SimModule{
         // a standstill, the two nose to nose for good: Paisley 1, Hillhead Drive; Durham 2, St John's Road.)
         const edgingBy=Math.cos(learner.pose.heading-car.pose.heading)<-.8;
         // (Level with it, its middle behind: driving on only takes it clear.)
-        const pastIt=edgingBy&&(learner.pose.position.x-pos.x)*fwd.x+(learner.pose.position.z-pos.z)*fwd.z<0;
+        const behindIt=(learner.pose.position.x-pos.x)*fwd.x+(learner.pose.position.z-pos.z)*fwd.z<0,pastIt=edgingBy&&behindIt;
         // (Waved on by it, no nearer than that either: with 0.15 m it went by 0.1 m off, the two askew: Avonmouth 2.)
         const pad=wavedOn?PAST_BY:learner.speed<.3?(edgingBy?pastIt?PAST_BY:CAREFUL_BY-.05:.7):.45;
         // (Along its own way, round a bend or a roundabout as it will go, not straight on from where it points now.)
@@ -990,7 +993,9 @@ export class Traffic implements SimModule{
           return {id:car.id,cx:q.x+q.dir.z*d.lat,cz:q.z-q.dir.x*d.lat,heading:headingFromDirection(q.dir),halfW:car.halfWidth+pad,halfD:car.halfLength+pad};
         };
         const them={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
-        for(const k of [.5,1.5,3])if(boxesOverlap(me(k),them)){if(k-.5<gap){gap=Math.max(0,k-.5);why='learner';leadSpeed=0;following=false}break}
+        // (On the move behind this car's middle: braking does not help, driving on does.)
+        const clearing=behindIt&&Math.abs(learner.speed)>=.3;
+        if(!clearing)for(const k of [.5,1.5,3])if(boxesOverlap(me(k),them)){if(k-.5<gap){gap=Math.max(0,k-.5);why='learner';leadSpeed=0;following=false}break}
       }
       // The learner's car turning across just ahead (learnerWay): stopped short of where its body is about to swing,
       // not beside it (a car coming up to a junction the learner turned left out of went on into the mouth, and the
@@ -1658,7 +1663,7 @@ export class Traffic implements SimModule{
   private bodiesNear(car:TrafficCar,learner:{pose:Pose},edging:boolean,reach:number){
     const pos=car.pose.position;
     const others=this.options.others?.()??[];
-    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(edging&&!this.options.careful?KEEP_OFF.learner.slice(-1):KEEP_OFF.learner) as readonly number[],way:false},
+    return [{id:'learner',pose:learner.pose,halfWidth:.9,halfLength:2.15,pads:(this.options.careful?KEEP_OFF.careful:edging?KEEP_OFF.learner.slice(-1):KEEP_OFF.learner) as readonly number[],way:false},
       ...others.map(o=>({id:o.id,pose:o.pose,halfWidth:o.halfWidth??(o.halfLength>1?.9:.3),halfLength:o.halfLength,pads:KEEP_OFF.other as readonly number[],way:false})),
       // (Not where its way runs this car's way: one ahead on it is followed by it, as it follows traffic, and held back
       // it would be run into from behind. Unless it is closer than the road user can stop for it (braking at 4 m/s²,
@@ -1700,7 +1705,9 @@ export class Traffic implements SimModule{
       const a=way[i-1]!,b=way[i]!,l=Math.hypot(b.x-a.x,b.z-a.z);
       if(l===0)continue;
       const dir=headingFromDirection({x:(b.x-a.x)/l,z:(b.z-a.z)/l});
-      for(let u=0;u<l&&s+u<=speed*SWING_AHEAD;u++)swing.push({id:'learner',cx:a.x+(b.x-a.x)*u/l,cz:a.z+(b.z-a.z)*u/l,heading:dir,halfW:.9,halfD:2.15});
+      // (Not beside its back half: driving on takes that clear, and stopped there, a bus pulling away left its tail where the
+      // learner's car was about to go, and the two touched: Leeds 1, Coldcotes Circus.)
+      for(let u=0;u<l&&s+u<=speed*SWING_AHEAD;u++)if((a.x+(b.x-a.x)*u/l-p.x)*Math.sin(car.pose.heading)-(a.z+(b.z-a.z)*u/l-p.z)*Math.cos(car.pose.heading)>0)swing.push({id:'learner',cx:a.x+(b.x-a.x)*u/l,cz:a.z+(b.z-a.z)*u/l,heading:dir,halfW:.9,halfD:2.15});
       s+=l;
     }
     for(let k=0;k<=SWING_REACH;k++){

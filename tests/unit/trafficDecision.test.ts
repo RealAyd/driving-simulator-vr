@@ -30,6 +30,14 @@ function oneCar(place:Location,road:string,dir:1|-1,at:Vec2,learner:{pose:Pose;s
   d.car.visible=true;d.car.speed=6;inside.place(d);
   return {t,d};
 }
+/** The car put just there along its road (oneCar puts it at the nearest of the road's points, up to 3 m off), `lat` to the side. */
+function exactly(t:Traffic,d:Placed,at:Vec2,lat:number){
+  const inside=t as unknown as {place(d:Placed):void};
+  const s0=d.s;
+  let best=Infinity,s=s0;
+  for(let k=s0-6;k<=s0+6;k+=.05){d.s=k;d.lat=lat;inside.place(d);const p=d.car.pose.position,o=Math.hypot(p.x-at.x,p.z-at.z);if(o<best){best=o;s=k}}
+  d.s=s;inside.place(d);
+}
 const pose=(x:number,z:number,deg:number):Pose=>({position:{x,y:0,z},heading:deg*Math.PI/180});
 const inCircles=(p:{x:number;z:number},c:Circle[])=>c.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<q.radius);
 const quiet=(id:string,challenge:string)=>[...route(id).challenges.find(c=>c.id===challenge)!.quiet];
@@ -331,6 +339,45 @@ describe('the learner car boxed in by several background cars',()=>{
     // (Still rolling, being braked behind traffic; then stopped.)
     for(const v of [3.2,0]){runner.heldBy='traffic traffic-6';runner.paceFor(c,st.id,at-1,v);expect(x.pace).toBe(0)}
     runner.heldBy='';runner.paceFor(c,st.id,at-1,6);expect(x.pace).not.toBe(0);
+  },120_000);
+
+  it('a bus pulling away does not stop with its tail where the learner car is about to go',async()=>{
+    // (As traced: the bus going off to the south-west, the learner's car behind its middle, turning left round its back.)
+    const {place}=await loadScene(route('leeds-old-fire-station-1')),way=[[-24,-151.7],[-23.7,-151.7],[-22.8,-151.8],[-21.5,-152.2],[-20,-153.2],[-18.5,-155],[-17.5,-158],[-17,-165]].map(([x,z])=>({x:x!,z:z!}));
+    const from=[[-23.7,-151.7,91,1.2],[-22.8,-151.8,79,2.4],[-21.5,-152.2,65,2.4]] as const,learner={pose:pose(-23.7,-151.7,91),speed:1.2};
+    let k=0;
+    const {t,d}=oneCar(place,'coldcotes-circus-23177819',-1,{x:-19.9,z:-149.5},learner,[],()=>[{x:learner.pose.position.x,z:learner.pose.position.z},...way.slice(k+2)]);
+    Object.assign(d.car,{halfLength:5.5,halfWidth:1.25});
+    exactly(t,d,{x:-19.9,z:-149.5},1.83);d.car.speed=2.3;
+    // (Let go by the learner's car, which had stood for it.)
+    Object.assign(d,{waved:5});
+    let slowest=Infinity;
+    for(let i=0;i<1/DT;i++){
+      const u=i*DT/.5;k=Math.min(1,Math.floor(u));
+      const a=from[k]!,b=from[k+1]!,v=Math.min(1,u-k),mix=(m:0|1|2|3)=>a[m]+(b[m]-a[m])*v;
+      learner.pose=pose(mix(0),mix(1),mix(2));learner.speed=mix(3);
+      t.fixedUpdate(DT);
+      if(i>5)slowest=Math.min(slowest,d.car.speed);
+    }
+    // (Slowing a moment while the learner's car is still level with its middle; never stopping, and on its way again.)
+    expect(slowest,d.why).toBeGreaterThan(1);
+    expect(d.car.speed,d.why).toBeGreaterThan(1.5);
+  },120_000);
+
+  it('a cycle at a line, settling back to its lane, keeps clear of the learner car stood askew beside it',async()=>{
+    const {place}=await loadScene(route('clacton-on-sea-2')),learner={pose:pose(-631.3,-40.2,137),speed:0};
+    const {t,d}=oneCar(place,'anchor-road-26656545',-1,{x:-629.3,z:-36.9},learner,[],()=>[]);
+    Object.assign(d.car,{kind:'cycle',halfLength:.95,halfWidth:.35});Object.assign(d.leg,{lane:1.6});
+    for(const askew of [125,137,150])for(const x of [-629,-629.7,-630.4]){
+      learner.pose=pose(-631.3,-40.2,askew);d.car.speed=0;d.car.visible=true;exactly(t,d,{x,z:-36.9},2.55);
+      let least=Infinity;
+      for(let i=0;i<4/DT&&d.car.visible;i++){
+        t.fixedUpdate(DT);
+        const p=d.car.pose;
+        least=Math.min(least,boxGap({x:-631.3,z:-40.2,heading:learner.pose.heading,halfWidth:.9,halfLength:2.15},{x:p.position.x,z:p.position.z,heading:p.heading,halfWidth:.35,halfLength:.95}));
+      }
+      expect(least,`${askew} degrees, from ${x}: ${d.why}`).toBeGreaterThan(.35);
+    }
   },120_000);
 
   it('puts no road user down on a background car at its point',async()=>{
