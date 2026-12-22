@@ -1764,5 +1764,15 @@
    "castle-roundabout",
    "adelaide-right"
   ]
+ },
+ "wanstead-london-1": {
+  "share": 0.75,
+  "known": 4,
+  "challenges": [
+   "yard-emerge",
+   "spratt-hall-right",
+   "green-man-lights",
+   "high-street-lights"
+  ]
  }
 }
