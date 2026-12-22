@@ -2,6 +2,7 @@ import {beforeAll,describe,expect,it} from 'vitest';
 import type {Location,Pose,Vec2} from '../../src/contracts';
 import {Traffic,type TrafficOptions} from '../../src/actors/traffic';
 import {DecisionRunner,JAM_AFTER} from '../../src/decision/runner';
+import {withPassedTraffic} from '../../src/decision/passing';
 import {decisionPath} from '../../src/decision/plan';
 import {DECISION_ROUTES} from '../../src/decision/routes';
 import {LEARNER_CAR} from '../../src/vehicle/kinematics';
@@ -79,6 +80,30 @@ describe('a junction kept clear for a challenge',()=>{
     expect(inside.leadsLearner(pose(188.5+3.65,310,180),learner)).toBe(false);
     expect(inside.leadsLearner(pose(188.5+8,310,0),learner)).toBe(false);
     expect(inside.leadsLearner(pose(188.5,345,0),learner)).toBe(false);
+  },120_000);
+
+  it('is not entered, to stand at red lights beside it, by a car in the lane beside the learner car',()=>{
+    const learner={pose:pose(0,0,0),speed:9},way=straight({x:0,z:0},{x:0,z:-120});
+    const {t}=oneCar(stafford,'broad-street-80542730',1,{x:236.9,z:344.3},learner,[],()=>way);
+    const inside=t as unknown as {options:{signals?:()=>unknown[]};besideAtLights(p:Pose,l:unknown):boolean};
+    const lights=(state:string)=>{inside.options.signals=()=>[{id:'s',lane:{x:-3.65,z:-50},heading:0,state},{id:'t',lane:{x:0,z:-50},heading:0,state}]};
+    lights('red');
+    expect(inside.besideAtLights(pose(-3.65,-10,0),learner)).toBe(true);
+    // (Ahead of it in its own lane: let through, the lights change for it first. Nor at green.)
+    expect(inside.besideAtLights(pose(0,-10,0),learner)).toBe(false);
+    lights('green');
+    expect(inside.besideAtLights(pose(-3.65,-10,0),learner)).toBe(false);
+  },120_000);
+
+  it('is left, by a car in it, by a way that does not set off towards the learner car',async()=>{
+    const {place}=await loadScene(route('enfield-innova-4')),circles=quiet('enfield-innova-4','ordnance-lights'),learner={pose:pose(1322.8,-947.4,80),speed:0};
+    const {t,d}=oneCar(place,'mollison-avenue-1257410645',1,{x:1354.4,z:-947.1},learner,circles,()=>straight({x:1322.8,z:-947.4},{x:1350,z:-952}));
+    const inside=t as unknown as {choose(leg:unknown,kind:string,learner:unknown,from:Pose):{points:Vec2[];road:{id:string}}|null};
+    for(let i=0;i<30;i++){
+      const to=inside.choose(d.leg,'car',learner,pose(1354.4,-947.1,185))!,[a,b]=to.points as [Vec2,Vec2];
+      const l=Math.hypot(b.x-a.x,b.z-a.z),r=Math.hypot(1322.8-a.x,-947.4-a.z);
+      expect(((b.x-a.x)*(1322.8-a.x)+(b.z-a.z)*(-947.4-a.z))/l/r,to.road.id).toBeLessThan(.5);
+    }
   },120_000);
 
   it('is not backed into by a car making room beside it',()=>{
@@ -259,6 +284,34 @@ describe('the learner car boxed in by several background cars',()=>{
       for(let i=0;i<10*60;i++){runner.controls();runner.update()}
       expect(retired,why).toEqual(goes?['stood']:[]);
     }
+  },120_000);
+
+  it('the learner car does not back, at an angle, on to the car beside it',async()=>{
+    const r=route('stafford-2'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!;
+    let cars=[{id:'a',x:2.2,z:3,heading:Math.PI,speed:0}];
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>cars}) as unknown as {closesBacking(c:{x:number;z:number;heading:number}):boolean};
+    // (Askew, its back swinging towards the one beside and behind it; straight, or drawing away from one ahead, it backs.)
+    expect(runner.closesBacking({x:0,z:0,heading:-.35})).toBe(true);
+    expect(runner.closesBacking({x:-1,z:0,heading:0})).toBe(false);
+    cars=[{id:'a',x:0,z:-4.7,heading:Math.PI,speed:0}];
+    expect(runner.closesBacking({x:0,z:0,heading:0})).toBe(false);
+  },120_000);
+
+  it('a road user at its point waits there while traffic holds the car just short of the moment',async()=>{
+    // (The route as the app drives it: traffic waited for closer in, the first moment on the move.)
+    const authored=route('salisbury-1'),{place,keepClear}=await loadScene(authored),path=decisionPath(place,authored,keepClear)!;
+    const r=withPassedTraffic(authored,()=>1,path),c=r.challenges.find(x=>x.id==='bishopdown-mini')!;
+    const st=c.stages.find(x=>c.place[x.id]?.pause.kind==='moving'&&c.place[x.id]?.when)!;
+    expect(st,'a moment on the move that waits for a road user').toBeTruthy();
+    const when=c.place[st.id]!.when!,def=r.actors.find(a=>a.id===when.actor)!,way=def.path.map(p=>({x:p.x,z:p.z}));
+    const x={pose:{position:way[0]!},started:true,travelled:0,path:way,pace:null as number|null,speed:0,setTiming:()=>{},reset:()=>{}};
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({x:0,z:0,heading:0,speed:0,steerAngle:0}),actor:id=>id===when.actor?x:undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},traffic:()=>[]}) as unknown as
+      {heldBy:string;s(p:Vec2):number;actorAt(id:string,p:Vec2):number;paceFor(c:unknown,stage:string,s:number,v:number):void};
+    const at=runner.s(c.place[st.id]!.pause.at);
+    x.travelled=runner.actorAt(when.actor,when.at)-.4;
+    // (Still rolling, being braked behind traffic; then stopped.)
+    for(const v of [3.2,0]){runner.heldBy='traffic traffic-6';runner.paceFor(c,st.id,at-1,v);expect(x.pace).toBe(0)}
+    runner.heldBy='';runner.paceFor(c,st.id,at-1,6);expect(x.pace).not.toBe(0);
   },120_000);
 
   it('puts no road user down on a background car at its point',async()=>{

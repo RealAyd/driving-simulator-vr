@@ -150,6 +150,8 @@ const RETIRE_AFTER=25;
 const RETIRE_NEXT=6;
 /** Still held by it this long (seconds), the car backs up this far (metres) to make room. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
+/** Backing, the car's body comes no nearer than this to traffic beside it (metres). */
+const BACK_CLEARANCE=.4;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
 const RETURN_CLEAR=90;
 /** The car's planned way given to background traffic (plannedWay): this far ahead (metres: as far as a car
@@ -372,7 +374,7 @@ export class DecisionRunner{
     // Backing up a few metres to make room (face to face with a road user at a junction): straight back, slowly, and
     // only while the way behind is clear.
     if(this.backTo!==null){
-      if(s>this.backTo&&!this.blockedBehind(s)&&this.phase==='drive'){this.heldBy='backing to make room';return {throttle:.25,brake:0,steer:0,reverse:true}}
+      if(s>this.backTo&&!this.blockedBehind(s)&&!this.closesBacking(car)&&this.phase==='drive'){this.heldBy='backing to make room';return {throttle:.25,brake:0,steer:0,reverse:true}}
       this.backTo=null;
     }
     const steer=this.assist.steer({position:{x:car.x,y:0,z:car.z},heading:car.heading,steerAngle:car.steerAngle},car.speed);
@@ -505,7 +507,11 @@ export class DecisionRunner{
     // the move they are paced, not held: let go a moment before the car is there, from standing they would not cover
     // the last of it in time, and the moment would come only once the car had reached the line.)
     const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'?HOLD_ON_FOOT:0;
-    if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
+    // (Nor, already as good as there, while the car, almost at its point on the move, is held by traffic: let go as the car
+    // set off, it was 13 m past its point when the car, stopped again a metre short, came to it: Salisbury 1, Bishopdown
+    // Road.)
+    const heldShort=left<=MARK_NEAR&&/^traffic /.test(this.heldBy);
+    if(left<hold&&(place.pause.kind==='stop'?!arrived:(d>3||heldShort)&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
     // (And with no time of arrival to pace it by, it comes up no faster than it can stop short of its point, slowing at
     // 1.5 m/s²: the car already at the line of a later challenge; or standing short of its line or point, held by
@@ -549,6 +555,16 @@ export class DecisionRunner{
   private waved=false;
   /** Backing up to here (path metres) to make room, or null. */
   private backTo:number|null=null;
+
+  /** Whether backing a little further, straight back as it stands, would bring the car's body nearer to traffic beside it than
+   * BACK_CLEARANCE: backed at an angle towards the one it was making room for, it came within 0.24 m (Avonmouth 2). */
+  private closesBacking(car:{x:number;z:number;heading:number}):boolean{
+    const at=(back:number)=>({x:car.x-Math.sin(car.heading)*back,z:car.z+Math.cos(car.heading)*back,heading:car.heading,halfWidth:HALF_WIDTH,halfLength:HALF_LENGTH});
+    return (this.scene.traffic?.()??[]).some(q=>{
+      const o={x:q.x,z:q.z,heading:q.heading,halfWidth:q.halfWidth??.9,halfLength:q.halfLength??2.2},then=boxGap(at(.5),o);
+      return then<BACK_CLEARANCE&&then<boxGap(at(0),o)-1e-3;
+    });
+  }
 
   /** Anything just behind the car (the way it would back): a road user, background traffic. */
   private blockedBehind(s:number):boolean{

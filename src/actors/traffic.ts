@@ -120,6 +120,8 @@ const DUE_AHEAD=45,DUE_NEAR=4.5,DUE_TURN=1.5;
  * about 3.65 m: at 3.5 a bus beside the car was let in one moment and held back the next, and crept in: Aberdeen South 2,
  * the Charleston Road North lights). */
 const LEAD_NEAR=4.5;
+/** In the lane beside it, not its own: this far to the side or more; lights looked for this far ahead of it. */
+const LANE_BESIDE=2,LIGHTS_LOOK=70;
 /** The car is through and gone this long (seconds) after it is due there. */
 const DUE_GONE=2;
 /** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side: the car
@@ -332,24 +334,38 @@ export class Traffic implements SimModule{
    * Where the learner's way is known (learnerWay): on that way, going along it. By the headings of the two alone, a car
    * on another road pointing the same way as the learner's for a moment, a hundred metres off, was let into the
    * junction and stood there, facing the learner, as the challenge paused: Stafford 2, the Broad Eye roundabout. */
-  private leadsLearner(pose:Pose,learner:{pose:Pose}):boolean{
+  private leadsLearner(pose:Pose,learner:{pose:Pose}):boolean{return this.leadsBy(pose,learner)<LEAD_NEAR}
+  /** How far to the side of the learner's way a car going along it ahead of the learner is (Infinity: not leading it). */
+  private leadsBy(pose:Pose,learner:{pose:Pose}):number{
     const way=this.options.learnerWay?.()??[];
     if(way.length>1){
       const {x,z}=pose.position,fx=Math.sin(pose.heading),fz=-Math.cos(pose.heading);
-      return way.some((q,i)=>{
-        const p=way[i-1];
-        if(!p)return false;
-        const dx=q.x-p.x,dz=q.z-p.z,l2=dx*dx+dz*dz;
-        if(l2===0||(dx*fx+dz*fz)/Math.sqrt(l2)<.7)return false;
+      let by=Infinity;
+      for(let i=1;i<way.length;i++){
+        const p=way[i-1]!,q=way[i]!,dx=q.x-p.x,dz=q.z-p.z,l2=dx*dx+dz*dz;
+        if(l2===0||(dx*fx+dz*fz)/Math.sqrt(l2)<.7)continue;
         const t=((x-p.x)*dx+(z-p.z)*dz)/l2;
         // (Beside or ahead of the learner, not behind it.)
-        if(i===1&&t<0)return false;
+        if(i===1&&t<0)continue;
         const u=Math.max(0,Math.min(1,t));
-        return Math.hypot(p.x+dx*u-x,p.z+dz*u-z)<LEAD_NEAR;
-      });
+        by=Math.min(by,Math.hypot(p.x+dx*u-x,p.z+dz*u-z));
+      }
+      return by;
     }
     const lp=learner.pose.position,dx=pose.position.x-lp.x,dz=pose.position.z-lp.z;
-    return Math.cos(pose.heading-learner.pose.heading)>.7&&dx*Math.sin(learner.pose.heading)-dz*Math.cos(learner.pose.heading)>0&&Math.hypot(dx,dz)<150;
+    return Math.cos(pose.heading-learner.pose.heading)>.7&&dx*Math.sin(learner.pose.heading)-dz*Math.cos(learner.pose.heading)>0&&Math.hypot(dx,dz)<150?0:Infinity;
+  }
+  /** Going the learner's way in the lane beside its own, with lights ahead (within LIGHTS_LOOK metres) that are not green: it
+   * would stand at the line beside the learner, in the picture, so it leads it through nothing (Aberdeen South 2, the
+   * Charleston Road North lights: a bus). In the learner's own lane, the lights let it through first. */
+  private besideAtLights(pose:Pose,learner:{pose:Pose}):boolean{
+    if(!this.options.learnerWay||this.leadsBy(pose,learner)<LANE_BESIDE)return false;
+    const p=pose.position,fx=Math.sin(pose.heading),fz=-Math.cos(pose.heading);
+    return (this.options.signals?.()??[]).some(st=>{
+      if(st.state==='green'||Math.cos(st.heading-pose.heading)<.8)return false;
+      const dx=st.lane.x-p.x,dz=st.lane.z-p.z,along=dx*fx+dz*fz;
+      return along>0&&along<LIGHTS_LOOK&&Math.abs(dx*fz-dz*fx)<4;
+    });
   }
   /** Whether a point is in a circle kept clear now (or within `margin` metres of one). */
   private inQuiet(p:Vec2,margin=0):boolean{
@@ -570,14 +586,20 @@ export class Traffic implements SimModule{
     // where it can, out of it the way it came in. Turning there, it waited in the junction (across the oncoming lane,
     // or round a mini-roundabout for the scenario's own road user going round it) just as the learner came to the
     // moment, in the picture (Morden 2 at Churston Drive and the Cannon Hill Lane lights, Salisbury 1 at Bishopdown).
-    if(from&&this.options.keepClear&&this.inQuiet(end)&&this.leadsLearner(from,learner)){
+    // (And one in there already, however it came: it goes on out of it. Choosing freely once in, a car that had led the
+    // learner on to a junction of two carriageways turned right twice inside it and came back towards the learner:
+    // Enfield 4, the Ordnance Road lights.)
+    if(from&&this.options.keepClear&&this.inQuiet(end)&&(this.leadsLearner(from,learner)||!!this.options.learnerWay&&this.inQuiet(from.position))){
       const dir=endDir(leg),node=leg.endNode>=0?this.nodes[leg.endNode]!:null,ring=leg.endNode>=0&&!!this.ringAt(leg.endNode);
       // (Round a roundabout, big or mini, any way out that goes on will do, even one closed to others, near the junction
       // kept clear: out by it, it is going away. Kept off those, it went 81 m round Durham's Cock roundabout, past an exit
       // 25 m round, and turned right round Colchester's Abbots mini-roundabout, stopping in it, with a way straight on.)
-      const ways=node?.junction&&best.length?best:pick;
+      // (Not a way that sets off towards the learner, with another.)
+      const lp=learner.pose.position,l=Math.hypot(lp.x-end.x,lp.z-end.z)||1;
+      const towards=(o:typeof pick[number])=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return ((lp.x-end.x)*t.x+(lp.z-end.z)*t.z)*o.dir/l>.5};
+      const all=node?.junction&&best.length?best:pick,off=all.filter(o=>!towards(o)),ways=off.length?off:all;
       const ahead=ways.filter(o=>{const t=pointAtAlong(o.road,o.at??(o.dir>0?0:roadLength(o.road))).direction;return Math.abs(turnBetween(dir,{x:t.x*o.dir,z:t.z*o.dir}))<SIGNAL_TURN});
-      if(ahead.length)pick=ahead;
+      pick=ahead.length?ahead:off.length?off:pick;
       // (Round a bigger roundabout, out by the exit it comes to soonest, as round a mini one with no way straight on: with a
       // long way round, it was still going round, coming towards the learner, as the learner stopped at the line:
       // Chertsey 2, the Staines roundabout; Hull 1, Ferry Lane; Durham 2, the Cock roundabout.)
@@ -900,7 +922,7 @@ export class Traffic implements SimModule{
       // A junction kept clear just ahead (one this car is not already in): it waits short of it until it is released,
       // unless it is going the learner's way ahead of it (it leads the learner through, so is no part of the picture).
       if(this.options.keepClear&&!this.inQuiet(pos)){
-        const toQuiet=this.leadsLearner(car.pose,learner)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
+        const toQuiet=this.leadsLearner(car.pose,learner)&&!this.besideAtLights(car.pose,learner)?Infinity:this.toQuiet(d,QUIET_LOOKAHEAD);
         if(toQuiet<QUIET_LOOKAHEAD){
           const room=toQuiet-car.halfLength-1;
           if(room<gap){gap=Math.max(0,room);why='junction kept clear';leadSpeed=0;following=false}
