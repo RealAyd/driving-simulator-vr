@@ -28,6 +28,16 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
 9. `tools/centres/draft/finish.sh <slug> <build-dir>`
    Route map PNG, the route's entry merged into `src/decision/routeEvidence.json`, and the ROUTES.md table (`table.py`). Expects `spec.json` and `spec.out.json` in the build dir.
 
+Checks to make on every route (each found faults in routes that had passed 6 of 6):
+
+- `omap.py <osm> <lat> <lon> <half> <out.png> '<Road A>,<Road B>' [cx cz]`: the map with the traced roads in red, to choose a loop before building a scene.
+- `loops.mjs <plan.json> [variant] [-v]`: several loops at once (`{scene, start, traced:[names], variants:{name:[[x,z],...]}, shifts}`): length, share on traced roads, detours, bollards touched.
+- `room.mjs <spec.json> <s0> <s1> [step]`: how far the line can move left or right before a kerb or bollard. Tells you the shift to use.
+- `straight.mjs <spec.json> <s0> <s1>`: heading, room to the left kerb, parked cars, bus stops and side roads along a stretch. For pull-ups: straight, 10 m clear of every mouth, off bus stops, within 45 cm of the kerb (`kerb` in the spec).
+- `cross.mjs <route-id>...`: the real crossing point of each road user, the gap at the pause (under 4 s) and that clear comes after it has gone.
+
+`traffic` for `drive.mjs` is 30, not 1. Count service exits on the map at a roundabout: with any, leave `exit` out and the examiner says "turn right, please".
+
 Others: `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.json` from a short spec (see its docstring); `sentences.mjs <route-id>...` lists instructions no other route says and whether a voice clip exists; `govuk.py <postcode>` prints the centres gov.uk lists; `lib.mjs` is shared helpers.
 
 ## The spec for gen.mjs

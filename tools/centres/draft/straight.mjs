@@ -1,0 +1,7 @@
+// node straight.mjs <spec> s0 s1 : heading, distance to left kerb, parked cars and stops near, every 10 m
+import fs from 'node:fs';import {engine,cumOf,at,project,hdg} from './lib.mjs';const sp=JSON.parse(fs.readFileSync(process.argv[2]));const [a,b]=process.argv.slice(3).map(Number);
+const E=await engine();const {surfaceAt}=await E.L('/src/world/roadGeometry.ts');const {place,keepClear,kerb}=await E.loadScene({id:'x',scene:sp.scene,start:sp.start,through:[],actors:[],challenges:[]});
+const p=E.decisionPath(place,{id:'x',scene:sp.scene,start:sp.start,through:sp.through.map(([x,z])=>({x,z})),actors:[],challenges:[],shifts:[]},keepClear),c=cumOf(p);
+for(let s=a;s<=b;s+=10){const q=at(p,c,s);let k=0;while(k<6&&surfaceAt(place,q.x+q.dz*k,q.z-q.dx*k)?.kind==='carriageway')k+=.05;console.log(s,`(${q.x.toFixed(0)},${q.z.toFixed(0)}) hdg ${Math.round(hdg(q.dx,q.dz))} left kerb ${k.toFixed(1)}`)}
+console.log('parked L',kerb.map(k=>project(p,c,k,a-20,b+20)).filter(o=>o.d<7&&o.across<0).map(o=>Math.round(o.s)).sort((x,y)=>x-y).join(' '),'| R',kerb.map(k=>project(p,c,k,a-20,b+20)).filter(o=>o.d<11&&o.across>=0).map(o=>Math.round(o.s)).sort((x,y)=>x-y).join(' '));
+console.log('bus',place.furniture.filter(f=>f.kind==='bus-stop').map(f=>project(p,c,f.position,a-40,b+40)).filter(o=>o.d<12).map(o=>Math.round(o.s)).join(' '),'| roads',place.roads.flatMap(r=>[r.centreline[0],r.centreline.at(-1)].map(e=>[r.name,project(p,c,e,a-30,b+30)])).filter(([n,o])=>o.d<8&&o.s>a-29&&o.s<b+29).map(([n,o])=>n+'@'+Math.round(o.s)).join(' '));process.exit(0)
