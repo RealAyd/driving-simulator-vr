@@ -111,21 +111,10 @@ export const GALASHIELS_ROUTE_1:DecisionRoute={
     "z": 89
    },
    "to": {
-    "x": 141.4,
-    "z": 87.3
+    "x": 137.5,
+    "z": 86.6
    },
-   "left": -0.8
-  },
-  {
-   "from": {
-    "x": -204.9,
-    "z": 125.3
-   },
-   "to": {
-    "x": -196.5,
-    "z": 120.8
-   },
-   "left": 0.3
+   "left": -1.2
   },
   {
    "from": {
