@@ -183,7 +183,7 @@ Found and fixed on that setup, each with a rule test that fails without it:
 - Traffic drove on into a challenge once the wider circle of the car's next junction came round it (aberdeen-north-1 p4).
 - A road user stood for good behind the back end of a bus (grantham-somerby-4 p14, the drive never finished).
 
-Of the last three, tottenham-1 p4 and aberdeen-north-1 p4 now pass (1a492b0b); grantham-somerby-4 p14 is still running.
+The last three pass too (1a492b0b), and hendon-london-2 p4 again on that code.
 
 Not new:
 
