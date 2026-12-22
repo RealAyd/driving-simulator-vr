@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-47 routes, 750 rows (one per challenge stage): **OK 646, Minor 77, Wrong 27**. Read-only: no route, scene or engine code was changed.
-47 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 30 are particular to a route.
+48 routes, 766 rows (one per challenge stage): **OK 659, Minor 78, Wrong 29**. Read-only: no route, scene or engine code was changed.
+48 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 30 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -77,7 +77,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-92-99` | blyth-1 | no | 14 | 1 | 1 |
 | `claude/build-rows-92-99` | oxford-cowley-1 | no | 14 | 1 | 1 |
 | `claude/build-rows-84-91` | airdrie-1 | yes | 12 | 4 | 0 |
-| **Total** | 47 routes | | 646 | 77 | 27 |
+| `claude/build-rows-84-91` | cheltenham-1 | yes | 13 | 1 | 2 |
+| **Total** | 48 routes | | 659 | 78 | 29 |
 
 ## Every Wrong item
 
@@ -108,6 +109,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **stoke-on-trent-cobridge-1**, elder-pull-up/approach (src/decision/routes/stokeOnTrentCobridgeRoute1.ts:59): Stops 11.4 m past the middle of Elm Street (right), 6 m from its mouth to the back of the car: inside HC 243's 10 m.
 - **blyth-1**, union-left/approach (src/decision/routes/blythRoute1.ts:403): The black car is not a conflict: its path turns off Union Street into Princess Louise Road, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Union Street.
 - **oxford-cowley-1**, slade-mini/approach (src/decision/routes/oxfordCowleyRoute1.ts:124): The blue car is not a conflict: it comes from Horspath Driftway and leaves by Hollow Way behind the learner, so it never crosses in front (nearest about 3 m). Going is marked dangerous. It should go round past the learner.
+- **cheltenham-1**, hewlett-right/clear (src/decision/routes/cheltenhamRoute1.ts:357): The right answer is go, "the grey car had gone by", but it is still 14 m away on the right: its path stops 11 m short of the junction, so it never passes and vanishes in view. Run its path on along Hewlett Road past the learner.
+- **cheltenham-1**, all-saints-left/approach (src/decision/routes/cheltenhamRoute1.ts:469): Two things. "At the end of the road, turn left" is said 13 m before the end of Victoria Place, where the car turns right; the left is at the next junction. And the black car turns off into All Saints Villas Road opposite, so it never comes along "the lane you were joining".
 
 ## Evidence share
 
@@ -127,6 +130,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - livingston-1: 83% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - stirling-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - wrexham-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- cheltenham-1: 52% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 
 ## Every other Minor item
 
