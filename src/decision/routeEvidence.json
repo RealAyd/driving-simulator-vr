@@ -1791,5 +1791,16 @@
    "marshgate-mini",
    "ditchfield-road-lights"
   ]
+ },
+ "telford-1": {
+  "share": 0.97,
+  "known": 5,
+  "challenges": [
+   "hortonwood-30-left",
+   "crow-brook-roundabout",
+   "trench-lock-lights",
+   "hadley-park-roundabout",
+   "orchard-farm-roundabout"
+  ]
  }
 }
