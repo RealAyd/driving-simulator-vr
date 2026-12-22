@@ -1,0 +1,174 @@
+
+aberdeen-south-cove-1 (Aberdeen South (Cove): Wellington Road, Cove Road and Charleston): 3.3 km
+  On confirmed or likely roads: 53%
+  Roads: Cove Road 1268 m, Charleston Drive 839 m, Charlestown Circle 409 m, Wellington Road 327 m, Charleston Road 195 m, Gateway Drive 136 m, tertiary-1334375412 36 m, tertiary-1334375415 32 m
+  1. wellington-roundabout        roundabout                 0 m  at Wellington Road roundabout at Gateway Drive
+  2. cove-road-turn               right-turn               329 m (+329)  at Wellington Road / Cove Road junction
+  3. cove-road-pull-up            pull-up                  667 m (+338)
+  4. cove-road-move-off           move-off                 810 m (+143)
+  5. charlestown-emerge           emerging-right          1529 m (+718)
+  6. charleston-drive-turn        right-turn              2132 m (+604)
+  7. charleston-drive-emerge      emerging-right          2800 m (+667)
+  8. wellington-emerge            emerging-left           3133 m (+333)  at Wellington Road / Cove Road junction
+  At known junctions: 3 of 8
+  Mix: not on this route: lights, mini-roundabout, crossing (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+aberdeen-south-cove-2 (Aberdeen South (Cove): the A956 and Charleston Road): 4.4 km
+  On confirmed or likely roads: 68%
+  Roads: Wellington Road 2016 m, Cove Road 830 m, Charleston Road 674 m, Charleston Road North 544 m, Gateway Drive 137 m, tertiary-1334375415 67 m, tertiary-1334375412 36 m, tertiary-1334375414 20 m
+  1. leave-test-centre            roundabout                 0 m  at Wellington Road roundabout at Gateway Drive
+  2. a956-lights                  lights+right-turn        808 m (+808)  at A956 / Wellington Road lights
+  3. charleston-north-lights      lights+right-turn       1808 m (+1000)
+  4. charleston-pull-up           pull-up                 2269 m (+461)
+  5. charleston-move-off          move-off                2467 m (+199)
+  6. charleston-zebra             crossing                2998 m (+531)
+  7. wellington-emerge            emerging-left           3877 m (+879)  at Wellington Road / Cove Road junction
+  8. wellington-roundabout-ahead  roundabout              4214 m (+337)  at Wellington Road roundabout at Gateway Drive
+  At known junctions: 4 of 8
+  Mix: not on this route: mini-roundabout, emerging-right (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+birmingham-kingstanding-2 (Birmingham (Kingstanding): Old Oscott Lane and Aldridge Road): 3.1 km
+  On confirmed or likely roads: 97%
+  Roads: Old Oscott Lane 1187 m, Birdbrook Road 652 m, Dyas Road 535 m, Aldridge Road 504 m, Rodlington Avenue 110 m, tertiary-8002317 41 m, service-1349546738 26 m, Corbridge Avenue 3 m
+  1. leave-test-centre            emerging-right             0 m  at Rodlington Avenue / Birdbrook Road junction
+  2. old-oscott-left              emerging-left            305 m (+305)  at Birdbrook Road / Oscott School Lane / Old Oscott Hill crossroads
+  3. old-oscott-roundabout        roundabout               640 m (+335)  at Dyas Road / Old Oscott Lane roundabout
+  4. aldridge-lights              lights+right-turn       1190 m (+550)  at Aldridge Road / Old Oscott Lane / Beeches Road lights
+  5. dyas-turn                    right-turn              1740 m (+550)
+  6. dyas-pull-up                 pull-up                 2061 m (+321)
+  7. dyas-move-off                move-off                2095 m (+34)
+  8. rodlington-left              other                   2960 m (+865)  at Rodlington Avenue / Birdbrook Road junction
+  At known junctions: 5 of 8
+  Mix: not on this route: mini-roundabout, crossing (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+bodmin-4 (Bodmin: Fore Street and Westheath Avenue): 6.4 km
+  On confirmed or likely roads: 90%
+  Roads: Beacon Road 956 m, Lostwithiel Road 872 m, Normandy Way 688 m, St Nicholas Street 665 m, Rock Lane 475 m, Fore Street 398 m, Westheath Avenue 338 m, Barn Lane 299 m
+  1. leave-test-centre            emerging-right             0 m  at Test centre way out on to Beatrice Road
+  2. lostwithiel-emerge           emerging-right           600 m (+600)
+  3. fore-left                    crossing                1602 m (+1001)
+  4. higher-bore-pull-up          pull-up                 2422 m (+820)
+  5. higher-bore-move-off         move-off                2500 m (+78)
+  6. westheath-crossing           lights+crossing         2950 m (+450)
+  7. rock-lane-turn               right-turn              3681 m (+731)
+  8. st-nicholas-emerge           emerging-right          5700 m (+2020)  at Castle Canyke Road / St Nicholas Street / Lostwithiel Road junction
+  At known junctions: 2 of 8
+  Mix: not on this route: roundabout, mini-roundabout, emerging-left (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+huddersfield-2 (Huddersfield: Long Hill Road and Bradford Road): 3.2 km
+  On confirmed or likely roads: 67%
+  Roads: Long Hill Road 764 m, Bradford Road 746 m, Ashbrow Road 728 m, Sheepridge Road 390 m, Wiggan Lane 170 m, New House Road 139 m, Chestnut Street 125 m, Bradley Boulevard 49 m
+  1. leave-test-centre            emerging-right             0 m
+  2. wiggan-turn                  other                    302 m (+302)  at Sheepridge Road / Wiggan Lane / Deighton Road
+  3. long-hill-turn               right-turn               640 m (+338)  at Bradley Boulevard / Long Hill Road
+  4. long-hill-mini               mini-roundabout          986 m (+346)
+  5. bradford-roundabout          roundabout              1591 m (+605)  at Bradford Road roundabout, south of Long Hill Road
+  6. ashbrow-pull-up              pull-up                 2363 m (+773)
+  7. ashbrow-move-off             move-off                2540 m (+177)
+  8. test-centre-turn             right-turn              3024 m (+484)
+  At known junctions: 3 of 8
+  Mix: not on this route: lights, emerging-left, crossing (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+pembroke-dock-3 (Pembroke Dock: Pennar and Military Road): 4.2 km
+  On confirmed or likely roads: 91%
+  Roads: Military Road 1043 m, Treowen Road 775 m, Victoria Road 522 m, Melville Terrace 381 m, Bellevue Terrace 357 m, Melville Street 306 m, Admiralty Way 244 m, Pembroke Street 147 m
+  1. leave-test-centre            emerging-left              0 m
+  2. military-right               right-turn              1270 m (+1270)
+  3. military-pull-up             pull-up                 1620 m (+350)
+  4. military-move-off            move-off                1720 m (+100)
+  5. links-mini                   mini-roundabout         2165 m (+445)
+  6. military-emerge              emerging-left           2620 m (+455)
+  7. pembroke-mini                mini-roundabout         3441 m (+821)  at Melville Street / Pembroke Street mini-roundabout
+  8. admiralty-mini               mini-roundabout         3921 m (+480)  at Admiralty Way / Melville Terrace / Meyrick Owen Way / Whites Farm Way mini-roundabout
+  At known junctions: 2 of 8
+  Mix: not on this route: lights, roundabout, emerging-right, crossing (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+pembroke-dock-4 (Pembroke Dock: High Street and Pembroke Road): 6.4 km
+  On confirmed or likely roads: 93%
+  Roads: Pembroke Road 1322 m, Bush Street 1050 m, Western Way 644 m, Ferry Lane 513 m, High Street 476 m, Melville Street 308 m, Meyrick Owen Way 273 m, Commercial Row 270 m
+  1. leave-test-centre            emerging-left              0 m
+  2. high-pull-up                 pull-up                 1200 m (+1200)
+  3. high-move-off                move-off                1310 m (+110)
+  4. pembroke-crossing            lights+crossing         2330 m (+1020)
+  5. bushhill-lights              lights+crossing         2700 m (+370)  at Bush Hill / Ferry Lane / Pembroke Road lights (Pembroke)
+  6. bush-left                    other                   3100 m (+400)
+  7. laws-mini                    mini-roundabout         4330 m (+1230)  at Laws Street / Bush Street / Albion Road mini-roundabout
+  8. pier-roundabout              roundabout              4800 m (+470)  at Pier Road / Western Way / London Road / Water Street roundabout
+  At known junctions: 3 of 8
+  Mix: not on this route: emerging-right, right-turn (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+stevenage-2 (Stevenage: Sish Lane and Haycroft Road): 3.1 km
+  On confirmed or likely roads: 96%
+  Roads: Sish Lane 817 m, Haycroft Road 705 m, Barclay Crescent 303 m, Primett Road 288 m, High Street 262 m, Letchmore Road 259 m, Trinity Road 169 m, Lytton Way 121 m
+  1. leave-test-centre            emerging-right             0 m  at The centre's way in and out, Primett Road
+  2. sish-crossing                lights+crossing          801 m (+801)
+  3. barclay-left                 other                   1331 m (+530)  at Sish Lane and Barclay Crescent
+  4. haycroft-pull-up             pull-up                 1701 m (+370)
+  5. haycroft-move-off            move-off                1763 m (+62)
+  6. haycroft-mini                mini-roundabout         2303 m (+541)  at Letchmore Road and Haycroft Road mini-roundabout
+  7. high-street-zebra            crossing                2644 m (+340)  at High Street and Letchmore Road mini-roundabout
+  8. drapers-left                 emerging-left           2950 m (+307)  at Drapers Way and Primett Road (end of Drapers Way)
+  At known junctions: 5 of 8
+  Mix: not on this route: roundabout, right-turn (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+tolworth-london-3 (Tolworth (London): King Charles' Road and Berrylands Road): 2.9 km
+  On confirmed or likely roads: 97%
+  Roads: Ewell Road 1375 m, King Charles' Road 712 m, Hollyfield Road 339 m, Berrylands Road 247 m, Douglas Road 130 m, Sage Yard 39 m, King Charles Crescent 6 m, Worthington Road 6 m
+  1. leave-test-centre            emerging-left              8 m  at Douglas Road at Ewell Road (the test centre's corner)
+  2. king-charles-emerge          emerging-left            621 m (+613)  at King Charles' Road at Alexandra Drive and Hollyfield Road
+  3. king-charles-pull-up         pull-up                  952 m (+331)
+  4. king-charles-move-off        move-off                1045 m (+93)
+  5. berrylands-emerge            emerging-left           1601 m (+556)
+  6. ewell-crossing               lights+crossing         1950 m (+349)
+  7. ditton-lights                lights                  2440 m (+490)  at Ewell Road at Hollyfield Road
+  8. douglas-turn                 right-turn              2745 m (+305)  at Douglas Road at Ewell Road (the test centre's corner)
+  At known junctions: 4 of 8
+  Mix: not on this route: roundabout, mini-roundabout, emerging-right (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+tolworth-london-4 (Tolworth (London): Red Lion Road and Tolworth Broadway): 3.7 km
+  On confirmed or likely roads: 54%
+  Roads: Douglas Road 713 m, Ewell Road 641 m, Ravenswood Avenue 450 m, Fullers Avenue 417 m, Cranborne Avenue 374 m, Tolworth Broadway 364 m, trunk-link-204886875 266 m, Thornhill Road 156 m
+  1. leave-test-centre            emerging-right             3 m  at Douglas Road at Ewell Road (the test centre's corner)
+  2. thornhill-emerge             emerging-right           610 m (+608)
+  3. red-lion-emerge              emerging-left           1190 m (+579)
+  4. ravenswood-pull-up           pull-up                 1602 m (+412)
+  5. ravenswood-move-off          move-off                1668 m (+66)
+  6. princes-emerge               emerging-right          2110 m (+442)
+  7. broadway-crossing            lights+crossing         2600 m (+489)  at Tolworth Junction (A3)
+  8. ewell-lights                 lights                  2981 m (+382)  at Ewell Road lights at Elgar Avenue and Princes Avenue
+  At known junctions: 3 of 8
+  Mix: not on this route: roundabout, mini-roundabout, right-turn (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+uxbridge-london-2 (Uxbridge (London): Saint John's Road and Rockingham Road): 2.9 km
+  On confirmed or likely roads: 75%
+  Roads: Cowley Mill Road 822 m, Cowley Road 615 m, Saint John's Road 437 m, Driving Test Centre 370 m, Rockingham Road 315 m, How's Road 143 m, Wellington Road 89 m, New Windsor Street 60 m
+  1. leave-test-centre            lights+emerging-left       0 m  at Test centre exit at the Cowley Mill Road lights
+  2. cowley-mill-pull-up          pull-up                  421 m (+421)
+  3. cowley-mill-move-off         move-off                 452 m (+30)
+  4. slough-mini                  mini-roundabout          754 m (+302)
+  5. rockingham-zebra             crossing                1271 m (+518)
+  6. wellington-emerge            emerging-right          1791 m (+520)
+  7. cowley-mill-lights           lights+right-turn       2383 m (+592)  at Cowley Mill Road / Cowley Road lights
+  8. test-centre-lights           lights                  2728 m (+345)  at Test centre exit at the Cowley Mill Road lights
+  At known junctions: 3 of 8
+  Mix: not on this route: roundabout (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+west-wickham-london-3 (West Wickham (London): Bourne Way and Prestons Road): 5.7 km
+  On confirmed or likely roads: 77%
+  Roads: Glebe Way 2101 m, Croydon Road 958 m, Bourne Way 637 m, Prestons Road 621 m, Coney Hill Road 431 m, Wickham Court Road 288 m, Station Hill 218 m, Rose Walk 172 m
+  1. leave-test-centre            roundabout                 0 m  at Glebe Way roundabout (Glebe Way, Croydon Road and Addington Road)
+  2. croydon-crossing             lights+crossing          960 m (+960)
+  3. station-mini                 mini-roundabout         2283 m (+1323)
+  4. prestons-right               right-turn              2663 m (+380)
+  5. prestons-pull-up             pull-up                 2968 m (+305)
+  6. prestons-move-off            move-off                3018 m (+50)
+  7. croydon-emerge               emerging-right          3322 m (+305)
+  8. glebe-lights                 lights                  5212 m (+1890)  at Glebe Way, High Street, Station Road and Wickham Court Road lights
+  At known junctions: 2 of 8
+  Mix: not on this route: emerging-left (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)
+
+Known junctions used: Wellington Road roundabout at Gateway Drive (aberdeen-south-cove-1, aberdeen-south-cove-2); Wellington Road / Cove Road junction (aberdeen-south-cove-1, aberdeen-south-cove-2); A956 / Wellington Road lights (aberdeen-south-cove-2); Rodlington Avenue / Birdbrook Road junction (birmingham-kingstanding-2); Birdbrook Road / Oscott School Lane / Old Oscott Hill crossroads (birmingham-kingstanding-2); Dyas Road / Old Oscott Lane roundabout (birmingham-kingstanding-2); Aldridge Road / Old Oscott Lane / Beeches Road lights (birmingham-kingstanding-2); Test centre way out on to Beatrice Road (bodmin-4); Castle Canyke Road / St Nicholas Street / Lostwithiel Road junction (bodmin-4); Sheepridge Road / Wiggan Lane / Deighton Road (huddersfield-2); Bradley Boulevard / Long Hill Road (huddersfield-2); Bradford Road roundabout, south of Long Hill Road (huddersfield-2); Melville Street / Pembroke Street mini-roundabout (pembroke-dock-3); Admiralty Way / Melville Terrace / Meyrick Owen Way / Whites Farm Way mini-roundabout (pembroke-dock-3); Bush Hill / Ferry Lane / Pembroke Road lights (Pembroke) (pembroke-dock-4); Laws Street / Bush Street / Albion Road mini-roundabout (pembroke-dock-4); Pier Road / Western Way / London Road / Water Street roundabout (pembroke-dock-4); The centre's way in and out, Primett Road (stevenage-2); Sish Lane and Barclay Crescent (stevenage-2); Letchmore Road and Haycroft Road mini-roundabout (stevenage-2); High Street and Letchmore Road mini-roundabout (stevenage-2); Drapers Way and Primett Road (end of Drapers Way) (stevenage-2); Douglas Road at Ewell Road (the test centre's corner) (tolworth-london-3, tolworth-london-4); King Charles' Road at Alexandra Drive and Hollyfield Road (tolworth-london-3); Ewell Road at Hollyfield Road (tolworth-london-3); Tolworth Junction (A3) (tolworth-london-4); Ewell Road lights at Elgar Avenue and Princes Avenue (tolworth-london-4); Test centre exit at the Cowley Mill Road lights (uxbridge-london-2); Cowley Mill Road / Cowley Road lights (uxbridge-london-2); Glebe Way roundabout (Glebe Way, Croydon Road and Addington Road) (west-wickham-london-3); Glebe Way, High Street, Station Road and Wickham Court Road lights (west-wickham-london-3)
+
+real	1m18.832s
+user	1m26.264s
+sys	0m2.059s
