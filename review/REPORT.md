@@ -1,6 +1,6 @@
 # Scenario review: report
 
-Generated 2026-12-22T08:41:38Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
+Generated 2026-12-22T08:45:03Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
 
 Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule when ids clash, so a serious 'horn at pedestrian' becomes feedback where the approach stage also has 'horn'.
 
@@ -27,7 +27,7 @@ Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule 
 | birmingham-south-yardley | 14 | 1 | 1 | 1:checks:5passed,1notclean 2:checks:6passed,0notclean |
 | cardiff-llanishen | 29 | 1 | 2 | 1:checks:2passed,4notclean 2:checks:6passed,0notclean 3:checks:4passed,2notclean 4:checks:5passed,1notclean |
 | bletchley | 23 | 7 | 2 | 1:checks:6passed,0notclean 2:checks:5passed,1notclean 3:checks:6passed,0notclean 4:checks:6passed,0notclean |
-| chertsey-london | 13 | 3 | 0 | 1:checks:2passed,4notclean 2:pending |
+| chertsey-london | 13 | 3 | 0 | 1:checks:2passed,4notclean 2:checks:2passed,4notclean |
 | durham | 19 | 4 | 1 | 1:pending 2:pending 3:pending |
 | herne-bay | 11 | 5 | 0 | 1:pending 2:pending |
 | hull | 14 | 2 | 0 | 1:pending 2:pending |
