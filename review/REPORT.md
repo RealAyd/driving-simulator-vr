@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-26 routes, 414 rows (one per challenge stage): **OK 353, Minor 45, Wrong 16**. Read-only: no route, scene or engine code was changed.
-26 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 19 are particular to a route.
+27 routes, 430 rows (one per challenge stage): **OK 367, Minor 47, Wrong 16**. Read-only: no route, scene or engine code was changed.
+27 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 20 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -56,7 +56,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-121-128` | heckmondwike-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-121-128` | letchworth-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-121-128` | kirkcaldy-1 | no | 13 | 1 | 2 |
-| **Total** | 26 routes | | 353 | 45 | 16 |
+| `claude/build-rows-108-115` | grimsby-coldwater-1 | yes | 14 | 2 | 0 |
+| **Total** | 27 routes | | 367 | 47 | 16 |
 
 ## Every Wrong item
 
@@ -117,3 +118,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **halifax-1**, pellon-new-pedestrian/approach (src/decision/routes/halifaxRoute1.ts:51): "Follow the road ahead" is said 80 m before the car turns left into Spring Hall Lane, with Pellon New Road going straight on. Answer about the pedestrian is right.
 - **halifax-1**, stretchgate-pedestrian/approach (src/decision/routes/halifaxRoute1.ts:56): "Follow the road ahead" is said before the car turns left into Cross Street West, with Stretchgate Lane going straight on. Answer right.
 - **letchworth-1**, hillshott-mini/approach (src/decision/routes/letchworthRoute1.ts:314): "At the mini-roundabout" is said 18 m before an earlier mini-roundabout (Gernon Road), so it names the wrong one first. The same words fit both.
+- **grimsby-coldwater-1**, centre-right/approach (src/decision/routes/grimsbyColdwaterRoute1.ts:469): The waiting point is 15 m short of the test centre's way in in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
