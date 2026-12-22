@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 219091745,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The centre's way out to Horsenden Lane North: an unnamed service road, named so the route planner can leave and turn back in by it."
+ }
+]

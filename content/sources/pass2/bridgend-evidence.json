@@ -1,0 +1,57 @@
+{
+ "centre": "Bridgend",
+ "status": "ok",
+ "centre_position": {"lat": 51.50527, "lon": -3.57996},
+ "address_checked": "2026-12-22",
+ "address": "Bridgend Driving Test Centre, Crown Building, Angel Street, Bridgend CF31 4AD",
+ "address_note": "Settled at the Crown Building. gov.uk's centre finder (read 22 December 2026, postcode CF31 4AD) gives Bridgend, Crown Building, Angel Street, Bridgend, CF31 4AD; DVSA's position (content/centres/test-centres.json, 6,938 tests) is beside Stryd y Dwr, the service road off the Angel Street and Water Street lights; routepov.com gives the same address, and all 15 of its traces start and finish on Stryd y Dwr, within 10 m of DVSA's position.",
+ "searches": [
+  "gov.uk find-driving-test-centre, CF31 4AD (2026-12-22)",
+  "routepov.com/centres/bridgend (2026-12-22; routepov.com/centres/bridgend-gb does not exist)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page and the 15 trace pages)",
+   "url": "https://routepov.com/centres/bridgend",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": ["Angel Street", "The Rhiw", "Boulevard de Villenave d'Ornon", "Coychurch Road", "Rotary International Way", "Tremains Road", "Brackla Street", "Bryntirion Hill", "Stryd y Dwr", "Park Street", "Nolton Street", "Queen Street", "Water Street", "Heol Ewenni", "Cowbridge Road"],
+   "note": "15 GPS traces of real tests (5.1 to 9.4 miles), all starting and ending at the centre. Roads used most, counted on the centre page: Angel Street 15 of 15, The Rhiw 10, Boulevard de Villenave d'Ornon, Coychurch Road and Rotary International Way 8 each, Tremains Road 7, Brackla Street and Bryntirion Hill 6 each. All 15 traces were opened and their points matched to the map's roads within 900 m of the centre, to see which roads and which parts they use (road names and counts only kept): Stryd y Dwr 15; Angel Street between Stryd y Dwr and the Park Street lights 15 (never Angel Street south of Stryd y Dwr); Park Street at the lights 13, and west of them, the whole way to Bryntirion Hill, 6 (5 going west, 1 coming back east); The Rhiw, Queen Street, Water Street and Nolton Street 10 (coming back); Tremains Road 10; Heol Ewenni 8; Cowbridge Road 6."
+  }
+ ],
+ "places": [
+  {"name": "Stryd y Dwr", "kind": "road", "map": {"lat": 51.50520, "lon": -3.57972, "osm": "way/26729881"}, "sources": ["s1"], "confidence": "likely",
+   "note": "The service road from the Angel Street lights to the Crown Building (the map's name for it; Water Street in English). Every trace starts and ends on it."},
+  {"name": "Angel Street", "kind": "road", "map": {"lat": 51.50570, "lon": -3.57993}, "sources": ["s1"], "confidence": "likely",
+   "note": "On all 15 traces, between Stryd y Dwr and the Park Street lights. The part of Angel Street south of Stryd y Dwr (round to Glan-y-Parc) is on no trace."},
+  {"name": "Park Street", "kind": "road", "map": {"lat": 51.50556, "lon": -3.58740}, "sources": ["s1"], "confidence": "likely",
+   "note": "The A473 west of the Angel Street lights. 13 of 15 traces use it at the lights; 6 of 15 use its whole length west to Bryntirion Hill (5 going west, 1 coming back east)."},
+  {"name": "Bryntirion Hill", "kind": "road", "map": {"lat": 51.50639, "lon": -3.59260}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 6 of 15 traces. Park Street's continuation west, from the end of Heol Y Nant."},
+  {"name": "The Rhiw", "kind": "road", "map": {"lat": 51.50505, "lon": -3.57780}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 10 of 15 traces, one-way west, with Queen Street and Water Street the way back to the Angel Street lights from Nolton Street."},
+  {"name": "Nolton Street", "kind": "road", "map": {"lat": 51.50447, "lon": -3.57690}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 10 of 15 traces (our count from the traces), coming back."},
+  {"name": "Tremains Road", "kind": "road", "map": {"lat": 51.50610, "lon": -3.57230}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 7 of 15 traces by the centre page's count. 500 m east of the centre, across the town centre."},
+  {"name": "Brackla Street", "kind": "road", "map": {"lat": 51.50520, "lon": -3.57560}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 6 of 15 traces."},
+  {"name": "Coychurch Road", "kind": "road", "map": {"lat": 51.50190, "lon": -3.57340}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 8 of 15 traces. South-east of the town centre (Heol Llangrallo on part of the map)."},
+  {"name": "Boulevard de Villenave d'Ornon", "kind": "road", "map": {"lat": 51.50850, "lon": -3.57940}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 8 of 15 traces. North of the centre, from the Bridgend Road roundabout east."},
+  {"name": "Stryd y Dwr at Angel Street (traffic lights)", "kind": "junction", "map": {"lat": 51.505215, "lon": -3.579570, "osm": "node/293185086"}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: the centre's road meets Angel Street and Water Street at these lights; every trace leaves and comes back through them."},
+  {"name": "Angel Street at Park Street (traffic lights)", "kind": "junction", "map": {"lat": 51.50659, "lon": -3.58087}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: Angel Street crosses the A473 here into Park Street; 13 of 15 traces pass through."},
+  {"name": "Park Street at Bryntirion Hill (the end of Heol Y Nant)", "kind": "junction", "map": {"lat": 51.50631, "lon": -3.59190}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: where Park Street becomes Bryntirion Hill, by the end of Heol Y Nant; the 6 traces on Park Street and Bryntirion Hill pass through. Heol Y Nant itself is on no trace."}
+ ],
+ "unmatched": ["Rotary International Way"],
+ "summary": "Likely: 10 roads from one source (routepov.com's 15 recorded traces, all opened and matched to the map) and 3 junctions on them (our reading). Nothing confirmed. Rotary International Way is further out than the map fetched (not matched). A loop west along Park Street and back, turning round through Heol Y Nant, Bradfield Road, Westfield Avenue and St. Leonard's Road, meets the overlap rule; a second route would use the town centre one-way roads the traces come back by (Tremains Road, Brackla Street, Nolton Street, The Rhiw)."
+}

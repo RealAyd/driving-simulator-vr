@@ -1737,5 +1737,82 @@
    "riccarton-mains-move-off",
    "riccarton-mains-left"
   ]
+ },
+ "bradford-thornbury-1": {
+  "share": 0.63,
+  "known": 5,
+  "challenges": [
+   "mid-point-lights",
+   "nottingham-right",
+   "leeds-road-right",
+   "rushton-right",
+   "dick-lane-left"
+  ]
+ },
+ "greenford-horsenden-lane-1": {
+  "share": 0.8,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "melville-right",
+   "whitton-mini",
+   "whitton-crossing",
+   "greenford-zebra",
+   "test-centre-right"
+  ]
+ },
+ "york-1": {
+  "share": 0.92,
+  "known": 5,
+  "challenges": [
+   "jockey-roundabout",
+   "new-lane-mini",
+   "malton-lights",
+   "malton-roundabout",
+   "monks-cross-crossing"
+  ]
+ },
+ "newport-gwent-1": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "stephenson-left",
+   "stephenson-right"
+  ]
+ },
+ "stoke-on-trent-newcastle-under-lyme-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "lyme-drive-right",
+   "clayton-roundabout",
+   "seabridge-lights"
+  ]
+ },
+ "speke-liverpool-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "skyhawk-left",
+   "skyhawk-right"
+  ]
+ },
+ "taunton-1": {
+  "share": 0.87,
+  "known": 3,
+  "challenges": [
+   "crown-close-left",
+   "priorswood-left",
+   "nerrols-roundabout"
+  ]
+ },
+ "bridgend-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "stryd-lights",
+   "nant-right",
+   "angel-lights"
+  ]
  }
 }

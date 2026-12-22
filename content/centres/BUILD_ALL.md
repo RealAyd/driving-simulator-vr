@@ -81,14 +81,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 73 | Leeds | 0 | 0 | 7346 | blocked: the site has gone: gov.uk's centre finder (read 22 December 2026) lists no "Leeds" centre, only Leeds (The Old Fire Station), LS9 6NL (routes 1 and 2 built) and Leeds (Colton Mill), LS15 9JN; the 7,346 tests are the old Harehills site's, and routepov.com has no page for it |
 | 74 | Southport (Liverpool) | 0 | 0 | 7231 | built: route 1 (`southport-liverpool-1`), drive 6 of 6 |
 | 75 | Rugby | 0 | 0 | 7174 | built: route 1 (`rugby-1`), drive 6 of 6 |
-| 76 | York | 0 | 0 | 7121 | |
-| 77 | Bradford (Thornbury) | 0 | 0 | 7107 | |
-| 78 | Greenford (Horsenden Lane) | 0 | 0 | 7106 | |
-| 79 | Newport (Gwent) | 0 | 0 | 7106 | |
-| 80 | Stoke-on-Trent (Newcastle-Under-Lyme) | 0 | 0 | 7098 | |
-| 81 | Speke (Liverpool) | 0 | 0 | 6986 | |
-| 82 | Taunton | 0 | 0 | 6957 | |
-| 83 | Bridgend | 0 | 0 | 6938 | |
+| 76 | York | 0 | 0 | 7121 | built: route 1 (`york-1`), drive 6 of 6 |
+| 77 | Bradford (Thornbury) | 0 | 0 | 7107 | built: route 1 (`bradford-thornbury-1`), drive 6 of 6 |
+| 78 | Greenford (Horsenden Lane) | 0 | 0 | 7106 | built: route 1 (`greenford-horsenden-lane-1`), drive 6 of 6 |
+| 79 | Newport (Gwent) | 0 | 0 | 7106 | built: route 1 (`newport-gwent-1`), drive 6 of 6 |
+| 80 | Stoke-on-Trent (Newcastle-Under-Lyme) | 0 | 0 | 7098 | built: route 1 (`stoke-on-trent-newcastle-under-lyme-1`), drive 6 of 6 |
+| 81 | Speke (Liverpool) | 0 | 0 | 6986 | built: route 1 (`speke-liverpool-1`), drive 6 of 6 |
+| 82 | Taunton | 0 | 0 | 6957 | built: route 1 (`taunton-1`), drive 6 of 6 |
+| 83 | Bridgend | 0 | 0 | 6938 | built: route 1 (`bridgend-1`), drive 6 of 6 |
 | 84 | St Albans | 0 | 0 | 6881 | |
 | 85 | Darlington | 0 | 0 | 6828 | |
 | 86 | Bishops Stortford | 0 | 0 | 6826 | |
