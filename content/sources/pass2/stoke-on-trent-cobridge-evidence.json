@@ -1,0 +1,145 @@
+{
+ "centre": "Stoke-On-Trent (Cobridge)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.04032,
+  "lon": -2.18803
+ },
+ "address_checked": "2026-12-22",
+ "address": "Stoke on Trent (Cobridge) Driving Test Centre, 8 Elder Road, Cobridge, Stoke-On-Trent ST6 2HE",
+ "address_note": "Checked on gov.uk's Find a driving test centre (22 December 2026): 8 Elder Road, Cobridge, Stoke-On-Trent, ST6 2HE. It matches DVSA's position (content/centres/test-centres.json, 6,450 tests) and routepov.com's address.",
+ "searches": [
+  "routepov.com/centres/cobridge-stoke-on-trent (2026-12-22)",
+  "gov.uk find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/cobridge-stoke-on-trent",
+   "published": "6 January 2025",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Elder Road",
+    "Leek New Road",
+    "Waterloo Road",
+    "Potteries Way",
+    "Sandbach Road",
+    "Nile Street",
+    "Ashburton Street",
+    "Hanley Road"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Elder Road 15 of 15, Leek New Road 14, Waterloo Road 14, Potteries Way 13, Sandbach Road 13, Nile Street 10, Ashburton Street 9, Hanley Road 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Elder Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.038434,
+    "lon": -2.186984
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Leek New Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.037715,
+    "lon": -2.184594
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Waterloo Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.037805,
+    "lon": -2.189524
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sandbach Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.04077,
+    "lon": -2.183996
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Nile Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.04209,
+    "lon": -2.189569
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ashburton Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.040815,
+    "lon": -2.186984
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elder Road at Waterloo Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.034212,
+    "lon": -2.186162
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (traffic lights)."
+  },
+  {
+   "name": "Nile Street at Elder Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.041419,
+    "lon": -2.188051
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  }
+ ],
+ "unmatched": [
+  "Potteries Way",
+  "Hanley Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces), six of them round the centre, and two junctions where they meet. Nothing confirmed. Potteries Way (Hanley) and Hanley Road are further out."
+}

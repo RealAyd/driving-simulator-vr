@@ -1,0 +1,123 @@
+{
+ "centre": "Sevenoaks",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.27213,
+  "lon": 0.18864
+ },
+ "address_checked": "2026-12-22",
+ "address": "Sevenoaks Driving Test Centre, 45 Argyle Road, Sevenoaks TN13 1HJ",
+ "address_note": "Checked on gov.uk's Find a driving test centre (22 December 2026): 45 Argyle Road, Sevenoaks, TN13 1HJ. It matches DVSA's position (content/centres/test-centres.json, 6,386 tests) and routepov.com's address.",
+ "searches": [
+  "routepov.com/centres/sevenoaks (2026-12-22)",
+  "gov.uk find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/sevenoaks",
+   "published": "19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "High Street",
+    "London Road",
+    "Argyle Road",
+    "Oak Lane",
+    "Seal Hollow Road",
+    "Dartford Road",
+    "St John's Hill",
+    "Tonbridge Road"
+   ],
+   "note": "18 GPS traces of real tests. Roads used most: High Street 18 of 18, London Road 18, Argyle Road 16, Oak Lane 15, Seal Hollow Road 15, Dartford Road 14, St John's Hill 14, Tonbridge Road 14."
+  }
+ ],
+ "places": [
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.273657,
+    "lon": 0.192804
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.274941,
+    "lon": 0.187362
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Argyle Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.272345,
+    "lon": 0.188985
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Dartford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.275408,
+    "lon": 0.192948
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Argyle Road at London Road and Pembroke Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.273513,
+    "lon": 0.189387
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (traffic lights)."
+  },
+  {
+   "name": "London Road at High Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.269704,
+    "lon": 0.192948
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Oak Lane",
+  "Seal Hollow Road",
+  "St John's Hill",
+  "Tonbridge Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 18 recorded traces). Nothing confirmed. No route built (22 December 2026): the traced roads run out from the town like spokes (London Road, High Street and Dartford Road, Oak Lane, Seal Hollow Road, St John's Hill, Tonbridge Road), and the planner cannot turn right from Argyle Road on to London Road at the lights, nor between High Street and London Road at their fork. The two loops it can drive from the centre (Pembroke Road, High Street and Dartford Road, St. Botolph's Road or Vine Avenue, Tubs Hill and London Road; 2.0 and 2.2 km) are 41% and 46% on traced roads, under the 50% bar."
+}

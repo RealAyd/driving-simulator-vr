@@ -5,6 +5,7 @@ export const PLACE_ACTIONS:readonly string[]=['stop-at-junction','stop-past-junc
  * stopping past it or at it asked. Written by tools/centres/pull_up_junctions.mjs. */
 export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
   'belvedere-london-2/bedonwell-pull-up',
+  'blyth-1/plessey-pull-up',
   'brentwood-1/rose-valley-pull-up',
   'brentwood-2/london-road-pull-up',
   'burton-on-trent-2/clays-pull-up',

@@ -1,0 +1,58 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 231823532,
+  "k": "highway",
+  "v": "residential",
+  "why": "Elder Road's traffic-calming points between the test centre and Sneyd Street are mapped as 5 m pieces of highway=pedestrian (bicycle=yes, with the cycle lane), with ordinary residential pieces of 35 to 60 m and no side road between them: they are narrowings or raised tables the road runs through, not closures (cars could not otherwise reach the houses between them, and every recorded trace uses Elder Road). Built as residential in our copy, so Elder Road is one drivable road."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 231823538,
+  "k": "highway",
+  "v": "residential",
+  "why": "Elder Road's traffic-calming points between the test centre and Sneyd Street are mapped as 5 m pieces of highway=pedestrian (bicycle=yes, with the cycle lane), with ordinary residential pieces of 35 to 60 m and no side road between them: they are narrowings or raised tables the road runs through, not closures (cars could not otherwise reach the houses between them, and every recorded trace uses Elder Road). Built as residential in our copy, so Elder Road is one drivable road."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 231823541,
+  "k": "highway",
+  "v": "residential",
+  "why": "Elder Road's traffic-calming points between the test centre and Sneyd Street are mapped as 5 m pieces of highway=pedestrian (bicycle=yes, with the cycle lane), with ordinary residential pieces of 35 to 60 m and no side road between them: they are narrowings or raised tables the road runs through, not closures (cars could not otherwise reach the houses between them, and every recorded trace uses Elder Road). Built as residential in our copy, so Elder Road is one drivable road."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 231823546,
+  "k": "highway",
+  "v": "residential",
+  "why": "Elder Road's traffic-calming points between the test centre and Sneyd Street are mapped as 5 m pieces of highway=pedestrian (bicycle=yes, with the cycle lane), with ordinary residential pieces of 35 to 60 m and no side road between them: they are narrowings or raised tables the road runs through, not closures (cars could not otherwise reach the houses between them, and every recorded trace uses Elder Road). Built as residential in our copy, so Elder Road is one drivable road."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 231823548,
+  "k": "highway",
+  "v": "residential",
+  "why": "Elder Road's traffic-calming points between the test centre and Sneyd Street are mapped as 5 m pieces of highway=pedestrian (bicycle=yes, with the cycle lane), with ordinary residential pieces of 35 to 60 m and no side road between them: they are narrowings or raised tables the road runs through, not closures (cars could not otherwise reach the houses between them, and every recorded trace uses Elder Road). Built as residential in our copy, so Elder Road is one drivable road."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 231823551,
+  "k": "highway",
+  "v": "residential",
+  "why": "Elder Road's traffic-calming points between the test centre and Sneyd Street are mapped as 5 m pieces of highway=pedestrian (bicycle=yes, with the cycle lane), with ordinary residential pieces of 35 to 60 m and no side road between them: they are narrowings or raised tables the road runs through, not closures (cars could not otherwise reach the houses between them, and every recorded trace uses Elder Road). Built as residential in our copy, so Elder Road is one drivable road."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 231823552,
+  "k": "highway",
+  "v": "residential",
+  "why": "Elder Road's traffic-calming points between the test centre and Sneyd Street are mapped as 5 m pieces of highway=pedestrian (bicycle=yes, with the cycle lane), with ordinary residential pieces of 35 to 60 m and no side road between them: they are narrowings or raised tables the road runs through, not closures (cars could not otherwise reach the houses between them, and every recorded trace uses Elder Road). Built as residential in our copy, so Elder Road is one drivable road."
+ }
+]

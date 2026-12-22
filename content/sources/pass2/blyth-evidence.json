@@ -1,0 +1,121 @@
+{
+ "centre": "Blyth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.1274,
+  "lon": -1.50412
+ },
+ "address_checked": "2026-12-22",
+ "address": "Blyth Driving Test Centre, Unit 3 Sextant House, Freehold Street, Blyth NE24 3BA",
+ "address_note": "Checked on gov.uk's Find a driving test centre (22 December 2026): Unit 3 Sextant House, Freehold Street, Blyth, NE24 3BA. It matches DVSA's position (content/centres/test-centres.json, 6,493 tests), routepov.com's address, and the 'Driving Test Centre' office mapped on Freehold Street in OpenStreetMap.",
+ "searches": [
+  "routepov.com/centres/blyth (2026-12-22)",
+  "gov.uk find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/blyth",
+   "published": "21 July 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Percy Street",
+    "Cowpen Road",
+    "Broadway Circle",
+    "Dene View Drive",
+    "Hodgsons Road",
+    "Maddison Street",
+    "Plessey Road",
+    "Princess Louise Road"
+   ],
+   "note": "13 GPS traces of real tests. Roads used most: Percy Street 11 of 13, Cowpen Road 10, Broadway Circle 9, Dene View Drive 8, Hodgsons Road 8, Maddison Street 8, Plessey Road 8, Princess Louise Road 8."
+  }
+ ],
+ "places": [
+  {
+   "name": "Percy Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.12722,
+    "lon": -1.505298
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A short street by the centre, between Bridge Street and Carlton Street."
+  },
+  {
+   "name": "Broadway Circle",
+   "kind": "road",
+   "map": {
+    "lat": 55.122819,
+    "lon": -1.515431
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Maddison Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.129152,
+    "lon": -1.510404
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Plessey Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.122504,
+    "lon": -1.506947
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Princess Louise Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.123492,
+    "lon": -1.510404
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Broadway Circle",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.12289,
+    "lon": -1.51529
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named by the source (on 9 of 13 traces); Princess Louise Road, also traced, meets it."
+  }
+ ],
+ "unmatched": [
+  "Cowpen Road",
+  "Dene View Drive",
+  "Hodgsons Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 13 recorded traces); 5 of them are within reach of the centre, and Broadway Circle is the one named junction. Nothing confirmed. Cowpen Road, Dene View Drive and Hodgsons Road are further north-west (Cowpen), out of a short loop's reach."
+}

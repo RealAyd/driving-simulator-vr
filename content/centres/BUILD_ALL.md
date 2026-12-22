@@ -98,10 +98,10 @@ Each build session takes the next block of rows given to it and marks each row b
 | 90 | Cheltenham | 0 | 0 | 6545 | |
 | 91 | Gloucester | 0 | 0 | 6511 | |
 | 92 | Blyth | 0 | 0 | 6493 | |
-| 93 | Southall (London) | 0 | 0 | 6461 | |
-| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
-| 95 | Oxford (Cowley) | 0 | 0 | 6449 | |
-| 96 | Sevenoaks | 0 | 0 | 6386 | |
+| 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), drive 6 of 6 |
+| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | built: route 1 (`stoke-on-trent-cobridge-1`), drive 6 of 6 |
+| 95 | Oxford (Cowley) | 0 | 0 | 6449 | unlisted: route 1 built (`oxford-cowley-1`, 54% on traced roads: evidence weak), drive 4 of 6: in traffic pattern 14 a background bus on the Horspath Driftway mini-roundabout touches the scripted car, and the Skip ahead run is offered no skip; the route ends on Hollow Way at the James Wolfe Road junction (the planner cannot turn into it) (content/packs/oxford-cowley/ROUTES.md) |
+| 96 | Sevenoaks | 0 | 0 | 6386 | blocked: no loop on the traced roads reaches 50%: they run out from the town like spokes (London Road, High Street and Dartford Road, Oak Lane, Seal Hollow Road), the planner cannot turn right from Argyle Road on to London Road at the lights nor between High Street and London Road at their fork, and the two loops it can drive (by Pembroke Road, Dartford Road, St. Botolph's Road or Vine Avenue, Tubs Hill and London Road, 2.0 and 2.2 km) are 41% and 46% on traced roads (content/sources/pass2/sevenoaks-evidence.json) |
 | 97 | Nelson | 0 | 0 | 6366 | |
 | 98 | Lincoln | 0 | 0 | 6345 | |
 | 99 | Maidstone | 0 | 0 | 6330 | |
