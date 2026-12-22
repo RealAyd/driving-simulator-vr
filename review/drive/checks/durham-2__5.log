@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > durham-2: with background traffic (pattern 14)
+durham-2 pattern 14: closest traffic 0.30 car traffic-17 at 1433.1 s (-813.3, -319.2) heading 161 0.3 m/s (learner); the car (-810.6, -322.1) heading 214 0.0 m/s; stand 90.1 190.3 s (-824.9, 894.2) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 716284ms
+   ❯ decision routes: driven (4)
+     × durham-2: with background traffic (pattern 14) 716282ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > durham-2: with background traffic (pattern 14)
+AssertionError: 190.3 s (-824.9, 894.2) held by bend: expected 90.06666666666284 to be less than 47
+ ❯ trafficRight tests/unit/decisionDrive.centre.test.ts:105:36
+    103|   expect(r.metWho).toEqual([]);
+    104|   expect(r.closestTraffic,r.closestTrafficWho).toBeGreaterThan(.25);
+    105|   expect(r.longestStand,r.standAt).toBeLessThan(JAM_AFTER+2);
+       |                                    ^
+    106| }
+    107| /** Where the drive ends: the runner brings the car to a stop END_SHOR…
+ ❯ tests/unit/decisionDrive.centre.test.ts:135:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  09:00:40
+   Duration  718.35s (tests 100%)
+
