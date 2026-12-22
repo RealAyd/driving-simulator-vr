@@ -1318,7 +1318,11 @@ export class Traffic implements SimModule{
         // (Alongside one on its side, measured from its lane: out round the learner it is further to the left.)
         if(!isLearner&&Math.abs(along)<qHalfLength+car.halfLength+.5&&left>.4&&d.lat+left-d.leg.lane<3.2)alongside=true;
         // Behind it once the two cars no longer overlap along the road (and a little more).
-        if(along<-(qHalfLength+car.halfLength+.5)||along>=PASS_AHEAD||(isLearner?!canGoRound(roundSpare):left<=.4)||left>=3.2)continue;
+        // (Careful: tucked in to the kerb for the learner coming, a parked car ahead is still one to wait behind, by where
+        // its lane is. Lost sight of there, this car crept up to its back, then swung out round it into the learner's
+        // lane: Worksop 2, Lady Walk.)
+        const tucked=this.options.careful?Math.max(0,d.lat-d.leg.lane):0;
+        if(along<-(qHalfLength+car.halfLength+.5)||along>=PASS_AHEAD||(isLearner?!canGoRound(roundSpare):left+tucked<=.4)||left>=3.2)continue;
         if(!pass||along<pass.along)pass={q,along,left,isLearner,qHalfLength};
         if(isLearner)learnerToPass={along,left};
       }

@@ -19,6 +19,8 @@ Branch `claude/engine-traffic-between-challenges`. Results so far (updated as ch
   from a turn off its road, or a junction without lines, the car is due through within 4 s.
 - Oncoming learner car measured across the road where it is (bends).
 - Edging by the standing car keeps 0.3 m.
+- Tucked in to the kerb for the oncoming car, a parked car ahead is still waited behind (worksop-2 Lady Walk, second
+  case: traffic-14 crept up to it, then swung out).
 
 ## Baseline (commit 1a91586), reproduced
 
@@ -28,7 +30,7 @@ Branch `claude/engine-traffic-between-challenges`. Results so far (updated as ch
 | brentwood-4 | pattern 14 | fail: 0.00 m, traffic-27 at 307.3 s |
 | worksop-2 | pattern 14 | fail: 0.00 m, traffic-10 at 363.6 s |
 | worksop-2 | pattern 4 | fail: 0.17 m, traffic-13 at 456.6 s |
-| chadderton-1 | pattern 14 | (running) |
+| chadderton-1 | pattern 14 | fail: 0.02 m, traffic-15 at 181.8 s |
 
 ## With the change
 
@@ -36,3 +38,8 @@ Branch `claude/engine-traffic-between-challenges`. Results so far (updated as ch
 |---|---|---|
 | brentwood-2 | pattern 14 | pass |
 | brentwood-4 | pattern 14 | pass |
+| worksop-2 | pattern 14 | pass |
+| worksop-2 | pattern 4 | pass |
+| chadderton-1 | pattern 14 | pass |
+
+(Single checks. The four routes' full 6 of 6 and the regression round follow.)
