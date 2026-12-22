@@ -151,7 +151,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 143 | Wrexham | 0 | 0 | 3942 | |
 | 144 | High Wycombe | 0 | 0 | 3891 | |
 | 145 | Newport (Isle of Wight) | 0 | 0 | 3875 | |
-| 146 | Steeton | 0 | 0 | 3840 | |
+| 146 | Steeton | 0 | 0 | 3840 | built: route 1 (`steeton-1`), drive 6 of 6 |
 | 147 | Winchester | 0 | 0 | 3839 | |
 | 148 | Heysham | 0 | 0 | 3735 | |
 | 149 | Merthyr Tydfil | 0 | 0 | 3703 | |
