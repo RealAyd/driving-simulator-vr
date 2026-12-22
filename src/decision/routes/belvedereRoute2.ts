@@ -34,7 +34,7 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
  * the hazard is in view only at the line, or the moment is set by where the car waits. */
 const BEFORE:Record<string,BeforeMerge>={
   // (At the line: Woolwich Road comes in from behind on the right, in view only over the shoulder at the end.)
-  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-82.5,-153.4)},when:{actor:'leave-cyclist',at:p(-68.6,-160.5)},frame:{yaw:-110,pitch:40,shift:-4},
+  'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-82.5,-153.4)},when:{actor:'leave-cyclist',at:p(-56.2,-162.6)},frame:{yaw:-110,pitch:40,shift:-4},
     state:'At the end of the test centre\'s one-way service road, at the edge of Woolwich Road.'}},
   // (At the line: the houses on the corner hide the road to the right until there.)
   'westergate-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-596.4,264.9)},when:{actor:'emerge-car',at:p(-621,262.9)},frame:{yaw:-70,pitch:40,shift:-4},
@@ -90,7 +90,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:430,z:270,radius:16},{x:470,z:258,radius:22},{x:520,z:250,radius:24},{x:385,z:272,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-64.8,-150.9)},frame:{yaw:0,pitch:22},state:'Driving along the test centre\'s one-way service road.'},
-        line:{pause:{kind:'stop',at:p(-82.5,-153.4)},when:{actor:'leave-cyclist',at:p(-68.6,-160.5)},frame:{yaw:-110,pitch:26},state:'At the end of the service road.'},
+        line:{pause:{kind:'stop',at:p(-82.5,-153.4)},when:{actor:'leave-cyclist',at:p(-56.2,-162.6)},frame:{yaw:-110,pitch:26},state:'At the end of the service road.'},
         clear:{pause:{kind:'stop',at:p(-82.5,-153.4)},when:{actor:'leave-cyclist',at:p(-120.5,-152.9)},frame:{yaw:-40,pitch:26},state:'Still at the end of the service road.'}
       },
       stages:[
