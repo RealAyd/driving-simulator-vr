@@ -1550,6 +1550,17 @@
    "low-lane-left"
   ]
  },
+ "bradford-thornbury-1": {
+  "share": 0.63,
+  "known": 5,
+  "challenges": [
+   "mid-point-lights",
+   "nottingham-right",
+   "leeds-road-right",
+   "rushton-right",
+   "dick-lane-left"
+  ]
+ },
  "derby-alvaston-3": {
   "share": 0.93,
   "known": 5,
