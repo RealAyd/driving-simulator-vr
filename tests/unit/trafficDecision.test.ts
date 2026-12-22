@@ -63,19 +63,6 @@ describe('a junction kept clear for a challenge',()=>{
     }
   },120_000);
 
-  it('is not queued for out of the learner car\'s sight, in the way of a road user the moment waits for',()=>{
-    // (A junction part-way along its road, not at the end of it.)
-    const at={x:-58.8,z:60},circles=[{x:at.x,z:at.z,radius:15}],learner={pose:pose(at.x+40,at.z,0),speed:0};
-    const {t,d}=oneCar(cardiff,'parc-t-glas-262082807',-1,{x:at.x,z:at.z-60},learner,circles,()=>straight({x:at.x+40,z:at.z},{x:at.x+40,z:at.z-30}));
-    // (Facing away from it, over 30 m off: it cannot be seen. Facing it, it stays there, waiting.)
-    for(const [deg,stays] of [[270,true],[90,false]] as const){
-      learner.pose=pose(at.x+40,at.z,deg);
-      const car=d.car;
-      for(let i=0;i<8/DT&&car.visible&&!(stays&&d.why==='junction kept clear'&&car.speed<.1);i++)t.fixedUpdate(DT);
-      expect(car.visible,`facing ${deg}: ${d.why}`).toBe(stays);
-    }
-  },120_000);
-
   it('is not backed into by a car making room beside it',()=>{
     const circles=quiet('cardiff-llanishen-3','avenue-emerge'),learner={pose:pose(-58.8,-58,0),speed:0};
     const {t,d}=oneCar(cardiff,'parc-t-glas-262082807',-1,{x:-58.8,z:-67},learner,circles,()=>straight({x:-58.8,z:-58},{x:-58.8,z:-200}));
@@ -140,6 +127,17 @@ describe('the learner car boxed in by several background cars',()=>{
     expect(retired).toEqual(['stuck']);
   },120_000);
 
+  it('does not stand on for one after another, each counted from nothing',async()=>{
+    const r=route('hull-1'),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear)!,retired:string[]=[];
+    const runner=new DecisionRunner(r,path,LEARNER_CAR,{car:()=>({...at,speed:0,steerAngle:0}),actor:()=>undefined,setSignal:()=>{},say:()=>{},freeze:()=>{},paused:()=>{},finished:()=>{},
+      traffic:()=>[{id:'behind',...from(-5),heading:at.heading,speed:0,why:'behind learner'},{id:`next-${retired.length}`,...from(5),heading:at.heading+Math.PI,speed:0,why:'kept off learner'}],retire:id=>{retired.push(id)}});
+    const p=runner.assist.pointAt(20),q=runner.assist.pointAt(21),at={x:p.x,z:p.z,heading:Math.atan2(q.x-p.x,-(q.z-p.z))};
+    const from=(on:number)=>({x:at.x+Math.sin(at.heading)*on,z:at.z-Math.cos(at.heading)*on});
+    runner.begin();runner.assist.placedAt(20);
+    for(let tick=0;tick<44*60;tick++){runner.controls();runner.update()}
+    expect(retired.slice(0,3)).toEqual(['next-0','next-1','next-2']);
+  },120_000);
+
   it('a car with room to edge by the standing learner car does, not stopping nose to nose with it',async()=>{
     const {place}=await loadScene(route('cardiff-llanishen-3')),learner={pose:pose(-58.8,-60,0),speed:0};
     const {t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:-75},learner,[],()=>[]);
@@ -150,6 +148,37 @@ describe('the learner car boxed in by several background cars',()=>{
     for(let i=0;i<20/DT&&d.car.visible&&d.car.pose.position.z<-50;i++){t.fixedUpdate(DT);least=Math.min(least,boxGap({x:learner.pose.position.x,z:-60,heading:0,halfWidth:.9,halfLength:2.15},{x:d.car.pose.position.x,z:d.car.pose.position.z,heading:d.car.pose.heading,halfWidth:half,halfLength:d.car.halfLength}))}
     expect(d.car.pose.position.z,d.why).toBeGreaterThan(-54);
     expect(least).toBeGreaterThan(.25);
+  },120_000);
+
+  it('a car level with the standing learner car drives on out from beside it',async()=>{
+    const {place}=await loadScene(route('cardiff-llanishen-3')),learner={pose:pose(-58.8,-60,0),speed:0};
+    const {t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:-59},learner,[],()=>[]);
+    // (0.35 m clear of its side, a little past it.)
+    learner.pose=pose(d.car.pose.position.x-d.car.halfWidth-.9-.35,d.car.pose.position.z-.6,0);d.car.speed=0;
+    const from=d.car.pose.position.z;
+    for(let i=0;i<8/DT;i++)t.fixedUpdate(DT);
+    expect(d.car.pose.position.z-from,d.why).toBeGreaterThan(5);
+  },120_000);
+
+  it('a car kept from touching the learner car says it is waiting for it',async()=>{
+    const {place}=await loadScene(route('cardiff-llanishen-3')),learner={pose:pose(-58.8,-60,0),speed:0};
+    const {t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:-75},learner,[],()=>[]);
+    const inside=t as unknown as {keepOff(d:unknown,lat:number,l:unknown,dt:number,edging:boolean):string|null},car=d.car,p=car.pose.position;
+    learner.pose=pose(p.x,p.z+car.halfLength+2.15+.32,0);car.speed=6;
+    expect(inside.keepOff(d,d.lat,learner,DT,false)).toBe('learner');
+    learner.pose=pose(p.x,p.z+30,0);car.speed=6;
+    expect(inside.keepOff(d,d.lat,learner,DT,false)).toBe(null);
+  },120_000);
+
+  it('a car face to face with a scenario road user turns off where the learner car cannot see it, and only there',async()=>{
+    const {place}=await loadScene(route('cardiff-llanishen-3'));
+    for(const [deg,stays] of [[0,false],[180,true]] as const){
+      const learner={pose:pose(-58.8,-60,deg),speed:0},coming={id:'griffin-car',pose:pose(-58.8,45,0),speed:0,halfLength:2.15,halfWidth:.9};
+      const {t,d}=oneCar(place,'parc-t-glas-262082807',-1,{x:-58.8,z:15},learner,[],()=>[],3,()=>[coming]);
+      let gone=false;
+      for(let i=0;i<10/DT;i++){t.fixedUpdate(DT);gone||=!d.car.visible}
+      expect(gone,`the learner facing ${deg}: ${d.why}`).toBe(!stays);
+    }
   },120_000);
 
   it('puts no road user down on a background car at its point',async()=>{

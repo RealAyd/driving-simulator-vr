@@ -146,6 +146,8 @@ const STREAM_CLEAR=10;
 const STREAM_RADIUS=24;
 /** Stuck with one road user this long (seconds, backing up and all), it turns off as a last resort. */
 const RETIRE_AFTER=25;
+/** And after this long (seconds), once the car has stood RETIRE_AFTER already. */
+const RETIRE_NEXT=6;
 /** Still held by it this long (seconds), the car backs up this far (metres) to make room. */
 const BACK_AFTER=12,BACK_DISTANCE=3.5;
 /** On the way back, the junctions within this far ahead (metres) are kept clear. */
@@ -597,7 +599,10 @@ export class DecisionRunner{
       // the test standing still for good.
       if(held)for(const id of waiting)this.stuckFor.set(id,(this.stuckFor.get(id)??0)+1/60);
       if(car0.speed>1)this.stuckFor.clear();
-      const stuck=waiting.find(id=>(this.stuckFor.get(id)??0)>RETIRE_AFTER);
+      // (Stood that long in all, the next one stuck with it goes sooner: one after another, each counted from nothing, kept
+      // it standing on and on.)
+      const after=this.jamTime>RETIRE_AFTER?RETIRE_NEXT:RETIRE_AFTER;
+      const stuck=waiting.find(id=>(this.stuckFor.get(id)??0)>after);
       if(held&&stuck){this.scene.retire?.(stuck);this.stuckFor.delete(stuck)}
       // (One itself waiting for one of the route's own road users, standing (a car waiting at a junction's mouth, for the
       // car): neither goes; it turns off too, as a last resort.)

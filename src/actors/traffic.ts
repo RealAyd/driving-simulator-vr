@@ -123,6 +123,8 @@ const DUE_GONE=2;
 /** Room kept from the learner's car standing, edging by it on a decision test's streets (metres, side to side: the car
  * may stand a little askew, its corners nearer than its side). */
 const CAREFUL_BY=.45;
+/** And driving on out from beside it, once level with it. */
+const PAST_BY=.3;
 /** Room kept from where the learner's car is about to swing, turning (metres: its body strays a little off its planned
  * line), looked for this far ahead of it (seconds), with it this near (metres), this far along this car's own way. */
 const SWING_BY=.55,SWING_AHEAD=2.5,SWING_NEAR=30,SWING_REACH=12;
@@ -956,7 +958,9 @@ export class Traffic implements SimModule{
         // (Not one edging by it the other way, which has CAREFUL_BY to spare: held to more than that here, it "crept past" at
         // a standstill, the two nose to nose for good: Paisley 1, Hillhead Drive; Durham 2, St John's Road.)
         const edgingBy=Math.cos(learner.pose.heading-car.pose.heading)<-.8;
-        const pad=wavedOn?.15:learner.speed<.3?(edgingBy?CAREFUL_BY-.05:.7):.45;
+        // (Level with it, its middle behind: driving on only takes it clear.)
+        const pastIt=edgingBy&&(learner.pose.position.x-pos.x)*fwd.x+(learner.pose.position.z-pos.z)*fwd.z<0;
+        const pad=wavedOn?.15:learner.speed<.3?(edgingBy?pastIt?PAST_BY:CAREFUL_BY-.05:.7):.45;
         // (Along its own way, round a bend or a roundabout as it will go, not straight on from where it points now.)
         const me=(k:number)=>{
           const q=this.at(d.leg,Math.min(d.leg.lengths.at(-1)!,d.s+k));
@@ -1158,7 +1162,7 @@ export class Traffic implements SimModule{
         // routes are checked against their traffic as it was.)
         const learnerBox={id:'learner',cx:learner.pose.position.x,cz:learner.pose.position.z,heading:learner.pose.heading,halfW:.9,halfD:2.15};
         const creepPast=(Math.abs(learner.speed)<.3||this.learnerIdle>5)&&Math.cos(learner.pose.heading-car.pose.heading)<-.8&&(!boxesOverlap(
-          {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.options.careful?CAREFUL_BY:this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},learnerBox)
+          {id:'next',cx:pos.x+fwd.x*.6,cz:pos.z+fwd.z*.6,heading:car.pose.heading,halfW:car.halfWidth+(this.options.careful?along<0?PAST_BY:CAREFUL_BY:this.learnerIdle>12?0:.1),halfD:car.halfLength+.1},learnerBox)
           ||!this.options.careful&&along<0&&side>car.halfWidth&&car.speed<1);
         if(turning?learnerOnWay<car.halfLength+2.5:along>-1&&along<car.halfLength+3.2&&side<car.halfWidth+1.25){
           if(creepPast||d.creep){target=Math.min(target,1.5);why='learner (creeping past)'}
@@ -1487,7 +1491,9 @@ export class Traffic implements SimModule{
       // where it is; one closing in on it is no fault of this car's. (Every rule above keeps it off them in its own case;
       // this is the last word where those cases meet.) Edging by the learner standing in its way, it may come nearer
       // than that, as drivers squeeze by, but never into touch.
-      if((car.speed>0||d.lat!==lat0)&&this.keepOff(d,lat0,learner,dt,why.includes('creeping past')))why=`kept off${why?` (${why})`:''}`;
+      // (Naming whose body: the learner's car, waiting for this one, knows it is waited for in turn. Said only "kept off", it
+      // was never waved on: the two stood 40 s, Paisley 1, Burnbrae Drive.)
+      if(car.speed>0||d.lat!==lat0){const off=this.keepOff(d,lat0,learner,dt,why.includes('creeping past'));if(off)why=`kept off ${off}${why?` (${why})`:''}`}
       // (Waiting at a red light is not being stuck.)
       d.waited=car.speed<.2&&d.dwell<=0&&why!=='lights'?d.waited+dt:0;
       d.why=why;
@@ -1519,7 +1525,8 @@ export class Traffic implements SimModule{
       this.place(d);
       // The step as taken, on through a junction too, where its heading turns at once on to the next leg's: taken back
       // if that brought it into touch after all (the check above looks along this leg only).
-      if(this.intoTouch(car,wasPose,car.pose,learner,edging)){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=`kept off${why?` (${why})`:''}`}
+      const off=this.intoTouch(car,wasPose,car.pose,learner,edging);
+      if(off){Object.assign(d,was);car.pose=wasPose;car.speed=0;d.why=`kept off ${off}${why?` (${why})`:''}`}
       // Signalling: for the turn coming up, in good time (the way on chosen now), round a roundabout and off it.
       {
         const remaining=d.leg.lengths.at(-1)!-d.s;
@@ -1539,9 +1546,10 @@ export class Traffic implements SimModule{
       if(d.waited>20&&!inView){car.visible=false;continue}
       // In (or on its way into) a junction kept clear, out of the learner's sight: it turns off.
       if(!inView&&this.options.keepClear&&(this.inQuiet(car.pose.position,10)||this.inQuiet(d.leg.points.at(-1)!)||(!!d.next&&this.inQuiet(d.next.points.at(-1)!)))){car.visible=false;continue}
-      // (Or stopped short of one, wherever on its way it is: a queue of them kept a scenario's own road user, come up
-      // behind it, from the junction the learner stood waiting at for it: Paisley 1, the Pegasus roundabout, 100 s.)
-      if(!inView&&d.why==='junction kept clear'&&car.speed<.5){car.visible=false;continue}
+      // Stopped face to face with a scenario's own road user, out of the learner's sight: it turns off, so that one comes on
+      // (it keeps to its path, and on a narrow street neither gets by). One after another stood in its way for seconds
+      // each, and the learner stood 90 s at the line, waiting for it: Paisley 1, Griffin Avenue.
+      if(!inView&&car.speed<.5&&(this.options.others?.()??[]).some(o=>o.halfLength>.5&&d.why===`crossing ${o.id}`&&Math.cos(o.pose.heading-car.pose.heading)<-.8)){car.visible=false;continue}
       // Stopped at a dead end (the end of a cul-de-sac, or the edge of the area), pulled in and parked: gone once out of
       // the learner's sight.
       car.parked=d.why==='dead end'&&car.speed<.2;
@@ -1587,12 +1595,12 @@ export class Traffic implements SimModule{
 
   /**
    * Holds this step back where it would bring the car's body nearer the learner's, or a scenario road user's, than
-   * KEEP_OFF (and nearer than before it): the car stands and keeps to the line across the road it had (`lat0`). True
-   * if it was held. (Not past the end of its leg: that step is checked as taken, below its move.)
+   * KEEP_OFF (and nearer than before it): the car stands and keeps to the line across the road it had (`lat0`). Whose
+   * body, if it was held. (Not past the end of its leg: that step is checked as taken, below its move.)
    */
-  private keepOff(d:Driver,lat0:number,learner:{pose:Pose},dt:Seconds,edging:boolean):boolean{
+  private keepOff(d:Driver,lat0:number,learner:{pose:Pose},dt:Seconds,edging:boolean):string|null{
     const car=d.car,s1=d.s+car.speed*dt;
-    if(s1>d.leg.lengths.at(-1)!)return false;
+    if(s1>d.leg.lengths.at(-1)!)return null;
     const body=(s:number,lat:number,pad:number)=>{
       const q=this.at(d.leg,s);
       return {id:car.id,cx:q.x+q.dir.z*lat,cz:q.z-q.dir.x*lat,heading:headingFromDirection(q.dir),halfW:car.halfWidth+pad,halfD:car.halfLength+pad};
@@ -1602,25 +1610,25 @@ export class Traffic implements SimModule{
     const inWay=new Set(near.filter(o=>o.way&&o.pads.some(pad=>boxesOverlap(body(d.s,lat0,pad),box(o)))).map(o=>o.id));
     for(const o of near){
       if(o.way&&inWay.has(o.id))continue;
-      if(o.pads.some(pad=>boxesOverlap(body(s1,d.lat,pad),box(o))&&!boxesOverlap(body(d.s,lat0,pad),box(o)))){car.speed=0;d.lat=lat0;return true}
+      if(o.pads.some(pad=>boxesOverlap(body(s1,d.lat,pad),box(o))&&!boxesOverlap(body(d.s,lat0,pad),box(o)))){car.speed=0;d.lat=lat0;return o.id}
     }
-    return false;
+    return null;
   }
 
   /**
-   * Whether moving this car's body from one pose to another brings it nearer the learner's, or a scenario road user's,
-   * than KEEP_OFF, and nearer than it was.
+   * Whose body (the learner's, or a scenario road user's: its id) moving this car's from one pose to another brings it
+   * nearer than KEEP_OFF, and nearer than it was, if any.
    */
-  private intoTouch(car:TrafficCar,from:Pose,to:Pose,learner:{pose:Pose},edging:boolean):boolean{
+  private intoTouch(car:TrafficCar,from:Pose,to:Pose,learner:{pose:Pose},edging:boolean):string|null{
     const body=(p:Pose,pad:number)=>({id:car.id,cx:p.position.x,cz:p.position.z,heading:p.heading,halfW:car.halfWidth+pad,halfD:car.halfLength+pad});
     const near=this.bodiesNear(car,learner,edging,1),box=(o:typeof near[number])=>({id:o.id,cx:o.pose.position.x,cz:o.pose.position.z,heading:o.pose.heading,halfW:o.halfWidth,halfD:o.halfLength});
     // (Already in a road user's way: let on out of it, not held there to be run into.)
     const inWay=new Set(near.filter(o=>o.way&&o.pads.some(pad=>boxesOverlap(body(from,pad),box(o)))).map(o=>o.id));
     for(const o of near){
       if(o.way&&inWay.has(o.id))continue;
-      if(o.pads.some(pad=>boxesOverlap(body(to,pad),box(o))&&!boxesOverlap(body(from,pad),box(o))))return true;
+      if(o.pads.some(pad=>boxesOverlap(body(to,pad),box(o))&&!boxesOverlap(body(from,pad),box(o))))return o.id;
     }
-    return false;
+    return null;
   }
 
   /** The learner and a scenario's own road users within reach of this car, each with the room kept from it (KEEP_OFF). */
@@ -1778,7 +1786,7 @@ export class Traffic implements SimModule{
     // picture (Chelmsford 2). That step is not taken: held there, it is stuck (as behind traffic, above), so it gives
     // up backing after a while and goes on as before.
     if(d.s!==s0||d.lat!==lat0){
-      b.touching=this.intoTouch(car,wasPose,car.pose,learner,false);
+      b.touching=!!this.intoTouch(car,wasPose,car.pose,learner,false);
       if(b.touching){d.s=s0;d.lat=lat0;car.pose=wasPose;b.moved=moved0}
     }
   }
