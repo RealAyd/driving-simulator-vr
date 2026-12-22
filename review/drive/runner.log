@@ -141,3 +141,17 @@
 2026-12-22T00:45:37Z lane2 farnborough-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T00:45:37Z done farnborough-2 6/6 clean
 2026-12-22T00:45:52Z lane3 burton-on-trent-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:47:20Z lane3 burton-on-trent-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:47:21Z lane1 burton-on-trent-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:47:22Z lane3 burton-on-trent-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:47:30Z lane1 burton-on-trent-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:48:06Z lane2 burton-on-trent-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:48:06Z done burton-on-trent-2 6/6 clean
+2026-12-22T00:51:39Z lane3 burton-on-trent-3 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:54:56Z lane3 burton-on-trent-3 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:54:58Z lane3 glasgow-baillieston-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:55:03Z lane3 glasgow-baillieston-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:55:24Z lane1 burton-on-trent-3 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:55:43Z lane3 glasgow-baillieston-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:55:46Z lane2 burton-on-trent-3 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T00:55:46Z done burton-on-trent-3 6/6 clean
