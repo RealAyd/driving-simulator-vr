@@ -25,7 +25,8 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   coventry:'Coventry','southampton-maybush':'Southampton (Maybush)',middlesbrough:'Middlesbrough','blackburn-with-darwen':'Blackburn with Darwen','mill-hill-london':'Mill Hill (London)',
   lichfield:'Lichfield','birmingham-kings-heath':'Birmingham (Kings Heath)',
   'bury-st-edmunds':'Bury St Edmunds',wednesbury:'Wednesbury',banbury:'Banbury','wanstead-london':'Wanstead (London)',luton:'Luton','bury-manchester':'Bury (Manchester)',
-  worthing:'Worthing',doncaster:'Doncaster',barnsley:'Barnsley',crawley:'Crawley','edinburgh-musselburgh':'Edinburgh (Musselburgh)','gateshead':'Gateshead',chester:'Chester'
+  worthing:'Worthing',doncaster:'Doncaster',barnsley:'Barnsley',crawley:'Crawley','edinburgh-musselburgh':'Edinburgh (Musselburgh)','gateshead':'Gateshead',chester:'Chester',
+  'chippenham':'Chippenham','wakefield':'Wakefield','bradford-heaton':'Bradford (Heaton)','leighton-buzzard-stanbridge-road':'Leighton Buzzard (Stanbridge Road)','edinburgh-currie':'Edinburgh (Currie)','southport-liverpool':'Southport (Liverpool)',rugby:'Rugby'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

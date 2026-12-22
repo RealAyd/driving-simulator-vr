@@ -73,14 +73,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 65 | Borehamwood (London) | 0 | 0 | 7798 | blocked: the one loop on traced roads that does not circle Stirling Corner (the signalled four-lane gyratory on the A1: Stirling Way, Ripon Way, Ashley Drive, Farriers Way, Barnet Lane and the first exit at Stirling Corner) is 2.2 km at 50% at best, with room for seven challenges 300 m apart, not eight; High Street, Allum Lane, Shenley Road and Elstree Way are 2 km out, and a loop to Elstree Way by Balmoral Drive and Manor Way is about 25% on traced roads (content/sources/pass2/borehamwood-london-evidence.json) |
 | 66 | Worthing | 0 | 0 | 7766 | built: route 1 (`worthing-1`), drive 6 of 6 |
 | 67 | Barnsley | 0 | 0 | 7765 | built: route 1 (`barnsley-1`), drive 6 of 6 |
-| 68 | Wakefield | 0 | 0 | 7650 | |
-| 69 | Chippenham | 0 | 0 | 7641 | |
-| 70 | Bradford (Heaton) | 0 | 0 | 7594 | |
-| 71 | Leighton Buzzard (Stanbridge Road) | 0 | 0 | 7529 | |
-| 72 | Edinburgh (Currie) | 0 | 0 | 7475 | |
-| 73 | Leeds | 0 | 0 | 7346 | |
-| 74 | Southport (Liverpool) | 0 | 0 | 7231 | |
-| 75 | Rugby | 0 | 0 | 7174 | |
+| 68 | Wakefield | 0 | 0 | 7650 | built: route 1 (`wakefield-1`), drive 6 of 6 |
+| 69 | Chippenham | 0 | 0 | 7641 | built: route 1 (`chippenham-1`), drive 6 of 6 |
+| 70 | Bradford (Heaton) | 0 | 0 | 7594 | built: route 1 (`bradford-heaton-1`), drive 6 of 6 |
+| 71 | Leighton Buzzard (Stanbridge Road) | 0 | 0 | 7529 | built: route 1 (`leighton-buzzard-stanbridge-road-1`), drive 6 of 6 (evidence thin: 5 traces) |
+| 72 | Edinburgh (Currie) | 0 | 0 | 7475 | built: route 1 (`edinburgh-currie-1`), drive 6 of 6 |
+| 73 | Leeds | 0 | 0 | 7346 | blocked: the site has gone: gov.uk's centre finder (read 22 December 2026) lists no "Leeds" centre, only Leeds (The Old Fire Station), LS9 6NL (routes 1 and 2 built) and Leeds (Colton Mill), LS15 9JN; the 7,346 tests are the old Harehills site's, and routepov.com has no page for it |
+| 74 | Southport (Liverpool) | 0 | 0 | 7231 | built: route 1 (`southport-liverpool-1`), drive 6 of 6 |
+| 75 | Rugby | 0 | 0 | 7174 | built: route 1 (`rugby-1`), drive 6 of 6 |
 | 76 | York | 0 | 0 | 7121 | |
 | 77 | Bradford (Thornbury) | 0 | 0 | 7107 | |
 | 78 | Greenford (Horsenden Lane) | 0 | 0 | 7106 | |
