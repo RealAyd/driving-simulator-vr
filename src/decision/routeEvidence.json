@@ -1740,5 +1740,32 @@
    "sadler-right",
    "doddington-right"
   ]
+ },
+ "nelson-1": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "lomeshaye-mini",
+   "manchester-lights",
+   "lomeshaye-lights"
+  ]
+ },
+ "hamilton-1": {
+  "share": 0.57,
+  "known": 4,
+  "challenges": [
+   "graham-mini",
+   "auchincampbell-right",
+   "union-pedestrian",
+   "wellhall-lights"
+  ]
+ },
+ "chorley-1": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "harpers-roundabout",
+   "lyons-roundabout"
+  ]
  }
 }

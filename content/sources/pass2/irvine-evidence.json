@@ -1,0 +1,123 @@
+{
+ "centre": "Irvine",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.60366,
+  "lon": -4.63886
+ },
+ "address_checked": "2026-12-22",
+ "address": "Irvine Driving Test Centre, Century Court, 11 Riverside Way, Riverside Business Park, Irvine KA11 5DJ",
+ "address_note": "gov.uk's Find a driving test centre gives Century Court, 11 Riverside Way, Riverside Business Park, Irvine KA11 5DJ (read 22 December 2026). OpenStreetMap has Century Court off Riverside Way, about 130 m west of the Long Drive roundabout; DVSA's position (content/centres/test-centres.json) is about 190 m north-west of it, in the business park. All 12 of routepov.com's traces use Riverside Way and Long Drive.",
+ "searches": [
+  "routepov.com/centres/irvine (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/irvine",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Long Drive",
+    "Riverside Way",
+    "Annick Road",
+    "High Street",
+    "Townhead",
+    "East Road"
+   ],
+   "note": "12 GPS traces of real tests (a thin record). Roads used most: Long Drive and Riverside Way 12 of 12, Greenwood Interchange 11, Annick Road, High Street and Townhead 9, East Road and Warrix Interchange 8. The page lists only these eight."
+  }
+ ],
+ "places": [
+  {
+   "name": "Long Drive",
+   "kind": "road",
+   "map": {
+    "lat": 55.603785,
+    "lon": -4.636073
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 12 traces."
+  },
+  {
+   "name": "Riverside Way",
+   "kind": "road",
+   "map": {
+    "lat": 55.602238,
+    "lon": -4.635423
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 12 traces."
+  },
+  {
+   "name": "Annick Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.609082,
+    "lon": -4.641281
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 12 traces."
+  },
+  {
+   "name": "Greenwood Interchange",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.60512,
+    "lon": -4.636247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named by the source: on 11 of 12 traces (two roundabouts on Long Drive, either side of the A71)."
+  },
+  {
+   "name": "Riverside Way and Long Drive roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.602272,
+    "lon": -4.635134
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a roundabout)."
+  },
+  {
+   "name": "Riverside Way at Annick Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.609342,
+    "lon": -4.643817
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Warrix Interchange",
+  "High Street",
+  "Townhead",
+  "East Road"
+ ],
+ "summary": "Likely: 6 roads and the Greenwood Interchange from one source (routepov.com's 12 recorded traces, thin; the page names only the eight places used most), and 2 junctions where traced roads meet. Nothing confirmed. No route built: the loop on the traced roads round the centre (Riverside Way, Long Drive through the Greenwood Interchange, Annick Road; 2.4 km, all on traced roads, and planned clear of every roundabout's islands) holds seven challenges 300 m apart, not eight: 1 km of it is 40 mph dual carriageway with nothing to decide but the roundabouts. High Street, Townhead and East Road are in the town centre, 1.5 km west; the Warrix Interchange is the A78's grade-separated junction."
+}

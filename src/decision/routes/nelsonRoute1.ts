@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,HARGREAVES_PEDESTRIAN,LOMESHAYE_MINI_CAR,MANCHESTER_PEDESTRIAN,NETHERFIELD_LEFT_CAR,RAILWAY_RIGHT_CAR} from './nelsonRoute1Paths';
+import {CYCLIST,HARGREAVES_PEDESTRIAN,LOMESHAYE_MINI_CAR,NETHERFIELD_LEFT_CAR,RAILWAY_RIGHT_CAR} from './nelsonRoute1Paths';
 
 /**
- * Nelson, Netherfield Road and Manchester Road: eight challenges on a loop from the test centre on Commercial Road: left on to Netherfield Road, right at the Hibson Road mini-roundabout, left at the Manchester Road lights, someone stepping out on Hargreaves Street and on Manchester Road, right into Railway Street across oncoming traffic, and pulling up and moving off on Brunswick Street. Chosen from the map and the published evidence (content/packs/nelson/ROUTES.md). Scene nelson-route-1
+ * Nelson, Netherfield Road and Manchester Road: eight challenges on a loop from the test centre on Commercial Road: left on to Netherfield Road, right at the Hibson Road mini-roundabout, left at the Manchester Road lights, someone stepping out on Hargreaves Street, left at the Manchester Road lights again from Lomeshaye Road's other arm, right into Railway Street across oncoming traffic, and pulling up and moving off on Brunswick Street. Chosen from the map and the published evidence (content/packs/nelson/ROUTES.md). Scene nelson-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -34,6 +34,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'manchester-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-467.0,62.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Lomeshaye Road. They are red.'}},
+  'lomeshaye-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-526.7,24.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the lights on Lomeshaye Road. They are red.'}},
   'railway-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-98.5,-183.2)},when:{actor:'railway-right-car',at:p(-51.0,-198.3)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Railway Street.'}}
 };
@@ -50,7 +52,6 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'netherfield-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(NETHERFIELD_LEFT_CAR)},
     {id:'lomeshaye-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LOMESHAYE_MINI_CAR)},
     {id:'hargreaves-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HARGREAVES_PEDESTRIAN)},
-    {id:'manchester-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MANCHESTER_PEDESTRIAN)},
     {id:'railway-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(RAILWAY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
@@ -191,7 +192,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-493.9,58.1),
       endAt:p(-523.1,84.4),
-      quiet:[{x:-502,z:53,radius:24}],
+      quiet:[{x:-487,z:61,radius:12}],
       place:{
         approach:{pause:{kind:'moving',at:p(-467.0,62.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Lomeshaye Road.'},
         line:{pause:{kind:'stop',at:p(-487.4,58.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
@@ -289,50 +290,61 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'manchester-pedestrian',
-      title:'Pedestrian stepping out',
-      where:'Manchester Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(-468.1,-3.6),
-      starts:[{actor:'manchester-pedestrian',at:p(-468.1,-3.6),delay:0}],
-      endAt:p(-407.9,-81.5),
-      quiet:[{x:-434,z:-55,radius:26},{x:-502,z:52,radius:28}],
+      id:'lomeshaye-lights',
+      turn:'left',
+      title:'Traffic lights, left turn',
+      where:'Lomeshaye Road, left at the lights on to Manchester Road',
+      instruction:'At the lights, turn left, please.',
+      instructAt:p(-612.6,-47.2),
+      starts:[],
+      lights:p(-505.7,42.6),
+      endAt:p(-480.8,17.2),
+      quiet:[{x:-502,z:53,radius:28}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-462.1,-14.0)},when:{actor:'manchester-pedestrian',at:p(-435.0,-56.1)},frame:{yaw:0,pitch:28},
-          state:'On Manchester Road.'},
-        held:{pause:{kind:'stop',at:p(-443.7,-42.6)},when:{actor:'manchester-pedestrian',at:p(-429.6,-51.7)},frame:{yaw:0,pitch:26},
-          state:'Stopped short of where the pedestrian crossed.'}
+        approach:{pause:{kind:'moving',at:p(-526.7,24.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Lomeshaye Road.'},
+        line:{pause:{kind:'stop',at:p(-510.6,38.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-510.6,38.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
-          id:'approach',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
-          neutral:['mirror-left'],
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
-              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
-              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left in good time: you are turning left at the lights.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
-          next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'line'},
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
-          id:'held',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
-          neutral:['mirror-interior','mirror-left'],
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-right','look-left','mirror-interior'],
           rules:[
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
-              message:'The pedestrian was across: this was the time to go on.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
+              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
           ],
-          accepted:[['go'],['mirror-interior','go']],
+          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait at the line: the lights were red.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
+          rules:[
+            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
+              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
+              message:'The lights were green and the junction was clear: this was the time to go.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
+          explain:'Look right and left, then go: the lights were green and the way was clear.'
         }
       ]
     },
@@ -345,7 +357,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-153.5,-167.3),
       starts:[{actor:'railway-right-car',at:p(-153.5,-167.3),delay:0}],
       endAt:p(-65.6,-160.5),
-      quiet:[{x:-99,z:-183,radius:14},{x:-51,z:-198,radius:22},{x:-153,z:-167,radius:16}],
+      quiet:[{x:-99,z:-183,radius:14},{x:-51,z:-198,radius:22},{x:-153,z:-167,radius:16},{x:-72,z:-168,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-121.6,-176.5)},frame:{yaw:0,pitch:20},state:'On Broadway.'},
         centre:{pause:{kind:'stop',at:p(-98.5,-183.2)},when:{actor:'railway-right-car',at:p(-51.0,-198.3)},frame:{yaw:0,pitch:32},
