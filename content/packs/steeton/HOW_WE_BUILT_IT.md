@@ -30,5 +30,5 @@ See `ROUTES.md`. Found on the way:
 
 | Found | Fix |
 |---|---|
-| The pull-up on Steeton Grove was within 1.2 m of a parked car | Moved 34 m back, to the stretch with both kerbs clear |
+| The pull-up on Steeton Grove was near parked cars, and then on the bend | It is on the straight on Skipton Road, clear of the side roads and the bus stops |
 | With traffic (pattern 4), a car turning into East Parade met the car on its way to the lights | The first lights instruction is given 150 m before the line, with a quiet circle over East Parade's mouth |

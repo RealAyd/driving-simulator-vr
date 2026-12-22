@@ -30,6 +30,7 @@ See `ROUTES.md`. Found on the way:
 | Found | Fix |
 |---|---|
 | The planner stopped at the end of Rolle Street, and again before Pilton Quay | The short unnamed pieces are named (map fix) |
+| The pull-up on Riverside Road was 6 m from Pilland Way's mouth | Moved back: 23 m clear |
 | The car on Riverside Road passed too close to parked cars | It is planned round them |
 | A wheel on the pavement turning on to the Western Bypass and into Benning Court | The line is moved 0.9 m and 0.5 m away from the kerb |
 | With traffic, the car swung wide into Pilton Quay, past a car waiting at the lights there | The line is moved 0.8 m to the left on that turn |

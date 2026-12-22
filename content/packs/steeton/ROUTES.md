@@ -29,14 +29,14 @@ the centre: the route ends where it starts).
 | 7 | Emerging left: Clough Avenue on to Skipton Road (53.89611, -1.95251) | A blue car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 8 | Traffic lights, left: Skipton Road on to Station Road (53.89577, -1.94839) | (lights red) | Mirrors, signal left; wait at the line; look, go on green |
 
-**The mix**: the pull-up and move-off pair (1, 2), emerging right and left (3, 7), lights turning right and left (4,
-8), a right turn across traffic (5), a pedestrian stepping out (6). **Not here: a roundabout, a mini-roundabout and a
+**The mix**: emerging right and left (1, 7), lights turning right and left (2, 8), the pull-up and move-off pair (3,
+4), a right turn across traffic (5), a pedestrian stepping out (6). **Not here: a roundabout, a mini-roundabout and a
 pedestrian crossing.** The village has no mini-roundabout, and no zebra or signal crossing on the map. The one
 roundabout in reach (Station Road and the Aire Valley Bypass, 70 mph roads on two sides) leads only on to the bypass
 or towards Silsden, with no way back but the same road.
 
 Station Road, Steeton Grove and the east end of Skipton Road are driven both ways: the centre has one way in.
-Challenges 4 and 8 are at the same lights from different arms, one turning right and one left.
+Challenges 2 and 8 are at the same lights from different arms, one turning right and one left.
 
 ### Checker
 
