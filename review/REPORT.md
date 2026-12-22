@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-18 routes, 286 rows (one per challenge stage): **OK 246, Minor 31, Wrong 9**. Read-only: no route, scene or engine code was changed.
-18 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 13 are particular to a route.
+19 routes, 302 rows (one per challenge stage): **OK 260, Minor 32, Wrong 10**. Read-only: no route, scene or engine code was changed.
+19 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 13 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -48,7 +48,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-seven-challenges` | chorley-1 | yes | 12 | 3 | 1 |
 | `claude/build-seven-challenges` | eastbourne-1 | yes | 14 | 1 | 1 |
 | `claude/build-seven-challenges` | hamilton-1 | yes | 12 | 3 | 1 |
-| **Total** | 18 routes | | 246 | 31 | 9 |
+| `claude/build-seven-challenges` | irvine-1 | yes | 14 | 1 | 1 |
+| **Total** | 19 routes | | 260 | 32 | 10 |
 
 ## Every Wrong item
 
@@ -61,6 +62,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **chorley-1**, lyons-pull-up/approach (src/decision/routes/chorleyRoute1.ts:379): Stops 8.2 m past the middle of Gordon Street (left), 3 m from its mouth to the back of the car: inside HC 243's 10 m, though the answer says "clear of the junctions".
 - **eastbourne-1**, royal-parade-pull-up/approach (src/decision/routes/eastbourneRoute1.ts:186): Stops at the mouth of Channel View Road, opposite it (the junction is 3.4 m behind the car's middle, on the right). HC 243: not opposite or within 10 m of a junction.
 - **hamilton-1**, chantinghall-pull-up/approach (src/decision/routes/hamiltonRoute1.ts:357): Stops 6 m short of the middle of Cameron Crescent (left), about 1 m from its mouth to the front of the car: inside HC 243's 10 m and across the view out of it.
+- **irvine-1**, century-court-right/approach (src/decision/routes/irvineRoute1.ts:471): Wrong place: "Waiting to turn right into Century Court" stops the car 30 m short of Century Court, in the running lane. Move the stop to about 8 m from the junction.
 
 ## Evidence share
 
