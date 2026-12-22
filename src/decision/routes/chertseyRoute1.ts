@@ -67,7 +67,9 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // (no cars parked along it: room for the cyclist to pass). (Back by Queen Street, not round the Eastworth Road
   // roundabout into Victory Road: its tight exit put the car on the footway, a post on the splitter island beside it.)
   shifts:[{from:p(-248.4,-57.1),to:p(-235.1,-53.1),left:-.4},
-    {from:p(376.7,-31.3),to:p(371.7,-11.9),left:.6}],
+    {from:p(376.7,-31.3),to:p(371.7,-11.9),left:.6},
+    // (West along the one-lane Guildford Road links by Bell Bridge Road, in their middle: the planned line ran along their right kerbs.)
+    {from:p(-374,171.6),to:p(-403,185.5),left:1.3}],
   actors:[
     {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:9,path:pts(RING_CAR)},

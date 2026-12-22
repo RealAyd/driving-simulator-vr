@@ -61,7 +61,11 @@ export const CHERTSEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Bridge Road's lane and cut across the island). Pulled in to the kerb on Chilsey Green Road, short of Frithwald Road
   // (no cars parked along it: room for the cyclist). And kept left along Guildford Road's short link down to the A320,
   // off its kerb.
-  shifts:[{from:p(-18.7,419.95),to:p(-28,423.5),left:.8},{from:p(-18,176.6),to:p(-18.5,156.8),left:4.9},{from:p(-213.7,-84),to:p(-224.2,-102),left:.5}],
+  shifts:[{from:p(-18.7,419.95),to:p(-28,423.5),left:.8},
+    // (On west along the one-lane Guildford Road links by Bell Bridge Road, in their middle: the planned line ran along
+    // their right kerbs.)
+    {from:p(-31.8,424),to:p(-55.1,437.3),left:1.2},
+   {from:p(-18,176.6),to:p(-18.5,156.8),left:4.9},{from:p(-213.7,-84),to:p(-224.2,-102),left:.5}],
   actors:[
     // Across Bell Bridge Road at its crossing lights, from the car's left, on the red.
     {id:'bell-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-44.3,402.9],[-34.7,408.4]])},
