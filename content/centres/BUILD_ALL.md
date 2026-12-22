@@ -130,7 +130,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 122 | Kirkcaldy | 0 | 0 | 5209 | unlisted: route 1 built (`kirkcaldy-1`), drive 5 of 6: with Skip ahead a background car passes 0.22 m from the standing car on Randolph Place (limit 0.25 m); evidence weak, 50% on traced roads; the small roundabout by the centre is passed with a narrow margin (content/packs/kirkcaldy/ROUTES.md) |
 | 123 | Letchworth | 0 | 0 | 5032 | built: route 1 (`letchworth-1`), drive 6 of 6 |
 | 124 | Halifax | 0 | 0 | 4959 | built: route 1 (`halifax-1`), drive 6 of 6 (evidence weak: 56% on traced roads, 5 traces; mix narrow: no lights, crossing or roundabout on the traced roads in reach) |
-| 125 | Basingstoke | 0 | 0 | 4940 | built: route 1 (`basingstoke-1`), drive 6 of 6 |
+| 125 | Basingstoke | 0 | 0 | 4940 | built: route 1 (`basingstoke-1`), drive re-running after the pull-up moved (6 of 6 before) |
 | 126 | Erith (London) | 0 | 0 | 4921 | built: route 1 (`erith-london-1`), drive 6 of 6 |
 | 127 | Lowestoft(Mobbs Way) | 0 | 0 | 4921 | built: route 1 (`lowestoft-mobbs-way-1`), drive 6 of 6 (evidence weak: 58% on traced roads, 9 traces) |
 | 128 | Macclesfield | 0 | 0 | 4910 | |
