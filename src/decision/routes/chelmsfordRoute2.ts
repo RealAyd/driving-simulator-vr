@@ -61,7 +61,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     // Crossing the end of Primrose Hill, left to right, as the car comes to turn out of it.
     {id:'primrose-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[171.8,-29.2],[177.4,-39.6]])},
-    {id:'rainsford-car',name:'green car',colour:'#15803d',speed:10,path:pts(RAINSFORD_CAR)},
+    {id:'rainsford-car',name:'green car',colour:'#15803d',speed:8,path:pts(RAINSFORD_CAR)},
     {id:'roxwell-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(ROXWELL_CAR)},
     // Behind the car into Melbourne Avenue, to its pull-up, and past it.
     {id:'melbourne-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(MELBOURNE_CAR)},
@@ -146,7 +146,7 @@ export const CHELMSFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       place:{
         approach:{pause:{kind:'moving',at:p(209.8,-18.3)},frame:{yaw:0,pitch:22},state:'Approaching the end of Primrose Hill at 15 mph.'},
         pedestrian:{pause:{kind:'moving',at:p(191.7,-26.8)},when:{actor:'primrose-pedestrian',at:p(173.8,-32)},frame:{yaw:0,pitch:30},state:'Someone is crossing the end of Primrose Hill.'},
-        line:{pause:{kind:'stop',at:p(179.5,-30.9)},when:{actor:'rainsford-car',at:p(210.8,-48.1)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(179.5,-30.9)},when:{actor:'rainsford-car',at:p(202,-47.4)},frame:{yaw:-75,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(179.5,-30.9)},when:{actor:'rainsford-car',at:p(125.4,-37.8)},frame:{yaw:-55,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

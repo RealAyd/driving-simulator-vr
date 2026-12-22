@@ -66,7 +66,7 @@ export const WOOD_GREEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     // Along the footway from the bus stop just east of the way out, across its mouth in front of the car.
     {id:'exit-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-716.96,26.98],[-729.64,32.92]])},
-    {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
+    {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:7,path:pts(EXIT_CAR)},
     // On the crossing on Lordship Lane, from the kerb on the car's left, across in front of it.
     {id:'boreham-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-152.2,65.4],[-154.4,70.2],[-155.8,73.3]])},
     // Behind the car along Lordship Lane, out round it at the kerb, and left into Kevelioc Road.
