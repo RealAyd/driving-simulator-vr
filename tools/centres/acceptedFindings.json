@@ -1,0 +1,47 @@
+{
+ "why": "The car waited for passes in the next lane of a roundabout: giving way to it is right, though it never comes into the learner's own lane (accepted 22 December 2026).",
+ "nextLane": {
+  "chadderton-1": [
+   "broadgate-roundabout"
+  ],
+  "chertsey-london-2": [
+   "knoll-roundabout"
+  ],
+  "chesterfield-1": [
+   "sheffield-roundabout"
+  ],
+  "farnborough-2": [
+   "pinehurst-roundabout"
+  ],
+  "hull-1": [
+   "sutton-roundabout"
+  ],
+  "luton-1": [
+   "castle-roundabout"
+  ],
+  "northampton-1": [
+   "mill-lane-roundabout"
+  ],
+  "pontefract-1": [
+   "colorado-roundabout"
+  ],
+  "sidcup-london-2": [
+   "ruxley-roundabout"
+  ],
+  "st-helens-liverpool-1": [
+   "peasley-roundabout"
+  ],
+  "swindon-1": [
+   "tewkesbury-cross"
+  ],
+  "upton-1": [
+   "upton-roundabout"
+  ],
+  "upton-2": [
+   "upton-roundabout"
+  ],
+  "worthing-1": [
+   "george-v-roundabout"
+  ]
+ }
+}

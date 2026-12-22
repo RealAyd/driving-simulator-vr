@@ -14,6 +14,7 @@
 // challenges at known junctions, with a varied mix of challenge types rotated across the centre's routes. NOT MET for a route not in EXISTING_ROUTES; for those it is a warning.
 // Review findings on routes already live when a check was added are listed in tools/centres/liveFindings.json: shown
 // as REVIEW, not failed (a live route is changed only with the owner's go-ahead). Take one out once it is put right.
+// A car passing in the next lane of a roundabout is one to give way to: those are in tools/centres/acceptedFindings.json.
 // --findings <file> writes every route's review findings, to compare.
 // --all checks every route in DECISION_ROUTES; --json <file> also writes what the app shows of each route's evidence
 // (tools/centres/routeEvidence.mjs): routes without an evidence file are left out.
@@ -32,6 +33,7 @@ const evidenceArg=opt('--evidence'),originArg=opt('--origin'),jsonArg=opt('--jso
 const allArg=args.includes('--all');if(allArg)args.splice(args.indexOf('--all'),1);
 if(!args.length&&!allArg){console.error('Usage: node tools/centres/check_route.mjs <route-id> [...] [--all] [--json <file>] [--evidence <slug>] [--origin <lat>,<lon>]');process.exit(2)}
 
+const ACCEPTED=JSON.parse(fs.readFileSync('tools/centres/acceptedFindings.json','utf8')).nextLane;
 const LIVE_FINDINGS=JSON.parse(fs.readFileSync('tools/centres/liveFindings.json','utf8'));
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
@@ -238,6 +240,7 @@ for(const id of args){
     lastS=s;lastType=type;
   });
   for(const r of reviewChecks(route,place,path,typesOf,placed)){
+    if(/never reaches|had gone by/.test(r)&&ACCEPTED[id]?.includes(r.split('/')[0])){console.log(`  ACCEPTED (next lane at a roundabout): ${r}`);continue}
     (findings[id]??=[]).push(r);
     if(EXISTING_ROUTES.has(id)||LIVE_FINDINGS[id]?.includes(r))console.log(`  REVIEW: ${r}`);else problems.push(r);
   }

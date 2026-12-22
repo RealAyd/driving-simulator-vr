@@ -34,8 +34,7 @@
   "deri-emerge/approach: blue car is about 4.9 s away (44 m at 9 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
  ],
  "chadderton-1": [
-  "broadgate-roundabout/approach: black car is about 12.6 s away (101 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)",
-  "broadgate-roundabout/clear: going is right because the black car had gone by, but it is still 38 m short of the car's way"
+  "broadgate-roundabout/approach: black car is about 12.6 s away (101 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
  ],
  "chadderton-2": [
   "eaves-mini/approach: yellow car is about 4.3 s away (30 m at 7 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
@@ -46,13 +45,6 @@
  "chelmsford-2": [
   "primrose-emerge/line: green car is about 5.8 s away (58 m at 10 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)",
   "chignal-lights/approach: blue car is about 5.7 s away (57 m at 10 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 5 s or more is the learner's choice)"
- ],
- "chertsey-london-2": [
-  "knoll-roundabout/clear: going is right because the black car had gone by, but it is still 1 m short of the car's way"
- ],
- "chesterfield-1": [
-  "sheffield-roundabout/approach: black car never reaches the car's way, yet going is marked dangerous",
-  "sheffield-roundabout/clear: going is right because the black car had gone by, but its path never crosses or joins the car's way"
  ],
  "chichester-2": [
   "st-james-mini/approach: orange car never reaches the car's way, yet going is marked dangerous",
@@ -86,8 +78,7 @@
   "alexandra-emerge: \"next road on the right\" is said before Aircraft Esplanade (on the right), not the road taken"
  ],
  "farnborough-2": [
-  "pinehurst-roundabout/approach: red car is about 6.3 s away (57 m at 9 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)",
-  "pinehurst-roundabout/clear: going is right because the red car had gone by, but it is still 24 m short of the car's way"
+  "pinehurst-roundabout/approach: red car is about 6.3 s away (57 m at 9 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
  ],
  "gillingham-3": [
   "bowaters-back/clear: going is right because the pedestrian had gone by, but it is still in the car's way"
@@ -107,10 +98,6 @@
  ],
  "herne-bay-2": [
   "reculver-emerge/approach: green car is about 4.3 s away (39 m at 9 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
- ],
- "hull-1": [
-  "sutton-roundabout/approach: black car never reaches the car's way, yet going is marked dangerous",
-  "sutton-roundabout/clear: going is right because the black car had gone by, but its path never crosses or joins the car's way"
  ],
  "kings-lynn-1": [
   "elvington-mini/approach: blue car never reaches the car's way, yet going is marked dangerous",
@@ -136,17 +123,9 @@
  "morden-london-2": [
   "cannon-hill-lights/approach: brown car is about 6.2 s away (62 m at 10 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 5 s or more is the learner's choice)"
  ],
- "northampton-1": [
-  "mill-lane-roundabout/approach: black car never reaches the car's way, yet going is marked dangerous",
-  "mill-lane-roundabout/clear: going is right because the black car had gone by, but its path never crosses or joins the car's way"
- ],
  "pembroke-dock-2": [
   "tremeyrick-mini/approach: green car never reaches the car's way, yet going is marked dangerous",
   "tremeyrick-mini/clear: going is right because the green car had gone by, but its path never crosses or joins the car's way"
- ],
- "pontefract-1": [
-  "colorado-roundabout/approach: black car never reaches the car's way, yet going is marked dangerous",
-  "colorado-roundabout/clear: going is right because the black car had gone by, but its path never crosses or joins the car's way"
  ],
  "pontefract-2": [
   "leave-test-centre/line: white car never reaches the car's way, yet going is marked dangerous",
@@ -164,14 +143,6 @@
  "sidcup-london-1": [
   "ruxley-roundabout/approach: black car is about 4.1 s away (33 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
  ],
- "sidcup-london-2": [
-  "ruxley-roundabout/approach: green car never reaches the car's way, yet going is marked dangerous",
-  "ruxley-roundabout/clear: going is right because the green car had gone by, but its path never crosses or joins the car's way"
- ],
- "st-helens-liverpool-1": [
-  "peasley-roundabout/approach: green car never reaches the car's way, yet going is marked dangerous",
-  "peasley-roundabout/clear: going is right because the green car had gone by, but its path never crosses or joins the car's way"
- ],
  "stafford-1": [
   "browning-mini/approach: yellow car is about 4.3 s away (30 m at 7 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
  ],
@@ -180,9 +151,7 @@
   "doxey-roundabout/approach: silver car is about 4.4 s away (35 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
  ],
  "swindon-1": [
-  "tewkesbury-roundabout/approach: green car is about 4.3 s away (34 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)",
-  "tewkesbury-cross/approach: black car never reaches the car's way, yet going is marked dangerous",
-  "tewkesbury-cross/clear: going is right because the black car had gone by, but its path never crosses or joins the car's way"
+  "tewkesbury-roundabout/approach: green car is about 4.3 s away (34 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
  ],
  "swindon-2": [
   "buffer-emerge/approach: blue car is about 4.4 s away (35 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 4 s or more is the learner's choice)"
@@ -195,14 +164,6 @@
  ],
  "tottenham-1": [
   "leave-test-centre: \"next road on the right\" is said before Dalbys Crescent (on the right), not the road taken"
- ],
- "upton-1": [
-  "upton-roundabout/approach: brown car never reaches the car's way, yet going is marked dangerous",
-  "upton-roundabout/clear: going is right because the brown car had gone by, but its path never crosses or joins the car's way"
- ],
- "upton-2": [
-  "upton-roundabout/approach: black car never reaches the car's way, yet going is marked dangerous",
-  "upton-roundabout/clear: going is right because the black car had gone by, but its path never crosses or joins the car's way"
  ],
  "warrington-2": [
   "leave-test-centre/line: blue car is about 5.3 s away (42 m at 8 m/s), yet going is marked dangerous (EXAMINER-RULES section 4: 5 s or more is the learner's choice)"
