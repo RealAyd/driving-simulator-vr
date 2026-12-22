@@ -1610,5 +1610,71 @@
    "fairway-roundabout",
    "woodgreen-roundabout"
   ]
+ },
+ "gateshead-1": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "wellington-left",
+   "dunston-bank-lights",
+   "waterside-right"
+  ]
+ },
+ "chester-1": {
+  "share": 0.75,
+  "known": 3,
+  "challenges": [
+   "dunkirk-way-lights-left",
+   "dunkirk-roundabout",
+   "chester-gates-lights-right"
+  ]
+ },
+ "worthing-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "strand-parade-roundabout",
+   "goring-road-lights",
+   "george-v-roundabout",
+   "strand-parade-return"
+  ]
+ },
+ "doncaster-1": {
+  "share": 0.96,
+  "known": 5,
+  "challenges": [
+   "leger-right",
+   "wheatley-hall-roundabout",
+   "clay-lane-roundabout",
+   "thorne-road-mini",
+   "leger-way-roundabout"
+  ]
+ },
+ "barnsley-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "pogmoor-right",
+   "gawber-road-lights"
+  ]
+ },
+ "crawley-1": {
+  "share": 0.77,
+  "known": 4,
+  "challenges": [
+   "horsham-road-roundabout",
+   "bellevue-roundabout",
+   "horsham-road-return",
+   "test-centre-right"
+  ]
+ },
+ "edinburgh-musselburgh-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "clayknowes-lights",
+   "olive-bank-roundabout"
+  ]
  }
 }

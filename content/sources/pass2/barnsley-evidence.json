@@ -1,0 +1,150 @@
+{
+ "centre": "Barnsley",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.55471,
+  "lon": -1.5033
+ },
+ "address_checked": "2026-12-22",
+ "address": "Barnsley Driving Test Centre, West Road, Pogmoor, Barnsley S75 2DH",
+ "address_note": "Settled on West Road, Pogmoor. DVSA's position (content/centres/test-centres.json, 7,765 tests, S75 2DH) is on West Road; routepov.com gives West Road, Barnsley, S75 2DH, and every one of its 35 traces (updated 19 September 2026) uses West Road and Pogmoor Road. No sign of a move. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/barnsley (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/barnsley",
+   "published": "undated (routes last updated 19 September 2026)",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Pogmoor Road",
+    "West Road",
+    "Huddersfield Road",
+    "Dodworth Road",
+    "Keresforth Hill Road",
+    "Broadway",
+    "Gawber Road",
+    "Old Mill Lane"
+   ],
+   "note": "35 GPS traces of real tests. Roads used most: Pogmoor Road and West Road 35 of 35, Huddersfield Road 26, Dodworth Road and Keresforth Hill Road 25, Broadway 24, Gawber Road and Old Mill Lane 23."
+  }
+ ],
+ "places": [
+  {
+   "name": "West Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.555077,
+    "lon": -1.503401
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 35 of 35 traces."
+  },
+  {
+   "name": "Pogmoor Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.556577,
+    "lon": -1.501814
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 35 of 35 traces."
+  },
+  {
+   "name": "Gawber Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.559343,
+    "lon": -1.498515
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 35 traces."
+  },
+  {
+   "name": "Dodworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.550862,
+    "lon": -1.508277
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 35 traces."
+  },
+  {
+   "name": "Broadway",
+   "kind": "road",
+   "map": {
+    "lat": 53.549776,
+    "lon": -1.507124
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 35 traces."
+  },
+  {
+   "name": "West Road and Pogmoor Road junction",
+   "kind": "junction",
+   "map": {
+    "lat": 53.555575,
+    "lon": -1.504449
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the test centre's road meets Pogmoor Road here; both on 35 of 35 traces."
+  },
+  {
+   "name": "Pogmoor Road and Gawber Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.558745,
+    "lon": -1.496426
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Pogmoor Road (35 of 35) meets Gawber Road (23 of 35) at these lights."
+  },
+  {
+   "name": "Pogmoor Road and Dodworth Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.551862,
+    "lon": -1.508314
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Pogmoor Road (35 of 35) meets Dodworth Road (25 of 35) at these lights."
+  }
+ ],
+ "unmatched": [
+  "Huddersfield Road",
+  "Keresforth Hill Road",
+  "Old Mill Lane"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 35 recorded traces), the West Road and Pogmoor Road junction, and the lights where Pogmoor Road meets Gawber Road and Dodworth Road. Nothing confirmed. Huddersfield Road, Keresforth Hill Road and Old Mill Lane are 1 km and more out."
+}

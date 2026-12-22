@@ -1,0 +1,150 @@
+{
+ "centre": "Worthing",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.82008,
+  "lon": -0.40943
+ },
+ "address_checked": "2026-12-22",
+ "address": "Worthing Driving Test Centre, DVSA Art Room, Field Place, The Boulevard, Worthing BN13 1NP",
+ "address_note": "Settled at Field Place, off The Boulevard. DVSA's position (content/centres/test-centres.json, 7,766 tests, BN13 1NP) is at Field Place; routepov.com gives DVSA Art Room, Field Place, The Boulevard, BN13 1NP, and every one of its 16 traces (updated 17 August 2026) uses Field Place and Shaftesbury Avenue. No sign of a move. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/worthing (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/worthing",
+   "published": "undated (routes last updated 17 August 2026)",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Field Place",
+    "Shaftesbury Avenue",
+    "Goring Road",
+    "George V Avenue",
+    "West Parade",
+    "Marine Parade",
+    "The Boulevard",
+    "Eirene Road"
+   ],
+   "note": "16 GPS traces of real tests. Roads used most: Field Place and Shaftesbury Avenue 16 of 16, Goring Road 15, George V Avenue 14, West Parade 12, Marine Parade and The Boulevard 11, Eirene Road 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Field Place",
+   "kind": "road",
+   "map": {
+    "lat": 50.819705,
+    "lon": -0.409399
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 16 traces."
+  },
+  {
+   "name": "Shaftesbury Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 50.815934,
+    "lon": -0.409662
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 16 traces."
+  },
+  {
+   "name": "Goring Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.813064,
+    "lon": -0.406586
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 16 traces."
+  },
+  {
+   "name": "George V Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 50.814057,
+    "lon": -0.404024
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 16 traces."
+  },
+  {
+   "name": "The Boulevard",
+   "kind": "road",
+   "map": {
+    "lat": 50.820683,
+    "lon": -0.410735
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 16 traces."
+  },
+  {
+   "name": "Strand Parade Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.819591,
+    "lon": -0.410469
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Field Place meets Shaftesbury Avenue and The Boulevard at this roundabout; Field Place and Shaftesbury Avenue are on 16 of 16 traces."
+  },
+  {
+   "name": "Shaftesbury Avenue and Goring Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 50.812968,
+    "lon": -0.409025
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Shaftesbury Avenue (16 of 16) ends on Goring Road (15 of 16) at these lights."
+  },
+  {
+   "name": "Goring Road and George V Avenue roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.813303,
+    "lon": -0.403939
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Goring Road (15 of 16) meets George V Avenue (14 of 16) at this roundabout."
+  }
+ ],
+ "unmatched": [
+  "West Parade",
+  "Marine Parade",
+  "Eirene Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 16 recorded traces), the Strand Parade Roundabout, the Shaftesbury Avenue and Goring Road lights and the George V Avenue roundabout. Nothing confirmed. West Parade, Marine Parade and Eirene Road (the seafront) are 1.5 km and more out."
+}

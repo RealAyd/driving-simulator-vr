@@ -1,0 +1,34 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 66709318,
+  "k": "name",
+  "v": "Wellington Road",
+  "why": "The road from Cross Lane past the test centre's Waterside Drive and under the railway to Dunston Road (ways 66709318, 580171362, 580171363 and 932524192, tertiary): unnamed on the map, but the businesses along it give their address as Wellington Road (Forcello, Wernick Hire, SecureStore, Tripal Garage, Dunston UTS Football Club), and it runs on into the mapped Wellington Road. Unnamed, its 13 m piece under the railway bridge (way 580171362) is taken by the planner for a link it will not drive, so no route could leave Waterside Drive, and the examiner could not name the road. Named Wellington Road in our copy (way 66709318)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 580171362,
+  "k": "name",
+  "v": "Wellington Road",
+  "why": "The road from Cross Lane past the test centre's Waterside Drive and under the railway to Dunston Road (ways 66709318, 580171362, 580171363 and 932524192, tertiary): unnamed on the map, but the businesses along it give their address as Wellington Road (Forcello, Wernick Hire, SecureStore, Tripal Garage, Dunston UTS Football Club), and it runs on into the mapped Wellington Road. Unnamed, its 13 m piece under the railway bridge (way 580171362) is taken by the planner for a link it will not drive, so no route could leave Waterside Drive, and the examiner could not name the road. Named Wellington Road in our copy (way 580171362)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 580171363,
+  "k": "name",
+  "v": "Wellington Road",
+  "why": "The road from Cross Lane past the test centre's Waterside Drive and under the railway to Dunston Road (ways 66709318, 580171362, 580171363 and 932524192, tertiary): unnamed on the map, but the businesses along it give their address as Wellington Road (Forcello, Wernick Hire, SecureStore, Tripal Garage, Dunston UTS Football Club), and it runs on into the mapped Wellington Road. Unnamed, its 13 m piece under the railway bridge (way 580171362) is taken by the planner for a link it will not drive, so no route could leave Waterside Drive, and the examiner could not name the road. Named Wellington Road in our copy (way 580171363)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 932524192,
+  "k": "name",
+  "v": "Wellington Road",
+  "why": "The road from Cross Lane past the test centre's Waterside Drive and under the railway to Dunston Road (ways 66709318, 580171362, 580171363 and 932524192, tertiary): unnamed on the map, but the businesses along it give their address as Wellington Road (Forcello, Wernick Hire, SecureStore, Tripal Garage, Dunston UTS Football Club), and it runs on into the mapped Wellington Road. Unnamed, its 13 m piece under the railway bridge (way 580171362) is taken by the planner for a link it will not drive, so no route could leave Waterside Drive, and the examiner could not name the road. Named Wellington Road in our copy (way 932524192)."
+ }
+]

@@ -65,14 +65,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 57 | Luton | 0 | 0 | 8304 | built: route 1 (`luton-1`), drive 6 of 6 |
 | 58 | Banbury | 0 | 0 | 8241 | built: route 1 (`banbury-1`), drive 6 of 6 |
 | 59 | Bury (Manchester) | 0 | 0 | 8136 | built: route 1 (`bury-manchester-1`), drive 6 of 6 |
-| 60 | Gateshead | 0 | 0 | 8109 | |
-| 61 | Chester | 0 | 0 | 8026 | |
-| 62 | Crawley | 0 | 0 | 7869 | |
-| 63 | Doncaster | 0 | 0 | 7865 | |
-| 64 | Edinburgh (Musselburgh) | 0 | 0 | 7800 | |
-| 65 | Borehamwood (London) | 0 | 0 | 7798 | |
-| 66 | Worthing | 0 | 0 | 7766 | |
-| 67 | Barnsley | 0 | 0 | 7765 | |
+| 60 | Gateshead | 0 | 0 | 8109 | built: route 1 (`gateshead-1`), drive 6 of 6 |
+| 61 | Chester | 0 | 0 | 8026 | built: route 1 (`chester-1`), drive 6 of 6 |
+| 62 | Crawley | 0 | 0 | 7869 | built: route 1 (`crawley-1`), drive 6 of 6 (out along Brighton Road, round the Bellevue Farm Road estate and back: nothing through the Pease Pottage Interchange) |
+| 63 | Doncaster | 0 | 0 | 7865 | built: route 1 (`doncaster-1`), drive 6 of 6 (evidence thin: 5 traces) |
+| 64 | Edinburgh (Musselburgh) | 0 | 0 | 7800 | built: route 1 (`edinburgh-musselburgh-1`), drive 6 of 6 (out along Newhailes Road through Newcraighall and back by a small loop, Bauld Drive and Benhar Road: the traced roads are spokes, and no loop on them reaches 50%) |
+| 65 | Borehamwood (London) | 0 | 0 | 7798 | blocked: the one loop on traced roads that does not circle Stirling Corner (the signalled four-lane gyratory on the A1: Stirling Way, Ripon Way, Ashley Drive, Farriers Way, Barnet Lane and the first exit at Stirling Corner) is 2.2 km at 50% at best, with room for seven challenges 300 m apart, not eight; High Street, Allum Lane, Shenley Road and Elstree Way are 2 km out, and a loop to Elstree Way by Balmoral Drive and Manor Way is about 25% on traced roads (content/sources/pass2/borehamwood-london-evidence.json) |
+| 66 | Worthing | 0 | 0 | 7766 | built: route 1 (`worthing-1`), drive 6 of 6 |
+| 67 | Barnsley | 0 | 0 | 7765 | built: route 1 (`barnsley-1`), drive 6 of 6 |
 | 68 | Wakefield | 0 | 0 | 7650 | |
 | 69 | Chippenham | 0 | 0 | 7641 | |
 | 70 | Bradford (Heaton) | 0 | 0 | 7594 | |
