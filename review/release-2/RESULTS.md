@@ -19,6 +19,11 @@ Checks: 1 as authored (challenges, decision rules) · 2 planned way clear of par
 | pembroke-dock-4 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (05:17–05:32 UTC) |
 | stevenage-2 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (05:17–05:22 UTC) |
 | tolworth-london-3 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (05:17–05:30 UTC) |
+| tolworth-london-4 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (05:32–05:47 UTC) |
+| uxbridge-london-2 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (05:32–05:37 UTC) |
+| west-wickham-london-3 | pass | pass | pass | pass | pass | pass | **pass 6/6** | (05:32–05:47 UTC) |
+
+**Total: 11 of 12 routes pass at 6 of 6. 1 fails: aberdeen-south-cove-2 (5 of 6, traffic pattern 4, failed twice with the same figures).** west-wickham-london-4 (hidden) was not run.
 
 ## check_route
 
