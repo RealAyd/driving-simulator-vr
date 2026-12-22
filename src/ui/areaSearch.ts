@@ -1,4 +1,4 @@
-import type {CountryId} from '../contracts';
+import {countryOf,type CountryId} from '../contracts';
 import {isPartialPostcode,isPostcode,type AreaRequest} from '../generator/area';
 
 /**
@@ -15,8 +15,23 @@ export interface TestCentre{name:string;lat:number;lon:number;passRate:number|nu
   /** The centre's country (src/contracts/country.ts); none means Great Britain. */
   country?:CountryId}
 
-const files=import.meta.glob('../../content/centres/*.json',{eager:true,import:'default'}) as Record<string,TestCentre[]>;
-export const TEST_CENTRES:TestCentre[]=Object.values(files).flat();
+/** A centre of a country whose list has no pass rates or test counts (Ireland: none are published with the list we read). */
+export type ListedCentre=Omit<TestCentre,'passRate'|'tests'>&{
+  /** The centre's address as its authority lists it. */
+  address?:string};
+
+const files=import.meta.glob('../../content/centres/*.json',{eager:true,import:'default'}) as Record<string,Array<TestCentre|ListedCentre>>;
+const EVERY_CENTRE=Object.values(files).flat();
+/**
+ * The countries whose centres the app offers (search, the browser, recent places). A country's centres are data in
+ * content/centres/ before it is switched on here: Ireland's are listed and not offered. Switching one on is the
+ * owner's decision (docs/MULTI-COUNTRY.md).
+ */
+export const LIVE_CENTRE_COUNTRIES:readonly CountryId[]=['gb'];
+/** The centres the app offers: those of the live countries (today, DVSA's). */
+export const TEST_CENTRES:TestCentre[]=EVERY_CENTRE.filter((c):c is TestCentre=>LIVE_CENTRE_COUNTRIES.includes(countryOf(c)));
+/** A country's centres as listed, live or not. */
+export const centresOf=(country:CountryId):Array<TestCentre|ListedCentre>=>EVERY_CENTRE.filter(c=>countryOf(c)===country);
 
 const POSTCODES='https://api.postcodes.io';
 interface Result{label:string;detail:string;pick:()=>Promise<AreaRequest|null>}
