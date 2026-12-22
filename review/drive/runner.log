@@ -314,3 +314,23 @@
 2026-12-22T04:46:46Z lane3 grantham-somerby-4 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
 2026-12-22T04:46:46Z done grantham-somerby-4 5/6 clean
 2026-12-22T04:46:56Z lane1 birmingham-garretts-green-2 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:47:41Z lane2 birmingham-garretts-green-1 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:47:41Z done birmingham-garretts-green-1 6/6 clean
+2026-12-22T04:51:08Z lane2 birmingham-garretts-green-2 check6 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:51:10Z lane2 birmingham-garretts-green-3 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:51:24Z lane2 birmingham-garretts-green-3 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:52:28Z lane3 birmingham-garretts-green-2 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:53:02Z lane1 birmingham-garretts-green-2 check5 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T04:53:02Z done birmingham-garretts-green-2 6/6 clean
+2026-12-22T04:53:55Z lane2 birmingham-garretts-green-3 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:00:49Z lane2 birmingham-garretts-green-3 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T05:00:51Z lane2 birmingham-garretts-green-4 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:01:01Z lane2 birmingham-garretts-green-4 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:01:54Z lane2 birmingham-garretts-green-4 check3 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:04:53Z lane3 birmingham-garretts-green-3 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T05:05:29Z lane2 birmingham-garretts-green-4 check4 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:06:05Z lane1 birmingham-garretts-green-3 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T05:06:05Z done birmingham-garretts-green-3 3/6 clean
+2026-12-22T05:06:07Z lane1 chesterfield-1 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:06:17Z lane1 chesterfield-1 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T05:07:49Z lane1 chesterfield-1 check3 exit=0 Tests  1 passed | 5 skipped (6)
