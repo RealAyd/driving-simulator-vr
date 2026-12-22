@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-12 routes, 192 rows (one per challenge stage): **OK 167, Minor 19, Wrong 6**. Read-only: no route, scene or engine code was changed.
-12 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 7 are particular to a route.
+13 routes, 208 rows (one per challenge stage): **OK 182, Minor 20, Wrong 6**. Read-only: no route, scene or engine code was changed.
+13 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 7 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -41,8 +41,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-137-144` | folkestone-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-137-144` | high-wycombe-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-137-144` | livingston-1 | yes | 14 | 1 | 1 |
+| `claude/build-rows-137-144` | stirling-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 12 routes | | 167 | 19 | 6 |
+| **Total** | 13 routes | | 182 | 20 | 6 |
 
 ## Every Wrong item
 
@@ -69,6 +70,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - folkestone-1: 96% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - high-wycombe-1: 87% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - livingston-1: 83% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- stirling-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
