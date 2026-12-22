@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-57 routes, 910 rows (one per challenge stage): **OK 787, Minor 91, Wrong 32**. Read-only: no route, scene or engine code was changed.
-57 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 34 are particular to a route.
+58 routes, 926 rows (one per challenge stage): **OK 801, Minor 92, Wrong 33**. Read-only: no route, scene or engine code was changed.
+58 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 34 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -87,7 +87,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-76-83` | bridgend-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-76-83` | greenford-horsenden-lane-1 | yes | 13 | 3 | 0 |
 | `claude/build-rows-76-83` | newport-gwent-1 | yes | 15 | 1 | 0 |
-| **Total** | 57 routes | | 787 | 91 | 32 |
+| `claude/build-rows-76-83` | speke-liverpool-1 | yes | 14 | 1 | 1 |
+| **Total** | 58 routes | | 801 | 92 | 33 |
 
 ## Every Wrong item
 
@@ -123,6 +124,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **glasgow-shieldhall-1**, renfrew-right/approach (src/decision/routes/glasgowShieldhallRoute1.ts:62): The white car is not a conflict: its path turns off Renfrew Road into Bogmoor Road, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Renfrew Road.
 - **nuneaton-1**, barpool-mini/approach (src/decision/routes/nuneatonRoute1.ts:190): The grey car is not a conflict: it comes the other way along Tomkinson Road and goes straight on past the learner, who turns left into Barpool Road. It is not "coming round from your right" and never crosses the learner's way. Use a car that turns right into Barpool Road.
 - **bishops-stortford-1**, pine-grove-right/clear (src/decision/routes/bishopsStortfordRoute1.ts:232): The right answer is go, "the grey car had gone by", but it is still 9 m away on the right and about to cross; its path then ends in the junction, so it vanishes in view. Run its path on along Pine Grove and set the clear point past the learner.
+- **speke-liverpool-1**, banks-pull-up/approach (src/decision/routes/spekeLiverpoolRoute1.ts:123): Stops on a bend (the road turns about 34 deg within 20 m either side), just past the Blackburne Street corner. HC 243: not on a bend. The answer says "on the straight".
 
 ## Evidence share
 
@@ -144,6 +146,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - wrexham-1: 88% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 - cheltenham-1: 52% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - newport-gwent-1: 57% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
+- speke-liverpool-1: 59% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 
 ## Every other Minor item
 
