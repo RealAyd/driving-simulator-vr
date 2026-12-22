@@ -105,14 +105,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 97 | Nelson | 0 | 0 | 6366 | built: route 1 (`nelson-1`), drive 6 of 6; evidence weak (54% on traced roads) |
 | 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), drive 6 of 6 |
 | 99 | Maidstone | 0 | 0 | 6330 | built: route 1 (`maidstone-1`), drive 6 of 6; 65% on traced roads (16 traces) |
-| 100 | Hornchurch (London) | 0 | 0 | 6310 | |
-| 101 | Yeading (London) | 0 | 0 | 6289 | |
-| 102 | Blackpool | 0 | 0 | 6271 | |
-| 103 | Newton Abbot | 0 | 0 | 6263 | |
-| 104 | Loughton (London) | 0 | 0 | 6009 | |
-| 105 | Camborne | 0 | 0 | 5967 | |
-| 106 | Dundee | 0 | 0 | 5851 | |
-| 107 | Scunthorpe | 0 | 0 | 5837 | |
+| 100 | Hornchurch (London) | 0 | 0 | 6310 | built: route 1 (`hornchurch-london-1`), drive 6 of 6; ends about 105 m short of the centre on Station Lane (content/packs/hornchurch-london/ROUTES.md) |
+| 101 | Yeading (London) | 0 | 0 | 6289 | built: route 1 (`yeading-london-1`), drive 6 of 6; 68% counts Willow Tree Lane for its whole length and the roundabout ring by The Parkway (our reading); Willow Tree Lane and Cygnet Way are driven out and back (content/packs/yeading-london/ROUTES.md) |
+| 102 | Blackpool | 0 | 0 | 6271 | built: route 1 (`blackpool-1`), drive 6 of 6; the current site (The Pavilions, Avroe Crescent, since 15 April 2026); ends on Avroe Crescent about 80 m short (content/packs/blackpool/ROUTES.md) |
+| 103 | Newton Abbot | 0 | 0 | 6263 | built: route 1 (`newton-abbot-1`), drive 6 of 6 (evidence weak: 52% on traced roads, one source); Penn Inn Roundabout (lights on the ring) left out (content/packs/newton-abbot/ROUTES.md) |
+| 104 | Loughton (London) | 0 | 0 | 6009 | unlisted: route 1 built (`loughton-london-1`), drive 5 of 6: in traffic pattern 4 a background car off Barrington Green stands in the quiet circle of the Chigwell Lane lights as the car waits to turn right (content/packs/loughton-london/ROUTES.md) |
+| 105 | Camborne | 0 | 0 | 5967 | built: route 1 (`camborne-1`), drive 6 of 6; small shifts (0.5 m and 0.3 m) at the Wilson Way and Dudnance Lane roundabout to clear the island bollards: take out and drive again once the engine fix lands (content/packs/camborne/ROUTES.md) |
+| 106 | Dundee | 0 | 0 | 5851 | unlisted: route 1 built (`dundee-1`), drive 2 of 6: roundabout lane path (leaving the small roundabout where Coupar Angus Road meets Dunsinane Avenue the car's middle crosses the pavement's corner for 0.2 s, the splitter's bollard on the other side; the checks after it were not reached) (content/packs/dundee/ROUTES.md) |
+| 107 | Scunthorpe | 0 | 0 | 5837 | built: route 1 (`scunthorpe-1`), drive 6 of 6 (evidence weak: 57% on traced roads, one source); ends on the centre's road, 80 m in from Warren Road (content/packs/scunthorpe/ROUTES.md) |
 | 108 | Rotherham | 0 | 0 | 5817 | |
 | 109 | Weston-super-Mare | 0 | 0 | 5807 | |
 | 110 | Grimsby Coldwater | 0 | 0 | 5754 | |

@@ -30,13 +30,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'stirling-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(234.0,-19.3)},when:{actor:'stirling-left-car',at:p(232.9,9.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Stirling Court, at the edge of Stirling Way.'}},
-  'balmoral-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(31.1,-184.0)},when:{actor:'balmoral-roundabout-car',at:p(18.5,-204.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'balmoral-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(19.4,-205.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'furzehill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-344.3,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-360.6,227.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'furzehill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-344.4,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-360.9,228.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'stirling-corner':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(45.5,406.2)},when:{actor:'stirling-corner-car',at:p(45.1,426.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'stirling-court-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(237.0,-6.6)},when:{actor:'stirling-court-left-pedestrian',at:p(228.3,-19.9)},panel:'right',frame:{yaw:35,pitch:25},
+  'stirling-court-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(237.5,-8.5)},when:{actor:'stirling-court-left-pedestrian',at:p(226.5,-20.6)},panel:'right',frame:{yaw:35,pitch:25},
     state:'Waiting to turn left into Stirling Court.'}}
 };
 
@@ -47,7 +47,7 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
   briefing:'Borehamwood: Barnet Lane and Stirling Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:192.6,z:-33.4,headingDeg:108},
   through:pts([[251,-45],[200,-139],[-20,-107],[-210,2],[-385,155],[-270,300],[-60,360],[63,392],[100,290],[170,150],[236,2],[193,-32.5]]),
-  shifts:[{from:p(-162.9,-20.4),to:p(-185.0,-8.5),left:.5}],
+  shifts:[{from:p(-165.1,-19.3),to:p(-187.1,-7.4),left:.5}],
   actors:[
     {id:'stirling-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STIRLING_LEFT_CAR)},
     {id:'balmoral-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BALMORAL_ROUNDABOUT_CAR)},
@@ -127,14 +127,14 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Roundabout, turn left (first exit)',
       where:'Ripon Way at the Balmoral Drive roundabout, left on to Ashley Drive',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(101.6,-162.4),
-      starts:[{actor:'balmoral-roundabout-car',at:p(101.6,-162.4),delay:0}],
-      endAt:p(2.9,-151.3),
-      quiet:[{x:13,z:-189,radius:17},{x:48,z:-179,radius:14}],
+      instructAt:p(101.6,-162.2),
+      starts:[{actor:'balmoral-roundabout-car',at:p(101.6,-162.2),delay:0}],
+      endAt:p(2.9,-151.0),
+      quiet:[{x:13,z:-189,radius:17},{x:48,z:-178,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(57.9,-176.2)},frame:{yaw:0,pitch:22},state:'On Ripon Way, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(31.1,-184.0)},when:{actor:'balmoral-roundabout-car',at:p(18.5,-204.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(31.1,-184.0)},when:{actor:'balmoral-roundabout-car',at:p(4.0,-179.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(57.5,-174.9)},frame:{yaw:0,pitch:22},state:'On Ripon Way, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(19.4,-205.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(30.5,-182.2)},when:{actor:'balmoral-roundabout-car',at:p(4.7,-178.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -189,14 +189,14 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Pulling up on the left',
       where:'Ashley Drive, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-130.9,-36.7),
-      starts:[{actor:'cyclist',at:p(-130.9,-36.7),delay:0}],
-      endAt:p(-185.0,-8.5),
+      instructAt:p(-133.0,-35.7),
+      starts:[{actor:'cyclist',at:p(-133.0,-35.7),delay:0}],
+      endAt:p(-187.1,-7.4),
       selfCancel:false,
-      quiet:[{x:-185,z:-9,radius:36}],
+      quiet:[{x:-187,z:-7,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-162.9,-20.4)},frame:{yaw:-15,pitch:28},state:'On Ashley Drive.'},
-        stopped:{pause:{kind:'stop',at:p(-185.0,-8.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-165.1,-19.3)},frame:{yaw:-15,pitch:28},state:'On Ashley Drive.'},
+        stopped:{pause:{kind:'stop',at:p(-187.1,-7.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -245,15 +245,15 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Moving off',
       where:'Ashley Drive, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-185.0,-8.5),
-      starts:[{actor:'cyclist',at:p(-130.9,-36.7),delay:0}],
-      endAt:p(-216.3,7.1),
-      quietUntil:p(-389.0,126.6),
-      quiet:[{x:-185,z:-9,radius:42},{x:-402,z:110,radius:22}],
+      instructAt:p(-187.1,-7.4),
+      starts:[{actor:'cyclist',at:p(-133.0,-35.7),delay:0}],
+      endAt:p(-218.4,8.2),
+      quietUntil:p(-387.7,128.6),
+      quiet:[{x:-187,z:-7,radius:42},{x:-402,z:110,radius:22}],
       place:{
-        check:{pause:{kind:'stop',at:p(-185.0,-8.5)},when:{actor:'cyclist',at:p(-167.1,-19.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-187.1,-7.4)},when:{actor:'cyclist',at:p(-169.2,-18.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-185.0,-8.5)},when:{actor:'cyclist',at:p(-216.2,7.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-187.1,-7.4)},when:{actor:'cyclist',at:p(-218.3,8.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -296,14 +296,14 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Roundabout, ahead (second exit)',
       where:'Furzehill Road at the Furzehill Road roundabout, ahead on to Barnet Lane',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(-374.6,151.7),
-      starts:[{actor:'furzehill-roundabout-car',at:p(-374.6,151.7),delay:0}],
+      instructAt:p(-373.7,153.9),
+      starts:[{actor:'furzehill-roundabout-car',at:p(-373.7,153.9),delay:0}],
       endAt:p(-316.7,261.7),
       quiet:[{x:-345,z:231,radius:20},{x:-355,z:195,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-361.7,187.8)},frame:{yaw:0,pitch:22},state:'On Furzehill Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-344.3,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-360.6,227.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-344.3,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-323.7,212.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-361.8,187.7)},frame:{yaw:0,pitch:22},state:'On Furzehill Road, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-344.4,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-360.9,228.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-344.4,209.6)},when:{actor:'furzehill-roundabout-car',at:p(-324.2,212.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -361,9 +361,9 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Roundabout, turn left (first exit)',
       where:'Barnet Lane at Stirling Corner, left on to Stirling Way',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-26.9,369.1),
-      starts:[{actor:'stirling-corner-car',at:p(-26.9,369.1),delay:0}],
-      endAt:p(65.7,366.0),
+      instructAt:p(-24.8,370.0),
+      starts:[{actor:'stirling-corner-car',at:p(-24.8,370.0),delay:0}],
+      endAt:p(65.7,366.1),
       quiet:[{x:85,z:425,radius:51},{x:28,z:405,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(20.1,398.5)},frame:{yaw:0,pitch:22},state:'On Barnet Lane, the roundabout ahead.'},
@@ -423,15 +423,15 @@ export const BOREHAMWOOD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       title:'Left turn, someone crossing the side road',
       where:'Stirling Way, left into Stirling Court',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(201.2,82.2),
-      starts:[{actor:'stirling-court-left-pedestrian',at:p(201.2,82.2),delay:0}],
-      endAt:p(216.6,-22.9),
-      quiet:[{x:228,z:-19,radius:20},{x:238,z:-15,radius:16}],
+      instructAt:p(202.0,80.4),
+      starts:[{actor:'stirling-court-left-pedestrian',at:p(202.0,80.4),delay:0}],
+      endAt:p(214.8,-23.6),
+      quiet:[{x:226,z:-19,radius:20},{x:236,z:-16,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(230.2,16.4)},frame:{yaw:0,pitch:22},state:'On Stirling Way, Stirling Court ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(237.0,-6.6)},when:{actor:'stirling-court-left-pedestrian',at:p(228.3,-19.9)},frame:{yaw:35,pitch:25},
+        approach:{pause:{kind:'moving',at:p(231.0,14.6)},frame:{yaw:0,pitch:22},state:'On Stirling Way, Stirling Court ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(237.5,-8.5)},when:{actor:'stirling-court-left-pedestrian',at:p(226.5,-20.6)},frame:{yaw:35,pitch:25},
           state:'Waiting to turn left into Stirling Court.'},
-        clear:{pause:{kind:'stop',at:p(237.0,-6.6)},when:{actor:'stirling-court-left-pedestrian',at:p(226.7,-15.6)},frame:{yaw:35,pitch:25},
+        clear:{pause:{kind:'stop',at:p(237.5,-8.5)},when:{actor:'stirling-court-left-pedestrian',at:p(224.9,-16.2)},frame:{yaw:35,pitch:25},
           state:'Still waiting to turn left.'}
       },
       stages:[

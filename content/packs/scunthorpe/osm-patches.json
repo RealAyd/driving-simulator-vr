@@ -1,0 +1,4 @@
+[
+ {"op":"set-tag","type":"way","id":55209968,"k":"name","v":"Driving Test Centre","why":"The centre's road off Warren Road (Onward Way in DVSA's address) has no name on the map: named so the planner can turn into it and the instructions can name it (the owner's decision, 21 November 2026)."},
+ {"op":"set-tag","type":"way","id":55209976,"k":"name","v":"Driving Test Centre","why":"The same road's last stretch, by the centre's car park: no name on the map."}
+]

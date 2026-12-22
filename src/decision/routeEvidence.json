@@ -1799,5 +1799,59 @@
    "bristol-lights-right",
    "olympus-lights"
   ]
+ },
+ "hornchurch-london-1": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "abbs-cross-lights",
+   "north-street-lights",
+   "arm-pedestrian"
+  ]
+ },
+ "scunthorpe-1": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "centre-exit",
+   "frodingham-crossing",
+   "warren-mini"
+  ]
+ },
+ "blackpool-1": {
+  "share": 0.82,
+  "known": 3,
+  "challenges": [
+   "avroe-right",
+   "squires-gate-lights",
+   "amy-johnson-roundabout"
+  ]
+ },
+ "yeading-london-1": {
+  "share": 0.68,
+  "known": 3,
+  "challenges": [
+   "parkway-roundabout",
+   "parkway-roundabout-back",
+   "cygnet-mini"
+  ]
+ },
+ "camborne-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "carn-brea-left",
+   "agar-right",
+   "dudnance-roundabout"
+  ]
+ },
+ "newton-abbot-1": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "torquay-lights",
+   "chapel-right",
+   "brunel-mini"
+  ]
  }
 }

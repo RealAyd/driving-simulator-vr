@@ -1,0 +1,212 @@
+{
+ "centre": "Dundee",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.47857,
+  "lon": -3.01009
+ },
+ "address_checked": "2026-12-22",
+ "address": "Dundee Driving Test Centre, Block 23B, Kilspindie Place, Dunsinane Industrial Estate, Dundee DD2 3QH",
+ "address_note": "Settled on Kilspindie Place. gov.uk's centre finder (read 22 December 2026, postcode DD2 3QH) lists Dundee at Block 23B, Kilspindie Place, Dunsinane Industrial Estate, Dundee, DD2 3QH; DVSA's position (content/centres/test-centres.json, 5,851 tests) is beside Kilspindie Place; routepov.com gives the same address, and 34 of its 35 recorded traces start and finish at the centre.",
+ "searches": [
+  "gov.uk/find-driving-test-centre, postcode DD2 3QH (2026-12-22)",
+  "routepov.com/centres/dundee (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/dundee",
+   "published": "routes last updated 3 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Dunsinane Avenue",
+    "King's Cross Road",
+    "Kilspindie Road",
+    "Kingsway West",
+    "Coupar Angus Road",
+    "Harefield Road",
+    "Carlunie Road",
+    "Kilspindie Street"
+   ],
+   "note": "35 GPS traces of real tests, 6.1 to 18 miles long. Roads used most: Dunsinane Avenue 34 of 35, King's Cross Road 33, Kilspindie Road 30, Kingsway West 29, Coupar Angus Road 27, Harefield Road 22, Carlunie Road 19, Kilspindie Street 19."
+  }
+ ],
+ "places": [
+  {
+   "name": "Dunsinane Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 56.47994,
+    "lon": -3.009765
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 34 of 35 traces."
+  },
+  {
+   "name": "King's Cross Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.47821,
+    "lon": -3.001128
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 33 of 35 traces."
+  },
+  {
+   "name": "Kilspindie Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.477968,
+    "lon": -3.008138
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The road the centre's way out, Kilspindie Place, joins; on 30 of 35 traces."
+  },
+  {
+   "name": "Kingsway West",
+   "kind": "road",
+   "map": {
+    "lat": 56.481534,
+    "lon": -3.009765
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 29 of 35 traces (the A90 dual carriageway north of the estate)."
+  },
+  {
+   "name": "Coupar Angus Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.477141,
+    "lon": -3.017312
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 35 traces."
+  },
+  {
+   "name": "Harefield Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.474797,
+    "lon": -3.008138
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 35 traces."
+  },
+  {
+   "name": "Carlunie Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.479468,
+    "lon": -3.008187
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 35 traces."
+  },
+  {
+   "name": "Kilspindie Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.478767,
+    "lon": -3.009537
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 35 traces."
+  },
+  {
+   "name": "King's Cross Road and Harefield Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 56.474644,
+    "lon": -3.001404
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet at these lights."
+  },
+  {
+   "name": "Dunsinane Avenue at King's Cross Road",
+   "kind": "junction",
+   "map": {
+    "lat": 56.480034,
+    "lon": -3.001128
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two most traced roads meet here."
+  },
+  {
+   "name": "Coupar Angus Road and Dunsinane Avenue roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.480299,
+    "lon": -3.018589
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet at this roundabout."
+  },
+  {
+   "name": "Carlunie Road at Dunsinane Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 56.479854,
+    "lon": -3.008122
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet here."
+  },
+  {
+   "name": "Kilspindie Place at Kilspindie Road",
+   "kind": "junction",
+   "map": {
+    "lat": 56.478695,
+    "lon": -3.005812
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the centre's way out on to Kilspindie Road; 34 of 35 traces start and finish at the centre."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 35 recorded traces) and 5 junctions on them (our reading). Nothing confirmed."
+}

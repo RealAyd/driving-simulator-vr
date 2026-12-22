@@ -1,0 +1,185 @@
+{
+ "centre": "Scunthorpe",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.600433,
+  "lon": -0.649411
+ },
+ "address_checked": "2026-12-22",
+ "address": "Scunthorpe Driving Test Centre, Onward Way, off Warren Road, Scunthorpe DN15 6XH",
+ "address_note": "Settled on Onward Way, off Warren Road. routepov.com gives Onward Way, off Warren Road, DN15 6XH, at 53.600732, -0.64978, and Warren Road is on all 25 of its recorded traces; DVSA's postcode (content/centres/test-centres.json, DN15 6XH, 5,837 tests) is the same. DVSA's position there (53.59825, -0.64655) is the postcode's, about 330 m south-east of the site and on no road: the position here is the end of the centre's road on the map (it has no name there; way 55209968 and 55209976). gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/scunthorpe (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22: the search page only, no centre list readable)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/scunthorpe",
+   "published": "2026-10-05 (routes last updated)",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Warren Road",
+    "Normanby Road",
+    "Old Crosby",
+    "Brigg Road",
+    "Ashby Road",
+    "Frodingham Road",
+    "Oswald Road",
+    "Howdens Hill"
+   ],
+   "note": "25 GPS traces of real tests, 5.7 to 15 miles. Roads used most: Warren Road 25 of 25, Normanby Road 21, Old Crosby 17, Brigg Road 16, Ashby Road 15, Frodingham Road 13, Oswald Road 12, Howdens Hill 11."
+  }
+ ],
+ "places": [
+  {
+   "name": "Warren Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.598785,
+    "lon": -0.650108
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The road the centre's road joins; on all 25 traces."
+  },
+  {
+   "name": "Normanby Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.596454,
+    "lon": -0.650335
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Old Crosby",
+   "kind": "road",
+   "map": {
+    "lat": 53.598358,
+    "lon": -0.653589
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Frodingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.595106,
+    "lon": -0.655178
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Oswald Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.589267,
+    "lon": -0.653967
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "South of the route, past the Doncaster Road lights."
+  },
+  {
+   "name": "Brigg Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.592384,
+    "lon": -0.640965
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "East of the route."
+  },
+  {
+   "name": "Howdens Hill",
+   "kind": "road",
+   "map": {
+    "lat": 53.585943,
+    "lon": -0.653967
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "South of Oswald Road."
+  },
+  {
+   "name": "Warren Road mini-roundabout (Warren Road, Normanby Road, Old Crosby)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.598785,
+    "lon": -0.651174
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "The test centre road at Warren Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.598779,
+    "lon": -0.649204
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where the centre's road joins Warren Road, which every trace uses."
+  },
+  {
+   "name": "Frodingham Road at Old Crosby",
+   "kind": "junction",
+   "map": {
+    "lat": 53.598394,
+    "lon": -0.656099
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Frodingham Road and Oswald Road lights (Doncaster Road, High Street)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.590948,
+    "lon": -0.654135
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet at the lights. Not on route 1: a crossroads of two through ways."
+  }
+ ],
+ "unmatched": [
+  "Ashby Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 25 recorded traces) and 4 junctions on them. Nothing confirmed."
+}

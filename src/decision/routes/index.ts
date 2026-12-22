@@ -189,6 +189,13 @@ import {IRVINE_ROUTE_1} from './irvineRoute1';
 import {MAIDSTONE_ROUTE_1} from './maidstoneRoute1';
 import {BOREHAMWOOD_LONDON_ROUTE_1} from './borehamwoodLondonRoute1';
 import {GLOUCESTER_ROUTE_1} from './gloucesterRoute1';
+import {HORNCHURCH_LONDON_ROUTE_1} from './hornchurchLondonRoute1';
+import {SCUNTHORPE_ROUTE_1} from './scunthorpeRoute1';
+import {BLACKPOOL_ROUTE_1} from './blackpoolRoute1';
+import {YEADING_LONDON_ROUTE_1} from './yeadingLondonRoute1';
+import {CAMBORNE_ROUTE_1} from './camborneRoute1';
+import {NEWTON_ABBOT_ROUTE_1} from './newtonAbbotRoute1';
+import {DUNDEE_ROUTE_1} from './dundeeRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -279,6 +286,13 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   IRVINE_ROUTE_1,
   MAIDSTONE_ROUTE_1,
   BOREHAMWOOD_LONDON_ROUTE_1,
-  GLOUCESTER_ROUTE_1];
+  GLOUCESTER_ROUTE_1,
+  HORNCHURCH_LONDON_ROUTE_1,
+  SCUNTHORPE_ROUTE_1,
+  BLACKPOOL_ROUTE_1,
+  YEADING_LONDON_ROUTE_1,
+  CAMBORNE_ROUTE_1,
+  NEWTON_ABBOT_ROUTE_1,
+  DUNDEE_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

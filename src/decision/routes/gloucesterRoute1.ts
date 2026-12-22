@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'merlin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(103.1,-575.1)},when:{actor:'merlin-roundabout-car',at:p(129.5,-576.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'merlin-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(102.5,-575.7)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'bristol-lights-right':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(194.6,-554.0)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Merlin Drive. They are red.'}},
   'bristol-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(163.2,29.6)},lights:'red',when:{actor:'bristol-crossing-pedestrian',at:p(164.8,75.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Bristol Road, the crossing just ahead.'}},
-  'olympus-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(265.4,70.7)},when:{actor:'olympus-mini-car',at:p(304.8,46.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'olympus-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(304.8,46.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'olympus-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(287.5,-514.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Olympus Park. They are red.'}}
@@ -47,7 +47,7 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Gloucester: Bristol Road and Olympus Park: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:160.5,z:-516.5,headingDeg:205},
   through:pts([[90,-551],[165,-566],[205,-400],[182,-183],[160,60],[150,190],[215,222],[252,120],[320,-80],[330,-228],[371,-380],[310,-503],[170,-563],[89,-549],[142,-472],[160,-515]]),
-  shifts:[{from:p(127.6,-465.4),to:p(116.4,-488.1),left:-0.5},{from:p(199.2,-324.2),to:p(197.0,-299.3),left:.5}],
+  shifts:[{from:p(127.1,-465.8),to:p(115.1,-488.7),left:-0.5},{from:p(199.0,-322.3),to:p(196.8,-297.4),left:.5}],
   actors:[
     {id:'merlin-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MERLIN_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -62,14 +62,14 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'Falcon Close at the Merlin Drive roundabout, right on to Merlin Drive',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(158.1,-511.0),
-      starts:[{actor:'merlin-roundabout-car',at:p(158.1,-511.0),delay:0}],
-      endAt:p(146.3,-574.8),
+      instructAt:p(159.1,-510.5),
+      starts:[{actor:'merlin-roundabout-car',at:p(159.1,-510.5),delay:0}],
+      endAt:p(146.5,-574.8),
       quiet:[{x:111,z:-591,radius:16},{x:95,z:-559,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(89.2,-550.9)},frame:{yaw:0,pitch:22},state:'On Falcon Close, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(103.1,-575.1)},when:{actor:'merlin-roundabout-car',at:p(129.5,-576.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(103.1,-575.1)},when:{actor:'merlin-roundabout-car',at:p(90.9,-593.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(90.0,-550.6)},frame:{yaw:0,pitch:22},state:'On Falcon Close, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(102.5,-575.7)},when:{actor:'merlin-roundabout-car',at:p(129.0,-576.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(102.5,-575.7)},when:{actor:'merlin-roundabout-car',at:p(90.4,-594.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -124,7 +124,7 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Merlin Drive, right at the lights on to Bristol Road',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(157.7,-570.7),
+      instructAt:p(159.5,-570.0),
       starts:[],
       lights:p(221.3,-547.6),
       endAt:p(253.5,-529.0),
@@ -183,14 +183,14 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Bristol Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(201.4,-344.1),
-      starts:[{actor:'cyclist',at:p(201.4,-344.1),delay:0}],
-      endAt:p(197.0,-299.3),
+      instructAt:p(201.1,-342.2),
+      starts:[{actor:'cyclist',at:p(201.1,-342.2),delay:0}],
+      endAt:p(196.8,-297.4),
       selfCancel:false,
-      quiet:[{x:197,z:-299,radius:36}],
+      quiet:[{x:197,z:-297,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(199.2,-324.2)},frame:{yaw:-15,pitch:28},state:'On Bristol Road.'},
-        stopped:{pause:{kind:'stop',at:p(197.0,-299.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(199.0,-322.3)},frame:{yaw:-15,pitch:28},state:'On Bristol Road.'},
+        stopped:{pause:{kind:'stop',at:p(196.8,-297.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -239,15 +239,15 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Bristol Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(197.0,-299.3),
-      starts:[{actor:'cyclist',at:p(201.4,-344.1),delay:0}],
-      endAt:p(192.2,-264.6),
-      quietUntil:p(187.7,-224.9),
-      quiet:[{x:197,z:-299,radius:42}],
+      instructAt:p(196.8,-297.4),
+      starts:[{actor:'cyclist',at:p(201.1,-342.2),delay:0}],
+      endAt:p(191.9,-262.7),
+      quietUntil:p(187.5,-223.0),
+      quiet:[{x:197,z:-297,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(197.0,-299.3)},when:{actor:'cyclist',at:p(197.6,-320.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(196.8,-297.4)},when:{actor:'cyclist',at:p(197.4,-318.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(197.0,-299.3)},when:{actor:'cyclist',at:p(192.2,-264.7)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(196.8,-297.4)},when:{actor:'cyclist',at:p(191.9,-262.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -290,8 +290,8 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Bristol Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(164.5,0.8),
-      starts:[{actor:'bristol-crossing-pedestrian',at:p(164.5,0.8),delay:0}],
+      instructAt:p(164.4,2.7),
+      starts:[{actor:'bristol-crossing-pedestrian',at:p(164.4,2.7),delay:0}],
       lights:p(158.82,74.67),
       endAt:p(158.0,99.7),
       quiet:[{x:159,z:75,radius:18},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
@@ -354,14 +354,14 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, ahead',
       where:'Olympus Park at the mini-roundabout, ahead on to Olympus Park',
       instruction:'At the mini-roundabout, follow the road ahead, please.',
-      instructAt:p(250.0,167.9),
-      starts:[{actor:'olympus-mini-car',at:p(250.0,167.9),delay:0}],
+      instructAt:p(250.4,166.2),
+      starts:[{actor:'olympus-mini-car',at:p(250.4,166.2),delay:0}],
       endAt:p(311.1,41.3),
-      quiet:[{x:274,z:61,radius:16},{x:256,z:86,radius:14},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
+      quiet:[{x:274,z:61,radius:16},{x:256,z:84,radius:14},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(253.1,95.3)},frame:{yaw:0,pitch:22},state:'On Olympus Park, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(265.4,70.7)},when:{actor:'olympus-mini-car',at:p(304.8,46.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(265.4,70.7)},when:{actor:'olympus-mini-car',at:p(263.3,52.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(253.5,93.6)},frame:{yaw:0,pitch:22},state:'On Olympus Park, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(304.8,46.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(263.3,52.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -418,14 +418,14 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Olympus Park, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(301.7,-159.7),
-      starts:[{actor:'olympus-pedestrian',at:p(301.7,-159.7),delay:0}],
-      endAt:p(351.2,-251.9),
-      quiet:[{x:328,z:-224,radius:26},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
+      instructAt:p(301.9,-161.4),
+      starts:[{actor:'olympus-pedestrian',at:p(301.9,-161.4),delay:0}],
+      endAt:p(352.1,-253.4),
+      quiet:[{x:329,z:-225,radius:26},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
       place:{
-        approach:{pause:{kind:'moving',at:p(305.2,-179.3)},when:{actor:'olympus-pedestrian',at:p(326.3,-224.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(305.7,-181.0)},when:{actor:'olympus-pedestrian',at:p(327.4,-226.0)},frame:{yaw:0,pitch:28},
           state:'On Olympus Park.'},
-        held:{pause:{kind:'stop',at:p(318.7,-210.3)},when:{actor:'olympus-pedestrian',at:p(332.0,-220.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(319.7,-211.8)},when:{actor:'olympus-pedestrian',at:p(333.0,-221.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -466,10 +466,10 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'Olympus Park, the lights at Bristol Road',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(331.8,-483.2),
+      instructAt:p(330.6,-484.5),
       starts:[],
       lights:p(260.9,-521.2),
-      endAt:p(145.0,-574.0),
+      endAt:p(143.3,-574.5),
       quiet:[{x:248,z:-538,radius:24},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(287.5,-514.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Olympus Park.'},
