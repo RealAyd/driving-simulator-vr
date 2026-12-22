@@ -77,6 +77,17 @@ export const NORTHALLERTON_ROUTE_1:DecisionRoute={
   },
   {
    "from": {
+    "x": 522.5,
+    "z": -365.5
+   },
+   "to": {
+    "x": 518.1,
+    "z": -373.1
+   },
+   "left": 0.25
+  },
+  {
+   "from": {
     "x": 113.2,
     "z": -336.9
    },
