@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-73 routes, 1166 rows (one per challenge stage): **OK 1011, Minor 116, Wrong 39**. Read-only: no route, scene or engine code was changed.
-73 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 43 are particular to a route.
+74 routes, 1182 rows (one per challenge stage): **OK 1025, Minor 118, Wrong 39**. Read-only: no route, scene or engine code was changed.
+74 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 44 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -103,7 +103,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-60-67` | crawley-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-60-67` | doncaster-1 | yes | 14 | 1 | 1 |
 | `claude/build-rows-60-67` | edinburgh-musselburgh-1 | yes | 14 | 2 | 0 |
-| **Total** | 73 routes | | 1011 | 116 | 39 |
+| `claude/build-rows-60-67` | gateshead-1 | yes | 14 | 2 | 0 |
+| **Total** | 74 routes | | 1025 | 118 | 39 |
 
 ## Every Wrong item
 
@@ -169,6 +170,7 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - newport-gwent-1: 57% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - speke-liverpool-1: 59% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 - barnsley-1: 54% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
+- gateshead-1: 59% on traced roads; ROUTES.md and routeEvidence.json agree, but it is under 60% and ROUTES.md has no "evidence weak" at the top.
 
 ## Every other Minor item
 
@@ -215,3 +217,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **wakefield-1**, dewsbury-pull-up/approach (src/decision/routes/wakefieldRoute1.ts:214): "On the straight" is not right: Dewsbury Road is on a long gentle bend here (29 deg over 40 m). HC 243: avoid stopping on a bend.
 - **wakefield-1**, wilfred-right/approach (src/decision/routes/wakefieldRoute1.ts:418): The waiting point is 14 m short of The Wilfred in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **edinburgh-musselburgh-1**, clayknowes-lights/approach (src/decision/routes/edinburghMusselburghRoute1.ts:126): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.7 m behind the car's middle); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
+- **gateshead-1**, knightside-mini/approach (src/decision/routes/gatesheadRoute1.ts:342): "Turn right" is doubtful: the exit is opposite the way in (182 deg round, 23 deg off straight at the junction, then the road curves right). Check whether "second exit" with no signal suits better (HC 186).
