@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-33 routes, 526 rows (one per challenge stage): **OK 447, Minor 58, Wrong 21**. Read-only: no route, scene or engine code was changed.
-33 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 25 are particular to a route.
+34 routes, 542 rows (one per challenge stage): **OK 460, Minor 60, Wrong 22**. Read-only: no route, scene or engine code was changed.
+34 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 26 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -63,7 +63,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-108-115` | hartlepool-1 | no | 13 | 1 | 2 |
 | `claude/build-rows-108-115` | rotherham-1 | no | 13 | 3 | 0 |
 | `claude/build-rows-108-115` | telford-1 | no | 15 | 1 | 0 |
-| **Total** | 33 routes | | 447 | 58 | 21 |
+| `claude/build-rows-108-115` | yeovil-1 | no | 13 | 2 | 1 |
+| **Total** | 34 routes | | 460 | 60 | 22 |
 
 ## Every Wrong item
 
@@ -88,6 +89,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **widnes-1**, marshgate-mini/approach (src/decision/routes/widnesRoute1.ts:183): The white car is not a conflict: it comes from Marshgate and leaves by Hale Road behind the learner, before the learner's way in, so it never crosses in front (nearest about 3 m). Going is marked dangerous. It should go round past the learner.
 - **hartlepool-1**, southburn-right/approach (src/decision/routes/hartlepoolRoute1.ts:296): The blue car is not a conflict: its path turns off Stockton Road into Southburn Terrace, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Stockton Road.
 - **hartlepool-1**, burn-road-lights/approach (src/decision/routes/hartlepoolRoute1.ts:360): There is no junction here: these lights are a pedestrian crossing (crossing 25 m past the stop line, no side road). "Traffic lights, ahead" and the fault "with traffic crossing in front" are false. Make it a pedestrian crossing, or move it to junction lights.
+- **yeovil-1**, thorne-roundabout/approach (src/decision/routes/yeovilRoute1.ts:232): Not ahead: Thorne Lane is to the right (116 deg turn, 234 deg round), past Higher Eastern Hill. "Second exit" is right, but the answer is no signal and a right signal is marked serious. HC 186: signal right.
 
 ## Evidence share
 
@@ -135,3 +137,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **widnes-1**, centre-right/approach (src/decision/routes/widnesRoute1.ts:463): The waiting point is 15 m short of the test centre's way in in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **rotherham-1**, hope-right/approach (src/decision/routes/rotherhamRoute1.ts:174): The waiting point is 15 m short of Hope Street in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **rotherham-1**, mangham-way-right/approach (src/decision/routes/rotherhamRoute1.ts:467): The waiting point is 15 m short of Mangham Way in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
+- **yeovil-1**, abbots-meade-right/approach (src/decision/routes/yeovilRoute1.ts:482): The waiting point is 15 m short of Abbots Meade in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
