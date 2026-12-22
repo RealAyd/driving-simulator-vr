@@ -144,18 +144,20 @@ Full drives on b2dbd6f (the learner car also checks where its body will really g
 ahead, leeds-old-fire-station-1 p4, aberdeen-south-cove-2 p14, norris-green-liverpool-1 p4, salisbury-1 p4: all pass.
 Running: bristol-avonmouth-2 p4, hendon-london-2 p4, enfield-innova-4 p4, Paisley 1 (all six).
 
-Last round: 180 live routes, half here (even lines of the ids sorted with LC_ALL=C), half by the test session, all six
-checks each, on one final commit. Not listed on this branch, so never driven here: cambridge-brookmount-court-1,
-derby-alvaston-4, dudley-1, durham-4, farnborough-3, featherstone-1, mitcham-london-1, paisley-1, reading-1.
+On a236bcd8: tsc and build clean, 7696 unit and server tests pass (10 skipped: the drives that run only when asked for).
+bristol-avonmouth-2 p4 passes (b2dbd6f), so all nine regressions pass, on several commits. Paisley 1: 6 of 6 on b2dbd6f.
+kirkcaldy-1 (claude/build-rows-125-128 with these engine files): p4, p14 and Skip ahead pass.
 
-### Still to do
+On the live routes (these engine files on claude/release-corrections-1, 85905f93, by diff, no conflict; local only until its
+push is approved): hendon-london-2 p4, birmingham-garretts-green-4 p14 and Skip ahead, gillingham-3 p4, brentwood-3 p4 pass.
+Running: enfield-innova-4 p4, grantham-somerby-1 p4, grantham-somerby-4 p14.
 
-- Step 4: aberdeen-south-cove-2 wellington-roundabout-ahead; chichester-2 patterns 4 and 14 (oving-lights/approach
-  pedestrian 4.6 m off, portfield-roundabout/approach portfield-car 4.3 m off).
-- Step 3: enfield-innova-4 (never finishes in traffic). Step 5: the regression round on the final code.
-- After those: knaresborough-2 over the pavement at (120.4,113.4), 547 s, with no traffic too (steering after a stop
-  close to a tight corner; does the app steer the same way?); swindon-2 on claude/route-review-fixes (Skip ahead:
-  quiet circle at (20,91); patterns 4 and 14: stops 9.3 m short of the end, limit 8).
+Route data, not for this branch: knaresborough-2 (its planned line doubles back at the York Road junction, second pass);
+swindon-2's pavement contact (on the base commit too).
+
+Last round: the 142 live routes and paisley-1, on claude/release-corrections-1's final commit with these engine files:
+patterns 4, 14, Skip ahead and one plain drive each, the routes that failed before first. Not started: it waits for that
+commit.
 
 Round 2 (final code) follows.
 
