@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > loughborough-2: with background traffic (pattern 4)
+loughborough-2 pattern 4: closest traffic 0.89 car traffic-6 at 376.0 s (-617.6, -185.6) heading 292 0.2 m/s (learner); the car (-621.8, -189.5) heading 287 0.1 m/s; stand 12.7 391.9 s (-628.0, -191.3) held by traffic traffic-0: bus at (-639.3, -191.4) heading 277, 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 512352ms
+   ❯ decision routes: driven (4)
+     × loughborough-2: with background traffic (pattern 4) 512349ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > loughborough-2: with background traffic (pattern 4)
+AssertionError: belton-zebra/approach: zebra-pedestrian at (852.9, 84.7): expected 4.695952667303989 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:58:49
+   Duration  514.39s (tests 100%)
+

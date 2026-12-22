@@ -1,0 +1,35 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 1122659ms
+   ❯ decision routes: driven (4)
+     × kings-lynn-2: drives the right answers to a pass, each pause as depicted, nothing hit 1122657ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > kings-lynn-2: drives the right answers to a pass, each pause as depicted, nothing hit
+AssertionError: 254.5 s (-1686.5, 336.6) pavement; 254.5 s (-1686.4, 336.5) pavement; 254.5 s (-1686.3, 336.5) pavement; 254.5 s (-1686.2, 336.4) pavement: expected 109 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 109
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:127:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:50:50
+   Duration  1124.49s (tests 100%)
+

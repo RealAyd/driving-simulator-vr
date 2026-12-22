@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > kings-lynn-1: with background traffic (pattern 14)
+kings-lynn-1 pattern 14: closest traffic 0.29 car traffic-23 at 101.8 s (-663.6, 643.7) heading 345 0.0 m/s (backing for learner); the car (-661.3, 641.1) heading 184 0.0 m/s; stand 20.1 1074.7 s (-1650.4, 343.9) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 1545735ms
+   ❯ decision routes: driven (4)
+     × kings-lynn-1: with background traffic (pattern 14) 1545733ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > kings-lynn-1: with background traffic (pattern 14)
+AssertionError: gayton-roundabout/approach: gayton-car at (1476.6, -665.2): expected 2.8479041391619044 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  00:25:02
+   Duration  1547.65s (tests 100%)
+
