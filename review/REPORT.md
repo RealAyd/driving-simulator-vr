@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-49 routes, 782 rows (one per challenge stage): **OK 673, Minor 80, Wrong 29**. Read-only: no route, scene or engine code was changed.
-49 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 31 are particular to a route.
+50 routes, 798 rows (one per challenge stage): **OK 686, Minor 82, Wrong 30**. Read-only: no route, scene or engine code was changed.
+50 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 32 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -79,7 +79,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-84-91` | airdrie-1 | yes | 12 | 4 | 0 |
 | `claude/build-rows-84-91` | cheltenham-1 | yes | 13 | 1 | 2 |
 | `claude/build-rows-84-91` | darlington-1 | yes | 14 | 2 | 0 |
-| **Total** | 49 routes | | 673 | 80 | 29 |
+| `claude/build-rows-84-91` | glasgow-shieldhall-1 | yes | 13 | 2 | 1 |
+| **Total** | 50 routes | | 686 | 82 | 30 |
 
 ## Every Wrong item
 
@@ -112,6 +113,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **oxford-cowley-1**, slade-mini/approach (src/decision/routes/oxfordCowleyRoute1.ts:124): The blue car is not a conflict: it comes from Horspath Driftway and leaves by Hollow Way behind the learner, so it never crosses in front (nearest about 3 m). Going is marked dangerous. It should go round past the learner.
 - **cheltenham-1**, hewlett-right/clear (src/decision/routes/cheltenhamRoute1.ts:357): The right answer is go, "the grey car had gone by", but it is still 14 m away on the right: its path stops 11 m short of the junction, so it never passes and vanishes in view. Run its path on along Hewlett Road past the learner.
 - **cheltenham-1**, all-saints-left/approach (src/decision/routes/cheltenhamRoute1.ts:469): Two things. "At the end of the road, turn left" is said 13 m before the end of Victoria Place, where the car turns right; the left is at the next junction. And the black car turns off into All Saints Villas Road opposite, so it never comes along "the lane you were joining".
+- **glasgow-shieldhall-1**, renfrew-right/approach (src/decision/routes/glasgowShieldhallRoute1.ts:62): The white car is not a conflict: its path turns off Renfrew Road into Bogmoor Road, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Renfrew Road.
 
 ## Evidence share
 
@@ -166,3 +168,4 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **airdrie-1**, bank-street-lights/approach (src/decision/routes/airdrieRoute1.ts:403): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.9 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **airdrie-1**, high-street-lights/approach (src/decision/routes/airdrieRoute1.ts:462): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
 - **darlington-1**, yarm-pull-up/approach (src/decision/routes/darlingtonRoute1.ts:125): "Pull up on the left" is said while the car is still on the Salters Lane roundabout. Say it after the exit.
+- **glasgow-shieldhall-1**, shieldhall-lights/approach (src/decision/routes/glasgowShieldhallRoute1.ts:355): Direction and answer are right, but the stop puts the car on the signal crossing (the crossing is 2.9 m ahead of the car's middle, under its nose); HC 192: keep a crossing clear. The scene's stop line sits beyond or on the crossing.
