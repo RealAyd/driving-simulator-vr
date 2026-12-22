@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-15 routes, 238 rows (one per challenge stage): **OK 208, Minor 24, Wrong 6**. Read-only: no route, scene or engine code was changed.
-15 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 9 are particular to a route.
+16 routes, 254 rows (one per challenge stage): **OK 220, Minor 27, Wrong 7**. Read-only: no route, scene or engine code was changed.
+16 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 11 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -45,7 +45,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-137-144` | wrexham-1 | yes | 13 | 3 | 0 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
 | `claude/build-seven-challenges` | borehamwood-london-1 | yes | 13 | 1 | 0 |
-| **Total** | 15 routes | | 208 | 24 | 6 |
+| `claude/build-seven-challenges` | chorley-1 | yes | 12 | 3 | 1 |
+| **Total** | 16 routes | | 220 | 27 | 7 |
 
 ## Every Wrong item
 
@@ -55,6 +56,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **dorchester-1**, middle-farm-roundabout/approach (src/decision/routes/dorchesterRoute1.ts:376): Gap too big to be marked. The orange car is 63 m off, about 5.1 s from the learner's way when asked (7.9 s as written). EXAMINER-RULES section 4: under 4 s is too small at a roundabout, 4 to 6 s is never marked, yet going is dangerous. Bring the car to under 4 s.
 - **high-wycombe-1**, marlow-pull-up/approach (src/decision/routes/highWycombeRoute1.ts:366): Stops 1.8 m from the kerb (3 lanes of 3.2 m, car 2.1 m left of the middle) while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Pull in to within 45 cm.
 - **livingston-1**, cousland-mini/approach (src/decision/routes/livingstonRoute1.ts:107): Not a right turn. From Grange Road, Cousland Road's far arm is 24 deg off straight on (181 deg round, second exit); the only turn is the arm to the left. "Turn right" and a required right signal are wrong: say second exit or follow the road ahead, no signal (HC 186).
+- **chorley-1**, lyons-pull-up/approach (src/decision/routes/chorleyRoute1.ts:379): Stops 8.2 m past the middle of Gordon Street (left), 3 m from its mouth to the back of the car: inside HC 243's 10 m, though the answer says "clear of the junctions".
 
 ## Evidence share
 
@@ -86,3 +88,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **high-wycombe-1**, crest-road-lights/approach (src/decision/routes/highWycombeRoute1.ts:61): The app asks "Which lane?" with left as the answer, but on this 4-lane road the car is driven in the right-hand of its two lanes.
 - **wrexham-1**, croesnewydd-roundabout/approach (src/decision/routes/wrexhamRoute1.ts:62): "Turn right" is doubtful: the exit is opposite the way in (178 deg round), with the road bending about 45 deg over the junction. "Second exit" is right; check whether no signal suits better (HC 186).
 - **wrexham-1**, croesnewydd-crossing/approach (src/decision/routes/wrexhamRoute1.ts:124): Answer right, but the scene has only the signal stop lines here and no crossing on the road, so the pedestrian walks where no crossing is drawn. The person also crosses 2 m on the car's side of the stop line.
+- **chorley-1**, lyons-roundabout/approach (src/decision/routes/chorleyRoute1.ts:317): Exit right. The app asks "Which lane?" (left), but the car stands astride the line between the two lanes of Shepherds Way.
+- **chorley-1**, rossall-right/approach (src/decision/routes/chorleyRoute1.ts:487): The waiting point is 19 m short of Rossall Road in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
