@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-1 routes, 16 rows (one per challenge stage): **OK 15, Minor 1, Wrong 0**. Read-only: no route, scene or engine code was changed.
-1 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 0 are particular to a route.
+2 routes, 32 rows (one per challenge stage): **OK 30, Minor 2, Wrong 0**. Read-only: no route, scene or engine code was changed.
+2 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 0 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -30,8 +30,9 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | Branch | Route | Button | OK | Minor | Wrong |
 |---|---|---|---|---|---|
 | `claude/build-rows-129-136` | abergavenny-1 | yes | 15 | 1 | 0 |
+| `claude/build-rows-129-136` | basildon-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-97-120` | all five routes also on `claude/build-seven-challenges`, newer there: reviewed there | | | | |
-| **Total** | 1 routes | | 15 | 1 | 0 |
+| **Total** | 2 routes | | 30 | 2 | 0 |
 
 ## Every Wrong item
 
@@ -41,6 +42,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 ROUTES.md states the checker's share on every route but one. To put right:
 
 - abergavenny-1: 54% on traced roads by the checker; ROUTES.md says the same. It carries "evidence weak" at the top. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
+- basildon-1: 79% on traced roads by the checker; ROUTES.md says the same. But src/decision/routeEvidence.json has no entry for this route, so the app shows no share.
 
 ## Every other Minor item
 
