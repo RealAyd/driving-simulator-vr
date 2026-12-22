@@ -17,11 +17,12 @@ const ALL=data as Record<string,RouteEvidence>;
 
 export const routeEvidence=(routeId:string):RouteEvidence|null=>ALL[routeId]??null;
 
-/** The start sheet's line, e.g. "88% on known test roads · 4 of 8 at known test junctions". */
+/** The start sheet's line, e.g. "88% on known test roads · 4 of 8 at known test junctions";
+ * under half reads "Less than 50%" (the owner, 22 December 2026). */
 export function evidenceLine(routeId:string,challenges:number):string|null{
   const e=routeEvidence(routeId);
   if(!e)return null;
-  const roads=`${Math.round(e.share*100)}% on known test roads`;
+  const percent=Math.round(e.share*100),roads=`${percent<50?'Less than 50':percent}% on known test roads`;
   return e.known===null?roads:`${roads} · ${e.known} of ${challenges} at known test junctions`;
 }
 

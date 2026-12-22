@@ -33,6 +33,10 @@ describe('route evidence generator',()=>{
   it('the app words it without naming sources, and says nothing for a route without evidence',()=>{
     const s=routeEvidence('stafford-1')!;
     expect(evidenceLine('stafford-1',8)).toBe(`${Math.round(s.share*100)}% on known test roads · ${s.known} of 8 at known test junctions`);
+    // Under half: no figure.
+    for(const id of ['east-kilbride-1','greenock-1'])
+      expect(evidenceLine(id,8)).toBe(`Less than 50% on known test roads · ${routeEvidence(id)!.known} of 8 at known test junctions`);
+    expect(evidenceLine('bedford-1',8)).toMatch(/^50% on known test roads/);
     expect(challengeEvidence('stafford-1',s.challenges[0]!)).toBe('Known test junction');
     expect(evidenceLine('no-such-route',8)).toBeNull();
     expect(challengeEvidence('stafford-1','no-such')).toBeNull();
