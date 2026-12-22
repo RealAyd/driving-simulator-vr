@@ -75,7 +75,8 @@ function onPath(cum,path,p,from=0,to=Infinity){
 function reviewChecks(route,place,path,typesOf){
   const out=[],cum=[0];
   for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1],path[i]));
-  const ends=place.roads.flatMap(rd=>[[rd.centreline[0],rd.centreline[1]],[rd.centreline.at(-1),rd.centreline.at(-2)]]
+  // (A one-way road's last point is where its traffic comes out: nobody can turn in there.)
+  const ends=place.roads.flatMap(rd=>[[rd.centreline[0],rd.centreline[1]],...(rd.oneway?[]:[[rd.centreline.at(-1),rd.centreline.at(-2)]])]
     .filter(([e,n])=>n&&place.roads.some(o=>o!==rd&&o.name!==rd.name&&o.centreline.some((q,i)=>i>0&&segDist(e,o.centreline[i-1],q)<3)))
     .map(([e,n])=>({road:rd,e,n})));
   let sAt=0;
