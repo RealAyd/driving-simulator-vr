@@ -1,0 +1,159 @@
+{
+ "centre": "Widnes",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.36237,
+  "lon": -2.77248
+ },
+ "address_checked": "2026-12-22",
+ "address": "Widnes Driving Test Centre, Everite Road, Widnes WA8 8PT",
+ "address_note": "Settled off Everite Road. DVSA's position (content/centres/test-centres.json, WA8 8PT, 5,673 tests) is by the car park west of Everite Road, reached by an unnamed way in from Everite Road; routepov.com gives Everite Road, WA8 8PT, and all 9 of its recorded traces use Everite Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/widnes (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/widnes",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Everite Road",
+    "Ditchfield Road",
+    "Hale Road",
+    "Liverpool Road",
+    "Cronton Road",
+    "Ditton Road",
+    "Kingsway",
+    "Netherley Road"
+   ],
+   "note": "9 GPS traces of real tests. Roads used most: Everite Road 9 of 9, Ditchfield Road 8 of 9, Hale Road 8 of 9, Liverpool Road 8 of 9, Cronton Road 5 of 9, Ditton Road 4 of 9, Kingsway 4 of 9, Netherley Road 4 of 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Everite Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.36161,
+    "lon": -2.771576
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 9 traces."
+  },
+  {
+   "name": "Ditchfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.363294,
+    "lon": -2.765109
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hale Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.36071,
+    "lon": -2.767149
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Liverpool Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.370837,
+    "lon": -2.768275
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ditton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.35797,
+    "lon": -2.764714
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Everite Road at Ditchfield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.364278,
+    "lon": -2.770839
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Ditchfield Road and Hale Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 53.362626,
+    "lon": -2.763599
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Hale Road and Marshgate mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.358775,
+    "lon": -2.767494
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Hale Road, on 8 of 9 traces."
+  },
+  {
+   "name": "Hale Road and Ditton Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 53.357422,
+    "lon": -2.767495
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Cronton Road",
+  "Kingsway",
+  "Netherley Road"
+ ],
+ "summary": "Likely: 5 roads in the scene from one source (routepov.com's 9 recorded traces) and 4 junctions on them (our reading). Nothing confirmed."
+}

@@ -1781,5 +1781,15 @@
    "ellesmere-roundabout",
    "archers-roundabout"
   ]
+ },
+ "widnes-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "ditchfield-right",
+   "hale-road-lights",
+   "marshgate-mini",
+   "ditchfield-road-lights"
+  ]
  }
 }
