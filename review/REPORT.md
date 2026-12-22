@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-31 routes, 494 rows (one per challenge stage): **OK 419, Minor 54, Wrong 21**. Read-only: no route, scene or engine code was changed.
-31 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 23 are particular to a route.
+32 routes, 510 rows (one per challenge stage): **OK 432, Minor 57, Wrong 21**. Read-only: no route, scene or engine code was changed.
+32 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 25 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -61,7 +61,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-108-115` | weston-super-mare-1 | yes | 12 | 3 | 1 |
 | `claude/build-rows-108-115` | widnes-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-108-115` | hartlepool-1 | no | 13 | 1 | 2 |
-| **Total** | 31 routes | | 419 | 54 | 21 |
+| `claude/build-rows-108-115` | rotherham-1 | no | 13 | 3 | 0 |
+| **Total** | 32 routes | | 432 | 57 | 21 |
 
 ## Every Wrong item
 
@@ -131,3 +132,5 @@ ROUTES.md states the checker's share on every route but one. To put right:
 - **weston-super-mare-1**, hildesheim-crossing/approach (src/decision/routes/westonSuperMareRoute1.ts:216): "Follow the road ahead" is the last thing said before the roundabout 10 m past the crossing, where the car takes the third exit. The crossing decision is right.
 - **weston-super-mare-1**, addicott-right/approach (src/decision/routes/westonSuperMareRoute1.ts:404): The waiting point is 15 m short of Addicott Road in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
 - **widnes-1**, centre-right/approach (src/decision/routes/widnesRoute1.ts:463): The waiting point is 15 m short of the test centre's way in in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
+- **rotherham-1**, hope-right/approach (src/decision/routes/rotherhamRoute1.ts:174): The waiting point is 15 m short of Hope Street in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
+- **rotherham-1**, mangham-way-right/approach (src/decision/routes/rotherhamRoute1.ts:467): The waiting point is 15 m short of Mangham Way in the scene, so "Waiting to turn right" shows the car well before the turning point. Right answer unaffected.
