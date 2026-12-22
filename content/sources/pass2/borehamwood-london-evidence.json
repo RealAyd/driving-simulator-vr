@@ -1,0 +1,113 @@
+{
+ "centre": "Borehamwood (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.64648,
+  "lon": -0.25407
+ },
+ "address_checked": "2026-12-22",
+ "address": "Borehamwood Driving Test Centre, Unit 1, Stirling Court, Stirling Way, Borehamwood WD6 2BT",
+ "address_note": "Settled on Stirling Way. DVSA's position (content/centres/test-centres.json, 7,798 tests, WD6 2BT) is at Stirling Court; routepov.com gives Unit 1 Stirling Court, Stirling Way, WD6 2BT, and 13 of its 15 traces (updated 10 December 2024) use Stirling Way and Barnet Lane. No sign of a move. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/borehamwood (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/borehamwood",
+   "published": "undated (routes last updated 10 December 2024)",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Barnet Lane",
+    "Stirling Way",
+    "High Street",
+    "Stirling Corner",
+    "Allum Lane",
+    "Elstree Hill North",
+    "Shenley Road",
+    "Elstree Way"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Barnet Lane and Stirling Way 13 of 15, High Street 12, Stirling Corner 11, Allum Lane, Elstree Hill North and Shenley Road 10, Elstree Way 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Stirling Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.646609,
+    "lon": -0.252834
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Barnet Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.643855,
+    "lon": -0.257358
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Stirling Corner",
+   "kind": "road",
+   "map": {
+    "lat": 51.643553,
+    "lon": -0.254737
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Stirling Corner",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.643183,
+    "lon": -0.254765
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces: the signalled gyratory where Stirling Way, Barnet Lane and the A1 meet."
+  },
+  {
+   "name": "Barnet Lane and Furzehill Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.644926,
+    "lon": -0.26099
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Barnet Lane (13 of 15)."
+  }
+ ],
+ "unmatched": [
+  "High Street",
+  "Allum Lane",
+  "Elstree Hill North",
+  "Shenley Road",
+  "Elstree Way"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and Stirling Corner. Nothing confirmed. Route 1 not built (22 December 2026): the one loop on traced roads that does not circle Stirling Corner (Stirling Way, Ripon Way, Ashley Drive, Farriers Way, Barnet Lane, first exit at Stirling Corner) is 2.2 km at 50% at best, with room for seven challenges 300 m apart, not eight; High Street, Allum Lane, Shenley Road and Elstree Way are 2 km out."
+}

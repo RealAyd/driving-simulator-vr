@@ -1,0 +1,137 @@
+{
+ "centre": "Edinburgh (Musselburgh)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.9428,
+  "lon": -3.06719
+ },
+ "address_checked": "2026-12-22",
+ "address": "Edinburgh (Musselburgh) Driving Test Centre, Newhailes Industrial Estate, Newhailes Road, Olivebank, Musselburgh EH21 6SJ",
+ "address_note": "Settled in Newhailes Industrial Estate. DVSA's position (content/centres/test-centres.json, 7,800 tests, EH21 6SJ) is in the estate off Newhailes Road; routepov.com gives Newhailes Industrial Estate, Newhailes Road, Olivebank, EH21 6SJ, and all 15 of its traces (updated 26 June 2026) use Newhailes Road. No sign of a move. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/edinburgh-musselburgh (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/edinburgh-musselburgh",
+   "published": "undated (routes last updated 26 June 2026)",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Newhailes Road",
+    "Newcraighall Road",
+    "Whitehill Street",
+    "Duddingston Park South",
+    "Edinburgh Road",
+    "Millerhill Road",
+    "The Wisp",
+    "Bridge Street"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Newhailes Road 15 of 15, Newcraighall Road and Whitehill Street 9, Duddingston Park South, Edinburgh Road and Millerhill Road 8, The Wisp 7, Bridge Street 6."
+  }
+ ],
+ "places": [
+  {
+   "name": "Newhailes Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.942786,
+    "lon": -3.068326
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Edinburgh Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.944458,
+    "lon": -3.069394
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.943441,
+    "lon": -3.057235
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "Newcraighall Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.938865,
+    "lon": -3.079132
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Whitehill Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.936594,
+    "lon": -3.08641
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Newhailes Road and Olive Bank Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.941677,
+    "lon": -3.068874
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Newhailes Road (15 of 15)."
+  },
+  {
+   "name": "Newhailes Road and Newcraighall Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.938758,
+    "lon": -3.079221
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Newhailes Road (15 of 15) meets Newcraighall Road (9 of 15) here."
+  }
+ ],
+ "unmatched": [
+  "Duddingston Park South",
+  "Millerhill Road",
+  "The Wisp"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces). Nothing confirmed. Route 1 not built (22 December 2026): the traced roads run out from the centre like spokes (Newhailes Road west to Newcraighall and Whitehill Street, Edinburgh Road north-west, Bridge Street east) and no two are joined within reach except by roads that are not traced, so every loop is far under 50% on traced roads."
+}
