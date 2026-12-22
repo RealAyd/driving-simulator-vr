@@ -73,3 +73,4 @@
 - hull drive sent.
 - bedford drive sent.
 - durham drive sent.
+- 10:18Z ALL DRIVES DONE (79 routes, 40 clean); final summary sent. Task complete.

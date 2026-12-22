@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chichester-2: with background traffic (pattern 14)
+chichester-2 pattern 14: closest traffic 0.45 car traffic-21 at 316.7 s (-229.3, 673.5) heading 335 5.7 m/s (junction busy); the car (-228.2, 669.6) heading 260 0.8 m/s; stand 45.0 1316.3 s (1881.0, -841.6) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 934514ms
+   ❯ decision routes: driven (4)
+     × chichester-2: with background traffic (pattern 14) 934512ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chichester-2: with background traffic (pattern 14)
+AssertionError: portfield-roundabout/approach: portfield-car at (-1146.0, 384.4): expected 4.265647054086521 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  10:02:13
+   Duration  936.42s (tests 100%)
+

@@ -1,3 +1,31 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chichester-2: with background traffic (pattern 4)
+chichester-2 pattern 4: closest traffic 0.88 bus traffic-0 at 108.7 s (1448.8, -379.0) heading 335 8.0 m/s (); the car (1449.7, -384.2) heading 151 11.0 m/s; stand 6.1 1287.0 s (1871.3, -869.0) held by bend
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 891612ms
+   ❯ decision routes: driven (4)
+     × chichester-2: with background traffic (pattern 4) 891610ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chichester-2: with background traffic (pattern 4)
+AssertionError: oving-lights/approach: oving-pedestrian at (-1197.1, 852.7): expected 4.628757206649994 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  10:01:47
+   Duration  893.38s (tests 100%)
+
