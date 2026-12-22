@@ -1,6 +1,6 @@
 # Scenario review: report
 
-Generated 2026-12-22T05:19:09Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
+Generated 2026-12-22T05:31:55Z. Read-only review, nothing fixed. Verdicts per challenge in each centre section.
 
 Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule when ids clash, so a serious 'horn at pedestrian' becomes feedback where the approach stage also has 'horn'.
 
@@ -21,7 +21,7 @@ Engine-wide: src/decision/beforeAfter.ts:25 keeps the first merged stage's rule 
 | hendon-london | 11 | 3 | 2 | 1:checks:2passed,4notclean 2:checks:4passed,2notclean |
 | isleworth-fleming-way | 12 | 3 | 1 | 1:checks:2passed,4notclean 2:checks:6passed,0notclean |
 | grantham-somerby | 28 | 3 | 1 | 1:checks:5passed,1notclean 2:checks:6passed,0notclean 3:checks:6passed,0notclean 4:checks:5passed,1notclean |
-| birmingham-garretts-green | 29 | 2 | 1 | 1:checks:6passed,0notclean 2:checks:6passed,0notclean 3:checks:3passed,3notclean 4:pending |
+| birmingham-garretts-green | 29 | 2 | 1 | 1:checks:6passed,0notclean 2:checks:6passed,0notclean 3:checks:3passed,3notclean 4:checks:4passed,2notclean |
 | chesterfield | 13 | 2 | 1 | 1:checks:5passed,1notclean 2:checks:6passed,0notclean |
 | enfield-innova | 26 | 5 | 1 | 1:pending 2:pending 3:pending 4:pending |
 | birmingham-south-yardley | 14 | 1 | 1 | 1:pending 2:pending |

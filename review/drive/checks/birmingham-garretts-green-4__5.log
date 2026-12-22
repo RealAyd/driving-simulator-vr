@@ -1,3 +1,38 @@
 
  RUN  v5.0.5 /home/user/driving-simulator-vr
 
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > birmingham-garretts-green-4: with background traffic (pattern 14)
+birmingham-garretts-green-4 pattern 14: closest traffic 0.31 car traffic-20 at 369.0 s (-736.7, -566.7) heading 216 4.9 m/s (); the car (-736.3, -563.5) heading 33 0.0 m/s; stand 34.3 294.6 s (-589.1, -312.3) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 801470ms
+   ❯ decision routes: driven (4)
+     × birmingham-garretts-green-4: with background traffic (pattern 14) 801468ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > birmingham-garretts-green-4: with background traffic (pattern 14)
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:80:28
+     78|  * user the moment waits for at its point. */
+     79| function drivenRight(r:Run,route:DecisionRoute,end:{x:number;z:number}…
+     80|   expect(r.result?.passed).toBe(true);
+       |                            ^
+     81|   expect(r.result?.faults).toEqual([]);
+     82|   expect(r.pauses.map(keyOf)).toEqual(route.challenges.flatMap(c=>c.st…
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  05:18:19
+   Duration  803.39s (tests 100%)
+
