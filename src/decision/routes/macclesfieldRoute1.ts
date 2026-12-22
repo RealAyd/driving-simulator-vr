@@ -67,7 +67,8 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(28.6,-125.4),
       starts:[{actor:'green-left-car',at:p(28.6,-125.4),delay:0}],
       endAt:p(3.5,-218.2),
-      quiet:[{x:42,z:-194,radius:18},{x:70,z:-191,radius:14}],
+      quietUntil:p(-136.9,-286.6),
+      quiet:[{x:42,z:-194,radius:18},{x:70,z:-191,radius:14},{x:-122,z:-262,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(38.8,-176.6)},frame:{yaw:0,pitch:22},state:'On Green Street, Buxton Road ahead.'},
         line:{pause:{kind:'stop',at:p(42.3,-194.3)},when:{actor:'green-left-car',at:p(69.9,-191.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -195,7 +196,7 @@ export const MACCLESFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-499.1,117.4),
       starts:[{actor:'union-roundabout-car',at:p(-499.1,117.4),delay:0}],
       endAt:p(-415.7,220.8),
-      quiet:[{x:-442,z:196,radius:14},{x:-462,z:171,radius:14}],
+      quiet:[{x:-442,z:196,radius:14},{x:-462,z:171,radius:14},{x:-399,z:238,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-468.2,162.8)},frame:{yaw:0,pitch:22},state:'On Churchill Way, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-447.8,181.7)},when:{actor:'union-roundabout-car',at:p(-455.1,205.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

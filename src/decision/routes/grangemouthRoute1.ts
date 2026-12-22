@@ -49,7 +49,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Grangemouth: Beancross Road and Earl\'s Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:7.6,z:-58.8,headingDeg:147},
   through:pts([[90,45],[0,85],[200,350],[347,524],[470,650],[690,497],[1100,205],[1045,-110],[969,-440],[1010,-965],[950,-1013],[200,-320],[-80,20],[60,55],[31,-20]]),
-  shifts:[{from:p(-35.9,74.6),to:p(-25.4,73.0),left:0.33},{from:p(1.8,73.6),to:p(5.3,71.8),left:0.6},{from:p(559.3,-619.8),to:p(541.7,-602.0),left:.5}],
+  shifts:[{from:p(5.4,74.8),to:p(-2.6,78.9),left:0.5},{from:p(-35.9,74.6),to:p(-25.4,73.0),left:0.33},{from:p(1.8,73.6),to:p(5.3,71.8),left:0.6},{from:p(559.3,-619.8),to:p(541.7,-602.0),left:.5}],
   actors:[
     {id:'caledon-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CALEDON_RIGHT_CAR)},
     {id:'beancross-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BEANCROSS_ROUNDABOUT_CAR)},
@@ -254,7 +254,7 @@ export const GRANGEMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(986.8,-213.0),
       starts:[{actor:'wood-roundabout-car',at:p(986.8,-213.0),delay:0}],
       endAt:p(940.2,-315.9),
-      quiet:[{x:931,z:-282,radius:13},{x:951,z:-257,radius:14}],
+      quiet:[{x:931,z:-282,radius:13},{x:951,z:-257,radius:14},{x:945,z:-330,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(957.8,-250.2)},frame:{yaw:0,pitch:22},state:'On South Marshall Street, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(936.9,-268.7)},when:{actor:'wood-roundabout-car',at:p(938.3,-294.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
