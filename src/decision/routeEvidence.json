@@ -1770,5 +1770,24 @@
    "pogmoor-right",
    "gawber-road-lights"
   ]
+ },
+ "crawley-1": {
+  "share": 0.77,
+  "known": 4,
+  "challenges": [
+   "horsham-road-roundabout",
+   "bellevue-roundabout",
+   "horsham-road-return",
+   "test-centre-right"
+  ]
+ },
+ "edinburgh-musselburgh-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "clayknowes-lights",
+   "olive-bank-roundabout"
+  ]
  }
 }

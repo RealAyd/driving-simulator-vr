@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 168875599,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The road into Newhailes Industrial Estate from Newhailes Road, where the test centre is: a service road with no name on the map. Named Driving Test Centre in our copy so the planner can leave by it and turn back into it (the owner's decision, 21 November 2026)."
+ }
+]

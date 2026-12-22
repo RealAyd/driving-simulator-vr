@@ -214,6 +214,9 @@ describe('turn buttons',()=>{
       'worthing-1:trent-pedestrian','worthing-1:shaftesbury-crossing',
       'doncaster-1:thorne-pedestrian',
       'barnsley-1:pogmoor-pedestrian','barnsley-1:intake-pedestrian',
+      'crawley-1:bellevue-pedestrian','crawley-1:grace-holland-pedestrian',
+      'edinburgh-musselburgh-1:clayknowes-lights','edinburgh-musselburgh-1:newhailes-pedestrian',
+      'crawley-1:horsham-road-roundabout','crawley-1:horsham-road-return',
       'derby-alvaston-3:shardlow-crossing','derby-alvaston-3:raynesway-park-lights']);
     for(const route of DECISION_ROUTES)for(const c of route.challenges)
       if(!ahead.has(c.id)&&!ahead.has(`${route.id}:${c.id}`))expect(c.turn,`${route.id}:${c.id}`).toBeTruthy();
