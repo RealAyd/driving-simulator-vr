@@ -3692,7 +3692,8 @@ export async function boot():Promise<void>{
     drawnWheel=easeWheel(drawnWheel.turn,vehicle.state.steerAngle*STEERING_RATIO,dt,drawnWheel.movingBy);
     cockpit.setWheel(drawnWheel.turn);
     if(driverBody&&!behind)driverBody.update(cockpit.grips());
-    cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*2.237),vehicle.indicators.state,vehicle.indicators.isLit(clock.time));
+    {const units=countryConfig(countryOf(place)).units;
+      cockpit.setInstruments(Math.round(Math.abs(vehicle.state.speed)*(units==='mph'?2.237:3.6)),vehicle.indicators.state,vehicle.indicators.isLit(clock.time),units)}
     // Wipers: a sweep up and back every 1.2 s while wiping, finishing the sweep to park.
     if(carControls.wiping.front||wiperPhase>0){wiperPhase+=dt/1.2;if(!carControls.wiping.front&&wiperPhase%1<dt/1.2)wiperPhase=0}
     cockpit.setWipers(1.75*(.5-.5*Math.cos(2*Math.PI*wiperPhase)));

@@ -66,9 +66,9 @@ Motorcycles not used). Engine rules to add:
 **Test.** Reverse around a corner (left kerb, about 3 car lengths on), turnabout, hill start, park (forward or
 reverse), rules and hand-signal questions, technical checks (a quiz, as show me / tell me is today).
 
-**World.** km/h everywhere; Irish OSM `maxspeed` is a plain number (today it is thrown away:
-`src/generator/buildCentre.js` keeps only "mph"). Default limits by road type (urban 50, local 60 or 80, regional and
-national 80 or 100, motorway 120 km/h; check the 2025 changes). No red-and-amber phase. Signs: km/h roundels, yellow
+**World.** km/h everywhere; Irish OSM `maxspeed` is a plain number. Default limits by road type: urban 50, local 60
+(since 7 February 2025), regional 80, national 100, motorway 120 km/h. The cuts to 30 in towns and to 80 on national
+secondary roads are not in force (checked 22 December 2026). No red-and-amber phase. Signs: km/h roundels, yellow
 diamond warnings, bilingual YIELD / GÉILL SLÍ and place names. Yellow edge lines on national and regional roads.
 
 **Centres and routes.** About 50 RSA test centres (`content/centres/ie-test-centres.json`), Eircode search through a
@@ -77,11 +77,54 @@ geocoder that covers Ireland (postcodes.io is GB only). Then routes per centre, 
 
 **Voice.** Azure `en-IE` voices; examiner wording through the existing `options.words` hook in `src/test/examiner.ts`.
 
+### Phase 1 status, first part (branch `claude/ireland-phase-1`, 22 December 2026)
+
+Landed (Great Britain is unchanged: its sign plans are byte for byte the same, and the existing tests pass as they were):
+- **Lights.** `trafficSignals.ts` reads `lightSequence`: in Ireland the red-and-amber time stays red, so greens start
+  at the same moments as in GB.
+- **Signs.** `signSet` is read in `signage.ts` and `signageMesh.ts`. Irish faces, drawn by us: speed limit roundels
+  with km/h under the number, yellow diamond warnings (school, roundabout ahead), YIELD (GÉILL SLÍ is drawn when a face
+  asks for it), yellow chevron boards; STOP, keep left and the mini-roundabout disc are shared.
+- **Edge lines.** `edgeLine` and `edgeLineOn` in the config: broken yellow lines (2 m marks, 2 m gaps) on national and
+  regional roads built from the map.
+- **Road classes and default limits.** Roads built for Ireland carry `roadClass` (national, regional, local).
+  `assumedLimit` gives the limit where none is mapped: 50 km/h in towns, and by class where a location is marked
+  `builtUp: false` (60 local, 80 regional, 100 national, 120 motorway; sources in `country.ts`). The mock test, the
+  instructor and the HUD use it. The dashboard dial reads km/h (0 to 120).
+- **Voice.** The device's voice is picked for `voiceLocale` (`pickDeviceVoice`), British where a device has no Irish
+  one. `make_voice.mjs --country ie` records Emily and Connor (`en-IE`) into `public/voice/ie/`; `--dry-run` lists
+  the work without calling Azure. Nothing is recorded yet.
+- **Centres.** `content/centres/ie-test-centres.json`: 57 centres with car tests, each with its Eircode, address and
+  position, no pass rates. `LIVE_CENTRE_COUNTRIES` in `areaSearch.ts` is `['gb']`, so the app does not offer them.
+  Sources and what to check: `content/centres/IE_CENTRES.md`.
+- **Address search.** The config has each country's postcode pattern (Eircode for Ireland) and names a geocoder for
+  Ireland (`geocoderChoice`); no call is made to it.
+- **Scene.** `public/scenes/ie-tallaght.json.gz`: 1.3 km of streets round the Tallaght centre, built with
+  `build_scene.mjs … --country ie`. `tests/unit/irelandScene.test.ts` proves km/h limits from the map (30, 50, 60),
+  Irish signs and lights with no red and amber. It opens only by `?scene=ie-tallaght`; no routes or challenges.
+
+Left for later parts:
+- Recording the Irish voice (about 600 sentences), and playing `public/voice/ie/` clips in an Irish drive: until
+  then an Irish drive plays the British clips. The sentences themselves still say mph (Phase 0 follow-ups).
+- GÉILL SLÍ needs Irish-speaking districts in the data; the rural speed limit sign and bilingual place names are not drawn.
+- `builtUp: false` is not set by any tool yet (every centre is in a town); it needs a rule for open country.
+- A limit change at a side road's mouth has no sign (in GB too): the 30 km/h estates in Tallaght are unsigned.
+- `build_centre.mjs` and `build_all.mjs` build for Great Britain only; `build_scene.mjs` takes `--country`.
+- Check the centre list against rsa.ie by hand (the site refuses automated requests): see `IE_CENTRES.md`.
+- Still open from Phase 0: route text in mph, boards' time zone, RSA headings.
+
 **Needs the owner's yes (and others' where named):**
 1. Prices in euro: Stripe EUR Payment Links, the ledger's `currency`, Irish VAT through EU OSS (billing change).
 2. A `country` in the Practical link contract (results, centre-demand), agreed with the Practical-app agent first.
 3. Irish terms and privacy pages (EU consumer law, GDPR), and a board per country (`Europe/Dublin`).
 4. Whether to ask the RSA before naming headings exactly as their sheet does.
+5. The Irish geocoder. Eircodes are licensed data and postcodes.io covers Great Britain only. Proposed: Google's
+   Geocoding API (paid, resolves Eircodes); the alternatives are Autoaddress (paid, Irish) or OpenStreetMap's
+   Nominatim (free, place names only, no Eircodes). A new third party also needs a line in the privacy page.
+6. Switching Ireland's centres on in the app (`LIVE_CENTRE_COUNTRIES`), after the list is checked against rsa.ie.
+7. Recording the Irish voice with Azure (Emily for the instructor, Connor for the examiner), once the sentences
+   say km/h.
+8. Whether the Tallaght scene may ship before Ireland is live: it is reachable by its `?scene=` address only.
 
 ## Phase 2: South Africa (K53, Code B)
 
