@@ -87,7 +87,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 79 | Newport (Gwent) | 0 | 0 | 7106 | built: route 1 (`newport-gwent-1`), drive 6 of 6 |
 | 80 | Stoke-on-Trent (Newcastle-Under-Lyme) | 0 | 0 | 7098 | built: route 1 (`stoke-on-trent-newcastle-under-lyme-1`), drive 6 of 6 |
 | 81 | Speke (Liverpool) | 0 | 0 | 6986 | built: route 1 (`speke-liverpool-1`), drive 6 of 6 |
-| 82 | Taunton | 0 | 0 | 6957 | |
+| 82 | Taunton | 0 | 0 | 6957 | built: route 1 (`taunton-1`), drive 6 of 6 |
 | 83 | Bridgend | 0 | 0 | 6938 | |
 | 84 | St Albans | 0 | 0 | 6881 | |
 | 85 | Darlington | 0 | 0 | 6828 | |
