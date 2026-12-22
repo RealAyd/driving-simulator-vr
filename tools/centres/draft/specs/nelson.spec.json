@@ -1,0 +1,176 @@
+{
+ "slug": "nelson",
+ "camel": "nelson",
+ "n": 1,
+ "id": "nelson-1",
+ "CONST": "NELSON_ROUTE_1",
+ "name": "Nelson",
+ "scene": "nelson-route-1",
+ "title": "Nelson: Netherfield Road and Manchester Road",
+ "doc": "Nelson, Netherfield Road and Manchester Road: eight challenges on a loop from the test centre on Commercial Road: left on to Netherfield Road, right at the Hibson Road mini-roundabout, left at the Manchester Road lights, someone stepping out on Hargreaves Street, left at the Manchester Road lights again from Lomeshaye Road's other arm, right into Railway Street across oncoming traffic, and pulling up and moving off on Brunswick Street.",
+ "start": {
+  "x": 154.7,
+  "z": -47.4,
+  "headingDeg": 148
+ },
+ "through": [
+  [
+   145,
+   12
+  ],
+  [
+   80,
+   -40
+  ],
+  [
+   -90,
+   -35
+  ],
+  [
+   -245,
+   110
+  ],
+  [
+   -400,
+   97
+  ],
+  [
+   -560,
+   125
+  ],
+  [
+   -690,
+   100
+  ],
+  [
+   -715,
+   -15
+  ],
+  [
+   -570,
+   -10
+  ],
+  [
+   -470,
+   10
+  ],
+  [
+   -440,
+   -45
+  ],
+  [
+   -120,
+   -175
+  ],
+  [
+   -50,
+   -125
+  ],
+  [
+   10,
+   -88
+  ],
+  [
+   80,
+   -40
+  ],
+  [
+   145,
+   12
+  ],
+  [
+   152,
+   -42
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "netherfield-left",
+   "I": 150,
+   "at": 268,
+   "from": "Brunswick Street",
+   "to": "Netherfield Road",
+   "leaving": true,
+   "run": 150,
+   "end": 300
+  },
+  {
+   "type": "mini",
+   "dir": "right",
+   "id": "lomeshaye-mini",
+   "at": 726,
+   "I": 620,
+   "road": "Hibson Road",
+   "to": "Lomeshaye Road",
+   "name": "the Lomeshaye Road mini-roundabout",
+   "run": 35
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "manchester-lights",
+   "at": 976,
+   "I": 924,
+   "road": "Lomeshaye Road",
+   "to": "Manchester Road",
+   "quietAt": [
+    -487,
+    61
+   ],
+   "quietR": 12
+  },
+  {
+   "type": "ped",
+   "id": "hargreaves-pedestrian",
+   "at": 1302,
+   "I": 1240,
+   "road": "Hargreaves Street"
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "lomeshaye-lights",
+   "at": 1702,
+   "I": 1562,
+   "road": "Lomeshaye Road",
+   "to": "Manchester Road",
+   "quietR": 28
+  },
+  {
+   "type": "right",
+   "id": "railway-right",
+   "at": 2228,
+   "I": 2150,
+   "road": "Broadway",
+   "to": "Railway Street",
+   "quietMore": [
+    [
+     -72,
+     -168,
+     26
+    ]
+   ]
+  },
+  {
+   "type": "pullup",
+   "id": "brunswick-pull-up",
+   "I": 2452,
+   "stop": 2516,
+   "road": "Brunswick Street"
+  },
+  {
+   "type": "moveoff",
+   "id": "brunswick-move-off",
+   "quietMore": [
+    [
+     146,
+     12,
+     45
+    ]
+   ],
+   "quietUntilS": 2645
+  }
+ ]
+}
