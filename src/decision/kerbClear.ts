@@ -6,8 +6,9 @@ import data from './kerbClear.json';
  * of a road user on its path. Each scene's (x, z) of those taken away. Written by
  * `KERB=<route ids or all> npx vitest run tests/unit/kerbClear.test.ts`: run it when a route's way, a road user's path or
  * a scene changes (the drive checks fail until it is).
- * One is chosen by hand, so keep it: tolworth-route-1 (-242.3, 239.7), beside where the car waits to turn right (passing
- * it left the car too near an oncoming one).
+ * Two are chosen by hand, so keep them: tolworth-route-1 (-242.3, 239.7), beside where the car waits to turn right
+ * (passing it left the car too near an oncoming one); birmingham-garretts-green-route-2 (-400.6, 353.8), just past where
+ * the car pulls up (it stopped out in the road, a cyclist 0.8 m away).
  */
 const SCENES=data as unknown as Record<string,[number,number][]>;
 export const kerbClear=(scene:string):Vec2[]=>(SCENES[scene]??[]).map(([x,z])=>({x,z}));
