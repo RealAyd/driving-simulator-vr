@@ -164,6 +164,28 @@ Last round: the 142 live routes and paisley-1, on claude/release-corrections-1's
 patterns 4, 14, Skip ahead and one plain drive each, the routes that failed before first. Not started: it waits for that
 commit.
 
+## Checks with the right parked cars (claude/release-corrections-1 at 29ab4f70 plus these engine files)
+
+The parked cars that stood in the way of authored road users are fixed centrally there (`src/decision/kerbClear`).
+
+Passed, one check each: birmingham-garretts-green-4 p14, salisbury-1 p4 and p14, colchester-2 p4, durham-3 Skip ahead,
+derby-alvaston-1 p4, brentwood-3 p4, gillingham-3 p4, clacton-on-sea-2 p14, norris-green-liverpool-1 p4,
+aberdeen-south-cove-2 p14, leicester-wigston-1 p4, chichester-2 p14 (engine 482d0c42); stafford-2 p4, p14 and Skip ahead
+(6be3038a); hendon-london-2 p4, grantham-somerby-1 p4, leeds-old-fire-station-1 p4 (7af3d61a).
+
+Found and fixed on that setup, each with a rule test that fails without it:
+
+- Someone on foot walked past their point while traffic held the car up (stafford-2 p14).
+- Traffic crept on, a little at a time, into the way of a road user it had stopped for (hendon-london-2 p4).
+- A road user held up late slid past its point: it brakes harder when it has to (grantham-somerby-1 p4).
+- The learner's car ran on when its body was about to touch: it brakes firmly (leeds-old-fire-station-1 p4).
+- Traffic was held at the end of its turn, in the way of a road user coming round behind it (tottenham-1 p4).
+- Traffic drove on into a challenge once the wider circle of the car's next junction came round it (aberdeen-north-1 p4).
+- A road user stood for good behind the back end of a bus (grantham-somerby-4 p14, the drive never finished).
+
+The drives for the last three are still running. Open: birmingham-garretts-green-3 p4, a car standing in the Cooks Lane
+lights at the moment; the route fails without the engine too (pavement, and the learner's car touching traffic).
+
 Round 2 (final code) follows.
 
 ## Results (full 6 drive checks a route)
