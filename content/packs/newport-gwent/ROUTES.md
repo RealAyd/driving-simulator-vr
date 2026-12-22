@@ -1,5 +1,7 @@
 # Newport (Gwent) decision route
 
+**Evidence weak**: 57% of the length is on traced roads (under 60%).
+
 One "Decisions only" practice route (the build-all order, 22 December 2026, row 79) from the Newport (Gwent) test
 centre, Stephenson Street, off Corporation Rd, Liswerry, Newport NP19 4XH (gov.uk's centre finder, read 22 December
 2026). Built from OpenStreetMap data and the published evidence in `content/sources/pass2/newport-gwent-evidence.json`,

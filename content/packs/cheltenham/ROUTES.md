@@ -1,5 +1,7 @@
 # Cheltenham decision route
 
+**Evidence weak**: 52% of the length is on traced roads (under 60%).
+
 One "Decisions only" practice route (the build-all order, 22 December 2026, row 90) from the Cheltenham test centre,
 Bishopsgate House, 94 All Saints Road, Cheltenham GL52 2HQ (gov.uk's Find a driving test centre, checked 22 December 2026: Bishopsgate House, 94 All Saints Road, Cheltenham, GL52 2HQ, the site not moved). Built from
 OpenStreetMap data and the published evidence in `content/sources/pass2/cheltenham-evidence.json`, December 2026. A

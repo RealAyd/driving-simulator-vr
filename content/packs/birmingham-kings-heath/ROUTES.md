@@ -1,5 +1,7 @@
 # Birmingham (Kings Heath) decision route
 
+**Evidence weak**: 58% of the length is on traced roads (under 60%).
+
 One "Decisions only" practice route (the build-all order, 21 December 2026, row 53) from the Birmingham (Kings Heath)
 test centre, 955 Alcester Road South, Birmingham B14 5JA (gov.uk's centre finder could not be opened from this machine:
 *to recheck there*). Built from OpenStreetMap data and the published evidence in

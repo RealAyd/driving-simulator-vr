@@ -1,5 +1,7 @@
 # Barnsley decision route
 
+**Evidence weak**: 54% of the length is on traced roads (under 60%).
+
 One "Decisions only" practice route (the build-all order, 22 December 2026, row 67) from the Barnsley test centre, West
 Road, Pogmoor, Barnsley S75 2DH (gov.uk's centre finder could not be opened from this machine: *to recheck there*).
 Built from OpenStreetMap data and the published evidence in `content/sources/pass2/barnsley-evidence.json`, December

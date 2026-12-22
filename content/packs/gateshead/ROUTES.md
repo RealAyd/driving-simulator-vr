@@ -1,5 +1,7 @@
 # Gateshead decision route
 
+**Evidence weak**: 59% of the length is on traced roads (under 60%).
+
 One "Decisions only" practice route (the build-all order, 22 December 2026, row 60) from the Gateshead test centre,
 Waterside Drive, Dunston, Gateshead NE11 9HU (gov.uk's centre finder could not be opened from this machine: *to
 recheck there*). Built from OpenStreetMap data and the published evidence in

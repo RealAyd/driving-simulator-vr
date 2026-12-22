@@ -53,7 +53,7 @@ Longmore Road lights (5) and the Union Road roundabout (6).
 
 ### Checker
 
-`node tools/centres/check_route.mjs birmingham-shirley-1`: 2.8 km; **90%** on confirmed or likely roads (Marshall Lake
+`node tools/centres/check_route.mjs birmingham-shirley-1`: 2.8 km; **91%** on confirmed or likely roads (Marshall Lake
 Road 845 m, Stratford Road 744 m, Union Road 613 m, Longmore Road 307 m); 4 of 8 at known junctions; spacing met
 (closest 305 m, the pull-up and move-off pair aside). All rules met.
 

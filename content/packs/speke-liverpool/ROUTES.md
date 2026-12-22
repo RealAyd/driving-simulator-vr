@@ -1,5 +1,7 @@
 # Speke (Liverpool) decision route
 
+**Evidence weak**: 59% of the length is on traced roads (under 60%).
+
 One "Decisions only" practice route (the build-all order, 22 December 2026, row 81) from the Speke (Liverpool) test
 centre, Unit 3 Dakota Business Park, Skyhawk Avenue, Speke, Liverpool L19 2QR (gov.uk's centre finder, read 22
 December 2026). Built from OpenStreetMap data and the published evidence in
