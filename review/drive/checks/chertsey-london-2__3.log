@@ -1,0 +1,35 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 55901ms
+   ❯ decision routes: driven (4)
+     × chertsey-london-2: drives the right answers to a pass, each pause as depicted, nothing hit 55900ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chertsey-london-2: drives the right answers to a pass, each pause as depicted, nothing hit
+AssertionError: 486.7 s (-43.7, 426.2) pavement; 486.7 s (-43.8, 426.3) pavement; 486.7 s (-43.9, 426.3) pavement; 486.7 s (-44.0, 426.4) pavement: expected 40 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 40
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:127:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  08:37:36
+   Duration  58.04s (tests 97%, import 2%, transform 2%)
+

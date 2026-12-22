@@ -1,0 +1,38 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chertsey-london-1: with background traffic (pattern 14)
+chertsey-london-1 pattern 14: closest traffic 0.51 car traffic-6 at 151.1 s (-367.7, -48.3) heading 190 0.0 m/s (junction busy); the car (-369.4, -52.0) heading 13 0.8 m/s; stand 24.8 487.4 s (275.6, 175.4) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 179086ms
+   ❯ decision routes: driven (4)
+     × chertsey-london-1: with background traffic (pattern 14) 179083ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chertsey-london-1: with background traffic (pattern 14)
+AssertionError: 604.4 s (-377.6, 172.7) pavement; 604.4 s (-377.7, 172.7) pavement; 604.5 s (-377.7, 172.7) pavement; 604.5 s (-377.8, 172.7) pavement: expected 528 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 528
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  08:31:56
+   Duration  180.99s (tests 99%, import 1%)
+

@@ -448,3 +448,11 @@
 2026-12-22T08:30:33Z lane3 bletchley-4 check4 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T08:31:56Z lane2 bletchley-4 check5 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T08:31:56Z done bletchley-4 6/6 clean
+2026-12-22T08:32:19Z lane1 chertsey-london-1 check3 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T08:36:31Z lane3 chertsey-london-1 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T08:36:33Z lane3 chertsey-london-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:36:40Z lane3 chertsey-london-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T08:37:23Z lane1 chertsey-london-1 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T08:38:05Z lane2 chertsey-london-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T08:38:05Z done chertsey-london-1 2/6 clean
+2026-12-22T08:38:34Z lane3 chertsey-london-2 check3 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chertsey-london-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+chertsey-london-1 with skips: 2 skips, 532 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 149351ms
+   ❯ decision routes: driven (4)
+     × chertsey-london-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 149349ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > chertsey-london-1: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: 503.4 s (-377.6, 172.7) pavement; 503.4 s (-377.7, 172.7) pavement; 503.4 s (-377.7, 172.7) pavement; 503.4 s (-377.8, 172.7) pavement: expected 595 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 595
+
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:94:40
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+       |                                        ^
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+     96|   expect(r.fixedHits).toEqual([]);
+ ❯ tests/unit/decisionDrive.centre.test.ts:142:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  08:34:52
+   Duration  151.28s (tests 99%, import 1%)
+
