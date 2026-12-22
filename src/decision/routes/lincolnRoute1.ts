@@ -424,12 +424,12 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-404.1,267.9),
       starts:[{actor:'kingsley-roundabout-car',at:p(-404.1,267.9),delay:0}],
-      endAt:p(-488.4,242.8),
-      quiet:[{x:-482,z:291,radius:29},{x:-438,z:280,radius:14}],
+      endAt:p(-488.4,242.7),
+      quiet:[{x:-482,z:291,radius:29},{x:-438,z:280,radius:14},{x:-404,z:268,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-429.4,275.2)},frame:{yaw:0,pitch:22},state:'On Whisby Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-452.4,290.9)},when:{actor:'kingsley-roundabout-car',at:p(-467.5,272.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-452.4,290.9)},when:{actor:'kingsley-roundabout-car',at:p(-463.5,310.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(-452.4,290.9)},when:{actor:'kingsley-roundabout-car',at:p(-463.7,310.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -483,14 +483,14 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Kingsley Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-505.9,130.7),
-      starts:[{actor:'kingsley-pedestrian',at:p(-505.9,130.7),delay:0}],
+      instructAt:p(-505.9,130.6),
+      starts:[{actor:'kingsley-pedestrian',at:p(-505.9,130.6),delay:0}],
       endAt:p(-548.8,41.5),
       quiet:[{x:-532,z:74,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-510.4,119.6)},when:{actor:'kingsley-pedestrian',at:p(-533.3,75.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-510.5,119.5)},when:{actor:'kingsley-pedestrian',at:p(-533.4,75.1)},frame:{yaw:0,pitch:28},
           state:'On Kingsley Road.'},
-        held:{pause:{kind:'stop',at:p(-524.5,88.6)},when:{actor:'kingsley-pedestrian',at:p(-527.1,72.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-524.5,88.6)},when:{actor:'kingsley-pedestrian',at:p(-527.1,71.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

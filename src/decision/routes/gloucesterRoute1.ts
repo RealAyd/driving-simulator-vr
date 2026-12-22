@@ -357,7 +357,8 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(250.4,166.2),
       starts:[{actor:'olympus-mini-car',at:p(250.4,166.2),delay:0}],
       endAt:p(311.1,41.3),
-      quiet:[{x:274,z:61,radius:16},{x:256,z:84,radius:14},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
+      quietUntil:p(300.8,-121.8),
+      quiet:[{x:274,z:61,radius:16},{x:256,z:84,radius:14},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22},{x:336,z:-20,radius:26},{x:330,z:-62,radius:28},{x:312,z:-95,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(253.5,93.6)},frame:{yaw:0,pitch:22},state:'On Olympus Park, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(266.5,69.3)},when:{actor:'olympus-mini-car',at:p(304.8,46.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -421,7 +422,8 @@ export const GLOUCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(301.9,-161.4),
       starts:[{actor:'olympus-pedestrian',at:p(301.9,-161.4),delay:0}],
       endAt:p(352.1,-253.4),
-      quiet:[{x:329,z:-225,radius:26},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22}],
+      quietUntil:p(316.0,-497.8),
+      quiet:[{x:329,z:-225,radius:26},{x:98,z:-566,radius:12},{x:86,z:-545,radius:16},{x:74,z:-520,radius:18},{x:62,z:-501,radius:12},{x:108,z:-497,radius:18},{x:134,z:-473,radius:16},{x:147,z:-444,radius:20},{x:136,z:-406,radius:22},{x:156,z:-508,radius:22},{x:346,z:-458,radius:30},{x:320,z:-498,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(305.7,-181.0)},when:{actor:'olympus-pedestrian',at:p(327.4,-226.0)},frame:{yaw:0,pitch:28},
           state:'On Olympus Park.'},

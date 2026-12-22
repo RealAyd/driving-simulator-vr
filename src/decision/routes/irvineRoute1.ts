@@ -34,9 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the roundabout.'}},
   'newmoor-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-7.1,-286.8)},when:{actor:'newmoor-left-car',at:p(16.2,-291.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'riverside-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-230.0,-367.9)},when:{actor:'riverside-left-pedestrian',at:p(-243.8,-359.7)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+  'riverside-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-229.0,-367.6)},when:{actor:'riverside-left-pedestrian',at:p(-243.6,-360.7)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Riverside Way.'}},
-  'century-court-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(174.0,399.4)},when:{actor:'century-court-right-car',at:p(206.2,422.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'century-court-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(173.1,398.9)},when:{actor:'century-court-right-car',at:p(206.2,422.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Century Court.'}}
 };
 
@@ -47,7 +47,7 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Irvine: Riverside Way and Long Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:121.5,z:428.7,headingDeg:70},
   through:pts([[230,428],[280,345],[234,0],[150,-200],[-100,-330],[-262,-270],[-346,40],[-100,320],[100,370],[168,429],[128,428]]),
-  shifts:[{from:p(-323.1,-44.5),to:p(-334.1,-22.1),left:.5}],
+  shifts:[{from:p(-322.7,-45.5),to:p(-333.7,-23.0),left:.5}],
   actors:[
     {id:'century-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CENTURY_RIGHT_CAR)},
     {id:'greenwood-south-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GREENWOOD_SOUTH_CAR)},
@@ -127,8 +127,8 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, ahead (second exit)',
       where:'Long Drive at the southern Greenwood Interchange roundabout, ahead on to Long Drive',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(255.8,282.9),
-      starts:[{actor:'greenwood-south-car',at:p(255.8,282.9),delay:0}],
+      instructAt:p(255.9,283.1),
+      starts:[{actor:'greenwood-south-car',at:p(255.9,283.1),delay:0}],
       endAt:p(239.3,51.2),
       quiet:[{x:236,z:98,radius:29},{x:234,z:144,radius:14}],
       place:{
@@ -192,8 +192,8 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn left (first exit)',
       where:'Long Drive at the Newmoor Interchange, left on to Annick Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(130.6,-204.7),
-      starts:[{actor:'newmoor-left-car',at:p(130.6,-204.7),delay:0}],
+      instructAt:p(131.5,-204.2),
+      starts:[{actor:'newmoor-left-car',at:p(131.5,-204.2),delay:0}],
       endAt:p(-67.3,-314.3),
       quiet:[{x:1,z:-355,radius:69},{x:8,z:-277,radius:14}],
       place:{
@@ -254,15 +254,15 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Left turn, someone crossing the side road',
       where:'Annick Road, left into Riverside Way',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(-144.1,-344.7),
-      starts:[{actor:'riverside-left-pedestrian',at:p(-144.1,-344.7),delay:0}],
-      endAt:p(-250.3,-326.3),
-      quiet:[{x:-243,z:-359,radius:20},{x:-239,z:-369,radius:16}],
+      instructAt:p(-143.1,-344.5),
+      starts:[{actor:'riverside-left-pedestrian',at:p(-143.1,-344.5),delay:0}],
+      endAt:p(-250.1,-327.3),
+      quiet:[{x:-242,z:-360,radius:20},{x:-238,z:-370,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-206.9,-361.4)},frame:{yaw:0,pitch:22},state:'On Annick Road, Riverside Way ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(-230.0,-367.9)},when:{actor:'riverside-left-pedestrian',at:p(-243.8,-359.7)},frame:{yaw:10,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-205.9,-361.2)},frame:{yaw:0,pitch:22},state:'On Annick Road, Riverside Way ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(-229.0,-367.6)},when:{actor:'riverside-left-pedestrian',at:p(-243.6,-360.7)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Riverside Way.'},
-        clear:{pause:{kind:'stop',at:p(-230.0,-367.9)},when:{actor:'riverside-left-pedestrian',at:p(-238.0,-358.3)},frame:{yaw:10,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-229.0,-367.6)},when:{actor:'riverside-left-pedestrian',at:p(-237.8,-359.3)},frame:{yaw:10,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[
@@ -317,14 +317,14 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Riverside Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-309.5,-76.7),
-      starts:[{actor:'cyclist',at:p(-309.5,-76.7),delay:0}],
-      endAt:p(-334.1,-22.1),
+      instructAt:p(-309.2,-77.7),
+      starts:[{actor:'cyclist',at:p(-309.2,-77.7),delay:0}],
+      endAt:p(-333.7,-23.0),
       selfCancel:false,
-      quiet:[{x:-334,z:-22,radius:36}],
+      quiet:[{x:-334,z:-23,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-323.1,-44.5)},frame:{yaw:-15,pitch:28},state:'On Riverside Way.'},
-        stopped:{pause:{kind:'stop',at:p(-334.1,-22.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-322.7,-45.5)},frame:{yaw:-15,pitch:28},state:'On Riverside Way.'},
+        stopped:{pause:{kind:'stop',at:p(-333.7,-23.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -373,15 +373,15 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Riverside Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-334.1,-22.1),
-      starts:[{actor:'cyclist',at:p(-309.5,-76.7),delay:0}],
-      endAt:p(-346.0,10.6),
-      quietUntil:p(-348.4,50.5),
-      quiet:[{x:-334,z:-22,radius:42}],
+      instructAt:p(-333.7,-23.0),
+      starts:[{actor:'cyclist',at:p(-309.2,-77.7),delay:0}],
+      endAt:p(-345.8,9.6),
+      quietUntil:p(-348.3,49.4),
+      quiet:[{x:-334,z:-23,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-334.1,-22.1)},when:{actor:'cyclist',at:p(-326.1,-41.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-333.7,-23.0)},when:{actor:'cyclist',at:p(-325.6,-42.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-334.1,-22.1)},when:{actor:'cyclist',at:p(-345.9,10.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-333.7,-23.0)},when:{actor:'cyclist',at:p(-345.7,9.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -424,14 +424,14 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Riverside Way, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-272.8,268.5),
-      starts:[{actor:'riverside-pedestrian',at:p(-272.8,268.5),delay:0}],
-      endAt:p(-174.0,319.6),
-      quiet:[{x:-209,z:308,radius:26}],
+      instructAt:p(-273.5,267.7),
+      starts:[{actor:'riverside-pedestrian',at:p(-273.5,267.7),delay:0}],
+      endAt:p(-175.0,319.4),
+      quiet:[{x:-210,z:308,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-253.1,285.4)},when:{actor:'riverside-pedestrian',at:p(-208.4,306.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-254.0,284.8)},when:{actor:'riverside-pedestrian',at:p(-209.5,306.2)},frame:{yaw:0,pitch:28},
           state:'On Riverside Way.'},
-        held:{pause:{kind:'stop',at:p(-224.0,302.7)},when:{actor:'riverside-pedestrian',at:p(-210.9,313.1)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-225.0,302.3)},when:{actor:'riverside-pedestrian',at:p(-211.7,312.8)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -473,15 +473,15 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Riverside Way, right into Century Court',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(117.3,374.7),
-      starts:[{actor:'century-court-right-car',at:p(117.3,374.7),delay:0}],
-      endAt:p(168.6,431.5),
-      quiet:[{x:174,z:399,radius:14},{x:206,z:422,radius:22},{x:117,z:375,radius:16}],
+      instructAt:p(116.3,374.4),
+      starts:[{actor:'century-court-right-car',at:p(116.3,374.4),delay:0}],
+      endAt:p(169.2,430.6),
+      quiet:[{x:173,z:399,radius:14},{x:206,z:422,radius:22},{x:116,z:374,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(152.6,388.6)},frame:{yaw:0,pitch:20},state:'On Riverside Way.'},
-        centre:{pause:{kind:'stop',at:p(174.0,399.4)},when:{actor:'century-court-right-car',at:p(206.2,422.2)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(151.7,388.2)},frame:{yaw:0,pitch:20},state:'On Riverside Way.'},
+        centre:{pause:{kind:'stop',at:p(173.1,398.9)},when:{actor:'century-court-right-car',at:p(206.2,422.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Century Court.'},
-        clear:{pause:{kind:'stop',at:p(174.0,399.4)},when:{actor:'century-court-right-car',at:p(154.0,392.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(173.1,398.9)},when:{actor:'century-court-right-car',at:p(153.1,391.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

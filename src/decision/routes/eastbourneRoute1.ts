@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(385.2,-291.4)},when:{actor:'sovereign-roundabout-car',at:p(400.9,-272.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sovereign-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(385.2,-291.0)},when:{actor:'sovereign-roundabout-car',at:p(401.1,-272.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
   'royal-parade-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(276.4,-11.3)},when:{actor:'royal-parade-zebra-pedestrian',at:p(246.0,29.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Royal Parade, the crossing just ahead.'}},
@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Beamsley Road. They are red.'}},
   'seaside-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-424.6,-11.2)},lights:'red',when:{actor:'seaside-crossing-pedestrian',at:p(-408.1,-51.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Seaside, the crossing just ahead.'}},
-  'seaside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-2.2,-614.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'seaside-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-2.3,-614.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -47,7 +47,7 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Eastbourne: Royal Parade and Seaside: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:202.1,z:-230.1,headingDeg:78},
   through:pts([[330,-262],[243,25],[-30,235],[-330,440],[-500,455],[-590,290],[-470,60],[-290,-250],[-80,-520],[60,-590],[250,-440],[330,-262],[220,-246]]),
-  shifts:[{from:p(66.3,194.7),to:p(45.1,208.1),left:.5}],
+  shifts:[{from:p(66.6,194.5),to:p(45.4,207.9),left:.5}],
   actors:[
     {id:'sovereign-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SOVEREIGN_ROUNDABOUT_CAR)},
     {id:'royal-parade-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROYAL_PARADE_ZEBRA_PEDESTRIAN)},
@@ -65,12 +65,12 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(295.1,-248.9),
       starts:[{actor:'sovereign-roundabout-car',at:p(295.1,-248.9),delay:0}],
-      endAt:p(414.7,-235.1),
+      endAt:p(414.6,-235.0),
       quiet:[{x:433,z:-300,radius:51},{x:370,z:-282,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(361.1,-277.9)},frame:{yaw:0,pitch:22},state:'On Wartling Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(385.2,-291.4)},when:{actor:'sovereign-roundabout-car',at:p(400.9,-272.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(385.2,-291.4)},when:{actor:'sovereign-roundabout-car',at:p(389.7,-312.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(360.8,-277.8)},frame:{yaw:0,pitch:22},state:'On Wartling Road, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(385.2,-291.0)},when:{actor:'sovereign-roundabout-car',at:p(401.1,-272.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(385.2,-291.0)},when:{actor:'sovereign-roundabout-car',at:p(390.2,-312.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -188,14 +188,14 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Royal Parade, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(81.9,184.0),
-      starts:[{actor:'cyclist',at:p(81.9,184.0),delay:0}],
-      endAt:p(45.1,208.1),
+      instructAt:p(82.2,183.8),
+      starts:[{actor:'cyclist',at:p(82.2,183.8),delay:0}],
+      endAt:p(45.4,207.9),
       selfCancel:false,
       quiet:[{x:45,z:208,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(66.3,194.7)},frame:{yaw:-15,pitch:28},state:'On Royal Parade.'},
-        stopped:{pause:{kind:'stop',at:p(45.1,208.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(66.6,194.5)},frame:{yaw:-15,pitch:28},state:'On Royal Parade.'},
+        stopped:{pause:{kind:'stop',at:p(45.4,207.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -244,15 +244,15 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Royal Parade, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(45.1,208.1),
-      starts:[{actor:'cyclist',at:p(81.9,184.0),delay:0}],
-      endAt:p(14.7,225.2),
-      quietUntil:p(-21.1,243.1),
+      instructAt:p(45.4,207.9),
+      starts:[{actor:'cyclist',at:p(82.2,183.8),delay:0}],
+      endAt:p(15.0,225.0),
+      quietUntil:p(-20.8,242.9),
       quiet:[{x:45,z:208,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(45.1,208.1)},when:{actor:'cyclist',at:p(62.2,195.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(45.4,207.9)},when:{actor:'cyclist',at:p(62.5,195.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(45.1,208.1)},when:{actor:'cyclist',at:p(14.8,225.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(45.4,207.9)},when:{actor:'cyclist',at:p(15.2,225.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -296,7 +296,7 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, right turn',
       where:'Beamsley Road, right at the lights on to Seaside',
       instruction:'At the lights, turn right, please.',
-      instructAt:p(-571.2,426.1),
+      instructAt:p(-570.9,426.3),
       starts:[],
       lights:p(-622.9,395.5),
       endAt:p(-626.8,363.5),
@@ -419,14 +419,14 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'Seaside at the Seaside Roundabout, right on to Lottbridge Drove',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(-62.3,-552.3),
-      starts:[{actor:'seaside-roundabout-car',at:p(-62.3,-552.3),delay:0}],
-      endAt:p(32.6,-611.4),
+      instructAt:p(-62.5,-552.0),
+      starts:[{actor:'seaside-roundabout-car',at:p(-62.5,-552.0),delay:0}],
+      endAt:p(31.4,-612.3),
       quiet:[{x:-8,z:-633,radius:24},{x:-32,z:-599,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-36.2,-589.8)},frame:{yaw:0,pitch:22},state:'On Seaside, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-2.2,-614.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-34.3,-637.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-2.3,-614.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-26.8,-616.0)},when:{actor:'seaside-roundabout-car',at:p(-34.4,-637.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -480,14 +480,14 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Lottbridge Drove, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(133.8,-523.9),
-      starts:[{actor:'lottbridge-pedestrian',at:p(133.8,-523.9),delay:0}],
-      endAt:p(211.8,-463.0),
-      quiet:[{x:183,z:-486,radius:26}],
+      instructAt:p(133.7,-524.0),
+      starts:[{actor:'lottbridge-pedestrian',at:p(133.7,-524.0),delay:0}],
+      endAt:p(211.7,-463.1),
+      quiet:[{x:182,z:-486,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(143.2,-516.5)},when:{actor:'lottbridge-pedestrian',at:p(183.6,-487.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(143.1,-516.6)},when:{actor:'lottbridge-pedestrian',at:p(183.5,-487.1)},frame:{yaw:0,pitch:28},
           state:'On Lottbridge Drove.'},
-        held:{pause:{kind:'stop',at:p(170.0,-495.6)},when:{actor:'lottbridge-pedestrian',at:p(179.3,-481.5)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(169.9,-495.6)},when:{actor:'lottbridge-pedestrian',at:p(179.2,-481.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
