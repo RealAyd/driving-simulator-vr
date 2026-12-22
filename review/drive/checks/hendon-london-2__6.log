@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > hendon-london-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+hendon-london-2 with skips: 5 skips, 443 s driven
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 193471ms
+   ❯ decision routes: driven (4)
+     × hendon-london-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted 193470ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > hendon-london-2: with Skip ahead pressed whenever it is offered, every challenge still comes as depicted
+AssertionError: gpw-roundabout/approach: ring-car at (97.1, 194.8): expected 8.365384368913244 to be less than 2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:91:143
+     89|     const gone=p.at.challenge.passed;
+     90|     if(w&&gone){expect(p.actors[w.actor]!.started,key).toBe(true);cont…
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+       |                                                                                                                                               ^
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+ ❯ tests/unit/decisionDrive.centre.test.ts:142:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  03:14:56
+   Duration  195.39s (tests 99%, import 1%)
+
