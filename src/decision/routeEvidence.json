@@ -1749,5 +1749,14 @@
    "gallatown-roundabout",
    "test-centre-right"
   ]
+ },
+ "halifax-1": {
+  "share": 0.56,
+  "known": 3,
+  "challenges": [
+   "pellon-new-right",
+   "mount-pellon-right",
+   "stretchgate-mini"
+  ]
  }
 }
