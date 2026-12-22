@@ -33,6 +33,6 @@ Along Weavers Drive, up Haden Road, left into Orchard Road and right up Brown St
 
 ### Drive
 
-`ROUTES=trowbridge-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **not finished**. **Not listed.**
+`ROUTES=trowbridge-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
-Fixed on the way (in the route): nothing needed changing after the first drive.
+Fixed on the way (in the route): background traffic kept off the end of Timbrell Street, where cars waiting to turn right stood too near the line.

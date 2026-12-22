@@ -1832,5 +1832,22 @@
    "princess-lights-east",
    "princess-lights-west"
   ]
+ },
+ "perth-arran-road-1": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "arran-lights",
+   "gowans-roundabout",
+   "bute-lights"
+  ]
+ },
+ "trowbridge-1": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "hilperton-roundabout",
+   "church-street-lights"
+  ]
  }
 }

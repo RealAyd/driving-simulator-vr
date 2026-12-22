@@ -35,6 +35,6 @@ Down Arran Road, right at the lights into Bute Drive and right up Dunkeld Road, 
 
 ### Drive
 
-`ROUTES=perth-arran-road-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **not finished**. **Not listed.**
+`ROUTES=perth-arran-road-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
-Fixed on the way (in the route): the way held 0.6 m further right leaving the Gowans Terrace roundabout (the car cut the corner on to the pavement).
+Fixed on the way (in the route): the way held 0.9 m further left where the divided part of Dunkeld Road joins the rest (it met cars coming the other way head on), and 0.6 m further right leaving the Gowans Terrace roundabout (the car cut the corner on to the pavement).

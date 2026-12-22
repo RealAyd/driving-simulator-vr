@@ -174,8 +174,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 166 | Dumfries | 0 | 0 | 2798 | |
 | 167 | Bridlington | 0 | 0 | 2766 | |
 | 168 | Scarborough | 0 | 0 | 2658 | |
-| 169 | Perth (Arran Road) | 0 | 0 | 2606 | |
-| 170 | Trowbridge | 0 | 0 | 2547 | |
+| 169 | Perth (Arran Road) | 0 | 0 | 2606 | built: route 1 (`perth-arran-road-1`), drive 6 of 6 (evidence weak: 53% on traced roads) |
+| 170 | Trowbridge | 0 | 0 | 2547 | built: route 1 (`trowbridge-1`), drive 6 of 6 (61% on traced roads) |
 | 171 | Melton Mowbray | 0 | 0 | 2486 | |
 | 172 | Aberdeen North LGV | 0 | 0 | 2368 | skipped: lorry and bus tests only. gov.uk (22 December 2026) lists one Aberdeen North centre, at Davidson House, Balgownie Road, for car tests, and says LGV tests stay at the original Cloverhill site; car routes are under Aberdeen North (`aberdeen-north-1`) |
 | 173 | Walton LGV | 0 | 0 | 2320 | blocked: car tests are held there (Wighill Lane, Walton, Wetherby LS23 7DU: gov.uk, 22 December 2026), but no published evidence names a road: routepov.com has no page for it, and a web search found only a forum post naming areas (Wetherby, the Sandbeck estate, towards Harrogate) and a paid route list, which we do not use; a route would be map-only, below the evidence bar (the owner decides) |

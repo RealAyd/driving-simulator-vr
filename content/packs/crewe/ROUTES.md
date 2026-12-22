@@ -52,8 +52,9 @@ move-off pair aside). All rules met.
 Fixed on the way (in the route): the way held 0.5 m to the left round the corner from High Street into Cross Street
 (a wheel on the pavement) and 0.4 m to the left waiting to turn into Nelson Street (the oncoming car, out round cars
 parked on Stalbridge Road, passed within 2.2 m) (`shifts`); the Oak Street lights held until the car is over the far
-stop line (it was marked as running a red light there); the pull-up put on the north end of Walthall Street (cars are
-parked along the far kerb further down); background traffic kept off the side road beside the last challenge.
+stop line (it was marked as running a red light there); the pull-up put on the north end of Walthall Street, clear of
+two cars parked there in the app; three cars parked on Stalbridge Road left out (`src/decision/kerbClear.json`: they pushed the
+oncoming car over to the learner's side); background traffic kept off the side road beside the last challenge.
 
 **To know**: the route starts on Nile Street 65 m east of the centre's corner. Started 30 m nearer, the share is 49.8%
 (shown as 50% by the checker, but under the bar). A loop with Brooklyn Street (traced) instead of Walthall Street's south end is shorter than eight
