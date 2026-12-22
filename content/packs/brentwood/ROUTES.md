@@ -165,7 +165,7 @@ Road roundabout, Warley Hill and right into Junction Road.
 |---|---|---|---|---|---|
 | 1 | Emerging, right turn | The end of Junction Road, right on to Crescent Road (51.611809, 0.295934) | A white car coming along Crescent Road from the right | Mirrors, signal right; look right, give way; look right and left, go | 8 of 12 traces drive Junction Road on to Crescent Road |
 | 2 | Mini-roundabout, right turn | Weald Road at the Western Road mini-roundabout (51.619688, 0.297465) | A yellow car coming down Western Road, round on to Weald Road | Mirrors, signal right; look right, give way; look right again, go | 3 of 12 traces; Weald Road 4, Western Road 2 |
-| 3 | Pulling up on the left | North Road, east of the Western Road mini-roundabout, 20 m past North Road Avenue, short of the parked cars (51.622845, 0.301216) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | North Road is on no trace (a quiet 20 mph street on the way); 60 m from the Western Road / North Road mini-roundabout (1 of 12 traces) |
+| 3 | Pulling up on the left | North Road, east of the Western Road mini-roundabout, short of the parked cars (51.622839, 0.301026) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | North Road is on no trace (a quiet 20 mph street on the way); 60 m from the Western Road / North Road mini-roundabout (1 of 12 traces) |
 | 4 | Moving off | North Road, from the kerb (same place) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 3 |
 | 5 | Zebra crossing | William Hunter Way, west of Ongar Road (51.620962, 0.301994) | A pedestrian stepping on from the left | Interior mirror, slow down; wait; look both ways, go | William Hunter Way and this zebra on 1 of 12 traces |
 | 6 | Pedestrian crossing at the traffic lights | Weald Road at the High Street lights, ahead into Kings Road (51.619425, 0.297755) | Red; a pedestrian crossing from the left | Interior mirror, stop; on green, interior mirror, go | 5 of 12 traces through these lights |
@@ -177,7 +177,7 @@ emerging right (1), a right turn across oncoming traffic (8), and the pull-up an
 route: emerging left** (routes 1, 2 have it; on this loop every give way is a right turn or at a mini-roundabout).
 
 **Known junctions**: 8 of 8 by the checker. Six are at junctions the traces pass (1, 2, 5, 6, 7, 8); the pull-up and
-move-off (3, 4) count because the car stops 70 m from the Western Road / North Road mini-roundabout, which one trace
+move-off (3, 4) count because the car stops 60 m from the Western Road / North Road mini-roundabout, which one trace
 uses. **Overlap**: 85% of 3.9 km on confirmed or likely roads (a road on one trace counts as likely: named by one
 source). Not on any trace: North Road (0.22 km).
 
