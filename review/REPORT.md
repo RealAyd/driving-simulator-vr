@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-80 routes, 1278 rows (one per challenge stage): **OK 1111, Minor 126, Wrong 41**. Read-only: no route, scene or engine code was changed.
-80 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 46 are particular to a route.
+81 routes, 1294 rows (one per challenge stage): **OK 1125, Minor 127, Wrong 42**. Read-only: no route, scene or engine code was changed.
+81 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 46 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -110,7 +110,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-54-59` | bury-st-edmunds-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-54-59` | luton-1 | yes | 14 | 2 | 0 |
 | `claude/build-rows-54-59` | wanstead-london-1 | yes | 15 | 1 | 0 |
-| **Total** | 80 routes | | 1111 | 126 | 41 |
+| `claude/build-rows-54-59` | wednesbury-1 | yes | 14 | 1 | 1 |
+| **Total** | 81 routes | | 1125 | 127 | 42 |
 
 ## Every Wrong item
 
@@ -155,6 +156,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **doncaster-1**, leger-right/clear (src/decision/routes/doncasterRoute1.ts:63): The right answer is go, "the white car had gone by", but it is still 15 m away on the right, about 1.3 s from crossing the learner's way. Move the clear point to where it has passed.
 - **banbury-1**, deacon-pull-up/approach (src/decision/routes/banburyRoute1.ts:369): Stops 2.1 m from the kerb, on the middle line of Deacon Way just past a parked car, while the state says "Stopped at the kerb". EXAMINER-RULES section 7: over 90 cm is serious. Find a clear stretch of kerb.
 - **bury-st-edmunds-1**, tayfen-roundabout/approach (src/decision/routes/buryStEdmundsRoute1.ts:190): Exit number and signal wrong. In the scene Ipswich Street (two-way) is the first way out; Tayfen Road west is the second and straight on (5 deg). Say "second exit", interior mirror, no signal on the approach (HC 186); a left signal says Ipswich Street. ROUTES.md line 45 counts three arms: there are four.
+- **wednesbury-1**, wood-green-lights/approach (src/decision/routes/wednesburyRoute1.ts:362): The decision comes before the instruction: the scene stops at (195.5, -405.4) and asks for the signal, but "At the traffic lights, turn left" is only said at (180.3, -418.5), 20 m further on. Move instructAt back to well before the pause.
 
 ## Evidence share
 
