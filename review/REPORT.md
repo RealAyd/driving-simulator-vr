@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-23 routes, 366 rows (one per challenge stage): **OK 312, Minor 41, Wrong 13**. Read-only: no route, scene or engine code was changed.
-23 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 18 are particular to a route.
+24 routes, 382 rows (one per challenge stage): **OK 327, Minor 42, Wrong 13**. Read-only: no route, scene or engine code was changed.
+24 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 18 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -53,7 +53,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-seven-challenges` | maidstone-1 | yes | 12 | 3 | 1 |
 | `claude/build-seven-challenges` | nelson-1 | yes | 13 | 2 | 1 |
 | `claude/build-rows-121-128` | halifax-1 | yes | 12 | 3 | 1 |
-| **Total** | 23 routes | | 312 | 41 | 13 |
+| `claude/build-rows-121-128` | heckmondwike-1 | yes | 15 | 1 | 0 |
+| **Total** | 24 routes | | 327 | 42 | 13 |
 
 ## Every Wrong item
 
