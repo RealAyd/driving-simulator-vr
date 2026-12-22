@@ -1,7 +1,7 @@
 # Scenario review 4: the newly built centres
 
-41 routes, 654 rows (one per challenge stage): **OK 564, Minor 68, Wrong 22**. Read-only: no route, scene or engine code was changed.
-41 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
+42 routes, 670 rows (one per challenge stage): **OK 578, Minor 69, Wrong 23**. Read-only: no route, scene or engine code was changed.
+42 of the Minor rows are one shared rule (the move-off blind spot, pattern 7), so 27 are particular to a route.
 
 Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the build branch named in each centre file. The earlier reports are on `claude/review-1`, `-2` and `-3`.
 
@@ -71,7 +71,8 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 | `claude/build-rows-100-107` | scunthorpe-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-100-107` | yeading-london-1 | yes | 15 | 1 | 0 |
 | `claude/build-rows-100-107` | dundee-1 | no | 14 | 2 | 0 |
-| **Total** | 41 routes | | 564 | 68 | 22 |
+| `claude/build-rows-100-107` | loughton-london-1 | no | 14 | 1 | 1 |
+| **Total** | 42 routes | | 578 | 69 | 23 |
 
 ## Every Wrong item
 
@@ -97,6 +98,7 @@ Per-stage tables: `review/centres/<centre>.md`. File and line numbers are on the
 - **hartlepool-1**, southburn-right/approach (src/decision/routes/hartlepoolRoute1.ts:296): The blue car is not a conflict: its path turns off Stockton Road into Southburn Terrace, the road the learner is leaving, and never enters the learner's way (nearest about 3 m). Going is marked dangerous with "in the lane you were joining/crossing". It should go on past the junction along Stockton Road.
 - **hartlepool-1**, burn-road-lights/approach (src/decision/routes/hartlepoolRoute1.ts:360): There is no junction here: these lights are a pedestrian crossing (crossing 25 m past the stop line, no side road). "Traffic lights, ahead" and the fault "with traffic crossing in front" are false. Make it a pedestrian crossing, or move it to junction lights.
 - **yeovil-1**, thorne-roundabout/approach (src/decision/routes/yeovilRoute1.ts:232): Not ahead: Thorne Lane is to the right (116 deg turn, 234 deg round), past Higher Eastern Hill. "Second exit" is right, but the answer is no signal and a right signal is marked serious. HC 186: signal right.
+- **loughton-london-1**, traps-mini/approach (src/decision/routes/loughtonLondonRoute1.ts:425): Not ahead: from Border's Lane the road ahead is Alderton Hill (first exit); Traps Hill is to the right (61 deg turn, 216 deg round). "Follow the road ahead", no signal and "there is no road to the right here" are wrong. Say turn right, or second exit; signal right (HC 186).
 
 ## Evidence share
 
