@@ -1,6 +1,6 @@
 import {judgeMoveOff,judgeTurn} from '../assessment/routine';
 import {MANOEUVRE_COACHING,MANOEUVRE_NAMES,type ManoeuvreFault,type ManoeuvreKind} from '../test/manoeuvres';
-import {IMPROVE,INFO,type Location,type Seconds,type SimEvent,type SimModule,type Vec2} from '../contracts';
+import {IMPROVE,INFO,countryConfig,countryOf,roadLimitIn,unitLabel,type SpeedUnits,type Location,type Seconds,type SimEvent,type SimModule,type Vec2} from '../contracts';
 import type {EventLog} from '../app/eventLog';
 import type {ExaminerListener} from '../test/examiner';
 import type {RouteStep} from '../test/route';
@@ -72,11 +72,12 @@ interface Watch{
 }
 
 /** What the instructor says at once when the marking records a safety fault, and the note for the report. */
-export const CORRECTIONS:Record<string,(severity:string,limit:number)=>{say:string;lesson:string}>={
+/** `limit` is in `units` (the location's country; mph where not given). */
+export const CORRECTIONS:Record<string,(severity:string,limit:number,units?:SpeedUnits)=>{say:string;lesson:string}>={
   'positioning-pavement':()=>({say:'Careful: you\'ve mounted the pavement. Steer gently back onto the road.',lesson:'keep the wheels off the pavement'}),
   'control-off-road':()=>({say:'You\'ve left the road. Slow down and steer back onto it.',lesson:'keep to the road'}),
   'control-collision':()=>({say:'Stop. You\'ve hit something. Check it\'s safe, then reverse away if you need to.',lesson:'you hit something: slow down and leave more room'}),
-  'speed-limit':(_,limit)=>({say:`Check your speed: the limit here is ${limit}.`,lesson:`keep to the speed limit (${limit} mph)`}),
+  'speed-limit':(_,limit,units='mph')=>({say:`Check your speed: the limit here is ${limit}.`,lesson:`keep to the speed limit (${limit} ${unitLabel(units)})`}),
   'traffic-lights':severity=>severity==='minor'
     ?{say:'That amber light: there was room to stop. Stop at the line next time.',lesson:'stop at amber when there is room to'}
     :{say:'That light was red. You must stop at the stop line.',lesson:'stop at the line when the light is red'},
@@ -260,7 +261,7 @@ export class Instructor implements SimModule,ExaminerListener{
       // Safety faults the marking records as they happen: corrected at once (whatever the level), and remembered
       // so the junction is not praised.
       if(e.type==='assessment.finding'&&!e.payload['upgraded']){
-        const c=CORRECTIONS[String(e.payload['ruleId'])]?.(String(e.payload['severity']),this.limitHere(l));
+        const c=CORRECTIONS[String(e.payload['ruleId'])]?.(String(e.payload['severity']),this.limitHere(l),this.units);
         if(c){
           this.mistakes.push(c.lesson);
           // Once in the report however often it happens (with a count), and not said again within 20 s.
@@ -418,11 +419,13 @@ export class Instructor implements SimModule,ExaminerListener{
     }
   }
 
-  /** The speed limit where the car is (30 where none is mapped: the usual limit in towns). */
+  private get units():SpeedUnits{return countryConfig(countryOf(this.input.location)).units}
+  /** The speed limit where the car is, in the country's units (where none is mapped: the usual limit in towns, 30 mph in GB). */
   private limitHere(l:{x:number;z:number}):number{
+    const usual=countryConfig(countryOf(this.input.location)).builtUpLimit;
     let best:{limit:number;d:number}|null=null;
-    for(const r of this.input.location.roads){const d=sampleRoad(r,l.x,l.z).distance;if(!best||d<best.d)best={limit:r.speedLimitMph??30,d}}
-    return best?.limit??30;
+    for(const r of this.input.location.roads){const d=sampleRoad(r,l.x,l.z).distance;if(!best||d<best.d)best={limit:roadLimitIn(r,this.units)??usual,d}}
+    return best?.limit??usual;
   }
 
   /** The lesson report notes: what went well, what to work on. */

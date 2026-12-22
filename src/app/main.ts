@@ -114,7 +114,7 @@ import {BayFraming} from '../cockpit/bayFraming';
 import {BAY_REVERSE_LOOKAHEAD,bayPaths} from '../world/carPark';
 import {bayReading} from '../examiner/rules';
 import {markSheet,type SheetExtras} from '../ui/markSheet';
-import type {SimModule} from '../contracts';
+import {countryConfig,countryOf,formatSpeed,type SimModule} from '../contracts';
 import {SteeringAssist} from '../vehicle/steeringAssist';
 import {VehicleController,type ControlSource} from '../vehicle/vehicleController';
 import {buildWorld} from '../world/buildWorld';
@@ -2046,7 +2046,8 @@ export async function boot():Promise<void>{
     const short=Math.min(screen.width,screen.height),long=Math.max(screen.width,screen.height);
     const partScreen=!fullScreenNow()&&(Math.min(innerWidth,innerHeight)<short-30||Math.max(innerWidth,innerHeight)<long-30);
     viewerHud.setStatus([
-      partScreen?'Not full screen: open Driving Practice from the Home Screen':`${Math.round(vehicle.state.speed*2.237)} mph   ${signalText}`,
+      partScreen?'Not full screen: open Driving Practice from the Home Screen'
+        :`${countryOf(place)==='gb'?`${Math.round(vehicle.state.speed*2.237)} mph`:formatSpeed(vehicle.state.speed,countryConfig(countryOf(place)).units)}   ${signalText}`,
       viewerMode==='calibration'?`Calibration (parked) · ${calibrationTracking}`
         :viewerMode==='familiarisation'?'Parked practice (not scored)'
         :braking?'BRAKE':accel?'ACCELERATE (held)':vehicle.state.speed>.2?'Coasting (Accelerate released)':'Stopped',
@@ -3740,8 +3741,9 @@ export async function boot():Promise<void>{
         const text=c?`Scenario ${decision!.route.challenges.indexOf(c)+1} of ${n}`:'';
         if(hudProgress.textContent!==text)hudProgress.textContent=text;
         hudProgress.hidden=!text}
-      // The speed limit sign: the mapped limit, or 30 (the usual limit in towns) on a real street with none mapped.
-      hud.setLimit(label.speedLimitMph??(label.road?30:null),vehicle.state.speed);
+      // The speed limit sign: the mapped limit, or the usual limit in towns (30 mph in GB) on a real street with none mapped.
+      hud.setUnits(label.units);
+      hud.setLimit(label.speedLimit??(label.road?countryConfig(countryOf(place)).builtUpLimit:null),vehicle.state.speed);
       lastPlace=label;
     }
     // A large area: the roads, houses and parked cars near the car built (a few milliseconds' work a frame), those

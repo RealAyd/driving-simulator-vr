@@ -14,11 +14,24 @@ export function centreBbox(lat,lon,half=450){
 }
 
 /**
+ * A way's mapped speed limit from its OSM maxspeed tag: the first number given ("20 mph", or "20 mph;30 mph" where the
+ * map gives two). In an mph country (`units` 'mph', GB) only a limit marked mph counts (5 to 70); in a km/h country a
+ * plain number is km/h (5 to 130), and one marked mph is still mph. Anything else (none, "signals", "national") is {}.
+ */
+export function parseMaxspeed(tag,units='mph'){
+  const given=parseInt(/\d+/.exec(tag??'')?.[0]??'',10);
+  if(!Number.isFinite(given))return {};
+  if(/mph/.test(tag))return given>=5&&given<=70?{speedLimitMph:given}:{};
+  if(units==='kmh'&&/^\s*\d+\s*(km\/h)?\s*(;|$)/.test(tag))return given>=5&&given<=130?{speedLimitKmh:given}:{};
+  return {};
+}
+
+/**
  * Builds the location. `xml`: the OSM API 0.6 map response for centreBbox(lat, lon, half). Returns the location
  * object and a one-line summary; throws if there is no road near the point. `include`: service roads (way ids) to
  * build as well (a test centre's way in).
  */
-export function buildCentre({xml,id,name,lat:LAT,lon:LON,half:HALF=450,sourceNote='downloaded',date=new Date().toISOString().slice(0,10),start:START=null,include:INCLUDE=[]}){
+export function buildCentre({xml,id,name,lat:LAT,lon:LON,half:HALF=450,sourceNote='downloaded',date=new Date().toISOString().slice(0,10),start:START=null,include:INCLUDE=[],country:COUNTRY='gb',units:UNITS='mph'}){
 const KX=111320*Math.cos(LAT*Math.PI/180),KY=111320;
 const xy=(lat,lon)=>({x:+((lon-LON)*KX).toFixed(2),z:+(-(lat-LAT)*KY).toFixed(2)});
 const r2=v=>+v.toFixed(2);
@@ -61,9 +74,7 @@ for(const w of ways){
   const oneway=w.tags.oneway==='yes'||w.tags.oneway==='1'||w.tags.junction==='roundabout'||w.tags.junction==='circular';
   const lanesTag=parseInt(w.tags.lanes??'',10);
   const count=Math.min(4,Math.max(1,Number.isFinite(lanesTag)?lanesTag:oneway?1:2));
-  // The first number given ("20 mph", or "20 mph;30 mph" where the map gives two), and only a UK limit (5–70).
-  const given=parseInt(/\d+/.exec(w.tags.maxspeed??'')?.[0]??'',10);
-  const mph=given>=5&&given<=70?given:NaN;
+  const limit=parseMaxspeed(w.tags.maxspeed,UNITS);
   runs.forEach((nodesRun,k)=>{
     const roadId=`${slug(w.tags.name??w.tags.ref??w.tags.highway)}-${w.id}${runs.length>1?`-${k}`:''}`;
     const centreline=nodesRun.map(P);
@@ -83,7 +94,7 @@ for(const w of ways){
         if(at[i]<=20)ends.start??=kind;else if(acc-at[i]<=20)ends.end??=kind});}
     roads.push({
       id:roadId,...(w.tags.name?{name:w.tags.name}:{}),...(level?{level}:{}),...(Object.keys(ends).length?{ends}:{}),
-      ...(Number.isFinite(mph)&&/mph/.test(w.tags.maxspeed??'')?{speedLimitMph:mph,speedLimitSource:`OSM way ${w.id} maxspeed`}:{}),
+      ...(Object.keys(limit).length?{...limit,speedLimitSource:`OSM way ${w.id} maxspeed`}:{}),
       oneway,centreline:line,
       lanes:{count,width:Math.min(4.5,Math.max(2.5,width))},
       surfaceHeight:0,pavementWidth:w.tags.highway==='living_street'?1.5:2,kerbHeight:.12,
@@ -398,6 +409,8 @@ void at;
 
 const location={
   schemaVersion:2,id,name,placeName:name.replace(/ test centre.*$/i,''),
+  // (Great Britain, the default, is not written: GB packs stay as they were.)
+  ...(COUNTRY!=='gb'?{country:COUNTRY}:{}),
   fidelity:'geographically-inspired',drivingSide:'left',
   description:`Generated from OpenStreetMap around ${name} (${LAT.toFixed(5)}, ${LON.toFixed(5)}), ${2*HALF} m square, by src/generator/buildCentre.js. Lane widths by road class, speed limits where mapped, building heights from mapped levels or estimated from use, zebra zig-zags estimated. Not surveyed; not an official test route.`,
   sources:[{title:'OpenStreetMap',licence:'ODbL 1.0, © OpenStreetMap contributors',url:'https://www.openstreetmap.org/copyright',

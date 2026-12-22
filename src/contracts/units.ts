@@ -42,9 +42,10 @@ export function speedFrom(units:'mph'|'kmh',value:number):MetresPerSecond{
 /** The unit as it reads after a number. */
 export const unitLabel=(units:'mph'|'kmh')=>units==='mph'?'mph':'km/h';
 
-/** The one way to put a speed in text: "30 mph", "50 km/h" (whole numbers). */
+/** The one way to put a speed in text: "30 mph", "50 km/h" (whole numbers; pass a speed, not a velocity). */
 export function formatSpeed(speed:MetresPerSecond,units:'mph'|'kmh'):string{
-  return `${Math.round(speedIn(units,Math.abs(speed)))} ${unitLabel(units)}`;
+  const n=speedIn(units,speed).toFixed(0);
+  return `${n==='-0'?'0':n} ${unitLabel(units)}`;
 }
 
 export const degToRad=(degrees:number):Radians=>degrees*Math.PI/180;

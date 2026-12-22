@@ -189,13 +189,16 @@ function drawGiveWay(ctx:CanvasRenderingContext2D,w:number,h:number){
   ctx.font=fit('GIVE',Math.round(h*.11),w*.4);ctx.fillText('GIVE',w/2,h*.33);
   ctx.font=fit('WAY',Math.round(h*.11),w*.32);ctx.fillText('WAY',w/2,h*.45);
 }
-/** Speed limit (diagram 670): the number in a red ring; the national limit (diagram 671): a black diagonal band. */
-function drawSpeedLimit(mph:number){
+/**
+ * Speed limit (diagram 670): the number in a red ring; the national limit (diagram 671): a black diagonal band, in GB
+ * (mph) only. A km/h sign is the number in the ring.
+ */
+function drawSpeedLimit(limit:number,units:'mph'|'kmh'){
   return (ctx:CanvasRenderingContext2D,w:number,h:number)=>{
     const c=w/2,R=w/2;
     ctx.fillStyle='#e8e8e8';ctx.fillRect(0,0,w,h);
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(c,c,R-1,0,Math.PI*2);ctx.fill();
-    if(mph>=60){
+    if(units==='mph'&&limit>=60){
       ctx.save();ctx.beginPath();ctx.arc(c,c,R-3,0,Math.PI*2);ctx.clip();
       ctx.translate(c,c);ctx.rotate(Math.PI/4);ctx.fillStyle='#111';ctx.fillRect(-R,-R*.16,2*R,R*.32);ctx.restore();
       ctx.strokeStyle='#111';ctx.lineWidth=2;ctx.beginPath();ctx.arc(c,c,R-2,0,Math.PI*2);ctx.stroke();
@@ -203,7 +206,7 @@ function drawSpeedLimit(mph:number){
     }
     ctx.strokeStyle='#c8102e';ctx.lineWidth=R*.2;ctx.beginPath();ctx.arc(c,c,R*.89,0,Math.PI*2);ctx.stroke();
     ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font=fit(String(mph),Math.round(h*.42),w*.56);ctx.fillText(String(mph),c,c+3);
+    ctx.font=fit(String(limit),Math.round(h*.42),w*.56);ctx.fillText(String(limit),c,c+3);
   };
 }
 /** Children going to or from school (diagram 545): two children walking, in a red-bordered warning triangle. */
@@ -303,7 +306,7 @@ function faceEntry(face:SignFace,panel:SignPanel):Entry{
     case 'hanging':return {key:`hanging:${face.text}`,w:Math.round(panel.width*d),h:Math.round(panel.height*d),draw:drawHanging(face.text)};
     case 'stop':return {key:'stop',w:150,h:150,draw:drawStop};
     case 'give-way':return {key:'give-way',w:172,h:172,draw:drawGiveWay};
-    case 'speed-limit':return {key:`speed-limit:${face.mph}`,w:128,h:128,draw:drawSpeedLimit(face.mph)};
+    case 'speed-limit':return {key:`speed-limit:${face.limit}${face.units==='mph'?'':face.units}`,w:128,h:128,draw:drawSpeedLimit(face.limit,face.units)};
     case 'school':return {key:'school',w:172,h:172,draw:drawSchool};
     case 'roundabout-ahead':return {key:'roundabout-ahead',w:172,h:172,draw:drawRoundaboutAhead};
     case 'keep-left':return {key:'keep-left',w:96,h:96,draw:drawKeepLeft};

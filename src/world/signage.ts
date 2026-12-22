@@ -1,4 +1,4 @@
-import {headingFromDirection,type Block,type Location,type Vec2} from '../contracts';
+import {countryConfig,countryOf,headingFromDirection,mphToMps,roadLimitIn,roadLimitMps,unitLabel,type Block,type Location,type SpeedUnits,type Vec2} from '../contracts';
 import type {StreetLayout} from './streetscape';
 import {insidePolygon,nearBuildings,type BusStop} from './townscape';
 import {brandSign,TRADE_SIGNS,tradeFromName} from './brandSigns';
@@ -34,7 +34,7 @@ export type SignFace=
   /** A pub's hanging sign: its name on a dark board. */
   |{kind:'hanging';text:string}
   /** Regulatory and warning signs (TSRGD diagrams 601.1, 602, 670/671, 545). */
-  |{kind:'stop'}|{kind:'give-way'}|{kind:'speed-limit';mph:number}|{kind:'school'}
+  |{kind:'stop'}|{kind:'give-way'}|{kind:'speed-limit';limit:number;units:SpeedUnits}|{kind:'school'}
   /** At roundabouts: the warning ahead (diagram 510), keep left at a splitter's nose (610), chevrons on the island (515). */
   |{kind:'roundabout-ahead'}|{kind:'keep-left'}|{kind:'chevrons'};
 
@@ -120,22 +120,24 @@ function leaving(road:Location['roads'][number],atEnd:boolean):Vec2{
  * signed when any road there has a different limit.
  */
 export function limitChangeInto(location:Location,road:Location['roads'][number],atEnd:boolean){
-  const mph=road.speedLimitMph;
-  if(!mph)return null;
+  const limit=roadLimitMps(road);
+  if(limit===null)return null;
   const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
   const into=leaving(road,atEnd);
   const others=location.roads.flatMap(o=>o===road?[]:[false,true].flatMap(e=>{
     const p=e?o.centreline.at(-1)!:o.centreline[0]!;
     return Math.hypot(p.x-end.x,p.z-end.z)<3?[{road:o,out:leaving(o,e)}]:[];
   }));
-  const different=others.filter(o=>o.road.speedLimitMph&&o.road.speedLimitMph!==mph);
+  const limitOf=(r:Location['roads'][number])=>roadLimitMps(r);
+  const different=others.filter(o=>{const l=limitOf(o.road);return l!==null&&l!==limit});
   if(!different.length)return null;
   // The straight-on piece: the one leaving the junction most nearly opposite to this road (within 35 degrees).
   const straight=others.map(o=>({...o,dot:o.out.x*into.x+o.out.z*into.z})).filter(o=>o.dot<-Math.cos(35*Math.PI/180))
     .sort((a,b)=>a.dot-b.dot)[0];
   if(!straight)return different[0]!.road;
-  if(straight.road.speedLimitMph&&straight.road.speedLimitMph!==mph)return straight.road;
-  const higher=different.find(o=>o.road.speedLimitMph!>mph);
+  const ahead=limitOf(straight.road);
+  if(ahead!==null&&ahead!==limit)return straight.road;
+  const higher=different.find(o=>limitOf(o.road)!>limit);
   return higher?higher.road:null;
 }
 
@@ -253,9 +255,10 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
   }
   // Speed limit signs where one road runs on into another with a different mapped limit, facing traffic entering it
   // (both sides of the road on a two-way road, as terminal signs are).
+  const units=countryConfig(countryOf(location)).units;
   for(const road of location.roads){
-    const mph=road.speedLimitMph;
-    if(!mph)continue;
+    const limit=roadLimitIn(road,units);
+    if(!limit)continue;
     const length=roadLength(road);
     if(length<15)continue;
     for(const atEnd of [false,true]){
@@ -265,8 +268,8 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
       if(!before)continue;
       // Traffic entering the road (its direction of travel), the sign standing `back` metres in from the end.
       const enter=(back:number)=>{const p=pointAtAlong(road,atEnd?length-back:back);return {x:p.x,z:p.z,dir:atEnd?{x:-p.direction.x,z:-p.direction.z}:p.direction}};
-      const face:SignFace={kind:'speed-limit',mph};
-      const why=`${mph} mph from ${before.speedLimitMph} mph on ${road.name??road.id}`;
+      const face:SignFace={kind:'speed-limit',limit,units};
+      const why=`${limit} ${unitLabel(units)} from ${roadLimitIn(before,units)} ${unitLabel(units)} on ${road.name??road.id}`;
       standing(`speed-${road.id}-${atEnd?'end':'start'}-l`,face,road,enter,[4,6,8,10,12],DISC,'round',why);
       if(!road.oneway)standing(`speed-${road.id}-${atEnd?'end':'start'}-r`,face,road,enter,[4,6,8,10,12],DISC,'round',why,-1);
     }
@@ -306,7 +309,7 @@ export function layoutSignage(location:Location,layout:StreetLayout|null):SignPl
         const toward=(back:number)=>{const p=pointAtAlong(road,atEnd?length-back:back);return {x:p.x,z:p.z,dir:atEnd?p.direction:{x:-p.direction.x,z:-p.direction.z}}};
         // The warning, far enough back to slow for it (further on faster roads).
         const edge=Math.max(0,ring.reach+roadHalfWidth(road)-Math.hypot(end.x-ring.position.x,end.z-ring.position.z));
-        const far=(road.speedLimitMph??30)>40?[110,100,120,90]:[60,70,50,80,45];
+        const far=(roadLimitMps(road)??mphToMps(30))>mphToMps(40)?[110,100,120,90]:[60,70,50,80,45];
         const backs=far.map(b=>b+edge).filter(b=>b<length-5);
         if(backs.length)standing(`roundabout-${i}-${road.id}-${atEnd?'end':'start'}-ahead`,{kind:'roundabout-ahead'},road,toward,backs,TRIANGLE,'triangle-up',
           `roundabout ahead on ${road.name??road.id}`);

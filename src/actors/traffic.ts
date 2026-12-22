@@ -7,7 +7,7 @@ import {aroundRing,onRing,ringLanes,type RingLanes} from '../world/roundaboutLan
 import {junctionMouths} from '../world/junctionControls';
 import {drivingView} from '../world/roundabouts';
 import {roadHalfWidth} from '../world/roadGeometry';
-import {headingFromDirection,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
+import {headingFromDirection,kmhToMps,mphToMps,roadLimitMps,type Location,type Pose,type Road,type Seconds,type SimModule,type Vec2} from '../contracts';
 const roadLength=(road:Road)=>road.centreline.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-road.centreline[i]!.x,p.z-road.centreline[i]!.z),0);
 
 /**
@@ -421,7 +421,7 @@ export class Traffic implements SimModule{
     const points:Vec2[]=[];
     for(let k=0;k<=n;k++){const p=pointAtAlong(road,a0+(a1-a0)*k/n);points.push({x:p.x,z:p.z})}
     const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]!+Math.hypot(points[i]!.x-points[i-1]!.x,points[i]!.z-points[i-1]!.z));
-    const limit=road.speedLimitMph?mph(road.speedLimitMph):road.markings.centre==='none'?mph(22):mph(29);
+    const limit=road.speedLimitMph?mph(road.speedLimitMph):road.speedLimitKmh?kmhToMps(road.speedLimitKmh):road.markings.centre==='none'?mph(22):mph(29);
     // Cyclists ride near the kerb; cars and buses in the middle of the lane (of the road, one way).
     const lane=cycle?(road.oneway?roadHalfWidth(road):road.lanes.width)-CYCLE_KERB:road.oneway?0:road.lanes.width/2;
     const [na,nb]=this.roadNodes.get(road)!;
@@ -669,7 +669,7 @@ export class Traffic implements SimModule{
     const kind=d?.car.kind??this.kindOf(i),isBus=kind==='bus',isCycle=kind==='cycle';
     // Buses keep to the through roads (a centre line), where the bus stops are; cyclists to roads of 30 mph or less.
     const all=this.location.roads.filter(r=>roadLength(r)>30&&!this.privateWay(r));
-    const main=all.filter(r=>r.markings.centre!=='none'),slow=all.filter(r=>(r.speedLimitMph??30)<=30);
+    const main=all.filter(r=>r.markings.centre!=='none'),slow=all.filter(r=>(roadLimitMps(r)??mphToMps(30))<=mphToMps(30));
     const roads=isBus&&main.length?main:isCycle&&slow.length?slow:all;
     const learnerNow=this.options.learner(),learner=learnerNow.pose.position;
     this.learnerOnAge=Infinity;this.updateLearnerOn(learnerNow,0);

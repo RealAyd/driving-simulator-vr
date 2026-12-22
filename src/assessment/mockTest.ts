@@ -1,4 +1,4 @@
-import {INFO,IMPROVE,type AttemptResult,type Location,type Pose,type Seconds,type SimEvent,type SimModule,type Severity} from '../contracts';
+import {INFO,IMPROVE,countryConfig,countryOf,formatSpeed,mphToMps,roadLimitMps,speedFrom,type AttemptResult,type Location,type Pose,type Seconds,type SimEvent,type SimModule,type Severity} from '../contracts';
 import {FindingLog} from './findingLog';
 import {verdict} from '../examiner/rules';
 import {pointAtAlong,roadHalfWidth,sampleRoad} from '../world/roadGeometry';
@@ -24,7 +24,12 @@ import {approachLanesFor,laneAt,laneOnRoad,lanesFor,onRing,project,ringLanes,typ
  */
 
 export const MOCK_TEST_RUBRIC='mock-test-0.1';
-const mph=(v:number)=>v*2.237;
+/** Draft speed thresholds (m/s), set in mph for GB. */
+const TURN_SPEED={draft:mphToMps(15),serious:mphToMps(22)},ROUNDABOUT_SPEED={draft:mphToMps(20),serious:mphToMps(28)};
+/** Over the limit by more than these (m/s): a driving fault, serious, dangerous. */
+const OVER_LIMIT={fault:mphToMps(3),serious:mphToMps(8),dangerous:mphToMps(20)};
+/** Back under the limit plus this (m/s) ends a speeding incident. */
+const OVER_LIMIT_CLEAR=mphToMps(1);
 /** Turns this close together on the route (metres) are one junction for the mirror checks. */
 const SAME_JUNCTION=20;
 
@@ -98,7 +103,12 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
   /** Roundabouts bigger than a mini (their rings, as one junction each: roundabouts.ts). */
   private readonly rings:Location['junctions'];
 
+  /** The country's speed units, for every speed in the faults' text. */
+  private readonly units:ReturnType<typeof countryConfig>['units'];
+  private readonly speedText=(mps:number)=>formatSpeed(mps,this.units);
+
   constructor(private readonly input:MockTestInput){
+    this.units=countryConfig(countryOf(input.location)).units;
     this.junctions=junctionPoints(input.location);
     this.rings=drivingView(input.location).junctions.filter(j=>j.id.startsWith('ring-')&&j.radius>=12);
     this.stopLines=junctionMouths(input.location).filter(m=>m.kind==='stop');
@@ -185,9 +195,9 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       w.signalled?`Signals – correctly: a signal the wrong way before turning ${step.turn} into ${into}.`
         :`Signals – correctly: signalled the wrong way and never ${step.turn} before turning into ${into}: misleading to other road users.`,ev);
     if(turning){
-      const v=mph(w.maxSpeed);
-      if(v>22)this.fault('junctions-approach-speed',`${id}-speed`,'serious',`Junctions – approach speed: ${v.toFixed(0)} mph turning ${step.turn} into ${into} (draft limit: 15 mph, serious above 22 mph).`,ev);
-      else if(v>15)this.fault('junctions-approach-speed',`${id}-speed`,'minor',`Junctions – approach speed: ${v.toFixed(0)} mph turning ${step.turn} into ${into} (draft limit: 15 mph).`,ev);
+      const v=w.maxSpeed,T=TURN_SPEED,say=this.speedText;
+      if(v>T.serious)this.fault('junctions-approach-speed',`${id}-speed`,'serious',`Junctions – approach speed: ${say(v)} turning ${step.turn} into ${into} (draft limit: ${say(T.draft)}, serious above ${say(T.serious)}).`,ev);
+      else if(v>T.draft)this.fault('junctions-approach-speed',`${id}-speed`,'minor',`Junctions – approach speed: ${say(v)} turning ${step.turn} into ${into} (draft limit: ${say(T.draft)}).`,ev);
       // The signal should be cancelled once round the corner.
       this.cancelBy={time:this.input.now()+8,turn:step.turn as 'left'|'right',incident:`${id}-cancel`};
     }
@@ -217,9 +227,9 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       `Signals – necessary: no left signal leaving the roundabout by ${exit} (signal left after passing the exit before yours).`,ev);
     if(step.turn==='right'&&r.leaving==='right')this.fault('signals-correctly',`${id}-leave-right`,'minor',
       `Signals – correctly: still signalling right leaving the roundabout by ${exit}: misleading to those waiting to come on.`,ev);
-    const v=mph(r.entrySpeed);
-    if(v>28)this.fault('junctions-approach-speed',`${id}-speed`,'serious',`Junctions – approach speed: ${v.toFixed(0)} mph on to the roundabout (draft limit: 20 mph, serious above 28 mph).`,ev);
-    else if(v>20)this.fault('junctions-approach-speed',`${id}-speed`,'minor',`Junctions – approach speed: ${v.toFixed(0)} mph on to the roundabout (draft limit: 20 mph).`,ev);
+    const v=r.entrySpeed,T=ROUNDABOUT_SPEED,say=this.speedText;
+    if(v>T.serious)this.fault('junctions-approach-speed',`${id}-speed`,'serious',`Junctions – approach speed: ${say(v)} on to the roundabout (draft limit: ${say(T.draft)}, serious above ${say(T.serious)}).`,ev);
+    else if(v>T.draft)this.fault('junctions-approach-speed',`${id}-speed`,'minor',`Junctions – approach speed: ${say(v)} on to the roundabout (draft limit: ${say(T.draft)}).`,ev);
     // Leaving signalling left: cancelled once off it.
     if(r.left)this.cancelBy={time:this.input.now()+8,turn:'left',incident:`${id}-cancel`};
   }
@@ -364,7 +374,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
         if(c===this.showing.q.control)this.showing.shown=true;else this.showing.other??=c;
       }
       // (Struck while standing still: another road user drove into the car; not the learner's fault.)
-      if(e.type==='vehicle.collision'&&!e.payload['struck'])this.fault('control-collision',`collision-${String(e.payload['obstacleId'])}`,'dangerous',`Control: collision with ${String(e.payload['obstacleId']).replace(/-\d+$/,'').replace(/-/g,' ')} at ${mph(Number(e.payload['speed'])||0).toFixed(0)} mph.`,[e.id]);
+      if(e.type==='vehicle.collision'&&!e.payload['struck'])this.fault('control-collision',`collision-${String(e.payload['obstacleId'])}`,'dangerous',`Control: collision with ${String(e.payload['obstacleId']).replace(/-\d+$/,'').replace(/-/g,' ')} at ${this.speedText(Number(e.payload['speed'])||0)}.`,[e.id]);
     }
     if(evs.length)this.lastEvent=Math.max(this.lastEvent,Number(evs.at(-1)!.id.slice(3)));
     this.looks=this.looks.filter(lk=>now-lk.time<30);
@@ -443,16 +453,19 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
 
     // Speed: over the limit for more than 2 s.
     const near=this.input.location.roads.reduce((best,r)=>{const s=sampleRoad(r,x,z);return !best||s.distance<best.s.distance?{r,s}:best},null as null|{r:Location['roads'][number];s:ReturnType<typeof sampleRoad>});
-    const limit=near?.r.speedLimitMph??30;
-    const over=mph(speed)-limit;
-    if(over>3){
+    // (Where none is mapped: the usual limit in towns.)
+    const country=countryConfig(countryOf(this.input.location));
+    const limit=(near?roadLimitMps(near.r):null)??speedFrom(country.units,country.builtUpLimit);
+    const over=speed-limit;
+    if(over>OVER_LIMIT.fault){
       this.speeding??={since:now,worst:0,incident:++this.speedIncidents};
       this.speeding.worst=Math.max(this.speeding.worst,over);
       if(now-this.speeding.since>2){
-        const sev:Severity=this.speeding.worst>20?'dangerous':this.speeding.worst>8?'serious':'minor';
-        this.fault('speed-limit',`speed-${this.speeding.incident}`,sev,`Speed: ${(limit+this.speeding.worst).toFixed(0)} mph in a ${limit} mph limit (draft: a fault above ${limit+3}, serious above ${limit+8}, dangerous above ${limit+20} mph).`);
+        const sev:Severity=this.speeding.worst>OVER_LIMIT.dangerous?'dangerous':this.speeding.worst>OVER_LIMIT.serious?'serious':'minor';
+        const say=this.speedText,n=(mps:number)=>say(mps).split(' ')[0];
+        this.fault('speed-limit',`speed-${this.speeding.incident}`,sev,`Speed: ${say(limit+this.speeding.worst)} in a ${say(limit)} limit (draft: a fault above ${n(limit+OVER_LIMIT.fault)}, serious above ${n(limit+OVER_LIMIT.serious)}, dangerous above ${say(limit+OVER_LIMIT.dangerous)}).`);
       }
-    }else if(over<1)this.speeding=null;
+    }else if(over<OVER_LIMIT_CLEAR)this.speeding=null;
 
     // Following distance: under one second behind a vehicle going the same way, for 2 s.
     const fwd={x:Math.sin(heading),z:-Math.cos(heading)};
@@ -464,7 +477,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
     }
     if(speed>4.5&&gap/speed<1){
       this.following+=dt;
-      if(this.following>2&&this.following-dt<=2)this.fault('following-distance',`following-${++this.followingIncidents}`,'minor',`Following distance: under one second behind the vehicle ahead at ${mph(speed).toFixed(0)} mph (the two-second rule).`);
+      if(this.following>2&&this.following-dt<=2)this.fault('following-distance',`following-${++this.followingIncidents}`,'minor',`Following distance: under one second behind the vehicle ahead at ${this.speedText(speed)} (the two-second rule).`);
     }else this.following=0;
 
     // Position: on the right-hand side of a two-way road for no reason (not passing parked cars, not at a junction).
@@ -521,7 +534,7 @@ export class MockTestAssessor implements SimModule,ExaminerListener{
       if(!a){a={past,slowest:speed};this.stopApproach.set(m.id,a)}
       if(past<.5)a.slowest=Math.min(a.slowest,speed);
       if(a.past<.5&&past>=.5&&a.slowest>.3)this.fault('traffic-signs',`stop-${m.id}-${Math.round(now)}`,'serious',
-        `Response to signs – traffic signs: did not stop at the STOP line coming out of ${m.road.name??'the road'} (slowest ${mph(a.slowest).toFixed(0)} mph). At a STOP sign you must stop, even when the road is clear.`);
+        `Response to signs – traffic signs: did not stop at the STOP line coming out of ${m.road.name??'the road'} (slowest ${this.speedText(a.slowest)}). At a STOP sign you must stop, even when the road is clear.`);
       a.past=past;
     }
 

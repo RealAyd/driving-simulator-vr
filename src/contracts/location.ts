@@ -1,5 +1,6 @@
 import {z} from 'zod';
-import {CountryIdSchema} from './country';
+import {CountryIdSchema,type SpeedUnits} from './country';
+import {kmhToMps,mphToMps,speedIn,type MetresPerSecond} from './units';
 
 /**
  * Location definition (the physical environment). Scenarios and assessment
@@ -15,6 +16,8 @@ export const RoadSchema=z.object({
   name:z.string().optional(),
   /** Speed limit in mph where a reference gives one (shown in the location label; never used for scoring). */
   speedLimitMph:z.number().int().min(5).max(70).optional(),
+  /** Speed limit in km/h, for countries that sign in km/h (read it, with speedLimitMph, through `roadLimitMps`). */
+  speedLimitKmh:z.number().int().min(5).max(130).optional(),
   /** Where the speed limit comes from (for example an OpenStreetMap way's maxspeed tag). */
   speedLimitSource:z.string().optional(),
   /** One-way roads carry traffic only along the centreline direction. */
@@ -331,6 +334,19 @@ export type Building=z.infer<typeof BuildingSchema>;
 export type PlacedModel=z.infer<typeof PlacedModelSchema>;
 export type Streetscape=z.infer<typeof StreetscapeSchema>;
 export type Frontage=z.infer<typeof FrontageSchema>;
+
+/** A road's mapped speed limit in metres per second, whichever unit it was mapped in; null where none is mapped. */
+export function roadLimitMps(road:Pick<Road,'speedLimitMph'|'speedLimitKmh'>):MetresPerSecond|null{
+  return road.speedLimitMph?mphToMps(road.speedLimitMph):road.speedLimitKmh?kmhToMps(road.speedLimitKmh):null;
+}
+
+/** A road's mapped speed limit as signed in `units` (the mapped number where it was mapped in that unit); null where none. */
+export function roadLimitIn(road:Pick<Road,'speedLimitMph'|'speedLimitKmh'>,units:SpeedUnits):number|null{
+  if(units==='mph'&&road.speedLimitMph)return road.speedLimitMph;
+  if(units==='kmh'&&road.speedLimitKmh)return road.speedLimitKmh;
+  const mps=roadLimitMps(road);
+  return mps===null?null:Math.round(speedIn(units,mps));
+}
 
 export function parseLocation(data:unknown):Location{
   const result=LocationSchema.safeParse(data);

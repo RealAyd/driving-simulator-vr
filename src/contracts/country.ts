@@ -26,6 +26,8 @@ export interface Country{
   drivingSide:'left'|'right';
   /** Speed limits, the speedometer and any speed in text. */
   units:SpeedUnits;
+  /** The usual limit in towns (in `units`): assumed on a real street with none mapped. */
+  builtUpLimit:number;
   /** The cycle a set of traffic lights runs, from red. GB shows red and amber together before green. */
   lightSequence:readonly LightAspect[];
   /** Which sign faces to draw (src/world/signageMesh.ts). */
@@ -52,14 +54,14 @@ export interface Country{
 
 export const COUNTRY_CONFIGS:Readonly<Record<CountryId,Country>>=Object.freeze({
   gb:Object.freeze({
-    id:'gb',iso:'GB',name:'United Kingdom',drivingSide:'left',units:'mph',
+    id:'gb',iso:'GB',name:'United Kingdom',drivingSide:'left',units:'mph',builtUpLimit:30,
     lightSequence:Object.freeze(['red','red-amber','green','amber'] as const),
     signSet:'gb',voiceLocale:'en-GB',currency:'GBP',timeZone:'Europe/London',geocoder:'postcodes-io',
     markingScheme:'dvsa',
     wording:Object.freeze({authority:'DVSA',ruleBook:'Highway Code',shortName:'UK'})
   }),
   ie:Object.freeze({
-    id:'ie',iso:'IE',name:'Ireland',drivingSide:'left',units:'kmh',
+    id:'ie',iso:'IE',name:'Ireland',drivingSide:'left',units:'kmh',builtUpLimit:50,
     lightSequence:Object.freeze(['red','green','amber'] as const),
     signSet:'ie',voiceLocale:'en-IE',currency:'EUR',timeZone:'Europe/Dublin',geocoder:null,
     markingScheme:'rsa',

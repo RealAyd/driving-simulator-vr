@@ -135,7 +135,7 @@ for(const route of DECISION_ROUTES){
   let metres=0,seconds=0,maxGap=0;const byRoad=new Map();
   for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],l=dist(a,b),r=roadAt(place.roads,{x:(a.x+b.x)/2,z:(a.z+b.z)/2});
     metres+=l;maxGap=Math.max(maxGap,l);
-    const mph=r?.speedLimitMph??(r?.markings?.centre==='none'?20:30);seconds+=l/(mph*0.44704*0.7);
+    const mph=r?.speedLimitMph??(r?.speedLimitKmh?r.speedLimitKmh/1.609344:r?.markings?.centre==='none'?20:30);seconds+=l/(mph*0.44704*0.7);
     if(r?.name)byRoad.set(r.name,(byRoad.get(r.name)??0)+l)}
   const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+dist(path[i-1],path[i]));
   const sAt=p=>{let best=0,bd=Infinity;for(let i=0;i<path.length;i++){const d=dist(path[i],p);if(d<bd){bd=d;best=i}}return {s:cum[best],d:bd}};

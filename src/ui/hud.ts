@@ -1,4 +1,4 @@
-import {mpsToMph} from '../contracts';
+import {speedIn,unitLabel,type SpeedUnits} from '../contracts';
 import type {SessionState} from '../app/session';
 import type {IndicatorState} from '../vehicle/indicators';
 
@@ -36,8 +36,17 @@ export class Hud{
   /** What `update` last wrote (it runs every frame: the page is changed only when something shown changes). */
   private shown='';
 
+  private units:SpeedUnits='mph';
+  private readonly unit=$('hud-speedbox').querySelector<HTMLElement>('.unit');
+  /** The speedometer's and the limit sign's unit (the place's country). */
+  setUnits(units:SpeedUnits):void{
+    if(units===this.units)return;
+    this.units=units;this.shown='';
+    if(this.unit)setText(this.unit,unitLabel(units));
+  }
+
   update(speedMps:number,reverse:boolean,indicator:IndicatorState,lit:boolean,fps:number):void{
-    const speed=Math.round(mpsToMph(Math.abs(speedMps))),rate=Math.round(fps);
+    const speed=Math.round(speedIn(this.units,Math.abs(speedMps))),rate=Math.round(fps);
     const key=`${speed}|${reverse}|${indicator}|${lit}|${rate}`;
     if(key===this.shown)return;
     this.shown=key;
@@ -56,12 +65,14 @@ export class Hud{
 
   private readonly limit=$('hud-limit');
   /** The speed limit sign beside the speed (hidden where none is known); it pulses when the car is over it. */
-  setLimit(mph:number|null,speedMps:number):void{
-    this.limit.hidden=mph===null;
-    if(mph===null)return;
-    const text=String(mph);
-    if(this.limit.textContent!==text){this.limit.textContent=text;this.limit.setAttribute('aria-label',`Speed limit ${mph} mph`)}
-    this.limit.classList.toggle('over',mpsToMph(Math.abs(speedMps))>mph+1);
+  /** `limit` is in the units set by `setUnits`. */
+  setLimit(limit:number|null,speedMps:number):void{
+    this.limit.hidden=limit===null;
+    if(limit===null)return;
+    const text=String(limit);
+    if(this.limit.textContent!==text){this.limit.textContent=text;this.limit.setAttribute('aria-label',`Speed limit ${limit} ${unitLabel(this.units)}`)}
+    // Over by more than 1 mph (or its km/h equivalent, 1.6).
+    this.limit.classList.toggle('over',speedIn(this.units,Math.abs(speedMps))>limit+(this.units==='mph'?1:1.6));
   }
 
   setStatus(text:string):void{

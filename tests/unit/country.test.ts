@@ -66,7 +66,8 @@ describe('speed units',()=>{
   it('format a speed in text in one way',()=>{
     expect(formatSpeed(mphToMps(30),'mph')).toBe('30 mph');
     expect(formatSpeed(kmhToMps(50),'kmh')).toBe('50 km/h');
-    expect(formatSpeed(-mphToMps(4.6),'mph')).toBe('5 mph');
+    expect(formatSpeed(mphToMps(4.6),'mph')).toBe('5 mph');
+    expect(formatSpeed(-.01,'mph')).toBe('0 mph');
     expect(formatSpeed(mphToMps(30),'kmh')).toBe('48 km/h');
   });
 });
