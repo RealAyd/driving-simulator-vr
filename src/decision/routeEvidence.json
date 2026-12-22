@@ -1732,5 +1732,14 @@
    "car-hill-roundabout-right",
    "mangham-way-right"
   ]
+ },
+ "weston-super-mare-1": {
+  "share": 0.77,
+  "known": 3,
+  "challenges": [
+   "hildesheim-crossing",
+   "locking-road-lights",
+   "drove-roundabout"
+  ]
  }
 }

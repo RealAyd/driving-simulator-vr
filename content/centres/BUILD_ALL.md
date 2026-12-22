@@ -114,7 +114,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 106 | Dundee | 0 | 0 | 5851 | |
 | 107 | Scunthorpe | 0 | 0 | 5837 | |
 | 108 | Rotherham | 0 | 0 | 5817 | unlisted: route 1 built (`rotherham-1`), drive 2 of 6: roundabout lane path (leaving, the car's planned way from Mangham Road on to the Car Hill roundabout runs over the splitter island's bollard; no way round it) (content/packs/rotherham/ROUTES.md) |
-| 109 | Weston-super-Mare | 0 | 0 | 5807 | |
+| 109 | Weston-super-Mare | 0 | 0 | 5807 | built: route 1 (`weston-super-mare-1`), drive 6 of 6 |
 | 110 | Grimsby Coldwater | 0 | 0 | 5754 | |
 | 111 | Yeovil | 0 | 0 | 5754 | |
 | 112 | Hartlepool | 0 | 0 | 5725 | |
