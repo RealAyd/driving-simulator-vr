@@ -497,9 +497,13 @@ export class DecisionRunner{
     const hold=def.kind!=='pedestrian'?HOLD_SHORT:place.pause.kind==='stop'?HOLD_ON_FOOT:0;
     if(left<hold&&(place.pause.kind==='stop'?!arrived:d>3&&left>0)){x.pace=0;return}
     if(left<=0||arrived){x.pace=null;return}
-    // (And comes up to there no faster than it can stop short, slowing at 1.5 m/s²: the car is already at the line, so
-    // there is no time of arrival to pace it by.)
-    if(later&&place.pause.kind==='stop'&&d<=1.2&&speed<.05){x.pace=Math.min(def.speed,Math.sqrt(2*1.5*Math.max(0,left-.5)));return}
+    // (And with no time of arrival to pace it by, it comes up no faster than it can stop short of its point, slowing at
+    // 1.5 m/s²: the car already at the line of a later challenge; or standing short of its line or point, held by
+    // traffic (waiting to go on to a roundabout, say). Paced there as if the car were about to arrive, it came on at
+    // its full speed and slid 8 m past its point before it could be held: Hendon 2, the Grahame Park Way roundabout.)
+    if(def.kind!=='pedestrian'&&speed<.5&&(later?place.pause.kind==='stop'&&d<=1.2:/^(traffic |junction busy)/.test(this.heldBy))){
+      x.pace=Math.min(def.speed,Math.sqrt(2*1.5*Math.max(0,left-.5)));return;
+    }
     // When the car is there: on the move, at its speed now; stopping at a line, braking gently (BRAKING) to it.
     const v=Math.max(speed,2),brake=v*v/(2*BRAKING);
     const eta=place.pause.kind==='moving'?d/v:d<=brake?2*d/v:(d-brake)/v+v/BRAKING;

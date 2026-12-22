@@ -64,4 +64,18 @@ Branch `claude/engine-traffic-between-challenges`. Results so far (updated as ch
 - Runner: a later challenge's road user at the same stop (moving off from where the car pulled up) waits short of its
   point until its own challenge is in hand (tolworth-london-1 Skip ahead: the cyclist was past its point when the
   pull-up's pause, waiting for traffic to clear, was over).
+- Runner: with no time of arrival to pace it by (the car standing short of its point, held by traffic), a challenge's
+  road user comes up no faster than it can stop short of its point (hendon-london-2 patterns 14 and Skip ahead: the
+  ring-car slid 8.4 m past its point while the car waited to go on to the Grahame Park Way roundabout; the same
+  failure is on the base commit in pattern 4).
+
+Single checks on this code (probes): brentwood-2 p14, brentwood-4 p14, worksop-2 p14 and p4, chadderton-1 p14,
+tolworth-london-1 p4 and Skip ahead, chelmsford-3 p4 and Skip ahead, hendon-london-2 p14 and Skip ahead: all pass.
+
+Not fixed: hendon-london-2 pattern 4 (fails on the base commit too, there with the ring-car 8.4 m off). Now: the car,
+turning left into Caversham Road at 671.6 s, sweeps its front corner within 0.03 m of traffic-19 waiting at that
+road's give way line (the runner checks its planned line, which is clear; its body mid-turn is a little off it), and
+traffic-27 touches the ring-car at 582 s.
+
+Round 2 (final code) follows.
 
