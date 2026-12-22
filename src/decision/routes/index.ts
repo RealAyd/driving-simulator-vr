@@ -276,7 +276,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   NEWPORT_GWENT_ROUTE_1,
   STOKE_ON_TRENT_NEWCASTLE_UNDER_LYME_ROUTE_1,
   SPEKE_LIVERPOOL_ROUTE_1,
-  STOKE_ON_TRENT_NEWCASTLE_UNDER_LYME_ROUTE_1,TAUNTON_ROUTE_1,
+  TAUNTON_ROUTE_1,
   BRIDGEND_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
