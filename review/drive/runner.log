@@ -252,3 +252,10 @@
 2026-12-22T02:58:28Z lane1 gillingham-4 check5 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T02:58:59Z lane3 gillingham-4 check6 exit=0 Tests  1 passed | 5 skipped (6)
 2026-12-22T02:58:59Z done gillingham-4 6/6 clean
+2026-12-22T03:01:30Z lane2 hendon-london-1 check3 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:08:04Z lane2 hendon-london-1 check6 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:08:06Z lane2 hendon-london-2 check1 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:08:15Z lane1 hendon-london-1 check4 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:08:21Z lane2 hendon-london-2 check2 exit=0 Tests  1 passed | 5 skipped (6)
+2026-12-22T03:08:49Z lane3 hendon-london-1 check5 FIRST: exit=1 Tests  1 failed | 5 skipped (6) | RERUN ALONE: exit=1 Tests  1 failed | 5 skipped (6)
+2026-12-22T03:08:49Z done hendon-london-1 2/6 clean

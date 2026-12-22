@@ -1,0 +1,31 @@
+
+ RUN  v5.0.5 /home/user/driving-simulator-vr
+
+stdout | tests/unit/decisionDrive.centre.test.ts > decision routes: driven > hendon-london-1: with background traffic (pattern 14)
+hendon-london-1 pattern 14: closest traffic 0.49 car traffic-29 at 149.7 s (325.2, 93.4) heading 308 0.0 m/s (learner (creeping past)); the car (323.4, 89.3) heading 122 0.0 m/s; stand 25.7 532.1 s (-969.8, -443.3) held by 
+
+ ❯ tests/unit/decisionDrive.centre.test.ts (6 tests | 1 failed | 5 skipped) 275340ms
+   ❯ decision routes: driven (4)
+     × hendon-london-1: with background traffic (pattern 14) 275338ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/decisionDrive.centre.test.ts > decision routes: driven > hendon-london-1: with background traffic (pattern 14)
+AssertionError: gpw-oncoming at 604.4 s (-737.6, -539.1): expected 1.9653019770121367 to be greater than 2.2
+ ❯ drivenRight tests/unit/decisionDrive.centre.test.ts:93:34
+     91|     if(w){const a=p.actors[w.actor]!;expect(Math.hypot(a.x-w.at.x,a.z-…
+     92|   }
+     93|   expect(r.closest,r.closestWho).toBeGreaterThan(2.2);
+       |                                  ^
+     94|   expect(r.offRoad,r.offAt.join('; ')).toBe(0);
+     95|   expect(r.redRun,r.redAt.join('; ')).toBe(0);
+ ❯ tests/unit/decisionDrive.centre.test.ts:134:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  02:59:00
+   Duration  277.59s (tests 99%)
+
