@@ -30,5 +30,6 @@ See `ROUTES.md`. Found on the way:
 
 | Found | Fix |
 |---|---|
+| The pull-up on Wigton Road was 2 m from Bassenthwaite Street's mouth | Moved back between two side roads, 16 m clear of each |
 | Only one challenge was at a known junction | The first challenge is the Caldcotes roundabout's lights and the last the crossing by Infirmary Street |
 | The start was on the footway | Moved on to the lane |

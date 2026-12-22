@@ -30,6 +30,7 @@ See `ROUTES.md`. Found on the way:
 
 | Found | Fix |
 |---|---|
+| Both roundabouts have a service road leaving them on the map, which the scene does not draw, so an exit number could be miscounted | The examiner says turn right, with no number |
 | The planner could not enter Leo's Roundabout | Its approach is named (map fix) |
 | The road user at the Pentrebach Road roundabout could not be planned from the retail park road or out to the west (short unnamed arms) | It comes in from Pentrebach Road and goes all the way round |
 | A wheel on the pavement at the corner of the estate road | The line is moved 0.5 m away from the kerb |

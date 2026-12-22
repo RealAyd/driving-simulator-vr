@@ -23,8 +23,8 @@ planner's last junction is the turn into the park, and it runs on 80 m).
 |---|---|---|---|
 | 1 | Traffic lights, right: Caldcotes on to Wigton Road (54.89403, -2.94918) | (lights red) | Mirrors, signal right; wait at the line; look, go on green |
 | 2 | Pedestrian crossing (lights): Wigton Road (54.89248, -2.95126) | A pedestrian on the crossing | Interior mirror, slow; wait; look both ways, go |
-| 3 | Pull up on Wigton Road (54.89058, -2.95475) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 4 | Move off (54.89056, -2.95478) | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 3 | Pull up on Wigton Road (54.89078, -2.95447) | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 4 | Move off (54.89075, -2.95450) | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 5 | Right turn across oncoming traffic: Wigton Road into Balfour Road (54.88891, -2.95905) | A white car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 6 | Pedestrian stepping out: Raffles Avenue (54.89164, -2.96358) | A pedestrian crossing | Interior mirror, slow and stop; go once across |
 | 7 | Emerging right: Raffles Avenue on to Newtown Road (54.89472, -2.96296) | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |

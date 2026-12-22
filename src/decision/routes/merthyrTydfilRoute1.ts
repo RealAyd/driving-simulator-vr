@@ -47,7 +47,7 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   briefing:'Merthyr Tydfil route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:333.8,z:600.4,headingDeg:137},
   through:pts([[421,694],[455,729],[532,661],[470,600],[300,440],[80,290],[-60,150],[-140,30],[-137,-80],[-300,-290],[-480,-540],[-585,-760],[-565,-815],[-540,-800],[-450,-670],[-310,-550],[-160,-300],[-110,-270],[-51,-230],[-62,-150],[-85,-90],[-135,0],[-140,30],[-60,150],[80,290],[300,440],[500,630],[530,664],[455,729],[400,672],[340,610]]),
-  shifts:[{from:p(451.2,723.2),to:p(462.3,720.0),left:-0.5},{from:p(290.2,416.9),to:p(270.9,401.1),left:.5}],
+  shifts:[{from:p(451.2,723.2),to:p(462.3,720.0),left:-0.5},{from:p(290.2,416.9),to:p(270.9,401.1),left:0.5}],
   actors:[
     {id:'merthyr-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MERTHYR_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -297,9 +297,9 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {
       id:'pentrebach-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (third exit)',
+      title:'Roundabout, turn right',
       where:'Merthyr Road at the Pentrebach Road roundabout, right on to the retail park road',
-      instruction:'At the roundabout, take the third exit, please.',
+      instruction:'At the roundabout, turn right, please.',
       instructAt:p(-565.8,-708.7),
       starts:[{actor:'pentrebach-roundabout-car',at:p(-565.8,-708.7),delay:0}],
       endAt:p(-561.1,-814.1),
@@ -317,7 +317,7 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the third exit.'}},
+              message:'Signal right on the approach: you are turning right at the roundabout.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
@@ -407,9 +407,9 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {
       id:'leos-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (second exit)',
+      title:'Roundabout, turn right',
       where:'the retail park road at Leo\'s Roundabout, right on to the A4060',
-      instruction:'At the roundabout, take the second exit, please.',
+      instruction:'At the roundabout, turn right, please.',
       instructAt:p(-127.6,-273.3),
       starts:[{actor:'leos-roundabout-car',at:p(-127.6,-273.3),delay:0}],
       endAt:p(-49.5,-237.2),
@@ -427,7 +427,7 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the second exit.'}},
+              message:'Signal right on the approach: you are turning right at the roundabout.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],

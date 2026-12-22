@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Wigton Road, the crossing just ahead.'}},
   'balfour-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-259.0,480.4)},when:{actor:'balfour-turn-car',at:p(-305.6,503.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Balfour Road.'}},
-  'newtown-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-509.7,-166.2)},when:{actor:'newtown-right-car',at:p(-475.5,-170.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'newtown-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-509.7,-166.2)},when:{actor:'newtown-right-car',at:p(-477.5,-170.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Raffles Avenue, at the edge of Newtown Road.'}},
   'newtown-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-13.2,-109.4)},lights:'red',when:{actor:'newtown-crossing-pedestrian',at:p(32.3,-107.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Newtown Road, the crossing just ahead.'}}
@@ -47,7 +47,7 @@ export const CARLISLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Carlisle route 1: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:120.3,z:-399,headingDeg:161},
   through:pts([[134,-300],[145,-230],[249,-128],[253,-95],[340,-93],[410,-60],[380,-30],[230,85],[60,235],[-150,410],[-285,485],[-370,390],[-500,300],[-570,255],[-545,140],[-528,20],[-515,-100],[-509,-175],[-380,-160],[-150,-115],[0,-100],[150,-92],[252,-100],[245,-135],[145,-230],[134,-300]]),
-  shifts:[{from:p(32.3,275.2),to:p(16.8,294.8),left:.5}],
+  shifts:[{from:p(49.2,252.9),to:p(34.6,273.2),left:0.5}],
   actors:[
     {id:'wigton-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WIGTON_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -186,14 +186,14 @@ export const CARLISLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Wigton Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(53.5,247.4),
-      starts:[{actor:'cyclist',at:p(53.5,247.4),delay:0}],
-      endAt:p(16.8,294.8),
+      instructAt:p(59.0,240.2),
+      starts:[{actor:'cyclist',at:p(59.0,240.2),delay:0}],
+      endAt:p(34.6,273.2),
       selfCancel:false,
-      quiet:[{x:17,z:295,radius:36}],
+      quiet:[{x:35,z:273,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(32.3,275.2)},frame:{yaw:-15,pitch:28},state:'On Wigton Road.'},
-        stopped:{pause:{kind:'stop',at:p(16.8,294.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(49.2,252.9)},frame:{yaw:-15,pitch:28},state:'On Wigton Road.'},
+        stopped:{pause:{kind:'stop',at:p(34.6,273.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -242,15 +242,15 @@ export const CARLISLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Wigton Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(16.8,294.8),
-      starts:[{actor:'cyclist',at:p(53.5,247.4),delay:0}],
-      endAt:p(-7.5,320.0),
-      quietUntil:p(-35.5,348.6),
-      quiet:[{x:17,z:295,radius:42}],
+      instructAt:p(34.6,273.2),
+      starts:[{actor:'cyclist',at:p(59.0,240.2),delay:0}],
+      endAt:p(11.7,299.6),
+      quietUntil:p(-15.8,328.7),
+      quiet:[{x:35,z:273,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(16.8,294.8)},when:{actor:'cyclist',at:p(29.0,277.5)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(34.6,273.2)},when:{actor:'cyclist',at:p(45.7,255.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(16.8,294.8)},when:{actor:'cyclist',at:p(-7.5,319.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(34.6,273.2)},when:{actor:'cyclist',at:p(11.7,299.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -407,11 +407,11 @@ export const CARLISLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-513.6,-96.1),
       starts:[{actor:'newtown-right-car',at:p(-513.6,-96.1),delay:0}],
       endAt:p(-457.9,-172.6),
-      quiet:[{x:-510,z:-166,radius:18},{x:-475,z:-171,radius:14}],
+      quiet:[{x:-510,z:-166,radius:18},{x:-478,z:-171,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-510.8,-148.3)},frame:{yaw:0,pitch:22},state:'On Raffles Avenue, Newtown Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-509.7,-166.2)},when:{actor:'newtown-right-car',at:p(-475.5,-170.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-509.7,-166.2)},when:{actor:'newtown-right-car',at:p(-529.8,-175.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-509.7,-166.2)},when:{actor:'newtown-right-car',at:p(-477.5,-170.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-509.7,-166.2)},when:{actor:'newtown-right-car',at:p(-531.8,-176.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
