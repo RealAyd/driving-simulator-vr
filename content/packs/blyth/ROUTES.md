@@ -64,5 +64,5 @@ signal there.
 
 The checker has one NOT MET: 1 of 8 challenges at a known junction, where the owner's bar is 2 (see Known junctions
 above). **Unlisted** (no button) until the owner decides, or a source names a second junction on this loop. With the
-app's own parked cars the plain drive passes, and so do traffic patterns 4 and 14 and Skip ahead; the alone check was
-not run.
+app's own parked cars the plain drive and traffic patterns 4 and 14 pass; **Skip ahead fails** in traffic (not worked on,
+as the route cannot be listed yet). The alone check was not run.
