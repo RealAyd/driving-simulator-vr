@@ -246,7 +246,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 238 | Isle of Skye (Portree) | 0 | 0 | 133 | built: route 1 (`isle-of-skye-portree-1`), all checks pass, 23 December; 85% on named roads, 15 traces |
 | 239 | Duns | 0 | 0 | 132 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
 | 240 | Kingussie | 0 | 0 | 131 | quick pass, 23 December: open on gov.uk; evidence: 3 recorded traces and a published list of older routes; not built yet |
-| 241 | Crieff | 0 | 0 | 121 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 241 | Crieff | 0 | 0 | 121 | built: route 1 (`crieff-1`), all checks pass, 23 December; 94% on named roads, 64% on the roads most used by 10 traces |
 | 242 | Campbeltown | 0 | 0 | 115 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
 | 243 | Benbecula Island | 0 | 0 | 104 | blocked, 23 December: the 5 published traces name only two short dead ends off the main road (Slighe Winfield and Ionad Columba), about 0.4 km between them; the roads that join them have no names and no published source, so no loop reaches 50% |
 | 244 | Golspie | 0 | 0 | 100 | quick pass, 23 December: open on gov.uk; evidence: 8 recorded traces; not built yet |

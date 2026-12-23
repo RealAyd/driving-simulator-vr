@@ -237,7 +237,8 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(4.9,-134.1),
       starts:[{actor:'currie-left-car',at:p(4.9,-134.1),delay:0}],
       endAt:p(-31.4,-20.0),
-      quiet:[{x:-65,z:-63,radius:18},{x:-89,z:-77,radius:14}],
+      quietUntil:p(-2.3,16.8),
+      quiet:[{x:-65,z:-63,radius:18},{x:-89,z:-77,radius:14},{x:-32,z:-15,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-52.6,-75.6)},frame:{yaw:0,pitch:22},state:'On Easter Street, Currie Street ahead.'},
         line:{pause:{kind:'stop',at:p(-65.3,-62.8)},when:{actor:'currie-left-car',at:p(-89.4,-77.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -412,7 +413,7 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'station-mini-car',at:p(130.1,99.3),delay:0}],
       endAt:p(17.0,65.6),
       quietUntil:p(-141.8,11.0),
-      quiet:[{x:30,z:106,radius:16},{x:60,z:105,radius:14},{x:-110,z:-20,radius:42}],
+      quiet:[{x:30,z:106,radius:16},{x:60,z:105,radius:14},{x:-110,z:-20,radius:42},{x:-32,z:-15,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(69.5,103.2)},frame:{yaw:0,pitch:22},state:'On Bridgend, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(23.4,74.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

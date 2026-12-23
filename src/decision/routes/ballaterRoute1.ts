@@ -300,8 +300,7 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(279.2,-310.6),
       starts:[{actor:'bridge-right-car',at:p(279.2,-310.6),delay:0}],
       endAt:p(177.0,-250.2),
-      quietUntil:p(227.3,-239.7),
-      quiet:[{x:223,z:-230,radius:18},{x:190,z:-242,radius:14},{x:246,z:-279,radius:42}],
+      quiet:[{x:223,z:-230,radius:18},{x:190,z:-242,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(230.1,-246.4)},frame:{yaw:0,pitch:22},state:'On Bridge Square, Bridge Street ahead.'},
         line:{pause:{kind:'stop',at:p(222.5,-230.1)},when:{actor:'bridge-right-car',at:p(190.0,-241.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

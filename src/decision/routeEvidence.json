@@ -2043,5 +2043,16 @@
    "bracklinn-right",
    "main-lights"
   ]
+ },
+ "crieff-1": {
+  "share": 0.94,
+  "known": 5,
+  "challenges": [
+   "box-mini",
+   "terrace-left",
+   "king-right",
+   "high-left",
+   "burrell-crossing"
+  ]
  }
 }
