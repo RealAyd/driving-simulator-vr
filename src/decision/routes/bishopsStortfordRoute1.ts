@@ -299,7 +299,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Hallingbury Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
       instructAt:p(326.2,-429.1),
-      starts:[{actor:'cyclist',at:p(303.4,-410.4),delay:0}],
+      starts:[{actor:'cyclist',at:p(280.4,-402.8),delay:0}],
       endAt:p(245.3,-423.3),
       selfCancel:false,
       quiet:[{x:246,z:-424,radius:36}],
@@ -355,7 +355,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Hallingbury Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(245.3,-423.3),
-      starts:[{actor:'cyclist',at:p(303.4,-410.4),delay:0}],
+      starts:[{actor:'cyclist',at:p(280.4,-402.8),delay:0}],
       endAt:p(219.4,-446.8),
       quiet:[{x:246,z:-424,radius:42}],
       place:{
