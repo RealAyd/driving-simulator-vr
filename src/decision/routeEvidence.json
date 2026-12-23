@@ -1940,5 +1940,15 @@
    "old-town-right",
    "well-right"
   ]
+ },
+ "mallaig-1": {
+  "share": 0.87,
+  "known": 4,
+  "challenges": [
+   "east-bay-left",
+   "east-bay-zebra",
+   "harbour-roundabout",
+   "terrace-right"
+  ]
  }
 }
