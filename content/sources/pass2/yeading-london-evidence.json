@@ -1,0 +1,208 @@
+{
+ "centre": "Yeading (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.52351,
+  "lon": -0.39009
+ },
+ "address_checked": "2026-12-22",
+ "address": "Yeading (London) Driving Test Centre, Cygnet Way, Willow Tree Lane, Yeading UB4 9BS",
+ "address_note": "Settled on Cygnet Way. gov.uk's centre finder (read 22 December 2026, postcode UB4 9BS) lists Yeading (London) at Cygnet Way, Willow Tree Lane, Yeading, UB4 9BS (car, lorry and bus tests). DVSA's position (content/centres/test-centres.json, 6,289 tests) is inside the site OpenStreetMap maps as DVSA (vehicle inspection, government office), whose way in leaves the Cygnet Way mini-roundabout and whose way out joins Cygnet Way beside it. routepov.com gives the same address, and Cygnet Way is on all 13 of its recorded traces.",
+ "searches": [
+  "gov.uk/find-driving-test-centre, postcode UB4 9BS (2026-12-22)",
+  "routepov.com/centres/yeading-london (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/yeading-london",
+   "published": "2026-10-30",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cygnet Way",
+    "The Parkway",
+    "Willow Tree Lane",
+    "Uxbridge Road",
+    "Ruislip Road",
+    "The Broadway",
+    "Broadmead Road",
+    "Glencoe Road"
+   ],
+   "note": "13 GPS traces of real tests, 5.6 to 11 miles long. Roads used most: Cygnet Way, The Parkway and Willow Tree Lane 13 of 13, Uxbridge Road 9, Ruislip Road 8, The Broadway 6, Broadmead Road and Glencoe Road 5. The page gives road names and counts only, not which part of each road."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cygnet Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.524,
+    "lon": -0.3907
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 13 traces."
+  },
+  {
+   "name": "Willow Tree Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.5262,
+    "lon": -0.3944
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 13 traces. The page does not say how far west of The Parkway the traces go: the stretch to Yeading Lane counts by its name."
+  },
+  {
+   "name": "The Parkway",
+   "kind": "road",
+   "map": {
+    "lat": 51.5275,
+    "lon": -0.3903
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 13 traces."
+  },
+  {
+   "name": "Glencoe Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5257,
+    "lon": -0.3899
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Broadmead Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.5285,
+    "lon": -0.3825
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Roundabout ring, entry from Willow Tree Lane east (map way 1545572614)",
+   "kind": "road",
+   "map": {
+    "osm": "way/1545572614"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the ring of the roundabout where Willow Tree Lane and The Parkway meet has no name on the map. Cygnet Way gives only on to Willow Tree Lane westbound, which runs straight into this roundabout, so every trace drives it."
+  },
+  {
+   "name": "Roundabout ring, south side (map way 544197468)",
+   "kind": "road",
+   "map": {
+    "osm": "way/544197468"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading, as above."
+  },
+  {
+   "name": "Roundabout ring, west side (map way 1545572615)",
+   "kind": "road",
+   "map": {
+    "osm": "way/1545572615"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading, as above."
+  },
+  {
+   "name": "Roundabout ring, north-west side (map way 1545572613)",
+   "kind": "road",
+   "map": {
+    "osm": "way/1545572613"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading, as above: the way back to Cygnet Way from the west and north passes it."
+  },
+  {
+   "name": "Roundabout ring, north side (map way 544197461)",
+   "kind": "road",
+   "map": {
+    "osm": "way/544197461"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading, as above."
+  },
+  {
+   "name": "Roundabout ring, east side (map way 1545572612)",
+   "kind": "road",
+   "map": {
+    "osm": "way/1545572612"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading, as above."
+  },
+  {
+   "name": "Willow Tree Lane and The Parkway roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.525489,
+    "lon": -0.391122
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on all 13 traces meet here, and Cygnet Way's only way out leads into it."
+  },
+  {
+   "name": "Cygnet Way mini-roundabout at the test centre",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.524331,
+    "lon": -0.391265
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Cygnet Way, which every trace uses, where the centre's way in leaves it."
+  }
+ ],
+ "unmatched": [
+  "Uxbridge Road",
+  "Ruislip Road",
+  "The Broadway"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 13 recorded traces) and 2 junctions on them. Nothing confirmed."
+}

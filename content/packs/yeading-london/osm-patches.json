@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1021332298,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way out on to Cygnet Way has no name on the map: the route planner takes no turn on to or off an unnamed road, so no route could leave. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 172584808,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in from the Cygnet Way mini-roundabout has no name on the map: the route planner takes no turn on to an unnamed road, so no route could return. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1328353463,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The lane from the test centre's way in to its car park has no name on the map, and the way in alone (25 m) is too short for a route to end in. Named \"Driving Test Centre\" in our copy (the owner's decision, 21 November 2026)."
+ }
+]

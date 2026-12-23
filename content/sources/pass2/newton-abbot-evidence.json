@@ -1,0 +1,139 @@
+{
+ "centre": "Newton Abbot",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.52734,
+  "lon": -3.59722
+ },
+ "address_checked": "2026-12-22",
+ "address": "Newton Abbot Driving Test Centre, Vander House, Brunel Road, Newton Abbot TQ12 4YQ",
+ "address_note": "Settled on Brunel Road. DVSA's position (content/centres/test-centres.json, 6,263 tests, postcode TQ12 4YQ) is beside Brunel Road; routepov.com gives Vander House, Brunel Road, TQ12 4YQ, and the recorded traces whose start it shows begin on Brunel Road there (Vander House and Devon House, Brunel Road). gov.uk's centre finder answers from this machine only with its search form, not a centre's page (to recheck there).",
+ "searches": [
+  "routepov.com/centres/newton-abbot (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22: the search form only)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/newton-abbot",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Brunel Road",
+    "Torquay Road",
+    "Penn Inn Roundabout",
+    "Exeter Road",
+    "South Devon Highway",
+    "Besigheim Way",
+    "Newton Road",
+    "Queen Street"
+   ],
+   "note": "15 GPS traces of real tests, 5.6 to 12 miles long. Roads used most: Brunel Road and Torquay Road 15 of 15, Penn Inn Roundabout 12, Exeter Road and South Devon Highway 9, Besigheim Way, Newton Road and Queen Street 7. The page names no other roads."
+  }
+ ],
+ "places": [
+  {
+   "name": "Brunel Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.528355,
+    "lon": -3.596087
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 15 traces."
+  },
+  {
+   "name": "Torquay Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.526414,
+    "lon": -3.598956
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 15 traces."
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.530816,
+    "lon": -3.602022
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Brunel Road at Torquay Road (traffic lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 50.526203,
+    "lon": -3.597778
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet here, 130 m from the centre."
+  },
+  {
+   "name": "Chapel Road at Queen Street",
+   "kind": "junction",
+   "map": {
+    "lat": 50.530875,
+    "lon": -3.602785
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Queen Street, which 7 traces use. The traces are not known to turn here."
+  },
+  {
+   "name": "Brunel Road mini-roundabout (north end, by Minerva Way)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 50.531076,
+    "lon": -3.594725
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Brunel Road, which every trace uses. Which way the traces leave the centre along Brunel Road is not known."
+  },
+  {
+   "name": "Penn Inn Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.52469,
+    "lon": -3.593543
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named by the source, on 12 of 15 traces. Not on route 1: a five-lane roundabout with traffic lights on the ring, 400 m south-east of the centre."
+  }
+ ],
+ "unmatched": [
+  "Exeter Road",
+  "South Devon Highway",
+  "Besigheim Way",
+  "Newton Road"
+ ],
+ "summary": "Likely: 8 names from one source (routepov.com's 15 recorded traces), 3 of them roads within reach of a short loop, and 4 junctions on them (3 our reading). Nothing confirmed."
+}
