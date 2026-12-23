@@ -1981,5 +1981,15 @@
    "glenshellach-right",
    "high-street-left"
   ]
+ },
+ "banff-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "high-crossing",
+   "bellevue-mini",
+   "whinhill-right",
+   "tannery-roundabout"
+  ]
  }
 }
