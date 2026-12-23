@@ -1,0 +1,224 @@
+{
+ "centre": "Cumnock",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.4516,
+  "lon": -4.26414
+ },
+ "address_checked": "2026-12-23",
+ "address": "Town Hall, 2 Hall Terrace, Cumnock KA18 1DX",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Town Hall, 2 Hall Terrace, Cumnock KA18 1DX, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/cumnock (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/cumnock",
+   "published": "routes last updated 29 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ayr Road",
+    "Car Road",
+    "Glaisnock Street",
+    "Hall Terrace",
+    "Auchinleck Road",
+    "New Bridge Street",
+    "Tanyard",
+    "Glaisnock Road"
+   ],
+   "note": "11 GPS traces of real tests. Roads used most: Ayr Road 11, Car Road 11, Glaisnock Street 11, Hall Terrace 11, Auchinleck Road 6, New Bridge Street 6, Tanyard 6, Glaisnock Road 5 (of 11). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ayr Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.45225,
+    "lon": -4.266331
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Car Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.451983,
+    "lon": -4.26594
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Glaisnock Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.450748,
+    "lon": -4.26154
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Hall Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 55.451709,
+    "lon": -4.264429
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Auchinleck Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.455096,
+    "lon": -4.272412
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 11 traces."
+  },
+  {
+   "name": "New Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.452461,
+    "lon": -4.267945
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 11 traces."
+  },
+  {
+   "name": "Tanyard",
+   "kind": "road",
+   "map": {
+    "lat": 55.454233,
+    "lon": -4.267652
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 11 traces."
+  },
+  {
+   "name": "Glaisnock Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.447156,
+    "lon": -4.258824
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 11 traces."
+  },
+  {
+   "name": "Car Road at Ayr Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.45218,
+    "lon": -4.26629
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Tanyard at Lugar Street, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 55.45471,
+    "lon": -4.26741
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Ayr Road at Car Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.45225,
+    "lon": -4.26643
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Auchinleck Road, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 55.45509,
+    "lon": -4.26845
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Auchinleck Road at Terringzean View, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 55.4572,
+    "lon": -4.2752
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "New Bridge Street at Ayr Road, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 55.45231,
+    "lon": -4.26792
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 11 traces."
+}

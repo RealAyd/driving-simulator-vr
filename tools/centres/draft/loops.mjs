@@ -41,12 +41,18 @@ const feats=legs=>{const f={lights:0,mini:0,ring:0,cross:0,zebra:0,right:0,eL:0,
   for(const j of rings)if(nearP(j,j.r+6))f.ring++;
   for(const c of cr)if(nearP(c,6))f.zebra++;
   return f};
+// Places the evidence can know (two traced roads meeting at a turn, or lights, a roundabout or a crossing on a traced road), 300 m apart.
+const knowns=(legs,ed)=>{const ev=[];let S=0;legs.forEach((l,i)=>{const c=l.road.centreline,cu=cumOf(c),dir=l.b>=l.a?1:-1,L=Math.abs(l.b-l.a),e=ed[i-1];
+    if(e&&isT(l.road)&&isT(legs[i-1].road)&&l.road.name!==legs[i-1].road.name&&Math.abs(e.angle)>.6)ev.push(S);
+    if(isT(l.road))for(let s=0;s<=L;s+=8){const p=at(c,cu,l.a+dir*s);if(spots.some(q=>Math.abs(q.x-p.x)<q.r&&Math.abs(q.z-p.z)<q.r&&dist(q,p)<q.r))ev.push(S+s)}S+=L});
+  ev.sort((a,b)=>a-b);let n=0,last=-1e9;for(const s of ev)if(s-last>=310){n++;last=s}return n};
 const rings=E.roundaboutRings(place).map(g=>({x:g.position.x,z:g.position.z,r:g.reach}));
 const cr=place.crossings.filter(c=>c.kind==='zebra').map(c=>{const r=place.roads.find(x=>x.id===c.roadId);return r&&at(r.centreline,cumOf(r.centreline),c.along)}).filter(Boolean);
+const spots=[...place.signals.map(g=>({...g.position,r:g.kind==='junction'?18:8})),...place.junctions.filter(j=>j.kind==='mini-roundabout').map(j=>({...j.position,r:10})),...rings.map(j=>({x:j.x,z:j.z,r:j.r+6})),...cr.map(c=>({x:c.x,z:c.z,r:6}))];
 const best=new Map(),hitBy=new Map();
 const hits=p=>{const c=cumOf(p);for(let s=0;s<c.at(-1);s+=.5){const v=at(p,c,s),h=obstacles.firstCollision({position:{x:v.x,y:0,z:v.z},heading:Math.atan2(v.dx,-v.dz)},.92,2.17);if(h&&!h.startsWith('edge-barrier')&&!h.startsWith('kerb-car'))return h}return null};
 const t0=Date.now();
-for(let n=0;n<Number(seeds)&&Date.now()-t0<30000;n++){const k=1+Math.floor(rnd()*4),wp=[];for(let i=0;i<k;i++)wp.push((rnd()<.85&&pool.length?pool:all)[Math.floor(rnd()*(rnd()<.85&&pool.length?pool:all).length)]);
+for(let n=0;n<Number(seeds)&&Date.now()-t0<(Number(process.env.SECS)||30)*1000;n++){const k=1+Math.floor(rnd()*4),wp=[];for(let i=0;i<k;i++)wp.push((rnd()<.85&&pool.length?pool:all)[Math.floor(rnd()*(rnd()<.85&&pool.length?pool:all).length)]);
   let cur=q[0],ed=[],ok=true;const used=new Map();
   for(const w of [...wp,null]){if(!w&&w!==null){ok=false;break}if(w===cur)continue;const p=path(cur,w?s=>s===w:goal,used);if(!p){ok=false;break}for(const e of p){ed.push(e);used.set(e.from.road.id,(used.get(e.from.road.id)??0)+1)}cur=ed.at(-1).to;if(ed.reduce((a,e)=>a+e.len,0)>Number(maxK)*1000){ok=false;break}}
   if(!ok||!ed.length)continue;
@@ -54,8 +60,8 @@ for(let n=0;n<Number(seeds)&&Date.now()-t0<30000;n++){const k=1+Math.floor(rnd()
   let L=0,t=0;const cnt=new Map();let rep=0;for(const l of legs){const d=Math.abs(l.b-l.a);L+=d;if(isT(l.road))t+=d;const c=cnt.get(l.road.id)??0;if(c)rep+=d;cnt.set(l.road.id,c+1)}
   if(L<Number(minK)*1000||L>Number(maxK)*1000)continue;const share=t/L;if(share<.5)continue;
   const f=feats(legs);for(let i=0;i<ed.length;i++){const e=ed[i];if(e.rb||Math.abs(e.angle)<.6||e.from.road.name===e.to.road.name)continue;if(e.kind==='side'&&e.angle>0)f.right++;if(e.kind==='end'){if(e.angle>0)f.eR++;else f.eL++}}
-  const m=(v,w)=>Math.min(v,2)*w-(Math.min(v,2)>1?w*.6:0);
-  const sc=Math.min(share,.72)*14+m(f.lights,3)+m(f.mini,2)+m(f.ring,2.5)+m(f.cross+f.zebra,2)+m(f.right,2)+m(f.eL,1)+m(f.eR,1)-Math.max(0,L-4800)/900-Math.max(0,3400-L)/500-rep/L*13-ed.filter(e=>Math.abs(e.angle)>.6).length*.08;
+  const kn=knowns(legs,ed);f.known=kn;const m=(v,w)=>Math.min(v,2)*w-(Math.min(v,2)>1?w*.6:0);
+  const sc=Math.min(share,.72)*14+m(f.lights,3)+m(f.mini,2)+m(f.ring,2.5)+m(f.cross+f.zebra,2)+m(f.right,2)+m(f.eL,1)+m(f.eR,1)+Math.min(kn,4)*1.2-(kn<2?6:0)-Math.max(0,L-4800)/900-Math.max(0,3400-L)/500-rep/L*13-ed.filter(e=>Math.abs(e.angle)>.6).length*.08;
   const names=[];for(const l of legs){const n=l.road.name??'('+l.road.id+')';if(Math.abs(l.b-l.a)>25&&names.at(-1)!==n)names.push(n)}
   const id=names.join(' > ');if(!best.has(id)||best.get(id).sc<sc)best.set(id,{sc,L,share,f,legs,id,rep})}
 const top=[...best.values()].sort((a,b)=>b.sc-a.sc),shown=[],json=[];let miss=0;
