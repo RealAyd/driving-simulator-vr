@@ -183,7 +183,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 175 | Launceston | 0 | 0 | 2286 | blocked: the centre is at Lawhitton, 3.5 km from the town (gov.uk, 23 December 2026), and the traces page names only town roads (31 traces, eight roads; the A388 and B3362 that lead there are not on it). Loops into town and back are 11.5 km or more and reach 38% on traced roads at best (the bar is 50%) |
 | 176 | Galashiels | 0 | 0 | 2193 | |
 | 177 | Elgin | 0 | 0 | 2184 | |
-| 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | |
+| 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | built: route 1 (`kendal-oxenholme-road-1`), all checks pass, 23 December; in the next release |
 | 179 | Carmarthen | 0 | 0 | 2053 |  |
 | 180 | Ayr | 0 | 0 | 2015 | |
 | 181 | Skegness | 0 | 0 | 1895 | |

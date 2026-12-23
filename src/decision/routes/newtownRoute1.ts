@@ -468,7 +468,8 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-157.9,303.6),
       starts:[{actor:'butterfly-right-car',at:p(-157.9,303.6),delay:0}],
       endAt:p(-244.4,322.5),
-      quiet:[{x:-201,z:321,radius:14},{x:-250,z:363,radius:22},{x:-158,z:304,radius:16}],
+      quietUntil:p(-317.7,324.9),
+      quiet:[{x:-201,z:321,radius:14},{x:-250,z:363,radius:22},{x:-158,z:304,radius:16},{x:-280,z:299,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(-180.6,309.7)},frame:{yaw:0,pitch:20},state:'On New Road.'},
         centre:{pause:{kind:'stop',at:p(-201.3,321.3)},when:{actor:'butterfly-right-car',at:p(-250.4,362.5)},frame:{yaw:0,pitch:32},

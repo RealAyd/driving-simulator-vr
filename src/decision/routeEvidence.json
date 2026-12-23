@@ -1859,5 +1859,13 @@
    "ironworks-lights",
    "schneider-roundabout"
   ]
+ },
+ "kendal-oxenholme-road-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "burton-lights",
+   "whinlatter-mini"
+  ]
  }
 }
