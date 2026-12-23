@@ -1928,5 +1928,13 @@
    "canal-zebra",
    "butterfly-right"
   ]
+ },
+ "buxton-1": {
+  "share": 0.66,
+  "known": 2,
+  "challenges": [
+   "west-lights",
+   "dale-lights"
+  ]
  }
 }

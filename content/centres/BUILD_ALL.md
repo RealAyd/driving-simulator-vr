@@ -160,7 +160,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 152 | Ludlow | 0 | 0 | 3529 | |
 | 153 | Ashford (Kent) | 0 | 0 | 3504 | built: route 1 (`ashford-kent-1`), all checks pass, 23 December; in the next release |
 | 154 | Hinckley | 0 | 0 | 3465 | built: route 1 (`hinckley-1`), all checks pass, 23 December; in the next release |
-| 155 | Buxton | 0 | 0 | 3449 | |
+| 155 | Buxton | 0 | 0 | 3449 | built: route 1 (`buxton-1`), all checks pass, 23 December; in the next release |
 | 156 | Llanelli | 0 | 0 | 3442 | built: route 1 (`llanelli-1`), all checks pass, 23 December; in the next release (54% on traced roads, the least of these) |
 | 157 | Bangor | 0 | 0 | 3433 | built: route 1 (`bangor-1`), all checks pass, 23 December; in the next release |
 | 158 | Hereford | 0 | 0 | 3352 | built: route 1 (`hereford-1`), all checks pass, 23 December; in the next release |
