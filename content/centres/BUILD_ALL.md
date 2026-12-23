@@ -122,7 +122,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 114 | Widnes | 0 | 0 | 5673 | built: route 1 (`widnes-1`), all checks pass, 23 December; in the next release |
 | 115 | Telford | 0 | 0 | 5663 | |
 | 116 | Bishopbriggs | 0 | 0 | 5661 | |
-| 117 | Eastbourne | 0 | 0 | 5609 | |
+| 117 | Eastbourne | 0 | 0 | 5609 | built: route 1 (`eastbourne-1`), all checks pass, 23 December; in the next release |
 | 118 | Hamilton | 0 | 0 | 5608 | built: route 1 (`hamilton-1`), all checks pass, 23 December; in the next release |
 | 119 | Irvine | 0 | 0 | 5306 | built: route 1 (`irvine-1`), all checks pass, 23 December; in the next release |
 | 120 | Chorley | 0 | 0 | 5257 | built: route 1 (`chorley-1`), all checks pass, 23 December; in the next release |

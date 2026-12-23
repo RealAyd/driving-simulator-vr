@@ -52,3 +52,12 @@ the Seaside Roundabout); spacing met; the review checks pass. All rules met.
 Route map: `content/sources/pass2/eastbourne/eastbourne-route-1.png`.
 
 **Changed after review (22 December 2026):** the pull-up on Royal Parade moved 26 m back, 17 m short of the mouth of Channel View Road (it stopped opposite it). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right: background traffic is kept off the four-way junction after the move-off (it jammed there), and off the side road
+before the Seaside Roundabout (cars pulled out ahead there and were still going round as the car came to its line).
