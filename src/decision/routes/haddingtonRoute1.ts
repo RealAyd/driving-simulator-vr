@@ -188,8 +188,8 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-193.1,-166.8),
       starts:[{actor:'cyclist',at:p(-148.6,-116.9),delay:0}],
       endAt:p(-219.3,-189.0),
-      quietUntil:p(-259.0,-192.0),
-      quiet:[{x:-193,z:-167,radius:42}],
+      quietUntil:p(-320.5,-180.3),
+      quiet:[{x:-193,z:-167,radius:42},{x:-222,z:-192,radius:38}],
       place:{
         check:{pause:{kind:'stop',at:p(-193.1,-166.8)},when:{actor:'cyclist',at:p(-177.6,-152.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

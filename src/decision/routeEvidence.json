@@ -1842,5 +1842,14 @@
    "victoria-emerge",
    "victoria-right"
   ]
+ },
+ "oswestry-1": {
+  "share": 0.86,
+  "known": 3,
+  "challenges": [
+   "maesbury-emerge",
+   "shrewsbury-crossing",
+   "maesbury-right"
+  ]
  }
 }

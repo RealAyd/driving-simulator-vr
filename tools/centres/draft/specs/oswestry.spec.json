@@ -1,0 +1,150 @@
+{
+ "slug": "oswestry",
+ "camel": "oswestry",
+ "n": 1,
+ "id": "oswestry-1",
+ "CONST": "OSWESTRY_ROUTE_1",
+ "name": "Oswestry",
+ "scene": "oswestry-route-1",
+ "title": "Oswestry: Maesbury Road and Salop Road",
+ "doc": "Oswestry, Maesbury Road and Salop Road: eight challenges on a loop from the test centre on Maesbury Road: pulling up and moving off, right on to Shrewsbury Road, a signal crossing, right out of Roft Street, right at the Leg Street mini-roundabout, a pedestrian stepping out on Salop Road, and right into Maesbury Road across oncoming traffic.",
+ "start": {
+  "x": 462,
+  "z": 685,
+  "headingDeg": 344
+ },
+ "through": [
+  [
+   449,
+   632
+  ],
+  [
+   337,
+   274
+  ],
+  [
+   114,
+   -30
+  ],
+  [
+   223,
+   -107
+  ],
+  [
+   217,
+   -109
+  ],
+  [
+   -60,
+   -325
+  ],
+  [
+   -207,
+   -594
+  ],
+  [
+   -374,
+   -677
+  ],
+  [
+   -499,
+   -707
+  ],
+  [
+   -467,
+   -815
+  ],
+  [
+   -285,
+   -717
+  ],
+  [
+   -76,
+   -371
+  ],
+  [
+   114,
+   -30
+  ],
+  [
+   337,
+   274
+  ],
+  [
+   466,
+   696
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "pullup",
+   "id": "maesbury-pull-up",
+   "I": 435,
+   "stop": 505,
+   "road": "Maesbury Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "maesbury-move-off"
+  },
+  {
+   "type": "emerge",
+   "id": "maesbury-emerge",
+   "dir": "right",
+   "at": 1006,
+   "I": 925,
+   "from": "Maesbury Road",
+   "to": "Shrewsbury Road"
+  },
+  {
+   "type": "crossing",
+   "id": "shrewsbury-crossing",
+   "at": 1811,
+   "road": "Shrewsbury Road"
+  },
+  {
+   "type": "emerge",
+   "id": "roft-emerge",
+   "dir": "right",
+   "at": 2697,
+   "I": 2610,
+   "from": "Roft Street",
+   "to": "Smithfield Road"
+  },
+  {
+   "type": "mini",
+   "id": "leg-mini",
+   "dir": "right",
+   "at": 3009,
+   "I": 2938,
+   "road": "English Walls",
+   "to": "Leg Street",
+   "name": "the Leg Street mini-roundabout"
+  },
+  {
+   "type": "ped",
+   "id": "salop-pedestrian",
+   "at": 3400,
+   "road": "Salop Road"
+  },
+  {
+   "type": "right",
+   "id": "maesbury-right",
+   "at": 3857,
+   "I": 3765,
+   "road": "Shrewsbury Road",
+   "to": "Maesbury Road"
+  }
+ ],
+ "shifts": [],
+ "traced": [
+  "Maesbury Road",
+  "Salop Road",
+  "Shrewsbury Road",
+  "Whittington Road",
+  "Mile End Roundabout",
+  "Weston Road",
+  "Gobowen Road",
+  "Morda Road"
+ ]
+}

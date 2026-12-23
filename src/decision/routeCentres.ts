@@ -55,7 +55,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'reading':'Reading',
   'nottingham-colwick':'Nottingham (Colwick)',
   'norwich-peachman-way':'Norwich (Peachman Way)',
-  'sheffield-handsworth':'Sheffield (Handsworth)','oxford-cowley':'Oxford (Cowley)','rotherham':'Rotherham','erith-london':'Erith (London)','lowestoft-mobbs-way':'Lowestoft(Mobbs Way)','macclesfield':'Macclesfield','grangemouth':'Grangemouth','halifax':'Halifax','letchworth':'Letchworth','kirkcaldy':'Kirkcaldy','shrewsbury':'Shrewsbury','weston-super-mare':'Weston-super-Mare','widnes':'Widnes','basingstoke':'Basingstoke','northwich':'Northwich','hastings-ore':'Hastings (Ore)','inverness-longman-drive':'Inverness (Longman Drive)','dumfries':'Dumfries','scarborough':'Scarborough','bridlington':'Bridlington',hinckley:'Hinckley','ashford-kent':'Ashford (Kent)',rhyl:'Rhyl'
+  'sheffield-handsworth':'Sheffield (Handsworth)','oxford-cowley':'Oxford (Cowley)','rotherham':'Rotherham','erith-london':'Erith (London)','lowestoft-mobbs-way':'Lowestoft(Mobbs Way)','macclesfield':'Macclesfield','grangemouth':'Grangemouth','halifax':'Halifax','letchworth':'Letchworth','kirkcaldy':'Kirkcaldy','shrewsbury':'Shrewsbury','weston-super-mare':'Weston-super-Mare','widnes':'Widnes','basingstoke':'Basingstoke','northwich':'Northwich','hastings-ore':'Hastings (Ore)','inverness-longman-drive':'Inverness (Longman Drive)','dumfries':'Dumfries','scarborough':'Scarborough','bridlington':'Bridlington',hinckley:'Hinckley','ashford-kent':'Ashford (Kent)',rhyl:'Rhyl',oswestry:'Oswestry'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */
