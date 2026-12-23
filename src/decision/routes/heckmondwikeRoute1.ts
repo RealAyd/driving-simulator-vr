@@ -360,7 +360,8 @@ export const HECKMONDWIKE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-764.4,49.5),
       starts:[{actor:'cyclist',at:p(-749.3,-49.0),delay:0}],
       endAt:p(-764.3,84.5),
-      quiet:[{x:-764,z:31,radius:46}],
+      quietUntil:p(-735.0,158.5),
+      quiet:[{x:-764,z:31,radius:46},{x:-762,z:158,radius:32}],
       place:{
         check:{pause:{kind:'stop',at:p(-764.4,49.5)},when:{actor:'cyclist',at:p(-765.4,31.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
