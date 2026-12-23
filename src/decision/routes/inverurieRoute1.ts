@@ -498,7 +498,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'allan-place-right-car',at:p(-21.6,392.4),delay:0}],
       endAt:p(-64.8,302.1),
       quietUntil:p(16.1,17.5),
-      quiet:[{x:-82,z:328,radius:14},{x:-104,z:297,radius:22},{x:-22,z:392,radius:16},{x:102,z:145,radius:30},{x:0,z:37,radius:30}],
+      quiet:[{x:-82,z:328,radius:14},{x:-104,z:297,radius:22},{x:-22,z:392,radius:16},{x:108,z:142,radius:65},{x:102,z:145,radius:30},{x:0,z:37,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-65.7,346.0)},frame:{yaw:0,pitch:20},state:'On North Street.'},
         centre:{pause:{kind:'stop',at:p(-81.9,328.3)},when:{actor:'allan-place-right-car',at:p(-103.5,297.1)},frame:{yaw:0,pitch:32},
