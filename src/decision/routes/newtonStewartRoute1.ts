@@ -49,7 +49,7 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   briefing:'Newton Stewart: the bypass and Station Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-43.7,z:-170.4,headingDeg:162},
   through:pts([[53.7,110.6],[-100.2,195.7],[-700.3,75.3],[-799.9,40.1],[-688.9,-48.7],[-348.4,-20.9],[-119.4,-74.1],[-59.9,-215],[-80.1,-468],[-53.3,-579.7],[-30,-649.1],[43.6,-561],[15.9,-472.8],[-80.1,-468],[-87.7,-300.7],[-48.4,-179.5]]),
-  shifts:[{from:p(-528.8,-63.8),to:p(-515.2,-42.9),left:0.5}],
+  shifts:[{from:p(-539.9,-80.5),to:p(-525.6,-59.9),left:0.5}],
   actors:[
     {id:'wigtown-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(WIGTOWN_ROUNDABOUT_CAR)},
     {id:'bypass-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(BYPASS_RIGHT_CAR)},
@@ -254,14 +254,14 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Pulling up on the left',
       where:'St Couan\'s Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-548.3,-92.9),
-      starts:[{actor:'cyclist',at:p(-548.3,-92.9),delay:0}],
-      endAt:p(-515.2,-42.9),
+      instructAt:p(-561.3,-111.9),
+      starts:[{actor:'cyclist',at:p(-561.3,-111.9),delay:0}],
+      endAt:p(-525.6,-59.9),
       selfCancel:false,
-      quiet:[{x:-515,z:-43,radius:36}],
+      quiet:[{x:-526,z:-60,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-528.8,-63.8)},frame:{yaw:-15,pitch:28},state:'On St Couan\'s Road.'},
-        stopped:{pause:{kind:'stop',at:p(-515.2,-42.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-539.9,-80.5)},frame:{yaw:-15,pitch:28},state:'On St Couan\'s Road.'},
+        stopped:{pause:{kind:'stop',at:p(-525.6,-59.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -310,15 +310,15 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Moving off',
       where:'St Couan\'s Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-515.2,-42.9),
-      starts:[{actor:'cyclist',at:p(-548.3,-92.9),delay:0}],
-      endAt:p(-495.5,-14.0),
-      quietUntil:p(-472.3,18.5),
-      quiet:[{x:-515,z:-43,radius:42}],
+      instructAt:p(-525.6,-59.9),
+      starts:[{actor:'cyclist',at:p(-561.3,-111.9),delay:0}],
+      endAt:p(-506.9,-30.4),
+      quietUntil:p(-484.2,2.6),
+      quiet:[{x:-526,z:-60,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-515.2,-42.9)},when:{actor:'cyclist',at:p(-527.6,-59.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-525.6,-59.9)},when:{actor:'cyclist',at:p(-538.6,-76.5)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-515.2,-42.9)},when:{actor:'cyclist',at:p(-495.6,-14.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-525.6,-59.9)},when:{actor:'cyclist',at:p(-507.1,-30.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

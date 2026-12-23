@@ -1828,5 +1828,15 @@
    "south-roundabout",
    "harald-into"
   ]
+ },
+ "kelso-1": {
+  "share": 0.55,
+  "known": 4,
+  "challenges": [
+   "yetholm-right",
+   "square-right",
+   "coldstream-roundabout",
+   "rotary-crossing"
+  ]
  }
 }
