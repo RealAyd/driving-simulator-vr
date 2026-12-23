@@ -179,7 +179,9 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-417.3,517.8),
       starts:[{actor:'hope-car',at:p(-417.3,517.8),delay:0}],
       endAt:p(-503.5,567.6),
-      quiet:[{x:-458,z:586,radius:20},{x:-437,z:551,radius:14}],
+      // (Hope Street's bend at the top, too: no room to pass a car there.)
+      quietUntil:p(-669.0,510.8),
+      quiet:[{x:-458,z:586,radius:20},{x:-437,z:551,radius:14},{x:-652,z:507,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-434.2,546.2)},frame:{yaw:0,pitch:20},state:'On Greasbrough Street.'},
         centre:{pause:{kind:'stop',at:p(-449.3,574.4)},when:{actor:'hope-car',at:p(-476.2,620.0)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into Hope Street.'},
@@ -239,7 +241,9 @@ export const ROTHERHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-669.0,510.8),
       starts:[{actor:'tenter-car',at:p(-669.0,510.8),delay:0}],
       endAt:p(-661.4,583.5),
-      quiet:[{x:-714,z:573,radius:20},{x:-696,z:577,radius:14}],
+      // (And the end of Tenter Street, where the car turns right on to Greasbrough Street.)
+      quietUntil:p(-459.0,588.0),
+      quiet:[{x:-714,z:573,radius:20},{x:-696,z:577,radius:14},{x:-474,z:614,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(-695.8,537.8)},frame:{yaw:0,pitch:22},state:'On Hope Street, Tenter Street ahead.'},
         line:{pause:{kind:'stop',at:p(-715.0,562.8)},when:{actor:'tenter-car',at:p(-743.9,575.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
