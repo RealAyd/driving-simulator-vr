@@ -220,7 +220,7 @@ export const WAKEFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(170.8,328.4),delay:0}],
       endAt:p(232.5,363.5),
       selfCancel:false,
-      quiet:[{x:232,z:364,radius:50}],
+      quiet:[{x:232,z:364,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(207.2,354.7)},frame:{yaw:-15,pitch:28},state:'On Dewsbury Road.'},
         stopped:{pause:{kind:'stop',at:p(232.5,363.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -276,7 +276,7 @@ export const WAKEFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(170.8,328.4),delay:0}],
       endAt:p(265.4,363.4),
       quietUntil:p(307.3,360.0),
-      quiet:[{x:232,z:364,radius:42}],
+      quiet:[{x:232,z:364,radius:26}],
       place:{
         check:{pause:{kind:'stop',at:p(232.5,363.5)},when:{actor:'cyclist',at:p(211.5,357.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
