@@ -1998,5 +1998,55 @@
    "hatfield-mini",
    "bricket-right"
   ]
+ },
+ "darlington-1": {
+  "share": 0.61,
+  "known": 4,
+  "challenges": [
+   "yarm-right",
+   "yarm-pull-up",
+   "geneva-lights",
+   "mcmullen-roundabout"
+  ]
+ },
+ "bishops-stortford-1": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "london-road-roundabout",
+   "crescent-right",
+   "south-road-roundabout"
+  ]
+ },
+ "glasgow-shieldhall-1": {
+  "share": 0.6,
+  "known": 5,
+  "challenges": [
+   "renfrew-right",
+   "langlands-lights",
+   "shieldhall-lights",
+   "kings-inch-roundabout",
+   "bogmoor-right"
+  ]
+ },
+ "airdrie-1": {
+  "share": 0.61,
+  "known": 3,
+  "challenges": [
+   "alexander-lights",
+   "deedes-right",
+   "high-street-lights"
+  ]
+ },
+ "nuneaton-1": {
+  "share": 0.64,
+  "known": 5,
+  "challenges": [
+   "black-a-tree-mini",
+   "tomkinson-left",
+   "barpool-mini",
+   "beaumont-pull-up",
+   "vernons-left"
+  ]
  }
 }

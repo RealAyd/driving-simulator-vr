@@ -1,0 +1,143 @@
+{
+ "centre": "Bishops Stortford",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.861304,
+  "lon": 0.164393
+ },
+ "address_checked": "2026-12-22",
+ "address": "Bishops Stortford Driving Test Centre, South Road, Bishops Stortford CM23 3JQ",
+ "address_note": "gov.uk's Find a driving test centre (checked 22 December 2026) gives South Road, Bishops Stortford, CM23 3JQ; its map pin is on the east side of South Road, where OpenStreetMap has a building named as the driving test centre, with a car park. routepov.com gives the same address, and all 15 of its traces use South Road and London Road. DVSA's position in content/centres/test-centres.json matches. The site has not moved.",
+ "searches": [
+  "gov.uk Find a driving test centre (CM23 3JQ, 2026-12-22)",
+  "routepov.com/centres/bishops-stortford (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bishops-stortford",
+   "published": "routes last updated 21 July 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "London Road",
+    "South Road",
+    "Bishop's Stortford Bypass",
+    "Latchmore Bank",
+    "Pig Lane",
+    "South Street",
+    "Stansted Road",
+    "Church Road"
+   ],
+   "note": "15 GPS traces of real tests. The page lists the eight roads used most, with the number of traces on each: London Road 15, South Road 15, Bishop's Stortford Bypass 9, Latchmore Bank 7, Pig Lane 7, South Street 7, Stansted Road 7, Church Road 6."
+  }
+ ],
+ "places": [
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.860622,
+    "lon": 0.165371,
+    "osm": "way/141683015"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "South Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.861277,
+    "lon": 0.164165,
+    "osm": "way/141683020"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Pig Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.854592,
+    "lon": 0.162915,
+    "osm": "way/22949968"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "South Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.864237,
+    "lon": 0.16287,
+    "osm": "way/109596977"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "South Road and London Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.86009,
+    "lon": 0.164578
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "London Road, Crescent Road and Hallingbury Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.864698,
+    "lon": 0.167313
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the traced road."
+  },
+  {
+   "name": "London Road and Crescent Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.866683,
+    "lon": 0.166178
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the traced road."
+  }
+ ],
+ "unmatched": [
+  "Bishop's Stortford Bypass",
+  "Latchmore Bank",
+  "Stansted Road",
+  "Church Road"
+ ],
+ "summary": "Likely: 4 roads placed in the scene from one source (routepov.com's 15 recorded traces) and 3 junctions where they meet. Nothing confirmed. Not placed (outside the scene built): Bishop's Stortford Bypass, Latchmore Bank, Stansted Road, Church Road."
+}
