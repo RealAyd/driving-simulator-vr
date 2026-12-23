@@ -298,10 +298,10 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
       turn:'left',
       title:'Traffic lights, left turn',
       where:'Thurmaston Lane, the lights at the Victoria Road East roundabout, left on to Waterside Road',
-      instruction:'At the lights, turn left, please.',
+      instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(-35.4,524.3),
       starts:[],
-      lights:p(-12.6,579.7),lightsAll:true,
+      lights:p(-.8,553.2),lightsAll:true,
       endAt:p(34.7,537.4),
       quiet:[{x:-13,z:580,radius:24}],
       place:{
@@ -330,7 +330,7 @@ export const LEICESTER_CANNOCK_STREET_ROUTE_1:DecisionRoute=withTurnButtons(with
           neutral:['look-right','look-left','mirror-interior'],
           rules:[
             {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
+              message:'The lights were red. The examiner had to stop the car.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},

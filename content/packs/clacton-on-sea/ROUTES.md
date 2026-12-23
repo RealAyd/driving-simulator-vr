@@ -104,7 +104,7 @@ traffic patterns 4 and 14, and with Skip ahead).
 West and back: north through the Carnarvon Road roundabout (first exit), Wellesley Road to Olivers Road, Old Road south
 over the Coppins Road mini-roundabout (first exit) and its zebra crossing, right at the St Osyth Road mini-roundabout,
 the first exit at the Alton Park Road mini-roundabout, Anchor Road (pulling up and moving off), Old Road south, Rosemary
-Road West, Pier Avenue, ahead at the Rosemary Road lights, left into Hayes Road, left out on to Carnarvon Road, and the
+Road West, Pier Avenue, left at the Rosemary Road lights, left into Hayes Road, left out on to Carnarvon Road, and the
 roundabout back on to Wellesley Road.
 
 | # | Challenge (type) | Where (lat, lon) | Road users | Right answer | Evidence |
@@ -115,7 +115,7 @@ roundabout back on to Wellesley Road.
 | 4 | Mini-roundabout, left turn (first exit) | St Osyth Road at the Alton Park Road mini-roundabout (51.793080, 1.145784) | A blue car coming along St Osyth Road from the west, on the right | Mirrors, signal left; look right, give way; look right again, go | St Osyth Road 18 (routepov.com); "Alton Park Rd Roundabout left St Osyth Rd" (list) |
 | 5 | Pulling up on the left | Anchor Road, east of Upper Park Road (51.791794, 1.145655) | None close | Choose the straight, mirrors, signal; handbrake, neutral, cancel signal | "Right Anchor Rd", "Left Anchor Rd" (list) |
 | 6 | Moving off | Anchor Road, from the kerb (51.791794, 1.145655) | A cyclist coming along from behind | Mirror and blind spot, wait; again, go | As 5 |
-| 7 | Traffic lights, ahead | Rosemary Road at the Jackson Road lights (51.790107, 1.151090) | None (red, then green) | Interior mirror, slow down; wait; look both ways, go | "Pier Avenue Left Rosemary Rd Ahead T/L" (list) |
+| 7 | Traffic lights, left turn | Rosemary Road at the Jackson Road lights (51.790107, 1.151090) | None (red, then green) | Interior and left mirrors, signal left, slow down; wait; look both ways, go | "Pier Avenue Left Rosemary Rd Ahead T/L" (list) |
 | 8 | Emerging, left turn | The end of Hayes Road, left on to Carnarvon Road (51.793619, 1.153245) | A white car coming along Carnarvon Road from the right | Mirrors, signal left; look right, give way; look right and left, go | Carnarvon Road 25 (routepov.com); "Left Hayes Rd Left Carnarvon Rd" in every list |
 
 **The mix** (point 7): a roundabout (1), two mini-roundabouts (2, 4), a zebra crossing (3), the pull-up and move-off pair

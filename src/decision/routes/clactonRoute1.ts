@@ -39,7 +39,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the Carnarvon Road lights. They are red.'}},
   'st-pauls-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(611.5,-203.1)},when:{actor:'oncoming-car',at:p(627.5,-232.1)},frame:{yaw:0,pitch:32,shift:-4},
     state:'Waiting on Holland Road to turn right into St Pauls Road.'}},
-  'st-pauls-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(725.1,67.2)},when:{actor:'parade-car',at:p(585.2,119.3)},frame:{yaw:-70,pitch:40,shift:-4},
+  'st-pauls-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(725.1,67.2)},when:{actor:'parade-car',at:p(700.3,98)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of St Pauls Road, at the edge of Marine Parade East.'}},
   'carnarvon-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(152.8,-93.7)},lights:'red',when:{actor:'crossing-pedestrian',at:p(131.2,-119.7)},frame:{yaw:0,pitch:52,shift:-6},
     state:'On Carnarvon Road, the signal crossing ahead. Its lights are red.'}},
@@ -270,8 +270,8 @@ export const CLACTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quiet:[{x:727,z:72,radius:14},{x:587,z:131,radius:18},{x:581,z:96,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(714.9,41.2)},frame:{yaw:0,pitch:22},state:'On St Pauls Road, Marine Parade East ahead.'},
-        line:{pause:{kind:'stop',at:p(725.1,67.2)},when:{actor:'parade-car',at:p(585.2,119.3)},frame:{yaw:-70,pitch:26},state:'At the end of St Pauls Road, at the edge of Marine Parade East.'},
-        clear:{pause:{kind:'stop',at:p(725.1,67.2)},when:{actor:'parade-car',at:p(580.9,96.1)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Marine Parade East.'}
+        line:{pause:{kind:'stop',at:p(725.1,67.2)},when:{actor:'parade-car',at:p(700.3,98)},frame:{yaw:-70,pitch:26},state:'At the end of St Pauls Road, at the edge of Marine Parade East.'},
+        clear:{pause:{kind:'stop',at:p(725.1,67.2)},when:{actor:'parade-car',at:p(733.4,65.2)},frame:{yaw:-20,pitch:26},state:'Still at the edge of Marine Parade East.'}
       },
       stages:[
         {

@@ -296,7 +296,7 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'joel-mini',
       turn:'right',
-      title:'Mini-mini-roundabout, right turn',
+      title:'Mini-roundabout, right turn',
       where:'High Road Eastcote at the Joel Street mini-roundabout, right on to Joel Street',
       instruction:'At the mini-roundabout, turn right, please.',
       instructAt:p(-96.7,633.8),
@@ -316,7 +316,7 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the third exit.'}},
+              message:'Signal right on the approach: you are turning right, on to Joel Street.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
@@ -407,7 +407,7 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'joel-zebra',
       title:'Zebra crossing',
       where:'Joel Street, the zebra crossing by Tolcarne Drive',
-      instruction:'Follow the road ahead, please.',
+      instruction:'After the zebra crossing, take the next road on the right, please.',
       instructAt:p(-495.6,-645.8),
       starts:[{actor:'zebra-pedestrian',at:p(-495.6,-645.8),delay:0}],
       endAt:p(-467.9,-726.3),

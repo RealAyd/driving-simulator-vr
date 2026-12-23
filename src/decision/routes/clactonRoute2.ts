@@ -8,7 +8,7 @@ import {RING_CAR,MINI_CAR,ZEBRA_PEDESTRIAN,ALTON_CAR,CYCLIST,CARNARVON_CAR} from
 /**
  * Clacton-on-Sea, Old Road and Anchor Road: eight challenges from the test centre at 103-105 Carnarvon Road: the first
  * exit at the Carnarvon Road roundabout, the first exit at the Coppins Road mini-roundabout, the zebra crossing on Old Road,
- * the first exit at the Alton Park Road mini-roundabout, pulling up and moving off on Anchor Road, ahead at the Rosemary
+ * the first exit at the Alton Park Road mini-roundabout, pulling up and moving off on Anchor Road, left at the Rosemary
  * Road lights, and left out of Hayes Road on to Carnarvon Road on the way back. Wellesley Road, Olivers Road, Old Road,
  * St Osyth Road, Alton Park Road, Rosemary Road West and Pier Avenue are driven between them. Chosen from the map and the
  * published evidence (content/packs/clacton-on-sea/ROUTES.md). Scene clacton-on-sea-routes (OpenStreetMap). A practice
@@ -430,9 +430,10 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     },
     {
       id:'rosemary-lights',
-      title:'Traffic lights, ahead',
-      where:'Rosemary Road at the Jackson Road lights, ahead towards Hayes Road',
-      instruction:'At the traffic lights, follow the road ahead, please.',
+      turn:'left',
+      title:'Traffic lights, left turn',
+      where:'Pier Avenue at the Jackson Road lights, left on to Rosemary Road',
+      instruction:'At the end of the road, turn right, then at the traffic lights, turn left, please.',
       instructAt:p(-167.7,127.2),
       starts:[],
       lights:p(-94.1,156.1),lightsAll:true,
@@ -447,21 +448,21 @@ export const CLACTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
         {
           id:'approach',safe:'approach',
           buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','signal-left','signal-right'],
-          neutral:['mirror-left','mirror-right'],
+          neutral:['mirror-right'],
           rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left in good time: you are turning left at the lights, on to Rosemary Road.'}},
             {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:RED_SLOW},
             {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
               message:'The lights were red. Slow down in good time to stop at the line.'}},
             {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Sped up at a red light',
               message:'The lights were red. Speeding up to get through puts the traffic on Jackson Road and Pier Avenue at risk.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead on to Rosemary Road: a left signal says you are turning on to Pier Avenue.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:{level:'serious',heading:'Signals - correctly',title:'Signal for a turn you are not making',
-              message:'You are going ahead on to Rosemary Road: a right signal misleads the drivers round you.'}}
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-left','signal-left','slow-down'],['mirror-left','mirror-interior','signal-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the lights were red. No signal: you were going ahead.'
+          explain:'Interior and left mirrors, signal left, then slow down: the lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
