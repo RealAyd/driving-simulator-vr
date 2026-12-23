@@ -56,3 +56,5 @@ pull-up and move-off pair aside). All rules met.
 Fixed on the way (in the route): turning right from Cranes Farm Road into Gardiners Lane South the planned way cut the
 corner of the central reservation by a wheel's width; the way is held 0.9 m to the left through that turn (`shifts`).
 The cars met at the two mini-roundabouts go across the learner's way (a car turning left there does not cross it).
+
+Checked again on 23 December 2026 on the current engine: the four drives, the drive alone, the checker and the pull-up check all pass.

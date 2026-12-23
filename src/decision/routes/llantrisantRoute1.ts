@@ -45,7 +45,7 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Llantrisant: School Road and Windsor Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:380,z:-192,headingDeg:250},
   through:pts([[253,-148],[-58,61],[-344,296],[-390,167],[-300,212],[-235,215],[-280,280],[-58,61],[90,-120],[253,-148],[400,-200]]),
-  shifts:[{from:p(-273.5,137.0),to:p(-291.2,130.4),left:-0.4},{from:p(-400.2,63.2),to:p(-418.8,46.4),left:.5}],
+  shifts:[{from:p(-273.5,137.0),to:p(-291.2,130.4),left:-0.4},{from:p(-352.2,107.0),to:p(-370.8,90.3),left:.5}],
   actors:[
     {id:'school-road-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SCHOOL_ROAD_ROUNDABOUT_CAR)},
     {id:'school-road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SCHOOL_ROAD_PEDESTRIAN)},
@@ -234,14 +234,14 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Miskin Crescent, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-377.8,83.1),
-      starts:[{actor:'cyclist',at:p(-377.8,83.1),delay:0}],
-      endAt:p(-418.8,46.4),
+      instructAt:p(-245.7,186.0),
+      starts:[{actor:'cyclist',at:p(-245.7,186.0),delay:0}],
+      endAt:p(-370.8,90.3),
       selfCancel:false,
-      quiet:[{x:-419,z:46,radius:36}],
+      quiet:[{x:-371,z:90,radius:36},{x:-222,z:195,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-400.2,63.2)},frame:{yaw:-15,pitch:28},state:'On Miskin Crescent.'},
-        stopped:{pause:{kind:'stop',at:p(-418.8,46.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-352.2,107.0)},frame:{yaw:-15,pitch:28},state:'On Miskin Crescent.'},
+        stopped:{pause:{kind:'stop',at:p(-370.8,90.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -290,15 +290,15 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Miskin Crescent, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-418.8,46.4),
-      starts:[{actor:'cyclist',at:p(-377.8,83.1),delay:0}],
-      endAt:p(-441.8,20.0),
-      quietUntil:p(-467.7,-10.2),
-      quiet:[{x:-419,z:46,radius:42}],
+      instructAt:p(-370.8,90.3),
+      starts:[{actor:'cyclist',at:p(-245.7,186.0),delay:0}],
+      endAt:p(-396.4,66.5),
+      quietUntil:p(-425.3,38.8),
+      quiet:[{x:-371,z:90,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-418.8,46.4)},when:{actor:'cyclist',at:p(-402.3,59.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-370.8,90.3)},when:{actor:'cyclist',at:p(-354.3,103.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-418.8,46.4)},when:{actor:'cyclist',at:p(-441.7,20.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-370.8,90.3)},when:{actor:'cyclist',at:p(-396.3,66.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -345,7 +345,7 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-349.5,197.9),
       starts:[{actor:'new-mill-turn-car',at:p(-349.5,197.9),delay:0}],
       endAt:p(-241.8,230.8),
-      quiet:[{x:-258,z:210,radius:14},{x:-208,z:193,radius:22},{x:-350,z:198,radius:16}],
+      quiet:[{x:-258,z:210,radius:14},{x:-208,z:193,radius:22},{x:-350,z:198,radius:16},{x:-232,z:218,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-282.2,212.2)},frame:{yaw:0,pitch:20},state:'On the B4264.'},
         centre:{pause:{kind:'stop',at:p(-258.4,209.9)},when:{actor:'new-mill-turn-car',at:p(-208.5,192.7)},frame:{yaw:0,pitch:32},

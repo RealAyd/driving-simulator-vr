@@ -1,0 +1,121 @@
+{
+ "slug": "ashfield",
+ "camel": "ashfield",
+ "n": 1,
+ "id": "ashfield-1",
+ "CONST": "ASHFIELD_ROUTE_1",
+ "name": "Ashfield",
+ "scene": "ashfield-route-1",
+ "title": "Ashfield: Coxmoor Road and Hamilton Road",
+ "doc": "Ashfield, Coxmoor Road and Hamilton Road: eight challenges out and back from the test centre off Coxmoor Road.",
+ "start": {
+  "x": 109.6,
+  "z": 396.8,
+  "headingDeg": 119
+ },
+ "through": [
+  [
+   525.0,
+   463.0
+  ],
+  [
+   990.0,
+   60.0
+  ],
+  [
+   821.0,
+   190.0
+  ],
+  [
+   525.0,
+   463.0
+  ],
+  [
+   -10,
+   332
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "mini",
+   "id": "hamilton-mini-left",
+   "dir": "left",
+   "at": 317,
+   "I": 190,
+   "road": "Coxmoor Road",
+   "to": "Hamilton Road",
+   "name": "Hamilton Road"
+  },
+  {
+   "type": "ped",
+   "id": "hamilton-pedestrian",
+   "at": 562,
+   "road": "Hamilton Road"
+  },
+  {
+   "type": "lights",
+   "id": "sherwood-way-lights",
+   "at": 873,
+   "I": 828,
+   "road": "Hamilton Road",
+   "to": "Sherwood Way South"
+  },
+  {
+   "type": "roundabout",
+   "id": "hamilton-roundabout",
+   "dir": "right",
+   "exit": "second",
+   "at": 1187,
+   "I": 1129,
+   "road": "Hamilton Road",
+   "to": "Hamilton Road",
+   "name": "the Hamilton Road roundabout",
+   "actorFrom": [
+    1036.6,
+    -41.8,
+    227
+   ],
+   "actorVia": [
+    [
+     990,
+     14
+    ],
+    [
+     1060,
+     -55
+    ]
+   ],
+   "line": 1168,
+   "end": 1250
+  },
+  {
+   "type": "pullup",
+   "id": "hamilton-pull-up",
+   "I": 1605,
+   "stop": 1660,
+   "road": "Hamilton Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "hamilton-move-off"
+  },
+  {
+   "type": "mini",
+   "id": "hamilton-mini-right",
+   "dir": "right",
+   "at": 2062,
+   "I": 1995,
+   "road": "Hamilton Road",
+   "to": "Coxmoor Road",
+   "name": "Coxmoor Road"
+  },
+  {
+   "type": "ped",
+   "id": "coxmoor-pedestrian",
+   "at": 2375,
+   "I": 2313,
+   "road": "Coxmoor Road"
+  }
+ ]
+}

@@ -1,9 +1,5 @@
 # Southend-on-Sea decision route
 
-**Unlisted (no button): drive 2 of 6.** The right-answers drive comes to every pause as depicted, but leaving the East
-Street and Sutton Road roundabout by Sutton Road north the car touches the bollard at the end of the splitter island
-(the engine's roundabout lane path: a fix is on another branch). To be driven again once that is in.
-
 One "Decisions only" practice route (the build-all order, 22 December 2026, row 131) from the Southend-on-Sea test
 centre, The Tickfield Centre, Tickfield Industrial Estate, Tickfield Avenue, Southend-on-Sea SS2 6LL (gov.uk's centre
 finder, read 22 December 2026). Built from OpenStreetMap data and the published evidence in
@@ -52,11 +48,9 @@ known junctions; spacing met (closest 309 m, the pull-up and move-off pair aside
 
 ### Drive
 
-`ROUTES=southend-on-sea-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **2 of 6**
-(the authoring rules and the planned way pass). Every drive touches the splitter bollard on Sutton Road leaving the
-East Street roundabout (276.8, -84.3); nothing else fails. **Unlisted.**
+Right answers, traffic patterns 4 and 14, Skip ahead, and the drive alone: **all pass** (23 December 2026). **Listed.**
 
-Tried (and taken out): moving the way 0.15 to 0.6 m to the left through that exit (`shifts`): the car then puts a
-wheel on the pavement on the other side, so the exit as built is narrower than the car's way needs. Other loops: the
-planner cannot turn right from Victoria Avenue into Priory Crescent (it goes round by Cuckoo Corner, 5.5 km), and a
-loop by St Benet's Road is 3.7 km with three roundabouts.
+It was unlisted before because every drive touched the bollard on Sutton Road leaving the East Street roundabout. The
+map has no island there (the scene's own layout rule added it), so it was taken out: `tools/centres/finish/split.py
+public/scenes/southend-on-sea-route-1.json.gz 149588613 none-at-end` (do this again after a rebuild). The pull-up on
+Priory Crescent moved nearer the kerb (0.26 m), and two parked cars in the way there and on Eastern Avenue are kept clear.

@@ -67,3 +67,5 @@ Road, Woodbury Park Road and at the Chilston Road junction, where background car
 
 The same six with the app's own set of parked cars (useVehicleSet('traffic'), which the checks do not set, so the cars
 at the kerbs stand elsewhere in them): **6 of 6**, 22 December 2026.
+
+Checked again on 23 December 2026 on the current engine: the four drives, the drive alone, the checker and the pull-up check all pass.

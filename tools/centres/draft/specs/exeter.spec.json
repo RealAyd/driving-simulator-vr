@@ -1,0 +1,153 @@
+{
+ "slug": "exeter",
+ "camel": "exeter",
+ "n": 1,
+ "id": "exeter-1",
+ "CONST": "EXETER_ROUTE_1",
+ "name": "Exeter",
+ "scene": "exeter-route-1",
+ "title": "Exeter: Hennock Road and Bad Homburg Way",
+ "doc": "Exeter, Hennock Road and Bad Homburg Way: eight challenges from the test centre on Thorverton Road.",
+ "start": {
+  "x": 259.9,
+  "z": -56.1,
+  "headingDeg": 238.0
+ },
+ "through": [
+  [
+   150.0,
+   12.0
+  ],
+  [
+   97.0,
+   -60.0
+  ],
+  [
+   -123.0,
+   -228.0
+  ],
+  [
+   -354.0,
+   -430.0
+  ],
+  [
+   -425.0,
+   -650.0
+  ],
+  [
+   -354.0,
+   -430.0
+  ],
+  [
+   -38.0,
+   38.0
+  ],
+  [
+   110.0,
+   262.0
+  ],
+  [
+   190.0,
+   195.0
+  ],
+  [
+   150.0,
+   20.0
+  ],
+  [
+   200.0,
+   -20.0
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "thorverton-right",
+   "dir": "right",
+   "at": 135,
+   "I": 30,
+   "from": "Thorverton Road",
+   "to": "Silverton Road"
+  },
+  {
+   "type": "lights",
+   "id": "hennock-lights",
+   "dir": "right",
+   "at": 712,
+   "I": 655,
+   "road": "Hennock Road East",
+   "to": "Hennock Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "hennock-roundabout",
+   "dir": "right",
+   "exit": "fourth",
+   "at": 1094,
+   "I": 1000,
+   "road": "Hennock Road",
+   "to": "Hennock Road",
+   "name": "the Hennock Road roundabout",
+   "actorFrom": [
+    -341.1,
+    -677.5,
+    250
+   ],
+   "actorVia": [
+    [
+     -560,
+     -614
+    ]
+   ]
+  },
+  {
+   "type": "pullup",
+   "id": "hennock-pull-up",
+   "I": 1335,
+   "stop": 1385,
+   "road": "Hennock Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "hennock-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "homburg-pedestrian",
+   "at": 1765,
+   "I": 1700,
+   "road": "Bad Homburg Way"
+  },
+  {
+   "type": "roundabout",
+   "id": "homburg-roundabout",
+   "dir": "left",
+   "exit": "first",
+   "at": 2190,
+   "I": 2080,
+   "road": "Bad Homburg Way",
+   "to": "Yeoford Way",
+   "name": "the Yeoford Way roundabout",
+   "actorFrom": [
+    65.4,
+    389.0,
+    349
+   ],
+   "actorVia": [
+    [
+     145,
+     252
+    ]
+   ]
+  },
+  {
+   "type": "right",
+   "id": "thorverton-turn",
+   "at": 2576,
+   "I": 2430,
+   "road": "Silverton Road",
+   "to": "Thorverton Road"
+  }
+ ],
+ "shifts": []
+}

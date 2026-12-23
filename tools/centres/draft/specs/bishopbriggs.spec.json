@@ -1,0 +1,170 @@
+{
+ "slug": "bishopbriggs",
+ "camel": "bishopbriggs",
+ "n": 1,
+ "id": "bishopbriggs-1",
+ "CONST": "BISHOPBRIGGS_ROUTE_1",
+ "name": "Bishopbriggs",
+ "scene": "bishopbriggs-route-1",
+ "title": "Bishopbriggs: Crosshill Road and Kirkintilloch Road",
+ "doc": "Bishopbriggs, Crosshill Road and Kirkintilloch Road: eight challenges from the test centre on Crosshill Road.",
+ "start": {
+  "x": -59.6,
+  "z": -18.2,
+  "headingDeg": 80.0
+ },
+ "through": [
+  [
+   55.0,
+   -43.0
+  ],
+  [
+   272.0,
+   148.0
+  ],
+  [
+   550.0,
+   48.0
+  ],
+  [
+   272.0,
+   148.0
+  ],
+  [
+   0.0,
+   -32.0
+  ],
+  [
+   -230.0,
+   54.0
+  ],
+  [
+   -510.0,
+   190.0
+  ],
+  [
+   -650.0,
+   295.0
+  ],
+  [
+   -500.0,
+   -125.0
+  ],
+  [
+   -380.0,
+   -335.0
+  ],
+  [
+   -240.0,
+   -240.0
+  ],
+  [
+   -150.0,
+   -85.0
+  ],
+  [
+   -100.0,
+   -8.0
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "crossing",
+   "id": "crosshill-crossing",
+   "at": 119,
+   "I": 42,
+   "road": "Crosshill Road"
+  },
+  {
+   "type": "pullup",
+   "id": "crosshill-pull-up",
+   "I": 1180,
+   "stop": 1240,
+   "road": "Crosshill Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "crosshill-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "cole-road-roundabout",
+   "exit": "first",
+   "at": 1688,
+   "I": 1598,
+   "road": "Crosshill Road",
+   "to": "Crosshill Road",
+   "name": "the Cole Road roundabout",
+   "actorFrom": [
+    -155.7,
+    -96.5,
+    156
+   ],
+   "actorVia": [
+    [
+     -230,
+     54
+    ]
+   ]
+  },
+  {
+   "type": "lights",
+   "id": "crosshill-lights",
+   "at": 1939,
+   "I": 1900,
+   "road": "Crosshill Road",
+   "to": "the works entrance"
+  },
+  {
+   "type": "roundabout",
+   "id": "cadder-roundabout",
+   "dir": "right",
+   "exit": "second",
+   "at": 2440,
+   "I": 2335,
+   "road": "Crosshill Road",
+   "to": "Kirkintilloch Road",
+   "name": "the Cadder Roundabout",
+   "actorFrom": [
+    -716.2,
+    257.6,
+    210
+   ],
+   "actorVia": [
+    [
+     -812,
+     430
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "kirkintilloch-pedestrian",
+   "at": 2850,
+   "road": "Kirkintilloch Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "torrance-roundabout",
+   "dir": "right",
+   "exit": "third",
+   "at": 3364,
+   "I": 3250,
+   "road": "Kirkintilloch Road",
+   "to": "Cole Road",
+   "name": "the Torrance Roundabout",
+   "actorFrom": [
+    -282.3,
+    -330.1,
+    328
+   ],
+   "actorVia": [
+    [
+     -408,
+     -563
+    ]
+   ]
+  }
+ ],
+ "shifts": []
+}

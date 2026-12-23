@@ -1,0 +1,109 @@
+{
+ "slug": "poole",
+ "camel": "poole",
+ "n": 1,
+ "id": "poole-1",
+ "CONST": "POOLE_ROUTE_1",
+ "name": "Poole",
+ "scene": "poole-route-1",
+ "title": "Poole: Hatch Pond Road and Nuffield Road",
+ "doc": "Poole, Hatch Pond Road and Nuffield Road: seven challenges on a loop from the test centre on Harwell Road.",
+ "start": {
+  "x": 380.0,
+  "z": 161.0,
+  "headingDeg": 290.0
+ },
+ "through": [
+  [
+   270.0,
+   120.0
+  ],
+  [
+   300.0,
+   -20.0
+  ],
+  [
+   64.0,
+   -207.0
+  ],
+  [
+   -290.0,
+   -284.0
+  ],
+  [
+   -357.0,
+   -83.0
+  ],
+  [
+   -378.0,
+   260.0
+  ],
+  [
+   100.0,
+   220.0
+  ],
+  [
+   200.0,
+   162.0
+  ],
+  [
+   270.0,
+   120.0
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "harwell-right",
+   "dir": "right",
+   "at": 147,
+   "I": 40,
+   "from": "Harwell Road",
+   "to": "Nuffield Road"
+  },
+  {
+   "type": "ped",
+   "id": "hatch-pond-pedestrian",
+   "at": 560,
+   "road": "Hatch Pond Road"
+  },
+  {
+   "type": "lights",
+   "id": "waterloo-lights",
+   "dir": "left",
+   "at": 1041,
+   "I": 985,
+   "road": "Hatchpond Road",
+   "to": "Waterloo Road",
+   "end": 1049
+  },
+  {
+   "type": "lights",
+   "id": "fleetsbridge-lights",
+   "at": 1507,
+   "I": 1455,
+   "road": "Waterloo Road",
+   "to": "the crossing before Fleetsbridge"
+  },
+  {
+   "type": "pullup",
+   "id": "nuffield-pull-up",
+   "I": 1870,
+   "stop": 1925,
+   "road": "Nuffield Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "nuffield-move-off"
+  },
+  {
+   "type": "right",
+   "id": "harwell-turn",
+   "at": 2321,
+   "I": 2240,
+   "road": "Nuffield Road",
+   "to": "Harwell Road"
+  }
+ ],
+ "shifts": []
+}

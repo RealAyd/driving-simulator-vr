@@ -1818,5 +1818,121 @@
    "cranley-pedestrian",
    "peachman-north-pedestrian"
   ]
+ },
+ "tunbridge-wells-1": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "upper-grosvenor-pedestrian",
+   "meadow-lights"
+  ]
+ },
+ "basildon-1": {
+  "share": 0.79,
+  "known": 3,
+  "challenges": [
+   "paycocke-mini",
+   "cranes-farm-lights",
+   "gardiners-lights"
+  ]
+ },
+ "southend-on-sea-1": {
+  "share": 0.96,
+  "known": 6,
+  "challenges": [
+   "east-street-right",
+   "sutton-roundabout",
+   "sutton-zebra",
+   "victoria-lights",
+   "east-street-lights",
+   "tickfield-right"
+  ]
+ },
+ "redditch-1": {
+  "share": 0.61,
+  "known": 4,
+  "challenges": [
+   "hewell-roundabout",
+   "clive-right",
+   "hewell-mini",
+   "unicorn-crossing"
+  ]
+ },
+ "abergavenny-1": {
+  "share": 0.54,
+  "known": 4,
+  "challenges": [
+   "monmouth-right",
+   "cross-street-crossing",
+   "lion-street-pedestrian",
+   "monmouth-move-off"
+  ]
+ },
+ "bishopbriggs-1": {
+  "share": 0.95,
+  "known": 3,
+  "challenges": [
+   "cole-road-roundabout",
+   "cadder-roundabout",
+   "torrance-roundabout"
+  ]
+ },
+ "exeter-1": {
+  "share": 0.79,
+  "known": 3,
+  "challenges": [
+   "thorverton-right",
+   "hennock-lights",
+   "thorverton-turn"
+  ]
+ },
+ "poole-1": {
+  "share": 0.66,
+  "known": 2,
+  "challenges": [
+   "harwell-right",
+   "harwell-turn"
+  ]
+ },
+ "llantrisant-1": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "school-road-roundabout",
+   "school-road-roundabout-back"
+  ]
+ },
+ "sevenoaks-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "argyle-lights",
+   "london-road-lights"
+  ]
+ },
+ "sunderland-1": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "riverbank-right",
+   "wessington-lights",
+   "castletown-way-lights"
+  ]
+ },
+ "ashfield-1": {
+  "share": 0.99,
+  "known": 2,
+  "challenges": [
+   "hamilton-mini-left",
+   "hamilton-mini-right"
+  ]
+ },
+ "redhill-aerodrome-1": {
+  "share": 0.7,
+  "known": 2,
+  "challenges": [
+   "kings-mill-right",
+   "test-centre-turn"
+  ]
  }
 }

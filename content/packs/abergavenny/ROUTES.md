@@ -62,3 +62,5 @@ stood facing it on Lion Street and on Holywell Road, each waiting for the other.
 
 **To know**: the shorter loop without Hereford Road, Park Road and Lion Street (2.1 km, 64% on traced roads) fits
 eight challenges only at exactly 300 m apart, which leaves no gap for Skip ahead.
+
+Checked again on 23 December 2026 on the current engine: the four drives, the drive alone, the checker and the pull-up check all pass.

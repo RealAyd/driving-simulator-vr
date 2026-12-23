@@ -1,0 +1,111 @@
+{
+ "slug": "sunderland",
+ "camel": "sunderland",
+ "n": 1,
+ "id": "sunderland-1",
+ "CONST": "SUNDERLAND_ROUTE_1",
+ "name": "Sunderland",
+ "scene": "sunderland-route-1",
+ "title": "Sunderland: Castletown Way and Wessington Way",
+ "doc": "Sunderland, Castletown Way and Wessington Way: seven challenges on a loop from the test centre on Riverbank Road.",
+ "start": {
+  "x": 189.7,
+  "z": -141.4,
+  "headingDeg": 85
+ },
+ "through": [
+  [
+   -100.0,
+   205.0
+  ],
+  [
+   200.0,
+   100.0
+  ],
+  [
+   366.0,
+   20.0
+  ],
+  [
+   388.0,
+   -240.0
+  ],
+  [
+   174.0,
+   -235.0
+  ],
+  [
+   115.0,
+   -190.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "riverbank-right",
+   "dir": "right",
+   "at": 209,
+   "I": 105,
+   "from": "Riverbank Road",
+   "to": "Castletown Way"
+  },
+  {
+   "type": "ped",
+   "id": "castletown-pedestrian",
+   "at": 480,
+   "I": 416,
+   "road": "Castletown Road"
+  },
+  {
+   "type": "pullup",
+   "id": "castletown-pull-up",
+   "I": 720,
+   "stop": 775,
+   "road": "Castletown Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "castletown-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "wessington-roundabout",
+   "exit": "first",
+   "at": 1197,
+   "I": 1085,
+   "road": "the link from Dene Road",
+   "to": "Wessington Way",
+   "name": "the Wessington Way roundabout",
+   "actorFrom": [
+    -236.0,
+    334.6,
+    39
+   ],
+   "actorVia": [
+    [
+     -68,
+     195
+    ]
+   ]
+  },
+  {
+   "type": "lights",
+   "id": "wessington-lights",
+   "dir": "left",
+   "at": 1752,
+   "I": 1700,
+   "road": "Wessington Way",
+   "to": "Castletown Way"
+  },
+  {
+   "type": "lights",
+   "id": "castletown-way-lights",
+   "dir": "left",
+   "at": 2094,
+   "I": 2042,
+   "road": "Castletown Way",
+   "to": "North Hylton Road"
+  }
+ ]
+}

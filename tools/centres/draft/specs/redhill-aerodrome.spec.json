@@ -1,0 +1,158 @@
+{
+ "slug": "redhill-aerodrome",
+ "camel": "redhillAerodrome",
+ "n": 1,
+ "id": "redhill-aerodrome-1",
+ "CONST": "REDHILL_AERODROME_ROUTE_1",
+ "name": "Redhill Aerodrome",
+ "scene": "redhill-aerodrome-route-1",
+ "title": "Redhill Aerodrome: Kings Mill Lane and Mason's Bridge Road",
+ "doc": "Redhill Aerodrome, Kings Mill Lane and Mason's Bridge Road: eight challenges from the test centre at the aerodrome.",
+ "start": {
+  "x": 580.3,
+  "z": -253.7,
+  "headingDeg": 260
+ },
+ "through": [
+  [
+   -375.0,
+   260.0
+  ],
+  [
+   -538.0,
+   -76.0
+  ],
+  [
+   -725.0,
+   -160.0
+  ],
+  [
+   -920.0,
+   -240.0
+  ],
+  [
+   -883.0,
+   -209.0
+  ],
+  [
+   -832.0,
+   -90.0
+  ],
+  [
+   -759.0,
+   71.0
+  ],
+  [
+   -609.0,
+   112.0
+  ],
+  [
+   -564.0,
+   133.0
+  ],
+  [
+   -375.0,
+   260.0
+  ],
+  [
+   112.0,
+   118.0
+  ],
+  [
+   590.0,
+   -215.0
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 3096,
+   "toS": 3112,
+   "left": -0.35
+  }
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "kings-mill-right",
+   "dir": "right",
+   "at": 1173,
+   "I": 1075,
+   "from": "Kings Mill Lane",
+   "to": "Mason's Bridge Road"
+  },
+  {
+   "type": "pullup",
+   "id": "masons-bridge-pull-up",
+   "I": 1470,
+   "stop": 1525,
+   "road": "Mason's Bridge Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "masons-bridge-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "three-arch-roundabout",
+   "dir": "right",
+   "exit": "fourth",
+   "at": 2310,
+   "I": 2205,
+   "road": "Three Arch Road",
+   "to": "Three Arch Road",
+   "name": "the hospital roundabout",
+   "actorFrom": [
+    -926.3,
+    -370.6,
+    215
+   ],
+   "actorVia": [
+    [
+     -1150,
+     -262
+    ]
+   ]
+  },
+  {
+   "type": "right",
+   "id": "bushfield-turn",
+   "at": 2605,
+   "I": 2515,
+   "road": "Three Arch Road",
+   "to": "Bushfield Drive",
+   "actorExtra": 1.0
+  },
+  {
+   "type": "ped",
+   "id": "bushfield-pedestrian",
+   "at": 2885,
+   "I": 2823,
+   "road": "Bushfield Drive",
+   "end": 2965,
+   "quietMore": [
+    [
+     -712,
+     90,
+     38
+    ]
+   ]
+  },
+  {
+   "type": "emerge",
+   "id": "spencer-right",
+   "dir": "right",
+   "at": 3232,
+   "I": 3135,
+   "from": "Spencer Way",
+   "to": "Mason's Bridge Road"
+  },
+  {
+   "type": "right",
+   "id": "test-centre-turn",
+   "at": 4816,
+   "I": 4700,
+   "road": "Kings Mill Lane",
+   "to": "the test centre"
+  }
+ ]
+}

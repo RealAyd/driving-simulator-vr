@@ -50,3 +50,5 @@ the pull-up and move-off pair aside). All rules met.
 islands.
 
 Fixed on the way (in the route): the car met coming up Birmingham Road goes out round cars parked at its kerb.
+
+Checked again on 23 December 2026 on the current engine: the four drives, the drive alone, the checker and the pull-up check all pass.

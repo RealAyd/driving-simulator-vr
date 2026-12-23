@@ -44,19 +44,19 @@ Each build session takes the next block of rows given to it and marks each row b
 | 36 | Sale (Manchester) | 0 | 0 | 9977 | |
 | 37 | Rochdale (Manchester) | 0 | 0 | 9790 | |
 | 38 | Barnet (London) | 0 | 0 | 9720 | |
-| 39 | Poole | 0 | 0 | 9639 | |
+| 39 | Poole | 0 | 0 | 9639 | built: route 1 (`poole-1`), all checks pass, 23 December; 66% on traced roads, seven challenges |
 | 40 | Birmingham (Shirley) | 0 | 0 | 9582 | |
-| 41 | Ashfield | 0 | 0 | 9507 | |
+| 41 | Ashfield | 0 | 0 | 9507 | built: route 1 (`ashfield-1`), all checks pass, 23 December; 99% on traced roads |
 | 42 | Sheffield (Handsworth) | 0 | 0 | 9283 | built: route 1 (`sheffield-handsworth-1`), all checks pass, 23 December; in the next release |
 | 43 | Slough (London) | 0 | 0 | 9181 | |
 | 44 | Coventry | 0 | 0 | 9102 | built: route 1 (`coventry-1`), all checks pass, 23 December; in the next release |
-| 45 | Sunderland | 0 | 0 | 9084 | |
+| 45 | Sunderland | 0 | 0 | 9084 | built: route 1 (`sunderland-1`), all checks pass, 23 December; 54% on traced roads, evidence weak, seven challenges |
 | 46 | Southampton (Maybush) | 0 | 0 | 8954 | |
 | 47 | Middlesbrough | 0 | 0 | 8952 | |
 | 48 | Blackburn with Darwen | 0 | 0 | 8885 | |
-| 49 | Exeter | 0 | 0 | 8714 | |
+| 49 | Exeter | 0 | 0 | 8714 | built: route 1 (`exeter-1`), all checks pass, 23 December; 79% on traced roads |
 | 50 | Mill Hill (London) | 0 | 0 | 8688 | built: route 1 (`mill-hill-london-1`), all checks pass, 23 December; in the next release |
-| 51 | Llantrisant | 0 | 0 | 8554 | |
+| 51 | Llantrisant | 0 | 0 | 8554 | built: route 1 (`llantrisant-1`), all checks pass, 23 December; 68% on traced roads |
 | 52 | Lichfield | 0 | 0 | 8490 | |
 | 53 | Birmingham (Kings Heath) | 0 | 0 | 8488 | |
 | 54 | Bury St Edmunds | 0 | 0 | 8452 | |
@@ -101,7 +101,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), all checks pass, 23 December; in the next release |
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | built: route 1 (`oxford-cowley-1`), all checks pass, 23 December; in the next release |
-| 96 | Sevenoaks | 0 | 0 | 6386 | |
+| 96 | Sevenoaks | 0 | 0 | 6386 | built: route 1 (`sevenoaks-1`), all checks pass, 23 December; 73% on traced roads |
 | 97 | Nelson | 0 | 0 | 6366 | |
 | 98 | Lincoln | 0 | 0 | 6345 | |
 | 99 | Maidstone | 0 | 0 | 6330 | |
@@ -121,7 +121,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 113 | Shrewsbury | 0 | 0 | 5712 | built: route 1 (`shrewsbury-1`), all checks pass, 23 December; in the next release |
 | 114 | Widnes | 0 | 0 | 5673 | built: route 1 (`widnes-1`), all checks pass, 23 December; in the next release |
 | 115 | Telford | 0 | 0 | 5663 | |
-| 116 | Bishopbriggs | 0 | 0 | 5661 | |
+| 116 | Bishopbriggs | 0 | 0 | 5661 | built: route 1 (`bishopbriggs-1`), all checks pass, 23 December; 95% on traced roads |
 | 117 | Eastbourne | 0 | 0 | 5609 | |
 | 118 | Hamilton | 0 | 0 | 5608 | |
 | 119 | Irvine | 0 | 0 | 5306 | |
@@ -134,13 +134,13 @@ Each build session takes the next block of rows given to it and marks each row b
 | 126 | Erith (London) | 0 | 0 | 4921 | built: route 1 (`erith-london-1`), all checks pass, 23 December; in the next release |
 | 127 | Lowestoft(Mobbs Way) | 0 | 0 | 4921 | built: route 1 (`lowestoft-mobbs-way-1`), all checks pass, 23 December; in the next release |
 | 128 | Macclesfield | 0 | 0 | 4910 | built: route 1 (`macclesfield-1`), all checks pass, 23 December; in the next release |
-| 129 | Tunbridge Wells | 0 | 0 | 4887 | |
-| 130 | Basildon | 0 | 0 | 4862 | |
-| 131 | Southend-on-Sea | 0 | 0 | 4797 | |
+| 129 | Tunbridge Wells | 0 | 0 | 4887 | built: route 1 (`tunbridge-wells-1`), all checks pass, 23 December; 53% on traced roads, evidence weak |
+| 130 | Basildon | 0 | 0 | 4862 | built: route 1 (`basildon-1`), all checks pass, 23 December; 79% on traced roads |
+| 131 | Southend-on-Sea | 0 | 0 | 4797 | built: route 1 (`southend-on-sea-1`), all checks pass, 23 December; 96% on traced roads |
 | 132 | Crewe | 0 | 0 | 4725 | |
-| 133 | Redditch | 0 | 0 | 4660 | |
-| 134 | Abergavenny | 0 | 0 | 4650 | |
-| 135 | Redhill Aerodrome | 0 | 0 | 4619 | |
+| 133 | Redditch | 0 | 0 | 4660 | built: route 1 (`redditch-1`), all checks pass, 23 December; 61% on traced roads |
+| 134 | Abergavenny | 0 | 0 | 4650 | built: route 1 (`abergavenny-1`), all checks pass, 23 December; 54% on traced roads, evidence weak |
+| 135 | Redhill Aerodrome | 0 | 0 | 4619 | built: route 1 (`redhill-aerodrome-1`), all checks pass, 23 December; 70% on traced roads |
 | 136 | Grangemouth | 0 | 0 | 4615 | built: route 1 (`grangemouth-1`), all checks pass, 23 December; in the next release |
 | 137 | Dorchester | 0 | 0 | 4561 | |
 | 138 | Boston | 0 | 0 | 4521 | |
