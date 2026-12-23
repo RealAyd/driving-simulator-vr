@@ -348,7 +348,8 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-62.0,247.8),
       starts:[{actor:'steventon-right-car',at:p(-62.0,247.8),delay:0}],
       endAt:p(16.1,335.8),
-      quiet:[{x:-2,z:283,radius:18},{x:13,z:315,radius:14}],
+      quietUntil:p(33.0,430.0),
+      quiet:[{x:-2,z:283,radius:18},{x:13,z:315,radius:14},{x:22,z:378,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-19.3,277.0)},frame:{yaw:0,pitch:22},state:'On Temeside, Steventon Road ahead.'},
         line:{pause:{kind:'stop',at:p(-2.2,282.7)},when:{actor:'steventon-right-car',at:p(13.1,314.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -411,7 +412,8 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(110.5,404.7),
       starts:[{actor:'foldgate-pedestrian',at:p(110.5,404.7),delay:0}],
       endAt:p(205.0,375.4),
-      quiet:[{x:170,z:386,radius:26}],
+      quietUntil:p(413.0,347.0),
+      quiet:[{x:170,z:386,radius:26},{x:404,z:363,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(121.9,401.0)},when:{actor:'foldgate-pedestrian',at:p(169.1,384.4)},frame:{yaw:0,pitch:28},
           state:'On Foldgate Lane.'},
