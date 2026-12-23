@@ -322,7 +322,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       where:'Barn Lane, right into Richmond Road',
       instruction:'Take the next road on the right, please.',
       // (Given past Wentworth Road, the road on the right before Richmond Road.)
-      instructAt:p(305.7,496.2),
+      instructAt:p(309.5,497.4),
       // (Set going as the car comes to wait, so it is there whatever traffic held the car up on the way.)
       starts:[{actor:'barn-car',at:p(389.7,499),delay:0}],
       endAt:p(428.3,540),
@@ -466,10 +466,7 @@ export const SOUTH_YARDLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       starts:[{actor:'lrn-car',at:p(-204.2,761.9),delay:0}],
       endAt:p(-219.1,704.6),
       // The junction, Lincoln Road North to the right, where the red car comes from, and to the left, where it goes.
-      quiet:[{x:-230,z:751,radius:18},{x:-214,z:700,radius:30},{x:-252,z:800,radius:24},
-        // (The next mini-roundabout, clear of other traffic before its instruction.)
-        {x:-418,z:342,radius:20}],
-      quietUntil:p(-324.7,378.8),
+      quiet:[{x:-230,z:751,radius:18},{x:-214,z:700,radius:30},{x:-252,z:800,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-192.9,766.1)},frame:{yaw:0,pitch:22},state:'Approaching the end of Pierce Avenue at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-224,755.1)},when:{actor:'lrn-car',at:p(-222.3,725.7)},frame:{yaw:-70,pitch:26},state:'At the end of Pierce Avenue.'},
