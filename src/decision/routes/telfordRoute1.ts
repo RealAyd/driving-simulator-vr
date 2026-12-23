@@ -49,7 +49,7 @@ export const TELFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Telford, Hortonwood 30 and Queensway: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:57.28,z:-209.4,headingDeg:269.89},
   through:pts([[21.0,-102.0],[355.0,-172.0],[591.0,-41.0],[295.0,416.0],[-122.0,729.0],[-399.0,379.0],[-405.0,52.0],[-155.0,15.0],[21.0,-71.0],[100.0,-211.0]]),
-  shifts:[{from:p(592.2,-37.8),to:p(598.1,-13.5),left:2.05}],
+  shifts:[{from:p(592.2,-37.8),to:p(598.1,-13.5),left:.3}],
   actors:[
     {id:'hortonwood-30-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HORTONWOOD_30_CAR)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
@@ -252,7 +252,7 @@ export const TELFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(603.4,21.1),
       quiet:[{x:594,z:-30,radius:46}],
       place:{
-        check:{pause:{kind:'stop',at:p(598.1,-13.5)},when:{actor:'cyclist',at:p(592.0,-33.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(598.1,-13.5)},when:{actor:'cyclist',at:p(593.1,-26.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(598.1,-13.5)},when:{actor:'cyclist',at:p(603.3,20.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

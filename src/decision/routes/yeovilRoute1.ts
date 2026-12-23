@@ -49,7 +49,7 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Yeovil, Western Avenue and Thorne Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:98.86,z:495.04,headingDeg:184.33},
   through:pts([[-192.0,528.0],[-512.0,66.0],[-598.0,-425.0],[-493.0,-748.0],[-30.0,-801.0],[294.0,-508.0],[542.0,-25.0],[583.0,256.0],[348.0,528.0],[95.0,520.0]]),
-  shifts:[{from:p(-475.7,420.5),to:p(-471.4,415.0),left:-0.6},{from:p(-505.1,234.9),to:p(-500.5,226.5),left:-0.5},{from:p(119.2,-869.8),to:p(117.9,-864.5),left:-0.6},{from:p(-49.1,542.9),to:p(-74.1,540.9),left:.5}],
+  shifts:[{from:p(-442.0,449.6),to:p(-448.0,447.8),left:.5},{from:p(-475.7,420.5),to:p(-471.4,415.0),left:-0.6},{from:p(-505.1,234.9),to:p(-500.5,226.5),left:-0.5},{from:p(119.2,-869.8),to:p(117.9,-864.5),left:-0.6},{from:p(-49.1,542.9),to:p(-74.1,540.9),left:.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
