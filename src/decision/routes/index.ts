@@ -235,6 +235,7 @@ import {HADDINGTON_ROUTE_1} from './haddingtonRoute1';
 import {CARMARTHEN_ROUTE_1} from './carmarthenRoute1';
 import {DUMBARTON_ROUTE_1} from './dumbartonRoute1';
 import {BANGOR_ROUTE_1} from './bangorRoute1';
+import {LLANELLI_ROUTE_1} from './llanelliRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -321,6 +322,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   HADDINGTON_ROUTE_1,
   CARMARTHEN_ROUTE_1,
   DUMBARTON_ROUTE_1,
-  BANGOR_ROUTE_1];
+  BANGOR_ROUTE_1,
+  LLANELLI_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
