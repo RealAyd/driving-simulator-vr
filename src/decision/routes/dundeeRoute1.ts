@@ -249,7 +249,8 @@ export const DUNDEE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'crossing-pedestrian',at:p(212.3,283.9),delay:0}],
       lights:p(167.3,282),
       endAt:p(122.5,280.2),
-      quiet:[{x:164,z:282,radius:22},{x:192,z:283,radius:16},{x:134,z:281,radius:16}],
+      quietUntil:p(-545.4,-123.3),
+      quiet:[{x:-534,z:-108,radius:26},{x:164,z:282,radius:22},{x:192,z:283,radius:16},{x:134,z:281,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(194.3,283)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing at 30 mph.'},
         line:{pause:{kind:'stop',at:p(173.3,282.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(164.6,280.5)},frame:{yaw:0,pitch:30},
