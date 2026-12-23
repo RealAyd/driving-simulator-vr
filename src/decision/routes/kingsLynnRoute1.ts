@@ -473,7 +473,10 @@ export const KINGS_LYNN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car comes down Goodwins Road, so it comes along Goodwins Road from the west whatever held the car up.)
       starts:[{actor:'vancouver-car',at:p(-1222.6,-27.6),delay:0}],
       endAt:p(-1245.0,140.0),
-      quiet:[{x:-1227,z:121,radius:16},{x:-1290,z:160,radius:22},{x:-1250,z:90,radius:18}],
+      quiet:[{x:-1227,z:121,radius:16},{x:-1290,z:160,radius:22},{x:-1250,z:90,radius:18},
+        // (The way out of the South Gates Roundabout, where traffic waits at the lights: clear before the next challenge's car comes round.)
+        {x:-1640,z:365,radius:20}],
+      quietUntil:p(-1503.4,246.1),
       place:{
         approach:{pause:{kind:'moving',at:p(-1202.0,89.4)},frame:{yaw:0,pitch:20},state:'Approaching the mini-roundabout at 30 mph.'},
         line:{pause:{kind:'stop',at:p(-1215.7,110.7)},when:{actor:'vancouver-car',at:p(-1235.1,112.9)},frame:{yaw:-55,pitch:34},state:'At the give way line.'},
