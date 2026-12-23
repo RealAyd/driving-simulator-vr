@@ -45,3 +45,12 @@ Fixed on the way (in the route): the start put in the northbound lane of All Sai
 Engine limits met (recorded, not changed): the planner's way stops 70 m up All Saints' Road from the Hewlett Road mini-roundabout (a very sharp right turn there), so the route comes back by Fairview Road, Victoria Place and Winstonian Road instead of straight up All Saints' Road, which costs about 300 m of traced road.
 
 New examiner sentences: none (every instruction is one already recorded).
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right: background traffic is kept off the side road before Hewlett Road's pedestrian (a car pulled out ahead there and
+turned off in the middle of the moment), and further out round the pedestrian.

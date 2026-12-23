@@ -52,3 +52,9 @@ of 6** (run after the last change). **Listed.**
 
 Fixed on the way (in the route): the pull-up moved 30 m back, clear of a car parked on the far kerb, and then 8 m on, 14 m clear of Elm
 Street.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**

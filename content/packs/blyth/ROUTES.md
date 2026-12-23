@@ -59,3 +59,10 @@ planned lane touched the splitter island's bollard) and leaving Broadway Circle;
 Not fixed (engine limits, recorded): Broadway Circle is not built as a roundabout by the engine (it is too big: its
 ring is one-way roads), so the car is not held at its give way line by the engine's roundabout rules and gives no exit
 signal there.
+
+## Release check, route 1 (23 December 2026): not ready
+
+The checker has one NOT MET: 1 of 8 challenges at a known junction, where the owner's bar is 2 (see Known junctions
+above). **Unlisted** (no button) until the owner decides, or a source names a second junction on this loop. With the
+app's own parked cars the plain drive passes, and so do traffic patterns 4 and 14 and Skip ahead; the alone check was
+not run.
