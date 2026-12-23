@@ -47,7 +47,7 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Malton: Town Street Old Malton and Highfield Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:24.7,z:-11.7,headingDeg:208},
   through:pts([[-68,61],[-160,176],[-226,272],[-229,449],[-228,560],[-281,665],[-301,724],[-372,669],[-439,531],[-503,418],[-589,285],[-603,155],[-507,95],[-479,57],[-381,0],[-217,-90],[25,-90],[315,-151],[578,-192],[783,-385],[864,-676],[921,-855],[930,-918],[954,-914],[921,-855],[864,-676],[783,-385],[578,-192],[250,-134],[32,-26]]),
-  shifts:[{from:p(-213.6,182.1),to:p(-216.6,185.1),left:-0.5},{from:p(-274.4,343.8),to:p(-276.2,350.0),left:-0.7},{from:p(-272.0,589.6),to:p(-272.8,592.5),left:-0.35},{from:p(-273.7,615.4),to:p(-299.5,653.4),left:0.9},{from:p(-262.7,676.6),to:p(-240.3,700.5),left:1.2},{from:p(-231.4,741.9),to:p(-232.5,743.5),left:0.2},{from:p(42.8,-90.1),to:p(40.6,-88.2),left:-0.5},{from:p(-582.5,292.2),to:p(-601.4,275.8),left:.5}],
+  shifts:[{from:p(-213.6,182.1),to:p(-216.6,185.1),left:-0.5},{from:p(-274.4,343.8),to:p(-276.2,350.0),left:-0.7},{from:p(-272.0,589.6),to:p(-272.8,592.5),left:-0.35},{from:p(-274.1,617.4),to:p(-286.4,629.5),left:1.2},{from:p(-258.0,680.3),to:p(-245.1,694.0),left:1.2},{from:p(-231.1,740.9),to:p(-235.3,744.3),left:0.4},{from:p(42.8,-90.1),to:p(40.6,-88.3),left:-0.35},{from:p(-570.2,302.4),to:p(-589.7,286.8),left:0.5}],
   actors:[
     {id:'peasey-hills-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PEASEY_HILLS_LEFT_CAR)},
     {id:'old-maltongate-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(OLD_MALTONGATE_RIGHT_CAR)},
@@ -255,14 +255,14 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Wentworth Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-566.4,305.6),
-      starts:[{actor:'cyclist',at:p(-566.4,305.6),delay:0}],
-      endAt:p(-601.4,275.8),
+      instructAt:p(-554.1,315.9),
+      starts:[{actor:'cyclist',at:p(-554.1,315.9),delay:0}],
+      endAt:p(-589.7,286.8),
       selfCancel:false,
-      quiet:[{x:-601,z:276,radius:36}],
+      quiet:[{x:-590,z:287,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-582.5,292.2)},frame:{yaw:-15,pitch:28},state:'On Wentworth Street.'},
-        stopped:{pause:{kind:'stop',at:p(-601.4,275.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-570.2,302.4)},frame:{yaw:-15,pitch:28},state:'On Wentworth Street.'},
+        stopped:{pause:{kind:'stop',at:p(-589.7,286.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -311,15 +311,15 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Wentworth Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-601.4,275.8),
-      starts:[{actor:'cyclist',at:p(-566.4,305.6),delay:0}],
-      endAt:p(-626.3,251.1),
+      instructAt:p(-589.7,286.8),
+      starts:[{actor:'cyclist',at:p(-554.1,315.9),delay:0}],
+      endAt:p(-614.7,262.2),
       quietUntil:p(-681.8,162.6),
-      quiet:[{x:-601,z:276,radius:42},{x:-705,z:170,radius:30}],
+      quiet:[{x:-590,z:287,radius:42},{x:-705,z:170,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-601.4,275.8)},when:{actor:'cyclist',at:p(-584.7,288.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-589.7,286.8)},when:{actor:'cyclist',at:p(-572.5,298.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-601.4,275.8)},when:{actor:'cyclist',at:p(-626.2,251.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-589.7,286.8)},when:{actor:'cyclist',at:p(-614.7,262.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -426,12 +426,12 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(723.2,-257.4),
       starts:[{actor:'town-street-old-malton-pedestrian',at:p(723.2,-257.4),delay:0}],
-      endAt:p(763.3,-347.1),
+      endAt:p(763.4,-347.2),
       quiet:[{x:749,z:-313,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(729.7,-267.4)},when:{actor:'town-street-old-malton-pedestrian',at:p(747.2,-313.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(729.7,-267.5)},when:{actor:'town-street-old-malton-pedestrian',at:p(747.2,-313.9)},frame:{yaw:0,pitch:28},
           state:'On Town Street Old Malton.'},
-        held:{pause:{kind:'stop',at:p(744.2,-298.0)},when:{actor:'town-street-old-malton-pedestrian',at:p(753.9,-311.8)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(744.2,-298.1)},when:{actor:'town-street-old-malton-pedestrian',at:p(753.9,-311.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -473,10 +473,10 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (fifth exit)',
       where:'Town Street Old Malton at the roundabout, right on to Town Street Old Malton',
       instruction:'At the roundabout, take the fifth exit, please.',
-      instructAt:p(913.1,-835.7),
-      starts:[{actor:'town-street-old-malton-roundabout-car',at:p(913.1,-835.7),delay:0}],
+      instructAt:p(913.1,-835.8),
+      starts:[{actor:'town-street-old-malton-roundabout-car',at:p(913.1,-835.8),delay:0}],
       endAt:p(951.2,-910.8),
-      quietUntil:p(37.2,-64.5),
+      quietUntil:p(37.2,-64.6),
       quiet:[{x:962,z:-1014,radius:88},{x:930,z:-919,radius:14},{x:41,z:-89,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(931.3,-908.6)},frame:{yaw:0,pitch:22},state:'On Town Street Old Malton, the roundabout ahead.'},

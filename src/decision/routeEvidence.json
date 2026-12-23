@@ -1962,8 +1962,9 @@
  },
  "whitby-1": {
   "share": 0.56,
-  "known": 4,
+  "known": 5,
   "challenges": [
+   "spital-bridge-pull-up",
    "helredale-crossing",
    "spital-bridge-left",
    "larpool-lights",
@@ -1995,6 +1996,45 @@
    "burghmuir-roundabout",
    "north-mini",
    "north-zebra"
+  ]
+ },
+ "alness-1": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "b817-roundabout",
+   "high-zebra",
+   "high-crossing",
+   "fyrish-right"
+  ]
+ },
+ "berwick-on-tweed-1": {
+  "share": 0.91,
+  "known": 6,
+  "challenges": [
+   "cemetery-right",
+   "etal-right",
+   "cornhill-roundabout",
+   "etal-left",
+   "northumberland-right",
+   "northumberland-crossing"
+  ]
+ },
+ "montrose-1": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "ferry-right",
+   "basin-view-roundabout",
+   "hume-mini"
+  ]
+ },
+ "peterhead-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "kinmundy-roundabout",
+   "meethill-roundabout"
   ]
  }
 }

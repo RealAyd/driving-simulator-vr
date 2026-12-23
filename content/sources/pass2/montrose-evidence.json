@@ -1,0 +1,161 @@
+{
+ "centre": "Montrose",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.70617,
+  "lon": -2.46114
+ },
+ "address_checked": "2026-12-23",
+ "address": "Montrose Fire Station, 10 Garrison Road, Montrose DD10 8EE",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Montrose Fire Station, 10 Garrison Road, Montrose DD10 8EE, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/montrose (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/montrose",
+   "published": "routes last updated 25 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Caledonia Street",
+    "Ferry Road",
+    "Garrison Road",
+    "Wharf Street",
+    "Basin View",
+    "Brechin Road",
+    "Medicine Well Drive",
+    "North Esk Road"
+   ],
+   "note": "5 GPS traces of real tests. Roads used most: Caledonia Street 5, Ferry Road 5, Garrison Road 5, Wharf Street 5, Basin View 4, Brechin Road 4, Medicine Well Drive 4, North Esk Road 4 (of 5). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Caledonia Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.706414,
+    "lon": -2.463663
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Ferry Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.705916,
+    "lon": -2.463077
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Garrison Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.70601,
+    "lon": -2.46121
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Wharf Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.706839,
+    "lon": -2.470048
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Basin View",
+   "kind": "road",
+   "map": {
+    "lat": 56.707382,
+    "lon": -2.474054
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Medicine Well Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.717202,
+    "lon": -2.471403
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "North Esk Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.717413,
+    "lon": -2.46686
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Garrison Road at Ferry Road",
+   "kind": "junction",
+   "map": {
+    "lat": 56.70592,
+    "lon": -2.46294
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Basin View, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.71215,
+    "lon": -2.47069
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Brechin Road"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 5 traces."
+}

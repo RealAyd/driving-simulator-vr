@@ -1,0 +1,187 @@
+{
+ "centre": "Alness",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.69068,
+  "lon": -4.26797
+ },
+ "address_checked": "2026-12-23",
+ "address": "Unit 22 Fyrish Way, Teaninich Industrial Estate, Alness IV17 0PJ",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Unit 22 Fyrish Way, Teaninich Industrial Estate, Alness IV17 0PJ, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/alness (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/alness",
+   "published": "routes last updated 12 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Teaninich Avenue",
+    "Struie Road",
+    "High Street",
+    "Ardross Street",
+    "Novar Road",
+    "Obsdale Road",
+    "Fyrish Way",
+    "Airfield Road"
+   ],
+   "note": "32 GPS traces of real tests. Roads used most: Teaninich Avenue 32, Struie Road 26, High Street 24, Ardross Street 22, Novar Road 22, Obsdale Road 16, Fyrish Way 15, Airfield Road 14 (of 32). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Teaninich Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.690765,
+    "lon": -4.267559
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 32 of 32 traces."
+  },
+  {
+   "name": "Struie Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.708544,
+    "lon": -4.282156
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 26 of 32 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.696227,
+    "lon": -4.257869
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 32 traces."
+  },
+  {
+   "name": "Ardross Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.697541,
+    "lon": -4.256293
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 32 traces."
+  },
+  {
+   "name": "Novar Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.693798,
+    "lon": -4.267576
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 32 traces."
+  },
+  {
+   "name": "Obsdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.695733,
+    "lon": -4.248406
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 32 traces."
+  },
+  {
+   "name": "Fyrish Way",
+   "kind": "road",
+   "map": {
+    "lat": 57.690414,
+    "lon": -4.268477
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 32 traces."
+  },
+  {
+   "name": "Teaninich Avenue at B817, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.69248,
+    "lon": -4.27069
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "High Street, the zebra crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 57.69628,
+    "lon": -4.25821
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "High Street, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 57.69555,
+    "lon": -4.25118
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Teaninich Avenue at Fyrish Way",
+   "kind": "junction",
+   "map": {
+    "lat": 57.69115,
+    "lon": -4.26809
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Airfield Road"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 32 traces."
+}

@@ -1,0 +1,224 @@
+{
+ "centre": "Berwick-On-Tweed",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.75652,
+  "lon": -2.00907
+ },
+ "address_checked": "2026-12-23",
+ "address": "Berwick Sports and Leisure Centre, Northumberland Road, Berwick-upon-Tweed TD15 2AS",
+ "address_note": "Moved. gov.uk's Find a driving test centre (23 December 2026) still heads the entry with Tweedmouth Industrial Estate, Northumberland Street, TD15 2UY, but says tests are at Berwick Sports and Leisure Centre, Northumberland Road, TD15 2AS, from 24 September 2025. Built for the leisure centre.",
+ "searches": [
+  "routepov.com/centres/berwick-on-tweed (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/berwick-on-tweed",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Etal Road",
+    "Northumberland Road",
+    "Berwick Bypass",
+    "Rotary Way",
+    "Sunnyside Cut",
+    "Cornhill Road",
+    "Cemetery Lane",
+    "Main Street"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Etal Road 15, Northumberland Road 15, Berwick Bypass 14, Rotary Way 10, Sunnyside Cut 9, Cornhill Road 8, Cemetery Lane 7, Main Street 7 (of 15). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Etal Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.759774,
+    "lon": -2.012932
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Northumberland Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.756476,
+    "lon": -2.007875
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Berwick Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 55.74658,
+    "lon": -2.019449
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Rotary Way",
+   "kind": "road",
+   "map": {
+    "lat": 55.759289,
+    "lon": -2.028858
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Sunnyside Cut",
+   "kind": "road",
+   "map": {
+    "lat": 55.749984,
+    "lon": -2.00107
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Cornhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.757909,
+    "lon": -2.024711
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Cemetery Lane",
+   "kind": "road",
+   "map": {
+    "lat": 55.753887,
+    "lon": -2.009964
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.762411,
+    "lon": -2.010635
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Northumberland Road at Cemetery Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 55.75492,
+    "lon": -2.00614
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cemetery Lane at Etal Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.75193,
+    "lon": -2.01769
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cornhill Road, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.75901,
+    "lon": -2.02847
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Cornhill Road at Etal Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.75744,
+    "lon": -2.01597
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Etal Road at Northumberland Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.76122,
+    "lon": -2.01034
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Northumberland Road, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 55.75788,
+    "lon": -2.00843
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 15 traces."
+}

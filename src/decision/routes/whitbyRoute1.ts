@@ -6,7 +6,7 @@ import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
 import {CYCLIST,GREEN_RIGHT_CAR,HELREDALE_CROSSING_PEDESTRIAN,HELREDALE_GARDENS_RIGHT_CAR,SPITAL_BRIDGE_LEFT_CAR} from './whitbyRoute1Paths';
 
 /**
- * Whitby: Spital Bridge and Green Lane: eight challenges on a loop from the test centre: pulling up and moving off on Green Lane, right into Helredale Gardens across oncoming traffic, a signal crossing on Helredale Road, turning right on to Green Lane, turning left on to Spital Bridge, the lights on Spital Bridge and the lights on Larpool Lane. Chosen from the map and the published evidence (content/packs/whitby/ROUTES.md). Scene whitby-route-1
+ * Whitby: Spital Bridge and Green Lane: eight challenges on a loop from the test centre: pulling up and moving off on Spital Bridge, right into Helredale Gardens across oncoming traffic, a signal crossing on Helredale Road, turning right on to Green Lane, turning left on to Spital Bridge, the lights on Spital Bridge and the lights on Larpool Lane. Chosen from the map and the published evidence (content/packs/whitby/ROUTES.md). Scene whitby-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -49,7 +49,7 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Whitby: Spital Bridge and Green Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-27.2,z:26.5,headingDeg:325},
   through:pts([[-44,-7],[13,6],[-39,88],[-141,125],[-156,174],[-174,307],[51,425],[107,583],[128,680],[125,747],[68,667],[52,562],[45,519],[-33,460],[-128,433],[-138,418],[-174,307],[-156,174],[-141,125],[11,64],[94,-84],[40,50],[-141,125],[-156,174],[-174,307],[-138,418],[-140,468],[-60,584],[-143,534],[-138,418],[-174,307],[-156,174],[-141,125],[-39,88],[13,6],[-36,14]]),
-  shifts:[{from:p(-130.8,400.3),to:p(-121.8,396.7),left:-0.35},{from:p(65.1,533.3),to:p(64.3,530.6),left:-0.5},{from:p(36.9,514.9),to:p(36.6,511.6),left:-0.2},{from:p(-134.5,406.2),to:p(-134.6,401.3),left:-0.5},{from:p(140.3,-0.9),to:p(140.7,-3.7),left:-0.35},{from:p(-135.8,499.4),to:p(-134.3,501.3),left:-0.2},{from:p(-134.5,406.2),to:p(-134.7,400.8),left:0.2},{from:p(0.2,71.1),to:p(-22.1,82.4),left:.5}],
+  shifts:[{from:p(-130.8,400.3),to:p(-121.8,396.7),left:-0.35},{from:p(65.1,533.3),to:p(64.3,530.6),left:-0.5},{from:p(36.9,514.9),to:p(36.6,511.6),left:-0.2},{from:p(-134.5,406.2),to:p(-134.6,401.3),left:-0.5},{from:p(140.3,-0.9),to:p(140.7,-3.7),left:-0.35},{from:p(-135.8,499.4),to:p(-134.3,501.3),left:-0.2},{from:p(-134.5,406.2),to:p(-134.7,400.8),left:0.2},{from:p(-151.0,154.4),to:p(-154.4,179.2),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'helredale-gardens-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HELREDALE_GARDENS_RIGHT_CAR)},
@@ -59,19 +59,19 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   ],
   challenges:[
     {
-      id:'green-pull-up',
+      id:'spital-bridge-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Green Lane, on the straight',
+      where:'Spital Bridge, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(19.2,62.1),
-      starts:[{actor:'cyclist',at:p(19.2,62.1),delay:0}],
-      endAt:p(-22.1,82.4),
+      instructAt:p(-144.5,134.6),
+      starts:[{actor:'cyclist',at:p(-144.5,134.6),delay:0}],
+      endAt:p(-154.4,179.2),
       selfCancel:false,
-      quiet:[{x:-22,z:82,radius:36}],
+      quiet:[{x:-154,z:179,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(0.2,71.1)},frame:{yaw:-15,pitch:28},state:'On Green Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-22.1,82.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-151.0,154.4)},frame:{yaw:-15,pitch:28},state:'On Spital Bridge.'},
+        stopped:{pause:{kind:'stop',at:p(-154.4,179.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -115,20 +115,20 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'green-move-off',
+      id:'spital-bridge-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Green Lane, from the kerb',
+      where:'Spital Bridge, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-22.1,82.4),
-      starts:[{actor:'cyclist',at:p(19.2,62.1),delay:0}],
-      endAt:p(-53.9,97.1),
+      instructAt:p(-154.4,179.2),
+      starts:[{actor:'cyclist',at:p(-144.5,134.6),delay:0}],
+      endAt:p(-160.5,213.7),
       quietUntil:p(117.1,749.7),
-      quiet:[{x:-22,z:82,radius:42},{x:-128,z:105,radius:30},{x:-130,z:401,radius:30},{x:103,z:554,radius:30},{x:142,z:746,radius:30}],
+      quiet:[{x:-154,z:179,radius:42},{x:-130,z:401,radius:30},{x:103,z:554,radius:30},{x:142,z:746,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-22.1,82.4)},when:{actor:'cyclist',at:p(-4.0,71.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-154.4,179.2)},when:{actor:'cyclist',at:p(-152.9,158.2)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-22.1,82.4)},when:{actor:'cyclist',at:p(-53.8,97.0)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-154.4,179.2)},when:{actor:'cyclist',at:p(-160.5,213.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

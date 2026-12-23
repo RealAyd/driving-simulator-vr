@@ -153,7 +153,7 @@ for(const c of spec.challenges){
     rows.push([`Traffic lights, ${c.dir??'ahead'}: ${c.road}${c.dir?` on to ${c.to}`:` at ${c.to}`}`,'(lights red)',c.dir?`Mirrors, signal ${c.dir}; wait at the line; look, go on green`:'Interior mirror, slow; wait at the line; look, go on green']);
     console.log(`  stop line ${Math.round(sL)} (${grp.id} ${grp.kind}) stop ${Math.round(stopS)} approach ${Math.round(approachS)} I ${Math.round(I)}`);
   }else if(c.type==='pullup'){
-    const approachS=c.stop-25,Sp=P(c.stop),sh={x:Sp.x+Sp.dz*.5,z:Sp.z-Sp.dx*.5};
+    const approachS=c.stop-25,Sp=P(c.stop),kl=c.left??.5,sh={x:Sp.x+Sp.dz*kl,z:Sp.z-Sp.dx*kl};
     const from=Math.max(2,c.I-80),to=Math.min(LEN-2,c.stop+150),cp=[];
     const smooth=t=>{const u=Math.max(0,Math.min(1,t));return u*u*(3-2*u)};
     for(let s=from;s<=to;s+=5){const q=P(s),o=1.9*Math.min(smooth((s-(c.stop-30))/15),smooth((c.stop+32-s)/15));cp.push({x:q.x-q.dz*o,z:q.z+q.dx*o})}

@@ -47,7 +47,7 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Peebles: Rosetta Road and Edinburgh Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-219.2,z:63.8,headingDeg:333},
   through:pts([[-226,49],[-250,-14],[-279,-73],[-296,-102],[-276,-137],[-226,-119],[-233,-63],[-247,-5],[-179,130],[-153,287],[-85,320],[67,279],[191,241],[275,223],[349,269],[505,482],[509,630],[400,603],[352,605],[225,652],[110,673],[96,644],[80,611],[-3,592],[-84,565],[-121,435],[-153,287],[-200,96]]),
-  shifts:[{from:p(-257.8,-44.2),to:p(-259.1,-40.6),left:-0.35},{from:p(-237.0,16.2),to:p(-227.8,39.4),left:.5}],
+  shifts:[{from:p(-257.8,-44.2),to:p(-259.1,-40.6),left:-0.35},{from:p(-237.0,16.2),to:p(-227.8,39.4),left:0.5}],
   actors:[
     {id:'kingsland-square-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(KINGSLAND_SQUARE_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -302,7 +302,7 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(552.5,543.8),
       starts:[{actor:'innerleithen-roundabout-car',at:p(552.5,543.8),delay:0}],
       endAt:p(563.5,646.9),
-      quiet:[{x:601,z:647,radius:13},{x:595,z:614,radius:14}],
+      quiet:[{x:601,z:647,radius:9},{x:595,z:614,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(593.1,604.4)},frame:{yaw:0,pitch:22},state:'On Edinburgh Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(598.6,631.8)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
