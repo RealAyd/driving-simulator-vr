@@ -429,7 +429,7 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'george-pedestrian',at:p(-387.7,-363.3),delay:0}],
       endAt:p(-336.7,-279.0),
       quietUntil:p(-8.2,-7.6),
-      quiet:[{x:-354,z:-312,radius:26},{x:-276,z:-15,radius:30},{x:-127,z:-21,radius:30},{x:28,z:-110,radius:30},{x:46,z:14,radius:30},{x:-4,z:17,radius:30}],
+      quiet:[{x:-354,z:-312,radius:26},{x:-303,z:-139,radius:60},{x:-276,z:-15,radius:30},{x:-127,z:-21,radius:30},{x:28,z:-110,radius:30},{x:46,z:14,radius:30},{x:-4,z:17,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-380.1,-354.1)},when:{actor:'george-pedestrian',at:p(-352.2,-312.6)},frame:{yaw:0,pitch:28},
           state:'On George Street.'},

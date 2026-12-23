@@ -231,7 +231,6 @@ import {WALLASEY_ROUTE_1} from './wallaseyRoute1';
 import {FRASERBURGH_ROUTE_1} from './fraserburghRoute1';
 import {HEXHAM_ROUTE_1} from './hexhamRoute1';
 import {ALNESS_ROUTE_1} from './alnessRoute1';
-import {MONTROSE_ROUTE_1} from './montroseRoute1';
 import {PETERHEAD_ROUTE_1} from './peterheadRoute1';
 import {WHITBY_ROUTE_1} from './whitbyRoute1';
 import {PEEBLES_ROUTE_1} from './peeblesRoute1';
@@ -240,6 +239,7 @@ import {BERWICK_ON_TWEED_ROUTE_1} from './berwickOnTweedRoute1';
 import {LOUTH_ROUTE_1} from './louthRoute1';
 import {INVERURIE_ROUTE_1} from './inverurieRoute1';
 import {ALNWICK_ROUTE_1} from './alnwickRoute1';
+import {MONTROSE_ROUTE_1} from './montroseRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -323,7 +323,6 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   FRASERBURGH_ROUTE_1,
   HEXHAM_ROUTE_1,
   ALNESS_ROUTE_1,
-  MONTROSE_ROUTE_1,
   PETERHEAD_ROUTE_1,
   WHITBY_ROUTE_1,
   PEEBLES_ROUTE_1,
@@ -331,6 +330,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   BERWICK_ON_TWEED_ROUTE_1,
   LOUTH_ROUTE_1,
   INVERURIE_ROUTE_1,
-  ALNWICK_ROUTE_1];
+  ALNWICK_ROUTE_1,
+  MONTROSE_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);
