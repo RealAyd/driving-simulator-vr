@@ -1960,13 +1960,5 @@
    "tanerdy-roundabout",
    "bronwydd-roundabout"
   ]
- },
- "barry-1": {
-  "share": 0.77,
-  "known": 2,
-  "challenges": [
-   "hood-lights",
-   "ceiniog-roundabout"
-  ]
  }
 }

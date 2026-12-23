@@ -228,7 +228,6 @@ import {KENDAL_OXENHOLME_ROAD_ROUTE_1} from './kendalOxenholmeRoadRoute1';
 import {SKEGNESS_ROUTE_1} from './skegnessRoute1';
 import {AYR_ROUTE_1} from './ayrRoute1';
 import {NEWTOWN_ROUTE_1} from './newtownRoute1';
-import {BARRY_ROUTE_1} from './barryRoute1';
 import {OSWESTRY_ROUTE_1} from './oswestryRoute1';
 import {BARROW_IN_FURNESS_ROUTE_1} from './barrowInFurnessRoute1';
 import {HADDINGTON_ROUTE_1} from './haddingtonRoute1';
@@ -316,7 +315,6 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   SKEGNESS_ROUTE_1,
   AYR_ROUTE_1,
   NEWTOWN_ROUTE_1,
-  BARRY_ROUTE_1,
   OSWESTRY_ROUTE_1,
   BARROW_IN_FURNESS_ROUTE_1,
   HADDINGTON_ROUTE_1,

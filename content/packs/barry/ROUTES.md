@@ -32,6 +32,6 @@ Departure 51.39966, -3.27902; return 51.39970, -3.27894.
 
 ### Drives
 
-**Not ready: no button.** On 23 December 2026 each challenge passes on its own and the checker is clean, but the first drive fails: the car goes over the kerb turning back through the gap in the central reservation on Ffordd y Mileniwm. The drives with traffic and Skip ahead have not been passed.
+**Not ready: no button.** On 23 December 2026 each challenge passes on its own and the checker is clean, but the first drive fails: the car goes over the kerb turning back through the gap in the central reservation on Ffordd y Mileniwm. The drives with traffic and Skip ahead have not been passed. It is kept out of `src/decision/routes/index.ts`, because a route in that list can be opened from the home screen; `tools/centres/draft/wire.py` puts it back.
 
 Route map: `content/sources/pass2/barry/barry-route-1.png`.
