@@ -49,3 +49,7 @@ met; the review checks pass. All rules met.
 **Listed.** The paused pictures have not been looked at on a screen.
 
 Route map: `content/sources/pass2/carlisle/carlisle-route-1.png`.
+
+### Release check, 23 December 2026
+
+All four drives, every challenge on its own, the checker and the pull-up check pass. Changed for it: one kept-clear ring over the Balfour turn, and a wider and longer one on Raffles Avenue (a background car met the learner's face to face and neither could pass).

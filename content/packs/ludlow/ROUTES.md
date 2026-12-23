@@ -48,3 +48,7 @@ met; the review checks pass. All rules met.
 **Listed.** The paused pictures have not been looked at on a screen.
 
 Route map: `content/sources/pass2/ludlow/ludlow-route-1.png`.
+
+### Release check, 23 December 2026
+
+All four drives, every challenge on its own, the checker and the pull-up check pass. Changed for it: traffic is held clear of the cyclist's way on Sheet Road, and off the bends at Weeping Cross Lane, Steventon Road and Foldgate Lane.

@@ -58,3 +58,7 @@ spacing met; the review checks pass. All rules met.
 **Listed.** The paused pictures have not been looked at on a screen.
 
 Route map: `content/sources/pass2/merthyr-tydfil/merthyr-tydfil-route-1.png`.
+
+### Release check, 23 December 2026
+
+All four drives, every challenge on its own, the checker and the pull-up check pass. Changed for it: the stop at Leo's Roundabout is 0.6 m further back, where the car waits when the roundabout is busy (the blue car had gone past its point).

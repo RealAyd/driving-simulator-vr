@@ -69,3 +69,7 @@ circle where Regent Street joins Union Street, kept until the car is past it (pa
 out of Regent Street stand facing each other just past the mini-roundabout).
 
 No new examiner sentences: every instruction is one already recorded.
+
+### Release check, 23 December 2026
+
+All four drives, every challenge on its own, the checker and the pull-up check pass. Changed for it: background traffic is kept off the Wormald Street and Union Street junction after the move-off (the car stood 56 s behind it).

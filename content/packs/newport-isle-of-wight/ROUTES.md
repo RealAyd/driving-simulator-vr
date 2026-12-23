@@ -55,10 +55,14 @@ junctions; spacing met; the review checks pass. All rules met.
 ### Drive
 
 `ROUTES=newport-isle-of-wight-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **5 of
-6. Unlisted.** With Skip ahead the car stands 90 s on Manners View (the test allows 47 s), held by a background car
+6 when built, unlisted then** (see the release check below). With Skip ahead the car stands 90 s on Manners View (the test allows 47 s), held by a background car
 that backs out of its way between parked cars. An earlier version with the pull-up instruction 3 m sooner drove 6 of 6
 but had two challenges just under 300 m apart. The two small roundabouts leave almost no room either, so small changes
 tip it. To list it: a way to keep traffic off Manners View from the move-off to the mini-roundabout, or a planner that
 rounds small roundabouts clear of the splitter bollards. The paused pictures have not been looked at on a screen.
 
 Route map: `content/sources/pass2/newport-isle-of-wight/newport-isle-of-wight-route-1.png`.
+
+### Release check, 23 December 2026
+
+All four drives, every challenge on its own, the checker and the pull-up check pass. Changed for it: background traffic is kept off Bishops Way's end on Manners View (a car passed 0.16 m from the learner's). Skip ahead, which failed when the route was built, passes. **Listed.**

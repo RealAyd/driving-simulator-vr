@@ -54,3 +54,7 @@ met; the review checks pass. All rules met.
 **Listed.** The paused pictures have not been looked at on a screen.
 
 Route map: `content/sources/pass2/winchester/winchester-route-1.png`.
+
+### Release check, 23 December 2026
+
+All four drives, every challenge on its own, the checker and the pull-up check pass. Changed for it: the St Cross zebra's kept-clear ring no longer covers Canon Street's give way line; traffic is kept off the top of Saint James' Lane for the right turn; three parked cars on Saint James' Lane left out (`src/decision/kerbClear.json`: traffic both ways jammed there).
