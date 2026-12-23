@@ -1,0 +1,116 @@
+{
+ "centre": "Isle of Skye (Broadford)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.2387,
+  "lon": -5.8946
+ },
+ "address_checked": "2026-12-23",
+ "address": "Fire Station, Old School House, Broadford, IV49 9AQ",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "www.drivingtesttips.biz/isle-of-skye-driving-test-routes.html (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (published route list)",
+   "url": "https://www.drivingtesttips.biz/isle-of-skye-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "A87",
+    "Rathad na h-Atha",
+    "Pàirc an Aoil",
+    "A851"
+   ],
+   "note": "A published list of car test routes, by this site. Undated. intensivelessons.co.uk has the same list (one source). Road names only; no recorded traces. It calls the A87 through the village Main Road, and Rathad na h-Atha Ford Road."
+  }
+ ],
+ "places": [
+  {
+   "name": "A87",
+   "kind": "road",
+   "map": {
+    "lat": 57.239109,
+    "lon": -5.898367
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Rathad na h-Atha",
+   "kind": "road",
+   "map": {
+    "lat": 57.242649,
+    "lon": -5.913168
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Pàirc an Aoil",
+   "kind": "road",
+   "map": {
+    "lat": 57.238317,
+    "lon": -5.897927
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "A851",
+   "kind": "road",
+   "map": {
+    "lat": 57.235704,
+    "lon": -5.872276
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "The A87 and Rathad na Seann Sgoile",
+   "kind": "junction",
+   "map": {
+    "lat": 57.238053,
+    "lon": -5.894551
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the centre's own road meets a listed road."
+  },
+  {
+   "name": "The A87 and the B8083",
+   "kind": "junction",
+   "map": {
+    "lat": 57.241781,
+    "lon": -5.911119
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the A87, in the list."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: a published route list. No recorded traces. Every road is likely, none confirmed."
+}

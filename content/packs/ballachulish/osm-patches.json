@@ -20,5 +20,6 @@
  {"op": "set-tag", "type": "way", "id": 948982290, "k": "name", "v": "B863", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
  {"op": "set-tag", "type": "way", "id": 951826323, "k": "name", "v": "A82", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
  {"op": "set-tag", "type": "way", "id": 141432030, "k": "name", "v": "B863", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
- {"op": "set-tag", "type": "way", "id": 210595141, "k": "name", "v": "B863", "why": "No name on the map: named by its road number, so the planner may turn on to it."}
+ {"op": "set-tag", "type": "way", "id": 210595141, "k": "name", "v": "B863", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 31726498, "k": "name", "v": "West Laroch", "why": "The 12 m that joins Loan Fern to West Laroch has no name on the map: named after the road it joins, so the planner may turn on to it."}
 ]

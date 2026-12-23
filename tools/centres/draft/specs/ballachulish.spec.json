@@ -1,0 +1,166 @@
+{
+ "slug": "ballachulish",
+ "camel": "ballachulish",
+ "n": 1,
+ "id": "ballachulish-1",
+ "CONST": "BALLACHULISH_ROUTE_1",
+ "name": "Ballachulish",
+ "scene": "ballachulish-route-1",
+ "title": "Ballachulish: Loan Fern and West Laroch",
+ "doc": "Ballachulish, Loan Fern and West Laroch: seven challenges from the test centre in Glencoe along the A82 and back: left on to the B863, left off the A82 with someone crossing the side road, a pedestrian on Loanfern, pulling up and moving off on West Laroch, right on to the A82, and left into the B863 with someone crossing it.",
+ "start": {
+  "x": 1092,
+  "z": -490,
+  "headingDeg": 100
+ },
+ "through": [
+  [
+   1007,
+   -401
+  ],
+  [
+   919,
+   -384
+  ],
+  [
+   700,
+   -312
+  ],
+  [
+   290,
+   -205
+  ],
+  [
+   -177,
+   -175
+  ],
+  [
+   -478,
+   58
+  ],
+  [
+   -652,
+   397
+  ],
+  [
+   -795,
+   437
+  ],
+  [
+   -1031,
+   280
+  ],
+  [
+   -1150,
+   145
+  ],
+  [
+   -957,
+   56
+  ],
+  [
+   -560,
+   -96
+  ],
+  [
+   -177,
+   -175
+  ],
+  [
+   290,
+   -205
+  ],
+  [
+   700,
+   -312
+  ],
+  [
+   919,
+   -384
+  ],
+  [
+   994,
+   -467
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 5295,
+   "toS": 5338,
+   "left": 0.5
+  }
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "b863-left",
+   "I": 168,
+   "at": 254,
+   "from": "Lorn Drive",
+   "to": "the B863",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "sideped",
+   "id": "village-left",
+   "at": 1591,
+   "road": "the A82",
+   "I": 1495,
+   "to": "the village road"
+  },
+  {
+   "type": "ped",
+   "id": "loanfern-pedestrian",
+   "at": 1960,
+   "road": "Loanfern",
+   "I": 1890,
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "laroch-pull-up",
+   "I": 2560,
+   "stop": 2630,
+   "road": "West Laroch"
+  },
+  {
+   "type": "moveoff",
+   "id": "laroch-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "a82-right",
+   "I": 2975,
+   "at": 3050,
+   "from": "the village road",
+   "to": "the A82",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "sideped",
+   "id": "b863-return-left",
+   "at": 5149,
+   "road": "the A82",
+   "I": 5055,
+   "to": "the B863"
+  }
+ ]
+}

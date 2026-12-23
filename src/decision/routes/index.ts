@@ -233,6 +233,13 @@ import {BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1} from './birminghamCocksMoorsWoodsR
 import {LEEDS_COLTON_MILL_ROUTE_1} from './leedsColtonMillRoute1';
 import {MEDWAY_AMBLEY_ROAD_ROUTE_1} from './medwayAmbleyRoadRoute1';
 import {ASHFORD_LONDON_MIDDLESEX_ROUTE_1} from './ashfordLondonMiddlesexRoute1';
+import {PITLOCHRY_ROUTE_1} from './pitlochryRoute1';
+import {ROTHESAY_ROUTE_1} from './rothesayRoute1';
+import {BRODICK_ISLE_OF_ARRAN_ROUTE_1} from './brodickIsleOfArranRoute1';
+import {ISLAY_ISLAND_ROUTE_1} from './islayIslandRoute1';
+import {ISLE_OF_SKYE_BROADFORD_ROUTE_1} from './isleOfSkyeBroadfordRoute1';
+import {LAIRG_ROUTE_1} from './lairgRoute1';
+import {BALLACHULISH_ROUTE_1} from './ballachulishRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -292,6 +299,13 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
   SWINDON_ROUTE_1,SWINDON_ROUTE_2,
   GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  BALLACHULISH_ROUTE_1,
+  LAIRG_ROUTE_1,
+  ISLE_OF_SKYE_BROADFORD_ROUTE_1,
+  ISLAY_ISLAND_ROUTE_1,
+  BRODICK_ISLE_OF_ARRAN_ROUTE_1,
+  ROTHESAY_ROUTE_1,
+  PITLOCHRY_ROUTE_1,
   ASHFORD_LONDON_MIDDLESEX_ROUTE_1,
   MEDWAY_AMBLEY_ROAD_ROUTE_1,
   LEEDS_COLTON_MILL_ROUTE_1,

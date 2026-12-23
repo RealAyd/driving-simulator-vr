@@ -1,0 +1,155 @@
+{
+ "slug": "pitlochry",
+ "camel": "pitlochry",
+ "n": 1,
+ "id": "pitlochry-1",
+ "CONST": "PITLOCHRY_ROUTE_1",
+ "name": "Pitlochry",
+ "scene": "pitlochry-route-1",
+ "title": "Pitlochry: Atholl Road and West Moulin Road",
+ "doc": "Pitlochry, Atholl Road and West Moulin Road: seven challenges on a loop from the test centre: right at the West Moulin Road lights, pulling up and moving off, ahead at the St Colm Place mini-roundabout, a pedestrian on East Moulin Road, right on to Atholl Road, and the signal crossing just past the centre.",
+ "start": {
+  "x": -16,
+  "z": 705,
+  "headingDeg": 300
+ },
+ "through": [
+  [
+   -266,
+   555
+  ],
+  [
+   -304,
+   405
+  ],
+  [
+   -152,
+   296
+  ],
+  [
+   -4,
+   8
+  ],
+  [
+   79,
+   -221
+  ],
+  [
+   204,
+   -411
+  ],
+  [
+   288,
+   -160
+  ],
+  [
+   365,
+   278
+  ],
+  [
+   340,
+   647
+  ],
+  [
+   229,
+   765
+  ],
+  [
+   100,
+   767
+  ],
+  [
+   -16,
+   705
+  ],
+  [
+   -110,
+   653
+  ],
+  [
+   -200,
+   600
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "moulin-lights",
+   "at": 378,
+   "road": "Atholl Road",
+   "I": 285,
+   "dir": "right",
+   "to": "West Moulin Road",
+   "end": 460,
+   "all": true
+  },
+  {
+   "type": "pullup",
+   "id": "moulin-pull-up",
+   "I": 640,
+   "stop": 710,
+   "road": "West Moulin Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "moulin-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "mini",
+   "id": "st-colm-mini",
+   "at": 1253,
+   "road": "West Moulin Road",
+   "I": 1165,
+   "to": "West Moulin Road",
+   "name": "the St Colm Place mini-roundabout",
+   "view": {
+    "yaw": -60,
+    "pitch": 36,
+    "shift": 2
+   }
+  },
+  {
+   "type": "ped",
+   "id": "east-moulin-pedestrian",
+   "at": 1880,
+   "road": "East Moulin Road",
+   "I": 1810,
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "atholl-right",
+   "I": 2705,
+   "at": 2793,
+   "from": "East Moulin Road",
+   "to": "Atholl Road",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 6
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "atholl-crossing",
+   "at": 3160,
+   "road": "Atholl Road",
+   "I": 3080,
+   "view": {
+    "yaw": -5,
+    "pitch": 44,
+    "shift": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "slug": "lairg",
+ "camel": "lairg",
+ "n": 1,
+ "id": "lairg-1",
+ "CONST": "LAIRG_ROUTE_1",
+ "name": "Lairg",
+ "scene": "lairg-route-1",
+ "title": "Lairg: Main Street and Saval Road",
+ "doc": "Lairg, Main Street and Saval Road: seven challenges on a loop from the test centre: pulling up and moving off, right into Manse Road and right into Culbuie Road, both across oncoming traffic, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street.",
+ "start": {
+  "x": 190,
+  "z": 335,
+  "headingDeg": 275
+ },
+ "through": [
+  [
+   0,
+   300
+  ],
+  [
+   -200,
+   100
+  ],
+  [
+   -190,
+   -150
+  ],
+  [
+   -80,
+   -240
+  ],
+  [
+   100,
+   -155
+  ],
+  [
+   380,
+   -220
+  ],
+  [
+   450,
+   0
+  ],
+  [
+   330,
+   170
+  ],
+  [
+   165,
+   300
+  ],
+  [
+   0,
+   300
+  ]
+ ],
+ "shifts": [
+  {
+   "fromS": 998,
+   "toS": 1052,
+   "left": 0.4
+  },
+  {
+   "fromS": 1398,
+   "toS": 1407,
+   "left": 0.4
+  },
+  {
+   "fromS": 1733,
+   "toS": 1741,
+   "left": 0.4
+  },
+  {
+   "fromS": 1901,
+   "toS": 1910,
+   "left": 0.4
+  },
+  {
+   "fromS": 2144,
+   "toS": 2168,
+   "left": 0.4
+  },
+  {
+   "fromS": 2232,
+   "toS": 2246,
+   "left": 0.4
+  }
+ ],
+ "challenges": [
+  {
+   "type": "pullup",
+   "id": "main-pull-up",
+   "I": 75,
+   "stop": 140,
+   "road": "Main Street",
+   "left": 0.9
+  },
+  {
+   "type": "moveoff",
+   "id": "main-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "right",
+   "id": "manse-right",
+   "at": 711,
+   "road": "the A836",
+   "I": 624,
+   "to": "Manse Road"
+  },
+  {
+   "type": "right",
+   "id": "culbuie-right",
+   "at": 1404,
+   "road": "Saval Road",
+   "I": 1316,
+   "to": "Culbuie Road"
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "laundry-right",
+   "I": 1645,
+   "at": 1733,
+   "from": "Culbuie Road",
+   "to": "Laundry Road",
+   "view": {
+    "yaw": -50,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "ped",
+   "id": "laundry-pedestrian",
+   "at": 2080,
+   "road": "Laundry Road",
+   "I": 2010
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "main-right",
+   "I": 2330,
+   "at": 2417,
+   "from": "Laundry Road",
+   "to": "Main Street",
+   "view": {
+    "yaw": -55,
+    "pitch": 40,
+    "shift": 2
+   }
+  }
+ ]
+}

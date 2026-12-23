@@ -23,5 +23,6 @@
  {"op": "set-tag", "type": "way", "id": 417953357, "k": "name", "v": "A87", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
  {"op": "set-tag", "type": "way", "id": 865939957, "k": "name", "v": "A87", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
  {"op": "set-tag", "type": "way", "id": 1100723923, "k": "name", "v": "A87", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
- {"op": "set-tag", "type": "way", "id": 1100723924, "k": "name", "v": "A87", "why": "No name on the map: named by its road number, so the planner may turn on to it."}
+ {"op": "set-tag", "type": "way", "id": 1100723924, "k": "name", "v": "A87", "why": "No name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1163893534, "k": "name", "v": "Rathad a' Ghlinne", "why": "The 39 m that joins Rathad a' Ghlinne to Sealladh a' Bhàigh has no name on the map: named after the road it joins, so the planner may turn on to it."}
 ]

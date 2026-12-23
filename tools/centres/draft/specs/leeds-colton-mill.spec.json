@@ -194,7 +194,15 @@
     "yaw": -55,
     "pitch": 40,
     "shift": 2
-   }
+   },
+   "quietUntilS": 2790,
+   "quietMore": [
+    [
+     24,
+     320,
+     45
+    ]
+   ]
   },
   {
    "type": "emerge",

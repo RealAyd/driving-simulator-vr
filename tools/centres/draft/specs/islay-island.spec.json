@@ -1,0 +1,148 @@
+{
+ "slug": "islay-island",
+ "camel": "islayIsland",
+ "n": 1,
+ "id": "islay-island-1",
+ "CONST": "ISLAY_ISLAND_ROUTE_1",
+ "name": "Islay Island",
+ "scene": "islay-island-route-1",
+ "title": "Bowmore: Main Street and Moss Road",
+ "doc": "Islay, Bowmore, Main Street and Moss Road: seven challenges on a loop from the test centre: left on to Main Street, pulling up and moving off on Low Road, a pedestrian on Moss Road, right on to School Street, right into Hawthorn Lane across oncoming traffic, and right on to Main Street.",
+ "start": {
+  "x": 140,
+  "z": -78,
+  "headingDeg": 245
+ },
+ "through": [
+  [
+   60,
+   0
+  ],
+  [
+   75,
+   250
+  ],
+  [
+   60,
+   360
+  ],
+  [
+   -30,
+   360
+  ],
+  [
+   -80,
+   200
+  ],
+  [
+   -150,
+   35
+  ],
+  [
+   -190,
+   -30
+  ],
+  [
+   -70,
+   -150
+  ],
+  [
+   100,
+   -180
+  ],
+  [
+   240,
+   -160
+  ],
+  [
+   200,
+   0
+  ],
+  [
+   50,
+   0
+  ],
+  [
+   140,
+   -78
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "main-left",
+   "I": 30,
+   "at": 104,
+   "from": "Jamieson Street",
+   "to": "Main Street",
+   "view": {
+    "yaw": -45,
+    "pitch": 40
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "low-pull-up",
+   "I": 330,
+   "stop": 395,
+   "road": "Low Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "low-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "ped",
+   "id": "moss-pedestrian",
+   "at": 790,
+   "road": "Moss Road",
+   "I": 720,
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "school-right",
+   "I": 1135,
+   "at": 1186,
+   "from": "School Lane",
+   "to": "School Street",
+   "view": {
+    "yaw": -35,
+    "pitch": 40,
+    "shift": -2
+   }
+  },
+  {
+   "type": "right",
+   "id": "hawthorn-right",
+   "at": 1632,
+   "road": "Shore Street",
+   "I": 1545,
+   "to": "Hawthorn Lane"
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "main-right",
+   "I": 2035,
+   "at": 2121,
+   "from": "High Street",
+   "to": "Main Street",
+   "view": {
+    "yaw": -40,
+    "pitch": 40
+   }
+  }
+ ]
+}

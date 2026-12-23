@@ -406,7 +406,8 @@ export const LEEDS_COLTON_MILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(-187.1,311.6),
       starts:[{actor:'school-lane-mini-car',at:p(-187.1,311.6),delay:0}],
       endAt:p(-69.3,333.0),
-      quiet:[{x:-99,z:339,radius:16},{x:-134,z:338,radius:14}],
+      quietUntil:p(84.1,315.6),
+      quiet:[{x:-99,z:339,radius:16},{x:-134,z:338,radius:14},{x:24,z:320,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-143.9,335.8)},frame:{yaw:0,pitch:22},state:'On Colton Lane, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-116.2,339.5)},when:{actor:'school-lane-mini-car',at:p(-84.6,339.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

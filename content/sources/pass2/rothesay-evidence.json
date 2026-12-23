@@ -1,0 +1,172 @@
+{
+ "centre": "Rothesay",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.8364,
+  "lon": -5.0555
+ },
+ "address_checked": "2026-12-23",
+ "address": "9 King Street, Rothesay, PA20 0DG",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "routepov.com/centres/rothesay (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/rothesay",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "High Street",
+    "Mill Street",
+    "Barone Road",
+    "King Street",
+    "Battery Place",
+    "Craigmore Road",
+    "East Princes Street",
+    "Mountstuart Road"
+   ],
+   "note": "Counts of the roads used on 17 recorded traces. The source writes Mount Stuart Road; the map writes Mountstuart Road."
+  }
+ ],
+ "places": [
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.8363,
+    "lon": -5.054087
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 17 traces."
+  },
+  {
+   "name": "Mill Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.835206,
+    "lon": -5.05632
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 17 traces."
+  },
+  {
+   "name": "Barone Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.833534,
+    "lon": -5.060474
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 17 traces."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.836638,
+    "lon": -5.056114
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 17 traces."
+  },
+  {
+   "name": "Battery Place",
+   "kind": "road",
+   "map": {
+    "lat": 55.841062,
+    "lon": -5.046625
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 17 traces."
+  },
+  {
+   "name": "Craigmore Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.835162,
+    "lon": -5.025454
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 17 traces."
+  },
+  {
+   "name": "East Princes Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.837511,
+    "lon": -5.051783
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 17 traces."
+  },
+  {
+   "name": "Mountstuart Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.843053,
+    "lon": -5.04134
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 17 traces."
+  },
+  {
+   "name": "High Street and Castle Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.836333,
+    "lon": -5.054055
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on High Street, on 12 of 17 traces."
+  },
+  {
+   "name": "East Princes Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 55.837708,
+    "lon": -5.051959
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on East Princes Street, on 8 of 17 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 17 recorded traces. Every road is likely, none confirmed."
+}

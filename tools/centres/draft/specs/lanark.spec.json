@@ -9,9 +9,9 @@
  "title": "Lanark: Hyndford Road and St Leonard Street",
  "doc": "Lanark, Hyndford Road and St Leonard Street: eight challenges from the test centre into the town and back: the first exit on to Hyndford Road, pulling up and moving off, the first exit at the Ladyacre Road roundabout, the High Street signal crossing, the Woodstock Road zebra crossing, the first exit back on to Hyndford Road, and the second exit back into Acorn Road.",
  "start": {
-  "x": 1090,
-  "z": 653.5,
-  "headingDeg": 130
+  "x": 1091.7,
+  "z": 651.8,
+  "headingDeg": 133
  },
  "through": [
   [
@@ -83,7 +83,23 @@
    773
   ]
  ],
- "shifts": [],
+ "shifts": [
+  {
+   "fromS": 2,
+   "toS": 24,
+   "left": 0.3
+  },
+  {
+   "fromS": 77,
+   "toS": 83,
+   "left": -0.35
+  },
+  {
+   "fromS": 2813,
+   "toS": 2826,
+   "left": 0.9
+  }
+ ],
  "challenges": [
   {
    "type": "roundabout",

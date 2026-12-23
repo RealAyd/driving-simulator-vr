@@ -1,0 +1,135 @@
+{
+ "centre": "Ballachulish",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.6826,
+  "lon": -5.1046
+ },
+ "address_checked": "2026-12-23",
+ "address": "Mountain Rescue Centre, Glencoe, PH49 4HP",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "www.drivingtesttips.biz/ballachulish-driving-test-routes.html (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (published route list)",
+   "url": "https://www.drivingtesttips.biz/ballachulish-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "B863",
+    "A82",
+    "West Laroch",
+    "East Laroch",
+    "Albert Road",
+    "Croft Road",
+    "Oban Road"
+   ],
+   "note": "A published list of car test routes, by this site. Undated. intensivelessons.co.uk has the same list (one source). Road names only; no recorded traces. It calls the B863 Kinlochleven Road."
+  }
+ ],
+ "places": [
+  {
+   "name": "B863",
+   "kind": "road",
+   "map": {
+    "lat": 56.682324,
+    "lon": -5.106818
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "A82",
+   "kind": "road",
+   "map": {
+    "lat": 56.681333,
+    "lon": -5.104575
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "West Laroch",
+   "kind": "road",
+   "map": {
+    "lat": 56.673978,
+    "lon": -5.134182
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Albert Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.677089,
+    "lon": -5.135441
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Croft Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.67618,
+    "lon": -5.138855
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "The A82 and the B863",
+   "kind": "junction",
+   "map": {
+    "lat": 56.681416,
+    "lon": -5.107519
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  },
+  {
+   "name": "The A82 and the village road",
+   "kind": "junction",
+   "map": {
+    "lat": 56.677275,
+    "lon": -5.140748
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on the A82, in the list."
+  }
+ ],
+ "unmatched": [
+  "East Laroch",
+  "Oban Road"
+ ],
+ "summary": "One source names roads: a published route list. No recorded traces. Every road is likely, none confirmed."
+}
