@@ -44,7 +44,7 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'hornchurch-london':'Hornchurch (London)',
   'cheltenham':'Cheltenham',
   'blyth':'Blyth',
-  'stoke-on-trent-cobridge':'Stoke-on-Trent (Cobridge)',
+  'stoke-on-trent-cobridge':'Stoke-On-Trent (Cobridge)',
   'featherstone':'Featherstone',
   'cambridge-brookmount-court':'Cambridge (Brookmount Court)',
   'chingford-london':'Chingford (London)',
