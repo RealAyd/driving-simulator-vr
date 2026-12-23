@@ -257,7 +257,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 249 | Gairloch | 0 | 0 | 52 | blocked, 23 December: the 3 published traces run 59 to 90 miles; in the village they name three roads (Strath, School Brae and Achtercairn Brae, about 1.6 km in all) that join end to end and make no loop, so there is nowhere to fit seven challenges |
 | 250 | Mallaig | 0 | 0 | 46 | built: route 1 (`mallaig-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 87% on named roads, older list only, no traces |
 | 251 | Isle of Mull | 0 | 0 | 28 | blocked, 23 December: the only published source is one older route list, and none of its road names (Craignure Rd, Tobermory Rd, Ulva Ferry Rd) is on the map; round Salen, where the test centre is, the only loop is 1.1 km, too short for seven challenges |
-| 252 | Barra | 0 | 0 | 10 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
+| 252 | Barra | 0 | 0 | 10 | built: route 1 (`barra-1`), all checks pass, 23 December; 80% on named roads, 5 traces |
 | 253 | Isle of Tiree | 0 | 0 | 10 | blocked, 23 December: the only published source is one older route list, and its roads run to Scarinish and back by single-track roads with no names on the map; the only loop by the test centre is about 0.7 km, too short for seven challenges |
 | 254 | Isles of Scilly | 0 | 0 | 8 | built: route 1 (`isles-of-scilly-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 77% on named roads, older list only, no traces |
 | 255 | Aberfeldy | 0 | 0 | 0 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |

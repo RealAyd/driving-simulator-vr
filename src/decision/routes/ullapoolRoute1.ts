@@ -67,7 +67,7 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(93.8,-93.5),
       starts:[{actor:'moss-mini-car',at:p(93.8,-93.5),delay:0}],
       endAt:p(139.4,-212.5),
-      quiet:[{x:159,z:-175,radius:16},{x:138,z:-154,radius:14}],
+      quiet:[{x:159,z:-175,radius:16},{x:138,z:-154,radius:14},{x:162,z:-174,radius:46}],
       place:{
         approach:{pause:{kind:'moving',at:p(132.7,-145.9)},frame:{yaw:0,pitch:22},state:'On Riverside Terrace, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(149.2,-168.3)},when:{actor:'moss-mini-car',at:p(171.6,-155.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -129,7 +129,7 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(79.2,-408.9),
       starts:[{actor:'north-right-car',at:p(79.2,-408.9),delay:0}],
       endAt:p(144.7,-467.2),
-      quiet:[{x:109,z:-501,radius:18},{x:132,z:-482,radius:14}],
+      quiet:[{x:109,z:-501,radius:18},{x:132,z:-482,radius:14},{x:60,z:-540,radius:60}],
       place:{
         approach:{pause:{kind:'moving',at:p(103.0,-484.2)},frame:{yaw:0,pitch:22},state:'On Old Moss Road, North Road ahead.'},
         line:{pause:{kind:'stop',at:p(108.8,-501.2)},when:{actor:'north-right-car',at:p(132.3,-481.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -426,7 +426,8 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-276.0,388.9),
       starts:[{actor:'terrace-pedestrian',at:p(-276.0,388.9),delay:0}],
       endAt:p(-304.5,294.2),
-      quiet:[{x:-293,z:329,radius:26}],
+      quietUntil:p(-335.8,66.3),
+      quiet:[{x:-293,z:329,radius:26},{x:-373,z:83,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-278.9,377.2)},when:{actor:'terrace-pedestrian',at:p(-295.0,329.9)},frame:{yaw:0,pitch:28},
           state:'On West Terrace.'},

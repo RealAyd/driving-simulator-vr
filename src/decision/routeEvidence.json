@@ -1961,5 +1961,14 @@
    "hamilton-left",
    "queens-right"
   ]
+ },
+ "barra-1": {
+  "share": 0.8,
+  "known": 3,
+  "challenges": [
+   "bhrianan-right",
+   "main-right",
+   "square-left"
+  ]
  }
 }

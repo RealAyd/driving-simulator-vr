@@ -67,7 +67,8 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-8.0,18.4),
       endAt:p(-39.1,15.0),
-      quiet:[{x:-11,z:3,radius:24}],
+      quietUntil:p(-56.9,21.2),
+      quiet:[{x:-11,z:3,radius:24},{x:-14,z:6,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(0.0,44.7)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Crieff Road.'},
         line:{pause:{kind:'stop',at:p(-6.1,24.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
@@ -418,7 +419,7 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(165.1,-175.6),
       starts:[{actor:'square-mini-car',at:p(165.1,-175.6),delay:0}],
       endAt:p(207.7,-48.9),
-      quiet:[{x:215,z:-74,radius:16},{x:200,z:-100,radius:14}],
+      quiet:[{x:215,z:-74,radius:16},{x:200,z:-100,radius:14},{x:147,z:-212,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(195.9,-109.1)},frame:{yaw:0,pitch:22},state:'On Chapel Street, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(208.2,-84.0)},when:{actor:'square-mini-car',at:p(206.3,-55.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -481,7 +482,8 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(6.2,-0.8),
       endAt:p(-0.7,30.6),
-      quiet:[{x:-11,z:3,radius:24}],
+      quietUntil:p(5.2,49.5),
+      quiet:[{x:-11,z:3,radius:24},{x:-14,z:6,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(32.6,-8.0)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Bank Street.'},
         line:{pause:{kind:'stop',at:p(12.3,-3.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},

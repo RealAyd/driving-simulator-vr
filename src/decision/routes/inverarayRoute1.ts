@@ -65,7 +65,8 @@ export const INVERARAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(59.8,112.0),
       starts:[{actor:'brae-right-car',at:p(59.8,112.0),delay:0}],
       endAt:p(13.7,217.6),
-      quiet:[{x:46,z:203,radius:14},{x:40,z:250,radius:22},{x:60,z:112,radius:16}],
+      quietUntil:p(-43.9,211.4),
+      quiet:[{x:46,z:203,radius:14},{x:40,z:250,radius:22},{x:60,z:112,radius:16},{x:36,z:220,radius:42},{x:0,z:216,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(49.9,179.0)},frame:{yaw:0,pitch:20},state:'On Main Street South.'},
         centre:{pause:{kind:'stop',at:p(46.4,202.7)},when:{actor:'brae-right-car',at:p(39.6,250.2)},frame:{yaw:0,pitch:32},
@@ -474,7 +475,8 @@ export const INVERARAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(220.9,-200.6),
       starts:[{actor:'main-pedestrian',at:p(220.9,-200.6),delay:0}],
       endAt:p(151.2,-130.3),
-      quiet:[{x:177,z:-157,radius:26}],
+      quietUntil:p(-37.4,212.4),
+      quiet:[{x:177,z:-157,radius:26},{x:36,z:220,radius:42},{x:0,z:216,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(212.7,-191.8)},when:{actor:'main-pedestrian',at:p(178.5,-155.3)},frame:{yaw:0,pitch:28},
           state:'On Main Street South.'},
