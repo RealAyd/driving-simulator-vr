@@ -358,7 +358,8 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'seaside-crossing-pedestrian',at:p(-436.0,11.0),delay:0}],
       lights:p(-402.85,-48.90),
       endAt:p(-392.1,-71.5),
-      quiet:[{x:-403,z:-49,radius:18}],
+      quietUntil:p(-184,-373),
+      quiet:[{x:-198,z:-355,radius:26},{x:-403,z:-49,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-424.6,-11.2)},lights:'red',frame:{yaw:0,pitch:24},state:'On Seaside, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-407.9,-43.1)},lights:'red',when:{actor:'seaside-crossing-pedestrian',at:p(-403.8,-49.4)},frame:{yaw:0,pitch:30},
@@ -420,7 +421,7 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Seaside at the Seaside Roundabout, right on to Lottbridge Drove',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-62.5,-552.0),
-      starts:[{actor:'seaside-roundabout-car',at:p(-62.5,-552.0),delay:8}],
+      starts:[{actor:'seaside-roundabout-car',at:p(-62.5,-552.0),delay:0}],
       endAt:p(31.4,-612.3),
       quiet:[{x:-8,z:-633,radius:24},{x:-32,z:-599,radius:14}],
       place:{
