@@ -49,7 +49,7 @@ export const FRASERBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Fraserburgh: South Harbour Road and Commerce Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:18.4,z:10.3,headingDeg:347},
   through:pts([[10,-27],[-31,-50],[-43,-131],[-51,-241],[-45,-300],[-60,-320],[-96,-340],[-112,-288],[-103,-209],[-99,-123],[-154,-73],[-286,-65],[-347,-85],[-314,-89],[-259,-67],[-154,-73],[-65,-79],[-29,-35],[49,216],[94,432],[93,499],[89,606],[70,537],[49,216],[-54,13],[-86,38],[-144,65],[-204,36],[-210,-34],[-219,-114],[-225,-184],[-249,-229],[-288,-219],[-333,-208],[-404,-184],[-480,-177],[-536,-172],[-593,-167],[-649,-162],[-733,-156],[-800,-288],[-766,-422],[-676,-419],[-612,-416],[-563,-415],[-498,-414],[-353,-391],[-240,-337],[-236,-304],[-232,-261],[-171,-243],[-103,-209],[-99,-123],[-65,-79],[-31,-50],[15,-5]]),
-  shifts:[{from:p(-32.2,-292.7),to:p(-34.5,-296.4),left:-0.5},{from:p(-62.2,-329.3),to:p(-70.8,-337.0),left:-0.7},{from:p(-113.1,-324.8),to:p(-113.2,-322.3),left:-0.2},{from:p(-302.3,-67.5),to:p(-299.5,-65.6),left:-0.35},{from:p(-231.2,-229.6),to:p(-232.8,-230.7),left:0},{from:p(-228.9,-67.2),to:p(-253.8,-65.3),left:.5}],
+  shifts:[{from:p(-32.2,-292.7),to:p(-34.5,-296.4),left:-0.5},{from:p(-62.2,-329.3),to:p(-70.8,-337.0),left:-0.7},{from:p(-113.1,-324.8),to:p(-113.2,-322.3),left:-0.2},{from:p(-302.3,-67.5),to:p(-299.5,-65.6),left:-0.35},{from:p(-231.2,-229.6),to:p(-232.8,-230.7),left:0},{from:p(-149.1,-71.7),to:p(-174.0,-69.7),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'dalrymple-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DALRYMPLE_RIGHT_CAR)},
@@ -63,12 +63,12 @@ export const FRASERBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'Broad Street, the lights at Mid Street',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-112.3,-311.0),
+      instructAt:p(-61.0,-304.9),
       starts:[],
       lights:p(-112.5,-260.5),
       endAt:p(-105.1,-226.4),
       quietUntil:p(-120.2,-73.9),
-      quiet:[{x:-117,z:-255,radius:24},{x:-96,z:-78,radius:30}],
+      quiet:[{x:-117,z:-255,radius:24},{x:-38,z:-300,radius:42},{x:-96,z:-78,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-111.8,-287.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Broad Street.'},
         line:{pause:{kind:'stop',at:p(-112.8,-267.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
@@ -126,14 +126,14 @@ export const FRASERBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Commerce Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-207.9,-68.0),
-      starts:[{actor:'cyclist',at:p(-207.9,-68.0),delay:0}],
-      endAt:p(-253.8,-65.3),
+      instructAt:p(-128.2,-73.6),
+      starts:[{actor:'cyclist',at:p(-128.2,-73.6),delay:0}],
+      endAt:p(-174.0,-69.7),
       selfCancel:false,
-      quiet:[{x:-254,z:-65,radius:36}],
+      quiet:[{x:-174,z:-70,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-228.9,-67.2)},frame:{yaw:-15,pitch:28},state:'On Commerce Street.'},
-        stopped:{pause:{kind:'stop',at:p(-253.8,-65.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-149.1,-71.7)},frame:{yaw:-15,pitch:28},state:'On Commerce Street.'},
+        stopped:{pause:{kind:'stop',at:p(-174.0,-69.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -182,15 +182,15 @@ export const FRASERBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Commerce Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-253.8,-65.3),
-      starts:[{actor:'cyclist',at:p(-207.9,-68.0),delay:0}],
-      endAt:p(-288.8,-63.2),
+      instructAt:p(-174.0,-69.7),
+      starts:[{actor:'cyclist',at:p(-128.2,-73.6),delay:0}],
+      endAt:p(-208.9,-68.0),
       quietUntil:p(-27.9,-39.5),
-      quiet:[{x:-254,z:-65,radius:42},{x:-358,z:-63,radius:30},{x:-327,z:-113,radius:30},{x:-301,z:-66,radius:30},{x:-31,z:-64,radius:30}],
+      quiet:[{x:-174,z:-70,radius:42},{x:-358,z:-63,radius:30},{x:-327,z:-113,radius:30},{x:-301,z:-66,radius:30},{x:-31,z:-64,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-253.8,-65.3)},when:{actor:'cyclist',at:p(-233.0,-68.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-174.0,-69.7)},when:{actor:'cyclist',at:p(-153.3,-72.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-253.8,-65.3)},when:{actor:'cyclist',at:p(-288.6,-63.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-174.0,-69.7)},when:{actor:'cyclist',at:p(-208.8,-68.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
