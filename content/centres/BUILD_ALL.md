@@ -10,12 +10,12 @@ Each build session takes the next block of rows given to it and marks each row b
 | 2 | Paisley | 1 | 1 | 5777 | |
 | 3 | Greenock | 1 | 1 | 2036 | |
 | 4 | Dudley | 0 | 1 | 11354 | built: route 1 (`dudley-1`), all checks pass, 23 December; in the next release |
-| 5 | Watford | 0 | 1 | 10896 | |
-| 6 | Plymouth | 0 | 1 | 9867 | |
+| 5 | Watford | 0 | 1 | 10896 | built: route 1 (`watford-1`), all checks pass, 23 December; 72% on traced roads, 17 traces |
+| 6 | Plymouth | 0 | 1 | 9867 | built: route 1 (`plymouth-1`), all checks pass, 23 December; 61% on traced roads, 26 traces |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
 | 8 | Reading | 0 | 1 | 6877 | built: route 1 (`reading-1`), all checks pass, 23 December; in the next release |
 | 9 | Greenham | 0 | 1 | 3566 | |
-| 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | |
+| 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | built: route 1 (`aberystwyth-park-avenue-1`), all checks pass, 23 December; 56% on traced roads, 18 traces |
 | 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | |
 | 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | |
 | 13 | Pinner (London) | 0 | 0 | 14672 | |
@@ -27,7 +27,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 19 | Bolton (Manchester) | 0 | 0 | 11879 | |
 | 20 | Nottingham (Colwick) | 0 | 0 | 11849 | built: route 1 (`nottingham-colwick-1`), all checks pass, 23 December; in the next release |
 | 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | |
-| 22 | Bristol (Kingswood) | 0 | 0 | 11483 | |
+| 22 | Bristol (Kingswood) | 0 | 0 | 11483 | built: route 1 (`bristol-kingswood-1`), all checks pass, 23 December; 61% on traced roads, 15 traces |
 | 23 | Portsmouth | 0 | 0 | 11305 | |
 | 24 | Burgess Hill | 0 | 0 | 11191 | |
 | 25 | Peterborough | 0 | 0 | 11021 | |
@@ -36,19 +36,19 @@ Each build session takes the next block of rows given to it and marks each row b
 | 28 | Bromley (London) | 0 | 0 | 10868 | |
 | 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | |
 | 30 | Ipswich | 0 | 0 | 10724 | |
-| 31 | Swansea | 0 | 0 | 10590 | |
-| 32 | Nottingham (Chilwell) | 0 | 0 | 10561 | |
+| 31 | Swansea | 0 | 0 | 10590 | built: route 1 (`swansea-1`), all checks pass, 23 December; 93% on traced roads, 26 traces |
+| 32 | Nottingham (Chilwell) | 0 | 0 | 10561 | built: route 1 (`nottingham-chilwell-1`), all checks pass, 23 December; 50% on traced roads, 25 traces |
 | 33 | Worcester | 0 | 0 | 10516 | |
-| 34 | Lee On The Solent | 0 | 0 | 10409 | |
-| 35 | Gosforth | 0 | 0 | 10234 | |
-| 36 | Sale (Manchester) | 0 | 0 | 9977 | |
+| 34 | Lee On The Solent | 0 | 0 | 10409 | built: route 1 (`lee-on-the-solent-1`), all checks pass, 23 December; 93% on traced roads, 5 traces |
+| 35 | Gosforth | 0 | 0 | 10234 | built: route 1 (`gosforth-1`), all checks pass, 23 December; 81% on traced roads, 6 traces |
+| 36 | Sale (Manchester) | 0 | 0 | 9977 | built: route 1 (`sale-1`), all checks pass, 23 December; 60% on traced roads, 39 traces |
 | 37 | Rochdale (Manchester) | 0 | 0 | 9790 | |
 | 38 | Barnet (London) | 0 | 0 | 9720 | |
 | 39 | Poole | 0 | 0 | 9639 | |
 | 40 | Birmingham (Shirley) | 0 | 0 | 9582 | |
 | 41 | Ashfield | 0 | 0 | 9507 | |
 | 42 | Sheffield (Handsworth) | 0 | 0 | 9283 | built: route 1 (`sheffield-handsworth-1`), all checks pass, 23 December; in the next release |
-| 43 | Slough (London) | 0 | 0 | 9181 | |
+| 43 | Slough (London) | 0 | 0 | 9181 | built: route 1 (`slough-london-1`), all checks pass, 23 December; 81% on traced roads, 32 traces |
 | 44 | Coventry | 0 | 0 | 9102 | built: route 1 (`coventry-1`), all checks pass, 23 December; in the next release |
 | 45 | Sunderland | 0 | 0 | 9084 | |
 | 46 | Southampton (Maybush) | 0 | 0 | 8954 | |
