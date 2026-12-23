@@ -233,7 +233,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 225 | Huntly | 0 | 0 | 232 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |
 | 226 | Wick | 0 | 0 | 225 | quick pass, 23 December: open on gov.uk; evidence: 14 recorded traces and a published list of older routes; not built yet |
 | 227 | Exeter LGV | 0 | 0 | 216 | |
-| 228 | Stranraer | 0 | 0 | 214 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 228 | Stranraer | 0 | 0 | 214 | built: route 1 (`stranraer-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 83% on named roads, 46% on the roads most used by 10 traces |
 | 229 | Newton Stewart | 0 | 0 | 201 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
 | 230 | Dunoon | 0 | 0 | 183 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
 | 231 | Grantown-On-Spey | 0 | 0 | 180 | quick pass, 23 December: open on gov.uk; evidence: 9 recorded traces and a published list of older routes; not built yet |

@@ -1869,5 +1869,16 @@
    "fairway-roundabout",
    "high-street-lights"
   ]
+ },
+ "stranraer-1": {
+  "share": 0.83,
+  "known": 5,
+  "challenges": [
+   "ladies-right",
+   "ladies-emerge",
+   "london-roundabout",
+   "stoneykirk-roundabout",
+   "harbour-crossing"
+  ]
  }
 }
