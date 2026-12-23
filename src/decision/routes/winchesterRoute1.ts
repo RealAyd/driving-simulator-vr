@@ -416,8 +416,8 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-71.0,-513.6),
       starts:[{actor:'cyclist',at:p(-8.6,-531.7),delay:0}],
       endAt:p(-104.8,-504.5),
-      quietUntil:p(-143.3,-493.7),
-      quiet:[{x:-71,z:-514,radius:42}],
+      quietUntil:p(-237.0,-430.0),
+      quiet:[{x:-71,z:-514,radius:42},{x:-243,z:-462,radius:40}],
       place:{
         check:{pause:{kind:'stop',at:p(-71.0,-513.6)},when:{actor:'cyclist',at:p(-51.4,-521.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
