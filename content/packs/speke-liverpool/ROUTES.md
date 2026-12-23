@@ -115,3 +115,8 @@ Skyhawk Avenue.
 (`planThrough`), so the drive ends on Skyhawk Avenue 15 m short of where it starts.
 
 **New examiner sentences**: none (all seven directions have clips).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

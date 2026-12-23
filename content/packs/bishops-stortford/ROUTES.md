@@ -43,3 +43,9 @@ Fixed on the way (in the route): the first version came back by Southmill Road; 
 Engine limits met (recorded, not changed): the planner will not turn from South Street into Station Road, so the loop north by South Street (a traced road) could not be closed; and it cannot turn at the Avenue Road and Pine Grove crossroads, so the way goes by Gilbey Avenue.
 
 New examiner sentences: none (every instruction is one already recorded).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.
+Changed for it: the joins with London Road and the mini-roundabout's narrow exit kept clear of traffic; the cyclist sets off once the car is round the bend.

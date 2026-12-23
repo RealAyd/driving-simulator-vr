@@ -71,3 +71,8 @@ Fixed on the way (in the route):
 
 **For a later route**: the Jockey Lane lights by Kathryn Avenue, the lights on Jockey Lane's dual carriageway, New
 Lane north to Huntington Road, North Lane and Monks Cross Link.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

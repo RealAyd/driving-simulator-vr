@@ -51,3 +51,9 @@ Fixed on the way (in the route): the loop was first driven the other way round (
 right from Wakefield Road into Goldsmith Avenue the car put a wheel on the pavement for a moment (the map has that
 right turn as a hairpin across the central reservation). Driven clockwise the car takes the left filter from Goldsmith
 Avenue instead.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.
+Changed for it: the cyclist sets off a little later.

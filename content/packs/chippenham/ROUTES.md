@@ -49,3 +49,8 @@ the Bumpers Farm roundabout); spacing met; the review checks met. All rules met.
 
 Fixed on the way (in the route): the pull-up moved from Redland (cars parked at the kerb where the car would stop) to
 Bristol Road.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

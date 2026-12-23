@@ -64,3 +64,8 @@ Fixed on the way (in the route; no engine change):
   earlier, the car ran over the pavement on the way off the roundabout).
 - The cyclist first started ahead of the car, at the roundabout's exit, and the car stood behind it: it now starts
   behind, on Riccarton Avenue.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

@@ -41,3 +41,8 @@ known junctions (1, where the centre's road joins Yarm Road, 5, the Geneva Road 
 Engine limits met (recorded, not changed): Yarm Road between the centre and Estoril Road is driven both ways; on the way out the planner takes the roundabout by its one-way link pieces, so the roundabout challenge is on the way back, where the way is on the ring.
 
 New examiner sentences: none (every instruction is one already recorded).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

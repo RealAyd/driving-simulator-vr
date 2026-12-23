@@ -41,3 +41,8 @@ known junctions (1 and 8, where Bogmoor Road meets Renfrew Road, 4, the Renfrew 
 Engine limits met (recorded, not changed): none met on this route; the King's Inch Drive roundabout is driven with no shift.
 
 New examiner sentences: none (every instruction is one already recorded).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

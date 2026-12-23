@@ -63,3 +63,9 @@ Fixed on the way (in the route, `shifts`: the car's line moved sideways for a fe
   sat in its quiet circle. Moved to Leighton Road.
 - Background traffic touched the scripted car coming round the Lywood Road mini-roundabout: the mini and its
   approaches added to challenge 5's quiet circles.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.
+Changed for it: the pull-up and move-off moved 6 m on, clear of the bus stop.

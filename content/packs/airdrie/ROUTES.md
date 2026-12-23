@@ -43,3 +43,8 @@ Fixed on the way (in the route): the pull-up moved along Kippen Street, clear of
 Engine limits met (recorded, not changed): the planner will not turn from Aitchison Street back east on to Alexander Street (the two meet at a sharp angle), nor drive the unnamed A89 at the Stirling Street roundabout.
 
 New examiner sentences: none (every instruction is one already recorded).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

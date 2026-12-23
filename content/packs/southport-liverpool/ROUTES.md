@@ -52,3 +52,9 @@ All rules met.
 
 Fixed on the way (in the route): the start point put on the planned way's own first point (given a few metres off it,
 the car was taken to be at the route's end, which passes the test centre again, and stood for a minute).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.
+Changed for it: the crossroads by Cemetery Road kept clear of traffic until the car has turned.

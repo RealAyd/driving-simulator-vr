@@ -43,3 +43,8 @@ All rules met.
 `ROUTES=rugby-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6**. **Listed.**
 
 The pull-up is 13 m past the Gilbert Avenue bus stop and 19 m short of Gilbert Avenue.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

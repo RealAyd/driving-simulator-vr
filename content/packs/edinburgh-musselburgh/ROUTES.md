@@ -49,3 +49,9 @@ ahead). **Listed.**
 
 In traffic pattern 4 the car waits 45 seconds to get on to the Newcraighall Road roundabout on the way back (a stream
 of background cars; inside the test's limit).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.
+Changed for it: the pinch by the mini-roundabout and the Clayknowes lights kept clear of traffic until the car is past on the way back.

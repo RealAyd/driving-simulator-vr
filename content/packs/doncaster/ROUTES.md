@@ -44,3 +44,9 @@ mini-roundabout, 8 at the Leger Way roundabout); spacing met; the review checks 
 `ROUTES=doncaster-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (the
 authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, and Skip ahead).
 **Listed.**
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.
+Changed for it: the exit from Clay Lane Roundabout, and Sandall Park Drive and Sandalwood Close on Thorne Road, kept clear of traffic until the car is past; the cyclist waits off the lane.

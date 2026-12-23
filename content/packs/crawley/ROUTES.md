@@ -47,3 +47,8 @@ authoring rules, the planned way clear of parked cars, the right answers, traffi
 In traffic pattern 14 a background car ahead of the learner stops at the Grace Holland Avenue junction, short of the
 pull-up's kept-clear zone, and holds the learner's car for 45 seconds until the runner clears the jam (inside the
 test's limit; see the report). The cyclist holds back behind the car while it stands.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

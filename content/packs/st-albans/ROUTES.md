@@ -41,3 +41,8 @@ known junctions (1, at the Hatfield Road mini-roundabout where the way from Bric
 Engine limits met (recorded, not changed): the scene has no stop line on Chequer Street at the London Road, Holywell Hill and High Street lights (the map's signals are on the other three arms), so the left turn there is driven but cannot be a lights challenge.
 
 New examiner sentences: none (every instruction is one already recorded).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

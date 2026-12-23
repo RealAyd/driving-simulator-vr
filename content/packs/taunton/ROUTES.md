@@ -90,3 +90,8 @@ Fixed on the way (in the route):
 the Western Relief Road, 6 of 9 traces), or west to the Priorswood Roundabout and Obridge Viaduct (5 of 9);
 St Andrew's Road and Bridgwater Road beyond. The uncontrolled island crossing on Priorswood Road, and the left turn
 off the main road into the old road, are places this route does not assess.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

@@ -47,3 +47,8 @@ authoring rules, the planned way clear of parked cars, the right answers, traffi
 
 The car's line is moved sideways at Field Place's way out and at the George V Avenue roundabout to clear bollards and
 a parked car the planned lane ran into (`HOW_WE_BUILT_IT.md`, section 3). Worth a look by eye at those two places.
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.

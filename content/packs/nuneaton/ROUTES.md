@@ -43,3 +43,9 @@ Fixed on the way (in the route): the car stopped further back at Manor Court Roa
 Engine limits met (recorded, not changed): the planner cannot join the Queens Road mini-roundabout from Beaumont Road (that piece of Beaumont Road is mapped one way out of it), cannot turn from Tomkinson Road into Croft Road, and will not carry on along Manor Court Road past Earls Road and Fife Street; the town ring road (Corporation Street) is at the edge of the scene. The route keeps to what it can plan.
 
 New examiner sentences: none (every instruction is one already recorded).
+
+### Ready for release, 23 December 2026
+
+With the app's own parked cars: the plain drive, traffic patterns 4 and 14, Skip ahead and each challenge alone pass;
+the checker has nothing not met and the pull-up check nothing to put right.
+Changed for it: the junctions with Northumberland Avenue and Manor Park Road kept clear of traffic until the car is past.
