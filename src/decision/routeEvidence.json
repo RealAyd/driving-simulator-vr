@@ -1850,5 +1850,76 @@
    "yr-ala-crossing",
    "ffordd-y-cob-zebra"
   ]
+ },
+ "wellingborough-1": {
+  "share": 0.71,
+  "known": 6,
+  "challenges": [
+   "queensway-right",
+   "queensway-lights",
+   "northampton-crossing",
+   "northampton-mini",
+   "lea-right",
+   "queensway-left"
+  ]
+ },
+ "bala-1": {
+  "share": 0.55,
+  "known": 5,
+  "challenges": [
+   "y-stryd-fawr-right",
+   "y-stryd-fawr-crossing",
+   "y-stryd-fawr-left",
+   "heol-pensarn-pull-up",
+   "heol-tegid-right"
+  ]
+ },
+ "monmouth-1": {
+  "share": 0.63,
+  "known": 5,
+  "challenges": [
+   "monnow-crossing",
+   "blestium-roundabout",
+   "dixton-mini",
+   "dixton-mini-2",
+   "monk-left"
+  ]
+ },
+ "cardigan-1": {
+  "share": 0.59,
+  "known": 4,
+  "challenges": [
+   "a487-lights",
+   "pont-y-cleifion-roundabout",
+   "north-crossing",
+   "north-crossing-2"
+  ]
+ },
+ "hexham-1": {
+  "share": 0.55,
+  "known": 3,
+  "challenges": [
+   "allendale-lights",
+   "corbridge-mini",
+   "station-zebra"
+  ]
+ },
+ "wallasey-1": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "brighton-lights",
+   "brighton-crossing",
+   "king-lights"
+  ]
+ },
+ "louth-1": {
+  "share": 0.66,
+  "known": 3,
+  "challenges": [
+   "sycamore-mini",
+   "wood-mini",
+   "kenwick-left"
+  ]
  }
 }

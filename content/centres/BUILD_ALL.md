@@ -195,7 +195,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 187 | Oswestry | 0 | 0 | 1660 | |
 | 188 | Barry | 0 | 0 | 1621 | |
 | 189 | Brecon | 0 | 0 | 1565 | built: route 1 (`brecon-1`), all checks pass, 23 December |
-| 190 | Wellingborough | 0 | 0 | 1477 | |
+| 190 | Wellingborough | 0 | 0 | 1477 | built: route 1 (`wellingborough-1`), all checks pass, 23 December |
 | 191 | Monmouth | 0 | 0 | 1407 | |
 | 192 | Peterhead | 0 | 0 | 1400 | |
 | 193 | Cardigan | 0 | 0 | 1340 | |

@@ -1,0 +1,200 @@
+{
+ "centre": "Wellingborough",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.30194,
+  "lon": -0.72366
+ },
+ "address_checked": "2026-12-23",
+ "address": "Glamis Hall, Goldsmith Road, Wellingborough NN8 3RU",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Glamis Hall, Goldsmith Road, Wellingborough NN8 3RU, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/wellingborough (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wellingborough",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Burns Road",
+    "Goldsmith Road",
+    "Broad Green",
+    "Queensway",
+    "Westfield Road",
+    "Brickhill Road",
+    "Northampton Road",
+    "Broadway"
+   ],
+   "note": "7 GPS traces of real tests. Roads used most: Burns Road 7, Goldsmith Road 7, Broad Green 6, Queensway 6, Westfield Road 6, Brickhill Road 5, Northampton Road 4, Broadway 3 (of 7). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Burns Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.300447,
+    "lon": -0.72459
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Goldsmith Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.301624,
+    "lon": -0.723412
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Broad Green",
+   "kind": "road",
+   "map": {
+    "lat": 52.304272,
+    "lon": -0.701311
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 7 traces."
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 52.302672,
+    "lon": -0.719354
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 7 traces."
+  },
+  {
+   "name": "Westfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.299141,
+    "lon": -0.708132
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 7 traces."
+  },
+  {
+   "name": "Brickhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.301988,
+    "lon": -0.712617
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Northampton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.294902,
+    "lon": -0.715006
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 7 traces."
+  },
+  {
+   "name": "Burns Road at Queensway",
+   "kind": "junction",
+   "map": {
+    "lat": 52.30073,
+    "lon": -0.72038
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Northampton Road at Queensway, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 52.29473,
+    "lon": -0.71531
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Northampton Road, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 52.29751,
+    "lon": -0.7103
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Westfield Road at Northampton Road, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.29918,
+    "lon": -0.7081
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Brickhill Road at Queensway",
+   "kind": "junction",
+   "map": {
+    "lat": 52.30115,
+    "lon": -0.72006
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Broadway"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 7 traces."
+}

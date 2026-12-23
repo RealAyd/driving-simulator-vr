@@ -50,7 +50,9 @@ const rings=E.roundaboutRings(place).map(g=>({x:g.position.x,z:g.position.z,r:g.
 const cr=place.crossings.filter(c=>c.kind==='zebra').map(c=>{const r=place.roads.find(x=>x.id===c.roadId);return r&&at(r.centreline,cumOf(r.centreline),c.along)}).filter(Boolean);
 const spots=[...place.signals.map(g=>({...g.position,r:g.kind==='junction'?18:8})),...place.junctions.filter(j=>j.kind==='mini-roundabout').map(j=>({...j.position,r:10})),...rings.map(j=>({x:j.x,z:j.z,r:j.r+6})),...cr.map(c=>({x:c.x,z:c.z,r:6}))];
 const best=new Map(),hitBy=new Map();
-const hits=p=>{const c=cumOf(p);for(let s=0;s<c.at(-1);s+=.5){const v=at(p,c,s),h=obstacles.firstCollision({position:{x:v.x,y:0,z:v.z},heading:Math.atan2(v.dx,-v.dz)},.92,2.17);if(h&&!h.startsWith('edge-barrier')&&!h.startsWith('kerb-car'))return h}return null};
+// (ALLOW_HITS: how many fixed things may be clipped, for autoshift.mjs to clear.)
+const ALLOW=Number(process.env.ALLOW_HITS)||0;
+const hits=p=>{let n=0,was='';const c=cumOf(p);for(let s=0;s<c.at(-1);s+=.5){const v=at(p,c,s),h=obstacles.firstCollision({position:{x:v.x,y:0,z:v.z},heading:Math.atan2(v.dx,-v.dz)},.92,2.17);if(h&&!h.startsWith('edge-barrier')&&!h.startsWith('kerb-car')){if(h!==was){was=h;n++}if(n>ALLOW)return h}}return null};
 const t0=Date.now();
 for(let n=0;n<Number(seeds)&&Date.now()-t0<(Number(process.env.SECS)||30)*1000;n++){const k=1+Math.floor(rnd()*4),wp=[];for(let i=0;i<k;i++)wp.push((rnd()<.85&&pool.length?pool:all)[Math.floor(rnd()*(rnd()<.85&&pool.length?pool:all).length)]);
   let cur=q[0],ed=[],ok=true;const used=new Map();
@@ -66,7 +68,7 @@ for(let n=0;n<Number(seeds)&&Date.now()-t0<(Number(process.env.SECS)||30)*1000;n
   const id=names.join(' > ');if(!best.has(id)||best.get(id).sc<sc)best.set(id,{sc,L,share,f,legs,id,rep})}
 const top=[...best.values()].sort((a,b)=>b.sc-a.sc),shown=[],json=[];let miss=0;
 const t1=Date.now();
-for(const b of top){if(Date.now()-t1>45000)break;if(shown.length>=(Number(process.env.TOP)||6))break;const S=new Set(b.legs.map(l=>l.road.id));if(shown.some(o=>{const c=[...S].filter(v=>o.has(v)).length;return c/Math.min(S.size,o.size)>.85}))continue;shown.push(S);
+for(const b of top){if(Date.now()-t1>(Number(process.env.PLAN_SECS)||60)*1000)break;if(shown.length>=(Number(process.env.TOP)||6))break;const S=new Set(b.legs.map(l=>l.road.id));if(shown.some(o=>{const c=[...S].filter(v=>o.has(v)).length;return c/Math.min(S.size,o.size)>.85}))continue;shown.push(S);
   const thr=[];for(const l of b.legs.slice(0,-1)){const d=Math.abs(l.b-l.a);if(d<24)continue;const c=l.road.centreline,cu=cumOf(c),n=Math.max(1,Math.round(d/350));for(let i=0;i<n;i++){const p=at(c,cu,l.a+(l.b-l.a)*(i+.5)/n);thr.push([Math.round(p.x),Math.round(p.z)])}}
   const l=b.legs.at(-1),d=l.b-l.a;{const c=l.road.centreline,p=at(c,cumOf(c),l.a+d*.8);thr.push([Math.round(p.x),Math.round(p.z)])}
   const p=E.decisionPath(place,{...base,through:thr.map(([x,z])=>({x,z}))},keepClear);
