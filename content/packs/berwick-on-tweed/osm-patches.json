@@ -1,0 +1,114 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 909271920,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in has no name on the map: named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 688187702,
+  "k": "name",
+  "v": "B6354",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 873108600,
+  "k": "name",
+  "v": "B6354",
+  "why": "A short unnamed link (27 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 873108601,
+  "k": "name",
+  "v": "B6354",
+  "why": "A short unnamed link (17 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1310890537,
+  "k": "name",
+  "v": "Goldstone",
+  "why": "A short unnamed link (18 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1381627220,
+  "k": "name",
+  "v": "A698",
+  "why": "A short unnamed link (17 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1381627221,
+  "k": "name",
+  "v": "A698",
+  "why": "A short unnamed link (18 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 79689531,
+  "k": "name",
+  "v": "Askew Crescent",
+  "why": "A short unnamed link (27 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 79691642,
+  "k": "name",
+  "v": "Billendean Road",
+  "why": "A short unnamed link (57 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 26283938,
+  "k": "name",
+  "v": "Old Bridge",
+  "why": "A short unnamed link (26 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 33994424,
+  "k": "name",
+  "v": "A1167",
+  "why": "A short unnamed link (47 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 41976202,
+  "k": "name",
+  "v": "Hide Hill",
+  "why": "A short unnamed link (43 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 79688947,
+  "k": "name",
+  "v": "Tower Road",
+  "why": "A short unnamed link (51 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 873089576,
+  "k": "name",
+  "v": "Main Street",
+  "why": "A short unnamed link (14 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ }
+]

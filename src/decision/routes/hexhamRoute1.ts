@@ -49,7 +49,7 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hexham: Haugh Lane and Burnland Terrace: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:457.5,z:29.5,headingDeg:184},
   through:pts([[455,75],[461,123],[367,95],[278,32],[111,-6],[-140,31],[-241,107],[-171,335],[-38,517],[15,543],[202,518],[396,526],[471,518],[603,492],[710,481],[786,474],[821,477],[883,476],[880,449],[821,477],[830,439],[903,392],[955,313],[948,196],[884,137],[828,100],[799,99],[731,152],[670,202],[528,199],[461,123],[456,48]]),
-  shifts:[{from:p(937.7,382.7),to:p(942.8,377.2),left:-0.35},{from:p(-80.6,23.7),to:p(-105.2,28.1),left:.5}],
+  shifts:[{from:p(-265.2,58.5),to:p(-266.3,61.5),left:-0.5},{from:p(919.9,455.8),to:p(918.6,454.3),left:-0.2},{from:p(849.0,450.5),to:p(847.3,451.5),left:-0.2},{from:p(937.0,383.3),to:p(943.6,375.9),left:-0.7},{from:p(-80.6,23.7),to:p(-105.2,28.1),left:0.5}],
   actors:[
     {id:'haugh-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HAUGH_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
