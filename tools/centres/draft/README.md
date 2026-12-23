@@ -1,0 +1,55 @@
+# Draft tools for building a centre route
+
+Working tools from the build of rows 97 to 120. They are drafts: terse, lightly tested, and not part of the build or the tests. The rules for a route are in `tools/centres/README.md` and `content/packs/BATCH_BUILD_BRIEF.md`; these only make the work quicker. Nothing here calls an outside service except `govuk.py`, which sends a postcode to gov.uk.
+
+Run everything from the repository root. The `.mjs` tools load the engine through vite, so `npm ci` first. `draw.py` needs Pillow.
+
+Positions are scene metres (x east, z south). `s` is metres along the planned route.
+
+## Order of work
+
+1. `python3 tools/centres/draft/osmq.py <file.osm> <lat0> <lon0> [name,name]`
+   Roads, signals, crossings and mini-roundabouts in the download, in scene metres, to choose a loop before building a scene.
+2. Build the scene (`tools/centres/build_centre.mjs`), then
+   `node tools/centres/draft/probe.mjs dump <scene> <out.json>` and `python3 tools/centres/draft/draw.py <out.json> <map.png>` for a map.
+3. `node tools/centres/draft/try.mjs <scene> <x,z,hdg> "<x,z;x,z;...>" ["<other list>"]`
+   Does each list of through points plan, and how long is it.
+4. `node tools/centres/draft/probe.mjs plan <plan.json> [out.json]`
+   plan.json: `{scene, start:{x,z,headingDeg}, through:[[x,z],...]}`. Prints the length, the roads by `s`, stop lines, crossings, mini-roundabouts, roundabouts, side roads, and the stretches with both kerbs clear of parked cars (for pulling up and pedestrians). If it cannot plan, it says which through point fails.
+5. `node tools/centres/draft/clear.mjs <plan.json or spec.json>`
+   Bollard check: the car's box along the planned line against fixed things (`HIT`, and `near` under 0.25 m) and off the carriageway. Do this before placing challenges; a hit on a splitter island means another way round.
+6. `node tools/centres/draft/gen.mjs <spec.json> [--dry]`
+   Route generator. Writes `src/decision/routes/<camel>Route<N>.ts` and `...Paths.ts` and `<spec>.out.json` (table rows, marks, ahead keys). `--dry` only prints the gaps between challenges and warnings. The challenge templates are in `templates.mjs`.
+7. `node tools/centres/draft/drive.mjs <route-id> [traffic 0|1] [seed|-] [skip]`
+   One headless drive with every check of `tests/unit/decisionDrive.centre.test.ts`, each failure on its own line. Quicker than the test for finding what is wrong; the test's 6 of 6 is still the rule for listing.
+8. `python3 tools/centres/draft/wire.py <slug> <Name> <CONST> <camel> <colour> <listed 0|1> <spec.out.json> [label]`
+   Adds the route to `index.ts`, its ahead keys to `decision.test.ts` and, when listed, the button and the centre name.
+9. `tools/centres/draft/finish.sh <slug> <build-dir>`
+   Route map PNG, the route's entry merged into `src/decision/routeEvidence.json`, and the ROUTES.md table (`table.py`). Expects `spec.json` and `spec.out.json` in the build dir.
+
+## Quicker: search, place, finish (rows 189 to 211)
+
+1. `node tools/centres/draft/loops.mjs <scene> <x,z,hdg> "<traced|roads>" [min km] [max km] [seeds] [osm]` finds loops from the start and back on the traced roads, clear of islands. `JSON_OUT=<file>` saves them.
+2. `node tools/centres/draft/auto.mjs <plan.json> <spec.json>` tries every place on a loop as a challenge and keeps the best mix 300 m apart. Read it before using it.
+3. `python3 tools/centres/draft/fin.py <facts.json>` writes the route, evidence file and `index.ts` entry, and runs the checker. `docs.py` writes ROUTES.md and HOW_WE_BUILT_IT.md.
+
+Others: `evidence.py <ev.json>` writes `content/sources/pass2/<slug>-evidence.json` from a short spec (see its docstring); `sentences.mjs <route-id>...` lists instructions no other route says and whether a voice clip exists; `govuk.py <postcode>` prints the centres gov.uk lists; `lib.mjs` is shared helpers.
+
+## The spec for gen.mjs
+
+Top: `slug, camel, n, id, CONST, name, scene, title, doc, start, through, challenges, shifts`. See `specs/*.spec.json` for the five routes built with it.
+
+Each challenge has `type` (`emerge`, `right`, `ped`, `zebra`, `crossing`, `lights`, `pullup`, `moveoff`, `mini`, `roundabout`), `id`, and `at` (the `s` of the junction, crossing or stopping place). Options: `I` (the `s` of the instruction), `end`, `dir`, `exit`, `road`, `to`, `from`, `name`, `instruction`, `title`, `run`, `ahead`, `behind`, `all`, `quietMore` (`[[x,z,r],...]` extra quiet circles), `quietAt` and `quietR` (replace the quiet circle), `quietUntilS`, `actorFrom` (`[x,z,hdg]`), `actorFromS`, `actorVia`, `actorExtra`. `shifts`: `[{fromS,toS,left}]`; a negative `left` eases the car to the right off a kerb at a tight corner.
+
+## Things that cost time
+
+- A road user whose points are all on one road turns off at the first junction. Straight-through road users use the road's centreline offset into the left lane (`lane()` in gen.mjs).
+- A lights challenge's stop must be about 6.5 m back from the stop line, or the pause never comes.
+- Pulling up and pedestrians need both kerbs clear of parked cars; use the stretches `probe.mjs plan` prints.
+- A quiet circle that covers another arm's stop line fails Skip ahead. Shrink it with `quietAt`/`quietR`.
+- Skip ahead needs one gap of about 260 m between a challenge's end and the next instruction.
+
+## specs/
+
+- `irvine.plan.json`, `maidstone.plan.json`: the loops found for rows 119 and 99 (start and through points only; no challenges yet). Their trial scenes were deleted: rebuild `irvine-route-1` at 55.6060, -4.6400 and `maidstone-route-1` at 51.2640, 0.5250, half 1100, from a fresh download.
+- `<centre>.spec.json`: the specs the five listed routes of rows 97 to 120 were generated from.

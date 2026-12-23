@@ -1,0 +1,168 @@
+{
+ "rows": [
+  [
+   "Emerging right: Rossall Road on to Eaves Lane",
+   "A white car from the right",
+   "Mirrors, signal right; look right, give way; look right and left, go"
+  ],
+  [
+   "Roundabout, left: Eaves Lane at the Harpers Lane roundabout",
+   "A grey car from the right",
+   "Mirrors, signal left; look right, give way; look right, go"
+  ],
+  [
+   "Zebra crossing: Harpers Lane",
+   "A pedestrian on the crossing",
+   "Interior mirror, slow; wait; look both ways, go"
+  ],
+  [
+   "Pedestrian crossing (lights): Clifford Street",
+   "A pedestrian on the crossing",
+   "Interior mirror, slow; wait; look both ways, go"
+  ],
+  [
+   "Roundabout, left: Shepherds Way at the Lyons Lane roundabout",
+   "A blue car from the right",
+   "Mirrors, signal left; look right, give way; look right, go"
+  ],
+  [
+   "Pull up on Lyons Lane",
+   "A cyclist behind",
+   "Mirrors, place, signal; handbrake, neutral, cancel signal"
+  ],
+  [
+   "Move off",
+   "The cyclist coming past",
+   "Mirror and blind spot, wait; again, go"
+  ],
+  [
+   "Right turn across oncoming traffic: Eaves Lane into Rossall Road",
+   "A red car coming towards",
+   "Mirrors, signal right; wait; check the side road, turn"
+  ]
+ ],
+ "marks": [
+  [
+   -29.5,
+   10.5
+  ],
+  [
+   -12.8,
+   -446.3
+  ],
+  [
+   -504.7,
+   -407.5
+  ],
+  [
+   -655.8,
+   243.2
+  ],
+  [
+   -506.3,
+   755.5
+  ],
+  [
+   -209.5,
+   665.8
+  ],
+  [
+   -206.7,
+   664.8
+  ],
+  [
+   -40.1,
+   28
+  ]
+ ],
+ "aheadKeys": [
+  "harpers-zebra",
+  "clifford-crossing"
+ ],
+ "warn": [
+  "rossall-right: instruction 9 m before the approach pause"
+ ],
+ "length": 3482.012671120105,
+ "latlon": [
+  {
+   "id": "eaves-right",
+   "kind": "emerging-right",
+   "s": 35,
+   "ll": "53.65741, -2.61905"
+  },
+  {
+   "id": "harpers-roundabout",
+   "kind": "roundabout",
+   "s": 501,
+   "ll": "53.66151, -2.61879"
+  },
+  {
+   "id": "harpers-zebra",
+   "kind": "crossing",
+   "s": 1000,
+   "ll": "53.66116, -2.62625"
+  },
+  {
+   "id": "clifford-crossing",
+   "kind": "crossing",
+   "s": 1747,
+   "ll": "53.65531, -2.62854"
+  },
+  {
+   "id": "lyons-roundabout",
+   "kind": "roundabout",
+   "s": 2286,
+   "ll": "53.65071, -2.62627"
+  },
+  {
+   "id": "lyons-pull-up",
+   "kind": "pull-up",
+   "s": 2605,
+   "ll": "53.65152, -2.62178"
+  },
+  {
+   "id": "lyons-move-off",
+   "kind": "move-off",
+   "s": 2608,
+   "ll": "53.65153, -2.62173"
+  },
+  {
+   "id": "rossall-right",
+   "kind": "right-turn",
+   "s": 3418,
+   "ll": "53.65725, -2.61921"
+  }
+ ],
+ "start": "53.65738, -2.61853",
+ "end": "53.65741, -2.61849",
+ "actors": [
+  {
+   "id": "eaves-right-car",
+   "name": "white car"
+  },
+  {
+   "id": "harpers-roundabout-car",
+   "name": "grey car"
+  },
+  {
+   "id": "harpers-zebra-pedestrian",
+   "name": "pedestrian"
+  },
+  {
+   "id": "clifford-crossing-pedestrian",
+   "name": "pedestrian"
+  },
+  {
+   "id": "lyons-roundabout-car",
+   "name": "blue car"
+  },
+  {
+   "id": "cyclist",
+   "name": "cyclist"
+  },
+  {
+   "id": "rossall-right-car",
+   "name": "red car"
+  }
+ ]
+}
