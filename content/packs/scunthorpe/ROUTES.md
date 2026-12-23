@@ -77,3 +77,9 @@ Avenue (the limit is 0.25 m). No challenge is in hand there, so no quiet circle 
 
 The pedestrian's pause is 37 m off (further, they were too small to see on a phone). The app parked a car on the start, so the car
 could not move off: that car is taken away (`src/decision/kerbClear.json`). **6 of 6** after both.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**

@@ -111,8 +111,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 103 | Newton Abbot | 0 | 0 | 6263 | built: route 1 (`newton-abbot-1`), all checks pass, 23 December; in the next release |
 | 104 | Loughton (London) | 0 | 0 | 6009 | built: route 1 (`loughton-london-1`), all checks pass, 23 December; in the next release |
 | 105 | Camborne | 0 | 0 | 5967 | built: route 1 (`camborne-1`), all checks pass, 23 December; in the next release |
-| 106 | Dundee | 0 | 0 | 5851 | |
-| 107 | Scunthorpe | 0 | 0 | 5837 | |
+| 106 | Dundee | 0 | 0 | 5851 | built: route 1 (`dundee-1`), all checks pass, 23 December; in the next release |
+| 107 | Scunthorpe | 0 | 0 | 5837 | built: route 1 (`scunthorpe-1`), all checks pass, 23 December; in the next release |
 | 108 | Rotherham | 0 | 0 | 5817 | built: route 1 (`rotherham-1`), all checks pass, 23 December; in the next release |
 | 109 | Weston-super-Mare | 0 | 0 | 5807 | built: route 1 (`weston-super-mare-1`), all checks pass, 23 December; in the next release |
 | 110 | Grimsby Coldwater | 0 | 0 | 5754 | |

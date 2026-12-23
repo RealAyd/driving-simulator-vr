@@ -247,8 +247,8 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(45.4,207.9),
       starts:[{actor:'cyclist',at:p(82.2,183.8),delay:0}],
       endAt:p(15.0,225.0),
-      quietUntil:p(-20.8,242.9),
-      quiet:[{x:45,z:208,radius:42}],
+      quietUntil:p(-436.8,504.1),
+      quiet:[{x:-428,z:508,radius:28},{x:45,z:208,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(45.4,207.9)},when:{actor:'cyclist',at:p(62.5,195.5)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},

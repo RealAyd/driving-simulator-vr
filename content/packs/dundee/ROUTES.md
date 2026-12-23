@@ -61,3 +61,12 @@ bollard. With the fix it stays on the road.
 the whole set is held (`lightsAll`). The stops at the lights and at the signal crossing are 6 m before the stop line,
 where the car stops for a red light by itself. The line is eased 0.4 m left past the bollard on the way in to the
 roundabout, and 0.5 m right round the tight left turn at (25, -204) in the scene.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right: the car's line out of the Dunsinane Avenue roundabout, off the pavement; and Dryburgh Gardens' junction with Coupar
+Angus Road is kept clear of background traffic as the car passes (one turned across it).
