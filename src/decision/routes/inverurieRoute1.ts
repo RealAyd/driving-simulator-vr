@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {ALLAN_PLACE_RIGHT_CAR,BLACKHALL_MINI_CAR,BLACKHALL_ROUNDABOUT_CAR,CYCLIST,HARLAW_LEFT_CAR,HARLAW_ZEBRA_PEDESTRIAN,MIDDLEMUIR_RIGHT_CAR} from './inverurieRoute1Paths';
+import {BAINZIE_RIGHT_CAR,BLACKHALL_ROUNDABOUT_CAR,BURGHMUIR_ZEBRA_PEDESTRIAN,CYCLIST,HARLAW_LEFT_CAR,NORTH_MINI_CAR,NORTH_RIGHT_CAR} from './inverurieRoute1Paths';
 
 /**
- * Inverurie: Blackhall Road and Harlaw Road: eight challenges on a loop from the test centre: turning left on to Harlaw Road, a zebra crossing on Harlaw Road, a mini-roundabout on West High Street, pulling up and moving off on Blackhall Road, a roundabout on Blackhall Road, turning right on to Middlemuir Road and right into Allan Place across oncoming traffic. Chosen from the map and the published evidence (content/packs/inverurie/ROUTES.md). Scene inverurie-route-1
+ * Inverurie: North Street and Blackhall Road: eight challenges on a loop from the test centre: right into Bainzie Road across oncoming traffic, turning right on to North Street, a zebra crossing on Burghmuir Drive, a roundabout on Boroughmuir Drive, pulling up and moving off on Blackhall Road, a mini-roundabout on Blackhall Road and turning left on to Harlaw Road. Chosen from the map and the published evidence (content/packs/inverurie/ROUTES.md). Scene inverurie-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,67 +28,131 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'harlaw-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(4.9,32.3)},when:{actor:'harlaw-left-car',at:p(-19.2,16.9)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Driving Test Centre, at the edge of Harlaw Road.'}},
-  'harlaw-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(434.6,543.7)},when:{actor:'harlaw-zebra-pedestrian',at:p(468.5,581.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Harlaw Road, the crossing just ahead.'}},
-  'blackhall-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(489.5,980.2)},when:{actor:'blackhall-mini-car',at:p(467.5,956.1)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the mini-roundabout.'}},
-  'blackhall-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-362.8,1056.1)},when:{actor:'blackhall-roundabout-car',at:p(-366.6,1031.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bainzie-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-149.9,19.0)},when:{actor:'bainzie-right-car',at:p(-176.8,46.0)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Bainzie Road.'}},
+  'north-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-511.2,-92.3)},when:{actor:'north-right-car',at:p(-545.2,-93.9)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the end of Bainzie Road, at the edge of North Street.'}},
+  'burghmuir-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-471.5,396.1)},when:{actor:'burghmuir-zebra-pedestrian',at:p(-490.8,442.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On Burghmuir Drive, the crossing just ahead.'}},
+  'blackhall-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-366.0,1028.8)},when:{actor:'blackhall-roundabout-car',at:p(-391.3,1028.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'middlemuir-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-213.4,825.5)},when:{actor:'middlemuir-right-car',at:p(-161.2,830.5)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Middle Park, at the edge of Middlemuir Road.'}},
-  'allan-place-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-81.9,328.3)},when:{actor:'allan-place-right-car',at:p(-103.5,297.1)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Allan Place.'}}
+  'north-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(459.6,977.6)},when:{actor:'north-mini-car',at:p(478.1,996.0)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the give way line of the mini-roundabout.'}},
+  'harlaw-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(98.4,149.8)},when:{actor:'harlaw-left-car',at:p(122.9,164.9)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the end of Allan Place, at the edge of Harlaw Road.'}}
 };
 
 export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'inverurie-1',
-  title:'Inverurie: Blackhall Road and Harlaw Road',
+  title:'Inverurie: North Street and Blackhall Road',
   scene:'inverurie-route-1',
-  briefing:'Inverurie: Blackhall Road and Harlaw Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Inverurie: North Street and Blackhall Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-10.3,z:-64.9,headingDeg:135},
-  through:pts([[38,-15],[134,174],[379,471],[535,684],[589,749],[633,879],[654,1001],[566,1005],[397,1001],[159,1092],[-177,1086],[-481,1034],[-559,1037],[-640,1065],[-640,1050],[-565,1029],[-481,1034],[-357,1049],[-323,1060],[-261,940],[-86,847],[45,851],[64,742],[112,605],[30,440],[10,234],[52,91],[9,-45]]),
-  shifts:[{from:p(2.3,34.9),to:p(1.4,37.6),left:-0.35},{from:p(584.8,746.6),to:p(597.2,750.0),left:-0.35},{from:p(36.4,-3.9),to:p(38.4,-8.3),left:-0.2},{from:p(98.4,140.2),to:p(87.3,128.7),left:0.35},{from:p(261.7,1051.3),to:p(238.9,1061.5),left:0.5}],
+  through:pts([[38,-15],[-50,-12],[-110,-44],[-137,-3],[-321,-160],[-639,-115],[-777,-122],[-791,-74],[-795,-40],[-811,26],[-800,115],[-745,198],[-661,264],[-562,305],[-495,360],[-483,415],[-507,472],[-499,629],[-338,857],[-361,1017],[-357,1049],[-177,1086],[159,1092],[397,1001],[357,793],[67,475],[10,234],[52,91],[9,-45]]),
+  shifts:[{from:p(-761.7,-144.1),to:p(-764.5,-143.3),left:-0.35},{from:p(-832.3,68.3),to:p(-829.8,91.1),left:-0.2},{from:p(101.9,146.2),to:p(102.0,143.8),left:-0.2},{from:p(36.4,-3.8),to:p(38.4,-8.2),left:-0.2},{from:p(-159.7,1088.0),to:p(-135.0,1091.9),left:0.5}],
   actors:[
-    {id:'harlaw-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HARLAW_LEFT_CAR)},
-    {id:'harlaw-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HARLAW_ZEBRA_PEDESTRIAN)},
-    {id:'blackhall-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BLACKHALL_MINI_CAR)},
-    {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
+    {id:'bainzie-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BAINZIE_RIGHT_CAR)},
+    {id:'north-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(NORTH_RIGHT_CAR)},
+    {id:'burghmuir-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BURGHMUIR_ZEBRA_PEDESTRIAN)},
     {id:'blackhall-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(BLACKHALL_ROUNDABOUT_CAR)},
-    {id:'middlemuir-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(MIDDLEMUIR_RIGHT_CAR)},
-    {id:'allan-place-right-car',name:'black car',colour:'#1f2328',speed:9,path:pts(ALLAN_PLACE_RIGHT_CAR)}
+    {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
+    {id:'north-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(NORTH_MINI_CAR)},
+    {id:'harlaw-left-car',name:'black car',colour:'#1f2328',speed:9,path:pts(HARLAW_LEFT_CAR)}
   ],
   challenges:[
     {
-      id:'harlaw-left',
-      turn:'left',
-      title:'Emerging, left turn',
-      where:'Leaving the test centre: the end of Driving Test Centre, left on to Harlaw Road',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(25.8,-30.3),
-      starts:[{actor:'harlaw-left-car',at:p(25.8,-30.3),delay:0}],
-      endAt:p(36.6,73.6),
-      quiet:[{x:5,z:32,radius:18},{x:-19,z:17,radius:14}],
+      id:'bainzie-right',
+      turn:'right',
+      title:'Right turn across oncoming traffic',
+      where:'B9001, right into Bainzie Road',
+      instruction:'Take the next road on the right, please.',
+      instructAt:p(-119.9,-25.6),
+      starts:[{actor:'bainzie-right-car',at:p(-119.9,-25.6),delay:0}],
+      endAt:p(-178.5,8.3),
+      quietUntil:p(-540.0,-89.3),
+      quiet:[{x:-150,z:19,radius:14},{x:-177,z:46,radius:22},{x:-120,z:-26,radius:16},{x:-516,z:-85,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(17.5,19.4)},frame:{yaw:0,pitch:22},state:'On Driving Test Centre, Harlaw Road ahead.'},
-        line:{pause:{kind:'stop',at:p(4.9,32.3)},when:{actor:'harlaw-left-car',at:p(-19.2,16.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(4.9,32.3)},when:{actor:'harlaw-left-car',at:p(20.9,57.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-136.5,-0.9)},frame:{yaw:0,pitch:20},state:'On B9001.'},
+        centre:{pause:{kind:'stop',at:p(-149.9,19.0)},when:{actor:'bainzie-right-car',at:p(-176.8,46.0)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Bainzie Road.'},
+        clear:{pause:{kind:'stop',at:p(-149.9,19.0)},when:{actor:'bainzie-right-car',at:p(-140.8,-0.3)},frame:{yaw:40,pitch:32},
+          state:'Still waiting to turn right.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Harlaw Road know where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'centre'},
+          explain:'Interior and right mirrors, then signal right.'
+        },
+        {
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
+          rules:[
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The white car was coming along B9001 towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
+          ],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the white car coming along B9001 towards you has priority over you turning right.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
+          rules:[
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Bainzie Road',
+              message:'Look into Bainzie Road before you turn: someone may be walking across its mouth.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The white car had gone by and nothing else was coming: this was the time to turn.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Check Bainzie Road is clear, then turn: the white car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'north-right',
+      turn:'right',
+      title:'Emerging, right turn',
+      where:'The end of Bainzie Road, right on to North Street',
+      instruction:'At the end of the road, turn right, please.',
+      instructAt:p(-468.6,-159.3),
+      starts:[{actor:'north-right-car',at:p(-468.6,-159.3),delay:0}],
+      endAt:p(-564.3,-95.3),
+      quietUntil:p(-473.6,400.2),
+      quiet:[{x:-511,z:-92,radius:18},{x:-545,z:-94,radius:14},{x:-764,z:-144,radius:30},{x:-743,z:251,radius:30},{x:-578,z:256,radius:30},{x:-464,z:378,radius:30}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-505.9,-109.4)},frame:{yaw:0,pitch:22},state:'On Bainzie Road, North Street ahead.'},
+        line:{pause:{kind:'stop',at:p(-511.2,-92.3)},when:{actor:'north-right-car',at:p(-545.2,-93.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-511.2,-92.3)},when:{actor:'north-right-car',at:p(-492.7,-79.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right as you come to the end, so the drivers on North Street know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -96,15 +160,15 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Harlaw Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car coming along Harlaw Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
+              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along North Street from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
+              message:'The grey car coming along North Street from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming along Harlaw Road from the right was close.'
+          explain:'Give way: the grey car coming along North Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -112,33 +176,32 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
+              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and Harlaw Road was clear: this was the time to go.'}}
+              message:'The grey car had gone by and North Street was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the white car had gone by.'
+          explain:'Look right and left again, then go: the grey car had gone by.'
         }
       ]
     },
     {
-      id:'harlaw-zebra',
+      id:'burghmuir-zebra',
       title:'Zebra crossing',
-      where:'Harlaw Road, the zebra crossing',
+      where:'Burghmuir Drive, the zebra crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(419.4,521.7),
-      starts:[{actor:'harlaw-zebra-pedestrian',at:p(419.4,521.7),delay:0}],
-      endAt:p(480.4,603.8),
-      quietUntil:p(633.3,1027.7),
-      quiet:[{x:464,z:585,radius:18},{x:658,z:1032,radius:30}],
+      instructAt:p(-466.4,386.0),
+      starts:[{actor:'burghmuir-zebra-pedestrian',at:p(-466.4,386.0),delay:0}],
+      endAt:p(-503.6,464.5),
+      quiet:[{x:-496,z:440,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(434.6,543.7)},frame:{yaw:0,pitch:24},state:'On Harlaw Road, the crossing ahead.'},
-        zebra:{pause:{kind:'stop',at:p(459.7,577.3)},when:{actor:'harlaw-zebra-pedestrian',at:p(464.8,584.3)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-471.5,396.1)},frame:{yaw:0,pitch:24},state:'On Burghmuir Drive, the crossing ahead.'},
+        zebra:{pause:{kind:'stop',at:p(-490.9,433.4)},when:{actor:'burghmuir-zebra-pedestrian',at:p(-495.2,440.9)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(459.7,577.3)},when:{actor:'harlaw-zebra-pedestrian',at:p(458.9,589.0)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-490.9,433.4)},when:{actor:'burghmuir-zebra-pedestrian',at:p(-502.0,437.7)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -189,19 +252,19 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'blackhall-mini',
+      id:'blackhall-roundabout',
       turn:'left',
-      title:'Mini-roundabout, turn left',
-      where:'West High Street at the mini-roundabout, left on to Blackhall Road',
-      instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(567.5,1007.5),
-      starts:[{actor:'blackhall-mini-car',at:p(567.5,1007.5),delay:0}],
-      endAt:p(442.5,987.2),
-      quiet:[{x:474,z:974,radius:16},{x:506,z:986,radius:14}],
+      title:'Roundabout, turn left (first exit)',
+      where:'Boroughmuir Drive at the roundabout, left on to Blackhall Road',
+      instruction:'At the roundabout, take the first exit, please.',
+      instructAt:p(-342.1,931.1),
+      starts:[{actor:'blackhall-roundabout-car',at:p(-342.1,931.1),delay:0}],
+      endAt:p(-339.5,1055.7),
+      quiet:[{x:-385,z:1045,radius:23},{x:-360,z:1012,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(515.9,989.4)},frame:{yaw:0,pitch:22},state:'On West High Street, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(489.5,980.2)},when:{actor:'blackhall-mini-car',at:p(467.5,956.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(489.5,980.2)},when:{actor:'blackhall-mini-car',at:p(479.0,995.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-357.9,1002.1)},frame:{yaw:0,pitch:22},state:'On Boroughmuir Drive, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-366.0,1028.8)},when:{actor:'blackhall-roundabout-car',at:p(-391.3,1028.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-366.0,1028.8)},when:{actor:'blackhall-roundabout-car',at:p(-358.3,1048.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -211,7 +274,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach: you are turning left at the mini-roundabout.'}},
+              message:'Signal left on the approach: you are taking the first exit.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -225,14 +288,14 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'Edging out put the car in the grey car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
+              message:'The blue car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
+              message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming round from your right was close.'
+          explain:'Give way: the blue car coming round from your right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -242,11 +305,11 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Look right again just before you go: another car may be coming round.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and nothing else was coming round: this was the time to go.'}}
+              message:'The blue car had gone by and nothing else was coming round: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the grey car had gone by.'
+          explain:'Look right again, then go: the blue car had gone by.'
         }
       ]
     },
@@ -256,14 +319,14 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Blackhall Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(281.2,1043.6),
-      starts:[{actor:'cyclist',at:p(281.2,1043.6),delay:0}],
-      endAt:p(238.9,1061.5),
+      instructAt:p(-180.4,1084.3),
+      starts:[{actor:'cyclist',at:p(-180.4,1084.3),delay:0}],
+      endAt:p(-135.0,1091.9),
       selfCancel:false,
-      quiet:[{x:239,z:1061,radius:36}],
+      quiet:[{x:-135,z:1092,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(261.7,1051.3)},frame:{yaw:-15,pitch:28},state:'On Blackhall Road.'},
-        stopped:{pause:{kind:'stop',at:p(238.9,1061.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-159.7,1088.0)},frame:{yaw:-15,pitch:28},state:'On Blackhall Road.'},
+        stopped:{pause:{kind:'stop',at:p(-135.0,1091.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -312,15 +375,15 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Blackhall Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(238.9,1061.5),
-      starts:[{actor:'cyclist',at:p(281.2,1043.6),delay:0}],
-      endAt:p(206.3,1074.2),
-      quietUntil:p(169.3,1089.4),
-      quiet:[{x:239,z:1061,radius:42}],
+      instructAt:p(-135.0,1091.9),
+      starts:[{actor:'cyclist',at:p(-180.4,1084.3),delay:0}],
+      endAt:p(-100.6,1098.4),
+      quietUntil:p(-61.3,1105.3),
+      quiet:[{x:-135,z:1092,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(238.9,1061.5)},when:{actor:'cyclist',at:p(257.6,1051.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-135.0,1091.9)},when:{actor:'cyclist',at:p(-156.0,1090.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(238.9,1061.5)},when:{actor:'cyclist',at:p(206.4,1074.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-135.0,1091.9)},when:{actor:'cyclist',at:p(-100.8,1098.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -359,37 +422,35 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'blackhall-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Blackhall Road at the roundabout, ahead on to Blackhall Road',
-      instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(-264.1,1071.9),
-      starts:[{actor:'blackhall-roundabout-car',at:p(-264.1,1071.9),delay:0}],
-      endAt:p(-429.1,1043.6),
-      quietUntil:p(-185.4,823.7),
-      quiet:[{x:-385,z:1045,radius:23},{x:-345,z:1056,radius:14},{x:-436,z:1041,radius:26},{x:-301,z:1062,radius:30},{x:-210,z:819,radius:30}],
+      id:'north-mini',
+      turn:'left',
+      title:'Mini-roundabout, turn left',
+      where:'Blackhall Road at the mini-roundabout, left on to North Street',
+      instruction:'At the mini-roundabout, turn left, please.',
+      instructAt:p(381.2,1004.6),
+      starts:[{actor:'north-mini-car',at:p(381.2,1004.6),delay:0}],
+      endAt:p(454.0,938.6),
+      quietUntil:p(84.9,126.3),
+      quiet:[{x:474,z:974,radius:16},{x:443,z:984,radius:14},{x:-84,z:323,radius:30},{x:102,z:144,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-335.1,1058.2)},frame:{yaw:0,pitch:22},state:'On Blackhall Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-362.8,1056.1)},when:{actor:'blackhall-roundabout-car',at:p(-366.6,1031.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-362.8,1056.1)},when:{actor:'blackhall-roundabout-car',at:p(-379.4,1069.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(433.2,986.8)},frame:{yaw:0,pitch:22},state:'On Blackhall Road, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(459.6,977.6)},when:{actor:'north-mini-car',at:p(478.1,996.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(459.6,977.6)},when:{actor:'north-mini-car',at:p(463.8,956.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach: you are turning left at the mini-roundabout.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -398,14 +459,14 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
+              message:'The red car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
+              message:'Edging out put the car in the red car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from your right was close.'
+          explain:'Give way: the red car coming round from your right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -415,44 +476,44 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Look right again just before you go: another car may be coming round.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and nothing else was coming round: this was the time to go.'}}
+              message:'The red car had gone by and nothing else was coming round: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone by.'
+          explain:'Look right again, then go: the red car had gone by.'
         }
       ]
     },
     {
-      id:'middlemuir-right',
-      turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Middle Park, right on to Middlemuir Road',
-      instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-232.8,905.1),
-      starts:[{actor:'middlemuir-right-car',at:p(-232.8,905.1),delay:0}],
-      endAt:p(-161.1,829.7),
-      quietUntil:p(-67.0,304.2),
-      quiet:[{x:-213,z:826,radius:18},{x:-161,z:830,radius:14},{x:38,z:875,radius:30},{x:147,z:553,radius:30},{x:-84,z:322,radius:30}],
+      id:'harlaw-left',
+      turn:'left',
+      title:'Emerging, left turn',
+      where:'The end of Allan Place, left on to Harlaw Road',
+      instruction:'At the end of the road, turn left, please.',
+      instructAt:p(37.7,206.3),
+      starts:[{actor:'harlaw-left-car',at:p(37.7,206.3),delay:0}],
+      endAt:p(67.2,108.7),
+      quietUntil:p(16.4,17.2),
+      quiet:[{x:98,z:150,radius:18},{x:123,z:165,radius:14},{x:1,z:36,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-217.8,843.0)},frame:{yaw:0,pitch:22},state:'On Middle Park, Middlemuir Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-213.4,825.5)},when:{actor:'middlemuir-right-car',at:p(-161.2,830.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-213.4,825.5)},when:{actor:'middlemuir-right-car',at:p(-214.4,818.4)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(85.6,162.4)},frame:{yaw:0,pitch:22},state:'On Allan Place, Harlaw Road ahead.'},
+        line:{pause:{kind:'stop',at:p(98.4,149.8)},when:{actor:'harlaw-left-car',at:p(122.9,164.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(98.4,149.8)},when:{actor:'harlaw-left-car',at:p(82.6,124.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Middlemuir Road know where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left as you come to the end, so the drivers on Harlaw Road know where you are going.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -460,15 +521,15 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Middlemuir Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Middlemuir Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
+              message:'Look right first: turning left, you join the lane of the traffic coming along Harlaw Road from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
+              message:'The black car coming along Harlaw Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the black car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Middlemuir Road from the right was close.'
+          explain:'Give way: the black car coming along Harlaw Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -476,78 +537,15 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the black car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and Middlemuir Road was clear: this was the time to go.'}}
+              message:'The black car had gone by and Harlaw Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'allan-place-right',
-      turn:'right',
-      title:'Right turn across oncoming traffic',
-      where:'North Street, right into Allan Place',
-      instruction:'Take the next road on the right, please.',
-      instructAt:p(-21.6,392.4),
-      starts:[{actor:'allan-place-right-car',at:p(-21.6,392.4),delay:0}],
-      endAt:p(-64.8,302.1),
-      quietUntil:p(16.1,17.5),
-      quiet:[{x:-82,z:328,radius:14},{x:-104,z:297,radius:22},{x:-22,z:392,radius:16},{x:78,z:119,radius:42},{x:102,z:145,radius:30},{x:0,z:37,radius:30}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-65.7,346.0)},frame:{yaw:0,pitch:20},state:'On North Street.'},
-        centre:{pause:{kind:'stop',at:p(-81.9,328.3)},when:{actor:'allan-place-right-car',at:p(-103.5,297.1)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Allan Place.'},
-        clear:{pause:{kind:'stop',at:p(-81.9,328.3)},when:{actor:'allan-place-right-car',at:p(-65.2,341.5)},frame:{yaw:40,pitch:32},
-          state:'Still waiting to turn right.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
-          rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The black car was coming along North Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the black car coming along North Street towards you has priority over you turning right.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
-          rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Allan Place',
-              message:'Look into Allan Place before you turn: someone may be walking across its mouth.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The black car had gone by and nothing else was coming: this was the time to turn.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Check Allan Place is clear, then turn: the black car had gone by.'
+          explain:'Look right and left again, then go: the black car had gone by.'
         }
       ]
     }
