@@ -102,7 +102,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | built: route 1 (`stoke-on-trent-cobridge-1`), all checks pass, 23 December; in the next release |
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | built: route 1 (`oxford-cowley-1`), all checks pass, 23 December; in the next release |
 | 96 | Sevenoaks | 0 | 0 | 6386 | |
-| 97 | Nelson | 0 | 0 | 6366 | |
+| 97 | Nelson | 0 | 0 | 6366 | built: route 1 (`nelson-1`), all checks pass, 23 December; in the next release |
 | 98 | Lincoln | 0 | 0 | 6345 | |
 | 99 | Maidstone | 0 | 0 | 6330 | |
 | 100 | Hornchurch (London) | 0 | 0 | 6310 | |

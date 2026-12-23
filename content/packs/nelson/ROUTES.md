@@ -63,3 +63,9 @@ and 5 at the Lomeshaye Road and Manchester Road lights); spacing met; the review
 Route map: `content/sources/pass2/nelson/nelson-route-1.png`.
 
 **Changed after review (22 December 2026):** the pull-up on Brunswick Street moved 22 m back, 14 m from the Audley Court bus stop and 12 m from Audley Close (it was at the stop). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**

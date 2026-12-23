@@ -207,3 +207,12 @@ right, please." Route 2: "When you're ready, drive out of the test centre and tu
 take the fourth exit, that's to the right.", "At the end of the road, turn right, please.", "Pull up on the left at a
 convenient place, please.", "Move off when you're ready, please.", "At the mini-roundabout, turn left, please.", "At the
 roundabout, take the third exit, please.", "At the traffic lights, turn right, please."
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right: Kings Weston Lane's narrow bend is kept clear of background traffic where Skip ahead puts the car for the Long
+Cross roundabout.
