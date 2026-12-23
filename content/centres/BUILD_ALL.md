@@ -212,7 +212,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 204 | Berwick-On-Tweed | 0 | 0 | 667 | |
 | 205 | Montrose | 0 | 0 | 633 | |
 | 206 | Bala | 0 | 0 | 574 | built: route 1 (`bala-1`), all checks pass, 23 December |
-| 207 | Malton | 0 | 0 | 562 | |
+| 207 | Malton | 0 | 0 | 562 | built: route 1 (`malton-1`), all checks pass, 23 December |
 | 208 | Peebles | 0 | 0 | 528 | built: route 1 (`peebles-1`), all checks pass, 23 December |
 | 209 | Castle Douglas | 0 | 0 | 516 | built: route 1 (`castle-douglas-1`), all checks pass, 23 December |
 | 210 | Whitby | 0 | 0 | 513 | |

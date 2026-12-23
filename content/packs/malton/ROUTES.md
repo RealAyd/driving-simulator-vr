@@ -36,6 +36,6 @@ From Milton Avenue: right into Milton Road, left into Peasey Hills Road, on alon
 
 Each of the four drives passes after the last change (the right answers; traffic patterns 4 and 14; Skip ahead), and so does the drive with each challenge alone.
 
-Fixed on the way: the car's line eased by hand round Church Hill, where the lane bends away from the planned line.
+Fixed on the way: the car's line eased by hand round Church Hill, where the lane bends away from the planned line; the exit at the Old Malton roundabout said as the fourth (the A64 passes over it, so its carriageways are not exits).
 
-No new examiner sentences; without a clip: "At the roundabout, take the fifth exit, please.".
+No new examiner sentences; without a clip: none.
