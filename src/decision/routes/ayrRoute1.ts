@@ -36,9 +36,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Woodfield Avenue.'}},
   'marchfield-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-548.5,-284.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Marchfield Road. They are red.'}},
-  'heathfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(664.9,281.8)},when:{actor:'heathfield-roundabout-car',at:p(668.8,295.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'heathfield-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(664.5,282.2)},when:{actor:'heathfield-roundabout-car',at:p(668.9,295.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'boundary-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(378.0,165.2)},when:{actor:'boundary-right-car',at:p(344.0,148.8)},frame:{yaw:-10,pitch:40,shift:-4},
+  'boundary-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(377.9,165.2)},when:{actor:'boundary-right-car',at:p(344.0,148.8)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Boundary Road.'}}
 };
 
@@ -49,7 +49,7 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Ayr: Heathfield Road and Prestwick Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:469,z:-73,headingDeg:201},
   through:pts([[446,-17],[223,93],[-67,-62],[-362,-207],[-541,-201],[-668,-165],[-737,-277],[-611,-310],[-363,-208],[-70,-64],[219,91],[519,220],[727,297],[736,310],[522,221],[472,-85]]),
-  shifts:[{from:p(662.9,280.7),to:p(669.4,282.9),left:0.6},{from:p(664.8,294.1),to:p(664.4,290.2),left:-0.15},{from:p(-51.0,-54.5),to:p(-29.0,-42.5),left:0.5}],
+  shifts:[{from:p(666.6,296.6),to:p(664.5,287.3),left:-0.5},{from:p(-51.0,-54.5),to:p(-29.0,-42.5),left:0.5}],
   actors:[
     {id:'boundary-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BOUNDARY_EMERGE_CAR)},
     {id:'heathfield-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HEATHFIELD_CROSSING_PEDESTRIAN)},
@@ -425,12 +425,12 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the first exit, please.',
       instructAt:p(599.9,250.6),
       starts:[{actor:'heathfield-roundabout-car',at:p(599.9,250.6),delay:0}],
-      endAt:p(705.0,291.4),
+      endAt:p(705.0,291.5),
       quiet:[{x:673,z:292,radius:12},{x:649,z:273,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(640.5,268.1)},frame:{yaw:0,pitch:22},state:'On Heathfield Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(664.9,281.8)},when:{actor:'heathfield-roundabout-car',at:p(668.8,295.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(664.9,281.8)},when:{actor:'heathfield-roundabout-car',at:p(702.0,290.2)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(640.4,268.0)},frame:{yaw:0,pitch:22},state:'On Heathfield Road, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(664.5,282.2)},when:{actor:'heathfield-roundabout-car',at:p(668.9,295.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(664.5,282.2)},when:{actor:'heathfield-roundabout-car',at:p(701.9,290.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -488,15 +488,15 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Heathfield Road, right into Boundary Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(454.4,196.3),
-      starts:[{actor:'boundary-right-car',at:p(454.4,196.3),delay:0}],
-      endAt:p(383.9,133.3),
-      quiet:[{x:378,z:165,radius:14},{x:344,z:149,radius:22},{x:454,z:196,radius:16}],
+      instructAt:p(454.8,196.5),
+      starts:[{actor:'boundary-right-car',at:p(454.8,196.5),delay:0}],
+      endAt:p(383.7,133.7),
+      quiet:[{x:378,z:165,radius:14},{x:344,z:149,radius:22},{x:455,z:196,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(400.2,174.3)},frame:{yaw:0,pitch:20},state:'On Heathfield Road.'},
-        centre:{pause:{kind:'stop',at:p(378.0,165.2)},when:{actor:'boundary-right-car',at:p(344.0,148.8)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(400.1,174.3)},frame:{yaw:0,pitch:20},state:'On Heathfield Road.'},
+        centre:{pause:{kind:'stop',at:p(377.9,165.2)},when:{actor:'boundary-right-car',at:p(344.0,148.8)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Boundary Road.'},
-        clear:{pause:{kind:'stop',at:p(378.0,165.2)},when:{actor:'boundary-right-car',at:p(398.7,170.1)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(377.9,165.2)},when:{actor:'boundary-right-car',at:p(398.6,170.1)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
