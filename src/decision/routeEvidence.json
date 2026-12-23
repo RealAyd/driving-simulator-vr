@@ -2146,5 +2146,15 @@
    "quay-right",
    "castle-right"
   ]
+ },
+ "campbeltown-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "esplanade-right",
+   "high-left",
+   "millknowe-left",
+   "quay-roundabout"
+  ]
  }
 }

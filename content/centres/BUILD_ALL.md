@@ -247,7 +247,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 239 | Duns | 0 | 0 | 132 | built: route 1 (`duns-1`), all checks pass, 23 December; 85% on named roads, 52% on the roads most used by 10 traces |
 | 240 | Kingussie | 0 | 0 | 131 | built: route 1 (`kingussie-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 73% on named roads, 33% on the roads most used by 3 traces |
 | 241 | Crieff | 0 | 0 | 121 | built: route 1 (`crieff-1`), all checks pass, 23 December; 94% on named roads, 64% on the roads most used by 10 traces |
-| 242 | Campbeltown | 0 | 0 | 115 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 242 | Campbeltown | 0 | 0 | 115 | built: route 1 (`campbeltown-1`), all checks pass, 23 December; 91% on named roads, 77% on the roads most used by 10 traces |
 | 243 | Benbecula Island | 0 | 0 | 104 | blocked, 23 December: the 5 published traces name only two short dead ends off the main road (Slighe Winfield and Ionad Columba), about 0.4 km between them; the roads that join them have no names and no published source, so no loop reaches 50% |
 | 244 | Golspie | 0 | 0 | 100 | built: route 1 (`golspie-1`), all checks pass, 23 December; 91% on named roads, 8 traces |
 | 245 | Inveraray | 0 | 0 | 67 | built: route 1 (`inveraray-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 54% on named roads, older list only, no traces |
