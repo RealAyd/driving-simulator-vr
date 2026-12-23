@@ -1,0 +1,51 @@
+{
+ "centre": "Speke (Liverpool)",
+ "status": "ok",
+ "centre_position": {"lat": 53.34897, "lon": -2.88459},
+ "address_checked": "2026-12-22",
+ "address": "Speke (Liverpool) Driving Test Centre, Unit 3 Dakota Business Park, Skyhawk Avenue, Speke, Liverpool L19 2QR",
+ "address_note": "Settled on Skyhawk Avenue. gov.uk's centre finder (read 22 December 2026, postcode L19 2QR) gives Speke (Liverpool), Unit 3 Dakota Business Park, Skyhawk Avenue, Speke, Liverpool, L19 2QR; DVSA's position (content/centres/test-centres.json, 6,986 tests) is on Skyhawk Avenue, 60 m in from Banks Road; routepov.com gives the same address and says all 15 of its traces start and finish at the centre.",
+ "searches": [
+  "gov.uk find-driving-test-centre, L19 2QR (2026-12-22)",
+  "routepov.com/centres/speke-liverpool (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/speke-liverpool",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": ["Banks Road", "Speke Road", "Speke Hall Avenue", "Dunlop Road", "Church Road", "Hunts Cross Avenue", "Woolton Road", "Speke Hall Road", "Skyhawk Avenue"],
+   "note": "15 GPS traces of real tests (6.5 to 12 miles), all starting and ending at the centre. Roads used most, counted on the centre page: Banks Road and Speke Road 15 of 15, Speke Hall Avenue 13, Dunlop Road 12, Church Road, Hunts Cross Avenue and Woolton Road 10 each, Speke Hall Road 9. Skyhawk Avenue is the centre's address; no trace was opened."
+  }
+ ],
+ "places": [
+  {"name": "Skyhawk Avenue", "kind": "road", "map": {"lat": 53.34881, "lon": -2.88461, "osm": "way/4380538"}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: the centre's own road (its address), behind the business park's gate, and the only way from the centre to Banks Road; every trace starts and ends at the centre. Not on the page's list of most-used roads."},
+  {"name": "Banks Road", "kind": "road", "map": {"lat": 53.34847, "lon": -2.88667}, "sources": ["s1"], "confidence": "likely",
+   "note": "On all 15 traces. It runs from the Speke Road lights past the end of Skyhawk Avenue and west through Garston to Church Road; the page does not say which parts of it the traces use."},
+  {"name": "Speke Road", "kind": "road", "map": {"lat": 53.34946, "lon": -2.88176}, "sources": ["s1"], "confidence": "likely",
+   "note": "On all 15 traces. The A561 dual carriageway, met at the lights at the east end of Banks Road, 170 m from Skyhawk Avenue."},
+  {"name": "Speke Hall Avenue", "kind": "road", "map": {"lat": 53.34953, "lon": -2.86561}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 13 of 15 traces. 1.3 km east of the centre, reached by Speke Road."},
+  {"name": "Church Road", "kind": "road", "map": {"lat": 53.35269, "lon": -2.89701}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 10 of 15 traces. Meets the west end of Banks Road at a mini-roundabout, 950 m from the centre (the Church Road nearest the centre; the name is common)."},
+  {"name": "Woolton Road", "kind": "road", "map": {"lat": 53.35725, "lon": -2.89275}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 10 of 15 traces. North of Speke Road, 1 km from the centre."},
+  {"name": "Speke Hall Road", "kind": "road", "map": {"lat": 53.35737, "lon": -2.86408}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 9 of 15 traces."},
+  {"name": "Dunlop Road", "kind": "road", "map": {"lat": 53.33993, "lon": -2.85577}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 12 of 15 traces. In the Speke industrial estate, 2.2 km south-east of the centre."},
+  {"name": "Skyhawk Avenue at Banks Road", "kind": "junction", "map": {"lat": 53.34926, "lon": -2.88526}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: the centre's road meets the road every trace uses here; every test leaves and comes back through it."},
+  {"name": "Banks Road at Speke Road (traffic lights)", "kind": "junction", "map": {"lat": 53.35040, "lon": -2.88313}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet here."}
+ ],
+ "unmatched": ["Hunts Cross Avenue"],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces; Skyhawk Avenue on our reading) and 2 junctions on them (our reading). Nothing confirmed. Hunts Cross Avenue is further out than the map fetched (not matched). A loop west along Banks Road and back, turning round through Windfield Road, York Street and Window Lane, meets the overlap rule; a second route would need the Speke Road lights."
+}

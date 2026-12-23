@@ -1,0 +1,186 @@
+{
+ "centre": "Taunton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.02724,
+  "lon": -3.07978
+ },
+ "address_checked": "2026-12-22",
+ "address": "Taunton Driving Test Centre, Unit L2, Acres Hill Business Park, off Venture Way, Taunton TA2 8RX",
+ "address_note": "Settled off Venture Way. gov.uk's centre finder, asked for TA2 8RX on 22 December 2026 (the postcode form, sent as the page sends it), lists Taunton at Unit L2, Acres Hill Business Park, Off Venture Way, Taunton, TA2 8RX. DVSA's position (content/centres/test-centres.json, 6,957 tests) is between Crown Close and Sovereign Way; routepov.com gives the same address (51.02687, -3.07945), and the trace read there starts and ends at 51.02702, -3.07948, leaving by Sovereign Way and north up Crown Close.",
+ "searches": [
+  "gov.uk/find-driving-test-centre, postcode TA2 8RX (2026-12-22)",
+  "routepov.com/centres/taunton (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/taunton",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Crown Close",
+    "Priorswood Road",
+    "Venture Way",
+    "Western Relief Road",
+    "Yallands Hill",
+    "Bridgwater Road",
+    "Obridge Viaduct",
+    "St Andrew's Road"
+   ],
+   "note": "9 GPS traces of real tests, 6.8 to 10 miles long. Roads used most: Crown Close, Priorswood Road and Venture Way 9 of 9, Western Relief Road and Yallands Hill 6, Bridgwater Road, Obridge Viaduct and St Andrew's Road 5. The page names roads, not which stretch of each."
+  }
+ ],
+ "places": [
+  {
+   "name": "Crown Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.0275,
+    "lon": -3.08143
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The road the centre's way out (Sovereign Way) joins; on all 9 traces."
+  },
+  {
+   "name": "Venture Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.02764,
+    "lon": -3.084
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 9 traces."
+  },
+  {
+   "name": "Priorswood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.02513,
+    "lon": -3.09952
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 9 traces. The name covers the main road (the A3259) and the old road beside it that Venture Way's west end joins."
+  },
+  {
+   "name": "Western Relief Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.03284,
+    "lon": -3.06562
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "Yallands Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.03515,
+    "lon": -3.06843
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "Bridgwater Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.03233,
+    "lon": -3.0602
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Obridge Viaduct",
+   "kind": "road",
+   "map": {
+    "lat": 51.02119,
+    "lon": -3.09037
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "St Andrew's Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.02553,
+    "lon": -3.10389
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Crown Close at Venture Way",
+   "kind": "junction",
+   "map": {
+    "lat": 51.02854,
+    "lon": -3.08168
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet here, the only way out of Crown Close."
+  },
+  {
+   "name": "Nerrols Farm Roundabout (Venture Way, Priorswood Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.03084,
+    "lon": -3.08091
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Venture Way at Priorswood Road (the west end)",
+   "kind": "junction",
+   "map": {
+    "lat": 51.02798,
+    "lon": -3.08744
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 9 recorded traces) and 3 junctions on them (our reading). Nothing confirmed. A loop on Crown Close, Venture Way and Priorswood Road meets the overlap rule; a second route could go out by Yallands Hill and the Western Relief Road, or Obridge Viaduct."
+}
