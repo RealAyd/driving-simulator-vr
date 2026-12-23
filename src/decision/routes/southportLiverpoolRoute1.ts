@@ -108,7 +108,8 @@ export const SOUTHPORT_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       instructAt:p(347.9,299.6),
       starts:[{actor:'scarisbrick-pedestrian',at:p(347.9,299.6),delay:0}],
       endAt:p(447.4,346.4),
-      quiet:[{x:410,z:330,radius:26}],
+      quietUntil:p(694.9,495.6),
+      quiet:[{x:410,z:330,radius:26},{x:709,z:474,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(358.7,304.8)},when:{actor:'scarisbrick-pedestrian',at:p(411.3,327.0)},frame:{yaw:0,pitch:28},
           state:'On Scarisbrick New Road.'},
