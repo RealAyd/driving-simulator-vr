@@ -2092,5 +2092,15 @@
    "craigview-right",
    "bridge-right"
   ]
+ },
+ "lochgilphead-1": {
+  "share": 0.7,
+  "known": 4,
+  "challenges": [
+   "manse-right",
+   "argyll-mini",
+   "bishopton-right",
+   "oban-mini"
+  ]
  }
 }

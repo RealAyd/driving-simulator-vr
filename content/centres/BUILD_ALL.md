@@ -240,7 +240,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 232 | Thurso | 0 | 0 | 167 | built: route 1 (`thurso-1`), all checks pass, 23 December; 99% on named roads, 78% on the roads most used by 7 traces |
 | 233 | Ballater | 0 | 0 | 166 | built: route 1 (`ballater-1`), all checks pass, 23 December; 97% on named roads, 51% on the roads most used by 15 traces |
 | 234 | Swindon LGV | 0 | 0 | 146 | |
-| 235 | Lochgilphead | 0 | 0 | 144 | quick pass, 23 December: open on gov.uk; evidence: 4 recorded traces and a published list of older routes; not built yet |
+| 235 | Lochgilphead | 0 | 0 | 144 | built: route 1 (`lochgilphead-1`), all checks pass, 23 December; 70% on named roads, 65% on the roads most used by 4 traces |
 | 236 | Kyle of Lochalsh | 0 | 0 | 142 | blocked, 23 December: the only loop in the town (Stoney Road, Station Road, Main Street, Church Road) is 1.6 km, too short for seven challenges 300 m apart; the traces (6, 8.6 to 20 miles) go out by Plockton or over the Skye bridge, over 14 km on mostly unnamed roads |
 | 237 | Callander | 0 | 0 | 133 | built: route 1 (`callander-1`), all checks pass, 23 December; 66% on named roads, 8 traces |
 | 238 | Isle of Skye (Portree) | 0 | 0 | 133 | built: route 1 (`isle-of-skye-portree-1`), all checks pass, 23 December; 85% on named roads, 15 traces |

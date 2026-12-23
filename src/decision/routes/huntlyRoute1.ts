@@ -412,7 +412,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(140.0,-353.2),
       starts:[{actor:'scott-right-car',at:p(140.0,-353.2),delay:0}],
       endAt:p(217.0,-252.8),
-      quiet:[{x:231,z:-302,radius:18},{x:222,z:-268,radius:14},{x:62,z:-392,radius:42}],
+      quiet:[{x:231,z:-302,radius:18},{x:222,z:-268,radius:14},{x:62,z:-392,radius:42},{x:141,z:-346,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(215.3,-309.8)},frame:{yaw:0,pitch:22},state:'On Scott Drive, King Street ahead.'},
         line:{pause:{kind:'stop',at:p(231.3,-301.7)},when:{actor:'scott-right-car',at:p(222.3,-268.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
