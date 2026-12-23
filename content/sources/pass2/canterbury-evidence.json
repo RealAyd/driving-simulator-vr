@@ -144,8 +144,8 @@
    "name": "New Dover Road and St. George's Place",
    "kind": "traffic lights",
    "map": {
-    "lat": 51.27538,
-    "lon": 1.08673
+    "lat": 51.27537,
+    "lon": 1.08671
    },
    "sources": [
     "s1"
@@ -154,24 +154,11 @@
    "note": "Our reading: two traced roads meet."
   },
   {
-   "name": "Chaucer Road roundabout",
+   "name": "Rhodaus Town roundabout",
    "kind": "roundabout",
    "map": {
-    "lat": 51.28334,
-    "lon": 1.08981
-   },
-   "sources": [
-    "s1"
-   ],
-   "confidence": "likely",
-   "note": "Our reading: a junction on a traced road, on the way the traces go."
-  },
-  {
-   "name": "Military Road and Broad Street",
-   "kind": "junction",
-   "map": {
-    "lat": 51.28121,
-    "lon": 1.08559
+    "lat": 51.27559,
+    "lon": 1.08082
    },
    "sources": [
     "s1"

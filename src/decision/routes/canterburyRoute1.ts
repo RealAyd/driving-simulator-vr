@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BRYMORE_PEDESTRIAN,CHAUCER_ROUNDABOUT_CAR,CYCLIST,GEORGES_ROUNDABOUT_CAR,MILITARY_CROSSING_PEDESTRIAN,MILITARY_EMERGE_CAR} from './canterburyRoute1Paths';
+import {CASTLE_EMERGE_CAR,CYCLIST,DOVER_PEDESTRIAN,GEORGES_CROSSING_PEDESTRIAN,RHODAUS_ROUNDABOUT_CAR,WATLING_ZEBRA_PEDESTRIAN} from './canterburyRoute1Paths';
 
 /**
- * Canterbury, Broad Street and Military Road: eight challenges on a loop from the test centre on New Dover Road: the lights on New Dover Road, a signal crossing on Military Road, the Chaucer Road roundabout, a pedestrian stepping out on Brymore Road, pulling up and moving off on Military Road, left on to Broad Street, and St George's roundabout. Chosen from the map and the published evidence (content/packs/canterbury/ROUTES.md). Scene canterbury-route-1
+ * Canterbury, Castle Street and New Dover Road: eight challenges on a loop from the test centre on New Dover Road: the lights at St George's Place, a zebra crossing on Watling Street, left on to Pin Hill, the Rhodaus Town roundabout, a signal crossing, pulling up and moving off on New Dover Road, and a pedestrian stepping out. Chosen from the map and the published evidence (content/packs/canterbury/ROUTES.md). Scene canterbury-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,33 +28,33 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'dover-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-198.8,558.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'dover-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(81.2,-270.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on New Dover Road. They are red.'}},
-  'military-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-295.2,-106.6)},lights:'red',when:{actor:'military-crossing-pedestrian',at:p(-260.2,-136.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Military Road, the crossing just ahead.'}},
-  'chaucer-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1.4,-339.1)},when:{actor:'chaucer-roundabout-car',at:p(18.3,-349.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'watling-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-346.5,-334.7)},when:{actor:'watling-zebra-pedestrian',at:p(-391.7,-359.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On Watling Street, the crossing just ahead.'}},
+  'castle-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-706.0,-238.2)},when:{actor:'castle-emerge-car',at:p(-735.6,-240.6)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the end of Castle Row, at the edge of Pin Hill.'}},
+  'rhodaus-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-346.7,-307.3)},when:{actor:'rhodaus-roundabout-car',at:p(-329.4,-294.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'military-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-295.3,-102.9)},when:{actor:'military-emerge-car',at:p(-276.8,-115.8)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Military Road, at the edge of Broad Street.'}},
-  'georges-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-399.9,359.0)},when:{actor:'georges-roundabout-car',at:p(-420.9,362.7)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the roundabout.'}}
+  'georges-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-42.4,-386.1)},lights:'red',when:{actor:'georges-crossing-pedestrian',at:p(-4.5,-361.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On St. George\'s Place, the crossing just ahead.'}}
 };
 
 export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'canterbury-1',
-  title:'Canterbury: Broad Street and Military Road',
+  title:'Canterbury: Castle Street and New Dover Road',
   scene:'canterbury-route-1',
-  briefing:'Canterbury: Broad Street and Military Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-118,z:627,headingDeg:313},
-  through:pts([[-143,603],[-317,462],[-379,301],[-269,78],[-143,-217],[152,-433],[273,-608],[509,-681],[273,-608],[149,-430],[-138,-214],[-269,79],[-374,306],[-503,454],[-509,449],[-311,456],[-108,634]]),
-  shifts:[{from:p(157.3,-434.7),to:p(137.6,-419.3),left:0.5}],
+  briefing:'Canterbury: Castle Street and New Dover Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  start:{x:163,z:-203,headingDeg:313},
+  through:pts([[138,-227],[-36,-368],[-222,-376],[-436,-416],[-658,-413],[-659,-213],[-445,-250],[-228,-381],[-30,-374],[196,-171],[423,136],[658,416],[467,193],[239,-112],[173,-196]]),
+  shifts:[{from:p(370.8,62.4),to:p(386.1,82.2),left:0.5}],
   actors:[
-    {id:'military-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MILITARY_CROSSING_PEDESTRIAN)},
-    {id:'chaucer-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CHAUCER_ROUNDABOUT_CAR)},
-    {id:'brymore-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BRYMORE_PEDESTRIAN)},
+    {id:'watling-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WATLING_ZEBRA_PEDESTRIAN)},
+    {id:'castle-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CASTLE_EMERGE_CAR)},
+    {id:'rhodaus-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(RHODAUS_ROUNDABOUT_CAR)},
+    {id:'georges-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(GEORGES_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'military-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MILITARY_EMERGE_CAR)},
-    {id:'georges-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(GEORGES_ROUNDABOUT_CAR)}
+    {id:'dover-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(DOVER_PEDESTRIAN)}
   ],
   challenges:[
     {
@@ -62,15 +62,15 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, ahead',
       where:'New Dover Road, the lights at St. George\'s Place',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-164.3,588.9),
+      instructAt:p(116.7,-241.1),
       starts:[],
-      lights:p(-221.0,542.4),
-      endAt:p(-245.8,517.9),
-      quiet:[{x:-228,z:527,radius:24}],
+      lights:p(60.0,-287.6),
+      endAt:p(32.7,-309.6),
+      quiet:[{x:53,z:-303,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-198.8,558.8)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on New Dover Road.'},
-        line:{pause:{kind:'stop',at:p(-215.6,546.2)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-215.6,546.2)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(81.2,-270.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on New Dover Road.'},
+        line:{pause:{kind:'stop',at:p(63.7,-282.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(63.7,-282.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -119,20 +119,211 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'military-crossing',
-      title:'Pedestrian crossing',
-      where:'Military Road, the signal crossing',
+      id:'watling-zebra',
+      title:'Zebra crossing',
+      where:'Watling Street, the zebra crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-302.5,-84.9),
-      starts:[{actor:'military-crossing-pedestrian',at:p(-302.5,-84.9),delay:0}],
-      lights:p(-257.23,-131.34),
-      endAt:p(-236.6,-145.7),
-      quiet:[{x:-257,z:-131,radius:18}],
+      instructAt:p(-342.4,-311.6),
+      starts:[{actor:'watling-zebra-pedestrian',at:p(-342.4,-311.6),delay:0}],
+      endAt:p(-405.7,-381.0),
+      quiet:[{x:-388,z:-364,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-295.2,-106.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Military Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-265.9,-127.6)},lights:'red',when:{actor:'military-crossing-pedestrian',at:p(-257.8,-132.3)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(-346.5,-334.7)},frame:{yaw:0,pitch:24},state:'On Watling Street, the crossing ahead.'},
+        zebra:{pause:{kind:'stop',at:p(-381.3,-358.1)},when:{actor:'watling-zebra-pedestrian',at:p(-388.6,-362.7)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-265.9,-127.6)},lights:'red',when:{actor:'military-crossing-pedestrian',at:p(-254.1,-125.8)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(-381.3,-358.1)},when:{actor:'watling-zebra-pedestrian',at:p(-383.8,-368.5)},frame:{yaw:0,pitch:30},
+          state:'Still at the crossing.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
+          neutral:['mirror-left','mirror-right'],
+          rules:[
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Pedestrian crossings',title:'Did not slow for the crossing',
+              message:'Someone was stepping on to the zebra crossing. Slow down in good time to stop for them.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
+              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          next:{then:'zebra'},
+          explain:'Interior mirror, then slow down: the pedestrian was stepping on to the zebra crossing.'
+        },
+        {
+          id:'zebra',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
+          rules:[
+            {kind:'unsafe',id:'zebra',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
+              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the pedestrian was on the crossing in front of you.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
+          rules:[
+            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
+              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
+              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'castle-emerge',
+      turn:'left',
+      title:'Emerging, left turn',
+      where:'The end of Castle Row, left on to Pin Hill',
+      instruction:'At the end of the road, turn left, please.',
+      instructAt:p(-664.4,-298.0),
+      starts:[{actor:'castle-emerge-car',at:p(-664.4,-298.0),delay:0}],
+      endAt:p(-661.2,-215.9),
+      quiet:[{x:-706,z:-238,radius:18},{x:-736,z:-241,radius:14}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-696.7,-253.6)},frame:{yaw:0,pitch:22},state:'On Castle Row, Pin Hill ahead.'},
+        line:{pause:{kind:'stop',at:p(-706.0,-238.2)},when:{actor:'castle-emerge-car',at:p(-735.6,-240.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-706.0,-238.2)},when:{actor:'castle-emerge-car',at:p(-681.3,-222.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left as you come to the end, so the drivers on Pin Hill know where you are going.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+          ],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'line'},
+          explain:'Interior and left mirrors, then signal left.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: turning left, you join the lane of the traffic coming along Pin Hill from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
+              message:'The white car coming along Pin Hill from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the white car\'s way.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the white car coming along Pin Hill from the right was close.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the white car went by. Look right again just before you go.'}},
+            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The white car had gone by and Pin Hill was clear: this was the time to go.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right and left again, then go: the white car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'rhodaus-roundabout',
+      title:'Roundabout, ahead (second exit)',
+      where:'Rhodaus Town at the Rhodaus Town roundabout, ahead on to Upper Bridge Street',
+      instruction:'At the roundabout, take the second exit, please.',
+      instructAt:p(-404.6,-276.6),
+      starts:[{actor:'rhodaus-roundabout-car',at:p(-404.6,-276.6),delay:0}],
+      endAt:p(-291.2,-337.3),
+      quiet:[{x:-324,z:-309,radius:21},{x:-363,z:-299,radius:14}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-371.3,-294.0)},frame:{yaw:0,pitch:22},state:'On Rhodaus Town, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-346.7,-307.3)},when:{actor:'rhodaus-roundabout-car',at:p(-329.4,-294.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-346.7,-307.3)},when:{actor:'rhodaus-roundabout-car',at:p(-343.7,-330.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
+          rules:[
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
+              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
+              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+          ],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          next:{then:'line'},
+          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
+              message:'The grey car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
+              message:'Edging out put the car in the grey car\'s way. Wait at the line until it has gone by.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the grey car coming round from your right was close.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Look right again just before you go: another car may be coming round.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The grey car had gone by and nothing else was coming round: this was the time to go.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go: the grey car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'georges-crossing',
+      title:'Pedestrian crossing',
+      where:'St. George\'s Place, the signal crossing',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(-61.7,-402.0),
+      starts:[{actor:'georges-crossing-pedestrian',at:p(-61.7,-402.0),delay:0}],
+      lights:p(-8.26,-356.28),
+      endAt:p(12.4,-342.1),
+      quiet:[{x:-8,z:-356,radius:18}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-42.4,-386.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On St. George\'s Place, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(-14.4,-363.5)},lights:'red',when:{actor:'georges-crossing-pedestrian',at:p(-7.6,-357.1)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-14.4,-363.5)},lights:'red',when:{actor:'georges-crossing-pedestrian',at:p(-12.2,-351.3)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -183,131 +374,19 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'chaucer-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Military Road at the Chaucer Road roundabout, ahead on to Military Road',
-      instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(-40.5,-292.1),
-      starts:[{actor:'chaucer-roundabout-car',at:p(-40.5,-292.1),delay:0}],
-      endAt:p(44.8,-357.5),
-      quiet:[{x:7,z:-354,radius:15},{x:-6,z:-322,radius:14}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-11.3,-313.4)},frame:{yaw:0,pitch:22},state:'On Military Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-1.4,-339.1)},when:{actor:'chaucer-roundabout-car',at:p(18.3,-349.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1.4,-339.1)},when:{actor:'chaucer-roundabout-car',at:p(-11.8,-362.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
-          rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
-          ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
-          next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and nothing else was coming round: this was the time to go.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'brymore-pedestrian',
-      title:'Pedestrian stepping out',
-      where:'Brymore Road, someone stepping out',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(396.5,-631.8),
-      starts:[{actor:'brymore-pedestrian',at:p(396.5,-631.8),delay:0}],
-      endAt:p(479.6,-685.1),
-      quiet:[{x:450,z:-663,radius:26}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(407.4,-636.8)},when:{actor:'brymore-pedestrian',at:p(448.9,-664.4)},frame:{yaw:0,pitch:28},
-          state:'On Brymore Road.'},
-        held:{pause:{kind:'stop',at:p(436.7,-653.9)},when:{actor:'brymore-pedestrian',at:p(452.8,-658.6)},frame:{yaw:0,pitch:26},
-          state:'Stopped short of where the pedestrian crossed.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
-              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
-              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
-          ],
-          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
-          next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
-        },
-        {
-          id:'held',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
-          neutral:['mirror-interior','mirror-left'],
-          rules:[
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
-              message:'The pedestrian was across: this was the time to go on.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['go'],['mirror-interior','go']],
-          next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
-        }
-      ]
-    },
-    {
-      id:'military-pull-up',
+      id:'dover-pull-up',
       turn:'left',
       title:'Pulling up on the left',
-      where:'Military Road, on the straight',
+      where:'New Dover Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(192.9,-460.5),
-      starts:[{actor:'cyclist',at:p(192.9,-460.5),delay:0}],
-      endAt:p(137.6,-419.3),
+      instructAt:p(345.5,27.7),
+      starts:[{actor:'cyclist',at:p(345.5,27.7),delay:0}],
+      endAt:p(386.1,82.2),
       selfCancel:false,
-      quiet:[{x:138,z:-419,radius:36}],
+      quiet:[{x:386,z:82,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(157.3,-434.7)},frame:{yaw:-15,pitch:28},state:'On Military Road.'},
-        stopped:{pause:{kind:'stop',at:p(137.6,-419.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(370.8,62.4)},frame:{yaw:-15,pitch:28},state:'On New Dover Road.'},
+        stopped:{pause:{kind:'stop',at:p(386.1,82.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -351,20 +430,20 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'military-move-off',
+      id:'dover-move-off',
       turn:'right',
       title:'Moving off',
-      where:'Military Road, from the kerb',
+      where:'New Dover Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(137.6,-419.3),
-      starts:[{actor:'cyclist',at:p(192.9,-460.5),delay:0}],
-      endAt:p(118.4,-392.9),
-      quietUntil:p(92.3,-375.4),
-      quiet:[{x:138,z:-419,radius:42}],
+      instructAt:p(386.1,82.2),
+      starts:[{actor:'cyclist',at:p(345.5,27.7),delay:0}],
+      endAt:p(406.6,110.5),
+      quietUntil:p(430.7,142.4),
+      quiet:[{x:386,z:82,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(137.6,-419.3)},when:{actor:'cyclist',at:p(153.4,-433.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(386.1,82.2)},when:{actor:'cyclist',at:p(372.2,66.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(137.6,-419.3)},when:{actor:'cyclist',at:p(118.4,-394.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(386.1,82.2)},when:{actor:'cyclist',at:p(406.6,110.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -403,130 +482,50 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'military-emerge',
-      turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Military Road, left on to Broad Street',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-238.0,-142.5),
-      starts:[{actor:'military-emerge-car',at:p(-238.0,-142.5),delay:0}],
-      endAt:p(-286.7,-48.2),
-      quiet:[{x:-295,z:-103,radius:18},{x:-277,z:-116,radius:14}],
+      id:'dover-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'New Dover Road, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(468.3,197.5),
+      starts:[{actor:'dover-pedestrian',at:p(468.3,197.5),delay:0}],
+      endAt:p(408.4,118.7),
+      quiet:[{x:431,z:148,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-280.6,-113.2)},frame:{yaw:0,pitch:22},state:'On Military Road, Broad Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-295.3,-102.9)},when:{actor:'military-emerge-car',at:p(-276.8,-115.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-295.3,-102.9)},when:{actor:'military-emerge-car',at:p(-298.1,-80.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(460.9,188.0)},when:{actor:'dover-pedestrian',at:p(429.3,149.2)},frame:{yaw:0,pitch:28},
+          state:'On New Dover Road.'},
+        held:{pause:{kind:'stop',at:p(440.2,161.0)},when:{actor:'dover-pedestrian',at:p(434.9,145.1)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
         {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Broad Street know where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Broad Street from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Broad Street from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Broad Street from the right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Broad Street was clear: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'georges-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Lower Bridge Street at St George\'s roundabout, ahead on to Upper Bridge Street',
-      instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(-372.3,299.7),
-      starts:[{actor:'georges-roundabout-car',at:p(-372.3,299.7),delay:0}],
-      endAt:p(-444.5,407.1),
-      quiet:[{x:-414,z:376,radius:21},{x:-396,z:342,radius:14}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-391.6,333.1)},frame:{yaw:0,pitch:22},state:'On Lower Bridge Street, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-399.9,359.0)},when:{actor:'georges-roundabout-car',at:p(-420.9,362.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-399.9,359.0)},when:{actor:'georges-roundabout-car',at:p(-394.6,385.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
-          rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
-          ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
-          next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from your right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and nothing else was coming round: this was the time to go.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone by.'
+          explain:'Go on: the pedestrian was across.'
         }
       ]
     }

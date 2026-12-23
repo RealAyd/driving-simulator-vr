@@ -1,0 +1,161 @@
+{
+ "centre": "Barry",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.39971,
+  "lon": -3.27914
+ },
+ "address_checked": "2026-12-23",
+ "address": "Unit 16, Business Support Centre, Hood Road, Innovation Quarter, The Waterfront, Barry, CF62 5QN",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Unit 16, Business Support Centre, Hood Road, Innovation Quarter, The Waterfront, Barry, CF62 5QN.",
+ "searches": [
+  "routepov.com/centres/barry (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/barry",
+   "published": "updated 3 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ffordd Y Mileniwm",
+    "Gladstone Bridge",
+    "Harbour Road",
+    "Hood Road",
+    "Barry Docks Link Road",
+    "Cardiff Road",
+    "Colcot Road",
+    "Ffordd y Mileniwm"
+   ],
+   "note": "3 GPS traces of real tests. The page lists its eight most used roads: Ffordd Y Mileniwm 3, Gladstone Bridge 3, Harbour Road 3, Hood Road 3, Barry Docks Link Road 2, Cardiff Road 2, Colcot Road 2, Ffordd y Mileniwm 2 (of 3)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ffordd Y Mileniwm",
+   "kind": "road",
+   "map": {
+    "lat": 51.398591,
+    "lon": -3.277897
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Gladstone Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 51.400925,
+    "lon": -3.273825
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Harbour Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.397817,
+    "lon": -3.287167
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Hood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.399556,
+    "lon": -3.279167
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Cardiff Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.410323,
+    "lon": -3.250176
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 3 traces."
+  },
+  {
+   "name": "Colcot Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.407085,
+    "lon": -3.280889
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 3 traces."
+  },
+  {
+   "name": "Ffordd y Mileniwm",
+   "kind": "road",
+   "map": {
+    "lat": 51.400457,
+    "lon": -3.273722
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 3 traces."
+  },
+  {
+   "name": "Hood Road and Ffordd Y Mileniwm",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 51.39908,
+    "lon": -3.27771
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Heol Ceiniog roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.40098,
+    "lon": -3.27108
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [
+  "Barry Docks Link Road"
+ ],
+ "summary": "One source names roads: 3 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

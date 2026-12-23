@@ -1,0 +1,172 @@
+{
+ "centre": "Barrow In Furness",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.11835,
+  "lon": -3.24185
+ },
+ "address_checked": "2026-12-23",
+ "address": "Trinity Enterprise Centre, Unit 11 Ironworks Road, Barrow-In-Furness, LA14 2PN",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Trinity Enterprise Centre, Unit 11 Ironworks Road, Barrow-In-Furness, LA14 2PN.",
+ "searches": [
+  "routepov.com/centres/barrow-in-furness (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/barrow-in-furness",
+   "published": "updated 29 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ironworks Road",
+    "Walney Road",
+    "Abbey Road",
+    "Hindpool Road",
+    "North Road",
+    "Park Road",
+    "Devonshire Road",
+    "Duke Street"
+   ],
+   "note": "10 GPS traces of real tests. The page lists its eight most used roads: Ironworks Road 10, Walney Road 10, Abbey Road 8, Hindpool Road 7, North Road 7, Park Road 7, Devonshire Road 4, Duke Street 4 (of 10)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ironworks Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.118848,
+    "lon": -3.240977
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Walney Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.118058,
+    "lon": -3.238297
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Abbey Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.112919,
+    "lon": -3.233554
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Hindpool Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.115067,
+    "lon": -3.237061
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "North Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.114027,
+    "lon": -3.236359
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.133401,
+    "lon": -3.234889
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Devonshire Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.123836,
+    "lon": -3.233645
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 10 traces."
+  },
+  {
+   "name": "Duke Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.117636,
+    "lon": -3.237068
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 10 traces."
+  },
+  {
+   "name": "Ironworks Road and Walney Road",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 54.11962,
+    "lon": -3.23846
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Schneider Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.12454,
+    "lon": -3.23007
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 10 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}
