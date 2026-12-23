@@ -40,7 +40,7 @@ type Run=Awaited<ReturnType<typeof drive>>;
 const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
 
 /** Routes with no way between challenges long enough for Skip ahead (runner.ts, SKIP_MIN): it is never offered. */
-const NOTHING_TO_SKIP=new Set(['oxford-cowley-1']);
+const NOTHING_TO_SKIP=new Set(['oxford-cowley-1','middlesbrough-1']);
 
 (ROUTES.length?describe:describe.skip)(`decision routes${centre?` for ${centre}`:''}: as authored`,()=>{
   for(const route of ROUTES){
