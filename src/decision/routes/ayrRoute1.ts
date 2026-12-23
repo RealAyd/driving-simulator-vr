@@ -426,7 +426,8 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(599.9,250.6),
       starts:[{actor:'heathfield-roundabout-car',at:p(599.9,250.6),delay:0}],
       endAt:p(705.0,291.5),
-      quiet:[{x:673,z:292,radius:12},{x:649,z:273,radius:14}],
+      quietUntil:p(640.1,271.6),
+      quiet:[{x:673,z:292,radius:12},{x:649,z:273,radius:14},{x:679,z:297,radius:17}],
       place:{
         approach:{pause:{kind:'moving',at:p(640.4,268.0)},frame:{yaw:0,pitch:22},state:'On Heathfield Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(664.5,282.2)},when:{actor:'heathfield-roundabout-car',at:p(668.9,295.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
