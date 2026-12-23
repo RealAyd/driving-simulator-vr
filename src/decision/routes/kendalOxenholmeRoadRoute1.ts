@@ -362,7 +362,8 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       instructAt:p(483.4,478.5),
       starts:[{actor:'hayclose-right-car',at:p(483.4,478.5),delay:0}],
       endAt:p(460.8,373.6),
-      quiet:[{x:449,z:416,radius:14},{x:422,z:360,radius:22},{x:483,z:479,radius:16}],
+      quietUntil:p(485.3,358.1),
+      quiet:[{x:449,z:416,radius:14},{x:422,z:360,radius:22},{x:483,z:479,radius:16},{x:446,z:383,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(460.8,436.7)},frame:{yaw:0,pitch:20},state:'On Hayclose Road.'},
         centre:{pause:{kind:'stop',at:p(449.4,415.6)},when:{actor:'hayclose-right-car',at:p(421.8,359.5)},frame:{yaw:0,pitch:32},
