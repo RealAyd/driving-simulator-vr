@@ -65,7 +65,8 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(20.5,-108.6),
       starts:[{actor:'victoria-right-car',at:p(20.5,-108.6),delay:0}],
       endAt:p(-18.7,-198.7),
-      quiet:[{x:-21,z:-156,radius:14},{x:-60,z:-204,radius:22},{x:21,z:-109,radius:16}],
+      quietUntil:p(106.4,-312.1),
+      quiet:[{x:-21,z:-156,radius:14},{x:-60,z:-204,radius:22},{x:21,z:-109,radius:16},{x:74,z:-282,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-5.6,-138.2)},frame:{yaw:0,pitch:20},state:'On Braichlie Road.'},
         centre:{pause:{kind:'stop',at:p(-21.5,-156.2)},when:{actor:'victoria-right-car',at:p(-60.0,-204.0)},frame:{yaw:0,pitch:32},
@@ -183,8 +184,8 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(299.0,-489.2),
       starts:[{actor:'cyclist',at:p(256.2,-447.3),delay:0}],
       endAt:p(325.5,-512.1),
-      quietUntil:p(354.2,-536.8),
-      quiet:[{x:299,z:-489,radius:42}],
+      quietUntil:p(320.5,-686.1),
+      quiet:[{x:299,z:-489,radius:42},{x:346,z:-655,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(299.0,-489.2)},when:{actor:'cyclist',at:p(284.8,-473.8)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -299,7 +300,8 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(279.2,-310.6),
       starts:[{actor:'bridge-right-car',at:p(279.2,-310.6),delay:0}],
       endAt:p(177.0,-250.2),
-      quiet:[{x:223,z:-230,radius:18},{x:190,z:-242,radius:14}],
+      quietUntil:p(227.3,-239.7),
+      quiet:[{x:223,z:-230,radius:18},{x:190,z:-242,radius:14},{x:246,z:-279,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(230.1,-246.4)},frame:{yaw:0,pitch:22},state:'On Bridge Square, Bridge Street ahead.'},
         line:{pause:{kind:'stop',at:p(222.5,-230.1)},when:{actor:'bridge-right-car',at:p(190.0,-241.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -410,7 +412,8 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-257.9,-525.4),
       starts:[{actor:'invercauld-pedestrian',at:p(-257.9,-525.4),delay:0}],
       endAt:p(-328.1,-455.7),
-      quiet:[{x:-303,z:-482,radius:26}],
+      quietUntil:p(-352.0,-429.3),
+      quiet:[{x:-303,z:-482,radius:26},{x:-321,z:-462,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-266.4,-516.9)},when:{actor:'invercauld-pedestrian',at:p(-301.3,-481.4)},frame:{yaw:0,pitch:28},
           state:'On Invercauld Road.'},

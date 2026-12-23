@@ -64,7 +64,8 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(62.9,-166.8),
       starts:[{actor:'pennyland-left-car',at:p(62.9,-166.8),delay:0}],
       endAt:p(163.6,-239.3),
-      quiet:[{x:158,z:-189,radius:18},{x:165,z:-161,radius:14}],
+      quietUntil:p(163.8,-227.3),
+      quiet:[{x:158,z:-189,radius:18},{x:165,z:-161,radius:14},{x:71,z:-184,radius:42},{x:157,z:-188,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(139.8,-188.9)},frame:{yaw:0,pitch:22},state:'On Pennyland Drive, Castlegreen Road ahead.'},
         line:{pause:{kind:'stop',at:p(157.8,-188.7)},when:{actor:'pennyland-left-car',at:p(165.1,-160.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -470,7 +471,8 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(102.9,-188.6),
       starts:[{actor:'pennyland-pedestrian',at:p(102.9,-188.6),delay:0}],
       endAt:p(35.4,-128.9),
-      quiet:[{x:61,z:-155,radius:26}],
+      quietUntil:p(52.0,-143.3),
+      quiet:[{x:61,z:-155,radius:26},{x:71,z:-184,radius:42},{x:157,z:-188,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(90.9,-188.2)},when:{actor:'pennyland-pedestrian',at:p(62.6,-154.3)},frame:{yaw:0,pitch:28},
           state:'On Pennyland Drive.'},

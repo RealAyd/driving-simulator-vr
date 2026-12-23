@@ -1899,5 +1899,15 @@
    "perceval-roundabout",
    "macleod-right"
   ]
+ },
+ "isle-of-skye-portree-1": {
+  "share": 0.85,
+  "known": 4,
+  "challenges": [
+   "liseagaraidh-left",
+   "woodpark-roundabout",
+   "bridge-right",
+   "dunvegan-lights"
+  ]
  }
 }
