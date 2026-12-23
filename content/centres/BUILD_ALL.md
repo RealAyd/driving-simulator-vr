@@ -206,7 +206,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 198 | Cumnock | 0 | 0 | 906 | |
 | 199 | Alness | 0 | 0 | 865 | |
 | 200 | Louth | 0 | 0 | 829 | |
-| 201 | Pwllheli | 0 | 0 | 750 | |
+| 201 | Pwllheli | 0 | 0 | 750 | built: route 1 (`pwllheli-1`), all checks pass, 23 December |
 | 202 | Watnall | 0 | 0 | 702 | |
 | 203 | Penzance | 0 | 0 | 671 | |
 | 204 | Berwick-On-Tweed | 0 | 0 | 667 | |

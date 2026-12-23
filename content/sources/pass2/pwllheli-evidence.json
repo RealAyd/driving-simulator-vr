@@ -1,0 +1,187 @@
+{
+ "centre": "Pwllheli",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.88072,
+  "lon": -4.42331
+ },
+ "address_checked": "2026-12-23",
+ "address": "33A Cardiff Road, Pwllheli LL53 5NT",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives 33A Cardiff Road, Pwllheli LL53 5NT, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/pwllheli (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/pwllheli",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Ffordd Caerdydd",
+    "Ffordd y Cob",
+    "Lôn Dywod",
+    "Y Prom",
+    "Yr Ala",
+    "Allt Salem",
+    "Lon Abererch",
+    "Lôn Boduan"
+   ],
+   "note": "6 GPS traces of real tests. Roads used most: Ffordd Caerdydd 6, Ffordd y Cob 6, Lôn Dywod 5, Y Prom 4, Yr Ala 4, Allt Salem 3, Lon Abererch 3, Lôn Boduan 3 (of 6). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Ffordd Caerdydd",
+   "kind": "road",
+   "map": {
+    "lat": 52.882278,
+    "lon": -4.4236
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 6 traces."
+  },
+  {
+   "name": "Ffordd y Cob",
+   "kind": "road",
+   "map": {
+    "lat": 52.883777,
+    "lon": -4.414462
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 6 traces."
+  },
+  {
+   "name": "Lôn Dywod",
+   "kind": "road",
+   "map": {
+    "lat": 52.888198,
+    "lon": -4.417717
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 6 traces."
+  },
+  {
+   "name": "Y Prom",
+   "kind": "road",
+   "map": {
+    "lat": 52.880863,
+    "lon": -4.417537
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 6 traces."
+  },
+  {
+   "name": "Yr Ala",
+   "kind": "road",
+   "map": {
+    "lat": 52.8872,
+    "lon": -4.425487
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 6 traces."
+  },
+  {
+   "name": "Allt Salem",
+   "kind": "road",
+   "map": {
+    "lat": 52.893669,
+    "lon": -4.422179
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 6 traces."
+  },
+  {
+   "name": "Lon Abererch",
+   "kind": "road",
+   "map": {
+    "lat": 52.891146,
+    "lon": -4.411137
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 6 traces."
+  },
+  {
+   "name": "Ffordd Caerdydd, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.88531,
+    "lon": -4.42154
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Ffordd Caerdydd at Yr Ala",
+   "kind": "junction",
+   "map": {
+    "lat": 52.88795,
+    "lon": -4.41949
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Yr Ala, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 52.88803,
+    "lon": -4.41903
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Ffordd y Cob, the zebra crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 52.88347,
+    "lon": -4.41421
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Lôn Boduan"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 6 traces."
+}

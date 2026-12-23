@@ -1,4 +1,4 @@
-// node loops.mjs <scene> <x,z,hdg> "<Traced Road|Other Road|...>" [min km] [max km] [seeds] [osm file, for turn bans] [avoid name|name]
+// node loops.mjs <scene> <x,z,hdg> "<Traced Road|Other Road|...>" [min km] [max km] [seeds] [osm file, for turn bans] [avoid name|way id]
 // Searches the scene's roads (as the route planner drives them) for loops from the start back to it that keep to the traced roads
 // and meet a mix of places. Prints the best, each with the through points for try.mjs and gen.mjs.
 import fs from 'node:fs';
@@ -19,7 +19,7 @@ const q=[{road:start.road,dir:start.dir,along:start.along}];states.set(key(start
 for(let i=0;i<q.length;i++){const s=q[i];s.out=[];s.k=key(s.road,s.dir,s.along);
   for(const d of net.decisions({road:s.road,dir:s.dir,along:s.along}))for(const o of d.options){
     if(Math.abs(o.overall)>2.6||Math.abs(o.angle)>2.6)continue;if(bans.has(way(s.road)+'>'+way(o.road)))continue;
-    if(AV.has(o.road.name))continue;
+    if(AV.has(o.road.name)||AV.has(way(o.road)))continue;
     const k=key(o.road,o.dir,o.from);let n=states.get(k);if(!n){n={road:o.road,dir:o.dir,along:o.from};states.set(k,n);q.push(n)}
     s.out.push({to:n,len:Math.abs(d.along-s.along),a:s.along,b:d.along,angle:o.angle,kind:d.kind,rb:d.roundabout})}}
 q.forEach((s,i)=>s.i=i);
