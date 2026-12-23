@@ -1818,5 +1818,15 @@
    "cranley-pedestrian",
    "peachman-north-pedestrian"
   ]
+ },
+ "lerwick-1": {
+  "share": 0.59,
+  "known": 4,
+  "challenges": [
+   "harald-right",
+   "south-crossing",
+   "south-roundabout",
+   "harald-into"
+  ]
  }
 }
