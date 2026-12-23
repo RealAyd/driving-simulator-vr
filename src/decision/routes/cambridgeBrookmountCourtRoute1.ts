@@ -47,7 +47,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
   briefing:'Cambridge (Brookmount Court), Kings Hedges Road and Milton Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-520,z:-55,headingDeg:41},
   through:pts([[-167.0,217.0],[137.0,550.0],[263.0,402.0],[420.0,211.0],[400.0,75.0],[219.0,136.0],[-40.0,-9.0],[-305.0,-211.0],[-410.0,-300.0],[-468.0,-366.0],[-560.0,-215.0],[-512.0,-135.0],[-500.0,-78.0]]),
-  shifts:[{from:p(-31.9,360.0),to:p(-15.2,378.6),left:.5}],
+  shifts:[{from:p(-31.9,360.0),to:p(-15.2,378.6),left:.5},{from:p(132.7,542.8),to:p(141.0,543.2),left:-.45}],
   actors:[
     {id:'hedges-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HEDGES_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},

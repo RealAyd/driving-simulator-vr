@@ -41,7 +41,7 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Burgess Hill: Charles Avenue and Jane Murray Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-6.09,z:-107.52,headingDeg:87.4},
   through:pts([[43.0,-108.0],[130.0,-73.0],[168.0,84.0],[185.0,269.0],[66.0,318.0],[-226.0,53.0],[-325.0,-167.0],[-156.0,-215.0],[77.0,-161.0],[131.2,-74.0],[169.5,4.5],[245.0,26.4],[437.0,25.4],[672.5,-33.7],[639.8,-109.9],[457.0,-169.4],[337.3,-158.4],[309.6,-102.8],[209.0,-61.4],[128.8,-72.0],[0.0,-103.5]]),
-  shifts:[{from:p(87.1,327.1),to:p(63.9,317.8),left:.5}],
+  shifts:[{from:p(87.1,327.1),to:p(63.9,317.8),left:.5},{from:p(91.6,-113.9),to:p(80.2,-116.3),left:-.35}],
   actors:[
     {id:'charles-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CHARLES_CAR)},
     {id:'charles-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHARLES_PEDESTRIAN)},
