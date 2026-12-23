@@ -365,7 +365,7 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'corbridge-mini-car',at:p(748.1,477.0),delay:0}],
       endAt:p(872.7,474.7),
       quietUntil:p(947.5,354.8),
-      quiet:[{x:841,z:480,radius:16},{x:807,z:472,radius:14},{x:925,z:474,radius:30},{x:942,z:379,radius:30}],
+      quiet:[{x:841,z:480,radius:16},{x:807,z:472,radius:14},{x:855,z:537,radius:30},{x:925,z:474,radius:30},{x:942,z:379,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(800.4,466.4)},frame:{yaw:0,pitch:22},state:'On Corbridge Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(824.2,475.9)},when:{actor:'corbridge-mini-car',at:p(842.9,499.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
