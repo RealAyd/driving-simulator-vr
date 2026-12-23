@@ -6,7 +6,7 @@ published evidence in `content/sources/pass2/barry-evidence.json`. A practice ro
 chosen and built: `HOW_WE_BUILT_IT.md`.
 
 **Evidence.** One source: routepov.com's 3 recorded traces (Ffordd Y Mileniwm 3, Gladstone Bridge 3, Harbour Road 3, Hood Road 3, Barry Docks Link Road 2, Cardiff Road 2, Colcot Road 2, Ffordd y Mileniwm 2; the page lists only its most used roads).
-Every road counted is on those traces; none has a second source. **Not ready: no button.** On 23 December 2026 each challenge passes on its own and the checker is clean, but the first drive fails: the car goes over the kerb turning back through the gap in the central reservation on Ffordd y Mileniwm. The drives with traffic and Skip ahead have not been passed.
+Every road counted is on those traces; none has a second source. 
 
 ## Ffordd y Mileniwm and Broad Street (scene `barry-route-1`, 4.5 km)
 
@@ -32,6 +32,6 @@ Departure 51.39966, -3.27902; return 51.39970, -3.27894.
 
 ### Drives
 
-0
+**Not ready: no button.** On 23 December 2026 each challenge passes on its own and the checker is clean, but the first drive fails: the car goes over the kerb turning back through the gap in the central reservation on Ffordd y Mileniwm. The drives with traffic and Skip ahead have not been passed.
 
 Route map: `content/sources/pass2/barry/barry-route-1.png`.
