@@ -244,7 +244,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 236 | Kyle of Lochalsh | 0 | 0 | 142 | blocked, 23 December: the only loop in the town (Stoney Road, Station Road, Main Street, Church Road) is 1.6 km, too short for seven challenges 300 m apart; the traces (6, 8.6 to 20 miles) go out by Plockton or over the Skye bridge, over 14 km on mostly unnamed roads |
 | 237 | Callander | 0 | 0 | 133 | built: route 1 (`callander-1`), all checks pass, 23 December; 66% on named roads, 8 traces |
 | 238 | Isle of Skye (Portree) | 0 | 0 | 133 | built: route 1 (`isle-of-skye-portree-1`), all checks pass, 23 December; 85% on named roads, 15 traces |
-| 239 | Duns | 0 | 0 | 132 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 239 | Duns | 0 | 0 | 132 | built: route 1 (`duns-1`), all checks pass, 23 December; 85% on named roads, 52% on the roads most used by 10 traces |
 | 240 | Kingussie | 0 | 0 | 131 | quick pass, 23 December: open on gov.uk; evidence: 3 recorded traces and a published list of older routes; not built yet |
 | 241 | Crieff | 0 | 0 | 121 | built: route 1 (`crieff-1`), all checks pass, 23 December; 94% on named roads, 64% on the roads most used by 10 traces |
 | 242 | Campbeltown | 0 | 0 | 115 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |

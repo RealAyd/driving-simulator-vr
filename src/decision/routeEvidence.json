@@ -2102,5 +2102,16 @@
    "bishopton-right",
    "oban-mini"
   ]
+ },
+ "duns-1": {
+  "share": 0.85,
+  "known": 5,
+  "challenges": [
+   "tannage-right",
+   "currie-left",
+   "berrywell-right",
+   "station-mini",
+   "new-road-right"
+  ]
  }
 }
