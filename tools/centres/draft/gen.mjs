@@ -216,6 +216,7 @@ for(const c of spec.challenges){
     rows.push([`${mini?'Mini-roundabout':'Roundabout'}, ${c.dir??'ahead'}: ${c.road} at ${c.name}`,`A ${c.actorName} from the right`,`${c.dir?`Mirrors, signal ${c.dir}`:'Interior mirror, no signal'}; look right, give way; look right, go`]);
     console.log(`  centre ${Math.round(sM)} line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)}`);
   }else{W(`${c.id}: unknown type ${c.type}`);continue}
+  if(c.quietUntilS!==undefined&&c.type!=='moveoff')head=head.replace(/(      quiet:\[)/,`      quietUntil:${pt(P(c.quietUntilS))},\n$1`);
   if(c.quietMore&&c.type!=='lights'&&c.type!=='moveoff')head=head.replace(/(      quiet:\[.*)\],\n/,(m,g)=>`${g}${c.quietMore.map(([x,z,r])=>`,{x:${x},z:${z},radius:${r}}`).join('')}],\n`);
   chall.push(`    {\n      id:'${c.id}',\n${head}\n${body}\n    }`);
 }

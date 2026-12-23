@@ -126,7 +126,8 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-342.4,-311.6),
       starts:[{actor:'watling-zebra-pedestrian',at:p(-342.4,-311.6),delay:0}],
       endAt:p(-405.7,-381.0),
-      quiet:[{x:-388,z:-364,radius:18}],
+      quietUntil:p(-643.1,-427.2),
+      quiet:[{x:-388,z:-364,radius:18},{x:-600,z:-471,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(-346.5,-334.7)},frame:{yaw:0,pitch:24},state:'On Watling Street, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-381.3,-358.1)},when:{actor:'watling-zebra-pedestrian',at:p(-388.6,-362.7)},frame:{yaw:0,pitch:30},
