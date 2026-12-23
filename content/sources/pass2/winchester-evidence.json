@@ -1,0 +1,185 @@
+{
+ "centre": "Winchester",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.05628,
+  "lon": -1.32276
+ },
+ "address_checked": "2026-12-22",
+ "address": "Christchurch Road, Winchester SO23 9SY",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives Christchurch Road, SO23 9SY; the map has a building named Driving Test Centre there, and DVSA's position is on it.",
+ "searches": [
+  "routepov.com/centres/winchester (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/winchester",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Christchurch Road",
+    "St Cross Road",
+    "Romsey Road",
+    "Southgate Street",
+    "Andover Road",
+    "Eastgate Street",
+    "Jewry Street",
+    "Stockbridge Road"
+   ],
+   "note": "10 GPS traces of real tests, all starting and finishing at the centre. The page lists its eight most used roads: Christchurch Road 10 of 10, St Cross Road 9, Romsey Road and Southgate Street 8, Andover Road, Eastgate Street, Jewry Street and Stockbridge Road 5."
+  }
+ ],
+ "places": [
+  {
+   "name": "Christchurch Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.057303,
+    "lon": -1.32188
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "St Cross Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.055334,
+    "lon": -1.320347
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Romsey Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.06251,
+    "lon": -1.326339
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Southgate Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.06124,
+    "lon": -1.31794
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Andover Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.067045,
+    "lon": -1.317873
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Eastgate Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.061415,
+    "lon": -1.308483
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Jewry Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.063083,
+    "lon": -1.316595
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Stockbridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.067204,
+    "lon": -1.323415
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "Christchurch Road at the test centre",
+   "kind": "junction",
+   "map": {
+    "lat": 51.056343,
+    "lon": -1.322331
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "All 10 traces start and finish at the centre, on Christchurch Road."
+  },
+  {
+   "name": "St Cross Road at Lower Stanmore Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 51.050747,
+    "lon": -1.322488
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the lights where Lower Stanmore Lane meets the traced St Cross Road."
+  },
+  {
+   "name": "Romsey Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.06367,
+    "lon": -1.319533
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Romsey Road (8 of 10 traces) starts here, from High Street and Southgate Street (8 of 10)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 likely roads, none confirmed; 3 likely junctions. One source."
+}

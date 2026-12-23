@@ -1,0 +1,170 @@
+{
+ "centre": "Steeton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.89946,
+  "lon": -1.95075
+ },
+ "address_checked": "2026-12-22",
+ "address": "Station Road, Steeton, Keighley BD20 6RW",
+ "address_note": "gov.uk's Find a driving test centre (read 22 December 2026) gives Station Road, Steeton, BD20 6RW; DVSA's position is at the end of Steeton Grove, off Station Road. The older route lists found on other pages leave from Belgrave Road, Keighley (an old site) and are not used.",
+ "searches": [
+  "routepov.com/centres/steeton (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "url": "https://www.drivingtesttips.biz/driving-test-routes/keighley-steeton-driving-test-routes.html",
+   "why": "An older route list that leaves from Belgrave Road, Keighley, not the current site. No road counted from it."
+  },
+  {
+   "url": "https://intensivelessons.co.uk/driving-test-routes/West-Yorkshire/Steeton",
+   "why": "An older route list that leaves from Belgrave Road, Keighley, not the current site. No road counted from it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/steeton",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Skipton Road",
+    "Station Road",
+    "Steeton Grove",
+    "Aire Valley Bypass",
+    "Keighley Road",
+    "Main Road",
+    "Main Street",
+    "High Street"
+   ],
+   "note": "11 GPS traces of real tests, all starting and finishing at the centre. The page lists its eight most used roads: Skipton Road, Station Road and Steeton Grove 11 of 11, Aire Valley Bypass 10, Keighley Road 7, Main Road and Main Street 6, High Street 5."
+  }
+ ],
+ "places": [
+  {
+   "name": "Skipton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.89603,
+    "lon": -1.952471
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.897505,
+    "lon": -1.946626
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Steeton Grove",
+   "kind": "road",
+   "map": {
+    "lat": 53.900438,
+    "lon": -1.951075
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Aire Valley Bypass",
+   "kind": "road",
+   "map": {
+    "lat": 53.902227,
+    "lon": -1.950144
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 11 traces."
+  },
+  {
+   "name": "Keighley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.901739,
+    "lon": -1.943931
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 11 traces."
+  },
+  {
+   "name": "Main Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.895802,
+    "lon": -1.965068
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 11 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.894732,
+    "lon": -1.95029
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 11 traces."
+  },
+  {
+   "name": "Steeton Grove at Station Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.899765,
+    "lon": -1.945353
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Station Road and Skipton Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.895732,
+    "lon": -1.948158
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet at the lights."
+  }
+ ],
+ "unmatched": [
+  "Main Street"
+ ],
+ "summary": "7 likely roads, none confirmed (Main Street is not on the map near the centre); 2 likely junctions. One source."
+}
