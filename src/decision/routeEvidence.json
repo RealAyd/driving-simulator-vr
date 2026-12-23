@@ -1970,5 +1970,16 @@
    "main-right",
    "square-left"
   ]
+ },
+ "oban-1": {
+  "share": 0.93,
+  "known": 5,
+  "challenges": [
+   "argyll-roundabout",
+   "combie-crossing",
+   "lynn-lights",
+   "glenshellach-right",
+   "high-street-left"
+  ]
  }
 }
