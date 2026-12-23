@@ -36,3 +36,9 @@ The same crossroads is used twice, from two arms: left out of Armstrong Road, th
 Route map: `content/sources/pass2/maidstone/maidstone-route-1.png`.
 
 **Changed after review (22 December 2026):** the car keeps to the left of Loose Road's two lanes, and the pull-up moved 30 m back, at the kerb and 17 m short of Beech Hurst Close (it was in the outer lane, 3 m from it). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**

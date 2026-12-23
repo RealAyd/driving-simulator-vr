@@ -61,3 +61,9 @@ car at the kerb widened to 2.1 m (2.2 m clear is asked for); and the car's way m
 sharp left turn from Abbs Cross Lane into Abbs Cross Gardens (64 degrees between the two roads: on the lane's own line
 the car's middle touched the tip of the footway on the corner), with a quiet circle on the junction while it turns.
 The parked car just into Abbs Cross Gardens, which the car stopped against, is taken away (`src/decision/kerbClear.json`).
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**

@@ -51,3 +51,9 @@ Close and Sadler Road, 2 at Sadler Road and Doddington Road); spacing met; the r
 **Listed.** No new examiner sentences.
 
 Route map: `content/sources/pass2/lincoln/lincoln-route-1.png`.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
