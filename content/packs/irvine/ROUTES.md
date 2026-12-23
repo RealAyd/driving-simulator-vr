@@ -36,3 +36,12 @@ Exits are counted on the real roads: at the southern Greenwood roundabout from L
 Route map: `content/sources/pass2/irvine/irvine-route-1.png`.
 
 **Changed after review (22 December 2026):** the wait to turn right into Century Court moved 22 m on, to about 9 m from the junction (it was 30 m short). Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right: the pull-up on Riverside Way is at the kerb (a parked car had pushed the car's line out), and the A71 slip is kept
+clear of background traffic as the car crosses it.

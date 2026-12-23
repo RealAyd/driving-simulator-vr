@@ -124,8 +124,8 @@ Each build session takes the next block of rows given to it and marks each row b
 | 116 | Bishopbriggs | 0 | 0 | 5661 | |
 | 117 | Eastbourne | 0 | 0 | 5609 | |
 | 118 | Hamilton | 0 | 0 | 5608 | built: route 1 (`hamilton-1`), all checks pass, 23 December; in the next release |
-| 119 | Irvine | 0 | 0 | 5306 | |
-| 120 | Chorley | 0 | 0 | 5257 | |
+| 119 | Irvine | 0 | 0 | 5306 | built: route 1 (`irvine-1`), all checks pass, 23 December; in the next release |
+| 120 | Chorley | 0 | 0 | 5257 | built: route 1 (`chorley-1`), all checks pass, 23 December; in the next release |
 | 121 | Heckmondwike | 0 | 0 | 5232 | |
 | 122 | Kirkcaldy | 0 | 0 | 5209 | built: route 1 (`kirkcaldy-1`), all checks pass, 23 December; in the next release |
 | 123 | Letchworth | 0 | 0 | 5032 | built: route 1 (`letchworth-1`), all checks pass, 23 December; in the next release |
