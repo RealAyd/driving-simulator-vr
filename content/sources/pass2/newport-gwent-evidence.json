@@ -1,0 +1,43 @@
+{
+ "centre": "Newport (Gwent)",
+ "status": "ok",
+ "centre_position": {"lat": 51.57024, "lon": -2.9702},
+ "address_checked": "2026-12-22",
+ "address": "Newport (Gwent) Driving Test Centre, Unit 1, Stephenson Street Industrial Estate, Stephenson Street, off Corporation Road, Liswerry, Newport NP19 4XH",
+ "address_note": "Settled on Stephenson Street. gov.uk's centre finder (read 22 December 2026, postcode NP19 4XH) gives Newport (Gwent), Stephenson Street, off Corporation Rd, Liswerry, Newport, NP19 4XH; DVSA's position (content/centres/test-centres.json, 7,106 tests) is at the corner of Stephenson Street and Corporation Road; routepov.com gives the same address, and the three traces read start and end at Unit 1, Stephenson Street Industrial Estate.",
+ "searches": [
+  "gov.uk find-driving-test-centre, NP19 4XH (2026-12-22)",
+  "routepov.com/centres/newport-gwent (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/newport-gwent",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": ["Corporation Road", "Spytty Road", "Usk Way", "Chepstow Road", "Cardiff Road", "Docks Way", "Balfe Road", "Clarence Place", "Stephenson Street"],
+   "note": "24 GPS traces of real tests (7.1 to 17 miles), all starting and ending at the centre on Stephenson Street. Roads used most: Corporation Road and Spytty Road 24 of 24, Usk Way 21, Chepstow Road 19, Cardiff Road 18, Docks Way 16, Balfe Road 12, Clarence Place 11. Stephenson Street is the start and finish address of each trace read."
+  }
+ ],
+ "places": [
+  {"name": "Stephenson Street", "kind": "road", "map": {"lat": 51.56981, "lon": -2.9712}, "sources": ["s1"], "confidence": "likely",
+   "note": "The centre's road: every trace read starts and ends on it, and it is the only way from the centre to Corporation Road."},
+  {"name": "Corporation Road", "kind": "road", "map": {"lat": 51.5724, "lon": -2.96925}, "sources": ["s1"], "confidence": "likely",
+   "note": "On all 24 traces."},
+  {"name": "Spytty Road", "kind": "road", "map": {"lat": 51.5765, "lon": -2.9655}, "sources": ["s1"], "confidence": "likely",
+   "note": "On all 24 traces. A dual carriageway (the A48), met at the lights 700 m north of the centre."},
+  {"name": "Usk Way", "kind": "road", "map": {"lat": 51.5747, "lon": -2.9845}, "sources": ["s1"], "confidence": "likely",
+   "note": "On 21 of 24 traces. A dual carriageway west of the river."},
+  {"name": "Stephenson Street at Corporation Road", "kind": "junction", "map": {"lat": 51.56982, "lon": -2.96960}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: the centre's road meets the road every trace uses here; every test leaves and comes back through it."},
+  {"name": "Corporation Road at Spytty Road (traffic lights)", "kind": "junction", "map": {"lat": 51.5766, "lon": -2.9686}, "sources": ["s1"], "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet here."}
+ ],
+ "unmatched": ["Chepstow Road", "Cardiff Road", "Docks Way", "Balfe Road", "Clarence Place"],
+ "summary": "Likely: 4 roads from one source (routepov.com's 24 recorded traces) and 2 junctions on them (our reading). Nothing confirmed. The other five roads named are further out than the scene (not matched here). A loop on Stephenson Street and Corporation Road, turning round through the Lysaght Avenue estate, meets the overlap rule; a second route would need the Spytty Road lights."
+}
