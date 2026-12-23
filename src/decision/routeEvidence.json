@@ -2013,5 +2013,15 @@
    "ferry-right",
    "highland-into"
   ]
+ },
+ "thurso-1": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "pennyland-left",
+   "castlegreen-right",
+   "traill-lights",
+   "castlegreen-into"
+  ]
  }
 }
