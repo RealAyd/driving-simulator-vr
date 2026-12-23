@@ -1,0 +1,163 @@
+{
+ "centre": "Northwich",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.25953,
+  "lon": -2.52575
+ },
+ "address_checked": "2026-12-22",
+ "address": "Northwich Driving Test Centre, 4 Felix Road, Winnington, Northwich CW8 4BU",
+ "address_note": "Settled on Felix Road. gov.uk's Find a driving test centre (22 December 2026) gives 4 Felix Road, Winnington, Northwich, CW8 4BU; DVSA's position (content/centres/test-centres.json, 3,226 tests) is on the building OpenStreetMap names Driving Test Centre; routepov.com gives the same address, with Moss Road on all 26 traces and Penrhyn Road on 25.",
+ "searches": [
+  "routepov.com/centres/northwich (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/northwich",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Moss Road",
+    "Penrhyn Road",
+    "Winnington Lane",
+    "Chester Road",
+    "Chester Way",
+    "Davenham Roundabout",
+    "Beach Road",
+    "School Lane"
+   ],
+   "note": "26 GPS traces of real tests. Roads used most: Moss Road 26, Penrhyn Road 25, Winnington Lane 24, Chester Road 23, Chester Way 17, Davenham Roundabout 14, Beach Road 13, School Lane 12 (of 26)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Moss Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.258314,
+    "lon": -2.526898
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 26 of 26 traces."
+  },
+  {
+   "name": "Penrhyn Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.25929,
+    "lon": -2.526422
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 26 traces."
+  },
+  {
+   "name": "Winnington Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.263032,
+    "lon": -2.526891
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 26 traces."
+  },
+  {
+   "name": "Chester Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.253436,
+    "lon": -2.530553
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 26 traces."
+  },
+  {
+   "name": "Chester Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.261063,
+    "lon": -2.510364
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 26 traces."
+  },
+  {
+   "name": "Beach Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.251785,
+    "lon": -2.537775
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 26 traces."
+  },
+  {
+   "name": "Penrhyn Road at Moss Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.259356,
+    "lon": -2.527429
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Moss Road lights at Chester Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.25562,
+    "lon": -2.526983
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Winnington Lane lights at Moss Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.263335,
+    "lon": -2.52871
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Davenham Roundabout",
+  "School Lane"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 26 recorded traces; only the eight most used roads are published) and 3 junctions where they meet. Nothing confirmed."
+}

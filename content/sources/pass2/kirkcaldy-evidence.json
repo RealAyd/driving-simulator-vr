@@ -1,0 +1,127 @@
+{
+ "centre": "Kirkcaldy",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.13836,
+  "lon": -3.12527
+ },
+ "address_checked": "2026-12-22",
+ "address": "Kirkcaldy Driving Test Centre, 10 Randolph Place, Kirkcaldy, Fife KY1 2YX",
+ "address_note": "Settled on Randolph Place. gov.uk's Find a driving test centre (22 December 2026) gives 10 Randolph Place, Kirkcaldy, Fife, KY1 2YX; DVSA's position (content/centres/test-centres.json, 5,209 tests) is on the building OpenStreetMap names Kirkcaldy Driving Test Centre, with its way in from Randolph Place; routepov.com gives the same address, and Randolph Place and Randolph Road are on all 25 traces.",
+ "searches": [
+  "routepov.com/centres/kirkcaldy (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/kirkcaldy",
+   "published": "routes last updated 14 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Randolph Place",
+    "Randolph Road",
+    "Gallatown Roundabout",
+    "Dysart Road",
+    "Townhead",
+    "Wester Bogie Road",
+    "Abbotshall Road",
+    "Chapel Level"
+   ],
+   "note": "25 GPS traces of real tests. Roads used most: Randolph Place 25, Randolph Road 25, Gallatown Roundabout 15, Dysart Road 14, Townhead 14, Wester Bogie Road 14, Abbotshall Road 13, Chapel Level 13 (of 25)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Randolph Place",
+   "kind": "road",
+   "map": {
+    "lat": 56.135743,
+    "lon": -3.124625
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 25 traces."
+  },
+  {
+   "name": "Randolph Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.138114,
+    "lon": -3.128427
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 25 traces."
+  },
+  {
+   "name": "Gallatown Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 56.136956,
+    "lon": -3.13338
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 25 traces."
+  },
+  {
+   "name": "The test centre's way out on Randolph Place",
+   "kind": "junction",
+   "map": {
+    "lat": 56.138234,
+    "lon": -3.125713
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Randolph Place, which every trace uses."
+  },
+  {
+   "name": "Gallatown Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.136854,
+    "lon": -3.131836
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on 15 of 25 traces."
+  },
+  {
+   "name": "The test centre's way in from Randolph Place",
+   "kind": "junction",
+   "map": {
+    "lat": 56.138135,
+    "lon": -3.125756
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Randolph Place, which every trace uses."
+  }
+ ],
+ "unmatched": [
+  "Dysart Road",
+  "Townhead",
+  "Wester Bogie Road",
+  "Abbotshall Road",
+  "Chapel Level"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 25 recorded traces; only the eight most used roads are published) and 3 junctions on them. Nothing confirmed. Dysart Road, Townhead, Wester Bogie Road, Abbotshall Road and Chapel Level are outside the scene."
+}

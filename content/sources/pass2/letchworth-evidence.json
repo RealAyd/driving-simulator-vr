@@ -1,0 +1,138 @@
+{
+ "centre": "Letchworth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.97871,
+  "lon": -0.21523
+ },
+ "address_checked": "2026-12-22",
+ "address": "Letchworth Driving Test Centre, Jackmans Place, Letchworth Garden City, Letchworth SG6 1RF",
+ "address_note": "Settled on Jackmans Place. gov.uk's Find a driving test centre (22 December 2026) gives Jackmans Place, Letchworth Garden City, Letchworth, SG6 1RF; DVSA's position (content/centres/test-centres.json, 5,032 tests) is on the building OpenStreetMap names Letchworth Driving Test Centre, with its way in from Jackmans Place; routepov.com gives the same address.",
+ "searches": [
+  "routepov.com/centres/letchworth (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/letchworth",
+   "published": "routes last updated 26 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Pixmore Avenue",
+    "Baldock Road",
+    "Birds Hill",
+    "Jackmans Place",
+    "Letchworth Gate",
+    "Baldock Lane",
+    "Bridge Road",
+    "Norton Road"
+   ],
+   "note": "24 GPS traces of real tests. Roads used most: Pixmore Avenue 25, Baldock Road 23, Birds Hill 16, Jackmans Place 16, Letchworth Gate 16, Baldock Lane 13, Bridge Road 13, Norton Road 13 (of 25)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Pixmore Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.979553,
+    "lon": -0.216132
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 24 traces."
+  },
+  {
+   "name": "Baldock Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.976684,
+    "lon": -0.210678
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 24 traces."
+  },
+  {
+   "name": "Birds Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.981738,
+    "lon": -0.221331
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 24 traces."
+  },
+  {
+   "name": "Jackmans Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.978191,
+    "lon": -0.212472
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 24 traces."
+  },
+  {
+   "name": "Letchworth Gate",
+   "kind": "road",
+   "map": {
+    "lat": 51.970072,
+    "lon": -0.213777
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 24 traces."
+  },
+  {
+   "name": "Jackmans Place at Baldock Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.976402,
+    "lon": -0.211787
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Pixmore Avenue at Birds Hill",
+   "kind": "junction",
+   "map": {
+    "lat": 51.982167,
+    "lon": -0.218067
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Baldock Lane",
+  "Bridge Road",
+  "Norton Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com: its page says 24 routes recorded and counts its roads out of 25; only the eight most used roads are published) and 2 junctions where they meet. Nothing confirmed. Baldock Lane, Bridge Road and Norton Road are outside the scene."
+}

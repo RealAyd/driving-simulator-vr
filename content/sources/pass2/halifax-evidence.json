@@ -1,0 +1,151 @@
+{
+ "centre": "Halifax",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.72989,
+  "lon": -1.89145
+ },
+ "address_checked": "2026-12-22",
+ "address": "Halifax Driving Test Centre, 11 Cross Street West, Pellon, Halifax HX2 0HA",
+ "address_note": "Settled on Cross Street West. gov.uk's Find a driving test centre (22 December 2026) gives 11 Cross Street West, Pellon, Halifax, HX2 0HA; DVSA's position (content/centres/test-centres.json, 4,959 tests) is on the building OpenStreetMap names Driving Test Centre, on Cross Street West; routepov.com gives the same address, with Cross Street West on all 5 traces.",
+ "searches": [
+  "routepov.com/centres/halifax (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/halifax",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cross Street West",
+    "Pellon Lane",
+    "Pellon New Road",
+    "Moor End Road",
+    "Stretchgate Lane",
+    "Aachen Way",
+    "Broad Street",
+    "Burnley Road"
+   ],
+   "note": "5 GPS traces of real tests. Roads used most: Cross Street West 5, Pellon Lane 5, Pellon New Road 5, Moor End Road 3, Stretchgate Lane 3, Aachen Way 2, Broad Street 2, Burnley Road 2 (of 5)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cross Street West",
+   "kind": "road",
+   "map": {
+    "lat": 53.730113,
+    "lon": -1.891488
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Pellon Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.728186,
+    "lon": -1.879402
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Pellon New Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.729526,
+    "lon": -1.888851
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Moor End Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.731916,
+    "lon": -1.899943
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Stretchgate Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.728949,
+    "lon": -1.893349
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Cross Street West at Pellon New Road and Moor End Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.730252,
+    "lon": -1.891523
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Mount Pellon at Pellon New Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.730118,
+    "lon": -1.890502
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Pellon New Road, which every trace uses."
+  },
+  {
+   "name": "Stretchgate Lane mini-roundabout (Highroad Well Lane, Sandbeds Road)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.729037,
+    "lon": -1.895445
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: at the end of Stretchgate Lane, on 3 of 5 traces."
+  }
+ ],
+ "unmatched": [
+  "Aachen Way",
+  "Broad Street",
+  "Burnley Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 5 recorded traces: thin; only the eight most used roads are published) and 3 junctions on them. Nothing confirmed. Aachen Way, Broad Street and Burnley Road are in the town centre, outside the scene."
+}

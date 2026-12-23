@@ -113,6 +113,9 @@ function reviewChecks(route,place,path,typesOf){
         const before=ends.filter(({road,e,n})=>{
           const nm=road.name??road.id;
           if(nm===hereName||taken.has(nm)||/test centre|car park|parking/i.test(nm))return false;
+          // (A slip through a dual carriageway's central reservation: a link road that only leads back to this road.)
+          const far=road.centreline[0]===e?road.centreline.at(-1):road.centreline[0];
+          if(/-link-/.test(road.id)&&place.roads.some(o=>(o.name??o.id)===hereName&&o.centreline.some((v,k)=>k>0&&segDist(far,o.centreline[k-1],v)<3)))return false;
           const q=onPath(cum,path,e,i0.s-2,sTurn);if(!q||q.s<i0.s-2||q.s>sTurn-12||q.d>14)return false;
           const off=(n.x-e.x)*q.dir.z*-1+(n.z-e.z)*q.dir.x;
           return side==='right'?off>0:off<0;

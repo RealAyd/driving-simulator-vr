@@ -1,0 +1,151 @@
+{
+ "centre": "Basingstoke",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.24526,
+  "lon": -1.11246
+ },
+ "address_checked": "2026-12-22",
+ "address": "Basingstoke Driving Test Centre, Brighton Hill Centre, Basingstoke RG22 4LR",
+ "address_note": "Settled at Brighton Hill. gov.uk's Find a driving test centre (22 December 2026) gives Brighton Hill Centre, Basingstoke, RG22 4LR; DVSA's position (content/centres/test-centres.json, 4,940 tests) is on the building OpenStreetMap names Basingstoke Driving Test Centre, at the corner of Sullivan Road and Brighton Hill; routepov.com gives the same address, with Brighton Way on all 25 traces and Sullivan Road on 20.",
+ "searches": [
+  "routepov.com/centres/basingstoke (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/basingstoke",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Brighton Way",
+    "Winchester Road",
+    "Sullivan Road",
+    "Brighton Hill Roundabout",
+    "New Road",
+    "Grove Road",
+    "Hackwood Road",
+    "Hatch Warren Way"
+   ],
+   "note": "25 GPS traces of real tests. Roads used most: Brighton Way 25, Winchester Road 22, Sullivan Road 20, Brighton Hill Roundabout 17, New Road 17, Grove Road 16, Hackwood Road 15, Hatch Warren Way 14 (of 25)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Brighton Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.243069,
+    "lon": -1.117628
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 25 traces."
+  },
+  {
+   "name": "Winchester Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.24858,
+    "lon": -1.118779
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 25 traces."
+  },
+  {
+   "name": "Sullivan Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.248762,
+    "lon": -1.10567
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 25 traces."
+  },
+  {
+   "name": "Brighton Hill Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 51.24946,
+    "lon": -1.112214
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 25 traces."
+  },
+  {
+   "name": "Hatch Warren Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.241474,
+    "lon": -1.106152
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 25 traces."
+  },
+  {
+   "name": "Sullivan Road at Hatch Warren Way",
+   "kind": "junction",
+   "map": {
+    "lat": 51.244245,
+    "lon": -1.103317
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Woods Lane Roundabout (Hatch Warren Way, Brighton Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.23857,
+    "lon": -1.109707
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Brighton Hill at Sullivan Road, by the test centre",
+   "kind": "junction",
+   "map": {
+    "lat": 51.24536,
+    "lon": -1.11271
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Sullivan Road (20 of 25 traces), at the test centre."
+  }
+ ],
+ "unmatched": [
+  "New Road",
+  "Grove Road",
+  "Hackwood Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 25 recorded traces; only the eight most used roads are published) and 3 junctions on them. Nothing confirmed. New Road, Grove Road and Hackwood Road are in the town, outside the scene; the Brighton Hill Roundabout and Winchester Road are in the scene but not on this route."
+}

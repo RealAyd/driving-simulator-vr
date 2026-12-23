@@ -1,0 +1,163 @@
+{
+ "centre": "Erith (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.50372,
+  "lon": 0.1629
+ },
+ "address_checked": "2026-12-22",
+ "address": "Erith (London) Driving Test Centre, Crabtree, Manor Way North, Erith DA17 6LJ",
+ "address_note": "Settled on Crabtree Manorway North. gov.uk's Find a driving test centre (22 December 2026) gives Crabtree, Manor Way North, Erith, DA17 6LJ (car, motorcycle and ADI part 3 tests); routepov.com gives the same address, with Crabtree Manorway North, Anderson Way and Picardy Manorway on all 37 traces. DVSA's position (content/centres/test-centres.json, 4,921 tests) is a postcode point 200 m north of the road's end, inside a warehouse on the map, so the drive starts at the north end of the road itself.",
+ "searches": [
+  "routepov.com/centres/erith (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/erith",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Anderson Way",
+    "Crabtree Manorway North",
+    "Picardy Manorway",
+    "Lower Road",
+    "Bronze Age Way",
+    "Erith Road",
+    "Bedonwell Road",
+    "Eastern Way"
+   ],
+   "note": "37 GPS traces of real tests. Roads used most: Anderson Way 37, Crabtree Manorway North 37, Picardy Manorway 37, Lower Road 29, Bronze Age Way 22, Erith Road 22, Bedonwell Road 18, Eastern Way 16 (of 37). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Anderson Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.49754,
+    "lon": 0.158957
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 37 traces."
+  },
+  {
+   "name": "Crabtree Manorway North",
+   "kind": "road",
+   "map": {
+    "lat": 51.502389,
+    "lon": 0.163654
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 37 traces."
+  },
+  {
+   "name": "Picardy Manorway",
+   "kind": "road",
+   "map": {
+    "lat": 51.498218,
+    "lon": 0.155501
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 37 of 37 traces."
+  },
+  {
+   "name": "Lower Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.490405,
+    "lon": 0.159859
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 29 of 37 traces."
+  },
+  {
+   "name": "Bronze Age Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.496455,
+    "lon": 0.158918
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 37 traces."
+  },
+  {
+   "name": "Eastern Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.497657,
+    "lon": 0.152747
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 37 traces."
+  },
+  {
+   "name": "Crabtree Manorway North at Anderson Way (Mulberry Way roundabout)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.496857,
+    "lon": 0.161616
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Anderson Way at Picardy Manorway (Bronze Age Way roundabout)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.497207,
+    "lon": 0.15795
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Picardy Manorway at Norman Road, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.498213,
+    "lon": 0.154602
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Picardy Manorway, which every trace uses."
+  }
+ ],
+ "unmatched": [
+  "Erith Road",
+  "Bedonwell Road"
+ ],
+ "summary": "Likely: 6 roads in reach from one source (routepov.com's 37 recorded traces; only the eight most used roads are published) and 3 junctions on them. Nothing confirmed. Erith Road and Bedonwell Road are 2 km south, outside the map downloaded; Lower Road is at its southern edge."
+}

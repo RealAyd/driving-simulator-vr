@@ -1,0 +1,199 @@
+{
+ "centre": "Lowestoft (Mobbs Way)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.48694,
+  "lon": 1.71489
+ },
+ "address_checked": "2026-12-22",
+ "address": "Lowestoft (Mobbs Way) Driving Test Centre, Unit 3 Oakland House Business Centre, Mobbs Way, Oulton Broad, Lowestoft NR32 3AL",
+ "address_note": "Settled on Mobbs Way. gov.uk's Find a driving test centre (22 December 2026) gives Unit 3 Oakland House Business Centre, Mobbs Way, Oulton Broad, NR32 3AL; DVSA's position (content/centres/test-centres.json, 4,921 tests) is by Mobbs Way; routepov.com gives the same address, with Mobbs Way on all 9 traces.",
+ "searches": [
+  "routepov.com/centres/lowestoft (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/lowestoft",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Gorleston Road",
+    "Mobbs Way",
+    "Millennium Way",
+    "Oulton Road",
+    "Yarmouth Road",
+    "Bridge Road",
+    "Flixton Road",
+    "Hall Lane"
+   ],
+   "note": "9 GPS traces of real tests. Roads used most: Gorleston Road 9, Mobbs Way 9, Millennium Way 6, Oulton Road 6, Yarmouth Road 6, Bridge Road 5, Flixton Road 5, Hall Lane 5 (of 9). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Gorleston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.484745,
+    "lon": 1.718748
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 9 traces."
+  },
+  {
+   "name": "Mobbs Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.487104,
+    "lon": 1.71503
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 9 traces."
+  },
+  {
+   "name": "Millennium Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.488397,
+    "lon": 1.727607
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "Oulton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.489405,
+    "lon": 1.726298
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "Yarmouth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.497112,
+    "lon": 1.736766
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 9 traces."
+  },
+  {
+   "name": "Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.478392,
+    "lon": 1.715893
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Flixton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.497804,
+    "lon": 1.702649
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Hall Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.492569,
+    "lon": 1.718931
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Mobbs Way at Gorleston Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.487578,
+    "lon": 1.718312
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Hall Lane roundabout (Gorleston Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.49259,
+    "lon": 1.719212
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Millennium Way at Oulton Road (Peto Way roundabout)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.488126,
+    "lon": 1.727709
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Somerleyton Road at Millennium Way, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 52.493255,
+    "lon": 1.72678
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: at the top of Millennium Way, on 6 of 9 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 9 recorded traces: thin; only the eight most used roads are published) and 4 junctions on them. Nothing confirmed."
+}

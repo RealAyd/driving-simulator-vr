@@ -1,0 +1,170 @@
+{
+ "centre": "Nottingham (Colwick)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.955753,
+  "lon": -1.069525
+ },
+ "address_checked": "2026-12-21",
+ "address": "Nottingham (Colwick) Driving Test Centre, Private Road No. 5, Colwick Industrial Estate, Nottingham NG4 2JU",
+ "address_note": "Settled on Private Road No. 5. DVSA's position (content/centres/test-centres.json, 11,849 tests, NG4 2JU) is on Private Road No. 5; routepov.com gives Private Road No 5, Colwick Industrial Estate, NG4 2JU, and all 13 of its recorded traces start at Morris Court, Private Road 3, by the end of Private Road No. 5. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/nottingham-colwick (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/nottingham-colwick",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Private Road No. 3",
+    "Private Road No. 5",
+    "Colwick Loop Road",
+    "Station Road",
+    "Victoria Road",
+    "Chaworth Road",
+    "Meadow Road",
+    "Mile End Road"
+   ],
+   "note": "13 GPS traces of real tests. Roads used most: Private Road No. 3 and Private Road No. 5 13 of 13, Colwick Loop Road, Station Road and Victoria Road 11, Chaworth Road, Meadow Road and Mile End Road 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Private Road No. 5",
+   "kind": "road",
+   "map": {
+    "lat": 52.957047,
+    "lon": -1.070258
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 13 of 13 traces."
+  },
+  {
+   "name": "Private Road No. 3",
+   "kind": "road",
+   "map": {
+    "lat": 52.95782,
+    "lon": -1.072733
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Colwick Loop Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.959347,
+    "lon": -1.074239
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.962617,
+    "lon": -1.073494
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chaworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.960991,
+    "lon": -1.080369
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Meadow Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.963012,
+    "lon": -1.079817
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Private Road No. 5 at Private Road No. 3",
+   "kind": "junction",
+   "map": {
+    "lat": 52.958027,
+    "lon": -1.070138
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Victoria Road and Meadow Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.963752,
+    "lon": -1.078414
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Colwick Loop Road at Victoria Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.961529,
+    "lon": -1.068738
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "Chaworth Road and Meadow Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.962545,
+    "lon": -1.080607
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Station Road",
+  "Mile End Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 13 recorded traces) and 4 junctions where they meet. Nothing confirmed."
+}

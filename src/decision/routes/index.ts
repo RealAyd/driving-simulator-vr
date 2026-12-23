@@ -165,6 +165,31 @@ import {BOREHAMWOOD_LONDON_ROUTE_1} from './borehamwoodLondonRoute1';
 import {GLASGOW_ANNIESLAND_ROUTE_1} from './glasgowAnnieslandRoute1';
 import {LEICESTER_CANNOCK_STREET_ROUTE_1} from './leicesterCannockStreetRoute1';
 import {PINNER_ROUTE_1} from './pinnerRoute1';
+import {SHEFFIELD_HANDSWORTH_ROUTE_1} from './sheffieldHandsworthRoute1';
+import {OXFORD_COWLEY_ROUTE_1} from './oxfordCowleyRoute1';
+import {ROTHERHAM_ROUTE_1} from './rotherhamRoute1';
+import {ERITH_LONDON_ROUTE_1} from './erithLondonRoute1';
+import {LOWESTOFT_MOBBS_WAY_ROUTE_1} from './lowestoftMobbsWayRoute1';
+import {MACCLESFIELD_ROUTE_1} from './macclesfieldRoute1';
+import {GRANGEMOUTH_ROUTE_1} from './grangemouthRoute1';
+import {HALIFAX_ROUTE_1} from './halifaxRoute1';
+import {LETCHWORTH_ROUTE_1} from './letchworthRoute1';
+import {KIRKCALDY_ROUTE_1} from './kirkcaldyRoute1';
+import {SHREWSBURY_ROUTE_1} from './shrewsburyRoute1';
+import {WESTON_SUPER_MARE_ROUTE_1} from './westonSuperMareRoute1';
+import {WIDNES_ROUTE_1} from './widnesRoute1';
+import {BASINGSTOKE_ROUTE_1} from './basingstokeRoute1';
+import {NORTHWICH_ROUTE_1} from './northwichRoute1';
+import {HASTINGS_ORE_ROUTE_1} from './hastingsOreRoute1';
+import {INVERNESS_LONGMAN_DRIVE_ROUTE_1} from './invernessLongmanDriveRoute1';
+import {DUMFRIES_ROUTE_1} from './dumfriesRoute1';
+import {SCARBOROUGH_ROUTE_1} from './scarboroughRoute1';
+import {BRIDLINGTON_ROUTE_1} from './bridlingtonRoute1';
+import {COVENTRY_ROUTE_1} from './coventryRoute1';
+import {DUDLEY_ROUTE_1} from './dudleyRoute1';
+import {READING_ROUTE_1} from './readingRoute1';
+import {NOTTINGHAM_COLWICK_ROUTE_1} from './nottinghamColwickRoute1';
+import {NORWICH_PEACHMAN_WAY_ROUTE_1} from './norwichPeachmanWayRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -224,6 +249,8 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
   SWINDON_ROUTE_1,SWINDON_ROUTE_2,
   GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  COVENTRY_ROUTE_1,DUDLEY_ROUTE_1,READING_ROUTE_1,NOTTINGHAM_COLWICK_ROUTE_1,NORWICH_PEACHMAN_WAY_ROUTE_1,
+  SHEFFIELD_HANDSWORTH_ROUTE_1,OXFORD_COWLEY_ROUTE_1,ROTHERHAM_ROUTE_1,ERITH_LONDON_ROUTE_1,LOWESTOFT_MOBBS_WAY_ROUTE_1,MACCLESFIELD_ROUTE_1,GRANGEMOUTH_ROUTE_1,HALIFAX_ROUTE_1,LETCHWORTH_ROUTE_1,KIRKCALDY_ROUTE_1,SHREWSBURY_ROUTE_1,WESTON_SUPER_MARE_ROUTE_1,WIDNES_ROUTE_1,BASINGSTOKE_ROUTE_1,NORTHWICH_ROUTE_1,HASTINGS_ORE_ROUTE_1,INVERNESS_LONGMAN_DRIVE_ROUTE_1,DUMFRIES_ROUTE_1,SCARBOROUGH_ROUTE_1,BRIDLINGTON_ROUTE_1,
   BRADFORD_HEATON_ROUTE_1,BRADFORD_THORNBURY_ROUTE_1,GREENFORD_HORSENDEN_LANE_ROUTE_1,SOUTHAMPTON_MAYBUSH_ROUTE_1,BOREHAMWOOD_LONDON_ROUTE_1,GLASGOW_ANNIESLAND_ROUTE_1,LEICESTER_CANNOCK_STREET_ROUTE_1,PINNER_ROUTE_1,
   HUDDERSFIELD_ROUTE_1,HUDDERSFIELD_ROUTE_2,
   UXBRIDGE_ROUTE_1,UXBRIDGE_ROUTE_2,

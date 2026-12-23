@@ -1,0 +1,212 @@
+{
+ "centre": "Macclesfield",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.25795,
+  "lon": -2.12012
+ },
+ "address_checked": "2026-12-22",
+ "address": "Macclesfield Driving Test Centre, Unit 4 Bailey Court, Green Street, Macclesfield SK10 1JQ",
+ "address_note": "Settled at Bailey Court. gov.uk's Find a driving test centre (22 December 2026) gives Unit 4 Bailey Court, Green Street, Macclesfield, SK10 1JQ; DVSA's position (content/centres/test-centres.json, 4,910 tests) is beside Green Street; routepov.com gives the same address, with Green Street on 24 of 30 traces.",
+ "searches": [
+  "routepov.com/centres/macclesfield (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/macclesfield",
+   "published": "routes last updated 26 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "The Silk Road",
+    "Buxton Road",
+    "Green Street",
+    "Hibel Road",
+    "Cumberland Street",
+    "London Road",
+    "Park Lane",
+    "Park Street"
+   ],
+   "note": "30 GPS traces of real tests. Roads used most: The Silk Road 30, Buxton Road 25, Green Street 24, Hibel Road 23, Cumberland Street 19, London Road 17, Park Lane 16, Park Street 16 (of 30). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "The Silk Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.258386,
+    "lon": -2.121232
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 30 of 30 traces."
+  },
+  {
+   "name": "Buxton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.259371,
+    "lon": -2.117654
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 30 traces."
+  },
+  {
+   "name": "Green Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.258439,
+    "lon": -2.119877
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 30 traces."
+  },
+  {
+   "name": "Hibel Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.263225,
+    "lon": -2.123466
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 30 traces."
+  },
+  {
+   "name": "Cumberland Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.262302,
+    "lon": -2.127449
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 30 traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.246131,
+    "lon": -2.123546
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 30 traces."
+  },
+  {
+   "name": "Park Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.256469,
+    "lon": -2.124928
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 30 traces."
+  },
+  {
+   "name": "Park Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.255423,
+    "lon": -2.123786
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 30 traces."
+  },
+  {
+   "name": "Green Street at Buxton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.259765,
+    "lon": -2.119444
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Buxton Road at The Silk Road, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.26034,
+    "lon": -2.121877
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Hibel Road at The Silk Road, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.26334,
+    "lon": -2.122973
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Park Street at Park Green, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.255983,
+    "lon": -2.122973
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: at the end of Park Street, on 16 of 30 traces."
+  },
+  {
+   "name": "Hibel Road lights at Beech Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.26325,
+    "lon": -2.125571
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Hibel Road, on 23 of 30 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 30 recorded traces; only the eight most used roads are published) and 5 junctions on them. Nothing confirmed."
+}

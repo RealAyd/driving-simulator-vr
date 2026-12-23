@@ -1,0 +1,185 @@
+{
+ "centre": "Reading",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.41966,
+  "lon": -0.9743
+ },
+ "address_checked": "2026-12-21",
+ "address": "Reading Driving Test Centre, Suite A, 1st Floor, Pacific House, Imperial Way, Reading RG2 0TD",
+ "address_note": "Settled on Imperial Way. DVSA's postcode (content/centres/test-centres.json, 6,877 tests) is RG2 0TD; routepov.com gives Suite A, 1st Floor, Pacific House, Imperial Way, RG2 0TD, and all 15 of its recorded test traces start on Imperial Way, 50 m north-east of the Worton Drive roundabout, by the position we were given. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/reading (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/reading",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Basingstoke Road",
+    "Imperial Way",
+    "Northumberland Avenue",
+    "Whitley Wood Road",
+    "Hartland Road",
+    "Whitley Wood Lane",
+    "Shinfield Road",
+    "Whitley Street"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Basingstoke Road, Imperial Way, Northumberland Avenue and Whitley Wood Road 15 of 15, Hartland Road and Whitley Wood Lane 14, Shinfield Road 12, Whitley Street 10."
+  }
+ ],
+ "places": [
+  {
+   "name": "Imperial Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.420199,
+    "lon": -0.97142
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Basingstoke Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.423478,
+    "lon": -0.970053
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The old A33 north from Imperial Way."
+  },
+  {
+   "name": "Hartland Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.424825,
+    "lon": -0.965661
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "East from Basingstoke Road to Northumberland Avenue."
+  },
+  {
+   "name": "Northumberland Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.42213,
+    "lon": -0.95947
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "South from Hartland Road to Whitley Wood Road."
+  },
+  {
+   "name": "Whitley Wood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.418807,
+    "lon": -0.959902
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "West from Northumberland Avenue to the Whitley Wood Lane roundabout."
+  },
+  {
+   "name": "Whitley Wood Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.418807,
+    "lon": -0.966669
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "North-west from the roundabout back to Basingstoke Road and Imperial Way."
+  },
+  {
+   "name": "Shinfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.415168,
+    "lon": -0.949824
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "1.7 km east: out of this route's reach."
+  },
+  {
+   "name": "Whitley Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.436728,
+    "lon": -0.969981
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "1.9 km north: out of this route's reach."
+  },
+  {
+   "name": "Basingstoke Road at Hartland Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.424565,
+    "lon": -0.970038
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads every recorded test uses meet here."
+  },
+  {
+   "name": "Hartland Road at Northumberland Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 51.425005,
+    "lon": -0.959758
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: as above."
+  },
+  {
+   "name": "Whitley Wood Road and Whitley Wood Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.416785,
+    "lon": -0.963718
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: as above."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces, six of them used on 14 or 15 of the 15) and 3 junctions where they meet. No second source read, so nothing is confirmed. One route entirely on those roads meets the bar."
+}

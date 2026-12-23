@@ -1,0 +1,160 @@
+{
+ "centre": "Weston-super-Mare",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.34107,
+  "lon": -2.97268
+ },
+ "address_checked": "2026-12-22",
+ "address": "Weston-super-Mare Driving Test Centre, Plot 11, Sunnyside Road, North Industrial Estate, Weston-super-Mare BS23 3PZ",
+ "address_note": "Settled on Sunnyside Road North. DVSA's position (content/centres/test-centres.json, BS23 3PZ, 5,807 tests) is on Sunnyside Road North; routepov.com gives Plot 11, Sunnyside Road, North Industrial Estate, BS23 3PZ, and all 8 of its recorded traces use Sunnyside Road North and Drove Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/weston-super-mare (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/weston-super-mare",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Drove Road",
+    "Sunnyside Road North",
+    "Brighton Road",
+    "Hildesheim Bridge",
+    "Flowerdown Bridge",
+    "Herluin Way",
+    "Locking Moor Road",
+    "Locking Road"
+   ],
+   "note": "8 GPS traces of real tests. Roads used most: Drove Road 8 of 8, Sunnyside Road North 8 of 8, Brighton Road 7 of 8, Hildesheim Bridge 5 of 8, Flowerdown Bridge 4 of 8, Herluin Way 4 of 8, Locking Moor Road 4 of 8, Locking Road 4 of 8."
+  }
+ ],
+ "places": [
+  {
+   "name": "Drove Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.34302,
+    "lon": -2.96754
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 8 traces."
+  },
+  {
+   "name": "Sunnyside Road North",
+   "kind": "road",
+   "map": {
+    "lat": 51.342995,
+    "lon": -2.971778
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 8 traces."
+  },
+  {
+   "name": "Brighton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.339651,
+    "lon": -2.971015
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hildesheim Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 51.344823,
+    "lon": -2.970005
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Locking Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.345689,
+    "lon": -2.962503
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Drove Road roundabout (Drove Road, Hildesheim Bridge)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.343189,
+    "lon": -2.967736
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Locking Road and Drove Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.345937,
+    "lon": -2.96637
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Brighton Road at Drove Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.339519,
+    "lon": -2.969321
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Hildesheim Bridge at the Station Road roundabout",
+   "kind": "junction",
+   "map": {
+    "lat": 51.345416,
+    "lon": -2.971655
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the west end of Hildesheim Bridge, on 5 of 8 traces."
+  }
+ ],
+ "unmatched": [
+  "Flowerdown Bridge",
+  "Herluin Way",
+  "Locking Moor Road"
+ ],
+ "summary": "Likely: 5 roads in the scene from one source (routepov.com's 8 recorded traces) and 4 junctions on them (our reading). Nothing confirmed."
+}

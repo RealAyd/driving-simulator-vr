@@ -1,0 +1,163 @@
+{
+ "centre": "Dumfries",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.06925,
+  "lon": -3.59671
+ },
+ "address_checked": "2026-12-22",
+ "address": "Dumfries Driving Test Centre, 161 Brooms Road, Dumfries DG1 2SH",
+ "address_note": "Settled on Brooms Road. gov.uk's Find a driving test centre (22 December 2026) gives 161 Brooms Road, Dumfries, DG1 2SH; DVSA's position (content/centres/test-centres.json, 2,798 tests) is there, and routepov.com gives the same address, with Brooms Road on all 28 traces.",
+ "searches": [
+  "routepov.com/centres/dumfries (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/dumfries",
+   "published": "routes last updated 3 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Brooms Road",
+    "Dumfries Bypass",
+    "Cuckoo Bridge Roundabout",
+    "Edinburgh Road",
+    "Academy Street",
+    "Lockerbie Road",
+    "St Michael's Bridge Road",
+    "Annan Road"
+   ],
+   "note": "28 GPS traces of real tests. Roads used most: Brooms Road 28, Dumfries Bypass 24, Cuckoo Bridge Roundabout 23, Edinburgh Road 20, Academy Street 18, Lockerbie Road 18, St Michael's Bridge Road 18, Annan Road 17 (of 28)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Brooms Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.066767,
+    "lon": -3.604736
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 28 traces."
+  },
+  {
+   "name": "Edinburgh Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.074725,
+    "lon": -3.607692
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 28 traces."
+  },
+  {
+   "name": "Academy Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.071087,
+    "lon": -3.611487
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 28 traces."
+  },
+  {
+   "name": "Lockerbie Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.073141,
+    "lon": -3.594567
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 28 traces."
+  },
+  {
+   "name": "St Michael's Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.064769,
+    "lon": -3.608431
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 28 traces."
+  },
+  {
+   "name": "Annan Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.070389,
+    "lon": -3.595927
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 28 traces."
+  },
+  {
+   "name": "Brooms Road at Annan Road",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 55.070217,
+    "lon": -3.593544
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Balmoral Avenue at Lockerbie Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.073147,
+    "lon": -3.594682
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Lockerbie Road, on 18 of 28 traces."
+  },
+  {
+   "name": "Balmoral Road at Annan Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.070469,
+    "lon": -3.594929
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Annan Road, on 17 of 28 traces."
+  }
+ ],
+ "unmatched": [
+  "Dumfries Bypass",
+  "Cuckoo Bridge Roundabout"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 28 recorded traces; only the eight most used roads are published) and 3 junctions on them. Nothing confirmed."
+}

@@ -21,7 +21,13 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   'clacton-on-sea':'Clacton-on-Sea',swindon:'Swindon',guildford:'Guildford','goodmayes-london':'Goodmayes (London)',
   huddersfield:'Huddersfield','uxbridge-london':'Uxbridge (London)','aberdeen-south-cove':'Aberdeen South (Cove)','aberdeen-north':'Aberdeen North','atherton-manchester':'Atherton (Manchester)',greenock:'Greenock',
   'east-kilbride':'East Kilbride',
-  'bradford-heaton':'Bradford (Heaton)','bradford-thornbury':'Bradford (Thornbury)','greenford-horsenden-lane':'Greenford (Horsenden Lane)','southampton-maybush':'Southampton (Maybush)','borehamwood-london':'Borehamwood (London)','glasgow-anniesland':'Glasgow (Anniesland)','leicester-cannock-street':'Leicester (Cannock Street)','pinner-london':'Pinner (London)'
+  'bradford-heaton':'Bradford (Heaton)','bradford-thornbury':'Bradford (Thornbury)','greenford-horsenden-lane':'Greenford (Horsenden Lane)','southampton-maybush':'Southampton (Maybush)','borehamwood-london':'Borehamwood (London)','glasgow-anniesland':'Glasgow (Anniesland)','leicester-cannock-street':'Leicester (Cannock Street)','pinner-london':'Pinner (London)',
+  'coventry':'Coventry',
+  'dudley':'Dudley',
+  'reading':'Reading',
+  'nottingham-colwick':'Nottingham (Colwick)',
+  'norwich-peachman-way':'Norwich (Peachman Way)',
+  'sheffield-handsworth':'Sheffield (Handsworth)','oxford-cowley':'Oxford (Cowley)','rotherham':'Rotherham','erith-london':'Erith (London)','lowestoft-mobbs-way':'Lowestoft(Mobbs Way)','macclesfield':'Macclesfield','grangemouth':'Grangemouth','halifax':'Halifax','letchworth':'Letchworth','kirkcaldy':'Kirkcaldy','shrewsbury':'Shrewsbury','weston-super-mare':'Weston-super-Mare','widnes':'Widnes','basingstoke':'Basingstoke','northwich':'Northwich','hastings-ore':'Hastings (Ore)','inverness-longman-drive':'Inverness (Longman Drive)','dumfries':'Dumfries','scarborough':'Scarborough','bridlington':'Bridlington'
 };
 
 /** The centre a route id ("brentwood-2") is at, or null. */

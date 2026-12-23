@@ -1,0 +1,175 @@
+{
+ "centre": "Bridlington",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.08113,
+  "lon": -0.21141
+ },
+ "address_checked": "2026-12-22",
+ "address": "Bridlington Driving Test Centre, Units 23 and 24 Enterprise Way, Bessingby Industrial Estate, Bridlington YO16 4SF",
+ "address_note": "Settled on Enterprise Way. gov.uk's Find a driving test centre (22 December 2026) gives Units 23 & 24 Enterprise Way, Bessingby Industrial Estate, Bridlington, YO16 4SF; DVSA's position (content/centres/test-centres.json, 2,766 tests) is there, and routepov.com gives the same address, with Enterprise Way on all 7 traces.",
+ "searches": [
+  "routepov.com/centres/bridlington (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bridlington",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bessingby Road",
+    "Bessingby Way",
+    "Enterprise Way",
+    "Bessingby Hill",
+    "Quay Road",
+    "Saint John's Avenue",
+    "Station Avenue",
+    "Bempton Lane"
+   ],
+   "note": "7 GPS traces of real tests. Roads used most: Bessingby Road 7, Bessingby Way 7, Enterprise Way 7, Bessingby Hill 5, Quay Road 5, Saint John's Avenue 5, Station Avenue 5, Bempton Lane 4 (of 7)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bessingby Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.084306,
+    "lon": -0.211683
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Bessingby Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.08153,
+    "lon": -0.210042
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Enterprise Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.081446,
+    "lon": -0.21078
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Bessingby Hill",
+   "kind": "road",
+   "map": {
+    "lat": 54.089724,
+    "lon": -0.21928
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Quay Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.085633,
+    "lon": -0.199273
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Saint John's Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 54.085361,
+    "lon": -0.206687
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Station Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 54.084497,
+    "lon": -0.20144
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Bessingby Way at the Bessingby Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.083323,
+    "lon": -0.208853
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on every trace meet."
+  },
+  {
+   "name": "Enterprise Way at Bessingby Way",
+   "kind": "junction",
+   "map": {
+    "lat": 54.081378,
+    "lon": -0.210222
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on every trace meet."
+  },
+  {
+   "name": "Saint John's Avenue at Quay Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.087206,
+    "lon": -0.202238
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Bempton Lane"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 7 recorded traces: thin; only the eight most used roads are published) and 3 junctions where they meet. Nothing confirmed."
+}
