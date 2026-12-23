@@ -1,0 +1,206 @@
+{
+ "slug": "barry",
+ "camel": "barry",
+ "n": 1,
+ "id": "barry-1",
+ "CONST": "BARRY_ROUTE_1",
+ "name": "Barry",
+ "scene": "barry-route-1",
+ "title": "Barry: Ffordd y Mileniwm and Broad Street",
+ "doc": "Barry, Ffordd y Mileniwm and Broad Street: eight challenges on a loop from the test centre on Hood Road: right at the lights on to Ffordd y Mileniwm, a signal crossing, the lights by the shops, pulling up and moving off, the Heol Ceiniog roundabout, left at the Gladstone Bridge roundabout on to Broad Street, and left at the lights on to Island Road.",
+ "start": {
+  "x": -253.6,
+  "z": -116.7,
+  "headingDeg": 25
+ },
+ "through": [
+  [
+   -168,
+   -181
+  ],
+  [
+   -246,
+   100
+  ],
+  [
+   -232,
+   389
+  ],
+  [
+   -233,
+   387
+  ],
+  [
+   -241,
+   90
+  ],
+  [
+   -11,
+   -101
+  ],
+  [
+   115,
+   -210
+  ],
+  [
+   221,
+   -249
+  ],
+  [
+   458,
+   -251
+  ],
+  [
+   459,
+   -251
+  ],
+  [
+   221,
+   -249
+  ],
+  [
+   81,
+   -343
+  ],
+  [
+   -109,
+   -390
+  ],
+  [
+   -384,
+   -219
+  ],
+  [
+   -458,
+   -59
+  ],
+  [
+   -291,
+   -62
+  ],
+  [
+   -219,
+   -191
+  ],
+  [
+   -261,
+   -107
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "hood-lights",
+   "dir": "right",
+   "at": 300,
+   "I": 240,
+   "road": "Hood Road",
+   "to": "Ffordd Y Mileniwm"
+  },
+  {
+   "type": "crossing",
+   "id": "mileniwm-crossing",
+   "at": 796,
+   "road": "Ffordd Y Mileniwm"
+  },
+  {
+   "type": "lights",
+   "id": "mileniwm-lights",
+   "at": 1170,
+   "I": 1115,
+   "road": "Ffordd Y Mileniwm",
+   "to": "Ffordd Y Mileniwm",
+   "end": 1250
+  },
+  {
+   "type": "pullup",
+   "id": "mileniwm-pull-up",
+   "I": 1610,
+   "stop": 1680,
+   "road": "Ffordd Y Mileniwm"
+  },
+  {
+   "type": "moveoff",
+   "id": "mileniwm-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "ceiniog-roundabout",
+   "exit": "second",
+   "actorFrom": [
+    319.5,
+    -190,
+    0
+   ],
+   "actorVia": [
+    [
+     420,
+     -256
+    ]
+   ],
+   "at": 2101,
+   "I": 2030,
+   "road": "Ffordd y Mileniwm",
+   "to": "Ffordd y Mileniwm",
+   "name": "the Heol Ceiniog roundabout"
+  },
+  {
+   "type": "roundabout",
+   "id": "gladstone-roundabout",
+   "dir": "left",
+   "exit": "first",
+   "actorFrom": [
+    114,
+    -486,
+    195
+   ],
+   "actorVia": [
+    [
+     -15,
+     -440
+    ]
+   ],
+   "at": 3206,
+   "I": 3130,
+   "road": "Gladstone Bridge",
+   "to": "Broad Street",
+   "name": "the Gladstone Bridge roundabout"
+  },
+  {
+   "type": "lights",
+   "id": "broad-lights",
+   "dir": "left",
+   "at": 3845,
+   "I": 3790,
+   "road": "Broad Street",
+   "to": "Island Road"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 267,
+   "toS": 277,
+   "left": 0.6
+  },
+  {
+   "fromS": 908,
+   "toS": 928,
+   "left": 0.7
+  },
+  {
+   "fromS": 2780,
+   "toS": 2786,
+   "left": 0.5
+  }
+ ],
+ "traced": [
+  "Ffordd Y Mileniwm",
+  "Gladstone Bridge",
+  "Harbour Road",
+  "Hood Road",
+  "Barry Docks Link Road",
+  "Cardiff Road",
+  "Colcot Road",
+  "Ffordd y Mileniwm"
+ ]
+}

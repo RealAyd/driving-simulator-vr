@@ -1944,5 +1944,29 @@
    "market-lights",
    "dunbar-roundabout"
   ]
+ },
+ "dumbarton-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "main-emerge",
+   "stirling-roundabout"
+  ]
+ },
+ "carmarthen-1": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "tanerdy-roundabout",
+   "bronwydd-roundabout"
+  ]
+ },
+ "barry-1": {
+  "share": 0.77,
+  "known": 2,
+  "challenges": [
+   "hood-lights",
+   "ceiniog-roundabout"
+  ]
  }
 }

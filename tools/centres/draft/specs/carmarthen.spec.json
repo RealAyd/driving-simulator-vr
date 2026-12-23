@@ -1,0 +1,251 @@
+{
+ "slug": "carmarthen",
+ "camel": "carmarthen",
+ "n": 1,
+ "id": "carmarthen-1",
+ "CONST": "CARMARTHEN_ROUTE_1",
+ "name": "Carmarthen",
+ "scene": "carmarthen-route-1",
+ "title": "Carmarthen: Priory Street and Bronwydd Road",
+ "doc": "Carmarthen, Priory Street and Bronwydd Road: eight challenges on a loop from the test centre on Old Station Road: left at the lights on to Carmarthen Bridge, a signal crossing on Priory Street, pulling up and moving off on Abbey Mead, left at the Abergwili Road roundabout, right on to Bronwydd Road, back through the roundabout, and a signal crossing on Spilman Street.",
+ "start": {
+  "x": -445,
+  "z": 520,
+  "headingDeg": 225
+ },
+ "through": [
+  [
+   -489,
+   554
+  ],
+  [
+   -598,
+   666
+  ],
+  [
+   -581,
+   757
+  ],
+  [
+   -489,
+   821
+  ],
+  [
+   -483,
+   830
+  ],
+  [
+   -581,
+   756
+  ],
+  [
+   -598,
+   666
+  ],
+  [
+   -593,
+   566
+  ],
+  [
+   -557,
+   420
+  ],
+  [
+   -441,
+   317
+  ],
+  [
+   -327,
+   144
+  ],
+  [
+   -102,
+   -73
+  ],
+  [
+   106,
+   -243
+  ],
+  [
+   263,
+   -478
+  ],
+  [
+   480,
+   -626
+  ],
+  [
+   505,
+   -700
+  ],
+  [
+   532,
+   -820
+  ],
+  [
+   608,
+   -831
+  ],
+  [
+   522,
+   -659
+  ],
+  [
+   263,
+   -478
+  ],
+  [
+   106,
+   -243
+  ],
+  [
+   -102,
+   -73
+  ],
+  [
+   -327,
+   144
+  ],
+  [
+   -441,
+   317
+  ],
+  [
+   -557,
+   420
+  ],
+  [
+   -594,
+   562
+  ],
+  [
+   -438,
+   511
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "station-lights",
+   "dir": "left",
+   "at": 170,
+   "I": 110,
+   "road": "Old Station Road",
+   "to": "Carmarthen Bridge"
+  },
+  {
+   "type": "crossing",
+   "id": "priory-crossing",
+   "at": 1731,
+   "road": "Priory Street"
+  },
+  {
+   "type": "pullup",
+   "id": "abbey-pull-up",
+   "I": 2300,
+   "stop": 2370,
+   "road": "Abbey Mead"
+  },
+  {
+   "type": "moveoff",
+   "id": "abbey-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "tanerdy-roundabout",
+   "dir": "left",
+   "exit": "first",
+   "known": "Abergwili Road roundabout, Bronwydd Road",
+   "actorFrom": [
+    540,
+    -590,
+    265
+   ],
+   "actorVia": [
+    [
+     446,
+     -604
+    ]
+   ],
+   "at": 2810,
+   "I": 2730,
+   "road": "Tanerdy",
+   "to": "Bronwydd Road",
+   "name": "the Abergwili Road roundabout",
+   "quietUntilS": 3060,
+   "quietPad": 0,
+   "quietMore": [
+    [
+     523,
+     -682,
+     36
+    ]
+   ]
+  },
+  {
+   "type": "emerge",
+   "id": "hafod-emerge",
+   "dir": "right",
+   "at": 3278,
+   "I": 3190,
+   "from": "Hafod Cwnin",
+   "to": "Bronwydd Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "bronwydd-roundabout",
+   "exit": "second",
+   "actorFrom": [
+    330,
+    -533,
+    55
+   ],
+   "actorVia": [
+    [
+     530,
+     -588
+    ]
+   ],
+   "at": 3652,
+   "I": 3575,
+   "road": "Bronwydd Road",
+   "to": "Tanerdy",
+   "name": "the Abergwili Road roundabout",
+   "quietUntilS": 3750,
+   "quietPad": 0
+  },
+  {
+   "type": "crossing",
+   "id": "spilman-crossing",
+   "at": 5192,
+   "road": "Spilman Street"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 2797,
+   "toS": 2804,
+   "left": 1.1
+  },
+  {
+   "fromS": 3354,
+   "toS": 3362,
+   "left": 1.0
+  },
+  {
+   "fromS": 3645,
+   "toS": 3651,
+   "left": 0.5
+  }
+ ],
+ "traced": [
+  "Old Station Road",
+  "Heol Llangynnwr",
+  "Coracle Way",
+  "Priory Street",
+  "Blue Street",
+  "Abbey Mead",
+  "Bronwydd Road",
+  "Church Street"
+ ]
+}
