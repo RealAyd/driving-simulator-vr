@@ -410,7 +410,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
       starts:[{actor:'cyclist',at:p(-285.7,103.5),delay:0}],
       endAt:p(-328.8,54.8),
       selfCancel:false,
-      quiet:[{x:-329,z:55,radius:36}],
+      quiet:[{x:-329,z:55,radius:36},{x:-287,z:102,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-312.1,73.4)},frame:{yaw:-15,pitch:28},state:'On Dunvegan Road.'},
         stopped:{pause:{kind:'stop',at:p(-328.8,54.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

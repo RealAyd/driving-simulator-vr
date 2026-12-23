@@ -423,7 +423,7 @@ export const OBAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'glenshellach-pedestrian',at:p(-133.3,387.5),delay:0}],
       endAt:p(-107.3,307.7),
       quietUntil:p(150.9,79.0),
-      quiet:[{x:-136,z:331,radius:26},{x:135,z:100,radius:42}],
+      quiet:[{x:-136,z:331,radius:26},{x:135,z:100,radius:42},{x:-110,z:305,radius:46}],
       place:{
         approach:{pause:{kind:'moving',at:p(-136.5,375.9)},when:{actor:'glenshellach-pedestrian',at:p(-137.1,330.1)},frame:{yaw:0,pitch:28},
           state:'On Glenshellach Road.'},

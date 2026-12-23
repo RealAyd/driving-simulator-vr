@@ -304,7 +304,8 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-549.4,183.5),
       starts:[{actor:'tannery-roundabout-car',at:p(-549.4,183.5),delay:0}],
       endAt:p(-488.8,94.8),
-      quiet:[{x:-489,z:134,radius:16},{x:-511,z:162,radius:14}],
+      quietUntil:p(-508.8,23.3),
+      quiet:[{x:-489,z:134,radius:16},{x:-511,z:162,radius:14},{x:-484,z:106,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(-519.7,166.3)},frame:{yaw:0,pitch:22},state:'On Whinhill Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-501.1,147.6)},when:{actor:'tannery-roundabout-car',at:p(-477.4,139.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

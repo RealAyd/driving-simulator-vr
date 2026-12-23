@@ -65,7 +65,7 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-3.3,229.2),delay:0}],
       endAt:p(2.0,289.0),
       selfCancel:false,
-      quiet:[{x:2,z:289,radius:36}],
+      quiet:[{x:2,z:289,radius:36},{x:-3,z:230,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-0.5,264.1)},frame:{yaw:-15,pitch:28},state:'On Henrietta Street.'},
         stopped:{pause:{kind:'stop',at:p(2.0,289.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

@@ -32,9 +32,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'terrace-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(324.9,-66.4)},when:{actor:'terrace-left-car',at:p(348.8,-77.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Box Road, at the edge of Broich Terrace.'}},
-  'king-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-154.0,-305.2)},when:{actor:'king-right-car',at:p(-135.2,-334.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'king-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-135.4,-334.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Commissioner Street, at the edge of King Street.'}},
-  'high-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(112.2,-405.0)},when:{actor:'high-left-car',at:p(141.4,-413.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'high-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(112.3,-405.2)},when:{actor:'high-left-car',at:p(141.2,-413.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Church Street, at the edge of High Street.'}},
   'burrell-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-321.7,-400.0)},lights:'red',when:{actor:'burrell-crossing-pedestrian',at:p(-331.2,-355.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Burrell Street, the crossing just ahead.'}}
@@ -68,7 +68,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-19.4,272.2),delay:0}],
       endAt:p(38.2,300.1),
       selfCancel:false,
-      quiet:[{x:38,z:300,radius:36}],
+      quiet:[{x:38,z:300,radius:36},{x:-19,z:272,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(15.5,289.5)},frame:{yaw:-15,pitch:28},state:'On Broich Road.'},
         stopped:{pause:{kind:'stop',at:p(38.2,300.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -286,7 +286,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(375.2,24.5),
       starts:[{actor:'terrace-left-car',at:p(375.2,24.5),delay:0}],
-      endAt:p(272.8,-75.7),
+      endAt:p(272.5,-73.6),
       quiet:[{x:325,z:-66,radius:18},{x:349,z:-77,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(332.1,-49.9)},frame:{yaw:0,pitch:22},state:'On Box Road, Broich Terrace ahead.'},
@@ -348,14 +348,14 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Commissioner Street, right on to King Street',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-84.3,-228.8),
-      starts:[{actor:'king-right-car',at:p(-84.3,-228.8),delay:0}],
-      endAt:p(-124.0,-350.5),
+      instructAt:p(-84.4,-228.9),
+      starts:[{actor:'king-right-car',at:p(-84.4,-228.9),delay:0}],
+      endAt:p(-123.9,-350.6),
       quiet:[{x:-154,z:-305,radius:18},{x:-135,z:-334,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-141.3,-292.4)},frame:{yaw:0,pitch:22},state:'On Commissioner Street, King Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-154.0,-305.2)},when:{actor:'king-right-car',at:p(-135.2,-334.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-154.0,-305.2)},when:{actor:'king-right-car',at:p(-172.2,-294.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-141.2,-292.4)},frame:{yaw:0,pitch:22},state:'On Commissioner Street, King Street ahead.'},
+        line:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-135.4,-334.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-172.5,-294.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -412,14 +412,14 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Church Street, left on to High Street',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(81.6,-313.1),
-      starts:[{actor:'high-left-car',at:p(81.6,-313.1),delay:0}],
-      endAt:p(62.3,-415.5),
+      instructAt:p(81.7,-313.2),
+      starts:[{actor:'high-left-car',at:p(81.7,-313.2),delay:0}],
+      endAt:p(62.2,-415.6),
       quiet:[{x:112,z:-405,radius:18},{x:141,z:-413,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(108.4,-387.5)},frame:{yaw:0,pitch:22},state:'On Church Street, High Street ahead.'},
-        line:{pause:{kind:'stop',at:p(112.2,-405.0)},when:{actor:'high-left-car',at:p(141.4,-413.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(112.2,-405.0)},when:{actor:'high-left-car',at:p(84.3,-413.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(108.4,-387.6)},frame:{yaw:0,pitch:22},state:'On Church Street, High Street ahead.'},
+        line:{pause:{kind:'stop',at:p(112.3,-405.2)},when:{actor:'high-left-car',at:p(141.2,-413.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(112.3,-405.2)},when:{actor:'high-left-car',at:p(84.1,-413.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

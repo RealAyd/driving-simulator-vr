@@ -128,7 +128,7 @@ export const INVERARAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-107.0,318.5),delay:0}],
       endAt:p(-164.1,324.9),
       selfCancel:false,
-      quiet:[{x:-164,z:325,radius:36}],
+      quiet:[{x:-164,z:325,radius:36},{x:-107,z:319,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-139.9,331.1)},frame:{yaw:-15,pitch:28},state:'On Riochan.'},
         stopped:{pause:{kind:'stop',at:p(-164.1,324.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

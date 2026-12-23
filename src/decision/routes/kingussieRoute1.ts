@@ -428,7 +428,7 @@ export const KINGUSSIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(192.5,-17.8),delay:0}],
       endAt:p(134.9,7.7),
       selfCancel:false,
-      quiet:[{x:135,z:8,radius:36}],
+      quiet:[{x:135,z:8,radius:36},{x:190,z:-17,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(157.5,-2.8)},frame:{yaw:-15,pitch:28},state:'On Spey Street.'},
         stopped:{pause:{kind:'stop',at:p(134.9,7.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

@@ -128,7 +128,7 @@ export const GOLSPIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-251.7,-68.6),delay:0}],
       endAt:p(-200.6,-108.7),
       selfCancel:false,
-      quiet:[{x:-201,z:-109,radius:36}],
+      quiet:[{x:-201,z:-109,radius:36},{x:-250,z:-70,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-220.0,-93.0)},frame:{yaw:-15,pitch:28},state:'On Back Road.'},
         stopped:{pause:{kind:'stop',at:p(-200.6,-108.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

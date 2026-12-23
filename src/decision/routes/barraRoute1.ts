@@ -64,7 +64,7 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(186.5,-129.5),delay:0}],
       endAt:p(123.5,-136.8),
       selfCancel:false,
-      quiet:[{x:124,z:-137,radius:36}],
+      quiet:[{x:124,z:-137,radius:36},{x:185,z:-130,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(148.3,-139.8)},frame:{yaw:-15,pitch:28},state:'On The Square.'},
         stopped:{pause:{kind:'stop',at:p(123.5,-136.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

@@ -130,7 +130,7 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       starts:[{actor:'cyclist',at:p(-151.1,-176.0),delay:0}],
       endAt:p(-96.8,-211.3),
       selfCancel:false,
-      quiet:[{x:-97,z:-211,radius:36}],
+      quiet:[{x:-97,z:-211,radius:36},{x:-150,z:-177,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-118.7,-199.4)},frame:{yaw:-15,pitch:28},state:'On Telegraph Road.'},
         stopped:{pause:{kind:'stop',at:p(-96.8,-211.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

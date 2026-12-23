@@ -253,7 +253,7 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-71.5,-149.4),delay:0}],
       endAt:p(-73.4,-219.3),
       selfCancel:false,
-      quiet:[{x:-73,z:-219,radius:36}],
+      quiet:[{x:-73,z:-219,radius:36},{x:-72,z:-151,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-72.6,-194.3)},frame:{yaw:-15,pitch:28},state:'On Craig O\'Loch Road.'},
         stopped:{pause:{kind:'stop',at:p(-73.4,-219.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

@@ -196,7 +196,7 @@ export const HAWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-56.5,-139.6),delay:0}],
       endAt:p(-106.8,-98.9),
       selfCancel:false,
-      quiet:[{x:-107,z:-99,radius:36}],
+      quiet:[{x:-107,z:-99,radius:36},{x:-59,z:-138,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-88.9,-116.3)},frame:{yaw:-15,pitch:28},state:'On Burnfoot Road.'},
         stopped:{pause:{kind:'stop',at:p(-106.8,-98.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

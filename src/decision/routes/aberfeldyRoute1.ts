@@ -32,7 +32,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Crieff Road. They are red.'}},
   'kenmore-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-322.1,112.2)},when:{actor:'kenmore-mini-car',at:p(-339.4,92.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'taybridge-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-247.4,-231.4)},when:{actor:'taybridge-right-car',at:p(-218.7,-215.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'taybridge-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-247.3,-231.4)},when:{actor:'taybridge-right-car',at:p(-218.7,-215.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Taybridge Drive, at the edge of Taybridge Road.'}},
   'bank-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-27.8,-35.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Taybridge Road. They are red.'}},
@@ -189,9 +189,9 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-203.1,-205.6),
       quiet:[{x:-247,z:-231,radius:18},{x:-219,z:-215,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-256.9,-216.1)},frame:{yaw:0,pitch:22},state:'On Taybridge Drive, Taybridge Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-247.4,-231.4)},when:{actor:'taybridge-right-car',at:p(-218.7,-215.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-247.4,-231.4)},when:{actor:'taybridge-right-car',at:p(-262.7,-246.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-256.9,-216.2)},frame:{yaw:0,pitch:22},state:'On Taybridge Drive, Taybridge Road ahead.'},
+        line:{pause:{kind:'stop',at:p(-247.3,-231.4)},when:{actor:'taybridge-right-car',at:p(-218.7,-215.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-247.3,-231.4)},when:{actor:'taybridge-right-car',at:p(-262.6,-246.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -307,11 +307,11 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Home Street, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(356.6,-207.5),
-      starts:[{actor:'cyclist',at:p(356.6,-207.5),delay:0}],
+      instructAt:p(356.6,-207.6),
+      starts:[{actor:'cyclist',at:p(356.6,-207.6),delay:0}],
       endAt:p(320.8,-261.8),
       selfCancel:false,
-      quiet:[{x:321,z:-262,radius:36}],
+      quiet:[{x:321,z:-262,radius:36},{x:356,z:-208,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(334.7,-241.0)},frame:{yaw:-15,pitch:28},state:'On Home Street.'},
         stopped:{pause:{kind:'stop',at:p(320.8,-261.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -364,14 +364,14 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Home Street, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(320.8,-261.8),
-      starts:[{actor:'cyclist',at:p(356.6,-207.5),delay:0}],
+      starts:[{actor:'cyclist',at:p(356.6,-207.6),delay:0}],
       endAt:p(302.2,-291.4),
-      quietUntil:p(279.8,-324.5),
+      quietUntil:p(279.8,-324.6),
       quiet:[{x:321,z:-262,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(320.8,-261.8)},when:{actor:'cyclist',at:p(333.5,-245.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(320.8,-261.8)},when:{actor:'cyclist',at:p(333.4,-245.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(320.8,-261.8)},when:{actor:'cyclist',at:p(302.3,-291.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(320.8,-261.8)},when:{actor:'cyclist',at:p(302.3,-291.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -415,8 +415,8 @@ export const ABERFELDY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, turn right',
       where:'Chapel Street at The Square, right on to The Square',
       instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(165.1,-175.7),
-      starts:[{actor:'square-mini-car',at:p(165.1,-175.7),delay:0}],
+      instructAt:p(165.1,-175.6),
+      starts:[{actor:'square-mini-car',at:p(165.1,-175.6),delay:0}],
       endAt:p(207.7,-48.9),
       quiet:[{x:215,z:-74,radius:16},{x:200,z:-100,radius:14}],
       place:{

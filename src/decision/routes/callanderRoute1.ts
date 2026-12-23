@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'bridge-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-475.4,-98.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Bridge Street. They are red.'}},
-  'glen-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(583.3,165.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'glen-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(584.1,166.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Glen Gardens, at the edge of Livingstone Avenue.'}},
   'bracklinn-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(42.7,84.5)},when:{actor:'bracklinn-right-car',at:p(8.9,78.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bracklinn Road, at the edge of Main Street.'}},
@@ -123,7 +123,7 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-222.5,-19.7),delay:0}],
       endAt:p(-162.7,5.9),
       selfCancel:false,
-      quiet:[{x:-163,z:6,radius:36}],
+      quiet:[{x:-163,z:6,radius:36},{x:-221,z:-19,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-185.8,-3.6)},frame:{yaw:-15,pitch:28},state:'On Main Street.'},
         stopped:{pause:{kind:'stop',at:p(-162.7,5.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -278,11 +278,11 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(522.6,288.5),
       starts:[{actor:'glen-left-car',at:p(522.6,288.5),delay:0}],
       endAt:p(521.3,169.3),
-      quiet:[{x:565,z:193,radius:18},{x:583,z:166,radius:14}],
+      quiet:[{x:565,z:193,radius:18},{x:584,z:166,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(557.7,209.8)},frame:{yaw:0,pitch:22},state:'On Glen Gardens, Livingstone Avenue ahead.'},
-        line:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(583.3,165.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(538.7,175.1)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(584.1,166.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(539.2,175.3)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {

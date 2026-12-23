@@ -355,7 +355,7 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-360.4,249.7),
       starts:[{actor:'station-mini-car',at:p(-360.4,249.7),delay:0}],
       endAt:p(-239.1,274.2),
-      quiet:[{x:-262,z:307,radius:16},{x:-287,z:291,radius:14}],
+      quiet:[{x:-262,z:307,radius:16},{x:-287,z:291,radius:14},{x:-385,z:275,radius:46}],
       place:{
         approach:{pause:{kind:'moving',at:p(-295.0,285.0)},frame:{yaw:0,pitch:22},state:'On Station Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-271.3,299.8)},when:{actor:'station-mini-car',at:p(-265.4,327.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

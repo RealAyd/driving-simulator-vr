@@ -194,7 +194,7 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(175.5,-308.2),delay:0}],
       endAt:p(200.7,-248.3),
       selfCancel:false,
-      quiet:[{x:201,z:-248,radius:36}],
+      quiet:[{x:201,z:-248,radius:36},{x:176,z:-306,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(190.3,-271.1)},frame:{yaw:-15,pitch:28},state:'On North Road.'},
         stopped:{pause:{kind:'stop',at:p(200.7,-248.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

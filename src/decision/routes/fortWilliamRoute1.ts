@@ -130,7 +130,7 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       starts:[{actor:'cyclist',at:p(201.0,-11.6),delay:0}],
       endAt:p(255.7,-45.5),
       selfCancel:false,
-      quiet:[{x:256,z:-46,radius:36}],
+      quiet:[{x:256,z:-46,radius:36},{x:203,z:-12,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(236.4,-29.6)},frame:{yaw:-15,pitch:28},state:'On Camanachd Crescent.'},
         stopped:{pause:{kind:'stop',at:p(255.7,-45.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

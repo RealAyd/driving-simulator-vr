@@ -68,7 +68,7 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-388.0,0.0),delay:0}],
       endAt:p(-335.2,-28.6),
       selfCancel:false,
-      quiet:[{x:-335,z:-29,radius:36}],
+      quiet:[{x:-335,z:-29,radius:36},{x:-386,z:-1,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-357.1,-16.4)},frame:{yaw:-15,pitch:28},state:'On Newtown Street.'},
         stopped:{pause:{kind:'stop',at:p(-335.2,-28.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
