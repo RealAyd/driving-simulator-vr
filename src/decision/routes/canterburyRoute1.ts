@@ -126,8 +126,8 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-342.4,-311.6),
       starts:[{actor:'watling-zebra-pedestrian',at:p(-342.4,-311.6),delay:0}],
       endAt:p(-405.7,-381.0),
-      quietUntil:p(-643.1,-427.2),
-      quiet:[{x:-388,z:-364,radius:18},{x:-600,z:-471,radius:32}],
+      quietUntil:p(-656.7,-371.7),
+      quiet:[{x:-388,z:-364,radius:18},{x:-600,z:-471,radius:32},{x:-674,z:-394,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-346.5,-334.7)},frame:{yaw:0,pitch:24},state:'On Watling Street, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-381.3,-358.1)},when:{actor:'watling-zebra-pedestrian',at:p(-388.6,-362.7)},frame:{yaw:0,pitch:30},
@@ -191,7 +191,7 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-664.4,-298.0),
       starts:[{actor:'castle-emerge-car',at:p(-664.4,-298.0),delay:0}],
       endAt:p(-661.2,-215.9),
-      quiet:[{x:-706,z:-238,radius:18},{x:-736,z:-241,radius:14}],
+      quiet:[{x:-706,z:-238,radius:18},{x:-736,z:-241,radius:14},{x:-674,z:-394,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-696.7,-253.6)},frame:{yaw:0,pitch:22},state:'On Castle Row, Pin Hill ahead.'},
         line:{pause:{kind:'stop',at:p(-706.0,-238.2)},when:{actor:'castle-emerge-car',at:p(-735.6,-240.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
