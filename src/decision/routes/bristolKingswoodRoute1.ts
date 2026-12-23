@@ -490,7 +490,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instruction:'Take the next road on the left, please.',
       instructAt:p(66.7,275.3),
       starts:[{actor:'centre-left-pedestrian',at:p(66.7,275.3),delay:0}],
-      endAt:p(133.4,304.3),
+      endAt:p(113.0,304.0),
       quiet:[{x:102,z:305,radius:20},{x:93,z:311,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(73.4,285.3)},frame:{yaw:0,pitch:22},state:'On Station Road, the test centre\'s road ahead on the left.'},

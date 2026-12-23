@@ -1,21 +1,27 @@
 # How the Nottingham (Chilwell) route was built
 
-Route 1 (21 December 2026, the build-all order, row 32 of `content/centres/BUILD_ALL.md`), by `../BATCH_BUILD_BRIEF.md`
-and the steps in `tools/centres/README.md`, on the model of the Bolton (Manchester) route.
+Route 1 (23 December 2026, the build-all order, row 32 of `content/centres/BUILD_ALL.md`), by `../BATCH_BUILD_BRIEF.md`,
+`tools/centres/README.md` and the draft tools (`tools/centres/draft`). Judgement first (`../EVIDENCE_PLAN.md` section 7).
 
 ## 1. The site, and the evidence (pass 2)
 
-Settled on Eldon Road. DVSA's position (content/centres/test-centres.json, 10,561 tests, NG9 6DZ) is there; routepov.com gives Unit 24, Eldon Business Park, Eldon Road, NG9 6DZ, and all 25 of its recorded traces start on Eldon Road. gov.uk's centre finder could not be read from this machine (to recheck there). One source, so every road is likely. `content/sources/pass2/nottingham-chilwell-evidence.json`.
+Unit 24, Eldon Business Park, Eldon Road (NG9 6DZ). All 25 traces start on Eldon Road.
 
 ## 2. Choose
 
-Eldon Road and Nottingham Road, with High Road and Stapleford Lane to the west; Swiney Way and Ranson Road (not traced) bring it back. Derby Road, Bramcote Lane, Toton Lane and Bramcote Avenue are further north and west.
+The loop is the one first built on 21 December 2026. The map has no way east along Nottingham Road past Eldon Road, so a longer loop on traced roads could not be planned. The first build stood for ever at the High Road lights: its pause was past the stop line. The challenges were made again.
 
-## 3. Build
+## 3. Map, scene
 
-`node tools/scenes/build_scene.mjs nottingham-chilwell-route-1 ...` on OpenStreetMap data fetched 21 December 2026 (`fetch_osm.py`,
-3 x 3 tiles, half 1100 m). No map fixes.
+```sh
+# as first built, 21 December 2026 (3 x 3 tiles, half 1100 m)
+python3 tools/centres/finish/split.py public/scenes/nottingham-chilwell-route-1.json.gz ranson-road-12354783 none-at-start
+```
 
-## 4. Check and drive
+No map fixes. An island our layout rule put at the Ranson Road roundabout, where the map has none, is taken out (`split.py`).
 
-See `ROUTES.md`.
+## 4. Route, checks
+
+The route was generated from `tools/centres/draft/specs/nottingham-chilwell.spec.json` (`node tools/centres/draft/gen.mjs`).
+
+Parked cars in the way of the car or a road user are taken out by `src/decision/kerbClear.json`. Checker and drive results: `ROUTES.md`.

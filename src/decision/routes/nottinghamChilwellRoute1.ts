@@ -474,7 +474,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       instructAt:p(20.9,233.7),
       starts:[{actor:'ranson-roundabout-car',at:p(20.9,233.7),delay:0}],
       endAt:p(153.2,192.8),
-      quiet:[{x:116,z:208,radius:18},{x:81,z:219,radius:14}],
+      quiet:[{x:116,z:208,radius:12},{x:81,z:219,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(71.0,221.8)},frame:{yaw:0,pitch:22},state:'On Swiney Way, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Trelawney Avenue, the crossing just ahead.'}},
   'high-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(407.5,833.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on London Road. They are red.'}},
-  'waterside-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(794.0,-755.7)},when:{actor:'waterside-left-pedestrian',at:p(784.0,-768.3)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
+  'waterside-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(794.0,-755.6)},when:{actor:'waterside-left-pedestrian',at:p(784.1,-768.3)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Waterside Drive.'}}
 };
 
@@ -49,7 +49,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   briefing:'Slough: Langley Road and London Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:560,z:-810,headingDeg:95},
   through:pts([[652,-792],[794,-717],[721,-504],[690,-400],[660,-256],[383,-278],[-233,-393],[-322,-98],[-514,-154],[-689,-120],[-720,38],[-637,150],[-354,294],[108,625],[318,789],[487,734],[655,470],[741,260],[786,23],[822,-190],[690,-400],[745,-560],[794,-717],[652,-792],[560,-808]]),
-  shifts:[{from:p(-684.6,-152.2),to:p(-686.7,-150.0),left:-0.35},{from:p(434.8,851.2),to:p(438.3,844.7),left:-1.3},{from:p(84.4,-367.3),to:p(60.3,-360.8),left:0.5}],
+  shifts:[{from:p(-684.6,-152.2),to:p(-686.7,-150.0),left:-0.35},{from:p(427.3,846.2),to:p(436.9,849.1),left:-0.9},{from:p(84.4,-367.3),to:p(60.3,-360.8),left:0.5}],
   actors:[
     {id:'station-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STATION_RIGHT_CAR)},
     {id:'spencer-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SPENCER_ROUNDABOUT_CAR)},
@@ -425,7 +425,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(351.7,801.8),
       starts:[],
       lights:p(430.4,848.4),lightsAll:true,
-      endAt:p(456.2,795.4),
+      endAt:p(457.2,792.7),
       quiet:[{x:443,z:866,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(407.5,833.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on London Road.'},
@@ -481,15 +481,15 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Left turn, someone crossing the side road',
       where:'Station Road, left into Waterside Drive',
       instruction:'Take the next road on the left, please.',
-      instructAt:p(793.2,-720.8),
-      starts:[{actor:'waterside-left-pedestrian',at:p(793.2,-720.8),delay:0}],
-      endAt:p(750.5,-774.1),
-      quiet:[{x:784,z:-767,radius:20},{x:794,z:-765,radius:16}],
+      instructAt:p(793.1,-721.7),
+      starts:[{actor:'waterside-left-pedestrian',at:p(793.1,-721.7),delay:0}],
+      endAt:p(750.6,-774.1),
+      quiet:[{x:784,z:-767,radius:20},{x:794,z:-764,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(792.6,-731.8)},frame:{yaw:0,pitch:22},state:'On Station Road, Waterside Drive ahead on the left.'},
-        mouth:{pause:{kind:'stop',at:p(794.0,-755.7)},when:{actor:'waterside-left-pedestrian',at:p(784.0,-768.3)},frame:{yaw:10,pitch:30},
+        approach:{pause:{kind:'moving',at:p(792.6,-731.7)},frame:{yaw:0,pitch:22},state:'On Station Road, Waterside Drive ahead on the left.'},
+        mouth:{pause:{kind:'stop',at:p(794.0,-755.6)},when:{actor:'waterside-left-pedestrian',at:p(784.1,-768.3)},frame:{yaw:10,pitch:30},
           state:'Waiting to turn left into Waterside Drive.'},
-        clear:{pause:{kind:'stop',at:p(794.0,-755.7)},when:{actor:'waterside-left-pedestrian',at:p(783.0,-763.7)},frame:{yaw:10,pitch:30},
+        clear:{pause:{kind:'stop',at:p(794.0,-755.6)},when:{actor:'waterside-left-pedestrian',at:p(783.1,-763.7)},frame:{yaw:10,pitch:30},
           state:'Still waiting to turn left.'}
       },
       stages:[

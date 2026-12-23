@@ -424,7 +424,8 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       starts:[],
       lights:p(908.2,-359.9),
       endAt:p(924.6,-327.9),
-      quiet:[{x:900,z:-357,radius:16}],
+      quietUntil:p(861.1,-192.0),
+      quiet:[{x:900,z:-357,radius:16},{x:866,z:-236,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(883.9,-371.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Peel Common Roundabout.'},
         line:{pause:{kind:'stop',at:p(903.8,-365.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},

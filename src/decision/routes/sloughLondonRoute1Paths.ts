@@ -10,4 +10,4 @@ export const CYCLIST:readonly (readonly number[])[]=[[203.9,-340.5],[199.4,-342.
 /** Across Trelawney Avenue on the zebra crossing. */
 export const TRELAWNEY_ZEBRA_PEDESTRIAN:readonly (readonly number[])[]=[[-516.3,-147],[-515.2,-150.3],[-514.1,-153.7],[-513.1,-157],[-512,-160.3]];
 /** Across the end of Waterside Drive. */
-export const WATERSIDE_LEFT_PEDESTRIAN:readonly (readonly number[])[]=[[785.2,-774.1],[784.6,-771.4],[784,-768.6],[783.5,-765.9],[782.9,-763.2]];
+export const WATERSIDE_LEFT_PEDESTRIAN:readonly (readonly number[])[]=[[785.3,-774.1],[784.7,-771.4],[784.2,-768.6],[783.6,-765.9],[783,-763.1]];

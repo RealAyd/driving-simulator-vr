@@ -208,8 +208,8 @@
   {
    "type": "sideped",
    "id": "waterside-left",
-   "at": 5886,
-   "I": 5842,
+   "at": 5883,
+   "I": 5840,
    "road": "Station Road",
    "to": "Waterside Drive"
   }
@@ -221,9 +221,9 @@
    "left": -0.35
   },
   {
-   "fromS": 4102,
-   "toS": 4112,
-   "left": -1.3
+   "fromS": 4093.0,
+   "toS": 4104.0,
+   "left": -0.9
   }
  ]
 }
