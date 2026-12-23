@@ -2135,5 +2135,16 @@
    "square-mini",
    "crieff-lights"
   ]
+ },
+ "ullapool-1": {
+  "share": 0.99,
+  "known": 5,
+  "challenges": [
+   "moss-mini",
+   "north-right",
+   "shore-right",
+   "quay-right",
+   "castle-right"
+  ]
  }
 }

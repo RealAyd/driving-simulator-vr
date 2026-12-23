@@ -253,7 +253,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 245 | Inveraray | 0 | 0 | 67 | built: route 1 (`inveraray-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 54% on named roads, older list only, no traces |
 | 246 | Plymouth LGV | 0 | 0 | 64 | |
 | 247 | Carlisle LGV (Cars) | 0 | 0 | 63 | |
-| 248 | Ullapool | 0 | 0 | 59 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
+| 248 | Ullapool | 0 | 0 | 59 | built: route 1 (`ullapool-1`), all checks pass, 23 December; 99% on named roads, 69% on the roads most used by 5 traces |
 | 249 | Gairloch | 0 | 0 | 52 | blocked, 23 December: the 3 published traces run 59 to 90 miles; in the village they name three roads (Strath, School Brae and Achtercairn Brae, about 1.6 km in all) that join end to end and make no loop, so there is nowhere to fit seven challenges |
 | 250 | Mallaig | 0 | 0 | 46 | built: route 1 (`mallaig-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 87% on named roads, older list only, no traces |
 | 251 | Isle of Mull | 0 | 0 | 28 | blocked, 23 December: the only published source is one older route list, and none of its road names (Craignure Rd, Tobermory Rd, Ulva Ferry Rd) is on the map; round Salen, where the test centre is, the only loop is 1.1 km, too short for seven challenges |
