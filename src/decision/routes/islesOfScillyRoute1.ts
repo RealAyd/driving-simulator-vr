@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CARN_RIGHT_CAR,CHURCH_PEDESTRIAN,CHURCH_RIGHT_CAR,CYCLIST,OLD_TOWN_PEDESTRIAN,OLD_TOWN_RIGHT_CAR,THOMAS_RIGHT_CAR} from './islesOfScillyRoute1Paths';
+import {CARN_RIGHT_CAR,CHURCH_PEDESTRIAN,CYCLIST,OLD_TOWN_PEDESTRIAN,OLD_TOWN_RIGHT_CAR,THOMAS_RIGHT_CAR,WELL_RIGHT_CAR} from './islesOfScillyRoute1Paths';
 
 /**
- * St Mary's, Telegraph Road and Old Town Lane: eight challenges on a loop from the test centre in Hugh Town: right on to Carn Thomas, pulling up and moving off on Telegraph Road, right on to Parting Carn Lane, right into Old Town Lane across oncoming traffic, two pedestrians stepping out, and right into Church Road across oncoming traffic. Chosen from the map and the published evidence (content/packs/isles-of-scilly/ROUTES.md). Scene isles-of-scilly-route-1
+ * St Mary's, Telegraph Road and Old Town Lane: eight challenges on a loop from the test centre in Hugh Town: right on to Carn Thomas, pulling up and moving off on Telegraph Road, right on to Parting Carn Lane, right into Old Town Lane across oncoming traffic, two pedestrians stepping out, and right into Well Cross across oncoming traffic. Chosen from the map and the published evidence (content/packs/isles-of-scilly/ROUTES.md). Scene isles-of-scilly-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -34,8 +34,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the end of Pump Road, at the edge of Parting Carn Lane.'}},
   'old-town-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(614.3,-309.0)},when:{actor:'old-town-right-car',at:p(649.1,-320.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Old Town Lane.'}},
-  'church-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-382.5,16.7)},when:{actor:'church-right-car',at:p(-419.1,19.7)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Church Road.'}}
+  'well-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-481.5,45.3)},when:{actor:'well-right-car',at:p(-519.4,53.3)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Well Cross.'}}
 };
 
 export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -44,7 +44,7 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
   scene:'isles-of-scilly-route-1',
   briefing:'Isles of Scilly: Telegraph Road and Old Town Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-610,z:72,headingDeg:82},
-  through:pts([[-479.1,42.7],[-411.2,-50.1],[-118.4,-197.6],[249.9,-321.1],[490.9,-292.5],[561.3,-169.5],[465.7,99.9],[132.2,325.2],[-229.8,131.3],[-411.2,-50.1]]),
+  through:pts([[-479.1,42.7],[-411.2,-50.1],[-118.4,-197.6],[249.9,-321.1],[490.9,-292.5],[561.3,-169.5],[465.7,99.9],[132.2,325.2],[-229.8,131.3],[-449,32.7],[-504,17.4]]),
   shifts:[{from:p(-118.7,-199.4),to:p(-96.8,-211.3),left:0.5}],
   actors:[
     {id:'thomas-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(THOMAS_RIGHT_CAR)},
@@ -53,7 +53,7 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'old-town-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(OLD_TOWN_RIGHT_CAR)},
     {id:'old-town-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(OLD_TOWN_PEDESTRIAN)},
     {id:'church-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CHURCH_PEDESTRIAN)},
-    {id:'church-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(CHURCH_RIGHT_CAR)}
+    {id:'well-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(WELL_RIGHT_CAR)}
   ],
   challenges:[
     {
@@ -451,20 +451,20 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
       ]
     },
     {
-      id:'church-right',
+      id:'well-right',
       turn:'right',
       title:'Right turn across oncoming traffic',
-      where:'Church Road, right into Church Road',
+      where:'Church Street, right into Well Cross',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-321.3,49.0),
-      starts:[{actor:'church-right-car',at:p(-321.3,49.0),delay:0}],
-      endAt:p(-401.6,-16.0),
-      quiet:[{x:-383,z:17,radius:14},{x:-419,z:20,radius:22},{x:-321,z:49,radius:16}],
+      instructAt:p(-392.3,16.5),
+      starts:[{actor:'well-right-car',at:p(-392.3,16.5),delay:0}],
+      endAt:p(-504.2,19.8),
+      quiet:[{x:-482,z:45,radius:14},{x:-519,z:53,radius:22},{x:-392,z:16,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-359.7,23.2)},frame:{yaw:0,pitch:20},state:'On Church Road.'},
-        centre:{pause:{kind:'stop',at:p(-382.5,16.7)},when:{actor:'church-right-car',at:p(-419.1,19.7)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Church Road.'},
-        clear:{pause:{kind:'stop',at:p(-382.5,16.7)},when:{actor:'church-right-car',at:p(-361.8,18.0)},frame:{yaw:40,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-458.7,37.9)},frame:{yaw:0,pitch:20},state:'On Church Street.'},
+        centre:{pause:{kind:'stop',at:p(-481.5,45.3)},when:{actor:'well-right-car',at:p(-519.4,53.3)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Well Cross.'},
+        clear:{pause:{kind:'stop',at:p(-481.5,45.3)},when:{actor:'well-right-car',at:p(-462.6,35.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -488,27 +488,27 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The red car was coming along Church Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The red car was coming along Church Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the red car coming along Church Road towards you has priority over you turning right.'
+          explain:'Wait: the red car coming along Church Street towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-left','look-right','mirror-right','give-way','go'],
           neutral:['look-left','mirror-right'],
           rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Church Road',
-              message:'Look into Church Road before you turn: someone may be walking across its mouth.'}},
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Well Cross',
+              message:'Look into Well Cross before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
               message:'The red car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Church Road is clear, then turn: the red car had gone by.'
+          explain:'Check Well Cross is clear, then turn: the red car had gone by.'
         }
       ]
     }

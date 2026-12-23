@@ -46,5 +46,13 @@
   "k": "name",
   "v": "A888",
   "why": "The road is named by its number so the planner can turn on to it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 852005441,
+  "k": "lanes",
+  "v": "2",
+  "why": "The map gives no width for this one-way street round the harbour. At the default single 3 m lane its tight bends were narrower than a car's way round and had a lamp in them, so it is drawn two lanes wide."
  }
 ]

@@ -1,0 +1,680 @@
+{
+ "centre": "Hawick",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.43631,
+  "lon": -2.76725
+ },
+ "address_checked": "2026-12-23",
+ "address": "Hawick Driving Test Centre, Driving Test Centre Hawick Burnfoot Community Hub, 89 Brunfoot Road, Hawick, TD9 8EJ",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/hawick (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Roxburgh/Hawick (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hawick",
+   "published": "routes last updated 19 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Burnfoot Road",
+    "Appletreehall Road",
+    "Guthrie Drive",
+    "Eildon Road",
+    "Galalaw Road",
+    "Wilton Hill",
+    "Henderson Road",
+    "Stirches Road"
+   ],
+   "note": "26 recorded traces of real tests. Roads used most: Burnfoot Road 24, Appletreehall Road 23, Guthrie Drive 19, Eildon Road 13, Galalaw Road 13, Wilton Hill 13, Henderson Road 10, Stirches Road 9 (of 26). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Roxburgh/Hawick",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Mart Street",
+    "Dovemount Place",
+    "Wilton Hill",
+    "Burnfoot Road",
+    "Burns Road",
+    "Hamilton Road",
+    "Mansfield Road",
+    "Mansfield Gardens",
+    "Princes Street",
+    "Wilton Path",
+    "Albert Road",
+    "Commercial Road",
+    "Sandbed",
+    "Buccleuch Street",
+    "High Street",
+    "Bourtree Place",
+    "Weensland Road",
+    "Oliver Park",
+    "Trinity Street",
+    "Earl Street",
+    "Duke Street",
+    "Havelock Street",
+    "Wellfield Road",
+    "Stirches Road",
+    "Hazelwood Road",
+    "Dickson Street",
+    "Noble Place",
+    "Slitrig Crescent",
+    "Beaconsfield Terrace",
+    "Kenilworth Avenue",
+    "Fraser Avenue",
+    "Hillend Drive",
+    "Scott Crescent",
+    "Henderson Road",
+    "Appletreehall Road",
+    "Guthrie Drive",
+    "Galalaw Road",
+    "Eildon Road",
+    "Burnhead Road"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Burnfoot Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.435981,
+    "lon": -2.767254
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 24 of 26 traces."
+  },
+  {
+   "name": "Appletreehall Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.438519,
+    "lon": -2.777068
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 23 of 26 traces."
+  },
+  {
+   "name": "Guthrie Drive",
+   "kind": "road",
+   "map": {
+    "lat": 55.437629,
+    "lon": -2.778515
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 19 of 26 traces."
+  },
+  {
+   "name": "Eildon Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.438308,
+    "lon": -2.766195
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 13 of 26 traces."
+  },
+  {
+   "name": "Galalaw Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.439277,
+    "lon": -2.77037
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 13 of 26 traces."
+  },
+  {
+   "name": "Wilton Hill",
+   "kind": "road",
+   "map": {
+    "lat": 55.435275,
+    "lon": -2.779915
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 13 of 26 traces."
+  },
+  {
+   "name": "Henderson Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.438696,
+    "lon": -2.773441
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 26 traces."
+  },
+  {
+   "name": "Stirches Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.431087,
+    "lon": -2.791372
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 9 of 26 traces."
+  },
+  {
+   "name": "Burns Road at Burnfoot Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.436683,
+    "lon": -2.764243
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Burnfoot Road crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 55.43538,
+    "lon": -2.768677
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "North Bridge roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.428373,
+    "lon": -2.784494
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Hamilton Road at Burnfoot Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.438336,
+    "lon": -2.759668
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Burnfoot Road at Queen's Drive",
+   "kind": "junction",
+   "map": {
+    "lat": 55.436314,
+    "lon": -2.765193
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Mart Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.428153,
+    "lon": -2.784181
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dovemount Place",
+   "kind": "road",
+   "map": {
+    "lat": 55.428702,
+    "lon": -2.785253
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Burns Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.436998,
+    "lon": -2.764657
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hamilton Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.433765,
+    "lon": -2.765837
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mansfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.431637,
+    "lon": -2.769281
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mansfield Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 55.430382,
+    "lon": -2.775559
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Princes Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.428618,
+    "lon": -2.786647
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Wilton Path",
+   "kind": "road",
+   "map": {
+    "lat": 55.425031,
+    "lon": -2.790933
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Albert Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.423887,
+    "lon": -2.790567
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Commercial Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.428194,
+    "lon": -2.784605
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sandbed",
+   "kind": "road",
+   "map": {
+    "lat": 55.421868,
+    "lon": -2.790034
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Buccleuch Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.421388,
+    "lon": -2.789931
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.422258,
+    "lon": -2.787307
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Bourtree Place",
+   "kind": "road",
+   "map": {
+    "lat": 55.425837,
+    "lon": -2.782938
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Weensland Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.430552,
+    "lon": -2.76539
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Oliver Park",
+   "kind": "road",
+   "map": {
+    "lat": 55.429504,
+    "lon": -2.772963
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Trinity Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.426243,
+    "lon": -2.78157
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Earl Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.427771,
+    "lon": -2.780675
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Duke Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.42865,
+    "lon": -2.779008
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Havelock Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.429932,
+    "lon": -2.786994
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Wellfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.429573,
+    "lon": -2.788936
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hazelwood Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.433108,
+    "lon": -2.789334
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dickson Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.428373,
+    "lon": -2.788546
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Noble Place",
+   "kind": "road",
+   "map": {
+    "lat": 55.428099,
+    "lon": -2.778553
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Slitrig Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 55.420281,
+    "lon": -2.786987
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Beaconsfield Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 55.420321,
+    "lon": -2.792493
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Kenilworth Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.436395,
+    "lon": -2.768627
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Fraser Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.436678,
+    "lon": -2.771489
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hillend Drive",
+   "kind": "road",
+   "map": {
+    "lat": 55.437053,
+    "lon": -2.774841
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Scott Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 55.438099,
+    "lon": -2.772811
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Burnhead Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.439093,
+    "lon": -2.766459
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Renwick Terrace",
+  "Roxburgh Drive",
+  "Rosebank Rd",
+  "Applehalltree Rd"
+ ],
+ "summary": "Roads named by both sources are confirmed. A second route could go round Stirches Road and Guthrie Drive, or out along Appletreehall Road, on 23 of the 26 traces."
+}

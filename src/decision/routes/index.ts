@@ -251,6 +251,7 @@ import {MALLAIG_ROUTE_1} from './mallaigRoute1';
 import {ULLAPOOL_ROUTE_1} from './ullapoolRoute1';
 import {ABERFELDY_ROUTE_1} from './aberfeldyRoute1';
 import {ISLES_OF_SCILLY_ROUTE_1} from './islesOfScillyRoute1';
+import {BARRA_ROUTE_1} from './barraRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -353,6 +354,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   MALLAIG_ROUTE_1,
   ULLAPOOL_ROUTE_1,
   ABERFELDY_ROUTE_1,
-  ISLES_OF_SCILLY_ROUTE_1];
+  ISLES_OF_SCILLY_ROUTE_1,
+  BARRA_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

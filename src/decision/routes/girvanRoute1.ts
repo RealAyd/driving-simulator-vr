@@ -45,7 +45,7 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Girvan: Henrietta Street and Coalpots Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-24.9,z:-60,headingDeg:176},
   through:pts([[0.6,300.4],[27.4,600.3],[105.1,834.8],[125.4,750],[134.4,569.9],[231.3,579.2],[494.2,810.2],[800.8,520.4],[848.3,112.7],[501,-111.5],[358.9,-449.7],[269.1,-469.5],[179.4,-290.2],[50.3,-215.1],[-30.8,-130.1]]),
-  shifts:[{from:p(993.6,219.8),to:p(1000.5,211.5),left:-0.6},{from:p(-0.5,264.1),to:p(2.0,289.0),left:.5}],
+  shifts:[{from:p(993.6,219.8),to:p(1000.5,211.5),left:-0.6},{from:p(-0.5,264.1),to:p(2.0,289.0),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'piedmont-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PIEDMONT_RIGHT_CAR)},
@@ -345,7 +345,8 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(957.7,185.7),
       starts:[{actor:'avenue-pedestrian',at:p(957.7,185.7),delay:0}],
       endAt:p(875.2,131.2),
-      quiet:[{x:906,z:152,radius:26}],
+      quietUntil:p(333.9,-287.6),
+      quiet:[{x:906,z:152,radius:26},{x:324,z:-238,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(947.7,179.1)},when:{actor:'avenue-pedestrian',at:p(904.9,153.2)},frame:{yaw:0,pitch:28},
           state:'On The Avenue.'},
