@@ -358,7 +358,8 @@ export const CARLISLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-565.3,236.0),
       starts:[{actor:'raffles-pedestrian',at:p(-565.3,236.0),delay:0}],
       endAt:p(-542.0,140.0),
-      quiet:[{x:-549,z:176,radius:26}],
+      quietUntil:p(-536.0,98.0),
+      quiet:[{x:-545,z:158,radius:46}],
       place:{
         approach:{pause:{kind:'moving',at:p(-561.5,224.6)},when:{actor:'raffles-pedestrian',at:p(-550.7,175.8)},frame:{yaw:0,pitch:28},
           state:'On Raffles Avenue.'},
