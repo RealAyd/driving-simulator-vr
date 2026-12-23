@@ -1955,5 +1955,48 @@
    "stephenson-left",
    "stephenson-right"
   ]
+ },
+ "stoke-on-trent-newcastle-under-lyme-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "lyme-drive-right",
+   "clayton-roundabout",
+   "seabridge-lights"
+  ]
+ },
+ "speke-liverpool-1": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "skyhawk-left",
+   "skyhawk-right"
+  ]
+ },
+ "taunton-1": {
+  "share": 0.87,
+  "known": 3,
+  "challenges": [
+   "crown-close-left",
+   "priorswood-left",
+   "nerrols-roundabout"
+  ]
+ },
+ "bridgend-1": {
+  "share": 0.7,
+  "known": 3,
+  "challenges": [
+   "stryd-lights",
+   "nant-right",
+   "angel-lights"
+  ]
+ },
+ "st-albans-1": {
+  "share": 0.76,
+  "known": 2,
+  "challenges": [
+   "hatfield-mini",
+   "bricket-right"
+  ]
  }
 }
