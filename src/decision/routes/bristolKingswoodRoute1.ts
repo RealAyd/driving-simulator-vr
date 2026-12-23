@@ -34,7 +34,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Station Road Link. They are red.'}},
   'station-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(231.3,445.3)},when:{actor:'station-roundabout-car',at:p(211.6,432.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'bridge-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-110.2,-18.1)},when:{actor:'bridge-mini-car',at:p(-97.2,-38.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bridge-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-106.4,-14.4)},when:{actor:'bridge-mini-car',at:p(-97.2,-38.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'chiphouse-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.9,117.4)},when:{actor:'chiphouse-right-car',at:p(-20.7,143.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Chiphouse Road, at the edge of Station Road.'}},
@@ -254,11 +254,11 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(-70.8,44.0),
       starts:[{actor:'bridge-mini-car',at:p(-70.8,44.0),delay:0}],
       endAt:p(-149.5,-46.1),
-      quiet:[{x:-114,z:-24,radius:16},{x:-98,z:-5,radius:14}],
+      quiet:[{x:-114,z:-24,radius:16},{x:-95,z:-1,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-92.2,3.2)},frame:{yaw:0,pitch:22},state:'On Station Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-110.2,-18.1)},when:{actor:'bridge-mini-car',at:p(-97.2,-38.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-110.2,-18.1)},when:{actor:'bridge-mini-car',at:p(-125.5,-30.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-89.1,7.5)},frame:{yaw:0,pitch:22},state:'On Station Road, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-106.4,-14.4)},when:{actor:'bridge-mini-car',at:p(-97.2,-38.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-106.4,-14.4)},when:{actor:'bridge-mini-car',at:p(-125.5,-30.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {

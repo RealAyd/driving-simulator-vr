@@ -305,7 +305,7 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instructAt:p(732.9,378.9),
       starts:[{actor:'ffordd-sulien-mini-car',at:p(732.9,378.9),delay:0}],
       endAt:p(738.1,285.7),
-      quiet:[{x:774,z:303,radius:16},{x:760,z:332,radius:14}],
+      quiet:[{x:774,z:303,radius:16},{x:760,z:332,radius:14},{x:812,z:284,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(755.1,341.0)},frame:{yaw:0,pitch:22},state:'On Heol-y-Bont, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(768.8,316.5)},when:{actor:'ffordd-sulien-mini-car',at:p(790.0,296.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -430,7 +430,8 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       starts:[{actor:'northgate-crossing-pedestrian',at:p(-493.6,-627.5),delay:0}],
       lights:p(-563.34,-634.81),
       endAt:p(-586.4,-629.0),
-      quiet:[{x:-563,z:-635,radius:18}],
+      quietUntil:p(-600.3,-500.5),
+      quiet:[{x:-563,z:-635,radius:18},{x:-556,z:-532,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-518.5,-629.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Northgate Street, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-554.4,-632.6)},lights:'red',when:{actor:'northgate-crossing-pedestrian',at:p(-563.5,-633.7)},frame:{yaw:0,pitch:30},

@@ -6,5 +6,6 @@
  {"op": "set-tag", "type": "way", "id": 370768083, "k": "lanes", "v": "2", "why": "Broom Way (B3385) is two-way with a lane each way; the map's lanes=1 is read as one lane for both ways."},
  {"op": "set-tag", "type": "way", "id": 153966336, "k": "lanes", "v": "2", "why": "Broom Way (B3385) is two-way with a lane each way; the map's lanes=1 is read as one lane for both ways."},
  {"op": "set-tag", "type": "way", "id": 379777079, "k": "lanes", "v": "2", "why": "Broom Way (B3385) is two-way with a lane each way; the map's lanes=1 is read as one lane for both ways."},
- {"op": "set-tag", "type": "way", "id": 382148805, "k": "lanes", "v": "2", "why": "Broom Way (B3385) is two-way with a lane each way; the map's lanes=1 is read as one lane for both ways."}
+ {"op": "set-tag", "type": "way", "id": 382148805, "k": "lanes", "v": "2", "why": "Broom Way (B3385) is two-way with a lane each way; the map's lanes=1 is read as one lane for both ways."},
+ {"op": "set-tag", "type": "way", "id": 315018468, "k": "lanes", "v": "2", "why": "The 11 m link a right turn from Broom Way into Daedalus Drive uses, drawn one lane wide: widened, as a car turning sharply there has no room."}
 ]

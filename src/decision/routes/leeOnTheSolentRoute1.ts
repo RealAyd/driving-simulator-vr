@@ -49,7 +49,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   briefing:'Lee-on-the-Solent: Stubbington Lane and Broom Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-80,z:730,headingDeg:270},
   through:pts([[-298,800],[-540,814],[-716,747],[-856,756],[-882,631],[-824,237],[-770,-201],[-873,-656],[-802,-776],[-753,-785],[-540,-546],[-137,-429],[378,-462],[655,-304],[836,-90],[770,232],[656,588],[544,650],[279,683],[144,729],[-40,729]]),
-  shifts:[{from:p(591.7,685.2),to:p(586.8,679.3),left:0.4},{from:p(-830.8,254.6),to:p(-824.8,230.3),left:0.5}],
+  shifts:[{from:p(-830.8,254.6),to:p(-824.8,230.3),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'stubbington-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(STUBBINGTON_ROUNDABOUT_CAR)},
@@ -424,7 +424,8 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       starts:[],
       lights:p(820.8,-317.9),
       endAt:p(838.3,-361.6),
-      quiet:[{x:853,z:-292,radius:24}],
+      quietUntil:p(923.7,-337.9),
+      quiet:[{x:853,z:-292,radius:24},{x:906,z:-350,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(795.9,-307.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Gosport Road.'},
         line:{pause:{kind:'stop',at:p(814.7,-315.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
@@ -482,7 +483,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(658.9,585.2),
       starts:[],
       lights:p(607.6,665.1),lightsAll:true,
-      endAt:p(563.8,651.9),
+      endAt:p(563.2,651.6),
       quiet:[{x:595,z:681,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(620.8,641.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Broom Way.'},

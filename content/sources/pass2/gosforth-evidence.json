@@ -5,9 +5,9 @@
   "lat": 55.04157,
   "lon": -1.60909
  },
- "address_checked": "2026-12-21",
- "address": "Gosforth Driving Test Centre, Sandy Lane, Gosforth, Newcastle upon Tyne NE3 5HB",
- "address_note": "Settled on Sandy Lane. DVSA's position (content/centres/test-centres.json, 10,234 tests, NE3 5HB) is the car park off the south side of Sandy Lane; routepov.com gives Sandy Lane, Gosforth, NE3 5HB. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "address_checked": "2026-12-23",
+ "address": "Sandy Lane, Gosforth, Newcastle upon Tyne, NE3 5HB",
+ "address_note": "gov.uk's centre finder, 23 December 2026, gives this address. Settled on Sandy Lane. DVSA's position (content/centres/test-centres.json, 10,234 tests, NE3 5HB) is the car park off the south side of Sandy Lane; routepov.com gives Sandy Lane, Gosforth, NE3 5HB..",
  "searches": [
   "routepov.com/centres/gosforth-newcastle-upon-tyne (2026-12-21)"
  ],

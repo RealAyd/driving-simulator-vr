@@ -5,9 +5,9 @@
   "lat": 53.41934,
   "lon": -2.32002
  },
- "address_checked": "2026-12-21",
- "address": "Sale Driving Test Centre, 36 - 38 Poplar Grove, Sale M33 7ER",
- "address_note": "Settled on Poplar Grove. DVSA's position (content/centres/test-centres.json, 9,977 tests, M33 7ER) is there; routepov.com gives 36 - 38 Poplar Grove, Sale, M33 7ER. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "address_checked": "2026-12-23",
+ "address": "36 - 38 Poplar Grove, Sale, M33 7ER",
+ "address_note": "gov.uk's centre finder, 23 December 2026, gives this address. Settled on Poplar Grove. DVSA's position (content/centres/test-centres.json, 9,977 tests, M33 7ER) is there; routepov.com gives 36 - 38 Poplar Grove, Sale, M33 7ER..",
  "searches": [
   "routepov.com/centres/sale (2026-12-21)"
  ],

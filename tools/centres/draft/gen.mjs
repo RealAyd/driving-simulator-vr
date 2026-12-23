@@ -21,7 +21,7 @@ const f1=v=>(Math.round(v*10)/10).toFixed(1);
 const pt=v=>`p(${f1(v.x)},${f1(v.z)})`;
 const polyDist=(c,p)=>{let m=Infinity;for(let i=1;i<c.length;i++){const a=c[i-1],b=c[i],dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1e-9,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/l2));m=Math.min(m,Math.hypot(a.x+dx*t-p.x,a.z+dz*t-p.z))}return m};
 const halfW=r=>r.lanes.count*r.lanes.width/2;
-/** A road's centreline carried on through the roads it runs into end to end (the least bend, under 55 degrees). */
+/** A road's centreline carried on through the roads it runs into end to end (the least bend, under 55 degrees, 75 for a road of the same name). */
 function chain(road){
   let poly=road.centreline.map(p=>({x:p.x,z:p.z}));const used=new Set([road.id]);
   const grow=()=>{let added=0;
@@ -29,7 +29,8 @@ function chain(road){
       for(const o of place.roads){if(used.has(o.id))continue;const c=o.centreline;
         for(const rev of [false,true]){const a=rev?c.at(-1):c[0],b=rev?c.at(-2):c[1];if(Math.hypot(a.x-e.x,a.z-e.z)>1.5)continue;
           let bend=Math.abs(Math.atan2(b.x-a.x,b.z-a.z)-d0);bend=Math.min(bend,2*Math.PI-bend);
-          if(bend<55*Math.PI/180&&(!best||bend<best.bend))best={o,rev,bend}}}
+          // (The road of the same name first: a side road can carry straight on where the road itself bends.)
+          if(bend<(road.name&&o.name===road.name?75:55)*Math.PI/180){if(road.name&&o.name!==road.name)bend+=2;if(!best||bend<best.bend)best={o,rev,bend}}}}
       if(!best)break;used.add(best.o.id);const c=best.rev?[...best.o.centreline].reverse():best.o.centreline;
       for(const q of c.slice(1)){added+=Math.hypot(q.x-poly.at(-1).x,q.z-poly.at(-1).z);poly.push({x:q.x,z:q.z})}}};
   grow();poly.reverse();grow();poly.reverse();return poly;
