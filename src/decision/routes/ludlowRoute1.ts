@@ -193,7 +193,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-9.7,19.0),delay:0}],
       endAt:p(-62.7,-8.6),
       selfCancel:false,
-      quiet:[{x:-63,z:-9,radius:36}],
+      quiet:[{x:-20,z:12,radius:95}],
       place:{
         approach:{pause:{kind:'moving',at:p(-41.5,4.6)},frame:{yaw:-15,pitch:28},state:'On Sheet Road.'},
         stopped:{pause:{kind:'stop',at:p(-62.7,-8.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -249,7 +249,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-9.7,19.0),delay:0}],
       endAt:p(-90.3,-30.1),
       quietUntil:p(-122.1,-54.4),
-      quiet:[{x:-63,z:-9,radius:42}],
+      quiet:[{x:-20,z:12,radius:95}],
       place:{
         check:{pause:{kind:'stop',at:p(-62.7,-8.6)},when:{actor:'cyclist',at:p(-44.3,1.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -299,7 +299,7 @@ export const LUDLOW_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-440.0,89.4),
       starts:[{actor:'temeside-pedestrian',at:p(-440.0,89.4),delay:0}],
       endAt:p(-345.2,113.7),
-      quiet:[{x:-379,z:99,radius:26}],
+      quiet:[{x:-558,z:87,radius:30},{x:-379,z:99,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-428.1,90.5)},when:{actor:'temeside-pedestrian',at:p(-378.4,97.0)},frame:{yaw:0,pitch:28},
           state:'On Temeside.'},
