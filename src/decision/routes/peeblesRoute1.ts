@@ -302,7 +302,7 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(552.5,543.8),
       starts:[{actor:'innerleithen-roundabout-car',at:p(552.5,543.8),delay:0}],
       endAt:p(563.5,646.9),
-      quiet:[{x:601,z:647,radius:9},{x:595,z:614,radius:14}],
+      quiet:[{x:601,z:647,radius:6},{x:595,z:614,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(593.1,604.4)},frame:{yaw:0,pitch:22},state:'On Edinburgh Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(598.6,631.8)},when:{actor:'innerleithen-roundabout-car',at:p(580.5,649.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
