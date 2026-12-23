@@ -49,7 +49,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Inverurie: North Street and Burghmuir Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-10.3,z:-64.9,headingDeg:135},
   through:pts([[38,-15],[-50,-12],[-110,-44],[-137,-3],[-321,-160],[-486,-75],[-396,-29],[-298,56],[-281,137],[-335,201],[-421,309],[-483,415],[-507,472],[-499,629],[-338,857],[-361,1017],[-357,1049],[-177,1086],[159,1092],[397,1001],[357,793],[67,475],[10,234],[52,91],[9,-45]]),
-  shifts:[{from:p(-512.2,-87.4),to:p(-511.1,-85.2),left:-0.2},{from:p(-265.0,96.1),to:p(-261.3,100.8),left:0.9},{from:p(-261.1,121.5),to:p(-267.4,125.6),left:1.2},{from:p(101.8,146.3),to:p(102.1,144.4),left:-0.2},{from:p(36.3,-3.7),to:p(37.9,-6.1),left:-0.2},{from:p(-378.5,256.8),to:p(-393.7,276.6),left:0.5}],
+  shifts:[{from:p(-512.2,-87.4),to:p(-511.4,-85.6),left:-0.25},{from:p(-270.7,87.9),to:p(-263.3,98.6),left:0.95},{from:p(-264.8,122.6),to:p(-265.5,123.3),left:0.9},{from:p(102.1,145.9),to:p(102.3,144.9),left:-0.25},{from:p(36.6,-4.1),to:p(37.8,-5.6),left:-0.25},{from:p(-378.5,256.8),to:p(-393.7,276.6),left:0.5}],
   actors:[
     {id:'harlaw-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HARLAW_RIGHT_CAR)},
     {id:'north-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(NORTH_LEFT_CAR)},
