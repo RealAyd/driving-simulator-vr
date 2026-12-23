@@ -1,0 +1,151 @@
+{
+ "centre": "Crawley",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.08094,
+  "lon": -0.20175
+ },
+ "address_checked": "2026-12-22",
+ "address": "Crawley Driving Test Centre, Unit 2, The Pavillions, Brighton Road, Pease Pottage, Crawley RH11 9BJ",
+ "address_note": "Settled at The Pavillions, Pease Pottage. DVSA's position (content/centres/test-centres.json, 7,869 tests, RH11 9BJ) is at The Pavillions on Brighton Road; routepov.com gives Unit 2 The Pavillions, Brighton Road, Pease Pottage, RH11 9BJ, and every one of its 28 traces (updated 3 August 2026) uses Brighton Road and the Pease Pottage Interchange. No sign of a move. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/crawley (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/crawley",
+   "published": "undated (routes last updated 3 August 2026)",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Brighton Road",
+    "Pease Pottage Interchange",
+    "Crawley Avenue",
+    "Southgate Avenue",
+    "Bellevue Farm Road",
+    "Horsham Road",
+    "Gatwick Road",
+    "Haslett Avenue East"
+   ],
+   "note": "28 GPS traces of real tests. Roads used most: Brighton Road and the Pease Pottage Interchange 28 of 28, Crawley Avenue and Southgate Avenue 25, Bellevue Farm Road 21, Horsham Road 20, Gatwick Road and Haslett Avenue East 18."
+  }
+ ],
+ "places": [
+  {
+   "name": "Brighton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.081601,
+    "lon": -0.200686
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 28 traces."
+  },
+  {
+   "name": "Bellevue Farm Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.084597,
+    "lon": -0.194077
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 28 traces."
+  },
+  {
+   "name": "Horsham Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.083141,
+    "lon": -0.200613
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 28 traces."
+  },
+  {
+   "name": "Pease Pottage Interchange",
+   "kind": "road",
+   "map": {
+    "lat": 51.086261,
+    "lon": -0.196172
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 28 traces."
+  },
+  {
+   "name": "The Pavillions and Brighton Road junction",
+   "kind": "junction",
+   "map": {
+    "lat": 51.080696,
+    "lon": -0.201663
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the test centre's way in meets Brighton Road here (28 of 28)."
+  },
+  {
+   "name": "Brighton Road and Horsham Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.082741,
+    "lon": -0.199372
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Brighton Road (28 of 28) meets Horsham Road (20 of 28) at this roundabout."
+  },
+  {
+   "name": "Brighton Road and Bellevue Farm Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.083908,
+    "lon": -0.197236
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Brighton Road (28 of 28) meets Bellevue Farm Road (21 of 28) at this roundabout."
+  },
+  {
+   "name": "Pease Pottage Interchange",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.08642,
+    "lon": -0.19746
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 28 traces."
+  }
+ ],
+ "unmatched": [
+  "Crawley Avenue",
+  "Southgate Avenue",
+  "Gatwick Road",
+  "Haslett Avenue East"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 28 recorded traces), the Horsham Road and Bellevue Farm Road roundabouts on Brighton Road, and the Pease Pottage Interchange. Nothing confirmed. Crawley Avenue, Southgate Avenue, Gatwick Road and Haslett Avenue East are beyond the Interchange, 2 km and more out."
+}

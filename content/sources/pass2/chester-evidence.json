@@ -1,0 +1,113 @@
+{
+ "centre": "Chester",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.24675,
+  "lon": -2.93282
+ },
+ "address_checked": "2026-12-22",
+ "address": "Chester Driving Test Centre, Unit 16, Telford Court, Dunkirk Trading Estate, Chester Gates, Dunkirk, Chester CH1 6LT",
+ "address_note": "Settled at Chester Gates, Dunkirk. DVSA's position (content/centres/test-centres.json, 8,026 tests, CH1 6LT) is on Chester Gates; routepov.com gives Unit 16, Telford Court, Dunkirk Trading Estate, Chester Gates, CH1 6LT, every one of its 18 traces (updated 21 July 2026) on Chester Gates. Telford Court is not on the map; the route starts and ends on Chester Gates. No sign of a move. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/chester (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/chester",
+   "published": "undated (routes last updated 21 July 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Chester Gates",
+    "Dunkirk Roundabout",
+    "Dunkirk Way",
+    "Parkgate Road",
+    "Capenhurst Lane",
+    "Chester Road",
+    "Parkgate Roundabout",
+    "Townfield Lane"
+   ],
+   "note": "18 GPS traces of real tests. Roads used most: Chester Gates, Dunkirk Roundabout and Dunkirk Way 18 of 18, Parkgate Road 16, Capenhurst Lane and Chester Road 9, Parkgate Roundabout and Townfield Lane 7."
+  }
+ ],
+ "places": [
+  {
+   "name": "Chester Gates",
+   "kind": "road",
+   "map": {
+    "lat": 53.246413,
+    "lon": -2.932598
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces."
+  },
+  {
+   "name": "Dunkirk Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 53.245279,
+    "lon": -2.937162
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces."
+  },
+  {
+   "name": "Dunkirk Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.244073,
+    "lon": -2.941467
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces."
+  },
+  {
+   "name": "Chester Gates and Dunkirk Way lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.247207,
+    "lon": -2.933982
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the test centre's road meets Dunkirk Way at the lights; both on 18 of 18 traces."
+  },
+  {
+   "name": "Dunkirk Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.245279,
+    "lon": -2.937162
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces."
+  }
+ ],
+ "unmatched": [
+  "Parkgate Road",
+  "Capenhurst Lane",
+  "Chester Road",
+  "Parkgate Roundabout",
+  "Townfield Lane"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 18 recorded traces), the Chester Gates lights and the Dunkirk Roundabout. Nothing confirmed."
+}

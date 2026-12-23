@@ -1,0 +1,163 @@
+{
+ "centre": "Gateshead",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.95711,
+  "lon": -1.65595
+ },
+ "address_checked": "2026-12-22",
+ "address": "Gateshead Driving Test Centre, Waterside Drive, Dunston, Gateshead NE11 9HU",
+ "address_note": "Settled on Waterside Drive, Dunston. DVSA's position (content/centres/test-centres.json, 8,109 tests, NE11 9HU) is by Waterside Drive; routepov.com names the centre Gateshead (Elswick) and gives Waterside Drive, Dunston, Gateshead, NE11 9HU, with its traces updated 19 October 2026 (9,512 car tests in 2025 to 2026). No sign of a move. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/gateshead-elswick (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/gateshead-elswick",
+   "published": "undated (routes last updated 19 October 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Waterside Drive",
+    "Wellington Road",
+    "Lobley Hill Road",
+    "Bensham Road",
+    "Dunston Bank",
+    "Whickham Highway",
+    "Dunston Road",
+    "Lobley Hill Interchange"
+   ],
+   "note": "18 GPS traces of real tests, 5.0 to 19 miles long. Roads used most: Waterside Drive and Wellington Road 18 of 18, Lobley Hill Road 16, Bensham Road, Dunston Bank and Whickham Highway 14, Dunston Road and Lobley Hill Interchange 13."
+  }
+ ],
+ "places": [
+  {
+   "name": "Waterside Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.956747,
+    "lon": -1.655961
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces."
+  },
+  {
+   "name": "Wellington Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.956406,
+    "lon": -1.652833
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 18 traces. The road past Waterside Drive is unnamed on the map; the businesses along it give Wellington Road as their address (content/packs/gateshead/osm-patches.json)."
+  },
+  {
+   "name": "Dunston Bank",
+   "kind": "road",
+   "map": {
+    "lat": 54.947225,
+    "lon": -1.649767
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 18 traces."
+  },
+  {
+   "name": "Whickham Highway",
+   "kind": "road",
+   "map": {
+    "lat": 54.942814,
+    "lon": -1.650033
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 18 traces."
+  },
+  {
+   "name": "Dunston Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.952884,
+    "lon": -1.648766
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 18 traces."
+  },
+  {
+   "name": "Waterside Drive and Wellington Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.956116,
+    "lon": -1.655589
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the test centre's road meets Wellington Road, both on 18 of 18 traces."
+  },
+  {
+   "name": "Wellington Road and Dunston Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.953959,
+    "lon": -1.64827
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Dunston Bank, Park Terrace and Ellison Road lights",
+   "kind": "junction",
+   "map": {
+    "lat": 54.948691,
+    "lon": -1.650388
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced Dunston Bank starts here, reached from traced Dunston Road by Park Terrace."
+  },
+  {
+   "name": "Dunston Bank and Whickham Highway",
+   "kind": "junction",
+   "map": {
+    "lat": 54.944321,
+    "lon": -1.653643
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Lobley Hill Road",
+  "Bensham Road",
+  "Lobley Hill Interchange"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 18 recorded traces) and 4 junctions where they meet. Nothing confirmed."
+}
