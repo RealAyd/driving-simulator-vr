@@ -141,24 +141,24 @@
    "note": "On 8 of 14 traces."
   },
   {
-   "name": "Monnow Street, the signal crossing",
+   "name": "Monk Street at Dixton Road",
    "kind": "junction",
    "map": {
-    "lat": 51.8104,
-    "lon": -2.71821
+    "lat": 51.81416,
+    "lon": -2.71294
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
-   "note": "Our reading: a feature of a traced road."
+   "note": "Our reading: two traced roads meet."
   },
   {
-   "name": "B4293 at Blestium Street, the roundabout",
+   "name": "Dixton Road, the roundabout",
    "kind": "roundabout",
    "map": {
-    "lat": 51.80858,
-    "lon": -2.71792
+    "lat": 51.81853,
+    "lon": -2.70192
    },
    "sources": [
     "s1"
@@ -170,8 +170,8 @@
    "name": "Dixton Road, the mini-roundabout",
    "kind": "mini-roundabout",
    "map": {
-    "lat": 51.81595,
-    "lon": -2.70893
+    "lat": 51.8161,
+    "lon": -2.70871
    },
    "sources": [
     "s1"
@@ -180,17 +180,17 @@
    "note": "Our reading: a feature of a traced road."
   },
   {
-   "name": "Dixton Road at Monk Street",
+   "name": "Monnow Street, the signal crossing",
    "kind": "junction",
    "map": {
-    "lat": 51.81421,
-    "lon": -2.71281
+    "lat": 51.8104,
+    "lon": -2.71821
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
-   "note": "Our reading: two traced roads meet."
+   "note": "Our reading: a feature of a traced road."
   }
  ],
  "unmatched": [],

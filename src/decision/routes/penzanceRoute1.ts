@@ -49,7 +49,7 @@ export const PENZANCE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Penzance: Alverton Road and New Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:0.4,z:29.4,headingDeg:79},
   through:pts([[45,19],[129,29],[186,1],[161,-11],[117,-3],[-24,34],[-223,108],[-362,157],[-514,163],[-663,265],[-765,470],[-758,504],[-657,685],[-638,809],[-466,868],[-417,1060],[-501,1146],[-531,1160],[-580,1156],[-556,1120],[-417,1060],[-323,936],[-231,829],[-16,716],[-42,500],[-130,221],[-167,90],[-29,36]]),
-  shifts:[{from:p(92.9,638.4),to:p(94.2,635.7),left:0.2},{from:p(-609.9,182.3),to:p(-621.4,204.4),left:.5}],
+  shifts:[{from:p(187.4,15.9),to:p(188.2,12.6),left:-0.35},{from:p(184.5,-10.1),to:p(182.9,-12.6),left:-0.35},{from:p(-886.9,485.5),to:p(-884.8,498.1),left:-0.2},{from:p(-510.7,1142.3),to:p(-514.9,1143.1),left:-0.5},{from:p(92.9,638.4),to:p(89.5,618.3),left:0.2},{from:p(-609.9,182.3),to:p(-621.4,204.4),left:.5}],
   actors:[
     {id:'alverton-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ALVERTON_ZEBRA_PEDESTRIAN)},
     {id:'alverton-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ALVERTON_MINI_CAR)},

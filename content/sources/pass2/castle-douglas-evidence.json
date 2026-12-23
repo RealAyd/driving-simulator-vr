@@ -1,0 +1,162 @@
+{
+ "centre": "Castle Douglas",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.93145,
+  "lon": -3.936
+ },
+ "address_checked": "2026-12-23",
+ "address": "Carlingwark Cottage, Carlingwark Arc, Buchan Street, Castle Douglas DG7 1TH",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Carlingwark Cottage, Carlingwark Arc, Buchan Street, Castle Douglas DG7 1TH, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/castle-douglas (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/castle-douglas",
+   "published": "routes last updated 21 July 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Buchan Brig",
+    "King Street",
+    "Queen Street",
+    "Bridge of Dee Diversion",
+    "St Andrew Street",
+    "Threave Bridge",
+    "Whitepark Road",
+    "Alvingham Avenue"
+   ],
+   "note": "19 GPS traces of real tests. Roads used most: Buchan Brig 16, King Street 14, Queen Street 14, Bridge of Dee Diversion 7, St Andrew Street 6, Threave Bridge 6, Whitepark Road 6, Alvingham Avenue 5 (of 19). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Buchan Brig",
+   "kind": "road",
+   "map": {
+    "lat": 54.931826,
+    "lon": -3.935045
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 19 traces."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.935981,
+    "lon": -3.933131
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 19 traces."
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.936499,
+    "lon": -3.933129
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 19 traces."
+  },
+  {
+   "name": "St Andrew Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.937723,
+    "lon": -3.929251
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 19 traces."
+  },
+  {
+   "name": "Whitepark Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.933307,
+    "lon": -3.925426
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 19 traces."
+  },
+  {
+   "name": "Alvingham Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 54.941818,
+    "lon": -3.920788
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 19 traces."
+  },
+  {
+   "name": "King Street at St Andrew Street",
+   "kind": "junction",
+   "map": {
+    "lat": 54.93893,
+    "lon": -3.93218
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Queen Street at King Street",
+   "kind": "junction",
+   "map": {
+    "lat": 54.93646,
+    "lon": -3.93317
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "St Andrew Street at King Street",
+   "kind": "junction",
+   "map": {
+    "lat": 54.939,
+    "lon": -3.93193
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Bridge of Dee Diversion",
+  "Threave Bridge"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 19 traces."
+}

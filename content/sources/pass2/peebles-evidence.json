@@ -1,0 +1,149 @@
+{
+ "centre": "Peebles",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.65747,
+  "lon": -3.19414
+ },
+ "address_checked": "2026-12-23",
+ "address": "Tweeddale District Council, Rosetta Road, Peebles EH45 8DN",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Tweeddale District Council, Rosetta Road, Peebles EH45 8DN, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/peebles (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/peebles",
+   "published": "routes last updated 30 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Edinburgh Road",
+    "Rosetta Road",
+    "Innerleithen Road",
+    "Kingsmeadows Road",
+    "March Street",
+    "Tweed Bridge",
+    "Cardrona Way",
+    "Horsbrugh Ford"
+   ],
+   "note": "8 GPS traces of real tests. Roads used most: Edinburgh Road 8, Rosetta Road 8, Innerleithen Road 7, Kingsmeadows Road 7, March Street 7, Tweed Bridge 7, Cardrona Way 5, Horsbrugh Ford 5 (of 8). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Edinburgh Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.656082,
+    "lon": -3.189874
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Rosetta Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.656306,
+    "lon": -3.196984
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 8 traces."
+  },
+  {
+   "name": "Innerleithen Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.652295,
+    "lon": -3.186757
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 8 traces."
+  },
+  {
+   "name": "Kingsmeadows Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.649636,
+    "lon": -3.192555
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 8 traces."
+  },
+  {
+   "name": "March Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.655084,
+    "lon": -3.192283
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 8 traces."
+  },
+  {
+   "name": "Tweed Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 55.650892,
+    "lon": -3.192595
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 8 traces."
+  },
+  {
+   "name": "March Street at Edinburgh Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.65559,
+    "lon": -3.18945
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Edinburgh Road at Innerleithen Road, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.65179,
+    "lon": -3.18461
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Cardrona Way",
+  "Horsbrugh Ford"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 8 traces."
+}

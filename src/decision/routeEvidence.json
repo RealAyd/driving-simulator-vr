@@ -1875,14 +1875,14 @@
   ]
  },
  "monmouth-1": {
-  "share": 0.63,
+  "share": 0.54,
   "known": 5,
   "challenges": [
-   "monnow-crossing",
-   "blestium-roundabout",
+   "dixton-right",
+   "dixton-move-off",
+   "dixton-roundabout",
    "dixton-mini",
-   "dixton-mini-2",
-   "monk-left"
+   "monnow-crossing"
   ]
  },
  "cardigan-1": {
@@ -1930,6 +1930,62 @@
    "alverton-mini",
    "new-lights",
    "alexandra-roundabout"
+  ]
+ },
+ "peebles-1": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "edinburgh-right",
+   "innerleithen-roundabout"
+  ]
+ },
+ "malton-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "wheelgate-lights",
+   "town-street-old-malton-mini"
+  ]
+ },
+ "castle-douglas-1": {
+  "share": 0.52,
+  "known": 6,
+  "challenges": [
+   "st-andrew-right",
+   "king-right",
+   "king-pull-up",
+   "king-move-off",
+   "king-right-3",
+   "king-left"
+  ]
+ },
+ "whitby-1": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "helredale-crossing",
+   "spital-bridge-left",
+   "larpool-lights",
+   "abbots-lights"
+  ]
+ },
+ "fraserburgh-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "mid-lights",
+   "broad-lights"
+  ]
+ },
+ "alnwick-1": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "bondgate-without-zebra",
+   "bondgate-without-roundabout",
+   "bondgate-without-crossing",
+   "clayport-crossing"
   ]
  }
 }

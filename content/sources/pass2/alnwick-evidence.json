@@ -1,0 +1,198 @@
+{
+ "centre": "Alnwick",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.41181,
+  "lon": -1.70541
+ },
+ "address_checked": "2026-12-23",
+ "address": "Roxburgh House, Green Batt, Alnwick NE66 1JX",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Roxburgh House, Green Batt, Alnwick NE66 1JX, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/alnwick (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/alnwick",
+   "published": "routes last updated 31 October 2024",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Dispensary Street",
+    "Northumberland Street",
+    "The Peth",
+    "Bondgate Without",
+    "Clayport Street",
+    "Green Batt",
+    "Denwick Lane",
+    "Lagny Street"
+   ],
+   "note": "13 GPS traces of real tests. Roads used most: Dispensary Street 11, Northumberland Street 11, The Peth 11, Bondgate Without 10, Clayport Street 10, Green Batt 10, Denwick Lane 9, Lagny Street 9 (of 13). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Dispensary Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.412824,
+    "lon": -1.710537
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 13 traces."
+  },
+  {
+   "name": "Northumberland Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.415638,
+    "lon": -1.710653
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 13 traces."
+  },
+  {
+   "name": "The Peth",
+   "kind": "road",
+   "map": {
+    "lat": 55.415932,
+    "lon": -1.707885
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 13 traces."
+  },
+  {
+   "name": "Bondgate Without",
+   "kind": "road",
+   "map": {
+    "lat": 55.412394,
+    "lon": -1.703194
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 13 traces."
+  },
+  {
+   "name": "Clayport Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.412855,
+    "lon": -1.707906
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 13 traces."
+  },
+  {
+   "name": "Green Batt",
+   "kind": "road",
+   "map": {
+    "lat": 55.411587,
+    "lon": -1.705249
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 13 traces."
+  },
+  {
+   "name": "Denwick Lane",
+   "kind": "road",
+   "map": {
+    "lat": 55.411318,
+    "lon": -1.700723
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 13 traces."
+  },
+  {
+   "name": "Lagny Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.412671,
+    "lon": -1.709423
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 13 traces."
+  },
+  {
+   "name": "Bondgate Without, the zebra crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 55.40876,
+    "lon": -1.69449
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Alnmouth Road at Bondgate Without, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.40852,
+    "lon": -1.69384
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Bondgate Without, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 55.41234,
+    "lon": -1.70309
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Clayport Street, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 55.41274,
+    "lon": -1.70824
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 13 traces."
+}

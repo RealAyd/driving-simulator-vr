@@ -1,0 +1,162 @@
+{
+ "centre": "Whitby",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.4825,
+  "lon": -0.60814
+ },
+ "address_checked": "2026-12-23",
+ "address": "Unit F11, St Hilda's Business Centre, Green Lane, Whitby YO22 4ET",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Unit F11, St Hilda's Business Centre, Green Lane, Whitby YO22 4ET, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/whitby (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/whitby",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Green Lane",
+    "Upgang Lane",
+    "Larpool Lane",
+    "Stakesby Road",
+    "Eskdale Road",
+    "Love Lane",
+    "Spital Bridge",
+    "Castle Road"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Green Lane 15, Upgang Lane 15, Larpool Lane 14, Stakesby Road 14, Eskdale Road 13, Love Lane 13, Spital Bridge 13, Castle Road 12 (of 15). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.48209,
+    "lon": -0.60737
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Upgang Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.486429,
+    "lon": -0.62168
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Larpool Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.477401,
+    "lon": -0.610469
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Stakesby Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.486732,
+    "lon": -0.628334
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Eskdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.473083,
+    "lon": -0.607801
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Spital Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 54.481292,
+    "lon": -0.610402
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Green Lane at Spital Bridge",
+   "kind": "junction",
+   "map": {
+    "lat": 54.48154,
+    "lon": -0.61001
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Spital Bridge at Larpool Lane, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 54.47872,
+    "lon": -0.61028
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Larpool Lane at Abbots Road, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 54.47849,
+    "lon": -0.61037
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Love Lane",
+  "Castle Road"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 15 traces."
+}
