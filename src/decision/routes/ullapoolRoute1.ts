@@ -64,10 +64,10 @@ export const ULLAPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, turn left',
       where:'Riverside Terrace at Moss Road, left on to Old Moss Road',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(93.8,-93.5),
-      starts:[{actor:'moss-mini-car',at:p(93.8,-93.5),delay:0}],
+      instructAt:p(111.4,-114.0),
+      starts:[{actor:'moss-mini-car',at:p(111.4,-114.0),delay:0}],
       endAt:p(139.4,-212.5),
-      quiet:[{x:159,z:-175,radius:16},{x:138,z:-154,radius:14},{x:162,z:-174,radius:46}],
+      quiet:[{x:159,z:-175,radius:16},{x:138,z:-154,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(132.7,-145.9)},frame:{yaw:0,pitch:22},state:'On Riverside Terrace, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(149.2,-168.3)},when:{actor:'moss-mini-car',at:p(171.6,-155.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

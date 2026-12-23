@@ -364,7 +364,7 @@ export const KINGUSSIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(316.5,-298.1),
       starts:[{actor:'dunbarry-right-car',at:p(316.5,-298.1),delay:0}],
       endAt:p(290.6,-198.5),
-      quiet:[{x:334,z:-228,radius:18},{x:307,z:-209,radius:14},{x:314,z:-291,radius:42}],
+      quiet:[{x:334,z:-228,radius:18},{x:307,z:-209,radius:14},{x:420,z:-248,radius:26},{x:321,z:-339,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(326.5,-244.4)},frame:{yaw:0,pitch:22},state:'On Dunbarry Road, High Street ahead.'},
         line:{pause:{kind:'stop',at:p(333.8,-228.0)},when:{actor:'dunbarry-right-car',at:p(306.6,-209.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

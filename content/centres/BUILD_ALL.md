@@ -238,7 +238,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 230 | Dunoon | 0 | 0 | 183 | built: route 1 (`dunoon-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 79% on named roads, 35% on the roads most used by 5 traces |
 | 231 | Grantown-On-Spey | 0 | 0 | 180 | built: route 1 (`grantown-on-spey-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 85% on named roads, 49% on the roads most used by 9 traces |
 | 232 | Thurso | 0 | 0 | 167 | built: route 1 (`thurso-1`), all checks pass, 23 December; 99% on named roads, 78% on the roads most used by 7 traces |
-| 233 | Ballater | 0 | 0 | 166 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
+| 233 | Ballater | 0 | 0 | 166 | built: route 1 (`ballater-1`), all checks pass, 23 December; 97% on named roads, 51% on the roads most used by 15 traces |
 | 234 | Swindon LGV | 0 | 0 | 146 | |
 | 235 | Lochgilphead | 0 | 0 | 144 | quick pass, 23 December: open on gov.uk; evidence: 4 recorded traces and a published list of older routes; not built yet |
 | 236 | Kyle of Lochalsh | 0 | 0 | 142 | blocked, 23 December: the only loop in the town (Stoney Road, Station Road, Main Street, Church Road) is 1.6 km, too short for seven challenges 300 m apart; the traces (6, 8.6 to 20 miles) go out by Plockton or over the Skye bridge, over 14 km on mostly unnamed roads |

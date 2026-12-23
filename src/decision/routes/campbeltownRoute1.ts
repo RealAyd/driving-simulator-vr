@@ -407,14 +407,14 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Millknowe Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-369.6,-321.1),
-      starts:[{actor:'millknowe-pedestrian',at:p(-369.6,-321.1),delay:0}],
-      endAt:p(-316.2,-237.8),
-      quiet:[{x:-336,z:-269,radius:26},{x:-365,z:-314,radius:42}],
+      instructAt:p(-356.1,-300.1),
+      starts:[{actor:'millknowe-pedestrian',at:p(-356.1,-300.1),delay:0}],
+      endAt:p(-302.7,-216.7),
+      quiet:[{x:-323,z:-248,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-363.1,-311.0)},when:{actor:'millknowe-pedestrian',at:p(-334.8,-269.8)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-349.7,-290.0)},when:{actor:'millknowe-pedestrian',at:p(-321.2,-248.8)},frame:{yaw:0,pitch:28},
           state:'On Millknowe Road.'},
-        held:{pause:{kind:'stop',at:p(-344.8,-282.4)},when:{actor:'millknowe-pedestrian',at:p(-340.7,-266.0)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-331.3,-261.3)},when:{actor:'millknowe-pedestrian',at:p(-327.1,-245.0)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

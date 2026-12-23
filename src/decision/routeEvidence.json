@@ -2083,5 +2083,14 @@
    "old-street-left",
    "bridge-lights"
   ]
+ },
+ "ballater-1": {
+  "share": 0.97,
+  "known": 3,
+  "challenges": [
+   "victoria-right",
+   "craigview-right",
+   "bridge-right"
+  ]
  }
 }
