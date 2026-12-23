@@ -407,7 +407,7 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       id:'joel-zebra',
       title:'Zebra crossing',
       where:'Joel Street, the zebra crossing by Tolcarne Drive',
-      instruction:'After the zebra crossing, take the next road on the right, please.',
+      instruction:'Take the next road on the right, please.',
       instructAt:p(-495.6,-645.8),
       starts:[{actor:'zebra-pedestrian',at:p(-495.6,-645.8),delay:0}],
       endAt:p(-467.9,-726.3),
