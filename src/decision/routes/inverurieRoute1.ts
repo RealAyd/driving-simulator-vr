@@ -49,7 +49,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Inverurie: Blackhall Road and Harlaw Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-10.3,z:-64.9,headingDeg:135},
   through:pts([[38,-15],[134,174],[379,471],[535,684],[589,749],[633,879],[654,1001],[566,1005],[397,1001],[159,1092],[-177,1086],[-481,1034],[-559,1037],[-640,1065],[-640,1050],[-565,1029],[-481,1034],[-357,1049],[-323,1060],[-261,940],[-86,847],[45,851],[64,742],[112,605],[30,440],[10,234],[52,91],[9,-45]]),
-  shifts:[{from:p(2.3,34.9),to:p(1.4,37.6),left:-0.35},{from:p(584.8,746.6),to:p(597.2,750.0),left:-0.35},{from:p(102.1,145.6),to:p(101.9,143.7),left:-0.2},{from:p(36.4,-3.9),to:p(38.4,-8.3),left:-0.2},{from:p(261.7,1051.3),to:p(238.9,1061.5),left:0.5}],
+  shifts:[{from:p(2.3,34.9),to:p(1.4,37.6),left:-0.35},{from:p(584.8,746.6),to:p(597.2,750.0),left:-0.35},{from:p(36.4,-3.9),to:p(38.4,-8.3),left:-0.2},{from:p(98.4,140.2),to:p(87.3,128.7),left:0.35},{from:p(261.7,1051.3),to:p(238.9,1061.5),left:0.5}],
   actors:[
     {id:'harlaw-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HARLAW_LEFT_CAR)},
     {id:'harlaw-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HARLAW_ZEBRA_PEDESTRIAN)},
@@ -498,7 +498,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'allan-place-right-car',at:p(-21.6,392.4),delay:0}],
       endAt:p(-64.8,302.1),
       quietUntil:p(16.1,17.5),
-      quiet:[{x:-82,z:328,radius:14},{x:-104,z:297,radius:22},{x:-22,z:392,radius:16},{x:108,z:142,radius:65},{x:102,z:145,radius:30},{x:0,z:37,radius:30}],
+      quiet:[{x:-82,z:328,radius:14},{x:-104,z:297,radius:22},{x:-22,z:392,radius:16},{x:78,z:119,radius:42},{x:102,z:145,radius:30},{x:0,z:37,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-65.7,346.0)},frame:{yaw:0,pitch:20},state:'On North Street.'},
         centre:{pause:{kind:'stop',at:p(-81.9,328.3)},when:{actor:'allan-place-right-car',at:p(-103.5,297.1)},frame:{yaw:0,pitch:32},
