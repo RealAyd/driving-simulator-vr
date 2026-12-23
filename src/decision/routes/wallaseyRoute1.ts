@@ -49,7 +49,7 @@ export const WALLASEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Wallasey: King Street and Brighton Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-9.2,z:21.8,headingDeg:330},
   through:pts([[-16,10],[-6,-10],[-88,-196],[-183,-400],[-252,-520],[-390,-643],[-359,-753],[-280,-792],[-236,-778],[-201,-716],[-213,-669],[-177,-599],[-215,-532],[-210,-475],[-183,-400],[-64,-153],[146,215],[324,509],[369,677],[337,657],[236,669],[134,722],[60,722],[3,645],[-61,517],[34,371],[116,166],[34,24],[-6,-10],[-12,17]]),
-  shifts:[{from:p(-271.5,-783.0),to:p(-268.4,-782.3),left:-0.2},{from:p(-219.7,-689.9),to:p(-220.1,-687.5),left:-0.2},{from:p(325.2,632.4),to:p(323.3,631.9),left:-0.2},{from:p(171.5,266.5),to:p(172.7,264.4),left:-0.2},{from:p(-18.2,-1.3),to:p(-18.7,2.3),left:-0.2},{from:p(-118.6,-242.0),to:p(-131.4,-263.5),left:.5}],
+  shifts:[{from:p(-271.5,-783.0),to:p(-268.4,-782.3),left:-0.2},{from:p(-219.7,-689.9),to:p(-220.1,-687.5),left:-0.2},{from:p(325.2,632.4),to:p(323.3,631.9),left:-0.2},{from:p(171.5,266.5),to:p(172.7,264.4),left:-0.2},{from:p(-18.2,-1.3),to:p(-18.7,2.3),left:-0.2},{from:p(-118.6,-242.0),to:p(-131.4,-263.5),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'seabank-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SEABANK_LEFT_CAR)},
@@ -124,7 +124,7 @@ export const WALLASEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-107.1,-224.4),delay:0}],
       endAt:p(-148.3,-294.1),
       quietUntil:p(-225.8,-496.5),
-      quiet:[{x:-131,z:-263,radius:42},{x:-427,z:-703,radius:30},{x:-291,z:-804,radius:30},{x:-204,z:-750,radius:30},{x:-220,z:-688,radius:30},{x:-185,z:-549,radius:30},{x:-243,z:-515,radius:30}],
+      quiet:[{x:-131,z:-263,radius:42},{x:-205,z:-650,radius:115},{x:-427,z:-703,radius:30},{x:-291,z:-804,radius:30},{x:-204,z:-750,radius:30},{x:-220,z:-688,radius:30},{x:-185,z:-549,radius:30},{x:-243,z:-515,radius:30}],
       place:{
         check:{pause:{kind:'stop',at:p(-131.4,-263.5)},when:{actor:'cyclist',at:p(-119.7,-246.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
