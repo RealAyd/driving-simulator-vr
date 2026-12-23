@@ -7,7 +7,7 @@
  "name": "Islay Island",
  "scene": "islay-island-route-1",
  "title": "Bowmore: Main Street and Moss Road",
- "doc": "Islay, Bowmore, Main Street and Moss Road: seven challenges on a loop from the test centre: left on to Main Street, pulling up and moving off on Low Road, a pedestrian on Moss Road, right on to School Street, right into Hawthorn Lane across oncoming traffic, and right on to Main Street.",
+ "doc": "Islay, Bowmore, Main Street and Moss Road: eight challenges on a loop from the test centre: left on to Main Street, pulling up and moving off on Low Road, a pedestrian on Moss Road, left on to Flora Street, a pedestrian on School Street, right into Hawthorn Lane across oncoming traffic, and right on to Main Street.",
  "start": {
   "x": 137.3,
   "z": -84.3,
@@ -79,7 +79,7 @@
    "type": "emerge",
    "dir": "left",
    "id": "main-left",
-   "I": 30,
+   "I": 2,
    "at": 104,
    "from": "Jamieson Street",
    "to": "Main Street",
@@ -91,8 +91,8 @@
   {
    "type": "pullup",
    "id": "low-pull-up",
-   "I": 333,
-   "stop": 398,
+   "I": 303,
+   "stop": 363,
    "road": "Low Road"
   },
   {
@@ -106,27 +106,45 @@
   {
    "type": "ped",
    "id": "moss-pedestrian",
-   "at": 790,
+   "at": 732,
    "road": "Moss Road",
-   "I": 720,
+   "I": 667,
    "view": {
     "yaw": 0,
     "pitch": 28,
-    "shift": 2
+    "shift": 8
    }
   },
   {
    "type": "emerge",
-   "dir": "right",
-   "id": "school-right",
-   "I": 1135,
-   "at": 1186,
-   "from": "School Lane",
-   "to": "School Street",
+   "dir": "left",
+   "id": "flora-left",
+   "I": 968,
+   "at": 1037,
+   "from": "Moss Road",
+   "to": "Flora Street",
    "view": {
-    "yaw": -35,
+    "yaw": -60,
     "pitch": 40,
-    "shift": -2
+    "shift": 4
+   },
+   "quietMore": [
+    [
+     -150,
+     33,
+     28
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "school-pedestrian",
+   "at": 1335,
+   "road": "School Street",
+   "I": 1269,
+   "view": {
+    "yaw": 0,
+    "pitch": 28
    }
   },
   {
@@ -134,7 +152,7 @@
    "id": "hawthorn-right",
    "at": 1632,
    "road": "Shore Street",
-   "I": 1545,
+   "I": 1569,
    "to": "Hawthorn Lane"
   },
   {

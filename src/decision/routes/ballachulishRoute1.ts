@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {A82_RIGHT_CAR,B863_LEFT_CAR,B863_RETURN_LEFT_PEDESTRIAN,CYCLIST,LOANFERN_PEDESTRIAN,VILLAGE_LEFT_PEDESTRIAN} from './ballachulishRoute1Paths';
+import {A82_RIGHT_CAR,B863_LEFT_CAR,B863_RETURN_LEFT_PEDESTRIAN,CYCLIST,LOANFERN_PEDESTRIAN,LOAN_FERN_PEDESTRIAN,VILLAGE_LEFT_PEDESTRIAN} from './ballachulishRoute1Paths';
 
 /**
- * Ballachulish, Loan Fern and West Laroch: seven challenges from the test centre in Glencoe along the A82 and back: left on to the B863, left off the A82 with someone crossing the side road, a pedestrian on Loanfern, pulling up and moving off on West Laroch, right on to the A82, and left into the B863 with someone crossing it. Chosen from the map and the published evidence (content/packs/ballachulish/ROUTES.md). Scene ballachulish-route-1
+ * Ballachulish, Loan Fern and West Laroch: eight challenges from the test centre in Glencoe along the A82 and back: left on to the B863, left off the A82 with someone crossing the side road, pedestrians on Loanfern and Loan Fern, pulling up and moving off on West Laroch, right on to the A82, and left into the B863 with someone crossing it. Chosen from the map and the published evidence (content/packs/ballachulish/ROUTES.md). Scene ballachulish-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -50,9 +50,10 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'b863-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(B863_LEFT_CAR)},
     {id:'village-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(VILLAGE_LEFT_PEDESTRIAN)},
     {id:'loanfern-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(LOANFERN_PEDESTRIAN)},
+    {id:'loan-fern-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(LOAN_FERN_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'a82-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(A82_RIGHT_CAR)},
-    {id:'b863-return-left-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(B863_RETURN_LEFT_PEDESTRIAN)}
+    {id:'b863-return-left-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',path:pts(B863_RETURN_LEFT_PEDESTRIAN)}
   ],
   challenges:[
     {
@@ -231,6 +232,54 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       ]
     },
     {
+      id:'loan-fern-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'Loan Fern, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(-645.7,381.2),
+      starts:[{actor:'loan-fern-pedestrian',at:p(-645.7,381.2),delay:0}],
+      endAt:p(-697.9,468.3),
+      quiet:[{x:-669,z:447,radius:26}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-654.3,412.0)},when:{actor:'loan-fern-pedestrian',at:p(-667.5,447.8)},frame:{yaw:0,pitch:28},
+          state:'On Loan Fern.'},
+        held:{pause:{kind:'stop',at:p(-660.8,433.0)},when:{actor:'loan-fern-pedestrian',at:p(-673.3,443.8)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
+          ],
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
+        },
+        {
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
+          rules:[
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['go'],['mirror-interior','go']],
+          next:{go:'done'},
+          explain:'Go on: the pedestrian was across.'
+        }
+      ]
+    },
+    {
       id:'laroch-pull-up',
       turn:'left',
       title:'Pulling up on the left',
@@ -347,7 +396,7 @@ export const BALLACHULISH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-1141.7,149.8),
       starts:[{actor:'a82-right-car',at:p(-1141.7,149.8),delay:0}],
       endAt:p(-1075.7,89.0),
-      quiet:[{x:-1120,z:111,radius:18},{x:-1090,z:96,radius:14}],
+      quiet:[{x:-1120,z:111,radius:18},{x:-1090,z:96,radius:14},{x:-1192,z:150,radius:50}],
       place:{
         approach:{pause:{kind:'moving',at:p(-1113.2,127.8)},frame:{yaw:0,pitch:22},state:'On the village road, the A82 ahead.'},
         line:{pause:{kind:'stop',at:p(-1120.1,111.3)},when:{actor:'a82-right-car',at:p(-1090.1,96.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

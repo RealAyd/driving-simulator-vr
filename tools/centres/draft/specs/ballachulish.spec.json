@@ -7,7 +7,7 @@
  "name": "Ballachulish",
  "scene": "ballachulish-route-1",
  "title": "Ballachulish: Loan Fern and West Laroch",
- "doc": "Ballachulish, Loan Fern and West Laroch: seven challenges from the test centre in Glencoe along the A82 and back: left on to the B863, left off the A82 with someone crossing the side road, a pedestrian on Loanfern, pulling up and moving off on West Laroch, right on to the A82, and left into the B863 with someone crossing it.",
+ "doc": "Ballachulish, Loan Fern and West Laroch: eight challenges from the test centre in Glencoe along the A82 and back: left on to the B863, left off the A82 with someone crossing the side road, pedestrians on Loanfern and Loan Fern, pulling up and moving off on West Laroch, right on to the A82, and left into the B863 with someone crossing it.",
  "start": {
   "x": 1092,
   "z": -490,
@@ -126,6 +126,17 @@
    }
   },
   {
+   "type": "ped",
+   "id": "loan-fern-pedestrian",
+   "at": 2270,
+   "road": "Loan Fern",
+   "I": 2200,
+   "view": {
+    "yaw": 0,
+    "pitch": 28
+   }
+  },
+  {
    "type": "pullup",
    "id": "laroch-pull-up",
    "I": 2560,
@@ -152,7 +163,14 @@
     "yaw": -60,
     "pitch": 40,
     "shift": 4
-   }
+   },
+   "quietMore": [
+    [
+     -1192,
+     150,
+     50
+    ]
+   ]
   },
   {
    "type": "sideped",

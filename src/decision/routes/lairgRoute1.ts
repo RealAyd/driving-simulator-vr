@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,LAUNDRY_PEDESTRIAN,LAUNDRY_RIGHT_CAR,MAIN_RIGHT_CAR,MANSE_RIGHT_CAR,SAVAL_PEDESTRIAN} from './lairgRoute1Paths';
+import {CYCLIST,LAUNDRY_PEDESTRIAN,LAUNDRY_RIGHT_CAR,MAIN_RIGHT_CAR,MANSE_RIGHT_CAR,SAVAL_PEDESTRIAN,SAVEL_PEDESTRIAN} from './lairgRoute1Paths';
 
 /**
- * Lairg, Main Street and Saval Road: seven challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, a pedestrian on Saval Road, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street. Chosen from the map and the published evidence (content/packs/lairg/ROUTES.md). Scene lairg-route-1
+ * Lairg, Main Street and Saval Road: eight challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, two pedestrians on Saval Road, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street. Chosen from the map and the published evidence (content/packs/lairg/ROUTES.md). Scene lairg-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'manse-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-209.1,-36.9)},when:{actor:'manse-right-car',at:p(-240.6,-59.3)},frame:{yaw:-10,pitch:40,shift:-4},
+  'manse-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-209.1,-36.9)},when:{actor:'manse-right-car',at:p(-240.6,-59.3)},frame:{yaw:-10,pitch:40,shift:-2},
     state:'Waiting to turn right into Manse Road.'}},
   'laundry-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(493.2,-145.2)},frame:{yaw:-50,pitch:40,shift:4},
     state:'At the end of Culbuie Road, at the edge of Laundry Road.'}},
@@ -47,9 +47,10 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'manse-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MANSE_RIGHT_CAR)},
-    {id:'saval-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SAVAL_PEDESTRIAN)},
+    {id:'savel-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SAVEL_PEDESTRIAN)},
+    {id:'saval-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SAVAL_PEDESTRIAN)},
     {id:'laundry-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(LAUNDRY_RIGHT_CAR)},
-    {id:'laundry-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(LAUNDRY_PEDESTRIAN)},
+    {id:'laundry-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(LAUNDRY_PEDESTRIAN)},
     {id:'main-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MAIN_RIGHT_CAR)}
   ],
   challenges:[
@@ -170,6 +171,7 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-206.1,37.6),
       starts:[{actor:'manse-right-car',at:p(-206.1,37.6),delay:0}],
       endAt:p(-206.6,-73.1),
+      quietUntil:p(-158.7,-237.5),
       quiet:[{x:-209,z:-37,radius:14},{x:-241,z:-59,radius:22},{x:-206,z:38,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-201.1,-14.8)},frame:{yaw:0,pitch:20},state:'On the A836.'},
@@ -224,18 +226,67 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
+      id:'savel-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'Saval Road, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(-148.7,-237.9),
+      starts:[{actor:'savel-pedestrian',at:p(-148.7,-237.9),delay:0}],
+      endAt:p(-43.1,-233.1),
+      quiet:[{x:-79,z:-242,radius:26}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-116.9,-240.8)},when:{actor:'savel-pedestrian',at:p(-79.0,-243.3)},frame:{yaw:0,pitch:28},
+          state:'On Saval Road.'},
+        held:{pause:{kind:'stop',at:p(-94.9,-242.0)},when:{actor:'savel-pedestrian',at:p(-79.0,-236.3)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
+          ],
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
+        },
+        {
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
+          rules:[
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['go'],['mirror-interior','go']],
+          next:{go:'done'},
+          explain:'Go on: the pedestrian was across.'
+        }
+      ]
+    },
+    {
       id:'saval-pedestrian',
       title:'Pedestrian stepping out',
       where:'Saval Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(18.9,-195.1),
-      starts:[{actor:'saval-pedestrian',at:p(18.9,-195.1),delay:0}],
-      endAt:p(112.9,-152.4),
-      quiet:[{x:77,z:-157,radius:26}],
+      instructAt:p(162.9,-186.7),
+      starts:[{actor:'saval-pedestrian',at:p(162.9,-186.7),delay:0}],
+      endAt:p(194.9,-288.7),
+      quietUntil:p(380.4,-220.3),
+      quiet:[{x:186,z:-253,radius:26},{x:60,z:-180,radius:90},{x:195,z:-290,radius:60},{x:290,z:-255,radius:60},{x:384,z:-219,radius:60}],
       place:{
-        approach:{pause:{kind:'moving',at:p(45.7,-177.6)},when:{actor:'saval-pedestrian',at:p(78.3,-158.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(173.0,-217.1)},when:{actor:'saval-pedestrian',at:p(184.0,-253.5)},frame:{yaw:105,pitch:20},
           state:'On Saval Road.'},
-        held:{pause:{kind:'stop',at:p(63.9,-165.2)},when:{actor:'saval-pedestrian',at:p(74.5,-152.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(179.7,-238.0)},when:{actor:'saval-pedestrian',at:p(190.6,-251.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -280,7 +331,8 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(424.0,-209.7),
       starts:[{actor:'laundry-right-car',at:p(424.0,-209.7),delay:0}],
       endAt:p(494.4,-147.7),
-      quiet:[{x:509,z:-191,radius:18},{x:493,z:-145,radius:14}],
+      quietUntil:p(410.6,38.3),
+      quiet:[{x:509,z:-191,radius:18},{x:493,z:-145,radius:14},{x:500,z:-150,radius:60},{x:455,z:-40,radius:70},{x:400,z:45,radius:60},{x:345,z:125,radius:60},{x:250,z:190,radius:55}],
       place:{
         approach:{pause:{kind:'moving',at:p(491.1,-195.1)},frame:{yaw:0,pitch:22},state:'On Culbuie Road, Laundry Road ahead.'},
         line:{pause:{kind:'stop',at:p(508.6,-191.0)},when:{actor:'laundry-right-car',at:p(493.2,-145.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -343,7 +395,8 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(396.9,52.9),
       starts:[{actor:'laundry-pedestrian',at:p(396.9,52.9),delay:0}],
       endAt:p(341.2,142.0),
-      quiet:[{x:358,z:109,radius:26}],
+      quietUntil:p(188.7,234.3),
+      quiet:[{x:358,z:109,radius:26},{x:455,z:-40,radius:70},{x:400,z:45,radius:60},{x:345,z:125,radius:60},{x:250,z:190,radius:55}],
       place:{
         approach:{pause:{kind:'moving',at:p(374.9,76.1)},when:{actor:'laundry-pedestrian',at:p(359.8,110.1)},frame:{yaw:0,pitch:28},
           state:'On Laundry Road.'},

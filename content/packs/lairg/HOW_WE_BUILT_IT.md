@@ -23,5 +23,5 @@ node tools/scenes/build_scene.mjs lairg-route-1 "Lairg" 58.02620 -4.39800 850 la
 ## 4. Route, checks
 
 The route was generated from `tools/centres/draft/specs/lairg.spec.json` (`node tools/centres/draft/gen.mjs`).
-Saval Road is a single lane, so no road user is met on it.
+Saval Road and most of Laundry Road are a single lane, so no road user is met there and background traffic is kept off them: two cars cannot pass.
 Parked cars in the way of the car or a road user are taken out by `src/decision/kerbClear.json`. Checker and drive results: `ROUTES.md`.

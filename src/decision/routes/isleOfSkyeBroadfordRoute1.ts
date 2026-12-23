@@ -303,7 +303,8 @@ export const ISLE_OF_SKYE_BROADFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBe
       instructAt:p(-285.5,-102.4),
       starts:[{actor:'elgol-right-car',at:p(-285.5,-102.4),delay:0}],
       endAt:p(-239.2,-26.7),
-      quiet:[{x:-241,z:-65,radius:14},{x:-193,z:-32,radius:22},{x:-285,z:-102,radius:16}],
+      quietUntil:p(-336.6,16.6),
+      quiet:[{x:-241,z:-65,radius:14},{x:-193,z:-32,radius:22},{x:-285,z:-102,radius:16},{x:-240,z:-32,radius:50},{x:-310,z:-8,radius:50},{x:-328,z:-144,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(-260.2,-79.7)},frame:{yaw:0,pitch:20},state:'On the A87.'},
         centre:{pause:{kind:'stop',at:p(-241.1,-65.3)},when:{actor:'elgol-right-car',at:p(-193.1,-31.9)},frame:{yaw:0,pitch:32},

@@ -119,7 +119,25 @@
    "at": 262,
    "road": "High Street",
    "I": 190,
-   "to": "Castle Street"
+   "to": "Castle Street",
+   "quietUntilS": 555,
+   "quietMore": [
+    [
+     -590,
+     312,
+     45
+    ],
+    [
+     -528,
+     322,
+     40
+    ],
+    [
+     -516,
+     205,
+     60
+    ]
+   ]
   },
   {
    "type": "ped",
@@ -179,7 +197,15 @@
     "yaw": 0,
     "pitch": 28,
     "shift": 2
-   }
+   },
+   "quietUntilS": 3400,
+   "quietMore": [
+    [
+     -516,
+     215,
+     50
+    ]
+   ]
   },
   {
    "type": "emerge",

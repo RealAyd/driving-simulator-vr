@@ -65,7 +65,8 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-654.6,237.7),
       starts:[{actor:'castle-left-pedestrian',at:p(-654.6,237.7),delay:0}],
       endAt:p(-595.0,309.9),
-      quiet:[{x:-629,z:306,radius:20},{x:-639,z:307,radius:16}],
+      quietUntil:p(-515.2,155.3),
+      quiet:[{x:-629,z:306,radius:20},{x:-639,z:307,radius:16},{x:-590,z:312,radius:45},{x:-528,z:322,radius:40},{x:-516,z:205,radius:60}],
       place:{
         approach:{pause:{kind:'moving',at:p(-646.9,275.9)},frame:{yaw:0,pitch:22},state:'On High Street, Castle Street ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(-644.0,299.7)},when:{actor:'castle-left-pedestrian',at:p(-628.5,307.0)},frame:{yaw:10,pitch:30},
@@ -409,7 +410,8 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-214.2,-167.8),
       starts:[{actor:'battery-pedestrian',at:p(-214.2,-167.8),delay:0}],
       endAt:p(-280.3,-83.6),
-      quiet:[{x:-257,z:-113,radius:26}],
+      quietUntil:p(-519.8,289.7),
+      quiet:[{x:-257,z:-113,radius:26},{x:-516,z:215,radius:50}],
       place:{
         approach:{pause:{kind:'moving',at:p(-233.9,-142.6)},when:{actor:'battery-pedestrian',at:p(-256.1,-111.7)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Battery Place.'},

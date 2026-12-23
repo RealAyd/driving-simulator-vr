@@ -167,7 +167,8 @@
     "yaw": -60,
     "pitch": 40,
     "shift": 2
-   }
+   },
+   "quietPad": -4
   },
   {
    "type": "crossing",
@@ -212,7 +213,8 @@
     "yaw": -60,
     "pitch": 40,
     "shift": 2
-   }
+   },
+   "quietPad": -4
   },
   {
    "type": "roundabout",

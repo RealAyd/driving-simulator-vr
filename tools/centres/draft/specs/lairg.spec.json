@@ -7,7 +7,7 @@
  "name": "Lairg",
  "scene": "lairg-route-1",
  "title": "Lairg: Main Street and Saval Road",
- "doc": "Lairg, Main Street and Saval Road: seven challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, a pedestrian on Saval Road, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street.",
+ "doc": "Lairg, Main Street and Saval Road: eight challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, two pedestrians on Saval Road, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street.",
  "start": {
   "x": 190,
   "z": 335,
@@ -110,18 +110,58 @@
    "at": 711,
    "road": "the A836",
    "I": 624,
-   "to": "Manse Road"
+   "to": "Manse Road",
+   "view": {
+    "yaw": -10,
+    "pitch": 40,
+    "shift": -2
+   },
+   "quietUntilS": 930
   },
   {
    "type": "ped",
-   "id": "saval-pedestrian",
-   "at": 1190,
+   "id": "savel-pedestrian",
+   "at": 1010,
    "road": "Saval Road",
-   "I": 1120,
+   "I": 940,
    "view": {
     "yaw": 0,
     "pitch": 28
    }
+  },
+  {
+   "type": "ped",
+   "id": "saval-pedestrian",
+   "at": 1360,
+   "road": "Saval Road",
+   "I": 1290,
+   "view": {
+    "yaw": 105,
+    "pitch": 20
+   },
+   "quietUntilS": 1600,
+   "quietMore": [
+    [
+     60,
+     -180,
+     90
+    ],
+    [
+     195,
+     -290,
+     60
+    ],
+    [
+     290,
+     -255,
+     60
+    ],
+    [
+     384,
+     -219,
+     60
+    ]
+   ]
   },
   {
    "type": "emerge",
@@ -135,14 +175,65 @@
     "yaw": -50,
     "pitch": 40,
     "shift": 4
-   }
+   },
+   "quietUntilS": 1990,
+   "quietMore": [
+    [
+     500,
+     -150,
+     60
+    ],
+    [
+     455,
+     -40,
+     70
+    ],
+    [
+     400,
+     45,
+     60
+    ],
+    [
+     345,
+     125,
+     60
+    ],
+    [
+     250,
+     190,
+     55
+    ]
+   ]
   },
   {
    "type": "ped",
    "id": "laundry-pedestrian",
    "at": 2080,
    "road": "Laundry Road",
-   "I": 2010
+   "I": 2010,
+   "quietUntilS": 2320,
+   "quietMore": [
+    [
+     455,
+     -40,
+     70
+    ],
+    [
+     400,
+     45,
+     60
+    ],
+    [
+     345,
+     125,
+     60
+    ],
+    [
+     250,
+     190,
+     55
+    ]
+   ]
   },
   {
    "type": "emerge",

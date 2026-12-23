@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {ATHOLL_CROSSING_PEDESTRIAN,ATHOLL_RIGHT_CAR,CYCLIST,EAST_MOULIN_PEDESTRIAN,ST_COLM_MINI_CAR} from './pitlochryRoute1Paths';
+import {ATHOLL_CROSSING_PEDESTRIAN,ATHOLL_RIGHT_CAR,CYCLIST,DELTA_PEDESTRIAN,EAST_MOULIN_PEDESTRIAN,ST_COLM_MINI_CAR} from './pitlochryRoute1Paths';
 
 /**
- * Pitlochry, Atholl Road and West Moulin Road: seven challenges on a loop from the test centre: right at the West Moulin Road lights, pulling up and moving off, ahead at the St Colm Place mini-roundabout, a pedestrian on East Moulin Road, right on to Atholl Road, and the signal crossing just past the centre. Chosen from the map and the published evidence (content/packs/pitlochry/ROUTES.md). Scene pitlochry-route-1
+ * Pitlochry, Atholl Road and West Moulin Road: eight challenges on a loop from the test centre: right at the West Moulin Road lights, pulling up and moving off, ahead at the St Colm Place mini-roundabout, two pedestrians on East Moulin Road, right on to Atholl Road, and the signal crossing just past the centre. Chosen from the map and the published evidence (content/packs/pitlochry/ROUTES.md). Scene pitlochry-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -50,8 +50,9 @@ export const PITLOCHRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'st-colm-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ST_COLM_MINI_CAR)},
     {id:'east-moulin-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(EAST_MOULIN_PEDESTRIAN)},
+    {id:'delta-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(DELTA_PEDESTRIAN)},
     {id:'atholl-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ATHOLL_RIGHT_CAR)},
-    {id:'atholl-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ATHOLL_CROSSING_PEDESTRIAN)}
+    {id:'atholl-crossing-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(ATHOLL_CROSSING_PEDESTRIAN)}
   ],
   challenges:[
     {
@@ -299,6 +300,54 @@ export const PITLOCHRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         approach:{pause:{kind:'moving',at:p(318.6,-77.8)},when:{actor:'east-moulin-pedestrian',at:p(335.6,-43.7)},frame:{yaw:0,pitch:28,shift:2},
           state:'On East Moulin Road.'},
         held:{pause:{kind:'stop',at:p(327.8,-57.8)},when:{actor:'east-moulin-pedestrian',at:p(329.2,-40.9)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
+          ],
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
+        },
+        {
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
+          rules:[
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['go'],['mirror-interior','go']],
+          next:{go:'done'},
+          explain:'Go on: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'delta-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'East Moulin Road, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(380.8,324.5),
+      starts:[{actor:'delta-pedestrian',at:p(380.8,324.5),delay:0}],
+      endAt:p(349.8,425.1),
+      quiet:[{x:359,z:390,radius:26}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(375.6,355.7)},when:{actor:'delta-pedestrian',at:p(360.6,390.6)},frame:{yaw:0,pitch:28},
+          state:'On East Moulin Road.'},
+        held:{pause:{kind:'stop',at:p(367.0,375.9)},when:{actor:'delta-pedestrian',at:p(354.5,387.2)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[

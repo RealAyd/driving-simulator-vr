@@ -17,17 +17,18 @@ Round Lorn Drive to the B863, along the A82 to Ballachulish, left through the vi
 | 1 | Emerging left: Lorn Drive on to the B863 | A white car from the right | Mirrors, signal left; look right, give way; look right and left, go |
 | 2 | Left turn, someone crossing the side road: the A82 into the village road | A pedestrian crossing the end of the road | Mirrors, signal left; wait; look into the road, left mirror, go |
 | 3 | Pedestrian stepping out: Loanfern | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 4 | Pull up on West Laroch | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
-| 5 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
-| 6 | Emerging right: the village road on to the A82 | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 7 | Left turn, someone crossing the side road: the A82 into the B863 | A pedestrian crossing the end of the road | Mirrors, signal left; wait; look into the road, left mirror, go |
+| 4 | Pedestrian stepping out: Loan Fern | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 5 | Pull up on West Laroch | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
+| 6 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
+| 7 | Emerging right: the village road on to the A82 | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 8 | Left turn, someone crossing the side road: the A82 into the B863 | A pedestrian crossing the end of the road | Mirrors, signal left; wait; look into the road, left mirror, go |
 
-**The mix:** emerging left (1), left turns with someone crossing (2, 7), a pedestrian stepping out (3), the pull-up and move-off pair (4, 5) and emerging right (6). Seven challenges: no eighth fits 300 m from the others. Not here: lights, a roundabout, a mini-roundabout, a crossing and a right turn across traffic.
+**The mix:** emerging left (1), left turns with someone crossing (2, 8), pedestrians stepping out (3, 4), the pull-up and move-off pair (5, 6) and emerging right (7). Not here: lights, a roundabout, a mini-roundabout, a crossing and a right turn across traffic.
 
 ### Checker
 
-`node tools/centres/check_route.mjs ballachulish-1`: 5.3 km; **75%** on likely roads (A82 3377 m, West Laroch 585 m, Lorn Drive 369 m, Loan Fern 247 m, tertiary-23183239 243 m, Loanfern 226 m, tertiary-138787222 91 m, residential-27826183 57 m); 3 of 7 at known junctions
-(The A82 and the B863; The A82 and the village road). All rules met, with seven challenges as allowed where eight do not fit.
+`node tools/centres/check_route.mjs ballachulish-1`: 5.3 km; **75%** on likely roads (A82 3377 m, West Laroch 585 m, Lorn Drive 369 m, Loan Fern 247 m, tertiary-23183239 243 m, Loanfern 226 m, tertiary-138787222 91 m, residential-27826183 57 m); 3 of 8 at known junctions
+(The A82 and the B863; The A82 and the village road). All rules met.
 
 ### Drives
 

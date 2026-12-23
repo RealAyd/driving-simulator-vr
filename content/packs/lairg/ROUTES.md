@@ -20,16 +20,17 @@ West along Main Street, right on to the A836, right by Manse Road and Saval Road
 | 2 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 3 | Right turn across oncoming traffic: the A836 into Manse Road | A white car coming towards | Mirrors, signal right; wait; check the side road, turn |
 | 4 | Pedestrian stepping out: Saval Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 5 | Emerging right: Culbuie Road on to Laundry Road | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 6 | Pedestrian stepping out: Laundry Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 7 | Emerging right: Laundry Road on to Main Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 5 | Pedestrian stepping out: Saval Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 6 | Emerging right: Culbuie Road on to Laundry Road | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 7 | Pedestrian stepping out: Laundry Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 8 | Emerging right: Laundry Road on to Main Street | A blue car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
-**The mix:** the pull-up and move-off pair (1, 2), a right turn across traffic (3), pedestrians stepping out (4, 6) and emerging right (5, 7). Seven challenges: no eighth fits 300 m from the others. Not here: lights, a roundabout, a mini-roundabout and a crossing (none in the village).
+**The mix:** the pull-up and move-off pair (1, 2), a right turn across traffic (3), pedestrians stepping out (4, 5, 7) and emerging right (6, 8). Not here: lights, a roundabout, a mini-roundabout and a crossing (none in the village).
 
 ### Checker
 
-`node tools/centres/check_route.mjs lairg-1`: 2.5 km; **56%** on likely roads (Laundry Road 684 m, Main Street 512 m, Saval Road 433 m, Culbuie Road 335 m, A836 261 m, Manse Road 193 m, Savel Road 68 m, Glen Burn 9 m); 3 of 7 at known junctions
-(Main Street and Laundry Road; The A836 and Manse Road). All rules met, with seven challenges as allowed where eight do not fit.
+`node tools/centres/check_route.mjs lairg-1`: 2.5 km; **56%** on likely roads (Laundry Road 684 m, Main Street 512 m, Saval Road 433 m, Culbuie Road 335 m, A836 261 m, Manse Road 193 m, Savel Road 68 m, Glen Burn 9 m); 3 of 8 at known junctions
+(Main Street and Laundry Road; The A836 and Manse Road). All rules met.
 
 ### Drives
 

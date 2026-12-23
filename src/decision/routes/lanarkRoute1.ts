@@ -238,7 +238,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-509.2,-198.0),
       starts:[{actor:'ladyacre-roundabout-car',at:p(-509.2,-198.0),delay:0}],
       endAt:p(-650.6,-231.2),
-      quiet:[{x:-609,z:-239,radius:18},{x:-580,z:-215,radius:14}],
+      quiet:[{x:-609,z:-239,radius:10},{x:-580,z:-215,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-571.0,-212.2)},frame:{yaw:0,pitch:22},state:'On Hyndford Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-596.0,-224.3)},when:{actor:'ladyacre-roundabout-car',at:p(-602.0,-248.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -430,7 +430,7 @@ export const LANARK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-651.8,-332.7),
       starts:[{actor:'ladyacre-return-roundabout-car',at:p(-651.8,-332.7),delay:0}],
       endAt:p(-574.4,-216.4),
-      quiet:[{x:-609,z:-239,radius:18},{x:-635,z:-267,radius:14}],
+      quiet:[{x:-609,z:-239,radius:10},{x:-635,z:-267,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-638.4,-276.2)},frame:{yaw:0,pitch:22},state:'On Ladyacre Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-622.1,-254.6)},when:{actor:'ladyacre-return-roundabout-car',at:p(-630.2,-232.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

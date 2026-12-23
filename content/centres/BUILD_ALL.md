@@ -14,9 +14,9 @@ Each build session takes the next block of rows given to it and marks each row b
 | 6 | Plymouth | 0 | 1 | 9867 | built: route 1 (`plymouth-1`), all checks pass, 23 December; 61% on traced roads, 26 traces |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
 | 8 | Reading | 0 | 1 | 6877 | built: route 1 (`reading-1`), all checks pass, 23 December; in the next release |
-| 9 | Greenham | 0 | 1 | 3566 | |
+| 9 | Greenham | 0 | 1 | 3566 | blocked, 23 December: no car tests. gov.uk's centre finder lists it (RG19 6HX) for motorcycle modules 1 and 2, lorry and bus only |
 | 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | built: route 1 (`aberystwyth-park-avenue-1`), all checks pass, 23 December; 56% on traced roads, 18 traces |
-| 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | |
+| 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | blocked, 23 December: gov.uk's centre finder does not list it (nearest: Kingstanding); no recorded traces |
 | 12 | West Didsbury (Manchester) | 0 | 0 | 17196 | |
 | 13 | Pinner (London) | 0 | 0 | 14672 | |
 | 14 | Featherstone | 0 | 0 | 14070 | |
@@ -188,7 +188,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 180 | Ayr | 0 | 0 | 2015 | |
 | 181 | Skegness | 0 | 0 | 1895 | |
 | 182 | Haddington | 0 | 0 | 1890 | |
-| 183 | Lanark | 0 | 0 | 1845 | |
+| 183 | Lanark | 0 | 0 | 1845 | built: route 1 (`lanark-1`), all checks pass, 23 December; 81% on traced roads, 27 traces; the share depends on naming 2 km of the A73 Hyndford Road, from the centre's own address |
 | 184 | Dumbarton | 0 | 0 | 1812 | |
 | 185 | Newtown | 0 | 0 | 1740 | |
 | 186 | Barrow In Furness | 0 | 0 | 1735 | |
@@ -262,31 +262,31 @@ Each build session takes the next block of rows given to it and marks each row b
 | 254 | Isles of Scilly | 0 | 0 | 8 | |
 | 255 | Aberfeldy | 0 | 0 | 0 | |
 | 256 | Armagh | 0 | 0 | 0 | |
-| 257 | Ashford (London Middlesex) | 0 | 0 | 0 | |
-| 258 | Ballachulish | 0 | 0 | 0 | |
+| 257 | Ashford (London Middlesex) | 0 | 0 | 0 | built: route 1 (`ashford-london-middlesex-1`), all checks pass, 23 December; 84% on listed roads (published list only, no recorded traces) |
+| 258 | Ballachulish | 0 | 0 | 0 | built: route 1 (`ballachulish-1`), all checks pass, 23 December; 75% on listed roads (published list only, no recorded traces) |
 | 259 | Ballymena | 0 | 0 | 0 | |
 | 260 | Belfast | 0 | 0 | 0 | |
-| 261 | Birmingham (Cocks Moors Woods Leisure Centre) | 0 | 0 | 0 | |
-| 262 | Brodick (Isle of Arran) | 0 | 0 | 0 | |
+| 261 | Birmingham (Cocks Moors Woods Leisure Centre) | 0 | 0 | 0 | built: route 1 (`birmingham-cocks-moors-woods-1`), all checks pass, 23 December; 57% on traced roads, 15 traces |
+| 262 | Brodick (Isle of Arran) | 0 | 0 | 0 | built: route 1 (`brodick-isle-of-arran-1`), all checks pass, 23 December; 72% on listed roads (published list only, no recorded traces) |
 | 263 | Coleraine | 0 | 0 | 0 | |
 | 264 | Cookstown | 0 | 0 | 0 | |
 | 265 | Craigavon | 0 | 0 | 0 | |
 | 266 | Downpatrick | 0 | 0 | 0 | |
 | 267 | Enniskillen | 0 | 0 | 0 | |
 | 268 | Hydebank | 0 | 0 | 0 | |
-| 269 | Islay Island | 0 | 0 | 0 | |
-| 270 | Isle of Skye (Broadford) | 0 | 0 | 0 | |
-| 271 | Lairg | 0 | 0 | 0 | |
+| 269 | Islay Island | 0 | 0 | 0 | built: route 1 (`islay-island-1`), all checks pass, 23 December; 68% on listed roads (published list only, no recorded traces) |
+| 270 | Isle of Skye (Broadford) | 0 | 0 | 0 | built: route 1 (`isle-of-skye-broadford-1`), all checks pass, 23 December; 79% on listed roads (published list only, no recorded traces) |
+| 271 | Lairg | 0 | 0 | 0 | built: route 1 (`lairg-1`), all checks pass, 23 December; 56% on listed roads (published list only, no recorded traces) |
 | 272 | Larne | 0 | 0 | 0 | |
-| 273 | Leeds (Colton Mill) | 0 | 0 | 0 | |
+| 273 | Leeds (Colton Mill) | 0 | 0 | 0 | built: route 1 (`leeds-colton-mill-1`), all checks pass, 23 December; 96% on traced roads, 15 traces |
 | 274 | Lisburn | 0 | 0 | 0 | |
 | 275 | Londonderry (Altnagelvin) | 0 | 0 | 0 | |
 | 276 | Londonderry (Newbuildings) | 0 | 0 | 0 | |
 | 277 | Mallusk | 0 | 0 | 0 | |
-| 278 | Medway Ambely Road (Formally Gillingham LGV) | 0 | 0 | 0 | |
+| 278 | Medway Ambely Road (Formally Gillingham LGV) | 0 | 0 | 0 | built: route 1 (`medway-ambley-road-1`), all checks pass, 23 December; 87% on listed roads (published list only, no recorded traces) |
 | 279 | Newry | 0 | 0 | 0 | |
 | 280 | Newtownards | 0 | 0 | 0 | |
 | 281 | Omagh | 0 | 0 | 0 | |
-| 282 | Pitlochry | 0 | 0 | 0 | |
-| 283 | Rothesay | 0 | 0 | 0 | |
-| 284 | South Uist | 0 | 0 | 0 | |
+| 282 | Pitlochry | 0 | 0 | 0 | built: route 1 (`pitlochry-1`), all checks pass, 23 December; 59% on traced roads, 5 traces |
+| 283 | Rothesay | 0 | 0 | 0 | built: route 1 (`rothesay-1`), all checks pass, 23 December; 63% on traced roads, 17 traces |
+| 284 | South Uist | 0 | 0 | 0 | blocked, 23 December: gov.uk lists car tests (Tourist Office, Lochboisdale, HS8 5TH), but there is no loop to drive: one main road (A865), the nearest loop beyond Daliburgh about 2.5 km away, and no recorded traces |

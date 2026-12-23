@@ -1914,5 +1914,114 @@
    "hope-left",
    "marsland-lights"
   ]
+ },
+ "lanark-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "acorn-roundabout",
+   "ladyacre-roundabout",
+   "ladyacre-return-roundabout",
+   "acorn-return-roundabout"
+  ]
+ },
+ "birmingham-cocks-moors-woods-1": {
+  "share": 0.57,
+  "known": 3,
+  "challenges": [
+   "alcester-left",
+   "school-roundabout",
+   "maypole-roundabout"
+  ]
+ },
+ "leeds-colton-mill-1": {
+  "share": 0.96,
+  "known": 4,
+  "challenges": [
+   "stile-hill-roundabout",
+   "cracked-egg-lights",
+   "skyliner-roundabout",
+   "stile-hill-right"
+  ]
+ },
+ "medway-ambley-road-1": {
+  "share": 0.87,
+  "known": 5,
+  "challenges": [
+   "bailey-left",
+   "grosvenor-roundabout",
+   "will-adams-roundabout",
+   "sovereign-roundabout",
+   "campus-left"
+  ]
+ },
+ "ashford-london-middlesex-1": {
+  "share": 0.84,
+  "known": 3,
+  "challenges": [
+   "clockhouse-roundabout",
+   "stanwell-lights",
+   "fordbridge-mini"
+  ]
+ },
+ "pitlochry-1": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "moulin-lights",
+   "st-colm-mini",
+   "atholl-right"
+  ]
+ },
+ "rothesay-1": {
+  "share": 0.63,
+  "known": 2,
+  "challenges": [
+   "castle-left",
+   "leopold-right"
+  ]
+ },
+ "brodick-isle-of-arran-1": {
+  "share": 0.72,
+  "known": 2,
+  "challenges": [
+   "shore-left",
+   "alma-right"
+  ]
+ },
+ "islay-island-1": {
+  "share": 0.68,
+  "known": 2,
+  "challenges": [
+   "main-left",
+   "main-right"
+  ]
+ },
+ "isle-of-skye-broadford-1": {
+  "share": 0.79,
+  "known": 3,
+  "challenges": [
+   "main-right",
+   "elgol-right",
+   "centre-left"
+  ]
+ },
+ "lairg-1": {
+  "share": 0.56,
+  "known": 3,
+  "challenges": [
+   "main-pull-up",
+   "manse-right",
+   "main-right"
+  ]
+ },
+ "ballachulish-1": {
+  "share": 0.75,
+  "known": 3,
+  "challenges": [
+   "b863-left",
+   "a82-right",
+   "b863-return-left"
+  ]
  }
 }

@@ -18,16 +18,17 @@ Jamieson Street, left down Main Street, Low Road, right on to Moss Road, left on
 | 2 | Pull up on Low Road | A cyclist behind | Mirrors, place, signal; handbrake, neutral, cancel signal |
 | 3 | Move off | The cyclist coming past | Mirror and blind spot, wait; again, go |
 | 4 | Pedestrian stepping out: Moss Road | A pedestrian crossing | Interior mirror, slow and stop; go once across |
-| 5 | Emerging right: School Lane on to School Street | A grey car from the right | Mirrors, signal right; look right, give way; look right and left, go |
-| 6 | Right turn across oncoming traffic: Shore Street into Hawthorn Lane | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
-| 7 | Emerging right: High Street on to Main Street | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |
+| 5 | Emerging left: Moss Road on to Flora Street | A grey car from the right | Mirrors, signal left; look right, give way; look right and left, go |
+| 6 | Pedestrian stepping out: School Street | A pedestrian crossing | Interior mirror, slow and stop; go once across |
+| 7 | Right turn across oncoming traffic: Shore Street into Hawthorn Lane | A blue car coming towards | Mirrors, signal right; wait; check the side road, turn |
+| 8 | Emerging right: High Street on to Main Street | A red car from the right | Mirrors, signal right; look right, give way; look right and left, go |
 
-**The mix:** emerging left (1), the pull-up and move-off pair (2, 3), a pedestrian stepping out (4), emerging right (5, 7) and a right turn across traffic (6). Seven challenges: no eighth fits 300 m from the others. Not here: lights, a roundabout, a mini-roundabout and a crossing (none in Bowmore).
+**The mix:** emerging left (1, 5), the pull-up and move-off pair (2, 3), pedestrians stepping out (4, 6), a right turn across traffic (7) and emerging right (8). Not here: lights, a roundabout, a mini-roundabout and a crossing (none in Bowmore).
 
 ### Checker
 
-`node tools/centres/check_route.mjs islay-island-1`: 2.3 km; **68%** on likely roads (Low Road 348 m, Moss Road 345 m, High Street 268 m, Hawthorn Lane 225 m, School Street 220 m, Shore Street 218 m, Jamieson Street 187 m, Main Street 185 m); 3 of 7 at known junctions
-(Jamieson Street and Main Street; School Lane and School Street; High Street and Main Street). All rules met, with seven challenges as allowed where eight do not fit.
+`node tools/centres/check_route.mjs islay-island-1`: 2.3 km; **68%** on likely roads (Low Road 348 m, Moss Road 345 m, High Street 268 m, Hawthorn Lane 225 m, School Street 220 m, Shore Street 218 m, Jamieson Street 187 m, Main Street 185 m); 2 of 8 at known junctions
+(Jamieson Street and Main Street; High Street and Main Street). All rules met.
 
 ### Drives
 
