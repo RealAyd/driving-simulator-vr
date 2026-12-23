@@ -47,7 +47,7 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Irvine: Riverside Way and Long Drive: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:121.5,z:428.7,headingDeg:70},
   through:pts([[230,428],[280,345],[234,0],[150,-200],[-100,-330],[-262,-270],[-346,40],[-100,320],[100,370],[168,429],[128,428]]),
-  shifts:[{from:p(-322.7,-45.5),to:p(-333.7,-23.0),left:.25}],
+  shifts:[{from:p(-322.7,-45.5),to:p(-333.7,-23.0),left:.4}],
   actors:[
     {id:'century-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CENTURY_RIGHT_CAR)},
     {id:'greenwood-south-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GREENWOOD_SOUTH_CAR)},

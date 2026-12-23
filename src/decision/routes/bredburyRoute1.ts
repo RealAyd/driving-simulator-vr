@@ -458,7 +458,7 @@ export const BREDBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The junction, Stockport Road West ahead, where the red car comes from, Stockport Road West behind the car, where it
       // goes (past the reservation tip, where its way and the way west meet on one point), and Ashton Road; then Ashton
       // Road's single-carriageway stretch below the Interchange.
-      quiet:[{x:-160,z:410,radius:22},{x:-195,z:430,radius:30},{x:-130,z:395,radius:26},{x:-97,z:382,radius:14},{x:-172,z:375,radius:20},
+      quiet:[{x:-8,z:356,radius:26},{x:-160,z:410,radius:22},{x:-195,z:430,radius:30},{x:-130,z:395,radius:26},{x:-97,z:382,radius:14},{x:-172,z:375,radius:20},
         {x:-180,z:5,radius:25},{x:-179,z:-35,radius:25},{x:-186,z:-80,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(-103.6,385)},frame:{yaw:0,pitch:20},state:'Approaching the Ashton Road lights on green.'},
