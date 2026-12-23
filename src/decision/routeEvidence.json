@@ -1818,5 +1818,228 @@
    "cranley-pedestrian",
    "peachman-north-pedestrian"
   ]
+ },
+ "banbury-1": {
+  "share": 0.8,
+  "known": 5,
+  "challenges": [
+   "broughton-pedestrian",
+   "broughton-roundabout",
+   "fairway-roundabout",
+   "deacon-move-off",
+   "woodgreen-roundabout"
+  ]
+ },
+ "barnet-london-1": {
+  "share": 1.0,
+  "known": 5,
+  "challenges": [
+   "station-road-lights",
+   "potters-lane-right",
+   "meadway-lights",
+   "underhill-crossing",
+   "raydean-right"
+  ]
+ },
+ "birmingham-kings-heath-1": {
+  "share": 0.59,
+  "known": 3,
+  "challenges": [
+   "hawkhurst-left",
+   "ars-crossing",
+   "maypole-roundabout"
+  ]
+ },
+ "birmingham-shirley-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "stratford-roundabout",
+   "longmore-lights",
+   "union-roundabout"
+  ]
+ },
+ "blackburn-with-darwen-1": {
+  "share": 0.76,
+  "known": 2,
+  "challenges": [
+   "blackburn-road-lights",
+   "earcroft-pull-up"
+  ]
+ },
+ "bolton-manchester-1": {
+  "share": 0.62,
+  "known": 3,
+  "challenges": [
+   "weston-pedestrian",
+   "manchester-left",
+   "grecian-pedestrian"
+  ]
+ },
+ "bromley-london-1": {
+  "share": 0.6,
+  "known": 2,
+  "challenges": [
+   "burnt-ash-pedestrian",
+   "burnt-ash-north-pedestrian"
+  ]
+ },
+ "burgess-hill-1": {
+  "share": 0.58,
+  "known": 2,
+  "challenges": [
+   "jane-murray-pedestrian",
+   "york-pedestrian"
+  ]
+ },
+ "bury-manchester-1": {
+  "share": 0.78,
+  "known": 4,
+  "challenges": [
+   "smith-emerge",
+   "bell-lane-lights",
+   "parsonage-mini",
+   "kenyon-emerge"
+  ]
+ },
+ "bury-st-edmunds-1": {
+  "share": 0.86,
+  "known": 5,
+  "challenges": [
+   "tayfen-mini",
+   "station-hill-right",
+   "parkway-move-off",
+   "kings-roundabout",
+   "risbygate-roundabout"
+  ]
+ },
+ "cambridge-brookmount-court-1": {
+  "share": 0.54,
+  "known": 1,
+  "challenges": [
+   "leave-test-centre"
+  ]
+ },
+ "cheetham-hill-manchester-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "cheetham-hill-lights",
+   "waterloo-pedestrian"
+  ]
+ },
+ "chingford-london-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "kings-road-lights",
+   "station-pedestrian"
+  ]
+ },
+ "featherstone-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "legs-roundabout",
+   "kittens-left"
+  ]
+ },
+ "horsforth-1": {
+  "share": 0.52,
+  "known": 2,
+  "challenges": [
+   "horsforth-roundabout",
+   "low-lane-left"
+  ]
+ },
+ "ipswich-1": {
+  "share": 0.57,
+  "known": 2,
+  "challenges": [
+   "central-pedestrian",
+   "central-west-pedestrian"
+  ]
+ },
+ "lichfield-1": {
+  "share": 0.76,
+  "known": 3,
+  "challenges": [
+   "walsall-right",
+   "swan-road-roundabout",
+   "walsall-road-right"
+  ]
+ },
+ "luton-1": {
+  "share": 0.82,
+  "known": 5,
+  "challenges": [
+   "stuart-place-emerge",
+   "dumfries-emerge",
+   "castle-lights",
+   "castle-roundabout",
+   "adelaide-right"
+  ]
+ },
+ "middlesbrough-1": {
+  "share": 0.89,
+  "known": 3,
+  "challenges": [
+   "sotherby-left",
+   "cargo-fleet-lights",
+   "sotherby-east-pedestrian"
+  ]
+ },
+ "peterborough-1": {
+  "share": 0.73,
+  "known": 3,
+  "challenges": [
+   "fengate-pedestrian",
+   "newark-pedestrian",
+   "fengate-lights"
+  ]
+ },
+ "portsmouth-1": {
+  "share": 0.85,
+  "known": 2,
+  "challenges": [
+   "compass-road-lights",
+   "western-road-lights"
+  ]
+ },
+ "rochdale-manchester-1": {
+  "share": 0.89,
+  "known": 4,
+  "challenges": [
+   "kingsway-lights",
+   "milnrow-lights",
+   "channing-left",
+   "vavasour-mini"
+  ]
+ },
+ "warwick-wedgenock-house-1": {
+  "share": 0.75,
+  "known": 2,
+  "challenges": [
+   "cape-pedestrian",
+   "wedgnock-lights"
+  ]
+ },
+ "wednesbury-1": {
+  "share": 0.71,
+  "known": 3,
+  "challenges": [
+   "knowles-emerge",
+   "crankhall-right",
+   "wood-green-lights"
+  ]
+ },
+ "worcester-1": {
+  "share": 0.53,
+  "known": 2,
+  "challenges": [
+   "berkeley-crossing",
+   "brindley-pedestrian"
+  ]
  }
 }
