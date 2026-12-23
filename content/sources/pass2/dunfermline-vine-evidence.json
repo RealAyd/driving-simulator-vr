@@ -1,0 +1,548 @@
+{
+ "centre": "Dunfermline (Vine)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.07588,
+  "lon": -3.4264
+ },
+ "address_checked": "2026-12-22",
+ "address": "Dunfermline (Vine) Driving Test Centre, Vine Conference Centre, 131 Garvock Hill, Dunfermline KY11 4JU",
+ "address_note": "gov.uk's Find a driving test centre gives this address (read 2026-12-22); DVSA's position (4,422 tests) is on Garvock Hill, and all 23 of routepov.com's traces start and finish there. The free route sheets on drivingtesttips.biz start from an older site (Pitreavie Way, in the south of the town).",
+ "searches": [
+  "gov.uk Find a driving test centre (KY11 4JU, 2026-12-22)",
+  "routepov.com/centres/dunfermline (2026-12-22)",
+  "drivingtesttips.biz dunfermline route sheets (2026-12-22)",
+  "YouTube \"Dunfermline (Vine) driving test route\" (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "name": "YouTube: White and Red Driving School, Your Pass Driving",
+   "why": "first-hand drives from this centre, but the titles and descriptions name only roundabouts further out (Sinclair Gardens, Halbeath, Crossgates)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/dunfermline",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Garvock Bank",
+    "Garvock Hill",
+    "Halbeath Road",
+    "Halbeath Drive",
+    "Linburn Road",
+    "Queensferry Road",
+    "Appin Crescent",
+    "Bothwell Gardens Roundabout"
+   ],
+   "note": "23 GPS traces of real tests. Roads used most: Garvock Bank 23, Garvock Hill 21, Halbeath Road 20, Halbeath Drive 19, Linburn Road 15, Queensferry Road 13, Appin Crescent 12, Bothwell Gardens Roundabout 12 (of 23). Only the page's own road counts are used: its route pages are closed to automated reading and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (free route sheets; intensivelessons.co.uk repeats them, counted once)",
+   "url": "https://www.drivingtesttips.biz/dunfermline-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Pitreavie Way",
+    "Queensferry Road",
+    "Primrose Lane",
+    "Anderson Lane",
+    "Primrose Avenue",
+    "Forker Avenue",
+    "Camdean Crescent",
+    "Park Road West",
+    "Kings Road",
+    "Admiralty Road",
+    "Crossroads Place",
+    "Parkside Street",
+    "Harley Street",
+    "Middlebank Street",
+    "Burnside Place",
+    "Park Road",
+    "Pitreavie Drive",
+    "Grange Road",
+    "Moodie Street",
+    "St Margaret’s Street",
+    "Abbot Street",
+    "Bridge Street",
+    "Chalmers Street",
+    "Glen Bridge",
+    "Carnegie Drive",
+    "Appin Crescent",
+    "Garvock Hill",
+    "Garvock Bank",
+    "Woodmill Road",
+    "Linburn Road",
+    "Masterton Road",
+    "Carnegie Avenue",
+    "Hospital Hill",
+    "Bothwell Street",
+    "Nethertown Broad Street",
+    "St Margarets Street",
+    "Townhill Road",
+    "Albany Street",
+    "Scotland Drive",
+    "Morrison Drive",
+    "Broom Grove",
+    "Pitcorthie Drive",
+    "Laburnum Road",
+    "Aberdour Road",
+    "Blacklaw Road",
+    "Beveridge Street",
+    "St Andrew’s Street",
+    "St Leonards",
+    "Woodmill Street",
+    "St Andrews Street",
+    "Priory Lane",
+    "New Road",
+    "St Margarets Drive",
+    "Elgin Street",
+    "Queensferry Road (Rosyth)",
+    "Wemyss Street",
+    "Woodside Avenue",
+    "Shields Road",
+    "McBeth Road",
+    "Gelatly Road",
+    "Whitelaw Road",
+    "Wedderburn Street",
+    "Wedderburn Crescent",
+    "A921 Admiralty Road",
+    "Chapel Place",
+    "Boreland Road",
+    "Niven Road",
+    "Burleigh Crescent",
+    "Stephens Drive",
+    "Church Street",
+    "High Street",
+    "Hope Street",
+    "King’s Road",
+    "A985 Kincardine Bridge Road",
+    "Dunfermline Road",
+    "Brucehaven Crescent",
+    "Halbeath Drive",
+    "Whitefield Road",
+    "Limeklins Road",
+    "Netherton Broad Street",
+    "St. Leonards Street",
+    "Grange Drive",
+    "Halbeath Road",
+    "Thimblehall Drive",
+    "Garvock Terrace",
+    "Viewfield Terrace",
+    "West Drive",
+    "Park Avenue",
+    "New Row"
+   ],
+   "note": "10 free route sheets, from the older Pitreavie Way site: evidence for roads further out only, never for how a test leaves or returns."
+  }
+ ],
+ "places": [
+  {
+   "name": "Appin Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 56.074069,
+    "lon": -3.444937
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 12 of 23 recorded traces."
+  },
+  {
+   "name": "Garvock Bank",
+   "kind": "road",
+   "map": {
+    "lat": 56.075662,
+    "lon": -3.423665
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 23 recorded traces."
+  },
+  {
+   "name": "Garvock Hill",
+   "kind": "road",
+   "map": {
+    "lat": 56.075494,
+    "lon": -3.425813
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 23 recorded traces."
+  },
+  {
+   "name": "Halbeath Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.076437,
+    "lon": -3.422575
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 19 of 23 recorded traces."
+  },
+  {
+   "name": "Halbeath Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.077942,
+    "lon": -3.426084
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 20 of 23 recorded traces."
+  },
+  {
+   "name": "Linburn Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.076663,
+    "lon": -3.41897
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 15 of 23 recorded traces."
+  },
+  {
+   "name": "Beveridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.067122,
+    "lon": -3.437147
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Blacklaw Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.068727,
+    "lon": -3.440078
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hospital Hill",
+   "kind": "road",
+   "map": {
+    "lat": 56.06298,
+    "lon": -3.448915
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Scotland Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.073206,
+    "lon": -3.430407
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shields Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.070375,
+    "lon": -3.427232
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Andrews Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.064057,
+    "lon": -3.442955
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "St Leonard's Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.064049,
+    "lon": -3.450801
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thimblehall Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.075826,
+    "lon": -3.428238
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Townhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.081311,
+    "lon": -3.447585
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wedderburn Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 56.063358,
+    "lon": -3.432684
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wedderburn Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.063862,
+    "lon": -3.431605
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Whitefield Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.07886,
+    "lon": -3.422421
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Whitelaw Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.065938,
+    "lon": -3.428387
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woodmill Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.070991,
+    "lon": -3.426798
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Garvock Hill at Scotland Drive mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 56.075161,
+    "lon": -3.429587
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Garvock Hill, on 21 of 23 traces."
+  },
+  {
+   "name": "Garvock Hill at Old Kirk Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 56.074137,
+    "lon": -3.433965
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Garvock Hill, on 21 of 23 traces."
+  },
+  {
+   "name": "Appin Crescent at Garvock Hill mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 56.073958,
+    "lon": -3.445216
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Appin Crescent (12 of 23 traces) meets Garvock Hill (21)."
+  },
+  {
+   "name": "Halbeath Road at Halbeath Drive lights",
+   "kind": "lights",
+   "map": {
+    "lat": 56.078126,
+    "lon": -3.42273
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Halbeath Drive at Garvock Bank",
+   "kind": "junction",
+   "map": {
+    "lat": 56.075655,
+    "lon": -3.421088
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Halbeath Drive (19 of 23 traces) meets Garvock Bank (23)."
+  },
+  {
+   "name": "Halbeath Road signal crossing by Scobie Place",
+   "kind": "crossing",
+   "map": {
+    "lat": 56.076793,
+    "lon": -3.43506
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Halbeath Road, on 20 of 23 traces."
+  }
+ ],
+ "unmatched": [
+  "Queensferry Road",
+  "Bothwell Gardens Roundabout",
+  "Pitreavie Way",
+  "Primrose Lane",
+  "Anderson Lane",
+  "Primrose Avenue",
+  "Forker Avenue",
+  "Camdean Crescent",
+  "Park Road West",
+  "Kings Road",
+  "Admiralty Road",
+  "Crossroads Place",
+  "Parkside Street",
+  "Harley Street",
+  "Middlebank Street",
+  "Burnside Place",
+  "Park Road",
+  "Pitreavie Drive",
+  "Grange Road",
+  "Moodie Street",
+  "St Margaret’s Street",
+  "Abbot Street",
+  "Bridge Street",
+  "Chalmers Street",
+  "Glen Bridge",
+  "Carnegie Drive",
+  "Masterton Road",
+  "Carnegie Avenue",
+  "Bothwell Street",
+  "Nethertown Broad Street",
+  "Albany Street",
+  "Morrison Drive",
+  "Broom Grove",
+  "Pitcorthie Drive",
+  "Laburnum Road",
+  "Aberdour Road",
+  "St Leonards",
+  "Woodmill Street",
+  "Priory Lane",
+  "New Road",
+  "St Margarets Drive",
+  "Elgin Street",
+  "Queensferry Road (Rosyth)",
+  "Wemyss Street",
+  "Woodside Avenue",
+  "McBeth Road",
+  "Gelatly Road",
+  "A921 Admiralty Road",
+  "Chapel Place",
+  "Boreland Road",
+  "Niven Road",
+  "Burleigh Crescent",
+  "Stephens Drive",
+  "Church Street",
+  "High Street",
+  "Hope Street",
+  "A985 Kincardine Bridge Road",
+  "Dunfermline Road",
+  "Brucehaven Crescent",
+  "Limeklins Road",
+  "Netherton Broad Street",
+  "Grange Drive",
+  "Viewfield Terrace",
+  "West Drive",
+  "Park Avenue",
+  "New Row"
+ ],
+ "summary": "4 confirmed and 16 likely roads within 1.5 km of the centre, and 6 junctions on them."
+}

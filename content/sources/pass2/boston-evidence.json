@@ -1,0 +1,1063 @@
+{
+ "centre": "Boston",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.97031,
+  "lon": -0.03023
+ },
+ "address_checked": "2026-12-22",
+ "address": "Boston Driving Test Centre, Redstone Industrial Estate, Unit 2, Plot 3, Boston PE21 8AL",
+ "address_note": "gov.uk's Find a driving test centre gives this address (read 2026-12-22); DVSA's position (4,521 tests) is on Redstone Road, and all 19 of routepov.com's traces and every free route sheet start and finish there.",
+ "searches": [
+  "gov.uk Find a driving test centre (PE21 8AL, 2026-12-22)",
+  "routepov.com/centres/boston (2026-12-22)",
+  "drivingtesttips.biz boston route sheets (2026-12-22)",
+  "YouTube \"Boston driving test route\" (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/boston",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "London Road",
+    "Redstone Road",
+    "Spalding Road",
+    "Sleaford Road",
+    "Swineshead Road",
+    "West End Road",
+    "Chain Bridge Road",
+    "John Adams Way"
+   ],
+   "note": "19 GPS traces of real tests. Roads used most: London Road 19, Redstone Road 19, Spalding Road 19, Sleaford Road 18, Swineshead Road 16, West End Road 16, Chain Bridge Road 13, John Adams Way 13 (of 19). Only the page's own road counts are used: its route pages are closed to automated reading and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (free route sheets; intensivelessons.co.uk repeats them, counted once)",
+   "url": "https://www.drivingtesttips.biz/boston-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Spalding Road",
+    "Saundergate Lane",
+    "London Road",
+    "Tytton Lane West",
+    "Dellfield Road",
+    "West End Road",
+    "Chain Bridge",
+    "Sleaford Road",
+    "Rosebury Avenue",
+    "Brothertoft Road",
+    "Granville Street",
+    "Carlton Road",
+    "West Street",
+    "Emery Lane",
+    "High Street",
+    "Market Place",
+    "South Street",
+    "South Square",
+    "Haven Bridge Road",
+    "Redstone Road",
+    "Marsh Lane",
+    "Wyberton Low Road",
+    "Tytton Lane East",
+    "Middlegate Lane East",
+    "Lenton Avenue",
+    "Middleton Lane East",
+    "Horseshoe Lane",
+    "Station Road",
+    "Kings Road",
+    "Edinburgh Drive",
+    "Princes Road",
+    "John Adams Way",
+    "York Street",
+    "Rowley Road",
+    "Manor Gardens",
+    "Haven Bridge",
+    "Deldale Road",
+    "Tytton Close",
+    "Liquorpond Street",
+    "Fydell Crescent",
+    "Market Square",
+    "Skirbeck Road",
+    "Vauxhall Bridge",
+    "Fishtoft Road",
+    "Woad Farm Road",
+    "Valentine Road",
+    "Wellington Road",
+    "White House Lane",
+    "Church Green Road",
+    "Eastwood Road",
+    "Lindis Road",
+    "Margaret Drive",
+    "Ashlawn Drive",
+    "Tollfield Road",
+    "Spilsby Road",
+    "Bargate Bridge",
+    "Vauxhall Road",
+    "Church Road",
+    "Forbes Road",
+    "Frieston Road",
+    "Lindus Road",
+    "Rochford Tower Road",
+    "Wainfleet Road",
+    "Sibsey Road",
+    "Pilleys Lane",
+    "Horncastle Road",
+    "Norfolk Street",
+    "Tawney Street",
+    "Hartley Street",
+    "Horncastle Street",
+    "Toot Lane",
+    "Kenleigh Drive",
+    "Churchill Drive",
+    "Rochford Tower Lane",
+    "Botolph Street",
+    "Penn Street",
+    "Tower Road",
+    "Elizabeth Road",
+    "Leverett Road",
+    "Winslow Road",
+    "Eastern Road",
+    "Priory Road",
+    "Wide Bargate",
+    "Hospital Lane",
+    "Linden Way",
+    "Allington Gardens",
+    "Winston Gardens",
+    "Horncastle Lane",
+    "Robin Hoods Walk",
+    "Marian Road",
+    "Robins Hoods Walk",
+    "Fydell Street",
+    "South Parade",
+    "Chester Way",
+    "Glen Drive",
+    "Bain Road",
+    "Welland Road",
+    "Chain Bridge Road",
+    "Swinshead Road A52",
+    "Fen Road",
+    "Ralphs Lane",
+    "Main Ridge Road",
+    "Dudley Road",
+    "Freiston Road",
+    "Frampton Lane",
+    "Swineshead Road A52",
+    "Linley Drive",
+    "Queens Street",
+    "Bridge Street",
+    "Camelot Gardens",
+    "Kings Way"
+   ],
+   "note": "13 free route sheets from this site (Redstone Estate)."
+  },
+  {
+   "id": "s3",
+   "kind": "instructor-page",
+   "author": "Bodyguards Driving (instructor, blog of drives on the Boston routes)",
+   "url": "https://www.bodyguardsdriving.co.uk/section783077_390508.html",
+   "published": "2025-06-20",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Redstone Road",
+    "Spalding Road",
+    "John Adams Way",
+    "Botolph Street",
+    "Pen Street",
+    "Wide Bargate",
+    "Spilsby Road",
+    "Tollfield Road",
+    "Ashlawn Drive",
+    "Margaret Drive",
+    "Tower Road",
+    "Lindis Road",
+    "Woodthorpe Avenue",
+    "Kingsway",
+    "Fishtoft Road",
+    "Skirbeck Road",
+    "South End",
+    "Saundergate Lane",
+    "London Road"
+   ]
+  }
+ ],
+ "places": [
+  {
+   "name": "Chain Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.969716,
+    "lon": -0.047486
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 13 of 19 recorded traces."
+  },
+  {
+   "name": "John Adams Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.974139,
+    "lon": -0.026611
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "On 13 of 19 recorded traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.969607,
+    "lon": -0.026358
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "On 19 of 19 recorded traces."
+  },
+  {
+   "name": "Redstone Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.969321,
+    "lon": -0.031431
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "On 19 of 19 recorded traces."
+  },
+  {
+   "name": "Sleaford Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.97658,
+    "lon": -0.031494
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 18 of 19 recorded traces."
+  },
+  {
+   "name": "Spalding Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.96986,
+    "lon": -0.028877
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "On 19 of 19 recorded traces."
+  },
+  {
+   "name": "West End Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.962341,
+    "lon": -0.052616
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 16 of 19 recorded traces."
+  },
+  {
+   "name": "Ashlawn Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.982582,
+    "lon": -0.010991
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Bain Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.972617,
+    "lon": -0.050329
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Botolph Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.979031,
+    "lon": -0.018865
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.976402,
+    "lon": -0.024917
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Brothertoft Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.979259,
+    "lon": -0.040124
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carlton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.97822,
+    "lon": -0.035023
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chester Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.973281,
+    "lon": -0.04904
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.97209,
+    "lon": -0.011467
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Deldale Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.957421,
+    "lon": -0.043576
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Elizabeth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.979269,
+    "lon": -0.00923
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fishtoft Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.970139,
+    "lon": -0.011094
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Freiston Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.979444,
+    "lon": -0.014852
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fydell Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 52.975128,
+    "lon": -0.02696
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fydell Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.981217,
+    "lon": -0.03107
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Glen Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.973416,
+    "lon": -0.051947
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Granville Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.980702,
+    "lon": -0.038349
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hartley Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.982944,
+    "lon": -0.021853
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Haven Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 52.974608,
+    "lon": -0.023968
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.972582,
+    "lon": -0.024811
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Horncastle Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.981957,
+    "lon": -0.019007
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Kingsway",
+   "kind": "road",
+   "map": {
+    "lat": 52.969957,
+    "lon": -0.009069
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Leverett Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.975624,
+    "lon": -0.00801
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Linley Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.966087,
+    "lon": -0.030816
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Liquorpond Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.973734,
+    "lon": -0.025954
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Manor Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 52.976261,
+    "lon": -0.016068
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Margaret Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.982086,
+    "lon": -0.009583
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Market Place",
+   "kind": "road",
+   "map": {
+    "lat": 52.977411,
+    "lon": -0.023987
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marsh Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.964568,
+    "lon": -0.02462
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Norfolk Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.981806,
+    "lon": -0.027387
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Pen Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.979304,
+    "lon": -0.019413
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Robin Hood's Walk",
+   "kind": "road",
+   "map": {
+    "lat": 52.983637,
+    "lon": -0.023481
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rowley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.975102,
+    "lon": -0.021648
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Skirbeck Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.972277,
+    "lon": -0.018888
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "South End",
+   "kind": "road",
+   "map": {
+    "lat": 52.974538,
+    "lon": -0.023012
+   },
+   "sources": [
+    "s3"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Parade",
+   "kind": "road",
+   "map": {
+    "lat": 52.97335,
+    "lon": -0.047212
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Square",
+   "kind": "road",
+   "map": {
+    "lat": 52.974819,
+    "lon": -0.023147
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "South Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.976576,
+    "lon": -0.023076
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Spilsby Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.98197,
+    "lon": -0.017633
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Tawney Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.982041,
+    "lon": -0.021858
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tower Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.980989,
+    "lon": -0.01169
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Tytton Close",
+   "kind": "road",
+   "map": {
+    "lat": 52.957004,
+    "lon": -0.042956
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tytton Lane East",
+   "kind": "road",
+   "map": {
+    "lat": 52.957688,
+    "lon": -0.030034
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tytton Lane West",
+   "kind": "road",
+   "map": {
+    "lat": 52.957918,
+    "lon": -0.043517
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Vauxhall Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 52.978241,
+    "lon": -0.015401
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Vauxhall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.978292,
+    "lon": -0.014295
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Welland Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.971354,
+    "lon": -0.050284
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wellington Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.976786,
+    "lon": -0.010529
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "West Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.976155,
+    "lon": -0.029438
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wide Bargate",
+   "kind": "road",
+   "map": {
+    "lat": 52.979545,
+    "lon": -0.022287
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Woad Farm Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.974223,
+    "lon": -0.009995
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wyberton Low Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.966167,
+    "lon": -0.026178
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "York Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.976642,
+    "lon": -0.017196
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Redstone Road at Spalding Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.967543,
+    "lon": -0.028425
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: every trace, sheet and the blog leave by it."
+  },
+  {
+   "name": "Liquorpond Street roundabout (Spalding Road, John Adams Way)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.97402,
+    "lon": -0.02762
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Liquorpond Street and George Street lights",
+   "kind": "lights",
+   "map": {
+    "lat": 52.974837,
+    "lon": -0.029574
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "London Road roundabout (A16, Spalding Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.965621,
+    "lon": -0.02747
+   },
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Spalding Road signal crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 52.966879,
+    "lon": -0.028046
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Spalding Road, on every trace."
+  }
+ ],
+ "unmatched": [
+  "Swineshead Road",
+  "Saundergate Lane",
+  "Dellfield Road",
+  "Chain Bridge",
+  "Rosebury Avenue",
+  "Emery Lane",
+  "Haven Bridge Road",
+  "Middlegate Lane East",
+  "Lenton Avenue",
+  "Middleton Lane East",
+  "Horseshoe Lane",
+  "Station Road",
+  "Kings Road",
+  "Edinburgh Drive",
+  "Princes Road",
+  "Market Square",
+  "Valentine Road",
+  "White House Lane",
+  "Church Green Road",
+  "Eastwood Road",
+  "Lindis Road",
+  "Tollfield Road",
+  "Bargate Bridge",
+  "Forbes Road",
+  "Frieston Road",
+  "Lindus Road",
+  "Rochford Tower Road",
+  "Wainfleet Road",
+  "Sibsey Road",
+  "Pilleys Lane",
+  "Horncastle Street",
+  "Toot Lane",
+  "Kenleigh Drive",
+  "Churchill Drive",
+  "Rochford Tower Lane",
+  "Penn Street",
+  "Winslow Road",
+  "Eastern Road",
+  "Priory Road",
+  "Hospital Lane",
+  "Linden Way",
+  "Allington Gardens",
+  "Winston Gardens",
+  "Horncastle Lane",
+  "Marian Road",
+  "Robins Hoods Walk",
+  "Swinshead Road A52",
+  "Fen Road",
+  "Ralphs Lane",
+  "Main Ridge Road",
+  "Dudley Road",
+  "Frampton Lane",
+  "Swineshead Road A52",
+  "Queens Street",
+  "Camelot Gardens",
+  "Kings Way",
+  "Woodthorpe Avenue"
+ ],
+ "summary": "15 confirmed and 44 likely roads within 1.5 km of the centre, and 5 junctions on them."
+}

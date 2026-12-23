@@ -1,0 +1,1265 @@
+{
+ "centre": "Folkestone",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.07908,
+  "lon": 1.16751
+ },
+ "address_checked": "2026-12-22",
+ "address": "Folkestone Driving Test Centre, Palting House, Trinity Road, Folkestone CT20 2TS",
+ "address_note": "gov.uk's Find a driving test centre gives this address (read 2026-12-22); DVSA's position (4,370 tests) is between Trinity Road and Palting Way, where 18 of routepov.com's 20 traces and every free route sheet start and finish. The other addresses seen in pass 1 (Cheriton Road, Park Farm Road, Shearway Business Park) are not the listed one.",
+ "searches": [
+  "gov.uk Find a driving test centre (CT20 2TS, 2026-12-22)",
+  "routepov.com/centres/folkestone (2026-12-22)",
+  "drivingtesttips.biz folkestone route sheets (2026-12-22)",
+  "YouTube \"Folkestone driving test route\" (2026-12-22)"
+ ],
+ "not_used": [
+  {
+   "name": "YouTube: Drive With Care, Folkestone Driving (test route videos)",
+   "why": "first-hand drives of the numbered routes, but the titles and descriptions name only places (the Leas, Sandgate, Hawkinge, Capel le Ferne)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/folkestone",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Palting Way",
+    "Shorncliffe Road",
+    "Cheriton Road",
+    "Jointon Road",
+    "Canterbury Road",
+    "Radnor Park Road",
+    "Black Bull Road",
+    "Cheriton High Street"
+   ],
+   "note": "20 GPS traces of real tests. Roads used most: Palting Way 18, Shorncliffe Road 18, Cheriton Road 17, Jointon Road 17, Canterbury Road 14, Radnor Park Road 14, Black Bull Road 12, Cheriton High Street 11 (of 20). Only the page's own road counts are used: its route pages are closed to automated reading and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (free route sheets; intensivelessons.co.uk repeats them, counted once)",
+   "url": "https://www.drivingtesttips.biz/folkestone-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Palting Way",
+    "Trinity Road",
+    "Jointon Road",
+    "Shorncliffe Road",
+    "Shorncliffe Crescent",
+    "Risborough Way",
+    "Risborough Lane",
+    "Oaks Road",
+    "Kings Road",
+    "Royal Military Road",
+    "Nasenby Road",
+    "North Road",
+    "West Road",
+    "Hospital Hill",
+    "Seabrook Road",
+    "Sandgate High Street",
+    "Sandgate Hill",
+    "Sandgate Road",
+    "West Terrace",
+    "Remembrance Hill",
+    "Lower Sandgate Road",
+    "Harbour Street",
+    "Tontine Street",
+    "Dover Road",
+    "Grace Hill",
+    "Shellons Street",
+    "Middleburg Square",
+    "Bouverie Road West",
+    "Castle Hill Avenue",
+    "Earls Avenue",
+    "Beachborough Road",
+    "Cherry Garden Avenue",
+    "Cherry Garden Lane",
+    "Folkestone Road",
+    "New Dover Road",
+    "Dover Hill",
+    "Wear Bay Road",
+    "Hasborough Road",
+    "Verne Place",
+    "Wear Bay Crescent",
+    "Radnor Bridge Road",
+    "Ryland Place",
+    "The Tram Road",
+    "Godwyn Road",
+    "Dixwell Road",
+    "Radnor Cliff Crescent",
+    "Military Road",
+    "Enbrook Road",
+    "Romney Avenue",
+    "Fremantle Road",
+    "Digby Road",
+    "Cheriton High Street",
+    "Cheriton Road",
+    "Canterbury Road",
+    "Blackbull Road",
+    "Radnor Park Road",
+    "Park Farm Road",
+    "Alder Road",
+    "Coniston Road",
+    "Buttermere Close",
+    "Grasmere Road",
+    "William Avenue",
+    "Lucy Avenue",
+    "Churchill Avenue",
+    "Hill Road",
+    "Southern Way",
+    "Warren Road",
+    "East Cliff Gardens",
+    "North Street",
+    "Radnor Street",
+    "Marine Parade",
+    "Marine Terrace",
+    "Road of Remembrance",
+    "Shakespeare Terrace",
+    "Radnor Cliff Road",
+    "Princess Parade",
+    "Twiss Road",
+    "East Street",
+    "Station Road",
+    "Blackhouse Hill",
+    "Ashford Road",
+    "High Street",
+    "Grimstone Avenue",
+    "Grimston Gardens",
+    "Grimston Avenue",
+    "Clifton Road",
+    "Clifton Crescent",
+    "Coolinge Lane",
+    "Bathhurst Road",
+    "Bodenham Road",
+    "Hardwick Road",
+    "Turketel Road",
+    "Bathurst Road",
+    "Joyes Road",
+    "Joyes Close",
+    "Foord Road",
+    "New Road",
+    "Bradstone Road",
+    "Cheriton Place",
+    "Manor Road",
+    "Bouverie Road West",
+    "Cheriton Gardens",
+    "Forresters Way",
+    "New Street",
+    "Old Dover Road",
+    "Victoria Road",
+    "Albany Road",
+    "Clarence Road",
+    "Alexander Road",
+    "Helena Road",
+    "Harcourt Road",
+    "Surrenden Road",
+    "Welson Road",
+    "Baldric Road",
+    "Audley Road",
+    "Weymouth Road",
+    "Biggins Wood Road",
+    "Charles Crescent",
+    "Tile Kiln Lane",
+    "New Street",
+    "Bouverie Place",
+    "Bouverie Square",
+    "Grimstone Gardens",
+    "Horn Street",
+    "Middleburgh Square"
+   ],
+   "note": "10 free route sheets from this site (Palting Way and Trinity Road)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Black Bull Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.085712,
+    "lon": 1.177546
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 20 recorded traces."
+  },
+  {
+   "name": "Canterbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.088124,
+    "lon": 1.184084
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 14 of 20 recorded traces."
+  },
+  {
+   "name": "Cheriton High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.087537,
+    "lon": 1.146277
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 11 of 20 recorded traces."
+  },
+  {
+   "name": "Cheriton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.081754,
+    "lon": 1.172074
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 17 of 20 recorded traces."
+  },
+  {
+   "name": "Jointon Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.079815,
+    "lon": 1.167276
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 17 of 20 recorded traces."
+  },
+  {
+   "name": "Radnor Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.083418,
+    "lon": 1.170922
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 14 of 20 recorded traces."
+  },
+  {
+   "name": "Shorncliffe Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.081131,
+    "lon": 1.167883
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 18 of 20 recorded traces."
+  },
+  {
+   "name": "Alder Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.088059,
+    "lon": 1.172881
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Audley Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.083425,
+    "lon": 1.152922
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Baldric Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.081904,
+    "lon": 1.153102
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bathurst Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.081407,
+    "lon": 1.157091
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Beachborough Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.084114,
+    "lon": 1.155581
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Biggins Wood Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.092304,
+    "lon": 1.146586
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bodenham Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.078661,
+    "lon": 1.156457
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bouverie Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.07866,
+    "lon": 1.177905
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bouverie Road West",
+   "kind": "road",
+   "map": {
+    "lat": 51.077799,
+    "lon": 1.164801
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bouverie Square",
+   "kind": "road",
+   "map": {
+    "lat": 51.078945,
+    "lon": 1.176783
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bradstone Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.083377,
+    "lon": 1.179714
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Buttermere Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.088876,
+    "lon": 1.168256
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castle Hill Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.079629,
+    "lon": 1.170631
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cheriton Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.080242,
+    "lon": 1.174089
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cheriton Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.078553,
+    "lon": 1.176234
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cherry Garden Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.086184,
+    "lon": 1.155665
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Cherry Garden Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.088904,
+    "lon": 1.156567
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Clifton Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.075543,
+    "lon": 1.167661
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Coniston Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.088917,
+    "lon": 1.166532
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Coolinge Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.076833,
+    "lon": 1.153459
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dixwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.076961,
+    "lon": 1.158633
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dover Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.082266,
+    "lon": 1.181246
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Earls Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.07874,
+    "lon": 1.165276
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "East Cliff Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.082472,
+    "lon": 1.188148
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "East Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.080627,
+    "lon": 1.187519
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Enbrook Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.081031,
+    "lon": 1.1467
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Foord Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.083072,
+    "lon": 1.178835
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fremantle Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.082237,
+    "lon": 1.147193
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Godwyn Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.079506,
+    "lon": 1.160247
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grace Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.082109,
+    "lon": 1.179797
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grimston Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.078548,
+    "lon": 1.161986
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grimston Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.078544,
+    "lon": 1.163649
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harbour Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.079446,
+    "lon": 1.185356
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harcourt Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.089914,
+    "lon": 1.1516
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hardwick Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.07839,
+    "lon": 1.157212
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.092365,
+    "lon": 1.188362
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Joyes Close",
+   "kind": "road",
+   "map": {
+    "lat": 51.091983,
+    "lon": 1.183297
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Joyes Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.090826,
+    "lon": 1.185569
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lower Sandgate Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.073902,
+    "lon": 1.165306
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lucy Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.09031,
+    "lon": 1.16286
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Manor Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.079854,
+    "lon": 1.173411
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marine Parade",
+   "kind": "road",
+   "map": {
+    "lat": 51.077455,
+    "lon": 1.18242
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Marine Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 51.078237,
+    "lon": 1.184327
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Military Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.075047,
+    "lon": 1.146731
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "New Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.082635,
+    "lon": 1.179869
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "North Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.081099,
+    "lon": 1.186564
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Park Farm Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.089846,
+    "lon": 1.174248
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Radnor Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.083646,
+    "lon": 1.185874
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Radnor Cliff Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.076285,
+    "lon": 1.154776
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Radnor Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.080522,
+    "lon": 1.186144
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Road of Remembrance",
+   "kind": "road",
+   "map": {
+    "lat": 51.077769,
+    "lon": 1.179723
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Romney Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.081857,
+    "lon": 1.14873
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ryland Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.083514,
+    "lon": 1.186867
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sandgate High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.07423,
+    "lon": 1.14968
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sandgate Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.076301,
+    "lon": 1.156865
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Sandgate Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.076549,
+    "lon": 1.168679
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shakespeare Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 51.077103,
+    "lon": 1.174802
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shellons Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.080927,
+    "lon": 1.179142
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Shorncliffe Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 51.083548,
+    "lon": 1.148564
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Southern Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.086457,
+    "lon": 1.188222
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.085136,
+    "lon": 1.152944
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Surrenden Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.087701,
+    "lon": 1.149001
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tile Kiln Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.092224,
+    "lon": 1.150405
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Tontine Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.082432,
+    "lon": 1.182142
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Trinity Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.078733,
+    "lon": 1.166806
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Turketel Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.077979,
+    "lon": 1.15795
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.08409,
+    "lon": 1.174552
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wear Bay Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.08253,
+    "lon": 1.189209
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Welson Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.081807,
+    "lon": 1.154931
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "West Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 51.078164,
+    "lon": 1.178781
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "William Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.08936,
+    "lon": 1.16435
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Trinity Road at Bouverie Road West",
+   "kind": "junction",
+   "map": {
+    "lat": 51.077903,
+    "lon": 1.166981
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Named as a turn in most of the route sheets."
+  },
+  {
+   "name": "Castle Hill Avenue roundabout at Bouverie Road West",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.07811,
+    "lon": 1.171571
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Castle Hill Avenue roundabout at Shorncliffe Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.081164,
+    "lon": 1.170012
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Cheriton Road signal crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 51.084931,
+    "lon": 1.160655
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Cheriton Road, on 17 of 20 traces."
+  },
+  {
+   "name": "Cheriton Road and Beachborough Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.085907,
+    "lon": 1.155528
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  },
+  {
+   "name": "Shorncliffe Road at Earls Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 51.081083,
+    "lon": 1.16485
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Our reading: roads the sources name meet here."
+  }
+ ],
+ "unmatched": [
+  "Palting Way",
+  "Risborough Way",
+  "Risborough Lane",
+  "Oaks Road",
+  "Kings Road",
+  "Royal Military Road",
+  "Nasenby Road",
+  "North Road",
+  "West Road",
+  "Hospital Hill",
+  "Seabrook Road",
+  "Remembrance Hill",
+  "Middleburg Square",
+  "Folkestone Road",
+  "New Dover Road",
+  "Dover Hill",
+  "Hasborough Road",
+  "Verne Place",
+  "Wear Bay Crescent",
+  "The Tram Road",
+  "Digby Road",
+  "Blackbull Road",
+  "Grasmere Road",
+  "Churchill Avenue",
+  "Warren Road",
+  "Radnor Cliff Road",
+  "Princess Parade",
+  "Twiss Road",
+  "Blackhouse Hill",
+  "Ashford Road",
+  "High Street",
+  "Grimstone Avenue",
+  "Clifton Road",
+  "Bathhurst Road",
+  "New Road",
+  "Forresters Way",
+  "Old Dover Road",
+  "Albany Road",
+  "Clarence Road",
+  "Alexander Road",
+  "Helena Road",
+  "Weymouth Road",
+  "Charles Crescent",
+  "Grimstone Gardens",
+  "Horn Street",
+  "Middleburgh Square"
+ ],
+ "summary": "6 confirmed and 72 likely roads within 1.5 km of the centre, and 6 junctions on them."
+}

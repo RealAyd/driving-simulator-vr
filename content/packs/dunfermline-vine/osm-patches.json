@@ -1,0 +1,5 @@
+[
+ {"op":"set-tag","type":"way","id":217415781,"k":"name","v":"Driving Test Centre","why":"The way in off Garvock Hill to the Vine Conference Centre has no name on the map: named so the planner can turn into it."},
+ {"op":"set-tag","type":"way","id":891826687,"k":"name","v":"Driving Test Centre","why":"On from the way in, into the car park: the same place."},
+ {"op":"set-tag","type":"way","id":891826688,"k":"name","v":"Driving Test Centre","why":"The car park's one-way loop: the same place."}
+]
