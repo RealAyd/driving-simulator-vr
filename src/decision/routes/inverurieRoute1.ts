@@ -49,7 +49,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Inverurie: North Street and Blackhall Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-10.3,z:-64.9,headingDeg:135},
   through:pts([[38,-15],[-50,-12],[-110,-44],[-137,-3],[-321,-160],[-639,-115],[-777,-122],[-791,-74],[-795,-40],[-811,26],[-800,115],[-745,198],[-661,264],[-562,305],[-495,360],[-483,415],[-507,472],[-499,629],[-338,857],[-361,1017],[-357,1049],[-177,1086],[159,1092],[397,1001],[357,793],[67,475],[10,234],[52,91],[9,-45]]),
-  shifts:[{from:p(-761.7,-144.1),to:p(-764.5,-143.3),left:-0.35},{from:p(-832.3,68.3),to:p(-829.8,91.1),left:-0.2},{from:p(101.9,146.2),to:p(102.0,143.8),left:-0.2},{from:p(36.4,-3.8),to:p(38.4,-8.2),left:-0.2},{from:p(-159.7,1088.0),to:p(-135.0,1091.9),left:0.5}],
+  shifts:[{from:p(-761.7,-144.1),to:p(-764.5,-143.3),left:-0.35},{from:p(101.9,146.2),to:p(102.0,143.8),left:-0.2},{from:p(36.4,-3.8),to:p(38.4,-8.2),left:-0.2},{from:p(-835.7,74.9),to:p(-834.6,82.7),left:-0.5},{from:p(-159.7,1088.0),to:p(-135.0,1091.9),left:0.5}],
   actors:[
     {id:'bainzie-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BAINZIE_RIGHT_CAR)},
     {id:'north-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(NORTH_RIGHT_CAR)},
