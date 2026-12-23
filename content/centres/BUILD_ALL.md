@@ -198,7 +198,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 190 | Wellingborough | 0 | 0 | 1477 | built: route 1 (`wellingborough-1`), all checks pass, 23 December |
 | 191 | Monmouth | 0 | 0 | 1407 | |
 | 192 | Peterhead | 0 | 0 | 1400 | |
-| 193 | Cardigan | 0 | 0 | 1340 | |
+| 193 | Cardigan | 0 | 0 | 1340 | built: route 1 (`cardigan-1`), all checks pass, 23 December |
 | 194 | Wallasey | 0 | 0 | 1276 | |
 | 195 | Hexham | 0 | 0 | 1213 | |
 | 196 | Alnwick | 0 | 0 | 1093 | |
