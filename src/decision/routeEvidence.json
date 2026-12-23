@@ -2033,5 +2033,15 @@
    "couan-mini",
    "station-left"
   ]
+ },
+ "callander-1": {
+  "share": 0.66,
+  "known": 4,
+  "challenges": [
+   "bridge-lights",
+   "glen-left",
+   "bracklinn-right",
+   "main-lights"
+  ]
  }
 }
