@@ -70,7 +70,7 @@ for(const c of spec.challenges){
     if(c.dir==='left'){const back=Math.min(95,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
       const on=Math.min(c.run??150,sign>0?cc.at(-1)-J.s-2:J.s-2);ap=c.actorVia?plan(atS(ch,cc,J.s-sign*back),hdg(atS(ch,cc,J.s-sign*back).dx*sign,atS(ch,cc,J.s-sign*back).dz*sign),c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s-sign*back,J.s+sign*on);
     }else{const back=Math.min(95,sign>0?cc.at(-1)-J.s-2:J.s-2),on=Math.min(90,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
-      ap=lane(ch,cc,major,J.s+sign*back,J.s-sign*on)}
+      const q0=atS(ch,cc,J.s+sign*back);ap=c.actorVia?plan(q0,hdg(-q0.dx*sign,-q0.dz*sign),c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s+sign*back,J.s-sign*on)}
     if(!ap){W(`${c.id}: the road user's path cannot be planned`);continue}
     const meet=c.dir==='left'?meetAt(ap,lineS-2,c.at+45):meetAt(ap,lineS,c.at+18,1.5);if(meet===null){let m=1e9,ms=0;const cc2=cumOf(ap);for(let q=0;q<cc2.at(-1);q+=1){const o=project(path,cum,atS(ap,cc2,q),lineS,c.at+18);if(o&&o.d<m){m=o.d;ms=q}}W(`${c.id}: road user never meets the car's way (nearest ${m.toFixed(1)} m at ${ms} m along; its path (${ap[0].x.toFixed(0)},${ap[0].z.toFixed(0)}) to (${ap.at(-1).x.toFixed(0)},${ap.at(-1).z.toFixed(0)}), ${Math.round(cc2.at(-1))} m; line ${Math.round(lineS)} at (${P(lineS).x.toFixed(0)},${P(lineS).z.toFixed(0)}))`);continue}
     const Tm=c.dir==='left'?2.8:3.4;ap=ap.slice();const total=cumOf(ap).at(-1);

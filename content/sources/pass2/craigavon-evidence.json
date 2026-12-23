@@ -1,0 +1,124 @@
+{
+ "centre": "Craigavon",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.44909,
+  "lon": -6.41339
+ },
+ "address_checked": "2026-12-23",
+ "address": "Craigavon Driving Test Centre, 3 Diviny Drive, Carn Industrial Estate, Craigavon BT63 5RY",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/craigavon (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/craigavon",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Carn Road",
+    "Carn Roundabout",
+    "Divinity Drive",
+    "Seagoe Road",
+    "Brownlow Road",
+    "Mandeville Road",
+    "Moyraverty West Road",
+    "Drumnacanvy Road"
+   ],
+   "note": "15 recorded traces; the page counts its eight most used roads out of 12."
+  }
+ ],
+ "places": [
+  {
+   "name": "Carn Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.449087,
+    "lon": -6.41775
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 12 traces."
+  },
+  {
+   "name": "Carn Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 54.44841,
+    "lon": -6.424846
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 12 traces."
+  },
+  {
+   "name": "Divinity Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.448538,
+    "lon": -6.414135
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 12 traces."
+  },
+  {
+   "name": "Seagoe Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.44686,
+    "lon": -6.428023
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 12 traces."
+  },
+  {
+   "name": "Mandeville Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.440315,
+    "lon": -6.404989
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 12 traces."
+  },
+  {
+   "name": "Divinity Drive and Carn Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.449845,
+    "lon": -6.41665
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Brownlow Road",
+  "Moyraverty West Road",
+  "Drumnacanvy Road"
+ ],
+ "summary": "One source names roads: routepov.com, 15 recorded traces, the eight roads used most."
+}

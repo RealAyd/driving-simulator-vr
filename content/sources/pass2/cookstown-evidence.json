@@ -1,0 +1,161 @@
+{
+ "centre": "Cookstown",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.62707,
+  "lon": -6.75827
+ },
+ "address_checked": "2026-12-23",
+ "address": "Cookstown Driving Test Centre, Sandholes Road, Coolkeeghan, Cookstown BT80 9AR",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/cookstown (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/cookstown",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Dungannon Road",
+    "Sandholes Road",
+    "Westland Road South",
+    "Orritor Road",
+    "Drum Road",
+    "Fountain Road",
+    "Lomond Heights",
+    "Loran Way"
+   ],
+   "note": "10 recorded traces; the page counts its eight most used roads out of 15."
+  }
+ ],
+ "places": [
+  {
+   "name": "Dungannon Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.6315,
+    "lon": -6.742894
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Sandholes Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.627254,
+    "lon": -6.756814
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Westland Road South",
+   "kind": "road",
+   "map": {
+    "lat": 54.63918,
+    "lon": -6.754187
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Drum Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.633152,
+    "lon": -6.756099
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Fountain Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.639785,
+    "lon": -6.739494
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Lomond Heights",
+   "kind": "road",
+   "map": {
+    "lat": 54.637843,
+    "lon": -6.737589
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Loran Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.638471,
+    "lon": -6.74164
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Drum Road and Sandholes Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.633179,
+    "lon": -6.755695
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Drum Road and Westland Road South mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 54.635218,
+    "lon": -6.750775
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Orritor Road"
+ ],
+ "summary": "One source names roads: routepov.com, 10 recorded traces, the eight roads used most."
+}

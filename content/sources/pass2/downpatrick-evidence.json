@@ -1,0 +1,198 @@
+{
+ "centre": "Downpatrick",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.31632,
+  "lon": -5.70376
+ },
+ "address_checked": "2026-12-23",
+ "address": "Downpatrick Driving Test Centre, Cloonagh Road, Flying Horse Road, Downpatrick BT30 6DU",
+ "address_note": "Checked on nidirect.gov.uk's Driving and vehicle test centres page (23 December 2026): a DVA centre that holds car driving tests. The app's position (content/centres/test-centres.json) and routepov.com's address agree.",
+ "searches": [
+  "routepov.com/centres/downpatrick (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/downpatrick",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Cloonagh Road",
+    "Flying Horse Road",
+    "John Street",
+    "Market Street",
+    "Killough Road",
+    "Vianstown Road",
+    "Ardglass Road",
+    "Edward Street"
+   ],
+   "note": "15 recorded traces; the page counts its eight most used roads out of 14."
+  }
+ ],
+ "places": [
+  {
+   "name": "Cloonagh Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.314944,
+    "lon": -5.703773
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 14 traces."
+  },
+  {
+   "name": "Flying Horse Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.315554,
+    "lon": -5.70746
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 14 traces."
+  },
+  {
+   "name": "John Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.326201,
+    "lon": -5.710323
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 14 traces."
+  },
+  {
+   "name": "Market Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.325493,
+    "lon": -5.71925
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 14 traces."
+  },
+  {
+   "name": "Killough Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.315487,
+    "lon": -5.710032
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 14 traces."
+  },
+  {
+   "name": "Vianstown Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.321315,
+    "lon": -5.714898
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 14 traces."
+  },
+  {
+   "name": "Ardglass Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.321501,
+    "lon": -5.695261
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 14 traces."
+  },
+  {
+   "name": "Edward Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.325198,
+    "lon": -5.704508
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 14 traces."
+  },
+  {
+   "name": "Cloonagh Road and Flying Horse Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.316868,
+    "lon": -5.705177
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Flying Horse Road and Killough Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.314425,
+    "lon": -5.709551
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Killough Road and Ardglass Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.323039,
+    "lon": -5.711415
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Ardglass Road and Flying Horse Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.321485,
+    "lon": -5.695274
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: routepov.com, 15 recorded traces, the eight roads used most."
+}

@@ -5,7 +5,7 @@ import {DECISION_ROUTES} from '../../src/decision/routes';
 describe('challenges a route',()=>{
   it('eight, and seven only for the routes named by the owner\'s decision',()=>{
     expect(CHALLENGES).toBe(8);
-    expect(SEVEN_CHALLENGE_ROUTES).toEqual(['borehamwood-london-1','poole-1','sunderland-1']);
+    expect(SEVEN_CHALLENGE_ROUTES).toEqual(['borehamwood-london-1','poole-1','sunderland-1','armagh-1']);
     for(const id of SEVEN_CHALLENGE_ROUTES)expect(challengesFor(id)).toBe(7);
     expect(challengesFor('borehamwood-london-2')).toBe(8);
     expect(challengesFor('stafford-1')).toBe(8);
