@@ -1988,12 +1988,12 @@
   ]
  },
  "inverurie-1": {
-  "share": 0.74,
+  "share": 0.64,
   "known": 3,
   "challenges": [
-   "burghmuir-roundabout",
-   "north-mini",
-   "north-zebra"
+   "harlaw-zebra",
+   "blackhall-mini",
+   "blackhall-roundabout"
   ]
  },
  "alness-1": {

@@ -128,23 +128,10 @@
    "note": "On 12 of 23 traces."
   },
   {
-   "name": "North Street at Burghmuir Drive, the roundabout",
-   "kind": "roundabout",
+   "name": "Harlaw Road, the zebra crossing",
+   "kind": "junction",
    "map": {
-    "lat": 57.29284,
-    "lon": -2.3924
-   },
-   "sources": [
-    "s1"
-   ],
-   "confidence": "likely",
-   "note": "Our reading: a feature of a traced road."
-  },
-  {
-   "name": "Blackhall Road at North Street, the mini-roundabout",
-   "kind": "mini-roundabout",
-   "map": {
-    "lat": 57.28494,
+    "lat": 57.28853,
     "lon": -2.38037
    },
    "sources": [
@@ -154,11 +141,24 @@
    "note": "Our reading: a feature of a traced road."
   },
   {
-   "name": "North Street, the zebra crossing",
-   "kind": "junction",
+   "name": "West High Street at Blackhall Road, the mini-roundabout",
+   "kind": "mini-roundabout",
    "map": {
-    "lat": 57.28839,
-    "lon": -2.38492
+    "lat": 57.28491,
+    "lon": -2.37987
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Blackhall Road, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.28423,
+    "lon": -2.39404
    },
    "sources": [
     "s1"
