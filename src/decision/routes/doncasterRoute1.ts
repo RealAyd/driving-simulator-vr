@@ -430,8 +430,8 @@ export const DONCASTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-476.9,103.9),
       starts:[{actor:'thorne-pedestrian',at:p(-476.9,103.9),delay:0}],
       endAt:p(-374.9,57.6),
-      quietUntil:p(-252.5,3.4),
-      quiet:[{x:-411,z:74,radius:26},{x:-272,z:12,radius:26}],
+      quietUntil:p(-171.4,-33.8),
+      quiet:[{x:-411,z:74,radius:26},{x:-272,z:12,radius:26},{x:-191,z:-22,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-461.5,96.7)},when:{actor:'thorne-pedestrian',at:p(-412.5,71.5)},frame:{yaw:0,pitch:28},
           state:'On Thorne Road.'},
