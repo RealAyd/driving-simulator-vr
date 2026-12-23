@@ -197,7 +197,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 189 | Brecon | 0 | 0 | 1565 | built: route 1 (`brecon-1`), all checks pass, 23 December |
 | 190 | Wellingborough | 0 | 0 | 1477 | built: route 1 (`wellingborough-1`), all checks pass, 23 December |
 | 191 | Monmouth | 0 | 0 | 1407 | built: route 1 (`monmouth-1`), all checks pass, 23 December |
-| 192 | Peterhead | 0 | 0 | 1400 | |
+| 192 | Peterhead | 0 | 0 | 1400 | built: route 1 (`peterhead-1`), all checks pass, 23 December |
 | 193 | Cardigan | 0 | 0 | 1340 | built: route 1 (`cardigan-1`), all checks pass, 23 December |
 | 194 | Wallasey | 0 | 0 | 1276 | built: route 1 (`wallasey-1`), all checks pass, 23 December |
 | 195 | Hexham | 0 | 0 | 1213 | built: route 1 (`hexham-1`), all checks pass, 23 December |
@@ -205,7 +205,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 197 | Inverurie | 0 | 0 | 1090 | |
 | 198 | Cumnock | 0 | 0 | 906 | built: route 1 (`cumnock-1`), all checks pass, 23 December |
 | 199 | Alness | 0 | 0 | 865 | built: route 1 (`alness-1`), all checks pass, 23 December |
-| 200 | Louth | 0 | 0 | 829 | |
+| 200 | Louth | 0 | 0 | 829 | built: route 1 (`louth-1`), all checks pass, 23 December |
 | 201 | Pwllheli | 0 | 0 | 750 | built: route 1 (`pwllheli-1`), all checks pass, 23 December |
 | 202 | Watnall | 0 | 0 | 702 | |
 | 203 | Penzance | 0 | 0 | 671 | built: route 1 (`penzance-1`), all checks pass, 23 December |

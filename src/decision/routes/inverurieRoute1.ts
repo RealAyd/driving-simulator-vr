@@ -367,7 +367,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'blackhall-roundabout-car',at:p(-264.1,1071.9),delay:0}],
       endAt:p(-429.1,1043.6),
       quietUntil:p(-185.4,823.7),
-      quiet:[{x:-385,z:1045,radius:23},{x:-345,z:1056,radius:14},{x:-301,z:1062,radius:30},{x:-210,z:819,radius:30}],
+      quiet:[{x:-385,z:1045,radius:23},{x:-345,z:1056,radius:14},{x:-436,z:1041,radius:26},{x:-301,z:1062,radius:30},{x:-210,z:819,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-335.1,1058.2)},frame:{yaw:0,pitch:22},state:'On Blackhall Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-362.8,1056.1)},when:{actor:'blackhall-roundabout-car',at:p(-366.6,1031.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
