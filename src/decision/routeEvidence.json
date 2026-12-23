@@ -2054,5 +2054,15 @@
    "high-left",
    "burrell-crossing"
   ]
+ },
+ "golspie-1": {
+  "share": 0.91,
+  "known": 4,
+  "challenges": [
+   "back-right",
+   "main-right",
+   "main-crossing",
+   "seaforth-right"
+  ]
  }
 }
