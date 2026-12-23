@@ -160,7 +160,15 @@
     "yaw": -60,
     "pitch": 40,
     "shift": 4
-   }
+   },
+   "quietUntilS": 1140,
+   "quietMore": [
+    [
+     -447,
+     -378,
+     45
+    ]
+   ]
   },
   {
    "type": "roundabout",

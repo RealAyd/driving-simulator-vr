@@ -111,7 +111,15 @@
     "yaw": -60,
     "pitch": 36,
     "shift": 2
-   }
+   },
+   "quietUntilS": 1530,
+   "quietMore": [
+    [
+     204,
+     -408,
+     45
+    ]
+   ]
   },
   {
    "type": "ped",

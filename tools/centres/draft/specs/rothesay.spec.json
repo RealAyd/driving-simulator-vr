@@ -7,7 +7,7 @@
  "name": "Rothesay",
  "scene": "rothesay-route-1",
  "title": "Rothesay: Battery Place and Mountstuart Road",
- "doc": "Rothesay, Battery Place and Mountstuart Road: eight challenges on a loop from the test centre: left into Castle Street with someone crossing it, right at the East Princes Street mini-roundabout, pulling up and moving off on Battery Place, right into Leopold Road across oncoming traffic, left on to Mountstuart Road, a pedestrian on Battery Place, and right on to Castle Street.",
+ "doc": "Rothesay, Battery Place and Mountstuart Road: eight challenges on a loop from the test centre: left into Castle Street with someone crossing it, a pedestrian on East Princes Street, pulling up and moving off on Battery Place, right into Leopold Road across oncoming traffic, left on to Mountstuart Road, a pedestrian on Battery Place, and right on to Castle Street.",
  "start": {
   "x": -757,
   "z": 320,
@@ -122,25 +122,21 @@
    "to": "Castle Street"
   },
   {
-   "type": "mini",
-   "id": "princes-mini",
-   "at": 567,
-   "road": "Bishop Street",
-   "I": 492,
-   "dir": "right",
-   "to": "East Princes Street",
-   "name": "the East Princes Street mini-roundabout",
+   "type": "ped",
+   "id": "princes-pedestrian",
+   "at": 662,
+   "road": "East Princes Street",
+   "I": 592,
    "view": {
-    "yaw": -50,
-    "pitch": 40,
-    "shift": 2
+    "yaw": 0,
+    "pitch": 28
    }
   },
   {
    "type": "pullup",
    "id": "battery-pull-up",
-   "I": 860,
-   "stop": 930,
+   "I": 900,
+   "stop": 970,
    "road": "Battery Place"
   },
   {

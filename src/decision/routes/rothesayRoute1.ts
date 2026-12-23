@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BATTERY_PEDESTRIAN,CASTLE_LEFT_PEDESTRIAN,CASTLE_RIGHT_CAR,CYCLIST,LEOPOLD_RIGHT_CAR,MOUNTSTUART_LEFT_CAR,PRINCES_MINI_CAR} from './rothesayRoute1Paths';
+import {BATTERY_PEDESTRIAN,CASTLE_LEFT_PEDESTRIAN,CASTLE_RIGHT_CAR,CYCLIST,LEOPOLD_RIGHT_CAR,MOUNTSTUART_LEFT_CAR,PRINCES_PEDESTRIAN} from './rothesayRoute1Paths';
 
 /**
- * Rothesay, Battery Place and Mountstuart Road: eight challenges on a loop from the test centre: left into Castle Street with someone crossing it, right at the East Princes Street mini-roundabout, pulling up and moving off on Battery Place, right into Leopold Road across oncoming traffic, left on to Mountstuart Road, a pedestrian on Battery Place, and right on to Castle Street. Chosen from the map and the published evidence (content/packs/rothesay/ROUTES.md). Scene rothesay-route-1
+ * Rothesay, Battery Place and Mountstuart Road: eight challenges on a loop from the test centre: left into Castle Street with someone crossing it, a pedestrian on East Princes Street, pulling up and moving off on Battery Place, right into Leopold Road across oncoming traffic, left on to Mountstuart Road, a pedestrian on Battery Place, and right on to Castle Street. Chosen from the map and the published evidence (content/packs/rothesay/ROUTES.md). Scene rothesay-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -30,8 +30,6 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'castle-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(-644.0,299.7)},when:{actor:'castle-left-pedestrian',at:p(-628.5,307.0)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into Castle Street.'}},
-  'princes-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-515.2,155.9)},when:{actor:'princes-mini-car',at:p(-480.5,146.5)},frame:{yaw:-50,pitch:40,shift:2},
-    state:'At the give way line of the mini-roundabout.'}},
   'leopold-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(427.0,-584.7)},when:{actor:'leopold-right-car',at:p(478.2,-589.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Leopold Road.'}},
   'mountstuart-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-432.4)},when:{actor:'mountstuart-left-car',at:p(177.1,-453.5)},frame:{yaw:-60,pitch:40,shift:4},
@@ -47,15 +45,15 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Rothesay: Battery Place and Mountstuart Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-757,z:320,headingDeg:345},
   through:pts([[-557,323],[-520,240],[-437,108],[-270,-100],[-128,-262],[246,-502],[455,-540],[298,-413],[196,-365],[190,-395],[59,-371],[-128,-262],[-270,-100],[-437,108],[-520,235],[-557,323],[-650,370],[-695,480],[-765,405],[-757,320]]),
-  shifts:[{from:p(-737.8,235.1),to:p(-710.3,225.9),left:0.5},{from:p(-660.3,234.6),to:p(-654.3,238.6),left:0.5},{from:p(-632.9,308.6),to:p(-642.0,315.7),left:-1},{from:p(-278.8,-91.1),to:p(-263.7,-111.1),left:0.5}],
+  shifts:[{from:p(-737.8,235.1),to:p(-710.3,225.9),left:0.5},{from:p(-660.3,234.6),to:p(-654.3,238.6),left:0.5},{from:p(-632.9,308.6),to:p(-642.0,315.7),left:-1},{from:p(-254.1,-122.6),to:p(-239.0,-142.5),left:0.5}],
   actors:[
     {id:'castle-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CASTLE_LEFT_PEDESTRIAN)},
-    {id:'princes-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PRINCES_MINI_CAR)},
+    {id:'princes-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(PRINCES_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'leopold-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(LEOPOLD_RIGHT_CAR)},
-    {id:'mountstuart-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MOUNTSTUART_LEFT_CAR)},
-    {id:'battery-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BATTERY_PEDESTRIAN)},
-    {id:'castle-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(CASTLE_RIGHT_CAR)}
+    {id:'leopold-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LEOPOLD_RIGHT_CAR)},
+    {id:'mountstuart-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MOUNTSTUART_LEFT_CAR)},
+    {id:'battery-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(BATTERY_PEDESTRIAN)},
+    {id:'castle-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(CASTLE_RIGHT_CAR)}
   ],
   challenges:[
     {
@@ -122,64 +120,50 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'princes-mini',
-      turn:'right',
-      title:'Mini-roundabout, turn right',
-      where:'Bishop Street at the East Princes Street mini-roundabout, right on to East Princes Street',
-      instruction:'At the mini-roundabout, turn right, please.',
-      instructAt:p(-516.7,216.8),
-      starts:[{actor:'princes-mini-car',at:p(-516.7,216.8),delay:0}],
-      endAt:p(-471.9,137.8),
-      quiet:[{x:-510,z:155,radius:16},{x:-514,z:173,radius:14}],
+      id:'princes-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'East Princes Street, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(-483.2,143.7),
+      starts:[{actor:'princes-pedestrian',at:p(-483.2,143.7),delay:0}],
+      endAt:p(-406.4,70.6),
+      quiet:[{x:-430,z:99,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-515.6,182.4)},frame:{yaw:0,pitch:22},state:'On Bishop Street, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-515.2,155.9)},when:{actor:'princes-mini-car',at:p(-480.5,146.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-515.2,155.9)},when:{actor:'princes-mini-car',at:p(-519.8,155.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-456.9,125.9)},when:{actor:'princes-pedestrian',at:p(-431.4,97.7)},frame:{yaw:0,pitch:28},
+          state:'On East Princes Street.'},
+        held:{pause:{kind:'stop',at:p(-441.3,110.4)},when:{actor:'princes-pedestrian',at:p(-426.4,102.6)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
         {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
           neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are turning right at the mini-roundabout.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and nothing else was coming round: this was the time to go.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone by.'
+          explain:'Go on: the pedestrian was across.'
         }
       ]
     },
@@ -189,14 +173,14 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Battery Place, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-306.6,-55.8),
-      starts:[{actor:'cyclist',at:p(-306.6,-55.8),delay:0}],
-      endAt:p(-263.7,-111.1),
+      instructAt:p(-281.9,-87.2),
+      starts:[{actor:'cyclist',at:p(-281.9,-87.2),delay:0}],
+      endAt:p(-239.0,-142.5),
       selfCancel:false,
-      quiet:[{x:-264,z:-111,radius:36}],
+      quiet:[{x:-239,z:-143,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-278.8,-91.1)},frame:{yaw:-15,pitch:28},state:'On Battery Place.'},
-        stopped:{pause:{kind:'stop',at:p(-263.7,-111.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-254.1,-122.6)},frame:{yaw:-15,pitch:28},state:'On Battery Place.'},
+        stopped:{pause:{kind:'stop',at:p(-239.0,-142.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -245,15 +229,15 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Battery Place, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-263.7,-111.1),
-      starts:[{actor:'cyclist',at:p(-306.6,-55.8),delay:0}],
-      endAt:p(-241.7,-138.3),
-      quietUntil:p(-217.0,-169.8),
-      quiet:[{x:-264,z:-111,radius:42}],
+      instructAt:p(-239.0,-142.5),
+      starts:[{actor:'cyclist',at:p(-281.9,-87.2),delay:0}],
+      endAt:p(-217.0,-169.8),
+      quietUntil:p(-192.3,-201.2),
+      quiet:[{x:-239,z:-143,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-263.7,-111.1)},when:{actor:'cyclist',at:p(-275.3,-93.6)},frame:{yaw:-155,pitch:28},
+        check:{pause:{kind:'stop',at:p(-239.0,-142.5)},when:{actor:'cyclist',at:p(-250.6,-125.0)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-263.7,-111.1)},when:{actor:'cyclist',at:p(-241.8,-138.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-239.0,-142.5)},when:{actor:'cyclist',at:p(-217.1,-169.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -329,13 +313,13 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-right','look-left','mirror-right'],
           rules:[
             {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The grey car was coming along Mountstuart Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+              message:'The white car was coming along Mountstuart Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
             {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
               message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
           ],
           accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the grey car coming along Mountstuart Road towards you has priority over you turning right.'
+          explain:'Wait: the white car coming along Mountstuart Road towards you has priority over you turning right.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -345,11 +329,11 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Leopold Road',
               message:'Look into Leopold Road before you turn: someone may be walking across its mouth.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and nothing else was coming: this was the time to turn.'}}
+              message:'The white car had gone by and nothing else was coming: this was the time to turn.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Check Leopold Road is clear, then turn: the grey car had gone by.'
+          explain:'Check Leopold Road is clear, then turn: the white car had gone by.'
         }
       ]
     },
@@ -390,14 +374,14 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: turning left, you join the lane of the traffic coming along Mountstuart Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car coming along Mountstuart Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
+              message:'The grey car coming along Mountstuart Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming along Mountstuart Road from the right was close.'
+          explain:'Give way: the grey car coming along Mountstuart Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -405,15 +389,15 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and Mountstuart Road was clear: this was the time to go.'}}
+              message:'The grey car had gone by and Mountstuart Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the blue car had gone by.'
+          explain:'Look right and left again, then go: the grey car had gone by.'
         }
       ]
     },
@@ -502,14 +486,14 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Castle Street from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Castle Street from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
+              message:'The blue car coming along Castle Street from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Castle Street from the right was close.'
+          explain:'Give way: the blue car coming along Castle Street from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -517,15 +501,15 @@ export const ROTHESAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and Castle Street was clear: this was the time to go.'}}
+              message:'The blue car had gone by and Castle Street was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone by.'
+          explain:'Look right and left again, then go: the blue car had gone by.'
         }
       ]
     }

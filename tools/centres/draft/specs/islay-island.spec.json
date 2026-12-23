@@ -9,8 +9,8 @@
  "title": "Bowmore: Main Street and Moss Road",
  "doc": "Islay, Bowmore, Main Street and Moss Road: seven challenges on a loop from the test centre: left on to Main Street, pulling up and moving off on Low Road, a pedestrian on Moss Road, right on to School Street, right into Hawthorn Lane across oncoming traffic, and right on to Main Street.",
  "start": {
-  "x": 140,
-  "z": -78,
+  "x": 137.3,
+  "z": -84.3,
   "headingDeg": 245
  },
  "through": [
@@ -67,7 +67,13 @@
    -78
   ]
  ],
- "shifts": [],
+ "shifts": [
+  {
+   "fromS": 1036,
+   "toS": 1046,
+   "left": -0.7
+  }
+ ],
  "challenges": [
   {
    "type": "emerge",
@@ -85,8 +91,8 @@
   {
    "type": "pullup",
    "id": "low-pull-up",
-   "I": 330,
-   "stop": 395,
+   "I": 333,
+   "stop": 398,
    "road": "Low Road"
   },
   {

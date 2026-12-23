@@ -154,17 +154,17 @@
    "note": "Our reading: on High Street, on 12 of 17 traces."
   },
   {
-   "name": "East Princes Street mini-roundabout",
-   "kind": "mini-roundabout",
+   "name": "Mountstuart Road and Leopold Road",
+   "kind": "junction",
    "map": {
-    "lat": 55.837708,
-    "lon": -5.051959
+    "lat": 55.844382,
+    "lon": -5.036633
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
-   "note": "Our reading: on East Princes Street, on 8 of 17 traces."
+   "note": "Our reading: on Mountstuart Road, on 8 of 17 traces."
   }
  ],
  "unmatched": [],

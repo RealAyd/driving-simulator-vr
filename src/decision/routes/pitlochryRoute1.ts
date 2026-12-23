@@ -229,7 +229,8 @@ export const PITLOCHRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(48.0,-135.0),
       starts:[{actor:'st-colm-mini-car',at:p(48.0,-135.0),delay:0}],
       endAt:p(88.6,-250.7),
-      quiet:[{x:79,z:-221,radius:16},{x:69,z:-188,radius:14}],
+      quietUntil:p(223.9,-374.7),
+      quiet:[{x:79,z:-221,radius:16},{x:69,z:-188,radius:14},{x:204,z:-408,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(65.6,-178.8)},frame:{yaw:0,pitch:22},state:'On West Moulin Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(73.5,-205.6)},when:{actor:'st-colm-mini-car',at:p(86.1,-235.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

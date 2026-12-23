@@ -195,7 +195,8 @@ export const MEDWAY_AMBLEY_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instructAt:p(-362.8,-322.8),
       starts:[{actor:'will-adams-roundabout-car',at:p(-362.8,-322.8),delay:0}],
       endAt:p(-449.2,-374.9),
-      quiet:[{x:-449,z:-336,radius:19},{x:-411,z:-332,radius:14}],
+      quietUntil:p(-433.6,-429.7),
+      quiet:[{x:-449,z:-336,radius:19},{x:-411,z:-332,radius:14},{x:-447,z:-378,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-401.3,-330.0)},frame:{yaw:0,pitch:22},state:'On Grosvenor Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-428.7,-335.2)},when:{actor:'will-adams-roundabout-car',at:p(-443.9,-357.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

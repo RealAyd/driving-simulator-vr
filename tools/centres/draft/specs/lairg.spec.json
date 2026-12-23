@@ -7,7 +7,7 @@
  "name": "Lairg",
  "scene": "lairg-route-1",
  "title": "Lairg: Main Street and Saval Road",
- "doc": "Lairg, Main Street and Saval Road: seven challenges on a loop from the test centre: pulling up and moving off, right into Manse Road and right into Culbuie Road, both across oncoming traffic, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street.",
+ "doc": "Lairg, Main Street and Saval Road: seven challenges on a loop from the test centre: pulling up and moving off, right into Manse Road across oncoming traffic, a pedestrian on Saval Road, right on to Laundry Road, a pedestrian on Laundry Road, and right on to Main Street.",
  "start": {
   "x": 190,
   "z": 335,
@@ -51,8 +51,8 @@
    300
   ],
   [
-   0,
-   300
+   135,
+   325
   ]
  ],
  "shifts": [
@@ -113,12 +113,15 @@
    "to": "Manse Road"
   },
   {
-   "type": "right",
-   "id": "culbuie-right",
-   "at": 1404,
+   "type": "ped",
+   "id": "saval-pedestrian",
+   "at": 1190,
    "road": "Saval Road",
-   "I": 1316,
-   "to": "Culbuie Road"
+   "I": 1120,
+   "view": {
+    "yaw": 0,
+    "pitch": 28
+   }
   },
   {
    "type": "emerge",
