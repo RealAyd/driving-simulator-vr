@@ -196,7 +196,7 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-391.7,-1721.9),
       starts:[{actor:'meethill-roundabout-car',at:p(-391.7,-1721.9),delay:0}],
       endAt:p(-264.6,-1718.6),
-      quiet:[{x:-278,z:-1757,radius:17},{x:-311,z:-1742,radius:14},{x:-752,z:-1657,radius:24}],
+      quiet:[{x:-278,z:-1757,radius:17},{x:-311,z:-1742,radius:14},{x:-752,z:-1657,radius:24},{x:222,z:-1180,radius:65},{x:-128,z:-1065,radius:70}],
       place:{
         approach:{pause:{kind:'moving',at:p(-320.4,-1739.7)},frame:{yaw:0,pitch:22},state:'On Kinmundy Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-294.2,-1749.2)},when:{actor:'meethill-roundabout-car',at:p(-271.7,-1736.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
