@@ -158,7 +158,6 @@ import {approachLanes,decisionPath,junctionDiscs,ringWays,routeBlocks,startRoads
 import {commitFor,rightAnswer} from '../decision/commit';
 import {actorDefs} from '../decision/actors';
 import {decisionReport} from '../decision/report';
-import {challengeEvidence,evidenceLine} from '../decision/evidence';
 import {ACTION_LOOK} from '../decision/actions';
 import {DecisionPanel} from '../ui/decisionPanel';
 import {gapLabel,type JudgedGap} from '../decision/gap';
@@ -2374,7 +2373,7 @@ export async function boot():Promise<void>{
     byId('exercise-detail').hidden=!chosen;
     const lessons=!!chosen&&!!entry?.lesson&&chosen.scenario===entry.lesson;
     lessonList.hidden=!lessons;lessonBack.hidden=true;byId('exercise-briefing').hidden=false;
-    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('route-evidence').hidden=true;byId('exercise-back').textContent='← All exercises';
+    startButton.disabled=false;startButton.textContent='Start practice';byId('start-watch').hidden=true;byId('exercise-back').textContent='← All exercises';
     // Ready to start: a sheet over the scene. What to drive here, where a place has more than one (lesson, free, test).
     byId('screen-start').classList.toggle('sheet',!!chosen);
     byId('exercise-briefing').classList.remove('open');
@@ -3312,7 +3311,7 @@ export async function boot():Promise<void>{
       if(at){
         decisionFrame=at.place.frame;
         showFrame(at.place.frame);
-        decisionPanel.show(at,decision?.practice!==null,decision?challengeEvidence(decision.route.id,at.challenge.id):null);
+        decisionPanel.show(at,decision?.practice!==null);
         // (The lane and signal are chosen looking down on the approach; the stage's own picture comes after.)
         if(decisionPanel.asked)showFrame(COMMIT_FRAME);
         // (The first decision: a short tour of the panel and the picture.)
@@ -3345,12 +3344,6 @@ export async function boot():Promise<void>{
     });
     startFromRow.replaceChildren(...buttons(i=>{startFrom=i;byId<HTMLButtonElement>('start-practice').click()}));
     pauseFromRow.replaceChildren(...buttons(i=>{if(!decision)return;startFrom=i;decision.practice=null;byId<HTMLButtonElement>('restart-button').click()}));
-  };
-  /** On the start sheet: how much of the route is on known test roads (nothing for a route without an evidence file). */
-  const showEvidence=(route:DecisionRoute|null)=>{
-    const line=route?evidenceLine(route.id,route.challenges.length):null;
-    byId('route-evidence').hidden=!line;
-    byId('route-evidence-line').textContent=line??'';
   };
   /** The car where the test (or the challenge practised) starts, and the runner going. */
   const beginDecision=()=>{
@@ -3448,7 +3441,7 @@ export async function boot():Promise<void>{
       if(path)stagedPath={route,location:place,path};
       return {path,roads:place.roads};
     });
-    showStartFrom(id?route:null);showEvidence(id?route:null);
+    showStartFrom(id?route:null);
     if(id&&tilesWanted)void startBackdrop(route);
   };
   // Scenarios: the routes whose centre holds what is typed (any order of words), all of them when nothing is.

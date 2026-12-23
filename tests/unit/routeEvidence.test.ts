@@ -2,7 +2,8 @@ import {describe,expect,it} from 'vitest';
 import {belowNewBar,evidenceEntry,evidenceRoads,roadKey,sameRoad} from '../../tools/centres/routeEvidence.mjs';
 import data from '../../src/decision/routeEvidence.json';
 import {DECISION_ROUTES} from '../../src/decision/routes';
-import {challengeEvidence,evidenceLine,routeEvidence} from '../../src/decision/evidence';
+// @ts-ignore (node, for the tests only)
+import {readdirSync,readFileSync} from 'node:fs';
 
 describe('route evidence generator',()=>{
   it('ships outcomes only: rounded share, known count, the challenge ids',()=>{
@@ -65,16 +66,8 @@ describe('route evidence generator',()=>{
     }
     expect(JSON.stringify(data)).not.toMatch(/routepov|youtube|instructor|forum|video|route-list|http/i);
   });
-  it('the app words it without naming sources, and says nothing for a route without evidence',()=>{
-    const s=routeEvidence('stafford-1')!;
-    expect(evidenceLine('stafford-1',8)).toBe(`${Math.round(s.share*100)}% on known test roads · ${s.known} of 8 at known test junctions`);
-    // Under half: no figure.
-    for(const id of ['east-kilbride-1','greenock-1'])
-      expect(evidenceLine(id,8)).toBe(`Less than 50% on known test roads · ${routeEvidence(id)!.known} of 8 at known test junctions`);
-    expect(evidenceLine('bedford-1',8)).toMatch(/^50% on known test roads/);
-    expect(challengeEvidence('stafford-1',s.challenges[0]!)).toBe('Known test junction');
-    expect(evidenceLine('no-such-route',8)).toBeNull();
-    expect(challengeEvidence('stafford-1','no-such')).toBeNull();
-    for(const r of DECISION_ROUTES){const l=evidenceLine(r.id,8);if(l)expect(l).not.toMatch(/—/)}
+  it('stays out of the app: no source file or page uses it or talks of known test roads (the owner, 23 December 2026)',()=>{
+    const files=(readdirSync('src',{recursive:true}) as string[]).filter(f=>/\.ts$/.test(f)).map(f=>`src/${f}`).concat('sim/index.html');
+    for(const f of files)expect(readFileSync(f,'utf8'),f).not.toMatch(/routeEvidence\.json|known test (road|junction)|real test route/i);
   });
 });
