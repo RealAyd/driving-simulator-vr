@@ -1910,5 +1910,23 @@
    "heathfield-roundabout",
    "boundary-right"
   ]
+ },
+ "canterbury-1": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "dover-lights",
+   "watling-zebra",
+   "rhodaus-roundabout"
+  ]
+ },
+ "newtown-1": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "new-road-lights",
+   "canal-zebra",
+   "butterfly-right"
+  ]
  }
 }

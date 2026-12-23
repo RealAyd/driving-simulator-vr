@@ -1,0 +1,186 @@
+{
+ "slug": "canterbury",
+ "camel": "canterbury",
+ "n": 1,
+ "id": "canterbury-1",
+ "CONST": "CANTERBURY_ROUTE_1",
+ "name": "Canterbury",
+ "scene": "canterbury-route-1",
+ "title": "Canterbury: Castle Street and New Dover Road",
+ "doc": "Canterbury, Castle Street and New Dover Road: eight challenges on a loop from the test centre on New Dover Road: the lights at St George's Place, a zebra crossing on Watling Street, left on to Pin Hill, the Rhodaus Town roundabout, a signal crossing, pulling up and moving off on New Dover Road, and a pedestrian stepping out.",
+ "start": {
+  "x": 163,
+  "z": -203,
+  "headingDeg": 313
+ },
+ "through": [
+  [
+   138,
+   -227
+  ],
+  [
+   -36,
+   -368
+  ],
+  [
+   -222,
+   -376
+  ],
+  [
+   -436,
+   -416
+  ],
+  [
+   -658,
+   -413
+  ],
+  [
+   -659,
+   -213
+  ],
+  [
+   -445,
+   -250
+  ],
+  [
+   -228,
+   -381
+  ],
+  [
+   -30,
+   -374
+  ],
+  [
+   196,
+   -171
+  ],
+  [
+   423,
+   136
+  ],
+  [
+   658,
+   416
+  ],
+  [
+   467,
+   193
+  ],
+  [
+   239,
+   -112
+  ],
+  [
+   173,
+   -196
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "dover-lights",
+   "at": 135,
+   "I": 60,
+   "road": "New Dover Road",
+   "to": "St. George's Place"
+  },
+  {
+   "type": "zebra",
+   "id": "watling-zebra",
+   "at": 727,
+   "road": "Watling Street",
+   "quietMore": [
+    [
+     -600,
+     -471,
+     32
+    ],
+    [
+     -674,
+     -394,
+     42
+    ]
+   ],
+   "quietUntilS": 1150
+  },
+  {
+   "type": "emerge",
+   "id": "castle-emerge",
+   "dir": "left",
+   "at": 1315,
+   "I": 1235,
+   "from": "Castle Row",
+   "to": "Pin Hill",
+   "quietMore": [
+    [
+     -674,
+     -394,
+     42
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "id": "rhodaus-roundabout",
+   "exit": "second",
+   "actorFrom": [
+    -195,
+    -205,
+    313
+   ],
+   "actorVia": [
+    [
+     -377,
+     -357
+    ]
+   ],
+   "at": 1720,
+   "I": 1650,
+   "road": "Rhodaus Town",
+   "to": "Upper Bridge Street",
+   "name": "the Rhodaus Town roundabout"
+  },
+  {
+   "type": "crossing",
+   "id": "georges-crossing",
+   "at": 2170,
+   "road": "St. George's Place"
+  },
+  {
+   "type": "pullup",
+   "id": "dover-pull-up",
+   "I": 2697,
+   "stop": 2765,
+   "road": "New Dover Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "dover-move-off",
+   "quietMore": [
+    [
+     678,
+     443,
+     48
+    ]
+   ],
+   "quietUntilS": 3320
+  },
+  {
+   "type": "ped",
+   "id": "dover-pedestrian",
+   "at": 3650,
+   "road": "New Dover Road"
+  }
+ ],
+ "shifts": [],
+ "traced": [
+  "New Dover Road",
+  "St. George's Place",
+  "Rhodaus Town",
+  "Pin Hill",
+  "Upper Bridge Street",
+  "Rheims Way",
+  "Broad Street",
+  "Military Road"
+ ]
+}

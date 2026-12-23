@@ -299,8 +299,8 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(335.5,-539.2),
       starts:[{actor:'tanerdy-roundabout-car',at:p(335.5,-539.2),delay:0}],
       endAt:p(437.4,-601.3),
-      quietUntil:p(457.3,-613.3),
-      quiet:[{x:422,z:-565,radius:13},{x:385,z:-565,radius:14}],
+      quietUntil:p(476.5,-730.3),
+      quiet:[{x:422,z:-565,radius:13},{x:385,z:-565,radius:14},{x:523,z:-682,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(375.0,-562.8)},frame:{yaw:0,pitch:22},state:'On Tanerdy, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(402.7,-565.6)},when:{actor:'tanerdy-roundabout-car',at:p(414.3,-556.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
