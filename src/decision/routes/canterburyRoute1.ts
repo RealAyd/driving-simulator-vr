@@ -439,8 +439,8 @@ export const CANTERBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(386.1,82.2),
       starts:[{actor:'cyclist',at:p(345.5,27.7),delay:0}],
       endAt:p(406.6,110.5),
-      quietUntil:p(430.7,142.4),
-      quiet:[{x:386,z:82,radius:42}],
+      quietUntil:p(627.8,412.7),
+      quiet:[{x:386,z:82,radius:42},{x:678,z:443,radius:48}],
       place:{
         check:{pause:{kind:'stop',at:p(386.1,82.2)},when:{actor:'cyclist',at:p(372.2,66.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

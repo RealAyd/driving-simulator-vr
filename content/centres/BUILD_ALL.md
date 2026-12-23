@@ -191,7 +191,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 183 | Lanark | 0 | 0 | 1845 | blocked: the centre is at Lanark Agricultural Centre, 2 km from the town on the A73, which is not among the eight roads the traces page lists (27 traces: they run out to Ayr Road, Lanark Road and Stanmore Road). A map search of loops up to 16 km reaches 42% on traced roads at best (the bar is 50%) |
 | 184 | Dumbarton | 0 | 0 | 1812 | |
 | 185 | Newtown | 0 | 0 | 1740 | |
-| 186 | Barrow In Furness | 0 | 0 | 1735 | |
+| 186 | Barrow In Furness | 0 | 0 | 1735 | built: route 1 (`barrow-in-furness-1`), all checks pass, 23 December; in the next release |
 | 187 | Oswestry | 0 | 0 | 1660 | built: route 1 (`oswestry-1`), all checks pass, 23 December; in the next release |
 | 188 | Barry | 0 | 0 | 1621 | not ready, no button: route 1 (`barry-1`) is drafted (77% on traced roads, only 3 traces) and passes the checker and each challenge on its own, but the way has to turn back through the gap in the central reservation on Ffordd y Mileniwm at Ffordd y Dociau, and the car goes over the kerb there (first drive fails). The test centre's road lets cars out one way only, so every other loop found is under 60% with no two clean known junctions |
 | 189 | Brecon | 0 | 0 | 1565 | |

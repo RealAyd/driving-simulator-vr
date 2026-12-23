@@ -1851,5 +1851,13 @@
    "shrewsbury-crossing",
    "maesbury-right"
   ]
+ },
+ "barrow-in-furness-1": {
+  "share": 0.72,
+  "known": 2,
+  "challenges": [
+   "ironworks-lights",
+   "schneider-roundabout"
+  ]
  }
 }

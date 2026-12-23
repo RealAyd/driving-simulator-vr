@@ -1,0 +1,223 @@
+{
+ "slug": "barrow-in-furness",
+ "camel": "barrowInFurness",
+ "n": 1,
+ "id": "barrow-in-furness-1",
+ "CONST": "BARROW_IN_FURNESS_ROUTE_1",
+ "name": "Barrow In Furness",
+ "scene": "barrow-in-furness-route-1",
+ "title": "Barrow In Furness: Abbey Road and Walney Road",
+ "doc": "Barrow In Furness, Abbey Road and Walney Road: eight challenges on a loop from the test centre on Ironworks Road: left at the lights on to Walney Road, right into Wilkie Road across oncoming traffic, the Schneider Road roundabout, pulling up and moving off on Devonshire Road, right at the lights on to Abbey Road, a signal crossing, and a zebra crossing at Ramsden Square.",
+ "start": {
+  "x": -627.8,
+  "z": 87.2,
+  "headingDeg": 6.0
+ },
+ "through": [
+  [
+   -585,
+   -33
+  ],
+  [
+   -432,
+   -279
+  ],
+  [
+   -303,
+   -505
+  ],
+  [
+   -17,
+   -532
+  ],
+  [
+   204,
+   -764
+  ],
+  [
+   459,
+   -587
+  ],
+  [
+   543,
+   -410
+  ],
+  [
+   646,
+   -300
+  ],
+  [
+   648,
+   -74
+  ],
+  [
+   414,
+   183
+  ],
+  [
+   159,
+   418
+  ],
+  [
+   27,
+   548
+  ],
+  [
+   -18,
+   590
+  ],
+  [
+   -85,
+   647
+  ],
+  [
+   -101,
+   740
+  ],
+  [
+   -52,
+   764
+  ],
+  [
+   -47,
+   739
+  ],
+  [
+   -71,
+   742
+  ],
+  [
+   -110,
+   731
+  ],
+  [
+   -216,
+   617
+  ],
+  [
+   -324,
+   584
+  ],
+  [
+   -400,
+   654
+  ],
+  [
+   -550,
+   529
+  ],
+  [
+   -648,
+   197
+  ],
+  [
+   -630,
+   105
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "lights",
+   "id": "ironworks-lights",
+   "dir": "left",
+   "at": 267,
+   "I": 207,
+   "road": "Ironworks Road",
+   "to": "Walney Road"
+  },
+  {
+   "type": "right",
+   "id": "wilkie-right",
+   "actorVia": [
+    [
+     -435,
+     -426
+    ],
+    [
+     -431.5,
+     -325
+    ]
+   ],
+   "at": 713,
+   "I": 622,
+   "road": "Walney Road",
+   "to": "Wilkie Road",
+   "stop": 696
+  },
+  {
+   "type": "roundabout",
+   "id": "schneider-roundabout",
+   "exit": "second",
+   "actorFrom": [
+    182,
+    -533,
+    317
+   ],
+   "actorVia": [
+    [
+     72,
+     -667
+    ]
+   ],
+   "at": 1284,
+   "I": 1210,
+   "road": "Devonshire Road",
+   "to": "Devonshire Road",
+   "name": "the Schneider Road roundabout"
+  },
+  {
+   "type": "pullup",
+   "id": "devonshire-pull-up",
+   "I": 1512,
+   "stop": 1567,
+   "road": "Devonshire Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "devonshire-move-off"
+  },
+  {
+   "type": "lights",
+   "id": "cheltenham-lights",
+   "dir": "right",
+   "at": 2385,
+   "I": 2327,
+   "road": "Cheltenham Street",
+   "to": "Abbey Road"
+  },
+  {
+   "type": "crossing",
+   "id": "abbey-crossing",
+   "at": 2735,
+   "road": "Abbey Road"
+  },
+  {
+   "type": "zebra",
+   "id": "ramsden-zebra",
+   "at": 3459,
+   "road": "Abbey Road"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 684,
+   "toS": 699,
+   "left": 0.7
+  },
+  {
+   "fromS": 3693,
+   "toS": 3702,
+   "left": 1.0
+  }
+ ],
+ "traced": [
+  "Ironworks Road",
+  "Walney Road",
+  "Abbey Road",
+  "Hindpool Road",
+  "North Road",
+  "Park Road",
+  "Devonshire Road",
+  "Duke Street"
+ ]
+}
