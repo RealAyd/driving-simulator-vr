@@ -133,7 +133,7 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'bondgate-without-zebra-pedestrian',at:p(636.0,299.0),delay:0}],
       endAt:p(720.3,350.3),
       quietUntil:p(1007.9,308.6),
-      quiet:[{x:697,z:344,radius:11},{x:650,z:308,radius:42},{x:1003,z:419,radius:30},{x:1004,z:367,radius:30},{x:1006,z:284,radius:30}],
+      quiet:[{x:697,z:344,radius:8},{x:650,z:308,radius:42},{x:1003,z:419,radius:30},{x:1004,z:367,radius:30},{x:1006,z:284,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(656.9,314.1)},frame:{yaw:0,pitch:24},state:'On Bondgate Without, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(690.4,339.4)},when:{actor:'bondgate-without-zebra-pedestrian',at:p(698.0,343.4)},frame:{yaw:0,pitch:30},
