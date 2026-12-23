@@ -123,8 +123,8 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-335.2,-28.6),
       starts:[{actor:'cyclist',at:p(-388.0,0.0),delay:0}],
       endAt:p(-305.2,-46.5),
-      quietUntil:p(-272.7,-69.8),
-      quiet:[{x:-335,z:-29,radius:42}],
+      quietUntil:p(-240.4,-153.8),
+      quiet:[{x:-335,z:-29,radius:42},{x:-217,z:-114,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(-335.2,-28.6)},when:{actor:'cyclist',at:p(-352.9,-17.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -411,7 +411,8 @@ export const DUNS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(130.1,99.3),
       starts:[{actor:'station-mini-car',at:p(130.1,99.3),delay:0}],
       endAt:p(17.0,65.6),
-      quiet:[{x:30,z:106,radius:16},{x:60,z:105,radius:14}],
+      quietUntil:p(-141.8,11.0),
+      quiet:[{x:30,z:106,radius:16},{x:60,z:105,radius:14},{x:-110,z:-20,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(69.5,103.2)},frame:{yaw:0,pitch:22},state:'On Bridgend, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(41.9,108.0)},when:{actor:'station-mini-car',at:p(23.4,74.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

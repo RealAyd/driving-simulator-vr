@@ -1930,5 +1930,15 @@
    "belford-crossing",
    "bypass-roundabout"
   ]
+ },
+ "isles-of-scilly-1": {
+  "share": 0.77,
+  "known": 4,
+  "challenges": [
+   "thomas-right",
+   "carn-right",
+   "old-town-right",
+   "well-right"
+  ]
  }
 }

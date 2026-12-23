@@ -410,7 +410,7 @@ export const CAMPBELTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-369.6,-321.1),
       starts:[{actor:'millknowe-pedestrian',at:p(-369.6,-321.1),delay:0}],
       endAt:p(-316.2,-237.8),
-      quiet:[{x:-336,z:-269,radius:26}],
+      quiet:[{x:-336,z:-269,radius:26},{x:-365,z:-314,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-363.1,-311.0)},when:{actor:'millknowe-pedestrian',at:p(-334.8,-269.8)},frame:{yaw:0,pitch:28},
           state:'On Millknowe Road.'},

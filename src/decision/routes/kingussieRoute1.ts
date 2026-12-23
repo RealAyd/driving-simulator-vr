@@ -192,7 +192,8 @@ export const KINGUSSIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-325.4,-275.5),
       starts:[{actor:'gynack-right-car',at:p(-325.4,-275.5),delay:0}],
       endAt:p(-200.5,-335.8),
-      quiet:[{x:-255,z:-348,radius:18},{x:-219,z:-340,radius:14}],
+      quietUntil:p(-205.3,-337.3),
+      quiet:[{x:-255,z:-348,radius:18},{x:-219,z:-340,radius:14},{x:-248,z:-353,radius:42},{x:-369,z:-207,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-266.7,-335.2)},frame:{yaw:0,pitch:22},state:'On Middle Terrace, Gynack Road ahead.'},
         line:{pause:{kind:'stop',at:p(-254.6,-348.5)},when:{actor:'gynack-right-car',at:p(-219.5,-340.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -363,7 +364,7 @@ export const KINGUSSIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(316.5,-298.1),
       starts:[{actor:'dunbarry-right-car',at:p(316.5,-298.1),delay:0}],
       endAt:p(290.6,-198.5),
-      quiet:[{x:334,z:-228,radius:18},{x:307,z:-209,radius:14}],
+      quiet:[{x:334,z:-228,radius:18},{x:307,z:-209,radius:14},{x:314,z:-291,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(326.5,-244.4)},frame:{yaw:0,pitch:22},state:'On Dunbarry Road, High Street ahead.'},
         line:{pause:{kind:'stop',at:p(333.8,-228.0)},when:{actor:'dunbarry-right-car',at:p(306.6,-209.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

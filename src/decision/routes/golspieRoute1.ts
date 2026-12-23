@@ -459,7 +459,8 @@ export const GOLSPIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-168.2,65.1),
       starts:[{actor:'seaforth-right-car',at:p(-168.2,65.1),delay:0}],
       endAt:p(-134.4,178.3),
-      quiet:[{x:-103,z:138,radius:18},{x:-123,z:164,radius:14}],
+      quietUntil:p(-99.0,142.3),
+      quiet:[{x:-103,z:138,radius:18},{x:-123,z:164,radius:14},{x:-131,z:109,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-115.7,124.9)},frame:{yaw:0,pitch:22},state:'On Seaforth Road, Main Street ahead.'},
         line:{pause:{kind:'stop',at:p(-102.9,137.5)},when:{actor:'seaforth-right-car',at:p(-123.1,163.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

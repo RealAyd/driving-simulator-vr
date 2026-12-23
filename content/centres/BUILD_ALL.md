@@ -259,7 +259,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 251 | Isle of Mull | 0 | 0 | 28 | blocked, 23 December: the only published source is one older route list, and none of its road names (Craignure Rd, Tobermory Rd, Ulva Ferry Rd) is on the map; round Salen, where the test centre is, the only loop is 1.1 km, too short for seven challenges |
 | 252 | Barra | 0 | 0 | 10 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
 | 253 | Isle of Tiree | 0 | 0 | 10 | blocked, 23 December: the only published source is one older route list, and its roads run to Scarinish and back by single-track roads with no names on the map; the only loop by the test centre is about 0.7 km, too short for seven challenges |
-| 254 | Isles of Scilly | 0 | 0 | 8 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 254 | Isles of Scilly | 0 | 0 | 8 | built: route 1 (`isles-of-scilly-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 77% on named roads, older list only, no traces |
 | 255 | Aberfeldy | 0 | 0 | 0 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
 | 256 | Armagh | 0 | 0 | 0 | |
 | 257 | Ashford (London Middlesex) | 0 | 0 | 0 | |

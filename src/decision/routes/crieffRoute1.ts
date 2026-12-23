@@ -174,7 +174,8 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(304.1,445.1),
       starts:[{actor:'broich-pedestrian',at:p(304.1,445.1),delay:0}],
       endAt:p(390.6,493.2),
-      quiet:[{x:358,z:476,radius:26}],
+      quietUntil:p(426.1,456.9),
+      quiet:[{x:358,z:476,radius:26},{x:411,z:499,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(314.5,451.1)},when:{actor:'broich-pedestrian',at:p(358.9,474.1)},frame:{yaw:0,pitch:28},
           state:'On Broich Road.'},
@@ -351,7 +352,7 @@ export const CRIEFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-84.4,-228.9),
       starts:[{actor:'king-right-car',at:p(-84.4,-228.9),delay:0}],
       endAt:p(-123.9,-350.6),
-      quiet:[{x:-154,z:-305,radius:18},{x:-135,z:-334,radius:14}],
+      quiet:[{x:-154,z:-305,radius:18},{x:-135,z:-334,radius:14},{x:10,z:-136,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-141.2,-292.4)},frame:{yaw:0,pitch:22},state:'On Commissioner Street, King Street ahead.'},
         line:{pause:{kind:'stop',at:p(-153.9,-305.1)},when:{actor:'king-right-car',at:p(-135.4,-334.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
