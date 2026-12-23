@@ -202,7 +202,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 194 | Wallasey | 0 | 0 | 1276 | built: route 1 (`wallasey-1`), all checks pass, 23 December |
 | 195 | Hexham | 0 | 0 | 1213 | built: route 1 (`hexham-1`), all checks pass, 23 December |
 | 196 | Alnwick | 0 | 0 | 1093 | built: route 1 (`alnwick-1`), all checks pass, 23 December |
-| 197 | Inverurie | 0 | 0 | 1090 | |
+| 197 | Inverurie | 0 | 0 | 1090 | built: route 1 (`inverurie-1`), all checks pass, 23 December |
 | 198 | Cumnock | 0 | 0 | 906 | built: route 1 (`cumnock-1`), all checks pass, 23 December |
 | 199 | Alness | 0 | 0 | 865 | built: route 1 (`alness-1`), all checks pass, 23 December |
 | 200 | Louth | 0 | 0 | 829 | built: route 1 (`louth-1`), all checks pass, 23 December |
