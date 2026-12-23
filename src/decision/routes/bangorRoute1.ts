@@ -237,7 +237,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-403.7,-763.5),
       starts:[{actor:'fairview-right-car',at:p(-403.7,-763.5),delay:0}],
       endAt:p(-478.6,-737.7),
-      quiet:[{x:-438,z:-718,radius:14},{x:-467,z:-682,radius:22},{x:-404,z:-764,radius:16}],
+      quiet:[{x:-438,z:-718,radius:14},{x:-467,z:-682,radius:22},{x:-404,z:-764,radius:16},{x:-362,z:-822,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-422.8,-736.7)},frame:{yaw:0,pitch:20},state:'On Stryd Ambrose.'},
         centre:{pause:{kind:'stop',at:p(-437.7,-717.8)},when:{actor:'fairview-right-car',at:p(-467.3,-682.2)},frame:{yaw:0,pitch:32},

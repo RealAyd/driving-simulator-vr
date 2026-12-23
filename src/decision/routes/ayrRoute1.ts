@@ -258,7 +258,7 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-522.3,-276.6),
       endAt:p(-489.2,-265.9),
-      quiet:[{x:-513,z:-273,radius:24}],
+      quiet:[{x:-513,z:-273,radius:24},{x:-605,z:-315,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-548.5,-284.6)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Marchfield Road.'},
         line:{pause:{kind:'stop',at:p(-528.8,-277.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
@@ -426,8 +426,7 @@ export const AYR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(599.9,250.6),
       starts:[{actor:'heathfield-roundabout-car',at:p(599.9,250.6),delay:0}],
       endAt:p(705.0,291.5),
-      quietUntil:p(640.1,271.6),
-      quiet:[{x:673,z:292,radius:12},{x:649,z:273,radius:14},{x:679,z:297,radius:17}],
+      quiet:[{x:673,z:292,radius:8},{x:649,z:273,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(640.4,268.0)},frame:{yaw:0,pitch:22},state:'On Heathfield Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(664.5,282.2)},when:{actor:'heathfield-roundabout-car',at:p(668.9,295.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
