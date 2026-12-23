@@ -362,7 +362,8 @@ export const CHELTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(433.9,159.9),
       starts:[{actor:'hewlett-car',at:p(433.9,159.9),delay:0}],
       endAt:p(369.1,217.2),
-      quiet:[{x:414,z:227,radius:18},{x:367,z:213,radius:14}],
+      quietUntil:p(184.7,252.7),
+      quiet:[{x:203,z:255,radius:24},{x:414,z:227,radius:18},{x:367,z:213,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(423.7,198.6)},frame:{yaw:0,pitch:22},state:'On Cleeve View Road, Hewlett Road ahead.'},
         line:{pause:{kind:'stop',at:p(418.2,219.9)},when:{actor:'hewlett-car',at:p(375.4,215.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
