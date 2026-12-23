@@ -1880,5 +1880,14 @@
    "stoneykirk-roundabout",
    "harbour-crossing"
   ]
+ },
+ "grantown-on-spey-1": {
+  "share": 0.85,
+  "known": 3,
+  "challenges": [
+   "forest-lights",
+   "grant-right",
+   "spey-lights"
+  ]
  }
 }
