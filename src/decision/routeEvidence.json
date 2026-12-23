@@ -1744,5 +1744,33 @@
    "quay-right",
    "enterprise-right"
   ]
+ },
+ "southall-london-1": {
+  "share": 0.67,
+  "known": 2,
+  "challenges": [
+   "ruislip-pedestrian",
+   "mornington-mini"
+  ]
+ },
+ "wanstead-london-1": {
+  "share": 0.75,
+  "known": 4,
+  "challenges": [
+   "yard-emerge",
+   "spratt-hall-right",
+   "green-man-lights",
+   "high-street-lights"
+  ]
+ },
+ "mill-hill-london-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "bunns-pull-up",
+   "bunns-move-off",
+   "broadway-crossing",
+   "broadway-north-crossing"
+  ]
  }
 }
