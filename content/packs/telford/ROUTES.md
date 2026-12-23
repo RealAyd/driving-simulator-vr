@@ -48,3 +48,13 @@ Fixed on the way (in the route): the crossing on Trench Lock stops the car 4.5 m
 ## With the roundabout fix (22 December 2026)
 
 The drive result above is from before the changes to this route and the engine's roundabout lane fix (claude/roundabout-lane-fix, not merged yet). With that fix in a scratch copy: **6 of 6**, tested on a scene rebuilt with the fix and this centre's `osm-patches.json`. That scene has a field this branch cannot read, so the scene here is still the old one: rebuild it with the command in HOW_WE_BUILT_IT.md (fetch the map with `--patches`) once the fix is merged, and drive again. For the rebuilt scene the pull-up on Hortonwood 37 moved 73 m back, clear of cars parked there (0.40 m from the kerb, 29 m past Hortonwood 7), and two cars met at roundabouts pass the parked cars wider. **Unlisted** until the fix is merged.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right on the scene as built (not rebuilt): Hortonwood 30's made-up islands are taken off, as the map has none; the pull-up on
+Hortonwood 37 is at the kerb; the cyclist is nearer when moving off is marked dangerous; and Hortonwood 37 is kept clear of
+background traffic past its parked cars.
