@@ -1936,5 +1936,13 @@
    "west-lights",
    "dale-lights"
   ]
+ },
+ "haddington-1": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "market-lights",
+   "dunbar-roundabout"
+  ]
  }
 }
