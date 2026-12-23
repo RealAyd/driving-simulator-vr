@@ -34,9 +34,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On High Street, the crossing just ahead.'}},
   'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(963.6,-549.0)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(1009.0,-544.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On High Street, the crossing just ahead.'}},
-  'high-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(803.4,-589.4)},when:{actor:'high-right-car',at:p(769.5,-588.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'high-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(803.4,-589.3)},when:{actor:'high-right-car',at:p(769.5,-588.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Bank Lane, at the edge of High Street.'}},
-  'fyrish-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-7.4,-51.9)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'fyrish-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-7.0,-51.5)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Fyrish Way.'}}
 };
 
@@ -47,7 +47,7 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Alness: Novar Road and High Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-49.1,z:-8.2,headingDeg:143},
   through:pts([[-13,-6],[-46,-94],[-128,-171],[-156,-196],[-70,-283],[188,-419],[418,-566],[533,-628],[614,-615],[879,-565],[1157,-560],[1262,-595],[1256,-655],[1106,-670],[835,-710],[696,-695],[751,-649],[806,-609],[740,-590],[614,-615],[533,-628],[418,-566],[188,-419],[-70,-283],[-156,-196],[-128,-171],[-46,-94],[-13,-6],[-47,-5]]),
-  shifts:[{from:p(8.2,-25.9),to:p(8.1,-28.8),left:-0.2},{from:p(-169.0,-230.9),to:p(-166.0,-231.2),left:-0.5},{from:p(1281.6,-603.6),to:p(1282.8,-605.2),left:-0.35},{from:p(1236.0,-710.7),to:p(1233.5,-711.0),left:-0.2},{from:p(704.1,-729.5),to:p(701.2,-729.0),left:-0.35},{from:p(692.1,-660.7),to:p(694.5,-659.0),left:-0.5},{from:p(1181.5,-693.3),to:p(1157.8,-685.4),left:0.5}],
+  shifts:[{from:p(8.2,-26.0),to:p(8.1,-28.8),left:-0.2},{from:p(-168.9,-230.9),to:p(-165.9,-231.2),left:-0.5},{from:p(1281.6,-603.7),to:p(1282.8,-605.3),left:-0.35},{from:p(1235.4,-710.9),to:p(1233.5,-711.0),left:-0.2},{from:p(704.1,-729.5),to:p(701.2,-728.9),left:-0.35},{from:p(692.4,-660.3),to:p(694.6,-659.0),left:-0.35},{from:p(1188.6,-695.5),to:p(1164.9,-687.8),left:0.5}],
   actors:[
     {id:'b817-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(B817_ROUNDABOUT_CAR)},
     {id:'high-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIGH_ZEBRA_PEDESTRIAN)},
@@ -64,10 +64,10 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'Teaninich Avenue at the roundabout, right on to B817',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(-86.6,-135.4),
-      starts:[{actor:'b817-roundabout-car',at:p(-86.6,-135.4),delay:0}],
+      instructAt:p(-33.9,-78.4),
+      starts:[{actor:'b817-roundabout-car',at:p(-33.9,-78.4),delay:0}],
       endAt:p(-146.9,-242.8),
-      quiet:[{x:-177,z:-216,radius:20},{x:-149,z:-188,radius:14}],
+      quiet:[{x:-177,z:-216,radius:20},{x:-149,z:-188,radius:14},{x:8,z:-30,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(-141.7,-181.5)},frame:{yaw:0,pitch:22},state:'On Teaninich Avenue, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-161.8,-200.9)},when:{actor:'b817-roundabout-car',at:p(-165.0,-228.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -125,8 +125,8 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Zebra crossing',
       where:'High Street, the zebra crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(511.4,-625.9),
-      starts:[{actor:'high-zebra-pedestrian',at:p(511.4,-625.9),delay:0}],
+      instructAt:p(512.0,-626.1),
+      starts:[{actor:'high-zebra-pedestrian',at:p(512.0,-626.1),delay:0}],
       endAt:p(613.6,-616.3),
       quiet:[{x:589,z:-620,radius:18}],
       place:{
@@ -188,12 +188,12 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'High Street, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(930.6,-555.7),
-      starts:[{actor:'high-crossing-pedestrian',at:p(930.6,-555.7),delay:0}],
+      instructAt:p(931.2,-555.6),
+      starts:[{actor:'high-crossing-pedestrian',at:p(931.2,-555.6),delay:0}],
       lights:p(1007.78,-539.06),
       endAt:p(1032.6,-535.7),
-      quietUntil:p(1211.8,-703.5),
-      quiet:[{x:1008,z:-539,radius:18},{x:1283,z:-606,radius:30},{x:1235,z:-711,radius:30}],
+      quietUntil:p(1212.2,-703.6),
+      quiet:[{x:1008,z:-539,radius:18},{x:1283,z:-605,radius:30},{x:1236,z:-711,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(963.6,-549.0)},lights:'red',frame:{yaw:0,pitch:24},state:'On High Street, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(999.0,-542.5)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(1008.0,-540.1)},frame:{yaw:0,pitch:30},
@@ -254,14 +254,14 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Perrins Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(1201.3,-700.1),
-      starts:[{actor:'cyclist',at:p(1201.3,-700.1),delay:0}],
-      endAt:p(1157.8,-685.4),
+      instructAt:p(1208.4,-702.4),
+      starts:[{actor:'cyclist',at:p(1208.4,-702.4),delay:0}],
+      endAt:p(1164.9,-687.8),
       selfCancel:false,
-      quiet:[{x:1158,z:-685,radius:36}],
+      quiet:[{x:1165,z:-688,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(1181.5,-693.3)},frame:{yaw:-15,pitch:28},state:'On Perrins Road.'},
-        stopped:{pause:{kind:'stop',at:p(1157.8,-685.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(1188.6,-695.5)},frame:{yaw:-15,pitch:28},state:'On Perrins Road.'},
+        stopped:{pause:{kind:'stop',at:p(1164.9,-687.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -310,15 +310,15 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Perrins Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(1157.8,-685.4),
-      starts:[{actor:'cyclist',at:p(1201.3,-700.1),delay:0}],
-      endAt:p(1124.2,-675.6),
-      quietUntil:p(775.0,-584.6),
-      quiet:[{x:1158,z:-685,radius:42},{x:700,z:-728,radius:30},{x:692,z:-660,radius:30},{x:810,z:-636,radius:30},{x:800,z:-582,radius:30}],
+      instructAt:p(1164.9,-687.8),
+      starts:[{actor:'cyclist',at:p(1208.4,-702.4),delay:0}],
+      endAt:p(1131.3,-677.9),
+      quietUntil:p(774.5,-584.7),
+      quiet:[{x:1165,z:-688,radius:42},{x:700,z:-728,radius:30},{x:692,z:-661,radius:30},{x:811,z:-636,radius:30},{x:799,z:-581,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(1157.8,-685.4)},when:{actor:'cyclist',at:p(1177.2,-693.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(1164.9,-687.8)},when:{actor:'cyclist',at:p(1184.3,-695.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(1157.8,-685.4)},when:{actor:'cyclist',at:p(1124.4,-675.6)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(1164.9,-687.8)},when:{actor:'cyclist',at:p(1131.3,-677.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -362,14 +362,14 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Bank Lane, right on to High Street',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(810.9,-627.6),
-      starts:[{actor:'high-right-car',at:p(810.9,-627.6),delay:0}],
-      endAt:p(750.1,-586.8),
-      quiet:[{x:803,z:-589,radius:18},{x:770,z:-588,radius:14}],
+      instructAt:p(810.8,-627.1),
+      starts:[{actor:'high-right-car',at:p(810.8,-627.1),delay:0}],
+      endAt:p(749.6,-586.9),
+      quiet:[{x:803,z:-589,radius:18},{x:769,z:-588,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(806.9,-607.0)},frame:{yaw:0,pitch:22},state:'On Bank Lane, High Street ahead.'},
-        line:{pause:{kind:'stop',at:p(803.4,-589.4)},when:{actor:'high-right-car',at:p(769.5,-588.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(803.4,-589.4)},when:{actor:'high-right-car',at:p(823.1,-578.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(803.4,-589.3)},when:{actor:'high-right-car',at:p(769.5,-588.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(803.4,-589.3)},when:{actor:'high-right-car',at:p(823.1,-578.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -425,15 +425,15 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Novar Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(474.1,-600.6),
-      starts:[{actor:'novar-pedestrian',at:p(474.1,-600.6),delay:0}],
-      endAt:p(391.0,-546.7),
-      quietUntil:p(-6.2,-9.4),
-      quiet:[{x:422,z:-567,radius:26},{x:11,z:-27,radius:30}],
+      instructAt:p(473.6,-600.2),
+      starts:[{actor:'novar-pedestrian',at:p(473.6,-600.2),delay:0}],
+      endAt:p(390.6,-546.4),
+      quietUntil:p(-6.6,-9.1),
+      quiet:[{x:422,z:-567,radius:26},{x:11,z:-26,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(464.4,-593.4)},when:{actor:'novar-pedestrian',at:p(422.9,-565.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(464.0,-593.1)},when:{actor:'novar-pedestrian',at:p(422.5,-565.2)},frame:{yaw:0,pitch:28},
           state:'On Novar Road.'},
-        held:{pause:{kind:'stop',at:p(435.6,-575.3)},when:{actor:'novar-pedestrian',at:p(419.2,-571.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(435.2,-575.0)},when:{actor:'novar-pedestrian',at:p(418.7,-571.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -475,15 +475,15 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Teaninich Avenue, right into Fyrish Way',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-49.3,-99.6),
-      starts:[{actor:'fyrish-right-car',at:p(-49.3,-99.6),delay:0}],
-      endAt:p(-8.4,-7.5),
-      quiet:[{x:-7,z:-52,radius:14},{x:27,z:1,radius:22},{x:-49,z:-100,radius:16}],
+      instructAt:p(-49.0,-99.2),
+      starts:[{actor:'fyrish-right-car',at:p(-49.0,-99.2),delay:0}],
+      endAt:p(-8.8,-7.1),
+      quiet:[{x:-7,z:-51,radius:14},{x:27,z:1,radius:22},{x:-49,z:-99,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-22.9,-70.2)},frame:{yaw:0,pitch:20},state:'On Teaninich Avenue.'},
-        centre:{pause:{kind:'stop',at:p(-7.4,-51.9)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-22.6,-69.8)},frame:{yaw:0,pitch:20},state:'On Teaninich Avenue.'},
+        centre:{pause:{kind:'stop',at:p(-7.0,-51.5)},when:{actor:'fyrish-right-car',at:p(27.2,1.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Fyrish Way.'},
-        clear:{pause:{kind:'stop',at:p(-7.4,-51.9)},when:{actor:'fyrish-right-car',at:p(-23.7,-65.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-7.0,-51.5)},when:{actor:'fyrish-right-car',at:p(-23.3,-65.3)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
