@@ -67,7 +67,7 @@ export const DUNOON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(187.5,123.7),
       starts:[{actor:'highland-right-car',at:p(187.5,123.7),delay:0}],
       endAt:p(74.9,153.6),
-      quiet:[{x:113,z:189,radius:18},{x:88,z:166,radius:14}],
+      quiet:[{x:113,z:189,radius:18},{x:88,z:166,radius:14},{x:173,z:134,radius:42},{x:229,z:94,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(124.5,175.6)},frame:{yaw:0,pitch:22},state:'On Highland Avenue, the main road ahead.'},
         line:{pause:{kind:'stop',at:p(112.6,189.1)},when:{actor:'highland-right-car',at:p(87.8,165.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -362,7 +362,7 @@ export const DUNOON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(538.7,-102.3),
       starts:[{actor:'ferry-pedestrian',at:p(538.7,-102.3),delay:0}],
       endAt:p(543.9,-3.5),
-      quiet:[{x:542,z:-40,radius:26}],
+      quiet:[{x:542,z:-40,radius:26},{x:536,z:-147,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(539.5,-90.4)},when:{actor:'ferry-pedestrian',at:p(543.7,-40.4)},frame:{yaw:0,pitch:28},
           state:'On Ferry Road.'},

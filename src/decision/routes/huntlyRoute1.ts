@@ -65,7 +65,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(119.4,30.6),
       starts:[{actor:'market-right-car',at:p(119.4,30.6),delay:0}],
       endAt:p(198.1,119.5),
-      quiet:[{x:223,z:76,radius:18},{x:206,z:105,radius:14}],
+      quiet:[{x:223,z:76,radius:18},{x:206,z:105,radius:14},{x:96,z:14,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(206.2,69.2)},frame:{yaw:0,pitch:22},state:'On Market Street, George V Avenue ahead.'},
         line:{pause:{kind:'stop',at:p(222.7,76.3)},when:{actor:'market-right-car',at:p(206.4,105.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
@@ -247,8 +247,8 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-169.2,135.1),
       starts:[{actor:'cyclist',at:p(-114.3,159.3),delay:0}],
       endAt:p(-200.1,118.9),
-      quietUntil:p(-236.3,101.9),
-      quiet:[{x:-169,z:135,radius:42}],
+      quietUntil:p(-238.5,64.2),
+      quiet:[{x:-169,z:135,radius:42},{x:-243,z:100,radius:42}],
       place:{
         check:{pause:{kind:'stop',at:p(-169.2,135.1)},when:{actor:'cyclist',at:p(-149.4,142.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -298,7 +298,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-153.5,-100.9),
       starts:[{actor:'depot-pedestrian',at:p(-153.5,-100.9),delay:0}],
       endAt:p(-62.4,-62.2),
-      quiet:[{x:-96,z:-77,radius:26}],
+      quiet:[{x:-96,z:-77,radius:26},{x:-214,z:14,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-142.3,-96.6)},when:{actor:'depot-pedestrian',at:p(-95.5,-78.5)},frame:{yaw:0,pitch:28},
           state:'On Depot Road.'},
@@ -347,7 +347,8 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(238.0,-300.9),
       starts:[{actor:'king-left-car',at:p(238.0,-300.9),delay:0}],
       endAt:p(244.1,-428.3),
-      quiet:[{x:286,z:-398,radius:18},{x:314,z:-391,radius:14}],
+      quietUntil:p(38.9,-478.8),
+      quiet:[{x:286,z:-398,radius:18},{x:314,z:-391,radius:14},{x:57,z:-519,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(277.3,-382.4)},frame:{yaw:0,pitch:22},state:'On King Street, Deveron Road ahead.'},
         line:{pause:{kind:'stop',at:p(285.6,-398.4)},when:{actor:'king-left-car',at:p(313.5,-391.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
