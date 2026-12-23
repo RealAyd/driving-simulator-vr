@@ -158,14 +158,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 150 | Carlisle | 0 | 0 | 3684 | |
 | 151 | Barnstaple | 0 | 0 | 3583 | |
 | 152 | Ludlow | 0 | 0 | 3529 | |
-| 153 | Ashford (Kent) | 0 | 0 | 3504 | |
+| 153 | Ashford (Kent) | 0 | 0 | 3504 | built: route 1 (`ashford-kent-1`), all checks pass, 23 December; in the next release |
 | 154 | Hinckley | 0 | 0 | 3465 | built: route 1 (`hinckley-1`), all checks pass, 23 December; in the next release |
 | 155 | Buxton | 0 | 0 | 3449 | |
 | 156 | Llanelli | 0 | 0 | 3442 | |
 | 157 | Bangor | 0 | 0 | 3433 | |
 | 158 | Hereford | 0 | 0 | 3352 | |
 | 159 | Canterbury | 0 | 0 | 3322 | |
-| 160 | Rhyl | 0 | 0 | 3232 | |
+| 160 | Rhyl | 0 | 0 | 3232 | built: route 1 (`rhyl-1`), all checks pass, 23 December; in the next release |
 | 161 | Northwich | 0 | 0 | 3226 | built: route 1 (`northwich-1`), all checks pass, 23 December; in the next release |
 | 162 | Hastings (Ore) | 0 | 0 | 3065 | built: route 1 (`hastings-ore-1`), all checks pass, 23 December; in the next release |
 | 163 | Workington | 0 | 0 | 3015 | blocked: the centre is now at Moss Bay House, 40 Peart Road, Derwent Howe CA14 3YT (gov.uk, 23 December 2026); the only published traces (9, routepov.com) are from the old site at Allerdale House CA14 3YJ, about 1.5 km away. A map search of loops up to 7 km from the current centre reaches 27% on traced roads at best (the bar is 50%) |
@@ -188,7 +188,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 180 | Ayr | 0 | 0 | 2015 | |
 | 181 | Skegness | 0 | 0 | 1895 | |
 | 182 | Haddington | 0 | 0 | 1890 | |
-| 183 | Lanark | 0 | 0 | 1845 | |
+| 183 | Lanark | 0 | 0 | 1845 | blocked: the centre is at Lanark Agricultural Centre, 2 km from the town on the A73, which is not among the eight roads the traces page lists (27 traces: they run out to Ayr Road, Lanark Road and Stanmore Road). A map search of loops up to 16 km reaches 42% on traced roads at best (the bar is 50%) |
 | 184 | Dumbarton | 0 | 0 | 1812 | |
 | 185 | Newtown | 0 | 0 | 1740 | |
 | 186 | Barrow In Furness | 0 | 0 | 1735 | |

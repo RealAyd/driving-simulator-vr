@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""findloop.py <osm> <lat> <lon> '<Road A>,<Road B>' [--start lat,lon] [--min 2800] [--max 5500] [--top 6] [--avoid 'Road,Road'] [--reach 2300] [--need 'Road'] [--json out.json] [--ban 'Road A>Road B,...' turns the planner cannot make]
+"""findloop.py <osm> <lat> <lon> '<Road A>,<Road B>' [--start lat,lon] [--min 2800] [--max 5500] [--top 6] [--avoid 'Road,Road'] [--reach 2300] [--need 'Road'] [--json out.json] [--ringnames 1 (also name a roundabout's short unnamed pieces by road number)] [--nouturn 1 (no coming back out of a roundabout the way in)] [--ban 'Road A>Road B,...' turns the planner cannot make]
 Searches the map for loops from the test centre and back: most length on the traced roads, with the widest mix of
 junctions (lights, mini-roundabout, roundabout, crossings, right turns across traffic, emerging). Prints each loop's
 length, share, roads with the turn on to each, junctions by distance, and through points for loops.mjs / gen.mjs
@@ -10,7 +10,7 @@ def opt(k,d=None):
     if k in a:
         i=a.index(k);v=a[i+1];del a[i:i+2];return v
     return d
-start=opt('--start');MIN=float(opt('--min',2800));MAX=float(opt('--max',5500));TOP=int(opt('--top',6));AV={s.strip().lower() for s in opt('--avoid','').split(',') if s};REACH=float(opt('--reach',2300));NEED={s.strip().lower() for s in opt('--need','').split(',') if s};TRIES=int(opt('--tries',60000));SV=set(opt('--service','').split(','));JS=opt('--json');BAN={tuple(q.strip().lower() for q in s.split('>')) for s in opt('--ban','').split(',') if s}
+start=opt('--start');MIN=float(opt('--min',2800));MAX=float(opt('--max',5500));TOP=int(opt('--top',6));AV={s.strip().lower() for s in opt('--avoid','').split(',') if s};REACH=float(opt('--reach',2300));NEED={s.strip().lower() for s in opt('--need','').split(',') if s};TRIES=int(opt('--tries',60000));SV=set(opt('--service','').split(','));RN=opt('--ringnames');NOU=opt('--nouturn');JS=opt('--json');BAN={tuple(q.strip().lower() for q in s.split('>')) for s in opt('--ban','').split(',') if s}
 osm,lat0,lon0=a[0],float(a[1]),float(a[2]);TR={s.strip().lower() for s in a[3].split(',')}
 KX=111320*math.cos(lat0*math.pi/180);XY=lambda la,lo:((lo-lon0)*KX,-(la-lat0)*111320)
 root=E.parse(osm).getroot();P={};NT={}
@@ -158,8 +158,22 @@ def naming(p):
     for e in p:
         x=edges[e]
         if x['nm']:last=x['nm']
+        elif x['ring']:
+            if RN and x['ref'] and wlen[x['w']]<40:o[x['w']]=x['ref']
         elif not x['ring'] and wlen[x['w']]<60 or x['ref'] and not x['ring']:o[x['w']]=x['ref'] or last
     return o
+def uturn(p):  # comes back out of a roundabout the way it went in
+    i=1
+    while i<len(p):
+        if edges[p[i]]['ring'] and not edges[p[i-1]]['ring']:
+            j=i
+            while j<len(p) and edges[p[j]]['ring']:j+=1
+            if j<len(p):
+                a,b=edges[p[i-1]]['n'],edges[p[j]]['n'];d=abs((hd(pin(p[j],False),P[b[0]])-hd(P[a[-1]],pin(p[i-1],True))+540)%360-180)
+                if d<50:return True
+            i=j
+        i+=1
+    return False
 best={}
 rnd=random.Random(2);A=list(set(anch))
 Cs=[A,tc[:120] or A]
@@ -175,6 +189,7 @@ for _ in range(TRIES):
     if not ok or L<MIN:continue
     key=tuple(p)
     if key in best:continue
+    if NOU and uturn(p):continue
     if NEED and not NEED<= {edges[e]['nm'].lower() for e in p}:continue
     best[key]=score(p)
 R=sorted(best.items(),key=lambda kv:-kv[1][0]);shown=[]

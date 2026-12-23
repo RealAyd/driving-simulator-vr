@@ -1,0 +1,172 @@
+{
+ "centre": "Haddington",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.96189,
+  "lon": -2.78279
+ },
+ "address_checked": "2026-12-23",
+ "address": "Herdmanflatt, Haddington, EH41 3NG",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Herdmanflatt, Haddington, EH41 3NG.",
+ "searches": [
+  "routepov.com/centres/haddington (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/haddington",
+   "published": "updated 9 February 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Haldane Avenue",
+    "Herdmanflat",
+    "Dunbar Road",
+    "Court Street",
+    "Florabank Road",
+    "Hospital Road",
+    "Aberlady Road",
+    "Glebe Terrace"
+   ],
+   "note": "15 GPS traces of real tests. The page lists its eight most used roads: Haldane Avenue 15, Herdmanflat 15, Dunbar Road 14, Court Street 13, Florabank Road 13, Hospital Road 13, Aberlady Road 11, Glebe Terrace 11 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Haldane Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.96045,
+    "lon": -2.789957
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Herdmanflat",
+   "kind": "road",
+   "map": {
+    "lat": 55.960178,
+    "lon": -2.783965
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Dunbar Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.96011,
+    "lon": -2.776716
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Court Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.955385,
+    "lon": -2.782143
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Florabank Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.959584,
+    "lon": -2.78088
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Hospital Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.956472,
+    "lon": -2.789081
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Aberlady Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.959749,
+    "lon": -2.787923
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Glebe Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 55.958661,
+    "lon": -2.781461
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Market Street lights, Dunbar Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.956,
+    "lon": -2.77526
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  },
+  {
+   "name": "A199 roundabout, Dunbar Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.96186,
+    "lon": -2.77285
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 15 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

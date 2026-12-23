@@ -1834,5 +1834,13 @@
    "station-lights",
    "magazine-roundabout"
   ]
+ },
+ "rhyl-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "victoria-emerge",
+   "victoria-right"
+  ]
  }
 }

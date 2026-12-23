@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'ironworks-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-480.8,-51.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ironworks Road. They are red.'}},
-  'wilkie-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-443.4,-460.7)},when:{actor:'wilkie-right-car',at:p(-449.3,-520.1)},frame:{yaw:-10,pitch:40,shift:-4},
+  'wilkie-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-443.4,-460.7)},when:{actor:'wilkie-right-car',at:p(-447.7,-521.2)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Wilkie Road.'}},
   'schneider-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(87.8,-599.7)},when:{actor:'schneider-roundabout-car',at:p(108.6,-596.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -126,12 +126,12 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(-436.5,-400.3),
       starts:[{actor:'wilkie-right-car',at:p(-436.5,-400.3),delay:0}],
       endAt:p(-417.2,-494.4),
-      quiet:[{x:-443,z:-461,radius:14},{x:-449,z:-520,radius:22},{x:-437,z:-400,radius:16}],
+      quiet:[{x:-443,z:-461,radius:14},{x:-448,z:-521,radius:22},{x:-437,z:-400,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-443.5,-436.7)},frame:{yaw:0,pitch:20},state:'On Walney Road.'},
-        centre:{pause:{kind:'stop',at:p(-443.4,-460.7)},when:{actor:'wilkie-right-car',at:p(-449.3,-520.1)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-443.4,-460.7)},when:{actor:'wilkie-right-car',at:p(-447.7,-521.2)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Wilkie Road.'},
-        clear:{pause:{kind:'stop',at:p(-443.4,-460.7)},when:{actor:'wilkie-right-car',at:p(-443.8,-439.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-443.4,-460.7)},when:{actor:'wilkie-right-car',at:p(-437.1,-440.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

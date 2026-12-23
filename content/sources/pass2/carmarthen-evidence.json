@@ -1,0 +1,159 @@
+{
+ "centre": "Carmarthen",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.85617,
+  "lon": -4.3026
+ },
+ "address_checked": "2026-12-23",
+ "address": "Ty Myrddin, Crown Building, Old Station Road, Carmarthen, SA31 1LP",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Ty Myrddin, Crown Building, Old Station Road, Carmarthen, SA31 1LP.",
+ "searches": [
+  "routepov.com/centres/carmarthen (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/carmarthen",
+   "published": "updated 21 July 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Old Station Road",
+    "Heol Llangynnwr",
+    "Coracle Way",
+    "Priory Street",
+    "Blue Street",
+    "Abbey Mead",
+    "Bronwydd Road",
+    "Church Street"
+   ],
+   "note": "16 GPS traces of real tests. The page lists its eight most used roads: Old Station Road 16, Heol Llangynnwr 14, Coracle Way 8, Priory Street 7, Blue Street 6, Abbey Mead 5, Bronwydd Road 5, Church Street 5 (of 16)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Old Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.855692,
+    "lon": -4.302846
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 16 traces."
+  },
+  {
+   "name": "Heol Llangynnwr",
+   "kind": "road",
+   "map": {
+    "lat": 51.853659,
+    "lon": -4.301698
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 16 traces."
+  },
+  {
+   "name": "Coracle Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.855121,
+    "lon": -4.304714
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 16 traces."
+  },
+  {
+   "name": "Priory Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.859113,
+    "lon": -4.300852
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 16 traces."
+  },
+  {
+   "name": "Blue Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.856219,
+    "lon": -4.308122
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 16 traces."
+  },
+  {
+   "name": "Abbey Mead",
+   "kind": "road",
+   "map": {
+    "lat": 51.863227,
+    "lon": -4.293684
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 16 traces."
+  },
+  {
+   "name": "Bronwydd Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.865969,
+    "lon": -4.289544
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 16 traces."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.857894,
+    "lon": -4.30205
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 16 traces."
+  },
+  {
+   "name": "Abergwili Road roundabout, Bronwydd Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.86573,
+    "lon": -4.28994
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 16 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

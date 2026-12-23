@@ -1,5 +1,8 @@
 [
 {"op": "set-tag", "type": "way", "id": 162797931, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
 {"op": "set-tag", "type": "way", "id": 9512168, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
-{"op": "set-tag", "type": "way", "id": 9512169, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."}
+{"op": "set-tag", "type": "way", "id": 9512169, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 1257391872, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 26664848, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 1258996660, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."}
 ]

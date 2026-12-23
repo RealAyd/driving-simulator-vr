@@ -1,0 +1,149 @@
+{
+ "centre": "Dumbarton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.96904,
+  "lon": -4.5739
+ },
+ "address_checked": "2026-12-23",
+ "address": "Strathleven House Suite A4, Vale of Leven Industrial Estate, Dumbarton, G82 3PD",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Strathleven House Suite A4, Vale of Leven Industrial Estate, Dumbarton, G82 3PD.",
+ "searches": [
+  "routepov.com/centres/dumbarton (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/dumbarton",
+   "published": "updated 12 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Main Street",
+    "Stirling Road",
+    "Bridge Street",
+    "Renton Road",
+    "Lomond Gate",
+    "Glasgow Road",
+    "Luss Road",
+    "Turnbull Crescent"
+   ],
+   "note": "15 GPS traces of real tests. The page lists its eight most used roads: Main Street 14, Stirling Road 14, Bridge Street 13, Renton Road 11, Lomond Gate 10, Glasgow Road 9, Luss Road 9, Turnbull Crescent 9 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.973308,
+    "lon": -4.584196
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Stirling Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.969541,
+    "lon": -4.565087
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.984613,
+    "lon": -4.576859
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Renton Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.965695,
+    "lon": -4.583919
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Lomond Gate",
+   "kind": "road",
+   "map": {
+    "lat": 55.956595,
+    "lon": -4.562303
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Turnbull Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 55.979759,
+    "lon": -4.585755
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Main Street and the A813",
+   "kind": "junction",
+   "map": {
+    "lat": 55.98374,
+    "lon": -4.57231
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  },
+  {
+   "name": "Strathleven Park roundabout, Stirling Road",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.97379,
+    "lon": -4.56701
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [
+  "Glasgow Road",
+  "Luss Road"
+ ],
+ "summary": "One source names roads: 15 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

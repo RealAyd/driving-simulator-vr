@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'queens-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.1,472.0)},when:{actor:'queens-emerge-car',at:p(-549.0,480.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'queens-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.1,472.2)},when:{actor:'queens-emerge-car',at:p(-548.9,480.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Queens Road, at the edge of Wainfleet Road.'}},
   'wainfleet-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(2.6,473.3)},lights:'red',when:{actor:'wainfleet-crossing-pedestrian',at:p(49.7,477.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Wainfleet Road, the crossing just ahead.'}},
@@ -36,9 +36,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Roman Bank, the crossing just ahead.'}},
   'burgh-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(558.8,-69.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Roman Bank. They are red.'}},
-  'lyndhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-435.3,-124.3)},when:{actor:'lyndhurst-emerge-car',at:p(-463.6,-128.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'lyndhurst-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-435.3,-124.4)},when:{actor:'lyndhurst-emerge-car',at:p(-464.0,-128.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Lyndhurst Avenue, at the edge of Lincoln Road.'}},
-  'grantham-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(70.4,197.9)},when:{actor:'grantham-right-car',at:p(86.4,251.4)},frame:{yaw:-10,pitch:40,shift:-4},
+  'grantham-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(74.9,211.8)},when:{actor:'grantham-right-car',at:p(86.4,251.4)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Grantham Drive.'}}
 };
 
@@ -47,9 +47,9 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Skegness: Roman Bank and Burgh Road',
   scene:'skegness-route-1',
   briefing:'Skegness: Roman Bank and Burgh Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-525,z:415,headingDeg:176},
+  start:{x:-517.2,z:415,headingDeg:186},
   through:pts([[-343,484],[9,476],[234,488],[314,438],[417,318],[523,33],[449,-188],[192,-337],[-65,-487],[-319,-339],[-290,-57],[-1,83],[-33,319],[-286,459],[-526,418]]),
-  shifts:[{from:p(312.0,-265.2),to:p(290.1,-277.3),left:0.5}],
+  shifts:[{from:p(312.8,-264.8),to:p(290.9,-276.9),left:0.5}],
   actors:[
     {id:'queens-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(QUEENS_EMERGE_CAR)},
     {id:'wainfleet-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WAINFLEET_CROSSING_PEDESTRIAN)},
@@ -65,14 +65,14 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Queens Road, left on to Wainfleet Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-517.7,420.8),
-      starts:[{actor:'queens-emerge-car',at:p(-517.7,420.8),delay:0}],
-      endAt:p(-470.5,475.5),
+      instructAt:p(-517.6,420.0),
+      starts:[{actor:'queens-emerge-car',at:p(-517.6,420.0),delay:0}],
+      endAt:p(-471.3,475.6),
       quiet:[{x:-522,z:472,radius:18},{x:-549,z:481,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-523.0,454.1)},frame:{yaw:0,pitch:22},state:'On Queens Road, Wainfleet Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-522.1,472.0)},when:{actor:'queens-emerge-car',at:p(-549.0,480.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-522.1,472.0)},when:{actor:'queens-emerge-car',at:p(-491.9,477.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-522.9,454.3)},frame:{yaw:0,pitch:22},state:'On Queens Road, Wainfleet Road ahead.'},
+        line:{pause:{kind:'stop',at:p(-522.1,472.2)},when:{actor:'queens-emerge-car',at:p(-548.9,480.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-522.1,472.2)},when:{actor:'queens-emerge-car',at:p(-491.8,477.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -256,7 +256,7 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Traffic lights, left turn',
       where:'Roman Bank, left at the lights on to Burgh Road',
       instruction:'At the lights, turn left, please.',
-      instructAt:p(548.7,-42.6),
+      instructAt:p(548.4,-41.8),
       starts:[],
       lights:p(568.4,-95.5),
       endAt:p(549.9,-124.4),
@@ -315,14 +315,14 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Burgh Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(350.9,-242.7),
-      starts:[{actor:'cyclist',at:p(350.9,-242.7),delay:0}],
-      endAt:p(290.1,-277.3),
+      instructAt:p(351.7,-242.3),
+      starts:[{actor:'cyclist',at:p(351.7,-242.3),delay:0}],
+      endAt:p(290.9,-276.9),
       selfCancel:false,
-      quiet:[{x:290,z:-277,radius:36}],
+      quiet:[{x:291,z:-277,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(312.0,-265.2)},frame:{yaw:-15,pitch:28},state:'On Burgh Road.'},
-        stopped:{pause:{kind:'stop',at:p(290.1,-277.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(312.8,-264.8)},frame:{yaw:-15,pitch:28},state:'On Burgh Road.'},
+        stopped:{pause:{kind:'stop',at:p(290.9,-276.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -371,15 +371,15 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Burgh Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(290.1,-277.3),
-      starts:[{actor:'cyclist',at:p(350.9,-242.7),delay:0}],
-      endAt:p(260.1,-295.3),
-      quietUntil:p(225.5,-315.4),
-      quiet:[{x:290,z:-277,radius:42}],
+      instructAt:p(290.9,-276.9),
+      starts:[{actor:'cyclist',at:p(351.7,-242.3),delay:0}],
+      endAt:p(260.8,-294.9),
+      quietUntil:p(226.2,-314.9),
+      quiet:[{x:291,z:-277,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(290.1,-277.3)},when:{actor:'cyclist',at:p(309.1,-268.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(290.9,-276.9)},when:{actor:'cyclist',at:p(309.9,-267.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(290.1,-277.3)},when:{actor:'cyclist',at:p(260.2,-295.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(290.9,-276.9)},when:{actor:'cyclist',at:p(261.0,-294.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -423,14 +423,14 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Lyndhurst Avenue, left on to Lincoln Road',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-399.8,-190.6),
-      starts:[{actor:'lyndhurst-emerge-car',at:p(-399.8,-190.6),delay:0}],
-      endAt:p(-390.6,-98.9),
+      instructAt:p(-399.4,-191.3),
+      starts:[{actor:'lyndhurst-emerge-car',at:p(-399.4,-191.3),delay:0}],
+      endAt:p(-391.4,-99.2),
       quiet:[{x:-435,z:-124,radius:18},{x:-464,z:-128,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-427.5,-140.5)},frame:{yaw:0,pitch:22},state:'On Lyndhurst Avenue, Lincoln Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-435.3,-124.3)},when:{actor:'lyndhurst-emerge-car',at:p(-463.6,-128.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-435.3,-124.3)},when:{actor:'lyndhurst-emerge-car',at:p(-410.6,-106.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-427.4,-140.6)},frame:{yaw:0,pitch:22},state:'On Lyndhurst Avenue, Lincoln Road ahead.'},
+        line:{pause:{kind:'stop',at:p(-435.3,-124.4)},when:{actor:'lyndhurst-emerge-car',at:p(-464.0,-128.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-435.3,-124.4)},when:{actor:'lyndhurst-emerge-car',at:p(-410.9,-107.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -487,15 +487,15 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Lincoln Road, right into Grantham Drive',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(56.2,165.6),
-      starts:[{actor:'grantham-right-car',at:p(56.2,165.6),delay:0}],
-      endAt:p(47.6,231.4),
-      quiet:[{x:70,z:198,radius:14},{x:86,z:251,radius:22},{x:56,z:166,radius:16}],
+      instructAt:p(55.8,164.8),
+      starts:[{actor:'grantham-right-car',at:p(55.8,164.8),delay:0}],
+      endAt:p(48.4,231.1),
+      quiet:[{x:75,z:212,radius:14},{x:86,z:251,radius:22},{x:56,z:165,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(61.0,175.8)},frame:{yaw:0,pitch:20},state:'On Lincoln Road.'},
-        centre:{pause:{kind:'stop',at:p(70.4,197.9)},when:{actor:'grantham-right-car',at:p(86.4,251.4)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(66.9,189.2)},frame:{yaw:0,pitch:20},state:'On Lincoln Road.'},
+        centre:{pause:{kind:'stop',at:p(74.9,211.8)},when:{actor:'grantham-right-car',at:p(86.4,251.4)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Grantham Drive.'},
-        clear:{pause:{kind:'stop',at:p(70.4,197.9)},when:{actor:'grantham-right-car',at:p(59.2,179.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(74.9,211.8)},when:{actor:'grantham-right-car',at:p(64.9,192.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

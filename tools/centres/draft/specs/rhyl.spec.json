@@ -1,0 +1,159 @@
+{
+ "slug": "rhyl",
+ "camel": "rhyl",
+ "n": 1,
+ "id": "rhyl-1",
+ "CONST": "RHYL_ROUTE_1",
+ "name": "Rhyl",
+ "scene": "rhyl-route-1",
+ "title": "Rhyl: Vale Road and Trellewelyn Road",
+ "doc": "Rhyl, Vale Road and Trellewelyn Road: eight challenges on a loop from the test centre on Victoria Road: right on to Ffordd Las, right at the lights on to Vale Road, a signal crossing, pulling up and moving off on Trellewelyn Road, a zebra crossing, right on to Rhuddlan Road, and right into Victoria Road across oncoming traffic.",
+ "start": {
+  "x": -503,
+  "z": 71,
+  "headingDeg": 221
+ },
+ "through": [
+  [
+   -692,
+   32
+  ],
+  [
+   -688,
+   -194
+  ],
+  [
+   -567,
+   -300
+  ],
+  [
+   -368,
+   -221
+  ],
+  [
+   -10,
+   -34
+  ],
+  [
+   213,
+   70
+  ],
+  [
+   396,
+   65
+  ],
+  [
+   692,
+   28
+  ],
+  [
+   692,
+   28
+  ],
+  [
+   396,
+   65
+  ],
+  [
+   213,
+   70
+  ],
+  [
+   -55,
+   -62
+  ],
+  [
+   -357,
+   -96
+  ],
+  [
+   -400,
+   143
+  ],
+  [
+   -406,
+   301
+  ],
+  [
+   -521,
+   240
+  ],
+  [
+   -496,
+   61
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "victoria-emerge",
+   "dir": "right",
+   "at": 124,
+   "I": 45,
+   "from": "Victoria Road",
+   "to": "Ffordd Las"
+  },
+  {
+   "type": "lights",
+   "id": "marsh-lights",
+   "dir": "right",
+   "at": 764,
+   "I": 710,
+   "road": "Marsh Road",
+   "to": "Vale Road"
+  },
+  {
+   "type": "crossing",
+   "id": "vale-crossing",
+   "at": 1275,
+   "road": "Vale Road"
+  },
+  {
+   "type": "pullup",
+   "id": "trellewelyn-pull-up",
+   "I": 1735,
+   "stop": 1800,
+   "road": "Trellewelyn Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "trellewelyn-move-off"
+  },
+  {
+   "type": "zebra",
+   "id": "trellewelyn-zebra",
+   "at": 2740,
+   "road": "Trellewelyn Road",
+   "I": 2640
+  },
+  {
+   "type": "emerge",
+   "id": "trellewelyn-emerge",
+   "dir": "right",
+   "at": 3020,
+   "I": 2945,
+   "from": "Trellewelyn Road",
+   "to": "Rhuddlan Road"
+  },
+  {
+   "type": "right",
+   "id": "victoria-right",
+   "at": 4483,
+   "I": 4380,
+   "road": "Ffordd Las",
+   "to": "Victoria Road",
+   "instruction": "Take the second road on the right, please."
+  }
+ ],
+ "shifts": [],
+ "traced": [
+  "Grange Road",
+  "Vale Road",
+  "Victoria Road",
+  "Dyserth Road",
+  "Trellewelyn Road",
+  "Brighton Road",
+  "Cefndy Road",
+  "Ffordd Las"
+ ]
+}
