@@ -1,0 +1,152 @@
+{
+ "centre": "Ashfield",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.12456,
+  "lon": -1.23651
+ },
+ "address_checked": "2026-12-21",
+ "address": "Ashfield Driving Test Centre, Ground Floor, Sherwood House, off Coxmoor Road, Sutton-in-Ashfield NG17 5LA",
+ "address_note": "Settled off Coxmoor Road (Balwant Drive) by the A38 Sherwood Way junction: DVSA's position (content/centres/test-centres.json, NG17 5LA) and routepov.com's address agree. drivingtesttips.biz's route lists start and end on Downing Street in the town centre, 1.4 km west: an older site, so they count only for roads further out. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/ashfield (2026-12-21)",
+  "drivingtesttips.biz Ashfield driving test routes 1-5 (2026-12-21)"
+ ],
+ "not_used": [
+  "payhip route pack (paid)",
+  "intensivelessons.co.uk (template)",
+  "drivingtesttips.biz Sutton-in-Ashfield ADI routes (ADI tests)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/ashfield",
+   "published": "routes last updated 31 October 2024",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Mansfield Road",
+    "Sutton Road",
+    "Alfreton Road",
+    "Kings Mill Road East",
+    "Lammas Road",
+    "Priestsic Road",
+    "Hamilton Road",
+    "Huthwaite Road"
+   ],
+   "note": "20 GPS traces of real tests. Roads used most: Mansfield Road and Sutton Road 19 of 20, Alfreton Road, Kings Mill Road East and Lammas Road 18, Priestsic Road 17, Hamilton Road 16, Huthwaite Road 15."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Ashfield test routes 1 to 5)",
+   "url": "https://www.drivingtesttips.biz/ashfield-driving-test-routes.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "Downing Street",
+    "Priestsic Road",
+    "Lammas Road",
+    "Alfreton Road",
+    "Mansfield Road",
+    "Outram Street",
+    "Coxmoor Road",
+    "Station Road",
+    "Kirkby Folly Road",
+    "Newark Road"
+   ],
+   "note": "Five turn-by-turn lists from the former Downing Street site: roads further out only."
+  }
+ ],
+ "places": [
+  {
+   "name": "Mansfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.133896,
+    "lon": -1.230398
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Lammas Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.125272,
+    "lon": -1.267558
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Priestsic Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.130144,
+    "lon": -1.258327
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Hamilton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.127761,
+    "lon": -1.224485
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Coxmoor Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.126132,
+    "lon": -1.238805
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Coxmoor Road and Hamilton Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.123527,
+    "lon": -1.232556
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Kings Mill Road East",
+  "Sutton Road",
+  "Alfreton Road",
+  "Huthwaite Road"
+ ],
+ "summary": "Confirmed: 3 roads (Mansfield Road, Lammas Road, Priestsic Road); likely: Hamilton Road and Coxmoor Road. Only routepov.com's traces are from the current site; the most traced roads apart from Hamilton Road and Mansfield Road are in Sutton town centre, 1.5 to 2.5 km west."
+}

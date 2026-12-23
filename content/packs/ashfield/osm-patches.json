@@ -1,0 +1,9 @@
+[
+ {"op":"set-tag","type":"way","id":406490006,"k":"name","v":"Coxmoor Road","why":"The B6139 south of the A38 is Coxmoor Road (the centre's own road) with no name on the map: named so the planner can turn on to it."},
+ {"op":"set-tag","type":"way","id":979817399,"k":"name","v":"Coxmoor Road","why":"As 406490006, the next piece north."},
+ {"op":"set-tag","type":"way","id":979817405,"k":"name","v":"Coxmoor Road","why":"As 406490006, the piece at the A38 lights."},
+ {"op":"set-tag","type":"way","id":865676730,"k":"name","v":"B6139","why":"The slip from the A38 eastbound into Coxmoor Road has no name on the map: named by its road number so the planner can turn on to it."},
+ {"op":"set-tag","type":"way","id":865676733,"k":"name","v":"B6139","why":"The turn lane from the A38 towards Coxmoor Road north has no name on the map: named by its road number so the planner can turn on to it."},
+ {"op":"set-tag","type":"way","id":865676735,"k":"name","v":"B6139","why":"The short link across the A38 lights has no name on the map: named by its road number so the planner can turn on to it."},
+ {"op":"set-tag","type":"way","id":979817403,"k":"name","v":"B6139","why":"The short link across the A38 lights has no name on the map: named by its road number so the planner can turn on to it."}
+]

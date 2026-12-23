@@ -1,0 +1,145 @@
+{
+ "centre": "Poole",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.74101,
+  "lon": -1.97566
+ },
+ "address_checked": "2026-12-21",
+ "address": "Poole Driving Test Centre, 4-20 Harwell Road, Nuffield Industrial Estate, Poole BH17 0SA",
+ "address_note": "DVSA's position (content/centres/test-centres.json) is in the Nuffield Industrial Estate between Harwell Road and the end of Morris Road; routepov.com gives 4-20 Harwell Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/poole (2026-12-21)",
+  "drivingtesttips.biz/poole-driving-test-routes.html (404, 2026-12-21)"
+ ],
+ "not_used": [
+  "payhip and squarespace route packs (paid)",
+  "seven template pages naming no routes"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/poole",
+   "published": "undated (routes last updated 13 November 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Harwell Road",
+    "Morris Road",
+    "Nuffield Road",
+    "Dorset Way",
+    "Fleetsbridge Roundabout",
+    "Wimborne Road",
+    "Ringwood Road",
+    "Hatch Pond Road"
+   ],
+   "note": "13 GPS traces of real tests, 6.3 to 11 miles. Roads used most: Harwell Road, Morris Road and Nuffield Road 13 of 13, Dorset Way and Fleetsbridge Roundabout 11, Wimborne Road 9, Ringwood Road 8, Hatch Pond Road 7."
+  }
+ ],
+ "places": [
+  {
+   "name": "Harwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.739521,
+    "lon": -1.975772
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Morris Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.742126,
+    "lon": -1.975749
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Nuffield Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.74046,
+    "lon": -1.978048
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dorset Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.74512,
+    "lon": -1.954637
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fleetsbridge Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.738829,
+    "lon": -1.98086
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wimborne Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.727202,
+    "lon": -1.97664
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hatch Pond Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.743663,
+    "lon": -1.980084
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Harwell Road and Nuffield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.740857,
+    "lon": -1.977605
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Ringwood Road (the stretch near the centre is outside the usual square)"
+ ],
+ "summary": "Likely: 7 roads and the Fleetsbridge Roundabout from one source (routepov.com's 13 traces). Nothing confirmed. The traced roads round the estate are the A3049 Dorset Way (a grade-separated dual carriageway) and the signalled Fleetsbridge Roundabout."
+}

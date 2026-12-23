@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 863425849,
+  "k": "name",
+  "v": "A224",
+  "why": "The link between London Road and the High Street at their fork has no name on the map and is short: named by its road number so the planner can turn on to it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1595253949,
+  "k": "name",
+  "v": "A224",
+  "why": "The link from Argyle Road to London Road southbound has no name on the map and is short: named by its road number so the planner can turn on to it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1595253950,
+  "k": "name",
+  "v": "A224",
+  "why": "The link from Argyle Road to London Road southbound, second part has no name on the map and is short: named by its road number so the planner can turn on to it."
+ }
+]

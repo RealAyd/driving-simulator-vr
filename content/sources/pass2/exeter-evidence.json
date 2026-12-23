@@ -1,0 +1,150 @@
+{
+ "centre": "Exeter",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.69828,
+  "lon": -3.51583
+ },
+ "address_checked": "2026-12-21",
+ "address": "Exeter Driving Test Centre, Thorverton Road, Marsh Barton, Exeter EX2 8FS",
+ "address_note": "Settled on Thorverton Road, Marsh Barton. DVSA's position (content/centres/test-centres.json, 8,714 tests, EX2 8FS) is on Thorverton Road; routepov.com gives Thorverton Road and all 15 of its recorded traces use it. drivingtesttips.biz's Exeter list starts at Pynes Hill (the older site) and is not used. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/exeter (2026-12-21)",
+  "drivingtesttips.biz/exeter-driving-test-routes.html (2026-12-21)"
+ ],
+ "not_used": [
+  "drivingtesttips.biz: routes from the Pynes Hill site",
+  "reddit.com (Sandygate roundabout): a question, not a route",
+  "myfourwheels.co.uk, drivingdata-uk.pages.dev, drivingtestpass.pages.dev, intensivelessons.co.uk: templates",
+  "payhip.com, squarespace: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/exeter",
+   "published": "undated (routes last updated 2 December 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bridge Road",
+    "Cowick Lane",
+    "Silverton Road",
+    "Thorverton Road",
+    "Topsham Road",
+    "Western Way",
+    "Bad Homburg Way",
+    "Hennock Road"
+   ],
+   "note": "15 GPS traces of real tests. Bridge Road, Cowick Lane, Silverton Road, Thorverton Road, Topsham Road and Western Way on all 15; Bad Homburg Way and Hennock Road 13."
+  }
+ ],
+ "places": [
+  {
+   "name": "Thorverton Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.698244,
+    "lon": -3.516468
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road (a cul-de-sac on the map)."
+  },
+  {
+   "name": "Silverton Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.69846,
+    "lon": -3.518284
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hennock Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.701307,
+    "lon": -3.524382
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bad Homburg Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.697813,
+    "lon": -3.520425
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.693788,
+    "lon": -3.503066
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Topsham Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.706365,
+    "lon": -3.504484
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Thorverton Road and Silverton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.697786,
+    "lon": -3.517588
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Hennock Road and Bad Homburg Way lights",
+   "kind": "lights",
+   "map": {
+    "lat": 50.700553,
+    "lon": -3.524098
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Cowick Lane",
+  "Western Way"
+ ],
+ "summary": "Likely: 6 roads from one source (routepov.com's 15 recorded traces), nothing confirmed. The loop on the traced roads round Marsh Barton is 1.85 km, too short for eight challenges 300 m apart (content/centres/BUILD_ALL.md row 49)."
+}

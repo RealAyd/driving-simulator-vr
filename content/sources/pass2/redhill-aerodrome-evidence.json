@@ -1,0 +1,158 @@
+{
+ "centre": "Redhill Aerodrome",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.21602,
+  "lon": -0.13835
+ },
+ "address_checked": "2026-12-23",
+ "address": "Redhill Aerodrome Driving Test Centre, First Floor, Redhill Aerodrome Business Centre, Kings Mill Lane, Redhill RH1 5JZ",
+ "address_note": "Checked on gov.uk's Find a driving test centre (23 December 2026). It matches DVSA's position (content/centres/test-centres.json, 4,619 tests) and routepov.com's address.",
+ "searches": [
+  "routepov.com/centres/redhill-aerodrome (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/redhill-aerodrome",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Kings Mill Lane",
+    "Mason's Bridge Road",
+    "Kings Cross Lane",
+    "Axes Lane",
+    "Clay Lane",
+    "Coopers Hill Road",
+    "Crab Hill Lane"
+   ],
+   "note": "15 recorded traces; the page's road counts are out of 9 (Mason's Bridge Road is listed twice, 7 and 5, under two spellings)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Kings Mill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.217925,
+    "lon": -0.143424
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Mason's Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.208608,
+    "lon": -0.152865
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Kings Cross Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.221553,
+    "lon": -0.134581
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 15 traces."
+  },
+  {
+   "name": "Axes Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.204087,
+    "lon": -0.138896
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 15 traces."
+  },
+  {
+   "name": "Clay Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.226978,
+    "lon": -0.144978
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 15 traces."
+  },
+  {
+   "name": "Coopers Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.214645,
+    "lon": -0.119334
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 15 traces."
+  },
+  {
+   "name": "Crab Hill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.220943,
+    "lon": -0.132083
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 15 traces."
+  },
+  {
+   "name": "Kings Mill Lane and Mason's Bridge Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.2124,
+    "lon": -0.154584
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Kings Mill Lane and the test centre's way in",
+   "kind": "junction",
+   "map": {
+    "lat": 51.217871,
+    "lon": -0.143584
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Kings Mill Lane, on every counted trace, at the centre's own way in."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: routepov.com, 15 recorded traces, road counts out of 9."
+}

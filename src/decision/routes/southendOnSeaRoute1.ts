@@ -69,7 +69,7 @@ export const SOUTHEND_ON_SEA_ROUTE_1:DecisionRoute={
     "x": -159.7,
     "z": -330.8
    },
-   "left": 0.5
+   "left": 0.8
   }
  ],
  "actors": [
