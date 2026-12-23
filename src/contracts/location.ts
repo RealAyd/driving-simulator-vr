@@ -24,6 +24,12 @@ export const RoadSchema=z.object({
    */
   ends:z.object({start:z.enum(['stop','give-way']).optional(),end:z.enum(['stop','give-way']).optional()}).strict().optional(),
   /**
+   * No splitter island made up where it meets a roundabout (the map has none, and one placed by rule leaves no room
+   * to turn past it): at either end ('none'), or only at its start or its end. A centre's map fix, our own tag
+   * `driving_practice:splitter=no` (or `no:start`, `no:end`: tools/centres/README.md).
+   */
+  splitter:z.enum(['none','none-at-start','none-at-end']).optional(),
+  /**
    * Level: 0 on the ground, above on a bridge (1, 2…), below in a tunnel (−1…). Roads at different levels only meet
    * where one ends and the next begins (the ends of a bridge); one passing over another is not a junction.
    */

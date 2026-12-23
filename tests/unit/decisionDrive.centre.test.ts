@@ -1,3 +1,4 @@
+import {challengesFor} from '../../tools/centres/challengeCount.mjs';
 import {describe,expect,it} from 'vitest';
 import {assessStage} from '../../src/decision/assess';
 import {decisionPath} from '../../src/decision/plan';
@@ -40,9 +41,9 @@ const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
 
 (ROUTES.length?describe:describe.skip)(`decision routes${centre?` for ${centre}`:''}: as authored`,()=>{
   for(const route of ROUTES){
-    // (Eight a route; Brentwood 1, the roundabouts pilot, has twelve: every roundabout it drives through is tested.)
-    const count=route.id==='brentwood-1'?12:8;
-    it(`${route.id}: ${count===8?'eight':'twelve'} challenges, the decision rules every route keeps`,()=>{
+    // (Eight a route, seven for the few named in tools/centres/challengeCount.mjs; Brentwood 1, the roundabouts pilot, has twelve: every roundabout it drives through is tested.)
+    const count=route.id==='brentwood-1'?12:challengesFor(route.id);
+    it(`${route.id}: ${count===7?'seven':count===8?'eight':'twelve'} challenges, the decision rules every route keeps`,()=>{
       expect(route.challenges).toHaveLength(count);
       expect(new Set(route.challenges.map(c=>c.id)).size).toBe(count);
       for(const c of route.challenges){

@@ -1,0 +1,218 @@
+{
+ "centre": "Bradford (Thornbury)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.79869,
+  "lon": -1.70489
+ },
+ "address_checked": "2026-12-22",
+ "address": "Bradford (Thornbury) Driving Test Centre, The Courtyard, Midpoint, Thornbury, Bradford BD3 7AY",
+ "address_note": "Settled at The Courtyard, off the Mid Point roundabout. gov.uk's centre finder (read 22 December 2026, postcode BD3 7AY) gives The Courtyard, Midpoint, Thornbury, Bradford, BD3 7AY; DVSA's position (content/centres/test-centres.json, 7,107 tests) is beside The Courtyard on the map; routepov.com gives the same address and all 13 of its recorded traces use Mid Point. The Courtyard is a service road with no way out but the Mid Point roundabout, so the drive starts and ends on Mid Point between the roundabout and the lights.",
+ "searches": [
+  "gov.uk find-driving-test-centre, BD3 7AY (2026-12-22)",
+  "routepov.com/centres/bradford-thornbury (2026-12-22)",
+  "fskdriving.co.uk/test-routes/bradford-thornbury (2026-12-22: could not be reached from this machine)"
+ ],
+ "not_used": [
+  {
+   "url": "https://fskdriving.co.uk/test-routes/bradford-thornbury",
+   "why": "Could not be reached from this machine (to recheck)."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bradford-thornbury",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Dick Lane",
+    "Mid Point",
+    "Leeds Road",
+    "Bradford Road",
+    "Gipsy Street",
+    "Carr Road",
+    "Gain Lane",
+    "Harrogate Road"
+   ],
+   "note": "13 GPS traces of real tests, 6.0 to 11 miles. Roads used most: Dick Lane 13 of 13, Mid Point 13, Leeds Road 12, Bradford Road and Gipsy Street 7, Carr Road, Gain Lane and Harrogate Road 6. Counted by road name on the centre page only; the traces themselves were not opened."
+  }
+ ],
+ "places": [
+  {
+   "name": "Mid Point",
+   "kind": "road",
+   "map": {
+    "lat": 53.798394,
+    "lon": -1.704738
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 13 traces."
+  },
+  {
+   "name": "Dick Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.796633,
+    "lon": -1.707035
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 13 traces. The name covers the two-way road south of the Mid Point lights and the one-way road north of them; Gipsy Street, the only way north out of Mid Point, is on 7 of the 13, so about half the traces leave south down Dick Lane (our reading)."
+  },
+  {
+   "name": "Leeds Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.796265,
+    "lon": -1.712951
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 13 traces. The name covers the A647 south-west of the Thornbury junction and parts of the junction itself; which stretch the traces use is not recorded."
+  },
+  {
+   "name": "Gipsy Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.799229,
+    "lon": -1.705559
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bradford Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.803361,
+    "lon": -1.695764
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "East of the Thornbury junction, towards Pudsey."
+  },
+  {
+   "name": "Gain Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.802373,
+    "lon": -1.701848
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Carr Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.829293,
+    "lon": -1.700502,
+    "osm": "way/73833747"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Calverley, 3.4 km north."
+  },
+  {
+   "name": "Harrogate Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.830377,
+    "lon": -1.712919,
+    "osm": "way/1424674588"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Greengates, 3.5 km north."
+  },
+  {
+   "name": "Mid Point lights (Mid Point, Dick Lane and Gipsy Street)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.798618,
+    "lon": -1.70562
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet here; every test leaves and returns through these lights."
+  },
+  {
+   "name": "Lower Rushton Road at Dick Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.794394,
+    "lon": -1.708536
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Dick Lane, which every trace uses."
+  },
+  {
+   "name": "Nottingham Street at Dick Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.793817,
+    "lon": -1.708995
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Dick Lane, which every trace uses."
+  },
+  {
+   "name": "Thornbury Street at Leeds Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.795245,
+    "lon": -1.714137
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Leeds Road, on 12 of 13 traces."
+  },
+  {
+   "name": "Lower Rushton Road at Leeds Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.797599,
+    "lon": -1.711613
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Leeds Road, on 12 of 13 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 13 recorded traces) and 5 junctions on them (our reading). Nothing confirmed. One route meeting the overlap rule is possible south of the centre on Dick Lane and Leeds Road; the traces' other roads run north and east through the signalled Thornbury junction."
+}

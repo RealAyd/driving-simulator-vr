@@ -18,6 +18,8 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {createServer} from 'vite';
 import {evidenceEntry,belowNewBar,evidenceRoads} from './routeEvidence.mjs';
+import {challengesFor} from './challengeCount.mjs';
+import {pullUpProblems} from './pullUpPlace.mjs';
 
 /** The routes built before the new bar (DECISION_ROUTES on 12 December 2026): below it is a warning, not a failure. */
 const EXISTING_ROUTES=new Set(['brentwood-1','brentwood-2','chelmsford-1','chelmsford-2','salisbury-1','salisbury-2','morden-london-1','morden-london-2','sheffield-middlewood-road-1','sheffield-middlewood-road-2','loughborough-1','loughborough-2','isleworth-fleming-way-1','isleworth-fleming-way-2','gillingham-1','gillingham-2','hendon-london-1','hendon-london-2','grantham-somerby-1','grantham-somerby-2','chesterfield-1','chesterfield-2','enfield-innova-1','enfield-innova-2','birmingham-garretts-green-1','birmingham-garretts-green-2','tottenham-1','tottenham-2','pembroke-dock-1','pembroke-dock-2','birmingham-south-yardley-1','birmingham-south-yardley-2','wood-green-london-1','wood-green-london-2','kettering-1','kettering-2','cardiff-llanishen-1','cardiff-llanishen-2','upton-1','upton-2','bletchley-1','bletchley-2','chertsey-london-1','chertsey-london-2','northampton-1','northampton-2','preston-1','preston-2','west-wickham-london-1','west-wickham-london-2','derby-alvaston-1','derby-alvaston-2','durham-1','durham-2','herne-bay-1','herne-bay-2','pontefract-1','sidcup-london-1','sidcup-london-2','bodmin-1','bodmin-2','colchester-1','colchester-2','leeds-old-fire-station-1','leeds-old-fire-station-2','warrington-1','warrington-2','belvedere-london-1','belvedere-london-2','worksop-1','worksop-2','stafford-1','stafford-2','tolworth-london-1','tolworth-london-2','chadderton-1','chadderton-2']);
@@ -33,6 +35,9 @@ const {DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts'
 const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
 const {roundaboutRings}=await vite.ssrLoadModule('/src/world/roundabouts.ts');
+const {TrafficSignals}=await vite.ssrLoadModule('/src/world/trafficSignals.ts');
+// (As TrafficSignals.hold looks for the stop line to hold.)
+const HOLD_WITHIN=15;
 const {placeRoutePoints}=await vite.ssrLoadModule('/src/decision/routePoints.ts');
 // (Kept open to the end: the drive harness loads node modules as it goes.)
 if(allArg)args.push(...DECISION_ROUTES.map(r=>r.id).filter(id=>!args.includes(id)));
@@ -69,6 +74,8 @@ function onPath(cum,path,p,from=0,to=Infinity){
  * - "Take the next road on the left/right" is said after every earlier road on that side.
  * - A road user the learner waits for reaches the learner's way, and going is not marked unsafe for a gap that
  *   EXAMINER-RULES section 4 calls the learner's choice (4 s at a roundabout or turning left, 5 s turning right).
+ * - Where going is right because the road user waited for has gone by, it is past the learner's way.
+ * - A challenge's `lights` point is near enough a stop line for the simulator to hold those lights for the car.
  */
 function reviewChecks(route,place,path,typesOf){
   const out=[],cum=[0];
@@ -77,8 +84,12 @@ function reviewChecks(route,place,path,typesOf){
   const ends=place.roads.flatMap(rd=>[[rd.centreline[0],rd.centreline[1]],...(rd.oneway?[]:[[rd.centreline.at(-1),rd.centreline.at(-2)]])]
     .filter(([e,n])=>n&&place.roads.some(o=>o!==rd&&o.name!==rd.name&&o.centreline.some((q,i)=>i>0&&segDist(e,o.centreline[i-1],q)<3)))
     .map(([e,n])=>({road:rd,e,n})));
+  // The car's way on from where it waits, to the challenge's end (at least 35 m, as src/decision/passing.ts looks).
+  const wayOn=(at,end)=>{const s=placed.get(at),to=Math.max(s+35,placed.get(end));return path.filter((q,i)=>cum[i]>=s&&cum[i]<=to)};
+  const stopLines=route.challenges.some(c=>c.lights)?new TrafficSignals(place).stops.map(q=>q.lane):[];
   let sAt=0;
   for(const c of route.challenges){
+    if(c.lights&&!stopLines.some(q=>dist(q,c.lights)<HOLD_WITHIN))out.push(`${c.id}: no stop line within ${HOLD_WITHIN} m of its lights point, so the lights are not held for the car`);
     // (Each challenge from where the last one was: a route can pass a place twice.)
     const i0=onPath(cum,path,c.instructAt,Math.max(0,sAt-50)),iE=onPath(cum,path,c.endAt,i0.s);sAt=i0.s;
     const m=/next (?:road|turning|street) on the (left|right)/i.exec(c.instruction??'');
@@ -220,10 +231,11 @@ for(const id of args){
     console.log(`  ${i+1}. ${c.id.padEnd(28)} ${type.padEnd(22)} ${String(Math.round(s)).padStart(5)} m${gap===null?'':` (+${Math.round(gap)})`}${at?`  at ${at.name}`:''}`);
     lastS=s;lastType=type;
   });
-  for(const r of reviewChecks(route,place,path,typesOf)){
+  // (Where each pull-up leaves the car: clear of junctions and bus stops, at the kerb.)
+  for(const r of [...reviewChecks(route,place,path,typesOf),...route.challenges.flatMap(c=>pullUpProblems(place,c,path))]){
     if(EXISTING_ROUTES.has(id))console.log(`  REVIEW: ${r}`);else problems.push(r);
   }
-  if(route.challenges.length!==8)problems.push(`${route.challenges.length} challenges, not 8`);
+  if(route.challenges.length!==challengesFor(id))problems.push(`${route.challenges.length} challenges, not ${challengesFor(id)}`);
   if(junctionsKnown){console.log(`  At known junctions: ${known} of ${route.challenges.length}`);if(known<2)problems.push(`${known} of 8 at known junctions (at least 2)`)}
   const missing=MIX.filter(m=>!types.includes(m));
   if(missing.length)console.log(`  Mix: not on this route: ${missing.join(', ')} (allowed where the area lacks one, or the centre's other route has it; say so in ROUTES.md)`);

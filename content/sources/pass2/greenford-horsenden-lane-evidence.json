@@ -1,0 +1,241 @@
+{
+ "centre": "Greenford (Horsenden Lane)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.55023,
+  "lon": -0.33093
+ },
+ "address_checked": "2026-12-22",
+ "address": "Greenford (London) Driving Test Centre, 96 Horsenden Lane North, Greenford UB6 7QH",
+ "address_note": "Settled at 96 Horsenden Lane North. gov.uk's centre finder (read 22 December 2026, postcode UB6 7QH) gives Greenford (London), 96 Horsenden Lane North, Greenford, UB6 7QH; DVSA's position (content/centres/test-centres.json, 7,106 tests) is on the building OpenStreetMap names Driving Test Centre at number 96; routepov.com gives the same address and all 8 of its recorded traces start on Horsenden Lane North in front of it. The centre's way out is the unnamed service road that meets Horsenden Lane North 45 m south of Robin Hood Way; the drive starts and ends on it.",
+ "searches": [
+  "gov.uk find-driving-test-centre, UB6 7QH (2026-12-22)",
+  "routepov.com/centres/greenford (2026-12-22)",
+  "fskdriving.co.uk/test-routes/greenford (2026-12-22: could not be reached from this machine)",
+  "YouTube: greenford driving test route (2026-12-22: titles only)"
+ ],
+ "not_used": [
+  {
+   "url": "https://fskdriving.co.uk/test-routes/greenford",
+   "why": "Could not be reached from this machine (to recheck)."
+  },
+  {
+   "url": "https://www.youtube.com/results?search_query=greenford+driving+test+route",
+   "why": "Test route videos for the centre are listed; only their titles were read, and they name no roads (their chapter titles name themes: roundabouts, width restrictors, a hill start, a dual carriageway)."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/greenford",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Greenford Road",
+    "Horsenden Lane North",
+    "Melville Avenue",
+    "Whitton Avenue East",
+    "Western Avenue",
+    "Harrow Road",
+    "Berkeley Avenue",
+    "Elton Avenue"
+   ],
+   "note": "8 GPS traces of real tests, 5.3 to 9.2 miles. Roads used most: Greenford Road 8 of 8, Horsenden Lane North 8, Melville Avenue and Whitton Avenue East 6, Western Avenue 5, Harrow Road 4, Berkeley Avenue and Elton Avenue 3. Counted by road name on the centre page only; the traces themselves were not opened."
+  }
+ ],
+ "places": [
+  {
+   "name": "Horsenden Lane North",
+   "kind": "road",
+   "map": {
+    "lat": 51.550266,
+    "lon": -0.330627,
+    "osm": "way/1152668156"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 8 traces. The name covers the road past the centre and its arm west from Melville Avenue to the Greenford Road lights."
+  },
+  {
+   "name": "Greenford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.552027,
+    "lon": -0.33902,
+    "osm": "way/39994671"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A4127; on all 8 traces."
+  },
+  {
+   "name": "Melville Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.552278,
+    "lon": -0.332086,
+    "osm": "way/5216377"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 8 traces: the way north from Horsenden Lane North to Whitton Avenue East."
+  },
+  {
+   "name": "Whitton Avenue East",
+   "kind": "road",
+   "map": {
+    "lat": 51.553194,
+    "lon": -0.329485
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A4090; on 6 of 8 traces. Which stretch is not recorded: the name runs from the Greenford Road lights east past Melville Avenue and the mini-roundabout at The Rise towards Sudbury."
+  },
+  {
+   "name": "Western Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.533805,
+    "lon": -0.328394,
+    "osm": "way/50894930"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A40 at Perivale, 1.8 km south; on 5 of 8 traces. A dual carriageway: not driven by route 1."
+  },
+  {
+   "name": "Harrow Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.557488,
+    "lon": -0.322262
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A4005 at Sudbury, north-east of the centre; on 4 of 8 traces. Not driven by route 1."
+  },
+  {
+   "name": "Berkeley Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.548802,
+    "lon": -0.339887
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "West of Greenford Road, 200 m south of Horsenden Lane North; on 3 of 8 traces. Not driven by route 1."
+  },
+  {
+   "name": "Elton Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.551012,
+    "lon": -0.332201,
+    "osm": "way/4402813"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "A side road off Horsenden Lane North by Melville Avenue; on 3 of 8 traces. Not driven by route 1."
+  },
+  {
+   "name": "Test centre way out on Horsenden Lane North",
+   "kind": "junction",
+   "map": {
+    "lat": 51.549844,
+    "lon": -0.330439
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Where every trace starts and ends (the centre's road, on 8 of 8)."
+  },
+  {
+   "name": "Melville Avenue at Whitton Avenue East",
+   "kind": "junction",
+   "map": {
+    "lat": 51.553383,
+    "lon": -0.332115
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where two traced roads meet (6 of 8 each)."
+  },
+  {
+   "name": "Horsenden Lane North at Melville Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 51.551209,
+    "lon": -0.331725
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where two traced roads meet (8 and 6 of 8)."
+  },
+  {
+   "name": "Greenford Road lights at Horsenden Lane North",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.550742,
+    "lon": -0.339468
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where the two roads on every trace meet."
+  },
+  {
+   "name": "Greenford Road lights at Whitton Avenue",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 51.554021,
+    "lon": -0.33772
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where two traced roads meet (8 and 6 of 8)."
+  },
+  {
+   "name": "Whitton Avenue East mini-roundabout (The Rise and Rosewood Avenue)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.552997,
+    "lon": -0.32716
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Whitton Avenue East (6 of 8 traces), on its way east to Harrow Road (4 of 8). The source does not say the traces reach it."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 8 recorded traces) and 6 junctions on them (our reading). Nothing confirmed. One route meeting the overlap rule is possible north of the centre on Horsenden Lane North, Melville Avenue, Whitton Avenue East and Greenford Road; a second could go south down Greenford Road to Berkeley Avenue, or east to Harrow Road, with less of its length shared."
+}

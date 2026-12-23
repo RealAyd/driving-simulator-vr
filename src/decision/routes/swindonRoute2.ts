@@ -65,7 +65,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [261,535],[206,662],[50,493],[111.3,470],[111.3,442]]),
   // Pulled in to the kerb on Mustang Way between Bashkir Close and Oldenburg Close (no side roads along this stretch,
   // and room for the cyclist to pass).
-  shifts:[{from:p(479.8,-307.1),to:p(449.5,-305.4),left:.5}],
+  shifts:[{from:p(472.8,-307.2),to:p(442.6,-303.8),left:.5}],
   actors:[
     {id:'peatmoor-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(PEATMOOR_CAR)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:6,path:pts(MINI_CAR)},
@@ -414,13 +414,13 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(504.5,-308.1),
       // (The cyclist is set going by the move-off, once the car is stopped.)
       starts:[],
-      endAt:p(454.2,-305.6),
+      endAt:p(447.3,-304.6),
       selfCancel:false,
       // The pull-up, and the stretch of Mustang Way behind it.
       quiet:[{x:454,z:-306,radius:34},{x:482,z:-307,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(484.7,-307.3)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Bashkir Close.'},
-        stopped:{pause:{kind:'stop',at:p(454.2,-305.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(477.7,-307.1)},frame:{yaw:-15,pitch:28},state:'On Mustang Way, past Bashkir Close.'},
+        stopped:{pause:{kind:'stop',at:p(447.3,-304.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -469,15 +469,15 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Mustang Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(454.2,-305.6),
+      instructAt:p(447.3,-304.6),
       // (Set going as the car stops at the kerb, 80 m behind it.)
-      starts:[{actor:'cyclist',at:p(454.2,-305.6),delay:0}],
-      endAt:p(427.3,-294),
-      quiet:[{x:454,z:-306,radius:40},{x:482,z:-307,radius:30}],
+      starts:[{actor:'cyclist',at:p(447.3,-304.6),delay:0}],
+      endAt:p(421.4,-290.3),
+      quiet:[{x:447,z:-305,radius:40},{x:482,z:-307,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(454.2,-305.6)},when:{actor:'cyclist',at:p(470.8,-310.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(447.3,-304.6)},when:{actor:'cyclist',at:p(463.8,-310.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(454.2,-305.6)},when:{actor:'cyclist',at:p(436.2,-302.2)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(447.3,-304.6)},when:{actor:'cyclist',at:p(431.5,-297)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

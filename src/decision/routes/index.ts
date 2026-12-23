@@ -157,6 +157,14 @@ import {ABERDEEN_SOUTH_COVE_ROUTE_2} from './aberdeenSouthCoveRoute2';
 import {ABERDEEN_NORTH_ROUTE_1} from './aberdeenNorthRoute1';
 import {EAST_KILBRIDE_ROUTE_1} from './eastKilbrideRoute1';
 import {GREENOCK_ROUTE_1} from './greenockRoute1';
+import {BRADFORD_HEATON_ROUTE_1} from './bradfordHeatonRoute1';
+import {BRADFORD_THORNBURY_ROUTE_1} from './bradfordThornburyRoute1';
+import {GREENFORD_HORSENDEN_LANE_ROUTE_1} from './greenfordHorsendenLaneRoute1';
+import {SOUTHAMPTON_MAYBUSH_ROUTE_1} from './southamptonMaybushRoute1';
+import {BOREHAMWOOD_LONDON_ROUTE_1} from './borehamwoodLondonRoute1';
+import {GLASGOW_ANNIESLAND_ROUTE_1} from './glasgowAnnieslandRoute1';
+import {LEICESTER_CANNOCK_STREET_ROUTE_1} from './leicesterCannockStreetRoute1';
+import {PINNER_ROUTE_1} from './pinnerRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -216,6 +224,7 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
   SWINDON_ROUTE_1,SWINDON_ROUTE_2,
   GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  BRADFORD_HEATON_ROUTE_1,BRADFORD_THORNBURY_ROUTE_1,GREENFORD_HORSENDEN_LANE_ROUTE_1,SOUTHAMPTON_MAYBUSH_ROUTE_1,BOREHAMWOOD_LONDON_ROUTE_1,GLASGOW_ANNIESLAND_ROUTE_1,LEICESTER_CANNOCK_STREET_ROUTE_1,PINNER_ROUTE_1,
   HUDDERSFIELD_ROUTE_1,HUDDERSFIELD_ROUTE_2,
   UXBRIDGE_ROUTE_1,UXBRIDGE_ROUTE_2,
   ABERDEEN_SOUTH_COVE_ROUTE_1,ABERDEEN_SOUTH_COVE_ROUTE_2,

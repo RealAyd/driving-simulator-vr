@@ -66,9 +66,10 @@ export function layoutRoundabouts(location:Location):RoundaboutLayout{
     if(ring.radius-half>=1.5)out.islands.push({id:`island-${i}`,centre:c,outline,half,y,ring});
     // Splitters on two-way roads meeting the ring wide enough for one between their lanes.
     for(const road of location.roads){
-      if(road.oneway||ring.roads.has(road))continue;
+      if(road.oneway||ring.roads.has(road)||road.splitter==='none')continue;
       const L=length(road);
       for(const atEnd of [true,false]){
+        if(road.splitter===(atEnd?'none-at-end':'none-at-start'))continue;
         const end=atEnd?road.centreline.at(-1)!:road.centreline[0]!;
         if(Math.hypot(end.x-c.x,end.z-c.z)>ring.reach+4)continue;
         // The ring's outer edge along the road (walking out from the end).

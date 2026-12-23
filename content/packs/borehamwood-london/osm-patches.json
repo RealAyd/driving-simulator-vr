@@ -1,0 +1,6 @@
+[
+ {"op": "drop-tag", "type": "way", "id": 671428669, "k": "access", "why": "Stirling Court, the test centre's own way in off Stirling Way: mapped private, so the engine left it out. The route starts and finishes on it."},
+ {"op": "drop-tag", "type": "way", "id": 671428670, "k": "access", "why": "Stirling Court's inner part, by Unit 1 (the test centre): mapped private, so the engine left it out."},
+ {"op": "set-tag", "type": "way", "id": 4048938, "k": "driving_practice:splitter", "v": "no", "why": "Ripon Way from Stirling Way to the Balmoral Drive roundabout: the map records no island at its crossing by the roundabout (crossing:island=no), and the one the engine makes up by rule stood where the car's way in goes."},
+ {"op": "set-tag", "type": "way", "id": 225924999, "k": "driving_practice:splitter", "v": "no", "why": "Ashley Drive between Farriers Way and the Balmoral Drive roundabout: as Ripon Way, no island at its crossing on the map (crossing:island=no)."}
+]

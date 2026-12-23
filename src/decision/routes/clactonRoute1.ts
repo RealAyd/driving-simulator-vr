@@ -59,7 +59,7 @@ export const CLACTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Anglefield, Carnarvon Road north-west, the roundabout and back on to Wellesley Road.
   through:pts([[-127,111],[41,193],[151,134],[320,22],[534,-118],[678,-56],[638,146],[483,254],[331,167],[90,-211],[-46,-284]]),
   // Pulled in to the kerb on Marine Parade East (no side road on the left along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(506.3,241.7),to:p(480.6,257.1),left:0.5},{from:p(-68,160.6),to:p(-61.3,162.4),left:2.8}],
+  shifts:[{from:p(506.3,241.7),to:p(480.6,257.1),left:.7},{from:p(-68,160.6),to:p(-61.3,162.4),left:2.8}],
   actors:[
     {id:'mini-car',name:'red car',colour:'#dc2626',speed:8,path:pts(MINI_CAR)},
     {id:'oncoming-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(ONCOMING_CAR)},

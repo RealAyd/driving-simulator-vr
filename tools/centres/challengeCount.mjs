@@ -1,0 +1,15 @@
+// How many challenges a decision route has: read by the route checker (check_route.mjs), the unit tests and the drive
+// checks, so the rule is in one place.
+
+/** The rule for every route not named below. */
+export const CHALLENGES=8;
+
+/**
+ * Routes that have seven (the owner's decision, 22 December 2026): only where the centre's loop on its known roads
+ * cannot fit eight challenges 300 m apart. A route is added here by name, with the reason in its ROUTES.md; every
+ * other rule applies to it unchanged.
+ */
+export const SEVEN_CHALLENGE_ROUTES=['borehamwood-london-1'];
+
+/** The number of challenges a route must have. */
+export const challengesFor=id=>SEVEN_CHALLENGE_ROUTES.includes(id)?7:CHALLENGES;
