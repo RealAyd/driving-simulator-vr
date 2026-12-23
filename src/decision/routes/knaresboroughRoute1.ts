@@ -62,7 +62,9 @@ export const KNARESBOROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   // Bridge, Grimbald Crag Way, Grimbald Crag Close and back into the car park.
   through:pts([[-199.6,322.8],[-130,392],[-30,500],[389.7,-138.8],[496.9,-505.5],[-291.7,-317.6],[-633.2,-203.9],[-308,336],[-199.6,322.8],[-20,162]]),
   // Pulled in to the kerb on Wetherby Road (no side road on the left along this stretch, and room for the cyclist to pass).
-  shifts:[{from:p(-550.5,-83.8),to:p(-541.3,-60.6),left:.5}],
+  shifts:[{from:p(-550.5,-83.8),to:p(-541.3,-60.6),left:.5},
+    // (Out of the tight turn, wide of the kerb.)
+    {from:p(-760.1,-303.2),to:p(-752.2,-295.3),left:-.5}],
   actors:[
     {id:'close-car',name:'white van',colour:'#e5e7eb',speed:7,path:pts(CLOSE_CAR)},
     {id:'ring-car',name:'red car',colour:'#dc2626',speed:9,path:pts(RING_CAR)},

@@ -56,7 +56,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Harlestone Road roundabout, Harlestone Road, Warren Road, Dallington Road, Merthyr Road, the Merthyr Road
   // roundabout, Gladstone Road north again, and Heathfield Way towards the test centre.
   through:pts([[400,-200],[340,-280],[150,-500],[100,-470],[-84,-296],[-370,195],[-300,330],[-99,569],[150,339],[97,252],[300,10],[417,-86],[380,-200],[359,-246],[410,-271]]),
-  shifts:[
+  shifts:[{from:p(423.2,-109.8),to:p(418.5,-121.7),left:-.2},
     // Left from Harlestone Road into Warren Road, wide of the corner's kerb (the line cut it).
     {from:p(-101.1,563),to:p(-94.8,564.2),left:-1.1},
     // Out of the test centre's way in, kept off its left-hand corner on to Heathfield Way.
