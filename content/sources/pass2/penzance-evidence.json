@@ -1,0 +1,187 @@
+{
+ "centre": "Penzance",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.1183,
+  "lon": -5.54212
+ },
+ "address_checked": "2026-12-23",
+ "address": "1 Alverton Terrace, Penzance TR18 4JH",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives 1 Alverton Terrace, Penzance TR18 4JH, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/penzance (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/penzance",
+   "published": "routes last updated 9 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Alverton Road",
+    "Boscathnoe Lane",
+    "Chyandour Cliff",
+    "Mount Misery",
+    "New Road",
+    "Penalverne Drive",
+    "Stringers Hill",
+    "Western Promenade Road"
+   ],
+   "note": "12 GPS traces of real tests. Roads used most: Alverton Road 11, Boscathnoe Lane 6, Chyandour Cliff 6, Mount Misery 6, New Road 6, Penalverne Drive 6, Stringers Hill 6, Western Promenade Road 6 (of 12). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Alverton Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.118059,
+    "lon": -5.541939
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 12 traces."
+  },
+  {
+   "name": "Boscathnoe Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.129122,
+    "lon": -5.555585
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 12 traces."
+  },
+  {
+   "name": "Chyandour Cliff",
+   "kind": "road",
+   "map": {
+    "lat": 50.121755,
+    "lon": -5.533166
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 12 traces."
+  },
+  {
+   "name": "Mount Misery",
+   "kind": "road",
+   "map": {
+    "lat": 50.114103,
+    "lon": -5.556895
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 12 traces."
+  },
+  {
+   "name": "New Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.111003,
+    "lon": -5.545057
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 12 traces."
+  },
+  {
+   "name": "Penalverne Drive",
+   "kind": "road",
+   "map": {
+    "lat": 50.120019,
+    "lon": -5.541686
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 12 traces."
+  },
+  {
+   "name": "Western Promenade Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.111792,
+    "lon": -5.542522
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 12 traces."
+  },
+  {
+   "name": "Alverton Road, the zebra crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 50.11819,
+    "lon": -5.54114
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Alverton Road, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 50.11705,
+    "lon": -5.54611
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Carne Road at New Road, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 50.10802,
+    "lon": -5.54916
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Western Promenade Road at Alexandra Road, the roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.11259,
+    "lon": -5.5408
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Stringers Hill"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 12 traces."
+}

@@ -1,0 +1,163 @@
+{
+ "centre": "Bala",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.90888,
+  "lon": -3.60026
+ },
+ "address_checked": "2026-12-23",
+ "address": "Unit 4, Penllyn Workshops, Bala LL23 7SP",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Unit 4, Penllyn Workshops, Bala LL23 7SP, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/bala (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bala",
+   "published": "routes last updated 9 November 2024",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Church Street",
+    "Heol Aran",
+    "Heol Tegid",
+    "Heol Yr Orsaf",
+    "Y Stryd Fawr",
+    "Heol Pensarn",
+    "Cefnddwysarn",
+    "Coed Y Lon / Coed Y Lon Cottages"
+   ],
+   "note": "11 GPS traces of real tests. Roads used most: Church Street 10, Heol Aran 8, Heol Tegid 8, Heol Yr Orsaf 8, Y Stryd Fawr 8, Heol Pensarn 5, Cefnddwysarn 4, Coed Y Lon / Coed Y Lon Cottages 4 (of 11). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Heol Aran",
+   "kind": "road",
+   "map": {
+    "lat": 52.908987,
+    "lon": -3.600248
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 11 traces."
+  },
+  {
+   "name": "Heol Tegid",
+   "kind": "road",
+   "map": {
+    "lat": 52.907617,
+    "lon": -3.594747
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 11 traces."
+  },
+  {
+   "name": "Heol Yr Orsaf",
+   "kind": "road",
+   "map": {
+    "lat": 52.912307,
+    "lon": -3.595152
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 11 traces."
+  },
+  {
+   "name": "Y Stryd Fawr",
+   "kind": "road",
+   "map": {
+    "lat": 52.911139,
+    "lon": -3.597353
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 11 traces."
+  },
+  {
+   "name": "Heol Pensarn",
+   "kind": "road",
+   "map": {
+    "lat": 52.90704,
+    "lon": -3.604665
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 11 traces."
+  },
+  {
+   "name": "Heol Aran at Y Stryd Fawr",
+   "kind": "junction",
+   "map": {
+    "lat": 52.90917,
+    "lon": -3.60054
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Y Stryd Fawr, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 52.91193,
+    "lon": -3.59595
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Heol Tegid at Y Stryd Fawr",
+   "kind": "junction",
+   "map": {
+    "lat": 52.91034,
+    "lon": -3.59857
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Y Stryd Fawr at Heol Tegid",
+   "kind": "junction",
+   "map": {
+    "lat": 52.91022,
+    "lon": -3.59899
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Church Street",
+  "Cefnddwysarn",
+  "Coed Y Lon / Coed Y Lon Cottages"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 11 traces."
+}

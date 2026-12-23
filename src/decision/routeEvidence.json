@@ -1921,5 +1921,15 @@
    "wood-mini",
    "kenwick-left"
   ]
+ },
+ "penzance-1": {
+  "share": 0.53,
+  "known": 4,
+  "challenges": [
+   "alverton-zebra",
+   "alverton-mini",
+   "new-lights",
+   "alexandra-roundabout"
+  ]
  }
 }

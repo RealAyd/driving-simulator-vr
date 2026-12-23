@@ -1,0 +1,185 @@
+{
+ "centre": "Hexham",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.97453,
+  "lon": -2.10965
+ },
+ "address_checked": "2026-12-23",
+ "address": "St Andrews House, Haugh Lane, Hexham NE46 3EW",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives St Andrews House, Haugh Lane, Hexham NE46 3EW, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/hexham (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hexham",
+   "published": "routes last updated 20 January 2025",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Haugh Lane",
+    "Priestpopple",
+    "Station Road",
+    "Alemouth Road",
+    "Rotary Way",
+    "Bridge End Roundabout",
+    "Burnland Terrace",
+    "Corbridge Road"
+   ],
+   "note": "10 GPS traces of real tests. Roads used most: Haugh Lane 10, Priestpopple 10, Station Road 10, Alemouth Road 9, Rotary Way 9, Bridge End Roundabout 8, Burnland Terrace 7, Corbridge Road 7 (of 10). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Haugh Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.974368,
+    "lon": -2.105856
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Priestpopple",
+   "kind": "road",
+   "map": {
+    "lat": 54.970154,
+    "lon": -2.099832
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.97366,
+    "lon": -2.096764
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Alemouth Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.972793,
+    "lon": -2.099188
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Rotary Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.975075,
+    "lon": -2.095193
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Bridge End Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 54.980653,
+    "lon": -2.093272
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Burnland Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 54.971022,
+    "lon": -2.111941
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Corbridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.970254,
+    "lon": -2.096945
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Burnland Terrace at Allendale Road, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 54.96982,
+    "lon": -2.11002
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Corbridge Road, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 54.97026,
+    "lon": -2.09675
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Station Road, the zebra crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 54.97286,
+    "lon": -2.09492
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 10 traces."
+}

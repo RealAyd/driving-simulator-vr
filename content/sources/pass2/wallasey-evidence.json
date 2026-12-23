@@ -1,0 +1,174 @@
+{
+ "centre": "Wallasey",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.41882,
+  "lon": -3.02734
+ },
+ "address_checked": "2026-12-23",
+ "address": "17c King Street, Wallasey CH44 8AT",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives 17c King Street, Wallasey CH44 8AT, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/wallasey (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wallasey",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Brighton Street",
+    "Wallasey Road",
+    "King Street",
+    "Mill Lane",
+    "Seabank Road",
+    "St Alban's Road",
+    "Borough Road",
+    "Breck Road"
+   ],
+   "note": "5 GPS traces of real tests. Roads used most: Brighton Street 5, Wallasey Road 5, King Street 4, Mill Lane 4, Seabank Road 4, St Alban's Road 4, Borough Road 3, Breck Road 3 (of 5). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Brighton Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.415364,
+    "lon": -3.023568
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Wallasey Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.420645,
+    "lon": -3.044452
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.420495,
+    "lon": -3.028587
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Mill Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.418901,
+    "lon": -3.042655
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Seabank Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.422016,
+    "lon": -3.029349
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "St Alban's Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.418144,
+    "lon": -3.044103
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Borough Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.411694,
+    "lon": -3.022495
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "King Street at Brighton Street, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.41836,
+    "lon": -3.02656
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Brighton Street, the signal crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 53.41563,
+    "lon": -3.02381
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Brighton Street at King Street, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 53.41809,
+    "lon": -3.02635
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [
+  "Breck Road"
+ ],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 5 traces."
+}

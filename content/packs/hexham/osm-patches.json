@@ -1,0 +1,570 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 348694838,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in has no name on the map: named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1414000782,
+  "k": "name",
+  "v": "Iveson Road",
+  "why": "A short unnamed link (24 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 174763913,
+  "k": "name",
+  "v": "B6531",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 582993200,
+  "k": "name",
+  "v": "B6531",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123915165,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123915166,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123915168,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123915170,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123962659,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123962660,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123962662,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 586724658,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 39012056,
+  "k": "name",
+  "v": "Elvaston Road",
+  "why": "A short unnamed link (40 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 96983597,
+  "k": "name",
+  "v": "Priestlands Close",
+  "why": "A short unnamed link (35 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 96983610,
+  "k": "name",
+  "v": "Priestlands Lane",
+  "why": "A short unnamed link (49 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 104236964,
+  "k": "name",
+  "v": "Valebrook",
+  "why": "A short unnamed link (34 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 104236965,
+  "k": "name",
+  "v": "Gibson Fields",
+  "why": "A short unnamed link (27 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 104237310,
+  "k": "name",
+  "v": "West Hextol",
+  "why": "A short unnamed link (49 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 104237311,
+  "k": "name",
+  "v": "West Hextol",
+  "why": "A short unnamed link (36 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 126514471,
+  "k": "name",
+  "v": "Causey Hill Road",
+  "why": "A short unnamed link (50 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 348675008,
+  "k": "name",
+  "v": "Causey Park",
+  "why": "A short unnamed link (23 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 348680939,
+  "k": "name",
+  "v": "St Wilfrid's Court",
+  "why": "A short unnamed link (45 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 351130715,
+  "k": "name",
+  "v": "Gaprigg Court",
+  "why": "A short unnamed link (17 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 352381145,
+  "k": "name",
+  "v": "Wydon Grange",
+  "why": "A short unnamed link (14 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 808264164,
+  "k": "name",
+  "v": "Maidens Croft",
+  "why": "A short unnamed link (13 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1376571107,
+  "k": "name",
+  "v": "Saint Johns Road",
+  "why": "A short unnamed link (16 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 70603042,
+  "k": "name",
+  "v": "Tanners Row",
+  "why": "A short unnamed link (46 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 794671983,
+  "k": "name",
+  "v": "Rye Terrace",
+  "why": "A short unnamed link (55 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 802646064,
+  "k": "name",
+  "v": "Tyne Green",
+  "why": "A short unnamed link (15 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 5016053,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (21 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 28378252,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 28378253,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 81939493,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (27 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 123890917,
+  "k": "name",
+  "v": "A6079",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 144026474,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 461218040,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (58 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 461218041,
+  "k": "name",
+  "v": "A6079",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 461357558,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 586724657,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 586724659,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 586724691,
+  "k": "name",
+  "v": "A69",
+  "why": "A short unnamed link (26 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1091731497,
+  "k": "name",
+  "v": "A69",
+  "why": "A short unnamed link (33 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1338900568,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (39 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1338900569,
+  "k": "name",
+  "v": "A69",
+  "why": "A short unnamed link (20 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1338900570,
+  "k": "name",
+  "v": "A69",
+  "why": "A short unnamed link (41 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1338900571,
+  "k": "name",
+  "v": "A69",
+  "why": "A short unnamed link (40 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 28892863,
+  "k": "name",
+  "v": "B6306",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 103676361,
+  "k": "name",
+  "v": "Maiden's Walk",
+  "why": "A short unnamed link (43 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 207247079,
+  "k": "name",
+  "v": "B6306",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 39429812,
+  "k": "name",
+  "v": "Market Place",
+  "why": "A short unnamed link (16 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 40532932,
+  "k": "name",
+  "v": "Station Road",
+  "why": "A short unnamed link (51 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 103434144,
+  "k": "name",
+  "v": "Station Road",
+  "why": "A short unnamed link (46 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 144147068,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (21 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 284441978,
+  "k": "name",
+  "v": "Rotary Way",
+  "why": "A short unnamed link (60 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 349530461,
+  "k": "name",
+  "v": "Rotary Way",
+  "why": "A short unnamed link (53 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 417979724,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (31 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 417979725,
+  "k": "name",
+  "v": "A6079",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1091732578,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (18 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1091732579,
+  "k": "name",
+  "v": "Tyne Green Road",
+  "why": "A short unnamed link (21 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1091732583,
+  "k": "name",
+  "v": "Tyne Green Road",
+  "why": "A short unnamed link (18 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1091732584,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (18 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1308833173,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (32 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1308833174,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (25 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1308833177,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (32 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1308833178,
+  "k": "name",
+  "v": "A6079",
+  "why": "A short unnamed link (2 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 844833311,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 844833312,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 899203516,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 899203517,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 899203518,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1191948479,
+  "k": "name",
+  "v": "A69",
+  "why": "A road with a number and no name on the map: named by its number, so the planner and the directions can use it."
+ }
+]
