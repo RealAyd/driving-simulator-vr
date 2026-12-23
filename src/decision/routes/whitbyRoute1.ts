@@ -239,7 +239,7 @@ export const WHITBY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       lights:p(-104.17,435.22),
       endAt:p(-129.3,435.2),
       quietUntil:p(173.3,-19.7),
-      quiet:[{x:-104,z:435,radius:18},{x:-141,z:434,radius:14},{x:-127,z:103,radius:30},{x:141,z:-2,radius:30},{x:193,z:-35,radius:30}],
+      quiet:[{x:-104,z:435,radius:18},{x:-141,z:434,radius:14},{x:-134,z:405,radius:16},{x:-127,z:103,radius:30},{x:141,z:-2,radius:30},{x:193,z:-35,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-59.5,449.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On Helredale Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-93.8,439.0)},lights:'red',when:{actor:'helredale-crossing-pedestrian',at:p(-104.3,436.3)},frame:{yaw:0,pitch:30},
