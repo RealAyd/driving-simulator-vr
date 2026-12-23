@@ -1,0 +1,161 @@
+{
+ "centre": "Kendal (Oxenholme Road)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.31132,
+  "lon": -2.73458
+ },
+ "address_checked": "2026-12-23",
+ "address": "Lake District National Park Authority, Murley Moss, Oxenholme Road, Kendal, LA9 7RL",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Lake District National Park Authority, Murley Moss, Oxenholme Road, Kendal, LA9 7RL.",
+ "searches": [
+  "routepov.com/centres/kendal (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/kendal",
+   "published": "updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Burton Road",
+    "Oxenholme Road",
+    "Lound Road",
+    "Sandes Avenue",
+    "Parkside Road",
+    "Castle Green Lane",
+    "New Road",
+    "Sedbergh Road"
+   ],
+   "note": "15 GPS traces of real tests. The page lists its eight most used roads: Burton Road 15, Oxenholme Road 15, Lound Road 14, Sandes Avenue 14, Parkside Road 13, Castle Green Lane 12, New Road 12, Sedbergh Road 12 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Burton Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.311164,
+    "lon": -2.736311
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Oxenholme Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.311954,
+    "lon": -2.734632
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Lound Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.317003,
+    "lon": -2.74165
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Parkside Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.320838,
+    "lon": -2.739005
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Castle Green Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.323812,
+    "lon": -2.722573
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "New Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.327381,
+    "lon": -2.744535
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Sedbergh Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.327802,
+    "lon": -2.728512
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Oxenholme Road and Burton Road",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 54.31234,
+    "lon": -2.7357
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Whinlatter Drive mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 54.30952,
+    "lon": -2.72978
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [
+  "Sandes Avenue"
+ ],
+ "summary": "One source names roads: 15 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

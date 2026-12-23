@@ -1,0 +1,172 @@
+{
+ "centre": "Ayr",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.48173,
+  "lon": -4.60375
+ },
+ "address_checked": "2026-12-23",
+ "address": "40 Boundary Road, Heathfield Industrial Estate, Ayr, KA8 9DJ",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives 40 Boundary Road, Heathfield Industrial Estate, Ayr, KA8 9DJ.",
+ "searches": [
+  "routepov.com/centres/ayr (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/ayr",
+   "published": "updated 4 June 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Boundary Road",
+    "Forbes Drive",
+    "Heathfield Road",
+    "Prestwick Road",
+    "East Road",
+    "Hunter's Avenue",
+    "Whitletts Road",
+    "Northfield Avenue"
+   ],
+   "note": "15 GPS traces of real tests. The page lists its eight most used roads: Boundary Road 15, Forbes Drive 15, Heathfield Road 15, Prestwick Road 15, East Road 14, Hunter's Avenue 14, Whitletts Road 14, Northfield Avenue 12 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Boundary Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.480885,
+    "lon": -4.603025
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Forbes Drive",
+   "kind": "road",
+   "map": {
+    "lat": 55.48138,
+    "lon": -4.606108
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Heathfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.480724,
+    "lon": -4.609023
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Prestwick Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.47818,
+    "lon": -4.621666
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "East Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.486768,
+    "lon": -4.605024
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Hunter's Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.480465,
+    "lon": -4.61403
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Whitletts Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.469577,
+    "lon": -4.606611
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Northfield Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.47442,
+    "lon": -4.615503
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 15 traces."
+  },
+  {
+   "name": "Boundary Road and Heathfield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.47944,
+    "lon": -4.60404
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Heathfield roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.47829,
+    "lon": -4.59949
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 15 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

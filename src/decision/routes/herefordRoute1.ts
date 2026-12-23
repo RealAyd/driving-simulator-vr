@@ -49,7 +49,7 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hereford: Grandstand Road and Newtown Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-456,z:-301,headingDeg:269},
   through:pts([[-238,-401],[-27,-255],[184,-209],[434,-49],[495,228],[330,400],[239,240],[374,136],[476,76],[435,-48],[185,-208],[-27,-255],[-238,-401],[-444,-303]]),
-  shifts:[{from:p(-131.8,-274.1),to:p(-116.4,-254.4),left:0.5}],
+  shifts:[{from:p(10.0,-295.3),to:p(15.4,-289.6),left:-0.7},{from:p(12.2,-285.3),to:p(5.5,-284.5),left:-0.7},{from:p(-131.8,-274.1),to:p(-116.4,-254.4),left:0.5}],
   actors:[
     {id:'faraday-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FARADAY_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

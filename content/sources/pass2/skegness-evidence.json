@@ -1,0 +1,172 @@
+{
+ "centre": "Skegness",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.14362,
+  "lon": 0.32343
+ },
+ "address_checked": "2026-12-23",
+ "address": "MKM Stadium, Skegness Town Football Club, Wainfleet Road, Skegness, PE25 2EL",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives MKM Stadium, Skegness Town Football Club, Wainfleet Road, Skegness, PE25 2EL.",
+ "searches": [
+  "routepov.com/centres/skegness (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/skegness",
+   "published": "updated 15 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Wainfleet Road",
+    "Lincoln Road",
+    "Queens Road",
+    "Roman Bank",
+    "Heath Road",
+    "Beacon Way",
+    "Burgh Old Road",
+    "Burgh Road"
+   ],
+   "note": "29 GPS traces of real tests. The page lists its eight most used roads: Wainfleet Road 29, Lincoln Road 27, Queens Road 26, Roman Bank 24, Heath Road 19, Beacon Way 16, Burgh Old Road 16, Burgh Road 14 (of 29)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Wainfleet Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.144168,
+    "lon": 0.321675
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 29 of 29 traces."
+  },
+  {
+   "name": "Lincoln Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.149515,
+    "lon": 0.32485
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 29 traces."
+  },
+  {
+   "name": "Queens Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.14778,
+    "lon": 0.32377
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 26 of 29 traces."
+  },
+  {
+   "name": "Roman Bank",
+   "kind": "road",
+   "map": {
+    "lat": 53.143632,
+    "lon": 0.335587
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 24 of 29 traces."
+  },
+  {
+   "name": "Heath Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.143907,
+    "lon": 0.320109
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 29 traces."
+  },
+  {
+   "name": "Beacon Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.156652,
+    "lon": 0.320199
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 29 traces."
+  },
+  {
+   "name": "Burgh Old Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.155648,
+    "lon": 0.321926
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 29 traces."
+  },
+  {
+   "name": "Burgh Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.152664,
+    "lon": 0.330839
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 29 traces."
+  },
+  {
+   "name": "Queens Road and Wainfleet Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.14432,
+    "lon": 0.32322
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Roman Bank and Burgh Road",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 53.14936,
+    "lon": 0.33952
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 29 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

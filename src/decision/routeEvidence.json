@@ -1826,5 +1826,13 @@
    "brookside-lights",
    "rugby-lights"
   ]
+ },
+ "ashford-kent-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "station-lights",
+   "magazine-roundabout"
+  ]
  }
 }
