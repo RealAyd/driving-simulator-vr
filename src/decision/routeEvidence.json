@@ -2123,5 +2123,17 @@
    "high-lights",
    "dunbarry-right"
   ]
+ },
+ "aberfeldy-1": {
+  "share": 0.95,
+  "known": 6,
+  "challenges": [
+   "kenmore-lights",
+   "kenmore-mini",
+   "taybridge-right",
+   "bank-lights",
+   "square-mini",
+   "crieff-lights"
+  ]
  }
 }

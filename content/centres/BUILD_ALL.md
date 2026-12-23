@@ -260,7 +260,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 252 | Barra | 0 | 0 | 10 | built: route 1 (`barra-1`), all checks pass, 23 December; 80% on named roads, 5 traces |
 | 253 | Isle of Tiree | 0 | 0 | 10 | blocked, 23 December: the only published source is one older route list, and its roads run to Scarinish and back by single-track roads with no names on the map; the only loop by the test centre is about 0.7 km, too short for seven challenges |
 | 254 | Isles of Scilly | 0 | 0 | 8 | built: route 1 (`isles-of-scilly-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 77% on named roads, older list only, no traces |
-| 255 | Aberfeldy | 0 | 0 | 0 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 255 | Aberfeldy | 0 | 0 | 0 | built: route 1 (`aberfeldy-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 95% on named roads, older list only, no traces |
 | 256 | Armagh | 0 | 0 | 0 | |
 | 257 | Ashford (London Middlesex) | 0 | 0 | 0 | |
 | 258 | Ballachulish | 0 | 0 | 0 | |
