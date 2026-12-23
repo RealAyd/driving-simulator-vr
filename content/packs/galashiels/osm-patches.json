@@ -1,0 +1,5 @@
+[
+ {"op": "set-tag", "type": "way", "id": 32793965, "k": "name", "v": "A7", "why": "The A7 between the Gala Water and Paton Street roundabouts has a number but no name on the map: named by its number, since the planner does not turn on to a short road with no name (src/test/route.ts, fit)."},
+ {"op": "set-tag", "type": "way", "id": 39237355, "k": "name", "v": "A7", "why": "The A7 between the Gala Water and Paton Street roundabouts has a number but no name on the map: named by its number, since the planner does not turn on to a short road with no name (src/test/route.ts, fit)."},
+ {"op": "set-tag", "type": "way", "id": 39237357, "k": "name", "v": "A7", "why": "The A7 between the Gala Water and Paton Street roundabouts has a number but no name on the map: named by its number, since the planner does not turn on to a short road with no name (src/test/route.ts, fit)."}
+]

@@ -1,0 +1,194 @@
+{
+ "centre": "Elgin",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.65128,
+  "lon": -3.31797
+ },
+ "address_checked": "2026-12-22",
+ "address": "Elgin Driving Test Centre, Crown Buildings, 21 Trinity Road, Elgin IV30 1UE",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Crown Buildings, 21 Trinity Road, Elgin, IV30 1UE (car tests; lorry tests are at Elgin LGV, Miltown Airfield); DVSA's position (content/centres/test-centres.json, 2,184 tests, IV30 1UE) is at the north end of Trinity Road, by Boroughbriggs Road; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/elgin (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/elgin",
+   "published": "traces 2025 to 2026; page updated 3 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Boroughbriggs Road",
+    "North Street",
+    "Alexandra Road",
+    "Lesmurdie Road",
+    "Hay Street",
+    "Reiket Lane",
+    "Cumming Street",
+    "Haugh Road"
+   ],
+   "note": "33 GPS traces of real tests. The page lists the eight roads used most: Boroughbriggs Road 30, North Street 28, Alexandra Road 27, Lesmurdie Road 20, Hay Street 19, Reiket Lane 19, Cumming Street 17, Haugh Road 17 (of 33)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Boroughbriggs Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.651464,
+    "lon": -3.319647,
+    "osm": "way/186649785"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 30 of 33 traces."
+  },
+  {
+   "name": "North Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.654961,
+    "lon": -3.317238,
+    "osm": "way/768334444"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 33 traces."
+  },
+  {
+   "name": "Alexandra Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.65021,
+    "lon": -3.31186,
+    "osm": "way/109713055"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 33 traces."
+  },
+  {
+   "name": "Lesmurdie Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.661606,
+    "lon": -3.309935,
+    "osm": "way/132864577"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 33 traces."
+  },
+  {
+   "name": "Hay Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.645021,
+    "lon": -3.317744,
+    "osm": "way/131964549"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 33 traces."
+  },
+  {
+   "name": "Reiket Lane",
+   "kind": "road",
+   "map": {
+    "lat": 57.64016,
+    "lon": -3.288366,
+    "osm": "way/1194256078"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 33 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Cumming Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.651934,
+    "lon": -3.316072,
+    "osm": "way/186649783"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 33 traces."
+  },
+  {
+   "name": "Haugh Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.650096,
+    "lon": -3.322035,
+    "osm": "way/62282898"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 33 traces."
+  },
+  {
+   "name": "Boroughbriggs Road and Haugh Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 57.650934,
+    "lon": -3.322633
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cumming Street and Alexandra Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.650136,
+    "lon": -3.31485
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cumming Street and North Street",
+   "kind": "junction",
+   "map": {
+    "lat": 57.652419,
+    "lon": -3.316292
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 33 recorded traces; the page lists only the eight used most) and 3 junctions where they meet. Nothing confirmed."
+}

@@ -1,0 +1,163 @@
+{
+ "centre": "Heckmondwike",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.70737,
+  "lon": -1.67141
+ },
+ "address_checked": "2026-12-22",
+ "address": "Heckmondwike Driving Test Centre, Tower Buildings, High Street, Heckmondwike WF16 0AS",
+ "address_note": "Settled on High Street. gov.uk's Find a driving test centre (22 December 2026) gives Tower Buildings, High Street, Heckmondwike, WF16 0AS; DVSA's position (content/centres/test-centres.json, 5,232 tests) is on High Street by Old Station Court, and routepov.com gives the same address, with all 9 traces starting and finishing there.",
+ "searches": [
+  "routepov.com/centres/heckmondwike (2026-12-22)",
+  "gov.uk Find a driving test centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/heckmondwike",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "High Street",
+    "Huddersfield Road",
+    "Market Place",
+    "Wakefield Road",
+    "Westgate",
+    "Bradford Road",
+    "Halifax Road",
+    "Heckmondwike Road"
+   ],
+   "note": "9 GPS traces of real tests. Roads used most: High Street 9, Huddersfield Road 6, Market Place 5, Wakefield Road 5, Westgate 5, Bradford Road 4, Halifax Road 4, Heckmondwike Road 4 (of 9)."
+  }
+ ],
+ "places": [
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.708897,
+    "lon": -1.665577
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 9 traces."
+  },
+  {
+   "name": "Market Place",
+   "kind": "road",
+   "map": {
+    "lat": 53.706978,
+    "lon": -1.674386
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Wakefield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.709179,
+    "lon": -1.683015
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Westgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.70831,
+    "lon": -1.678828
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 9 traces."
+  },
+  {
+   "name": "Halifax Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.708951,
+    "lon": -1.660225
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 9 traces."
+  },
+  {
+   "name": "Heckmondwike Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.700866,
+    "lon": -1.662479
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 9 traces."
+  },
+  {
+   "name": "Cawley Lane at High Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.708897,
+    "lon": -1.665691
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on High Street, which every trace uses."
+  },
+  {
+   "name": "Church Lane at High Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.707746,
+    "lon": -1.670829
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on High Street, which every trace uses, by the test centre."
+  },
+  {
+   "name": "Market Place lights (High Street, Market Place, Westgate)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.707201,
+    "lon": -1.674563
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Huddersfield Road",
+  "Bradford Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 9 recorded traces; only the eight most used roads are published) and 3 junctions on them. Nothing confirmed. Huddersfield Road, Bradford Road and most of Heckmondwike Road are outside the scene."
+}

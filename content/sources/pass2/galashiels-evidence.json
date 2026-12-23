@@ -1,0 +1,194 @@
+{
+ "centre": "Galashiels",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.61259,
+  "lon": -2.80267
+ },
+ "address_checked": "2026-12-22",
+ "address": "Galashiels Driving Test Centre, 1 Croft Street, Galashiels TD1 3BH",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives 1 Croft Street, Galashiels, TD1 3BH; DVSA's position (content/centres/test-centres.json, 2,193 tests, TD1 3BH) is there; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/galashiels (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/galashiels",
+   "published": "traces 2025 to 2026; page updated 27 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Abbotsford Road",
+    "Currie Road",
+    "Melrose Road",
+    "Kingsknowes Roundabout",
+    "Tweedbank Roundabout",
+    "Croft Street",
+    "Melrose Gait",
+    "Station Brae"
+   ],
+   "note": "19 GPS traces of real tests. The page lists the eight roads used most: Abbotsford Road 18, Currie Road 15, Melrose Road 15, Kingsknowes Roundabout 14, Tweedbank Roundabout 13, Croft Street 12, Melrose Gait 12, Station Brae 12 (of 19)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Abbotsford Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.610377,
+    "lon": -2.800032,
+    "osm": "way/989381882"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 19 traces."
+  },
+  {
+   "name": "Currie Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.613251,
+    "lon": -2.799776,
+    "osm": "way/39237376"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 19 traces."
+  },
+  {
+   "name": "Melrose Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.613107,
+    "lon": -2.791572,
+    "osm": "way/108968091"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 19 traces."
+  },
+  {
+   "name": "Kingsknowes Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 55.604799,
+    "lon": -2.787569,
+    "osm": "way/663457040"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 19 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Tweedbank Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 55.600567,
+    "lon": -2.771542,
+    "osm": "way/32848068"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 19 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Croft Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.610951,
+    "lon": -2.799498,
+    "osm": "way/32856701"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces."
+  },
+  {
+   "name": "Melrose Gait",
+   "kind": "road",
+   "map": {
+    "lat": 55.613079,
+    "lon": -2.760369,
+    "osm": "node/11608854917"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces. Outside the scene: placed with Nominatim."
+  },
+  {
+   "name": "Station Brae",
+   "kind": "road",
+   "map": {
+    "lat": 55.616433,
+    "lon": -2.801999,
+    "osm": "way/32610569"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 19 traces."
+  },
+  {
+   "name": "Currie Road and Station Brae, the Station Brae Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.616781,
+    "lon": -2.803908
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Thornbank Street and Abbotsford Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.610535,
+    "lon": -2.800291
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the way from Croft Street on to Abbotsford Road, both traced."
+  },
+  {
+   "name": "Currie Road, the Gala Water Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.614926,
+    "lon": -2.802784
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a traced road runs through it."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 19 recorded traces; the page lists only the eight used most) and 3 junctions on them. Nothing confirmed."
+}

@@ -1818,5 +1818,93 @@
    "cranley-pedestrian",
    "peachman-north-pedestrian"
   ]
+ },
+ "west-didsbury-manchester-1": {
+  "share": 0.55,
+  "known": 2,
+  "challenges": [
+   "princess-lights-east",
+   "princess-lights-west"
+  ]
+ },
+ "perth-arran-road-1": {
+  "share": 0.53,
+  "known": 3,
+  "challenges": [
+   "arran-lights",
+   "gowans-roundabout",
+   "bute-lights"
+  ]
+ },
+ "trowbridge-1": {
+  "share": 0.61,
+  "known": 2,
+  "challenges": [
+   "hilperton-roundabout",
+   "church-street-lights"
+  ]
+ },
+ "melton-mowbray-1": {
+  "share": 0.71,
+  "known": 2,
+  "challenges": [
+   "norman-lights",
+   "test-centre-right"
+  ]
+ },
+ "northallerton-1": {
+  "share": 0.65,
+  "known": 2,
+  "challenges": [
+   "bullamoor-mini",
+   "east-road-roundabout"
+  ]
+ },
+ "galashiels-1": {
+  "share": 0.58,
+  "known": 3,
+  "challenges": [
+   "abbotsford-right",
+   "station-brae-roundabout",
+   "gala-water-roundabout"
+  ]
+ },
+ "elgin-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "haugh-mini-left",
+   "north-street-pedestrian",
+   "alexandra-roundabout",
+   "haugh-mini-right"
+  ]
+ },
+ "crewe-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "walthall-left",
+   "edleston-lights"
+  ]
+ },
+ "heckmondwike-1": {
+  "share": 0.52,
+  "known": 3,
+  "challenges": [
+   "cawley-right",
+   "church-lane-left",
+   "market-place-lights"
+  ]
+ },
+ "dorchester-1": {
+  "share": 0.74,
+  "known": 5,
+  "challenges": [
+   "peverell-roundabout",
+   "bridport-crossing",
+   "windsor-right",
+   "bridport-right",
+   "middle-farm-roundabout"
+  ]
  }
 }
