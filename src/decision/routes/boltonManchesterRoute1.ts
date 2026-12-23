@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'bradford-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(106.5,195.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Weston Street. They are red.'}},
-  'manchester-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(382.8,47.2)},when:{actor:'manchester-car',at:p(411.3,76.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'manchester-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(382.8,47.2)},when:{actor:'manchester-car',at:p(404.6,66.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Weston Street, at the edge of Manchester Road.'}},
   'manchester-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(198.9,-229.0)},lights:'red',when:{actor:'crossing-pedestrian',at:p(170.2,-261.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Manchester Road, the crossing just ahead.'}},
@@ -110,7 +110,7 @@ export const BOLTON_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instruction:'Follow the road ahead, please.',
       instructAt:p(84.5,207.9),
       starts:[],
-      lights:p(148.49,167.63),lightsAll:true,
+      lights:p(130.6,179.9),lightsAll:true,
       endAt:p(186.0,144.0),
       quiet:[{x:148,z:168,radius:24}],
       place:{
@@ -176,7 +176,7 @@ export const BOLTON_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:388,z:42,radius:18},{x:410,z:75,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(365.7,57.4)},frame:{yaw:0,pitch:22},state:'On Weston Street, Manchester Road ahead.'},
-        line:{pause:{kind:'stop',at:p(382.8,47.2)},when:{actor:'manchester-car',at:p(411.3,76.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(382.8,47.2)},when:{actor:'manchester-car',at:p(404.6,66.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(382.8,47.2)},when:{actor:'manchester-car',at:p(375.2,22.4)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

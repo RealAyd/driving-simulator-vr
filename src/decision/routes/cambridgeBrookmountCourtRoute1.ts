@@ -299,7 +299,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       instruction:'At the lights, turn left, please.',
       instructAt:p(404.6,207.6),
       starts:[],
-      lights:p(447.52,112.56),lightsAll:true,
+      lights:p(439.7,136.2),lightsAll:true,
       endAt:p(419.2,93.7),
       quiet:[{x:440,z:120,radius:22}],
       place:{

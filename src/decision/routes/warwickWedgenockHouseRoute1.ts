@@ -45,7 +45,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   briefing:'Warwick (Wedgenock House): Wedgnock Lane and Cape Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-15,z:-514.4,headingDeg:260},
   through:pts([[-128.4,-400.3],[31.9,-219.3],[368.0,50.7],[512.5,399.3],[289.1,428.3],[132.0,310.2],[15.0,206.3],[-136.7,126.5],[-250.0,103.5],[-289.0,70.0],[-251.3,-76.9],[-122.6,-351.7],[-83.0,-505.6],[-50.0,-511.5]]),
-  shifts:[{from:p(432.1,154.1),to:p(439.8,177.9),left:.5}],
+  shifts:[{from:p(438.6,174),to:p(445.7,198),left:.5}],
   actors:[
     {id:'wedgnock-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WEDGNOCK_CAR)},
     {id:'cape-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CAPE_PEDESTRIAN)},
@@ -172,14 +172,14 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Pulling up on the left',
       where:'Cape Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(415.6,112.5),
-      starts:[{actor:'cyclist',at:p(415.6,112.5),delay:0}],
-      endAt:p(439.8,177.9),
+      instructAt:p(424.8,131.3),
+      starts:[{actor:'cyclist',at:p(424.8,131.3),delay:0}],
+      endAt:p(445.7,198),
       selfCancel:false,
-      quiet:[{x:440,z:178,radius:36}],
+      quiet:[{x:446,z:198,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(432.1,154.1)},frame:{yaw:-15,pitch:28},state:'On Cape Road.'},
-        stopped:{pause:{kind:'stop',at:p(439.8,177.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(438.6,174)},frame:{yaw:-15,pitch:28},state:'On Cape Road.'},
+        stopped:{pause:{kind:'stop',at:p(445.7,198)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -228,15 +228,15 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Moving off',
       where:'Cape Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(439.8,177.9),
+      instructAt:p(445.7,198),
       starts:[{actor:'cyclist',at:p(415.6,112.5),delay:0}],
-      endAt:p(450.3,211.3),
-      quietUntil:p(460.6,249.9),
-      quiet:[{x:440,z:178,radius:42}],
+      endAt:p(455.9,231.5),
+      quietUntil:p(464.3,270.5),
+      quiet:[{x:446,z:198,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(439.8,177.9)},when:{actor:'cyclist',at:p(432.6,157.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(445.7,198)},when:{actor:'cyclist',at:p(437.4,177.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(439.8,177.9)},when:{actor:'cyclist',at:p(450.3,211.1)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(445.7,198)},when:{actor:'cyclist',at:p(455.9,231.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -281,7 +281,7 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instruction:'Follow the road ahead, please.',
       instructAt:p(315.8,445.8),
       starts:[],
-      lights:p(257.9,409.4),lightsAll:true,
+      lights:p(278.2,420.9),lightsAll:true,
       endAt:p(240.0,397.3),
       quiet:[{x:258,z:409,radius:24}],
       place:{

@@ -39,7 +39,7 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   briefing:'Bromley (London): Burnt Ash Lane and Plaistow Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:60.8,z:-624.9,headingDeg:238},
   through:pts([[-202.4,-305.8],[-23.2,62.6],[224.6,124.5],[395.8,25.0],[562.8,-170.0],[331.2,-105.0],[10.8,86.6],[-197.6,-351.3],[-28.8,-573.4]]),
-  shifts:[{from:p(-115.1,-519.9),to:p(-135.5,-505.6),left:.5}],
+  shifts:[{from:p(-134.7,-506.2),to:p(-153.4,-489.6),left:.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'burnt-ash-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BURNT_ASH_PEDESTRIAN)},
@@ -56,14 +56,14 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Pulling up on the left',
       where:'Burnt Ash Lane, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-75.7,-541.5),
-      starts:[{actor:'cyclist',at:p(-75.7,-541.5),delay:0}],
-      endAt:p(-135.5,-505.6),
+      instructAt:p(-96.9,-530.3),
+      starts:[{actor:'cyclist',at:p(-96.9,-530.3),delay:0}],
+      endAt:p(-153.4,-489.6),
       selfCancel:false,
-      quiet:[{x:-136,z:-506,radius:36}],
+      quiet:[{x:-154,z:-490,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-115.1,-519.9)},frame:{yaw:-15,pitch:28},state:'On Burnt Ash Lane.'},
-        stopped:{pause:{kind:'stop',at:p(-135.5,-505.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-134.7,-506.2)},frame:{yaw:-15,pitch:28},state:'On Burnt Ash Lane.'},
+        stopped:{pause:{kind:'stop',at:p(-153.4,-489.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -112,15 +112,15 @@ export const BROMLEY_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       title:'Moving off',
       where:'Burnt Ash Lane, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-135.5,-505.6),
+      instructAt:p(-153.4,-489.6),
       starts:[{actor:'cyclist',at:p(-75.7,-541.5),delay:0}],
-      endAt:p(-158.7,-479.7),
-      quietUntil:p(-174.4,-443.0),
-      quiet:[{x:-136,z:-506,radius:42}],
+      endAt:p(-169,-458.1),
+      quietUntil:p(-181.9,-420.2),
+      quiet:[{x:-154,z:-490,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-135.5,-505.6)},when:{actor:'cyclist',at:p(-117.9,-518.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-153.4,-489.6)},when:{actor:'cyclist',at:p(-138.1,-506.3)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-135.5,-505.6)},when:{actor:'cyclist',at:p(-158.3,-480.4)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-153.4,-489.6)},when:{actor:'cyclist',at:p(-168.7,-458.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[

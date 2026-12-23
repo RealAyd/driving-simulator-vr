@@ -32,11 +32,11 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Station Road, the crossing just ahead.'}},
   'kings-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-512.2,-13.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Station Road. They are red.'}},
-  'four-wents-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-108.5,441.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'four-wents-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-110.2,429.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   'whitehall-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(201.6,352.1)},when:{actor:'whitehall-zebra-pedestrian',at:p(238.7,344.6)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Whitehall Road, the crossing just ahead.'}},
-  'rangers-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(419.1,-379.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'rangers-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(399.1,-382.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Forest Side, at the edge of Ranger\'s Road.'}}
 };
 
@@ -128,7 +128,7 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       instruction:'At the lights, turn left, please.',
       instructAt:p(-495.5,-24.1),
       starts:[],
-      lights:p(-550.52,17),lightsAll:true,
+      lights:p(-534.6,8.4),lightsAll:true,
       endAt:p(-524.5,70.2),
       quiet:[{x:-548,z:20,radius:24}],
       place:{
@@ -190,7 +190,7 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:-112,z:409,radius:16},{x:-140,z:398,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-151.1,400.5)},frame:{yaw:0,pitch:22},state:'On King\'s Road, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-108.5,441.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-110.2,429.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-123.5,404.6)},when:{actor:'mini-car',at:p(-152.8,403.3)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
@@ -425,7 +425,7 @@ export const CHINGFORD_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       quiet:[{x:372,z:-385,radius:20},{x:400,z:-380,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(384.0,-334.9)},frame:{yaw:0,pitch:22},state:'On Forest Side, Ranger\'s Road ahead.'},
-        line:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(419.1,-379.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        line:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(399.1,-382.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(374.8,-376.9)},when:{actor:'rangers-car',at:p(334.0,-384.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[

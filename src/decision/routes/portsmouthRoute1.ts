@@ -47,7 +47,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Portsmouth: Southampton Road, Northern Road and Western Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-599.66,z:-423.08,headingDeg:312.21},
   through:pts([[-801.0,-510.0],[-629.0,-540.0],[-351.0,-467.0],[-126.0,-557.0],[165.0,-596.0],[818.0,-309.0],[797.0,-88.0],[772.0,48.0],[731.0,311.0],[711.0,371.0],[433.0,366.0],[195.0,56.0],[-374.0,-258.0],[-453.0,-329.0],[-669.0,-467.0]]),
-  shifts:[{from:p(784.6,-18.3),to:p(780.7,6.4),left:.5}],
+  shifts:[{from:p(784.6,-18.3),to:p(780.7,6.4),left:2.2}],
   actors:[
     {id:'compass-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMPASS_PEDESTRIAN)},
     {id:'southampton-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(SOUTHAMPTON_CROSSING_PEDESTRIAN)},
@@ -63,7 +63,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the lights, turn right, please.',
       instructAt:p(-738.2,-463.6),
       starts:[],
-      lights:p(-793.6,-468.2),lightsAll:true,
+      lights:p(-781.4,-452.2),lightsAll:true,
       endAt:p(-806.6,-475.4),
       quiet:[{x:-794,z:-468,radius:24}],
       place:{
