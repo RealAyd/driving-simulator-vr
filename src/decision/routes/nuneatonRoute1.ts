@@ -131,7 +131,8 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-580.0,233.5),
       starts:[{actor:'tomkinson-car',at:p(-580.0,233.5),delay:0}],
       endAt:p(-558.2,301.4),
-      quiet:[{x:-603,z:293,radius:18},{x:-634,z:294,radius:14}],
+      quietUntil:p(-444.8,321.6),
+      quiet:[{x:-464,z:322,radius:24},{x:-603,z:293,radius:18},{x:-634,z:294,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-604.4,263.9)},frame:{yaw:0,pitch:22},state:'On Vernons Lane, Tomkinson Road ahead.'},
         line:{pause:{kind:'stop',at:p(-606.4,285.8)},when:{actor:'tomkinson-car',at:p(-633.6,294.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
