@@ -204,7 +204,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 196 | Alnwick | 0 | 0 | 1093 | |
 | 197 | Inverurie | 0 | 0 | 1090 | |
 | 198 | Cumnock | 0 | 0 | 906 | built: route 1 (`cumnock-1`), all checks pass, 23 December |
-| 199 | Alness | 0 | 0 | 865 | |
+| 199 | Alness | 0 | 0 | 865 | built: route 1 (`alness-1`), all checks pass, 23 December |
 | 200 | Louth | 0 | 0 | 829 | |
 | 201 | Pwllheli | 0 | 0 | 750 | built: route 1 (`pwllheli-1`), all checks pass, 23 December |
 | 202 | Watnall | 0 | 0 | 702 | |

@@ -1,0 +1,23 @@
+# How the Alness route was built
+
+Route 1 (23 December 2026, the build-all order, row 199 of `content/centres/BUILD_ALL.md`), by `../BATCH_BUILD_BRIEF.md` and the steps in `tools/centres/README.md`.
+
+## 1. The site, and the evidence (pass 2)
+
+gov.uk's Find a driving test centre (23 December 2026) gives Unit 22 Fyrish Way, Teaninich Industrial Estate, Alness IV17 0PJ, with car tests; the trace source gives the same address. 32 traces. `content/sources/pass2/alness-evidence.json`.
+
+## 2. Choose
+
+`tools/centres/draft/loops.mjs` searched the scene's roads for loops from the test centre and back, weighing the share on traced roads, the places a test meets and how little road is driven twice. `auto.mjs` then tried every place on the best loops as a challenge. Down Teaninich Avenue to the B817 roundabout, along Novar Road and High Street past its zebra and signal crossing, round by Obsdale Road and Perrins Road, and back the same way into Fyrish Way.
+
+## 3. Build
+
+`python3 -I tools/centres/fetch_osm.py alness.osm 57.69068 -4.26797 1500 3 --patches content/packs/alness/osm-patches.json`, then
+`node tools/scenes/build_scene.mjs alness-route-1 "Alness" 57.69068 -4.26797 1300 alness.osm` on OpenStreetMap data fetched 23 December 2026.
+Map fixes: 17 in `osm-patches.json`, each with its reason (short unnamed links named, so the planner will drive them).
+
+The route files were generated from `tools/centres/draft/specs/alness.spec.json` with `tools/centres/draft/gen.mjs`.
+
+## 4. Check and drive
+
+See `ROUTES.md`.
