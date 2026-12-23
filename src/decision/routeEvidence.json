@@ -1991,5 +1991,16 @@
    "whinhill-right",
    "tannery-roundabout"
   ]
+ },
+ "wick-1": {
+  "share": 0.71,
+  "known": 5,
+  "challenges": [
+   "north-left",
+   "bridge-lights",
+   "cliff-lights",
+   "station-mini",
+   "church-right"
+  ]
  }
 }
