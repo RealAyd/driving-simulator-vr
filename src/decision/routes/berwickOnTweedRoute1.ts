@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CEMETERY_RIGHT_CAR,CORNHILL_ROUNDABOUT_CAR,CYCLIST,ETAL_LEFT_CAR,ETAL_RIGHT_CAR,NORTHUMBERLAND_CROSSING_PEDESTRIAN,NORTHUMBERLAND_RIGHT_CAR} from './berwickOnTweedRoute1Paths';
+import {CORNHILL_ROUNDABOUT_CAR,CYCLIST,ETAL_PEDESTRIAN,ETAL_RIGHT_CAR,NORTHUMBERLAND_CROSSING_PEDESTRIAN,NORTHUMBERLAND_LEFT_CAR,ORD_MINI_CAR} from './berwickOnTweedRoute1Paths';
 
 /**
- * Berwick-On-Tweed: Cornhill Road and Etal Road: eight challenges on a loop from the test centre: right into Cemetery Lane across oncoming traffic, turning right on to Etal Road, a roundabout on Cornhill Road, pulling up and moving off on Cornhill Road, turning left on to Etal Road, turning right on to Northumberland Road and a signal crossing on Northumberland Road. Chosen from the map and the published evidence (content/packs/berwick-on-tweed/ROUTES.md). Scene berwick-on-tweed-route-1
+ * Berwick-On-Tweed: Cornhill Road and Cemetery Lane: eight challenges on a loop from the test centre: a signal crossing on Northumberland Road, a mini-roundabout on Ord Drive, a roundabout on Ord Drive, pulling up and moving off on Cornhill Road, turning right on to Etal Road, a pedestrian stepping out on Etal Road and turning left on to Northumberland Road. Chosen from the map and the published evidence (content/packs/berwick-on-tweed/ROUTES.md). Scene berwick-on-tweed-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,195 +28,132 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'cemetery-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(183.3,178.1)},when:{actor:'cemetery-right-car',at:p(201.3,211.4)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Cemetery Lane.'}},
-  'etal-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-539.8,511.4)},when:{actor:'etal-right-car',at:p(-540.1,479.4)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Cemetery Lane, at the edge of Etal Road.'}},
-  'cornhill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1215.1,-277.7)},when:{actor:'cornhill-roundabout-car',at:p(-1210.5,-303.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'northumberland-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(29.1,-100.5)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(34.4,-142.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On Northumberland Road, the crossing just ahead.'}},
+  'ord-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-684.2,-961.1)},when:{actor:'ord-mini-car',at:p(-706.0,-937.8)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the give way line of the mini-roundabout.'}},
+  'cornhill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-1207.8,-313.3)},when:{actor:'cornhill-roundabout-car',at:p(-1231.7,-312.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'etal-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-432.5,-102.2)},when:{actor:'etal-left-car',at:p(-434.2,-75.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'etal-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-432.5,-102.1)},when:{actor:'etal-right-car',at:p(-435.9,-68.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Cornhill Road, at the edge of Etal Road.'}},
-  'northumberland-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-79.5,-523.0)},when:{actor:'northumberland-right-car',at:p(-57.3,-489.2)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Etal Road, at the edge of Northumberland Road.'}},
-  'northumberland-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(38.9,-187.7)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(46.4,-142.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Northumberland Road, the crossing just ahead.'}}
+  'northumberland-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(176.9,187.4)},when:{actor:'northumberland-left-car',at:p(198.5,207.3)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the end of Cemetery Lane, at the edge of Northumberland Road.'}}
 };
 
 export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'berwick-on-tweed-1',
-  title:'Berwick-On-Tweed: Cornhill Road and Etal Road',
+  title:'Berwick-On-Tweed: Cornhill Road and Cemetery Lane',
   scene:'berwick-on-tweed-route-1',
-  briefing:'Berwick-On-Tweed: Cornhill Road and Etal Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  briefing:'Berwick-On-Tweed: Cornhill Road and Cemetery Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:14,z:31.7,headingDeg:62},
-  through:pts([[44,16],[128,96],[2,267],[-364,433],[-519,359],[-457,52],[-625,-125],[-1027,-156],[-1207,-271],[-1202,-277],[-1027,-156],[-625,-125],[-353,-220],[-178,-437],[-3,-369],[39,-159],[57,-42],[26,25]]),
-  shifts:[{from:p(-427.7,-96.8),to:p(-428.7,-98.4),left:-0.25},{from:p(-427.3,-102.4),to:p(-425.2,-103.7),left:-0.4},{from:p(47.5,-86.8),to:p(48.0,-84.9),left:1.2},{from:p(-980.7,-156.3),to:p(-955.8,-157.3),left:0.5}],
+  through:pts([[44,16],[57,-42],[39,-159],[-3,-369],[-107,-698],[-79,-910],[-65,-1065],[-141,-1130],[-268,-1115],[-382,-1161],[-475,-1151],[-615,-1062],[-762,-861],[-937,-678],[-1118,-459],[-1204,-324],[-1202,-277],[-1027,-156],[-625,-125],[-457,52],[-519,359],[-364,433],[2,267],[128,96],[26,25]]),
+  shifts:[{from:p(36.8,-117.9),to:p(37.8,-120.1),left:-0.35},{from:p(-87.7,-1155.1),to:p(-89.6,-1155.7),left:-0.2},{from:p(-1207.0,-315.4),to:p(-1209.0,-309.3),left:0.5},{from:p(-545.8,508.1),to:p(-542.8,510.2),left:-0.5},{from:p(74.4,8.3),to:p(70.3,7.1),left:0},{from:p(49.2,-71.1),to:p(45.9,-86.7),left:1.25},{from:p(-979.0,-156.4),to:p(-954.0,-157.3),left:0.5}],
   actors:[
-    {id:'cemetery-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CEMETERY_RIGHT_CAR)},
-    {id:'etal-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ETAL_RIGHT_CAR)},
-    {id:'cornhill-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(CORNHILL_ROUNDABOUT_CAR)},
+    {id:'northumberland-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NORTHUMBERLAND_CROSSING_PEDESTRIAN)},
+    {id:'ord-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ORD_MINI_CAR)},
+    {id:'cornhill-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CORNHILL_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'etal-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ETAL_LEFT_CAR)},
-    {id:'northumberland-right-car',name:'black car',colour:'#1f2328',speed:9,path:pts(NORTHUMBERLAND_RIGHT_CAR)},
-    {id:'northumberland-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NORTHUMBERLAND_CROSSING_PEDESTRIAN)}
+    {id:'etal-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(ETAL_RIGHT_CAR)},
+    {id:'etal-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ETAL_PEDESTRIAN)},
+    {id:'northumberland-left-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(NORTHUMBERLAND_LEFT_CAR)}
   ],
   challenges:[
     {
-      id:'cemetery-right',
-      turn:'right',
-      title:'Right turn across oncoming traffic',
-      where:'Northumberland Road, right into Cemetery Lane',
-      instruction:'Take the next road on the right, please.',
-      instructAt:p(135.3,104.3),
-      starts:[{actor:'cemetery-right-car',at:p(135.3,104.3),delay:0}],
-      endAt:p(160.1,196.9),
-      quietUntil:p(-544.9,486.2),
-      quiet:[{x:183,z:178,radius:14},{x:201,z:211,radius:22},{x:135,z:104,radius:16},{x:-547,z:511,radius:30}],
+      id:'northumberland-crossing',
+      title:'Pedestrian crossing',
+      where:'Northumberland Road, the signal crossing',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(47.6,-76.9),
+      starts:[{actor:'northumberland-crossing-pedestrian',at:p(47.6,-76.9),delay:0}],
+      lights:p(40.37,-142.36),
+      endAt:p(36.9,-167.3),
+      quietUntil:p(-336.0,-1164.4),
+      quiet:[{x:40,z:-142,radius:18},{x:-89,z:-1156,radius:30},{x:-311,z:-1167,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(170.2,158.0)},frame:{yaw:0,pitch:20},state:'On Northumberland Road.'},
-        centre:{pause:{kind:'stop',at:p(183.3,178.1)},when:{actor:'cemetery-right-car',at:p(201.3,211.4)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Cemetery Lane.'},
-        clear:{pause:{kind:'stop',at:p(183.3,178.1)},when:{actor:'cemetery-right-car',at:p(168.9,162.4)},frame:{yaw:40,pitch:32},
-          state:'Still waiting to turn right.'}
+        approach:{pause:{kind:'moving',at:p(29.1,-100.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Northumberland Road, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(38.4,-133.1)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(39.3,-142.3)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(38.4,-133.1)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(46.8,-142.4)},frame:{yaw:0,pitch:30},
+          state:'Still at the crossing.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
+              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
+              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
-          rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The white car was coming along Northumberland Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the white car coming along Northumberland Road towards you has priority over you turning right.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
-          rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Cemetery Lane',
-              message:'Look into Cemetery Lane before you turn: someone may be walking across its mouth.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and nothing else was coming: this was the time to turn.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Check Cemetery Lane is clear, then turn: the white car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'etal-right',
-      turn:'right',
-      title:'Emerging, right turn',
-      where:'The end of Cemetery Lane, right on to Etal Road',
-      instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-464.6,478.8),
-      starts:[{actor:'etal-right-car',at:p(-464.6,478.8),delay:0}],
-      endAt:p(-539.9,461.7),
-      quietUntil:p(-453.6,-98.9),
-      quiet:[{x:-540,z:511,radius:18},{x:-540,z:479,radius:14},{x:-429,z:-98,radius:30}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-523.5,503.7)},frame:{yaw:0,pitch:22},state:'On Cemetery Lane, Etal Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-539.8,511.4)},when:{actor:'etal-right-car',at:p(-540.1,479.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-539.8,511.4)},when:{actor:'etal-right-car',at:p(-551.0,532.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Etal Road know where you are going.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior mirror, then slow down: the crossing lights were red.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Etal Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car coming along Etal Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
+            {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
+              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming along Etal Road from the right was close.'
+          explain:'Wait: the pedestrian was on the crossing in front of you.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and Etal Road was clear: this was the time to go.'}}
+            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
+              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
+              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the grey car had gone by.'
+          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
         }
       ]
     },
     {
-      id:'cornhill-roundabout',
-      turn:'right',
-      title:'Roundabout, turn right (fourth exit)',
-      where:'Cornhill Road at the roundabout, right on to Cornhill Road',
-      instruction:'At the roundabout, take the fourth exit, please.',
-      instructAt:p(-1145.0,-205.5),
-      starts:[{actor:'cornhill-roundabout-car',at:p(-1145.0,-205.5),delay:0}],
-      endAt:p(-1197.5,-267.5),
-      quiet:[{x:-1225,z:-299,radius:22},{x:-1201,z:-266,radius:14}],
+      id:'ord-mini',
+      title:'Mini-roundabout, ahead',
+      where:'Ord Drive at the mini-roundabout, ahead on to Ord Drive',
+      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      instructAt:p(-636.1,-1028.6),
+      starts:[{actor:'ord-mini-car',at:p(-636.1,-1028.6),delay:0}],
+      endAt:p(-713.1,-923.1),
+      quiet:[{x:-696,z:-949,radius:16},{x:-673,z:-976,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-1194.1,-259.3)},frame:{yaw:0,pitch:22},state:'On Cornhill Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-1215.1,-277.7)},when:{actor:'cornhill-roundabout-car',at:p(-1210.5,-303.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-1215.1,-277.7)},when:{actor:'cornhill-roundabout-car',at:p(-1238.8,-282.4)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-667.5,-983.6)},frame:{yaw:0,pitch:22},state:'On Ord Drive, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-684.2,-961.1)},when:{actor:'ord-mini-car',at:p(-706.0,-937.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-684.2,-961.1)},when:{actor:'ord-mini-car',at:p(-678.6,-937.8)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
           rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the fourth exit.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
+              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
+              message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
           ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
           next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
+          explain:'Interior mirror and no signal on the approach: you were going ahead.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -225,14 +162,14 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
-              message:'The blue car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
-              message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
+              message:'The white car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
+              message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the blue car coming round from your right was close.'
+          explain:'Give way: the white car coming round from your right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -242,11 +179,73 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Look right again just before you go: another car may be coming round.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and nothing else was coming round: this was the time to go.'}}
+              message:'The white car had gone by and nothing else was coming round: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the blue car had gone by.'
+          explain:'Look right again, then go: the white car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'cornhill-roundabout',
+      turn:'left',
+      title:'Roundabout, turn left (first exit)',
+      where:'Ord Drive at the roundabout, left on to Cornhill Road',
+      instruction:'At the roundabout, take the first exit, please.',
+      instructAt:p(-1155.2,-400.3),
+      starts:[{actor:'cornhill-roundabout-car',at:p(-1155.2,-400.3),delay:0}],
+      endAt:p(-1197.5,-267.4),
+      quiet:[{x:-1225,z:-299,radius:22},{x:-1202,z:-330,radius:14}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-1197.7,-339.3)},frame:{yaw:0,pitch:22},state:'On Ord Drive, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-1207.8,-313.3)},when:{actor:'cornhill-roundabout-car',at:p(-1231.7,-312.8)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-1207.8,-313.3)},when:{actor:'cornhill-roundabout-car',at:p(-1206.9,-290.9)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left on the approach: you are taking the first exit.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
+          ],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
+          next:{then:'line'},
+          explain:'Interior and left mirrors, then signal left.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
+              message:'The grey car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
+              message:'Edging out put the car in the grey car\'s way. Wait at the line until it has gone by.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the grey car coming round from your right was close.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Look right again just before you go: another car may be coming round.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The grey car had gone by and nothing else was coming round: this was the time to go.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go: the grey car had gone by.'
         }
       ]
     },
@@ -256,14 +255,14 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Pulling up on the left',
       where:'Cornhill Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-1001.7,-156.4),
-      starts:[{actor:'cyclist',at:p(-1001.7,-156.4),delay:0}],
-      endAt:p(-955.8,-157.3),
+      instructAt:p(-1000.0,-156.4),
+      starts:[{actor:'cyclist',at:p(-1000.0,-156.4),delay:0}],
+      endAt:p(-954.0,-157.3),
       selfCancel:false,
-      quiet:[{x:-956,z:-157,radius:36}],
+      quiet:[{x:-954,z:-157,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-980.7,-156.3)},frame:{yaw:-15,pitch:28},state:'On Cornhill Road.'},
-        stopped:{pause:{kind:'stop',at:p(-955.8,-157.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-979.0,-156.4)},frame:{yaw:-15,pitch:28},state:'On Cornhill Road.'},
+        stopped:{pause:{kind:'stop',at:p(-954.0,-157.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -312,15 +311,15 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       title:'Moving off',
       where:'Cornhill Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-955.8,-157.3),
-      starts:[{actor:'cyclist',at:p(-1001.7,-156.4),delay:0}],
-      endAt:p(-920.8,-158.3),
-      quietUntil:p(-414.8,-125.8),
-      quiet:[{x:-956,z:-157,radius:42},{x:-426,z:-103,radius:30}],
+      instructAt:p(-954.0,-157.3),
+      starts:[{actor:'cyclist',at:p(-1000.0,-156.4),delay:0}],
+      endAt:p(-919.0,-158.4),
+      quietUntil:p(-430.9,-74.9),
+      quiet:[{x:-954,z:-157,radius:42},{x:-426,z:-99,radius:30}],
       place:{
-        check:{pause:{kind:'stop',at:p(-955.8,-157.3)},when:{actor:'cyclist',at:p(-976.7,-155.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-954.0,-157.3)},when:{actor:'cyclist',at:p(-974.9,-155.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-955.8,-157.3)},when:{actor:'cyclist',at:p(-921.0,-158.3)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-954.0,-157.3)},when:{actor:'cyclist',at:p(-919.3,-158.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -359,84 +358,19 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       ]
     },
     {
-      id:'etal-left',
-      turn:'left',
-      title:'Emerging, left turn',
-      where:'The end of Cornhill Road, left on to Etal Road',
-      instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-515.1,-105.6),
-      starts:[{actor:'etal-left-car',at:p(-515.1,-105.6),delay:0}],
-      endAt:p(-403.4,-148.1),
-      quietUntil:p(-60.4,-502.8),
-      quiet:[{x:-433,z:-102,radius:18},{x:-434,z:-75,radius:14},{x:-72,z:-525,radius:30}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-450.5,-102.1)},frame:{yaw:0,pitch:22},state:'On Cornhill Road, Etal Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-432.5,-102.2)},when:{actor:'etal-left-car',at:p(-434.2,-75.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-432.5,-102.2)},when:{actor:'etal-left-car',at:p(-413.4,-128.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
-          neutral:['mirror-right'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left as you come to the end, so the drivers on Etal Road know where you are going.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
-          ],
-          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
-          next:{then:'line'},
-          explain:'Interior and left mirrors, then signal left.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
-          rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning left, you join the lane of the traffic coming along Etal Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car coming along Etal Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
-          ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming along Etal Road from the right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
-            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
-              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and Etal Road was clear: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right and left again, then go: the red car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'northumberland-right',
+      id:'etal-right',
       turn:'right',
       title:'Emerging, right turn',
-      where:'The end of Etal Road, right on to Northumberland Road',
+      where:'The end of Cornhill Road, right on to Etal Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-146.0,-475.4),
-      starts:[{actor:'northumberland-right-car',at:p(-146.0,-475.4),delay:0}],
-      endAt:p(-49.5,-480.3),
-      quiet:[{x:-80,z:-523,radius:18},{x:-57,z:-489,radius:14}],
+      instructAt:p(-514.4,-105.5),
+      starts:[{actor:'etal-right-car',at:p(-514.4,-105.5),delay:0}],
+      endAt:p(-435.8,-50.4),
+      quiet:[{x:-433,z:-102,radius:18},{x:-436,z:-69,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-94.8,-513.6)},frame:{yaw:0,pitch:22},state:'On Etal Road, Northumberland Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-79.5,-523.0)},when:{actor:'northumberland-right-car',at:p(-57.3,-489.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-79.5,-523.0)},when:{actor:'northumberland-right-car',at:p(-77.9,-539.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-450.5,-102.1)},frame:{yaw:0,pitch:22},state:'On Cornhill Road, Etal Road ahead.'},
+        line:{pause:{kind:'stop',at:p(-432.5,-102.1)},when:{actor:'etal-right-car',at:p(-435.9,-68.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-432.5,-102.1)},when:{actor:'etal-right-car',at:p(-417.7,-120.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -446,7 +380,7 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right as you come to the end, so the drivers on Northumberland Road know where you are going.'}},
+              message:'Signal right as you come to the end, so the drivers on Etal Road know where you are going.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
@@ -459,15 +393,15 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Northumberland Road from the right.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
-              message:'The black car coming along Northumberland Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
-              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the black car\'s way.'}}
+              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Etal Road from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
+              message:'The blue car coming along Etal Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the blue car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the black car coming along Northumberland Road from the right was close.'
+          explain:'Give way: the blue car coming along Etal Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -475,79 +409,129 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
           neutral:['mirror-interior'],
           rules:[
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Your last look right was before the black car went by. Look right again just before you go.'}},
+              message:'Your last look right was before the blue car went by. Look right again just before you go.'}},
             {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
               message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The black car had gone by and Northumberland Road was clear: this was the time to go.'}}
+              message:'The blue car had gone by and Etal Road was clear: this was the time to go.'}}
           ],
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left again, then go: the black car had gone by.'
+          explain:'Look right and left again, then go: the blue car had gone by.'
         }
       ]
     },
     {
-      id:'northumberland-crossing',
-      title:'Pedestrian crossing',
-      where:'Northumberland Road, the signal crossing',
+      id:'etal-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'Etal Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(36.1,-223.8),
-      starts:[{actor:'northumberland-crossing-pedestrian',at:p(36.1,-223.8),delay:0}],
-      lights:p(40.37,-142.36),
-      endAt:p(41.4,-117.6),
-      quiet:[{x:40,z:-142,radius:18}],
+      instructAt:p(-470.6,114.9),
+      starts:[{actor:'etal-pedestrian',at:p(-470.6,114.9),delay:0}],
+      endAt:p(-489.7,212.0),
+      quietUntil:p(168.7,162.1),
+      quiet:[{x:-483,z:176,radius:26},{x:-545,z:509,radius:30},{x:182,z:183,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(38.9,-187.7)},lights:'red',frame:{yaw:0,pitch:24},state:'On Northumberland Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(40.4,-151.8)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(41.5,-142.3)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(40.4,-151.8)},lights:'red',when:{actor:'northumberland-crossing-pedestrian',at:p(34.0,-142.7)},frame:{yaw:0,pitch:30},
-          state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(-473.3,126.6)},when:{actor:'etal-pedestrian',at:p(-481.4,175.9)},frame:{yaw:0,pitch:28},
+          state:'On Etal Road.'},
+        held:{pause:{kind:'stop',at:p(-480.4,159.8)},when:{actor:'etal-pedestrian',at:p(-488.3,174.5)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
+          ],
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
+        },
+        {
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
+          rules:[
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['go'],['mirror-interior','go']],
+          next:{go:'done'},
+          explain:'Go on: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'northumberland-left',
+      turn:'left',
+      title:'Emerging, left turn',
+      where:'The end of Cemetery Lane, left on to Northumberland Road',
+      instruction:'At the end of the road, turn left, please.',
+      instructAt:p(101.7,221.7),
+      starts:[{actor:'northumberland-left-car',at:p(101.7,221.7),delay:0}],
+      endAt:p(155.0,141.1),
+      quietUntil:p(49.7,14.4),
+      quiet:[{x:177,z:187,radius:18},{x:198,z:207,radius:14},{x:73,z:7,radius:30}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(160.8,195.3)},frame:{yaw:0,pitch:22},state:'On Cemetery Lane, Northumberland Road ahead.'},
+        line:{pause:{kind:'stop',at:p(176.9,187.4)},when:{actor:'northumberland-left-car',at:p(198.5,207.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(176.9,187.4)},when:{actor:'northumberland-left-car',at:p(167.0,159.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right'],
+          neutral:['mirror-right'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
-              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
+              message:'Signal left as you come to the end, so the drivers on Northumberland Road know where you are going.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
           next:{then:'line'},
-          explain:'Interior mirror, then slow down: the crossing lights were red.'
+          explain:'Interior and left mirrors, then signal left.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
-          neutral:['look-right','look-left'],
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
           rules:[
-            {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
-              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Look right first: turning left, you join the lane of the traffic coming along Northumberland Road from the right.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
+              message:'The red car coming along Northumberland Road from the right was close, in the lane you were joining. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the red car\'s way.'}}
           ],
-          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was on the crossing in front of you.'
+          explain:'Give way: the red car coming along Northumberland Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
-              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the red car went by. Look right again just before you go.'}},
+            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too before you go: for anyone crossing, and traffic slowing ahead.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The red car had gone by and Northumberland Road was clear: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+          explain:'Look right and left again, then go: the red car had gone by.'
         }
       ]
     }

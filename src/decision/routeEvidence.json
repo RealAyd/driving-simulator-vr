@@ -2007,15 +2007,13 @@
   ]
  },
  "berwick-on-tweed-1": {
-  "share": 0.91,
-  "known": 6,
+  "share": 0.65,
+  "known": 4,
   "challenges": [
-   "cemetery-right",
-   "etal-right",
+   "northumberland-crossing",
    "cornhill-roundabout",
-   "etal-left",
-   "northumberland-right",
-   "northumberland-crossing"
+   "etal-right",
+   "northumberland-left"
   ]
  },
  "montrose-1": {

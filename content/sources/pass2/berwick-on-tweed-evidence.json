@@ -141,37 +141,24 @@
    "note": "On 7 of 15 traces."
   },
   {
-   "name": "Northumberland Road at Cemetery Lane",
+   "name": "Northumberland Road, the signal crossing",
    "kind": "junction",
    "map": {
-    "lat": 55.75492,
-    "lon": -2.00614
+    "lat": 55.75772,
+    "lon": -2.00846
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
-   "note": "Our reading: two traced roads meet."
+   "note": "Our reading: a feature of a traced road."
   },
   {
-   "name": "Cemetery Lane at Etal Road",
-   "kind": "junction",
-   "map": {
-    "lat": 55.75193,
-    "lon": -2.01769
-   },
-   "sources": [
-    "s1"
-   ],
-   "confidence": "likely",
-   "note": "Our reading: two traced roads meet."
-  },
-  {
-   "name": "Cornhill Road, the roundabout",
+   "name": "Ord Drive at Cornhill Road, the roundabout",
    "kind": "roundabout",
    "map": {
-    "lat": 55.75901,
-    "lon": -2.02847
+    "lat": 55.75933,
+    "lon": -2.02835
    },
    "sources": [
     "s1"
@@ -193,30 +180,17 @@
    "note": "Our reading: two traced roads meet."
   },
   {
-   "name": "Etal Road at Northumberland Road",
+   "name": "Cemetery Lane at Northumberland Road",
    "kind": "junction",
    "map": {
-    "lat": 55.76122,
-    "lon": -2.01034
+    "lat": 55.75484,
+    "lon": -2.00625
    },
    "sources": [
     "s1"
    ],
    "confidence": "likely",
    "note": "Our reading: two traced roads meet."
-  },
-  {
-   "name": "Northumberland Road, the signal crossing",
-   "kind": "junction",
-   "map": {
-    "lat": 55.75788,
-    "lon": -2.00843
-   },
-   "sources": [
-    "s1"
-   ],
-   "confidence": "likely",
-   "note": "Our reading: a feature of a traced road."
   }
  ],
  "unmatched": [],
