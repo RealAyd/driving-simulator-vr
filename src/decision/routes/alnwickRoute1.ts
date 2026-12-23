@@ -261,7 +261,7 @@ export const ALNWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(829.0,394.8),
       starts:[{actor:'bondgate-without-roundabout-car',at:p(829.0,394.8),delay:0}],
       endAt:p(685.0,335.3),
-      quiet:[{x:717,z:358,radius:14},{x:749,z:370,radius:14}],
+      quiet:[{x:717,z:358,radius:10},{x:749,z:370,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(757.9,374.2)},frame:{yaw:0,pitch:22},state:'On Alnmouth Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(731.3,366.0)},when:{actor:'bondgate-without-roundabout-car',at:p(727.6,340.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
