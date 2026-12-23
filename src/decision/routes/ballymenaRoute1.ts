@@ -67,7 +67,7 @@ export const BALLYMENA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(407.7,354.8),
       starts:[{actor:'pennybridge-roundabout-car',at:p(407.7,354.8),delay:0}],
       endAt:p(437.9,257.2),
-      quiet:[{x:474,z:278,radius:22},{x:450,z:308,radius:14}],
+      quiet:[{x:474,z:278,radius:22},{x:450,z:308,radius:14},{x:440,z:316,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(441.4,313.3)},frame:{yaw:0,pitch:22},state:'On Larne Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(456.3,291.7)},when:{actor:'pennybridge-roundabout-car',at:p(480.5,296.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

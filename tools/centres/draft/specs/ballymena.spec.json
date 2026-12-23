@@ -1,0 +1,205 @@
+{
+ "slug": "ballymena",
+ "camel": "ballymena",
+ "n": 1,
+ "id": "ballymena-1",
+ "CONST": "BALLYMENA_ROUTE_1",
+ "name": "Ballymena",
+ "scene": "ballymena-route-1",
+ "title": "Ballymena: Larne Road Link and Larne Road",
+ "doc": "Ballymena, Larne Road Link and Larne Road: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": 691.3,
+  "z": 561.0,
+  "headingDeg": 321
+ },
+ "through": [
+  [
+   596.0,
+   488.0
+  ],
+  [
+   399.0,
+   386.0
+  ],
+  [
+   333.0,
+   154.0
+  ],
+  [
+   158.0,
+   -54.0
+  ],
+  [
+   103.0,
+   -135.0
+  ],
+  [
+   62.0,
+   -198.0
+  ],
+  [
+   -9.0,
+   -305.0
+  ],
+  [
+   -102.0,
+   -411.0
+  ],
+  [
+   -312.0,
+   -544.0
+  ],
+  [
+   -469.0,
+   -618.0
+  ],
+  [
+   -557.0,
+   -645.0
+  ],
+  [
+   -626.0,
+   -656.0
+  ],
+  [
+   -614.0,
+   -425.0
+  ],
+  [
+   -507.0,
+   -313.0
+  ],
+  [
+   -442.0,
+   -243.0
+  ],
+  [
+   -408.0,
+   -210.0
+  ],
+  [
+   -342.0,
+   -148.0
+  ],
+  [
+   -267.0,
+   -79.0
+  ],
+  [
+   -179.0,
+   2.0
+  ],
+  [
+   -62.0,
+   102.0
+  ],
+  [
+   173.0,
+   212.0
+  ],
+  [
+   348.0,
+   286.0
+  ],
+  [
+   399.0,
+   386.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "roundabout",
+   "id": "pennybridge-roundabout",
+   "exit": "first",
+   "at": 523,
+   "I": 420,
+   "road": "Larne Road",
+   "to": "Larne Road Link",
+   "name": "the Larne Road roundabout",
+   "actorFrom": [
+    585.7,
+    373.5,
+    306
+   ],
+   "actorVia": [
+    [
+     341,
+     163
+    ]
+   ],
+   "dir": "left",
+   "quietMore": [
+    [
+     440,
+     316,
+     32
+    ]
+   ]
+  },
+  {
+   "type": "roundabout",
+   "id": "ballykeel-roundabout",
+   "exit": "first",
+   "at": 876,
+   "I": 780,
+   "road": "Larne Road Link",
+   "to": "Larne Road Link",
+   "name": "the Ballykeel Roundabout",
+   "actorFrom": [
+    290.1,
+    -49.8,
+    238
+   ],
+   "actorVia": [
+    [
+     162.7,
+     -71.4
+    ]
+   ]
+  },
+  {
+   "type": "lights",
+   "id": "link-lights",
+   "at": 1303,
+   "I": 1260,
+   "road": "Larne Road Link",
+   "to": "the retail park"
+  },
+  {
+   "type": "lights",
+   "id": "bridge-street-lights",
+   "at": 2008,
+   "I": 1965,
+   "road": "Bridge Street",
+   "to": "North Road"
+  },
+  {
+   "type": "crossing",
+   "id": "larne-road-crossing",
+   "at": 2633,
+   "I": 2568,
+   "road": "Larne Road"
+  },
+  {
+   "type": "pullup",
+   "id": "larne-road-pull-up",
+   "I": 3020,
+   "stop": 3080,
+   "road": "Larne Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "larne-road-move-off"
+  },
+  {
+   "type": "right",
+   "id": "pennybridge-turn",
+   "at": 3597,
+   "I": 3530,
+   "road": "Larne Road",
+   "to": "Pennybridge Industrial Estate"
+  }
+ ]
+}

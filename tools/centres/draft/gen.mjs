@@ -125,7 +125,7 @@ for(const c of spec.challenges){
     const C=place.crossings.map(k=>{const r=place.roads.find(x=>x.id===k.roadId);if(!r)return null;const q=atS(r.centreline,cumOf(r.centreline),k.along);return {x:q.x,z:q.z,kind:k.kind}}).filter(Boolean).sort((a,b)=>dist(a,P(c.at))-dist(b,P(c.at)))[0];
     chk(c,dist(C,P(c.at))<8&&(C.kind==='zebra')===zeb,`nearest crossing is ${C.kind}, ${Math.round(dist(C,P(c.at)))} m off`);
     const sC=project(path,cum,C,c.at-30,c.at+30).s,X=P(sC),R={x:-X.dz,z:X.dx},pp=[-2,-1,0,1,2].map(k=>({x:C.x+R.x*k*3.5,z:C.z+R.z*k*3.5}));
-    const sl=zeb?null:sig.stops.map(q=>project(path,cum,q.lane,sC-12,sC+2)).filter(o=>o&&o.d<3.5).sort((x,y)=>x.s-y.s)[0];const stopS=zeb?sC-8.6:Math.min(sC-7.5,(sl?sl.s:sC)-6.5),approachS=stopS-(zeb?42:36),I=c.I??approachS-25,end=c.end??sC+25;c.I=I;
+    const sl=zeb?null:sig.stops.map(q=>project(path,cum,q.lane,sC-12,sC+2)).filter(o=>o&&o.d<3.5).sort((x,y)=>x.s-y.s)[0];const stopS=c.stop?c.stop:zeb?sC-8.6:Math.min(sC-7.5,(sl?sl.s:sC)-6.5),approachS=stopS-(zeb?42:36),I=c.I??approachS-25,end=c.end??sC+25;c.I=I;
     const id=`${c.id}-pedestrian`,colour=PEDS[pedN++%PEDS.length];actors.push({id,name:'pedestrian',colour,speed:1.3,kind:'pedestrian',path:pp,doc:`Across ${c.road} on the ${zeb?'zebra':'signal'} crossing.`});
     const w=s=>apt(pp,s),lr=zeb?'':`lights:'red',`,stg=zeb?'zebra':'line';
     chk(c,I<approachS-8,`instruction ${Math.round(approachS-I)} m before the approach pause`);

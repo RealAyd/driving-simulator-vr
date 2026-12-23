@@ -1934,5 +1934,99 @@
    "kings-mill-right",
    "test-centre-turn"
   ]
+ },
+ "armagh-1": {
+  "share": 0.85,
+  "known": 2,
+  "challenges": [
+   "barrack-hill-crossing",
+   "hamiltonsbawn-pedestrian-back"
+  ]
+ },
+ "ballymena-1": {
+  "share": 0.96,
+  "known": 3,
+  "challenges": [
+   "pennybridge-roundabout",
+   "bridge-street-lights",
+   "pennybridge-turn"
+  ]
+ },
+ "belfast-1": {
+  "share": 0.8,
+  "known": 2,
+  "challenges": [
+   "balmoral-lights",
+   "lisburn-road-lights"
+  ]
+ },
+ "cookstown-1": {
+  "share": 0.82,
+  "known": 2,
+  "challenges": [
+   "drum-road-pedestrian",
+   "westland-mini"
+  ]
+ },
+ "craigavon-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "divinity-right",
+   "divinity-turn"
+  ]
+ },
+ "downpatrick-1": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "cloonagh-left",
+   "flying-horse-right",
+   "killough-pedestrian",
+   "flying-horse-turn"
+  ]
+ },
+ "enniskillen-1": {
+  "share": 0.94,
+  "known": 4,
+  "challenges": [
+   "coa-roundabout",
+   "chanterhill-right",
+   "cherrymount-roundabout",
+   "coa-roundabout-back"
+  ]
+ },
+ "larne-1": {
+  "share": 0.78,
+  "known": 3,
+  "challenges": [
+   "antiville-roundabout",
+   "pound-street-pedestrian",
+   "donaghys-turn"
+  ]
+ },
+ "newry-1": {
+  "share": 0.81,
+  "known": 2,
+  "challenges": [
+   "hilltown-roundabout",
+   "rathfriland-pedestrian"
+  ]
+ },
+ "newtownards-1": {
+  "share": 0.84,
+  "known": 2,
+  "challenges": [
+   "jubilee-lights",
+   "comber-lights"
+  ]
+ },
+ "omagh-1": {
+  "share": 0.87,
+  "known": 2,
+  "challenges": [
+   "mullaghmenagh-right",
+   "derry-road-roundabout"
+  ]
  }
 }

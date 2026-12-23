@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CIRCULAR_PEDESTRIAN,CIRCULAR_PEDESTRIAN_BACK,CYCLIST,MILL_STREET_ROUNDABOUT_CAR} from './newtownardsRoute1Paths';
+import {CIRCULAR_PEDESTRIAN,CIRCULAR_PEDESTRIAN_BACK,CYCLIST} from './newtownardsRoute1Paths';
 
 /**
  * Newtownards, Jubilee Road and Circular Road: eight challenges on a loop from the test centre. Chosen from the map and the published evidence (content/packs/newtownards/ROUTES.md). Scene newtownards-route-1
@@ -32,8 +32,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Jubilee Road. They are red.'}},
   'circular-crossing-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-341.9,-78.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Circular Road. They are red.'}},
-  'mill-street-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-380.4,-529.1)},when:{actor:'mill-street-roundabout-car',at:p(-356.3,-525.1)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the give way line of the roundabout.'}},
+  'nursery-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-599.6,-508.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+    state:'Approaching the lights on Nursery Road. They are red.'}},
   'comber-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-57.8,57.7)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Circular Road. They are red.'}}
 };
@@ -49,7 +49,6 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'circular-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CIRCULAR_PEDESTRIAN)},
-    {id:'mill-street-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MILL_STREET_ROUNDABOUT_CAR)},
     {id:'circular-pedestrian-back',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CIRCULAR_PEDESTRIAN_BACK)}
   ],
   challenges:[
@@ -225,14 +224,14 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Circular Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-47.3,59.8),
-      starts:[{actor:'circular-pedestrian',at:p(-47.3,59.8),delay:0}],
-      endAt:p(-145.8,50.9),
-      quiet:[{x:-109,z:56,radius:26}],
+      instructAt:p(-79.2,58.0),
+      starts:[{actor:'circular-pedestrian',at:p(-79.2,58.0),delay:0}],
+      endAt:p(-180.6,47.8),
+      quiet:[{x:-144,z:51,radius:26},{x:-36,z:57,radius:14},{x:-72,z:50,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-59.2,58.6)},when:{actor:'circular-pedestrian',at:p(-109.3,57.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-94.2,57.3)},when:{actor:'circular-pedestrian',at:p(-144.0,52.8)},frame:{yaw:0,pitch:28},
           state:'On Circular Road.'},
-        held:{pause:{kind:'stop',at:p(-93.2,57.4)},when:{actor:'circular-pedestrian',at:p(-108.5,50.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-127.9,53.2)},when:{actor:'circular-pedestrian',at:p(-143.1,45.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -330,19 +329,20 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'mill-street-roundabout',
+      id:'nursery-lights',
       turn:'left',
-      title:'Roundabout, turn left (first exit)',
-      where:'Mill Street at the Mill Street roundabout, left on to Nursery Road',
-      instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(-432.3,-494.5),
-      starts:[{actor:'mill-street-roundabout-car',at:p(-432.3,-494.5),delay:0}],
-      endAt:p(-404.7,-564.2),
-      quiet:[{x:-356,z:-551,radius:32},{x:-387,z:-512,radius:14}],
+      title:'Traffic lights, left turn',
+      where:'Nursery Road, left at the lights on to Circular Road',
+      instruction:'At the lights, turn left, please.',
+      instructAt:p(-583.9,-512.7),
+      starts:[],
+      lights:p(-625.8,-500.0),
+      endAt:p(-633.7,-472.1),
+      quiet:[{x:-649,z:-497,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-394.1,-505.7)},frame:{yaw:0,pitch:22},state:'On Mill Street, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(-380.4,-529.1)},when:{actor:'mill-street-roundabout-car',at:p(-356.3,-525.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-380.4,-529.1)},when:{actor:'mill-street-roundabout-car',at:p(-386.9,-549.6)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-599.6,-508.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Nursery Road.'},
+        line:{pause:{kind:'stop',at:p(-619.6,-502.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-619.6,-502.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -352,7 +352,7 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach: you are taking the first exit.'}},
+              message:'Signal left in good time: you are turning left at the lights.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -361,33 +361,29 @@ export const NEWTOWNARDS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','creep','give-way','go'],
-          neutral:['look-left'],
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-right','look-left','mirror-interior'],
           rules:[
-            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the white car',
-              message:'The white car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the white car\'s way',
-              message:'Edging out put the car in the white car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
+              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
           ],
-          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the white car coming round from your right was close.'
+          explain:'Wait at the line: the lights were red.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
+          neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The white car had gone by and nothing else was coming round: this was the time to go.'}}
+            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
+              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
+              message:'The lights were green and the junction was clear: this was the time to go.'}}
           ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the white car had gone by.'
+          explain:'Look right and left, then go: the lights were green and the way was clear.'
         }
       ]
     },

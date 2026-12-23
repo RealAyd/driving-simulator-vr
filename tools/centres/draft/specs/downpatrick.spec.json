@@ -1,0 +1,182 @@
+{
+ "slug": "downpatrick",
+ "camel": "downpatrick",
+ "n": 1,
+ "id": "downpatrick-1",
+ "CONST": "DOWNPATRICK_ROUTE_1",
+ "name": "Downpatrick",
+ "scene": "downpatrick-route-1",
+ "title": "Downpatrick: Killough Road and Ardglass Road",
+ "doc": "Downpatrick, Killough Road and Ardglass Road: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": -12.0,
+  "z": 459.8,
+  "headingDeg": 342
+ },
+ "through": [
+  [
+   -143.0,
+   468.0
+  ],
+  [
+   -231.0,
+   556.0
+  ],
+  [
+   -297.0,
+   622.0
+  ],
+  [
+   -372.0,
+   535.0
+  ],
+  [
+   -386.0,
+   437.0
+  ],
+  [
+   -433.0,
+   349.0
+  ],
+  [
+   -566.0,
+   274.0
+  ],
+  [
+   -643.0,
+   107.0
+  ],
+  [
+   -560.0,
+   -108.0
+  ],
+  [
+   -473.0,
+   -258.0
+  ],
+  [
+   -431.0,
+   -301.0
+  ],
+  [
+   -330.0,
+   -336.0
+  ],
+  [
+   -157.0,
+   -434.0
+  ],
+  [
+   -41.0,
+   -477.0
+  ],
+  [
+   28.0,
+   -473.0
+  ],
+  [
+   113.0,
+   -477.0
+  ],
+  [
+   214.0,
+   -417.0
+  ],
+  [
+   292.0,
+   -369.0
+  ],
+  [
+   459.0,
+   -240.0
+  ],
+  [
+   553.0,
+   -104.0
+  ],
+  [
+   454.0,
+   -50.0
+  ],
+  [
+   271.0,
+   16.0
+  ],
+  [
+   191.0,
+   81.0
+  ],
+  [
+   84.0,
+   215.0
+  ],
+  [
+   -32.0,
+   356.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "cloonagh-left",
+   "dir": "left",
+   "at": 91,
+   "I": 38,
+   "from": "Cloonagh Road",
+   "to": "Flying Horse Road",
+   "back": 5.0
+  },
+  {
+   "type": "emerge",
+   "id": "flying-horse-right",
+   "dir": "right",
+   "at": 487,
+   "I": 395,
+   "from": "Flying Horse Road",
+   "to": "Killough Road"
+  },
+  {
+   "type": "mini",
+   "id": "glebetown-mini",
+   "at": 749,
+   "I": 696,
+   "road": "Killough Road",
+   "to": "Killough Road",
+   "name": "Glebetown Drive"
+  },
+  {
+   "type": "pullup",
+   "id": "killough-pull-up",
+   "I": 1100,
+   "stop": 1160,
+   "road": "Killough Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "killough-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "killough-pedestrian",
+   "at": 1560,
+   "I": 1498,
+   "road": "Killough Road"
+  },
+  {
+   "type": "ped",
+   "id": "ardglass-pedestrian",
+   "at": 2262,
+   "I": 2200,
+   "road": "Ardglass Road"
+  },
+  {
+   "type": "right",
+   "id": "flying-horse-turn",
+   "at": 2882,
+   "I": 2800,
+   "road": "Ardglass Road",
+   "to": "Flying Horse Road"
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "slug": "craigavon",
+ "camel": "craigavon",
+ "n": 1,
+ "id": "craigavon-1",
+ "CONST": "CRAIGAVON_ROUTE_1",
+ "name": "Craigavon",
+ "scene": "craigavon-route-1",
+ "title": "Craigavon: Carn Road and Charlestown Road",
+ "doc": "Craigavon, Carn Road and Charlestown Road: eight challenges on a loop from the test centre.",
+ "start": {
+  "x": 422.8,
+  "z": -233.0,
+  "headingDeg": 312
+ },
+ "through": [
+  [
+   398.0,
+   -258.0
+  ],
+  [
+   339.0,
+   -481.0
+  ],
+  [
+   312.0,
+   -723.0
+  ],
+  [
+   183.0,
+   -857.0
+  ],
+  [
+   198.0,
+   -726.0
+  ],
+  [
+   178.0,
+   -624.0
+  ],
+  [
+   21.0,
+   -423.0
+  ],
+  [
+   -87.0,
+   -225.0
+  ],
+  [
+   -139.0,
+   -232.0
+  ],
+  [
+   -250.0,
+   -215.0
+  ],
+  [
+   -256.0,
+   -227.0
+  ],
+  [
+   -139.0,
+   -232.0
+  ],
+  [
+   -87.0,
+   -225.0
+  ],
+  [
+   66.0,
+   -225.0
+  ],
+  [
+   204.0,
+   -301.0
+  ],
+  [
+   265,
+   -376
+  ],
+  [
+   380,
+   -275
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "divinity-right",
+   "dir": "right",
+   "at": 216,
+   "I": 110,
+   "from": "Divinity Drive",
+   "to": "Carn Road"
+  },
+  {
+   "type": "ped",
+   "id": "charlestown-pedestrian",
+   "at": 880,
+   "I": 818,
+   "road": "Charlestown Road"
+  },
+  {
+   "type": "ped",
+   "id": "charlestown-pedestrian-two",
+   "at": 1205,
+   "I": 1139,
+   "road": "Charlestown Road"
+  },
+  {
+   "type": "ped",
+   "id": "charlestown-pedestrian-three",
+   "at": 1503,
+   "I": 1440,
+   "road": "Charlestown Road"
+  },
+  {
+   "type": "roundabout",
+   "id": "carn-roundabout",
+   "exit": "fourth",
+   "at": 1816,
+   "I": 1741,
+   "road": "Carn Road",
+   "to": "Carn Road",
+   "name": "the Carn Roundabout",
+   "actorFrom": [
+    -409.5,
+    -154.5,
+    49
+   ],
+   "actorVia": [
+    [
+     -259.3,
+     -119.2
+    ]
+   ],
+   "dir": "right"
+  },
+  {
+   "type": "pullup",
+   "id": "carn-pull-up",
+   "I": 2190,
+   "stop": 2250,
+   "road": "Carn Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "carn-move-off"
+  },
+  {
+   "type": "right",
+   "id": "divinity-turn",
+   "at": 2710,
+   "I": 2640,
+   "road": "Carn Road",
+   "to": "Divinity Drive"
+  }
+ ]
+}

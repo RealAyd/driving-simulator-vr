@@ -1,11 +1,13 @@
 /**
  * Belfast route 1's road users' paths (scene belfast-route-1, metres: x east, z south): lane paths planned on the scene's roads, pedestrians' straight across, and the cyclist's the car's own lane eased out round it pulled up at the kerb. Regenerate with the scene's too.
  */
-/** Across Boucher Road on the signal crossing. */
-export const BOUCHER_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-201.2,392.8],[-204,390.7],[-206.9,388.6],[-209.7,386.6],[-212.5,384.5]];
+/** Across Boucher Road from the near footway. */
+export const BOUCHER_PEDESTRIAN:readonly (readonly number[])[]=[[-173,341.9],[-175.9,340],[-178.8,338],[-181.6,336],[-184.5,334]];
 /** Along the road off Lisburn Road behind the car, out round it at the kerb, and on. */
 export const CYCLIST:readonly (readonly number[])[]=[[107.3,910.4],[105.2,915],[102.4,919.1],[99.2,922.9],[95.5,926.3],[91.6,929.4],[87.5,932.3],[83.4,935.2],[79.8,938.6],[76.3,942.2],[72.8,945.7],[69.6,949.6],[65.5,952.3],[60.9,951],[57.4,947.4],[54.2,943.6],[51,939.8],[47.8,935.9],[44.6,932.1],[41.4,928.3],[38.2,924.4],[35.3,920.3],[32.8,915.9],[30,911.7],[26.8,907.9],[23.6,904],[20.4,900.2],[17.2,896.4],[14.1,892.5],[10.8,888.6],[7.1,884.9],[1.8,883.1],[-3.4,883.7],[-7.9,885.8],[-11.9,888.8],[-15.9,891.8],[-19.9,894.8],[-23.8,897.9],[-27.8,901],[-31.6,904.2],[-35.3,907.5],[-39.1,910.8],[-42.9,914],[-47.2,913.3],[-50.1,909.2],[-52.9,905],[-55.7,900.9],[-58.5,896.7],[-61.5,892.7],[-64.8,888.9],[-68.4,885.5],[-72.2,882.3],[-75.9,879],[-78.9,875],[-81.7,870.8],[-84.4,866.6],[-85.1,861.9]];
-/** Across Boucher Road from the near footway. */
-export const BOUCHER_PEDESTRIAN:readonly (readonly number[])[]=[[-162.2,302.2],[-159.3,304.2],[-156.4,306.1],[-153.5,308.1],[-150.6,310.1]];
+/** Across Stockmans Lane from the near footway. */
+export const STOCKMANS_PEDESTRIAN:readonly (readonly number[])[]=[[-187.1,683.5],[-184.9,680.8],[-182.7,678.1],[-180.5,675.4],[-178.3,672.7]];
+/** Across Boucher Road on the signal crossing. */
+export const BOUCHER_CROSSING_PEDESTRIAN:readonly (readonly number[])[]=[[-225,383.2],[-222.1,385.2],[-219.2,387.2],[-216.3,389.2],[-213.4,391.1]];
 /** Along Boucher Road towards the car waiting to turn right. */
 export const BALMORAL_TURN_CAR:readonly (readonly number[])[]=[[216.8,-118.2],[214.3,-113.8],[211.7,-109.6],[209.1,-105.3],[206.5,-101],[203.8,-96.8],[201.1,-92.6],[198.4,-88.4],[195.6,-84.2],[192.8,-80.1],[189.8,-76.1],[186.9,-72],[183.9,-68],[181,-64],[178.1,-59.9],[175.1,-55.9],[172.2,-51.8],[169.2,-47.8],[166.1,-43.9],[162.9,-40.1],[159.6,-36.3],[156.4,-32.5],[153.1,-28.7],[149.8,-24.9],[146.6,-21.1],[143.3,-17.3],[140.1,-13.5],[136.8,-9.7],[133.6,-5.9],[130.3,-2.1],[126.9,1.5],[123.4,5.1],[119.9,8.6],[116.4,12.2],[112.9,15.8],[109.3,19.3],[105.7,22.7],[102.1,26.2],[98.5,29.7],[94.9,33.2],[91.3,36.7],[87.7,40.1],[84.1,43.6],[80.5,47.1],[77,50.6],[76,51.5]];

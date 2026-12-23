@@ -130,7 +130,7 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(795.3,-118.3),
       starts:[{actor:'crieve-turn-car',at:p(795.3,-118.3),delay:0}],
       endAt:p(837.1,-49.8),
-      quiet:[{x:847,z:-77,radius:14},{x:879,z:-34,radius:22},{x:795,z:-118,radius:16}],
+      quiet:[{x:847,z:-77,radius:14},{x:879,z:-34,radius:22},{x:795,z:-118,radius:16},{x:850,z:-55,radius:28}],
       place:{
         approach:{pause:{kind:'moving',at:p(828.6,-92.3)},frame:{yaw:0,pitch:20},state:'On the B8.'},
         centre:{pause:{kind:'stop',at:p(847.4,-77.5)},when:{actor:'crieve-turn-car',at:p(879.2,-33.5)},frame:{yaw:0,pitch:32},
@@ -190,8 +190,8 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the roundabout, take the second exit, please.',
       instructAt:p(607.4,57.1),
       starts:[{actor:'crieve-roundabout-car',at:p(607.4,57.1),delay:0}],
-      endAt:p(482.9,60.3),
-      quiet:[{x:522,z:58,radius:15},{x:550,z:75,radius:14}],
+      endAt:p(271.4,26.3),
+      quiet:[{x:522,z:58,radius:15},{x:550,z:75,radius:14},{x:300,z:28,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(559.5,74.7)},frame:{yaw:0,pitch:22},state:'On Crieve Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(533.1,68.4)},when:{actor:'crieve-roundabout-car',at:p(521.9,45.2)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -257,7 +257,7 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(231.9,32.6),delay:0}],
       endAt:p(178.5,43.8),
       selfCancel:false,
-      quiet:[{x:178,z:44,radius:36}],
+      quiet:[{x:178,z:44,radius:36},{x:298,z:29,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(202.9,40.3)},frame:{yaw:-15,pitch:28},state:'On Crieve Road.'},
         stopped:{pause:{kind:'stop',at:p(178.5,43.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -362,8 +362,8 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(-409.8,61.0),
       starts:[{actor:'rathfriland-pedestrian',at:p(-409.8,61.0),delay:0}],
-      endAt:p(-478.2,132.3),
-      quiet:[{x:-452,z:106,radius:26}],
+      endAt:p(-581.0,234.2),
+      quiet:[{x:-452,z:106,radius:26},{x:-551,z:209,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-417.1,70.5)},when:{actor:'rathfriland-pedestrian',at:p(-450.8,107.4)},frame:{yaw:0,pitch:28},
           state:'On Rathfriland Road.'},
@@ -412,7 +412,7 @@ export const NEWRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-792.3,501.8),
       starts:[{actor:'talbot-right-car',at:p(-792.3,501.8),delay:0}],
       endAt:p(-818.4,430.9),
-      quiet:[{x:-846,z:476,radius:18},{x:-825,z:449,radius:14}],
+      quiet:[{x:-846,z:476,radius:18},{x:-825,z:449,radius:14},{x:-757,z:521,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-829.8,483.5)},frame:{yaw:0,pitch:22},state:'On Talbot Street, Windsor Hill ahead.'},
         line:{pause:{kind:'stop',at:p(-846.1,475.8)},when:{actor:'talbot-right-car',at:p(-825.4,449.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

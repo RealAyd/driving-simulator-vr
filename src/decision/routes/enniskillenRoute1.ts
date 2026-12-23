@@ -64,7 +64,7 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(459.9,-194.9),
       starts:[{actor:'coa-roundabout-car',at:p(459.9,-194.9),delay:0}],
       endAt:p(356.4,-124.1),
-      quiet:[{x:398,z:-142,radius:23},{x:432,z:-169,radius:14}],
+      quiet:[{x:398,z:-142,radius:14},{x:432,z:-169,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(439.8,-175.0)},frame:{yaw:0,pitch:22},state:'On Coa Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(416.9,-159.1)},when:{actor:'coa-roundabout-car',at:p(391.3,-166.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -458,7 +458,7 @@ export const ENNISKILLEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(316.0,-131.4),
       starts:[{actor:'coa-roundabout-back-car',at:p(316.0,-131.4),delay:0}],
       endAt:p(434.1,-173.5),
-      quiet:[{x:398,z:-142,radius:23},{x:357,z:-128,radius:14}],
+      quiet:[{x:398,z:-142,radius:14},{x:357,z:-128,radius:14},{x:366,z:-129,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(347.4,-125.8)},frame:{yaw:0,pitch:22},state:'On Lower Chanterhill Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(374.7,-131.9)},when:{actor:'coa-roundabout-back-car',at:p(395.3,-115.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

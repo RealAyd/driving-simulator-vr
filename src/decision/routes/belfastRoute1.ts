@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BALMORAL_TURN_CAR,BOUCHER_CROSSING_PEDESTRIAN,BOUCHER_PEDESTRIAN,CYCLIST} from './belfastRoute1Paths';
+import {BALMORAL_TURN_CAR,BOUCHER_CROSSING_PEDESTRIAN,BOUCHER_PEDESTRIAN,CYCLIST,STOCKMANS_PEDESTRIAN} from './belfastRoute1Paths';
 
 /**
  * Belfast, Boucher Road and Stockmans Lane: eight challenges on a loop from the test centre. Chosen from the map and the published evidence (content/packs/belfast/ROUTES.md). Scene belfast-route-1
@@ -30,12 +30,10 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'balmoral-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(49.9,124.7)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Balmoral Road. They are red.'}},
-  'boucher-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-184.5,349.5)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-202.0,392.2)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Boucher Road, the crossing just ahead.'}},
   'lisburn-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-47.4,778.4)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Stockmans Lane. They are red.'}},
-  'stockmans-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-294.4,585.4)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
-    state:'Approaching the lights on Stockmans Lane. They are red.'}},
+  'boucher-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-245.1,438.5)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-224.2,383.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On Boucher Road, the crossing just ahead.'}},
   'balmoral-turn':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(147.7,-32.2)},when:{actor:'balmoral-turn-car',at:p(185.9,-70.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Balmoral Road.'}}
 };
@@ -49,9 +47,10 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   through:pts([[-22,140],[-115,245],[-202,378],[-300,538],[-212,653],[-124,726],[-81,757],[-30,821],[-30,821],[-81,757],[-124,726],[-212,653],[-115,245],[-22,140],[93,28],[251,15]]),
   shifts:[{from:p(35.0,920.6),to:p(18.5,901.7),left:.5}],
   actors:[
-    {id:'boucher-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BOUCHER_CROSSING_PEDESTRIAN)},
+    {id:'boucher-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BOUCHER_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'boucher-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(BOUCHER_PEDESTRIAN)},
+    {id:'stockmans-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(STOCKMANS_PEDESTRIAN)},
+    {id:'boucher-crossing-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(BOUCHER_CROSSING_PEDESTRIAN)},
     {id:'balmoral-turn-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BALMORAL_TURN_CAR)}
   ],
   challenges:[
@@ -115,66 +114,50 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'boucher-crossing',
-      title:'Pedestrian crossing',
-      where:'Boucher Road, the signal crossing',
+      id:'boucher-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'Boucher Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-171.6,330.8),
-      starts:[{actor:'boucher-crossing-pedestrian',at:p(-171.6,330.8),delay:0}],
-      lights:p(-206.87,388.65),
-      endAt:p(-219.2,410.5),
-      quiet:[{x:-207,z:389,radius:18}],
+      instructAt:p(-141.1,286.2),
+      starts:[{actor:'boucher-pedestrian',at:p(-141.1,286.2),delay:0}],
+      endAt:p(-194.9,371.3),
+      quiet:[{x:-177,z:339,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-184.5,349.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Boucher Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(-200.3,381.6)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-206.0,389.3)},frame:{yaw:0,pitch:30},
-          state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(-200.3,381.6)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-212.0,384.9)},frame:{yaw:0,pitch:30},
-          state:'Still at the crossing.'}
+        approach:{pause:{kind:'moving',at:p(-149.1,297.7)},when:{actor:'boucher-pedestrian',at:p(-175.9,340.0)},frame:{yaw:0,pitch:28},
+          state:'On Boucher Road.'},
+        held:{pause:{kind:'stop',at:p(-168.2,325.8)},when:{actor:'boucher-pedestrian',at:p(-181.6,336.0)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
         {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
-          neutral:['mirror-left','mirror-right'],
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
               message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
-              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
-              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
           ],
-          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
-          next:{then:'line'},
-          explain:'Interior mirror, then slow down: the crossing lights were red.'
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
         },
         {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','give-way','go','horn'],
-          neutral:['look-right','look-left'],
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
           rules:[
-            {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
-              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
             {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
           ],
-          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the pedestrian was on the crossing in front of you.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
-              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
-              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
-          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+          explain:'Go on: the pedestrian was across.'
         }
       ]
     },
@@ -348,77 +331,18 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'stockmans-lights',
-      turn:'right',
-      title:'Traffic lights, right turn',
-      where:'Stockmans Lane, right at the lights on to Boucher Road',
-      instruction:'At the lights, turn right, please.',
-      instructAt:p(-282.2,596.1),
-      starts:[],
-      lights:p(-315.1,567.2),
-      endAt:p(-313.1,534.4),
-      quiet:[{x:-319,z:548,radius:24}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(-294.4,585.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Stockmans Lane.'},
-        line:{pause:{kind:'stop',at:p(-310.0,571.4)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-310.0,571.4)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time: you are turning right at the lights.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-right','look-left','mirror-interior'],
-          rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['mirror-interior'],
-          rules:[
-            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the junction was clear: this was the time to go.'}}
-          ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right and left, then go: the lights were green and the way was clear.'
-        }
-      ]
-    },
-    {
-      id:'boucher-pedestrian',
+      id:'stockmans-pedestrian',
       title:'Pedestrian stepping out',
-      where:'Boucher Road, someone stepping out',
+      where:'Stockmans Lane, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-193.1,356.2),
-      starts:[{actor:'boucher-pedestrian',at:p(-193.1,356.2),delay:0}],
-      endAt:p(-136.8,274.7),
-      quiet:[{x:-158,z:305,radius:26}],
+      instructAt:p(-135.6,718.4),
+      starts:[{actor:'stockmans-pedestrian',at:p(-135.6,718.4),delay:0}],
+      endAt:p(-212.3,655.9),
+      quiet:[{x:-184,z:680,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-186.0,346.5)},when:{actor:'boucher-pedestrian',at:p(-159.3,304.2)},frame:{yaw:0,pitch:28},
-          state:'On Boucher Road.'},
-        held:{pause:{kind:'stop',at:p(-166.9,318.4)},when:{actor:'boucher-pedestrian',at:p(-153.5,308.1)},frame:{yaw:0,pitch:26},
+        approach:{pause:{kind:'moving',at:p(-144.7,710.7)},when:{actor:'stockmans-pedestrian',at:p(-184.9,680.8)},frame:{yaw:0,pitch:28},
+          state:'On Stockmans Lane.'},
+        held:{pause:{kind:'stop',at:p(-171.4,689.5)},when:{actor:'stockmans-pedestrian',at:p(-180.5,675.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -451,6 +375,70 @@ export const BELFAST_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
           explain:'Go on: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'boucher-crossing',
+      title:'Pedestrian crossing',
+      where:'Boucher Road, the signal crossing',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(-262.8,464.5),
+      starts:[{actor:'boucher-crossing-pedestrian',at:p(-262.8,464.5),delay:0}],
+      lights:p(-219.20,387.18),
+      endAt:p(-203.5,367.8),
+      quiet:[{x:-219,z:387,radius:18}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-245.1,438.5)},lights:'red',frame:{yaw:0,pitch:24},state:'On Boucher Road, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(-229.9,406.2)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-220.1,386.6)},frame:{yaw:0,pitch:30},
+          state:'Stopped at the crossing.'},
+        clear:{pause:{kind:'stop',at:p(-229.9,406.2)},lights:'red',when:{actor:'boucher-crossing-pedestrian',at:p(-213.9,390.8)},frame:{yaw:0,pitch:30},
+          state:'Still at the crossing.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','slow-down','speed-up','horn'],
+          neutral:['mirror-left','mirror-right'],
+          rules:[
+            {kind:'before',id:'mirror-before-slowing',action:'slow-down',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'required',id:'no-slowing',anyOf:['slow-down','give-way'],fault:{level:'serious',heading:'Response to signals - traffic lights',title:'Did not slow for the red light',
+              message:'The crossing lights were red. Slow down in good time to stop at the line.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Sped up at a crossing',
+              message:'Someone was crossing. Speeding up to get through first puts them at risk.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['mirror-interior','slow-down'],['mirror-interior','mirror-left','slow-down']],
+          next:{then:'line'},
+          explain:'Interior mirror, then slow down: the crossing lights were red.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','give-way','go','horn'],
+          neutral:['look-right','look-left'],
+          rules:[
+            {kind:'unsafe',id:'line',action:'go',fault:{level:'dangerous',heading:'Pedestrian crossings',title:'Drove on with someone crossing',
+              message:'The pedestrian was on the crossing in front of you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['give-way'],['look-left','give-way'],['look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the pedestrian was on the crossing in front of you.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['mirror-interior'],
+          rules:[
+            {kind:'required',id:'check-crossing',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Pedestrian crossings',title:'No check before going',
+              message:'Before you drive over the crossing, look both ways along it for anyone else about to step on.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a clear crossing',
+              message:'The pedestrian was across and no one else was waiting: this was the time to go.'}}
+          ],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look both ways along the crossing, then go: the pedestrian was across.'
         }
       ]
     },

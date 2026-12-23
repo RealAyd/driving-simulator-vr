@@ -231,8 +231,8 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(208.1,352.2),
       starts:[{actor:'cyclist',at:p(164.7,352.4),delay:0}],
       endAt:p(236.6,331.8),
-      quietUntil:p(268.7,308.0),
-      quiet:[{x:208,z:352,radius:42}],
+      quietUntil:p(291.6,293.7),
+      quiet:[{x:208,z:352,radius:42},{x:325,z:265,radius:50}],
       place:{
         check:{pause:{kind:'stop',at:p(208.1,352.2)},when:{actor:'cyclist',at:p(192.2,366.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -282,7 +282,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(99.7,267.5),
       starts:[{actor:'gortrush-pedestrian-two',at:p(99.7,267.5),delay:0}],
       endAt:p(41.6,187.3),
-      quiet:[{x:63,z:217,radius:26}],
+      quiet:[{x:63,z:217,radius:26},{x:319,z:271,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(92.7,257.7)},when:{actor:'gortrush-pedestrian-two',at:p(62.0,218.3)},frame:{yaw:0,pitch:28},
           state:'On Gortrush Industrial Estate.'},
@@ -330,7 +330,7 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(122.8,49.5),
       starts:[{actor:'gortrush-pedestrian-three',at:p(122.8,49.5),delay:0}],
       endAt:p(79.1,-33.5),
-      quiet:[{x:101,z:-4,radius:26}],
+      quiet:[{x:101,z:-4,radius:26},{x:126,z:34,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(126.7,38.4)},when:{actor:'gortrush-pedestrian-three',at:p(100.1,-3.0)},frame:{yaw:0,pitch:28},
           state:'On Gortrush Industrial Estate.'},
@@ -376,8 +376,8 @@ export const OMAGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (fourth exit)',
       where:'the A5 at the Derry Road Roundabout, right on to the A5',
       instruction:'At the roundabout, take the fourth exit, please.',
-      instructAt:p(161.4,-202.0),
-      starts:[{actor:'derry-road-roundabout-car',at:p(161.4,-202.0),delay:0}],
+      instructAt:p(162.6,-174.3),
+      starts:[{actor:'derry-road-roundabout-car',at:p(162.6,-174.3),delay:0}],
       endAt:p(157.4,-289.6),
       quiet:[{x:153,z:-336,radius:24},{x:149,z:-297,radius:14}],
       place:{

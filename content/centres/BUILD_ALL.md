@@ -261,32 +261,32 @@ Each build session takes the next block of rows given to it and marks each row b
 | 253 | Isle of Tiree | 0 | 0 | 10 | |
 | 254 | Isles of Scilly | 0 | 0 | 8 | |
 | 255 | Aberfeldy | 0 | 0 | 0 | |
-| 256 | Armagh | 0 | 0 | 0 | |
+| 256 | Armagh | 0 | 0 | 0 | built: route 1 (`armagh-1`), all checks pass, 23 December; 85% on traced roads, seven challenges |
 | 257 | Ashford (London Middlesex) | 0 | 0 | 0 | |
 | 258 | Ballachulish | 0 | 0 | 0 | |
-| 259 | Ballymena | 0 | 0 | 0 | |
-| 260 | Belfast | 0 | 0 | 0 | |
+| 259 | Ballymena | 0 | 0 | 0 | built: route 1 (`ballymena-1`), all checks pass, 23 December; 96% on traced roads |
+| 260 | Belfast | 0 | 0 | 0 | built: route 1 (`belfast-1`), all checks pass, 23 December; 80% on traced roads |
 | 261 | Birmingham (Cocks Moors Woods Leisure Centre) | 0 | 0 | 0 | |
 | 262 | Brodick (Isle of Arran) | 0 | 0 | 0 | |
-| 263 | Coleraine | 0 | 0 | 0 | |
-| 264 | Cookstown | 0 | 0 | 0 | |
-| 265 | Craigavon | 0 | 0 | 0 | |
-| 266 | Downpatrick | 0 | 0 | 0 | |
-| 267 | Enniskillen | 0 | 0 | 0 | |
-| 268 | Hydebank | 0 | 0 | 0 | |
+| 263 | Coleraine | 0 | 0 | 0 | blocked: open for car tests (nidirect.gov.uk, Driving and vehicle test centres, 23 December 2026), but no source found names a road its tests use, so 50% on traced roads cannot be shown; DVA refused to release its routes (FOI DFI/2023-0170) |
+| 264 | Cookstown | 0 | 0 | 0 | built: route 1 (`cookstown-1`), all checks pass, 23 December; 82% on traced roads |
+| 265 | Craigavon | 0 | 0 | 0 | built: route 1 (`craigavon-1`), all checks pass, 23 December; 59% on traced roads, evidence weak |
+| 266 | Downpatrick | 0 | 0 | 0 | built: route 1 (`downpatrick-1`), all checks pass, 23 December; 99% on traced roads |
+| 267 | Enniskillen | 0 | 0 | 0 | built: route 1 (`enniskillen-1`), all checks pass, 23 December; 94% on traced roads |
+| 268 | Hydebank | 0 | 0 | 0 | blocked: open for car tests; a separate site from Belfast, row 260 (nidirect.gov.uk, Driving and vehicle test centres, 23 December 2026), but no source found names a road its tests use, so 50% on traced roads cannot be shown; DVA refused to release its routes (FOI DFI/2023-0170) |
 | 269 | Islay Island | 0 | 0 | 0 | |
 | 270 | Isle of Skye (Broadford) | 0 | 0 | 0 | |
 | 271 | Lairg | 0 | 0 | 0 | |
-| 272 | Larne | 0 | 0 | 0 | |
+| 272 | Larne | 0 | 0 | 0 | built: route 1 (`larne-1`), all checks pass, 23 December; 78% on traced roads |
 | 273 | Leeds (Colton Mill) | 0 | 0 | 0 | |
-| 274 | Lisburn | 0 | 0 | 0 | |
-| 275 | Londonderry (Altnagelvin) | 0 | 0 | 0 | |
-| 276 | Londonderry (Newbuildings) | 0 | 0 | 0 | |
-| 277 | Mallusk | 0 | 0 | 0 | |
+| 274 | Lisburn | 0 | 0 | 0 | blocked: open for car tests (nidirect.gov.uk, Driving and vehicle test centres, 23 December 2026), but no source found names a road its tests use, so 50% on traced roads cannot be shown; DVA refused to release its routes (FOI DFI/2023-0170) |
+| 275 | Londonderry (Altnagelvin) | 0 | 0 | 0 | blocked: open for car tests (nidirect.gov.uk, Driving and vehicle test centres, 23 December 2026), but no source found names a road its tests use, so 50% on traced roads cannot be shown; DVA refused to release its routes (FOI DFI/2023-0170) |
+| 276 | Londonderry (Newbuildings) | 0 | 0 | 0 | blocked: no ordinary car tests are held there, only car and trailer and larger vehicles; car tests are at Altnagelvin, row 275 (nidirect.gov.uk, Driving and vehicle test centres, 23 December 2026) |
+| 277 | Mallusk | 0 | 0 | 0 | blocked: no car driving tests are held there, only motorcycle manoeuvres and instructor tests (nidirect.gov.uk, Driving and vehicle test centres, 23 December 2026) |
 | 278 | Medway Ambely Road (Formally Gillingham LGV) | 0 | 0 | 0 | |
-| 279 | Newry | 0 | 0 | 0 | |
-| 280 | Newtownards | 0 | 0 | 0 | |
-| 281 | Omagh | 0 | 0 | 0 | |
+| 279 | Newry | 0 | 0 | 0 | built: route 1 (`newry-1`), all checks pass, 23 December; 81% on traced roads |
+| 280 | Newtownards | 0 | 0 | 0 | built: route 1 (`newtownards-1`), all checks pass, 23 December; 84% on traced roads |
+| 281 | Omagh | 0 | 0 | 0 | built: route 1 (`omagh-1`), all checks pass, 23 December; 87% on traced roads |
 | 282 | Pitlochry | 0 | 0 | 0 | |
 | 283 | Rothesay | 0 | 0 | 0 | |
 | 284 | South Uist | 0 | 0 | 0 | |

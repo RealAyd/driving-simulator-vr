@@ -28,9 +28,9 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'cloonagh-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-50.9,387.2)},when:{actor:'cloonagh-left-car',at:p(-36.0,362.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'cloonagh-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-51.1,387.3)},when:{actor:'cloonagh-left-car',at:p(-36.3,362.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Cloonagh Road, at the edge of Flying Horse Road.'}},
-  'flying-horse-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-330.8,653.5)},when:{actor:'flying-horse-right-car',at:p(-346.5,625.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'flying-horse-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-330.8,653.6)},when:{actor:'flying-horse-right-car',at:p(-346.6,625.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Flying Horse Road, at the edge of Killough Road.'}},
   'glebetown-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-395.8,412.6)},when:{actor:'glebetown-mini-car',at:p(-407.6,381.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
@@ -45,7 +45,7 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Downpatrick: Killough Road and Ardglass Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVA result.',
   start:{x:-12,z:459.8,headingDeg:342},
   through:pts([[-143,468],[-231,556],[-297,622],[-372,535],[-386,437],[-433,349],[-566,274],[-643,107],[-560,-108],[-473,-258],[-431,-301],[-330,-336],[-157,-434],[-41,-477],[28,-473],[113,-477],[214,-417],[292,-369],[459,-240],[553,-104],[454,-50],[271,16],[191,81],[84,215],[-32,356]]),
-  shifts:[{from:p(-665.0,171.8),to:p(-657.9,147.9),left:.5}],
+  shifts:[{from:p(-664.6,170.4),to:p(-657.4,146.4),left:.5}],
   actors:[
     {id:'cloonagh-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CLOONAGH_LEFT_CAR)},
     {id:'flying-horse-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(FLYING_HORSE_RIGHT_CAR)},
@@ -64,12 +64,12 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(-24.0,423.7),
       starts:[{actor:'cloonagh-left-car',at:p(-24.0,423.7),delay:0}],
-      endAt:p(-91.2,418.3),
-      quiet:[{x:-51,z:387,radius:18},{x:-36,z:362,radius:14}],
+      endAt:p(-92.1,419.5),
+      quiet:[{x:-51,z:387,radius:18},{x:-36,z:363,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-39.4,401.0)},frame:{yaw:0,pitch:22},state:'On Cloonagh Road, Flying Horse Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-50.9,387.2)},when:{actor:'cloonagh-left-car',at:p(-36.0,362.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-50.9,387.2)},when:{actor:'cloonagh-left-car',at:p(-76.2,402.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-51.1,387.3)},when:{actor:'cloonagh-left-car',at:p(-36.3,362.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-51.1,387.3)},when:{actor:'cloonagh-left-car',at:p(-76.5,403.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -126,14 +126,14 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Flying Horse Road, right on to Killough Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-271.6,596.7),
-      starts:[{actor:'flying-horse-right-car',at:p(-271.6,596.7),delay:0}],
-      endAt:p(-355.5,607.4),
+      instructAt:p(-272.7,597.8),
+      starts:[{actor:'flying-horse-right-car',at:p(-272.7,597.8),delay:0}],
+      endAt:p(-355.9,605.9),
       quiet:[{x:-331,z:654,radius:18},{x:-347,z:625,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-317.0,642.1)},frame:{yaw:0,pitch:22},state:'On Flying Horse Road, Killough Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-330.8,653.5)},when:{actor:'flying-horse-right-car',at:p(-346.5,625.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-330.8,653.5)},when:{actor:'flying-horse-right-car',at:p(-329.9,677.2)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-317.0,642.2)},frame:{yaw:0,pitch:22},state:'On Flying Horse Road, Killough Road ahead.'},
+        line:{pause:{kind:'stop',at:p(-330.8,653.6)},when:{actor:'flying-horse-right-car',at:p(-346.6,625.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-330.8,653.6)},when:{actor:'flying-horse-right-car',at:p(-329.9,677.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -189,8 +189,8 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Mini-roundabout, ahead',
       where:'Killough Road at Glebetown Drive, ahead on to Killough Road',
       instruction:'At the mini-roundabout, follow the road ahead, please.',
-      instructAt:p(-384.6,451.5),
-      starts:[{actor:'glebetown-mini-car',at:p(-384.6,451.5),delay:0}],
+      instructAt:p(-385.0,450.0),
+      starts:[{actor:'glebetown-mini-car',at:p(-385.0,450.0),delay:0}],
       endAt:p(-417.2,371.8),
       quiet:[{x:-403,z:397,radius:16},{x:-390,z:430,radius:14}],
       place:{
@@ -254,14 +254,14 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Killough Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-667.4,206.5),
-      starts:[{actor:'cyclist',at:p(-667.4,206.5),delay:0}],
-      endAt:p(-657.9,147.9),
+      instructAt:p(-667.4,205.0),
+      starts:[{actor:'cyclist',at:p(-667.4,205.0),delay:0}],
+      endAt:p(-657.4,146.4),
       selfCancel:false,
-      quiet:[{x:-658,z:148,radius:36}],
+      quiet:[{x:-657,z:146,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-665.0,171.8)},frame:{yaw:-15,pitch:28},state:'On Killough Road.'},
-        stopped:{pause:{kind:'stop',at:p(-657.9,147.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(-664.6,170.4)},frame:{yaw:-15,pitch:28},state:'On Killough Road.'},
+        stopped:{pause:{kind:'stop',at:p(-657.4,146.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -310,15 +310,15 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Killough Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-657.9,147.9),
-      starts:[{actor:'cyclist',at:p(-667.4,206.5),delay:0}],
-      endAt:p(-646.6,114.7),
-      quietUntil:p(-633.8,76.9),
-      quiet:[{x:-658,z:148,radius:42}],
+      instructAt:p(-657.4,146.4),
+      starts:[{actor:'cyclist',at:p(-667.4,205.0),delay:0}],
+      endAt:p(-646.1,113.3),
+      quietUntil:p(-633.3,75.4),
+      quiet:[{x:-657,z:146,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-657.9,147.9)},when:{actor:'cyclist',at:p(-662.6,168.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-657.4,146.4)},when:{actor:'cyclist',at:p(-662.2,166.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-657.9,147.9)},when:{actor:'cyclist',at:p(-646.7,114.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(-657.4,146.4)},when:{actor:'cyclist',at:p(-646.2,113.5)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -361,14 +361,14 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Killough Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-528.8,-162.7),
-      starts:[{actor:'killough-pedestrian',at:p(-528.8,-162.7),delay:0}],
-      endAt:p(-478.4,-247.8),
-      quiet:[{x:-496,z:-215,radius:26}],
+      instructAt:p(-527.9,-164.0),
+      starts:[{actor:'killough-pedestrian',at:p(-527.9,-164.0),delay:0}],
+      endAt:p(-477.8,-249.3),
+      quiet:[{x:-495,z:-217,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-522.4,-172.9)},when:{actor:'killough-pedestrian',at:p(-497.5,-216.3)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-521.6,-174.2)},when:{actor:'killough-pedestrian',at:p(-496.7,-217.6)},frame:{yaw:0,pitch:28},
           state:'On Killough Road.'},
-        held:{pause:{kind:'stop',at:p(-504.6,-201.8)},when:{actor:'killough-pedestrian',at:p(-491.6,-212.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-503.7,-203.1)},when:{actor:'killough-pedestrian',at:p(-490.8,-213.9)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -409,14 +409,14 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Ardglass Road, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-118.2,-454.8),
-      starts:[{actor:'ardglass-pedestrian',at:p(-118.2,-454.8),delay:0}],
-      endAt:p(-23.8,-484.2),
-      quiet:[{x:-59,z:-474,radius:26}],
+      instructAt:p(36.0,-471.6),
+      starts:[{actor:'ardglass-pedestrian',at:p(36.0,-471.6),delay:0}],
+      endAt:p(119.3,-474.0),
+      quiet:[{x:89,z:-489,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-107.1,-459.4)},when:{actor:'ardglass-pedestrian',at:p(-59.7,-475.1)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(47.7,-469.0)},when:{actor:'ardglass-pedestrian',at:p(88.0,-490.5)},frame:{yaw:0,pitch:28},
           state:'On Ardglass Road.'},
-        held:{pause:{kind:'stop',at:p(-74.7,-469.3)},when:{actor:'ardglass-pedestrian',at:p(-57.7,-468.4)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(77.6,-478.1)},when:{actor:'ardglass-pedestrian',at:p(92.7,-485.4)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -458,15 +458,15 @@ export const DOWNPATRICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Ardglass Road, right into Flying Horse Road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(525.8,-186.3),
-      starts:[{actor:'flying-horse-turn-car',at:p(525.8,-186.3),delay:0}],
-      endAt:p(568.1,-112.7),
-      quiet:[{x:584,z:-138,radius:14},{x:610,z:-111,radius:22},{x:526,z:-186,radius:16}],
+      instructAt:p(527.0,-185.3),
+      starts:[{actor:'flying-horse-turn-car',at:p(527.0,-185.3),delay:0}],
+      endAt:p(566.9,-111.7),
+      quiet:[{x:584,z:-138,radius:14},{x:610,z:-111,radius:22},{x:527,z:-185,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(565.4,-153.4)},frame:{yaw:0,pitch:20},state:'On Ardglass Road.'},
+        approach:{pause:{kind:'moving',at:p(565.5,-153.4)},frame:{yaw:0,pitch:20},state:'On Ardglass Road.'},
         centre:{pause:{kind:'stop',at:p(583.9,-138.1)},when:{actor:'flying-horse-turn-car',at:p(610.3,-111.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Flying Horse Road.'},
-        clear:{pause:{kind:'stop',at:p(583.9,-138.1)},when:{actor:'flying-horse-turn-car',at:p(565.6,-148.9)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(583.9,-138.1)},when:{actor:'flying-horse-turn-car',at:p(565.7,-148.9)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

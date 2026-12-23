@@ -1,0 +1,121 @@
+{
+ "slug": "armagh",
+ "camel": "armagh",
+ "n": 1,
+ "id": "armagh-1",
+ "CONST": "ARMAGH_ROUTE_1",
+ "name": "Armagh",
+ "scene": "armagh-route-1",
+ "title": "Armagh: Hamiltonsbawn Road and Barrack Hill",
+ "doc": "Armagh, Hamiltonsbawn Road and Barrack Hill: seven challenges on a loop from the test centre.",
+ "start": {
+  "x": -75.4,
+  "z": 40.1,
+  "headingDeg": 258
+ },
+ "through": [
+  [
+   -97.0,
+   43.0
+  ],
+  [
+   -222.0,
+   76.0
+  ],
+  [
+   -294.0,
+   101.0
+  ],
+  [
+   -445.0,
+   55.0
+  ],
+  [
+   -577.0,
+   13.0
+  ],
+  [
+   -765.0,
+   -6.0
+  ],
+  [
+   -1000.0,
+   59.0
+  ],
+  [
+   -1000.0,
+   59.0
+  ],
+  [
+   -765.0,
+   -6.0
+  ],
+  [
+   -577.0,
+   13.0
+  ],
+  [
+   -445.0,
+   55.0
+  ],
+  [
+   -294.0,
+   101.0
+  ],
+  [
+   -222.0,
+   76.0
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "ped",
+   "id": "hamiltonsbawn-pedestrian",
+   "at": 140,
+   "I": 78,
+   "road": "Hamiltonsbawn Road"
+  },
+  {
+   "type": "crossing",
+   "id": "barrack-hill-crossing",
+   "at": 505,
+   "I": 438,
+   "road": "Barrack Hill"
+  },
+  {
+   "type": "pullup",
+   "id": "barrack-hill-pull-up",
+   "I": 745,
+   "stop": 800,
+   "road": "Barrack Hill"
+  },
+  {
+   "type": "moveoff",
+   "id": "barrack-hill-move-off"
+  },
+  {
+   "type": "emerge",
+   "id": "georges-right",
+   "dir": "right",
+   "at": 1151,
+   "I": 1101,
+   "from": "Georges Street",
+   "to": "Barrack Hill"
+  },
+  {
+   "type": "ped",
+   "id": "barrack-hill-pedestrian",
+   "at": 1470,
+   "I": 1408,
+   "road": "Barrack Hill"
+  },
+  {
+   "type": "ped",
+   "id": "hamiltonsbawn-pedestrian-back",
+   "at": 1775,
+   "I": 1712,
+   "road": "Hamiltonsbawn Road"
+  }
+ ]
+}
