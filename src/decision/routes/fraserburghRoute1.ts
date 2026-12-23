@@ -303,7 +303,7 @@ export const FRASERBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'seaforth-left-car',at:p(-31.8,11.6),delay:0}],
       endAt:p(-96.7,61.9),
       quietUntil:p(-792.7,-177.3),
-      quiet:[{x:-79,z:17,radius:18},{x:-88,z:-10,radius:14},{x:-90,z:58,radius:30},{x:-231,z:-230,radius:30},{x:-789,z:-153,radius:30}],
+      quiet:[{x:-79,z:17,radius:18},{x:-88,z:-10,radius:14},{x:-300,z:-216,radius:45},{x:-90,z:58,radius:30},{x:-231,z:-230,radius:30},{x:-789,z:-153,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-61.6,14.9)},frame:{yaw:0,pitch:22},state:'On Station Brae, Seaforth Street ahead.'},
         line:{pause:{kind:'stop',at:p(-79.4,17.1)},when:{actor:'seaforth-left-car',at:p(-88.4,-10.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
