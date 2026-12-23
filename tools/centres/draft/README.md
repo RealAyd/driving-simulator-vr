@@ -8,6 +8,9 @@ Positions are scene metres (x east, z south). `s` is metres along the planned ro
 
 ## Order of work
 
+0. `python3 tools/centres/draft/loops.py <file.osm> <lat0> <lon0> <x,z> <evidence.json> [min] [max] [secs]`
+   Searches the map for loops from the centre with the most traced road, with through points to try. A link it prints as `None` needs a name in
+   `osm-patches.json` before the planner will turn on to it. Going all the way round a roundabout and back is allowed, and has opened several blocked rows.
 1. `python3 tools/centres/draft/osmq.py <file.osm> <lat0> <lon0> [name,name]`
    Roads, signals, crossings and mini-roundabouts in the download, in scene metres, to choose a loop before building a scene.
 2. Build the scene (`tools/centres/build_centre.mjs`), then
