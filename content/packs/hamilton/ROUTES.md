@@ -57,3 +57,9 @@ Street mini-roundabout, 2 at Kemp Street and Auchincampbell Road, 3 by the Auchi
 Route map: `content/sources/pass2/hamilton/hamilton-route-1.png`.
 
 **Changed after review (22 December 2026):** the pull-up on Chantinghall Road moved 15 m back, 16 m short of the mouth of Cameron Crescent (it was 1 m), and the direction at the Glebe Street lights is given 130 m earlier, so a car waiting at red on Dixon Street has gone before the scene stops. Checked with `tools/centres/pull_up_places.mjs`; the six drive checks were run again after it.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**

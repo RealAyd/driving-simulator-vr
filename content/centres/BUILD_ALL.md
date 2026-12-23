@@ -123,7 +123,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 115 | Telford | 0 | 0 | 5663 | |
 | 116 | Bishopbriggs | 0 | 0 | 5661 | |
 | 117 | Eastbourne | 0 | 0 | 5609 | |
-| 118 | Hamilton | 0 | 0 | 5608 | |
+| 118 | Hamilton | 0 | 0 | 5608 | built: route 1 (`hamilton-1`), all checks pass, 23 December; in the next release |
 | 119 | Irvine | 0 | 0 | 5306 | |
 | 120 | Chorley | 0 | 0 | 5257 | |
 | 121 | Heckmondwike | 0 | 0 | 5232 | |
