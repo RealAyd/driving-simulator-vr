@@ -217,7 +217,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 209 | Castle Douglas | 0 | 0 | 516 | |
 | 210 | Whitby | 0 | 0 | 513 | |
 | 211 | Fraserburgh | 0 | 0 | 496 | |
-| 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | |
+| 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | blocked: no car tests there (gov.uk's centre finder, 23 December 2026: 33 Brancroft Way, EN3 7NJ, lorry and bus tests only) |
 | 213 | Lerwick | 0 | 0 | 432 | |
 | 214 | Hawick | 0 | 0 | 427 | |
 | 215 | Kelso | 0 | 0 | 381 | |
