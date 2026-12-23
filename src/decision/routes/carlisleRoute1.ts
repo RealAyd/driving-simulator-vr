@@ -297,7 +297,7 @@ export const CARLISLE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-228.7,463.9),
       starts:[{actor:'balfour-turn-car',at:p(-228.7,463.9),delay:0}],
       endAt:p(-297.0,467.1),
-      quiet:[{x:-259,z:480,radius:14},{x:-306,z:503,radius:22},{x:-229,z:464,radius:16}],
+      quiet:[{x:-284,z:488,radius:42},{x:-229,z:464,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-238.0,468.8)},frame:{yaw:0,pitch:20},state:'On Wigton Road.'},
         centre:{pause:{kind:'stop',at:p(-259.0,480.4)},when:{actor:'balfour-turn-car',at:p(-305.6,503.4)},frame:{yaw:0,pitch:32},
