@@ -2073,5 +2073,15 @@
    "park-right",
    "front-right"
   ]
+ },
+ "girvan-1": {
+  "share": 0.58,
+  "known": 4,
+  "challenges": [
+   "piedmont-right",
+   "coalpots-left",
+   "old-street-left",
+   "bridge-lights"
+  ]
  }
 }

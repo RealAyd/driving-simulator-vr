@@ -229,7 +229,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 221 | Oban | 0 | 0 | 287 | built: route 1 (`oban-1`), all checks pass, 23 December; 93% on named roads, 80% on the roads most used by 10 traces |
 | 222 | Buckie | 0 | 0 | 274 | built: route 1 (`buckie-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 78% on named roads, 42% on the roads most used by 15 traces |
 | 223 | Banff | 0 | 0 | 253 | built: route 1 (`banff-1`), all checks pass, 23 December; 84% on named roads, 59% on the roads most used by 18 traces |
-| 224 | Girvan | 0 | 0 | 249 | quick pass, 23 December: open on gov.uk; evidence: 13 recorded traces; not built yet |
+| 224 | Girvan | 0 | 0 | 249 | built: route 1 (`girvan-1`), all checks pass, 23 December; 58% on named roads, 13 traces |
 | 225 | Huntly | 0 | 0 | 232 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |
 | 226 | Wick | 0 | 0 | 225 | built: route 1 (`wick-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 71% on named roads, 49% on the roads most used by 14 traces |
 | 227 | Exeter LGV | 0 | 0 | 216 | |
