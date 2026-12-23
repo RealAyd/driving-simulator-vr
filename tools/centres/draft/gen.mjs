@@ -143,7 +143,7 @@ for(const c of spec.challenges){
     rows.push([`${zeb?'Zebra crossing':'Pedestrian crossing (lights)'}: ${c.road}`,'A pedestrian on the crossing','Interior mirror, slow; wait; look both ways, go']);
     console.log(`  crossing ${Math.round(sC)} stop ${Math.round(stopS)} approach ${Math.round(approachS)} I ${Math.round(I)}`);
   }else if(c.type==='lights'){
-    const cands=sig.stops.map(s=>({s,o:project(path,cum,s.lane,c.at-25,c.at+25)})).filter(x=>x.o&&x.o.d<3.5).sort((a,b)=>Math.abs(a.o.s-c.at)-Math.abs(b.o.s-c.at));
+    const cands=sig.stops.map(s=>({s,o:project(path,cum,s.lane,c.at-25,c.at+25)})).filter(x=>x.o&&x.o.d<3.5).sort((a,b)=>Math.abs(a.o.s-c.at)+4*a.o.d-Math.abs(b.o.s-c.at)-4*b.o.d);
     if(!cands.length){W(`${c.id}: no stop line near ${c.at}`);continue}
     const Lp=cands[0].s.lane,sL=cands[0].o.s,grp=place.signals.find(g=>g.id===cands[0].s.group);
     const stopS=sL-6.5,approachS=stopS-21,I=c.I??approachS-20,end=c.end??sL+(c.dir?42:35);c.I=I;

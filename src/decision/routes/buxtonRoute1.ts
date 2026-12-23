@@ -372,8 +372,8 @@ export const BUXTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-165.4,282.0),
       starts:[{actor:'cyclist',at:p(-198.9,228.9),delay:0}],
       endAt:p(-143.7,309.4),
-      quietUntil:p(-113.2,334.5),
-      quiet:[{x:-165,z:282,radius:42}],
+      quietUntil:p(-4.8,349.0),
+      quiet:[{x:-165,z:282,radius:42},{x:-115,z:340,radius:75}],
       place:{
         check:{pause:{kind:'stop',at:p(-165.4,282.0)},when:{actor:'cyclist',at:p(-177.9,265.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

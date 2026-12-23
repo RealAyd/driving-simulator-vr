@@ -49,7 +49,7 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Skegness: Roman Bank and Burgh Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-517.2,z:415,headingDeg:186},
   through:pts([[-343,484],[9,476],[234,488],[314,438],[417,318],[523,33],[449,-188],[192,-337],[-65,-487],[-319,-339],[-290,-57],[-1,83],[-33,319],[-286,459],[-526,418]]),
-  shifts:[{from:p(312.8,-264.8),to:p(290.9,-276.9),left:0.5}],
+  shifts:[{from:p(-156.8,382.2),to:p(-161.6,384.7),left:-0.4},{from:p(312.8,-264.8),to:p(290.9,-276.9),left:0.5}],
   actors:[
     {id:'queens-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(QUEENS_EMERGE_CAR)},
     {id:'wainfleet-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WAINFLEET_CROSSING_PEDESTRIAN)},

@@ -1,3 +1,4 @@
 [
-{"op": "set-tag", "type": "way", "id": 598569781, "k": "name", "v": "Ffordd Y Mileniwm", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."}
+{"op": "set-tag", "type": "way", "id": 598569781, "k": "name", "v": "Ffordd Y Mileniwm", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number, or by the road it carries on."},
+{"op": "set-tag", "type": "way", "id": 598569781, "k": "lanes", "v": "3", "why": "The gap in the central reservation used to turn back is as wide as the junction there; at one 3 m lane the car turning through it goes over the kerb."}
 ]

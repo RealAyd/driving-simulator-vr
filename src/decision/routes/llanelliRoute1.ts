@@ -485,7 +485,7 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the lights, turn left, please.',
       instructAt:p(-25.5,413.5),
       starts:[],
-      lights:p(25.9,393.3),
+      lights:p(24.5,390.2),
       endAt:p(45.8,363.0),
       quiet:[{x:42,z:387,radius:24}],
       place:{

@@ -49,7 +49,7 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hereford: Grandstand Road and Roman Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:236,z:501,headingDeg:269},
   through:pts([[454,401],[665,547],[765,541],[877,448],[809,244],[676,11],[677,-318],[515,-537],[198,-573],[-121,-597],[-439,-620],[-756,-651],[-876,-502],[-729,-267],[-468,-51],[-247,208],[33,371],[248,499]]),
-  shifts:[{from:p(701.1,506.5),to:p(706.8,511.8),left:-0.5},{from:p(560.2,528.0),to:p(575.6,547.7),left:0.5}],
+  shifts:[{from:p(700.1,506.5),to:p(706.3,510.9),left:-0.75},{from:p(560.2,528.0),to:p(575.6,547.7),left:0.5}],
   actors:[
     {id:'faraday-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FARADAY_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -190,7 +190,7 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(535.6,496.5),delay:0}],
       endAt:p(600.3,571.5),
       quietUntil:p(637.8,566.4),
-      quiet:[{x:576,z:548,radius:42}],
+      quiet:[{x:576,z:548,radius:42},{x:545,z:508,radius:55},{x:610,z:575,radius:55}],
       place:{
         check:{pause:{kind:'stop',at:p(575.6,547.7)},when:{actor:'cyclist',at:p(561.6,532.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

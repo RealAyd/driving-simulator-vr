@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'park-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-369.7,283.5)},when:{actor:'park-emerge-car',at:p(-342.8,300.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Park Street, at the edge of New Church Street.'}},
-  'new-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-130.0,294.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
+  'new-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-131.0,294.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on New Road. They are red.'}},
   'canal-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-34.3,-34.1)},when:{actor:'canal-zebra-pedestrian',at:p(-84.5,-42.1)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Canal Road, the crossing just ahead.'}},
@@ -127,13 +127,13 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'Follow the road ahead, please.',
       instructAt:p(-157.1,299.8),
       starts:[],
-      lights:p(-103.7,285.8),
-      endAt:p(-69.0,280.5),
+      lights:p(-104.1,288.5),
+      endAt:p(-70.0,280.7),
       quiet:[{x:-103,z:286,radius:24}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-130.0,294.1)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on New Road.'},
-        line:{pause:{kind:'stop',at:p(-109.5,289.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(-109.5,289.6)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(-131.0,294.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on New Road.'},
+        line:{pause:{kind:'stop',at:p(-110.5,289.9)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(-110.5,289.9)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

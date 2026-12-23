@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'At the give way line of the mini-roundabout.'}},
   'hayclose-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(449.4,415.6)},when:{actor:'hayclose-right-car',at:p(421.8,359.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Hayclose Crescent.'}},
-  'crescent-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(413.5,187.8)},when:{actor:'crescent-emerge-car',at:p(406.5,159.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'crescent-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(413.5,187.5)},when:{actor:'crescent-emerge-car',at:p(406.5,159.7)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hayclose Crescent, at the edge of Hayclose Road.'}},
   'hayclose-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(490.6,578.1)},when:{actor:'hayclose-emerge-car',at:p(460.2,568.5)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Hayclose Road, at the edge of Oxenholme Road.'}}
@@ -191,7 +191,7 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       starts:[{actor:'cyclist',at:p(-556.2,-542.0),delay:0}],
       endAt:p(-508.4,-490.9),
       selfCancel:false,
-      quiet:[{x:-508,z:-491,radius:36}],
+      quiet:[{x:-508,z:-491,radius:36},{x:-574,z:-560,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-525.8,-508.9)},frame:{yaw:-15,pitch:28},state:'On Burton Road.'},
         stopped:{pause:{kind:'stop',at:p(-508.4,-490.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -423,12 +423,12 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       instruction:'At the end of the road, turn left, please.',
       instructAt:p(484.7,165.5),
       starts:[{actor:'crescent-emerge-car',at:p(484.7,165.5),delay:0}],
-      endAt:p(405.8,238.9),
-      quiet:[{x:414,z:188,radius:18},{x:407,z:160,radius:14}],
+      endAt:p(407.7,239.5),
+      quiet:[{x:413,z:188,radius:18},{x:407,z:160,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(430.9,183.6)},frame:{yaw:0,pitch:22},state:'On Hayclose Crescent, Hayclose Road ahead.'},
-        line:{pause:{kind:'stop',at:p(413.5,187.8)},when:{actor:'crescent-emerge-car',at:p(406.5,159.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(413.5,187.8)},when:{actor:'crescent-emerge-car',at:p(407.3,216.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(430.7,182.8)},frame:{yaw:0,pitch:22},state:'On Hayclose Crescent, Hayclose Road ahead.'},
+        line:{pause:{kind:'stop',at:p(413.5,187.5)},when:{actor:'crescent-emerge-car',at:p(406.5,159.7)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(413.5,187.5)},when:{actor:'crescent-emerge-car',at:p(407.3,216.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -485,14 +485,14 @@ export const KENDAL_OXENHOLME_ROAD_ROUTE_1:DecisionRoute=withTurnButtons(withBef
       title:'Emerging, right turn',
       where:'The end of Hayclose Road, right on to Oxenholme Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(496.2,503.5),
-      starts:[{actor:'hayclose-emerge-car',at:p(496.2,503.5),delay:0}],
-      endAt:p(442.2,560.5),
+      instructAt:p(496.5,504.7),
+      starts:[{actor:'hayclose-emerge-car',at:p(496.5,504.7),delay:0}],
+      endAt:p(441.2,559.8),
       quiet:[{x:491,z:578,radius:18},{x:460,z:569,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(499.7,562.6)},frame:{yaw:0,pitch:22},state:'On Hayclose Road, Oxenholme Road ahead.'},
         line:{pause:{kind:'stop',at:p(490.6,578.1)},when:{actor:'hayclose-emerge-car',at:p(460.2,568.5)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(490.6,578.1)},when:{actor:'hayclose-emerge-car',at:p(507.5,595.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        clear:{pause:{kind:'stop',at:p(490.6,578.1)},when:{actor:'hayclose-emerge-car',at:p(507.4,595.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
