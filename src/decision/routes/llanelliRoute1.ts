@@ -131,7 +131,8 @@ export const LLANELLI_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(732.3,-52.2),
       starts:[{actor:'goffa-mini-car',at:p(732.3,-52.2),delay:0}],
       endAt:p(772.0,-101.9),
-      quiet:[{x:806,z:-76,radius:16},{x:777,z:-67,radius:14}],
+      quietUntil:p(752.8,-409.4),
+      quiet:[{x:806,z:-76,radius:16},{x:777,z:-67,radius:14},{x:761,z:-450,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(767.1,-64.0)},frame:{yaw:0,pitch:22},state:'On Heol Nant y Felin, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(793.7,-72.8)},when:{actor:'goffa-mini-car',at:p(813.1,-66.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
