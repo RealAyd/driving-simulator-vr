@@ -161,9 +161,9 @@ Each build session takes the next block of rows given to it and marks each row b
 | 153 | Ashford (Kent) | 0 | 0 | 3504 | built: route 1 (`ashford-kent-1`), all checks pass, 23 December; in the next release |
 | 154 | Hinckley | 0 | 0 | 3465 | built: route 1 (`hinckley-1`), all checks pass, 23 December; in the next release |
 | 155 | Buxton | 0 | 0 | 3449 | |
-| 156 | Llanelli | 0 | 0 | 3442 | |
-| 157 | Bangor | 0 | 0 | 3433 | |
-| 158 | Hereford | 0 | 0 | 3352 | |
+| 156 | Llanelli | 0 | 0 | 3442 | built: route 1 (`llanelli-1`), all checks pass, 23 December; in the next release (54% on traced roads, the least of these) |
+| 157 | Bangor | 0 | 0 | 3433 | built: route 1 (`bangor-1`), all checks pass, 23 December; in the next release |
+| 158 | Hereford | 0 | 0 | 3352 | built: route 1 (`hereford-1`), all checks pass, 23 December; in the next release |
 | 159 | Canterbury | 0 | 0 | 3322 | |
 | 160 | Rhyl | 0 | 0 | 3232 | built: route 1 (`rhyl-1`), all checks pass, 23 December; in the next release |
 | 161 | Northwich | 0 | 0 | 3226 | built: route 1 (`northwich-1`), all checks pass, 23 December; in the next release |
@@ -185,7 +185,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 177 | Elgin | 0 | 0 | 2184 | |
 | 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | built: route 1 (`kendal-oxenholme-road-1`), all checks pass, 23 December; in the next release |
 | 179 | Carmarthen | 0 | 0 | 2053 |  |
-| 180 | Ayr | 0 | 0 | 2015 | |
+| 180 | Ayr | 0 | 0 | 2015 | built: route 1 (`ayr-1`), all checks pass, 23 December; in the next release |
 | 181 | Skegness | 0 | 0 | 1895 | built: route 1 (`skegness-1`), all checks pass, 23 December; in the next release |
 | 182 | Haddington | 0 | 0 | 1890 | |
 | 183 | Lanark | 0 | 0 | 1845 | blocked: the centre is at Lanark Agricultural Centre, 2 km from the town on the A73, which is not among the eight roads the traces page lists (27 traces: they run out to Ayr Road, Lanark Road and Stanmore Road). A map search of loops up to 16 km reaches 42% on traced roads at best (the bar is 50%) |

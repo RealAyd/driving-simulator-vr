@@ -1875,5 +1875,40 @@
    "queens-emerge",
    "burgh-lights"
   ]
+ },
+ "bangor-1": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "estate-roundabout",
+   "llandegai-roundabout"
+  ]
+ },
+ "llanelli-1": {
+  "share": 0.54,
+  "known": 2,
+  "challenges": [
+   "toft-emerge",
+   "toft-right"
+  ]
+ },
+ "hereford-1": {
+  "share": 0.68,
+  "known": 4,
+  "challenges": [
+   "faraday-emerge",
+   "holmer-roundabout",
+   "yazor-mini",
+   "faraday-right"
+  ]
+ },
+ "ayr-1": {
+  "share": 0.81,
+  "known": 3,
+  "challenges": [
+   "boundary-emerge",
+   "heathfield-roundabout",
+   "boundary-right"
+  ]
  }
 }

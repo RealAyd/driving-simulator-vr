@@ -1,0 +1,179 @@
+{
+ "slug": "ayr",
+ "camel": "ayr",
+ "n": 1,
+ "id": "ayr-1",
+ "CONST": "AYR_ROUTE_1",
+ "name": "Ayr",
+ "scene": "ayr-route-1",
+ "title": "Ayr: Heathfield Road and Prestwick Road",
+ "doc": "Ayr, Heathfield Road and Prestwick Road: eight challenges on a loop from the test centre on Boundary Road: right on to Heathfield Road, a signal crossing, right into Woodfield Avenue across oncoming traffic, the lights at Prestwick Road, pulling up and moving off, the Heathfield roundabout, and right into Boundary Road.",
+ "start": {
+  "x": 469,
+  "z": -73,
+  "headingDeg": 201
+ },
+ "through": [
+  [
+   446,
+   -17
+  ],
+  [
+   223,
+   93
+  ],
+  [
+   -67,
+   -62
+  ],
+  [
+   -362,
+   -207
+  ],
+  [
+   -541,
+   -201
+  ],
+  [
+   -668,
+   -165
+  ],
+  [
+   -737,
+   -277
+  ],
+  [
+   -611,
+   -310
+  ],
+  [
+   -363,
+   -208
+  ],
+  [
+   -70,
+   -64
+  ],
+  [
+   219,
+   91
+  ],
+  [
+   519,
+   220
+  ],
+  [
+   727,
+   297
+  ],
+  [
+   736,
+   310
+  ],
+  [
+   522,
+   221
+  ],
+  [
+   472,
+   -85
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "boundary-emerge",
+   "dir": "right",
+   "at": 254,
+   "I": 170,
+   "from": "Boundary Road",
+   "to": "Heathfield Road"
+  },
+  {
+   "type": "crossing",
+   "id": "heathfield-crossing",
+   "at": 856,
+   "road": "Heathfield Road"
+  },
+  {
+   "type": "right",
+   "id": "woodfield-right",
+   "at": 1395,
+   "I": 1305,
+   "road": "Prestwick Road",
+   "to": "Woodfield Avenue"
+  },
+  {
+   "type": "lights",
+   "id": "marchfield-lights",
+   "at": 1959,
+   "road": "Marchfield Road",
+   "to": "Heathfield Road",
+   "quietMore": [
+    [
+     -605,
+     -315,
+     42
+    ]
+   ]
+  },
+  {
+   "type": "pullup",
+   "id": "heathfield-pull-up",
+   "I": 2440,
+   "stop": 2505,
+   "road": "Heathfield Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "heathfield-move-off"
+  },
+  {
+   "type": "roundabout",
+   "id": "heathfield-roundabout",
+   "exit": "first",
+   "actorFrom": [
+    646,
+    392,
+    20
+   ],
+   "actorVia": [
+    [
+     715,
+     296
+    ]
+   ],
+   "at": 3277,
+   "I": 3200,
+   "road": "Heathfield Road",
+   "to": "Heathfield Road",
+   "name": "the Heathfield roundabout",
+   "quietPad": 0
+  },
+  {
+   "type": "right",
+   "id": "boundary-right",
+   "at": 3971,
+   "I": 3880,
+   "road": "Heathfield Road",
+   "to": "Boundary Road"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 3640,
+   "toS": 3650,
+   "left": -0.5
+  }
+ ],
+ "traced": [
+  "Boundary Road",
+  "Forbes Drive",
+  "Heathfield Road",
+  "Prestwick Road",
+  "East Road",
+  "Hunter's Avenue",
+  "Whitletts Road",
+  "Northfield Avenue"
+ ]
+}

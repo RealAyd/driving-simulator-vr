@@ -1,0 +1,229 @@
+{
+ "slug": "llanelli",
+ "camel": "llanelli",
+ "n": 1,
+ "id": "llanelli-1",
+ "CONST": "LLANELLI_ROUTE_1",
+ "name": "Llanelli",
+ "scene": "llanelli-route-1",
+ "title": "Llanelli: Corporation Avenue and Pembrey Road",
+ "doc": "Llanelli, Corporation Avenue and Pembrey Road: eight challenges on a loop from the test centre on Toft Place: left on to Corporation Avenue, left at the Heol Goffa mini-roundabout, pulling up and moving off, right into Toft Place across oncoming traffic, right at the lights on to Hall Street, a signal crossing on Pembrey Road, and left at the lights on to Thomas Street.",
+ "start": {
+  "x": 411,
+  "z": 215,
+  "headingDeg": 92
+ },
+ "through": [
+  [
+   568,
+   53
+  ],
+  [
+   682,
+   -97
+  ],
+  [
+   645,
+   -80
+  ],
+  [
+   646,
+   -45
+  ],
+  [
+   730,
+   -50
+  ],
+  [
+   780,
+   -97
+  ],
+  [
+   832,
+   -299
+  ],
+  [
+   810,
+   -465
+  ],
+  [
+   744,
+   -270
+  ],
+  [
+   562,
+   63
+  ],
+  [
+   393,
+   220
+  ],
+  [
+   197,
+   320
+  ],
+  [
+   49,
+   369
+  ],
+  [
+   -20,
+   413
+  ],
+  [
+   -128,
+   426
+  ],
+  [
+   -254,
+   390
+  ],
+  [
+   -577,
+   384
+  ],
+  [
+   -832,
+   465
+  ],
+  [
+   -831,
+   465
+  ],
+  [
+   -577,
+   384
+  ],
+  [
+   -254,
+   390
+  ],
+  [
+   -149,
+   419
+  ],
+  [
+   -100,
+   429
+  ],
+  [
+   -9,
+   408
+  ],
+  [
+   42,
+   330
+  ],
+  [
+   87,
+   269
+  ],
+  [
+   157,
+   293
+  ],
+  [
+   256,
+   295
+  ],
+  [
+   399,
+   218
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "toft-emerge",
+   "dir": "left",
+   "at": 53,
+   "I": 5,
+   "from": "Toft Place",
+   "to": "Corporation Avenue"
+  },
+  {
+   "type": "mini",
+   "id": "goffa-mini",
+   "dir": "left",
+   "at": 747,
+   "I": 675,
+   "road": "Heol Nant y Felin",
+   "to": "Heol Goffa",
+   "name": "the Heol Goffa mini-roundabout",
+   "quietMore": [
+    [
+     761,
+     -450,
+     34
+    ]
+   ],
+   "quietUntilS": 1350
+  },
+  {
+   "type": "pullup",
+   "id": "corporation-pull-up",
+   "I": 1505,
+   "stop": 1572,
+   "road": "Corporation Avenue"
+  },
+  {
+   "type": "moveoff",
+   "id": "corporation-move-off"
+  },
+  {
+   "type": "right",
+   "id": "toft-right",
+   "at": 2065,
+   "I": 1965,
+   "road": "Corporation Avenue",
+   "to": "Toft Place",
+   "instruction": "Take the second road on the right, please."
+  },
+  {
+   "type": "lights",
+   "id": "hall-lights",
+   "dir": "right",
+   "at": 2669,
+   "I": 2615,
+   "road": "Gelli Onn",
+   "to": "Hall Street"
+  },
+  {
+   "type": "crossing",
+   "id": "pembrey-crossing",
+   "at": 3102,
+   "road": "Pembrey Road"
+  },
+  {
+   "type": "lights",
+   "id": "thomas-lights",
+   "dir": "left",
+   "at": 4548,
+   "I": 4493,
+   "road": "Gelli Onn",
+   "to": "Thomas Street"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 1202,
+   "toS": 1208,
+   "left": -0.5
+  },
+  {
+   "fromS": 4853,
+   "toS": 4860,
+   "left": -0.7
+  }
+ ],
+ "traced": [
+  "Corporation Avenue",
+  "Toft Place",
+  "Trostre Roundabout",
+  "West End",
+  "Farmers Row",
+  "Old Castle Road",
+  "Pembrey Road",
+  "Traeth Ffordd"
+ ]
+}
