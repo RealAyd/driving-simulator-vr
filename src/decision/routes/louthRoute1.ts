@@ -479,7 +479,7 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'wood-right-car',at:p(-124.3,-1.0),delay:0}],
       endAt:p(-57.9,-45.4),
       quietUntil:p(-47.6,-154.6),
-      quiet:[{x:-98,z:-37,radius:14},{x:-68,z:-82,radius:22},{x:-124,z:-1,radius:16},{x:-19,z:-30,radius:30},{x:31,z:-176,radius:30},{x:-45,z:-179,radius:30}],
+      quiet:[{x:-98,z:-37,radius:14},{x:-68,z:-82,radius:22},{x:-124,z:-1,radius:16},{x:18,z:-105,radius:75},{x:-19,z:-30,radius:30},{x:31,z:-176,radius:30},{x:-45,z:-179,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-111.9,-17.6)},frame:{yaw:0,pitch:20},state:'On St Bernards Avenue.'},
         centre:{pause:{kind:'stop',at:p(-98.3,-37.4)},when:{actor:'wood-right-car',at:p(-67.6,-82.4)},frame:{yaw:0,pitch:32},
