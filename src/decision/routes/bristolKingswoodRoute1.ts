@@ -320,7 +320,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       starts:[{actor:'cyclist',at:p(-371.0,-305.2),delay:0}],
       endAt:p(-385.0,-373.5),
       selfCancel:false,
-      quiet:[{x:-385,z:-373,radius:36}],
+      quiet:[{x:-385,z:-373,radius:36},{x:-350,z:-265,radius:32}],
       place:{
         approach:{pause:{kind:'moving',at:p(-378.2,-349.5)},frame:{yaw:-15,pitch:28},state:'On Station Road.'},
         stopped:{pause:{kind:'stop',at:p(-385.0,-373.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

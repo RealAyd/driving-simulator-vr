@@ -166,7 +166,15 @@
    "view": {
     "yaw": -155,
     "pitch": 28
-   }
+   },
+   "quietMore": [
+    [
+     452,
+     -123,
+     38
+    ]
+   ],
+   "quietUntilS": 3240
   },
   {
    "type": "right",

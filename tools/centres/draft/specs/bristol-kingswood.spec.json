@@ -151,7 +151,14 @@
    "id": "station-pull-up",
    "I": 2060,
    "stop": 2130,
-   "road": "Station Road"
+   "road": "Station Road",
+   "quietMore": [
+    [
+     -350,
+     -265,
+     32
+    ]
+   ]
   },
   {
    "type": "moveoff",
