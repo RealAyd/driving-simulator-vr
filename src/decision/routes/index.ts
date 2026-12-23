@@ -241,6 +241,16 @@ import {BALLATER_ROUTE_1} from './ballaterRoute1';
 import {LOCHGILPHEAD_ROUTE_1} from './lochgilpheadRoute1';
 import {CALLANDER_ROUTE_1} from './callanderRoute1';
 import {ISLE_OF_SKYE_PORTREE_ROUTE_1} from './isleOfSkyePortreeRoute1';
+import {DUNS_ROUTE_1} from './dunsRoute1';
+import {KINGUSSIE_ROUTE_1} from './kingussieRoute1';
+import {CRIEFF_ROUTE_1} from './crieffRoute1';
+import {CAMPBELTOWN_ROUTE_1} from './campbeltownRoute1';
+import {GOLSPIE_ROUTE_1} from './golspieRoute1';
+import {INVERARAY_ROUTE_1} from './inverarayRoute1';
+import {MALLAIG_ROUTE_1} from './mallaigRoute1';
+import {ULLAPOOL_ROUTE_1} from './ullapoolRoute1';
+import {ABERFELDY_ROUTE_1} from './aberfeldyRoute1';
+import {ISLES_OF_SCILLY_ROUTE_1} from './islesOfScillyRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -333,6 +343,16 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   BALLATER_ROUTE_1,
   LOCHGILPHEAD_ROUTE_1,
   CALLANDER_ROUTE_1,
-  ISLE_OF_SKYE_PORTREE_ROUTE_1];
+  ISLE_OF_SKYE_PORTREE_ROUTE_1,
+  DUNS_ROUTE_1,
+  KINGUSSIE_ROUTE_1,
+  CRIEFF_ROUTE_1,
+  CAMPBELTOWN_ROUTE_1,
+  GOLSPIE_ROUTE_1,
+  INVERARAY_ROUTE_1,
+  MALLAIG_ROUTE_1,
+  ULLAPOOL_ROUTE_1,
+  ABERFELDY_ROUTE_1,
+  ISLES_OF_SCILLY_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

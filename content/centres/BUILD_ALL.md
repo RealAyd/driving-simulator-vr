@@ -225,7 +225,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 217 | Forfar | 0 | 0 | 356 | quick pass, 23 December: open on gov.uk; evidence: 26 recorded traces and a published list of older routes; not built yet |
 | 218 | Orkney | 0 | 0 | 350 | built: route 1 (`orkney-1`), all checks pass, 23 December; 74% on named roads, 10 traces |
 | 219 | Fort William | 0 | 0 | 308 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |
-| 220 | Arbroath | 0 | 0 | 294 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
+| 220 | Arbroath | 0 | 0 | 294 | built: route 1 (`arbroath-1`), all checks pass, 23 December; 63% on named roads, 63% on the roads most used by 15 traces |
 | 221 | Oban | 0 | 0 | 287 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
 | 222 | Buckie | 0 | 0 | 274 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
 | 223 | Banff | 0 | 0 | 253 | quick pass, 23 December: open on gov.uk; evidence: 18 recorded traces and a published list of older routes; not built yet |
@@ -248,17 +248,17 @@ Each build session takes the next block of rows given to it and marks each row b
 | 240 | Kingussie | 0 | 0 | 131 | quick pass, 23 December: open on gov.uk; evidence: 3 recorded traces and a published list of older routes; not built yet |
 | 241 | Crieff | 0 | 0 | 121 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
 | 242 | Campbeltown | 0 | 0 | 115 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
-| 243 | Benbecula Island | 0 | 0 | 104 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces; not built yet |
+| 243 | Benbecula Island | 0 | 0 | 104 | blocked, 23 December: the 5 published traces name only two short dead ends off the main road (Slighe Winfield and Ionad Columba), about 0.4 km between them; the roads that join them have no names and no published source, so no loop reaches 50% |
 | 244 | Golspie | 0 | 0 | 100 | quick pass, 23 December: open on gov.uk; evidence: 8 recorded traces; not built yet |
 | 245 | Inveraray | 0 | 0 | 67 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
 | 246 | Plymouth LGV | 0 | 0 | 64 | |
 | 247 | Carlisle LGV (Cars) | 0 | 0 | 63 | |
 | 248 | Ullapool | 0 | 0 | 59 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
-| 249 | Gairloch | 0 | 0 | 52 | quick pass, 23 December: open on gov.uk; evidence: 3 recorded traces and a published list of older routes; not built yet |
+| 249 | Gairloch | 0 | 0 | 52 | blocked, 23 December: the 3 published traces run 59 to 90 miles; in the village they name three roads (Strath, School Brae and Achtercairn Brae, about 1.6 km in all) that join end to end and make no loop, so there is nowhere to fit seven challenges |
 | 250 | Mallaig | 0 | 0 | 46 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
-| 251 | Isle of Mull | 0 | 0 | 28 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 251 | Isle of Mull | 0 | 0 | 28 | blocked, 23 December: the only published source is one older route list, and none of its road names (Craignure Rd, Tobermory Rd, Ulva Ferry Rd) is on the map; round Salen, where the test centre is, the only loop is 1.1 km, too short for seven challenges |
 | 252 | Barra | 0 | 0 | 10 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
-| 253 | Isle of Tiree | 0 | 0 | 10 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 253 | Isle of Tiree | 0 | 0 | 10 | blocked, 23 December: the only published source is one older route list, and its roads run to Scarinish and back by single-track roads with no names on the map; the only loop by the test centre is about 0.7 km, too short for seven challenges |
 | 254 | Isles of Scilly | 0 | 0 | 8 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
 | 255 | Aberfeldy | 0 | 0 | 0 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
 | 256 | Armagh | 0 | 0 | 0 | |

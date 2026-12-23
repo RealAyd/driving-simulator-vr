@@ -1,0 +1,62 @@
+{
+ "centre": "Benbecula Island",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.47124,
+  "lon": -7.37158
+ },
+ "address_checked": "2026-12-23",
+ "address": "Benbecula Island Driving Test Centre, Balivanich Airport, Benbecula Island, HS7 5LA",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/benbecula-island (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/benbecula-island",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Slighe Winfield",
+    "Ionad Columba"
+   ],
+   "note": "5 recorded traces of real tests. Roads used most: Slighe Winfield 2, Ionad Columba 1 (of 5). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Slighe Winfield",
+   "kind": "road",
+   "map": {
+    "lat": 57.472957,
+    "lon": -7.388067
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 5 traces."
+  },
+  {
+   "name": "Ionad Columba",
+   "kind": "road",
+   "map": {
+    "lat": 57.472831,
+    "lon": -7.39434
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 1 of 5 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Blocked: the 5 published traces name only two short dead ends off the main road (Slighe Winfield and Ionad Columba), about 0.4 km between them; the roads that join them have no names and no published source, so no loop reaches 50%"
+}

@@ -1,0 +1,148 @@
+{
+ "centre": "Mallaig",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.00609,
+  "lon": -5.83019
+ },
+ "address_checked": "2026-12-23",
+ "address": "Mallaig Driving Test Centre, Mallaig and Morar Community Centre, West Bay, Mallaig, PH41 4PX",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "intensivelessons.co.uk/driving-test-routes/Highlands/Mallaig (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Highlands/Mallaig",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "East Bay",
+    "Loch Nevis Terrace",
+    "Loch Nevis Crescent",
+    "Coteachan Hill",
+    "Davie's Brae"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Loch Nevis Terrace at East Bay",
+   "kind": "junction",
+   "map": {
+    "lat": 57.009658,
+    "lon": -5.820736
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on the list meet."
+  },
+  {
+   "name": "East Bay zebra crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 57.005302,
+    "lon": -5.828572
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on the list meet."
+  },
+  {
+   "name": "Harbour roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.006182,
+    "lon": -5.829645
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on the list meet."
+  },
+  {
+   "name": "East Bay",
+   "kind": "road",
+   "map": {
+    "lat": 57.005301,
+    "lon": -5.828566
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Loch Nevis Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.00733,
+    "lon": -5.821182
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Loch Nevis Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 57.008403,
+    "lon": -5.8207
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Coteachan Hill",
+   "kind": "road",
+   "map": {
+    "lat": 57.007537,
+    "lon": -5.819137
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Davie's Brae",
+   "kind": "road",
+   "map": {
+    "lat": 57.004947,
+    "lon": -5.829454
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Main Street",
+  "Glasnacardoch Rd",
+  "Main St",
+  "Main Rd"
+ ],
+ "summary": "Roads likely from one older list only: no recorded trace of this centre is published. A second route could go along the A830 to Morar, as the list's routes do."
+}

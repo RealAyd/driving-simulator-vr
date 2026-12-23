@@ -1,0 +1,437 @@
+{
+ "centre": "Crieff",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.36776,
+  "lon": -3.84566
+ },
+ "address_checked": "2026-12-23",
+ "address": "Crieff Driving Test Centre, Crieff Fire Station, Broich Road, Crieff, PH7 3SB",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/crieff (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Perth-and-Kinross/Crieff (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/crieff",
+   "published": "routes last updated 29 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Broich Road",
+    "East High Street",
+    "High Street",
+    "Highlandman Loan",
+    "Box Road",
+    "Burrell Street",
+    "Perth Road",
+    "King Street"
+   ],
+   "note": "10 recorded traces of real tests. Roads used most: Broich Road 10, East High Street 8, High Street 8, Highlandman Loan 8, Box Road 7, Burrell Street 6, Perth Road 5, King Street 4 (of 10). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Perth-and-Kinross/Crieff",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Commissioner Street",
+    "King Street",
+    "Broich Road",
+    "Broich Terrace",
+    "Addison Terrace",
+    "Church Street",
+    "High Street",
+    "Strathearn Terrace",
+    "Ferntower Road",
+    "Millar Street",
+    "Mitchell Street",
+    "Burrell Street",
+    "Comrie Street",
+    "Comrie Road",
+    "Craigard Road",
+    "Victoria Terrace",
+    "Coldwells Road",
+    "West High Street",
+    "North Bridge Street"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Broich Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.366926,
+    "lon": -3.842292
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "East High Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.372701,
+    "lon": -3.837261
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.372685,
+    "lon": -3.839359
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Box Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.368325,
+    "lon": -3.834149
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Burrell Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.371882,
+    "lon": -3.845928
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "Perth Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.37671,
+    "lon": -3.831652
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 10 traces."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.3707,
+    "lon": -3.844588
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 4 of 10 traces."
+  },
+  {
+   "name": "Box Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 56.367035,
+    "lon": -3.833498
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Box Road at Broich Terrace",
+   "kind": "junction",
+   "map": {
+    "lat": 56.369595,
+    "lon": -3.835071
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Commissioner Street at King Street",
+   "kind": "junction",
+   "map": {
+    "lat": 56.371733,
+    "lon": -3.842889
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Commissioner Street is on the older list."
+  },
+  {
+   "name": "Church Street at High Street",
+   "kind": "junction",
+   "map": {
+    "lat": 56.372649,
+    "lon": -3.838429
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Burrell Street crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 56.372146,
+    "lon": -3.845776
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Commissioner Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.371075,
+    "lon": -3.841798
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Broich Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 56.369837,
+    "lon": -3.838475
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Addison Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 56.371618,
+    "lon": -3.840657
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.371681,
+    "lon": -3.839019
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Strathearn Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 56.374489,
+    "lon": -3.835917
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ferntower Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.374895,
+    "lon": -3.838626
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Millar Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.373638,
+    "lon": -3.839164
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mitchell Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.372796,
+    "lon": -3.83806
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Comrie Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.373931,
+    "lon": -3.843098
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Comrie Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.376803,
+    "lon": -3.845557
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Craigard Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.378426,
+    "lon": -3.844681
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Victoria Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 56.376328,
+    "lon": -3.840896
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Coldwells Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.374921,
+    "lon": -3.842763
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "West High Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.373269,
+    "lon": -3.841779
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "North Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.367284,
+    "lon": -3.850293
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Gavelmore St",
+  "High School Rd",
+  "Station Rd",
+  "Lodge Brae",
+  "Willoughby Rd",
+  "Highlandman Loan"
+ ],
+ "summary": "Roads named by both sources are confirmed. A second route could go up by Ferntower Road and Perth Road, or out along Highlandman Loan."
+}

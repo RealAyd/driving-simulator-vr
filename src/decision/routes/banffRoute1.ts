@@ -47,7 +47,7 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Banff: Bellevue Road and Seafield Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-24.4,z:-60.1,headingDeg:177},
   through:pts([[-8.7,199.9],[-67.1,456],[-301,484],[-604.5,358.7],[-586.6,214.1],[-514.3,-9.1],[-531.4,-158.9],[-250,-104.2],[-27.1,-80]]),
-  shifts:[{from:p(-287.4,-103.7),to:p(-262.4,-105.7),left:.5}],
+  shifts:[{from:p(-287.4,-103.7),to:p(-262.4,-105.7),left:0.5}],
   actors:[
     {id:'high-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIGH_CROSSING_PEDESTRIAN)},
     {id:'bellevue-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(BELLEVUE_MINI_CAR)},
@@ -434,7 +434,7 @@ export const BANFF_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-322.3,-101.6),delay:0}],
       endAt:p(-262.4,-105.7),
       selfCancel:false,
-      quiet:[{x:-262,z:-106,radius:36}],
+      quiet:[{x:-262,z:-106,radius:36},{x:-323,z:-106,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-287.4,-103.7)},frame:{yaw:-15,pitch:28},state:'On Seafield Street.'},
         stopped:{pause:{kind:'stop',at:p(-262.4,-105.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

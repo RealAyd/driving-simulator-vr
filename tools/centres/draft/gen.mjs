@@ -69,8 +69,8 @@ for(const c of spec.challenges){
     const speed=c.speed??9;let ap;
     if(c.dir==='left'){const back=Math.min(95,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,c.actorFrom||back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
       const on=Math.min(c.run??150,sign>0?cc.at(-1)-J.s-2:J.s-2);ap=c.actorFrom?plan({x:c.actorFrom[0],z:c.actorFrom[1]},c.actorFrom[2],c.actorVia.map(([x,z])=>({x,z}))):c.actorVia?plan(atS(ch,cc,J.s-sign*back),hdg(atS(ch,cc,J.s-sign*back).dx*sign,atS(ch,cc,J.s-sign*back).dz*sign),c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s-sign*back,J.s+sign*on);
-    }else{const back=Math.min(95,sign>0?cc.at(-1)-J.s-2:J.s-2),on=Math.min(90,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
-      ap=lane(ch,cc,major,J.s+sign*back,J.s-sign*on)}
+    }else{const back=Math.min(95,sign>0?cc.at(-1)-J.s-2:J.s-2),on=Math.min(90,sign>0?J.s-2:cc.at(-1)-J.s-2);chk(c,c.actorFrom||back>=40,`only ${Math.round(back)} m of ${major.name} before the junction`);
+      ap=c.actorFrom?plan({x:c.actorFrom[0],z:c.actorFrom[1]},c.actorFrom[2],c.actorVia.map(([x,z])=>({x,z}))):lane(ch,cc,major,J.s+sign*back,J.s-sign*on)}
     if(!ap){W(`${c.id}: the road user's path cannot be planned`);continue}
     const meet=c.dir==='left'?meetAt(ap,lineS-2,c.at+45):meetAt(ap,lineS,c.at+18,1.5);if(meet===null){let m=1e9,ms=0;const cc2=cumOf(ap);for(let q=0;q<cc2.at(-1);q+=1){const o=project(path,cum,atS(ap,cc2,q),lineS,c.at+18);if(o&&o.d<m){m=o.d;ms=q}}W(`${c.id}: road user never meets the car's way (nearest ${m.toFixed(1)} m at ${ms} m along; its path (${ap[0].x.toFixed(0)},${ap[0].z.toFixed(0)}) to (${ap.at(-1).x.toFixed(0)},${ap.at(-1).z.toFixed(0)}), ${Math.round(cc2.at(-1))} m; line ${Math.round(lineS)} at (${P(lineS).x.toFixed(0)},${P(lineS).z.toFixed(0)}))`);continue}
     const Tm=c.dir==='left'?2.8:3.4;ap=ap.slice();const total=cumOf(ap).at(-1);
@@ -212,6 +212,8 @@ for(const c of spec.challenges){
     console.log(`  centre ${Math.round(sM)} line ${Math.round(lineS)} approach ${Math.round(approachS)} meet ${Math.round(meet)}`);
   }else{W(`${c.id}: unknown type ${c.type}`);continue}
   if(c.quietMore&&c.type!=='lights'&&c.type!=='moveoff')head=head.replace(/(      quiet:\[.*)\],\n/,(m,g)=>`${g}${c.quietMore.map(([x,z,r])=>`,{x:${x},z:${z},radius:${r}}`).join('')}],\n`);
+  // quietUntilS: the same quiet circles held further along the path than the challenge's own end
+  if(c.quietUntilS&&c.type!=='moveoff')head=head.replace(/(      endAt:.*\n)/,(m,g)=>`${g}      quietUntil:${pt(P(c.quietUntilS))},\n`);
   chall.push(`    {\n      id:'${c.id}',\n${head}\n${body}\n    }`);
 }
 // spacing and the long gap

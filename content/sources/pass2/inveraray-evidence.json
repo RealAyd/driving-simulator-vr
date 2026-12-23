@@ -1,0 +1,133 @@
+{
+ "centre": "Inveraray",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.23133,
+  "lon": -5.07272
+ },
+ "address_checked": "2026-12-23",
+ "address": "Inveraray Driving Test Centre, The Pier, Front Street, Inverary, PA32 8UY",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Inveraray (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Inveraray",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Main Street West",
+    "Main Street South",
+    "Barn Park",
+    "Upper Riochan"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Main Street South at Barn Brae",
+   "kind": "junction",
+   "map": {
+    "lat": 56.225593,
+    "lon": -5.076891
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the list turns right from Main Street South to Barn Park, and Barn Brae is the only road between them."
+  },
+  {
+   "name": "Barn Brae at Barn Park",
+   "kind": "junction",
+   "map": {
+    "lat": 56.225692,
+    "lon": -5.078443
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on the list meet."
+  },
+  {
+   "name": "Dalmally Road at Front Street",
+   "kind": "junction",
+   "map": {
+    "lat": 56.231935,
+    "lon": -5.073708
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Front Street is the A83, which the list names."
+  },
+  {
+   "name": "Main Street West",
+   "kind": "road",
+   "map": {
+    "lat": 56.2304,
+    "lon": -5.073085
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Main Street South",
+   "kind": "road",
+   "map": {
+    "lat": 56.229404,
+    "lon": -5.073958
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Barn Park",
+   "kind": "road",
+   "map": {
+    "lat": 56.226412,
+    "lon": -5.078132
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Upper Riochan",
+   "kind": "road",
+   "map": {
+    "lat": 56.225107,
+    "lon": -5.081671
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Lochgilphead Rd",
+  "Oban Rd",
+  "Forestry Commission Rd"
+ ],
+ "summary": "Roads likely from one older list only: no recorded trace of this centre is published. A second route could follow the A83 or the A819 out of the town."
+}

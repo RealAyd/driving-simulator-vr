@@ -46,5 +46,6 @@ if sec:
     out["sources"].append({"id":"s2","kind":"route-list","author":sec['author'],"url":sec['url'],"published":"undated","read_on":"2026-12-23","first_hand":False,"before_centre_moved":None,"names":sec['roads'],"note":sec['note']})
 if not sp.get('traces'):
     out["sources"]=[x for x in out["sources"] if x["id"]!="s1"];out["searches"]=out["searches"][1:]
+    for x in places:x["sources"]=["s2"];x["note"]=x["note"].replace("two traced roads meet","two roads on the list meet")
 json.dump(out,open(f"content/sources/pass2/{sp['slug']}-evidence.json",'w'),indent=1,ensure_ascii=False);open(f"content/sources/pass2/{sp['slug']}-evidence.json",'a').write('\n')
 print('places',len(places),'unmatched',unmatched)

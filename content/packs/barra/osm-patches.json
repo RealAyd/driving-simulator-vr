@@ -1,0 +1,50 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 371772823,
+  "k": "lanes",
+  "v": "2",
+  "why": "The map counts one lane on this two-way main road, but measures it as 6 m wide in the middle of the town: two cars pass on it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 371772824,
+  "k": "lanes",
+  "v": "2",
+  "why": "The map counts one lane on this two-way main road, but measures it as 6 m wide in the middle of the town: two cars pass on it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 371772822,
+  "k": "lanes",
+  "v": "2",
+  "why": "The map counts one lane on this two-way main road, but measures it as 6 m wide in the middle of the town: two cars pass on it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 4905017,
+  "k": "lanes",
+  "v": "2",
+  "why": "The map counts one lane on this two-way main road, but measures it as 6 m wide in the middle of the town: two cars pass on it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 363122698,
+  "k": "lanes",
+  "v": "2",
+  "why": "The map counts one lane on this two-way main road, but measures it as 6 m wide in the middle of the town: two cars pass on it."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 371772822,
+  "k": "name",
+  "v": "A888",
+  "why": "The road is named by its number so the planner can turn on to it."
+ }
+]

@@ -1848,5 +1848,15 @@
    "junction-mini",
    "grainshore-roundabout"
   ]
+ },
+ "arbroath-1": {
+  "share": 0.63,
+  "known": 4,
+  "challenges": [
+   "westway-left",
+   "arbirlot-right",
+   "infirmary-mini",
+   "westway-crossing"
+  ]
  }
 }

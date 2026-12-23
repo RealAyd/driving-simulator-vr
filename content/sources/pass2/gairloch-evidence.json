@@ -1,0 +1,105 @@
+{
+ "centre": "Gairloch",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.73616,
+  "lon": -5.70153
+ },
+ "address_checked": "2026-12-23",
+ "address": "Gairloch Driving Test Centre, Mihol Road, Gairloch, IV21 2BX",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/gairloch (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Highlands/Gairloch (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/gairloch",
+   "published": "routes last updated 11 March 2024",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Achtercairn Brae",
+    "Braes Bridge",
+    "Garve Road",
+    "North Road",
+    "Strath",
+    "School Brae",
+    "Blughasary Road",
+    "Inverbroom Bridge"
+   ],
+   "note": "3 recorded traces of real tests. Roads used most: Achtercairn Brae 3, Braes Bridge 3, Garve Road 3, North Road 3, Strath 3, School Brae 2, Blughasary Road 1, Inverbroom Bridge 1 (of 3). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Highlands/Gairloch",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Achtercairn Brae",
+   "kind": "road",
+   "map": {
+    "lat": 57.732275,
+    "lon": -5.689735
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Strath",
+   "kind": "road",
+   "map": {
+    "lat": 57.731914,
+    "lon": -5.705101
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "School Brae",
+   "kind": "road",
+   "map": {
+    "lat": 57.728577,
+    "lon": -5.693539
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 3 traces."
+  }
+ ],
+ "unmatched": [
+  "Strath Rd",
+  "Burnside Terrace",
+  "Kinlochewe Rd",
+  "Inverasdale Rd",
+  "Pier Rd",
+  "Braes Bridge",
+  "Garve Road",
+  "North Road",
+  "Blughasary Road",
+  "Inverbroom Bridge"
+ ],
+ "summary": "Blocked: the 3 published traces run 59 to 90 miles; in the village they name three roads (Strath, School Brae and Achtercairn Brae, about 1.6 km in all) that join end to end and make no loop, so there is nowhere to fit seven challenges"
+}

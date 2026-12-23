@@ -1,0 +1,307 @@
+{
+ "centre": "Kingussie",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.0786,
+  "lon": -4.05379
+ },
+ "address_checked": "2026-12-23",
+ "address": "Kingussie Driving Test Centre, Kingussie Shinty Club, The Market Stance, Ruthven Road, Kingussie, PH21 1EN",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/kingussie (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Highlands/Kingussie (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/kingussie",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "High Street",
+    "Kingussie Road",
+    "Main Street",
+    "Newtonmore Road",
+    "Perth Road",
+    "Ruthven Road",
+    "Market Lane",
+    "Raliabeag Road"
+   ],
+   "note": "3 recorded traces of real tests. Roads used most: High Street 3, Kingussie Road 3, Main Street 3, Newtonmore Road 3, Perth Road 3, Ruthven Road 3, Market Lane 2, Raliabeag Road 2 (of 3). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Highlands/Kingussie",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Ruthven Road",
+    "Spey Street",
+    "Duke Street",
+    "High Street",
+    "Newtonmore Road",
+    "Middle Terrace",
+    "King Street",
+    "Ardvonie Road",
+    "Dunbarry Terrace",
+    "Garraline Terrace",
+    "East Terrace",
+    "Ardbroilach Road"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.079818,
+    "lon": -4.053034
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Newtonmore Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.078905,
+    "lon": -4.056211
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Ruthven Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.078475,
+    "lon": -4.05264
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 3 of 3 traces."
+  },
+  {
+   "name": "Market Lane",
+   "kind": "road",
+   "map": {
+    "lat": 57.07712,
+    "lon": -4.054082
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 3 traces."
+  },
+  {
+   "name": "Market Lane at Ruthven Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.077434,
+    "lon": -4.05174
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Middle Terrace at Gynack Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.08268,
+    "lon": -4.055426
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Middle Terrace is on the older list."
+  },
+  {
+   "name": "High Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 57.080255,
+    "lon": -4.051161
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Dunbarry Road at High Street",
+   "kind": "junction",
+   "map": {
+    "lat": 57.081485,
+    "lon": -4.045723
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Spey Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.078668,
+    "lon": -4.052529
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Duke Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.080727,
+    "lon": -4.047882
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Middle Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.082098,
+    "lon": -4.056442
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.079809,
+    "lon": -4.050831
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ardvonie Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.080378,
+    "lon": -4.05659
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dunbarry Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.084004,
+    "lon": -4.045169
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Garraline Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.082682,
+    "lon": -4.047896
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "East Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.081072,
+    "lon": -4.051388
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ardbroilach Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.080721,
+    "lon": -4.051554
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Dunbarry St",
+  "Arovic Rd",
+  "Gunack St",
+  "Church Terrace",
+  "Glen Rd",
+  "Newtonmore High St",
+  "Kingussie High St",
+  "Station Rd",
+  "Gynask Rd",
+  "Balavil Rd",
+  "Kingussie Road",
+  "Main Street",
+  "Perth Road",
+  "Raliabeag Road"
+ ],
+ "summary": "Roads named by both sources are confirmed; only 3 traces, and an older list. A second route could go out by Ruthven Road or along the A86 to Newtonmore."
+}

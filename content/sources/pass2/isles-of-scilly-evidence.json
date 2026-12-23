@@ -1,0 +1,257 @@
+{
+ "centre": "Isles of Scilly",
+ "status": "ok",
+ "centre_position": {
+  "lat": 49.91437,
+  "lon": -6.31537
+ },
+ "address_checked": "2026-12-23",
+ "address": "Isles of Scilly Driving Test Centre, Town Hall, St Marys, Isles of Scilly, TR21 0LW",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "intensivelessons.co.uk/driving-test-routes/Cornwall/Isles-of-Scilly (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Cornwall/Isles-of-Scilly",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Silver Street",
+    "Hugh Street",
+    "The Bank",
+    "Church Street",
+    "Telegraph Road",
+    "Carn Friars Lane",
+    "Old Town Lane",
+    "Ennor Close",
+    "High Lane",
+    "Town Lane",
+    "Church Road",
+    "Old Town Road"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Church Road at Carn Thomas",
+   "kind": "junction",
+   "map": {
+    "lat": 49.916078,
+    "lon": -6.310846
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on the list meet."
+  },
+  {
+   "name": "Pump Road at Parting Carn Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 49.918486,
+    "lon": -6.300383
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the list goes from Telegraph Road to Carn Friars Lane, and this is the way between them."
+  },
+  {
+   "name": "Parting Carn Lane at Old Town Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 49.917956,
+    "lon": -6.297077
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two roads on the list meet."
+  },
+  {
+   "name": "Church Street at Well Cross",
+   "kind": "junction",
+   "map": {
+    "lat": 49.914767,
+    "lon": -6.312548
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the list goes by Wellcross to Church Street."
+  },
+  {
+   "name": "Silver Street",
+   "kind": "road",
+   "map": {
+    "lat": 49.914469,
+    "lon": -6.316003
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hugh Street",
+   "kind": "road",
+   "map": {
+    "lat": 49.914642,
+    "lon": -6.316281
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "The Bank",
+   "kind": "road",
+   "map": {
+    "lat": 49.915504,
+    "lon": -6.317502
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 49.914683,
+    "lon": -6.312997
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Telegraph Road",
+   "kind": "road",
+   "map": {
+    "lat": 49.917008,
+    "lon": -6.307265
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Carn Friars Lane",
+   "kind": "road",
+   "map": {
+    "lat": 49.92037,
+    "lon": -6.28985
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Old Town Lane",
+   "kind": "road",
+   "map": {
+    "lat": 49.912997,
+    "lon": -6.299644
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ennor Close",
+   "kind": "road",
+   "map": {
+    "lat": 49.913713,
+    "lon": -6.298901
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "High Lane",
+   "kind": "road",
+   "map": {
+    "lat": 49.926358,
+    "lon": -6.296279
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Town Lane",
+   "kind": "road",
+   "map": {
+    "lat": 49.925643,
+    "lon": -6.30001
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 49.915627,
+    "lon": -6.311477
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Old Town Road",
+   "kind": "road",
+   "map": {
+    "lat": 49.911914,
+    "lon": -6.30507
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Porthlod Lane",
+  "Friars Lane"
+ ],
+ "summary": "Roads likely from one older list only: no recorded trace of this centre is published. A second route could go round the north of the island by Telegraph Road, Porthloo Lane, Town Lane and High Lane."
+}

@@ -1,0 +1,198 @@
+{
+ "centre": "Isle of Skye (Portree)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.41987,
+  "lon": -6.21017
+ },
+ "address_checked": "2026-12-23",
+ "address": "Isle of Skye (Portree) Driving Test Centre, Portree GVTS, Industrial Estate, Home Farm Road, Lisigarry Place, Portree, IV51 9BD.",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/isle-of-skye-portree (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/isle-of-skye-portree",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bridge Road",
+    "Dunvegan Road",
+    "Home Farm Road",
+    "Ionad na Liseagaraidh",
+    "Woodpark Road",
+    "Rathad nan Ciobairean",
+    "Blaven Road",
+    "Struan Road"
+   ],
+   "note": "15 recorded traces of real tests. Roads used most: Bridge Road 15, Dunvegan Road 15, Home Farm Road 15, Ionad na Liseagaraidh 15, Woodpark Road 15, Rathad nan Ciobairean 14, Blaven Road 13, Struan Road 13 (of 15). Only the eight roads used most are published; the single-route pages are closed to robots and were not read. The page counts road use over 15 recorded traces and offers two of them."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.413046,
+    "lon": -6.200582
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Dunvegan Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.41801,
+    "lon": -6.210614
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Home Farm Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.417332,
+    "lon": -6.202526
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Ionad na Liseagaraidh",
+   "kind": "road",
+   "map": {
+    "lat": 57.419437,
+    "lon": -6.210155
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Woodpark Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.417094,
+    "lon": -6.209366
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Rathad nan Ciobairean",
+   "kind": "road",
+   "map": {
+    "lat": 57.418126,
+    "lon": -6.20282
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Blaven Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.416431,
+    "lon": -6.196013
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Struan Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.414246,
+    "lon": -6.20914
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Ionad na Liseagaraidh at the A87",
+   "kind": "junction",
+   "map": {
+    "lat": 57.419338,
+    "lon": -6.211484
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Woodpark Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 57.419222,
+    "lon": -6.204328
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Somerled Square at Bridge Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.4127,
+    "lon": -6.195403
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bridge Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 57.412943,
+    "lon": -6.200775
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 roads likely from one source with 15 traces. A second route could go out along Struan Road, on 13 of the 15."
+}

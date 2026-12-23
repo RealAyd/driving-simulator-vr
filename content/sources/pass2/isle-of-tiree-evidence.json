@@ -1,0 +1,36 @@
+{
+ "centre": "Isle of Tiree",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.50003,
+  "lon": -6.80872
+ },
+ "address_checked": "2026-12-23",
+ "address": "Isle of Tiree Driving Test Centre, The Scarinish Hotel, Isle of Tiree, PA77 6UH",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Isle-of-Tiree (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Isle-of-Tiree",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [],
+ "unmatched": [
+  "Crossapoll Rd",
+  "Crossapoll Terrace",
+  "Airfield Rd"
+ ],
+ "summary": "Blocked: the only published source is one older route list, and its roads run to Scarinish and back by single-track roads with no names on the map; the only loop by the test centre is about 0.7 km, too short for seven challenges"
+}

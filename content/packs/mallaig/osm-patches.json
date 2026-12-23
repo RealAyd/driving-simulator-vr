@@ -1,0 +1,58 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 155197617,
+  "k": "name",
+  "v": "Harbour Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Harbour Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 94647718,
+  "k": "name",
+  "v": "Harbour Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Harbour Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1413324096,
+  "k": "name",
+  "v": "Harbour Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Harbour Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1531528432,
+  "k": "name",
+  "v": "Harbour Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Harbour Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 155197617,
+  "k": "driving_practice:splitter",
+  "v": "no:end",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1413324095,
+  "k": "driving_practice:splitter",
+  "v": "no:end",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 8046714,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way goes."
+ }
+]

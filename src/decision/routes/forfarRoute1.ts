@@ -49,7 +49,7 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Forfar: Glamis Road and Castle Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:299.4,z:113.7,headingDeg:143},
   through:pts([[346.1,179],[316.5,348.3],[21.8,620.6],[-84.2,597.1],[-208,443.5],[-82.4,235.5],[-49.9,21.2],[-71.3,-250],[101.6,-376.2],[345.1,-325],[343.7,-171.7],[596.8,-121.6],[779.7,-226],[839.2,-215.4],[723.6,-83.2],[497.5,108.3],[351.7,186.2]]),
-  shifts:[{from:p(-199.9,480.7),to:p(-198.7,465.3),left:-0.5},{from:p(-72.6,-194.3),to:p(-73.4,-219.3),left:.5}],
+  shifts:[{from:p(-199.9,480.7),to:p(-198.7,465.3),left:-0.5},{from:p(-72.6,-194.3),to:p(-73.4,-219.3),left:0.5}],
   actors:[
     {id:'lentlands-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LENTLANDS_RIGHT_CAR)},
     {id:'glamis-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(GLAMIS_RIGHT_CAR)},
@@ -188,7 +188,7 @@ export const FORFAR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-216.9,424.3),
       starts:[{actor:'glamis-right-car',at:p(-216.9,424.3),delay:0}],
       endAt:p(-215.0,304.2),
-      quiet:[{x:-255,z:337,radius:18},{x:-229,z:315,radius:14}],
+      quiet:[{x:-255,z:337,radius:18},{x:-229,z:315,radius:14},{x:-213,z:427,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-247.9,353.9)},frame:{yaw:0,pitch:22},state:'On Lowson Avenue, Glamis Road ahead.'},
         line:{pause:{kind:'stop',at:p(-255.3,337.5)},when:{actor:'glamis-right-car',at:p(-228.7,315.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

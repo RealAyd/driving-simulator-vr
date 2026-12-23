@@ -1,0 +1,150 @@
+{
+ "centre": "Barra",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.95504,
+  "lon": -7.48832
+ },
+ "address_checked": "2026-12-23",
+ "address": "Barra Driving Test Centre, The Pier, Castlebay, Isle of Barra, HS9 5XD",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/barra (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/barra",
+   "published": "routes last updated 23 June 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Rathad Naomh Bhrianan",
+    "The Square",
+    "Baile na Creige",
+    "Rathad na Horgh",
+    "An Gleann",
+    "Cuithir",
+    "Leanish",
+    "Leideag"
+   ],
+   "note": "5 recorded traces of real tests. Roads used most: Rathad Naomh Bhrianan 5, The Square 5, Baile na Creige 4, Rathad na Horgh 4, An Gleann 3, Cuithir 2, Leanish 2, Leideag 2 (of 5). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Rathad Naomh Bhrianan",
+   "kind": "road",
+   "map": {
+    "lat": 56.954564,
+    "lon": -7.499151
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "The Square",
+   "kind": "road",
+   "map": {
+    "lat": 56.95517,
+    "lon": -7.487207
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Rathad na Horgh",
+   "kind": "road",
+   "map": {
+    "lat": 56.954793,
+    "lon": -7.496058
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "An Gleann",
+   "kind": "road",
+   "map": {
+    "lat": 56.956081,
+    "lon": -7.479174
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Leideag",
+   "kind": "road",
+   "map": {
+    "lat": 56.954049,
+    "lon": -7.481169
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 2 of 5 traces."
+  },
+  {
+   "name": "Rathad Naomh Bhrianan at the A888",
+   "kind": "junction",
+   "map": {
+    "lat": 56.956557,
+    "lon": -7.501437
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "The Square at Main Street",
+   "kind": "junction",
+   "map": {
+    "lat": 56.955075,
+    "lon": -7.4861
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Main Street at The Square",
+   "kind": "junction",
+   "map": {
+    "lat": 56.955336,
+    "lon": -7.488834
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Baile na Creige",
+  "Cuithir",
+  "Leanish"
+ ],
+ "summary": "8 roads likely from one source with 5 traces. A second route could go round An Gleann and back along the A888, east of Castlebay."
+}

@@ -47,7 +47,7 @@ export const HAWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Hawick: Burnfoot Road and Wilton Hill: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:329.9,z:-344.5,headingDeg:107},
   through:pts([[470.9,-409.5],[300.2,-255.1],[1.1,-164.4],[-188.7,4.4],[-647.8,217.5],[-827.3,479.8],[-599,518.6],[-189.1,407.8],[111.9,228.7],[280.5,5.3],[667.4,-203.8],[697.9,-513.2],[410.9,-360.8],[335.9,-341]]),
-  shifts:[{from:p(-88.9,-116.3),to:p(-106.8,-98.9),left:.5}],
+  shifts:[{from:p(-88.9,-116.3),to:p(-106.8,-98.9),left:0.5}],
   actors:[
     {id:'burns-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BURNS_RIGHT_CAR)},
     {id:'burnfoot-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BURNFOOT_CROSSING_PEDESTRIAN)},
@@ -303,7 +303,8 @@ export const HAWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-829.7,469.1),
       starts:[{actor:'north-bridge-roundabout-car',at:p(-829.7,469.1),delay:0}],
       endAt:p(-743.0,537.3),
-      quiet:[{x:-779,z:554,radius:20},{x:-802,z:522,radius:14},{x:-832,z:463,radius:22}],
+      quietUntil:p(-251.0,423.9),
+      quiet:[{x:-779,z:554,radius:20},{x:-802,z:522,radius:14},{x:-832,z:463,radius:22},{x:-313,z:440,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(-808.9,515.2)},frame:{yaw:0,pitch:22},state:'On Wilton Hill, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-788.8,534.6)},when:{actor:'north-bridge-roundabout-car',at:p(-793.0,559.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -473,7 +474,7 @@ export const HAWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Right turn across oncoming traffic',
       where:'Burnfoot Road, right into Queen\'s Drive',
-      instruction:'Take the next road on the right, please.',
+      instruction:'Take the second road on the right, please.',
       instructAt:p(547.3,-403.2),
       starts:[{actor:'queens-right-car',at:p(547.3,-403.2),delay:0}],
       endAt:p(420.9,-350.2),

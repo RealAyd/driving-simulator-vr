@@ -47,7 +47,7 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Fort William: An Aird and Belford Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-143.5,z:-122.6,headingDeg:158},
   through:pts([[-60.5,48.3],[149.6,9],[266.2,-166.8],[244.7,-248.3],[448.3,-381.1],[586.8,-240.3],[664.8,-1.1],[450.5,40.2],[200.5,151],[-193.3,108.3],[-172.9,7.6],[-174.1,-47.9]]),
-  shifts:[{from:p(236.4,-29.6),to:p(255.7,-45.5),left:.5}],
+  shifts:[{from:p(236.4,-29.6),to:p(255.7,-45.5),left:0.5}],
   actors:[
     {id:'an-aird-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(AN_AIRD_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -300,7 +300,8 @@ export const FORT_WILLIAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(596.5,-195.6),
       starts:[{actor:'inverness-pedestrian',at:p(596.5,-195.6),delay:0}],
       endAt:p(626.6,-101.9),
-      quiet:[{x:611,z:-135,radius:26}],
+      quietUntil:p(712.4,-53.5),
+      quiet:[{x:611,z:-135,radius:26},{x:718,z:-82,radius:45}],
       place:{
         approach:{pause:{kind:'moving',at:p(599.2,-183.9)},when:{actor:'inverness-pedestrian',at:p(613.0,-136.0)},frame:{yaw:0,pitch:28},
           state:'On Earl of Inverness Road.'},
