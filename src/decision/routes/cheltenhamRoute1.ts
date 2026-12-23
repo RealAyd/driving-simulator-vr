@@ -425,7 +425,7 @@ export const CHELTENHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(184.7,252.7),
       starts:[{actor:'hewlett-pedestrian',at:p(184.7,252.7),delay:0}],
       endAt:p(59.1,324.2),
-      quiet:[{x:96,z:299,radius:26}],
+      quiet:[{x:98,z:299,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(148.1,268.8)},when:{actor:'hewlett-pedestrian',at:p(98.3,301.8)},frame:{yaw:0,pitch:28},
           state:'On Hewlett Road.'},

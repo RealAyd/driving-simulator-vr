@@ -953,7 +953,7 @@
   ]
  },
  "bristol-avonmouth-1": {
-  "share": 0.96,
+  "share": 0.91,
   "known": 5,
   "challenges": [
    "merebank-emerge",
@@ -1817,6 +1817,22 @@
   "challenges": [
    "cranley-pedestrian",
    "peachman-north-pedestrian"
+  ]
+ },
+ "stoke-on-trent-cobridge-1": {
+  "share": 0.91,
+  "known": 2,
+  "challenges": [
+   "waterloo-lights",
+   "elder-right"
+  ]
+ },
+ "cheltenham-1": {
+  "share": 0.51,
+  "known": 2,
+  "challenges": [
+   "pittville-mini",
+   "hewlett-right"
   ]
  }
 }
