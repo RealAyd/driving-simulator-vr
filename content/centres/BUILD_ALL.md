@@ -222,7 +222,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 214 | Hawick | 0 | 0 | 427 | quick pass, 23 December: open on gov.uk; evidence: 26 recorded traces and a published list of older routes; not built yet |
 | 215 | Kelso | 0 | 0 | 381 | built: route 1 (`kelso-1`), all checks pass, 23 December; 55% on named roads, 16 traces |
 | 216 | Stornoway | 0 | 0 | 374 | built: route 1 (`stornoway-1`), all checks pass, 23 December; 56% on named roads, 5 traces |
-| 217 | Forfar | 0 | 0 | 356 | quick pass, 23 December: open on gov.uk; evidence: 26 recorded traces and a published list of older routes; not built yet |
+| 217 | Forfar | 0 | 0 | 356 | built: route 1 (`forfar-1`), all checks pass, 23 December; 73% on named roads, 50% on the roads most used by 26 traces |
 | 218 | Orkney | 0 | 0 | 350 | built: route 1 (`orkney-1`), all checks pass, 23 December; 74% on named roads, 10 traces |
 | 219 | Fort William | 0 | 0 | 308 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |
 | 220 | Arbroath | 0 | 0 | 294 | built: route 1 (`arbroath-1`), all checks pass, 23 December; 63% on named roads, 63% on the roads most used by 15 traces |

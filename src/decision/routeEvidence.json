@@ -1909,5 +1909,16 @@
    "bridge-right",
    "dunvegan-lights"
   ]
+ },
+ "forfar-1": {
+  "share": 0.73,
+  "known": 5,
+  "challenges": [
+   "new-road-lights",
+   "glamis-right",
+   "castle-mini",
+   "high-crossing",
+   "east-port-lights"
+  ]
  }
 }
