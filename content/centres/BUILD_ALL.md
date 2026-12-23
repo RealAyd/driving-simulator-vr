@@ -9,11 +9,11 @@ Each build session takes the next block of rows given to it and marks each row b
 | 1 | East Kilbride | 1 | 2 | 2451 | |
 | 2 | Paisley | 1 | 1 | 5777 | |
 | 3 | Greenock | 1 | 1 | 2036 | |
-| 4 | Dudley | 0 | 1 | 11354 | |
+| 4 | Dudley | 0 | 1 | 11354 | built: route 1 (`dudley-1`), all checks pass, 23 December; in the next release |
 | 5 | Watford | 0 | 1 | 10896 | |
 | 6 | Plymouth | 0 | 1 | 9867 | |
 | 7 | Glasgow (Anniesland) | 0 | 1 | 8560 | |
-| 8 | Reading | 0 | 1 | 6877 | |
+| 8 | Reading | 0 | 1 | 6877 | built: route 1 (`reading-1`), all checks pass, 23 December; in the next release |
 | 9 | Greenham | 0 | 1 | 3566 | |
 | 10 | Aberystwyth (Park Avenue) | 0 | 1 | 1469 | |
 | 11 | Birmingham (Sutton Coldfield) | 0 | 1 | 0 | |
@@ -25,13 +25,13 @@ Each build session takes the next block of rows given to it and marks each row b
 | 17 | Chingford (London) | 0 | 0 | 13235 | |
 | 18 | Horsforth | 0 | 0 | 11935 | |
 | 19 | Bolton (Manchester) | 0 | 0 | 11879 | |
-| 20 | Nottingham (Colwick) | 0 | 0 | 11849 | |
+| 20 | Nottingham (Colwick) | 0 | 0 | 11849 | built: route 1 (`nottingham-colwick-1`), all checks pass, 23 December; in the next release |
 | 21 | Leicester (Cannock Street) | 0 | 0 | 11638 | |
 | 22 | Bristol (Kingswood) | 0 | 0 | 11483 | |
 | 23 | Portsmouth | 0 | 0 | 11305 | |
 | 24 | Burgess Hill | 0 | 0 | 11191 | |
 | 25 | Peterborough | 0 | 0 | 11021 | |
-| 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | |
+| 26 | Norwich (Peachman Way) | 0 | 0 | 11012 | built: route 1 (`norwich-peachman-way-1`), all checks pass, 23 December; in the next release |
 | 27 | Warwick (Wedgenock House) | 0 | 0 | 10900 | |
 | 28 | Bromley (London) | 0 | 0 | 10868 | |
 | 29 | Cheetham Hill (Manchester) | 0 | 0 | 10768 | |
@@ -47,20 +47,20 @@ Each build session takes the next block of rows given to it and marks each row b
 | 39 | Poole | 0 | 0 | 9639 | |
 | 40 | Birmingham (Shirley) | 0 | 0 | 9582 | |
 | 41 | Ashfield | 0 | 0 | 9507 | |
-| 42 | Sheffield (Handsworth) | 0 | 0 | 9283 | |
+| 42 | Sheffield (Handsworth) | 0 | 0 | 9283 | built: route 1 (`sheffield-handsworth-1`), all checks pass, 23 December; in the next release |
 | 43 | Slough (London) | 0 | 0 | 9181 | |
-| 44 | Coventry | 0 | 0 | 9102 | |
+| 44 | Coventry | 0 | 0 | 9102 | built: route 1 (`coventry-1`), all checks pass, 23 December; in the next release |
 | 45 | Sunderland | 0 | 0 | 9084 | |
 | 46 | Southampton (Maybush) | 0 | 0 | 8954 | |
 | 47 | Middlesbrough | 0 | 0 | 8952 | |
 | 48 | Blackburn with Darwen | 0 | 0 | 8885 | |
 | 49 | Exeter | 0 | 0 | 8714 | |
-| 50 | Mill Hill (London) | 0 | 0 | 8688 | |
+| 50 | Mill Hill (London) | 0 | 0 | 8688 | built: route 1 (`mill-hill-london-1`), all checks pass, 23 December; in the next release |
 | 51 | Llantrisant | 0 | 0 | 8554 | |
 | 52 | Lichfield | 0 | 0 | 8490 | |
 | 53 | Birmingham (Kings Heath) | 0 | 0 | 8488 | |
 | 54 | Bury St Edmunds | 0 | 0 | 8452 | |
-| 55 | Wanstead (London) | 0 | 0 | 8370 | |
+| 55 | Wanstead (London) | 0 | 0 | 8370 | built: route 1 (`wanstead-london-1`), all checks pass, 23 December; in the next release |
 | 56 | Wednesbury | 0 | 0 | 8335 | |
 | 57 | Luton | 0 | 0 | 8304 | |
 | 58 | Banbury | 0 | 0 | 8241 | |
@@ -98,9 +98,9 @@ Each build session takes the next block of rows given to it and marks each row b
 | 90 | Cheltenham | 0 | 0 | 6545 | |
 | 91 | Gloucester | 0 | 0 | 6511 | |
 | 92 | Blyth | 0 | 0 | 6493 | |
-| 93 | Southall (London) | 0 | 0 | 6461 | |
+| 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), all checks pass, 23 December; in the next release |
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
-| 95 | Oxford (Cowley) | 0 | 0 | 6449 | |
+| 95 | Oxford (Cowley) | 0 | 0 | 6449 | built: route 1 (`oxford-cowley-1`), all checks pass, 23 December; in the next release |
 | 96 | Sevenoaks | 0 | 0 | 6386 | |
 | 97 | Nelson | 0 | 0 | 6366 | |
 | 98 | Lincoln | 0 | 0 | 6345 | |
@@ -113,13 +113,13 @@ Each build session takes the next block of rows given to it and marks each row b
 | 105 | Camborne | 0 | 0 | 5967 | |
 | 106 | Dundee | 0 | 0 | 5851 | |
 | 107 | Scunthorpe | 0 | 0 | 5837 | |
-| 108 | Rotherham | 0 | 0 | 5817 | |
-| 109 | Weston-super-Mare | 0 | 0 | 5807 | |
+| 108 | Rotherham | 0 | 0 | 5817 | built: route 1 (`rotherham-1`), all checks pass, 23 December; in the next release |
+| 109 | Weston-super-Mare | 0 | 0 | 5807 | built: route 1 (`weston-super-mare-1`), all checks pass, 23 December; in the next release |
 | 110 | Grimsby Coldwater | 0 | 0 | 5754 | |
 | 111 | Yeovil | 0 | 0 | 5754 | |
 | 112 | Hartlepool | 0 | 0 | 5725 | |
-| 113 | Shrewsbury | 0 | 0 | 5712 | |
-| 114 | Widnes | 0 | 0 | 5673 | |
+| 113 | Shrewsbury | 0 | 0 | 5712 | built: route 1 (`shrewsbury-1`), all checks pass, 23 December; in the next release |
+| 114 | Widnes | 0 | 0 | 5673 | built: route 1 (`widnes-1`), all checks pass, 23 December; in the next release |
 | 115 | Telford | 0 | 0 | 5663 | |
 | 116 | Bishopbriggs | 0 | 0 | 5661 | |
 | 117 | Eastbourne | 0 | 0 | 5609 | |
@@ -127,13 +127,13 @@ Each build session takes the next block of rows given to it and marks each row b
 | 119 | Irvine | 0 | 0 | 5306 | |
 | 120 | Chorley | 0 | 0 | 5257 | |
 | 121 | Heckmondwike | 0 | 0 | 5232 | |
-| 122 | Kirkcaldy | 0 | 0 | 5209 | |
-| 123 | Letchworth | 0 | 0 | 5032 | |
-| 124 | Halifax | 0 | 0 | 4959 | |
-| 125 | Basingstoke | 0 | 0 | 4940 | |
-| 126 | Erith (London) | 0 | 0 | 4921 | |
-| 127 | Lowestoft(Mobbs Way) | 0 | 0 | 4921 | |
-| 128 | Macclesfield | 0 | 0 | 4910 | |
+| 122 | Kirkcaldy | 0 | 0 | 5209 | built: route 1 (`kirkcaldy-1`), all checks pass, 23 December; in the next release |
+| 123 | Letchworth | 0 | 0 | 5032 | built: route 1 (`letchworth-1`), all checks pass, 23 December; in the next release |
+| 124 | Halifax | 0 | 0 | 4959 | built: route 1 (`halifax-1`), all checks pass, 23 December; in the next release |
+| 125 | Basingstoke | 0 | 0 | 4940 | built: route 1 (`basingstoke-1`), all checks pass, 23 December; in the next release |
+| 126 | Erith (London) | 0 | 0 | 4921 | built: route 1 (`erith-london-1`), all checks pass, 23 December; in the next release |
+| 127 | Lowestoft(Mobbs Way) | 0 | 0 | 4921 | built: route 1 (`lowestoft-mobbs-way-1`), all checks pass, 23 December; in the next release |
+| 128 | Macclesfield | 0 | 0 | 4910 | built: route 1 (`macclesfield-1`), all checks pass, 23 December; in the next release |
 | 129 | Tunbridge Wells | 0 | 0 | 4887 | |
 | 130 | Basildon | 0 | 0 | 4862 | |
 | 131 | Southend-on-Sea | 0 | 0 | 4797 | |
@@ -141,7 +141,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 133 | Redditch | 0 | 0 | 4660 | |
 | 134 | Abergavenny | 0 | 0 | 4650 | |
 | 135 | Redhill Aerodrome | 0 | 0 | 4619 | |
-| 136 | Grangemouth | 0 | 0 | 4615 | |
+| 136 | Grangemouth | 0 | 0 | 4615 | built: route 1 (`grangemouth-1`), all checks pass, 23 December; in the next release |
 | 137 | Dorchester | 0 | 0 | 4561 | |
 | 138 | Boston | 0 | 0 | 4521 | |
 | 139 | Livingston | 0 | 0 | 4486 | |
@@ -166,14 +166,14 @@ Each build session takes the next block of rows given to it and marks each row b
 | 158 | Hereford | 0 | 0 | 3352 | |
 | 159 | Canterbury | 0 | 0 | 3322 | |
 | 160 | Rhyl | 0 | 0 | 3232 | |
-| 161 | Northwich | 0 | 0 | 3226 | |
-| 162 | Hastings (Ore) | 0 | 0 | 3065 | |
+| 161 | Northwich | 0 | 0 | 3226 | built: route 1 (`northwich-1`), all checks pass, 23 December; in the next release |
+| 162 | Hastings (Ore) | 0 | 0 | 3065 | built: route 1 (`hastings-ore-1`), all checks pass, 23 December; in the next release |
 | 163 | Workington | 0 | 0 | 3015 | |
-| 164 | Inverness (Longman Drive) | 0 | 0 | 2933 | |
+| 164 | Inverness (Longman Drive) | 0 | 0 | 2933 | built: route 1 (`inverness-longman-drive-1`), all checks pass, 23 December; in the next release |
 | 165 | Skipton | 0 | 0 | 2812 | |
-| 166 | Dumfries | 0 | 0 | 2798 | |
-| 167 | Bridlington | 0 | 0 | 2766 | |
-| 168 | Scarborough | 0 | 0 | 2658 | |
+| 166 | Dumfries | 0 | 0 | 2798 | built: route 1 (`dumfries-1`), all checks pass, 23 December; in the next release |
+| 167 | Bridlington | 0 | 0 | 2766 | built: route 1 (`bridlington-1`), all checks pass, 23 December; in the next release |
+| 168 | Scarborough | 0 | 0 | 2658 | built: route 1 (`scarborough-1`), all checks pass, 23 December; in the next release |
 | 169 | Perth (Arran Road) | 0 | 0 | 2606 | |
 | 170 | Trowbridge | 0 | 0 | 2547 | |
 | 171 | Melton Mowbray | 0 | 0 | 2486 | |

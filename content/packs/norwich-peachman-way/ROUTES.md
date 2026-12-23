@@ -48,3 +48,7 @@ button).
 
 - Roundabout lane path: at the Maple Way roundabout (about 375, 668) the car's planned way round puts a wheel on the
   island's pavement (about 361.3, 673.3), in the right-answers drive and both traffic patterns.
+
+## 23 December 2026: listed
+
+Changed: islands our layout rule made up on Maple Way taken out; the line moved .6 m right at the Maple Way first exit. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.

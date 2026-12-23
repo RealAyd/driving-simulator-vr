@@ -52,3 +52,7 @@ the planned way pass). **Unlisted** (no button).
 
 Fixed on the way: the blue car on Parkside was planned into The Rise, towards the car (it is given Parkside's own line
 north); the challenges' road users otherwise came as depicted in the drives that reached them.
+
+## 23 December 2026: listed
+
+Changed: the pull-up moved 24 m up Bunn's Lane, clear of the mini-roundabout, and the two crossings' instructions 22 m on to keep the spacing; islands our layout rule made up on Parkside and Hillside Grove taken out. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.

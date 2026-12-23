@@ -65,3 +65,7 @@ Fixed on the way (in the route): the cyclist starts behind the car (ahead of it,
 car's way and the drive stood for good); it passes the car at the kerb 1.8 m out (1.5 m gave 2.0 m clearance, under 2.2);
 quiet circles on Second Avenue south of the staggered junction (traffic met the car head on there, among the parked
 cars) and at the side road off Stallings Lane at First Avenue's west arm (a car coming out met the car).
+
+## 23 December 2026: listed
+
+Changed: nothing changed on the route; the checker no longer takes the gaps in Dudley Road's central reservation for side roads. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.

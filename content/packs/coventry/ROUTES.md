@@ -54,3 +54,7 @@ planned way pass). **Unlisted** (no button).
 
 Fixed on the way: the cyclist passing the pulled-up car was 1.8 m from it; the car now pulls in 0.7 m and the cyclist
 rides 1.7 m right of the lane's middle.
+
+## 23 December 2026: listed
+
+Changed: two islands our layout rule made up on Bayton Road taken out. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.

@@ -55,3 +55,7 @@ answers now reach the Whitley Wood Lane roundabout, where **the car's own planne
 chevrons** (`roundabout-3-whitley-wood-road-41989160-end-chevrons-0` at scene (249.0, 597.3)). The traffic and Skip ahead
 drives were not re-run after the fixes. **Unlisted** (not in `src/decision/routes/index.ts`, no button) until the
 roundabout's island is fixed (an `osm-patches.json` fix to the island or the planner's way round it).
+
+## 23 December 2026: listed
+
+Changed: the car's line moved .5 m left at the Whitley Wood Lane roundabout; Hartland Road's divide and the end of Northumberland Avenue kept clear of background traffic. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.

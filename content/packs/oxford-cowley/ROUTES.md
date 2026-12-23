@@ -61,3 +61,7 @@ only seven challenges 300 m apart; the pull-up moved from Dene Road (cars parked
 Not fixed (engine limits, recorded): the planner cannot reach the Eastern By-pass Road from Horspath Driftway, nor
 Horspath Road from it, so the loop by Horspath Driftway, the by-pass and Horspath Road (77% on traced roads) could not
 be built; and it cannot turn into James Wolfe Road (above).
+
+## 23 December 2026: listed
+
+Changed: The Slade mini-roundabout kept clear earlier; no stretch is long enough for Skip ahead. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.

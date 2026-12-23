@@ -47,3 +47,7 @@ reaching the car's way) pass.
 ## With the roundabout fix (22 December 2026)
 
 The drive result above is from before the changes to this route and the engine's roundabout lane fix (claude/roundabout-lane-fix, not merged yet). With that fix in a scratch copy: **5 of 6 (traffic pattern 14 fails: the drive does not finish)**, tested on the scene as built (a rebuilt one is the same). The blue car met at Tenter Street now drives 250 m, not 450 m, so Skip ahead no longer lands on it; the car's line moved 0.3 m to the left on Mangham Road, where it passed a car with 0.24 m to spare. **Unlisted** until the fix is merged.
+
+## 23 December 2026: listed
+
+Changed: an island our layout rule made up on Mangham Road taken out; Hope Street's bend and the end of Tenter Street kept clear. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.

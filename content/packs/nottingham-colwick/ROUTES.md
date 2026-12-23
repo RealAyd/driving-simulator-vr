@@ -54,3 +54,7 @@ passes; the four drives fail on one fault). **Unlisted** (no button).
   the lane path through a dual-carriageway right turn is needed.
 
 Fixed on the way: the cyclist set going about 150 m behind the pull-up, and passing 2.2 m out from the car's lane.
+
+## 23 December 2026: listed
+
+Changed: the middle of the Colwick Loop Road crossroads and two slips given their road surface; the lights held at their own stop line; more room for the oncoming car; the Great Northern Way crossroads kept clear. All six checks pass on the app's own parked cars (`claude/new-centres-2`). This replaces every "unlisted" above.
