@@ -22,7 +22,6 @@ export const ROUTE_CENTRE:Readonly<Record<string,string>>={
   huddersfield:'Huddersfield','uxbridge-london':'Uxbridge (London)','aberdeen-south-cove':'Aberdeen South (Cove)','aberdeen-north':'Aberdeen North','atherton-manchester':'Atherton (Manchester)',greenock:'Greenock',
   'east-kilbride':'East Kilbride',
   'bradford-heaton':'Bradford (Heaton)','bradford-thornbury':'Bradford (Thornbury)','greenford-horsenden-lane':'Greenford (Horsenden Lane)','southampton-maybush':'Southampton (Maybush)','borehamwood-london':'Borehamwood (London)','glasgow-anniesland':'Glasgow (Anniesland)','leicester-cannock-street':'Leicester (Cannock Street)','pinner-london':'Pinner (London)',
-  'malton':'Malton',
   'cardigan':'Cardigan',
   'penzance':'Penzance',
   'bala':'Bala',

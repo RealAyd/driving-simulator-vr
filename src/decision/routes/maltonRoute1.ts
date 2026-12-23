@@ -470,9 +470,9 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {
       id:'town-street-old-malton-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (fifth exit)',
+      title:'Roundabout, turn right (fourth exit)',
       where:'Town Street Old Malton at the roundabout, right on to Town Street Old Malton',
-      instruction:'At the roundabout, take the fifth exit, please.',
+      instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(913.1,-835.8),
       starts:[{actor:'town-street-old-malton-roundabout-car',at:p(913.1,-835.8),delay:0}],
       endAt:p(951.2,-910.8),
@@ -491,7 +491,7 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the fifth exit.'}},
+              message:'Signal right on the approach: you are taking the fourth exit.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
