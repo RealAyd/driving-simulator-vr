@@ -1950,12 +1950,10 @@
  },
  "castle-douglas-1": {
   "share": 0.52,
-  "known": 6,
+  "known": 4,
   "challenges": [
    "st-andrew-right",
    "king-right",
-   "king-pull-up",
-   "king-move-off",
    "king-right-3",
    "king-left"
   ]
