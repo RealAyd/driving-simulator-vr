@@ -243,7 +243,7 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Berkeley Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(804.4,162.6),
-      starts:[{actor:'cyclist',at:p(704.8,154.4),delay:0}],
+      starts:[{actor:'cyclist',at:p(734.6,158.1),delay:0}],
       endAt:p(839.4,161.9),
       quietUntil:p(879.4,162.4),
       quiet:[{x:804,z:162,radius:42}],

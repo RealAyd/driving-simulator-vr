@@ -27,6 +27,10 @@ The `*.test.ts.txt` files are tools: copy one to `tests/unit/zz-<name>.test.ts`,
 - **More than .6 m from the kerb:** raise that `shifts` entry's `left`. A shift eases in and out over 14 m each side.
 - **Wheels on the pavement:** `surfpath.test.ts.txt` (IDS=) lists where the planned line leaves the road. A `shifts` entry of .3 to .9 m away from
   the pavement, or a wider surface for that link road, puts it right.
+- **The line cuts a corner across the grass, or slips to the wrong side of an island:** the map often splits a slip or link into short one-way pieces,
+  and the line jumps between them. Join the piece to the road it carries on from in the scene (one centreline, the pieces' ids gone; keep `ends`).
+  `profile.test.ts.txt` (PT="<id>,x,z,radius,step,width" O=<file>) prints the surface across the line: c carriageway, p pavement, x neither, | the car.
+- **A moved pull-up:** move the move-off's `starts` point with it, or the cyclist starts beside the car.
 - **An island or bollard in the way at a junction the map has no island at:** `split.py <scene.json.gz> <end of the road id> none`
   (or `none-at-start`, `none-at-end`). Only for islands our own layout rule added: check the map first.
 - **Traffic in the learner's way, near misses, standing over 47 s:** a `quiet` circle on that spot in the challenge in hand there (it works

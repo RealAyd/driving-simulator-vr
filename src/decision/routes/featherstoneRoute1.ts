@@ -47,7 +47,7 @@ export const FEATHERSTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
   briefing:'Featherstone, Cat and Kittens Lane and Legs Lane: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-161.9,z:-789.6,headingDeg:165},
   through:pts([[-60.0,-400.0],[209.8,265.8],[236.0,520.0],[101.5,504.3],[-150.2,459.6],[-301.0,-77.0],[60.0,-83.6],[34.1,-216.4],[-156.1,-748.5]]),
-  shifts:[{from:p(-61.0,-429.2),to:p(-50.2,-406.6),left:.5},{from:p(-226.5,451.2),to:p(-234.0,442.7),left:-.55}],
+  shifts:[{from:p(-61.0,-429.2),to:p(-50.2,-406.6),left:.5},{from:p(-226.5,451.2),to:p(-234.0,442.7),left:-.95}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},

@@ -129,7 +129,8 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       starts:[{actor:'crossing-pedestrian',at:p(-296.0,79.9),delay:0}],
       lights:p(-248.18,132.49),
       endAt:p(-227.1,152.3),
-      quiet:[{x:-248,z:132,radius:18}],
+      quietUntil:p(-172.3,209.3),
+      quiet:[{x:-248,z:132,radius:18},{x:-201,z:181,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(-275.8,102.1)},lights:'red',frame:{yaw:0,pitch:24},state:'On Kings Hedges Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(-252.0,126.4)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-247.0,131.3)},frame:{yaw:0,pitch:30},
@@ -301,7 +302,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       starts:[],
       lights:p(439.7,136.2),lightsAll:true,
       endAt:p(419.2,93.7),
-      quiet:[{x:440,z:120,radius:22}],
+      quiet:[{x:440,z:120,radius:22},{x:404,z:210,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Milton Road.'},
         line:{pause:{kind:'stop',at:p(437.4,141.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
