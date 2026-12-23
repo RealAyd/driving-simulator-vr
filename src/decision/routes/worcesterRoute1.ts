@@ -41,7 +41,7 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Worcester: Brindley Road and Berkeley Way: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:115,z:-90.1,headingDeg:280},
   through:pts([[70.6,-46.0],[227.0,62.4],[638.4,140.4],[1043.0,165.4],[783.0,-32.4],[325.2,-174.6],[84.5,-146.4],[100.0,-95.9]]),
-  shifts:[{from:p(741.5,159.3),to:p(766.4,161.4),left:.5}],
+  shifts:[{from:p(779.4,162.4),to:p(804.4,162.6),left:.5}],
   actors:[
     {id:'berkeley-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(BERKELEY_CROSSING_PEDESTRIAN)},
     {id:'berkeley-east-pedestrian',name:'pedestrian',colour:'#be123c',speed:1.3,kind:'pedestrian',waits:true,path:pts(BERKELEY_EAST_PEDESTRIAN)},
@@ -186,14 +186,14 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Berkeley Way, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(696.9,153.3),
-      starts:[{actor:'cyclist',at:p(696.9,153.3),delay:0}],
-      endAt:p(766.4,161.4),
+      instructAt:p(734.6,158.1),
+      starts:[{actor:'cyclist',at:p(734.6,158.1),delay:0}],
+      endAt:p(804.4,162.6),
       selfCancel:false,
-      quiet:[{x:766,z:161,radius:36}],
+      quiet:[{x:804,z:162,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(741.5,159.3)},frame:{yaw:-15,pitch:28},state:'On Berkeley Way.'},
-        stopped:{pause:{kind:'stop',at:p(766.4,161.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(779.4,162.4)},frame:{yaw:-15,pitch:28},state:'On Berkeley Way.'},
+        stopped:{pause:{kind:'stop',at:p(804.4,162.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -242,15 +242,15 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Berkeley Way, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(766.4,161.4),
+      instructAt:p(804.4,162.6),
       starts:[{actor:'cyclist',at:p(704.8,154.4),delay:0}],
-      endAt:p(801.4,161.8),
-      quietUntil:p(841.4,161.8),
-      quiet:[{x:766,z:161,radius:42}],
+      endAt:p(839.4,161.9),
+      quietUntil:p(879.4,162.4),
+      quiet:[{x:804,z:162,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(766.4,161.4)},when:{actor:'cyclist',at:p(744.5,159.2)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(804.4,162.6)},when:{actor:'cyclist',at:p(782.1,163.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(766.4,161.4)},when:{actor:'cyclist',at:p(800.9,161.7)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(804.4,162.6)},when:{actor:'cyclist',at:p(838.9,161.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
