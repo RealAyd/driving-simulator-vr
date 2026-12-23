@@ -489,7 +489,7 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'dunbar-roundabout-car',at:p(764.6,-304.9),delay:0}],
       endAt:p(743.9,-373.8),
       quietUntil:p(455.4,-258.9),
-      quiet:[{x:788,z:-389,radius:27},{x:793,z:-344,radius:14},{x:524,z:-325,radius:38}],
+      quiet:[{x:788,z:-389,radius:27},{x:793,z:-344,radius:14},{x:524,z:-308,radius:58}],
       place:{
         approach:{pause:{kind:'moving',at:p(791.9,-334.2)},frame:{yaw:0,pitch:22},state:'On Dunbar Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(786.7,-360.8)},when:{actor:'dunbar-roundabout-car',at:p(802.8,-372.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
