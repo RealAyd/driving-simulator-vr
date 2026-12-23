@@ -1,0 +1,196 @@
+{
+ "slug": "chorley",
+ "camel": "chorley",
+ "n": 1,
+ "id": "chorley-1",
+ "CONST": "CHORLEY_ROUTE_1",
+ "name": "Chorley",
+ "scene": "chorley-route-1",
+ "title": "Chorley: Eaves Lane and Harpers Lane",
+ "doc": "Chorley, Eaves Lane and Harpers Lane: eight challenges on a loop from the test centre on Rossall Road: right on to Eaves Lane, the first exit at the Harpers Lane roundabout, a zebra crossing on Harpers Lane, a signal crossing on Clifford Street, the first exit at the Lyons Lane roundabout, pulling up and moving off on Lyons Lane, and right into Rossall Road across oncoming traffic.",
+ "start": {
+  "x": 4.9,
+  "z": 12.9,
+  "headingDeg": 274
+ },
+ "through": [
+  [
+   -21,
+   -200
+  ],
+  [
+   -4,
+   -390
+  ],
+  [
+   -108,
+   -442
+  ],
+  [
+   -330,
+   -416
+  ],
+  [
+   -560,
+   -399
+  ],
+  [
+   -653,
+   253
+  ],
+  [
+   -561,
+   578
+  ],
+  [
+   -415,
+   738
+  ],
+  [
+   -167,
+   654
+  ],
+  [
+   21.6,
+   405
+  ],
+  [
+   -31,
+   142
+  ],
+  [
+   -15,
+   10.2
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "eaves-right",
+   "I": 2,
+   "at": 43,
+   "from": "Rossall Road",
+   "to": "Eaves Lane",
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "harpers-roundabout",
+   "at": 505,
+   "I": 400,
+   "road": "Eaves Lane",
+   "to": "Harpers Lane",
+   "name": "the Harpers Lane roundabout",
+   "actorFrom": [
+    17,
+    -560,
+    196
+   ],
+   "actorVia": [
+    [
+     -108,
+     -442
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "zebra",
+   "id": "harpers-zebra",
+   "at": 1010,
+   "road": "Harpers Lane",
+   "view": {
+    "yaw": -15,
+    "pitch": 44,
+    "shift": 6
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "clifford-crossing",
+   "at": 1759,
+   "road": "Clifford Street",
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "lyons-roundabout",
+   "at": 2290,
+   "I": 2192,
+   "road": "Shepherds Way",
+   "to": "Lyons Lane",
+   "name": "the Lyons Lane roundabout",
+   "actorFrom": [
+    -501,
+    843,
+    358
+   ],
+   "actorVia": [
+    [
+     -415,
+     738
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "lyons-pull-up",
+   "I": 2548,
+   "stop": 2613,
+   "road": "Lyons Lane"
+  },
+  {
+   "type": "moveoff",
+   "id": "lyons-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "right",
+   "id": "rossall-right",
+   "at": 3439,
+   "I": 3385,
+   "road": "Eaves Lane",
+   "to": "Rossall Road",
+   "quietMore": [
+    [
+     -36,
+     8,
+     32
+    ]
+   ]
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 2301,
+   "toS": 2318,
+   "left": -0.7
+  }
+ ]
+}

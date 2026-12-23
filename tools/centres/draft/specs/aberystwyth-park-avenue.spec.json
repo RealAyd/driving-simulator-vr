@@ -1,0 +1,164 @@
+{
+ "slug": "aberystwyth-park-avenue",
+ "camel": "aberystwythParkAvenue",
+ "n": 1,
+ "id": "aberystwyth-park-avenue-1",
+ "CONST": "ABERYSTWYTH_PARK_AVENUE_ROUTE_1",
+ "name": "Aberystwyth (Park Avenue)",
+ "scene": "aberystwyth-park-avenue-route-1",
+ "title": "Aberystwyth: Boulevard St Brieuc and Northgate Street",
+ "doc": "Aberystwyth, Boulevard St Brieuc and Northgate Street: eight challenges on a loop from the test centre: right on to Boulevard St Brieuc, the second exit at the Parc-y-Llyn roundabout, pulling up and moving off on Heol-y-Bont, left at the Ffordd Sulien mini-roundabout, the Quebec Road zebra crossing, the Northgate Street signal crossing, and right across oncoming traffic back into the test centre.",
+ "start": {
+  "x": -574,
+  "z": 25,
+  "headingDeg": 40
+ },
+ "through": [
+  [
+   -419,
+   37
+  ],
+  [
+   -150,
+   224
+  ],
+  [
+   45,
+   337
+  ],
+  [
+   282,
+   479
+  ],
+  [
+   609,
+   608
+  ],
+  [
+   709,
+   461
+  ],
+  [
+   650,
+   239
+  ],
+  [
+   335,
+   -61
+  ],
+  [
+   83,
+   -157
+  ],
+  [
+   -251,
+   -489
+  ],
+  [
+   -405,
+   -605
+  ],
+  [
+   -560,
+   -635
+  ],
+  [
+   -584,
+   -592
+  ],
+  [
+   -585,
+   -509
+  ],
+  [
+   -700,
+   -435
+  ],
+  [
+   -738,
+   -288
+  ],
+  [
+   -658,
+   -192
+  ],
+  [
+   -558,
+   7
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "boulevard-right",
+   "I": 12,
+   "at": 76,
+   "from": "the test centre's road",
+   "to": "Boulevard St Brieuc",
+   "leaving": true
+  },
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "parc-y-llyn-roundabout",
+   "at": 905,
+   "I": 815,
+   "road": "Boulevard St Brieuc",
+   "to": "Parc-y-Llyn",
+   "name": "the Parc-y-Llyn roundabout",
+   "actorFrom": [
+    282,
+    479,
+    315
+   ],
+   "actorVia": [
+    [
+     211,
+     365
+    ]
+   ]
+  },
+  {
+   "type": "pullup",
+   "id": "heol-y-bont-pull-up",
+   "I": 1375,
+   "stop": 1445,
+   "road": "Heol-y-Bont"
+  },
+  {
+   "type": "moveoff",
+   "id": "heol-y-bont-move-off"
+  },
+  {
+   "type": "mini",
+   "dir": "left",
+   "id": "ffordd-sulien-mini",
+   "at": 1836,
+   "I": 1755,
+   "road": "Heol-y-Bont",
+   "to": "Ffordd Sulien",
+   "name": "the Ffordd Sulien mini-roundabout"
+  },
+  {
+   "type": "zebra",
+   "id": "quebec-zebra",
+   "at": 2379,
+   "road": "Quebec Road"
+  },
+  {
+   "type": "crossing",
+   "id": "northgate-crossing",
+   "at": 3553,
+   "road": "Northgate Street"
+  },
+  {
+   "type": "right",
+   "id": "centre-right",
+   "at": 4403,
+   "I": 4315,
+   "road": "Park Avenue",
+   "to": "the test centre's road"
+  }
+ ]
+}

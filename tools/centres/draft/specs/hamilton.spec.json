@@ -1,0 +1,204 @@
+{
+ "slug": "hamilton",
+ "camel": "hamilton",
+ "n": 1,
+ "id": "hamilton-1",
+ "CONST": "HAMILTON_ROUTE_1",
+ "name": "Hamilton",
+ "scene": "hamilton-route-1",
+ "title": "Hamilton: Union Street and Wellhall Road",
+ "doc": "Hamilton, Union Street and Wellhall Road: eight challenges on a loop from the test centre on Selkirk Street: the second exit at the Tuphall Road mini-roundabout, right out of Kemp Street, someone stepping out on Union Street, left at the Wellhall Road lights, left at the Chantinghall Road mini-roundabout, pulling up and moving off on Chantinghall Road, and right at the Bent Road lights.",
+ "start": {
+  "x": 369.5,
+  "z": 375.5,
+  "headingDeg": 290
+ },
+ "through": [
+  [
+   405,
+   233
+  ],
+  [
+   428,
+   115
+  ],
+  [
+   300,
+   61
+  ],
+  [
+   150,
+   -70
+  ],
+  [
+   -45,
+   -292
+  ],
+  [
+   -340,
+   -480
+  ],
+  [
+   -600,
+   -385
+  ],
+  [
+   -748,
+   -50
+  ],
+  [
+   -650,
+   250
+  ],
+  [
+   -330,
+   130
+  ],
+  [
+   -100,
+   175
+  ],
+  [
+   158,
+   400
+  ],
+  [
+   281,
+   394
+  ],
+  [
+   360,
+   370
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "mini",
+   "id": "graham-mini",
+   "at": 286,
+   "I": 195,
+   "road": "Tuphall Road",
+   "to": "Graham Street",
+   "name": "the Quarry Street mini-roundabout",
+   "instruction": "At the mini-roundabout, take the second exit, please.",
+   "title": "Mini-roundabout, second exit",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "auchincampbell-right",
+   "I": 600,
+   "at": 734,
+   "from": "Kemp Street",
+   "to": "Auchincampbell Road",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "ped",
+   "id": "union-pedestrian",
+   "at": 1022,
+   "I": 960,
+   "road": "Union Street",
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "wellhall-lights",
+   "at": 1599,
+   "I": 1530,
+   "road": "Union Street",
+   "to": "Wellhall Road",
+   "all": true,
+   "quietR": 36,
+   "end": 1662
+  },
+  {
+   "type": "mini",
+   "dir": "left",
+   "id": "chantinghall-mini",
+   "at": 2134,
+   "I": 1900,
+   "road": "Wellhall Road",
+   "to": "Chantinghall Road",
+   "name": "the Chantinghall Road mini-roundabout",
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   },
+   "quietUntilS": 2340,
+   "quietMore": [
+    [
+     -748,
+     -138,
+     20
+    ],
+    [
+     -750,
+     -98,
+     22
+    ],
+    [
+     -748,
+     -55,
+     22
+    ]
+   ]
+  },
+  {
+   "type": "pullup",
+   "id": "chantinghall-pull-up",
+   "I": 2386,
+   "stop": 2455,
+   "road": "Chantinghall Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "chantinghall-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "glebe-lights",
+   "at": 3452,
+   "I": 3250,
+   "road": "Bent Road",
+   "to": "Glebe Street",
+   "all": true,
+   "end": 3545,
+   "quietMore": [
+    [
+     0,
+     232,
+     24
+    ]
+   ],
+   "quietR": 8
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 404,
+   "toS": 434,
+   "left": -0.8
+  }
+ ]
+}

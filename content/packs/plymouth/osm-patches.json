@@ -1,0 +1,9 @@
+[
+ {"op": "set-tag", "type": "way", "id": 182593305, "k": "name", "v": "Driving Test Centre", "why": "The test centre's way in off Ernesettle Lane has no name on the map; named so the planner can turn into it."},
+ {"op": "set-tag", "type": "way", "id": 24854639, "k": "name", "v": "B3413", "why": "A short link between the two A38 roundabouts at St Budeaux with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 24854640, "k": "name", "v": "B3413", "why": "A short link between the two A38 roundabouts at St Budeaux with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 24854641, "k": "name", "v": "B3413", "why": "A short link between the two A38 roundabouts at St Budeaux with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 24854642, "k": "name", "v": "B3413", "why": "A short link between the two A38 roundabouts at St Budeaux with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 47983348, "k": "name", "v": "B3413", "why": "A short link between the two A38 roundabouts at St Budeaux with no name on the map: named by its road number, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 142264902, "k": "name", "v": "B3413", "why": "A short link between the two A38 roundabouts at St Budeaux with no name on the map: named by its road number, so the planner may turn on to it."}
+]

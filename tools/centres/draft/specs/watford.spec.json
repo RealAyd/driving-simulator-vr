@@ -1,0 +1,184 @@
+{
+ "slug": "watford",
+ "camel": "watford",
+ "n": 1,
+ "id": "watford-1",
+ "CONST": "WATFORD_ROUTE_1",
+ "name": "Watford",
+ "scene": "watford-route-1",
+ "title": "Watford: Hartspring Lane and Aldenham Road",
+ "doc": "Watford, Hartspring Lane and Aldenham Road: eight challenges on a loop from the test centre: right on to Park Avenue, the first exit at the Park Avenue roundabout, right at the Aldenham Road lights, pulling up and moving off, someone stepping out on Aldenham Road, ahead at the Hartspring Lane lights, and the first exit at Hartspring Roundabout.",
+ "start": {
+  "x": 330,
+  "z": -684,
+  "headingDeg": 135
+ },
+ "through": [
+  [
+   313,
+   -523
+  ],
+  [
+   103,
+   -532
+  ],
+  [
+   -46,
+   -449
+  ],
+  [
+   -35,
+   -282
+  ],
+  [
+   166,
+   -158
+  ],
+  [
+   248,
+   36
+  ],
+  [
+   26,
+   378
+  ],
+  [
+   -134,
+   550
+  ],
+  [
+   -317,
+   691
+  ],
+  [
+   -317,
+   691
+  ],
+  [
+   -80,
+   504
+  ],
+  [
+   162,
+   157
+  ],
+  [
+   395,
+   -232
+  ],
+  [
+   405,
+   -385
+  ],
+  [
+   448,
+   -606
+  ],
+  [
+   340,
+   -720
+  ],
+  [
+   285,
+   -733
+  ],
+  [
+   320,
+   -694
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "park-right",
+   "I": 110,
+   "at": 199,
+   "from": "Otterspool Way",
+   "to": "Park Avenue",
+   "leaving": true
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "park-roundabout",
+   "at": 729,
+   "I": 635,
+   "road": "Park Avenue",
+   "to": "Bushey Mill Lane",
+   "name": "the Park Avenue roundabout",
+   "actorFrom": [
+    -178,
+    -561,
+    155
+   ],
+   "actorVia": [
+    [
+     -35,
+     -282
+    ]
+   ]
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "aldenham-lights",
+   "at": 1305,
+   "I": 1225,
+   "road": "Bushey Mill Lane",
+   "to": "Aldenham Road",
+   "all": true,
+   "end": 1385
+  },
+  {
+   "type": "pullup",
+   "id": "aldenham-pull-up",
+   "I": 1690,
+   "stop": 1760,
+   "road": "Aldenham Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "aldenham-move-off"
+  },
+  {
+   "type": "ped",
+   "id": "aldenham-pedestrian",
+   "at": 3100,
+   "road": "Aldenham Road"
+  },
+  {
+   "type": "lights",
+   "id": "hartspring-lights",
+   "at": 3668,
+   "I": 3570,
+   "road": "Aldenham Road",
+   "to": "Hartspring Lane",
+   "all": true,
+   "end": 3725
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "hartspring-roundabout",
+   "at": 4199,
+   "I": 4115,
+   "road": "Hartspring Lane",
+   "to": "Otterspool Way",
+   "name": "Hartspring Roundabout",
+   "actorFrom": [
+    600,
+    -457,
+    315
+   ],
+   "actorVia": [
+    [
+     311,
+     -747
+    ]
+   ]
+  }
+ ]
+}
