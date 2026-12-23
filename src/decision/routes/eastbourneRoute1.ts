@@ -420,7 +420,7 @@ export const EASTBOURNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Seaside at the Seaside Roundabout, right on to Lottbridge Drove',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(-62.5,-552.0),
-      starts:[{actor:'seaside-roundabout-car',at:p(-62.5,-552.0),delay:4}],
+      starts:[{actor:'seaside-roundabout-car',at:p(-62.5,-552.0),delay:8}],
       endAt:p(31.4,-612.3),
       quiet:[{x:-8,z:-633,radius:24},{x:-32,z:-599,radius:14}],
       place:{
