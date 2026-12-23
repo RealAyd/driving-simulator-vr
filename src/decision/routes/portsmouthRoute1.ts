@@ -405,7 +405,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'northern-crossing-pedestrian',at:p(733.9,304.6),delay:0}],
       lights:p(718.4,351.7),
       endAt:p(710.7,380.6),
-      quiet:[{x:718,z:352,radius:18}],
+      quiet:[{x:718,z:352,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(732.3,311.4)},lights:'red',frame:{yaw:0,pitch:24},state:'On Northern Road, the crossing ahead.'},
         line:{pause:{kind:'stop',at:p(723.0,343.6)},lights:'red',when:{actor:'northern-crossing-pedestrian',at:p(717.8,351.4)},frame:{yaw:0,pitch:30},
@@ -470,7 +470,7 @@ export const PORTSMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-508.4,-383.9),lightsAll:true,
       endAt:p(-539.8,-379.5),
-      quiet:[{x:-508,z:-384,radius:24}],
+      quiet:[{x:-508,z:-384,radius:24},{x:-478,z:-363,radius:18}],
       place:{
         approach:{pause:{kind:'moving',at:p(-482.6,-341.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Western Road.'},
         line:{pause:{kind:'stop',at:p(-500.5,-351.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},

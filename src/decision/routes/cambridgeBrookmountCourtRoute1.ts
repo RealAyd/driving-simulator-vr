@@ -302,7 +302,7 @@ export const CAMBRIDGE_BROOKMOUNT_COURT_ROUTE_1:DecisionRoute=withTurnButtons(wi
       starts:[],
       lights:p(439.7,136.2),lightsAll:true,
       endAt:p(419.2,93.7),
-      quiet:[{x:440,z:120,radius:22},{x:404,z:210,radius:26}],
+      quiet:[{x:436,z:112,radius:36},{x:404,z:210,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(423.3,172.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Milton Road.'},
         line:{pause:{kind:'stop',at:p(437.4,141.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},

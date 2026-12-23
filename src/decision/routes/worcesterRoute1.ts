@@ -440,7 +440,7 @@ export const WORCESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(123.0,-212.3),
       starts:[{actor:'brindley-pedestrian',at:p(123.0,-212.3),delay:0}],
       endAt:p(78.7,-120.1),
-      quiet:[{x:89,z:-159,radius:26}],
+      quiet:[{x:89,z:-159,radius:26},{x:151,z:-227,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(111.4,-210.1)},when:{actor:'brindley-pedestrian',at:p(90.0,-158.3)},frame:{yaw:0,pitch:28},
           state:'On Brindley Road.'},

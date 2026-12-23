@@ -171,7 +171,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(-391.3,-266.7),
       starts:[{actor:'south-bank-pedestrian',at:p(-391.3,-266.7),delay:0}],
       endAt:p(-512.7,-237.3),
-      quiet:[{x:-469,z:-248,radius:26}],
+      quiet:[{x:-469,z:-248,radius:26},{x:-424,z:-258,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(-410.6,-261.5)},when:{actor:'south-bank-pedestrian',at:p(-468.4,-245.4)},frame:{yaw:0,pitch:28},
           state:'On South Bank Road.'},

@@ -229,8 +229,8 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(63.9,317.8),
       starts:[{actor:'cyclist',at:p(128.8,343.9),delay:0}],
       endAt:p(31.9,303.7),
-      quietUntil:p(-4.8,287.9),
-      quiet:[{x:64,z:318,radius:42}],
+      quietUntil:p(-239.0,34.0),
+      quiet:[{x:64,z:318,radius:42},{x:-250,z:14,radius:34},{x:-276,z:-35,radius:34},{x:-300,z:-86,radius:34},{x:-321,z:-150,radius:26}],
       place:{
         check:{pause:{kind:'stop',at:p(63.9,317.8)},when:{actor:'cyclist',at:p(84.5,325.4)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -280,7 +280,7 @@ export const BURGESS_HILL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-300.2,-83.4),
       starts:[{actor:'jane-murray-pedestrian',at:p(-300.2,-83.4),delay:0}],
       endAt:p(-328.3,-189.5),
-      quiet:[{x:-321,z:-150,radius:26}],
+      quiet:[{x:-321,z:-150,radius:26},{x:-327,z:-194,radius:26},{x:-250,z:14,radius:34},{x:-276,z:-35,radius:34},{x:-300,z:-86,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(-304.2,-94.6)},when:{actor:'jane-murray-pedestrian',at:p(-322.2,-149.9)},frame:{yaw:0,pitch:28},
           state:'On Jane Murray Way.'},
