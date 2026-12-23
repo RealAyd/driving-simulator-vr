@@ -1,0 +1,596 @@
+{
+ "centre": "Thurso",
+ "status": "ok",
+ "centre_position": {
+  "lat": 58.59228,
+  "lon": -3.53656
+ },
+ "address_checked": "2026-12-23",
+ "address": "Thurso Driving Test Centre, Naver House, Naver Road, Naver Business Park, Thurso, KW14 7QA",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/thurso (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Caithness/Thurso (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/thurso",
+   "published": "routes last updated 22 February 2025",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Castlegreen Road",
+    "Dale Road",
+    "Pennyland Drive",
+    "Smith Terrace",
+    "Olrig Street",
+    "Ormlie Road",
+    "Naver Road",
+    "Sir George's Street"
+   ],
+   "note": "7 recorded traces of real tests. Roads used most: Castlegreen Road 7, Dale Road 7, Pennyland Drive 7, Smith Terrace 7, Olrig Street 6, Ormlie Road 6, Naver Road 5, Sir George's Street 5 (of 7). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Caithness/Thurso",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Dale Road",
+    "Pennyland Drive",
+    "Castlegreen Road",
+    "Olrig Street",
+    "Mansons Lane",
+    "Thurso Bridge",
+    "Castletown Road",
+    "Harald Drive",
+    "Dunnet Road",
+    "Sir John's Square",
+    "Princes Street",
+    "Granville Street",
+    "Thorfinn Terrace",
+    "Ormlie Road",
+    "Provost Cormack Drive",
+    "Donald Grant Road",
+    "Traill Street",
+    "Park Avenue",
+    "Tower Hill Road",
+    "West Church Street",
+    "Naver Place",
+    "Stroma Road",
+    "Riverside Road",
+    "Pennyland Terrace",
+    "Sweyn Road",
+    "Royal Terrace",
+    "Oldfield Terrace",
+    "Calder Drive",
+    "Heathfield Road",
+    "George Street",
+    "Millbank Road"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Castlegreen Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.593737,
+    "lon": -3.533689
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Dale Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.591985,
+    "lon": -3.535962
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Pennyland Drive",
+   "kind": "road",
+   "map": {
+    "lat": 58.593971,
+    "lon": -3.535164
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Smith Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.598402,
+    "lon": -3.536961
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 7 traces."
+  },
+  {
+   "name": "Olrig Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.59702,
+    "lon": -3.527163
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 7 traces."
+  },
+  {
+   "name": "Ormlie Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.589813,
+    "lon": -3.529614
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 7 traces."
+  },
+  {
+   "name": "Naver Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.592526,
+    "lon": -3.537645
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Sir George's Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.593332,
+    "lon": -3.521633
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 7 traces."
+  },
+  {
+   "name": "Pennyland Drive at Castlegreen Road",
+   "kind": "junction",
+   "map": {
+    "lat": 58.59396,
+    "lon": -3.533699
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Castlegreen Road at Smith Terrace",
+   "kind": "junction",
+   "map": {
+    "lat": 58.598065,
+    "lon": -3.532768
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Traill Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 58.593627,
+    "lon": -3.521804
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the lights where Olrig Street's traffic turns on to Sir George's Street, both traced."
+  },
+  {
+   "name": "Princes Street at Castlegreen Road",
+   "kind": "junction",
+   "map": {
+    "lat": 58.590492,
+    "lon": -3.528131
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Mansons Lane",
+   "kind": "road",
+   "map": {
+    "lat": 58.593697,
+    "lon": -3.519783
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Thurso Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 58.592705,
+    "lon": -3.52009
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Castletown Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.591645,
+    "lon": -3.517098
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Harald Drive",
+   "kind": "road",
+   "map": {
+    "lat": 58.595483,
+    "lon": -3.507168
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dunnet Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.594031,
+    "lon": -3.508987
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sir John's Square",
+   "kind": "road",
+   "map": {
+    "lat": 58.593697,
+    "lon": -3.522956
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Princes Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.591206,
+    "lon": -3.526571
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Granville Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.595818,
+    "lon": -3.52835
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Thorfinn Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.596235,
+    "lon": -3.533346
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Provost Cormack Drive",
+   "kind": "road",
+   "map": {
+    "lat": 58.588113,
+    "lon": -3.537993
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Donald Grant Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.583778,
+    "lon": -3.53386
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Traill Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.593675,
+    "lon": -3.521734
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Park Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 58.592962,
+    "lon": -3.508938
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Tower Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.59415,
+    "lon": -3.506313
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "West Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.595487,
+    "lon": -3.527545
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Naver Place",
+   "kind": "road",
+   "map": {
+    "lat": 58.592633,
+    "lon": -3.538667
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Stroma Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.595036,
+    "lon": -3.507468
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Riverside Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.593142,
+    "lon": -3.519847
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Pennyland Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.59675,
+    "lon": -3.531367
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sweyn Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.592854,
+    "lon": -3.531089
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Royal Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.589435,
+    "lon": -3.512148
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Oldfield Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.59128,
+    "lon": -3.512974
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Calder Drive",
+   "kind": "road",
+   "map": {
+    "lat": 58.590953,
+    "lon": -3.533308
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Heathfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.58945,
+    "lon": -3.53252
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "George Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.595425,
+    "lon": -3.526471
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Millbank Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.589488,
+    "lon": -3.521073
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Trail St",
+  "River St",
+  "Towerhill Rd",
+  "Sibmister Rd",
+  "Mt Pleasant Rd",
+  "Thornfinn Terrace",
+  "Provost Cromack Drive",
+  "Janets Town Rd",
+  "Springbank Terrace"
+ ],
+ "summary": "Roads named by both sources are confirmed; 7 traces and an older list. A second route could cross the river by Sir George's Street, or go out along Ormlie Road."
+}

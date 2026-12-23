@@ -1,0 +1,41 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 23546415,
+  "k": "name",
+  "v": "Camanachd Crescent",
+  "why": "A short unnamed link: the route planner will not route through an unnamed way under 40 m, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 23546414,
+  "k": "name",
+  "v": "Camanachd Crescent",
+  "why": "A short unnamed link: the route planner will not route through an unnamed way under 40 m, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 23546413,
+  "k": "name",
+  "v": "Abrach Road",
+  "why": "A short unnamed link: the route planner will not route through an unnamed way under 40 m, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 320722095,
+  "k": "lanes",
+  "v": "2",
+  "why": "Carmichael Way's way off the An Aird roundabout, drawn as one two-way arm (see the other half)."
+ },
+ {
+  "op": "drop-tag",
+  "type": "way",
+  "id": 91339247,
+  "k": "highway",
+  "why": "Carmichael Way's way on to the An Aird roundabout. Its two halves are mapped oneway=-1, which the scene builder does not read, so cars used either one both ways; the other half is kept as one two-way arm."
+ }
+]

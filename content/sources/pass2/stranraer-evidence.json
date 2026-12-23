@@ -1,0 +1,611 @@
+{
+ "centre": "Stranraer",
+ "status": "ok",
+ "centre_position": {
+  "lat": 54.90501,
+  "lon": -5.02137
+ },
+ "address_checked": "2026-12-23",
+ "address": "Stranraer Driving Test Centre, Northwest Castle Hotel, Wigtownshire, Stranraer, DG9 8EH",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/stranraer (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Dumfries/Stranraer (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/stranraer",
+   "published": "routes last updated 29 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Harbour Street",
+    "North Strand Street",
+    "Cairnryan Road",
+    "London Road",
+    "Port Rodie",
+    "Market Street",
+    "Stoneykirk Road",
+    "Agnew Crescent"
+   ],
+   "note": "10 recorded traces of real tests. Roads used most: Harbour Street 10, North Strand Street 10, Cairnryan Road 9, London Road 9, Port Rodie 9, Market Street 8, Stoneykirk Road 7, Agnew Crescent 6 (of 10). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Dumfries/Stranraer",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "London Road",
+    "School Road",
+    "Cairnryan Road",
+    "Stair Drive",
+    "Market Street",
+    "Leswalt High Road",
+    "Church Street",
+    "George Street",
+    "Dalrymple Street",
+    "Stoneykirk Road",
+    "Commerce Road",
+    "Ochtrelure Way",
+    "Edinburgh Road",
+    "Culhorn Road",
+    "Harbour Street",
+    "Park Lane",
+    "Lewis Street",
+    "Academy Street",
+    "St John Street",
+    "Ashwood Drive",
+    "Glebe Street",
+    "High Street",
+    "King Street",
+    "Queen Street",
+    "Port Rodie",
+    "Bayview Road",
+    "Station Street",
+    "Belmont Road",
+    "Sun Street",
+    "Seabank Road",
+    "Leswalt Road",
+    "Royal Avenue"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Harbour Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.905484,
+    "lon": -5.023737
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "North Strand Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.904829,
+    "lon": -5.026207
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Cairnryan Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.905184,
+    "lon": -5.018733
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.903429,
+    "lon": -5.020799
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Port Rodie",
+   "kind": "road",
+   "map": {
+    "lat": 54.905634,
+    "lon": -5.021839
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Market Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.905888,
+    "lon": -5.027387
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Stoneykirk Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.89756,
+    "lon": -5.02318
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Agnew Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 54.905784,
+    "lon": -5.030761
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "Cairnryan Road at Ladies Walk",
+   "kind": "junction",
+   "map": {
+    "lat": 54.907045,
+    "lon": -5.01111
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Ladies Walk at London Road",
+   "kind": "junction",
+   "map": {
+    "lat": 54.903721,
+    "lon": -5.010735
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "London Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.90338,
+    "lon": -5.020703
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Stoneykirk Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 54.897703,
+    "lon": -5.02314
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Harbour Street crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 54.905464,
+    "lon": -5.026109
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a signal crossing on a traced road."
+  },
+  {
+   "name": "School Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.905511,
+    "lon": -4.999573
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Stair Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.904874,
+    "lon": -5.018032
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Leswalt High Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.905955,
+    "lon": -5.036792
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.903902,
+    "lon": -5.027759
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "George Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.904605,
+    "lon": -5.026353
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dalrymple Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.902797,
+    "lon": -5.023146
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Commerce Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.895706,
+    "lon": -5.015877
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ochtrelure Way",
+   "kind": "road",
+   "map": {
+    "lat": 54.897935,
+    "lon": -5.036518
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Edinburgh Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.900799,
+    "lon": -5.022286
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Culhorn Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.90762,
+    "lon": -5.001037
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Park Lane",
+   "kind": "road",
+   "map": {
+    "lat": 54.906694,
+    "lon": -5.035988
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lewis Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.902239,
+    "lon": -5.02654
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Academy Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.900786,
+    "lon": -5.023222
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "St John Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.904126,
+    "lon": -5.023578
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ashwood Drive",
+   "kind": "road",
+   "map": {
+    "lat": 54.901999,
+    "lon": -5.026431
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Glebe Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.90382,
+    "lon": -5.033097
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.904731,
+    "lon": -5.031172
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.90526,
+    "lon": -5.030284
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.904637,
+    "lon": -5.0284
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Bayview Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.906838,
+    "lon": -5.009055
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Station Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.903434,
+    "lon": -5.017449
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Belmont Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.898053,
+    "lon": -5.030449
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sun Street",
+   "kind": "road",
+   "map": {
+    "lat": 54.90359,
+    "lon": -5.028583
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Seabank Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.908735,
+    "lon": -5.040089
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Leswalt Road",
+   "kind": "road",
+   "map": {
+    "lat": 54.912485,
+    "lon": -5.045619
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Royal Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 54.904869,
+    "lon": -5.019931
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "McMaster Rd",
+  "Inner Messan Rd",
+  "Royal Terrace",
+  "Harbour Rd",
+  "St Johns St",
+  "Country Rd",
+  "Station Rd",
+  "Black Parks Rd",
+  "Salrymple St"
+ ],
+ "summary": "Roads named by both sources are confirmed; 10 traces and an older list. A second route could use Stoneykirk Road, Commerce Road, Agnew Crescent and Leswalt High Road."
+}

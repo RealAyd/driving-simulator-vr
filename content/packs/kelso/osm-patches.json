@@ -1,0 +1,96 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 32565928,
+  "k": "name",
+  "v": "Shedden Park Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Shedden Park Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 33900518,
+  "k": "name",
+  "v": "Bullet Loan",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Bullet Loan)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 155907196,
+  "k": "name",
+  "v": "Bullet Loan",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Bullet Loan)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 155907198,
+  "k": "name",
+  "v": "Coldstream Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Coldstream Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 155907202,
+  "k": "name",
+  "v": "Shedden Park Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Shedden Park Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 155907209,
+  "k": "name",
+  "v": "Coldstream Road",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Coldstream Road)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 245458117,
+  "k": "name",
+  "v": "Pinnaclehill Rounabout",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Pinnaclehill Rounabout)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 245458120,
+  "k": "name",
+  "v": "Pinnaclehill Rounabout",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Pinnaclehill Rounabout)."
+ },
+ {
+  "op": "drop-tag",
+  "type": "way",
+  "id": 71324282,
+  "k": "highway",
+  "why": "Coalmarket's last 9 m, between the middle of the Rose Lane mini-roundabout and Shedden Park Road: it lies wholly inside the junction, and the planner drove it out and back. Without it Shedden Park Road meets the junction itself."
+ },
+ {
+  "op": "move-node",
+  "id": 366281998,
+  "lat": 55.5989892,
+  "lon": -2.4298335,
+  "why": "Shedden Park Road's end brought 5 m on to the Rose Lane mini-roundabout, in place of the 9 m of Coalmarket taken out."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 32565835,
+  "k": "name",
+  "v": "A6089",
+  "why": "A short unnamed link: the route planner will not route through an unnamed way under 40 m, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 155907199,
+  "k": "name",
+  "v": "A6089",
+  "why": "A short unnamed link: the route planner will not route through an unnamed way under 40 m, so it takes its road number."
+ }
+]

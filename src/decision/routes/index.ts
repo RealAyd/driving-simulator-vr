@@ -219,6 +219,25 @@ import {LUTON_ROUTE_1} from './lutonRoute1';
 import {BANBURY_ROUTE_1} from './banburyRoute1';
 import {BURY_MANCHESTER_ROUTE_1} from './buryManchesterRoute1';
 import {LERWICK_ROUTE_1} from './lerwickRoute1';
+import {HAWICK_ROUTE_1} from './hawickRoute1';
+import {KELSO_ROUTE_1} from './kelsoRoute1';
+import {STORNOWAY_ROUTE_1} from './stornowayRoute1';
+import {FORFAR_ROUTE_1} from './forfarRoute1';
+import {ORKNEY_ROUTE_1} from './orkneyRoute1';
+import {FORT_WILLIAM_ROUTE_1} from './fortWilliamRoute1';
+import {ARBROATH_ROUTE_1} from './arbroathRoute1';
+import {OBAN_ROUTE_1} from './obanRoute1';
+import {BUCKIE_ROUTE_1} from './buckieRoute1';
+import {BANFF_ROUTE_1} from './banffRoute1';
+import {GIRVAN_ROUTE_1} from './girvanRoute1';
+import {WICK_ROUTE_1} from './wickRoute1';
+import {HUNTLY_ROUTE_1} from './huntlyRoute1';
+import {STRANRAER_ROUTE_1} from './stranraerRoute1';
+import {NEWTON_STEWART_ROUTE_1} from './newtonStewartRoute1';
+import {DUNOON_ROUTE_1} from './dunoonRoute1';
+import {GRANTOWN_ON_SPEY_ROUTE_1} from './grantownOnSpeyRoute1';
+import {THURSO_ROUTE_1} from './thursoRoute1';
+import {BALLATER_ROUTE_1} from './ballaterRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -289,6 +308,25 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   ABERDEEN_NORTH_ROUTE_1,
   ATHERTON_ROUTE_1,ATHERTON_ROUTE_2,
   GREENOCK_ROUTE_1,EAST_KILBRIDE_ROUTE_1,
-  LERWICK_ROUTE_1];
+  LERWICK_ROUTE_1,
+  HAWICK_ROUTE_1,
+  KELSO_ROUTE_1,
+  STORNOWAY_ROUTE_1,
+  FORFAR_ROUTE_1,
+  ORKNEY_ROUTE_1,
+  FORT_WILLIAM_ROUTE_1,
+  ARBROATH_ROUTE_1,
+  OBAN_ROUTE_1,
+  BUCKIE_ROUTE_1,
+  BANFF_ROUTE_1,
+  GIRVAN_ROUTE_1,
+  WICK_ROUTE_1,
+  HUNTLY_ROUTE_1,
+  STRANRAER_ROUTE_1,
+  NEWTON_STEWART_ROUTE_1,
+  DUNOON_ROUTE_1,
+  GRANTOWN_ON_SPEY_ROUTE_1,
+  THURSO_ROUTE_1,
+  BALLATER_ROUTE_1];
 /** The decision mock test routes, as offered on the home screen. */
 export const DECISION_ROUTES:readonly DecisionRoute[]=AUTHORED_ROUTES.map(withOwnerRules);

@@ -1,0 +1,560 @@
+{
+ "centre": "Dunoon",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.97479,
+  "lon": -4.93622
+ },
+ "address_checked": "2026-12-23",
+ "address": "Dunoon Driving Test Centre, Dunoon Business Centre, Unit 20 Highland Avenue, Sandbank Business Park, Dunoon, PA23 8BP",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests. Its postcode, PA23 8BP, is in the middle of Dunoon, 2.5 km south, and DVSA's position follows it; the business park is at Sandbank, PA23 8PB, where OpenStreetMap maps the centre itself (Unit 20, Highland Avenue). The traces' High Road and Shore Road agree. That position is used here.",
+ "searches": [
+  "routepov.com/centres/dunoon (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Dunoon (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/dunoon",
+   "published": "routes last updated 29 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "George Street",
+    "Marine Parade",
+    "Shore Road",
+    "Alexandra Parade",
+    "Argyll Street",
+    "Church Street",
+    "High Road",
+    "Pier Esplanade"
+   ],
+   "note": "5 recorded traces of real tests. Roads used most: George Street 5, Marine Parade 5, Shore Road 5, Alexandra Parade 4, Argyll Street 4, Church Street 4, High Road 4, Pier Esplanade 4 (of 5). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Argyll-and-Bute/Dunoon",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "George Street",
+    "John Street",
+    "Argyll Street",
+    "Bencorrum Brae",
+    "Ardenslate Road",
+    "Hunter Street",
+    "James Street",
+    "Marine Parade",
+    "Ferry Road",
+    "Cromlech Road",
+    "Ferguslie Street",
+    "High Road",
+    "Highland Avenue",
+    "Kirn Brae",
+    "Alexandra Parade",
+    "Ferry Brae",
+    "Moir Street",
+    "Church Street",
+    "Queen Street",
+    "Pilot Street",
+    "Manse Avenue",
+    "Sandbank Road",
+    "Shore Road",
+    "Rankin's Brae",
+    "Fir Brae",
+    "Royal Crescent",
+    "Victoria Road",
+    "McArthur Street",
+    "Alexander Street",
+    "Mary Street",
+    "Gordon Street"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "George Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.969077,
+    "lon": -4.911461
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Marine Parade",
+   "kind": "road",
+   "map": {
+    "lat": 55.975043,
+    "lon": -4.913761
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Shore Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.980455,
+    "lon": -4.936285
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Alexandra Parade",
+   "kind": "road",
+   "map": {
+    "lat": 55.956443,
+    "lon": -4.915
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Argyll Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.953867,
+    "lon": -4.92834
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.95028,
+    "lon": -4.92737
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "High Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.978749,
+    "lon": -4.945401
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Highland Avenue at the main road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.974397,
+    "lon": -4.940938
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "High Road at Rankin's Brae",
+   "kind": "junction",
+   "map": {
+    "lat": 55.981045,
+    "lon": -4.948227
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Shore Road at Fir Brae",
+   "kind": "junction",
+   "map": {
+    "lat": 55.980452,
+    "lon": -4.936282
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Ferry Road at the main road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.970211,
+    "lon": -4.935512
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "John Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.951211,
+    "lon": -4.928515
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Bencorrum Brae",
+   "kind": "road",
+   "map": {
+    "lat": 55.959958,
+    "lon": -4.929171
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ardenslate Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.963715,
+    "lon": -4.931329
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hunter Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.965476,
+    "lon": -4.913207
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "James Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.966285,
+    "lon": -4.911402
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ferry Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.978341,
+    "lon": -4.932885
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Cromlech Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.97941,
+    "lon": -4.939408
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ferguslie Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.980479,
+    "lon": -4.944323
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Highland Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.975289,
+    "lon": -4.938982
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Kirn Brae",
+   "kind": "road",
+   "map": {
+    "lat": 55.962711,
+    "lon": -4.911326
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ferry Brae",
+   "kind": "road",
+   "map": {
+    "lat": 55.948028,
+    "lon": -4.925747
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Moir Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.949775,
+    "lon": -4.925643
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.955397,
+    "lon": -4.923937
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Pilot Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.953043,
+    "lon": -4.926857
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Manse Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 55.954376,
+    "lon": -4.925954
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sandbank Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.962087,
+    "lon": -4.93151
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Rankin's Brae",
+   "kind": "road",
+   "map": {
+    "lat": 55.981551,
+    "lon": -4.947174
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Fir Brae",
+   "kind": "road",
+   "map": {
+    "lat": 55.979092,
+    "lon": -4.934279
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Royal Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 55.948809,
+    "lon": -4.927493
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.970631,
+    "lon": -4.913144
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "McArthur Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.953998,
+    "lon": -4.932838
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Alexander Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.955998,
+    "lon": -4.933677
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mary Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.948401,
+    "lon": -4.934245
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Gordon Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.948683,
+    "lon": -4.937343
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Kirk Brae",
+  "School Brae",
+  "Tom-A-Mhoid Rd",
+  "Hillfoot St",
+  "Milton Ave",
+  "William St",
+  "Wellington St",
+  "Tom-a-Mhoid Rd",
+  "Ferrybrae",
+  "Pier Esplanade"
+ ],
+ "summary": "Roads named by both sources are confirmed; 5 traces and an older list. A second route could go into Dunoon by Argyll Street, George Street and Marine Parade."
+}

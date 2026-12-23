@@ -241,7 +241,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 233 | Ballater | 0 | 0 | 166 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
 | 234 | Swindon LGV | 0 | 0 | 146 | |
 | 235 | Lochgilphead | 0 | 0 | 144 | quick pass, 23 December: open on gov.uk; evidence: 4 recorded traces and a published list of older routes; not built yet |
-| 236 | Kyle of Lochalsh | 0 | 0 | 142 | quick pass, 23 December: open on gov.uk; evidence: 6 recorded traces and a published list of older routes; not built yet |
+| 236 | Kyle of Lochalsh | 0 | 0 | 142 | blocked, 23 December: the only loop in the town (Stoney Road, Station Road, Main Street, Church Road) is 1.6 km, too short for seven challenges 300 m apart; the traces (6, 8.6 to 20 miles) go out by Plockton or over the Skye bridge, over 14 km on mostly unnamed roads |
 | 237 | Callander | 0 | 0 | 133 | quick pass, 23 December: open on gov.uk; evidence: 8 recorded traces; not built yet |
 | 238 | Isle of Skye (Portree) | 0 | 0 | 133 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces; not built yet |
 | 239 | Duns | 0 | 0 | 132 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |

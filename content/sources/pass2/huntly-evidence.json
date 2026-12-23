@@ -1,0 +1,451 @@
+{
+ "centre": "Huntly",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.44489,
+  "lon": -2.79466
+ },
+ "address_checked": "2026-12-23",
+ "address": "Huntly Driving Test Centre, Huntly Fire Station, Depot Road, Huntly, AB54 8JX",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/huntly (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Aberdeenshire/Huntly (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/huntly",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "George V Avenue",
+    "Depot Road",
+    "Deveron Road",
+    "Aberdeen Road",
+    "Bogie Street",
+    "Market Street",
+    "Bridge of Gibston",
+    "Meadow Bridge"
+   ],
+   "note": "11 recorded traces of real tests. Roads used most: George V Avenue 11, Depot Road 10, Deveron Road 9, Aberdeen Road 8, Bogie Street 7, Market Street 7, Bridge of Gibston 6, Meadow Bridge 5 (of 11). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Aberdeenshire/Huntly",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Castle Street",
+    "East Park Street",
+    "Castle Park Road",
+    "Duke Street",
+    "Aberdeen Road",
+    "George V Avenue",
+    "Steven Road",
+    "Depot Road",
+    "Market Street",
+    "Gordon Street",
+    "Mill Road",
+    "West Park Street",
+    "Meadow Street",
+    "Deveron Street",
+    "King Street",
+    "Nelson Street",
+    "Scott Drive",
+    "Mitchell Avenue",
+    "Deveron Road",
+    "Gladstone Road",
+    "Queen Street",
+    "Provost Street"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "George V Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.443743,
+    "lon": -2.791514
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Depot Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.445112,
+    "lon": -2.794305
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 11 traces."
+  },
+  {
+   "name": "Deveron Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.449698,
+    "lon": -2.796631
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 9 of 11 traces."
+  },
+  {
+   "name": "Aberdeen Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.445262,
+    "lon": -2.774993
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 11 traces."
+  },
+  {
+   "name": "Bogie Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.446451,
+    "lon": -2.780724
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 11 traces."
+  },
+  {
+   "name": "Market Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.44461,
+    "lon": -2.792625
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 11 traces."
+  },
+  {
+   "name": "Bridge of Gibston",
+   "kind": "road",
+   "map": {
+    "lat": 57.455453,
+    "lon": -2.80493
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 11 traces."
+  },
+  {
+   "name": "Meadow Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 57.452666,
+    "lon": -2.803701
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 11 traces."
+  },
+  {
+   "name": "Market Street at George V Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 57.444162,
+    "lon": -2.79082
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "George V Avenue at Steven Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.442303,
+    "lon": -2.793892
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "King Street at Deveron Road",
+   "kind": "junction",
+   "map": {
+    "lat": 57.448528,
+    "lon": -2.789802
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Castle Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.448517,
+    "lon": -2.7853
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "East Park Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.448121,
+    "lon": -2.781778
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Castle Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.448644,
+    "lon": -2.778625
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Duke Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.447089,
+    "lon": -2.784655
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Steven Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.444924,
+    "lon": -2.798087
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Gordon Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.446455,
+    "lon": -2.787538
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mill Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.44688,
+    "lon": -2.778318
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "West Park Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.449123,
+    "lon": -2.785837
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Meadow Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.449435,
+    "lon": -2.788978
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Deveron Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.447786,
+    "lon": -2.787178
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "King Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.446199,
+    "lon": -2.791891
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Nelson Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.447013,
+    "lon": -2.788257
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Scott Drive",
+   "kind": "road",
+   "map": {
+    "lat": 57.448197,
+    "lon": -2.793696
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mitchell Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 57.449162,
+    "lon": -2.794064
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Gladstone Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.444823,
+    "lon": -2.782143
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Queen Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.445139,
+    "lon": -2.778682
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Provost Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.44591,
+    "lon": -2.783549
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Lenox Terrace",
+  "Banff Rd",
+  "Unclassified Rd"
+ ],
+ "summary": "Roads named by both sources are confirmed; 11 traces and an older list. A second route could go east by Bogie Street and Aberdeen Road."
+}

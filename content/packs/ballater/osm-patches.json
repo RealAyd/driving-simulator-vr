@@ -1,0 +1,10 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 69715540,
+  "k": "name",
+  "v": "Bridge Street",
+  "why": "A short unnamed link of this road: the route planner will not route through an unnamed way under 40 m, so it takes its road's name (Bridge Street)."
+ }
+]

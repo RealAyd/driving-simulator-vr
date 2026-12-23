@@ -1,0 +1,606 @@
+{
+ "centre": "Fort William",
+ "status": "ok",
+ "centre_position": {
+  "lat": 56.82215,
+  "lon": -5.10578
+ },
+ "address_checked": "2026-12-23",
+ "address": "Fort William Driving Test Centre, Lochaber College, An Aird, Fort William, PH33 6AN",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/fort-william (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Inverness/Fort-William (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/fort-william",
+   "published": "routes last updated 19 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "An Aird Road",
+    "An Aird Roundabout",
+    "Belford Road",
+    "Macfarlane Way",
+    "North Road",
+    "Glenmhor Terrace",
+    "Middle Street",
+    "Carmichael Way"
+   ],
+   "note": "11 recorded traces of real tests. Roads used most: An Aird Road 11, An Aird Roundabout 11, Belford Road 11, Macfarlane Way 11, North Road 11, Glenmhor Terrace 10, Middle Street 10, Carmichael Way 9 (of 11). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Inverness/Fort-William",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Belford Road",
+    "Montrose Avenue",
+    "Abrach Road",
+    "Wades Road",
+    "Broom Drive",
+    "Kilmallie Road",
+    "Victoria Road",
+    "Hill Road",
+    "Fassifern Road",
+    "Gordon Square",
+    "High Street",
+    "Mary Street",
+    "Lundy Road",
+    "Lochy Road",
+    "Middle Street",
+    "Lochiel Road",
+    "Ardnevis Road",
+    "Melantee",
+    "Alma Road",
+    "Argyll Road",
+    "Lundavra Road",
+    "Connochie Road",
+    "Ross Place",
+    "Sutherland Avenue",
+    "Laggan Road",
+    "Dudley Road",
+    "Grange Road",
+    "Claggan Road",
+    "Carn Dearg Road",
+    "Polmona"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "An Aird Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.821432,
+    "lon": -5.107072
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "An Aird Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 56.821883,
+    "lon": -5.106105
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Belford Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.821429,
+    "lon": -5.098571
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Macfarlane Way",
+   "kind": "road",
+   "map": {
+    "lat": 56.82163,
+    "lon": -5.10405
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "North Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.821596,
+    "lon": -5.094094
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 11 of 11 traces."
+  },
+  {
+   "name": "Middle Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.819595,
+    "lon": -5.106177
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 11 traces."
+  },
+  {
+   "name": "Carmichael Way",
+   "kind": "road",
+   "map": {
+    "lat": 56.821932,
+    "lon": -5.106891
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 11 traces."
+  },
+  {
+   "name": "An Aird roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.822015,
+    "lon": -5.10652
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Glen Nevis mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 56.821422,
+    "lon": -5.094307
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where North Road and Belford Road, both traced, meet."
+  },
+  {
+   "name": "Belford Road crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 56.821189,
+    "lon": -5.099478
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a signal crossing on a traced road."
+  },
+  {
+   "name": "An Aird Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 56.820614,
+    "lon": -5.107784
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the A82 roundabout at the end of An Aird Road, a traced road."
+  },
+  {
+   "name": "Montrose Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 56.824594,
+    "lon": -5.0946
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Abrach Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.825011,
+    "lon": -5.09898
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Wades Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.82552,
+    "lon": -5.097221
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Broom Drive",
+   "kind": "road",
+   "map": {
+    "lat": 56.836868,
+    "lon": -5.096037
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Kilmallie Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.835243,
+    "lon": -5.095048
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Victoria Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.820325,
+    "lon": -5.101965
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.817203,
+    "lon": -5.108061
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Fassifern Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.819098,
+    "lon": -5.105941
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Gordon Square",
+   "kind": "road",
+   "map": {
+    "lat": 56.816403,
+    "lon": -5.11388
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.819537,
+    "lon": -5.108373
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Mary Street",
+   "kind": "road",
+   "map": {
+    "lat": 56.820116,
+    "lon": -5.103556
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lundy Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.825722,
+    "lon": -5.09372
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lochy Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.827147,
+    "lon": -5.093181
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lochiel Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.825984,
+    "lon": -5.093886
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ardnevis Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.82257,
+    "lon": -5.089736
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Melantee",
+   "kind": "road",
+   "map": {
+    "lat": 56.822891,
+    "lon": -5.088365
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Alma Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.820097,
+    "lon": -5.100993
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Argyll Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.814971,
+    "lon": -5.111417
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lundavra Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.81503,
+    "lon": -5.116302
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Connochie Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.811325,
+    "lon": -5.114854
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Ross Place",
+   "kind": "road",
+   "map": {
+    "lat": 56.809601,
+    "lon": -5.11624
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sutherland Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 56.809263,
+    "lon": -5.116325
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Laggan Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.827588,
+    "lon": -5.09052
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dudley Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.818585,
+    "lon": -5.107727
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Grange Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.812203,
+    "lon": -5.118055
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Claggan Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.82203,
+    "lon": -5.090394
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Carn Dearg Road",
+   "kind": "road",
+   "map": {
+    "lat": 56.822237,
+    "lon": -5.084163
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Polmona",
+   "kind": "road",
+   "map": {
+    "lat": 56.821912,
+    "lon": -5.085301
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Station Rd",
+  "Camesky Rd",
+  "Torlundy Rd",
+  "Drumfada Terrace",
+  "At School Camaghael Rd",
+  "To Lay-By – retrace to Mallaig Rd",
+  "Relief Rd",
+  "Mallaig Rd",
+  "Ashburn Place",
+  "Glenmhor Terrace"
+ ],
+ "summary": "Roads named by both sources are confirmed; 11 traces and an older list. A second route could use Middle Street, Fassifern Road and the west end."
+}

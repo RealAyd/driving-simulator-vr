@@ -1,0 +1,174 @@
+{
+ "centre": "Orkney",
+ "status": "ok",
+ "centre_position": {
+  "lat": 58.99101,
+  "lon": -2.97272
+ },
+ "address_checked": "2026-12-23",
+ "address": "Orkney Driving Test Centre, The Kirkwall Auction Mart, Hatston Industrial Estate, Kirkwall, Orkney, KW15 1FL",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/orkney-kirkwall (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/orkney-kirkwall",
+   "published": "routes last updated 5 February 2025",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Grainshore Road",
+    "Ayre Road",
+    "Berstane Road",
+    "Bignold Park Road",
+    "East Road",
+    "Holm Branch Road",
+    "Junction Road",
+    "Old Finstown Road"
+   ],
+   "note": "10 recorded traces of real tests. Roads used most: Grainshore Road 9, Ayre Road 8, Berstane Road 7, Bignold Park Road 7, East Road 7, Holm Branch Road 7, Junction Road 7, Old Finstown Road 7 (of 10). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Grainshore Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.988516,
+    "lon": -2.969915
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 10 traces."
+  },
+  {
+   "name": "Ayre Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.985217,
+    "lon": -2.967742
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Berstane Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.983041,
+    "lon": -2.946424
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Bignold Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.976593,
+    "lon": -2.954405
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "East Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.983911,
+    "lon": -2.955881
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Junction Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.983773,
+    "lon": -2.960569
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Old Finstown Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.977371,
+    "lon": -3.002363
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Pickaquoy Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 58.98622,
+    "lon": -2.97082
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where Grainshore Road and Ayre Road, both traced, meet."
+  },
+  {
+   "name": "Burgh Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 58.984729,
+    "lon": -2.963777
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a mini-roundabout on Ayre Road, a traced road."
+  },
+  {
+   "name": "Pickaquoy Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 58.980067,
+    "lon": -2.96341
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a mini-roundabout on Junction Road, a traced road."
+  }
+ ],
+ "unmatched": [
+  "Holm Branch Road"
+ ],
+ "summary": "8 roads likely from one source with 10 traces; junctions are our reading of where traced roads meet. A second route could go east by East Road and Berstane Road."
+}

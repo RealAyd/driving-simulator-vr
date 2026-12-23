@@ -1,0 +1,42 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 36214725,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way at the roundabout goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 36214733,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way at the roundabout goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 58777245,
+  "k": "driving_practice:splitter",
+  "v": "no:end",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way at the roundabout goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 386810618,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way at the roundabout goes."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 36216601,
+  "k": "driving_practice:splitter",
+  "v": "no:start",
+  "why": "The map has no island here; the one the engine makes up by rule stood where the car's way at the roundabout goes."
+ }
+]

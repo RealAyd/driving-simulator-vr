@@ -1,0 +1,874 @@
+{
+ "centre": "Wick",
+ "status": "ok",
+ "centre_position": {
+  "lat": 58.45032,
+  "lon": -3.08987
+ },
+ "address_checked": "2026-12-23",
+ "address": "Wick Driving Test Centre, Driving Test Centre Wick, Airport Industrial Estate, Wick, KW1 4QS",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/wick (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Caithness/Wick (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wick",
+   "published": "routes last updated 9 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bridge Street",
+    "George Street",
+    "North Road",
+    "Ackergill Street",
+    "Cliff Road",
+    "Wick Airport Road",
+    "Church Street",
+    "Francis Street"
+   ],
+   "note": "14 recorded traces of real tests. Roads used most: Bridge Street 12, George Street 12, North Road 12, Ackergill Street 8, Cliff Road 8, Wick Airport Road 8, Church Street 7, Francis Street 7 (of 14). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Caithness/Wick",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Hill Avenue",
+    "Ackergill Street",
+    "Henrietta Street",
+    "Corner Crescent",
+    "Girnigoe Street",
+    "Louisburgh Street",
+    "High Street",
+    "Bridge Street",
+    "River Street",
+    "Union Street",
+    "Bank Row",
+    "Rose Street",
+    "Harbour Quay",
+    "Harbour Terrace",
+    "Smith Terrace",
+    "Bexley Terrace",
+    "Huddart Street",
+    "Grant Street",
+    "Argyle Square",
+    "Dempster Street",
+    "Whitechapel Road",
+    "St. Fergus Road",
+    "George Street",
+    "Martha Terrace",
+    "Harbour Place",
+    "Kinnaird Street",
+    "Wellington Street",
+    "Murchison Street",
+    "Albert Street",
+    "Harrow Hill",
+    "Northcote Street",
+    "South Road",
+    "Thurso Road",
+    "Station Road",
+    "Coach Road",
+    "Glamis Road",
+    "Hillhead Road",
+    "Willowbank",
+    "Shore Lane",
+    "Williamson Street",
+    "Cliff Road",
+    "Thurso Street",
+    "Kenneth Street",
+    "Newton Road",
+    "Francis Street",
+    "Scalesburn",
+    "Lindsay Drive",
+    "Sandigoe Drive",
+    "North Murchison Street",
+    "Wellington Avenue"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.442541,
+    "lon": -3.092176
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 12 of 14 traces."
+  },
+  {
+   "name": "George Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.445655,
+    "lon": -3.096111
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 12 of 14 traces."
+  },
+  {
+   "name": "North Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.448611,
+    "lon": -3.095064
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 14 traces."
+  },
+  {
+   "name": "Ackergill Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.448147,
+    "lon": -3.089466
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 14 traces."
+  },
+  {
+   "name": "Cliff Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.440561,
+    "lon": -3.094228
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 14 traces."
+  },
+  {
+   "name": "Wick Airport Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.449774,
+    "lon": -3.088151
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 14 traces."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.444199,
+    "lon": -3.09467
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 14 traces."
+  },
+  {
+   "name": "Francis Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.438214,
+    "lon": -3.093995
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 14 traces."
+  },
+  {
+   "name": "North Road at the airport estate road",
+   "kind": "junction",
+   "map": {
+    "lat": 58.449429,
+    "lon": -3.096376
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bridge Street lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 58.442665,
+    "lon": -3.091998
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Cliff Road lights",
+   "kind": "traffic-lights",
+   "map": {
+    "lat": 58.439404,
+    "lon": -3.094127
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bridge Street mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 58.441272,
+    "lon": -3.094367
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Church Street",
+   "kind": "junction",
+   "map": {
+    "lat": 58.444129,
+    "lon": -3.094848
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where Church Street, a traced road, leaves the A99."
+  },
+  {
+   "name": "Hill Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 58.448561,
+    "lon": -3.09434
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Henrietta Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.445493,
+    "lon": -3.088424
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Corner Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 58.44522,
+    "lon": -3.083391
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Girnigoe Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.446148,
+    "lon": -3.088023
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Louisburgh Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.443684,
+    "lon": -3.091051
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.442654,
+    "lon": -3.08883
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "River Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.440792,
+    "lon": -3.093113
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Union Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.440206,
+    "lon": -3.093171
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Bank Row",
+   "kind": "road",
+   "map": {
+    "lat": 58.439623,
+    "lon": -3.087404
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Rose Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.439776,
+    "lon": -3.088068
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Harbour Quay",
+   "kind": "road",
+   "map": {
+    "lat": 58.440313,
+    "lon": -3.086826
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Harbour Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.438301,
+    "lon": -3.085295
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Smith Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.437708,
+    "lon": -3.084855
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Bexley Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.437005,
+    "lon": -3.082077
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Huddart Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.436027,
+    "lon": -3.084145
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Grant Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.437331,
+    "lon": -3.086254
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Argyle Square",
+   "kind": "road",
+   "map": {
+    "lat": 58.437513,
+    "lon": -3.086957
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Dempster Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.439088,
+    "lon": -3.093093
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Whitechapel Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.442819,
+    "lon": -3.093531
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "St. Fergus Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.443731,
+    "lon": -3.096031
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Martha Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 58.441532,
+    "lon": -3.087357
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Harbour Place",
+   "kind": "road",
+   "map": {
+    "lat": 58.43912,
+    "lon": -3.08504
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Kinnaird Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.435823,
+    "lon": -3.083371
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Wellington Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.435274,
+    "lon": -3.081939
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Murchison Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.434113,
+    "lon": -3.08094
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Albert Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.433923,
+    "lon": -3.085142
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Harrow Hill",
+   "kind": "road",
+   "map": {
+    "lat": 58.434118,
+    "lon": -3.089294
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Northcote Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.436038,
+    "lon": -3.091473
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "South Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.433143,
+    "lon": -3.094553
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Thurso Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.44033,
+    "lon": -3.099172
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.441751,
+    "lon": -3.095708
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Coach Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.444368,
+    "lon": -3.091616
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Glamis Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.445832,
+    "lon": -3.084951
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Hillhead Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.445171,
+    "lon": -3.079892
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Willowbank",
+   "kind": "road",
+   "map": {
+    "lat": 58.444375,
+    "lon": -3.079833
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Shore Lane",
+   "kind": "road",
+   "map": {
+    "lat": 58.443086,
+    "lon": -3.08951
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Williamson Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.440584,
+    "lon": -3.08838
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Thurso Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.439739,
+    "lon": -3.095614
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Kenneth Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.439209,
+    "lon": -3.09875
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Newton Road",
+   "kind": "road",
+   "map": {
+    "lat": 58.439047,
+    "lon": -3.098622
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Scalesburn",
+   "kind": "road",
+   "map": {
+    "lat": 58.443081,
+    "lon": -3.0811
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Lindsay Drive",
+   "kind": "road",
+   "map": {
+    "lat": 58.442948,
+    "lon": -3.075507
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Sandigoe Drive",
+   "kind": "road",
+   "map": {
+    "lat": 58.443915,
+    "lon": -3.078824
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "North Murchison Street",
+   "kind": "road",
+   "map": {
+    "lat": 58.436165,
+    "lon": -3.079659
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Wellington Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 58.434222,
+    "lon": -3.078101
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Sibster Rd",
+  "Old Shore Rd",
+  "Bankhead Rd",
+  "Barbara Pl",
+  "Leisham Ave",
+  "Battery Rd",
+  "Roxburgh Rd",
+  "Oldwick Rd"
+ ],
+ "summary": "Roads named by both sources are confirmed; 14 traces and an older list. A second route could use Francis Street, the harbour and Willowbank."
+}

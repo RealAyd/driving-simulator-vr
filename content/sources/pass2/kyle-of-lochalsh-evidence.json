@@ -1,0 +1,190 @@
+{
+ "centre": "Kyle of Lochalsh",
+ "status": "ok",
+ "centre_position": {
+  "lat": 57.28049,
+  "lon": -5.72096
+ },
+ "address_checked": "2026-12-23",
+ "address": "Kyle of Lochalsh Driving Test Centre, Kyle of Lochalsh Fire Station, Stoney Road, Kyle of Lochalsh, IV40 8BP",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/kyle-of-lochalsh (2026-12-23)",
+  "intensivelessons.co.uk/driving-test-routes/Highlands/Kyle-of-Lochalsh (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/kyle-of-lochalsh",
+   "published": "routes last updated 27 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Main Street",
+    "Station Road",
+    "Stoney Road",
+    "The Square",
+    "Drumbuie Village Road",
+    "Lochalsh Road",
+    "Plock Road",
+    "Strathie"
+   ],
+   "note": "6 recorded traces of real tests. Roads used most: Main Street 6, Station Road 6, Stoney Road 6, The Square 4, Drumbuie Village Road 3, Lochalsh Road 3, Plock Road 3, Strathie 2 (of 6). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (older route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Highlands/Kyle-of-Lochalsh",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": false,
+   "before_centre_moved": null,
+   "names": [
+    "Main Street",
+    "Stoney Road",
+    "Cnoc Terrace",
+    "Church Road",
+    "Langlands Terrace",
+    "Kyle Terrace"
+   ],
+   "note": "A published list of older test routes, undated. Used for road names only; the order of its roads was not used."
+  }
+ ],
+ "places": [
+  {
+   "name": "Main Street",
+   "kind": "road",
+   "map": {
+    "lat": 57.281601,
+    "lon": -5.715773
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 6 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.280498,
+    "lon": -5.71898
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 6 traces."
+  },
+  {
+   "name": "Stoney Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.281652,
+    "lon": -5.713677
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 6 traces."
+  },
+  {
+   "name": "Lochalsh Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.280495,
+    "lon": -5.719673
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 6 traces."
+  },
+  {
+   "name": "Plock Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.281794,
+    "lon": -5.716999
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 6 traces."
+  },
+  {
+   "name": "Cnoc Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.282732,
+    "lon": -5.712307
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 57.284334,
+    "lon": -5.715506
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Langlands Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.281996,
+    "lon": -5.712295
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  },
+  {
+   "name": "Kyle Terrace",
+   "kind": "road",
+   "map": {
+    "lat": 57.285285,
+    "lon": -5.715035
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "On the older published list only."
+  }
+ ],
+ "unmatched": [
+  "Kyle Terrace Regain Main St",
+  "Single Track Rd For Balmacara",
+  "By Church – Church Rd",
+  "Main St To Kyle",
+  "To Erbusaig Single Track Rd",
+  "The Square",
+  "Drumbuie Village Road",
+  "Strathie"
+ ],
+ "summary": "Blocked: the only loop in the town (Stoney Road, Station Road, Main Street, Church Road) is 1.6 km, too short for seven challenges 300 m apart; the traces (6, 8.6 to 20 miles) go out by Plockton or over the Skye bridge, over 14 km on mostly unnamed roads"
+}

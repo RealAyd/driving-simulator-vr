@@ -1,0 +1,198 @@
+{
+ "centre": "Kelso",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.59081,
+  "lon": -2.42488
+ },
+ "address_checked": "2026-12-23",
+ "address": "Kelso Driving Test Centre, Lloyd Land Rover, Pinnaclehill Industrial Estate, Lee Forbes Way, Kelso, TD5 8DW",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives this address and car tests; the position is DVSA's (content/centres/test-centres.json).",
+ "searches": [
+  "routepov.com/centres/kelso (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/kelso",
+   "published": "routes last updated 14 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Yetholm Road",
+    "Hunter's Bridge",
+    "Rotary Way",
+    "Bridge Street",
+    "Bullet Loan",
+    "Edinburgh Road",
+    "Pipewell Brae",
+    "Kelso Bridge"
+   ],
+   "note": "16 recorded traces of real tests. Roads used most: Yetholm Road 16, Hunter's Bridge 12, Rotary Way 12, Bridge Street 8, Bullet Loan 8, Edinburgh Road 8, Pipewell Brae 7, Kelso Bridge 6 (of 16). Only the eight roads used most are published; the single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Yetholm Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.590121,
+    "lon": -2.428533
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 16 traces."
+  },
+  {
+   "name": "Hunter's Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 55.598547,
+    "lon": -2.421995
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 16 traces."
+  },
+  {
+   "name": "Rotary Way",
+   "kind": "road",
+   "map": {
+    "lat": 55.591012,
+    "lon": -2.427605
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 12 of 16 traces."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.595953,
+    "lon": -2.43249
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 16 traces."
+  },
+  {
+   "name": "Bullet Loan",
+   "kind": "road",
+   "map": {
+    "lat": 55.600151,
+    "lon": -2.424436
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 16 traces."
+  },
+  {
+   "name": "Edinburgh Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.603632,
+    "lon": -2.44274
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 16 traces."
+  },
+  {
+   "name": "Pipewell Brae",
+   "kind": "road",
+   "map": {
+    "lat": 55.603293,
+    "lon": -2.428406
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 16 traces."
+  },
+  {
+   "name": "Kelso Bridge",
+   "kind": "road",
+   "map": {
+    "lat": 55.595441,
+    "lon": -2.433336
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 16 traces."
+  },
+  {
+   "name": "Yetholm Road at the industrial estate road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.58922,
+    "lon": -2.427694
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Bridge Street at The Square",
+   "kind": "junction",
+   "map": {
+    "lat": 55.598131,
+    "lon": -2.434022
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Coldstream Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.600736,
+    "lon": -2.42612
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the roundabout at the end of Bullet Loan, a traced road."
+  },
+  {
+   "name": "Rotary Way crossing",
+   "kind": "crossing",
+   "map": {
+    "lat": 55.5909,
+    "lon": -2.427853
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a signal crossing on a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "8 roads likely from one source with 16 traces; junctions are our reading of where traced roads meet. A second route could go out by Edinburgh Road and Pipewell Brae."
+}
