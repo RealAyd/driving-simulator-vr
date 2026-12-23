@@ -65,7 +65,7 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(-47.5,-97.7),
       starts:[{actor:'ring-car',at:p(-47.5,-97.7),delay:0}],
       endAt:p(-13.1,-28.2),
-      quiet:[{x:-29,z:-10,radius:9},{x:-40,z:-39,radius:12}],
+      quiet:[{x:-29,z:-10,radius:9},{x:-40,z:-39,radius:12},{x:-9,z:-32,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-40.0,-45.3)},frame:{yaw:0,pitch:22},state:'On South Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-34.4,-24.4)},when:{actor:'ring-car',at:p(-36.1,-1.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -407,7 +407,8 @@ export const BISHOPS_STORTFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       instructAt:p(151.3,-343.8),
       starts:[{actor:'london-road-south-pedestrian',at:p(151.3,-343.8),delay:0}],
       endAt:p(111.7,-225.3),
-      quiet:[{x:126,z:-268,radius:26}],
+      quietUntil:p(53.0,-94.5),
+      quiet:[{x:126,z:-268,radius:26},{x:62,z:-108,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(144.1,-325.2)},when:{actor:'london-road-south-pedestrian',at:p(129.8,-266.7)},frame:{yaw:0,pitch:28},
           state:'On London Road.'},
