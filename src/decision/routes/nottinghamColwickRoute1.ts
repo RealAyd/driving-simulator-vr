@@ -191,7 +191,8 @@ export const NOTTINGHAM_COLWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instructAt:p(241.8,-122.2),
       starts:[{actor:'zebra-pedestrian',at:p(241.8,-122.2),delay:0}],
       endAt:p(148.7,-158.9),
-      quiet:[{x:169,z:-150,radius:18}],
+      // (And the crossroads with Great Northern Way on the way there.)
+      quiet:[{x:169,z:-150,radius:18},{x:338,z:-87,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(211.9,-133.7)},frame:{yaw:0,pitch:24},state:'On Victoria Road, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(177.0,-147.3)},when:{actor:'zebra-pedestrian',at:p(169.8,-152.3)},frame:{yaw:0,pitch:30},

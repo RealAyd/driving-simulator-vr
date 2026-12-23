@@ -200,7 +200,9 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(335.3,-304.5),
       starts:[{actor:'hartland-pedestrian',at:p(335.3,-304.5),delay:0}],
       endAt:p(435.1,-309.6),
-      quiet:[{x:390,z:-307,radius:20}],
+      // (And where Hartland Road divides just after it: no room to pass there.)
+      quietUntil:p(460.0,-314.0),
+      quiet:[{x:390,z:-307,radius:20},{x:436,z:-309,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(357.3,-305.7)},frame:{yaw:0,pitch:22},state:'On Hartland Road, the zebra crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(380.2,-306.8)},when:{actor:'hartland-pedestrian',at:p(393,-308.5)},frame:{yaw:0,pitch:30},
@@ -327,7 +329,8 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'whitley-pedestrian',at:p(574.5,309.2),delay:0}],
       lights:p(540.9,338.9),
       endAt:p(523.9,351.4),
-      quiet:[{x:545,z:337,radius:22}],
+      // (And the end of Northumberland Avenue, where the car turns right.)
+      quiet:[{x:545,z:337,radius:22},{x:578,z:310,radius:26}],
       place:{
         approach:{pause:{kind:'moving',at:p(565.9,324.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Whitley Wood Road at 30 mph.'},
         line:{pause:{kind:'stop',at:p(549,335.5)},lights:'red',when:{actor:'whitley-pedestrian',at:p(541.8,340.3)},frame:{yaw:0,pitch:30},
