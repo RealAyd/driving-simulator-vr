@@ -1,0 +1,194 @@
+{
+ "centre": "Trowbridge",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.3139,
+  "lon": -2.20224
+ },
+ "address_checked": "2026-12-22",
+ "address": "Trowbridge Driving Test Centre, Longfield Community Centre, Weavers Drive, Trowbridge BA14 7DZ",
+ "address_note": "gov.uk's centre finder (read 22 December 2026) gives Longfield Community Centre, Weavers Drive, Trowbridge, BA14 7DZ (car tests); DVSA's position (content/centres/test-centres.json, 2,547 tests, BA14 7DZ) is there; routepov.com gives the same address.",
+ "searches": [
+  "gov.uk/find-driving-test-centre (2026-12-22)",
+  "routepov.com/centres/trowbridge (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/trowbridge",
+   "published": "page updated 29 August 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "St James Gardens",
+    "Union Street",
+    "Church Street",
+    "Stallard Street",
+    "Wicker Hill",
+    "County Way",
+    "Frome Road",
+    "The Halve"
+   ],
+   "note": "10 GPS traces of real tests. The page lists the eight roads used most: St James Gardens 10, Union Street 10, Church Street 8, Stallard Street 8, Wicker Hill 8, County Way 7, Frome Road 6, The Halve 6 (of 10)."
+  }
+ ],
+ "places": [
+  {
+   "name": "St James Gardens",
+   "kind": "road",
+   "map": {
+    "lat": 51.323065,
+    "lon": -2.207697,
+    "osm": "way/299972709"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Union Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.323301,
+    "lon": -2.205239,
+    "osm": "way/30640802"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Church Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.321361,
+    "lon": -2.206218,
+    "osm": "way/30640799"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Stallard Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.320551,
+    "lon": -2.212129,
+    "osm": "way/67244073"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Wicker Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.321284,
+    "lon": -2.209764,
+    "osm": "way/49071464"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "County Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.313847,
+    "lon": -2.212461,
+    "osm": "way/150479975"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 10 traces."
+  },
+  {
+   "name": "Frome Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.314641,
+    "lon": -2.212574,
+    "osm": "way/150480475"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "The Halve",
+   "kind": "road",
+   "map": {
+    "lat": 51.323076,
+    "lon": -2.204117,
+    "osm": "way/0"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 10 traces."
+  },
+  {
+   "name": "Union Street and Church Street lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.322043,
+    "lon": -2.207395
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "The Halve and Union Street mini-roundabout",
+   "kind": "junction",
+   "map": {
+    "lat": 51.323499,
+    "lon": -2.204582
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "County Way and The Halve, the Hilperton Road Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.322022,
+    "lon": -2.202239
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 10 recorded traces; the page lists only the eight used most) and 3 junctions where they meet. Nothing confirmed."
+}
