@@ -1889,5 +1889,15 @@
    "grant-right",
    "spey-lights"
   ]
+ },
+ "stornoway-1": {
+  "share": 0.56,
+  "known": 4,
+  "challenges": [
+   "beach-crossing",
+   "sandwick-mini",
+   "perceval-roundabout",
+   "macleod-right"
+  ]
  }
 }
