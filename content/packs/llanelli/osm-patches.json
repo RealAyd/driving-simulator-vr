@@ -1,0 +1,6 @@
+[
+{"op": "set-tag", "type": "way", "id": 26586104, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number."},
+{"op": "set-tag", "type": "way", "id": 1385317335, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number."},
+{"op": "set-tag", "type": "way", "id": 1385317334, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number."},
+{"op": "set-tag", "type": "way", "id": 131628662, "k": "name", "v": "A484", "why": "A short road with no name on the map; the planner only turns on to a named one. Named by its road number."}
+]

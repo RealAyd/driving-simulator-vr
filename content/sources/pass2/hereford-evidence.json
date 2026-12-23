@@ -1,0 +1,172 @@
+{
+ "centre": "Hereford",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.06611,
+  "lon": -2.72844
+ },
+ "address_checked": "2026-12-23",
+ "address": "Driving Test Centre Hereford, 1, Faraday Rd Westfield Trading Estate, Hereford, HR4 9NS",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives Driving Test Centre Hereford, 1, Faraday Rd Westfield Trading Estate, Hereford, HR4 9NS.",
+ "searches": [
+  "routepov.com/centres/hereford (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hereford",
+   "published": "updated 9 August 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Faraday Road",
+    "Grandstand Road",
+    "Roman Road",
+    "Aylestone Hill",
+    "Blue School Street",
+    "Commercial Road",
+    "Newmarket Street",
+    "Newtown Road"
+   ],
+   "note": "25 GPS traces of real tests. The page lists its eight most used roads: Faraday Road 25, Grandstand Road 25, Roman Road 20, Aylestone Hill 18, Blue School Street 17, Commercial Road 17, Newmarket Street 16, Newtown Road 16 (of 25)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Faraday Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.066752,
+    "lon": -2.728959
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 25 traces."
+  },
+  {
+   "name": "Grandstand Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.066892,
+    "lon": -2.725016
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 25 traces."
+  },
+  {
+   "name": "Roman Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.075631,
+    "lon": -2.726923
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 25 traces."
+  },
+  {
+   "name": "Aylestone Hill",
+   "kind": "road",
+   "map": {
+    "lat": 52.061947,
+    "lon": -2.700879
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 25 traces."
+  },
+  {
+   "name": "Blue School Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.058268,
+    "lon": -2.715698
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 25 traces."
+  },
+  {
+   "name": "Commercial Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.057976,
+    "lon": -2.711792
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 25 traces."
+  },
+  {
+   "name": "Newmarket Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.057925,
+    "lon": -2.71877
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 25 traces."
+  },
+  {
+   "name": "Newtown Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.0655,
+    "lon": -2.719843
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 25 traces."
+  },
+  {
+   "name": "Faraday Road and Grandstand Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.06709,
+    "lon": -2.72895
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Edgar Street roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.06452,
+    "lon": -2.71679
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 25 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

@@ -159,7 +159,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 151 | Barnstaple | 0 | 0 | 3583 | |
 | 152 | Ludlow | 0 | 0 | 3529 | |
 | 153 | Ashford (Kent) | 0 | 0 | 3504 | |
-| 154 | Hinckley | 0 | 0 | 3465 | |
+| 154 | Hinckley | 0 | 0 | 3465 | built: route 1 (`hinckley-1`), all checks pass, 23 December; in the next release |
 | 155 | Buxton | 0 | 0 | 3449 | |
 | 156 | Llanelli | 0 | 0 | 3442 | |
 | 157 | Bangor | 0 | 0 | 3433 | |
@@ -168,7 +168,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 160 | Rhyl | 0 | 0 | 3232 | |
 | 161 | Northwich | 0 | 0 | 3226 | built: route 1 (`northwich-1`), all checks pass, 23 December; in the next release |
 | 162 | Hastings (Ore) | 0 | 0 | 3065 | built: route 1 (`hastings-ore-1`), all checks pass, 23 December; in the next release |
-| 163 | Workington | 0 | 0 | 3015 | |
+| 163 | Workington | 0 | 0 | 3015 | blocked: the centre is now at Moss Bay House, 40 Peart Road, Derwent Howe CA14 3YT (gov.uk, 23 December 2026); the only published traces (9, routepov.com) are from the old site at Allerdale House CA14 3YJ, about 1.5 km away. A map search of loops up to 7 km from the current centre reaches 27% on traced roads at best (the bar is 50%) |
 | 164 | Inverness (Longman Drive) | 0 | 0 | 2933 | built: route 1 (`inverness-longman-drive-1`), all checks pass, 23 December; in the next release |
 | 165 | Skipton | 0 | 0 | 2812 | |
 | 166 | Dumfries | 0 | 0 | 2798 | built: route 1 (`dumfries-1`), all checks pass, 23 December; in the next release |
@@ -180,7 +180,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 172 | Aberdeen North LGV | 0 | 0 | 2368 | |
 | 173 | Walton LGV | 0 | 0 | 2320 | |
 | 174 | Northallerton | 0 | 0 | 2314 | |
-| 175 | Launceston | 0 | 0 | 2286 | |
+| 175 | Launceston | 0 | 0 | 2286 | blocked: the centre is at Lawhitton, 3.5 km from the town (gov.uk, 23 December 2026), and the traces page names only town roads (31 traces, eight roads; the A388 and B3362 that lead there are not on it). Loops into town and back are 11.5 km or more and reach 38% on traced roads at best (the bar is 50%) |
 | 176 | Galashiels | 0 | 0 | 2193 | |
 | 177 | Elgin | 0 | 0 | 2184 | |
 | 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | |

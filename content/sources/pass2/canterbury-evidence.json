@@ -1,0 +1,185 @@
+{
+ "centre": "Canterbury",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.2748,
+  "lon": 1.08835
+ },
+ "address_checked": "2026-12-23",
+ "address": "25 New Dover Road, Canterbury, CT1 3AS",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives 25 New Dover Road, Canterbury, CT1 3AS.",
+ "searches": [
+  "routepov.com/centres/canterbury (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/canterbury",
+   "published": "updated 12 September 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "New Dover Road",
+    "St. George's Place",
+    "Rhodaus Town",
+    "Pin Hill",
+    "Upper Bridge Street",
+    "Rheims Way",
+    "Broad Street",
+    "Military Road"
+   ],
+   "note": "30 GPS traces of real tests. The page lists its eight most used roads: New Dover Road 30, St. George's Place 25, Rhodaus Town 22, Pin Hill 20, Upper Bridge Street 20, Rheims Way 19, Broad Street 16, Military Road 16 (of 30)."
+  }
+ ],
+ "places": [
+  {
+   "name": "New Dover Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.274547,
+    "lon": 1.088359
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 30 of 30 traces."
+  },
+  {
+   "name": "St. George's Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.275595,
+    "lon": 1.086555
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 30 traces."
+  },
+  {
+   "name": "Rhodaus Town",
+   "kind": "road",
+   "map": {
+    "lat": 51.275623,
+    "lon": 1.0809
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 30 traces."
+  },
+  {
+   "name": "Pin Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.274572,
+    "lon": 1.077195
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 30 traces."
+  },
+  {
+   "name": "Upper Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.276702,
+    "lon": 1.083665
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 30 traces."
+  },
+  {
+   "name": "Rheims Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.275332,
+    "lon": 1.074235
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 30 traces."
+  },
+  {
+   "name": "Broad Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.278257,
+    "lon": 1.084994
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 30 traces."
+  },
+  {
+   "name": "Military Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.281469,
+    "lon": 1.086135
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 30 traces."
+  },
+  {
+   "name": "New Dover Road and St. George's Place",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 51.27538,
+    "lon": 1.08673
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Chaucer Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.28334,
+    "lon": 1.08981
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  },
+  {
+   "name": "Military Road and Broad Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.28121,
+    "lon": 1.08559
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 30 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}

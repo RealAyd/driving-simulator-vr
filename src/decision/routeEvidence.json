@@ -1818,5 +1818,13 @@
    "cranley-pedestrian",
    "peachman-north-pedestrian"
   ]
+ },
+ "hinckley-1": {
+  "share": 0.73,
+  "known": 2,
+  "challenges": [
+   "brookside-lights",
+   "rugby-lights"
+  ]
  }
 }

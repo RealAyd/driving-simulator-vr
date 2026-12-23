@@ -1,0 +1,159 @@
+{
+ "centre": "Hinckley",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.53376,
+  "lon": -1.37013
+ },
+ "address_checked": "2026-12-23",
+ "address": "33 Brookside, Hinckley, LE10 2TG",
+ "address_note": "gov.uk's Find a driving test centre (read 23 December 2026) gives 33 Brookside, Hinckley, LE10 2TG.",
+ "searches": [
+  "routepov.com/centres/hinckley (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hinckley",
+   "published": "updated 3 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Brookside",
+    "Rugby Road",
+    "Burbage Road",
+    "Coventry Road",
+    "Hinckley Road",
+    "Leicester Road",
+    "Watling Street",
+    "Mansion Street"
+   ],
+   "note": "15 GPS traces of real tests. The page lists its eight most used roads: Brookside 15, Rugby Road 15, Burbage Road 10, Coventry Road 8, Hinckley Road 8, Leicester Road 8, Watling Street 7, Mansion Street 6 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Brookside",
+   "kind": "road",
+   "map": {
+    "lat": 52.533603,
+    "lon": -1.370287
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Rugby Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.53328,
+    "lon": -1.373589
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Burbage Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.539074,
+    "lon": -1.354812
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Coventry Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.540051,
+    "lon": -1.375515
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Hinckley Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.532758,
+    "lon": -1.350616
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Leicester Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.544132,
+    "lon": -1.367221
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15 traces."
+  },
+  {
+   "name": "Watling Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.525293,
+    "lon": -1.387797
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15 traces."
+  },
+  {
+   "name": "Mansion Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.542153,
+    "lon": -1.374376
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "Brookside and Rugby Road",
+   "kind": "traffic lights",
+   "map": {
+    "lat": 52.5326,
+    "lon": -1.37299
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 15 recorded traces, eight roads listed. Every road is likely, none confirmed."
+}
