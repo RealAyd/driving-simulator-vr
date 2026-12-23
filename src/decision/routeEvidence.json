@@ -1336,7 +1336,7 @@
   ]
  },
  "goodmayes-london-1": {
-  "share": 0.95,
+  "share": 0.94,
   "known": 5,
   "challenges": [
    "leave-test-centre",
@@ -1442,6 +1442,122 @@
   "challenges": [
    "old-coach-left",
    "bosfield-place-turn"
+  ]
+ },
+ "clacton-on-sea-1": {
+  "share": 0.98,
+  "known": 4,
+  "challenges": [
+   "pier-mini",
+   "high-street-lights",
+   "st-pauls-right",
+   "carnarvon-roundabout"
+  ]
+ },
+ "clacton-on-sea-2": {
+  "share": 0.92,
+  "known": 5,
+  "challenges": [
+   "carnarvon-roundabout",
+   "coppins-mini",
+   "alton-park-mini",
+   "rosemary-lights",
+   "hayes-emerge"
+  ]
+ },
+ "borehamwood-london-1": {
+  "share": 0.5,
+  "known": 2,
+  "challenges": [
+   "furzehill-roundabout",
+   "stirling-corner"
+  ]
+ },
+ "bradford-heaton-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "scotchman-left",
+   "toller-left"
+  ]
+ },
+ "bradford-thornbury-1": {
+  "share": 0.63,
+  "known": 5,
+  "challenges": [
+   "mid-point-lights",
+   "nottingham-right",
+   "leeds-road-right",
+   "rushton-right",
+   "dick-lane-left"
+  ]
+ },
+ "glasgow-anniesland-1": {
+  "share": 0.64,
+  "known": 2,
+  "challenges": [
+   "anniesland-right",
+   "test-centre-turn"
+  ]
+ },
+ "greenford-horsenden-lane-1": {
+  "share": 0.8,
+  "known": 6,
+  "challenges": [
+   "leave-test-centre",
+   "melville-right",
+   "whitton-mini",
+   "whitton-crossing",
+   "greenford-zebra",
+   "test-centre-right"
+  ]
+ },
+ "leicester-cannock-street-1": {
+  "share": 0.67,
+  "known": 3,
+  "challenges": [
+   "barkbythorpe-left",
+   "humberstone-left",
+   "victoria-road-east-lights"
+  ]
+ },
+ "pinner-london-1": {
+  "share": 0.99,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "cuckoo-right",
+   "joel-mini",
+   "test-centre-left"
+  ]
+ },
+ "southampton-maybush-1": {
+  "share": 0.78,
+  "known": 4,
+  "challenges": [
+   "green-lane-pedestrian",
+   "upper-brownhill-right",
+   "romsey-crossing",
+   "green-lane-right"
+  ]
+ },
+ "swindon-1": {
+  "share": 0.76,
+  "known": 4,
+  "challenges": [
+   "leave-test-centre",
+   "tewkesbury-cross",
+   "hillmead-roundabout",
+   "fenn-close-right"
+  ]
+ },
+ "swindon-2": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "sparcells-roundabout",
+   "century-roundabout"
   ]
  }
 }

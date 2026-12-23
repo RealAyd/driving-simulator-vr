@@ -95,7 +95,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The end of Fenn Close, Peatmoor Way to the right, where the white car comes from, and to the left, where it goes.
       // (And the Pepperbox mini-roundabout, the next challenge, cleared in good time.)
       quietUntil:p(73.8,95.3),
-      quiet:[{x:27,z:93,radius:14},{x:114,z:484,radius:14},{x:80,z:492,radius:28},{x:148,z:478,radius:24}],
+      quiet:[{x:22,z:86,radius:30},{x:114,z:484,radius:14},{x:80,z:492,radius:28},{x:148,z:478,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(112.2,459.6)},frame:{yaw:0,pitch:22},state:'Driving down Fenn Close from the test centre.'},
         line:{pause:{kind:'stop',at:p(113.1,478.4)},when:{actor:'peatmoor-car',at:p(83.6,492.1)},frame:{yaw:-70,pitch:26},state:'At the edge of Peatmoor Way.'},
@@ -161,7 +161,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'mini-car',at:p(73.8,95.3),delay:0}],
       endAt:p(23.1,57.2),
       // The mini-roundabout, Tower Road, where the yellow car comes from, and Pepperbox Hill west, where it goes.
-      quiet:[{x:27,z:93,radius:12},{x:28,z:72,radius:14},{x:5,z:96,radius:14}],
+      quiet:[{x:22,z:86,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(54.1,93.7)},frame:{yaw:0,pitch:22},state:'On Pepperbox Hill, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(37.6,94.1)},when:{actor:'mini-car',at:p(27.9,79.8)},frame:{yaw:-40,pitch:28},state:'At the give way line.'},
