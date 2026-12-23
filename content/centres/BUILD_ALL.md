@@ -186,7 +186,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | built: route 1 (`kendal-oxenholme-road-1`), all checks pass, 23 December; in the next release |
 | 179 | Carmarthen | 0 | 0 | 2053 |  |
 | 180 | Ayr | 0 | 0 | 2015 | |
-| 181 | Skegness | 0 | 0 | 1895 | |
+| 181 | Skegness | 0 | 0 | 1895 | built: route 1 (`skegness-1`), all checks pass, 23 December; in the next release |
 | 182 | Haddington | 0 | 0 | 1890 | |
 | 183 | Lanark | 0 | 0 | 1845 | blocked: the centre is at Lanark Agricultural Centre, 2 km from the town on the A73, which is not among the eight roads the traces page lists (27 traces: they run out to Ayr Road, Lanark Road and Stanmore Road). A map search of loops up to 16 km reaches 42% on traced roads at best (the bar is 50%) |
 | 184 | Dumbarton | 0 | 0 | 1812 | |

@@ -1,0 +1,163 @@
+{
+ "slug": "skegness",
+ "camel": "skegness",
+ "n": 1,
+ "id": "skegness-1",
+ "CONST": "SKEGNESS_ROUTE_1",
+ "name": "Skegness",
+ "scene": "skegness-route-1",
+ "title": "Skegness: Roman Bank and Burgh Road",
+ "doc": "Skegness, Roman Bank and Burgh Road: eight challenges on a loop from the test centre off Wainfleet Road: left on to Wainfleet Road, a signal crossing, a zebra crossing on Berry Way, left at the lights on to Burgh Road, pulling up and moving off, left on to Lincoln Road, and right into Grantham Drive across oncoming traffic.",
+ "start": {
+  "x": -517.2,
+  "z": 415,
+  "headingDeg": 186
+ },
+ "through": [
+  [
+   -343,
+   484
+  ],
+  [
+   9,
+   476
+  ],
+  [
+   234,
+   488
+  ],
+  [
+   314,
+   438
+  ],
+  [
+   417,
+   318
+  ],
+  [
+   523,
+   33
+  ],
+  [
+   449,
+   -188
+  ],
+  [
+   192,
+   -337
+  ],
+  [
+   -65,
+   -487
+  ],
+  [
+   -319,
+   -339
+  ],
+  [
+   -290,
+   -57
+  ],
+  [
+   -1,
+   83
+  ],
+  [
+   -33,
+   319
+  ],
+  [
+   -286,
+   459
+  ],
+  [
+   -526,
+   418
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "id": "queens-emerge",
+   "dir": "left",
+   "at": 64,
+   "I": 5,
+   "from": "Queens Road",
+   "to": "Wainfleet Road"
+  },
+  {
+   "type": "crossing",
+   "id": "wainfleet-crossing",
+   "at": 644,
+   "road": "Wainfleet Road"
+  },
+  {
+   "type": "zebra",
+   "id": "roman-zebra",
+   "at": 1025,
+   "road": "Roman Bank"
+  },
+  {
+   "type": "lights",
+   "id": "burgh-lights",
+   "dir": "left",
+   "at": 1608,
+   "I": 1550,
+   "road": "Roman Bank",
+   "to": "Burgh Road"
+  },
+  {
+   "type": "pullup",
+   "id": "burgh-pull-up",
+   "I": 1880,
+   "stop": 1950,
+   "road": "Burgh Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "burgh-move-off",
+   "quietMore": [
+    [
+     -200,
+     -552,
+     32
+    ]
+   ],
+   "quietUntilS": 2545
+  },
+  {
+   "type": "emerge",
+   "id": "lyndhurst-emerge",
+   "dir": "left",
+   "at": 3012,
+   "I": 2930,
+   "from": "Lyndhurst Avenue",
+   "to": "Lincoln Road"
+  },
+  {
+   "type": "right",
+   "id": "grantham-right",
+   "at": 3659,
+   "I": 3597,
+   "road": "Lincoln Road",
+   "to": "Grantham Drive"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 3985,
+   "toS": 3991,
+   "left": -0.4
+  }
+ ],
+ "traced": [
+  "Wainfleet Road",
+  "Lincoln Road",
+  "Queens Road",
+  "Roman Bank",
+  "Heath Road",
+  "Beacon Way",
+  "Burgh Old Road",
+  "Burgh Road"
+ ]
+}

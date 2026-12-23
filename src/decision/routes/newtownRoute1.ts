@@ -189,7 +189,8 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-13.4,-20.5),
       starts:[{actor:'canal-zebra-pedestrian',at:p(-13.4,-20.5),delay:0}],
       endAt:p(-106.8,-54.6),
-      quiet:[{x:-83,z:-48,radius:18}],
+      quietUntil:p(-299.6,-222.1),
+      quiet:[{x:-83,z:-48,radius:18},{x:-350,z:-225,radius:40}],
       place:{
         approach:{pause:{kind:'moving',at:p(-34.3,-34.1)},frame:{yaw:0,pitch:24},state:'On Canal Road, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-74.9,-44.4)},when:{actor:'canal-zebra-pedestrian',at:p(-83.2,-46.8)},frame:{yaw:0,pitch:30},
@@ -254,7 +255,7 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(295.6,-193.6),delay:0}],
       endAt:p(330.7,-248.3),
       selfCancel:false,
-      quiet:[{x:331,z:-248,radius:36}],
+      quiet:[{x:331,z:-248,radius:36},{x:246,z:-168,radius:36}],
       place:{
         approach:{pause:{kind:'moving',at:p(317.4,-227.1)},frame:{yaw:-15,pitch:28},state:'On Canal Road.'},
         stopped:{pause:{kind:'stop',at:p(330.7,-248.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -360,7 +361,8 @@ export const NEWTOWN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(435.3,-390.2),
       starts:[{actor:'canal-pedestrian',at:p(435.3,-390.2),delay:0}],
       endAt:p(376.0,-311.0),
-      quiet:[{x:397,z:-341,radius:26}],
+      quietUntil:p(34.1,50.9),
+      quiet:[{x:397,z:-341,radius:26},{x:20,z:22,radius:34}],
       place:{
         approach:{pause:{kind:'moving',at:p(428.0,-380.7)},when:{actor:'canal-pedestrian',at:p(398.7,-340.2)},frame:{yaw:0,pitch:28},
           state:'On Canal Road.'},

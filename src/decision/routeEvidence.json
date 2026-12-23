@@ -1867,5 +1867,13 @@
    "burton-lights",
    "whinlatter-mini"
   ]
+ },
+ "skegness-1": {
+  "share": 0.74,
+  "known": 2,
+  "challenges": [
+   "queens-emerge",
+   "burgh-lights"
+  ]
  }
 }
