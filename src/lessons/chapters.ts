@@ -57,7 +57,7 @@ export function nextToLearn(done:(i:ChapterItem)=>boolean):{chapter:Chapter;item
   return null;
 }
 
-/** "Not started", "2 of 5 done", "Done". */
-export const progressLabel=(p:{done:number;total:number})=>p.done===0?'Not started':p.done===p.total?'Done':`${p.done} of ${p.total} done`;
+/** "2 of 5 done", "Done"; nothing before it is started. */
+export const progressLabel=(p:{done:number;total:number})=>p.done===0?'':p.done===p.total?'Done':`${p.done} of ${p.total} done`;
 
 export const itemKey=key;

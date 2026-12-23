@@ -6,6 +6,7 @@ import {Instructor} from '../../src/lessons/instructor';
 import {LESSONS,planLesson} from '../../src/lessons/syllabus';
 import {EventLog} from '../../src/app/eventLog';
 import {pointAtAlong} from '../../src/world/roadGeometry';
+import {crossingsOn} from '../../src/lessons/syllabus';
 import type {Aspect,LiveStop} from '../../src/world/trafficSignals';
 import goodmayesJson from '../../content/locations/goodmayes.json';
 import brentwoodJson from '../../content/locations/brentwood-paired-mini-roundabouts.json';
@@ -21,7 +22,7 @@ describe('lessons: routes chosen for the topic',()=>{
   it('eleven lessons (the last the manoeuvres), numbered in order, each with a briefing and the Highway Code rules',()=>{
     expect(LESSONS.map(l=>l.number)).toEqual([1,2,3,4,5,6,7,8,9,10,11]);
     expect(LESSONS.at(-1)!.manoeuvres).toEqual(['emergency-stop','pull-up-right','parallel-park']);
-    for(const l of LESSONS){expect(l.briefing.length).toBeGreaterThan(0);expect(l.rules).toMatch(/Highway Code/)}
+    for(const l of LESSONS){expect(l.briefing.length).toBeGreaterThan(0);expect(l.steps.length).toBeGreaterThan(2);expect(l.say.split(' ').length).toBeLessThan(25);expect(l.rules).toMatch(/Highway Code/)}
   });
   it('turning left: a route with several left turns into side roads',()=>{
     expect(plan('left-turns').steps.filter(s=>s.kind==='side'&&s.turn==='left').length).toBeGreaterThanOrEqual(2);
@@ -35,6 +36,19 @@ describe('lessons: routes chosen for the topic',()=>{
   it('traffic lights: the route goes through them',()=>{
     expect(plan('traffic-lights').steps.some(s=>s.kind==='lights')).toBe(true);
   });
+  it('a lesson with its own streets meets plenty of what it is about, whichever way it goes',async()=>{
+    const node=(m:string)=>import(/* @vite-ignore */ m);
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    for(const [id,least] of [['mini-roundabouts',4],['traffic-lights',4],['crossings',5]] as const){
+      const l=lesson(id),place=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${l.scene}.json.gz`)).toString()).location);
+      const streets=new RoadNetwork(place),at=streets.locate(place.spawn.position.x,place.spawn.position.z,place.spawn.headingDeg*Math.PI/180)!;
+      for(let seed=1;seed<=6;seed++){
+        const route=planLesson(streets,l,place,at,l.length,seed);
+        const met=id==='crossings'?crossingsOn(route,place):route.steps.filter(s=>s.kind===(id==='traffic-lights'?'lights':'roundabout')).length;
+        expect(met,`${id}, start ${seed}`).toBeGreaterThanOrEqual(least);
+      }
+    }
+  },60000);
   it('mini-roundabouts: Goodmayes\'s only one has no road into it (so the lesson says so); at Brentwood the route goes round one',()=>{
     expect(net.wayTo(start,j=>j.kind==='roundabout',1)).toBeNull();
     const brentwood=parseLocation(brentwoodJson),bnet=new RoadNetwork(brentwood);
@@ -53,7 +67,7 @@ describe('the instructor',()=>{
     let time=0;
     const events=new EventLog(()=>time);
     const learner={x:sp.position.x,z:sp.position.z,heading:sp.headingDeg*Math.PI/180,speed:0,indicator:'off' as 'off'|'left'|'right'};
-    const said:string[]=[];
+    const said:string[]=[],shown:string[]=[];
     const l=lesson(id);
     const instructor=new Instructor({location:goodmayes,lesson:l,events,now:()=>time,learner:()=>learner,traffic:()=>[],signals:()=>[],parked:[],say:t=>said.push(t)});
     const examiner=new Examiner(net,()=>learner,{target:l.length,seed:1,say:t=>said.push(t),events,onComplete:()=>{},listener:instructor,
@@ -80,9 +94,11 @@ describe('the instructor',()=>{
         }
         const dt=1/Math.max(1,learner.speed);
         time+=dt;examiner.fixedUpdate(dt);instructor.fixedUpdate(dt);
+        const now=instructor.routine()?.map(s=>`${s.label} ${s.state}`).join(', ');
+        if(now&&now!==shown.at(-1))shown.push(now);
       }
     }
-    return {said,notes:instructor.notes(),counts:instructor.counts,first};
+    return {said,shown,notes:instructor.notes(),counts:instructor.counts,first};
   }
   it('careful: no reminders, "well done", and the turn listed as done well',()=>{
     const r=drive('left-turns',true);
@@ -90,23 +106,51 @@ describe('the instructor',()=>{
     expect(r.said.some(t=>/mirror/i.test(t)&&!/^Well done|^Good/.test(t))).toBe(false);
     expect(r.said.some(s=>/^(Well done|Good)/.test(s))).toBe(true);
     expect(r.counts.improve).toBe(0);
+    // The routine on the screen, ticked in order.
+    expect(r.shown.filter(s=>s.startsWith('Interior'))).toEqual(expect.arrayContaining([
+      'Interior mirror next, Left mirror todo, Signal left todo, Slow down todo',
+      'Interior mirror done, Left mirror next, Signal left todo, Slow down todo',
+      'Interior mirror done, Left mirror done, Signal left next, Slow down todo',
+      'Interior mirror done, Left mirror done, Signal left done, Slow down next',
+      'Interior mirror done, Left mirror done, Signal left done, Slow down done']));
   });
   it('no mirrors, no signal: reminded in good time, then told what to do next time',()=>{
     const r=drive('left-turns',false);
     expect(r.said).toContain('Interior mirror first, then your left mirror.');
     expect(r.said.some(s=>s.startsWith('Next time,'))).toBe(true);
-    expect(r.notes.some(n=>/signal left/.test(n))).toBe(true);
+    expect(r.notes.some(n=>/signal left/i.test(n))).toBe(true);
   });
   it('signalling before the mirrors: told at once that the mirrors come first, and the turn is not praised',()=>{
     const r=drive('left-turns',false,false,true);
     expect(r.said).toContain('Mirrors before you signal: interior mirror, then the side mirror, then signal.');
     expect(r.notes.some(n=>/before you signal, not after/.test(n))).toBe(true);
+    expect(r.shown.some(s=>s.startsWith('Interior mirror wrong, Left mirror wrong, Signal left done'))).toBe(true);
   });
   it('a mistake on the way is corrected at once, and the junction is not praised even if the routine was right',()=>{
     const r=drive('left-turns',true,true);
     expect(r.said.some(t=>/mounted the pavement/.test(t))).toBe(true);
     expect(r.said.some(t=>/^(Well done|Good\.)/.test(t))).toBe(false);
     expect(r.notes.some(n=>/pavement/.test(n))).toBe(true);
+  });
+});
+
+describe('the look round before moving off, on the screen',()=>{
+  it('ticks every mirror and blind spot, asks for a fresh look right after a wait, then says to go',()=>{
+    let time=0;
+    const events=new EventLog(()=>time),learner={x:sp.position.x,z:sp.position.z,heading:0,speed:0,indicator:'off' as const};
+    const instructor=new Instructor({location:goodmayes,lesson:lesson('moving-off-stopping'),events,now:()=>time,learner:()=>learner,traffic:()=>[],signals:()=>[],parked:[],say:()=>{}});
+    instructor.reset();
+    const look=(target:string)=>{events.emit('observation.dwell',{target});instructor.fixedUpdate(1/60)};
+    const states=()=>instructor.routine()!.map(s=>s.state).join(' ');
+    expect(states()).toBe('todo todo todo todo todo');
+    for(const t of ['left-shoulder','left-door','interior','right-door'])look(t);
+    expect(states()).toBe('done done done done todo');
+    look('right-shoulder');
+    expect(states()).toBe('done done done done done next');
+    time=9;
+    expect(instructor.routine()!.map(s=>s.label).slice(-2)).toEqual(['Look right again','Move off']);
+    learner.speed=3;instructor.fixedUpdate(1/60);
+    expect(instructor.routine()).toBeNull();
   });
 });
 

@@ -13,6 +13,8 @@ export async function pick(page:Page,exercise:string,mode:Mode=DRILLS.has(exerci
     if(await places.isVisible())await page.click('#place-back');
     else if(!(await page.locator(`[data-drive-mode=${mode}]`).isVisible()))await page.click('[data-tab=home]');
     await page.click(`[data-drive-mode=${mode}]`);
+    // (Guided Practice opens the chapters; the places and drills are a row there.)
+    if(mode==='lesson')await page.click('#learn-places');
     await expect(page.locator('#place-title')).toHaveText(TITLE[mode]);
   }
   await page.click(`[data-exercise=${exercise}]`);

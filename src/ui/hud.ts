@@ -68,6 +68,21 @@ export class Hud{
     this.status.textContent=text;
   }
 
+  private readonly routine=$('hud-routine');
+  private routineShown='';
+  /** A lesson's routine for what is coming up, ticked off as each step is done (null: nothing to show). */
+  setRoutine(steps:readonly {label:string;state:string}[]|null):void{
+    const key=steps?.map(s=>`${s.state}:${s.label}`).join('|')??'';
+    if(key===this.routineShown)return;
+    this.routineShown=key;
+    this.routine.hidden=!key;
+    this.routine.replaceChildren(...(steps??[]).map(s=>{
+      const li=document.createElement('li');li.textContent=s.label;li.className=s.state;
+      if(s.state==='done'||s.state==='wrong')li.setAttribute('aria-label',`${s.label}: ${s.state==='done'?'done':'not in time'}`);
+      return li;
+    }));
+  }
+
   private taskTimer=0;
 
   /** Shows the task briefly, then folds it away so it does not cover the mirrors. The Task button recalls it. */

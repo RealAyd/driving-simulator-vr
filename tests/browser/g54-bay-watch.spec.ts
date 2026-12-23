@@ -13,7 +13,7 @@ async function openDrill(page:Page,title:string){
   await page.click('[data-tab=learn]');
   await page.locator('#chapter-list .learn-row',{hasText:'Manoeuvres'}).click();
   await page.click(`#chapter-items .learn-row:has(b:text-is("${title}"))`);
-  await expect(page.locator('#exercise-briefing')).toContainText(title);
+  await expect(page.locator('#exercise-title')).toHaveText(title);
 }
 /** Each reference point shown while watching, in order, and whether the reversing camera came on (recorded in the
  * page each frame). */

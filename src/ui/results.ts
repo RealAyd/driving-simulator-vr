@@ -17,6 +17,23 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,className?
   return node;
 }
 
+/** How many things to work on a lesson's report leads with; the rest are under More. */
+const WORK_ON=3;
+/** A lesson's notes: the few things to work on first, then what went well; anything over that is folded away. */
+function lessonNotes(items:readonly {kind:string;item:HTMLElement}[]):HTMLElement[]{
+  const of=(kind:string)=>items.filter(i=>i.kind===kind).map(i=>i.item);
+  const section=(title:string,rows:HTMLElement[])=>{
+    if(!rows.length)return [];
+    const out:HTMLElement[]=[el('li',title,'notes-head'),...rows.slice(0,WORK_ON)];
+    if(rows.length>WORK_ON){
+      const more=el('li',undefined,'notes-more'),fold=document.createElement('details'),list=el('ul',undefined,'notes');
+      list.append(...rows.slice(WORK_ON));fold.append(el('summary',`${rows.length-WORK_ON} more`),list);more.append(fold);out.push(more);
+    }
+    return out;
+  };
+  return [...section('Work on',of('improve')),...section('Done well',of('good')),...of('info')];
+}
+
 /** Renders an attempt result. Text only (no innerHTML), so content cannot inject markup. */
 export function renderResults(result:AttemptResult,eventTime:(id:string)=>number|undefined,attemptsSaved:number,storage:'indexeddb'|'memory',saveFailed=false,sheet:SheetExtras|null=null):void{
   const mock=result.mockTest,lesson=result.lesson;
@@ -24,7 +41,7 @@ export function renderResults(result:AttemptResult,eventTime:(id:string)=>number
   // A lesson has no verdict: what went well and what to work on.
   const label=(sev:Severity)=>lesson&&sev==='minor'?'To work on':mock&&sev==='minor'?'Driving fault':SEVERITY_TEXT[sev];
   const title=document.getElementById('results-title')!;
-  title.textContent=lesson?`Lesson ${lesson.number}: ${lesson.title}`:mock?`Mock test: ${!mock.finished?'ended early':mock.passed?'PASS':'FAIL'}`:OUTCOME_TEXT[result.outcome];
+  title.textContent=lesson?lesson.title:mock?`Mock test: ${!mock.finished?'ended early':mock.passed?'PASS':'FAIL'}`:OUTCOME_TEXT[result.outcome];
   title.classList.toggle('verdict-pass',!!mock?.passed);
   title.classList.toggle('verdict-fail',!!mock&&mock.finished&&!mock.passed);
   const worst=result.findings[0]?.severity;
@@ -45,18 +62,20 @@ export function renderResults(result:AttemptResult,eventTime:(id:string)=>number
     const head=el('div',undefined,'finding-head');
     head.append(el('span',label(f.severity),'sev'),el('span',f.upgradedFrom?`(raised from ${label(f.upgradedFrom)})`:'','upgraded'));
     item.append(head,el('p',f.explanation));
+    if(lesson){list.append(item);continue}
     const evidence=f.eventIds.map(id=>{const t=eventTime(id);return t===undefined?id:`${id} at ${t.toFixed(1)} s`}).join(', ');
     item.append(el('small',`Rule ${f.ruleId} · incident ${f.incidentId}${evidence?` · evidence: ${evidence}`:''}`));
     list.append(item);
   }
   const notes=document.getElementById('results-notes')!;
   // Notes starting with IMPROVE are things to work on; the rest are things done well.
-  notes.replaceChildren(...result.notes.map(n=>{
-    const kind=n.startsWith(IMPROVE)?'improve':n.startsWith(INFO)?'info':null;
+  const items=result.notes.map(n=>{
+    const kind=n.startsWith(IMPROVE)?'improve':n.startsWith(INFO)?'info':'good';
     const item=el('li',kind==='improve'?n.slice(IMPROVE.length):kind==='info'?n.slice(INFO.length):n);
-    if(kind)item.classList.add(kind);
-    return item;
-  }));
+    if(kind!=='good')item.classList.add(kind);
+    return {kind,item};
+  });
+  notes.replaceChildren(...(lesson?lessonNotes(items):items.map(i=>i.item)));
   notes.hidden=result.notes.length===0;
   document.getElementById('results-meta')!.textContent=
     `${result.durationSeconds.toFixed(0)} s · `+

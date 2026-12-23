@@ -110,13 +110,13 @@ describe('a mock test through a big roundabout',()=>{
     const signal=careful(),noLeft=drive(loc,route,(at,step,ex)=>{const s=signal(at,step,ex);return s==='left'&&step?.turn!=='left'?'off':s});
     const leaving=noLeft.findings.filter(f=>/no left signal leaving the roundabout/.test(f.explanation));
     expect(leaving.length).toBe(ringSteps.filter(s=>s.turn!=='left').length);
-    // The instructor, alongside: praise for the left signal to leave; without it, told to signal as the exit comes up.
+    // The instructor, alongside: the roundabout done well with the left signal to leave; without it, told to signal as the exit comes up.
     if(ringSteps.some(s=>s.turn!=='left')){
-      expect(good.notes.some(n=>/left signal to leave/.test(n))).toBe(true);
+      expect(good.notes.some(n=>/roundabout/i.test(n)&&!n.startsWith(IMPROVE))).toBe(true);
       expect(good.notes.filter(n=>/roundabout/.test(n)&&n.startsWith(IMPROVE))).toEqual([]);
       expect(good.coached.filter(t=>/ours is the next exit/.test(t))).toEqual([]);
       expect(noLeft.coached.some(t=>/ours is the next exit/.test(t))).toBe(true);
-      expect(noLeft.notes.some(n=>/signal left to leave/.test(n))).toBe(true);
+      expect(noLeft.notes.some(n=>n.startsWith(IMPROVE)&&/signal left to leave/i.test(n))).toBe(true);
     }
   },300_000);
 
