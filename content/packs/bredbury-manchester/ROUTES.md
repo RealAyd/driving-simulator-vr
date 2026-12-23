@@ -214,3 +214,11 @@ right into the test centre, please." Route 2: "When you're ready, drive out of t
 "At the mini-roundabout, follow the road ahead, please.", "At the traffic lights, follow the road ahead, please.", "Follow
 the road ahead, please.", "Pull up on the left at a convenient place, please.", "Move off when you're ready, please.", "At
 the mini-roundabout, turn right, please.", "Turn left into the test centre, please."
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right: Stockport Road West is kept clear of background traffic where Skip ahead puts the car for the Ashton Road lights.

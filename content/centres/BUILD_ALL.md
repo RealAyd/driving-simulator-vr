@@ -96,7 +96,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 88 | Airdrie | 0 | 0 | 6673 | |
 | 89 | Nuneaton | 0 | 0 | 6634 | |
 | 90 | Cheltenham | 0 | 0 | 6545 | built: route 1 (`cheltenham-1`), all checks pass, 23 December; in the next release |
-| 91 | Gloucester | 0 | 0 | 6511 | |
+| 91 | Gloucester | 0 | 0 | 6511 | built: route 1 (`gloucester-1`), all checks pass, 23 December; in the next release |
 | 92 | Blyth | 0 | 0 | 6493 | |
 | 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), all checks pass, 23 December; in the next release |
 | 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | built: route 1 (`stoke-on-trent-cobridge-1`), all checks pass, 23 December; in the next release |
