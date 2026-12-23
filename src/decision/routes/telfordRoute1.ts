@@ -250,7 +250,8 @@ export const TELFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(598.1,-13.5),
       starts:[{actor:'cyclist',at:p(587.9,-51.1),delay:0}],
       endAt:p(603.4,21.1),
-      quiet:[{x:594,z:-30,radius:46}],
+      quietUntil:p(615.7,80.4),
+      quiet:[{x:612,z:60,radius:42},{x:594,z:-30,radius:46}],
       place:{
         check:{pause:{kind:'stop',at:p(598.1,-13.5)},when:{actor:'cyclist',at:p(593.1,-26.7)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},

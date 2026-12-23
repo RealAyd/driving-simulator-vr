@@ -53,3 +53,12 @@ Challenge 5: the blue car turned into Southburn Terrace, the learner's own road;
 ## With the roundabout fix (22 December 2026)
 
 The drive result above is from before the changes to this route and the engine's roundabout lane fix (claude/roundabout-lane-fix, not merged yet). With that fix in a scratch copy: **6 of 6**, tested on the scene as built. Do not rebuild the scene: a fresh one parks cars differently and the car then hits two bollards. **Unlisted** until the fix is merged.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right on the scene as built: Stockton Road's two made-up islands are taken off, as the map has none; and the car's line
+passes clear of the real one by the crossing.

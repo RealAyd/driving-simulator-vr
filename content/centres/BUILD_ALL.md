@@ -117,7 +117,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 109 | Weston-super-Mare | 0 | 0 | 5807 | built: route 1 (`weston-super-mare-1`), all checks pass, 23 December; in the next release |
 | 110 | Grimsby Coldwater | 0 | 0 | 5754 | built: route 1 (`grimsby-coldwater-1`), all checks pass, 23 December; in the next release |
 | 111 | Yeovil | 0 | 0 | 5754 | built: route 1 (`yeovil-1`), all checks pass, 23 December; in the next release |
-| 112 | Hartlepool | 0 | 0 | 5725 | |
+| 112 | Hartlepool | 0 | 0 | 5725 | built: route 1 (`hartlepool-1`), all checks pass, 23 December; in the next release |
 | 113 | Shrewsbury | 0 | 0 | 5712 | built: route 1 (`shrewsbury-1`), all checks pass, 23 December; in the next release |
 | 114 | Widnes | 0 | 0 | 5673 | built: route 1 (`widnes-1`), all checks pass, 23 December; in the next release |
 | 115 | Telford | 0 | 0 | 5663 | |
