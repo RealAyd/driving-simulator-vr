@@ -39,6 +39,9 @@ const levels=(v:{faults:{level:string}[]})=>v.faults.map(f=>f.level);
 type Run=Awaited<ReturnType<typeof drive>>;
 const keyOf=(p:Run['pauses'][number])=>`${p.at.challenge.id}/${p.at.stage.id}`;
 
+/** Routes with no way between challenges long enough for Skip ahead (runner.ts, SKIP_MIN): it is never offered. */
+const NOTHING_TO_SKIP=new Set(['oxford-cowley-1']);
+
 (ROUTES.length?describe:describe.skip)(`decision routes${centre?` for ${centre}`:''}: as authored`,()=>{
   for(const route of ROUTES){
     // (Eight a route, seven for the few named in tools/centres/challengeCount.mjs; Brentwood 1, the roundabouts pilot, has twelve: every roundabout it drives through is tested.)
@@ -139,7 +142,7 @@ async function endOf(route:DecisionRoute){
       const route=await asDriven(authored);
       const r=await drive({},null,30,4,route,true);
       console.log(`${route.id} with skips: ${r.skips} skips, ${Math.round(r.driven)} s driven`);
-      expect(r.skips).toBeGreaterThan(0);
+      if(NOTHING_TO_SKIP.has(route.id))expect(r.skips).toBe(0);else expect(r.skips).toBeGreaterThan(0);
       drivenRight(r,route,await endOf(route));
       trafficRight(r);
     },2_400_000);
