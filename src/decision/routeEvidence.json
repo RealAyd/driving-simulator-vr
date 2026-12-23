@@ -2113,5 +2113,15 @@
    "station-mini",
    "new-road-right"
   ]
+ },
+ "kingussie-1": {
+  "share": 0.73,
+  "known": 4,
+  "challenges": [
+   "ruthven-left",
+   "gynack-right",
+   "high-lights",
+   "dunbarry-right"
+  ]
  }
 }
