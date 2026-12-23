@@ -209,13 +209,13 @@ Each build session takes the next block of rows given to it and marks each row b
 | 201 | Pwllheli | 0 | 0 | 750 | built: route 1 (`pwllheli-1`), all checks pass, 23 December |
 | 202 | Watnall | 0 | 0 | 702 | |
 | 203 | Penzance | 0 | 0 | 671 | built: route 1 (`penzance-1`), all checks pass, 23 December |
-| 204 | Berwick-On-Tweed | 0 | 0 | 667 | |
+| 204 | Berwick-On-Tweed | 0 | 0 | 667 | built: route 1 (`berwick-on-tweed-1`), all checks pass, 23 December |
 | 205 | Montrose | 0 | 0 | 633 | built: route 1 (`montrose-1`), all checks pass, 23 December |
 | 206 | Bala | 0 | 0 | 574 | built: route 1 (`bala-1`), all checks pass, 23 December |
 | 207 | Malton | 0 | 0 | 562 | built: route 1 (`malton-1`), all checks pass, 23 December |
 | 208 | Peebles | 0 | 0 | 528 | built: route 1 (`peebles-1`), all checks pass, 23 December |
 | 209 | Castle Douglas | 0 | 0 | 516 | built: route 1 (`castle-douglas-1`), all checks pass, 23 December |
-| 210 | Whitby | 0 | 0 | 513 | |
+| 210 | Whitby | 0 | 0 | 513 | built: route 1 (`whitby-1`), all checks pass, 23 December |
 | 211 | Fraserburgh | 0 | 0 | 496 | built: route 1 (`fraserburgh-1`), all checks pass, 23 December |
 | 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | blocked: no car tests there (gov.uk's centre finder, 23 December 2026: 33 Brancroft Way, EN3 7NJ, lorry and bus tests only) |
 | 213 | Lerwick | 0 | 0 | 432 | |
