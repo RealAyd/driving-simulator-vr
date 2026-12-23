@@ -1920,5 +1920,15 @@
    "high-crossing",
    "east-port-lights"
   ]
+ },
+ "fort-william-1": {
+  "share": 0.6,
+  "known": 4,
+  "challenges": [
+   "an-aird-roundabout",
+   "glen-nevis-mini",
+   "belford-crossing",
+   "bypass-roundabout"
+  ]
  }
 }

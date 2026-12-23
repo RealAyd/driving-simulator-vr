@@ -493,7 +493,7 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       instructAt:p(29.1,-460.2),
       starts:[{actor:'goods-left-car',at:p(29.1,-460.2),delay:0}],
       endAt:p(-71.9,-482.1),
-      quiet:[{x:-45,z:-528,radius:18},{x:-49,z:-557,radius:14}],
+      quiet:[{x:-45,z:-528,radius:18},{x:-49,z:-557,radius:14},{x:48,z:-450,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-28.5,-520.9)},frame:{yaw:0,pitch:22},state:'On Goods Lane, Albert Street ahead.'},
         line:{pause:{kind:'stop',at:p(-44.8,-527.8)},when:{actor:'goods-left-car',at:p(-49.0,-556.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},

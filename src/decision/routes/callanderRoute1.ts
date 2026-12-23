@@ -278,7 +278,7 @@ export const CALLANDER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(522.6,288.5),
       starts:[{actor:'glen-left-car',at:p(522.6,288.5),delay:0}],
       endAt:p(521.3,169.3),
-      quiet:[{x:565,z:193,radius:18},{x:584,z:166,radius:14}],
+      quiet:[{x:565,z:193,radius:18},{x:584,z:166,radius:14},{x:514,z:312,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(557.7,209.8)},frame:{yaw:0,pitch:22},state:'On Glen Gardens, Livingstone Avenue ahead.'},
         line:{pause:{kind:'stop',at:p(564.8,193.2)},when:{actor:'glen-left-car',at:p(584.1,166.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
