@@ -49,7 +49,7 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Haddington: Court Street and Dunbar Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:102.8,z:-159.1,headingDeg:325},
   through:pts([[294,-92],[190,60],[18,115],[-108,-59],[-485,-117],[-659,114],[-382,235],[-164,218],[-64,260],[20,347],[239,356],[513,315],[622,88],[659,-237],[649,-356],[529,-303],[379,-250],[235,-205],[220,-172]]),
-  shifts:[{from:p(392.1,331.0),to:p(399.0,325.3),left:0.5},{from:p(-175.7,-148.8),to:p(-193.1,-166.8),left:1.2}],
+  shifts:[{from:p(392.1,331.0),to:p(399.0,325.3),left:0.5},{from:p(524.7,-328.4),to:p(527.9,-314.8),left:0.8},{from:p(-175.7,-148.8),to:p(-193.1,-166.8),left:1.2}],
   actors:[
     {id:'lydgait-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(LYDGAIT_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
