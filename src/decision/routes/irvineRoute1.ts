@@ -257,7 +257,8 @@ export const IRVINE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-143.1,-344.5),
       starts:[{actor:'riverside-left-pedestrian',at:p(-143.1,-344.5),delay:0}],
       endAt:p(-250.1,-327.3),
-      quiet:[{x:-242,z:-360,radius:20},{x:-238,z:-370,radius:16}],
+      quietUntil:p(-309.2,-77.7),
+      quiet:[{x:-291,z:-131,radius:26},{x:-242,z:-360,radius:20},{x:-238,z:-370,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-205.9,-361.2)},frame:{yaw:0,pitch:22},state:'On Annick Road, Riverside Way ahead on the left.'},
         mouth:{pause:{kind:'stop',at:p(-229.0,-367.6)},when:{actor:'riverside-left-pedestrian',at:p(-243.6,-360.7)},frame:{yaw:10,pitch:30},
