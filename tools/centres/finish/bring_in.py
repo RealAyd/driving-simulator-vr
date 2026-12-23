@@ -5,7 +5,7 @@ P={'idx':'src/decision/routes/index.ts','rc':'src/decision/routeCentres.ts','htm
 T={k:open(p).read() for k,p in P.items()};btn=[];imps=[];cons=[];names=[];ahead=[]
 for a in sys.argv[1:]:
     b,c,nm=a.split(':');ref='origin/claude/'+b;tree=g('ls-tree','-r','--name-only',ref).split('\n')
-    f=os.path.basename(g('grep','-l',f"id:'{c}-1'",ref,'--','src/decision/routes').strip())[:-3]
+    f=os.path.basename(g('grep','-lE',f"^ *\"?id\"?: *['\"]{c}-1['\"]",ref,'--','src/decision/routes').strip())[:-3]
     files=[x for x in tree if x and (f'/{c}/' in x or re.search(rf'/{c}(-evidence|-route-1|-routes|\.spec)?\.(json|json\.gz|png)$',x) or re.search(rf'routes/{f}(Paths)?\.ts$',x))]
     subprocess.run(['git','checkout',ref,'--',*files],check=True)
     k=re.search(r'export const (\w+_ROUTE_1)\b',open(f'src/decision/routes/{f}.ts').read()).group(1);imps.append(f"import {{{k}}} from './{f}';");cons.append(k)
