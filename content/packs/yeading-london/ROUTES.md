@@ -62,3 +62,12 @@ the bend at the end of Yeading Fork (1.5 m).
 Later, on the new roundabout lanes: the pedestrian's pause on Willow Tree Lane moved closer (at 54 m they were too small to
 see), and quiet circles added at the mini-roundabout before The Parkway and at Cygnet Way's mouth, where traffic jammed or
 came up to the car. **6 of 6** again after that.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Put right: the first instruction's point is on the car's own lane out (it was nearer the lane home, so the checker read every
+challenge after it wrongly).

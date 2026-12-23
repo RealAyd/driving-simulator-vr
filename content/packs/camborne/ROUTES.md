@@ -66,3 +66,9 @@ Fixed on the way (in the route):
   drive test's 2.2 m); the car pulls in 0.65 m.
 - The second lights (Druid's Road on to Wilson Way) are kept clear of background traffic until the car is through
   (the lights challenge's `quietUntil`): in traffic pattern 4 a car standing in the junction was passed at 0.27 m.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**

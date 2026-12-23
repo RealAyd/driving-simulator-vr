@@ -106,11 +106,11 @@ Each build session takes the next block of rows given to it and marks each row b
 | 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), all checks pass, 23 December; in the next release |
 | 99 | Maidstone | 0 | 0 | 6330 | built: route 1 (`maidstone-1`), all checks pass, 23 December; in the next release |
 | 100 | Hornchurch (London) | 0 | 0 | 6310 | built: route 1 (`hornchurch-london-1`), all checks pass, 23 December; in the next release |
-| 101 | Yeading (London) | 0 | 0 | 6289 | |
-| 102 | Blackpool | 0 | 0 | 6271 | |
-| 103 | Newton Abbot | 0 | 0 | 6263 | |
-| 104 | Loughton (London) | 0 | 0 | 6009 | |
-| 105 | Camborne | 0 | 0 | 5967 | |
+| 101 | Yeading (London) | 0 | 0 | 6289 | built: route 1 (`yeading-london-1`), all checks pass, 23 December; in the next release |
+| 102 | Blackpool | 0 | 0 | 6271 | built: route 1 (`blackpool-1`), all checks pass, 23 December; in the next release |
+| 103 | Newton Abbot | 0 | 0 | 6263 | built: route 1 (`newton-abbot-1`), all checks pass, 23 December; in the next release |
+| 104 | Loughton (London) | 0 | 0 | 6009 | built: route 1 (`loughton-london-1`), all checks pass, 23 December; in the next release |
+| 105 | Camborne | 0 | 0 | 5967 | built: route 1 (`camborne-1`), all checks pass, 23 December; in the next release |
 | 106 | Dundee | 0 | 0 | 5851 | |
 | 107 | Scunthorpe | 0 | 0 | 5837 | |
 | 108 | Rotherham | 0 | 0 | 5817 | built: route 1 (`rotherham-1`), all checks pass, 23 December; in the next release |

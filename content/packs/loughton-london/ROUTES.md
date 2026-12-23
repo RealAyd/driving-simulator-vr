@@ -75,3 +75,11 @@ The Campus, with challenge 6's instruction given before it (run 3, pattern 4: a 
 35 seconds); and the lights' quiet circles kept off Barrington Green (run 3).
 
 **22 December 2026, still unlisted.** The Traps Hill mini-roundabout is a right turn, the second exit, with a right signal (Alderton Hill bears 47 degrees left of the way in, Traps Hill 58 right). Driven in a scratch copy with `claude/roundabout-lane-fix` merged: **5 of 6**, pattern 4 failing as before, a background car in the quiet circle of the Chigwell Lane lights.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
+
+Traffic pattern 4, which failed at the Chigwell Lane lights with the earlier parked cars, passes.

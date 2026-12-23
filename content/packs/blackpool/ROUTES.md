@@ -60,3 +60,9 @@ and the Amy Johnson Way lights are driven through with no challenge (the car wai
 
 The pedestrian's pause on Common Edge Road is 38 m off (at 53 m they were too small to see on a phone); **6 of 6** after that.
 The way is eased 0.3 m right round the corner at (-544, -178) in the scene, where the car's middle touched the pavement.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
