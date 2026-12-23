@@ -299,6 +299,7 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(335.5,-539.2),
       starts:[{actor:'tanerdy-roundabout-car',at:p(335.5,-539.2),delay:0}],
       endAt:p(437.4,-601.3),
+      quietUntil:p(457.3,-613.3),
       quiet:[{x:422,z:-565,radius:17},{x:385,z:-565,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(375.0,-562.8)},frame:{yaw:0,pitch:22},state:'On Tanerdy, the roundabout ahead.'},
@@ -424,6 +425,7 @@ export const CARMARTHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(483.6,-626.5),
       starts:[{actor:'bronwydd-roundabout-car',at:p(483.6,-626.5),delay:0}],
       endAt:p(380.0,-562.2),
+      quietUntil:p(371.5,-558.8),
       quiet:[{x:422,z:-565,radius:17},{x:437,z:-598,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(445.6,-602.5)},frame:{yaw:0,pitch:22},state:'On Bronwydd Road, the roundabout ahead.'},

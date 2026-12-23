@@ -374,8 +374,8 @@ export const SKEGNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(290.9,-276.9),
       starts:[{actor:'cyclist',at:p(351.7,-242.3),delay:0}],
       endAt:p(260.8,-294.9),
-      quietUntil:p(226.2,-314.9),
-      quiet:[{x:291,z:-277,radius:42}],
+      quietUntil:p(-211.1,-526.7),
+      quiet:[{x:291,z:-277,radius:42},{x:-200,z:-552,radius:32}],
       place:{
         check:{pause:{kind:'stop',at:p(290.9,-276.9)},when:{actor:'cyclist',at:p(309.9,-267.9)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
