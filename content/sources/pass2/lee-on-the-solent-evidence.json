@@ -1,0 +1,187 @@
+{
+ "centre": "Lee On The Solent",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.80996,
+  "lon": -1.20069
+ },
+ "address_checked": "2026-12-23",
+ "address": "The Richard Sainsbury Building, Daedalus Argus Gate, Daedalus Drive, Lee on the Solent, PO13 9JY",
+ "address_note": "gov.uk's centre finder, 23 December 2026. The map has the building beside Daedalus Drive.",
+ "searches": [
+  "routepov.com/centres/lee-on-the-solent (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/lee-on-the-solent",
+   "published": "routes last updated 3 November 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Broom Way",
+    "Daedalus Drive",
+    "Stubbington Lane",
+    "Gosport Road",
+    "Mays Lane",
+    "Peak Lane",
+    "Privett Road",
+    "Rowner Road"
+   ],
+   "note": "Counts of the roads used on only 5 recorded traces from the current site."
+  }
+ ],
+ "places": [
+  {
+   "name": "Broom Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.807843,
+    "lon": -1.197723
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Daedalus Drive",
+   "kind": "road",
+   "map": {
+    "lat": 50.810776,
+    "lon": -1.199921
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Stubbington Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.8102,
+    "lon": -1.214122
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Gosport Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.821116,
+    "lon": -1.201973
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Mays Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.826865,
+    "lon": -1.214043
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Peak Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.836126,
+    "lon": -1.210814
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Rowner Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.81998,
+    "lon": -1.188956
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 3 of 5 traces."
+  },
+  {
+   "name": "Daedalus Drive and Stubbington Lane lights",
+   "kind": "lights",
+   "map": {
+    "lat": 50.810528,
+    "lon": -1.214366
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Stubbington Lane and Gosport Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.824568,
+    "lon": -1.213257
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Peel Common Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.820301,
+    "lon": -1.189669
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Broom Way and Daedalus Drive lights",
+   "kind": "lights",
+   "map": {
+    "lat": 50.811246,
+    "lon": -1.19365
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet."
+  }
+ ],
+ "unmatched": [
+  "Privett Road"
+ ],
+ "summary": "One source names roads: only 5 recorded traces from the current site. Every road is likely, none confirmed."
+}

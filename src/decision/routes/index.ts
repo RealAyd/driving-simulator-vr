@@ -223,6 +223,9 @@ import {SALE_ROUTE_1} from './saleRoute1';
 import {PLYMOUTH_ROUTE_1} from './plymouthRoute1';
 import {WATFORD_ROUTE_1} from './watfordRoute1';
 import {ABERYSTWYTH_PARK_AVENUE_ROUTE_1} from './aberystwythParkAvenueRoute1';
+import {SLOUGH_LONDON_ROUTE_1} from './sloughLondonRoute1';
+import {BRISTOL_KINGSWOOD_ROUTE_1} from './bristolKingswoodRoute1';
+import {LEE_ON_THE_SOLENT_ROUTE_1} from './leeOnTheSolentRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -282,6 +285,9 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
   SWINDON_ROUTE_1,SWINDON_ROUTE_2,
   GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  LEE_ON_THE_SOLENT_ROUTE_1,
+  BRISTOL_KINGSWOOD_ROUTE_1,
+  SLOUGH_LONDON_ROUTE_1,
   ABERYSTWYTH_PARK_AVENUE_ROUTE_1,
   WATFORD_ROUTE_1,
   GOSFORTH_ROUTE_1,SALE_ROUTE_1,

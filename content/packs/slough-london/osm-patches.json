@@ -1,0 +1,7 @@
+[
+ {"op": "set-tag", "type": "way", "id": 1314125205, "k": "name", "v": "High Street", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1314133041, "k": "name", "v": "Ditton Road", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1314133234, "k": "name", "v": "London Road", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1314133236, "k": "name", "v": "London Road", "why": "A short link at the High Street and London Road lights with no name on the map: named as the road it leads to, so the planner may turn on to it."},
+ {"op": "set-tag", "type": "way", "id": 1283819477, "k": "name", "v": "Waterside Drive", "why": "The left turn lane from Station Road into Waterside Drive has no name on the map: it is that road's end."}
+]

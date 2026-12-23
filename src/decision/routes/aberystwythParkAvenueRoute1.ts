@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'boulevard-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-528.9,-35.3)},when:{actor:'boulevard-right-car',at:p(-499.2,-19.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'boulevard-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-529.0,-35.2)},when:{actor:'boulevard-right-car',at:p(-499.2,-19.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of the test centre\'s road, at the edge of Boulevard St Brieuc.'}},
   'parc-y-llyn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,392.2)},when:{actor:'parc-y-llyn-roundabout-car',at:p(168.0,416.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Quebec Road, the crossing just ahead.'}},
   'northgate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-518.5,-629.8)},lights:'red',when:{actor:'northgate-crossing-pedestrian',at:p(-564.0,-628.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Northgate Street, the crossing just ahead.'}},
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-542.1,-62.2)},when:{actor:'centre-right-car',at:p(-499.6,-19.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into the test centre\'s road.'}}
 };
 
@@ -47,9 +47,9 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
   title:'Aberystwyth: Boulevard St Brieuc and Northgate Street',
   scene:'aberystwyth-park-avenue-route-1',
   briefing:'Aberystwyth: Boulevard St Brieuc and Northgate Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-574,z:25,headingDeg:40},
+  start:{x:-562,z:12,headingDeg:40},
   through:pts([[-419,37],[-150,224],[45,337],[282,479],[609,608],[709,461],[650,239],[335,-61],[83,-157],[-251,-489],[-405,-605],[-560,-635],[-584,-592],[-585,-509],[-700,-435],[-738,-288],[-658,-192],[-558,7]]),
-  shifts:[{from:p(565.8,626.3),to:p(588.1,615.1),left:0.5}],
+  shifts:[{from:p(382.1,600.5),to:p(383.5,602.0),left:0.9},{from:p(-584.3,-631.5),to:p(-588.7,-622.8),left:-0.9},{from:p(-620.9,-482.8),to:p(-626.1,-479.9),left:-0.75},{from:p(-788.1,-369.2),to:p(-790.3,-362.7),left:-0.5},{from:p(-679.9,-222.2),to:p(-675.0,-214.7),left:0.6},{from:p(563.0,627.6),to:p(585.4,616.4),left:0.5}],
   actors:[
     {id:'boulevard-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BOULEVARD_RIGHT_CAR)},
     {id:'parc-y-llyn-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PARC_Y_LLYN_ROUNDABOUT_CAR)},
@@ -66,14 +66,14 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Emerging, right turn',
       where:'Leaving the test centre: the end of the test centre\'s road, right on to Boulevard St Brieuc',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-561.8,9.4),
-      starts:[{actor:'boulevard-right-car',at:p(-561.8,9.4),delay:0}],
-      endAt:p(-482.9,-11.0),
+      instructAt:p(-559.3,6.4),
+      starts:[{actor:'boulevard-right-car',at:p(-559.3,6.4),delay:0}],
+      endAt:p(-485.3,-12.9),
       quiet:[{x:-529,z:-35,radius:18},{x:-499,z:-20,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-539.5,-20.7)},frame:{yaw:0,pitch:22},state:'On the test centre\'s road, Boulevard St Brieuc ahead.'},
-        line:{pause:{kind:'stop',at:p(-528.9,-35.3)},when:{actor:'boulevard-right-car',at:p(-499.2,-19.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-528.9,-35.3)},when:{actor:'boulevard-right-car',at:p(-540.1,-55.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-539.6,-20.6)},frame:{yaw:0,pitch:22},state:'On the test centre\'s road, Boulevard St Brieuc ahead.'},
+        line:{pause:{kind:'stop',at:p(-529.0,-35.2)},when:{actor:'boulevard-right-car',at:p(-499.2,-19.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-529.0,-35.2)},when:{actor:'boulevard-right-car',at:p(-540.1,-56.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -129,8 +129,8 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Roundabout, ahead (second exit)',
       where:'Boulevard St Brieuc at the Parc-y-Llyn roundabout, ahead on to Parc-y-Llyn',
       instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(94.7,360.5),
-      starts:[{actor:'parc-y-llyn-roundabout-car',at:p(94.7,360.5),delay:0}],
+      instructAt:p(92.0,359.1),
+      starts:[{actor:'parc-y-llyn-roundabout-car',at:p(92.0,359.1),delay:0}],
       endAt:p(221.9,429.2),
       quiet:[{x:185,z:410,radius:24},{x:150,z:388,radius:14}],
       place:{
@@ -194,14 +194,14 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Pulling up on the left',
       where:'Heol-y-Bont, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(524.1,643.0),
-      starts:[{actor:'cyclist',at:p(524.1,643.0),delay:0}],
-      endAt:p(588.1,615.1),
+      instructAt:p(521.2,644.0),
+      starts:[{actor:'cyclist',at:p(521.2,644.0),delay:0}],
+      endAt:p(585.4,616.4),
       selfCancel:false,
-      quiet:[{x:588,z:615,radius:36}],
+      quiet:[{x:585,z:616,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(565.8,626.3)},frame:{yaw:-15,pitch:28},state:'On Heol-y-Bont.'},
-        stopped:{pause:{kind:'stop',at:p(588.1,615.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(563.0,627.6)},frame:{yaw:-15,pitch:28},state:'On Heol-y-Bont.'},
+        stopped:{pause:{kind:'stop',at:p(585.4,616.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -250,15 +250,15 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Moving off',
       where:'Heol-y-Bont, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(588.1,615.1),
-      starts:[{actor:'cyclist',at:p(524.1,643.0),delay:0}],
-      endAt:p(620.1,600.8),
-      quietUntil:p(656.3,583.9),
-      quiet:[{x:588,z:615,radius:42}],
+      instructAt:p(585.4,616.4),
+      starts:[{actor:'cyclist',at:p(521.2,644.0),delay:0}],
+      endAt:p(617.3,602.1),
+      quietUntil:p(653.6,585.3),
+      quiet:[{x:585,z:616,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(588.1,615.1)},when:{actor:'cyclist',at:p(569.9,625.6)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(585.4,616.4)},when:{actor:'cyclist',at:p(567.2,627.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(588.1,615.1)},when:{actor:'cyclist',at:p(620.0,600.8)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(585.4,616.4)},when:{actor:'cyclist',at:p(617.2,602.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -302,8 +302,8 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Mini-roundabout, turn left',
       where:'Heol-y-Bont at the Ffordd Sulien mini-roundabout, left on to Ffordd Sulien',
       instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(734.5,376.3),
-      starts:[{actor:'ffordd-sulien-mini-car',at:p(734.5,376.3),delay:0}],
+      instructAt:p(732.9,378.9),
+      starts:[{actor:'ffordd-sulien-mini-car',at:p(732.9,378.9),delay:0}],
       endAt:p(738.1,285.7),
       quiet:[{x:774,z:303,radius:16},{x:760,z:332,radius:14}],
       place:{
@@ -491,15 +491,15 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       title:'Right turn across oncoming traffic',
       where:'Park Avenue, right into the test centre\'s road',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-580.2,-103.9),
-      starts:[{actor:'centre-right-car',at:p(-580.2,-103.9),delay:0}],
-      endAt:p(-540.1,-15.2),
-      quiet:[{x:-542,z:-62,radius:14},{x:-500,z:-20,radius:22},{x:-580,z:-104,radius:16}],
+      instructAt:p(-582.2,-106.2),
+      starts:[{actor:'centre-right-car',at:p(-582.2,-106.2),delay:0}],
+      endAt:p(-538.2,-17.6),
+      quiet:[{x:-544,z:-64,radius:14},{x:-500,z:-20,radius:22},{x:-582,z:-106,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-558.8,-79.4)},frame:{yaw:0,pitch:20},state:'On Park Avenue.'},
-        centre:{pause:{kind:'stop',at:p(-542.1,-62.2)},when:{actor:'centre-right-car',at:p(-499.6,-19.9)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-560.9,-81.6)},frame:{yaw:0,pitch:20},state:'On Park Avenue.'},
+        centre:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into the test centre\'s road.'},
-        clear:{pause:{kind:'stop',at:p(-542.1,-62.2)},when:{actor:'centre-right-car',at:p(-559.1,-75.0)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-561.2,-77.2)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[

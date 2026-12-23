@@ -255,7 +255,7 @@ export const PLYMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-302.9,858.2),
       starts:[{actor:'fletemoor-mini-car',at:p(-302.9,858.2),delay:0}],
       endAt:p(-210.7,901.1),
-      quiet:[{x:-242,z:927,radius:16},{x:-261,z:900,radius:14}],
+      quiet:[{x:-242,z:927,radius:16},{x:-261,z:900,radius:14},{x:-255,z:905,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-267.7,891.9)},frame:{yaw:0,pitch:22},state:'On Wolseley Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-250.1,913.6)},when:{actor:'fletemoor-mini-car',at:p(-234.3,937.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -373,8 +373,8 @@ export const PLYMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(48.7,814.4),
       starts:[{actor:'cyclist',at:p(-20.4,807.8),delay:0}],
       endAt:p(82.1,825.0),
-      quietUntil:p(121.0,834.0),
-      quiet:[{x:49,z:814,radius:42}],
+      quietUntil:p(292.0,501.2),
+      quiet:[{x:49,z:814,radius:42},{x:276,z:545,radius:32}],
       place:{
         check:{pause:{kind:'stop',at:p(48.7,814.4)},when:{actor:'cyclist',at:p(27.9,811.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
