@@ -1,0 +1,25 @@
+[
+ {
+  "op": "move-node",
+  "id": 7140204060,
+  "lat": 53.8336074,
+  "lon": -2.2207126,
+  "why": "Lomeshaye Road's western arm at the Manchester Road lights: a point on its straight last stretch moved along the line to 9 m before its end, to carry the arm's stop line (the road's shape is unchanged)."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 7140204060,
+  "k": "highway",
+  "v": "traffic_signals",
+  "why": "Lomeshaye Road's western arm at the Manchester Road lights: the map has the signals on the junction point only, and this arm meets Manchester Road at a point 7 m from it, so the scene gave the arm no stop line. The crossroads is one set of lights."
+ },
+ {
+  "op": "set-tag",
+  "type": "node",
+  "id": 7140204060,
+  "k": "traffic_signals:direction",
+  "v": "forward",
+  "why": "The stop line faces traffic coming along Lomeshaye Road towards Manchester Road."
+ }
+]

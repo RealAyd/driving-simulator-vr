@@ -1,0 +1,155 @@
+{
+ "slug": "maidstone",
+ "camel": "maidstone",
+ "n": 1,
+ "id": "maidstone-1",
+ "CONST": "MAIDSTONE_ROUTE_1",
+ "name": "Maidstone",
+ "scene": "maidstone-route-1",
+ "title": "Maidstone: Loose Road and Armstrong Road",
+ "doc": "Maidstone, Loose Road and Armstrong Road: eight challenges on a loop from the business park's way out on Enterprise Road: right on to Armstrong Road, left at the lights on to Loose Road, pulling up and moving off, someone stepping out on Postley Road and on Old Tovil Road, right at the lights back into Armstrong Road, and the zebra crossing.",
+ "start": {
+  "x": 39.7,
+  "z": 455,
+  "headingDeg": 2
+ },
+ "through": [
+  [
+   200,
+   292
+  ],
+  [
+   270,
+   120
+  ],
+  [
+   210,
+   -45
+  ],
+  [
+   40,
+   -70
+  ],
+  [
+   -78,
+   -150
+  ],
+  [
+   30,
+   -230
+  ],
+  [
+   160,
+   -150
+  ],
+  [
+   270,
+   120
+  ],
+  [
+   200,
+   292
+  ],
+  [
+   42,
+   425
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "armstrong-right",
+   "I": 2,
+   "at": 130,
+   "from": "Enterprise Road",
+   "to": "Armstrong Road",
+   "leaving": true,
+   "actorVia": [
+    [
+     -20,
+     328.4
+    ],
+    [
+     -97,
+     230
+    ]
+   ],
+   "lead": 122,
+   "run": 85,
+   "view": {
+    "yaw": -50,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "loose-lights-left",
+   "I": 318,
+   "at": 391,
+   "road": "Armstrong Road",
+   "to": "Loose Road"
+  },
+  {
+   "type": "pullup",
+   "id": "loose-pull-up",
+   "I": 620,
+   "stop": 660,
+   "road": "Loose Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "loose-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "ped",
+   "id": "sheals-pedestrian",
+   "I": 995,
+   "at": 1086,
+   "road": "Postley Road"
+  },
+  {
+   "type": "ped",
+   "id": "tovil-pedestrian",
+   "I": 1297,
+   "at": 1347,
+   "side": "right",
+   "road": "Old Tovil Road"
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "armstrong-lights-right",
+   "I": 1700,
+   "at": 1926,
+   "road": "Loose Road",
+   "to": "Armstrong Road"
+  },
+  {
+   "type": "zebra",
+   "id": "armstrong-zebra",
+   "I": 2003,
+   "at": 2089,
+   "road": "Armstrong Road",
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 6
+   }
+  }
+ ],
+ "shifts": [],
+ "lanes": [
+  {
+   "fromS": 408,
+   "toS": 737,
+   "left": 3.6
+  }
+ ]
+}

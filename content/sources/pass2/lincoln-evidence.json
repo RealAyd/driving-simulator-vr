@@ -1,0 +1,161 @@
+{
+ "centre": "Lincoln",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.20277,
+  "lon": -0.61335
+ },
+ "address_checked": "2026-12-22",
+ "address": "Lincoln Driving Test Centre, Earlsfield Close, off Sadler Road, Lincoln LN6 3RT",
+ "address_note": "gov.uk's centre finder gives Earlsfield Close, off Sadler Road, LN6 3RT (checked 22 December 2026 by the session that scouted this row). DVSA's position (content/centres/test-centres.json) is on Earlsfield Close, OpenStreetMap has a 'DVSA Driving Test Centre' building at its end, and all 15 of routepov.com's traces use Earlsfield Close and Sadler Road.",
+ "searches": [
+  "routepov.com/centres/lincoln (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/lincoln",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Doddington Road",
+    "Earlsfield Close",
+    "Kingsley Road",
+    "Sadler Road",
+    "Tritton Road",
+    "Skellingthorpe Road"
+   ],
+   "note": "15 GPS traces of real tests (a thin record). Roads used most: Doddington Road, Earlsfield Close, Kingsley Road and Sadler Road 15 of 15, Tritton Road 10, Skellingthorpe Roundabout 8, Doddington Roundabout and Skellingthorpe Road 7. The page lists only these eight."
+  }
+ ],
+ "places": [
+  {
+   "name": "Doddington Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.208184,
+    "lon": -0.616882
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Earlsfield Close",
+   "kind": "road",
+   "map": {
+    "lat": 53.203853,
+    "lon": -0.612372
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Kingsley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.20068,
+    "lon": -0.61422
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Sadler Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.203201,
+    "lon": -0.607338
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Earlsfield Close at Sadler Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.204321,
+    "lon": -0.612069
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Sadler Road at Doddington Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.205093,
+    "lon": -0.604106
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Kingsley Road at Sadler Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.205407,
+    "lon": -0.615279
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Kingsley Road at Doddington Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.207536,
+    "lon": -0.614184
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Doddington Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.208453,
+    "lon": -0.617618
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named by the source: on 7 of 15 traces (the A46)."
+  }
+ ],
+ "unmatched": [
+  "Skellingthorpe Roundabout",
+  "Tritton Road",
+  "Skellingthorpe Road"
+ ],
+ "summary": "Likely: 6 roads from one source (routepov.com's 15 recorded traces, thin; the page names only the eight places used most), Doddington Roundabout, and 4 junctions where traced roads meet. Nothing confirmed. Tritton Road, Skellingthorpe Road and Skellingthorpe Roundabout are further out, to the north-east."
+}
