@@ -2023,5 +2023,15 @@
    "traill-lights",
    "castlegreen-into"
   ]
+ },
+ "newton-stewart-1": {
+  "share": 0.84,
+  "known": 4,
+  "challenges": [
+   "wigtown-roundabout",
+   "bypass-right",
+   "couan-mini",
+   "station-left"
+  ]
  }
 }
