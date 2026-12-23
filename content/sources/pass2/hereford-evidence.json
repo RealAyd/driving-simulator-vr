@@ -154,11 +154,24 @@
    "note": "Our reading: two traced roads meet."
   },
   {
-   "name": "Edgar Street roundabout",
+   "name": "Holmer Road roundabout, Roman Road",
    "kind": "roundabout",
    "map": {
-    "lat": 52.06452,
-    "lon": -2.71679
+    "lat": 52.07493,
+    "lon": -2.72215
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a junction on a traced road, on the way the traces go."
+  },
+  {
+   "name": "Yazor Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.06765,
+    "lon": -2.73376
    },
    "sources": [
     "s1"

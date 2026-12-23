@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BLACKFRIARS_RIGHT_CAR,CYCLIST,EDGAR_ROUNDABOUT_CAR,FARADAY_EMERGE_CAR,NEWTOWN_CROSSING_PEDESTRIAN,NEWTOWN_MINI_CAR} from './herefordRoute1Paths';
+import {CYCLIST,FARADAY_EMERGE_CAR,FARADAY_RIGHT_CAR,HOLMER_ROUNDABOUT_CAR,PERSEVERANCE_EMERGE_CAR,ROMAN_CROSSING_PEDESTRIAN,YAZOR_MINI_CAR} from './herefordRoute1Paths';
 
 /**
- * Hereford, Grandstand Road and Newtown Road: eight challenges on a loop from the test centre on Faraday Road: right on to Grandstand Road, pulling up and moving off, the Edgar Street roundabout, right into Blackfriars Street across oncoming traffic, right at the lights on to Edgar Street, left at the Newtown Road mini-roundabout, and a signal crossing. Chosen from the map and the published evidence (content/packs/hereford/ROUTES.md). Scene hereford-route-1
+ * Hereford, Grandstand Road and Roman Road: eight challenges on a loop from the test centre on Faraday Road: right on to Grandstand Road, pulling up and moving off, right on to Holmer Road, left at the Roman Road roundabout, a signal crossing on Roman Road, the Yazor Road mini-roundabout, and right into Faraday Road across oncoming traffic. Chosen from the map and the published evidence (content/packs/hereford/ROUTES.md). Scene hereford-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,35 +28,36 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'faraday-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-491.1,-411.5)},when:{actor:'faraday-emerge-car',at:p(-459.2,-416.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'faraday-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(200.9,390.6)},when:{actor:'faraday-emerge-car',at:p(232.8,386.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Faraday Road, at the edge of Grandstand Road.'}},
-  'edgar-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(341.4,-125.3)},when:{actor:'edgar-roundabout-car',at:p(340.1,-105.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'perseverance-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(684.8,190.1)},when:{actor:'perseverance-emerge-car',at:p(678.1,158.3)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the end of Perseverance Road, at the edge of Holmer Road.'}},
+  'holmer-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(666.5,-482.2)},when:{actor:'holmer-roundabout-car',at:p(681.8,-482.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'blackfriars-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(475.8,414.3)},when:{actor:'blackfriars-right-car',at:p(456.0,462.6)},frame:{yaw:-10,pitch:40,shift:-4},
-    state:'Waiting to turn right into Blackfriars Street.'}},
-  'blackfriars-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(238.7,379.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
-    state:'Approaching the lights on Blackfriars Street. They are red.'}},
-  'newtown-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(482.3,32.4)},when:{actor:'newtown-mini-car',at:p(502.4,16.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'roman-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(145.1,-574.8)},lights:'red',when:{actor:'roman-crossing-pedestrian',at:p(99.5,-574.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+    state:'On Roman Road, the crossing just ahead.'}},
+  'yazor-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-128.2,328.7)},when:{actor:'yazor-mini-car',at:p(-131.0,352.0)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
-  'newtown-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(97.4,-247.6)},lights:'red',when:{actor:'newtown-crossing-pedestrian',at:p(54.5,-262.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
-    state:'On Newtown Road, the crossing just ahead.'}}
+  'faraday-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(196.0,380.4)},when:{actor:'faraday-right-car',at:p(234.0,386.4)},frame:{yaw:-10,pitch:40,shift:-4},
+    state:'Waiting to turn right into Faraday Road.'}}
 };
 
 export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   id:'hereford-1',
-  title:'Hereford: Grandstand Road and Newtown Road',
+  title:'Hereford: Grandstand Road and Roman Road',
   scene:'hereford-route-1',
-  briefing:'Hereford: Grandstand Road and Newtown Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-456,z:-301,headingDeg:269},
-  through:pts([[-238,-401],[-27,-255],[184,-209],[434,-49],[495,228],[330,400],[239,240],[374,136],[476,76],[435,-48],[185,-208],[-27,-255],[-238,-401],[-444,-303]]),
-  shifts:[{from:p(10.0,-295.3),to:p(15.4,-289.6),left:-0.7},{from:p(12.2,-285.3),to:p(5.5,-284.5),left:-0.7},{from:p(-131.8,-274.1),to:p(-116.4,-254.4),left:0.5}],
+  briefing:'Hereford: Grandstand Road and Roman Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
+  start:{x:236,z:501,headingDeg:269},
+  through:pts([[454,401],[665,547],[765,541],[877,448],[809,244],[676,11],[677,-318],[515,-537],[198,-573],[-121,-597],[-439,-620],[-756,-651],[-876,-502],[-729,-267],[-468,-51],[-247,208],[33,371],[248,499]]),
+  shifts:[{from:p(701.1,506.5),to:p(706.8,511.8),left:-0.5},{from:p(560.2,528.0),to:p(575.6,547.7),left:0.5}],
   actors:[
     {id:'faraday-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FARADAY_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'edgar-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(EDGAR_ROUNDABOUT_CAR)},
-    {id:'blackfriars-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BLACKFRIARS_RIGHT_CAR)},
-    {id:'newtown-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(NEWTOWN_MINI_CAR)},
-    {id:'newtown-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NEWTOWN_CROSSING_PEDESTRIAN)}
+    {id:'perseverance-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(PERSEVERANCE_EMERGE_CAR)},
+    {id:'holmer-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(HOLMER_ROUNDABOUT_CAR)},
+    {id:'roman-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ROMAN_CROSSING_PEDESTRIAN)},
+    {id:'yazor-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(YAZOR_MINI_CAR)},
+    {id:'faraday-right-car',name:'black car',colour:'#1f2328',speed:9,path:pts(FARADAY_RIGHT_CAR)}
   ],
   challenges:[
     {
@@ -65,14 +66,14 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Faraday Road, right on to Grandstand Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-495.1,-335.1),
-      starts:[{actor:'faraday-emerge-car',at:p(-495.1,-335.1),delay:0}],
-      endAt:p(-439.1,-417.9),
-      quiet:[{x:-491,z:-411,radius:18},{x:-459,z:-416,radius:14}],
+      instructAt:p(196.9,467.0),
+      starts:[{actor:'faraday-emerge-car',at:p(196.9,467.0),delay:0}],
+      endAt:p(252.9,384.2),
+      quiet:[{x:201,z:391,radius:18},{x:233,z:386,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-492.1,-393.5)},frame:{yaw:0,pitch:22},state:'On Faraday Road, Grandstand Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-491.1,-411.5)},when:{actor:'faraday-emerge-car',at:p(-459.2,-416.1)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-491.1,-411.5)},when:{actor:'faraday-emerge-car',at:p(-513.7,-419.7)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(200.0,408.6)},frame:{yaw:0,pitch:22},state:'On Faraday Road, Grandstand Road ahead.'},
+        line:{pause:{kind:'stop',at:p(200.9,390.6)},when:{actor:'faraday-emerge-car',at:p(232.8,386.0)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(200.9,390.6)},when:{actor:'faraday-emerge-car',at:p(178.3,382.3)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -129,14 +130,14 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Grandstand Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-156.4,-305.7),
-      starts:[{actor:'cyclist',at:p(-156.4,-305.7),delay:0}],
-      endAt:p(-116.4,-254.4),
+      instructAt:p(535.6,496.5),
+      starts:[{actor:'cyclist',at:p(535.6,496.5),delay:0}],
+      endAt:p(575.6,547.7),
       selfCancel:false,
-      quiet:[{x:-116,z:-254,radius:36}],
+      quiet:[{x:576,z:548,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-131.8,-274.1)},frame:{yaw:-15,pitch:28},state:'On Grandstand Road.'},
-        stopped:{pause:{kind:'stop',at:p(-116.4,-254.4)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(560.2,528.0)},frame:{yaw:-15,pitch:28},state:'On Grandstand Road.'},
+        stopped:{pause:{kind:'stop',at:p(575.6,547.7)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -185,15 +186,15 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'Grandstand Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(-116.4,-254.4),
-      starts:[{actor:'cyclist',at:p(-156.4,-305.7),delay:0}],
-      endAt:p(-91.7,-230.6),
-      quietUntil:p(-54.2,-235.6),
-      quiet:[{x:-116,z:-254,radius:42}],
+      instructAt:p(575.6,547.7),
+      starts:[{actor:'cyclist',at:p(535.6,496.5),delay:0}],
+      endAt:p(600.3,571.5),
+      quietUntil:p(637.8,566.4),
+      quiet:[{x:576,z:548,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-116.4,-254.4)},when:{actor:'cyclist',at:p(-130.4,-270.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(575.6,547.7)},when:{actor:'cyclist',at:p(561.6,532.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(-116.4,-254.4)},when:{actor:'cyclist',at:p(-92.3,-230.9)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(575.6,547.7)},when:{actor:'cyclist',at:p(599.7,571.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -232,36 +233,34 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       ]
     },
     {
-      id:'edgar-roundabout',
-      title:'Roundabout, ahead (second exit)',
-      where:'Newtown Road at the Edgar Street roundabout, ahead on to Newtown Road',
-      instruction:'At the roundabout, take the second exit, please.',
-      instructAt:p(284.4,-153.0),
-      starts:[{actor:'edgar-roundabout-car',at:p(284.4,-153.0),delay:0}],
-      endAt:p(387.0,-83.9),
-      quiet:[{x:355,z:-109,radius:19},{x:324,z:-129,radius:14}],
+      id:'perseverance-emerge',
+      turn:'right',
+      title:'Emerging, right turn',
+      where:'The end of Perseverance Road, right on to Holmer Road',
+      instruction:'At the end of the road, turn right, please.',
+      instructAt:p(757.0,211.1),
+      starts:[{actor:'perseverance-emerge-car',at:p(757.0,211.1),delay:0}],
+      endAt:p(675.0,137.3),
+      quiet:[{x:685,z:190,radius:18},{x:678,z:158,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(314.9,-133.5)},frame:{yaw:0,pitch:22},state:'On Newtown Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(341.4,-125.3)},when:{actor:'edgar-roundabout-car',at:p(340.1,-105.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(341.4,-125.3)},when:{actor:'edgar-roundabout-car',at:p(367.4,-130.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(702.7,191.9)},frame:{yaw:0,pitch:22},state:'On Perseverance Road, Holmer Road ahead.'},
+        line:{pause:{kind:'stop',at:p(684.8,190.1)},when:{actor:'perseverance-emerge-car',at:p(678.1,158.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(684.8,190.1)},when:{actor:'perseverance-emerge-car',at:p(679.5,212.9)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
           id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
-          neutral:['mirror-left','mirror-right'],
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
           rules:[
-            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
-              message:'Check the interior mirror as you slow for the roundabout: you need to know how close the traffic behind is.'}},
-            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
-              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
-            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the roundabout',
-              message:'Slow down for the roundabout: you may have to give way to traffic coming round from the right.'}}
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right as you come to the end, so the drivers on Holmer Road know where you are going.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
-          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
           next:{then:'line'},
-          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+          explain:'Interior and right mirrors, then signal right.'
         },
         {
           id:'line',safe:'wait',go:'go',wait:'give-way',
@@ -269,167 +268,48 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           neutral:['look-left'],
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
-              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
+              message:'Look right first: turning right, the traffic in the near lane, which you cross, comes along Holmer Road from the right.'}},
             {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the grey car',
-              message:'The grey car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+              message:'The grey car coming along Holmer Road from the right was close, in the lane you were crossing. The examiner had to stop the car.'}},
             {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the grey car\'s way',
-              message:'Edging out put the car in the grey car\'s way. Wait at the line until it has gone by.'}}
+              message:'The view right was already clear enough to see it coming: creeping forward only puts the front of the car into the grey car\'s way.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the grey car coming round from your right was close.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-left','mirror-interior'],
-          rules:[
-            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
-              message:'Look right again just before you go: another car may be coming round.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The grey car had gone by and nothing else was coming round: this was the time to go.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Look right again, then go: the grey car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'blackfriars-right',
-      turn:'right',
-      title:'Right turn across oncoming traffic',
-      where:'Widemarsh Street, right into Blackfriars Street',
-      instruction:'Take the next road on the right, please.',
-      instructAt:p(497.2,338.0),
-      starts:[{actor:'blackfriars-right-car',at:p(497.2,338.0),delay:0}],
-      endAt:p(440.7,428.1),
-      quiet:[{x:476,z:414,radius:14},{x:456,z:463,radius:22},{x:497,z:338,radius:16}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(482.1,391.1)},frame:{yaw:0,pitch:20},state:'On Widemarsh Street.'},
-        centre:{pause:{kind:'stop',at:p(475.8,414.3)},when:{actor:'blackfriars-right-car',at:p(456.0,462.6)},frame:{yaw:0,pitch:32},
-          state:'Waiting to turn right into Blackfriars Street.'},
-        clear:{pause:{kind:'stop',at:p(475.8,414.3)},when:{actor:'blackfriars-right-car',at:p(478.3,393.2)},frame:{yaw:40,pitch:32},
-          state:'Still waiting to turn right.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'centre'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'centre',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
-          neutral:['look-right','look-left','mirror-right'],
-          rules:[
-            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
-              message:'The blue car was coming along Widemarsh Street towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
-              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait: the blue car coming along Widemarsh Street towards you has priority over you turning right.'
-        },
-        {
-          id:'clear',safe:'go',go:'go',wait:'give-way',
-          buttons:['look-left','look-right','mirror-right','give-way','go'],
-          neutral:['look-left','mirror-right'],
-          rules:[
-            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Blackfriars Street',
-              message:'Look into Blackfriars Street before you turn: someone may be walking across its mouth.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The blue car had gone by and nothing else was coming: this was the time to turn.'}}
-          ],
-          accepted:[['look-right','go'],['look-left','look-right','go']],
-          next:{go:'done'},
-          explain:'Check Blackfriars Street is clear, then turn: the blue car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'blackfriars-lights',
-      turn:'right',
-      title:'Traffic lights, right turn',
-      where:'Blackfriars Street, right at the lights on to Edgar Street',
-      instruction:'At the lights, turn right, please.',
-      instructAt:p(263.7,385.9),
-      starts:[],
-      lights:p(212.0,373.5),
-      endAt:p(196.6,347.1),
-      quiet:[{x:202,z:360,radius:24}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(238.7,379.9)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Blackfriars Street.'},
-        line:{pause:{kind:'stop',at:p(218.3,375.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(218.3,375.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'approach',
-          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
-            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right in good time: you are turning right at the lights.'}},
-            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
-          ],
-          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
-          next:{then:'line'},
-          explain:'Interior and right mirrors, then signal right.'
-        },
-        {
-          id:'line',safe:'wait',go:'go',wait:'give-way',
-          buttons:['look-right','look-left','mirror-interior','give-way','go'],
-          neutral:['look-right','look-left','mirror-interior'],
-          rules:[
-            {kind:'unsafe',id:'red-light',action:'go',fault:{level:'dangerous',heading:'Response to signals - traffic lights',title:'Went through a red light',
-              message:'The lights were red, with traffic crossing in front. The examiner had to stop the car.'}}
-          ],
-          accepted:[['give-way'],['look-right','give-way'],['look-left','give-way']],
-          next:{wait:'clear',go:'clear'},
-          explain:'Wait at the line: the lights were red.'
+          explain:'Give way: the grey car coming along Holmer Road from the right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
           buttons:['look-right','look-left','mirror-interior','give-way','go'],
           neutral:['mirror-interior'],
           rules:[
-            {kind:'required',id:'check-junction',anyOf:['look-right','look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check before going',
-              message:'Green means go only if the way is clear. Check the junction for anyone late through before you move off.'}},
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited at a green light',
-              message:'The lights were green and the junction was clear: this was the time to go.'}}
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Your last look right was before the grey car went by. Look right again just before you go.'}},
+            {kind:'required',id:'look-left',anyOf:['look-left'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No look left',
+              message:'Look left too before you go: you are turning into the far lane, where traffic comes from the left.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The grey car had gone by and Holmer Road was clear: this was the time to go.'}}
           ],
-          accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
+          accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right and left, then go: the lights were green and the way was clear.'
+          explain:'Look right and left again, then go: the grey car had gone by.'
         }
       ]
     },
     {
-      id:'newtown-mini',
+      id:'holmer-roundabout',
       turn:'left',
-      title:'Mini-roundabout, turn left',
-      where:'Widemarsh Street at the Newtown Road mini-roundabout, left on to Newtown Road',
-      instruction:'At the mini-roundabout, turn left, please.',
-      instructAt:p(473.8,77.6),
-      starts:[{actor:'newtown-mini-car',at:p(473.8,77.6),delay:0}],
-      endAt:p(465.7,-14.8),
-      quiet:[{x:488,z:21,radius:16},{x:478,z:50,radius:14}],
+      title:'Roundabout, turn left (first exit)',
+      where:'Holmer Road at the Roman Road roundabout, left on to Roman Road',
+      instruction:'At the roundabout, take the first exit, please.',
+      instructAt:p(675.8,-415.6),
+      starts:[{actor:'holmer-roundabout-car',at:p(675.8,-415.6),delay:0}],
+      endAt:p(637.8,-519.6),
+      quiet:[{x:680,z:-503,radius:24},{x:672,z:-465,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(476.6,59.8)},frame:{yaw:0,pitch:22},state:'On Widemarsh Street, the mini-roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(482.3,32.4)},when:{actor:'newtown-mini-car',at:p(502.4,16.6)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(482.3,32.4)},when:{actor:'newtown-mini-car',at:p(477.5,4.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(675.2,-455.6)},frame:{yaw:0,pitch:22},state:'On Holmer Road, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(666.5,-482.2)},when:{actor:'holmer-roundabout-car',at:p(681.8,-482.4)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(666.5,-482.2)},when:{actor:'holmer-roundabout-car',at:p(651.5,-509.7)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -439,7 +319,7 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-left',needs:['mirror-interior','mirror-left'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-left'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the left turn',
-              message:'Signal left on the approach: you are turning left at the mini-roundabout.'}},
+              message:'Signal left on the approach: you are taking the first exit.'}},
             {kind:'distractor',id:'signal-right',action:'signal-right',fault:WRONG_LEFT}
           ],
           accepted:[['mirror-interior','mirror-left','signal-left'],['mirror-left','mirror-interior','signal-left']],
@@ -453,14 +333,14 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           rules:[
             {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
               message:'Waiting was right, but look right first so you know what you are waiting for.'}},
-            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
-              message:'The red car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
-              message:'Edging out put the car in the red car\'s way. Wait at the line until it has gone by.'}}
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the blue car',
+              message:'The blue car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the blue car\'s way',
+              message:'Edging out put the car in the blue car\'s way. Wait at the line until it has gone by.'}}
           ],
           accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
           next:{wait:'clear',go:'clear'},
-          explain:'Give way: the red car coming round from your right was close.'
+          explain:'Give way: the blue car coming round from your right was close.'
         },
         {
           id:'clear',safe:'go',go:'go',wait:'give-way',
@@ -470,29 +350,29 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
             {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
               message:'Look right again just before you go: another car may be coming round.'}},
             {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
-              message:'The red car had gone by and nothing else was coming round: this was the time to go.'}}
+              message:'The blue car had gone by and nothing else was coming round: this was the time to go.'}}
           ],
           accepted:[['look-right','go'],['look-left','look-right','go']],
           next:{go:'done'},
-          explain:'Look right again, then go: the red car had gone by.'
+          explain:'Look right again, then go: the blue car had gone by.'
         }
       ]
     },
     {
-      id:'newtown-crossing',
+      id:'roman-crossing',
       title:'Pedestrian crossing',
-      where:'Newtown Road, the signal crossing',
+      where:'Roman Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(120.3,-237.5),
-      starts:[{actor:'newtown-crossing-pedestrian',at:p(120.3,-237.5),delay:0}],
-      lights:p(57.06,-268.27),
-      endAt:p(33.6,-277.2),
-      quiet:[{x:57,z:-268,radius:18}],
+      instructAt:p(170.0,-572.8),
+      starts:[{actor:'roman-crossing-pedestrian',at:p(170.0,-572.8),delay:0}],
+      lights:p(100.13,-580.41),
+      endAt:p(75.1,-581.4),
+      quiet:[{x:100,z:-580,radius:18}],
       place:{
-        approach:{pause:{kind:'moving',at:p(97.4,-247.6)},lights:'red',frame:{yaw:0,pitch:24},state:'On Newtown Road, the crossing ahead.'},
-        line:{pause:{kind:'stop',at:p(64.7,-262.7)},lights:'red',when:{actor:'newtown-crossing-pedestrian',at:p(56.6,-267.3)},frame:{yaw:0,pitch:30},
+        approach:{pause:{kind:'moving',at:p(145.1,-574.8)},lights:'red',frame:{yaw:0,pitch:24},state:'On Roman Road, the crossing ahead.'},
+        line:{pause:{kind:'stop',at:p(109.2,-577.8)},lights:'red',when:{actor:'roman-crossing-pedestrian',at:p(100.0,-579.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
-        clear:{pause:{kind:'stop',at:p(64.7,-262.7)},lights:'red',when:{actor:'newtown-crossing-pedestrian',at:p(59.8,-274.1)},frame:{yaw:0,pitch:30},
+        clear:{pause:{kind:'stop',at:p(109.2,-577.8)},lights:'red',when:{actor:'roman-crossing-pedestrian',at:p(100.8,-586.8)},frame:{yaw:0,pitch:30},
           state:'Still at the crossing.'}
       },
       stages:[
@@ -539,6 +419,132 @@ export const HEREFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['look-right','look-left','go'],['look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look both ways along the crossing, then go: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'yazor-mini',
+      title:'Mini-roundabout, ahead',
+      where:'Grandstand Road at the Yazor Road mini-roundabout, ahead on to Grandstand Road',
+      instruction:'At the mini-roundabout, follow the road ahead, please.',
+      instructAt:p(-166.1,291.7),
+      starts:[{actor:'yazor-mini-car',at:p(-166.1,291.7),delay:0}],
+      endAt:p(-80.5,354.6),
+      quiet:[{x:-119,z:337,radius:16},{x:-142,z:317,radius:14}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-148.7,309.6)},frame:{yaw:0,pitch:22},state:'On Grandstand Road, the mini-roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(-128.2,328.7)},when:{actor:'yazor-mini-car',at:p(-131.0,352.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-128.2,328.7)},when:{actor:'yazor-mini-car',at:p(-105.8,344.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-left','mirror-right','signal-left','signal-right','speed-up'],
+          neutral:['mirror-left','mirror-right'],
+          rules:[
+            {kind:'required',id:'mirror',anyOf:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'No mirror on the approach',
+              message:'Check the interior mirror as you slow for the mini-roundabout: you need to know how close the traffic behind is.'}},
+            {kind:'distractor',id:'signal-right',action:'signal-right',fault:NOT_TURNING},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:{level:'serious',heading:'Signals - correctly',title:'Signalled left too soon',
+              message:'A left signal on the approach says you are taking the first exit: signal left only once you are past it.'}},
+            {kind:'distractor',id:'speed-up',action:'speed-up',fault:{level:'serious',heading:'Junctions - approach speed',title:'Sped up into the mini-roundabout',
+              message:'Slow down for the mini-roundabout: you may have to give way to traffic coming round from the right.'}}
+          ],
+          accepted:[['mirror-interior'],['mirror-interior','mirror-left']],
+          next:{then:'line'},
+          explain:'Interior mirror and no signal on the approach: you were going ahead.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the red car',
+              message:'The red car was coming round the mini-roundabout from your right, close. Give way to traffic on the mini-roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the red car\'s way',
+              message:'Edging out put the car in the red car\'s way. Wait at the line until it has gone by.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the red car coming round from your right was close.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Look right again just before you go: another car may be coming round.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The red car had gone by and nothing else was coming round: this was the time to go.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go: the red car had gone by.'
+        }
+      ]
+    },
+    {
+      id:'faraday-right',
+      turn:'right',
+      title:'Right turn across oncoming traffic',
+      where:'Grandstand Road, right into Faraday Road',
+      instruction:'Take the next road on the right, please.',
+      instructAt:p(115.4,374.9),
+      starts:[{actor:'faraday-right-car',at:p(115.4,374.9),delay:0}],
+      endAt:p(201.0,411.6),
+      quiet:[{x:196,z:380,radius:14},{x:234,z:386,radius:22},{x:115,z:375,radius:16}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(172.0,378.7)},frame:{yaw:0,pitch:20},state:'On Grandstand Road.'},
+        centre:{pause:{kind:'stop',at:p(196.0,380.4)},when:{actor:'faraday-right-car',at:p(234.0,386.4)},frame:{yaw:0,pitch:32},
+          state:'Waiting to turn right into Faraday Road.'},
+        clear:{pause:{kind:'stop',at:p(196.0,380.4)},when:{actor:'faraday-right-car',at:p(174.8,382.4)},frame:{yaw:40,pitch:32},
+          state:'Still waiting to turn right.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right in good time, so the traffic behind knows you are slowing to turn.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'centre'},
+          explain:'Interior and right mirrors, then signal right.'
+        },
+        {
+          id:'centre',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-right','give-way','go','flash-lights'],
+          neutral:['look-right','look-left','mirror-right'],
+          rules:[
+            {kind:'unsafe',id:'turned-across',action:'go',fault:{level:'dangerous',heading:'Judgement - crossing',title:'Turned across the oncoming car',
+              message:'The black car was coming along Grandstand Road towards you, close. Turning across it would have made it brake hard or hit you. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'minor',heading:'Response to signals - other road users',title:'Flashing headlights',
+              message:'Flashing your headlights only tells others you are there: never use it to ask for, or give, priority.'}}
+          ],
+          accepted:[['give-way'],['look-right','give-way'],['mirror-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Wait: the black car coming along Grandstand Road towards you has priority over you turning right.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-left','look-right','mirror-right','give-way','go'],
+          neutral:['look-left','mirror-right'],
+          rules:[
+            {kind:'required',id:'check-turn',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'No check into Faraday Road',
+              message:'Look into Faraday Road before you turn: someone may be walking across its mouth.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The black car had gone by and nothing else was coming: this was the time to turn.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Check Faraday Road is clear, then turn: the black car had gone by.'
         }
       ]
     }

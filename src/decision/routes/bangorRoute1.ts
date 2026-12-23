@@ -3,7 +3,7 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {CYCLIST,ESTATE_ROUNDABOUT_CAR,FAIRVIEW_RIGHT_CAR,GLAN_PEDESTRIAN,ORME_EMERGE_CAR,STRAND_EMERGE_CAR} from './bangorRoute1Paths';
+import {CYCLIST,ESTATE_ROUNDABOUT_CAR,FAIRVIEW_RIGHT_CAR,GLAN_PEDESTRIAN,LLANDEGAI_ROUNDABOUT_CAR,ORME_EMERGE_CAR,STRAND_EMERGE_CAR} from './bangorRoute1Paths';
 
 /**
  * Bangor, Ffordd Llandegai and Lôn Glan Môr: eight challenges on a loop from the test centre on Llandygai Industrial Estate: left at the roundabout on to Ffordd Llandegai, pulling up and moving off by the shore road, right into Fairview Road across oncoming traffic, right on to Lôn Glan Môr, left on to High Street, a pedestrian stepping out, and right at the roundabout back to the estate. Chosen from the map and the published evidence (content/packs/bangor/ROUTES.md). Scene bangor-route-1
@@ -30,12 +30,14 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'estate-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(491.7,614.0)},when:{actor:'estate-roundabout-car',at:p(507.1,612.9)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
-  'fairview-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-428.7,-729.3)},when:{actor:'fairview-right-car',at:p(-467.4,-682.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'fairview-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-428.8,-729.2)},when:{actor:'fairview-right-car',at:p(-467.5,-681.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Fairview Road.'}},
-  'orme-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-457.3,-944.5)},when:{actor:'orme-emerge-car',at:p(-429.1,-929.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'orme-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-457.2,-944.6)},when:{actor:'orme-emerge-car',at:p(-429.1,-929.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Orme Road, at the edge of Lôn Glan Môr.'}},
-  'strand-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-297.1,-654.7)},when:{actor:'strand-emerge-car',at:p(-320.6,-636.9)},frame:{yaw:-60,pitch:40,shift:-4},
-    state:'At the end of Strand Street, at the edge of High Street.'}}
+  'strand-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-297.1,-654.8)},when:{actor:'strand-emerge-car',at:p(-320.7,-636.9)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the end of Strand Street, at the edge of High Street.'}},
+  'llandegai-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(500.8,589.2)},when:{actor:'llandegai-roundabout-car',at:p(492.6,612.5)},frame:{yaw:-60,pitch:40,shift:-4},
+    state:'At the give way line of the roundabout.'}}
 };
 
 export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
@@ -45,14 +47,15 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Bangor: Ffordd Llandegai and Lôn Glan Môr: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:161,z:797,headingDeg:30},
   through:pts([[268,838],[462,752],[392,463],[233,161],[161,-171],[98,-509],[-141,-727],[-320,-843],[-392,-782],[-491,-754],[-497,-872],[-375,-888],[-295,-736],[-209,-679],[-49,-717],[98,-509],[161,-171],[233,161],[392,463],[462,752],[268,838],[157,809]]),
-  shifts:[{from:p(-154.8,-729.2),to:p(-177.9,-738.8),left:0.5}],
+  shifts:[{from:p(-154.7,-729.2),to:p(-177.9,-738.8),left:0.5}],
   actors:[
     {id:'estate-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ESTATE_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'fairview-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(FAIRVIEW_RIGHT_CAR)},
     {id:'orme-emerge-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(ORME_EMERGE_CAR)},
     {id:'strand-emerge-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(STRAND_EMERGE_CAR)},
-    {id:'glan-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLAN_PEDESTRIAN)}
+    {id:'glan-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLAN_PEDESTRIAN)},
+    {id:'llandegai-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(LLANDEGAI_ROUNDABOUT_CAR)}
   ],
   challenges:[
     {
@@ -64,9 +67,9 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(485.0,685.2),
       starts:[{actor:'estate-roundabout-car',at:p(485.0,685.2),delay:0}],
       endAt:p(485.0,571.4),
-      quiet:[{x:505,z:605,radius:14},{x:486,z:630,radius:14}],
+      quiet:[{x:505,z:605,radius:14},{x:485,z:630,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(486.8,640.3)},frame:{yaw:0,pitch:22},state:'On the estate road, the roundabout ahead.'},
+        approach:{pause:{kind:'moving',at:p(486.6,640.2)},frame:{yaw:0,pitch:22},state:'On the estate road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(491.7,614.0)},when:{actor:'estate-roundabout-car',at:p(507.1,612.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(491.7,614.0)},when:{actor:'estate-roundabout-car',at:p(491.8,580.5)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
@@ -123,13 +126,13 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'Lon Glan Mor, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(-115.0,-720.3),
-      starts:[{actor:'cyclist',at:p(-115.0,-720.3),delay:0}],
+      instructAt:p(-114.9,-720.3),
+      starts:[{actor:'cyclist',at:p(-114.9,-720.3),delay:0}],
       endAt:p(-177.9,-738.8),
       selfCancel:false,
       quiet:[{x:-178,z:-739,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-154.8,-729.2)},frame:{yaw:-15,pitch:28},state:'On Lon Glan Mor.'},
+        approach:{pause:{kind:'moving',at:p(-154.7,-729.2)},frame:{yaw:-15,pitch:28},state:'On Lon Glan Mor.'},
         stopped:{pause:{kind:'stop',at:p(-177.9,-738.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
@@ -180,12 +183,12 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       where:'Lon Glan Mor, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(-177.9,-738.8),
-      starts:[{actor:'cyclist',at:p(-115.0,-720.3),delay:0}],
-      endAt:p(-207.7,-757.2),
-      quietUntil:p(-240.6,-780.1),
+      starts:[{actor:'cyclist',at:p(-114.9,-720.3),delay:0}],
+      endAt:p(-207.6,-757.2),
+      quietUntil:p(-240.5,-780.0),
       quiet:[{x:-178,z:-739,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-177.9,-738.8)},when:{actor:'cyclist',at:p(-158.0,-731.7)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-177.9,-738.8)},when:{actor:'cyclist',at:p(-157.9,-731.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-177.9,-738.8)},when:{actor:'cyclist',at:p(-207.7,-757.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -231,15 +234,15 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Stryd Ambrose, right into Fairview Road',
       instruction:'Take the third road on the right, please.',
-      instructAt:p(-396.1,-775.3),
-      starts:[{actor:'fairview-right-car',at:p(-396.1,-775.3),delay:0}],
-      endAt:p(-469.2,-727.3),
-      quiet:[{x:-429,z:-729,radius:14},{x:-467,z:-682,radius:22},{x:-396,z:-775,radius:16}],
+      instructAt:p(-396.0,-775.4),
+      starts:[{actor:'fairview-right-car',at:p(-396.0,-775.4),delay:0}],
+      endAt:p(-469.1,-727.2),
+      quiet:[{x:-429,z:-729,radius:14},{x:-468,z:-682,radius:22},{x:-396,z:-775,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-414.5,-748.6)},frame:{yaw:0,pitch:20},state:'On Stryd Ambrose.'},
-        centre:{pause:{kind:'stop',at:p(-428.7,-729.3)},when:{actor:'fairview-right-car',at:p(-467.4,-682.0)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-414.6,-748.5)},frame:{yaw:0,pitch:20},state:'On Stryd Ambrose.'},
+        centre:{pause:{kind:'stop',at:p(-428.8,-729.2)},when:{actor:'fairview-right-car',at:p(-467.5,-681.9)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Fairview Road.'},
-        clear:{pause:{kind:'stop',at:p(-428.7,-729.3)},when:{actor:'fairview-right-car',at:p(-418.8,-748.2)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-428.8,-729.2)},when:{actor:'fairview-right-car',at:p(-418.8,-748.0)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -293,14 +296,14 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Orme Road, right on to Lôn Glan Môr',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-494.4,-879.0),
-      starts:[{actor:'orme-emerge-car',at:p(-494.4,-879.0),delay:0}],
-      endAt:p(-412.6,-919.7),
+      instructAt:p(-494.4,-878.9),
+      starts:[{actor:'orme-emerge-car',at:p(-494.4,-878.9),delay:0}],
+      endAt:p(-412.7,-919.7),
       quiet:[{x:-457,z:-945,radius:18},{x:-429,z:-929,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-466.4,-929.0)},frame:{yaw:0,pitch:22},state:'On Orme Road, Lôn Glan Môr ahead.'},
-        line:{pause:{kind:'stop',at:p(-457.3,-944.5)},when:{actor:'orme-emerge-car',at:p(-429.1,-929.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-457.3,-944.5)},when:{actor:'orme-emerge-car',at:p(-470.1,-965.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-466.3,-929.1)},frame:{yaw:0,pitch:22},state:'On Orme Road, Lôn Glan Môr ahead.'},
+        line:{pause:{kind:'stop',at:p(-457.2,-944.6)},when:{actor:'orme-emerge-car',at:p(-429.1,-929.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-457.2,-944.6)},when:{actor:'orme-emerge-car',at:p(-470.1,-965.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -357,14 +360,14 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Strand Street, left on to High Street',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-293.3,-734.0),
-      starts:[{actor:'strand-emerge-car',at:p(-293.3,-734.0),delay:0}],
-      endAt:p(-247.9,-666.6),
+      instructAt:p(-293.3,-734.1),
+      starts:[{actor:'strand-emerge-car',at:p(-293.3,-734.1),delay:0}],
+      endAt:p(-248.0,-666.6),
       quiet:[{x:-297,z:-655,radius:18},{x:-321,z:-637,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-296.0,-672.6)},frame:{yaw:0,pitch:22},state:'On Strand Street, High Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-297.1,-654.7)},when:{actor:'strand-emerge-car',at:p(-320.6,-636.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-297.1,-654.7)},when:{actor:'strand-emerge-car',at:p(-267.8,-659.0)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-296.0,-672.7)},frame:{yaw:0,pitch:22},state:'On Strand Street, High Street ahead.'},
+        line:{pause:{kind:'stop',at:p(-297.1,-654.8)},when:{actor:'strand-emerge-car',at:p(-320.7,-636.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-297.1,-654.8)},when:{actor:'strand-emerge-car',at:p(-267.9,-658.9)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -420,14 +423,14 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Lon Glan Mor, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-92.6,-722.8),
-      starts:[{actor:'glan-pedestrian',at:p(-92.6,-722.8),delay:0}],
-      endAt:p(0.6,-696.0),
+      instructAt:p(-92.7,-722.8),
+      starts:[{actor:'glan-pedestrian',at:p(-92.7,-722.8),delay:0}],
+      endAt:p(0.5,-696.0),
       quiet:[{x:-32,z:-713,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-80.6,-722.3)},when:{actor:'glan-pedestrian',at:p(-31.2,-715.0)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-80.7,-722.3)},when:{actor:'glan-pedestrian',at:p(-31.3,-715.0)},frame:{yaw:0,pitch:28},
           state:'On Lon Glan Mor.'},
-        held:{pause:{kind:'stop',at:p(-46.9,-718.4)},when:{actor:'glan-pedestrian',at:p(-33.4,-708.3)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-47.0,-718.4)},when:{actor:'glan-pedestrian',at:p(-33.5,-708.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -460,6 +463,68 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['go'],['mirror-interior','go']],
           next:{go:'done'},
           explain:'Go on: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'llandegai-roundabout',
+      turn:'right',
+      title:'Roundabout, turn right (second exit)',
+      where:'Ffordd Llandegai at the estate roundabout, right on to the estate road',
+      instruction:'At the roundabout, take the second exit, please.',
+      instructAt:p(451.5,529.9),
+      starts:[{actor:'llandegai-roundabout-car',at:p(451.5,529.9),delay:0}],
+      endAt:p(487.8,637.2),
+      quiet:[{x:505,z:605,radius:14},{x:491,z:574,radius:14}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(485.2,566.1)},frame:{yaw:0,pitch:22},state:'On Ffordd Llandegai, the roundabout ahead.'},
+        line:{pause:{kind:'stop',at:p(500.8,589.2)},when:{actor:'llandegai-roundabout-car',at:p(492.6,612.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(500.8,589.2)},when:{actor:'llandegai-roundabout-car',at:p(518.6,608.1)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'approach',
+          buttons:['mirror-interior','mirror-right','mirror-left','signal-right','signal-left'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
+            {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
+              message:'Signal right on the approach: you are taking the second exit.'}},
+            {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
+          ],
+          accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],
+          next:{then:'line'},
+          explain:'Interior and right mirrors, then signal right.'
+        },
+        {
+          id:'line',safe:'wait',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','creep','give-way','go'],
+          neutral:['look-left'],
+          rules:[
+            {kind:'before',id:'look-before-waiting',action:'give-way',needs:['look-right'],fault:{level:'minor',heading:'Junctions - observation',title:'Waited without looking right',
+              message:'Waiting was right, but look right first so you know what you are waiting for.'}},
+            {kind:'unsafe',id:'pulled-out',action:'go',fault:{level:'dangerous',heading:'Junctions - observation',title:'Pulled out in front of the black car',
+              message:'The black car was coming round the roundabout from your right, close. Give way to traffic on the roundabout. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'creep',action:'creep',fault:{level:'serious',heading:'Junctions - observation',title:'Crept out into the black car\'s way',
+              message:'Edging out put the car in the black car\'s way. Wait at the line until it has gone by.'}}
+          ],
+          accepted:[['look-right','give-way'],['look-right','look-left','give-way'],['look-left','look-right','give-way']],
+          next:{wait:'clear',go:'clear'},
+          explain:'Give way: the black car coming round from your right was close.'
+        },
+        {
+          id:'clear',safe:'go',go:'go',wait:'give-way',
+          buttons:['look-right','look-left','mirror-interior','give-way','go'],
+          neutral:['look-left','mirror-interior'],
+          rules:[
+            {kind:'required',id:'fresh-look-right',anyOf:['look-right'],when:'go',fault:{level:'minor',heading:'Junctions - observation',title:'Out-of-date look right',
+              message:'Look right again just before you go: another car may be coming round.'}},
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Missed a safe gap',
+              message:'The black car had gone by and nothing else was coming round: this was the time to go.'}}
+          ],
+          accepted:[['look-right','go'],['look-left','look-right','go']],
+          next:{go:'done'},
+          explain:'Look right again, then go: the black car had gone by.'
         }
       ]
     }
