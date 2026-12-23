@@ -1838,5 +1838,15 @@
    "coldstream-roundabout",
    "rotary-crossing"
   ]
+ },
+ "orkney-1": {
+  "share": 0.74,
+  "known": 4,
+  "challenges": [
+   "ayre-roundabout",
+   "burgh-mini",
+   "junction-mini",
+   "grainshore-roundabout"
+  ]
  }
 }
