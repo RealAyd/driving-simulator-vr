@@ -38,6 +38,6 @@ Left at the lights on to High Street, right into Cameron Crescent, left along St
 
 ### Drive
 
-**7 of 7 of the drive test's checks** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead, and every challenge alone), run after the last change. **Ready.**
+**7 of 7 of the drive test's checks** (the authoring rules, the planned way clear of parked cars, the right answers, traffic patterns 4 and 14, Skip ahead, and every challenge alone), run after the last change. **No button: weak evidence: owner's decision.** 42% of the drive is on traced roads, under the 50% bar.
 
 New examiner sentences without a voice clip: "At the lights, turn left, please."; "At the lights, turn right, please.".
