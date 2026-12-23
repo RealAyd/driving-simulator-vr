@@ -1,0 +1,200 @@
+{
+ "centre": "Hamilton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.77009,
+  "lon": -4.04201
+ },
+ "address_checked": "2026-12-22",
+ "address": "Hamilton Driving Test Centre, 30 Selkirk Street, South, Hamilton ML3 6RQ",
+ "address_note": "gov.uk's Find a driving test centre gives 30 Selkirk Street, South, Hamilton ML3 6RQ (read 22 December 2026). DVSA's position (content/centres/test-centres.json) is on Selkirk Street, off Tuphall Road, and all 25 of routepov.com's traces use Tuphall Road.",
+ "searches": [
+  "routepov.com/centres/hamilton (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/hamilton",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Tuphall Road",
+    "Wellhall Road",
+    "Kemp Street",
+    "Hillhouse Road",
+    "Burnbank Road",
+    "Graham Street",
+    "Union Street",
+    "Auchincampbell Road"
+   ],
+   "note": "25 GPS traces of real tests. Roads used most: Tuphall Road 25 of 25, Wellhall Road 23, Kemp Street 21, Hillhouse Road 19, Burnbank Road, Graham Street and Union Street 18, Auchincampbell Road 17. The page lists only these eight."
+  }
+ ],
+ "places": [
+  {
+   "name": "Tuphall Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.769501,
+    "lon": -4.043367
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 25 traces."
+  },
+  {
+   "name": "Wellhall Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.777054,
+    "lon": -4.056021
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 23 of 25 traces."
+  },
+  {
+   "name": "Kemp Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.772603,
+    "lon": -4.043968
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 25 traces."
+  },
+  {
+   "name": "Burnbank Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.777947,
+    "lon": -4.054081
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 25 traces."
+  },
+  {
+   "name": "Graham Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.772335,
+    "lon": -4.040878
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 25 traces."
+  },
+  {
+   "name": "Union Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.774228,
+    "lon": -4.043977
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 25 traces."
+  },
+  {
+   "name": "Auchincampbell Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.773106,
+    "lon": -4.045977
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 17 of 25 traces."
+  },
+  {
+   "name": "Tuphall Road and Graham Street mini-roundabout (Quarry Street)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 55.771524,
+    "lon": -4.040242
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a mini-roundabout)."
+  },
+  {
+   "name": "Graham Street at Kemp Street",
+   "kind": "junction",
+   "map": {
+    "lat": 55.772614,
+    "lon": -4.041264
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Kemp Street at Auchincampbell Road",
+   "kind": "junction",
+   "map": {
+    "lat": 55.772965,
+    "lon": -4.046163
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Auchincampbell Road at Union Street (lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 55.774286,
+    "lon": -4.044502
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "Union Street at Wellhall Road and Burnbank Road (lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 55.777771,
+    "lon": -4.053445
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet (lights)."
+  }
+ ],
+ "unmatched": [
+  "Hillhouse Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 25 recorded traces; the page names only the eight used most) and 5 junctions where they meet. Nothing confirmed. Hillhouse Road is further west, beyond Wellhall Road."
+}
