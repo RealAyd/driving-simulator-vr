@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'langdon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(675.9,-70.6)},when:{actor:'langdon-right-car',at:p(711.6,-66.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'langdon-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(675.9,-70.6)},when:{actor:'langdon-right-car',at:p(711.6,-66.8)},frame:{yaw:-45,pitch:32,shift:-4},
     state:'At the end of the test centre\'s road, at the edge of Langdon Road.'}},
-  'langdon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(956.9,-122.1)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'langdon-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(956.9,-122.1)},when:{actor:'langdon-roundabout-car',at:p(979.9,-118.9)},frame:{yaw:-35,pitch:40,shift:-2},
     state:'At the give way line of the roundabout.'}},
   'fabian-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-39.6,-284.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Fabian Way. They are red.'}},
   'kings-road-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-538.8,-288.2)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Fabian Way. They are red.'}},
-  'kings-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-515.8,-168.4)},when:{actor:'kings-road-roundabout-car',at:p(-508.2,-145.5)},frame:{yaw:-60,pitch:40,shift:-4},
+  'kings-road-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-515.8,-168.4)},when:{actor:'kings-road-roundabout-car',at:p(-508.2,-145.5)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(659.3,-97.6)},when:{actor:'centre-right-car',at:p(709.4,-67.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into the test centre\'s road.'}}
@@ -250,7 +250,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Traffic lights, left turn',
       where:'Fabian Way, left at the lights on to King\'s Road',
-      instruction:'At the lights, turn left, please.',
+      instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-413.7,-280.1),
       starts:[],
       lights:p(-565.0,-296.3),lightsAll:true,
@@ -434,7 +434,7 @@ export const SWANSEA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(135.1,-146.4),
       quiet:[{x:60,z:-153,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(60.4,-152.6)},when:{actor:'cyclist',at:p(39.4,-152.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(60.4,-152.6)},when:{actor:'cyclist',at:p(39.4,-152.1)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(60.4,-152.6)},when:{actor:'cyclist',at:p(95.1,-150.3)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

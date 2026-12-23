@@ -9,8 +9,8 @@
  "title": "Aberystwyth: Boulevard St Brieuc and Northgate Street",
  "doc": "Aberystwyth, Boulevard St Brieuc and Northgate Street: eight challenges on a loop from the test centre: right on to Boulevard St Brieuc, the second exit at the Parc-y-Llyn roundabout, pulling up and moving off on Heol-y-Bont, left at the Ffordd Sulien mini-roundabout, the Quebec Road zebra crossing, the Northgate Street signal crossing, and right across oncoming traffic back into the test centre.",
  "start": {
-  "x": -574,
-  "z": 25,
+  "x": -562,
+  "z": 12,
   "headingDeg": 40
  },
  "through": [
@@ -92,18 +92,23 @@
    "type": "emerge",
    "dir": "right",
    "id": "boulevard-right",
-   "I": 12,
-   "at": 76,
+   "I": 6,
+   "at": 63,
    "from": "the test centre's road",
    "to": "Boulevard St Brieuc",
-   "leaving": true
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "roundabout",
    "exit": "second",
    "id": "parc-y-llyn-roundabout",
-   "at": 905,
-   "I": 815,
+   "at": 892,
+   "I": 802,
    "road": "Boulevard St Brieuc",
    "to": "Parc-y-Llyn",
    "name": "the Parc-y-Llyn roundabout",
@@ -117,48 +122,119 @@
      211,
      365
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "pullup",
    "id": "heol-y-bont-pull-up",
-   "I": 1375,
-   "stop": 1445,
+   "I": 1362,
+   "stop": 1432,
    "road": "Heol-y-Bont"
   },
   {
    "type": "moveoff",
-   "id": "heol-y-bont-move-off"
+   "id": "heol-y-bont-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "mini",
    "dir": "left",
    "id": "ffordd-sulien-mini",
-   "at": 1836,
-   "I": 1755,
+   "at": 1823,
+   "I": 1742,
    "road": "Heol-y-Bont",
    "to": "Ffordd Sulien",
-   "name": "the Ffordd Sulien mini-roundabout"
+   "name": "the Ffordd Sulien mini-roundabout",
+   "quietMore": [
+    [
+     812,
+     284,
+     40
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "zebra",
    "id": "quebec-zebra",
-   "at": 2379,
-   "road": "Quebec Road"
+   "at": 2366,
+   "road": "Quebec Road",
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 6
+   }
   },
   {
    "type": "crossing",
    "id": "northgate-crossing",
-   "at": 3553,
-   "road": "Northgate Street"
+   "at": 3540,
+   "road": "Northgate Street",
+   "quietMore": [
+    [
+     -556,
+     -532,
+     34
+    ]
+   ],
+   "quietUntilS": 3730,
+   "view": {
+    "yaw": -5,
+    "pitch": 44,
+    "shift": 4
+   }
   },
   {
    "type": "right",
    "id": "centre-right",
-   "at": 4403,
-   "I": 4315,
+   "at": 4390,
+   "I": 4302,
    "road": "Park Avenue",
-   "to": "the test centre's road"
+   "to": "the test centre's road",
+   "view": {
+    "yaw": 5,
+    "pitch": 40,
+    "shift": -6
+   }
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 1198,
+   "toS": 1200,
+   "left": 0.9
+  },
+  {
+   "fromS": 3563,
+   "toS": 3573,
+   "left": -0.9
+  },
+  {
+   "fromS": 3758,
+   "toS": 3764,
+   "left": -0.75
+  },
+  {
+   "fromS": 3961,
+   "toS": 3968,
+   "left": -0.5
+  },
+  {
+   "fromS": 4150,
+   "toS": 4159,
+   "left": 0.6
   }
  ]
 }

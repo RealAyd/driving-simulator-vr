@@ -96,7 +96,12 @@
    "at": 75,
    "from": "the test centre's road",
    "to": "Ernesettle Lane",
-   "leaving": true
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "roundabout",
@@ -118,7 +123,12 @@
      420,
      -340
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "lights",
@@ -147,7 +157,19 @@
      -100,
      860
     ]
-   ]
+   ],
+   "quietMore": [
+    [
+     -255,
+     905,
+     42
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "pullup",
@@ -158,7 +180,19 @@
   },
   {
    "type": "moveoff",
-   "id": "fletemoor-move-off"
+   "id": "fletemoor-move-off",
+   "quietUntilS": 3650,
+   "quietMore": [
+    [
+     276,
+     545,
+     32
+    ]
+   ],
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "zebra",
@@ -171,7 +205,12 @@
      155,
      34
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -20,
+    "pitch": 44,
+    "shift": 8
+   }
   },
   {
    "type": "right",

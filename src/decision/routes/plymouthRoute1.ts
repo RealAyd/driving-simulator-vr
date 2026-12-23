@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'ernesettle-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-360.0,-809.6)},when:{actor:'ernesettle-left-car',at:p(-380.7,-829.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ernesettle-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-360.0,-809.6)},when:{actor:'ernesettle-left-car',at:p(-380.7,-829.8)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of the test centre\'s road, at the edge of Ernesettle Lane.'}},
-  'crownhill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(326.0,-305.0)},when:{actor:'crownhill-roundabout-car',at:p(321.8,-278.2)},frame:{yaw:-60,pitch:40,shift:-4},
+  'crownhill-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(326.0,-305.0)},when:{actor:'crownhill-roundabout-car',at:p(321.8,-278.2)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'victoria-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(169.3,-99.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Victoria Road. They are red.'}},
-  'fletemoor-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-250.1,913.6)},when:{actor:'fletemoor-mini-car',at:p(-234.3,937.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'fletemoor-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-250.1,913.6)},when:{actor:'fletemoor-mini-car',at:p(-234.3,937.0)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the mini-roundabout.'}},
-  'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(285.4,106.6)},when:{actor:'roman-zebra-pedestrian',at:p(283.7,55.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'roman-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(285.4,106.6)},when:{actor:'roman-zebra-pedestrian',at:p(283.7,55.8)},panel:'right',frame:{yaw:-20,pitch:44,shift:8},
     state:'On Roman Way, the crossing just ahead.'}},
   'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-365.9,-801.0)},when:{actor:'centre-right-car',at:p(-382.5,-834.9)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into the test centre\'s road.'}}
@@ -376,7 +376,7 @@ export const PLYMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(292.0,501.2),
       quiet:[{x:49,z:814,radius:42},{x:276,z:545,radius:32}],
       place:{
-        check:{pause:{kind:'stop',at:p(48.7,814.4)},when:{actor:'cyclist',at:p(27.9,811.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(48.7,814.4)},when:{actor:'cyclist',at:p(27.9,811.1)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(48.7,814.4)},when:{actor:'cyclist',at:p(82.1,825.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

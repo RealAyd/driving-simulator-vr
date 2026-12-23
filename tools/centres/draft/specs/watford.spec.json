@@ -96,7 +96,12 @@
    "at": 199,
    "from": "Otterspool Way",
    "to": "Park Avenue",
-   "leaving": true
+   "leaving": true,
+   "view": {
+    "yaw": -50,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "roundabout",
@@ -118,7 +123,12 @@
      -35,
      -282
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
   },
   {
    "type": "lights",
@@ -140,13 +150,22 @@
   },
   {
    "type": "moveoff",
-   "id": "aldenham-move-off"
+   "id": "aldenham-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "ped",
    "id": "aldenham-pedestrian",
    "at": 3100,
-   "road": "Aldenham Road"
+   "road": "Aldenham Road",
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": 2
+   }
   },
   {
    "type": "lights",
@@ -178,7 +197,12 @@
      311,
      -747
     ]
-   ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   }
  ]
 }

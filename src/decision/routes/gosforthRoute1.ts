@@ -28,7 +28,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'sandy-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-11.6,114.0)},when:{actor:'sandy-right-car',at:p(-47.9,110.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'sandy-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-11.6,114.0)},when:{actor:'sandy-right-car',at:p(-47.9,110.0)},frame:{yaw:-40,pitch:36,shift:-2},
     state:'At the end of the test centre\'s road, at the edge of Sandy Lane.'}},
   'sandy-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-495.2,-11.2)},lights:'red',when:{actor:'sandy-crossing-pedestrian',at:p(-537.0,6.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Sandy Lane, the crossing just ahead.'}},
@@ -36,7 +36,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Sandy Lane. They are red.'}},
   'havannah-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-831.6,-352.4)},when:{actor:'havannah-right-car',at:p(-841.2,-402.1)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Havannah Drive.'}},
-  'havannah-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'havannah-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-822.9,-360.1)},when:{actor:'havannah-left-car',at:p(-839.7,-396.3)},frame:{yaw:-45,pitch:36},
     state:'At the end of Havannah Drive, at the edge of Great North Road.'}},
   'sandy-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-828.9,170.6)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Great North Road. They are red.'}}
@@ -191,7 +191,7 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Traffic lights, right turn',
       where:'Sandy Lane, right at the lights on to Great North Road',
-      instruction:'At the lights, turn right, please.',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-738.3,173.0),
       starts:[],
       lights:p(-798.5,215.5),lightsAll:true,
@@ -376,7 +376,7 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Traffic lights, left turn',
       where:'Great North Road, left at the lights on to Sandy Lane',
-      instruction:'At the lights, turn left, please.',
+      instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-819.9,86.8),
       starts:[],
       lights:p(-812.4,191.7),
@@ -498,7 +498,7 @@ export const GOSFORTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(-317.2,-17.9),
       quiet:[{x:-392,z:-28,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-391.6,-28.4)},when:{actor:'cyclist',at:p(-412.6,-24.8)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-391.6,-28.4)},when:{actor:'cyclist',at:p(-412.6,-24.8)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-391.6,-28.4)},when:{actor:'cyclist',at:p(-356.7,-23.7)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

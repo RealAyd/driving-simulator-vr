@@ -30,14 +30,14 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'stubbington-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-806.5,748.5)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Daedalus Drive. They are red.'}},
-  'stubbington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-799.0,-798.5)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stubbington-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-799.0,-798.5)},when:{actor:'stubbington-roundabout-car',at:p(-773.9,-793.9)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-301.1,-454.1)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.1,-450.3)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'gosport-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-301.1,-454.1)},lights:'red',when:{actor:'gosport-crossing-pedestrian',at:p(-252.1,-450.3)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Gosport Road, the crossing just ahead.'}},
-  'daedalus-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(122.8,-471.1)},when:{actor:'daedalus-way-roundabout-car',at:p(146.4,-469.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'daedalus-way-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(122.8,-471.1)},when:{actor:'daedalus-way-roundabout-car',at:p(146.4,-469.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'peel-common-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(795.9,-307.4)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
-    state:'Approaching the lights on Gosport Road. They are red.'}},
+  'peel-common-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(883.9,-371.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
+    state:'Approaching the lights on Peel Common Roundabout. They are red.'}},
   'daedalus-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(620.8,641.3)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Broom Way. They are red.'}}
 };
@@ -62,7 +62,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       turn:'right',
       title:'Traffic lights, right turn',
       where:'Daedalus Drive, right at the lights on to Stubbington Lane',
-      instruction:'At the lights, turn right, please.',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-746.7,744.0),
       starts:[],
       lights:p(-832.5,757.4),lightsAll:true,
@@ -184,7 +184,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quietUntil:p(-803.7,158.3),
       quiet:[{x:-825,z:230,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-824.8,230.3)},when:{actor:'cyclist',at:p(-828.6,251.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-824.8,230.3)},when:{actor:'cyclist',at:p(-828.6,251.0)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-824.8,230.3)},when:{actor:'cyclist',at:p(-814.8,196.9)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -418,18 +418,17 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       id:'peel-common-lights',
       turn:'right',
       title:'Traffic lights, right turn',
-      where:'Gosport Road, right at the lights on to Peel Common Roundabout',
+      where:'Peel Common Roundabout, right at the lights on to Broom Way',
       instruction:'At the roundabout, take the third exit, please.',
       instructAt:p(731.4,-309.4),
       starts:[],
-      lights:p(820.8,-317.9),
-      endAt:p(838.3,-361.6),
-      quietUntil:p(923.7,-337.9),
-      quiet:[{x:853,z:-292,radius:24},{x:906,z:-350,radius:16}],
+      lights:p(908.2,-359.9),
+      endAt:p(924.6,-327.9),
+      quiet:[{x:900,z:-357,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(795.9,-307.4)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Gosport Road.'},
-        line:{pause:{kind:'stop',at:p(814.7,-315.3)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(814.7,-315.3)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        approach:{pause:{kind:'moving',at:p(883.9,-371.3)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Peel Common Roundabout.'},
+        line:{pause:{kind:'stop',at:p(903.8,-365.1)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(903.8,-365.1)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {
@@ -479,7 +478,7 @@ export const LEE_ON_THE_SOLENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       turn:'right',
       title:'Traffic lights, right turn',
       where:'Broom Way, right at the lights on to Daedalus Drive',
-      instruction:'At the lights, turn right, please.',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(658.9,585.2),
       starts:[],
       lights:p(607.6,665.1),lightsAll:true,

@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'park-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(407.6,-522.5)},when:{actor:'park-right-car',at:p(373.9,-518.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'park-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(407.6,-522.5)},when:{actor:'park-right-car',at:p(373.9,-518.0)},frame:{yaw:-50,pitch:40,shift:2},
     state:'At the end of Otterspool Way, at the edge of Park Avenue.'}},
-  'park-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-90.3,-431.7)},when:{actor:'park-roundabout-car',at:p(-115.5,-440.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'park-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-90.3,-431.7)},when:{actor:'park-roundabout-car',at:p(-115.5,-440.7)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
   'aldenham-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(301.8,-114.1)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Bushey Mill Lane. They are red.'}},
   'hartspring-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(310.0,-53.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Aldenham Road. They are red.'}},
-  'hartspring-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(453.5,-565.5)},when:{actor:'hartspring-roundabout-car',at:p(476.3,-558.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hartspring-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(453.5,-565.5)},when:{actor:'hartspring-roundabout-car',at:p(476.3,-558.6)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -187,7 +187,7 @@ export const WATFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'right',
       title:'Traffic lights, right turn',
       where:'Bushey Mill Lane, right at the lights on to Aldenham Road',
-      instruction:'At the lights, turn right, please.',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(249.8,-129.8),
       starts:[],
       lights:p(328.0,-105.7),lightsAll:true,
@@ -309,7 +309,7 @@ export const WATFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(57.3,328.2),
       quiet:[{x:96,z:264,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(95.9,263.9)},when:{actor:'cyclist',at:p(105.4,245.1)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(95.9,263.9)},when:{actor:'cyclist',at:p(105.4,245.1)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(95.9,263.9)},when:{actor:'cyclist',at:p(77.6,293.6)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -359,7 +359,7 @@ export const WATFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(30.3,367.7),
       quiet:[{x:11,z:399,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-9.8,431.0)},when:{actor:'aldenham-pedestrian',at:p(9.5,398.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-9.8,431.0)},when:{actor:'aldenham-pedestrian',at:p(9.5,398.4)},frame:{yaw:0,pitch:28,shift:2},
           state:'On Aldenham Road.'},
         held:{pause:{kind:'stop',at:p(2.5,412.8)},when:{actor:'aldenham-pedestrian',at:p(15.5,402.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

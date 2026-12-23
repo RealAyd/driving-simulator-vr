@@ -28,17 +28,17 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'boulevard-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-529.0,-35.2)},when:{actor:'boulevard-right-car',at:p(-499.2,-19.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'boulevard-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-529.0,-35.2)},when:{actor:'boulevard-right-car',at:p(-499.2,-19.9)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of the test centre\'s road, at the edge of Boulevard St Brieuc.'}},
-  'parc-y-llyn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,392.2)},when:{actor:'parc-y-llyn-roundabout-car',at:p(168.0,416.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'parc-y-llyn-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(167.1,392.2)},when:{actor:'parc-y-llyn-roundabout-car',at:p(168.0,416.6)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'ffordd-sulien-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(768.8,316.5)},when:{actor:'ffordd-sulien-mini-car',at:p(790.0,296.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ffordd-sulien-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(768.8,316.5)},when:{actor:'ffordd-sulien-mini-car',at:p(790.0,296.3)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the mini-roundabout.'}},
-  'quebec-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(412.4,-6.1)},when:{actor:'quebec-zebra-pedestrian',at:p(374.6,-39.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'quebec-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(412.4,-6.1)},when:{actor:'quebec-zebra-pedestrian',at:p(374.6,-39.5)},panel:'right',frame:{yaw:-10,pitch:44,shift:6},
     state:'On Quebec Road, the crossing just ahead.'}},
-  'northgate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-518.5,-629.8)},lights:'red',when:{actor:'northgate-crossing-pedestrian',at:p(-564.0,-628.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'northgate-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-518.5,-629.8)},lights:'red',when:{actor:'northgate-crossing-pedestrian',at:p(-564.0,-628.9)},panel:'right',frame:{yaw:-5,pitch:44,shift:4},
     state:'On Northgate Street, the crossing just ahead.'}},
-  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:-10,pitch:40,shift:-4},
+  'centre-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-544.1,-64.5)},when:{actor:'centre-right-car',at:p(-499.7,-19.9)},frame:{yaw:5,pitch:40,shift:-6},
     state:'Waiting to turn right into the test centre\'s road.'}}
 };
 
@@ -256,7 +256,7 @@ export const ABERYSTWYTH_PARK_AVENUE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       quietUntil:p(653.6,585.3),
       quiet:[{x:585,z:616,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(585.4,616.4)},when:{actor:'cyclist',at:p(567.2,627.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(585.4,616.4)},when:{actor:'cyclist',at:p(567.2,627.0)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(585.4,616.4)},when:{actor:'cyclist',at:p(617.2,602.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

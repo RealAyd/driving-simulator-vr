@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'station-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(99.5,309.5)},when:{actor:'station-left-car',at:p(77.7,291.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'station-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(99.5,309.5)},when:{actor:'station-left-car',at:p(77.7,291.7)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of the test centre\'s road, at the edge of Station Road.'}},
   'siston-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(471.3,398.2)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Road Link. They are red.'}},
-  'station-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(231.3,445.3)},when:{actor:'station-roundabout-car',at:p(211.6,432.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'station-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(231.3,445.3)},when:{actor:'station-roundabout-car',at:p(211.6,432.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}},
-  'bridge-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-106.4,-14.4)},when:{actor:'bridge-mini-car',at:p(-97.2,-38.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bridge-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-106.4,-14.4)},when:{actor:'bridge-mini-car',at:p(-97.2,-38.8)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the mini-roundabout.'}},
-  'chiphouse-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.9,117.4)},when:{actor:'chiphouse-right-car',at:p(-20.7,143.7)},frame:{yaw:-60,pitch:40,shift:-4},
+  'chiphouse-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-44.9,117.4)},when:{actor:'chiphouse-right-car',at:p(-20.7,143.7)},frame:{yaw:-40,pitch:40},
     state:'At the end of Chiphouse Road, at the edge of Station Road.'}},
   'centre-left':{first:'approach',second:'mouth',place:{pause:{kind:'stop',at:p(87.3,304.8)},when:{actor:'centre-left-pedestrian',at:p(102.4,306.0)},panel:'right',frame:{yaw:10,pitch:40,shift:-2},
     state:'Waiting to turn left into the test centre\'s road.'}}
@@ -378,7 +378,7 @@ export const BRISTOL_KINGSWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quietUntil:p(-433.3,-428.5),
       quiet:[{x:-385,z:-373,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-385.0,-373.5)},when:{actor:'cyclist',at:p(-377.5,-353.9)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-385.0,-373.5)},when:{actor:'cyclist',at:p(-377.5,-353.9)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-385.0,-373.5)},when:{actor:'cyclist',at:p(-401.9,-402.8)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

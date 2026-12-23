@@ -63,7 +63,12 @@
    "at": 57,
    "from": "the test centre's road",
    "to": "Sandy Lane",
-   "leaving": true
+   "leaving": true,
+   "view": {
+    "yaw": -40,
+    "pitch": 36,
+    "shift": -2
+   }
   },
   {
    "type": "crossing",
@@ -100,7 +105,11 @@
    "I": 1905,
    "from": "Havannah Drive",
    "to": "Great North Road",
-   "speed": 13
+   "speed": 13,
+   "view": {
+    "yaw": -45,
+    "pitch": 36
+   }
   },
   {
    "type": "lights",
@@ -121,7 +130,11 @@
   },
   {
    "type": "moveoff",
-   "id": "sandy-move-off"
+   "id": "sandy-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   }
  ]
 }

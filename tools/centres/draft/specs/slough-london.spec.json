@@ -1,0 +1,229 @@
+{
+ "slug": "slough-london",
+ "camel": "sloughLondon",
+ "n": 1,
+ "id": "slough-london-1",
+ "CONST": "SLOUGH_LONDON_ROUTE_1",
+ "name": "Slough (London)",
+ "scene": "slough-london-route-1",
+ "title": "Slough: Langley Road and London Road",
+ "doc": "Slough, Langley Road and London Road: eight challenges on a loop from the test centre: right on to Station Road, right at the lights on to Langley Road, the second exit at the Spencer Road roundabout, pulling up and moving off on Langley Road, the Trelawney Avenue zebra crossing, left at the London Road lights on to High Street, and left into Waterside Drive with someone crossing it.",
+ "start": {
+  "x": 560,
+  "z": -810,
+  "headingDeg": 95
+ },
+ "through": [
+  [
+   652,
+   -792
+  ],
+  [
+   794,
+   -717
+  ],
+  [
+   721,
+   -504
+  ],
+  [
+   690,
+   -400
+  ],
+  [
+   660,
+   -256
+  ],
+  [
+   383,
+   -278
+  ],
+  [
+   -233,
+   -393
+  ],
+  [
+   -322,
+   -98
+  ],
+  [
+   -514,
+   -154
+  ],
+  [
+   -689,
+   -120
+  ],
+  [
+   -720,
+   38
+  ],
+  [
+   -637,
+   150
+  ],
+  [
+   -354,
+   294
+  ],
+  [
+   108,
+   625
+  ],
+  [
+   318,
+   789
+  ],
+  [
+   487,
+   734
+  ],
+  [
+   655,
+   470
+  ],
+  [
+   741,
+   260
+  ],
+  [
+   786,
+   23
+  ],
+  [
+   822,
+   -190
+  ],
+  [
+   690,
+   -400
+  ],
+  [
+   745,
+   -560
+  ],
+  [
+   794,
+   -717
+  ],
+  [
+   652,
+   -792
+  ],
+  [
+   560,
+   -808
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "station-right",
+   "I": 160,
+   "at": 243,
+   "from": "Waterside Drive",
+   "to": "Station Road",
+   "leaving": true,
+   "view": {
+    "yaw": -50,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "langley-lights",
+   "at": 734,
+   "I": 635,
+   "road": "Station Road",
+   "to": "Langley Road",
+   "all": true,
+   "end": 805
+  },
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "spencer-roundabout",
+   "at": 1008,
+   "I": 938,
+   "road": "Langley Road",
+   "to": "Langley Road",
+   "name": "the Spencer Road roundabout",
+   "actorFrom": [
+    494,
+    -400,
+    185
+   ],
+   "actorVia": [
+    [
+     430,
+     -90
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "langley-pull-up",
+   "I": 1395,
+   "stop": 1465,
+   "road": "Langley Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "langley-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "zebra",
+   "id": "trelawney-zebra",
+   "at": 2271,
+   "road": "Trelawney Avenue",
+   "view": {
+    "yaw": -15,
+    "pitch": 44,
+    "shift": 6
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "left",
+   "id": "high-street-lights",
+   "at": 4098,
+   "I": 4005,
+   "road": "London Road",
+   "to": "High Street",
+   "all": true,
+   "end": 4165
+  },
+  {
+   "type": "sideped",
+   "id": "waterside-left",
+   "at": 5886,
+   "I": 5842,
+   "road": "Station Road",
+   "to": "Waterside Drive"
+  }
+ ],
+ "shifts": [
+  {
+   "fromS": 2446,
+   "toS": 2449,
+   "left": -0.35
+  },
+  {
+   "fromS": 4102,
+   "toS": 4112,
+   "left": -1.3
+  }
+ ]
+}

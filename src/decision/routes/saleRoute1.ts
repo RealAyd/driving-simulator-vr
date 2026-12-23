@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'hope-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-210.6,-38.1)},when:{actor:'hope-left-car',at:p(-203.6,-64.1)},frame:{yaw:-60,pitch:40,shift:-4},
+  'hope-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-210.6,-38.1)},when:{actor:'hope-left-car',at:p(-203.6,-64.1)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the end of Poplar Grove, at the edge of Hope Road.'}},
   'marsland-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-336.7,173.0)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Hope Road. They are red.'}},
-  'marsland-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(273.0,192.2)},when:{actor:'marsland-zebra-pedestrian',at:p(323.6,188.4)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'marsland-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(273.0,192.2)},when:{actor:'marsland-zebra-pedestrian',at:p(323.6,188.4)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Marsland Road, the crossing just ahead.'}},
   'wardle-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(377.5,-429.9)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Northenden Road. They are red.'}},
@@ -125,7 +125,7 @@ export const SALE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Traffic lights, left turn',
       where:'Hope Road, left at the lights on to Marsland Road',
-      instruction:'At the lights, turn left, please.',
+      instruction:'At the traffic lights, turn left, please.',
       instructAt:p(-324.8,148.4),
       starts:[],
       lights:p(-338.9,200.2),lightsAll:true,
@@ -252,7 +252,7 @@ export const SALE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(576.8,60.8),
       quiet:[{x:587,z:96,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(602.0,131.3)},when:{actor:'derbyshire-pedestrian',at:p(585.4,96.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(602.0,131.3)},when:{actor:'derbyshire-pedestrian',at:p(585.4,96.9)},frame:{yaw:0,pitch:32},
           state:'On Derbyshire Road.'},
         held:{pause:{kind:'stop',at:p(593.2,111.1)},when:{actor:'derbyshire-pedestrian',at:p(592.0,94.6)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
@@ -358,7 +358,7 @@ export const SALE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       quietUntil:p(524.6,-278.1),
       quiet:[{x:535,z:-204,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(535.0,-203.8)},when:{actor:'cyclist',at:p(539.6,-183.3)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(535.0,-203.8)},when:{actor:'cyclist',at:p(539.6,-183.3)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(535.0,-203.8)},when:{actor:'cyclist',at:p(530.7,-238.4)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -403,7 +403,7 @@ export const SALE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       turn:'left',
       title:'Traffic lights, left turn',
       where:'Northenden Road, left at the lights on to Wardle Road',
-      instruction:'At the lights, turn left, please.',
+      instruction:'At the traffic lights, turn left, please.',
       instructAt:p(385.9,-425.4),
       starts:[],
       lights:p(353.3,-442.9),lightsAll:true,

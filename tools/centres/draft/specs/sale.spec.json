@@ -71,7 +71,12 @@
    "at": 184,
    "from": "Poplar Grove",
    "to": "Hope Road",
-   "leaving": true
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
   },
   {
    "type": "lights",
@@ -88,13 +93,22 @@
    "type": "zebra",
    "id": "marsland-zebra",
    "at": 1134,
-   "road": "Marsland Road"
+   "road": "Marsland Road",
+   "view": {
+    "yaw": -15,
+    "pitch": 44,
+    "shift": 6
+   }
   },
   {
    "type": "ped",
    "id": "derbyshire-pedestrian",
    "at": 1528,
-   "road": "Derbyshire Road"
+   "road": "Derbyshire Road",
+   "view": {
+    "yaw": 0,
+    "pitch": 32
+   }
   },
   {
    "type": "pullup",
@@ -105,7 +119,11 @@
   },
   {
    "type": "moveoff",
-   "id": "derbyshire-move-off"
+   "id": "derbyshire-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
   },
   {
    "type": "lights",

@@ -1,0 +1,186 @@
+{
+ "slug": "bristol-kingswood",
+ "camel": "bristolKingswood",
+ "n": 1,
+ "id": "bristol-kingswood-1",
+ "CONST": "BRISTOL_KINGSWOOD_ROUTE_1",
+ "name": "Bristol (Kingswood)",
+ "scene": "bristol-kingswood-route-1",
+ "title": "Kingswood: Station Road and Siston Hill",
+ "doc": "Kingswood, Station Road and Siston Hill: eight challenges on a loop from the test centre: left on to Station Road, the lights and the fourth exit at Siston Hill Roundabout, the second exit back on to Station Road, ahead at the Bridge Road mini-roundabout, pulling up and moving off on Station Road, right out of Chiphouse Road, and left into the test centre with someone crossing its road.",
+ "start": {
+  "x": 132,
+  "z": 306,
+  "headingDeg": 280
+ },
+ "through": [
+  [
+   150,
+   372
+  ],
+  [
+   290,
+   418
+  ],
+  [
+   485,
+   397
+  ],
+  [
+   485,
+   420
+  ],
+  [
+   290,
+   418
+  ],
+  [
+   150,
+   372
+  ],
+  [
+   -20,
+   142
+  ],
+  [
+   -374,
+   -331
+  ],
+  [
+   -630,
+   -480
+  ],
+  [
+   -283,
+   127
+  ],
+  [
+   -20,
+   142
+  ],
+  [
+   62,
+   272
+  ],
+  [
+   125,
+   308
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "station-left",
+   "I": 2,
+   "at": 43,
+   "from": "the test centre's road",
+   "to": "Station Road",
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "siston-lights",
+   "at": 500,
+   "I": 410,
+   "road": "Station Road Link",
+   "to": "Siston Hill Roundabout",
+   "instruction": "At the roundabout, take the fourth exit, please.",
+   "end": 535
+  },
+  {
+   "type": "roundabout",
+   "exit": "second",
+   "id": "station-roundabout",
+   "at": 1046,
+   "I": 955,
+   "road": "Station Road Link",
+   "to": "Station Road",
+   "name": "the Station Road roundabout",
+   "actorFrom": [
+    130,
+    350,
+    135
+   ],
+   "actorVia": [
+    [
+     116,
+     614
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "mini",
+   "id": "bridge-mini",
+   "at": 1672,
+   "I": 1585,
+   "road": "Station Road",
+   "to": "Station Road",
+   "name": "the Bridge Road mini-roundabout",
+   "actorFrom": [
+    21,
+    -180,
+    200
+   ],
+   "actorVia": [
+    [
+     -228,
+     -175
+    ]
+   ],
+   "line": 1654,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "station-pull-up",
+   "I": 2060,
+   "stop": 2130,
+   "road": "Station Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "station-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "chiphouse-right",
+   "I": 3718,
+   "at": 3832,
+   "from": "Chiphouse Road",
+   "to": "Station Road",
+   "view": {
+    "yaw": -40,
+    "pitch": 40
+   }
+  },
+  {
+   "type": "sideped",
+   "id": "centre-left",
+   "at": 4065,
+   "I": 4020,
+   "road": "Station Road",
+   "to": "the test centre's road"
+  }
+ ]
+}

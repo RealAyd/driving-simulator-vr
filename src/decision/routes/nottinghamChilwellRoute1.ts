@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the lights on Stapleford Lane. They are red.'}},
   'swiney-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-164.9,23.3)},lights:'red',when:{actor:'swiney-crossing-pedestrian',at:p(-145.2,62.5)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Swiney Way, the crossing just ahead.'}},
-  'ranson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:40,shift:-4},
+  'ranson-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(96.7,211.3)},when:{actor:'ranson-roundabout-car',at:p(118.5,225.3)},frame:{yaw:-60,pitch:40,shift:2},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -61,7 +61,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       turn:'left',
       title:'Traffic lights, left turn',
       where:'Eldon Road, left at the lights on to Nottingham Road',
-      instruction:'At the lights, turn left, please.',
+      instruction:'At the traffic lights, turn left, please.',
       instructAt:p(541.3,250.9),
       starts:[],
       lights:p(523.7,186.0),lightsAll:true,
@@ -181,7 +181,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       turn:'right',
       title:'Traffic lights, right turn',
       where:'Nottingham Road, right at the lights on to High Road',
-      instruction:'At the lights, turn right, please.',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-281.9,415.0),
       starts:[],
       lights:p(-371.0,431.5),lightsAll:true,
@@ -240,7 +240,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       turn:'right',
       title:'Traffic lights, right turn',
       where:'Stapleford Lane, right at the lights on to Swiney Way',
-      instruction:'At the lights, turn right, please.',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(-811.1,-78.8),
       starts:[],
       lights:p(-873.5,-145.9),lightsAll:true,
@@ -362,7 +362,7 @@ export const NOTTINGHAM_CHILWELL_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quietUntil:p(-278.7,-201.9),
       quiet:[{x:-301,z:-273,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(-301.1,-273.4)},when:{actor:'cyclist',at:p(-310.7,-292.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(-301.1,-273.4)},when:{actor:'cyclist',at:p(-310.7,-292.4)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(-301.1,-273.4)},when:{actor:'cyclist',at:p(-291.0,-240.1)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}

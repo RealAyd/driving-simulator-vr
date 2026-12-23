@@ -28,13 +28,13 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'station-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(788.7,-769.0)},when:{actor:'station-right-car',at:p(792.4,-734.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'station-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(788.7,-769.0)},when:{actor:'station-right-car',at:p(792.4,-734.9)},frame:{yaw:-50,pitch:40,shift:2},
     state:'At the end of Waterside Drive, at the edge of Station Road.'}},
   'langley-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(706.1,-323.9)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on Station Road. They are red.'}},
-  'spencer-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(498.4,-255.6)},when:{actor:'spencer-roundabout-car',at:p(486.5,-278.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'spencer-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(498.4,-255.6)},when:{actor:'spencer-roundabout-car',at:p(486.5,-278.9)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the give way line of the roundabout.'}},
-  'trelawney-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-466.1,-137.7)},when:{actor:'trelawney-zebra-pedestrian',at:p(-516.0,-148.0)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'trelawney-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-466.1,-137.7)},when:{actor:'trelawney-zebra-pedestrian',at:p(-516.0,-148.0)},panel:'right',frame:{yaw:-15,pitch:44,shift:6},
     state:'On Trelawney Avenue, the crossing just ahead.'}},
   'high-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(407.5,833.3)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on London Road. They are red.'}},
@@ -49,7 +49,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   briefing:'Slough: Langley Road and London Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:560,z:-810,headingDeg:95},
   through:pts([[652,-792],[794,-717],[721,-504],[690,-400],[660,-256],[383,-278],[-233,-393],[-322,-98],[-514,-154],[-689,-120],[-720,38],[-637,150],[-354,294],[108,625],[318,789],[487,734],[655,470],[741,260],[786,23],[822,-190],[690,-400],[745,-560],[794,-717],[652,-792],[560,-808]]),
-  shifts:[{from:p(-684.6,-152.2),to:p(-686.7,-150.0),left:-0.35},{from:p(84.4,-367.3),to:p(60.3,-360.8),left:0.5}],
+  shifts:[{from:p(-684.6,-152.2),to:p(-686.7,-150.0),left:-0.35},{from:p(434.8,851.2),to:p(438.3,844.7),left:-1.3},{from:p(84.4,-367.3),to:p(60.3,-360.8),left:0.5}],
   actors:[
     {id:'station-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(STATION_RIGHT_CAR)},
     {id:'spencer-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SPENCER_ROUNDABOUT_CAR)},
@@ -127,7 +127,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       turn:'right',
       title:'Traffic lights, right turn',
       where:'Station Road, right at the lights on to Langley Road',
-      instruction:'At the lights, turn right, please.',
+      instruction:'At the traffic lights, turn right, please.',
       instructAt:p(689.4,-392.6),
       starts:[],
       lights:p(724.1,-303.4),lightsAll:true,
@@ -313,7 +313,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       quietUntil:p(-13.7,-355.0),
       quiet:[{x:60,z:-361,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(60.3,-360.8)},when:{actor:'cyclist',at:p(80.3,-367.4)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(60.3,-360.8)},when:{actor:'cyclist',at:p(80.3,-367.4)},frame:{yaw:-155,pitch:28},
           state:'Stopped at the kerb, handbrake on.'},
         clear:{pause:{kind:'stop',at:p(60.3,-360.8)},when:{actor:'cyclist',at:p(26.2,-353.2)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
@@ -421,7 +421,7 @@ export const SLOUGH_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       turn:'left',
       title:'Traffic lights, left turn',
       where:'London Road, left at the lights on to High Street',
-      instruction:'At the lights, turn left, please.',
+      instruction:'At the traffic lights, turn left, please.',
       instructAt:p(351.7,801.8),
       starts:[],
       lights:p(430.4,848.4),lightsAll:true,
