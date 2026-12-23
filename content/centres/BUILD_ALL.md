@@ -250,7 +250,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 242 | Campbeltown | 0 | 0 | 115 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
 | 243 | Benbecula Island | 0 | 0 | 104 | blocked, 23 December: the 5 published traces name only two short dead ends off the main road (Slighe Winfield and Ionad Columba), about 0.4 km between them; the roads that join them have no names and no published source, so no loop reaches 50% |
 | 244 | Golspie | 0 | 0 | 100 | built: route 1 (`golspie-1`), all checks pass, 23 December; 91% on named roads, 8 traces |
-| 245 | Inveraray | 0 | 0 | 67 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 245 | Inveraray | 0 | 0 | 67 | built: route 1 (`inveraray-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 54% on named roads, older list only, no traces |
 | 246 | Plymouth LGV | 0 | 0 | 64 | |
 | 247 | Carlisle LGV (Cars) | 0 | 0 | 63 | |
 | 248 | Ullapool | 0 | 0 | 59 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |

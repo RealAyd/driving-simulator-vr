@@ -2064,5 +2064,14 @@
    "main-crossing",
    "seaforth-right"
   ]
+ },
+ "inveraray-1": {
+  "share": 0.54,
+  "known": 3,
+  "challenges": [
+   "brae-right",
+   "park-right",
+   "front-right"
+  ]
  }
 }
