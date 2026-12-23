@@ -27,7 +27,7 @@ for(const t of turns){if(ringsAt(t.s)||miniAt(t.s)||lightAt(t.s)||lightAt(t.s-10
   const goesOn=place.roads.some(r=>r.name===t.a.name&&r.centreline.some(q=>{const p=P(Math.max(0,t.s-14)),d=dist(q,p),f=(q.x-p.x)*p.dx+(q.z-p.z)*p.dz;return d<130&&f>28&&f>d*.7}));
   const lt=lastTurn(t.s-1);
   if(t.t>0&&goesOn){const prev=sides.filter(q=>q.side==='R'&&q.way==='in'&&q.n!==t.b.n&&q.s<t.s-12&&q.s>t.s-140).map(q=>q.s);const I=Math.max(lt,t.s-95,...prev.map(s=>s+4));add({type:'right',id:`${slug(t.b.name)}-right`,at:Math.round(t.s),I:Math.round(I),road:t.a.name,to:t.b.name,known:tr(t.a.name)&&tr(t.b.name)})}
-  if(!goesOn)add({type:'emerge',id:`${slug(t.b.name)}-${t.t>0?'right':'left'}`,dir:t.t>0?'right':'left',at:Math.round(t.s),I:Math.round(Math.max(lt,t.s-90)),from:t.a.name,to:t.b.name,known:tr(t.a.name)&&tr(t.b.name)})}
+  if(!goesOn)add({type:'emerge',id:`${slug(t.b.name)}-${t.t>0?'right':'left'}`,dir:t.t>0?'right':'left',at:Math.round(t.s),I:Math.round(Math.max(lt,t.s-90)),from:t.a.name,to:t.b.name,...(t.a.name==='Driving Test Centre'?{leaving:true}:{}),known:tr(t.a.name)&&tr(t.b.name)})}
 const passes=(p,r)=>{const out=[];for(let i=1;i<path.length-1;i++){const d=dist(path[i],p);if(d<r&&dist(path[i-1],p)>=d&&dist(path[i+1],p)>d)out.push(cum[i])}return out};
 for(const g of F.stops)for(const s of passes(g,3.6)){let dh=Math.abs(H(s)-((g.heading+360)%360));dh=Math.min(dh,360-dh);if(dh>50||s<50)continue;const G=F.groups.find(q=>q.id===g.group);if(G.kind!=='junction'||ringsAt(s))continue;
   const a=legAt(Math.max(0,s-12)),t=dH(s-3,Math.min(LEN,s+32)),b=legAt(Math.min(LEN,s+38)),dir=dirOf(t);

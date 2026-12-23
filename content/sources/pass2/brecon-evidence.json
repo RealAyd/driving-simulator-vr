@@ -1,0 +1,198 @@
+{
+ "centre": "Brecon",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.94647,
+  "lon": -3.38417
+ },
+ "address_checked": "2026-12-23",
+ "address": "Camden Road, Brecon LD3 7RT",
+ "address_note": "gov.uk's Find a driving test centre (23 December 2026) gives Camden Road, Brecon LD3 7RT, with car tests; the trace source gives the same address.",
+ "searches": [
+  "routepov.com/centres/brecon (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/brecon",
+   "published": "routes last updated 10 December 2024",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bridge Street",
+    "Camden Road",
+    "Newgate Street",
+    "Orchard Street",
+    "The Struet",
+    "Watton",
+    "Ffrwdgrech Road",
+    "Heol Gouesnou"
+   ],
+   "note": "5 GPS traces of real tests. Roads used most: Bridge Street 5, Camden Road 5, Newgate Street 5, Orchard Street 5, The Struet 5, Watton 5, Ffrwdgrech Road 4, Heol Gouesnou 4 (of 5). The single-route pages are closed to robots and were not read."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.947733,
+    "lon": -3.393315
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Camden Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.945553,
+    "lon": -3.381974
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Newgate Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.944876,
+    "lon": -3.404667
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Orchard Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.946217,
+    "lon": -3.398219
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "The Struet",
+   "kind": "road",
+   "map": {
+    "lat": 51.949008,
+    "lon": -3.391365
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Watton",
+   "kind": "road",
+   "map": {
+    "lat": 51.94527,
+    "lon": -3.38671
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 5 of 5 traces."
+  },
+  {
+   "name": "Ffrwdgrech Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.930353,
+    "lon": -3.416103
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Heol Gouesnou",
+   "kind": "road",
+   "map": {
+    "lat": 51.94575,
+    "lon": -3.38517
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 4 of 5 traces."
+  },
+  {
+   "name": "Heol Gouesnou, the mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.94602,
+    "lon": -3.38511
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Heol Gouesnou, the zebra crossing",
+   "kind": "junction",
+   "map": {
+    "lat": 51.94856,
+    "lon": -3.38883
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "The Struet at Heol Gouesnou, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.94934,
+    "lon": -3.39122
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  },
+  {
+   "name": "Heol Gouesnou at Cerrigcochion Road, the lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.94736,
+    "lon": -3.387
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: a feature of a traced road."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads (recorded traces), so every road is likely and none confirmed. 5 traces."
+}

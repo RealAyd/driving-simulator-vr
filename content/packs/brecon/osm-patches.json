@@ -1,0 +1,234 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 791391004,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The test centre's way in has no name on the map: named so the planner can turn into it (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 50036099,
+  "k": "name",
+  "v": "Kensington Row",
+  "why": "A short unnamed link (26 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 80508459,
+  "k": "name",
+  "v": "Postern",
+  "why": "A short unnamed link (16 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 86954288,
+  "k": "name",
+  "v": "Newmarch St.",
+  "why": "A short unnamed link (20 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 86954400,
+  "k": "name",
+  "v": "Maendu Terrace",
+  "why": "A short unnamed link (38 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 86954411,
+  "k": "name",
+  "v": "Gwttws Path",
+  "why": "A short unnamed link (37 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 863872605,
+  "k": "name",
+  "v": "St. David's Park",
+  "why": "A short unnamed link (15 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 87223561,
+  "k": "name",
+  "v": "Dan Y Crug",
+  "why": "A short unnamed link (44 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 88798632,
+  "k": "name",
+  "v": "Coryton Close",
+  "why": "A short unnamed link (50 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 89089111,
+  "k": "name",
+  "v": "B4520",
+  "why": "A short unnamed link (39 m): the route planner will not go through an unnamed way this short, so it takes its road number."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 783797669,
+  "k": "name",
+  "v": "Uplands",
+  "why": "A short unnamed link (43 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 783797670,
+  "k": "name",
+  "v": "Maes-y-Ffynnon",
+  "why": "A short unnamed link (32 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 824237280,
+  "k": "name",
+  "v": "Peppercorn Lane",
+  "why": "A short unnamed link (29 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 825982627,
+  "k": "name",
+  "v": "Bron-y-Crug",
+  "why": "A short unnamed link (24 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 825982632,
+  "k": "name",
+  "v": "Maes-y-Ffynnon",
+  "why": "A short unnamed link (50 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1289833990,
+  "k": "name",
+  "v": "Coryton Close",
+  "why": "A short unnamed link (20 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 86954167,
+  "k": "name",
+  "v": "Cerrigcochion Lane",
+  "why": "A short unnamed link (51 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 88608917,
+  "k": "name",
+  "v": "Alexandra Road",
+  "why": "A short unnamed link (16 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 122430545,
+  "k": "name",
+  "v": "The Watton Bridge",
+  "why": "A short unnamed link (25 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 574874102,
+  "k": "name",
+  "v": "The Watton Bridge",
+  "why": "A short unnamed link (8 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 824210620,
+  "k": "name",
+  "v": "Cerrigcochion Lane",
+  "why": "A short unnamed link (11 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 824216971,
+  "k": "name",
+  "v": "Rhodfa Eluned",
+  "why": "A short unnamed link (11 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1069149980,
+  "k": "name",
+  "v": "School Gardens",
+  "why": "A short unnamed link (8 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1069149981,
+  "k": "name",
+  "v": "School Gardens",
+  "why": "A short unnamed link (7 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1156158975,
+  "k": "name",
+  "v": "Hoggan Park",
+  "why": "A short unnamed link (33 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 1156158978,
+  "k": "name",
+  "v": "Hoggan Park",
+  "why": "A short unnamed link (14 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 86954153,
+  "k": "name",
+  "v": "Watton",
+  "why": "A short unnamed link (30 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 86954333,
+  "k": "name",
+  "v": "Watton",
+  "why": "A short unnamed link (22 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 763045593,
+  "k": "name",
+  "v": "Camden Road",
+  "why": "A short unnamed link (38 m): the route planner will not go through an unnamed way this short, so it takes its road's name."
+ }
+]

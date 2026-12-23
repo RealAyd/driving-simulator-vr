@@ -1818,5 +1818,37 @@
    "cranley-pedestrian",
    "peachman-north-pedestrian"
   ]
+ },
+ "brecon-1": {
+  "share": 0.8,
+  "known": 4,
+  "challenges": [
+   "heol-gouesnou-mini",
+   "heol-gouesnou-zebra",
+   "heol-gouesnou-lights",
+   "cerrigcochion-lights"
+  ]
+ },
+ "cumnock-1": {
+  "share": 0.69,
+  "known": 6,
+  "challenges": [
+   "ayr-left",
+   "lugar-lights",
+   "car-right",
+   "auchinleck-crossing",
+   "terringzean-view-lights",
+   "ayr-mini"
+  ]
+ },
+ "pwllheli-1": {
+  "share": 0.85,
+  "known": 4,
+  "challenges": [
+   "ffordd-caerdydd-mini",
+   "yr-ala-left",
+   "yr-ala-crossing",
+   "ffordd-y-cob-zebra"
+  ]
  }
 }
