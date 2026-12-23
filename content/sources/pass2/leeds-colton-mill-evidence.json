@@ -1,0 +1,198 @@
+{
+ "centre": "Leeds (Colton Mill)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.79204,
+  "lon": -1.43029
+ },
+ "address_checked": "2026-12-23",
+ "address": "Part Ground Floor, Unit 1, Colton Mill Office Park, Bullerthorpe Lane, Leeds, LS15 9JN",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "routepov.com/centres/leeds-colton-mill (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/leeds-colton-mill",
+   "published": "routes last updated 2 December 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Bullerthorpe Lane",
+    "Selby Road",
+    "Skyliner Roundabout",
+    "Stile Hill Way",
+    "Colton Lane",
+    "Colton Road East",
+    "Cracked Egg",
+    "Station Road"
+   ],
+   "note": "The page has 15 traces; its road counts are out of 10."
+  }
+ ],
+ "places": [
+  {
+   "name": "Bullerthorpe Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.791176,
+    "lon": -1.429904
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Selby Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.793145,
+    "lon": -1.429813
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Skyliner Roundabout",
+   "kind": "road",
+   "map": {
+    "lat": 53.797598,
+    "lon": -1.441038
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Stile Hill Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.792431,
+    "lon": -1.432169
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 10 traces."
+  },
+  {
+   "name": "Colton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.793288,
+    "lon": -1.444248
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Colton Road East",
+   "kind": "road",
+   "map": {
+    "lat": 53.791127,
+    "lon": -1.432501
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Cracked Egg",
+   "kind": "road",
+   "map": {
+    "lat": 53.793554,
+    "lon": -1.430947
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.802883,
+    "lon": -1.450035
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 10 traces."
+  },
+  {
+   "name": "Bullerthorpe Lane and Stile Hill Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.789937,
+    "lon": -1.431243
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Cracked Egg roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.793728,
+    "lon": -1.43144
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on 8 of 10 traces."
+  },
+  {
+   "name": "Skyliner Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.797726,
+    "lon": -1.441462
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named on all 10 traces."
+  },
+  {
+   "name": "Colton Road East at Stile Hill Way",
+   "kind": "junction",
+   "map": {
+    "lat": 53.791132,
+    "lon": -1.432261
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: recorded traces from the current site. Every road is likely, none confirmed."
+}

@@ -1,0 +1,227 @@
+{
+ "slug": "birmingham-cocks-moors-woods",
+ "camel": "birminghamCocksMoorsWoods",
+ "n": 1,
+ "id": "birmingham-cocks-moors-woods-1",
+ "CONST": "BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1",
+ "name": "Birmingham (Cocks Moors Woods Leisure Centre)",
+ "scene": "birmingham-cocks-moors-woods-route-1",
+ "title": "Cocks Moors Woods: Warstock Road and the Maypole",
+ "doc": "Birmingham (Cocks Moors Woods), Warstock Road and the Maypole: eight challenges on a loop from the test centre: left on to Alcester Road South, the third exit at the School Road roundabout, pulling up and moving off on Highters Heath Lane, the third exit at the Maypole Lane roundabout, the fourth exit at the Maypole, and a signal crossing and someone stepping out on Alcester Road South.",
+ "start": {
+  "x": -546,
+  "z": -795,
+  "headingDeg": 165
+ },
+ "through": [
+  [
+   -499,
+   -628
+  ],
+  [
+   -460,
+   -532
+  ],
+  [
+   -296,
+   -405
+  ],
+  [
+   -20,
+   -233
+  ],
+  [
+   313,
+   -182
+  ],
+  [
+   680,
+   -216
+  ],
+  [
+   728,
+   -190
+  ],
+  [
+   504,
+   288
+  ],
+  [
+   323,
+   615
+  ],
+  [
+   102,
+   748
+  ],
+  [
+   -175,
+   749
+  ],
+  [
+   -320,
+   620
+  ],
+  [
+   -363,
+   452
+  ],
+  [
+   -334,
+   286
+  ],
+  [
+   -152,
+   -26
+  ],
+  [
+   -100,
+   -200
+  ],
+  [
+   -256,
+   -380
+  ],
+  [
+   -503,
+   -578
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "left",
+   "id": "alcester-left",
+   "I": 150,
+   "at": 237,
+   "from": "the test centre's road",
+   "to": "Alcester Road South",
+   "leaving": true,
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "third",
+   "id": "school-roundabout",
+   "at": 1575,
+   "I": 1480,
+   "road": "Warstock Road",
+   "to": "Highters Heath Lane",
+   "name": "the School Road roundabout",
+   "actorFrom": [
+    694,
+    -128,
+    340
+   ],
+   "actorVia": [
+    [
+     634,
+     -347
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "highters-pull-up",
+   "I": 1895,
+   "stop": 1965,
+   "road": "Highters Heath Lane"
+  },
+  {
+   "type": "moveoff",
+   "id": "highters-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "third",
+   "id": "maypole-lane-roundabout",
+   "at": 2709,
+   "I": 2610,
+   "road": "Highters Heath Lane",
+   "to": "Maypole Lane",
+   "name": "the Maypole Lane roundabout",
+   "actorFrom": [
+    120,
+    748,
+    90
+   ],
+   "actorVia": [
+    [
+     475,
+     748
+    ]
+   ],
+   "view": {
+    "yaw": -80,
+    "pitch": 44,
+    "shift": 4
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "fourth",
+   "id": "maypole-roundabout",
+   "at": 3215,
+   "I": 3115,
+   "road": "Maypole Lane",
+   "to": "Alcester Road South",
+   "name": "the Maypole roundabout",
+   "actorFrom": [
+    -318,
+    602,
+    160
+   ],
+   "actorVia": [
+    [
+     -170,
+     940
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "alcester-crossing",
+   "at": 3623,
+   "I": 3530,
+   "road": "Alcester Road South",
+   "view": {
+    "yaw": -10,
+    "pitch": 44,
+    "shift": 4
+   }
+  },
+  {
+   "type": "ped",
+   "id": "alcester-pedestrian",
+   "at": 3950,
+   "road": "Alcester Road South",
+   "view": {
+    "yaw": 0,
+    "pitch": 28,
+    "shift": -2
+   }
+  }
+ ]
+}

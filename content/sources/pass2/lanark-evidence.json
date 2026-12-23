@@ -1,0 +1,172 @@
+{
+ "centre": "Lanark",
+ "status": "ok",
+ "centre_position": {
+  "lat": 55.66301,
+  "lon": -3.74686
+ },
+ "address_checked": "2026-12-23",
+ "address": "Lanark Agricultural Centre, Lanark, ML11 9AX",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests. The Agricultural Centre's own address is Hyndford Road, ML11 9AX (lawrieandsymington.com, nfumutual.co.uk, shepherd.co.uk).",
+ "searches": [
+  "routepov.com/centres/lanark (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/lanark",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Acorn Road",
+    "Ayr Road",
+    "Hyndford Road",
+    "Lanark Road",
+    "Stanmore Road",
+    "Wellgate",
+    "St Leonard Street",
+    "Cleghorn Road"
+   ],
+   "note": "Counts of the roads used on 27 recorded traces from the current site. The map leaves the A73 unnamed past the centre; it is Hyndford Road (osm-patches.json)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Acorn Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.663207,
+    "lon": -3.744672
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 27 traces."
+  },
+  {
+   "name": "Ayr Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.675805,
+    "lon": -3.718885
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 27 traces."
+  },
+  {
+   "name": "Hyndford Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.664415,
+    "lon": -3.749474
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 27 traces."
+  },
+  {
+   "name": "Lanark Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.687209,
+    "lon": -3.71741
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 27 traces."
+  },
+  {
+   "name": "Stanmore Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.684577,
+    "lon": -3.75284
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 20 of 27 traces."
+  },
+  {
+   "name": "Wellgate",
+   "kind": "road",
+   "map": {
+    "lat": 55.672446,
+    "lon": -3.778065
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 18 of 27 traces."
+  },
+  {
+   "name": "St Leonard Street",
+   "kind": "road",
+   "map": {
+    "lat": 55.674516,
+    "lon": -3.773454
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 27 traces."
+  },
+  {
+   "name": "Cleghorn Road",
+   "kind": "road",
+   "map": {
+    "lat": 55.67672,
+    "lon": -3.780303
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 27 traces."
+  },
+  {
+   "name": "Acorn Road and Hyndford Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.663007,
+    "lon": -3.742442
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Hyndford Road and Ladyacre Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 55.671047,
+    "lon": -3.77089
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Hyndford Road, on 20 of 27 traces."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: 27 recorded traces from the current site. Every road is likely, none confirmed."
+}

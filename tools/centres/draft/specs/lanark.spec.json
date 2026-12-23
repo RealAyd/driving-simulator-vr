@@ -1,0 +1,229 @@
+{
+ "slug": "lanark",
+ "camel": "lanark",
+ "n": 1,
+ "id": "lanark-1",
+ "CONST": "LANARK_ROUTE_1",
+ "name": "Lanark",
+ "scene": "lanark-route-1",
+ "title": "Lanark: Hyndford Road and St Leonard Street",
+ "doc": "Lanark, Hyndford Road and St Leonard Street: eight challenges from the test centre into the town and back: the first exit on to Hyndford Road, pulling up and moving off, the first exit at the Ladyacre Road roundabout, the High Street signal crossing, the Woodstock Road zebra crossing, the first exit back on to Hyndford Road, and the second exit back into Acorn Road.",
+ "start": {
+  "x": 1090,
+  "z": 653.5,
+  "headingDeg": 130
+ },
+ "through": [
+  [
+   912,
+   561
+  ],
+  [
+   332,
+   201
+  ],
+  [
+   -265,
+   -107
+  ],
+  [
+   -796,
+   -285
+  ],
+  [
+   -1100,
+   -442
+  ],
+  [
+   -1007,
+   -530
+  ],
+  [
+   -813,
+   -597
+  ],
+  [
+   -681,
+   -706
+  ],
+  [
+   -660,
+   -660
+  ],
+  [
+   -746,
+   -552
+  ],
+  [
+   -790,
+   -515
+  ],
+  [
+   -656,
+   -342
+  ],
+  [
+   -441,
+   -183
+  ],
+  [
+   200,
+   128
+  ],
+  [
+   912,
+   561
+  ],
+  [
+   1172,
+   688
+  ],
+  [
+   1042,
+   773
+  ]
+ ],
+ "shifts": [],
+ "challenges": [
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "acorn-roundabout",
+   "at": 147,
+   "I": 62,
+   "road": "Acorn Road",
+   "to": "Hyndford Road",
+   "name": "the Acorn Road roundabout",
+   "actorFrom": [
+    1290,
+    692,
+    290
+   ],
+   "actorVia": [
+    [
+     912,
+     561
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "pullup",
+   "id": "hyndford-pull-up",
+   "I": 1173,
+   "stop": 1243,
+   "road": "Hyndford Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "hyndford-move-off",
+   "view": {
+    "yaw": -155,
+    "pitch": 28
+   }
+  },
+  {
+   "type": "roundabout",
+   "exit": "first",
+   "id": "ladyacre-roundabout",
+   "at": 2154,
+   "I": 2058,
+   "road": "Hyndford Road",
+   "to": "Hyndford Road",
+   "name": "the Ladyacre Road roundabout",
+   "actorFrom": [
+    -659,
+    -355,
+    170
+   ],
+   "actorVia": [
+    [
+     -796,
+     -285
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "crossing",
+   "id": "high-street-crossing",
+   "at": 2905,
+   "I": 2833,
+   "road": "High Street"
+  },
+  {
+   "type": "zebra",
+   "id": "woodstock-zebra",
+   "at": 3638,
+   "road": "Woodstock Road",
+   "view": {
+    "yaw": -15,
+    "pitch": 44,
+    "shift": 6
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "left",
+   "exit": "first",
+   "id": "ladyacre-return-roundabout",
+   "at": 3984,
+   "I": 3893,
+   "road": "Ladyacre Road",
+   "to": "Hyndford Road",
+   "name": "the Ladyacre Road roundabout",
+   "actorFrom": [
+    -760,
+    -272,
+    110
+   ],
+   "actorVia": [
+    [
+     -441,
+     -183
+    ]
+   ],
+   "view": {
+    "yaw": -60,
+    "pitch": 40,
+    "shift": 2
+   }
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "second",
+   "id": "acorn-return-roundabout",
+   "at": 6025,
+   "I": 5928,
+   "road": "Hyndford Road",
+   "to": "Acorn Road",
+   "name": "the Acorn Road roundabout",
+   "actorFrom": [
+    1102,
+    660,
+    140
+   ],
+   "actorVia": [
+    [
+     1290,
+     692
+    ]
+   ],
+   "view": {
+    "yaw": -80,
+    "pitch": 44,
+    "shift": 4
+   }
+  }
+ ]
+}

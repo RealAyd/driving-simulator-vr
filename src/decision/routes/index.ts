@@ -228,6 +228,11 @@ import {BRISTOL_KINGSWOOD_ROUTE_1} from './bristolKingswoodRoute1';
 import {LEE_ON_THE_SOLENT_ROUTE_1} from './leeOnTheSolentRoute1';
 import {SWANSEA_ROUTE_1} from './swanseaRoute1';
 import {NOTTINGHAM_CHILWELL_ROUTE_1} from './nottinghamChilwellRoute1';
+import {LANARK_ROUTE_1} from './lanarkRoute1';
+import {BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1} from './birminghamCocksMoorsWoodsRoute1';
+import {LEEDS_COLTON_MILL_ROUTE_1} from './leedsColtonMillRoute1';
+import {MEDWAY_AMBLEY_ROAD_ROUTE_1} from './medwayAmbleyRoadRoute1';
+import {ASHFORD_LONDON_MIDDLESEX_ROUTE_1} from './ashfordLondonMiddlesexRoute1';
 
 /** The routes as written, before the owner's rules (tools that read what was authored). */
 export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWOOD_ROUTE_2,BRENTWOOD_ROUTE_3,BRENTWOOD_ROUTE_4,
@@ -287,6 +292,11 @@ export const AUTHORED_ROUTES:readonly DecisionRoute[]=[BRENTWOOD_ROUTE_1,BRENTWO
   CLACTON_ROUTE_1,CLACTON_ROUTE_2,
   SWINDON_ROUTE_1,SWINDON_ROUTE_2,
   GUILDFORD_ROUTE_1,GOODMAYES_ROUTE_1,
+  ASHFORD_LONDON_MIDDLESEX_ROUTE_1,
+  MEDWAY_AMBLEY_ROAD_ROUTE_1,
+  LEEDS_COLTON_MILL_ROUTE_1,
+  BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1,
+  LANARK_ROUTE_1,
   NOTTINGHAM_CHILWELL_ROUTE_1,
   SWANSEA_ROUTE_1,
   LEE_ON_THE_SOLENT_ROUTE_1,

@@ -1,0 +1,240 @@
+{
+ "centre": "Ashford (London Middlesex)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.43251,
+  "lon": -0.4619
+ },
+ "address_checked": "2026-12-23",
+ "address": "18/19 Fir Tree Place, Church Road, Ashford, TW15 2PJ",
+ "address_note": "gov.uk's centre finder, 23 December 2026: car tests.",
+ "searches": [
+  "intensivelessons.co.uk/driving-test-routes/Greater-London/Ashford-London-Middlesex (2026-12-23)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "intensivelessons.co.uk (published route list)",
+   "url": "https://intensivelessons.co.uk/driving-test-routes/Greater-London/Ashford-London-Middlesex",
+   "published": "undated",
+   "read_on": "2026-12-23",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Fordbridge Road",
+    "Church Road",
+    "Stanwell Road",
+    "Clockhouse Lane",
+    "Parkland Road",
+    "Town Tree Road",
+    "Convent Road",
+    "Woodthorpe Road",
+    "Feltham Hill Road",
+    "Kingston Road",
+    "London Road"
+   ],
+   "note": "A published list of car test routes that start on Fordbridge Road at the Church Road lights, by this site. Undated. drivingtesttips.biz has the same list (one source). No recorded traces."
+  }
+ ],
+ "places": [
+  {
+   "name": "Fordbridge Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.43267,
+    "lon": -0.462004
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.432763,
+    "lon": -0.461833
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Stanwell Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.434885,
+    "lon": -0.471603
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Clockhouse Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.432805,
+    "lon": -0.455774
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Parkland Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.436169,
+    "lon": -0.4563
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Town Tree Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.431195,
+    "lon": -0.456211
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Convent Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.432293,
+    "lon": -0.455467
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Woodthorpe Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.435876,
+    "lon": -0.467384
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Feltham Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.431578,
+    "lon": -0.45773
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Kingston Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.426553,
+    "lon": -0.473121
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.442751,
+    "lon": -0.474252
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the published route list."
+  },
+  {
+   "name": "Fordbridge Road and Church Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.432833,
+    "lon": -0.461983
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The list's routes start here."
+  },
+  {
+   "name": "Clockhouse Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.4326,
+    "lon": -0.455628
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "In the list's routes."
+  },
+  {
+   "name": "Stanwell Road and Fordbridge Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.428315,
+    "lon": -0.469634
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  },
+  {
+   "name": "Church Road and Stanwell Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.437981,
+    "lon": -0.470124
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two listed roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source names roads: a published route list. No recorded traces. Every road is likely, none confirmed."
+}
