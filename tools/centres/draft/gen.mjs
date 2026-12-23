@@ -159,7 +159,7 @@ for(const c of spec.challenges){
     for(let s=from;s<=to;s+=5){const q=P(s),o=1.9*Math.min(smooth((s-(c.stop-30))/15),smooth((c.stop+32-s)/15));cp.push({x:q.x-q.dz*o,z:q.z+q.dx*o})}
     actors.push({id:c.cyclist??'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:cp,doc:`Along ${c.road} behind the car, out round it at the kerb, and on.`});
     {const near=kerb.filter(k=>cp.some((q,i)=>i>0&&polyDist([cp[i-1],q],k)<k.halfWidth+1.2));if(near.length)W(`${c.id}: the cyclist's path passes ${near.length} parked car(s): ${near.map(k=>`(${k.x.toFixed(0)},${k.z.toFixed(0)})`).join(' ')}`)}
-    shifts.push(`{from:${pt(P(approachS))},to:${pt(sh)},left:.5}`);lastPull={c,cp,sh};
+    shifts.push(`{from:${pt(P(approachS))},to:${pt(sh)},left:${c.left??.5}}`);lastPull={c,cp,sh};
     chk(c,c.I<approachS-12,`instruction ${Math.round(approachS-c.I)} m before the approach pause`);
     head=`      turn:'left',\n      title:'Pulling up on the left',\n      where:'${st(`${c.road}, on the straight`)}',\n      instruction:'Pull up on the left at a convenient place, please.',\n      instructAt:${pt(P(c.I))},\n      starts:[{actor:'${c.cyclist??'cyclist'}',at:${pt(P(c.I))},delay:0}],\n      endAt:${pt(sh)},\n      selfCancel:false,\n      quiet:[{x:${Math.round(sh.x)},z:${Math.round(sh.z)},radius:36}],\n`+
       place3(`approach:{pause:{kind:'moving',at:${pt(P(approachS))}},${frame(-15,28)},state:'${st(`On ${c.road}.`)}'}`,`stopped:{pause:{kind:'stop',at:${pt(sh)}},${frame(20,30)},state:'Stopped at the kerb.'}`);

@@ -1987,5 +1987,14 @@
    "bondgate-without-crossing",
    "clayport-crossing"
   ]
+ },
+ "inverurie-1": {
+  "share": 0.74,
+  "known": 3,
+  "challenges": [
+   "burghmuir-roundabout",
+   "north-mini",
+   "north-zebra"
+  ]
  }
 }
