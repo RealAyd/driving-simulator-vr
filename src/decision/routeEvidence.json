@@ -2156,5 +2156,14 @@
    "millknowe-left",
    "quay-roundabout"
   ]
+ },
+ "huntly-1": {
+  "share": 0.98,
+  "known": 3,
+  "challenges": [
+   "market-right",
+   "steven-right",
+   "king-left"
+  ]
  }
 }
