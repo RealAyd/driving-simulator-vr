@@ -49,7 +49,7 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
   briefing:'Berwick-On-Tweed: Cornhill Road and Etal Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:14,z:31.7,headingDeg:62},
   through:pts([[44,16],[128,96],[2,267],[-364,433],[-519,359],[-457,52],[-625,-125],[-1027,-156],[-1207,-271],[-1202,-277],[-1027,-156],[-625,-125],[-353,-220],[-178,-437],[-3,-369],[39,-159],[57,-42],[26,25]]),
-  shifts:[{from:p(-427.7,-96.3),to:p(-429.1,-98.7),left:-0.2},{from:p(-427.8,-102.3),to:p(-424.8,-104.1),left:-0.35},{from:p(47.8,-89.7),to:p(48.3,-84.0),left:0.9},{from:p(-980.7,-156.3),to:p(-955.8,-157.3),left:0.5}],
+  shifts:[{from:p(-427.7,-96.8),to:p(-428.7,-98.4),left:-0.25},{from:p(-427.3,-102.4),to:p(-425.2,-103.7),left:-0.4},{from:p(47.5,-86.8),to:p(48.0,-84.9),left:1.2},{from:p(-980.7,-156.3),to:p(-955.8,-157.3),left:0.5}],
   actors:[
     {id:'cemetery-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CEMETERY_RIGHT_CAR)},
     {id:'etal-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ETAL_RIGHT_CAR)},
