@@ -184,7 +184,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 176 | Galashiels | 0 | 0 | 2193 | |
 | 177 | Elgin | 0 | 0 | 2184 | |
 | 178 | Kendal (Oxenholme Road) | 0 | 0 | 2149 | |
-| 179 | Carmarthen | 0 | 0 | 2053 | |
+| 179 | Carmarthen | 0 | 0 | 2053 |  |
 | 180 | Ayr | 0 | 0 | 2015 | |
 | 181 | Skegness | 0 | 0 | 1895 | |
 | 182 | Haddington | 0 | 0 | 1890 | |
@@ -193,7 +193,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 185 | Newtown | 0 | 0 | 1740 | |
 | 186 | Barrow In Furness | 0 | 0 | 1735 | |
 | 187 | Oswestry | 0 | 0 | 1660 | |
-| 188 | Barry | 0 | 0 | 1621 | |
+| 188 | Barry | 0 | 0 | 1621 | not ready, no button: route 1 (`barry-1`) is drafted (77% on traced roads, only 3 traces) and passes the checker and each challenge on its own, but the way has to turn back through the gap in the central reservation on Ffordd y Mileniwm at Ffordd y Dociau, and the car goes over the kerb there (first drive fails). The test centre's road lets cars out one way only, so every other loop found is under 60% with no two clean known junctions |
 | 189 | Brecon | 0 | 0 | 1565 | |
 | 190 | Wellingborough | 0 | 0 | 1477 | |
 | 191 | Monmouth | 0 | 0 | 1407 | |

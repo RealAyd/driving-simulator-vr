@@ -30,7 +30,7 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 const BEFORE:Record<string,BeforeMerge>={
   'ironworks-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-480.8,-51.1)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the lights on Ironworks Road. They are red.'}},
-  'wilkie-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-445.2,-473.2)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'wilkie-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-445.2,-473.3)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Wilkie Road.'}},
   'schneider-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(87.8,-599.7)},when:{actor:'schneider-roundabout-car',at:p(108.6,-596.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}},
@@ -47,9 +47,9 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
   title:'Barrow In Furness: Abbey Road and Walney Road',
   scene:'barrow-in-furness-route-1',
   briefing:'Barrow In Furness: Abbey Road and Walney Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:-630,z:95,headingDeg:7},
+  start:{x:-627.8,z:87.2,headingDeg:6},
   through:pts([[-585,-33],[-432,-279],[-303,-505],[-17,-532],[204,-764],[459,-587],[543,-410],[646,-300],[648,-74],[414,183],[159,418],[27,548],[-18,590],[-85,647],[-101,740],[-52,764],[-47,739],[-71,742],[-110,731],[-216,617],[-324,584],[-400,654],[-550,529],[-648,197],[-630,105]]),
-  shifts:[{from:p(-443.4,-461.4),to:p(-445.4,-476.2),left:0.7},{from:p(-137.3,690.6),to:p(-138.6,698.6),left:1.2},{from:p(246.0,-776.8),to:p(270.7,-780.2),left:0.5}],
+  shifts:[{from:p(-443.4,-461.4),to:p(-445.4,-476.2),left:0.7},{from:p(-135.3,688.4),to:p(-139.8,696.0),left:1},{from:p(246.0,-776.8),to:p(270.7,-780.2),left:0.5}],
   actors:[
     {id:'wilkie-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WILKIE_RIGHT_CAR)},
     {id:'schneider-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SCHNEIDER_ROUNDABOUT_CAR)},
@@ -129,9 +129,9 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       quiet:[{x:-445,z:-473,radius:14},{x:-448,z:-521,radius:22},{x:-437,z:-400,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-444.3,-449.5)},frame:{yaw:0,pitch:20},state:'On Walney Road.'},
-        centre:{pause:{kind:'stop',at:p(-445.2,-473.2)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:0,pitch:32},
+        centre:{pause:{kind:'stop',at:p(-445.2,-473.3)},when:{actor:'wilkie-right-car',at:p(-447.6,-521.0)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Wilkie Road.'},
-        clear:{pause:{kind:'stop',at:p(-445.2,-473.2)},when:{actor:'wilkie-right-car',at:p(-439.4,-452.8)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-445.2,-473.3)},when:{actor:'wilkie-right-car',at:p(-439.4,-452.8)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -249,8 +249,8 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       title:'Pulling up on the left',
       where:'Devonshire Road, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(216.9,-769.2),
-      starts:[{actor:'cyclist',at:p(216.9,-769.2),delay:0}],
+      instructAt:p(217.0,-769.2),
+      starts:[{actor:'cyclist',at:p(217.0,-769.2),delay:0}],
       endAt:p(270.7,-780.2),
       selfCancel:false,
       quiet:[{x:271,z:-780,radius:36}],
@@ -306,7 +306,7 @@ export const BARROW_IN_FURNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       where:'Devonshire Road, from the kerb',
       instruction:'Move off when you\'re ready, please.',
       instructAt:p(270.7,-780.2),
-      starts:[{actor:'cyclist',at:p(216.9,-769.2),delay:0}],
+      starts:[{actor:'cyclist',at:p(217.0,-769.2),delay:0}],
       endAt:p(305.6,-777.4),
       quietUntil:p(344.4,-767.6),
       quiet:[{x:271,z:-780,radius:42}],
