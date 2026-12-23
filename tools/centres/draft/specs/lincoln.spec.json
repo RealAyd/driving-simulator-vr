@@ -1,0 +1,154 @@
+{
+ "slug": "lincoln",
+ "camel": "lincoln",
+ "n": 1,
+ "id": "lincoln-1",
+ "CONST": "LINCOLN_ROUTE_1",
+ "name": "Lincoln",
+ "scene": "lincoln-route-1",
+ "title": "Lincoln: Doddington Road and Kingsley Road",
+ "doc": "Lincoln, Doddington Road and Kingsley Road: eight challenges on a loop from the test centre on Earlsfield Close: right on to Sadler Road, right on to Doddington Road, right at the Whisby Road lights, the Whisby Road signal crossing, pulling up and moving off on Whisby Road, the third exit at the Kingsley Road roundabout, and someone stepping out on Kingsley Road.",
+ "start": {
+  "x": -376.2,
+  "z": -50.5,
+  "headingDeg": 20
+ },
+ "through": [
+  [
+   -250,
+   -112
+  ],
+  [
+   0,
+   -10
+  ],
+  [
+   185,
+   -120
+  ],
+  [
+   400,
+   -150
+  ],
+  [
+   700,
+   -30
+  ],
+  [
+   700,
+   120
+  ],
+  [
+   300,
+   222
+  ],
+  [
+   -200,
+   255
+  ],
+  [
+   -500,
+   130
+  ],
+  [
+   -595,
+   -80
+  ],
+  [
+   -450,
+   -215
+  ],
+  [
+   -365,
+   -75
+  ]
+ ],
+ "challenges": [
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "sadler-right",
+   "I": 22,
+   "at": 106,
+   "from": "Earlsfield Close",
+   "to": "Sadler Road",
+   "leaving": true
+  },
+  {
+   "type": "emerge",
+   "dir": "right",
+   "id": "doddington-right",
+   "I": 800,
+   "at": 920,
+   "from": "Sadler Road",
+   "to": "Doddington Road",
+   "speed": 13
+  },
+  {
+   "type": "lights",
+   "dir": "right",
+   "id": "whisby-lights",
+   "at": 1583,
+   "I": 1500,
+   "road": "Doddington Road",
+   "to": "Whisby Road",
+   "all": true,
+   "end": 1700,
+   "quietMore": [
+    [
+     815,
+     45,
+     30
+    ],
+    [
+     785,
+     68,
+     26
+    ]
+   ]
+  },
+  {
+   "type": "crossing",
+   "id": "whisby-crossing",
+   "at": 2083,
+   "I": 1990,
+   "road": "Whisby Road"
+  },
+  {
+   "type": "pullup",
+   "id": "whisby-pull-up",
+   "I": 2400,
+   "stop": 2470,
+   "road": "Whisby Road"
+  },
+  {
+   "type": "moveoff",
+   "id": "whisby-move-off"
+  },
+  {
+   "type": "roundabout",
+   "dir": "right",
+   "exit": "third",
+   "id": "kingsley-roundabout",
+   "at": 3010,
+   "I": 2928,
+   "road": "Whisby Road",
+   "to": "Kingsley Road",
+   "name": "the Kingsley Road roundabout",
+   "actorFromS": 3175,
+   "actorVia": [
+    [
+     -464,
+     440
+    ]
+   ]
+  },
+  {
+   "type": "ped",
+   "id": "kingsley-pedestrian",
+   "at": 3292,
+   "I": 3230,
+   "road": "Kingsley Road"
+  }
+ ]
+}

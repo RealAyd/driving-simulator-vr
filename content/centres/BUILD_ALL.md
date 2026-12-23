@@ -218,49 +218,49 @@ Each build session takes the next block of rows given to it and marks each row b
 | 210 | Whitby | 0 | 0 | 513 | |
 | 211 | Fraserburgh | 0 | 0 | 496 | |
 | 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | |
-| 213 | Lerwick | 0 | 0 | 432 | |
-| 214 | Hawick | 0 | 0 | 427 | |
-| 215 | Kelso | 0 | 0 | 381 | |
-| 216 | Stornoway | 0 | 0 | 374 | |
-| 217 | Forfar | 0 | 0 | 356 | |
-| 218 | Orkney | 0 | 0 | 350 | |
-| 219 | Fort William | 0 | 0 | 308 | |
-| 220 | Arbroath | 0 | 0 | 294 | |
-| 221 | Oban | 0 | 0 | 287 | |
-| 222 | Buckie | 0 | 0 | 274 | |
-| 223 | Banff | 0 | 0 | 253 | |
-| 224 | Girvan | 0 | 0 | 249 | |
-| 225 | Huntly | 0 | 0 | 232 | |
-| 226 | Wick | 0 | 0 | 225 | |
+| 213 | Lerwick | 0 | 0 | 432 | quick pass, 23 December: open on gov.uk; evidence: 8 recorded traces; not built yet |
+| 214 | Hawick | 0 | 0 | 427 | quick pass, 23 December: open on gov.uk; evidence: 26 recorded traces and a published list of older routes; not built yet |
+| 215 | Kelso | 0 | 0 | 381 | quick pass, 23 December: open on gov.uk; evidence: 16 recorded traces; not built yet |
+| 216 | Stornoway | 0 | 0 | 374 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces; not built yet |
+| 217 | Forfar | 0 | 0 | 356 | quick pass, 23 December: open on gov.uk; evidence: 26 recorded traces and a published list of older routes; not built yet |
+| 218 | Orkney | 0 | 0 | 350 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces; not built yet |
+| 219 | Fort William | 0 | 0 | 308 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |
+| 220 | Arbroath | 0 | 0 | 294 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
+| 221 | Oban | 0 | 0 | 287 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 222 | Buckie | 0 | 0 | 274 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
+| 223 | Banff | 0 | 0 | 253 | quick pass, 23 December: open on gov.uk; evidence: 18 recorded traces and a published list of older routes; not built yet |
+| 224 | Girvan | 0 | 0 | 249 | quick pass, 23 December: open on gov.uk; evidence: 13 recorded traces; not built yet |
+| 225 | Huntly | 0 | 0 | 232 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |
+| 226 | Wick | 0 | 0 | 225 | quick pass, 23 December: open on gov.uk; evidence: 14 recorded traces and a published list of older routes; not built yet |
 | 227 | Exeter LGV | 0 | 0 | 216 | |
-| 228 | Stranraer | 0 | 0 | 214 | |
-| 229 | Newton Stewart | 0 | 0 | 201 | |
-| 230 | Dunoon | 0 | 0 | 183 | |
-| 231 | Grantown-On-Spey | 0 | 0 | 180 | |
-| 232 | Thurso | 0 | 0 | 167 | |
-| 233 | Ballater | 0 | 0 | 166 | |
+| 228 | Stranraer | 0 | 0 | 214 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 229 | Newton Stewart | 0 | 0 | 201 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
+| 230 | Dunoon | 0 | 0 | 183 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
+| 231 | Grantown-On-Spey | 0 | 0 | 180 | quick pass, 23 December: open on gov.uk; evidence: 9 recorded traces and a published list of older routes; not built yet |
+| 232 | Thurso | 0 | 0 | 167 | quick pass, 23 December: open on gov.uk; evidence: 7 recorded traces and a published list of older routes; not built yet |
+| 233 | Ballater | 0 | 0 | 166 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
 | 234 | Swindon LGV | 0 | 0 | 146 | |
-| 235 | Lochgilphead | 0 | 0 | 144 | |
-| 236 | Kyle of Lochalsh | 0 | 0 | 142 | |
-| 237 | Callander | 0 | 0 | 133 | |
-| 238 | Isle of Skye (Portree) | 0 | 0 | 133 | |
-| 239 | Duns | 0 | 0 | 132 | |
-| 240 | Kingussie | 0 | 0 | 131 | |
-| 241 | Crieff | 0 | 0 | 121 | |
-| 242 | Campbeltown | 0 | 0 | 115 | |
-| 243 | Benbecula Island | 0 | 0 | 104 | |
-| 244 | Golspie | 0 | 0 | 100 | |
-| 245 | Inveraray | 0 | 0 | 67 | |
+| 235 | Lochgilphead | 0 | 0 | 144 | quick pass, 23 December: open on gov.uk; evidence: 4 recorded traces and a published list of older routes; not built yet |
+| 236 | Kyle of Lochalsh | 0 | 0 | 142 | quick pass, 23 December: open on gov.uk; evidence: 6 recorded traces and a published list of older routes; not built yet |
+| 237 | Callander | 0 | 0 | 133 | quick pass, 23 December: open on gov.uk; evidence: 8 recorded traces; not built yet |
+| 238 | Isle of Skye (Portree) | 0 | 0 | 133 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces; not built yet |
+| 239 | Duns | 0 | 0 | 132 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 240 | Kingussie | 0 | 0 | 131 | quick pass, 23 December: open on gov.uk; evidence: 3 recorded traces and a published list of older routes; not built yet |
+| 241 | Crieff | 0 | 0 | 121 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 242 | Campbeltown | 0 | 0 | 115 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
+| 243 | Benbecula Island | 0 | 0 | 104 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces; not built yet |
+| 244 | Golspie | 0 | 0 | 100 | quick pass, 23 December: open on gov.uk; evidence: 8 recorded traces; not built yet |
+| 245 | Inveraray | 0 | 0 | 67 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
 | 246 | Plymouth LGV | 0 | 0 | 64 | |
 | 247 | Carlisle LGV (Cars) | 0 | 0 | 63 | |
-| 248 | Ullapool | 0 | 0 | 59 | |
-| 249 | Gairloch | 0 | 0 | 52 | |
-| 250 | Mallaig | 0 | 0 | 46 | |
-| 251 | Isle of Mull | 0 | 0 | 28 | |
-| 252 | Barra | 0 | 0 | 10 | |
-| 253 | Isle of Tiree | 0 | 0 | 10 | |
-| 254 | Isles of Scilly | 0 | 0 | 8 | |
-| 255 | Aberfeldy | 0 | 0 | 0 | |
+| 248 | Ullapool | 0 | 0 | 59 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
+| 249 | Gairloch | 0 | 0 | 52 | quick pass, 23 December: open on gov.uk; evidence: 3 recorded traces and a published list of older routes; not built yet |
+| 250 | Mallaig | 0 | 0 | 46 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 251 | Isle of Mull | 0 | 0 | 28 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 252 | Barra | 0 | 0 | 10 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
+| 253 | Isle of Tiree | 0 | 0 | 10 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 254 | Isles of Scilly | 0 | 0 | 8 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
+| 255 | Aberfeldy | 0 | 0 | 0 | quick pass, 23 December: open on gov.uk; evidence: a published list of older routes; not built yet |
 | 256 | Armagh | 0 | 0 | 0 | |
 | 257 | Ashford (London Middlesex) | 0 | 0 | 0 | |
 | 258 | Ballachulish | 0 | 0 | 0 | |
