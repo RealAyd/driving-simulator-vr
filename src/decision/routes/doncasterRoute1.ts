@@ -196,7 +196,8 @@ export const DONCASTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-25.1,-521.9),
       starts:[{actor:'clay-lane-car',at:p(-25.1,-521.9),delay:0}],
       endAt:p(-132.6,-507.1),
-      quiet:[{x:-117,z:-545,radius:34},{x:-81,z:-536,radius:16}],
+      quietUntil:p(-158.8,-473.6),
+      quiet:[{x:-148,z:-492,radius:26},{x:-117,z:-545,radius:34},{x:-81,z:-536,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-67.8,-534.1)},frame:{yaw:0,pitch:22},state:'On Wheatley Hall Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-92.5,-535.7)},when:{actor:'clay-lane-car',at:p(-100.7,-557.5)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
