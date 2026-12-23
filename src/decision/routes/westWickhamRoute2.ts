@@ -464,7 +464,10 @@ export const WEST_WICKHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
       // (Also here, for practising this challenge on its own.)
       starts:[{actor:'cyclist',at:p(106.5,-27.4),delay:0}],
       endAt:p(147,8.2),
-      quiet:[{x:111,z:-23,radius:50},{x:140,z:5,radius:22}],
+      quiet:[{x:111,z:-23,radius:50},{x:140,z:5,radius:22},
+        // (The tight left turn further on, where a car waiting to come out stood in the way of the turn.)
+        {x:102,z:125,radius:14}],
+      quietUntil:p(99.7,120.8),
       place:{
         check:{pause:{kind:'stop',at:p(111,-23.4)},when:{actor:'cyclist',at:p(97.8,-32.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
