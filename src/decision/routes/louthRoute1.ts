@@ -47,7 +47,7 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Louth: Wood Lane and Legbourne Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-207.6,z:93.7,headingDeg:44},
   through:pts([[-187,71],[-131,95],[-6,144],[-123,110],[-285,174],[-570,324],[-631,483],[-498,623],[-273,772],[-127,944],[-171,998],[-221,1080],[-172,1117],[-147,1083],[-100,1046],[-99,1000],[-127,944],[-273,772],[-498,623],[-631,483],[-570,324],[-285,174],[-146,27],[-104,-26],[-51,-41],[20,-98],[-6,-181],[-70,-83],[-146,27],[-199,85]]),
-  shifts:[{from:p(-680.4,421.2),to:p(-680.5,424.1),left:-0.35},{from:p(-235.2,1031.8),to:p(-236.4,1034.5),left:-0.2},{from:p(-120.6,971.1),to:p(-118.5,969.1),left:-0.2},{from:p(-21.3,-29.4),to:p(-18.5,-30.1),left:-0.35},{from:p(31.9,-174.7),to:p(30.9,-176.4),left:-0.2},{from:p(-43.3,-180.1),to:p(-45.1,-178.4),left:-0.35},{from:p(-147.8,926.4),to:p(-165.0,908.3),left:.5}],
+  shifts:[{from:p(-680.4,421.2),to:p(-680.5,424.1),left:-0.35},{from:p(-235.2,1031.8),to:p(-236.4,1034.5),left:-0.2},{from:p(-120.6,971.1),to:p(-118.5,969.1),left:-0.2},{from:p(-21.3,-29.4),to:p(-18.5,-30.1),left:-0.35},{from:p(31.9,-174.7),to:p(30.9,-176.4),left:-0.2},{from:p(-43.3,-180.1),to:p(-45.1,-178.4),left:-0.35},{from:p(-147.8,926.4),to:p(-165.0,908.3),left:0.5}],
   actors:[
     {id:'sycamore-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SYCAMORE_MINI_CAR)},
     {id:'wood-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(WOOD_MINI_CAR)},
@@ -67,8 +67,8 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-208.7,92.6),
       starts:[{actor:'sycamore-mini-car',at:p(-208.7,92.6),delay:0}],
       endAt:p(-153.7,59.5),
-      quietUntil:p(-77.5,135.7),
-      quiet:[{x:-171,z:46,radius:16},{x:-191,z:74,radius:14},{x:-99,z:148,radius:30}],
+      quietUntil:p(-90.7,170.1),
+      quiet:[{x:-171,z:46,radius:16},{x:-191,z:74,radius:14},{x:-62,z:185,radius:55},{x:-99,z:148,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-197.8,81.5)},frame:{yaw:0,pitch:22},state:'On Wood Lane, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-181.0,59.3)},when:{actor:'sycamore-mini-car',at:p(-154.1,60.7)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -131,7 +131,7 @@ export const LOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'wood-mini-car',at:p(-117.2,124.2),delay:0}],
       endAt:p(-191.8,79.7),
       quietUntil:p(-665.4,443.4),
-      quiet:[{x:-171,z:46,radius:16},{x:-147,z:68,radius:14},{x:-84,z:180,radius:30},{x:-681,z:424,radius:30}],
+      quiet:[{x:-171,z:46,radius:16},{x:-147,z:68,radius:14},{x:-681,z:424,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-141.4,75.8)},frame:{yaw:0,pitch:22},state:'On Sycamore Drive, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-160.1,55.2)},when:{actor:'wood-mini-car',at:p(-150.1,32.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},

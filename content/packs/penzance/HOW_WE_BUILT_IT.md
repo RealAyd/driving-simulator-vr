@@ -8,7 +8,7 @@ gov.uk's Find a driving test centre (23 December 2026) gives 1 Alverton Terrace,
 
 ## 2. Choose
 
-`tools/centres/draft/loops.mjs` searched the scene's roads for loops from the test centre and back, weighing the share on traced roads, the places a test meets and how little road is driven twice. `auto.mjs` then tried every place on the best loops as a challenge. Along Alverton Road to the seafront and Newlyn, round by New Road, and back along the front. The other traced roads (Boscathnoe Lane, Stringers Hill, Mount Misery) are narrow lanes out of town, so the share stays near 55%.
+`tools/centres/draft/loops.mjs` searched the scene's roads for loops from the test centre and back, weighing the share on traced roads, the places a test meets and how little road is driven twice. `auto.mjs` then tried every place on the best loops as a challenge. Along Alverton Road to the seafront and Newlyn, round by New Road, and back along the front. The other traced roads (Boscathnoe Lane, Stringers Hill, Mount Misery) are narrow lanes out of town, so the share stays near half.
 
 ## 3. Build
 
