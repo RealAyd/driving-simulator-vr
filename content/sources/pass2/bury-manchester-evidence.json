@@ -1,0 +1,487 @@
+{
+ "centre": "Bury (Manchester)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.59931,
+  "lon": -2.2855
+ },
+ "address_checked": "2026-12-22",
+ "address": "Bury Driving Test Centre, Smith Street, Bury BL9 6HH",
+ "address_note": "DVSA's position (content/centres/test-centres.json, 8,136 tests, BL9 6HH) is between Brook Street and Bridge Street, about 65 m east of the gated way off Brook Street that the map leaves unnamed (way 868926316). routepov.com gives \"Smith Street, Bury, BL9 6HH\" and all 15 of its traces use Brook Street; every route list leaves \"DTC left Smith St, right Brook St, left Geoffrey St\" (or left on Brook Street to Kenyon Street) and comes back \"Kenyon St, Brook St, right Smith St, right DTC\", which fits that way and no other: Smith Street is that way, and the centre has not moved. The map does not have the name: the way is named \"Driving Test Centre\" in osm-patches.json (the owner's rule for unnamed ways into a centre), so the street plate reads that. The centre's car park (behind the gate, private aisles on the map) is not driven: the drive starts and finishes on Smith Street. gov.uk's centre finder could not be read from this machine (its results need the form): to recheck there.",
+ "searches": [
+  "routepov.com/centres/bury (2026-12-22)",
+  "pass 1 route-list pages (2026-12-22)"
+ ],
+ "not_used": [
+  "intensivelessons.co.uk/driving-test-routes/Lancashire/Bury-Manchester (copies drivingtesttips.biz: counted once, with it)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bury",
+   "published": "routes last updated 21 July 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Smith Street",
+    "Brook Street",
+    "Bell Lane",
+    "Taylor Street",
+    "Peel Way",
+    "Walmersley Road",
+    "Wash Lane",
+    "Bolton Street",
+    "Manchester Road"
+   ],
+   "note": "15 GPS traces of real tests from Smith Street (5.9 to 9.2 miles). Roads used most: Brook Street 15 of 15, Bell Lane 14, Taylor Street 8, Peel Way 7, Walmersley Road 7, Wash Lane 7, Bolton Street 6, Manchester Road 6."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (turn-by-turn route lists, routes 1 to 9)",
+   "url": "https://www.drivingtesttips.biz/driving-test-routes/bury-driving-test-routes-new-2016.html",
+   "published": "routes 1 to 5 dated 2016; routes 6 to 9 undated (from DVSA's route sheets, before it stopped publishing them)",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Smith Street",
+    "Brook Street",
+    "Geoffrey Street",
+    "Taylor Street",
+    "Saint Mark's Square",
+    "Walmersley Road",
+    "Kenyon Street",
+    "Bell Lane",
+    "Parsonage Street",
+    "Bond Street",
+    "Heywood Street",
+    "Wash Lane",
+    "Rochdale Road",
+    "York Street",
+    "Bridge Street",
+    "Kay Street",
+    "Lucas Street",
+    "Villiers Street",
+    "Bright Street",
+    "Rochdale Old Road",
+    "Peel Way",
+    "Bolton Street",
+    "Moorgate",
+    "Manchester Road",
+    "Market Street",
+    "Gigg Lane",
+    "Bury New Road",
+    "Heap Brow",
+    "Pilsworth Road"
+   ],
+   "note": "Nine routes, all out of the centre left on to Smith Street and right (route 8: left) on to Brook Street, then Geoffrey Street to Taylor Street and Saint Mark's Square, or Taylor Street and Brook Street down to the Bell Lane lights; back by Wash Lane or Moorgate, Brook Street, Taylor Street, right into Kenyon Street, Brook Street and right into Smith Street (routes 1 and 9: Taylor Street, Geoffrey Street, Brook Street, left into Smith Street). Second page: https://drivingtesttips.biz/bury-lancs-driving-test-routes-6-9.html. Route 4's \"Right Brook St / Kenyon St\" reads as a slip for left (route 8 has it left). Used for road and junction names only; no route copied."
+  }
+ ],
+ "places": [
+  {
+   "name": "Smith Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.599611,
+    "lon": -2.28675
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's street: the address routepov.com gives, and the start and finish of every route list. Unnamed on the map (way 868926316, named \"Driving Test Centre\" in osm-patches.json, so the checker does not count its 57 m)."
+  },
+  {
+   "name": "Brook Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.599754,
+    "lon": -2.286992
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 15 of 15 traces; every route list."
+  },
+  {
+   "name": "Bell Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.597194,
+    "lon": -2.283616
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 14 of 15 traces; route lists 2, 3, 4 and 7."
+  },
+  {
+   "name": "Taylor Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.599027,
+    "lon": -2.287734
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 8 of 15 traces; every route list."
+  },
+  {
+   "name": "Wash Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.595299,
+    "lon": -2.283616
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 15 traces; route lists 2, 3, 4, 7 and 8."
+  },
+  {
+   "name": "Walmersley Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.604,
+    "lon": -2.2913
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 15 traces; route lists 1, 3, 5, 6 and 9."
+  },
+  {
+   "name": "Peel Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.5958,
+    "lon": -2.295
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 7 of 15 traces; route lists 5 and 9."
+  },
+  {
+   "name": "Bolton Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.5935,
+    "lon": -2.301
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 15 traces; route lists 5 and 9."
+  },
+  {
+   "name": "Manchester Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.583,
+    "lon": -2.2975
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 6 of 15 traces; route lists 2 and 8."
+  },
+  {
+   "name": "Geoffrey Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.600078,
+    "lon": -2.287794
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route lists 1, 2, 3, 5, 6, 7 and 9: left or right off Brook Street."
+  },
+  {
+   "name": "Kenyon Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.599224,
+    "lon": -2.28731
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The way back on most route lists (\"Right Kenyon St / Brook St, Right Smith St\")."
+  },
+  {
+   "name": "Saint Mark's Square",
+   "kind": "road",
+   "map": {
+    "lat": 53.60077,
+    "lon": -2.28965
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Parsonage Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.595784,
+    "lon": -2.282057
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route lists 2, 3 and 4."
+  },
+  {
+   "name": "Bond Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.594,
+    "lon": -2.2836
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Heywood Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.5915,
+    "lon": -2.2861
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "York Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.5945,
+    "lon": -2.2868
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route lists 2, 7 and 8: off Rochdale Road, then left on to Wash Lane."
+  },
+  {
+   "name": "Rochdale Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.5925,
+    "lon": -2.28
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rochdale Old Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.59829,
+    "lon": -2.273278
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route lists 4 and 7 (\"Bell Lane / Rochdale Old Rd\")."
+  },
+  {
+   "name": "Bridge Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.5992,
+    "lon": -2.2857
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route lists 2 and 7: right off Geoffrey Street."
+  },
+  {
+   "name": "Kay Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.599,
+    "lon": -2.2842
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bright Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.5981,
+    "lon": -2.2838
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Smith Street at Brook Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.599584,
+    "lon": -2.286916
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Every route list leaves by it (\"DTC left Smith St, right Brook St\", route 8 left) and comes back by it."
+  },
+  {
+   "name": "The Brook Street lights at Bell Lane and Wash Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.597014,
+    "lon": -2.287325
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 3 and 4: \"Brook St T/L left Bell Lane\"; the way back from Wash Lane on routes 2, 7 and 8."
+  },
+  {
+   "name": "The Bell Lane mini-roundabout at Parsonage Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.597306,
+    "lon": -2.281559
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 2, 3 and 4: \"Bell Lane mini roundabout right Parsonage St\"."
+  },
+  {
+   "name": "The Taylor Street mini-roundabout at Geoffrey Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.59988,
+    "lon": -2.28846
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 1, 3 and 9: \"Geoffrey St mini roundabout right Taylor St\"."
+  },
+  {
+   "name": "The Saint Mark's Square lights at Walmersley Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.60076,
+    "lon": -2.289936
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 1, 3, 5, 6 and 9."
+  },
+  {
+   "name": "The Parsonage Street lights at Wash Lane and Bond Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.594912,
+    "lon": -2.282587
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 3 and 4: \"Parsonage St T/L left Wash Lane\"."
+  },
+  {
+   "name": "Kenyon Street at Brook Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.599323,
+    "lon": -2.286825
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The way back on routes 2 to 8: \"Right Kenyon St / Brook St, Right Smith St\"."
+  },
+  {
+   "name": "Taylor Street at Kenyon Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.599125,
+    "lon": -2.287794
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The way back on routes 2 to 8: \"Taylor St, Right Kenyon St\"."
+  }
+ ],
+ "unmatched": [
+  "Lucas Street",
+  "Villiers Street",
+  "Moorgate",
+  "Market Street",
+  "Gigg Lane",
+  "Bury New Road",
+  "Heap Brow",
+  "Pilsworth Road",
+  "Hampton Grove",
+  "Limefield Brow",
+  "Springside Road",
+  "Bolton Road North",
+  "Dumers Lane",
+  "Angouleme Way",
+  "Watling Street",
+  "Ainsworth Road",
+  "Tottington Road",
+  "Crostons Road"
+ ],
+ "summary": "Confirmed: 9 roads named by both sources (routepov.com's 15 traces and the route lists), Smith Street, Brook Street, Bell Lane, Taylor Street and Wash Lane among them. Likely: Geoffrey Street, Kenyon Street, Parsonage Street, Rochdale Old Road and others (one source), and 8 junctions from the route lists. The centre has not moved: both sources start on Smith Street. Willow Street is named by neither."
+}

@@ -1,0 +1,135 @@
+{
+ "centre": "Cheetham Hill (Manchester)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.500899,
+  "lon": -2.243954
+ },
+ "address_checked": "2026-12-21",
+ "address": "Cheetham Hill Driving Test Centre, Alderglen Road, Cheetham, Manchester M8 0AL",
+ "address_note": "Settled on Alderglen Road, by Elizabeth Street. DVSA's position (content/centres/test-centres.json, 10,768 tests, M8 0AL) is there; routepov.com gives Alderglen Road, M8 0AL, and its 15 recorded traces start on Amina Road beside it. The route starts on Elizabeth Street. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/cheetham-hill (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/cheetham-hill",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Elizabeth Street",
+    "Cheetham Hill Road",
+    "Queens Road",
+    "Waterloo Road",
+    "Hulme Hall Lane",
+    "Fairfield Street",
+    "Oldham Road",
+    "Whitworth Street"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Elizabeth Street 15 of 15, Cheetham Hill Road 11, Queens Road 10, Waterloo Road 8, Hulme Hall Lane 6, Fairfield Street, Oldham Road and Whitworth Street 5."
+  }
+ ],
+ "places": [
+  {
+   "name": "Elizabeth Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.500198,
+    "lon": -2.242386
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 15 of 15 traces."
+  },
+  {
+   "name": "Cheetham Hill Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.502273,
+    "lon": -2.235877
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queens Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.499434,
+    "lon": -2.239154
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Waterloo Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.503557,
+    "lon": -2.244047
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Queens Road at Cheetham Hill Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.500046,
+    "lon": -2.236241
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "Waterloo Road and Elizabeth Street",
+   "kind": "junction",
+   "map": {
+    "lat": 53.501635,
+    "lon": -2.245407
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads cross, by the centre."
+  },
+  {
+   "name": "Elizabeth Street at Queens Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.499416,
+    "lon": -2.240423
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Hulme Hall Lane",
+  "Fairfield Street",
+  "Oldham Road",
+  "Whitworth Street"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}

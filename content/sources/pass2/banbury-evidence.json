@@ -1,0 +1,337 @@
+{
+ "centre": "Banbury",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.05775,
+  "lon": -1.34888
+ },
+ "address_checked": "2026-12-22",
+ "address": "Banbury Driving Test Centre, Suite 008 and 009, Colin Sanders Innovation Centre, Mewburn Road, Banbury OX16 9PA",
+ "address_note": "DVSA's position (content/centres/test-centres.json, 8,241 tests, OX16 9PA) is at the Colin Sanders Innovation Centre on Mewburn Road, where OpenStreetMap has a 'Driving Test Centre' point (operator DVSA) and the business centre's car park. routepov.com gives the same address and postcode and all 20 of its traces use Mewburn Road. The free route lists (drivingtesttips.biz, copied by intensivelessons.co.uk) start and finish at an older site on West Bar Street: they are used for roads and junctions further out only, never for how routes leave and return (ROUTE_TEMPLATE_RULES section 2). Pass 1 also met an address at Unit 4 Beaumont Road (OX16 1RH): not DVSA's position, not used. gov.uk's centre finder could not be read from this machine (its results need the form): to recheck there.",
+ "searches": [
+  "routepov.com/centres/banbury (2026-12-22)",
+  "pass 1 route-list pages (2026-12-22)"
+ ],
+ "not_used": [
+  "payhip.com, rhubarb-whale-39k8.squarespace.com (paid)",
+  "intensivelessons.co.uk (a copy of drivingtesttips.biz: counted once, as s2)",
+  "passmefast.co.uk, myfourwheels.co.uk, drivejohnsons.co.uk (template pages, no roads)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/banbury",
+   "published": "routes last updated 7 October 2024",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Mewburn Road",
+    "Woodgreen Avenue",
+    "Queensway",
+    "Warwick Road",
+    "Southam Road",
+    "Broughton Road",
+    "Hennef Way",
+    "Kingsway"
+   ],
+   "note": "20 GPS traces of real tests from the Colin Sanders Innovation Centre on Mewburn Road (9.6 to 18 miles). Roads used most: Mewburn Road 20 of 20, Woodgreen Avenue 20, Queensway 19, Warwick Road 19, Southam Road 17, Broughton Road 16, Hennef Way 16, Kingsway 16. Current evidence for how routes leave and return."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (turn-by-turn route lists, routes 1 to 12)",
+   "url": "https://www.drivingtesttips.biz/banbury-driving-test-routes.html",
+   "published": "undated (from DVSA's route sheets, before it stopped publishing them)",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": true,
+   "names": [
+    "West Bar Street",
+    "Broughton Road",
+    "Bath Road",
+    "Warwick Road",
+    "Ruscote Avenue",
+    "Orchard Way",
+    "Woodgreen Avenue",
+    "Deacon Way",
+    "Gillett Road",
+    "Beatrice Drive",
+    "Queensway",
+    "Mewburn Road",
+    "Bloxham Road",
+    "Oxford Road",
+    "Bankside",
+    "Southam Road",
+    "Hennef Way",
+    "Concord Avenue",
+    "Browning Road",
+    "Longfellow Road",
+    "Masefield Road"
+   ],
+   "note": "Twelve routes from the OLD site on West Bar Street (\"DTC Exit right West Bar St\"). Used for roads and junctions further out only: the roundabout where Broughton Road, Queensway and Woodgreen Avenue meet (\"Woodgreen Ave Roundabout ahead Queensway\", \"Broughton Rd Roundabout left Woodgreen Ave\"), The Fairway roundabout (\"Woodgreen Ave Roundabout ahead Orchard Way\"), Deacon Way off Woodgreen Avenue (\"Woodgreen Ave 2nd left Deacon Way, EOR left Gillet Rd, left Beatrice\"), and Mewburn Road off Queensway (a turn in the road: \"Queensway 2nd left Mewburn Rd, return into Queensway\"). Further pages: banbury-driving-test-routes-6-9.html, driving-test-routes/banbury-driving-test-routes-10-12.html. No route copied."
+  }
+ ],
+ "places": [
+  {
+   "name": "Mewburn Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.057203,
+    "lon": -1.347753
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's street; on 20 of 20 traces. The old route lists used it for a turn in the road."
+  },
+  {
+   "name": "Woodgreen Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.059638,
+    "lon": -1.35446
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 20 of 20 traces."
+  },
+  {
+   "name": "Queensway",
+   "kind": "road",
+   "map": {
+    "lat": 52.055622,
+    "lon": -1.351172
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 19 of 20 traces."
+  },
+  {
+   "name": "Broughton Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.058982,
+    "lon": -1.349097
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 16 of 20 traces."
+  },
+  {
+   "name": "Warwick Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.063438,
+    "lon": -1.342668
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 19 of 20 traces; further out than this loop."
+  },
+  {
+   "name": "Southam Road",
+   "kind": "road",
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Further out than this loop."
+  },
+  {
+   "name": "Hennef Way",
+   "kind": "road",
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Further out than this loop."
+  },
+  {
+   "name": "Kingsway",
+   "kind": "road",
+   "map": {
+    "lat": 52.057149,
+    "lon": -1.34616
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 16 of 20 traces: the way from Mewburn Road to Broughton Road."
+  },
+  {
+   "name": "Deacon Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.059458,
+    "lon": -1.352093
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Gillett Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.060285,
+    "lon": -1.349214
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "\"Gillet Rd\" in the lists."
+  },
+  {
+   "name": "Beatrice Drive",
+   "kind": "road",
+   "map": {
+    "lat": 52.060258,
+    "lon": -1.352502
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Orchard Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.063653,
+    "lon": -1.351873
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bath Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.059808,
+    "lon": -1.347373
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bloxham Road",
+   "kind": "road",
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Queensway roundabout (Broughton Road, Queensway and Woodgreen Avenue)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.056646,
+    "lon": -1.352633
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "\"Woodgreen Ave Roundabout ahead Queensway\" (route 3), \"Broughton Rd Roundabout left Woodgreen Ave\" (route 11), \"Queensway Roundabout right Broughton Rd\" (route 1). A junction further out from the old site; on the recorded traces' roads (Woodgreen Avenue 20 of 20, Queensway 19, Broughton Road 16)."
+  },
+  {
+   "name": "The Fairway roundabout (Woodgreen Avenue and Orchard Way)",
+   "kind": "junction",
+   "map": {
+    "lat": 52.062432,
+    "lon": -1.352268
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "\"Orchard Way Roundabout ahead Woodgreen Ave\" (route 3), \"Woodgreen Ave Roundabout ahead Orchard Way\" (routes 9 and 11)."
+  },
+  {
+   "name": "Woodgreen Avenue at Deacon Way",
+   "kind": "junction",
+   "map": {
+    "lat": 52.059521,
+    "lon": -1.354138
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 3: \"Woodgreen Ave 2nd left Deacon Way, EOR left Gillet Rd, left Beatrice / Woodgreen Ave\"."
+  },
+  {
+   "name": "Queensway at Mewburn Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.055452,
+    "lon": -1.350427
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 3 and 11: \"Queensway 2nd left Mewburn Rd, return into Queensway\" (a turn in the road, from the old site). Today it is the centre's own street (20 of 20 traces)."
+  },
+  {
+   "name": "Broughton Road at Bath Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.059036,
+    "lon": -1.346979
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 1, 3 and 5: \"Broughton Rd ... Bath Rd\"."
+  }
+ ],
+ "unmatched": [
+  "Ruscote Avenue",
+  "Oxford Road",
+  "Bankside",
+  "Concord Avenue",
+  "Castle Street",
+  "Cherwell Street",
+  "Middleton Road",
+  "Ermont Way",
+  "Daventry Road",
+  "White Post Road",
+  "Wykham Lane",
+  "Easington Road",
+  "Horton View",
+  "Browning Road",
+  "Longfellow Road",
+  "Masefield Road",
+  "Tadmarton Road",
+  "Sinclair Avenue"
+ ],
+ "summary": "Confirmed: 7 roads named by both sources (routepov.com's 20 traces from the current site and the old route lists), among them Mewburn Road, Woodgreen Avenue, Queensway and Broughton Road. Likely: Kingsway (the traces), and Deacon Way, Gillett Road, Beatrice Drive, Orchard Way, Bath Road and Bloxham Road (the old lists), with 5 junctions from the old lists, all further out than the old site's way in and out. The centre MOVED from West Bar Street to the Colin Sanders Innovation Centre on Mewburn Road: the traces are the current evidence for how routes leave and return; the old lists are used for roads and junctions further out only."
+}

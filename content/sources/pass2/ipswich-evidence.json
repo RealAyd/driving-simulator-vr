@@ -1,0 +1,111 @@
+{
+ "centre": "Ipswich",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.030108,
+  "lon": 1.218227
+ },
+ "address_checked": "2026-12-21",
+ "address": "Ipswich Driving Test Centre, Wentworth Road, Ransomes Europark, Ipswich IP3 9SW",
+ "address_note": "Settled on Wentworth Road. DVSA's position (content/centres/test-centres.json, 10,724 tests, IP3 9SW) is there; routepov.com gives Wentworth Road, Ransomes Europark, IP3 9SW, and 14 of its 15 recorded traces start at 38 Bluestem Road beside it. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/ipswich (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/ipswich",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Central Avenue",
+    "Felixstowe Road",
+    "Ransomes Way",
+    "Wentworth Road",
+    "Fore Street",
+    "Bishops Hill",
+    "Derby Road",
+    "Fore Hamlet"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Central Avenue, Felixstowe Road, Ransomes Way and Wentworth Road 15 of 15, Fore Street 13, Bishops Hill, Derby Road and Fore Hamlet 10."
+  }
+ ],
+ "places": [
+  {
+   "name": "Wentworth Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.030045,
+    "lon": 1.218504
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 15 of 15 traces."
+  },
+  {
+   "name": "Central Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 52.031159,
+    "lon": 1.209496
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ransomes Way",
+   "kind": "road",
+   "map": {
+    "lat": 52.031752,
+    "lon": 1.202808
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Central Avenue and Wentworth Road roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.02966,
+    "lon": 1.21564
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  },
+  {
+   "name": "Central Avenue and Ransomes Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.032798,
+    "lon": 1.204247
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Felixstowe Road",
+  "Fore Street",
+  "Bishops Hill",
+  "Derby Road",
+  "Fore Hamlet"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 2 junctions where they meet. Nothing confirmed."
+}

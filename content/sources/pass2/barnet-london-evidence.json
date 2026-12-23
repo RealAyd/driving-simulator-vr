@@ -1,0 +1,429 @@
+{
+ "centre": "Barnet (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.64514,
+  "lon": -0.18591
+ },
+ "address_checked": "2026-12-21",
+ "address": "Barnet Driving Test Centre, Raydean House, 15-17 Western Parade, Barnet EN5 1AD",
+ "address_note": "Settled on Western Parade by Raydean Road, off the Great North Road. DVSA's position (content/centres/test-centres.json, EN5 1AD) is there; routepov.com gives Raydean House, 15-17 Western Parade; drivingtesttips.biz's route lists start every route 'DTC, Raydean Road, end of road left, Great North Road' and end 'Great North Road, right Raydean Road, right DTC'. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/barnet (2026-12-21)",
+  "drivingtesttips.biz Barnet driving test routes 4-6 and 7-9 (2026-12-21)"
+ ],
+ "not_used": [
+  "drivingtesttips.biz Barnet ADI routes (ADI tests, not learner tests)",
+  "passmefast, myfourwheels, rateddriving, drivejohnsons (template pages naming no routes)",
+  "payhip and squarespace route packs (paid)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/barnet",
+   "published": "undated (routes last updated 19 October 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Great North Road",
+    "High Street",
+    "Barnet Hill",
+    "Barnet Road",
+    "Mays Lane",
+    "Pricklers Hill",
+    "East Barnet Road",
+    "St Albans Road"
+   ],
+   "note": "24 GPS traces of real tests, 6 to 17 miles. Roads used most: Great North Road 24 of 24, High Street 22, Barnet Hill 20, Barnet Road 18, Mays Lane 16, Pricklers Hill 14, East Barnet Road and St Albans Road 13."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (Barnet test routes 4 to 9, two pages by one author)",
+   "url": "https://www.drivingtesttips.biz/barnet-driving-test-routes-4-6.html",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Raydean Road",
+    "Great North Road",
+    "Station Road",
+    "Warwick Road",
+    "Bulwer Road",
+    "Potters Lane",
+    "Potters Road",
+    "Meadway",
+    "Barnet Hill",
+    "Underhill",
+    "Mays Lane",
+    "Mayhill Road",
+    "Leeside",
+    "Barnet Road",
+    "Wood Street",
+    "St Albans Road",
+    "Stapylton Road",
+    "The Avenue",
+    "Hadley Road",
+    "Cat Hill",
+    "East Barnet Road",
+    "Cockfosters Road",
+    "Victoria Road",
+    "Park Road"
+   ],
+   "note": "Six turn-by-turn route lists (4 to 9), with the junctions: Raydean Road end of road left on to Great North Road; Great North Road lights right on to Station Road; Station Road left into Warwick Road; Warwick Road end of road right on to Potters Lane (route 4); Potters Road and Meadway end of road left on to Barnet Hill (route 7); Barnet Hill and Great North Road right into Raydean Road back to the centre. Also read: https://www.drivingtesttips.biz/barnet-driving-test-routes-7-9.html."
+  }
+ ],
+ "places": [
+  {
+   "name": "Great North Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.646664,
+    "lon": -0.186657
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's main road; on all 24 traces."
+  },
+  {
+   "name": "Barnet Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.649449,
+    "lon": -0.193172
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "High Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.652297,
+    "lon": -0.196506
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Mays Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.646334,
+    "lon": -0.19848
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Barnet Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.650688,
+    "lon": -0.221999
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "St Albans Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.656654,
+    "lon": -0.202544
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "East Barnet Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.649125,
+    "lon": -0.169794
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Pricklers Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.641579,
+    "lon": -0.181202
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Raydean Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.64454,
+    "lon": -0.18684
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road: every route list starts and ends on it."
+  },
+  {
+   "name": "Station Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.648371,
+    "lon": -0.181201
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Warwick Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.649719,
+    "lon": -0.183472
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bulwer Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.6505,
+    "lon": -0.183092
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Potters Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.652297,
+    "lon": -0.186396
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Potters Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.653062,
+    "lon": -0.182213
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Meadway",
+   "kind": "road",
+   "map": {
+    "lat": 51.652144,
+    "lon": -0.193172
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Underhill",
+   "kind": "road",
+   "map": {
+    "lat": 51.64784,
+    "lon": -0.191737
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wood Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.653018,
+    "lon": -0.201258
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Stapylton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.654135,
+    "lon": -0.205416
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "The Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 51.654048,
+    "lon": -0.207654
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Mayhill Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.643927,
+    "lon": -0.206756
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Leeside",
+   "kind": "road",
+   "map": {
+    "lat": 51.644177,
+    "lon": -0.203809
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Great North Road and Station Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.646796,
+    "lon": -0.187425
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route lists 7 and 8: Great North Road, at the lights right on to Station Road."
+  },
+  {
+   "name": "Raydean Road and Great North Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.645191,
+    "lon": -0.185455
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Every route list: out of Raydean Road left on to Great North Road; back right into Raydean Road."
+  },
+  {
+   "name": "Station Road and Warwick Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.648218,
+    "lon": -0.181995
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route list 4: Station Road, left into Warwick Road."
+  },
+  {
+   "name": "Warwick Road and Potters Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 51.652297,
+    "lon": -0.186396
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route list 4: Warwick Road, end of road right on to Potters Lane."
+  },
+  {
+   "name": "Meadway and Barnet Hill lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.651137,
+    "lon": -0.196506
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route list 7: Potters Road and Meadway, end of road left on to Barnet Hill."
+  },
+  {
+   "name": "Barnet Hill, Underhill and Mays Lane lights",
+   "kind": "lights",
+   "map": {
+    "lat": 51.64785,
+    "lon": -0.190725
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route lists 5 and 6: Great North Road, left at Underhill into Mays Lane."
+  }
+ ],
+ "unmatched": [
+  "Hadley Road (outside the scene's square, north-east)",
+  "Cat Hill",
+  "Cockfosters Road",
+  "Victoria Road",
+  "Park Road (New Barnet)"
+ ],
+ "summary": "Confirmed: 7 roads named by both sources (Great North Road, Barnet Hill, High Street, Mays Lane, Barnet Road, St Albans Road, East Barnet Road). Likely: 14 roads and 6 junctions from one source each (drivingtesttips.biz's route lists, routepov.com's traces for Pricklers Hill). Enough for two routes with little overlap (Station Road, Warwick Road and Meadway north-east; Mays Lane and Wood Street west)."
+}

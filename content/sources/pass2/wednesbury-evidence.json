@@ -1,0 +1,343 @@
+{
+ "centre": "Wednesbury",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.55487,
+  "lon": -2.01241
+ },
+ "address_checked": "2026-12-22",
+ "address": "Wednesbury Driving Test Centre, Knowles Street, Wednesbury WS10 9HN",
+ "address_note": "DVSA's position (content/centres/test-centres.json, 8,335 tests, WS10 9HN) is on Knowles Street, between Walsall Street and Brunswick Park Road. routepov.com gives the same street and postcode and all 20 of its traces use Knowles Street; the route lists start and finish on Knowles Street. No car park of the centre's own is on the map: the drive starts and finishes on Knowles Street. gov.uk's centre finder could not be read from this machine (its results need the form): to recheck there.",
+ "searches": [
+  "routepov.com/centres/wednesbury (2026-12-22)",
+  "pass 1 route-list pages (2026-12-22)"
+ ],
+ "not_used": [
+  "payhip.com (paid)",
+  "intensivelessons.co.uk, passmefast.co.uk, myfourwheels.co.uk, drivejohnsons.co.uk, passrates.uk, sites.google.com/view/driving-test-routes (template pages, no roads)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wednesbury",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Knowles Street",
+    "Brunswick Park Road",
+    "Walsall Street",
+    "Hill Top",
+    "Hydes Road",
+    "Walsall Road",
+    "Black Country New Road",
+    "Crankhall Lane"
+   ],
+   "note": "20 GPS traces of real tests from Knowles Street (5.6 to 12 miles). Roads used most: Knowles Street 20 of 20, Brunswick Park Road 18, Walsall Street 18, Hill Top 14, Hydes Road 14, Walsall Road 13, Black Country New Road 11, Crankhall Lane 10."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (turn-by-turn route lists, routes 1 to 10)",
+   "url": "https://www.drivingtesttips.biz/wednesbury-driving-test-routes.html",
+   "published": "undated (from DVSA's route sheets, before it stopped publishing them)",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Knowles Street",
+    "Brunswick Park Road",
+    "Hydes Road",
+    "Walsall Street",
+    "High Bullen",
+    "Crankhall Lane",
+    "Wood Green Road",
+    "Hobs Road",
+    "Park Lane",
+    "Myvod Road",
+    "Vicarage Road",
+    "Churchfields Road",
+    "Holyhead Road",
+    "Dudley Street",
+    "Black Country New Road",
+    "Hill Top",
+    "Woden Road South",
+    "Chestnut Road",
+    "Trouse Lane",
+    "Darlaston Road",
+    "Corporation Street",
+    "Ridding Lane"
+   ],
+   "note": "Ten routes, all out of Knowles Street to the end of the road and right or left on to Brunswick Park Road, and back by Walsall Street (\"5th right Knowles St\"), Wood Green Road (\"4th left Knowles St\"), or Crankhall Lane and Brunswick Park Road (\"2nd right Knowles St\"). Second page: wednesbury-driving-test-routes-6-10.html. Used for road and junction names only; no route copied."
+  }
+ ],
+ "places": [
+  {
+   "name": "Knowles Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.554886,
+    "lon": -2.012633
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's street; on 20 of 20 traces."
+  },
+  {
+   "name": "Brunswick Park Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.554958,
+    "lon": -2.010047
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 18 of 20 traces."
+  },
+  {
+   "name": "Walsall Street",
+   "kind": "road",
+   "map": {
+    "lat": 52.555875,
+    "lon": -2.012633
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 18 of 20 traces."
+  },
+  {
+   "name": "Hydes Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5525,
+    "lon": -2.0105
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Crankhall Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.556378,
+    "lon": -2.004536
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 10 of 20 traces."
+  },
+  {
+   "name": "Hill Top",
+   "kind": "road",
+   "map": {
+    "lat": 52.5398,
+    "lon": -2.0113
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Black Country New Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.5527,
+    "lon": -2.033
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Wood Green Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.558668,
+    "lon": -2.009146
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 3, 5 and 9: out by Brunswick Park Road to its end and left, or back along it to Knowles Street."
+  },
+  {
+   "name": "Hobs Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.560097,
+    "lon": -2.011155
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Park Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.560995,
+    "lon": -2.015145
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Myvod Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.562953,
+    "lon": -2.007875
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Vicarage Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.557402,
+    "lon": -2.012633
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "High Bullen",
+   "kind": "road",
+   "map": {
+    "lat": 52.5538,
+    "lon": -2.0205
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Walsall Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.566,
+    "lon": -2.014
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Knowles Street at Brunswick Park Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.553956,
+    "lon": -2.012122
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Every route list leaves by it (\"Knowles St EOR right\" or \"left\")."
+  },
+  {
+   "name": "Crankhall Lane at Brunswick Park Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.556654,
+    "lon": -2.006464
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 1 and 9 come back by it (\"Crankhall Lane EOR left Brunswick Park Rd\")."
+  },
+  {
+   "name": "The Wood Green Road lights at Myvod Road and Woden Road East",
+   "kind": "junction",
+   "map": {
+    "lat": 52.562373,
+    "lon": -2.006127
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 3: \"Myvod Rd T/L right Wood Green Rd\"."
+  },
+  {
+   "name": "Brunswick Park Road at Wood Green Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.561444,
+    "lon": -2.006796
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 5 and 9: \"Brunswick Park Rd EOR left Wood Green Rd\"."
+  },
+  {
+   "name": "Walsall Street at Knowles Street",
+   "kind": "junction",
+   "map": {
+    "lat": 52.555552,
+    "lon": -2.013131
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The way back on most routes."
+  }
+ ],
+ "unmatched": [
+  "Griffiths Road",
+  "Rydding Lane",
+  "Wyntor Lane",
+  "Jowletts Lane",
+  "Coles Lane",
+  "Harvills Hawthorn",
+  "The Expressway",
+  "All Saints Way",
+  "Heath Lane",
+  "Jubilee Street",
+  "Westminster Road",
+  "Hall Green Road",
+  "Holloway Bank",
+  "Bentley Road South",
+  "Keyway",
+  "Black Country Route"
+ ],
+ "summary": "Confirmed: 7 roads named by both sources (routepov.com's 20 traces and the route lists). Likely: Wood Green Road, Hobs Road, Park Lane, Myvod Road, Vicarage Road, High Bullen and Walsall Road (one source), and 5 junctions from the route lists. The centre has not moved: both sources start on Knowles Street."
+}

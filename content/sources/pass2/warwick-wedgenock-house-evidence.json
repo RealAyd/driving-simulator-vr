@@ -1,0 +1,122 @@
+{
+ "centre": "Warwick (Wedgenock House)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.293635,
+  "lon": -1.598216
+ },
+ "address_checked": "2026-12-21",
+ "address": "Warwick Driving Test Centre, Ground Floor, Wedgnock House, Wedgnock Lane, Warwick CV34 5AP",
+ "address_note": "Settled by Wedgnock Lane, on Rothwell Road. DVSA's position (content/centres/test-centres.json, 10,900 tests, CV34 5AP) is about 900 m south-west of Wedgnock House, near the town centre; routepov.com gives Wedgnock House, Wedgnock Lane, CV34 5AP, and all 10 of its recorded traces start at 4 Rothwell Road, off Wedgnock Lane. The traces are taken as the site. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/warwick (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/warwick",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Wedgnock Lane",
+    "Primrose Hill",
+    "Birmingham Road",
+    "Cape Road",
+    "Coventry Road",
+    "Bowling Green Street",
+    "Emscote Road",
+    "North Rock"
+   ],
+   "note": "10 GPS traces of real tests (a thin record). Roads used most: Wedgnock Lane 10 of 10, Primrose Hill 8, Birmingham Road and Cape Road 6, Coventry Road 5, Bowling Green Street, Emscote Road and North Rock 4."
+  }
+ ],
+ "places": [
+  {
+   "name": "Wedgnock Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.292593,
+    "lon": -1.599909
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 10 of 10 traces."
+  },
+  {
+   "name": "Cape Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.289575,
+    "lon": -1.594637
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Birmingham Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.287347,
+    "lon": -1.598294
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "North Rock",
+   "kind": "road",
+   "map": {
+    "lat": 52.28379,
+    "lon": -1.59007
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wedgnock Lane at Cape Road",
+   "kind": "junction",
+   "map": {
+    "lat": 52.291677,
+    "lon": -1.599542
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Birmingham Road at Wedgnock Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 52.288192,
+    "lon": -1.602324
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  }
+ ],
+ "unmatched": [
+  "Primrose Hill",
+  "Coventry Road",
+  "Bowling Green Street",
+  "Emscote Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 10 recorded traces, thin) and 2 junctions where they meet. Nothing confirmed."
+}

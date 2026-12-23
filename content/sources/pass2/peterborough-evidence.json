@@ -1,0 +1,134 @@
+{
+ "centre": "Peterborough",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.569723,
+  "lon": -0.21805
+ },
+ "address_checked": "2026-12-21",
+ "address": "Peterborough Driving Test Centre, Second Drove, Fengate, Peterborough PE1 5XA",
+ "address_note": "Settled on Second Drove, off Fengate. DVSA's position (content/centres/test-centres.json, 11,021 tests, PE1 5XA) is off Fengate; routepov.com gives Second Drove, Fengate, PE1 5XA, and all 15 of its recorded traces start on Second Drove (28 and Unit 12). The route starts on Fengate by the end of Second Drove. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/peterborough (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/peterborough",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Fengate",
+    "Boongate",
+    "Newark Road",
+    "Bishop's Road",
+    "Boongate Roundabout",
+    "Lincoln Road",
+    "Padholme Road East",
+    "Bourges Boulevard"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Fengate 15 of 15, Boongate and Newark Road 14, Bishop's Road, Boongate Roundabout, Lincoln Road and Padholme Road East 13, Bourges Boulevard 12."
+  }
+ ],
+ "places": [
+  {
+   "name": "Fengate",
+   "kind": "road",
+   "map": {
+    "lat": 52.570958,
+    "lon": -0.222556
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 15 of 15 traces."
+  },
+  {
+   "name": "Bishop's Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.572557,
+    "lon": -0.232296
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Boongate",
+   "kind": "road",
+   "map": {
+    "lat": 52.5773,
+    "lon": -0.227093
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Boongate Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.576121,
+    "lon": -0.222936
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fengate and Bishop's Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 52.57177,
+    "lon": -0.227888
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Boongate, Newark Road and Fengate roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.573205,
+    "lon": -0.216374
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Fengate lights",
+   "kind": "junction",
+   "map": {
+    "lat": 52.571152,
+    "lon": -0.215406
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: Fengate's two arms meet, by the centre."
+  }
+ ],
+ "unmatched": [
+  "Lincoln Road",
+  "Padholme Road East",
+  "Bourges Boulevard"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 3 junctions where they meet. Nothing confirmed."
+}

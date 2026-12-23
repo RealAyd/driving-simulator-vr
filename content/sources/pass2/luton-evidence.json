@@ -1,0 +1,566 @@
+{
+ "centre": "Luton",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.87773,
+  "lon": -0.42013
+ },
+ "address_checked": "2026-12-22",
+ "address": "Luton Driving Test Centre, 6 - 10 Adelaide Street, Luton LU1 5BT",
+ "address_note": "DVSA's position (content/centres/test-centres.json, 8,304 tests, LU1 5BT) is at the top of Stuart Place, off Adelaide Street. routepov.com gives \"6 - 10 Adelaide Street, Luton, LU1 5BT\" and all 15 of its traces use Stuart Place; the route lists start \"DTC, Stuart Place, left (or right) Adelaide St\" and finish \"Adelaide St, right (or left) Stuart Place, DTC\". Pass 1 noted one template page (drivingtestpass.pages.dev) giving \"Dunstable Road, Luton, LU4 8BS\": read again on 2026-12-22, it is a generated page (13,300 tests a year, \"250 DVSA test centres\", no roads), its figures match neither DVSA's nor routepov.com's, and nothing else gives that address: not taken as a move. The centre's car park (aisles off the top of Stuart Place) is behind a gate on the map: the drive starts and finishes on Stuart Place. gov.uk's centre finder could not be read from this machine (its results need the form): to recheck there.",
+ "searches": [
+  "routepov.com/centres/luton (2026-12-22)",
+  "pass 1 route-list pages (2026-12-22)",
+  "drivingtestpass.pages.dev/centres/luton (2026-12-22, the address check)"
+ ],
+ "not_used": [
+  "payhip.com (paid)",
+  "intensivelessons.co.uk (a copy of drivingtesttips.biz's lists: counted once, as s2)",
+  "drivejohnsons.co.uk, passmefast.co.uk, myfourwheels.co.uk, passrates.uk, drivingtestpass.pages.dev (template pages, no roads)"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/luton",
+   "published": "routes last updated 13 November 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Stuart Place",
+    "Dunstable Road",
+    "Chapel Viaduct",
+    "Park Viaduct",
+    "St Marys Roundabout",
+    "Stuart Street",
+    "Latimer Road",
+    "New Bedford Road"
+   ],
+   "note": "15 GPS traces of real tests from Adelaide Street (5.3 to 13 miles). Roads used most: Stuart Place 15 of 15, Dunstable Road 13, Chapel Viaduct 11, Park Viaduct 11, St Marys Roundabout 11, Stuart Street 11, Latimer Road 9, New Bedford Road 9."
+  },
+  {
+   "id": "s2",
+   "kind": "route-list",
+   "author": "drivingtesttips.biz (turn-by-turn route lists, routes 1 to 10)",
+   "url": "https://www.drivingtesttips.biz/luton-driving-test-routes.html",
+   "published": "undated (from DVSA's route sheets, before it stopped publishing them)",
+   "read_on": "2026-12-22",
+   "first_hand": false,
+   "before_centre_moved": false,
+   "names": [
+    "Stuart Place",
+    "Adelaide Street",
+    "Wellington Street",
+    "Dumfries Street",
+    "Hastings Street",
+    "Stuart Street",
+    "Dunstable Road",
+    "Telford Way",
+    "New Bedford Road",
+    "Chapel Street",
+    "Chapel Viaduct",
+    "Park Viaduct",
+    "Castle Street",
+    "London Road",
+    "Windsor Street",
+    "Farley Hill",
+    "Buxton Road",
+    "Princess Street",
+    "Salisbury Road",
+    "Dallow Road",
+    "St Peters Road",
+    "Ashburnham Road",
+    "Hatters Way",
+    "Cumberland Street",
+    "Park Street",
+    "Meyrick Avenue",
+    "Whitehill Avenue",
+    "Crawley Green Road",
+    "Vauxhall Way",
+    "Airport Way",
+    "Windmill Road",
+    "Gipsy Lane",
+    "Stockingstone Road",
+    "Old Bedford Road",
+    "Hitchin Road"
+   ],
+   "note": "Ten routes. Out: \"DTC, Stuart Place, left Adelaide St, right Wellington St, left Dumfries St, left Hastings St, left Stuart St\" (1, 2, 7), \"left Dumfries St, left Chapel St\" (5, 6), \"left Dumfries St, right Chapel St, T/L ahead Farley Hill\" (8), or \"right Adelaide St, right Buxton Rd, left Stuart St, T/L ahead Dunstable Rd\" (9, 10). Back: \"Castle St T/L ahead, roundabout left Chapel Viaduct, left Hastings St, right Adelaide St, right Stuart Place\" (1, 6), \"Park Viaduct, roundabout ahead Chapel Viaduct, left Hastings St\" (5, 7, 8), \"Farley Hill Rd T/L left Windsor St, mini roundabout right Hastings St, left Adelaide St, crossroads ahead, right Stuart Place\" (3), or \"Dallow Rd ... right St Peters Rd, left Ashburnham Rd, right Adelaide St, left Stuart Place\" (4, 9). Second page: luton-driving-test-routes-6-10.html; the page for routes 11 to 15 had no route text when read. intensivelessons.co.uk carries the same lists (a copy: not counted again). Used for road and junction names only; no route copied."
+  }
+ ],
+ "places": [
+  {
+   "name": "Stuart Place",
+   "kind": "road",
+   "map": {
+    "lat": 51.87775,
+    "lon": -0.42029
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The centre's way out; on 15 of 15 traces."
+  },
+  {
+   "name": "Stuart Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8786,
+    "lon": -0.4199
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "The A505 ring road; on 11 of 15 traces."
+  },
+  {
+   "name": "Dunstable Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.8809,
+    "lon": -0.4233
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 13 of 15 traces."
+  },
+  {
+   "name": "Chapel Viaduct",
+   "kind": "road",
+   "map": {
+    "lat": 51.877,
+    "lon": -0.4172
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "Park Viaduct",
+   "kind": "road",
+   "map": {
+    "lat": 51.8762,
+    "lon": -0.4125
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "On 11 of 15 traces."
+  },
+  {
+   "name": "New Bedford Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.883,
+    "lon": -0.419
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "name": "Adelaide Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8783,
+    "lon": -0.422
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Every route list leaves and returns by it."
+  },
+  {
+   "name": "Wellington Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8772,
+    "lon": -0.4199
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dumfries Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8761,
+    "lon": -0.4195
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Hastings Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8763,
+    "lon": -0.4195
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chapel Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8758,
+    "lon": -0.4175
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Farley Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.8738,
+    "lon": -0.4197
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Windsor Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8749,
+    "lon": -0.4194
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Castle Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8753,
+    "lon": -0.4161
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Buxton Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.8784,
+    "lon": -0.4208
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Princess Street",
+   "kind": "road",
+   "map": {
+    "lat": 51.8772,
+    "lon": -0.4212
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dallow Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.881,
+    "lon": -0.4255
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Ashburnham Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.8789,
+    "lon": -0.4262
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Telford Way",
+   "kind": "road",
+   "map": {
+    "lat": 51.8827,
+    "lon": -0.4222
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "London Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.871,
+    "lon": -0.4178
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Latimer Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.8745,
+    "lon": -0.411
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "Stuart Place at Adelaide Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.877615,
+    "lon": -0.420452
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Every route list leaves by it (\"Stuart Place, left Adelaide St\" or \"right\") and returns by it."
+  },
+  {
+   "name": "Adelaide Street at Wellington Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.877447,
+    "lon": -0.41987
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "\"Left Adelaide St, right Wellington St\" on the way out; \"Adelaide St, crossroads ahead\" on the way back."
+  },
+  {
+   "name": "Dumfries Street at Chapel Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.875569,
+    "lon": -0.417805
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 5 and 6 (\"left Dumfries St, left Chapel St\"), route 8 (\"left Dumfries St, right Chapel St\"), route 10 back (\"Chapel St, left Dumfries St\")."
+  },
+  {
+   "name": "The Chapel Street lights at Windsor Street and Farley Hill",
+   "kind": "junction",
+   "map": {
+    "lat": 51.87464,
+    "lon": -0.418492
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 8 (\"Chapel St T/L ahead Farley Hill\"), route 3 (\"Farley Hill Rd T/L left Windsor St\")."
+  },
+  {
+   "name": "The Windsor Street mini-roundabout at Hastings Street",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.875135,
+    "lon": -0.420353
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 3: \"Windsor St, mini roundabout right Hastings St\"."
+  },
+  {
+   "name": "The Castle Street lights at Windsor Street and Hibbert Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.874237,
+    "lon": -0.417019
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Route 1 back: \"London Rd T/L ahead Castle St T/L ahead, roundabout left Chapel Viaduct\"; routes 3 and 5 out: \"Castle St T/L ahead London Rd\"."
+  },
+  {
+   "name": "The Castle Street roundabout (Chapel Viaduct and Park Viaduct)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 51.876531,
+    "lon": -0.415177
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "Routes 1 and 6 back (\"Castle St roundabout left Chapel Viaduct\"), 5, 7 and 8 back (\"Park Viaduct roundabout ahead Chapel Viaduct\"), 5 out (\"Chapel Viaduct roundabout right Castle St\"). routepov.com's traces: Chapel Viaduct and Park Viaduct, 11 of 15 each, meet only at this roundabout."
+  },
+  {
+   "name": "Chapel Viaduct at Hastings Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.87746,
+    "lon": -0.418094
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "The way back on most route lists: \"Chapel Viaduct, left Hastings St, right Adelaide St\"."
+  },
+  {
+   "name": "Hastings Street at Stuart Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.877776,
+    "lon": -0.418585
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 1, 2 and 7 out: \"left Hastings St, left Stuart St\"."
+  },
+  {
+   "name": "Buxton Road at Stuart Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.878784,
+    "lon": -0.420284
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 9 and 10 out: \"right Buxton Rd, left Stuart St\"."
+  },
+  {
+   "name": "The Stuart Street lights at Dunstable Road, Cardiff Road and Inkerman Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.879708,
+    "lon": -0.421844
+   },
+   "sources": [
+    "s1",
+    "s2"
+   ],
+   "confidence": "confirmed",
+   "note": "\"Stuart St T/L ahead Dunstable Rd\" (routes 1, 2, 9, 10); routepov.com's traces use Stuart Street (11) and Dunstable Road (13), which meet at these lights."
+  },
+  {
+   "name": "Adelaide Street at Cardiff Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.879016,
+    "lon": -0.423213
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "Routes 4 and 9 back: \"Ashburnham Rd, right Adelaide St, left Stuart Place\" (Ashburnham Road runs on into Cardiff Road; Adelaide Street is the first road on the right)."
+  },
+  {
+   "name": "Hastings Street at Adelaide Street",
+   "kind": "junction",
+   "map": {
+    "lat": 51.877173,
+    "lon": -0.418859
+   },
+   "sources": [
+    "s2"
+   ],
+   "confidence": "likely",
+   "note": "\"Left Hastings St, right Adelaide St\" (from Chapel Viaduct) or \"Hastings St, left Adelaide St\" (from Windsor Street)."
+  }
+ ],
+ "unmatched": [
+  "St Marys Roundabout (east of the map used)",
+  "Bath Road",
+  "Carlton Crescent",
+  "Blenheim Crescent",
+  "Montrose Avenue",
+  "Hart Lane",
+  "Cromwell Hill",
+  "Wychwood Avenue",
+  "Felstead Way",
+  "Alexandra Avenue",
+  "Marlborough Road",
+  "Biscot Road",
+  "Waldeck Road",
+  "Moor Street",
+  "Bolingbroke Road",
+  "Wilsden Avenue",
+  "Northdrift Way",
+  "Whipperley Ring",
+  "Whipperley Way",
+  "Southdrift Way",
+  "Farley Farm Road",
+  "Chaul End Road",
+  "Percival Way",
+  "Frank Lester Way",
+  "Eaton Green Road",
+  "Devon Road",
+  "Durham Road",
+  "Osborne Road",
+  "Tennyson Road",
+  "Kimpton Road",
+  "Skimpot Road",
+  "Leagrave High Road",
+  "Lewsey Road"
+ ],
+ "summary": "Confirmed: Stuart Place, Stuart Street, Dunstable Road, Chapel Viaduct, Park Viaduct and New Bedford Road (routepov.com's 15 traces and the route lists), with the Castle Street roundabout and the Stuart Street lights between them. Likely: the town-centre grid the route lists leave and return by (Adelaide Street, Wellington Street, Dumfries Street, Hastings Street, Chapel Street, Windsor Street, Farley Hill, Castle Street, Buxton Road, Princess Street, Dallow Road, Ashburnham Road) and 10 junctions from the route lists. The centre has not moved: both sources start on Stuart Place, off Adelaide Street."
+}

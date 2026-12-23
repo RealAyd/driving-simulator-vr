@@ -1,0 +1,111 @@
+{
+ "centre": "Bolton (Manchester)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.56526,
+  "lon": -2.42332
+ },
+ "address_checked": "2026-12-21",
+ "address": "Bolton Driving Test Centre, Weston Street, Bolton BL3 2AW",
+ "address_note": "Settled on Weston Street. DVSA's position (content/centres/test-centres.json, 11,879 tests) is on Weston Street; routepov.com gives Weston Street, BL3 2AW, and all 26 of its recorded traces start at 143 Weston Street. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/bolton (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/bolton",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Weston Street",
+    "Manchester Road",
+    "Grecian Crescent",
+    "Fletcher Street",
+    "St. Peter's Way",
+    "Raikes Lane",
+    "Bolton Road",
+    "Bridgeman Place"
+   ],
+   "note": "26 GPS traces of real tests. Roads used most: Weston Street 23 of 26, Manchester Road 19, Grecian Crescent 16, Fletcher Street 15, St. Peter's Way 12, Raikes Lane 11, Bolton Road and Bridgeman Place 9."
+  }
+ ],
+ "places": [
+  {
+   "name": "Weston Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.565098,
+    "lon": -2.424712
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 23 of 26 traces."
+  },
+  {
+   "name": "Manchester Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.571242,
+    "lon": -2.421188
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Grecian Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.566347,
+    "lon": -2.428009
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Weston Street at Manchester Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.567389,
+    "lon": -2.41671
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Grecian Crescent, Weston Street and Rishton Lane mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.564713,
+    "lon": -2.427796
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet, by the centre."
+  }
+ ],
+ "unmatched": [
+  "Fletcher Street",
+  "St. Peter's Way",
+  "Raikes Lane",
+  "Bolton Road",
+  "Bridgeman Place"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 26 recorded traces) and 2 junctions where they meet. Nothing confirmed."
+}

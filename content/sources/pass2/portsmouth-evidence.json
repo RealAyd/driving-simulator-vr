@@ -1,0 +1,146 @@
+{
+ "centre": "Portsmouth",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.845728,
+  "lon": -1.0901
+ },
+ "address_checked": "2026-12-21",
+ "address": "Portsmouth Driving Test Centre, Portsmouth Marriott Hotel, Southampton Road, Cosham, Portsmouth PO6 4SH",
+ "address_note": "Settled on Southampton Road. DVSA's position (content/centres/test-centres.json, 11,305 tests, PO6 4SH) is on Southampton Road; routepov.com gives the Portsmouth Marriott Hotel, Southampton Road, PO6 4SH, and all 18 of its recorded traces start at 1 Southampton Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/portsmouth (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/portsmouth",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Southampton Road",
+    "Northern Road",
+    "Compass Road",
+    "London Road",
+    "Portsbridge Roundabout",
+    "Western Road",
+    "Copnor Road",
+    "Eastern Road"
+   ],
+   "note": "18 GPS traces of real tests. Roads used most: Southampton Road 18 of 18, Northern Road 17, Compass Road 16, London Road 15, Portsbridge Roundabout and Western Road 14, Copnor Road and Eastern Road 12."
+  }
+ ],
+ "places": [
+  {
+   "name": "Southampton Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.847604,
+    "lon": -1.082492
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 18 of 18 traces."
+  },
+  {
+   "name": "Northern Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.842169,
+    "lon": -1.069717
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Compass Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.847451,
+    "lon": -1.089648
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Western Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.842097,
+    "lon": -1.077926
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Portsbridge Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.837569,
+    "lon": -1.072805
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Southampton Road at Compass Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.846806,
+    "lon": -1.09199
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights), by the centre."
+  },
+  {
+   "name": "Western Road at Southampton Road",
+   "kind": "junction",
+   "map": {
+    "lat": 50.846049,
+    "lon": -1.087933
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights), by the centre."
+  },
+  {
+   "name": "Southampton Road at Northern Road (Spur Road roundabout)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.846668,
+    "lon": -1.068631
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "London Road",
+  "Copnor Road",
+  "Eastern Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 18 recorded traces) and 4 junctions where they meet. Nothing confirmed."
+}

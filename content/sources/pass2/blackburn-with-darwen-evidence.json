@@ -1,0 +1,169 @@
+{
+ "centre": "Blackburn with Darwen",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.71317,
+  "lon": -2.47636
+ },
+ "address_checked": "2026-12-21",
+ "address": "Blackburn with Darwen Driving Test Centre, Blackburn Interchange, Commercial Road, off Junction 4 M65, Darwen BB3 0DB",
+ "address_note": "Settled on Commercial Road by the M65 Junction 4 (Earcroft Interchange). DVSA's position (content/centres/test-centres.json, 8,885 tests, BB3 0DB) is there; routepov.com gives Blackburn Interchange, Commercial Road, and all 16 of its recorded traces use Commercial Road, Earcroft Interchange and Mary Leaver Way. drivingtesttips.biz's 'Blackburn' list uses the older Blackburn site's roads and is not used. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/blackburn-with-darwen (2026-12-21)"
+ ],
+ "not_used": [
+  "drivingtesttips.biz: routes from the older Blackburn site",
+  "intensivelessons.co.uk, passmefast.co.uk, myfourwheels.co.uk, drivejohnsons.co.uk: templates",
+  "payhip.com: paid"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/blackburn-with-darwen",
+   "published": "undated (routes last updated 21 July 2026)",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Commercial Road",
+    "Earcroft Interchange",
+    "Mary Leaver Way",
+    "Blackburn Road",
+    "Earcroft Way",
+    "Bolton Road",
+    "Lower Eccleshill Road",
+    "Paul Rink Way"
+   ],
+   "note": "16 GPS traces of real tests. Roads used most: Commercial Road, Earcroft Interchange and Mary Leaver Way 16 of 16, Blackburn Road and Earcroft Way 15, Bolton Road 12, Lower Eccleshill Road and Paul Rink Way 11."
+  }
+ ],
+ "places": [
+  {
+   "name": "Commercial Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.713709,
+    "lon": -2.475829
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road."
+  },
+  {
+   "name": "Mary Leaver Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.715128,
+    "lon": -2.478409
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Earcroft Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.715101,
+    "lon": -2.480625
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Earcroft Interchange",
+   "kind": "road",
+   "map": {
+    "lat": 53.716799,
+    "lon": -2.47973
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Blackburn Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.712559,
+    "lon": -2.481855
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Paul Rink Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.716727,
+    "lon": -2.473992
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Lower Eccleshill Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.715739,
+    "lon": -2.470531
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Bolton Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.720356,
+    "lon": -2.484708
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Earcroft Way and Blackburn Road lights",
+   "kind": "lights",
+   "map": {
+    "lat": 53.714347,
+    "lon": -2.482462
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Mary Leaver Way at Earcroft Way",
+   "kind": "junction",
+   "map": {
+    "lat": 53.715811,
+    "lon": -2.478895
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 16 recorded traces) and 2 junctions on them. Nothing confirmed. A second route east by Paul Rink Way and Lower Eccleshill Road looks possible only as an out-and-back (no link back to Commercial Road)."
+}

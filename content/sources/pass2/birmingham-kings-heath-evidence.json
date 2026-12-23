@@ -1,0 +1,193 @@
+{
+ "centre": "Birmingham (Kings Heath)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 52.40672,
+  "lon": -1.8873
+ },
+ "address_checked": "2026-12-21",
+ "address": "Birmingham (Kings Heath) Driving Test Centre, 955 Alcester Road South, Birmingham B14 5JA",
+ "address_note": "Settled at 955 Alcester Road South, between Alcester Road South and Hawkhurst Road. DVSA's position (content/centres/test-centres.json, 8,488 tests) matches OpenStreetMap's Kings Heath Driving Test Centre (node 1411292898); routepov.com gives 955 Alcester Road South, and all 15 of its traces use Alcester Road South. The car park opens on Hawkhurst Road. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/birmingham-kings-heath (2026-12-21)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/birmingham-kings-heath",
+   "published": "undated",
+   "read_on": "2026-12-21",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Alcester Road South",
+    "Stotfold Road",
+    "The Maypole",
+    "Hawkhurst Road",
+    "Druids Lane",
+    "Millpool Hill Alcester Road South",
+    "Bells Lane",
+    "Maypole Lane"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Alcester Road South 15 of 15, Stotfold Road 13, The Maypole 11, Hawkhurst Road 9, Druids Lane and Millpool Hill Alcester Road South 8, Bells Lane and Maypole Lane 7."
+  }
+ ],
+ "places": [
+  {
+   "name": "Alcester Road South",
+   "kind": "road",
+   "map": {
+    "lat": 52.406641,
+    "lon": -1.887941,
+    "osm": "way/895579021"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The A435 past the centre; on 15 of 15 traces."
+  },
+  {
+   "name": "Stotfold Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.406425,
+    "lon": -1.88558,
+    "osm": "way/25694287"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Beside the centre; on 13 of 15."
+  },
+  {
+   "name": "The Maypole",
+   "kind": "road",
+   "map": {
+    "lat": 52.404771,
+    "lon": -1.886577,
+    "osm": "way/49946865"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The Maypole gyratory; on 11 of 15."
+  },
+  {
+   "name": "Hawkhurst Road",
+   "kind": "road",
+   "map": {
+    "lat": 52.40724,
+    "lon": -1.885805,
+    "osm": "way/1157931384"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 9 of 15."
+  },
+  {
+   "name": "Druids Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.404485,
+    "lon": -1.889325,
+    "osm": "way/27065118"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15; west of the loop built."
+  },
+  {
+   "name": "Millpool Hill Alcester Road South",
+   "kind": "road",
+   "map": {
+    "lat": 52.414587,
+    "lon": -1.886124,
+    "osm": "way/277773180"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 8 of 15; north of the loop built."
+  },
+  {
+   "name": "Bells Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.405341,
+    "lon": -1.89446,
+    "osm": "way/499775956"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15; west of the loop built."
+  },
+  {
+   "name": "Maypole Lane",
+   "kind": "road",
+   "map": {
+    "lat": 52.404695,
+    "lon": -1.882544,
+    "osm": "way/38300335"
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 7 of 15."
+  },
+  {
+   "name": "Hawkhurst Road at Alcester Road South",
+   "kind": "junction",
+   "map": {
+    "lat": 52.407063,
+    "lon": -1.888044
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The end of the centre's road on the A435: two traced roads meet here."
+  },
+  {
+   "name": "Stotfold Road at Alcester Road South",
+   "kind": "junction",
+   "map": {
+    "lat": 52.406389,
+    "lon": -1.887809
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Two traced roads meet here."
+  },
+  {
+   "name": "The Maypole (Alcester Road South, Druids Lane, Maypole Lane)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 52.404549,
+    "lon": -1.886738
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Traced roads meet at the gyratory."
+  }
+ ],
+ "unmatched": [],
+ "summary": "One source: 8 likely roads, 3 likely junctions where traced roads meet. A loop east of Alcester Road South (Stotfold Road, Henlow Road, Sladepool Farm Road, The Maypole, Maypole Lane) is about two thirds on traced roads; Druids Lane and Bells Lane to the west only close back by the long Manningford Road loop."
+}
