@@ -1,0 +1,251 @@
+{
+ "centre": "Wakefield",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.68345,
+  "lon": -1.54656
+ },
+ "address_checked": "2026-12-22",
+ "address": "Wakefield Driving Test Centre, Mothers Way, Silkwood Park, Ossett WF5 9TR",
+ "address_note": "Settled on Mothers Way. gov.uk's centre finder (read 22 December 2026) gives Mothers Way, Silkwood Park, Ossett, WF5 9TR, as routepov.com does; OpenStreetMap has the DVSA building and its grounds there, reached by Mothers Way from The Wilfred. DVSA's position (content/centres/test-centres.json, 7,650 tests) is on the building.",
+ "searches": [
+  "routepov.com/centres/wakefield (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/wakefield",
+   "published": "routes last updated 8 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Albert Drive",
+    "Mothers Way",
+    "The Wilfred",
+    "Flanshaw Lane",
+    "Flanshaw Way",
+    "Wakefield Road",
+    "Goldsmith Avenue",
+    "Horbury Road"
+   ],
+   "note": "15 GPS traces of real tests. Roads used most: Albert Drive 15, Mothers Way 15, The Wilfred 15, Flanshaw Lane 14, Flanshaw Way 14, Wakefield Road 14, Goldsmith Avenue 10, Horbury Road 10 (of 15)."
+  }
+ ],
+ "places": [
+  {
+   "name": "Albert Drive",
+   "kind": "road",
+   "map": {
+    "lat": 53.683597,
+    "lon": -1.548212
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Mothers Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.684118,
+    "lon": -1.546988
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "The Wilfred",
+   "kind": "road",
+   "map": {
+    "lat": 53.684801,
+    "lon": -1.546899
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 15 of 15 traces."
+  },
+  {
+   "name": "Flanshaw Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.683902,
+    "lon": -1.534382
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Flanshaw Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.684869,
+    "lon": -1.540479
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Wakefield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.681928,
+    "lon": -1.549432
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 14 of 15 traces."
+  },
+  {
+   "name": "Goldsmith Avenue",
+   "kind": "road",
+   "map": {
+    "lat": 53.682109,
+    "lon": -1.546483
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Horbury Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.672101,
+    "lon": -1.523075
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 10 of 15 traces."
+  },
+  {
+   "name": "Albert Drive and The Wilfred",
+   "kind": "junction",
+   "map": {
+    "lat": 53.683944,
+    "lon": -1.544357
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Albert Drive and Flanshaw Way",
+   "kind": "junction",
+   "map": {
+    "lat": 53.684791,
+    "lon": -1.541168
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Albert Drive and Wakefield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.682923,
+    "lon": -1.55189
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Albert Drive and Goldsmith Avenue",
+   "kind": "junction",
+   "map": {
+    "lat": 53.682511,
+    "lon": -1.545979
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Mothers Way and The Wilfred",
+   "kind": "junction",
+   "map": {
+    "lat": 53.684573,
+    "lon": -1.546153
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Flanshaw Lane and Flanshaw Way",
+   "kind": "junction",
+   "map": {
+    "lat": 53.684798,
+    "lon": -1.534103
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Goldsmith Avenue and Wakefield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.680902,
+    "lon": -1.547711
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Goldsmith Avenue and Wakefield Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.680705,
+    "lon": -1.547072
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces) and 8 junctions where they meet. Nothing confirmed."
+}
