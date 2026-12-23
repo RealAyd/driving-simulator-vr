@@ -191,9 +191,9 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
     {
       id:'cornhill-roundabout',
       turn:'right',
-      title:'Roundabout, turn right (fifth exit)',
+      title:'Roundabout, turn right (fourth exit)',
       where:'Cornhill Road at the roundabout, right on to Cornhill Road',
-      instruction:'At the roundabout, take the fifth exit, please.',
+      instruction:'At the roundabout, take the fourth exit, please.',
       instructAt:p(-1145.0,-205.5),
       starts:[{actor:'cornhill-roundabout-car',at:p(-1145.0,-205.5),delay:0}],
       endAt:p(-1197.5,-267.5),
@@ -211,7 +211,7 @@ export const BERWICK_ON_TWEED_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
           rules:[
             {kind:'before',id:'mirrors-before-signal',action:'signal-right',needs:['mirror-interior','mirror-right'],fault:MIRRORS_FIRST},
             {kind:'required',id:'no-signal',anyOf:['signal-right'],fault:{level:'minor',heading:'Signals - necessary',title:'No signal for the right turn',
-              message:'Signal right on the approach: you are taking the fifth exit.'}},
+              message:'Signal right on the approach: you are taking the fourth exit.'}},
             {kind:'distractor',id:'signal-left',action:'signal-left',fault:WRONG_RIGHT}
           ],
           accepted:[['mirror-interior','mirror-right','signal-right'],['mirror-right','mirror-interior','signal-right']],

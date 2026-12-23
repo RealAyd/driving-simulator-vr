@@ -214,7 +214,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 206 | Bala | 0 | 0 | 574 | built: route 1 (`bala-1`), all checks pass, 23 December |
 | 207 | Malton | 0 | 0 | 562 | |
 | 208 | Peebles | 0 | 0 | 528 | |
-| 209 | Castle Douglas | 0 | 0 | 516 | |
+| 209 | Castle Douglas | 0 | 0 | 516 | built: route 1 (`castle-douglas-1`), all checks pass, 23 December |
 | 210 | Whitby | 0 | 0 | 513 | |
 | 211 | Fraserburgh | 0 | 0 | 496 | |
 | 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | blocked: no car tests there (gov.uk's centre finder, 23 December 2026: 33 Brancroft Way, EN3 7NJ, lorry and bus tests only) |
