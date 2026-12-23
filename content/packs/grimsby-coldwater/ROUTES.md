@@ -41,3 +41,9 @@ reaching the car's way) pass.
 `ROUTES=grimsby-coldwater-1 npx vitest run tests/unit/decisionDrive.centre.test.ts --testTimeout=2400000`: **6 of 6** (22 December 2026, after the last change). **Listed.**
 
 Fixed on the way (in the route): the car's way moved 0.6 m to the right for 12 m where it leaves the Moody Lane roundabout into Gilbey Road (a `shifts` entry of -0.6; the planned way put a wheel on the pavement at about 648, -532 in every drive). A small shift, to be taken out when the roundabout lane path is fixed.
+
+## Release check, route 1 (23 December 2026)
+
+Takes the place of the results above. After the last change, with the app's own parked cars: the plain drive, traffic
+patterns 4 and 14, Skip ahead and the alone check pass; the checker has no NOT MET and the pull-up needs nothing put
+right. Address checked on gov.uk's Find a driving test centre the same day. **Listed.**
