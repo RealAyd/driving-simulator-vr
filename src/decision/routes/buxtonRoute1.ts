@@ -130,7 +130,8 @@ export const BUXTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[],
       lights:p(-497.8,-250.7),
       endAt:p(-532.3,-251.8),
-      quiet:[{x:-494,z:-259,radius:24}],
+      quietUntil:p(-621.5,-342.5),
+      quiet:[{x:-494,z:-259,radius:24},{x:-738,z:-300,radius:65}],
       place:{
         approach:{pause:{kind:'moving',at:p(-512.7,-228.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the lights on Green Lane.'},
         line:{pause:{kind:'stop',at:p(-501.5,-245.6)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
