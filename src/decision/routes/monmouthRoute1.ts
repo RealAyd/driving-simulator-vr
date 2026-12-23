@@ -38,7 +38,7 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'On Monnow Street, the crossing just ahead.'}},
   'rockfield-zebra':{first:'approach',second:'zebra',place:{pause:{kind:'moving',at:p(-952.3,288.6)},when:{actor:'rockfield-zebra-pedestrian',at:p(-983.5,248.9)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Rockfield Road, the crossing just ahead.'}},
-  'osbaston-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-383.1,-386.8)},when:{actor:'osbaston-right-car',at:p(-348.4,-377.6)},frame:{yaw:-60,pitch:40,shift:-4},
+  'osbaston-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-383.0,-386.9)},when:{actor:'osbaston-right-car',at:p(-348.7,-377.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Inglis Bridge, at the edge of Osbaston Road.'}}
 };
 
@@ -49,7 +49,7 @@ export const MONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Monmouth: Dixton Road and Monnow Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:47.3,z:26.9,headingDeg:303},
   through:pts([[31,16],[-29,31],[-73,73],[-95,73],[-161,48],[-203,-13],[-61,-144],[255,-433],[529,-547],[523,-539],[255,-433],[-61,-144],[-333,14],[-398,167],[-434,205],[-538,313],[-653,444],[-616,509],[-571,601],[-599,665],[-685,643],[-816,506],[-886,418],[-960,272],[-996,169],[-950,-14],[-661,-77],[-491,-279],[-412,-362],[-388,-380],[-284,-332],[-230,-200],[-223,-113],[-203,-13],[-161,48],[-87,55],[-29,31],[41,23]]),
-  shifts:[{from:p(18.8,6.9),to:p(14.6,6.1),left:-0.5},{from:p(-72.8,72.4),to:p(-78.2,78.5),left:-0.2},{from:p(511.0,-545.7),to:p(507.1,-546.4),left:-0.35},{from:p(-662.4,459.9),to:p(-660.9,471.8),left:-1.5},{from:p(-749.0,578.1),to:p(-751.7,575.9),left:-0.35},{from:p(-191.3,34.8),to:p(-190.1,37.5),left:-0.2},{from:p(-74.4,58.3),to:p(-72.5,59.0),left:0},{from:p(9.8,-193.5),to:p(24.8,-213.5),left:.5}],
+  shifts:[{from:p(18.8,6.9),to:p(14.6,6.1),left:-0.5},{from:p(-72.8,72.4),to:p(-78.2,78.5),left:-0.2},{from:p(511.0,-545.7),to:p(507.1,-546.4),left:-0.35},{from:p(-662.4,459.9),to:p(-660.9,471.8),left:-1.5},{from:p(-749.0,578.1),to:p(-751.7,575.9),left:-0.35},{from:p(-191.3,34.9),to:p(-190.3,37.2),left:-0.2},{from:p(9.8,-193.5),to:p(24.8,-213.5),left:0.5}],
   actors:[
     {id:'dixton-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(DIXTON_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -239,7 +239,8 @@ export const MONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(445.7,-528.5),
       starts:[{actor:'dixton-roundabout-car',at:p(445.7,-528.5),delay:0}],
       endAt:p(514.9,-544.5),
-      quiet:[{x:562,z:-513,radius:35},{x:526,z:-548,radius:14}],
+      quietUntil:p(445.7,-524.6),
+      quiet:[{x:562,z:-513,radius:35},{x:526,z:-548,radius:14},{x:500,z:-548,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(515.5,-547.3)},frame:{yaw:0,pitch:22},state:'On Dixton Road, the roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(543.2,-544.5)},when:{actor:'dixton-roundabout-car',at:p(532.9,-522.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -429,8 +430,8 @@ export const MONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-937.9,312.4),
       starts:[{actor:'rockfield-zebra-pedestrian',at:p(-937.9,312.4),delay:0}],
       endAt:p(-994.6,226.0),
-      quietUntil:p(-352.6,-383.2),
-      quiet:[{x:-979,z:245,radius:18},{x:-976,z:147,radius:30},{x:-376,z:-392,radius:30}],
+      quietUntil:p(-352.5,-383.1),
+      quiet:[{x:-979,z:245,radius:18},{x:-976,z:147,radius:30},{x:-375,z:-392,radius:30}],
       place:{
         approach:{pause:{kind:'moving',at:p(-952.3,288.6)},frame:{yaw:0,pitch:24},state:'On Rockfield Road, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-975.0,253.3)},when:{actor:'rockfield-zebra-pedestrian',at:p(-979.6,246.0)},frame:{yaw:0,pitch:30},
@@ -491,15 +492,15 @@ export const MONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Inglis Bridge, right on to Osbaston Road',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-442.8,-333.8),
-      starts:[{actor:'osbaston-right-car',at:p(-442.8,-333.8),delay:0}],
-      endAt:p(-331.1,-370.8),
-      quietUntil:p(36.4,18.3),
-      quiet:[{x:-383,z:-387,radius:18},{x:-348,z:-378,radius:14},{x:-191,z:37,radius:30},{x:-72,z:59,radius:30},{x:17,z:4,radius:30}],
+      instructAt:p(-442.6,-334.0),
+      starts:[{actor:'osbaston-right-car',at:p(-442.6,-334.0),delay:0}],
+      endAt:p(-330.9,-370.7),
+      quietUntil:p(36.6,18.4),
+      quiet:[{x:-383,z:-387,radius:18},{x:-349,z:-378,radius:14},{x:-190,z:37,radius:30},{x:-72,z:59,radius:30},{x:17,z:4,radius:30}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-395.7,-373.9)},frame:{yaw:0,pitch:22},state:'On Inglis Bridge, Osbaston Road ahead.'},
-        line:{pause:{kind:'stop',at:p(-383.1,-386.8)},when:{actor:'osbaston-right-car',at:p(-348.4,-377.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-383.1,-386.8)},when:{actor:'osbaston-right-car',at:p(-396.7,-402.8)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-395.5,-374.0)},frame:{yaw:0,pitch:22},state:'On Inglis Bridge, Osbaston Road ahead.'},
+        line:{pause:{kind:'stop',at:p(-383.0,-386.9)},when:{actor:'osbaston-right-car',at:p(-348.7,-377.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-383.0,-386.9)},when:{actor:'osbaston-right-car',at:p(-397.0,-403.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
