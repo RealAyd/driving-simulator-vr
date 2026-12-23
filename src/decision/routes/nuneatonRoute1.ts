@@ -365,7 +365,8 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(302.1,31.0),
       starts:[{actor:'manor-court-car',at:p(302.1,31.0),delay:0}],
       endAt:p(387.1,46.9),
-      quiet:[{x:353,z:78,radius:18},{x:330,z:98,radius:14}],
+      quietUntil:p(451.7,-11.0),
+      quiet:[{x:353,z:78,radius:18},{x:330,z:98,radius:14},{x:465,z:-22,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(329.6,60.0)},frame:{yaw:0,pitch:22},state:'On Earls Road, Manor Court Road ahead.'},
         line:{pause:{kind:'stop',at:p(345.4,75.2)},when:{actor:'manor-court-car',at:p(329.6,97.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
