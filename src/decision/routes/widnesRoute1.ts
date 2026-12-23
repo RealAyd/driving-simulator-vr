@@ -128,7 +128,7 @@ export const WIDNES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, turn right, please.',
       instructAt:p(620.0,95.2),
       starts:[],
-      lights:p(690.9,153),lightsAll:true,
+      lights:p(680.4,138.6),lightsAll:true,
       endAt:p(654.0,184.9),
       quiet:[{x:691,z:153,radius:24}],
       place:{
@@ -298,7 +298,7 @@ export const WIDNES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instruction:'At the traffic lights, follow the road ahead, please.',
       instructAt:p(736.4,237.7),
       starts:[],
-      lights:p(690.9,153),lightsAll:true,
+      lights:p(705.3,169.6),lightsAll:true,
       endAt:p(662.1,126.9),
       quiet:[{x:691,z:153,radius:24}],
       place:{
@@ -468,7 +468,8 @@ export const WIDNES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(176.6,187.2),
       starts:[{actor:'centre-car',at:p(176.6,187.2),delay:0}],
       endAt:p(145.6,264.7),
-      quiet:[{x:161,z:265,radius:20},{x:170,z:226,radius:14}],
+      // (And the turning on the way there where a waiting car leaves no room.)
+      quiet:[{x:161,z:265,radius:20},{x:170,z:226,radius:14},{x:187,z:117,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(171.0,219.7)},frame:{yaw:0,pitch:20},state:'On Everite Road.'},
         centre:{pause:{kind:'stop',at:p(165.5,251.2)},when:{actor:'centre-car',at:p(151.1,302.6)},frame:{yaw:0,pitch:32},state:'Waiting to turn right into the test centre.'},

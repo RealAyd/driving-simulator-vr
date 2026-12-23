@@ -62,7 +62,7 @@ export const OXFORD_COWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       title:'Emerging, right turn',
       where:'The end of James Wolfe Road, right on to Hollow Way',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(12.2,387.3),
+      instructAt:p(17.3,390.5),
       starts:[{actor:'hollow-way-car',at:p(12.2,387.3),delay:0}],
       endAt:p(-27.2,299.3),
       quiet:[{x:-52,z:344,radius:18},{x:-33,z:314,radius:14}],

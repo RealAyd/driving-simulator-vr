@@ -325,14 +325,14 @@ export const READING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian crossing',
       where:'Whitley Wood Road, the signal crossing',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(574.5,309.2),
-      starts:[{actor:'whitley-pedestrian',at:p(574.5,309.2),delay:0}],
+      instructAt:p(572.5,319.7),
+      starts:[{actor:'whitley-pedestrian',at:p(572.5,319.7),delay:0}],
       lights:p(540.9,338.9),
       endAt:p(523.9,351.4),
       // (And the end of Northumberland Avenue, where the car turns right.)
       quiet:[{x:545,z:337,radius:22},{x:578,z:310,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(565.9,324.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Whitley Wood Road at 30 mph.'},
+        approach:{pause:{kind:'moving',at:p(565.9,324.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the crossing on Whitley Wood Road.'},
         line:{pause:{kind:'stop',at:p(549,335.5)},lights:'red',when:{actor:'whitley-pedestrian',at:p(541.8,340.3)},frame:{yaw:0,pitch:30},
           state:'Stopped at the crossing.'},
         clear:{pause:{kind:'stop',at:p(549,335.5)},lights:'red',when:{actor:'whitley-pedestrian',at:p(537.9,334.3)},frame:{yaw:0,pitch:30},

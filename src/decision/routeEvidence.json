@@ -1681,11 +1681,12 @@
  },
  "basingstoke-1": {
   "share": 0.93,
-  "known": 3,
+  "known": 4,
   "challenges": [
-   "sullivan-mini",
-   "brighton-hill-lights",
-   "sullivan-right"
+   "sullivan-right",
+   "hatch-warren-right",
+   "woods-lane-roundabout",
+   "brighton-hill-right"
   ]
  },
  "northwich-1": {
@@ -1771,6 +1772,51 @@
    "bunns-move-off",
    "broadway-crossing",
    "broadway-north-crossing"
+  ]
+ },
+ "coventry-1": {
+  "share": 0.81,
+  "known": 4,
+  "challenges": [
+   "coventry-road-lights",
+   "colliery-right",
+   "bayton-north-right",
+   "stephenson-roundabout"
+  ]
+ },
+ "dudley-1": {
+  "share": 0.64,
+  "known": 3,
+  "challenges": [
+   "leave-test-centre",
+   "second-avenue-left",
+   "test-centre-turn"
+  ]
+ },
+ "reading-1": {
+  "share": 0.95,
+  "known": 2,
+  "challenges": [
+   "hartland-right",
+   "whitley-roundabout"
+  ]
+ },
+ "nottingham-colwick-1": {
+  "share": 0.82,
+  "known": 4,
+  "challenges": [
+   "private-road-3-left",
+   "meadow-mini",
+   "chaworth-pull-up",
+   "private-road-5-right"
+  ]
+ },
+ "norwich-peachman-way-1": {
+  "share": 0.59,
+  "known": 2,
+  "challenges": [
+   "cranley-pedestrian",
+   "peachman-north-pedestrian"
   ]
  }
 }
