@@ -235,7 +235,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 227 | Exeter LGV | 0 | 0 | 216 | |
 | 228 | Stranraer | 0 | 0 | 214 | built: route 1 (`stranraer-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 83% on named roads, 46% on the roads most used by 10 traces |
 | 229 | Newton Stewart | 0 | 0 | 201 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
-| 230 | Dunoon | 0 | 0 | 183 | quick pass, 23 December: open on gov.uk; evidence: 5 recorded traces and a published list of older routes; not built yet |
+| 230 | Dunoon | 0 | 0 | 183 | built: route 1 (`dunoon-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 79% on named roads, 35% on the roads most used by 5 traces |
 | 231 | Grantown-On-Spey | 0 | 0 | 180 | built: route 1 (`grantown-on-spey-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 85% on named roads, 49% on the roads most used by 9 traces |
 | 232 | Thurso | 0 | 0 | 167 | quick pass, 23 December: open on gov.uk; evidence: 7 recorded traces and a published list of older routes; not built yet |
 | 233 | Ballater | 0 | 0 | 166 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |

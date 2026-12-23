@@ -2002,5 +2002,16 @@
    "station-mini",
    "church-right"
   ]
+ },
+ "dunoon-1": {
+  "share": 0.79,
+  "known": 5,
+  "challenges": [
+   "highland-right",
+   "rankins-right",
+   "fir-brae-right",
+   "ferry-right",
+   "highland-into"
+  ]
  }
 }

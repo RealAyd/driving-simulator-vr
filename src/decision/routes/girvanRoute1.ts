@@ -346,7 +346,7 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'avenue-pedestrian',at:p(957.7,185.7),delay:0}],
       endAt:p(875.2,131.2),
       quietUntil:p(333.9,-287.6),
-      quiet:[{x:906,z:152,radius:26},{x:324,z:-238,radius:42}],
+      quiet:[{x:906,z:152,radius:26},{x:324,z:-238,radius:42},{x:573,z:-66,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(947.7,179.1)},when:{actor:'avenue-pedestrian',at:p(904.9,153.2)},frame:{yaw:0,pitch:28},
           state:'On The Avenue.'},
