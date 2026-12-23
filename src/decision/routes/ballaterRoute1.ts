@@ -128,7 +128,7 @@ export const BALLATER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(256.2,-447.3),delay:0}],
       endAt:p(299.0,-489.2),
       selfCancel:false,
-      quiet:[{x:299,z:-489,radius:36}],
+      quiet:[{x:299,z:-489,radius:36},{x:257,z:-448,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(281.0,-472.0)},frame:{yaw:-15,pitch:28},state:'On Hawthorn Place.'},
         stopped:{pause:{kind:'stop',at:p(299.0,-489.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

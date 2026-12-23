@@ -233,7 +233,7 @@ export const GRANTOWN_ON_SPEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAf
       starts:[{actor:'cyclist',at:p(-327.0,-98.8),delay:0}],
       endAt:p(-303.2,-142.3),
       selfCancel:false,
-      quiet:[{x:-303,z:-142,radius:36}],
+      quiet:[{x:-303,z:-142,radius:36},{x:-327,z:-101,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-316.9,-121.4)},frame:{yaw:-15,pitch:28},state:'On Grant Road.'},
         stopped:{pause:{kind:'stop',at:p(-303.2,-142.3)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

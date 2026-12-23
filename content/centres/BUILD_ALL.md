@@ -227,7 +227,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 219 | Fort William | 0 | 0 | 308 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |
 | 220 | Arbroath | 0 | 0 | 294 | built: route 1 (`arbroath-1`), all checks pass, 23 December; 63% on named roads, 63% on the roads most used by 15 traces |
 | 221 | Oban | 0 | 0 | 287 | quick pass, 23 December: open on gov.uk; evidence: 10 recorded traces and a published list of older routes; not built yet |
-| 222 | Buckie | 0 | 0 | 274 | quick pass, 23 December: open on gov.uk; evidence: 15 recorded traces and a published list of older routes; not built yet |
+| 222 | Buckie | 0 | 0 | 274 | built: route 1 (`buckie-1`), all checks pass, 23 December; 78% on named roads, 42% on the roads most used by 15 traces |
 | 223 | Banff | 0 | 0 | 253 | quick pass, 23 December: open on gov.uk; evidence: 18 recorded traces and a published list of older routes; not built yet |
 | 224 | Girvan | 0 | 0 | 249 | quick pass, 23 December: open on gov.uk; evidence: 13 recorded traces; not built yet |
 | 225 | Huntly | 0 | 0 | 232 | quick pass, 23 December: open on gov.uk; evidence: 11 recorded traces and a published list of older routes; not built yet |

@@ -132,7 +132,7 @@ export const DUNOON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-80.9,-86.3),delay:0}],
       endAt:p(-108.7,-145.1),
       selfCancel:false,
-      quiet:[{x:-109,z:-145,radius:36}],
+      quiet:[{x:-109,z:-145,radius:36},{x:-82,z:-88,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-97.8,-122.6)},frame:{yaw:-15,pitch:28},state:'On High Road.'},
         stopped:{pause:{kind:'stop',at:p(-108.7,-145.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

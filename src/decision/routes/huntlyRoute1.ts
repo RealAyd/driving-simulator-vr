@@ -192,7 +192,7 @@ export const HUNTLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-114.3,159.3),delay:0}],
       endAt:p(-169.2,135.1),
       selfCancel:false,
-      quiet:[{x:-169,z:135,radius:36}],
+      quiet:[{x:-169,z:135,radius:36},{x:-115,z:159,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-146.3,145.3)},frame:{yaw:-15,pitch:28},state:'On Steven Road.'},
         stopped:{pause:{kind:'stop',at:p(-169.2,135.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

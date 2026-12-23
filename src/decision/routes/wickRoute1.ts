@@ -47,7 +47,7 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Wick: George Street and Bridge Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:-245.5,z:-699.5,headingDeg:282},
   through:pts([[-328.7,-541.1],[-347.3,-242],[-200.2,80.2],[-190.4,224.6],[-251.2,420],[-332,479],[-407.9,374.8],[-332.4,258.4],[-190.4,224.6],[-200.2,80.2],[-189.2,6],[-89.3,-79.8],[-16.1,-328.7],[39.1,-500.4],[43.7,-571.3]]),
-  shifts:[{from:p(-305.1,-385.1),to:p(-311.5,-361.0),left:.5}],
+  shifts:[{from:p(-305.1,-385.1),to:p(-311.5,-361.0),left:0.5}],
   actors:[
     {id:'north-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(NORTH_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -130,7 +130,7 @@ export const WICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-295.4,-418.8),delay:0}],
       endAt:p(-311.5,-361.0),
       selfCancel:false,
-      quiet:[{x:-311,z:-361,radius:36}],
+      quiet:[{x:-311,z:-361,radius:36},{x:-296,z:-418,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-305.1,-385.1)},frame:{yaw:-15,pitch:28},state:'On George Street.'},
         stopped:{pause:{kind:'stop',at:p(-311.5,-361.0)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

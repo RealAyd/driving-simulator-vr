@@ -49,7 +49,7 @@ export const BUCKIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Buckie: High Street and Cameron Crescent: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:461.4,z:-501.2,headingDeg:242},
   through:pts([[369.8,-455.3],[408.9,-249.3],[397.1,-65.6],[287.6,33.2],[404.5,165.2],[654.1,217.9],[639.5,448.7],[493,416.6],[551.1,292.2],[602.2,118.8],[442,-191.1],[340.7,-385.4],[439.2,-491.4]]),
-  shifts:[{from:p(573.5,443.3),to:p(561.7,443.1),left:-0.6},{from:p(269.5,80.3),to:p(260.4,103.6),left:.5}],
+  shifts:[{from:p(573.5,443.3),to:p(561.7,443.1),left:-0.6},{from:p(269.5,80.3),to:p(260.4,103.6),left:0.5}],
   actors:[
     {id:'cameron-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CAMERON_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
@@ -189,7 +189,7 @@ export const BUCKIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(281.7,47.5),delay:0}],
       endAt:p(260.4,103.6),
       selfCancel:false,
-      quiet:[{x:260,z:104,radius:36}],
+      quiet:[{x:260,z:104,radius:36},{x:282,z:48,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(269.5,80.3)},frame:{yaw:-15,pitch:28},state:'On Cameron Crescent.'},
         stopped:{pause:{kind:'stop',at:p(260.4,103.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

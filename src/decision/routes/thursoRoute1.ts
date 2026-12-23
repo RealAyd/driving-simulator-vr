@@ -193,7 +193,7 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(451.0,-577.1),delay:0}],
       endAt:p(503.1,-551.6),
       selfCancel:false,
-      quiet:[{x:503,z:-552,radius:36}],
+      quiet:[{x:503,z:-552,radius:36},{x:452,z:-576,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(480.4,-562.2)},frame:{yaw:-15,pitch:28},state:'On Smith Terrace.'},
         stopped:{pause:{kind:'stop',at:p(503.1,-551.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

@@ -70,7 +70,7 @@ export const STRANRAER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(63.6,-347.7),delay:0}],
       endAt:p(117.9,-373.1),
       selfCancel:false,
-      quiet:[{x:118,z:-373,radius:36}],
+      quiet:[{x:118,z:-373,radius:36},{x:64,z:-348,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(95.4,-362.3)},frame:{yaw:-15,pitch:28},state:'On Cairnryan Road.'},
         stopped:{pause:{kind:'stop',at:p(117.9,-373.1)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

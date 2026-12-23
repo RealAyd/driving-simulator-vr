@@ -1858,5 +1858,16 @@
    "infirmary-mini",
    "westway-crossing"
   ]
+ },
+ "buckie-1": {
+  "share": 0.78,
+  "known": 5,
+  "challenges": [
+   "cathcart-lights",
+   "cameron-right",
+   "steinbeck-right",
+   "fairway-roundabout",
+   "high-street-lights"
+  ]
  }
 }

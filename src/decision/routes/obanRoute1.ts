@@ -47,7 +47,7 @@ export const OBAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Oban: Soroba Road and Glenshellach Road: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:54.4,z:69.7,headingDeg:231},
   through:pts([[-58.9,156.7],[-58,83.3],[89.3,-17.5],[234.7,22.6],[267.3,53.7],[330.9,279.8],[364.1,479.1],[240,415.2],[79.7,469.8],[-103.9,505],[5,226],[169.7,54.7],[92.1,37.6]]),
-  shifts:[{from:p(-96.4,111.3),to:p(-87.8,103.0),left:0.35},{from:p(-50.4,617.6),to:p(-59.3,614.2),left:-0.6},{from:p(-14.5,127.6),to:p(-35.2,141.6),left:.5}],
+  shifts:[{from:p(-96.4,111.3),to:p(-87.8,103.0),left:0.35},{from:p(-50.4,617.6),to:p(-59.3,614.2),left:-0.6},{from:p(-14.5,127.6),to:p(-35.2,141.6),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'argyll-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ARGYLL_ROUNDABOUT_CAR)},
@@ -67,7 +67,7 @@ export const OBAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(16.7,102.5),delay:0}],
       endAt:p(-35.2,141.6),
       selfCancel:false,
-      quiet:[{x:-35,z:142,radius:36}],
+      quiet:[{x:-35,z:142,radius:36},{x:16,z:103,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-14.5,127.6)},frame:{yaw:-15,pitch:28},state:'On Albany Street.'},
         stopped:{pause:{kind:'stop',at:p(-35.2,141.6)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
@@ -422,7 +422,8 @@ export const OBAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-133.3,387.5),
       starts:[{actor:'glenshellach-pedestrian',at:p(-133.3,387.5),delay:0}],
       endAt:p(-107.3,307.7),
-      quiet:[{x:-136,z:331,radius:26}],
+      quietUntil:p(150.9,79.0),
+      quiet:[{x:-136,z:331,radius:26},{x:135,z:100,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-136.5,375.9)},when:{actor:'glenshellach-pedestrian',at:p(-137.1,330.1)},frame:{yaw:0,pitch:28},
           state:'On Glenshellach Road.'},

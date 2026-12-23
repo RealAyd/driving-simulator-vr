@@ -3,10 +3,10 @@ import type {Fault} from '../assess';
 import type {DecisionRoute} from '../route';
 import {withTurnButtons} from '../turnButtons';
 import {withBeforeAfter,type BeforeMerge} from '../beforeAfter';
-import {BHRIANAN_RIGHT_CAR,CYCLIST,HORGH_PEDESTRIAN,MAIN_RIGHT_CAR,SQUARE_LEFT_CAR,SQUARE_PEDESTRIAN,WEST_PEDESTRIAN} from './barraRoute1Paths';
+import {BHRIANAN_RIGHT_CAR,CYCLIST,HORGH_PEDESTRIAN,HOUSING_PEDESTRIAN,MAIN_RIGHT_CAR,SQUARE_LEFT_CAR,WEST_PEDESTRIAN} from './barraRoute1Paths';
 
 /**
- * Castlebay, The Square and Rathad na Horgh: eight challenges on a loop from the test centre in Castlebay: pulling up and moving off, a pedestrian stepping out, right on to the A888, another pedestrian, right into Main Street across oncoming traffic, left on to The Square, and a pedestrian on The Square. Chosen from the map and the published evidence (content/packs/barra/ROUTES.md). Scene barra-route-1
+ * Castlebay, The Square and Rathad na Horgh: eight challenges on a loop from the test centre in Castlebay: pulling up and moving off, two pedestrians stepping out, right on to the A888, another pedestrian, right into Main Street across oncoming traffic, and left on to The Square. Chosen from the map and the published evidence (content/packs/barra/ROUTES.md). Scene barra-route-1
  * (OpenStreetMap). A practice route, not a confirmed test route.
  */
 const pts=(a:readonly (readonly number[])[]):Vec2[]=>a.map(([x,z])=>({x:x!,z:z!}));
@@ -28,11 +28,11 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'bhrianan-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-468.3,-200.8)},when:{actor:'bhrianan-right-car',at:p(-436.8,-194.8)},frame:{yaw:-60,pitch:40,shift:-4},
+  'bhrianan-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-468.3,-200.8)},when:{actor:'bhrianan-right-car',at:p(-437.0,-194.8)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Rathad Naomh Bhrianan, at the edge of the A888.'}},
-  'main-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(433.3,-49.3)},when:{actor:'main-right-car',at:p(493.3,-38.2)},frame:{yaw:-10,pitch:40,shift:-4},
+  'main-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(456.7,-46.6)},when:{actor:'main-right-car',at:p(494.9,-37.5)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Main Street.'}},
-  'square-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(294.2,-65.8)},when:{actor:'square-left-car',at:p(322.3,-58.9)},frame:{yaw:-60,pitch:40,shift:-4},
+  'square-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(293.0,-66.7)},when:{actor:'square-left-car',at:p(321.2,-59.6)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Main Street, at the edge of The Square.'}}
 };
 
@@ -41,17 +41,17 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   title:'Barra: Castlebay and Rathad na Horgh',
   scene:'barra-route-1',
   briefing:'Barra: Castlebay and Rathad na Horgh: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
-  start:{x:251.7,z:-100.8,headingDeg:302},
-  through:pts([[119.5,-138.5],[-140.2,-14.9],[-335.8,91.9],[-433.2,-102.7],[-400,-185.2],[-153.7,-128.5],[119.5,-138.5],[400,-54],[400,89.9],[279.5,-85.4],[119.5,-138.5],[-140.2,-14.9]]),
-  shifts:[{from:p(434.4,67.9),to:p(424.0,80.0),left:0.5},{from:p(368.8,54.4),to:p(367.5,38.5),left:0.5},{from:p(164.4,-137.8),to:p(139.6,-139.2),left:0.5}],
+  start:{x:237.1,z:-108,headingDeg:292},
+  through:pts([[119.5,-138.5],[-140.2,-14.9],[-335.8,91.9],[-433.2,-102.7],[-400,-185.2],[-153.7,-128.5],[119.5,-138.5],[400,-54],[400,89.9],[269.3,-91.8]]),
+  shifts:[{from:p(148.3,-139.8),to:p(123.5,-136.8),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'horgh-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HORGH_PEDESTRIAN)},
+    {id:'housing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(HOUSING_PEDESTRIAN)},
     {id:'bhrianan-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BHRIANAN_RIGHT_CAR)},
-    {id:'west-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(WEST_PEDESTRIAN)},
+    {id:'west-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(WEST_PEDESTRIAN)},
     {id:'main-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(MAIN_RIGHT_CAR)},
-    {id:'square-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SQUARE_LEFT_CAR)},
-    {id:'square-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(SQUARE_PEDESTRIAN)}
+    {id:'square-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SQUARE_LEFT_CAR)}
   ],
   challenges:[
     {
@@ -60,14 +60,14 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pulling up on the left',
       where:'The Square, on the straight',
       instruction:'Pull up on the left at a convenient place, please.',
-      instructAt:p(201.5,-123.0),
-      starts:[{actor:'cyclist',at:p(201.5,-123.0),delay:0}],
-      endAt:p(139.6,-139.2),
+      instructAt:p(186.5,-129.5),
+      starts:[{actor:'cyclist',at:p(186.5,-129.5),delay:0}],
+      endAt:p(123.5,-136.8),
       selfCancel:false,
-      quiet:[{x:140,z:-139,radius:36}],
+      quiet:[{x:124,z:-137,radius:36}],
       place:{
-        approach:{pause:{kind:'moving',at:p(164.4,-137.8)},frame:{yaw:-15,pitch:28},state:'On The Square.'},
-        stopped:{pause:{kind:'stop',at:p(139.6,-139.2)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
+        approach:{pause:{kind:'moving',at:p(148.3,-139.8)},frame:{yaw:-15,pitch:28},state:'On The Square.'},
+        stopped:{pause:{kind:'stop',at:p(123.5,-136.8)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
       },
       stages:[
         {
@@ -116,15 +116,15 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Moving off',
       where:'The Square, from the kerb',
       instruction:'Move off when you\'re ready, please.',
-      instructAt:p(139.6,-139.2),
-      starts:[{actor:'cyclist',at:p(201.5,-123.0),delay:0}],
-      endAt:p(105.0,-134.5),
-      quietUntil:p(65.5,-127.9),
-      quiet:[{x:140,z:-139,radius:42}],
+      instructAt:p(123.5,-136.8),
+      starts:[{actor:'cyclist',at:p(186.5,-129.5),delay:0}],
+      endAt:p(88.8,-132.0),
+      quietUntil:p(49.6,-124.4),
+      quiet:[{x:124,z:-137,radius:42}],
       place:{
-        check:{pause:{kind:'stop',at:p(139.6,-139.2)},when:{actor:'cyclist',at:p(160.2,-140.0)},frame:{yaw:-155,pitch:26},
+        check:{pause:{kind:'stop',at:p(123.5,-136.8)},when:{actor:'cyclist',at:p(144.0,-141.0)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
-        clear:{pause:{kind:'stop',at:p(139.6,-139.2)},when:{actor:'cyclist',at:p(105.3,-134.5)},frame:{yaw:-170,pitch:26},
+        clear:{pause:{kind:'stop',at:p(123.5,-136.8)},when:{actor:'cyclist',at:p(89.0,-132.0)},frame:{yaw:-170,pitch:26},
           state:'Still at the kerb.'}
       },
       stages:[
@@ -167,14 +167,62 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Rathad na Horgh, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-139.3,-24.3),
-      starts:[{actor:'horgh-pedestrian',at:p(-139.3,-24.3),delay:0}],
-      endAt:p(-135.5,70.7),
-      quiet:[{x:-126,z:35,radius:26}],
+      instructAt:p(-135.9,-6.7),
+      starts:[{actor:'horgh-pedestrian',at:p(-135.9,-6.7),delay:0}],
+      endAt:p(-146.0,85.6),
+      quiet:[{x:-130,z:53,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-137.9,-12.7)},when:{actor:'horgh-pedestrian',at:p(-124.3,35.4)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-131.4,4.4)},when:{actor:'horgh-pedestrian',at:p(-128.3,53.3)},frame:{yaw:0,pitch:28},
           state:'On Rathad na Horgh.'},
-        held:{pause:{kind:'stop',at:p(-126.4,19.2)},when:{actor:'horgh-pedestrian',at:p(-131.1,33.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-126.4,37.3)},when:{actor:'horgh-pedestrian',at:p(-135.1,51.5)},frame:{yaw:0,pitch:26},
+          state:'Stopped short of where the pedestrian crossed.'}
+      },
+      stages:[
+        {
+          id:'approach',safe:'wait',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
+          neutral:['mirror-left'],
+          rules:[
+            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
+              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
+            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
+              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
+            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
+              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
+          ],
+          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
+          next:{wait:'held',go:'held'},
+          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
+        },
+        {
+          id:'held',safe:'go',go:'go',wait:'give-way',
+          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
+          neutral:['mirror-interior','mirror-left'],
+          rules:[
+            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
+              message:'The pedestrian was across: this was the time to go on.'}},
+            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
+          ],
+          accepted:[['go'],['mirror-interior','go']],
+          next:{go:'done'},
+          explain:'Go on: the pedestrian was across.'
+        }
+      ]
+    },
+    {
+      id:'housing-pedestrian',
+      title:'Pedestrian stepping out',
+      where:'Rathad Naomh Bhrianan, someone stepping out',
+      instruction:'Follow the road ahead, please.',
+      instructAt:p(-302.3,148.4),
+      starts:[{actor:'housing-pedestrian',at:p(-302.3,148.4),delay:0}],
+      endAt:p(-363.6,77.1),
+      quiet:[{x:-335,z:96,radius:26}],
+      place:{
+        approach:{pause:{kind:'moving',at:p(-308.8,138.3)},when:{actor:'housing-pedestrian',at:p(-336.7,96.7)},frame:{yaw:0,pitch:28},
+          state:'On Rathad Naomh Bhrianan.'},
+        held:{pause:{kind:'stop',at:p(-327.1,109.7)},when:{actor:'housing-pedestrian',at:p(-330.7,93.3)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -216,14 +264,14 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Rathad Naomh Bhrianan, right on to the A888',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-437.9,-110.4),
-      starts:[{actor:'bhrianan-right-car',at:p(-437.9,-110.4),delay:0}],
-      endAt:p(-416.5,-191.2),
+      instructAt:p(-437.3,-108.8),
+      starts:[{actor:'bhrianan-right-car',at:p(-437.3,-108.8),delay:0}],
+      endAt:p(-417.2,-191.4),
       quiet:[{x:-468,z:-201,radius:18},{x:-437,z:-195,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(-466.8,-183.4)},frame:{yaw:0,pitch:22},state:'On Rathad Naomh Bhrianan, the A888 ahead.'},
-        line:{pause:{kind:'stop',at:p(-468.3,-200.8)},when:{actor:'bhrianan-right-car',at:p(-436.8,-194.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-468.3,-200.8)},when:{actor:'bhrianan-right-car',at:p(-481.7,-224.0)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(-468.3,-200.8)},when:{actor:'bhrianan-right-car',at:p(-437.0,-194.8)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-468.3,-200.8)},when:{actor:'bhrianan-right-car',at:p(-481.8,-224.1)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -279,14 +327,14 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'The Square, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(-152.6,-130.1),
-      starts:[{actor:'west-pedestrian',at:p(-152.6,-130.1),delay:0}],
-      endAt:p(-55.0,-114.4),
+      instructAt:p(-153.3,-130.3),
+      starts:[{actor:'west-pedestrian',at:p(-153.3,-130.3),delay:0}],
+      endAt:p(-55.7,-114.4),
       quiet:[{x:-92,z:-119,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-140.9,-127.7)},when:{actor:'west-pedestrian',at:p(-91.4,-120.5)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(-141.6,-127.9)},when:{actor:'west-pedestrian',at:p(-92.1,-120.6)},frame:{yaw:0,pitch:28},
           state:'On The Square.'},
-        held:{pause:{kind:'stop',at:p(-107.4,-121.6)},when:{actor:'west-pedestrian',at:p(-92.6,-113.6)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(-108.1,-121.8)},when:{actor:'west-pedestrian',at:p(-93.3,-113.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -328,15 +376,15 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'The Square, right into Main Street',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(354.9,-55.9),
-      starts:[{actor:'main-right-car',at:p(354.9,-55.9),delay:0}],
-      endAt:p(457.5,-14.5),
-      quiet:[{x:433,z:-49,radius:14},{x:493,z:-38,radius:22},{x:355,z:-56,radius:16}],
+      instructAt:p(354.2,-55.9),
+      starts:[{actor:'main-right-car',at:p(354.2,-55.9),delay:0}],
+      endAt:p(459.6,-17.3),
+      quiet:[{x:457,z:-47,radius:14},{x:495,z:-38,radius:22},{x:354,z:-56,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(409.7,-53.4)},frame:{yaw:0,pitch:20},state:'On The Square.'},
-        centre:{pause:{kind:'stop',at:p(433.3,-49.3)},when:{actor:'main-right-car',at:p(493.3,-38.2)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(432.9,-49.5)},frame:{yaw:0,pitch:20},state:'On The Square.'},
+        centre:{pause:{kind:'stop',at:p(456.7,-46.6)},when:{actor:'main-right-car',at:p(494.9,-37.5)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Main Street.'},
-        clear:{pause:{kind:'stop',at:p(433.3,-49.3)},when:{actor:'main-right-car',at:p(412.2,-49.3)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(456.7,-46.6)},when:{actor:'main-right-car',at:p(435.4,-45.7)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -390,14 +438,14 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Main Street, left on to The Square',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(337.0,-4.7),
-      starts:[{actor:'square-left-car',at:p(337.0,-4.7),delay:0}],
-      endAt:p(253.3,-99.7),
-      quiet:[{x:294,z:-66,radius:18},{x:322,z:-59,radius:14}],
+      instructAt:p(338.9,-2.5),
+      starts:[{actor:'square-left-car',at:p(338.9,-2.5),delay:0}],
+      endAt:p(256.2,-97.9),
+      quiet:[{x:293,z:-67,radius:18},{x:321,z:-60,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(290.0,-48.6)},frame:{yaw:0,pitch:22},state:'On Main Street, The Square ahead.'},
-        line:{pause:{kind:'stop',at:p(294.2,-65.8)},when:{actor:'square-left-car',at:p(322.3,-58.9)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(294.2,-65.8)},when:{actor:'square-left-car',at:p(272.8,-87.5)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(288.5,-49.6)},frame:{yaw:0,pitch:22},state:'On Main Street, The Square ahead.'},
+        line:{pause:{kind:'stop',at:p(293.0,-66.7)},when:{actor:'square-left-car',at:p(321.2,-59.6)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(293.0,-66.7)},when:{actor:'square-left-car',at:p(271.7,-88.2)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -445,54 +493,6 @@ export const BARRA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
           accepted:[['look-right','look-left','go'],['look-left','look-right','go'],['look-right','look-left','look-right','go']],
           next:{go:'done'},
           explain:'Look right and left again, then go: the blue car had gone by.'
-        }
-      ]
-    },
-    {
-      id:'square-pedestrian',
-      title:'Pedestrian stepping out',
-      where:'The Square, someone stepping out',
-      instruction:'Follow the road ahead, please.',
-      instructAt:p(113.8,-135.8),
-      starts:[{actor:'square-pedestrian',at:p(113.8,-135.8),delay:0}],
-      endAt:p(19.5,-112.3),
-      quiet:[{x:53,z:-125,radius:26}],
-      place:{
-        approach:{pause:{kind:'moving',at:p(101.9,-134.0)},when:{actor:'square-pedestrian',at:p(53.1,-123.4)},frame:{yaw:0,pitch:28},
-          state:'On The Square.'},
-        held:{pause:{kind:'stop',at:p(68.4,-128.5)},when:{actor:'square-pedestrian',at:p(51.6,-130.2)},frame:{yaw:0,pitch:26},
-          state:'Stopped short of where the pedestrian crossed.'}
-      },
-      stages:[
-        {
-          id:'approach',safe:'wait',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','flash-lights','give-way','go'],
-          neutral:['mirror-left'],
-          rules:[
-            {kind:'before',id:'mirror-before-waiting',action:'give-way',needs:['mirror-interior'],fault:{level:'minor',heading:'Use of mirrors - change speed',title:'Slowed before the mirror',
-              message:'Check the interior mirror before you slow down: you need to know how close the traffic behind is.'}},
-            {kind:'unsafe',id:'drove-at-pedestrian',action:'go',fault:{level:'dangerous',heading:'Awareness and planning',title:'Drove on at someone stepping out',
-              message:'The pedestrian had stepped off the kerb into the road ahead. Slow down and stop for them. The examiner had to stop the car.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN},
-            {kind:'distractor',id:'flash',action:'flash-lights',fault:{level:'serious',heading:'Response to signals - other road users',title:'Flashed headlights at the pedestrian',
-              message:'Flashing your headlights means only "I am here": the pedestrian could take it as a signal to cross, or to stop in the road.'}}
-          ],
-          accepted:[['mirror-interior','give-way'],['mirror-interior','mirror-left','give-way']],
-          next:{wait:'held',go:'held'},
-          explain:'Interior mirror, then slow down and stop: someone was stepping off the kerb ahead.'
-        },
-        {
-          id:'held',safe:'go',go:'go',wait:'give-way',
-          buttons:['mirror-interior','mirror-left','horn','give-way','go'],
-          neutral:['mirror-interior','mirror-left'],
-          rules:[
-            {kind:'hesitation',id:'hesitation',fault:{level:'minor',heading:'Progress - undue hesitation',title:'Waited with the way clear',
-              message:'The pedestrian was across: this was the time to go on.'}},
-            {kind:'distractor',id:'horn',action:'horn',fault:PED_HORN}
-          ],
-          accepted:[['go'],['mirror-interior','go']],
-          next:{go:'done'},
-          explain:'Go on: the pedestrian was across.'
         }
       ]
     }

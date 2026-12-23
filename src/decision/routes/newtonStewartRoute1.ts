@@ -258,7 +258,7 @@ export const NEWTON_STEWART_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
       starts:[{actor:'cyclist',at:p(-561.3,-111.9),delay:0}],
       endAt:p(-525.6,-59.9),
       selfCancel:false,
-      quiet:[{x:-526,z:-60,radius:36}],
+      quiet:[{x:-526,z:-60,radius:36},{x:-561,z:-111,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-539.9,-80.5)},frame:{yaw:-15,pitch:28},state:'On St Couan\'s Road.'},
         stopped:{pause:{kind:'stop',at:p(-525.6,-59.9)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}

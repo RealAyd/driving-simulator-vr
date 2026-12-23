@@ -444,7 +444,7 @@ export const STORNOWAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'cyclist',at:p(-407.5,258.6),delay:0}],
       endAt:p(-407.8,323.5),
       selfCancel:false,
-      quiet:[{x:-408,z:324,radius:36}],
+      quiet:[{x:-408,z:324,radius:36},{x:-408,z:260,radius:48}],
       place:{
         approach:{pause:{kind:'moving',at:p(-409.0,298.6)},frame:{yaw:-15,pitch:28},state:'On Sràid Chrombail.'},
         stopped:{pause:{kind:'stop',at:p(-407.8,323.5)},frame:{yaw:20,pitch:30},state:'Stopped at the kerb.'}
