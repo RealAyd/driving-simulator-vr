@@ -4,5 +4,5 @@ const [id,cid]=process.argv.slice(2),E=await engine();
 const {DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');const {drive,loadScene}=await E.L('/tests/unit/decisionDrive.ts');const {withPassedTraffic}=await E.L('/src/decision/passing.ts');
 const a=DECISION_ROUTES.find(r=>r.id===id),{place,keepClear}=await loadScene(a),route=withPassedTraffic(a,()=>1,E.decisionPath(place,a,keepClear));
 const r=await drive({},route.challenges.findIndex(c=>c.id===cid),0,undefined,route);
-console.log(cid,'result',!!r.result,'pauses',r.pauses.map(p=>p.at.stage.id).join(','),'held by',r.heldBy,'car',r.car.position.x.toFixed(1),r.car.position.z.toFixed(1),'fixed',r.fixedHits.join(';'),'off',r.offAt.slice(0,2).join(';'),'final',JSON.stringify(r.final));
+console.log('closest',r.closest.toFixed(2),r.closestWho);console.log(cid,'result',!!r.result,'pauses',r.pauses.map(p=>p.at.stage.id).join(','),'held by',r.heldBy,'car',r.car.position.x.toFixed(1),r.car.position.z.toFixed(1),'fixed',r.fixedHits.join(';'),'off',r.offAt.slice(0,2).join(';'),'final',JSON.stringify(r.final));
 await E.vite.close();process.exit(0);

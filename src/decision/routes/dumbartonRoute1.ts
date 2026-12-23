@@ -28,15 +28,15 @@ void HORN;void WRONG_LEFT;void WRONG_RIGHT;void NOT_TURNING;void PED_HORN;
 
 /** One decision before and one after at each challenge (the owner's rule, beforeAfter.ts). */
 const BEFORE:Record<string,BeforeMerge>={
-  'croft-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-172.1,-481.9)},when:{actor:'croft-right-car',at:p(-175.5,-543.0)},frame:{yaw:-10,pitch:40,shift:-4},
+  'croft-right':{first:'approach',second:'centre',place:{pause:{kind:'stop',at:p(-172.0,-481.6)},when:{actor:'croft-right-car',at:p(-175.6,-542.7)},frame:{yaw:-10,pitch:40,shift:-4},
     state:'Waiting to turn right into Croft Street.'}},
-  'campbell-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-159.8,-631.8)},when:{actor:'campbell-emerge-car',at:p(-158.2,-659.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'campbell-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-159.8,-631.8)},when:{actor:'campbell-emerge-car',at:p(-158.3,-659.2)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Campbell Street, at the edge of Main Street.'}},
-  'main-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-116.6,-810.3)},when:{actor:'main-emerge-car',at:p(-99.2,-782.4)},frame:{yaw:-60,pitch:40,shift:-4},
+  'main-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-116.6,-810.3)},when:{actor:'main-emerge-car',at:p(-99.2,-782.3)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the end of Main Street, at the edge of the A813.'}},
   'stirling-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(137.3,-248.2)},lights:'red',when:{actor:'stirling-crossing-pedestrian',at:p(139.7,-202.7)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
     state:'On Stirling Road, the crossing just ahead.'}},
-  'stirling-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(213.2,297.7)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.0)},frame:{yaw:-60,pitch:40,shift:-4},
+  'stirling-roundabout':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(201.9,320.1)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the roundabout.'}}
 };
 
@@ -47,7 +47,7 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   briefing:'Dumbarton: Stirling Road and Main Street: scenarios\n\nThe car drives itself. At each scenario the scene stops: choose your observations and actions, in order, then confirm. Faults are marked as you go; the result and coaching come at the end.\n\nPractice route built from OpenStreetMap data; not a confirmed test route. The app\'s assessment, not a DVSA result.',
   start:{x:12.4,z:679.3,headingDeg:330},
   through:pts([[-26,585],[12,257],[155,335],[185,189],[34,-40],[-144,-339],[-107,-524],[-40,-590],[-106,-637],[-170,-475],[-184,-347],[-170,-613],[20,-686],[126,-316],[154,102],[155,335],[12,257],[22,685]]),
-  shifts:[{from:p(99.1,290.4),to:p(104.2,314.9),left:0.5}],
+  shifts:[{from:p(-42.5,-536.2),to:p(-38.8,-539.7),left:-0.4},{from:p(99.1,290.4),to:p(104.2,314.9),left:0.5}],
   actors:[
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'main-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAIN_PEDESTRIAN)},
@@ -171,14 +171,14 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Pedestrian stepping out',
       where:'Main Street, someone stepping out',
       instruction:'Follow the road ahead, please.',
-      instructAt:p(83.6,34.2),
-      starts:[{actor:'main-pedestrian',at:p(83.6,34.2),delay:0}],
-      endAt:p(28.0,-47.6),
+      instructAt:p(83.8,34.5),
+      starts:[{actor:'main-pedestrian',at:p(83.8,34.5),delay:0}],
+      endAt:p(28.2,-47.4),
       quiet:[{x:49,z:-17,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(77.2,24.1)},when:{actor:'main-pedestrian',at:p(47.2,-15.9)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(77.4,24.3)},when:{actor:'main-pedestrian',at:p(47.4,-15.7)},frame:{yaw:0,pitch:28},
           state:'On Main Street.'},
-        held:{pause:{kind:'stop',at:p(58.1,-4.0)},when:{actor:'main-pedestrian',at:p(52.9,-19.9)},frame:{yaw:0,pitch:26},
+        held:{pause:{kind:'stop',at:p(58.3,-3.8)},when:{actor:'main-pedestrian',at:p(53.1,-19.7)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}
       },
       stages:[
@@ -220,15 +220,15 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Right turn across oncoming traffic',
       where:'Main Street, right into Croft Street',
       instruction:'Take the next road on the right, please.',
-      instructAt:p(-160.5,-423.6),
-      starts:[{actor:'croft-right-car',at:p(-160.5,-423.6),delay:0}],
-      endAt:p(-146.6,-518.2),
-      quiet:[{x:-172,z:-482,radius:14},{x:-176,z:-543,radius:22},{x:-160,z:-424,radius:16}],
+      instructAt:p(-160.5,-423.3),
+      starts:[{actor:'croft-right-car',at:p(-160.5,-423.3),delay:0}],
+      endAt:p(-146.9,-518.1),
+      quiet:[{x:-172,z:-482,radius:14},{x:-176,z:-543,radius:22},{x:-160,z:-423,radius:16}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-166.5,-458.6)},frame:{yaw:0,pitch:20},state:'On Main Street.'},
-        centre:{pause:{kind:'stop',at:p(-172.1,-481.9)},when:{actor:'croft-right-car',at:p(-175.5,-543.0)},frame:{yaw:0,pitch:32},
+        approach:{pause:{kind:'moving',at:p(-166.4,-458.3)},frame:{yaw:0,pitch:20},state:'On Main Street.'},
+        centre:{pause:{kind:'stop',at:p(-172.0,-481.6)},when:{actor:'croft-right-car',at:p(-175.6,-542.7)},frame:{yaw:0,pitch:32},
           state:'Waiting to turn right into Croft Street.'},
-        clear:{pause:{kind:'stop',at:p(-172.1,-481.9)},when:{actor:'croft-right-car',at:p(-165.0,-461.7)},frame:{yaw:40,pitch:32},
+        clear:{pause:{kind:'stop',at:p(-172.0,-481.6)},when:{actor:'croft-right-car',at:p(-164.9,-461.5)},frame:{yaw:40,pitch:32},
           state:'Still waiting to turn right.'}
       },
       stages:[
@@ -282,14 +282,14 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, left turn',
       where:'The end of Campbell Street, left on to Main Street',
       instruction:'At the end of the road, turn left, please.',
-      instructAt:p(-81.8,-638.4),
-      starts:[{actor:'campbell-emerge-car',at:p(-81.8,-638.4),delay:0}],
-      endAt:p(-171.8,-582.2),
+      instructAt:p(-81.5,-638.5),
+      starts:[{actor:'campbell-emerge-car',at:p(-81.5,-638.5),delay:0}],
+      endAt:p(-171.8,-582.5),
       quiet:[{x:-160,z:-632,radius:18},{x:-158,z:-659,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-142.0,-630.1)},frame:{yaw:0,pitch:22},state:'On Campbell Street, Main Street ahead.'},
-        line:{pause:{kind:'stop',at:p(-159.8,-631.8)},when:{actor:'campbell-emerge-car',at:p(-158.2,-659.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(-159.8,-631.8)},when:{actor:'campbell-emerge-car',at:p(-169.5,-603.6)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
+        approach:{pause:{kind:'moving',at:p(-141.9,-630.1)},frame:{yaw:0,pitch:22},state:'On Campbell Street, Main Street ahead.'},
+        line:{pause:{kind:'stop',at:p(-159.8,-631.8)},when:{actor:'campbell-emerge-car',at:p(-158.3,-659.2)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(-159.8,-631.8)},when:{actor:'campbell-emerge-car',at:p(-169.5,-603.4)},frame:{yaw:10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
         {
@@ -346,13 +346,13 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Emerging, right turn',
       where:'The end of Main Street, right on to the A813',
       instruction:'At the end of the road, turn right, please.',
-      instructAt:p(-135.7,-753.4),
-      starts:[{actor:'main-emerge-car',at:p(-135.7,-753.4),delay:0}],
-      endAt:p(-81.2,-761.9),
+      instructAt:p(-135.6,-753.2),
+      starts:[{actor:'main-emerge-car',at:p(-135.6,-753.2),delay:0}],
+      endAt:p(-81.4,-762.1),
       quiet:[{x:-117,z:-810,radius:18},{x:-99,z:-782,radius:14}],
       place:{
-        approach:{pause:{kind:'moving',at:p(-132.3,-802.8)},frame:{yaw:0,pitch:22},state:'On Main Street, the A813 ahead.'},
-        line:{pause:{kind:'stop',at:p(-116.6,-810.3)},when:{actor:'main-emerge-car',at:p(-99.2,-782.4)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
+        approach:{pause:{kind:'moving',at:p(-132.4,-802.8)},frame:{yaw:0,pitch:22},state:'On Main Street, the A813 ahead.'},
+        line:{pause:{kind:'stop',at:p(-116.6,-810.3)},when:{actor:'main-emerge-car',at:p(-99.2,-782.3)},frame:{yaw:-60,pitch:26},state:'At the give way line.'},
         clear:{pause:{kind:'stop',at:p(-116.6,-810.3)},when:{actor:'main-emerge-car',at:p(-114.3,-834.5)},frame:{yaw:-10,pitch:26},state:'Still at the give way line.'}
       },
       stages:[
@@ -474,14 +474,14 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, turn right (third exit)',
       where:'Stirling Road at the Strathleven Park roundabout, right on to Strathleven Park',
       instruction:'At the roundabout, take the third exit, please.',
-      instructAt:p(202.6,236.3),
-      starts:[{actor:'stirling-roundabout-car',at:p(202.6,236.3),delay:0}],
-      endAt:p(179.8,329.6),
+      instructAt:p(202.5,236.0),
+      starts:[{actor:'stirling-roundabout-car',at:p(202.5,236.0),delay:0}],
+      endAt:p(179.5,329.7),
       quiet:[{x:216,z:316,radius:17},{x:211,z:280,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(210.0,269.9)},frame:{yaw:0,pitch:22},state:'On Stirling Road, the roundabout ahead.'},
-        line:{pause:{kind:'stop',at:p(213.2,297.7)},when:{actor:'stirling-roundabout-car',at:p(202.0,320.0)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
-        clear:{pause:{kind:'stop',at:p(213.2,297.7)},when:{actor:'stirling-roundabout-car',at:p(234.5,312.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
+        line:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(201.9,320.1)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
+        clear:{pause:{kind:'stop',at:p(212.8,297.7)},when:{actor:'stirling-roundabout-car',at:p(234.4,312.0)},frame:{yaw:-10,pitch:28},state:'Still at the give way line.'}
       },
       stages:[
         {
