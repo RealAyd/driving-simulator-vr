@@ -303,7 +303,8 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-377.4,202.2),
       starts:[{actor:'a816-mini-car',at:p(-377.4,202.2),delay:0}],
       endAt:p(-485.0,149.7),
-      quiet:[{x:-479,z:191,radius:16},{x:-449,z:196,radius:14}],
+      quietUntil:p(-482.9,141.1),
+      quiet:[{x:-479,z:191,radius:16},{x:-449,z:196,radius:14},{x:-482,z:184,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(-439.4,196.2)},frame:{yaw:0,pitch:22},state:'On the A83, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-467.3,194.4)},when:{actor:'a816-mini-car',at:p(-482.8,158.9)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
@@ -474,7 +475,7 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
       instructAt:p(-26.7,-16.1),
       starts:[{actor:'oban-mini-car',at:p(-26.7,-16.1),delay:0}],
       endAt:p(117.1,-2.4),
-      quiet:[{x:77,z:10,radius:16},{x:50,z:-3,radius:14}],
+      quiet:[{x:77,z:10,radius:16},{x:50,z:-3,radius:14},{x:-42,z:-17,radius:42}],
       place:{
         approach:{pause:{kind:'moving',at:p(39.9,-4.7)},frame:{yaw:0,pitch:22},state:'On Oban Road, the mini-roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(66.6,3.2)},when:{actor:'oban-mini-car',at:p(71.6,31.3)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
