@@ -219,7 +219,7 @@ Each build session takes the next block of rows given to it and marks each row b
 | 211 | Fraserburgh | 0 | 0 | 496 | |
 | 212 | Enfield (Brancroft Way) | 0 | 0 | 474 | |
 | 213 | Lerwick | 0 | 0 | 432 | built: route 1 (`lerwick-1`), all checks pass, 23 December; 59% on named roads, 8 traces |
-| 214 | Hawick | 0 | 0 | 427 | quick pass, 23 December: open on gov.uk; evidence: 26 recorded traces and a published list of older routes; not built yet |
+| 214 | Hawick | 0 | 0 | 427 | built: route 1 (`hawick-1`), all checks pass, 23 December, no button, weak evidence: owner's decision; 93% on named roads, 46% on the roads most used by 26 traces |
 | 215 | Kelso | 0 | 0 | 381 | built: route 1 (`kelso-1`), all checks pass, 23 December; 55% on named roads, 16 traces |
 | 216 | Stornoway | 0 | 0 | 374 | built: route 1 (`stornoway-1`), all checks pass, 23 December; 56% on named roads, 5 traces |
 | 217 | Forfar | 0 | 0 | 356 | built: route 1 (`forfar-1`), all checks pass, 23 December; 73% on named roads, 50% on the roads most used by 26 traces |

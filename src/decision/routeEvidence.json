@@ -1950,5 +1950,16 @@
    "harbour-roundabout",
    "terrace-right"
   ]
+ },
+ "hawick-1": {
+  "share": 0.93,
+  "known": 5,
+  "challenges": [
+   "burns-right",
+   "burnfoot-crossing",
+   "north-bridge-roundabout",
+   "hamilton-left",
+   "queens-right"
+  ]
  }
 }
