@@ -123,7 +123,7 @@ export const MIDDLESBROUGH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
       instructAt:p(-174.8,-201.8),
       starts:[{actor:'telford-pedestrian',at:p(-174.8,-201.8),delay:0}],
       endAt:p(-218.8,-312.6),
-      quiet:[{x:-198,z:-278,radius:26}],
+      quiet:[{x:-198,z:-278,radius:26},{x:-209,z:-318,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-177.5,-221.3)},when:{actor:'telford-pedestrian',at:p(-200.9,-276.4)},frame:{yaw:0,pitch:28},
           state:'On Telford Road.'},

@@ -231,8 +231,8 @@ export const WARWICK_WEDGENOCK_HOUSE_ROUTE_1:DecisionRoute=withTurnButtons(withB
       instructAt:p(445.7,198),
       starts:[{actor:'cyclist',at:p(415.6,112.5),delay:0}],
       endAt:p(455.9,231.5),
-      quietUntil:p(464.3,270.5),
-      quiet:[{x:446,z:198,radius:42}],
+      quietUntil:p(603.7,603.6),
+      quiet:[{x:446,z:198,radius:42},{x:618,z:592,radius:20}],
       place:{
         check:{pause:{kind:'stop',at:p(445.7,198)},when:{actor:'cyclist',at:p(437.4,177.6)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
