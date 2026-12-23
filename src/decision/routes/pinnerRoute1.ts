@@ -411,8 +411,9 @@ export const PINNER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(-495.6,-645.8),
       starts:[{actor:'zebra-pedestrian',at:p(-495.6,-645.8),delay:0}],
       endAt:p(-467.9,-726.3),
-      quietUntil:p(-430.3,-713.0),
-      quiet:[{x:-487,z:-709,radius:18},{x:-480,z:-730,radius:22}],
+      // (And the two side roads on Tolcarne Drive further on.)
+      quietUntil:p(-135,-561.5),
+      quiet:[{x:-487,z:-709,radius:18},{x:-480,z:-730,radius:22},{x:-147,z:-571,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-491.8,-675.5)},frame:{yaw:0,pitch:24},state:'On Joel Street, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(-488.6,-701.3)},when:{actor:'zebra-pedestrian',at:p(-487.5,-709.1)},frame:{yaw:0,pitch:30},

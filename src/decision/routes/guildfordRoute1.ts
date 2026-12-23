@@ -142,7 +142,9 @@ export const GUILDFORD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       // The crossing, the junction, Woking Road south, where the car goes, and Woking Road north. (And Moorfield Road
       // on the way, narrowed by the cars parked at its kerb: a car coming the other way met the car there, each waiting
       // for the other.)
-      quiet:[{x:-30,z:-292,radius:28},{x:-72,z:-305,radius:22},{x:-242,z:-358,radius:12},{x:-262,z:-357,radius:18},{x:-276,z:-320,radius:14},{x:-279,z:-378,radius:16}],
+      // (And the Old Farm Road crossroads, the next challenge, cleared in good time.)
+      quietUntil:p(-69.1,-141.5),
+      quiet:[{x:66,z:-18,radius:16},{x:-30,z:-292,radius:28},{x:-72,z:-305,radius:22},{x:-242,z:-358,radius:12},{x:-262,z:-357,radius:18},{x:-276,z:-320,radius:14},{x:-279,z:-378,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-206.7,-347.3)},lights:'red',when:{actor:'crossing-pedestrian',at:p(-242.2,-355.5)},frame:{yaw:0,pitch:30},
           state:'On Moorfield Road, the Woking Road lights ahead. They are red.'},

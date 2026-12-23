@@ -77,7 +77,9 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       starts:[{actor:'seggielea-car',at:p(157.4,-183.2),delay:0}],
       endAt:p(238.3,-162.4),
       // The junction, Second Avenue ahead, where the grey car comes from, and the arm to the test centre.
-      quiet:[{x:229,z:-199,radius:14},{x:262,z:-206,radius:22},{x:233,z:-180,radius:14},{x:196,z:-191,radius:14}],
+      // (And the kink in Seggielea Road further on.)
+      quietUntil:p(259,-63),
+      quiet:[{x:254,z:-72,radius:14},{x:229,z:-199,radius:14},{x:262,z:-206,radius:22},{x:233,z:-180,radius:14},{x:196,z:-191,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(196.4,-191.9)},frame:{yaw:0,pitch:20},state:'On Helensburgh Drive at 20 mph.'},
         centre:{pause:{kind:'stop',at:p(221.6,-198.2)},when:{actor:'seggielea-car',at:p(261.6,-204.4)},frame:{yaw:0,pitch:32},
@@ -138,11 +140,11 @@ export const GLASGOW_ANNIESLAND_ROUTE_1:DecisionRoute=withTurnButtons(withBefore
       instruction:'At the end of the road, turn right, please.',
       instructAt:p(385.7,-60.2),
       // (Set going as the car comes along Jordanhill Drive, so it comes up Chamberlain Road as the car reaches the end.)
-      starts:[{actor:'chamberlain-car',at:p(385.7,-60.2),delay:0}],
+      starts:[{actor:'chamberlain-car',at:p(385.7,-60.2),delay:1.5}],
       endAt:p(432.7,-46.6),
       // The end of Jordanhill Drive, Chamberlain Road to the right, where the white car comes from, and to the left, where
       // it goes.
-      quiet:[{x:428,z:-68,radius:14},{x:438,z:-30,radius:22},{x:420,z:-105,radius:20}],
+      quiet:[{x:398,z:-63,radius:20},{x:428,z:-68,radius:14},{x:438,z:-30,radius:22},{x:420,z:-105,radius:20}],
       place:{
         approach:{pause:{kind:'moving',at:p(403.3,-64.1)},frame:{yaw:0,pitch:22},state:'On Jordanhill Drive, Chamberlain Road ahead.'},
         line:{pause:{kind:'stop',at:p(415,-66.9)},when:{actor:'chamberlain-car',at:p(429.8,-53.9)},frame:{yaw:-70,pitch:26},state:'At the give way line.'},

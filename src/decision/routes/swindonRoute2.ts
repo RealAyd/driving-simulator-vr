@@ -65,7 +65,11 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     [261,535],[206,662],[50,493],[111.3,470],[111.3,442]]),
   // Pulled in to the kerb on Mustang Way between Bashkir Close and Oldenburg Close (no side roads along this stretch,
   // and room for the cyclist to pass).
-  shifts:[{from:p(472.8,-307.2),to:p(442.6,-303.8),left:.5}],
+  shifts:[{from:p(472.8,-307.2),to:p(442.6,-303.8),left:.5},
+    // (Up Tower Road, clear of the car parked on the left, and wide of the kerb round the corner after it.)
+    {from:p(22,48.3),to:p(19.1,40),left:-.5},{from:p(14.9,32),to:p(11,28.5),left:-.5},
+    // (Left at the corner of Mustang Way, wide of its kerb, which the line clipped.)
+    {from:p(481.5,-436.5),to:p(484.6,-439.5),left:-.8}],
   actors:[
     {id:'peatmoor-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(PEATMOOR_CAR)},
     {id:'mini-car',name:'yellow car',colour:'#eab308',speed:6,path:pts(MINI_CAR)},
@@ -89,7 +93,9 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       starts:[{actor:'peatmoor-car',at:p(78.9,464.4),delay:0}],
       endAt:p(146.5,479.1),
       // The end of Fenn Close, Peatmoor Way to the right, where the white car comes from, and to the left, where it goes.
-      quiet:[{x:114,z:484,radius:14},{x:80,z:492,radius:28},{x:148,z:478,radius:24}],
+      // (And the Pepperbox mini-roundabout, the next challenge, cleared in good time.)
+      quietUntil:p(73.8,95.3),
+      quiet:[{x:27,z:93,radius:14},{x:114,z:484,radius:14},{x:80,z:492,radius:28},{x:148,z:478,radius:24}],
       place:{
         approach:{pause:{kind:'moving',at:p(112.2,459.6)},frame:{yaw:0,pitch:22},state:'Driving down Fenn Close from the test centre.'},
         line:{pause:{kind:'stop',at:p(113.1,478.4)},when:{actor:'peatmoor-car',at:p(83.6,492.1)},frame:{yaw:-70,pitch:26},state:'At the edge of Peatmoor Way.'},
@@ -473,7 +479,9 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       // (Set going as the car stops at the kerb, 80 m behind it.)
       starts:[{actor:'cyclist',at:p(447.3,-304.6),delay:0}],
       endAt:p(421.4,-290.3),
-      quiet:[{x:447,z:-305,radius:40},{x:482,z:-307,radius:30}],
+      // (And the two tight bends further on, where there is no room to meet a car.)
+      quietUntil:p(479,-468),
+      quiet:[{x:432,z:-426,radius:16},{x:482,z:-437,radius:16},{x:447,z:-305,radius:40},{x:482,z:-307,radius:30}],
       place:{
         check:{pause:{kind:'stop',at:p(447.3,-304.6)},when:{actor:'cyclist',at:p(463.8,-310.1)},frame:{yaw:-155,pitch:26},
           state:'Stopped at the kerb, handbrake on.'},
@@ -527,7 +535,9 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       endAt:p(-47.8,490.1),
       // The entry, the roundabout's east and south sides, where the black car comes round from Peatmoor Way, Peatmoor
       // Way's way in from the east, and Peatmoor Way west, where it goes.
-      quiet:[{x:-90,z:503,radius:12},{x:-78,z:501,radius:12},{x:-55,z:494,radius:18},{x:-110,z:489,radius:16}],
+      // (And the way back into the test centre.)
+      quietUntil:p(110,452),
+      quiet:[{x:112,z:458,radius:16},{x:-90,z:503,radius:12},{x:-78,z:501,radius:12},{x:-55,z:494,radius:18},{x:-110,z:489,radius:16}],
       place:{
         approach:{pause:{kind:'moving',at:p(-84.7,537.4)},frame:{yaw:0,pitch:22},state:'On Hillmead Drive, the Century Road roundabout ahead.'},
         line:{pause:{kind:'stop',at:p(-90.5,503.2)},when:{actor:'century-car',at:p(-59.8,496)},frame:{yaw:-60,pitch:28},state:'At the give way line.'},
