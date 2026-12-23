@@ -68,8 +68,8 @@ export const ROCHDALE_MANCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
       quiet:[{x:60,z:415,radius:24},{x:80,z:380,radius:14}],
       place:{
         approach:{pause:{kind:'moving',at:p(22.0,395.2)},lights:'red',frame:{yaw:0,pitch:24},state:'Approaching the Kingsway lights on Moss Bridge Road.'},
-        line:{pause:{kind:'stop',at:p(38.8,405.0)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
-        clear:{pause:{kind:'stop',at:p(38.8,405.0)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
+        line:{pause:{kind:'stop',at:p(36.2,403.5)},lights:'red',frame:{yaw:0,pitch:30},state:'Stopped at the stop line.'},
+        clear:{pause:{kind:'stop',at:p(36.2,403.5)},lights:'red',frame:{yaw:10,pitch:30},state:'At the stop line. The lights have turned green.'}
       },
       stages:[
         {

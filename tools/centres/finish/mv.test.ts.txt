@@ -1,0 +1,15 @@
+// @ts-nocheck
+import {it} from 'vitest';
+import {DECISION_ROUTES} from '../../src/decision/routes';
+import {decisionPath} from '../../src/decision/plan';
+import {loadScene} from './decisionDrive';
+it('mv',async()=>{for(const spec of process.env.MV.split(';')){const [id,d,pull,off]=spec.split(',');
+  const r=DECISION_ROUTES.find(q=>q.id===id),{place,keepClear}=await loadScene(r),path=decisionPath(place,r,keepClear);
+  const adv=(line,p,d)=>{let b=1e9,bs=0,side=0,s=0,c=[0];for(let i=1;i<line.length;i++){const a=line[i-1],q=line[i],L=Math.hypot(q.x-a.x,q.z-a.z)||1e-6,t=Math.max(0,Math.min(1,((p.x-a.x)*(q.x-a.x)+(p.z-a.z)*(q.z-a.z))/L/L)),x=a.x+(q.x-a.x)*t,z=a.z+(q.z-a.z)*t,e=Math.hypot(p.x-x,p.z-z);if(e<b){b=e;bs=s+t*L;side=((p.x-a.x)*(q.z-a.z)-(p.z-a.z)*(q.x-a.x))/L}s+=L;c.push(s)}
+    const at=bs+d;let i=1;while(i<c.length-1&&c[i]<at)i++;const a=line[i-1],q=line[i],L=c[i]-c[i-1]||1e-6,t=(at-c[i-1])/L,ux=(q.x-a.x)/L,uz=(q.z-a.z)/L;
+    return [+(a.x+ux*t*L+side*uz).toFixed(1),+(a.z+uz*t*L-side*ux).toFixed(1),+b.toFixed(2)]};
+  const pr=(n,p,line=path)=>console.log(id,n,`${p.x},${p.z} -> ${adv(line,p,+d)}`);
+  for(const cid of [pull,off]){const c=r.challenges.find(q=>q.id===cid);pr(cid+' instructAt',c.instructAt);pr(cid+' endAt',c.endAt);if(c.quietUntil)pr(cid+' quietUntil',c.quietUntil);c.quiet.forEach((q,i)=>pr(cid+' quiet'+i,q));
+    for(const [k,v] of Object.entries(c.place)){pr(cid+' '+k,v.pause.at);if(v.when){const a=r.actors.find(q=>q.id===v.when.actor);pr(cid+' '+k+' when '+a.id,v.when.at,a.path)}}}
+  (r.shifts??[]).forEach((q,i)=>{pr('shift'+i+' from',q.from);pr('shift'+i+' to',q.to)});
+}},200000);

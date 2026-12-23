@@ -1,0 +1,5 @@
+// @ts-nocheck
+import {it} from 'vitest';
+import fs from 'node:fs';
+import * as P from '../../src/audio/phrases';
+it('v',()=>{for(const [n,l,d] of [['instructor',P.allPhrases(),'public/voice/'],['examiner',P.examinerPhrases(),'public/voice/examiner/']]){const m=[...l].filter(t=>!fs.existsSync(d+P.phraseFile(t)+(/\.mp3$/.test(P.phraseFile(t))?'':'.mp3')));console.log('MISSING',n,m.length,'of',[...l].length,JSON.stringify(m).slice(0,1500))}});
