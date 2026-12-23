@@ -234,7 +234,7 @@ export const WINCHESTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
       instructAt:p(388.2,-148.7),
       starts:[{actor:'st-cross-zebra-pedestrian',at:p(388.2,-148.7),delay:0}],
       endAt:p(400.5,-248.0),
-      quiet:[{x:395,z:-224,radius:18}],
+      quiet:[{x:396,z:-229,radius:17}],
       place:{
         approach:{pause:{kind:'moving',at:p(389.4,-173.7)},frame:{yaw:0,pitch:24},state:'On St Cross Road, the crossing ahead.'},
         zebra:{pause:{kind:'stop',at:p(392.2,-215.5)},when:{actor:'st-cross-zebra-pedestrian',at:p(394.3,-223.8)},frame:{yaw:0,pitch:30},
