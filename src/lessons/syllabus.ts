@@ -36,7 +36,11 @@ export interface Lesson{
   summary:string;
   /** What the learner will be able to do. */
   objective:string;
-  /** The instructor's briefing, paragraphs (the first is spoken when the drive starts). */
+  /** What the instructor says as the drive starts (recorded: phrases.ts). Short: the learner is waiting to go. */
+  say:string;
+  /** What to do, in order, a few words each: shown before the drive. */
+  steps:readonly string[];
+  /** The full explanation, paragraphs (More). */
   briefing:string[];
   /** The Highway Code rules it rests on (for the report and further reading). */
   rules:string;
@@ -48,6 +52,8 @@ export interface Lesson{
   goal?:(j:JunctionChoice)=>boolean;
   /** Extra score for a route (crossings passed, for example). */
   routeScore?:(route:Route,location:Location)=>number;
+  /** A built scene (public/scenes/) with plenty of the lesson's junctions; without one, the lesson is at Goodmayes. */
+  scene?:string;
   /** What the lesson needs from the area, said when the area has none. */
   needs?:string;
   /** Manoeuvres asked for along the drive (manoeuvres.ts). */
@@ -65,6 +71,8 @@ export function crossingsOn(route:Route,location:Location):number{
 export const LESSONS:readonly Lesson[]=[
   {id:'moving-off-stopping',number:1,title:'Moving off and stopping',summary:'Prepare, observe, move off; pull up on the left safely.',
     objective:'Move off safely from the side of the road and pull up again close to the kerb in a safe, legal place.',
+    say:'Let\'s practise moving off and stopping. Look all round before you go, and stop close to the kerb.',
+    steps:['Check every mirror and both blind spots','Look right again, then move off','Signal if it helps someone','Stop close to the kerb, clear of junctions'],
     briefing:[
       'In this lesson we\'ll practise moving off and stopping. Before you move off: look all round (mirrors and both blind spots), then look right again just before you go, as things keep changing. Signal only if it would help someone. When I ask you to pull up, check your mirrors, signal left if it helps others, and stop close to the kerb.',
       'Moving off: prepare the car, then observe all round (every mirror and both blind spots), and move off only when it is safe, without making anyone change speed or direction.',
@@ -74,15 +82,19 @@ export const LESSONS:readonly Lesson[]=[
     coaching:['routine','stops'],length:1400,score:()=>1},
   {id:'left-turns',number:2,title:'Turning left into side roads',summary:'Mirrors, signal, position, speed, look (MSPSL) for left turns.',
     objective:'Turn left into side roads using the full routine, at a safe speed, keeping to the left.',
+    say:'Let\'s practise turning left. Mirrors first, then signal, then slow down.',
+    steps:['Interior mirror, then left mirror','Signal left','Keep left and slow to about 10 mph','Give way to people crossing or waiting to cross','Turn without swinging out'],
     briefing:[
       'This lesson is about turning left into side roads. For every turn use the routine: Mirrors, Signal, Position, Speed, Look. Check the interior mirror first, then the left mirror, then signal left in good time (never the signal before the mirrors), keep to the left, slow to about 10 miles an hour, and look into the new road before you turn.',
-      'Watch for cyclists and pedestrians on your left: give way to anyone crossing the road you are turning into. Do not swing out to the right before turning left, and do not cut the corner.',
+      'Watch for cyclists and pedestrians on your left: give way to anyone crossing, or waiting to cross, the road you are turning into. Do not swing out to the right before turning left, and do not cut the corner.',
       'Signal after checking your mirrors, early enough that others know what you will do, but not so early that they think you are turning into an earlier road.'
     ],
     rules:'Highway Code rules 159–161, 170, 182–183 (turning left).',
     coaching:['routine'],length:1600,score:s=>s.kind==='side'&&s.turn==='left'?4:0},
   {id:'right-turns',number:3,title:'Turning right into side roads',summary:'Position just left of the middle; give way to oncoming traffic.',
     objective:'Turn right into side roads from just left of the middle of the road, waiting for a safe gap in oncoming traffic.',
+    say:'Let\'s practise turning right. Mirrors, signal, then move to just left of the middle.',
+    steps:['Interior mirror, then right mirror','Signal right','Move to just left of the middle','Give way to oncoming traffic','Turn without cutting the corner'],
     briefing:[
       'Today we\'re turning right into side roads. Mirrors (the interior one first, then the right), then signal right, then position just left of the middle of the road so traffic can pass on your left. Slow down, and look for oncoming traffic.',
       'Oncoming traffic going straight ahead or turning left has priority: wait at the turning point, opposite the centre of the new road, until there is a safe gap. Do not cut the corner.',
@@ -92,6 +104,8 @@ export const LESSONS:readonly Lesson[]=[
     coaching:['routine','right-turn'],length:1600,score:s=>s.kind==='side'&&s.turn==='right'?4:0},
   {id:'emerging',number:4,title:'Emerging at T-junctions',summary:'Give way and stop lines; look right, left, right; judge a safe gap.',
     objective:'Emerge from side roads into a main road safely, turning left and right, after effective observation.',
+    say:'Let\'s practise coming out of side roads. Slow down early and wait for a safe gap.',
+    steps:['Mirrors, signal, slow down','Stop at a Stop line, every time','Look right, left, and right again','Go when nobody has to slow down for you'],
     briefing:[
       'This lesson is about emerging: coming out of a side road at a T-junction. Approach slowly, with the routine. At a Stop sign you must stop at the line; at give way lines, stop if you need to, and give way to traffic on the main road.',
       'Look right, left, and right again, and keep looking as you creep forward if your view is blocked by parked cars. Only go when there is a gap big enough that nobody on the main road has to slow down or swerve.',
@@ -101,6 +115,8 @@ export const LESSONS:readonly Lesson[]=[
     coaching:['routine','emerge'],length:1600,score:s=>s.kind==='end'?4:0},
   {id:'crossroads',number:5,title:'Crossroads and priority',summary:'Who goes first: turning right against oncoming traffic, offside to offside.',
     objective:'Deal with crossroads safely: priority when turning right, and turning right with an oncoming car also turning right.',
+    say:'Let\'s practise crossroads. Traffic can come from three directions, so slow down and look each way.',
+    steps:['Mirrors, signal, slow down','Look right, left and ahead','Turning right: let oncoming traffic go first','No lines or signs: nobody has priority'],
     briefing:[
       'Crossroads are where roads join from both sides. Take extra care: traffic may come from any of the other three directions.',
       'When you are turning right and an oncoming vehicle is going straight ahead or turning left, it has priority. Wait at your turning point until it has passed.',
@@ -110,8 +126,10 @@ export const LESSONS:readonly Lesson[]=[
     rules:'Highway Code rules 179–181 (turning right; both turning right).',
     coaching:['routine','right-turn','emerge'],length:1800,score:s=>s.crossroads?(s.turn==='right'?5:3):0,goal:j=>j.crossroads,
     needs:'crossroads'},
-  {id:'mini-roundabouts',number:6,title:'Mini-roundabouts',summary:'Give way to the right; signal for your exit; no signal straight ahead.',
+  {id:'mini-roundabouts',number:6,scene:'pembroke-dock-route-1',title:'Mini-roundabouts',summary:'Give way to the right; signal for your exit; no signal straight ahead.',
     objective:'Use mini-roundabouts safely: give way to traffic from the right, with the right signals and position for each exit.',
+    say:'Let\'s practise mini-roundabouts. Slow right down and give way to the right.',
+    steps:['Mirrors, then slow right down','Going left: signal left','Going ahead: no signal at first','Going right: signal right','Give way to the right','Go round the painted circle'],
     briefing:[
       'Mini-roundabouts work like roundabouts: give way to traffic from your right, and go round the painted circle clockwise. There is less room, so slow right down and be ready to stop. Watch for vehicles doing U-turns and for long vehicles that have to drive over the centre.',
       'Signals. Turning left (the first exit): signal left on the approach and keep it on. Going straight ahead: no signal on the approach; signal left after you pass the exit before the one you want. Turning right: signal right on the approach, then change to a left signal after you pass the exit before yours.',
@@ -119,8 +137,10 @@ export const LESSONS:readonly Lesson[]=[
     ],
     rules:'Highway Code rules 184–190 (roundabouts and mini-roundabouts).',
     coaching:['routine','roundabout','signals'],length:1800,score:s=>s.kind==='roundabout'?6:0,goal:j=>j.kind==='roundabout',needs:'mini-roundabouts'},
-  {id:'traffic-lights',number:7,title:'Traffic lights',summary:'Red, red and amber, green, amber; stop lines; green only if the way is clear.',
+  {id:'traffic-lights',number:7,scene:'uxbridge-london-route-1',title:'Traffic lights',summary:'Red, red and amber, green, amber; stop lines; green only if the way is clear.',
     objective:'Approach and go through traffic lights correctly, at the right speed, stopping at the line when you should.',
+    say:'Let\'s practise traffic lights. Arrive at a speed you can stop from.',
+    steps:['Mirrors, then ease off early','Red, or red and amber: stop at the line','Amber: stop if you safely can','Green: go only if the way is clear'],
     briefing:[
       'Traffic lights run red, red and amber, green, amber, red. Red and red-and-amber both mean stop. Green means you may go on if the way is clear. Amber means stop at the stop line, unless you are so close that stopping might cause a crash.',
       'Approach at a speed where you could stop if the lights change. Stop behind the white stop line. When you are waiting, keep watching the lights: a secondary light across the junction helps.',
@@ -128,17 +148,21 @@ export const LESSONS:readonly Lesson[]=[
     ],
     rules:'Highway Code rules 175–176 (traffic lights).',
     coaching:['routine','lights'],length:1800,score:s=>s.kind==='lights'?6:0,goal:j=>j.kind==='lights',routeScore:(r,l)=>crossingsOn(r,l),needs:'traffic lights'},
-  {id:'crossings',number:8,title:'Pedestrian crossings',summary:'Zebra and signal crossings: look for people, be ready to stop.',
+  {id:'crossings',number:8,scene:'bradford-thornbury-route-1',title:'Pedestrian crossings',summary:'Zebra and signal crossings: look for people, be ready to stop.',
     objective:'Approach pedestrian crossings at a safe speed, give way to people crossing, and never stop or overtake on the zig-zags.',
+    say:'Let\'s practise pedestrian crossings. Look well ahead and be ready to stop.',
+    steps:['Look early for zig-zags, beacons and lights','Mirrors, then slow down','Zebra: give way to people crossing or waiting to cross','Never stop on the zig-zags','Do not wave people across'],
     briefing:[
       'Look well ahead for crossings: the zig-zag lines, the flashing beacons of a zebra, or the lights of a signal crossing. Slow down and be ready to stop.',
-      'At a zebra, give way to anyone who has started to cross, and look for people waiting to cross. At a signal crossing, obey the lights. Never overtake, park or wait on the zig-zag lines.',
+      'At a zebra, give way to anyone crossing or waiting to cross. At a signal crossing, obey the lights. Never overtake, park or wait on the zig-zag lines.',
       'Do not wave people across: there may be traffic they cannot see.'
     ],
     rules:'Highway Code rules 191–199 (pedestrian crossings).',
     coaching:['routine','crossings'],length:1800,score:()=>0,routeScore:(r,l)=>crossingsOn(r,l)*4,needs:'pedestrian crossings'},
   {id:'signals',number:9,title:'Signals: when and when not to',summary:'Signal to help others; no signal straight ahead; cancel after the turn.',
     objective:'Signal clearly and in good time when it helps others, not when it does not, and cancel after use.',
+    say:'Let\'s practise signals. Mirrors come first, and going straight ahead needs no signal.',
+    steps:['Mirrors before every signal','Signal in good time, not too early','Straight ahead: no signal','Check it cancels after the turn'],
     briefing:[
       'Signals warn and inform other road users, including pedestrians, of what you intend to do. Check your mirrors first, then signal in good time.',
       'Do not signal when you are going straight ahead, even at junctions: it would suggest you are turning. Be careful not to signal too early when there is another road before the one you want.',
@@ -148,6 +172,8 @@ export const LESSONS:readonly Lesson[]=[
     coaching:['routine','signals'],length:1800,score:s=>s.turn==='ahead'?4:2},
   {id:'mixed',number:10,title:'Putting it together',summary:'All the junctions on one drive, with less help from the instructor.',
     objective:'Drive a route with every kind of junction the area has, using the routine without reminders.',
+    say:'This drive puts everything together. I\'ll help less this time.',
+    steps:['Mirrors, signal, position, speed, look','Give way where the road tells you to','Keep to the speed limit'],
     briefing:[
       'This drive puts everything together: side roads, emerging, crossroads, traffic lights and roundabouts where the area has them. I\'ll give directions as an examiner would, and remind you less. At the end I\'ll go through what went well.'
     ],
@@ -155,6 +181,8 @@ export const LESSONS:readonly Lesson[]=[
     coaching:['routine','right-turn','emerge','roundabout','lights','crossings','signals'],length:2400,score:s=>s.kind==='roundabout'||s.kind==='lights'?3:s.crossroads?2:1},
   {id:'manoeuvres',number:11,title:'Manoeuvres and the emergency stop',summary:'Emergency stop; pulling up on the right and reversing; parallel parking.',
     objective:'Stop quickly and under control when told to, and carry out the test\'s road manoeuvres with good control and all-round observation.',
+    say:'Let\'s practise the manoeuvres from the test. I\'ll tell you each one as we go.',
+    steps:['Emergency stop: brake firmly at once, both hands on the wheel','Look all round before you reverse or move off','Reverse slowly, looking behind','Stop if anyone comes near'],
     briefing:[
       'Today we\'ll practise the manoeuvres from the test: an emergency stop, pulling up on the right and reversing about two car lengths, and parking behind a car at the kerb. I\'ll tell you each one as we go.',
       'Emergency stop: when I say stop, brake firmly at once, keep both hands on the wheel and the car straight. You don\'t need to check the mirrors before you brake. Once you\'ve stopped, check the interior mirror (traffic behind may have closed up), then look all round, both blind spots too, before moving off.',
@@ -163,12 +191,6 @@ export const LESSONS:readonly Lesson[]=[
     ],
     rules:'Highway Code rules 117–126 (stopping), 200–203 (reversing) and 239–243 (parking).',
     coaching:['routine','signals'],length:2400,score:()=>1,manoeuvres:['emergency-stop','pull-up-right','parallel-park']}
-];
-
-/** A lesson that still needs the map builder to support it (shown in the list, not started). */
-export const LESSONS_COMING:readonly {title:string;summary:string}[]=[
-  {title:'Roundabouts: lanes and positioning',summary:'Lane choice and signals on larger multi-lane roundabouts. Coming soon: the map builder does not yet lay out large roundabouts.'},
-  {title:'Dual carriageways',summary:'Joining, lane discipline and leaving. Coming soon.'}
 ];
 
 /**

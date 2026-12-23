@@ -59,6 +59,7 @@ test('G40: link to Practical, Premium shown; a Premium drive uses nothing; a Pre
 
   // The zebra card opens first to Premium learners: it says so.
   await page.click('[data-drive-mode=lesson]');
+  await page.click('#learn-places');
   const card=page.locator('[data-exercise="zebra"][data-premium-first]').first();
   await expect(card).toBeVisible();
   await card.scrollIntoViewIfNeeded();

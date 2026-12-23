@@ -49,13 +49,15 @@ test('G25: home: three cards, the menu, guided practice with lessons and drills,
 
   // Guided Practice: the drills, and the lessons at Goodmayes; lesson 1 on the easy level with assisted steering.
   await page.click('[data-drive-mode=lesson]');
+  await expect(page.locator('#chapter-list .learn-row')).toHaveCount(6);
+  await page.click('#learn-places');
   await expect(page.locator('#place-title')).toHaveText('Guided Practice');
   await expect(page.locator('#drills [data-exercise]')).toHaveCount(4);
   await page.click('[data-exercise=goodmayes]');
   await expect(page.locator('#exercise-detail')).toBeVisible({timeout:90_000});
   await expect(page.locator('#lesson-list [data-lesson]').first()).toHaveClass(/next/);
   await page.click('#lesson-list [data-lesson]');
-  await expect(page.locator('#exercise-briefing')).toContainText('Lesson 1: Moving off and stopping');
+  await expect(page.locator('#exercise-title')).toHaveText('Moving off and stopping');
   await expect(page.locator('#start-practice')).toHaveText('Start lesson');
   await expect(page.locator('input[name=steering][value=assist]')).toBeChecked();
   await expect(page.locator('[data-difficulty=easy]')).toHaveAttribute('aria-pressed','true');

@@ -15,7 +15,7 @@ describe('Learn chapters',()=>{
     expect(p).toMatchObject({done:1,total:2});
     expect(p.next?.kind).toBe('drill');
     expect(progressLabel(p)).toBe('1 of 2 done');
-    expect(progressLabel({done:0,total:3})).toBe('Not started');
+    expect(progressLabel({done:0,total:3})).toBe('');
     expect(progressLabel({done:3,total:3})).toBe('Done');
     expect(nextToLearn(()=>true)).toBeNull();
   });

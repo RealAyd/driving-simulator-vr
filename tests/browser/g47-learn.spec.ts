@@ -18,7 +18,7 @@ test('G47: Learn: chapters with progress, a chapter page with Next, back to wher
   await expect(chapters.nth(0)).toContainText('1 of 2 done');
   await expect(chapters.nth(1)).toContainText('Junctions');
   await expect(chapters.nth(1)).toContainText('1 of 5 done');
-  await expect(chapters.nth(2)).toContainText('Not started');
+  await expect(chapters.nth(2)).toHaveText(/^Roundabouts›$/);
   await page.screenshot({path:testInfo.outputPath('g47-learn.png')});
   await chapters.nth(1).click();
   await expect(page.locator('#chapter-title')).toHaveText('Junctions');
@@ -28,7 +28,7 @@ test('G47: Learn: chapters with progress, a chapter page with Next, back to wher
   await page.screenshot({path:testInfo.outputPath('g47-chapter.png')});
   await page.click('#chapter-next');
   await expect(page.locator('#exercise-detail')).toBeVisible();
-  await expect(page.locator('#exercise-briefing')).toContainText('Turning right into side roads');
+  await expect(page.locator('#exercise-title')).toHaveText('Turning right into side roads');
   await expect(page.locator('#exercise-back')).toHaveText('← Junctions');
   await page.click('#exercise-back');
   await expect(page.locator('#chapter-title')).toBeVisible();

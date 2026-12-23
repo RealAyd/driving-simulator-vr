@@ -15,7 +15,7 @@ export interface TourStep{
 
 export const HOME_TOUR:readonly TourStep[]=[
   {target:'[data-drive-mode=free]',title:'Free Drive',text:'Drive anywhere at your own pace: any test centre or postcode. Nothing is marked.'},
-  {target:'[data-drive-mode=lesson]',title:'Guided Practice',text:'Lessons with an instructor, one topic at a time, and short scored drills.'},
+  {target:'[data-drive-mode=lesson]',title:'Guided Practice',text:'Lessons with an instructor, one topic at a time, and short scored drills. As you drive, the steps for what is coming up are shown and ticked off.'},
   {target:'[data-drive-mode=test]',title:'Mock Tests',text:'An examiner gives directions and marks you as on the real test.'},
   {target:'.devices',title:'Phone, computer or VR headset',text:'On a phone: quick drills anywhere, on screen. On a computer: a bigger view. In a VR headset: the full experience, turning your head to check mirrors and look over your shoulder.'},
   {target:'#view-passes',title:'Passes',text:'After the free try, a pass keeps you driving.'},

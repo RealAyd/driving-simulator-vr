@@ -35,13 +35,20 @@ test('G23: a lesson: syllabus, briefing, the instructor coaching on the drive, a
   await expect(page.locator('#start-practice')).toBeDisabled();
   await page.screenshot({path:testInfo.outputPath('g23-syllabus.png')});
   await page.click('[data-lesson=left-turns]');
-  await expect(page.locator('#exercise-briefing')).toContainText('Mirrors, Signal, Position, Speed, Look');
+  // What to do, step by step; the full explanation under More.
+  await expect(page.locator('#exercise-title')).toHaveText('Turning left into side roads');
+  await expect(page.locator('#exercise-briefing > ol > li').first()).toHaveText('Interior mirror, then left mirror');
+  await expect(page.locator('#exercise-briefing > p').first()).toBeHidden();
+  await page.click('#briefing-more');
+  await expect(page.locator('#exercise-briefing > p').first()).toContainText('turning left into side roads');
   await expect(page.locator('#start-practice')).toBeEnabled();
   await page.screenshot({path:testInfo.outputPath('g23-briefing.png')});
   await page.click('#start-practice');
   await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
   // No tell me question on a lesson: the instructor's briefing.
-  await expect(page.locator('#hud-task')).toContainText('turning left into side roads',{timeout:20_000});
+  await expect(page.locator('#hud-task')).toContainText('practise turning left',{timeout:20_000});
+  // The look round before moving off is on the screen.
+  await expect(page.locator('#hud-routine li')).toHaveText(['Left shoulder','Left mirror','Interior mirror','Right mirror','Right shoulder']);
   expect(await page.locator('#hud-question').isVisible()).toBe(false);
   // Drive (assisted steering) through the first junction without mirrors or a signal: reminders, then advice.
   await driveUntil(page,async()=>(await read(page,'examiner()')).index>=1,240_000);
@@ -51,10 +58,14 @@ test('G23: a lesson: syllabus, briefing, the instructor coaching on the drive, a
   await page.click('#hud-pause');
   await page.click('#end-button');
   await expect(page.locator('#screen-results')).toBeVisible({timeout:30_000});
-  await expect(page.locator('#results-title')).toHaveText('Lesson 2: Turning left into side roads');
+  await expect(page.locator('#results-title')).toHaveText('Turning left into side roads');
   await expect(page.locator('#results-summary')).toContainText('to work on');
   const result=await read(page,'result()');
-  expect(result.notes.join(' ')).toMatch(/signal left|mirrors/);
+  expect(result.notes.join(' ')).toMatch(/signal left|mirror/i);
+  // A few things to work on, no rule numbers.
+  await expect(page.locator('#results-notes > .notes-head').first()).toHaveText('Work on');
+  expect(await page.locator('#results-notes > .improve').count()).toBeLessThanOrEqual(3);
+  await expect(page.locator('#results-findings small')).toHaveCount(0);
   await page.screenshot({path:testInfo.outputPath('g23-report.png'),fullPage:true});
   expect(errors).toEqual([]);
 });

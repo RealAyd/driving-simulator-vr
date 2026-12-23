@@ -98,4 +98,4 @@ export const examinerPhrases=():string[]=>unique([TELL_ME_INTRO,BRIEFING,PULL_UP
 
 /** Every sentence there is a clip for in the instructor's voice: the examiner's too, since the instructor gives the
  * directions in a lesson. */
-export const allPhrases=():string[]=>unique([...examinerPhrases(),...LESSONS.map(l=>l.briefing[0]!),...instructor()]);
+export const allPhrases=():string[]=>unique([...examinerPhrases(),...LESSONS.map(l=>l.say),...instructor()]);

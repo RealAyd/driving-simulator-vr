@@ -20,7 +20,7 @@ for(const drill of [
     await page.click('[data-tab=learn]');
     await page.locator('#chapter-list .learn-row',{hasText:'Manoeuvres'}).click();
     await page.click(`#chapter-items .learn-row:has(b:text-is("${drill.title}"))`);
-    await expect(page.locator('#exercise-briefing')).toContainText(drill.title);
+    await expect(page.locator('#exercise-title')).toHaveText(drill.title);
     await page.click('#start-practice');
     await expect.poll(()=>read(page,'session()'),{timeout:120_000}).toBe('running');
     expect(await read(page,'location()')).toBe('practice-car-park');

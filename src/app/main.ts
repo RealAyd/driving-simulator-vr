@@ -54,7 +54,7 @@ import {CarControlsPanel,askTellMe,hideQuestion} from '../ui/carControlsPanel';
 import {DRIVE_TOUR,DECISION_TOUR,SCENARIO_VIEW_TOUR,HOME_TOUR,PLACE_TOUR,SCENARIOS_TOUR,Tutorial} from '../ui/tutorial';
 import {nextTip,type ControllerNames,type TipInput} from '../ui/controlTips';
 import {LESSONS,planLesson,type Lesson} from '../lessons/syllabus';
-import {Instructor} from '../lessons/instructor';
+import {CORRECTIONS,Instructor} from '../lessons/instructor';
 import {DIFFICULTIES,savedDifficulty,saveDifficulty,type Difficulty} from './difficulty';
 import type {ExaminerListener} from '../test/examiner';
 import {setupIllustrations} from '../ui/routeIllustration';
@@ -214,6 +214,8 @@ interface ExerciseRuntime{
   /** Parked practice in the phone viewer: not assessed, not saved. */
   familiarisation:boolean;
   modules:SimModule[];
+  /** A lesson's instructor. */
+  instructor:Instructor|null;
   runner:ScenarioRunner;
   zones:ZoneTracker;
   assist:SteeringAssist|null;
@@ -991,7 +993,8 @@ export async function boot():Promise<void>{
     const COACHED=/^(mirrors-change-direction|signals-|junctions-approach-speed|moving-off-safety|normal-stops|mirrors-change-speed|vehicle-checks)/;
     const lessonResult=(r:AttemptResult):AttemptResult=>{
       if(!lesson||!instructor)return r;
-      const findings=r.findings.filter(f=>!COACHED.test(f.ruleId));
+      // (What the instructor corrected on the way is in the notes already.)
+      const findings=r.findings.filter(f=>!COACHED.test(f.ruleId)&&!(f.ruleId in CORRECTIONS));
       const notes=[...(lessonMissing?[`${INFO}${lessonMissing}`]:[]),...instructor.notes()];
       const c=instructor.counts;
       const {mockTest:_,...rest}=r;
@@ -1022,7 +1025,7 @@ export async function boot():Promise<void>{
     const onlyManoeuvre=lesson?.id==='manoeuvres'?chosenManoeuvre:null;
     // (A manoeuvre on its own: only the move-off words are spoken, recorded like the manoeuvre's own requests; its
     // briefing is on the screen. A sentence with no clip is the phone's own voice, which on iPhone can stall the rest.)
-    const lessonWords=lesson?{briefing:`${onlyManoeuvre?'':`${lesson.briefing[0]} `}${MOVE_OFF_WORDS}`,
+    const lessonWords=lesson?{briefing:`${onlyManoeuvre?'':`${lesson.say} `}${MOVE_OFF_WORDS}`,
       pullUp:'That\'s the end of the lesson route. Pull up on the left at the next safe place, please.',
       end:'Well done. Let\'s go through how it went.'}:null;
     const examiner=mock?new Examiner(net,()=>{
@@ -1126,7 +1129,7 @@ export async function boot():Promise<void>{
     const names=Object.fromEntries(passers.map(p=>[p.id,p.name]));
     let variant:Scenario['variants'][number]|null=null;
     return {
-      scenario,familiarisation,modules,runner,zones,assist:assist??freeAssist?.assist??null,freeAssist,afterRoute,pedestrian,follower,passers,buses,traffic,examiner,trafficSignals,
+      scenario,familiarisation,modules,instructor,runner,zones,assist:assist??freeAssist?.assist??null,freeAssist,afterRoute,pedestrian,follower,passers,buses,traffic,examiner,trafficSignals,
       get variant(){return variant},
       chooseVariant(forced){
         // A different timing each attempt (or a forced one for tests), applied before the modules reset.
@@ -1152,10 +1155,10 @@ export async function boot():Promise<void>{
           notes:route?route.notes():practice!.notes(),durationSeconds:runner.elapsed,finishedAt:new Date().toISOString()
         };
         const steering=steeringNow();
-        if(steering==='assist'&&assist)base.notes.push('Steering assistance was on: it kept the car on the lane path while you controlled speed and observations.');
-        if(guided)base.notes.push('Route guidance was shown on the road (the pull-out path).');
-        if(steering==='tilt')base.notes.push('You steered by tilting the phone.');
-        if(steering==='stick')base.notes.push('You steered with the controller’s stick.');
+        if(steering==='assist'&&assist)base.notes.push(INFO+'Steering assistance was on: it kept the car on the lane path while you controlled speed and observations.');
+        if(guided)base.notes.push(INFO+'Route guidance was shown on the road (the pull-out path).');
+        if(steering==='tilt')base.notes.push(INFO+'You steered by tilting the phone.');
+        if(steering==='stick')base.notes.push(INFO+'You steered with the controller’s stick.');
         if(behindSeconds>=1)base.notes.push(`${INFO}You used the behind-the-car view for ${Math.round(behindSeconds)} s. It is not a driver's view: only the mirrors, shoulder checks and forward view count as observations.`);
         if(variant)base.notes.push(`${INFO}Timing this attempt: ${variant.label.toLowerCase()}.`);
         const mode=controlMode();
@@ -1322,7 +1325,7 @@ export async function boot():Promise<void>{
       const clean=outcome==='completed'&&faultCount===0&&!(result.mockTest&&!result.mockTest.passed);
       const chips=[faultCount?`${faultCount} fault${faultCount===1?'':'s'}`:'No faults',...(streak!==null?[streakLabel(streak)]:[])];
       byId('results-chips').replaceChildren(...chips.map(t=>{const c=document.createElement('span');c.className='chip';c.textContent=t;return c}));
-      byId('results-chips').hidden=!!decided||parkedOnly();
+      byId('results-chips').hidden=!!decided||!!result.lesson||parkedOnly();
       const next=runtime!.scenario.next;
       const learn=!next&&outcome==='completed'&&(drillKey||result.lesson)?nextToLearn(isDone):null;
       resultsNext=learn?.item??null;
@@ -2195,6 +2198,8 @@ export async function boot():Promise<void>{
     const mode=b.dataset.driveMode as typeof driveMode;
     // Mock tests and Free drive open Drive at the learner's test centre once there is one (the places the first time).
     if((mode==='test'||mode==='free')&&!sceneAsked&&savedCentre()){elsewhereMode=mode;showTab('drive');if(mode==='test')void driveAtCentre(mode);return}
+    // Guided Practice is the chapters (Learn); lessons at another place are a row there.
+    if(mode==='lesson'&&!sceneAsked){showTab('learn');return}
     showHome(mode);
     if(sceneAsked&&/^[a-z0-9-]+$/.test(sceneAsked))void openArea({label:'',lat:0,lon:0,scene:sceneAsked,testCentre:true});
   });
@@ -2279,7 +2284,7 @@ export async function boot():Promise<void>{
   }
   // A card opened from Home or Drive marks the tab it belongs to.
   for(const b of document.querySelectorAll<HTMLButtonElement>('#home-main [data-drive-mode],#home-main [data-scenarios]'))
-    b.addEventListener('click',()=>{if(!byId('drive-pane').hidden)return;// (opened Drive at the kept centre)
+    b.addEventListener('click',()=>{if(!byId('drive-pane').hidden||!byId('learn-pane').hidden)return;// (opened Drive at the kept centre, or Learn)
     for(const id of ['drive-pane','learn-pane','chapter-pane'])byId(id).hidden=true;markTab(b.dataset['driveMode']==='lesson'?'learn':'drive')});
   byId('place-back').addEventListener('click',()=>markTab('home'));
   for(const item of menu.querySelectorAll<HTMLElement>(':scope>button'))if(item.id==='tutorial-home')item.addEventListener('click',()=>showTab('home'),{capture:true});
@@ -2340,16 +2345,22 @@ export async function boot():Promise<void>{
   showDifficulty();
   /** Lessons: the place's lessons are listed first; choosing one shows its briefing, and Start begins it. */
   const lessonList=byId('lesson-list'),lessonBack=byId('lesson-back'),startButton=byId<HTMLButtonElement>('start-practice');
+  const lessonTitle=(l:Lesson)=>{byId('exercise-title').textContent=l.title};
   const showLesson=(lesson:Lesson|null)=>{
     chosenLessonId=lesson?.id??null;chosenManoeuvre=null;
     lessonList.hidden=!!lesson;lessonBack.hidden=!lesson;
     byId('exercise-briefing').hidden=!lesson;
     startButton.disabled=!lesson;
     startButton.textContent=lesson?'Start lesson':'Choose a lesson';
-    if(!lesson)return;
+    if(!lesson){if(shownKey)byId('exercise-title').textContent=scenarios.get(EXERCISES[shownKey]!.lesson!)?.title??'';return}
+    lessonTitle(lesson);
     // The very first lesson: the easiest level and assisted steering (both can be changed here).
     if(lesson.number===1&&lessonsDone().length===0){difficulty='easy';saveDifficulty(difficulty);showDifficulty();setSteeringMode('assist')}
-    renderBriefing(byId('exercise-briefing'),[`Lesson ${lesson.number}: ${lesson.title}`,...lesson.briefing,lesson.rules].join('\n\n'));
+    // What to do, step by step; the full explanation and the Highway Code rules under More.
+    const box=byId('exercise-briefing'),steps=document.createElement('ol');
+    renderBriefing(box,[...lesson.briefing,lesson.rules].join('\n\n'));
+    steps.append(...lesson.steps.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
+    box.prepend(steps);byId('briefing-more').hidden=false;
   };
   lessonBack.addEventListener('click',()=>showLesson(null));
   lessonList.replaceChildren(...LESSONS.map(l=>{
@@ -2360,6 +2371,7 @@ export async function boot():Promise<void>{
     return b;
   }));
   let shownKey:string|null=null;
+  byId('briefing-more').addEventListener('click',()=>{byId('exercise-briefing').classList.add('open');byId('briefing-more').hidden=true});
   /** Where each built place is on the Earth, for See the place. */
   const placeGeo=new Map<string,Geo>();
   /** Each built place's origin on the Earth: scene metres are measured from it. */
@@ -2379,7 +2391,6 @@ export async function boot():Promise<void>{
     byId('exercise-briefing').classList.remove('open');
     const runs=entry?(['lesson','free','test'] as const).filter(m=>m==='free'||!!entry[m]):[];
     byId('run-modes').hidden=runs.length<2;
-    byId('briefing-more').addEventListener('click',()=>{byId('exercise-briefing').classList.add('open');byId('briefing-more').hidden=true});
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-run]')){
       b.hidden=!runs.includes(b.dataset['run'] as typeof runs[number]);
       b.setAttribute('aria-pressed',String(b.dataset['run']===driveMode));
@@ -2528,12 +2539,13 @@ export async function boot():Promise<void>{
   // ---- Learn: chapters (src/lessons/chapters.ts), a chapter's lessons and drills, and the next one to do ----
   const isDone=(i:ChapterItem)=>i.kind==='lesson'?lessonsDone().includes(i.id):drillsDone().includes(i.kind==='drill'?i.exercise:manoeuvreDrill(i.manoeuvre));
   const itemTitle=(i:ChapterItem)=>{
-    if(i.kind!=='lesson')return {title:i.title,sub:i.kind==='drill'?`Drill · ${i.summary}`:i.summary};
-    const l=LESSONS.find(x=>x.id===i.id)!;
-    return {title:l.title,sub:`Lesson ${l.number} · ${l.summary}`};
+    if(i.kind!=='lesson')return {title:i.title,sub:i.kind==='drill'?'Drill':''};
+    return {title:LESSONS.find(x=>x.id===i.id)!.title,sub:''};
   };
-  /** Opens a lesson (at Goodmayes, its briefing) or a drill, ready to start; Back returns to where it was opened. */
-  const openItem=(i:ChapterItem,from:string)=>{
+  /** The built scene each lesson with one was opened on (the exercise it became). */
+  const lessonScenes=new Map<string,string>();
+  /** Opens a lesson (its own streets, or Goodmayes) or a drill, ready to start; Back returns to where it was opened. */
+  const openItem=async(i:ChapterItem,from:string)=>{
     driveMode='lesson';
     byId('home-main').hidden=true;byId('place-list').hidden=true;
     if(i.kind==='drill')showExercise(i.exercise);
@@ -2545,22 +2557,29 @@ export async function boot():Promise<void>{
       lessonBack.hidden=true;
       byId('exercise-title').textContent=i.title;
       const b=MANOEUVRE_BRIEFING[i.manoeuvre],l=LESSONS.find(x=>x.id==='manoeuvres')!;
-      renderBriefing(byId('exercise-briefing'),[i.title,b.say,...b.notes.map(n=>l.briefing[n]!),l.rules].join('\n\n'));
+      renderBriefing(byId('exercise-briefing'),[b.say,...b.notes.map(n=>l.briefing[n]!),l.rules].join('\n\n'));
       byId('start-watch').hidden=!isBayPark(i.manoeuvre);
     }else{
-      showExercise('goodmayes');
-      const l=LESSONS.find(x=>x.id===i.id);
-      if(l)showLesson(l);
+      const l=LESSONS.find(x=>x.id===i.id)!;
+      let at=l.scene?lessonScenes.get(l.scene):'goodmayes';
+      if(at)showExercise(at);
+      else{
+        // (Streets with plenty of what the lesson is about. Not reached, offline say: Goodmayes.)
+        at=await openArea({label:'',lat:0,lon:0,scene:l.scene!,testCentre:true});
+        if(at)lessonScenes.set(l.scene!,at);else showExercise('goodmayes');
+      }
+      showLesson(l);
       // (One lesson, opened from Learn: no list of the others.)
       lessonBack.hidden=true;
-      byId('exercise-title').textContent=l?`Lesson ${l.number}`:'';
     }
+    // (What was chosen is what is driven: no free drive or mock test beside it.)
+    byId('run-modes').hidden=true;
     byId('exercise-back').textContent=`← ${from}`;
   };
   const row=(title:string,sub:string,lead:HTMLElement,done:boolean,go:()=>void)=>{
     const b=document.createElement('button');b.type='button';b.className='learn-row';b.setAttribute('role','listitem');b.classList.toggle('done',done);
     const t=document.createElement('span');t.className='t';
-    const tb=document.createElement('b');tb.textContent=title;const ts=document.createElement('span');ts.textContent=sub;t.append(tb,ts);
+    const tb=document.createElement('b');tb.textContent=title;t.append(tb);if(sub){const ts=document.createElement('span');ts.textContent=sub;t.append(ts)}
     const arrow=document.createElement('span');arrow.className='go';arrow.textContent=done?'✓':'›';
     b.append(lead,t,arrow);b.addEventListener('click',go);
     return b;
@@ -2573,14 +2592,15 @@ export async function boot():Promise<void>{
     byId('chapter-pane').style.setProperty('--c',c.colour);
     byId('chapter-hero').innerHTML=CHAPTER_ICON[c.id]??'';
     byId('chapter-title').textContent=c.title;
-    byId('chapter-progress').textContent=`${progressLabel(p)} · ${c.summary}`;
+    byId('chapter-progress').textContent=progressLabel(p);byId('chapter-progress').hidden=!p.done;
     byId('chapter-next').hidden=!p.next;
-    if(p.next)byId('chapter-next-title').textContent=itemTitle(p.next).title;
-    byId('chapter-next').onclick=()=>{if(p.next)openItem(p.next,c.title)};
+    const n=p.next;
+    if(n)byId('chapter-next-title').textContent=itemTitle(n).title;
+    byId('chapter-next').onclick=()=>{if(n)void openItem(n,c.title)};
     byId('chapter-items').replaceChildren(...c.items.map((item,k)=>{
       const n=document.createElement('span');n.className='n';n.textContent=String(k+1);
       const {title,sub}=itemTitle(item);
-      return row(title,sub,n,isDone(item),()=>openItem(item,c.title));
+      return row(title,sub,n,isDone(item),()=>void openItem(item,c.title));
     }));
     byId('exercise-list').scrollIntoView({block:'start'});
   };
@@ -2597,7 +2617,8 @@ export async function boot():Promise<void>{
       return r;
     }));
   }
-  byId('learn-next').addEventListener('click',()=>{const n=nextToLearn(isDone);if(n)openItem(n.item,'Learn')});
+  byId('learn-next').addEventListener('click',()=>{const n=nextToLearn(isDone);if(n)void openItem(n.item,'Learn')});
+  byId('learn-places').addEventListener('click',()=>{byId('learn-pane').hidden=true;showHome('lesson')});
   // Next up (Home): the next lesson or drill not done, then a mock test; one Start.
   // The weakest spot first: the drill where the most kept fault happened, until it is driven clean CLEAN_GOAL times in a row.
   const weakDrill=()=>{
@@ -2644,7 +2665,7 @@ export async function boot():Promise<void>{
     const next=weakDrill()??nextToLearn(isDone);
     for(const id of ['drive-pane','me-pane','learn-pane','chapter-pane'])byId(id).hidden=true;
     markTab(next?'learn':'drive');
-    if(next){openItem(next.item,'Home');return}
+    if(next){void openItem(next.item,'Home');return}
     showHome('test');showExercise('goodmayes');
   });
   showNextUp();
@@ -2975,7 +2996,7 @@ export async function boot():Promise<void>{
     if(session.state!=='finished')return;
     if(!next){
       if(resultsRoute){const r=resultsRoute;session.to('ready');void openRoute(r)}
-      else if(resultsNext){session.to('ready');openItem(resultsNext,'Learn')}
+      else if(resultsNext){session.to('ready');void openItem(resultsNext,'Learn')}
       return;
     }
     session.to('ready');
@@ -3465,7 +3486,7 @@ export async function boot():Promise<void>{
       const c=CHAPTERS.find(x=>x.id===link.chapter)!;
       if(link.kind==='chapter'&&chapterPage(focus)){showTab('learn');showChapter(c);return}
       const item=link.kind==='item'?c.items[link.index]!:chapterProgress(c,isDone).next??c.items[0]!;
-      showTab('learn');openItem(item,c.title);return;
+      showTab('learn');await openItem(item,c.title);return;
     }
     if(link.kind==='scenario'){
       const route=DECISION_ROUTES.find(r=>r.id===link.route)!;
@@ -3734,6 +3755,7 @@ export async function boot():Promise<void>{
         const text=c?`Scenario ${decision!.route.challenges.indexOf(c)+1} of ${n}`:'';
         if(hudProgress.textContent!==text)hudProgress.textContent=text;
         hudProgress.hidden=!text}
+      hud.setRoutine(runtime?.instructor?.routine()??null);
       // The speed limit sign: the mapped limit, or 30 (the usual limit in towns) on a real street with none mapped.
       hud.setLimit(label.speedLimitMph??(label.road?30:null),vehicle.state.speed);
       lastPlace=label;

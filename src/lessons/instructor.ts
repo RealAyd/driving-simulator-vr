@@ -1,4 +1,4 @@
-import {judgeMoveOff,judgeTurn} from '../assessment/routine';
+import {MIRRORS_BEFORE_SIGNAL,judgeMoveOff,judgeTurn} from '../assessment/routine';
 import {MANOEUVRE_COACHING,MANOEUVRE_NAMES,type ManoeuvreFault,type ManoeuvreKind} from '../test/manoeuvres';
 import {IMPROVE,INFO,type Location,type Seconds,type SimEvent,type SimModule,type Vec2} from '../contracts';
 import type {EventLog} from '../app/eventLog';
@@ -58,6 +58,8 @@ interface Watch{
   leftover:'off'|'left'|'right'|undefined;
   /** Metres left of the centreline, measured 8–25 m before a right turn. */
   position:number[];
+  /** Metres left of the centreline now, coming up to a right turn (null: not measured yet). */
+  offset:number|null;
   /** Another vehicle had to be given way to and was not (oncoming when turning right, main road when emerging). */
   conflict:string|null;
   /** Roundabouts: the signal on the approach (the last 30 m before the give way). */
@@ -70,6 +72,13 @@ interface Watch{
   /** Two lanes or more round it: its lanes, the lanes for this exit, and whether the learner came on in one of them. */
   lanes?:RingLanes;allowed?:number[];laneOk?:boolean;
 }
+
+/** One step of the routine for what is coming up, on the screen while driving: to do, the one to do now, done, or wrong. */
+export interface RoutineStep{label:string;state:'todo'|'next'|'done'|'wrong'}
+const LOOK_ROUND=[['left-shoulder','Left shoulder'],['left-door','Left mirror'],['interior','Interior mirror'],['right-door','Right mirror'],['right-shoulder','Right shoulder']] as const;
+/** Advice without the figures from one junction, so the same advice is one line in the report. */
+const general=(advice:string)=>advice.replace(/ \((\d+) mph; about (\d+)–(\d+) mph\)/,': aim for $2 to $3 mph');
+const capital=(s:string)=>`${s[0]!.toUpperCase()}${s.slice(1)}`;
 
 /** What the instructor says at once when the marking records a safety fault, and the note for the report. */
 export const CORRECTIONS:Record<string,(severity:string,limit:number)=>{say:string;lesson:string}>={
@@ -95,11 +104,13 @@ export class Instructor implements SimModule,ExaminerListener{
   private lastEvent=0;
   private lastPrompt=-99;
   private good:string[]=[];
-  private improve:string[]=[];
+  /** What to work on: each piece of advice once, with where it was needed; safety first in the report. */
+  private improve=new Map<string,{places:string[];count:number;safety:boolean}>();
+  private moved=false;
   /** The last direction: where it was on the route, and from when its mirror checks count. */
   private lastTurn:{distance:number;at:number}|null=null;
-  /** Each correction: its line in the report, how often, when last said. */
-  private corrections=new Map<string,{index:number;count:number;said:number}>();
+  /** Each correction: when last said. */
+  private corrections=new Map<string,number>();
   private manoeuvres=0;
   private crossingsWarned=new Set<string>();
   /** Traffic lights warned about, by signal: the aspect then and what was said (taken back once they change). */
@@ -119,7 +130,7 @@ export class Instructor implements SimModule,ExaminerListener{
   private has(c:Coaching){return this.input.lesson.coaching.includes(c)}
 
   reset():void{
-    this.watch=null;this.looks=[];this.lastPrompt=-99;this.good=[];this.improve=[];this.corrections.clear();this.lastTurn=null;this.manoeuvres=0;
+    this.watch=null;this.looks=[];this.lastPrompt=-99;this.good=[];this.improve.clear();this.moved=false;this.corrections.clear();this.lastTurn=null;this.manoeuvres=0;
     this.crossingsWarned.clear();this.lightsWarned.clear();this.mistakes=[];
     this.sinceStop=0;this.stops=0;this.manoeuvring=null;this.stopPhase='driving';this.stoppedFor=0;this.stoppedAt=0;
     const last=this.input.events.events.at(-1);
@@ -136,6 +147,12 @@ export class Instructor implements SimModule,ExaminerListener{
     this.input.say(text);
   }
 
+  private workOn(advice:string,place?:string,safety=false){
+    const line=capital(general(advice.replace(/\.$/,''))),was=this.improve.get(line)??{places:[],count:0,safety};
+    was.count++;if(place)was.places.push(place);
+    this.improve.set(line,was);
+  }
+
   private lookedSince(time:number,targets:string[]){return this.looks.some(l=>l.time>=time&&targets.includes(l.target))}
 
   // ---- Directions (from the examiner) ----
@@ -145,7 +162,7 @@ export class Instructor implements SimModule,ExaminerListener{
     this.lastTurn={distance:step.distance,at:now};
     this.mistakes=[];
     const ring=step.kind==='roundabout'?drivingView(this.input.location).junctions.find(j=>j.id.startsWith('ring-')&&Math.hypot(j.position.x-step.at.x,j.position.z-step.at.z)<2):undefined;
-    this.watch={step,mirror:this.lookedSince(now-4,LOOK_TARGETS[step.turn]),signal:'off',maxSpeed:0,position:[],conflict:null,approachSignal:null,prompted:new Set(),edge:ring?.radius??0,leftToLeave:false,
+    this.watch={step,mirror:this.lookedSince(now-4,LOOK_TARGETS[step.turn]),signal:'off',maxSpeed:0,position:[],offset:null,conflict:null,approachSignal:null,prompted:new Set(),edge:ring?.radius??0,leftToLeave:false,
       directionAt:now,signalAt:null,turnAt:null,
       // Still signalling this way from the turn just before: fine kept on (judged only if it goes off and on again).
       carried:step.turn!=='ahead'&&this.input.learner().indicator===step.turn,
@@ -214,13 +231,11 @@ export class Instructor implements SimModule,ExaminerListener{
     // junction is not praised, whatever else went well.
     const hadMistake=this.mistakes.length>0;
     this.mistakes=[];
-    const line=`${what[0]!.toUpperCase()}${what.slice(1)}: `;
     if(bad.length===0){
-      this.good.push(`${line}${ok.join(', ')}.`);
+      this.good.push(`${capital(what)}.`);
       if(!hadMistake)this.input.say(this.manoeuvres%3===1?'Well done, that was good.':'Good.');
     }else{
-      if(ok.length)this.good.push(`${line}${ok.join(', ')}.`);
-      this.improve.push(`${IMPROVE}${line}${bad.join('; ')}.`);
+      for(const b of bad)this.workOn(b,what);
       this.input.say(`Next time, ${bad[0]}.`);
     }
   }
@@ -235,7 +250,8 @@ export class Instructor implements SimModule,ExaminerListener{
       this.good.push(`${name}: done well.${notes.length?` ${notes.join(' ')}`:''}`);
       this.input.say('Well done, that was good.');
     }else{
-      this.improve.push(`${IMPROVE}${name}: ${faults.map(f=>f.coach).join('; ')}.${notes.length?` ${notes.join(' ')}`:''}`);
+      for(const f of faults)this.workOn(f.coach,name);
+      for(const n of notes)this.workOn(n,name);
       // (Said when there is a clip of it; a bay park's own coaching is shown: the phone's voice can stall on iPhone.)
       const spoken=faults.find(f=>MANOEUVRE_COACHING.includes(f.coach));
       if(spoken)this.input.say(`Next time, ${spoken.coach}.`);
@@ -248,7 +264,7 @@ export class Instructor implements SimModule,ExaminerListener{
     const l=this.input.learner();
     const faults=judgePullUp(this.input.location,this.junctions,this.input.parked,l.x,l.z,l.heading);
     if(faults.length===0)this.good.push('Final pull-up: close to the kerb, in a safe place.');
-    else for(const f of faults)this.improve.push(`${IMPROVE}Final pull-up: ${f.text.replace(/^Normal stops: /,'')}`);
+    else for(const f of faults)this.workOn(f.text.replace(/^Normal stops: /,''),'the final pull-up');
   }
 
   fixedUpdate(dt:Seconds):void{
@@ -264,12 +280,8 @@ export class Instructor implements SimModule,ExaminerListener{
         if(c){
           this.mistakes.push(c.lesson);
           // Once in the report however often it happens (with a count), and not said again within 20 s.
-          const line=`${IMPROVE}${c.lesson[0]!.toUpperCase()}${c.lesson.slice(1)}`;
-          const seen=this.corrections.get(line);
-          if(seen){seen.count++;this.improve[seen.index]=`${line} (${seen.count} times).`}
-          else{this.corrections.set(line,{index:this.improve.length,count:1,said:-99});this.improve.push(`${line}.`)}
-          const k=this.corrections.get(line)!;
-          if(now-k.said>20){k.said=now;this.lastPrompt=now;this.input.say(c.say)}
+          this.workOn(c.lesson,undefined,true);
+          if(now-(this.corrections.get(c.lesson)??-99)>20){this.corrections.set(c.lesson,now);this.lastPrompt=now;this.input.say(c.say)}
         }
       }
       if(e.type==='observation.dwell'){
@@ -281,6 +293,7 @@ export class Instructor implements SimModule,ExaminerListener{
     if(evs.length)this.lastEvent=Math.max(this.lastEvent,Number(evs.at(-1)!.id.slice(3)));
     this.looks=this.looks.filter(k=>now-k.time<30);
     const fwd={x:Math.sin(l.heading),z:-Math.cos(l.heading)};
+    if(l.speed>.5)this.moved=true;
 
     const w=this.watch;
     if(w){
@@ -320,7 +333,7 @@ export class Instructor implements SimModule,ExaminerListener{
           const near=sampleRoad(s.from.road,l.x,l.z);
           const dir=near.direction.x*fwd.x+near.direction.z*fwd.z>=0?1:-1;
           const left=-near.lateral*dir;
-          w.position.push(left);
+          w.position.push(left);w.offset=left;
           if(this.has('right-turn')&&left>1.6&&d<20)this.prompt('position','Move over to just left of the middle of the road.');
         }
         const oncoming=this.input.traffic().find(t=>{const dx=t.x-l.x,dz=t.z-l.z,a=dx*fwd.x+dz*fwd.z;return Math.cos(t.heading-l.heading)<-.7&&a>0&&a<45&&Math.abs(dx*fwd.z-dz*fwd.x)<5&&t.speed>1.5});
@@ -403,7 +416,7 @@ export class Instructor implements SimModule,ExaminerListener{
           const faults=judgePullUp(this.input.location,this.junctions,this.input.parked,l.x,l.z,l.heading);
           if(faults.length===0){this.good.push(`Pull-up ${this.stops}: close to the kerb, in a safe place.`);this.input.say('Good stop. When you are ready, move off safely.')}
           else{
-            for(const f of faults)this.improve.push(`${IMPROVE}Pull-up ${this.stops}: ${f.text.replace(/^Normal stops: /,'')}`);
+            for(const f of faults)this.workOn(f.text.replace(/^Normal stops: /,''),`pull-up ${this.stops}`);
             this.input.say(`${faults[0]!.text.replace(/^Normal stops: /,'').replace(/ \(.*\)\.?$/,'.')} When you are ready, move off safely.`);
           }
         }
@@ -411,9 +424,9 @@ export class Instructor implements SimModule,ExaminerListener{
         this.stopPhase='driving';this.sinceStop=0;
         // A look all round, and a current one to the right just before going (routine.ts).
         const m=judgeMoveOff(this.looks,now,this.stoppedAt);
-        if(m.allRound&&m.fresh)this.good.push(`Moving off after pull-up ${this.stops}: looked all round, and right again just before going.`);
-        else if(m.allRound){this.improve.push(`${IMPROVE}Moving off after pull-up ${this.stops}: you looked all round, but a while before moving off. Things change: look right again (mirror and blind spot) just before you go.`);this.input.say('Look right again just before you move off: things change while you wait.')}
-        else{this.improve.push(`${IMPROVE}Moving off after pull-up ${this.stops}: look all round before moving off: ${m.missing.join(', ')}.`);this.input.say('Next time, look all round, both blind spots too, before you move off.')}
+        if(m.allRound&&m.fresh)this.good.push(`Moving off after pull-up ${this.stops}.`);
+        else if(m.allRound){this.workOn('look right again just before you move off',`moving off after pull-up ${this.stops}`);this.input.say('Look right again just before you move off: things change while you wait.')}
+        else{this.workOn(`before moving off, check ${m.missing.join(', ')}`,`moving off after pull-up ${this.stops}`);this.input.say('Next time, look all round, both blind spots too, before you move off.')}
       }
     }
   }
@@ -427,13 +440,61 @@ export class Instructor implements SimModule,ExaminerListener{
 
   /** The lesson report notes: what went well, what to work on. */
   notes():string[]{
-    const out=[...this.good,...this.improve];
+    // (Safety first, then what was needed most often.)
+    const work=[...this.improve].sort(([,a],[,b])=>Number(b.safety)-Number(a.safety)||b.count-a.count)
+      .map(([line,w])=>`${IMPROVE}${line}${w.count>1?` (${w.count} times)`:w.places.length?` (${w.places[0]})`:''}.`);
+    const out=[...work,...this.good];
     if(this.manoeuvres===0&&this.stops===0&&out.length===0)out.push(`${INFO}The lesson ended before any junctions were reached.`);
-    out.push(`${INFO}${this.input.lesson.rules}`);
     return out;
   }
 
-  get counts(){return {manoeuvres:this.manoeuvres,good:this.good.length,improve:this.improve.length}}
+  get counts(){return {manoeuvres:this.manoeuvres,good:this.good.length,improve:this.improve.size}}
+
+  /**
+   * The routine for what is coming up, step by step, as it stands: looking round before moving off, or the mirrors,
+   * signal, position and speed for the next junction. Null: nothing coming up, no reminders at this level, or the
+   * lesson is the one driven with less help.
+   */
+  routine():RoutineStep[]|null{
+    if(this.input.reminders===false||this.input.lesson.id==='mixed'||this.manoeuvring)return null;
+    const l=this.input.learner(),now=this.input.now(),steps:RoutineStep[]=[];
+    const add=(label:string,done:boolean,wrong=false)=>steps.push({label,state:wrong?'wrong':done?'done':'todo'});
+    if(l.speed<.5&&(!this.moved||this.stopPhase==='stopped')){
+      const m=judgeMoveOff(this.looks,now,this.moved?this.stoppedAt:-Infinity);
+      for(const [target,label] of LOOK_ROUND)add(label,this.looks.some(k=>k.target===target&&k.time>=now-20&&(!this.moved||k.time>=this.stoppedAt)));
+      if(m.allRound&&!m.fresh)add('Look right again',false);
+      // (Any order will do for the look round, so none is picked out; what follows it is.)
+      if(m.allRound)steps.push({label:'Move off',state:m.fresh?'next':'todo'});
+      if(m.allRound&&!m.fresh)steps.at(-2)!.state='next';
+      return steps;
+    }
+    const w=this.watch;
+    if(!w)return null;
+    const s=w.step,turn=s.turn,d=Math.max(0,Math.hypot(l.x-s.at.x,l.z-s.at.z)-w.edge);
+    const slow=d<45&&l.speed<=(w.edge?RING_SPEED:TURN_SPEED)+.4;
+    if(s.kind==='roundabout'){
+      add('Mirrors',w.mirror);
+      if(turn==='ahead')add('No signal yet',l.indicator==='off',l.indicator!=='off'&&w.turnAt===null);
+      else add(`Signal ${turn}`,l.indicator===turn||w.approachSignal===turn,l.indicator!=='off'&&l.indicator!==turn&&w.turnAt===null);
+      add('Slow down',slow);
+    }else if(turn==='ahead'){
+      add('Mirrors',w.mirror);
+      if(l.indicator!=='off')add('No signal',false,true);
+    }else{
+      // (As judged at the junction: mirrors looked at shortly before the signal, not long before or after it.)
+      const at=w.signalAt??now,from=Math.max(w.directionAt-4,at-MIRRORS_BEFORE_SIGNAL);
+      const looked=(target:string)=>this.looks.some(k=>k.target===target&&k.time>=from&&k.time<=at+.05);
+      const late=w.signalAt!==null;
+      add('Interior mirror',looked('interior'),late&&!looked('interior'));
+      add(`${capital(turn)} mirror`,looked(`${turn}-door`),late&&!looked(`${turn}-door`));
+      add(`Signal ${turn}`,w.signalAt!==null||w.carried,l.indicator!=='off'&&l.indicator!==turn);
+      if(turn==='right'&&s.kind==='side')add('Left of the middle',w.offset!==null&&w.offset<1.3);
+      add('Slow down',slow);
+    }
+    const next=steps.find(k=>k.state==='todo');
+    if(next)next.state='next';
+    return steps;
+  }
 
   dispose():void{}
 }
