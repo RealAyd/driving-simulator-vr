@@ -1,0 +1,26 @@
+[
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 76206281,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The way into Merthyr Industrial Park off Merthyr Road (the centre's address, CF48 4DR): unnamed on the map, named so the planner can turn into it and the car can start and finish there (the owner's decision, 21 November 2026)."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 76206278,
+  "k": "name",
+  "v": "Driving Test Centre",
+  "why": "The estate road through Merthyr Industrial Park that DVSA's position for the centre is on, joining way 76206281: unnamed on the map, named for the same reason."
+ },
+ {
+  "op": "set-tag",
+  "type": "way",
+  "id": 98861516,
+  "k": "name",
+  "v": "Leo's Roundabout",
+  "why": "The 27 m one-way approach on to Leo's Roundabout from the west: unnamed on the map, and the planner does not turn on to an unnamed road under 40 m, so it is named as the roundabout it joins."
+ }
+]
