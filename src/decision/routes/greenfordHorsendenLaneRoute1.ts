@@ -50,7 +50,7 @@ export const GREENFORD_HORSENDEN_LANE_ROUTE_1:DecisionRoute=withTurnButtons(with
   shifts:[{from:p(-204.6,105.2),to:p(-187.3,100.3),left:.95}],
   actors:[
     {id:'hln-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(HLN_CAR)},
-    {id:'whitton-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(WHITTON_CAR)},
+    {id:'whitton-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(WHITTON_CAR)},
     {id:'rosewood-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(ROSEWOOD_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(ZEBRA_PEDESTRIAN)},

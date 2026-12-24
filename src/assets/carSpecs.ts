@@ -230,7 +230,10 @@ export const CAR_MODEL:CarModelSpec=ROAD_USER_CAR_MODELS[0]!;
 /** Paint colours for parked cars: everyday colours, none purple or yellow (those identify the exercise's road users),
  * none white, silver or pale grey (the owner's rule, 3 Dec 2026: under the daylight they read as unpainted), and none
  * near black (4 Dec 2026: the body lost its shape against its own ground shadow). */
-export const PARKED_CAR_COLOURS=['#6b4226','#3f444b','#4d5f73','#2b4a80','#8e1f1f','#2a5a8c','#2f4a3a','#1f4a47'] as const;
+export const PARKED_CAR_COLOURS=['#6b4226','#3f444b','#4d5f73','#2b4a80','#8e1f1f','#24476b','#2f4a3a','#1f4a47'] as const;
+/** The learner's car, everywhere it is seen: the road, the driver's seat, the lesson pictures, the still pictures and
+ * the mobile app. Any other blue car is clearly darker (tests/unit/learnerPaint.test.ts). */
+export const LEARNER_PAINT='#2878d8';
 /** A vehicle given no colour of its own. */
 export const DEFAULT_PAINT='#3f444b';
 /** The panel van's paint. */

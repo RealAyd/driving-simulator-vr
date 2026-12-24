@@ -59,7 +59,7 @@ export const ISLEWORTH_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(165.3,-188.6),to:p(187.7,-168.7),left:.35},{from:p(195.6,422),to:p(188.7,441),left:-1}],
   actors:[
     {id:'worton-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(WORTON_CAR)},
-    {id:'bridge-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(BRIDGE_CAR)},
+    {id:'bridge-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(BRIDGE_CAR)},
     // On the London Road zebra, from the left kerb.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-406.3,-309.5],[-400,-303.6]])},
     // Behind the car along St. John's Road, past it at the kerb, and left into Nottingham Road.

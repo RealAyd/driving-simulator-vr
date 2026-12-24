@@ -52,7 +52,7 @@ export const FOLKESTONE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(250.1,112.2),to:p(265.4,107.8),left:-0.6},{from:p(-675.0,-347.8),to:p(-658.2,-329.2),left:0.5}],
   actors:[
     {id:'bouverie-left-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(BOUVERIE_LEFT_CAR)},
-    {id:'castle-hill-south-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(CASTLE_HILL_SOUTH_ROUNDABOUT_CAR)},
+    {id:'castle-hill-south-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(CASTLE_HILL_SOUTH_ROUNDABOUT_CAR)},
     {id:'castle-hill-north-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(CASTLE_HILL_NORTH_ROUNDABOUT_CAR)},
     {id:'cheriton-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CHERITON_CROSSING_PEDESTRIAN)},
     {id:'shorncliffe-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(SHORNCLIFFE_CYCLIST)},

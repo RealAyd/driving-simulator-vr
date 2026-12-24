@@ -51,7 +51,7 @@ export const CRAIGAVON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'charlestown-pedestrian-three',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(CHARLESTOWN_PEDESTRIAN_THREE)},
     {id:'carn-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CARN_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'divinity-turn-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(DIVINITY_TURN_CAR)}
+    {id:'divinity-turn-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DIVINITY_TURN_CAR)}
   ],
   challenges:[
     {

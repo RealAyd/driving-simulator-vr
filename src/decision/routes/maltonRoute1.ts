@@ -52,7 +52,7 @@ export const MALTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'peasey-hills-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PEASEY_HILLS_LEFT_CAR)},
     {id:'old-maltongate-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(OLD_MALTONGATE_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'town-street-old-malton-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(TOWN_STREET_OLD_MALTON_MINI_CAR)},
+    {id:'town-street-old-malton-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(TOWN_STREET_OLD_MALTON_MINI_CAR)},
     {id:'town-street-old-malton-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(TOWN_STREET_OLD_MALTON_PEDESTRIAN)},
     {id:'town-street-old-malton-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(TOWN_STREET_OLD_MALTON_ROUNDABOUT_CAR)}
   ],

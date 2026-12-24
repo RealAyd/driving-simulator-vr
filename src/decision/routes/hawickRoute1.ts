@@ -54,7 +54,7 @@ export const HAWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'north-bridge-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(NORTH_BRIDGE_ROUNDABOUT_CAR)},
     {id:'mansfield-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MANSFIELD_PEDESTRIAN)},
-    {id:'hamilton-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HAMILTON_LEFT_CAR)},
+    {id:'hamilton-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HAMILTON_LEFT_CAR)},
     {id:'queens-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(QUEENS_RIGHT_CAR)}
   ],
   challenges:[

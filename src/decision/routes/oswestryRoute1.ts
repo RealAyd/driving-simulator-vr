@@ -53,7 +53,7 @@ export const OSWESTRY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'maesbury-emerge-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MAESBURY_EMERGE_CAR)},
     {id:'shrewsbury-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SHREWSBURY_CROSSING_PEDESTRIAN)},
     {id:'roft-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ROFT_EMERGE_CAR)},
-    {id:'leg-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(LEG_MINI_CAR)},
+    {id:'leg-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LEG_MINI_CAR)},
     {id:'salop-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SALOP_PEDESTRIAN)},
     {id:'maesbury-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(MAESBURY_RIGHT_CAR)}
   ],

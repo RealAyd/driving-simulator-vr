@@ -69,7 +69,7 @@ export const HERNE_BAY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'kea-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(KEA_CAR)},
     {id:'meet-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MEET_CAR)},
-    {id:'reculver-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(RECULVER_CAR)},
+    {id:'reculver-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RECULVER_CAR)},
     {id:'emerge-car',name:'green car',colour:'#166534',speed:9,path:pts(EMERGE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:7,path:pts(RING_CAR)}
   ],

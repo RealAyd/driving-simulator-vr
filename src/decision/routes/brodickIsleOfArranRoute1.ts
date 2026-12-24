@@ -52,7 +52,7 @@ export const BRODICK_ISLE_OF_ARRAN_ROUTE_1:DecisionRoute=withTurnButtons(withBef
     {id:'shore-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SHORE_LEFT_CAR)},
     {id:'glencloy-left-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLENCLOY_LEFT_PEDESTRIAN)},
     {id:'sheean-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(SHEEAN_RIGHT_CAR)},
-    {id:'glencloy-left-return-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(GLENCLOY_LEFT_RETURN_CAR)},
+    {id:'glencloy-left-return-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(GLENCLOY_LEFT_RETURN_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'shore-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SHORE_PEDESTRIAN)},
     {id:'alma-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(ALMA_RIGHT_CAR)}

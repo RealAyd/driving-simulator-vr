@@ -70,7 +70,7 @@ export const LEICESTER_WIGSTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
   shifts:[{from:p(4.2,30.1),to:p(34.8,24.8),left:.5},{from:p(-410.8,654.4),to:p(-404.9,661),left:-.7},{from:p(-416.9,634.9),to:p(-422.1,631.3),left:-.7}],
   actors:[
     {id:'saffron-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SAFFRON_CAR)},
-    {id:'dorset-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(DORSET_CAR)},
+    {id:'dorset-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(DORSET_CAR)},
     // Along Dorset Avenue from behind the car at the kerb, past it, and on east.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'gloucester-car',name:'red car',colour:'#dc2626',speed:8,path:pts(GLOUCESTER_CAR)},

@@ -55,7 +55,7 @@ export const DUNDEE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-559,-319.6),to:p(-553,-327.6),left:.4},{from:p(-533.8,-338.2),to:p(-529.4,-332.2),left:-.4},{from:p(-520.3,-331.8),to:p(-518.3,-331.6),left:.1},{from:p(-321.9,-316.6),to:p(-297,-314.8),left:.5},{from:p(28.3,-204.9),to:p(23.1,-200.5),left:-.5}],
   actors:[
     {id:'leave-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(LEAVE_CAR)},
-    {id:'kings-cross-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(KINGS_CROSS_CAR)},
+    {id:'kings-cross-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(KINGS_CROSS_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'ring-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

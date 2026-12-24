@@ -122,7 +122,7 @@ export const WEST_WICKHAM_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter(
   shifts:[{from:p(-238.4,-281.3),to:p(-265.2,-311),left:.35},{from:p(-550.9,339.3),to:p(-545.9,344.8),left:.6}],
   actors:[
     {id:'glebe-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(GLEBE_CAR)},
-    {id:'high-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(HIGH_CAR)},
+    {id:'high-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_CAR)},
     // Behind the car along South Eden Park Road, past it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},

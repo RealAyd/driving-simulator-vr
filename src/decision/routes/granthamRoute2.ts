@@ -66,7 +66,7 @@ export const GRANTHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'springfield-car',name:'green car',colour:'#15803d',speed:9,path:pts(SPRINGFIELD_CAR)},
     // On the Wharf Road crossing, from the far kerb across the car's lane, late on the lights.
     {id:'wharf-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-817.4,-623.7],[-808.4,-614.7]])},
-    {id:'mini-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(MINI_CAR)},
+    {id:'mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MINI_CAR)},
     {id:'london-car',name:'black car',colour:'#1f2328',speed:9,path:pts(LONDON_CAR)},
     // On the Bridge End Road zebra, from the left kerb.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-331.9,-7.2],[-331.1,2]])},

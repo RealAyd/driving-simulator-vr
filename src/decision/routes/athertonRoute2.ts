@@ -66,7 +66,7 @@ export const ATHERTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'exit-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(EXIT_CAR)},
     // Behind the car down Gibfield Park Way, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'talbot-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(TALBOT_CAR)},
+    {id:'talbot-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TALBOT_CAR)},
     // On the crossing on Mealhouse Lane, from the kerb on the car's left, across in front of it.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[318.5,290.6],[318.4,292.6],[318,298],[317.6,303.5],[317.4,305.6]])},
     // On the crossing on Flapper Fold Lane, from the kerb on the right, across the lane the car turns into.

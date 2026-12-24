@@ -77,7 +77,7 @@ export const CHERTSEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'pound-car',name:'grey car',colour:'#555b63',speed:9,path:pts(POUND_CAR)},
     // Behind the car down Free Prae Road, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'spur-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SPUR_CAR)}
+    {id:'spur-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SPUR_CAR)}
   ],
   challenges:[
     {

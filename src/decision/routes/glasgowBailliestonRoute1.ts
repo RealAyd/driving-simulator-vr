@@ -73,7 +73,7 @@ export const GLASGOW_BAILLIESTON_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
     {id:'parkway-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARKWAY_CAR)},
     // (Waits for the car: with traffic holding the car up on Springhill Parkway, a car only slowed went on past its point.)
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:7,waits:true,path:pts(RING_CAR)},
-    {id:'edinburgh-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(EDINBURGH_CAR)},
+    {id:'edinburgh-car',name:'blue car',colour:'#1e3a8a',speed:11,path:pts(EDINBURGH_CAR)},
     // On the signal crossing over Easterhouse Road, from the far kerb across the car's lane, on the red.
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     // Along Springcroft Road from behind the car at the kerb, past it, and on north.

@@ -69,7 +69,7 @@ export const SIDCUP_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // Down Ellenborough Road from behind the car at the kerb, past it, and on towards Palm Avenue.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
     // On the zebra on Sidcup Hill, from the pavement on the car's side across to the far one.

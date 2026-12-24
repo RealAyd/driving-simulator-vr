@@ -72,7 +72,7 @@ export const CARDIFF_LLANISHEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeA
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
-    {id:'maes-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(MAES_CAR)},
+    {id:'maes-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MAES_CAR)},
     // Behind the car up Fidlas Road, past it at the kerb, and on towards Tŷ Glas Avenue.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],

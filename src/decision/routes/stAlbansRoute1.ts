@@ -52,7 +52,7 @@ export const ST_ALBANS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
     {id:'st-peters-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(ST_PETERS_CROSSING_PEDESTRIAN)},
     {id:'london-road-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(LONDON_ROAD_PEDESTRIAN)},
-    {id:'victoria-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(VICTORIA_CAR)},
+    {id:'victoria-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(VICTORIA_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[

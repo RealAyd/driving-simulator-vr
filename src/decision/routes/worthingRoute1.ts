@@ -55,7 +55,7 @@ export const WORTHING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'george-v-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(GEORGE_V_CAR)},
     {id:'trent-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(TRENT_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
-    {id:'strand-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(STRAND_CAR)}
+    {id:'strand-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(STRAND_CAR)}
   ],
   challenges:[
     {

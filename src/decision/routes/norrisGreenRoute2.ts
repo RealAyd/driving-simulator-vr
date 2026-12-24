@@ -74,7 +74,7 @@ export const NORRIS_GREEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(RING_CAR)},
     {id:'broad-lane-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',path:pts(BROAD_LANE_PEDESTRIAN)},
-    {id:'loop-car',name:'blue car',colour:'#2563eb',speed:6,path:pts(LOOP_CAR)},
+    {id:'loop-car',name:'blue car',colour:'#1e3a8a',speed:6,path:pts(LOOP_CAR)},
     {id:'lorenzo-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(LORENZO_PEDESTRIAN)}
   ],
   challenges:[

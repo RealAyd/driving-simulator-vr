@@ -53,7 +53,7 @@ export const DUMBARTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'main-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MAIN_PEDESTRIAN)},
     {id:'croft-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CROFT_RIGHT_CAR)},
     {id:'campbell-emerge-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CAMPBELL_EMERGE_CAR)},
-    {id:'main-emerge-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MAIN_EMERGE_CAR)},
+    {id:'main-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MAIN_EMERGE_CAR)},
     {id:'stirling-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(STIRLING_CROSSING_PEDESTRIAN)},
     {id:'stirling-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(STIRLING_ROUNDABOUT_CAR)}
   ],

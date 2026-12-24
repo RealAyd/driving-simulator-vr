@@ -72,7 +72,7 @@ export const ENFIELD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'solar-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(SOLAR_CAR)},
     {id:'innova-car',name:'orange car',colour:'#cc5a14',speed:7,path:pts(INNOVA_CAR)},
-    {id:'oncoming-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(ONCOMING_CAR)},
+    {id:'oncoming-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(ONCOMING_CAR)},
     // Waiting at the Ordnance Road zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[201.7,487.6],[201,476.6]])},
     // Behind the car along Totteridge Road, past it at the kerb, and on towards Mandeville Road.

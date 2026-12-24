@@ -53,7 +53,7 @@ export const CAMBORNE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-77.7,115.2),to:p(-89.3,117.8),left:.5},{from:p(-102.8,133.4),to:p(-105.2,141.3),left:-.3},{from:p(-108.9,287.5),to:p(-109.1,312.5),left:.65}],
   actors:[
     {id:'wilson-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(WILSON_CAR)},
-    {id:'agar-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(AGAR_CAR)},
+    {id:'agar-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(AGAR_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'ring-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},

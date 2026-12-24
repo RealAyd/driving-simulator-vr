@@ -57,7 +57,7 @@ export const MORDEN_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-25.4,-500.2),to:p(-7.8,-474.8),left:.35}],
   actors:[
     {id:'tudor-car',name:'orange car',colour:'#cc5a14',speed:9,path:pts(TUDOR_CAR)},
-    {id:'lights-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(LIGHTS_CAR)},
+    {id:'lights-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LIGHTS_CAR)},
     // Waiting at the Tudor Drive zebra on the left, then across both halves in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[138.6,252.8],[142.5,242.1]])},
     {id:'bev-car',name:'black car',colour:'#1f2328',speed:9,path:pts(BEV_CAR)},

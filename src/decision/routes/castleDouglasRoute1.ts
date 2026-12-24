@@ -52,7 +52,7 @@ export const CASTLE_DOUGLAS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'b736-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(B736_RIGHT_CAR)},
     {id:'st-andrew-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ST_ANDREW_RIGHT_CAR)},
-    {id:'king-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(KING_RIGHT_CAR)},
+    {id:'king-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(KING_RIGHT_CAR)},
     {id:'king-right-3-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(KING_RIGHT_3_CAR)},
     {id:'king-left-car',name:'black car',colour:'#1f2328',speed:9,path:pts(KING_LEFT_CAR)},
     {id:'b736-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(B736_PEDESTRIAN)}

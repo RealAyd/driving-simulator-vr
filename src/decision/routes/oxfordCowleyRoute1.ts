@@ -48,7 +48,7 @@ export const OXFORD_COWLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(-99.4,-487.0),to:p(-107.8,-510.5),left:.5}],
   actors:[
     {id:'hollow-way-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(HOLLOW_WAY_CAR)},
-    {id:'slade-car',name:'blue car',colour:'#1d4ed8',speed:7,path:pts(SLADE_CAR)},
+    {id:'slade-car',name:'blue car',colour:'#1e3a8a',speed:7,path:pts(SLADE_CAR)},
     {id:'slade-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(SLADE_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'dene-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(DENE_PEDESTRIAN)},

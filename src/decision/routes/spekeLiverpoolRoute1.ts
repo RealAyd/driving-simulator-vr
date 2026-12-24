@@ -50,7 +50,7 @@ export const SPEKE_LIVERPOOL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'york-mouth-pedestrian',name:'pedestrian',colour:'#1e3a8a',speed:1.3,kind:'pedestrian',waits:true,path:pts(YORK_MOUTH_PEDESTRIAN)},
     {id:'york-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(YORK_PEDESTRIAN)},
-    {id:'window-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(WINDOW_CAR)},
+    {id:'window-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(WINDOW_CAR)},
     {id:'mini-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(MINI_CAR)},
     {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)}
   ],

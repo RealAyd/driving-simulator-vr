@@ -52,7 +52,7 @@ export const GIRVAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'coalpots-left-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(COALPOTS_LEFT_CAR)},
     {id:'coalpots-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COALPOTS_PEDESTRIAN)},
     {id:'avenue-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(AVENUE_PEDESTRIAN)},
-    {id:'old-street-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(OLD_STREET_LEFT_CAR)}
+    {id:'old-street-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(OLD_STREET_LEFT_CAR)}
   ],
   challenges:[
     {

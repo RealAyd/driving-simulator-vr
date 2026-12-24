@@ -52,7 +52,7 @@ export const BLYTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'plessey-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(PLESSEY_ZEBRA_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'rotary-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ROTARY_CAR)},
-    {id:'broadway-circle-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(BROADWAY_CIRCLE_CAR)},
+    {id:'broadway-circle-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(BROADWAY_CIRCLE_CAR)},
     {id:'louise-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(LOUISE_PEDESTRIAN)},
     {id:'union-car',name:'black car',colour:'#1f2328',speed:9,path:pts(UNION_CAR)}
   ],

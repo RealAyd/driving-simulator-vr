@@ -51,7 +51,7 @@ export const SCUNTHORPE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   // a car waiting to come on to it; and pulled in to the kerb on Frodingham Road.)
   shifts:[{from:p(89.8,-267.5),to:p(101.1,-243.0),left:.6},{from:p(-171.8,232.5),to:p(-176.8,196.8),left:.5}],
   actors:[
-    {id:'warren-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(WARREN_CAR)},
+    {id:'warren-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(WARREN_CAR)},
     {id:'normanby-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(NORMANBY_CAR)},
     {id:'mulgrave-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MULGRAVE_PEDESTRIAN)},
     {id:'frodingham-car',name:'black car',colour:'#1f2328',speed:8,path:pts(FRODINGHAM_CAR)},

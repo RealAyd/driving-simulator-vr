@@ -51,7 +51,7 @@ export const INVERARAY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'park-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(PARK_RIGHT_CAR)},
     {id:'avenue-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(AVENUE_PEDESTRIAN)},
-    {id:'dalmally-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(DALMALLY_RIGHT_CAR)},
+    {id:'dalmally-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(DALMALLY_RIGHT_CAR)},
     {id:'front-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(FRONT_RIGHT_CAR)},
     {id:'main-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MAIN_PEDESTRIAN)}
   ],

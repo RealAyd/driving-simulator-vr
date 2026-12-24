@@ -73,7 +73,7 @@ export const STEVENAGE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'letchmore-car',name:'red car',colour:'#dc2626',speed:7,path:pts(LETCHMORE_CAR)},
     // (Waits for the car: with traffic holding the car up on Trinity Road, a car only slowed went on past its point.)
     {id:'ring-car',name:'green car',colour:'#16a34a',speed:8,waits:true,path:pts(RING_CAR)},
-    {id:'fairview-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(FAIRVIEW_CAR)},
+    {id:'fairview-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(FAIRVIEW_CAR)},
     // Along Fairview Road from behind the car at the kerb, past it, and on north.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the zebra crossing over High Street, from the pavement on the car's left across to the far one.

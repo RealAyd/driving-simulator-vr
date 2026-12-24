@@ -52,7 +52,7 @@ export const STIRLING_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(160.5,-653.8),to:p(162.0,-657.4),left:0.6},{from:p(176.1,-655.5),to:p(181.1,-652.2),left:-0.6},{from:p(-62.9,349.9),to:p(-57.8,325.5),left:0.5}],
   actors:[
     {id:'clifford-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CLIFFORD_MINI_CAR)},
-    {id:'lennox-right-car',name:'blue car',colour:'#1d4ed8',speed:10,path:pts(LENNOX_RIGHT_CAR)},
+    {id:'lennox-right-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(LENNOX_RIGHT_CAR)},
     {id:'randolph-left-car',name:'black car',colour:'#1f2328',speed:10,path:pts(RANDOLPH_LEFT_CAR)},
     {id:'newhouse-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(NEWHOUSE_CYCLIST)},
     {id:'wellgreen-right-car',name:'green car',colour:'#15803d',speed:10,path:pts(WELLGREEN_RIGHT_CAR)}

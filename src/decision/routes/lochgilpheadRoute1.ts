@@ -52,7 +52,7 @@ export const LOCHGILPHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'manse-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MANSE_RIGHT_CAR)},
     {id:'argyll-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(ARGYLL_MINI_CAR)},
-    {id:'a816-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(A816_MINI_CAR)},
+    {id:'a816-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(A816_MINI_CAR)},
     {id:'bishopton-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(BISHOPTON_RIGHT_CAR)},
     {id:'bishopton-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BISHOPTON_PEDESTRIAN)},
     {id:'oban-mini-car',name:'black car',colour:'#1f2328',speed:8,path:pts(OBAN_MINI_CAR)}

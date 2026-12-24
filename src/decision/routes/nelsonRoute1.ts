@@ -52,7 +52,7 @@ export const NELSON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'netherfield-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(NETHERFIELD_LEFT_CAR)},
     {id:'lomeshaye-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(LOMESHAYE_MINI_CAR)},
     {id:'hargreaves-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HARGREAVES_PEDESTRIAN)},
-    {id:'railway-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(RAILWAY_RIGHT_CAR)},
+    {id:'railway-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(RAILWAY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[

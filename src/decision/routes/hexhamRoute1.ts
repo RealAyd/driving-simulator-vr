@@ -56,7 +56,7 @@ export const HEXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'hencotes-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HENCOTES_CROSSING_PEDESTRIAN)},
     {id:'corbridge-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CORBRIDGE_MINI_CAR)},
     {id:'station-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(STATION_ZEBRA_PEDESTRIAN)},
-    {id:'haugh-lane-industrial-estate-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HAUGH_LANE_INDUSTRIAL_ESTATE_RIGHT_CAR)}
+    {id:'haugh-lane-industrial-estate-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HAUGH_LANE_INDUSTRIAL_ESTATE_RIGHT_CAR)}
   ],
   challenges:[
     {

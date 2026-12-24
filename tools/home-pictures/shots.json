@@ -1,0 +1,5 @@
+[
+ {"name":"roundabout-view","route":"tottenham-1","challenge":"weir-hall-roundabout","at":[72.9,131]},
+ {"name":"drive","route":"birmingham-kingstanding-1","challenge":"birdbrook-roundabout","at":[-462,-221.6]},
+ {"name":"simulator-preview","route":"tottenham-1","challenge":"weir-hall-roundabout","at":[73,137],"view":"behind"}
+]

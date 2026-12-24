@@ -68,7 +68,7 @@ export const WORKSOP_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'gateford-car',name:'silver car',colour:'#9ca3af',speed:11,path:pts(GATEFORD_CAR)},
     // Behind the car down Lady Walk, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'kingfisher-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(KINGFISHER_CAR)},
+    {id:'kingfisher-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(KINGFISHER_CAR)},
     {id:'ashes-car',name:'red car',colour:'#b91c1c',speed:11,path:pts(ASHES_CAR)},
     {id:'oncoming-car',name:'orange car',colour:'#cc5a14',speed:11,path:pts(ONCOMING_CAR)},
     {id:'claylands-ring-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(CLAYLANDS_RING_CAR)}

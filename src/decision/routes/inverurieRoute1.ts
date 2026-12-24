@@ -54,7 +54,7 @@ export const INVERURIE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'bainzie-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(BAINZIE_RIGHT_CAR)},
     {id:'north-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(NORTH_RIGHT_CAR)},
     {id:'burghmuir-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(BURGHMUIR_ZEBRA_PEDESTRIAN)},
-    {id:'blackhall-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(BLACKHALL_ROUNDABOUT_CAR)},
+    {id:'blackhall-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(BLACKHALL_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'north-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(NORTH_MINI_CAR)},
     {id:'harlaw-left-car',name:'black car',colour:'#1f2328',speed:9,path:pts(HARLAW_LEFT_CAR)}

@@ -55,7 +55,7 @@ export const LOUGHTON_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'borders-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts(BORDERS_PEDESTRIAN)},
     {id:'traps-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(TRAPS_CAR)},
-    {id:'high-road-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HIGH_ROAD_CAR)}
+    {id:'high-road-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_ROAD_CAR)}
   ],
   challenges:[
     {

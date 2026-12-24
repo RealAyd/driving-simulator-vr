@@ -54,7 +54,7 @@ export const BALA_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'y-stryd-fawr-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(Y_STRYD_FAWR_RIGHT_CAR)},
     {id:'y-stryd-fawr-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(Y_STRYD_FAWR_CROSSING_PEDESTRIAN)},
     {id:'ffordd-y-gerddi-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(FFORDD_Y_GERDDI_RIGHT_CAR)},
-    {id:'y-stryd-fawr-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(Y_STRYD_FAWR_LEFT_CAR)},
+    {id:'y-stryd-fawr-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(Y_STRYD_FAWR_LEFT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'stryd-y-fron-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(STRYD_Y_FRON_RIGHT_CAR)},
     {id:'heol-tegid-right-car',name:'black car',colour:'#1f2328',speed:9,path:pts(HEOL_TEGID_RIGHT_CAR)}

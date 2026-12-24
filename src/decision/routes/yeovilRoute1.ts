@@ -56,7 +56,7 @@ export const YEOVIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'thorne-ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(THORNE_RING_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:7,path:pts(MINI_CAR)},
     {id:'larkhill-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',waits:true,path:pts(LARKHILL_CROSSING_PEDESTRIAN)},
-    {id:'abbots-meade-car',name:'blue car',colour:'#1d4ed8',speed:10,path:pts(ABBOTS_MEADE_CAR)}
+    {id:'abbots-meade-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(ABBOTS_MEADE_CAR)}
   ],
   challenges:[
     {

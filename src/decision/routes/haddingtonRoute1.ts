@@ -56,7 +56,7 @@ export const HADDINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'hospital-zebra-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HOSPITAL_ZEBRA_PEDESTRIAN)},
     {id:'beechwood-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(BEECHWOOD_RIGHT_CAR)},
     {id:'court-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(COURT_CROSSING_PEDESTRIAN)},
-    {id:'dunbar-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(DUNBAR_ROUNDABOUT_CAR)}
+    {id:'dunbar-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(DUNBAR_ROUNDABOUT_CAR)}
   ],
   challenges:[
     {

@@ -55,7 +55,7 @@ export const ASHFORD_LONDON_MIDDLESEX_ROUTE_1:DecisionRoute=withTurnButtons(with
     {id:'clockhouse-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CLOCKHOUSE_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'church-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CHURCH_RIGHT_CAR)},
-    {id:'fordbridge-mini-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(FORDBRIDGE_MINI_CAR)},
+    {id:'fordbridge-mini-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(FORDBRIDGE_MINI_CAR)},
     {id:'fordbridge-zebra-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(FORDBRIDGE_ZEBRA_PEDESTRIAN)}
   ],
   challenges:[

@@ -52,7 +52,7 @@ export const DONCASTER_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'leger-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(LEGER_CAR)},
     {id:'ring-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(RING_CAR)},
-    {id:'clay-lane-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(CLAY_LANE_CAR)},
+    {id:'clay-lane-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(CLAY_LANE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'mini-car',name:'red car',colour:'#dc2626',speed:7,path:pts(MINI_CAR)},
     {id:'thorne-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(THORNE_PEDESTRIAN)},

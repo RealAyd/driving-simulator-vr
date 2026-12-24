@@ -49,7 +49,7 @@ export const STOKE_ON_TRENT_NEWCASTLE_UNDER_LYME_ROUTE_1:DecisionRoute=withTurnB
   through:pts([[260.0,90.0],[133.0,-20.0],[20.0,-345.0],[-150.0,-557.0],[-306.0,-361.0],[-393.0,-39.0],[-449.0,300.0],[-317.0,618.0],[-135.0,674.0],[260.0,90.0],[385.0,-100.0]]),
   shifts:[{from:p(109.0,262.8),to:p(117.8,244.8),left:.5}],
   actors:[
-    {id:'clayton-lane-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(CLAYTON_LANE_CAR)},
+    {id:'clayton-lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CLAYTON_LANE_CAR)},
     {id:'stafford-avenue-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(STAFFORD_AVENUE_CAR)},
     {id:'clayton-road-car',name:'black car',colour:'#1f2328',speed:8,path:pts(CLAYTON_ROAD_CAR)},
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:6,path:pts(RING_CAR)},

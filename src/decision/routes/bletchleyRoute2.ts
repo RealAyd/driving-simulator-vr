@@ -62,7 +62,7 @@ export const BLETCHLEY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Findlay Way (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(438.3,9.8),to:p(419.4,12),left:0.5}],
   actors:[
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(BUCKINGHAM_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:11,path:pts(BUCKINGHAM_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:10,path:pts(RING_CAR)},
     // On the crossing over Princes Way, from the near kerb, late on the lights.
     {id:'princes-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[406.2,-352.8],[406.3,-341.6],[406.5,-339.5]])},

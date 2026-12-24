@@ -62,7 +62,7 @@ export const SALISBURY_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'manor-down',name:'orange car',colour:'#cc5a14',speed:10,path:pts(MANOR_DOWN)},
     // Down Manor Road and along Kelsey Road behind the car, coming up to it pulled up, and past it.
     {id:'pass-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(PASS_CAR)},
-    {id:'rampart-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(RAMPART_CAR)},
+    {id:'rampart-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(RAMPART_CAR)},
     // Waiting at the Castle Street lights on the left, then across in front of the car.
     {id:'castle-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-443.6,29.1],[-436.4,30.1]])},
     {id:'mill-car',name:'black car',colour:'#1f2328',speed:10,path:pts(MILL_CAR)},

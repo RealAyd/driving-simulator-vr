@@ -54,7 +54,7 @@ export const OBAN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'combie-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(COMBIE_CROSSING_PEDESTRIAN)},
     {id:'glenshellach-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(GLENSHELLACH_RIGHT_CAR)},
     {id:'glenshellach-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(GLENSHELLACH_PEDESTRIAN)},
-    {id:'high-street-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(HIGH_STREET_LEFT_CAR)}
+    {id:'high-street-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(HIGH_STREET_LEFT_CAR)}
   ],
   challenges:[
     {

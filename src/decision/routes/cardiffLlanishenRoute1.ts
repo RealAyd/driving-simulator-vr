@@ -72,7 +72,7 @@ export const CARDIFF_LLANISHEN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
     // Behind the car along Heathwood Road, past it at the kerb, and left into Heathway.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'isan-car',name:'orange car',colour:'#cc5a14',speed:9,waits:true,path:pts(ISAN_CAR)},
-    {id:'heathway-car',name:'blue car',colour:'#2563eb',speed:9,waits:true,path:pts(HEATHWAY_CAR)},
+    {id:'heathway-car',name:'blue car',colour:'#1e3a8a',speed:9,waits:true,path:pts(HEATHWAY_CAR)},
     {id:'tywern-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(TYWERN_CAR)}
   ],
   challenges:[

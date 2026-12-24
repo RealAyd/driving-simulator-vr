@@ -72,7 +72,7 @@ export const ENFIELD_ROUTE_3:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'leave-van',name:'white van',colour:'#e5e7eb',speed:9,path:pts(LEAVE_VAN)},
     // Behind the car along Hoe Lane, past it at the kerb, and on.
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(EMERGE_CAR)},
     {id:'mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MINI_CAR)},
     // Waiting at the Green Street zebra on the left, then across in front of the car.
     {id:'zebra-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[85.1,1319.1],[84,1323.2],[83.1,1326.8],[82.3,1329.7]])},

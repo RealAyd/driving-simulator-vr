@@ -51,7 +51,7 @@ export const LLANTRISANT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'school-road-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(SCHOOL_ROAD_PEDESTRIAN)},
     {id:'miskin-mini-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(MISKIN_MINI_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'new-mill-turn-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(NEW_MILL_TURN_CAR)},
+    {id:'new-mill-turn-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(NEW_MILL_TURN_CAR)},
     {id:'school-road-pedestrian-back',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SCHOOL_ROAD_PEDESTRIAN_BACK)},
     {id:'school-road-roundabout-back-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(SCHOOL_ROAD_ROUNDABOUT_BACK_CAR)}
   ],

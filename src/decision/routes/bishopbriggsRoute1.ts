@@ -54,7 +54,7 @@ export const BISHOPBRIGGS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'cole-road-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(COLE_ROAD_ROUNDABOUT_CAR)},
     {id:'cadder-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(CADDER_ROUNDABOUT_CAR)},
     {id:'kirkintilloch-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(KIRKINTILLOCH_PEDESTRIAN)},
-    {id:'torrance-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(TORRANCE_ROUNDABOUT_CAR)}
+    {id:'torrance-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(TORRANCE_ROUNDABOUT_CAR)}
   ],
   challenges:[
     {

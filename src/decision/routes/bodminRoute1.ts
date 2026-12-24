@@ -73,7 +73,7 @@ export const BODMIN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // On the crossing on Priory Road, from the far kerb across the car's lane, on the red.
     {id:'priory-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-695.5,-786.6],[-695.2,-793.3],[-695,-797.6]])},
-    {id:'ring-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(RING_CAR)},
     {id:'oncoming-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ONCOMING_CAR)}
   ],
   challenges:[

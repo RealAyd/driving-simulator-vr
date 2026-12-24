@@ -80,7 +80,7 @@ export const ENFIELD_ROUTE_4:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'carterhatch-car',name:'grey car',colour:'#555b63',speed:8,path:pts(CARTERHATCH_CAR)},
     // Behind the car along Carterhatch Road, past it at the kerb, and off up The Sunny Road.
     {id:'move-off-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(MOVE_OFF_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:10,path:pts(EMERGE_CAR)}
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:10,path:pts(EMERGE_CAR)}
   ],
   challenges:[
     {

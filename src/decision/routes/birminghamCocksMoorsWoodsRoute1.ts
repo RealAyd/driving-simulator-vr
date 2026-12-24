@@ -52,7 +52,7 @@ export const BIRMINGHAM_COCKS_MOORS_WOODS_ROUTE_1:DecisionRoute=withTurnButtons(
     {id:'alcester-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(ALCESTER_LEFT_CAR)},
     {id:'school-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SCHOOL_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'maypole-lane-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(MAYPOLE_LANE_ROUNDABOUT_CAR)},
+    {id:'maypole-lane-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MAYPOLE_LANE_ROUNDABOUT_CAR)},
     {id:'maypole-roundabout-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(MAYPOLE_ROUNDABOUT_CAR)},
     {id:'alcester-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ALCESTER_CROSSING_PEDESTRIAN)},
     {id:'alcester-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ALCESTER_PEDESTRIAN)}

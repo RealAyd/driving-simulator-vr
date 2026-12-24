@@ -55,7 +55,7 @@ export const LUTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'adelaide-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ADELAIDE_CAR)},
     {id:'chapel-car',name:'silver car',colour:'#9ca3af',speed:9,path:pts(CHAPEL_CAR)},
-    {id:'ring-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(RING_CAR)},
+    {id:'ring-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(RING_CAR)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'oncoming-car',name:'black car',colour:'#111827',speed:8,path:pts(ONCOMING_CAR)}

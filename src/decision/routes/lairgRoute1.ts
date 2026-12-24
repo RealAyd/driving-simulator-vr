@@ -51,7 +51,7 @@ export const LAIRG_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'saval-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(SAVAL_PEDESTRIAN)},
     {id:'laundry-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(LAUNDRY_RIGHT_CAR)},
     {id:'laundry-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(LAUNDRY_PEDESTRIAN)},
-    {id:'main-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(MAIN_RIGHT_CAR)}
+    {id:'main-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(MAIN_RIGHT_CAR)}
   ],
   challenges:[
     {

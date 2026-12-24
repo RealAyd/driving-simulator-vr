@@ -51,7 +51,7 @@ export const ISLE_OF_SKYE_PORTREE_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
     {id:'woodpark-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WOODPARK_PEDESTRIAN)},
     {id:'woodpark-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(WOODPARK_ROUNDABOUT_CAR)},
     {id:'home-farm-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(HOME_FARM_PEDESTRIAN)},
-    {id:'bridge-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(BRIDGE_RIGHT_CAR)},
+    {id:'bridge-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(BRIDGE_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[

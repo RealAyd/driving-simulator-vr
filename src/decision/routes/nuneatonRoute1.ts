@@ -50,7 +50,7 @@ export const NUNEATON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(42.7,-2.5),to:p(61.6,13.9),left:0.5},{from:p(174.5,109.0),to:p(185.4,108.7),left:-0.6}],
   actors:[
     {id:'mini-car',name:'white car',colour:'#e5e7eb',speed:7,path:pts(MINI_CAR)},
-    {id:'tomkinson-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(TOMKINSON_CAR)},
+    {id:'tomkinson-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(TOMKINSON_CAR)},
     {id:'barpool-car',name:'grey car',colour:'#9ca3af',speed:7,path:pts(BARPOOL_CAR)},
     {id:'manor-court-car',name:'black car',colour:'#1f2328',speed:9,path:pts(MANOR_COURT_CAR)},
     {id:'earls-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(EARLS_PEDESTRIAN)},

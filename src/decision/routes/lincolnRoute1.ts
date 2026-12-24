@@ -53,7 +53,7 @@ export const LINCOLN_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'doddington-right-car',name:'grey car',colour:'#9ca3af',speed:13,path:pts(DODDINGTON_RIGHT_CAR)},
     {id:'whisby-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WHISBY_CROSSING_PEDESTRIAN)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'kingsley-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(KINGSLEY_ROUNDABOUT_CAR)},
+    {id:'kingsley-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(KINGSLEY_ROUNDABOUT_CAR)},
     {id:'kingsley-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(KINGSLEY_PEDESTRIAN)}
   ],
   challenges:[

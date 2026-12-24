@@ -54,7 +54,7 @@ export const HEYSHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'middleton-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(MIDDLETON_CROSSING_PEDESTRIAN)},
     {id:'smithy-turn-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(SMITHY_TURN_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'penrod-left-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(PENROD_LEFT_CAR)}
+    {id:'penrod-left-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PENROD_LEFT_CAR)}
   ],
   challenges:[
     {

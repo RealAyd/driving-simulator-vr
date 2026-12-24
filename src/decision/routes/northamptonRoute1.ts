@@ -75,7 +75,7 @@ export const NORTHAMPTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     // On the crossing on Mill Lane, from the far (north-west) kerb across the car's lane, on the red.
     {id:'mill-lane-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-86.2,-299.3],[-84.1,-294.2],[-83.1,-291.8],[-85.9,-290.6]])},
     {id:'harlestone-car',name:'brown car',colour:'#6b4226',speed:9,path:pts(HARLESTONE_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     // Behind the car along Merthyr Road, past it at the kerb, and on towards the Merthyr Road loop.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(GLADSTONE_CAR)}

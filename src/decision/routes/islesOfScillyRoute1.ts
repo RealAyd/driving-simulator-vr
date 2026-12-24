@@ -50,7 +50,7 @@ export const ISLES_OF_SCILLY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAft
     {id:'thomas-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(THOMAS_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'carn-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CARN_RIGHT_CAR)},
-    {id:'old-town-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(OLD_TOWN_RIGHT_CAR)},
+    {id:'old-town-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(OLD_TOWN_RIGHT_CAR)},
     {id:'old-town-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(OLD_TOWN_PEDESTRIAN)},
     {id:'church-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CHURCH_PEDESTRIAN)},
     {id:'well-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(WELL_RIGHT_CAR)}

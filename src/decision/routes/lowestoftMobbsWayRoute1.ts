@@ -54,7 +54,7 @@ export const LOWESTOFT_MOBBS_WAY_ROUTE_1:DecisionRoute=withTurnButtons(withBefor
     {id:'mobbs-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(MOBBS_RIGHT_CAR)},
     {id:'gorleston-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GORLESTON_CROSSING_PEDESTRIAN)},
     {id:'hall-lane-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(HALL_LANE_ROUNDABOUT_CAR)},
-    {id:'peto-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(PETO_ROUNDABOUT_CAR)},
+    {id:'peto-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(PETO_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'mobbs-into-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(MOBBS_INTO_RIGHT_CAR)}
   ],

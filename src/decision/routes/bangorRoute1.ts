@@ -52,7 +52,7 @@ export const BANGOR_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'estate-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(ESTATE_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'fairview-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(FAIRVIEW_RIGHT_CAR)},
-    {id:'orme-emerge-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(ORME_EMERGE_CAR)},
+    {id:'orme-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ORME_EMERGE_CAR)},
     {id:'strand-emerge-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(STRAND_EMERGE_CAR)},
     {id:'glan-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GLAN_PEDESTRIAN)},
     {id:'llandegai-roundabout-car',name:'black car',colour:'#1f2328',speed:8,path:pts(LLANDEGAI_ROUNDABOUT_CAR)}

@@ -49,7 +49,7 @@ export const BARNET_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter
   shifts:[{from:p(1.9,-426.6),to:p(-20.5,-415.5),left:0.5}],
   actors:[
     {id:'station-pedestrian',name:'pedestrian',colour:'#0f766e',speed:1.3,kind:'pedestrian',path:pts(STATION_PEDESTRIAN)},
-    {id:'potters-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(POTTERS_CAR)},
+    {id:'potters-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(POTTERS_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(CROSSING_PEDESTRIAN)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)}

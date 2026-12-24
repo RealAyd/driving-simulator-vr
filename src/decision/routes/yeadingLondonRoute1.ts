@@ -52,7 +52,7 @@ export const YEADING_LONDON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
   actors:[
     {id:'ring-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(PARKWAY_RING_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'yeading-lane-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(YEADING_LANE_CAR)},
+    {id:'yeading-lane-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(YEADING_LANE_CAR)},
     {id:'oncoming-car',name:'red car',colour:'#b91c1c',speed:10,path:pts(ONCOMING_CAR)},
     {id:'willow-tree-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(WILLOW_TREE_PEDESTRIAN)},
     {id:'ring-car-2',name:'black car',colour:'#1f2328',speed:8,path:pts(PARKWAY_RING_CAR_2)},

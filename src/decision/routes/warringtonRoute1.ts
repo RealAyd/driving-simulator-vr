@@ -74,7 +74,7 @@ export const WARRINGTON_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'mini-car',name:'green car',colour:'#166534',speed:7,path:pts(MINI_CAR)},
     {id:'oncoming-car',name:'grey car',colour:'#555b63',speed:9,path:pts(ONCOMING_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(EMERGE_CAR)}
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(EMERGE_CAR)}
   ],
   challenges:[
     {

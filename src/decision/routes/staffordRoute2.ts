@@ -78,7 +78,7 @@ export const STAFFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // Along Mahogany Drive from behind the car at the kerb, out round it, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     {id:'rbt-car',name:'silver car',colour:'#9ca3af',speed:8,path:pts(RBT_CAR)},
     {id:'arm-car-2',name:'yellow car',colour:'#eab308',speed:8,path:pts(ARM_CAR_2)}
   ],

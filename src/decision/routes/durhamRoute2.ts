@@ -64,7 +64,7 @@ export const DURHAM_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cock-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(COCK_CAR)},
     // On the crossing over Lowes Barn Bank, from the kerb on the car's left as it turns, across its way.
     {id:'lowes-pedestrian',name:'pedestrian',colour:'#1d4ed8',speed:1.3,kind:'pedestrian',waits:true,path:pts([[596.6,-1676],[596.6,-1685.2]])},
-    {id:'stone-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(STONE_CAR),signals:[{from:p(92,-1715.5),to:p(111.9,-1694.2),side:'right'}]},
+    {id:'stone-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(STONE_CAR),signals:[{from:p(92,-1715.5),to:p(111.9,-1694.2),side:'right'}]},
     // Behind the car along the A690, out round it at the kerb, and on.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     // Along St. John's Road's footway, across the mouth of Whitfield Court in front of the car.

@@ -55,7 +55,7 @@ export const ALNESS_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'high-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(HIGH_RIGHT_CAR)},
     {id:'novar-pedestrian',name:'pedestrian',colour:'#0e7490',speed:1.3,kind:'pedestrian',path:pts(NOVAR_PEDESTRIAN)},
-    {id:'fyrish-right-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(FYRISH_RIGHT_CAR)}
+    {id:'fyrish-right-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(FYRISH_RIGHT_CAR)}
   ],
   challenges:[
     {

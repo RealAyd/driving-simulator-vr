@@ -54,7 +54,7 @@ export const MERTHYR_TYDFIL_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfte
     {id:'merthyr-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MERTHYR_CROSSING_PEDESTRIAN)},
     {id:'pentrebach-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(PENTREBACH_ROUNDABOUT_CAR)},
     {id:'retail-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(RETAIL_PEDESTRIAN)},
-    {id:'leos-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(LEOS_ROUNDABOUT_CAR)},
+    {id:'leos-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(LEOS_ROUNDABOUT_CAR)},
     {id:'centre-turn-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(CENTRE_TURN_CAR)}
   ],
   challenges:[

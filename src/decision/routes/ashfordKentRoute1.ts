@@ -55,7 +55,7 @@ export const ASHFORD_KENT_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter(
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'magazine-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(MAGAZINE_ROUNDABOUT_CAR)},
     {id:'albert-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(ALBERT_RIGHT_CAR)},
-    {id:'albert-emerge-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(ALBERT_EMERGE_CAR)}
+    {id:'albert-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(ALBERT_EMERGE_CAR)}
   ],
   challenges:[
     {

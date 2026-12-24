@@ -71,7 +71,7 @@ export const AYLESBURY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'haydon-car',name:'green car',colour:'#16a34a',speed:8,path:pts(HAYDON_CAR)},
     // Along Griffin Lane from behind the car at the kerb, past it, and on south-west.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'arncott-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(ARNCOTT_CAR)}
+    {id:'arncott-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(ARNCOTT_CAR)}
   ],
   challenges:[
     {

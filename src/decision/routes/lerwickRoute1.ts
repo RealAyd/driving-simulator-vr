@@ -56,7 +56,7 @@ export const LERWICK_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'south-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(SOUTH_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'lochside-crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(LOCHSIDE_CROSSING_PEDESTRIAN)},
-    {id:'north-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(NORTH_ROUNDABOUT_CAR)},
+    {id:'north-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(NORTH_ROUNDABOUT_CAR)},
     {id:'harald-into-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(HARALD_INTO_CAR)}
   ],
   challenges:[

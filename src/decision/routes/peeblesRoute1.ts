@@ -52,7 +52,7 @@ export const PEEBLES_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'kingsland-square-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(KINGSLAND_SQUARE_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'edinburgh-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(EDINBURGH_RIGHT_CAR)},
-    {id:'innerleithen-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(INNERLEITHEN_ROUNDABOUT_CAR)},
+    {id:'innerleithen-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(INNERLEITHEN_ROUNDABOUT_CAR)},
     {id:'high-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(HIGH_CROSSING_PEDESTRIAN)},
     {id:'young-right-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(YOUNG_RIGHT_CAR)},
     {id:'rosetta-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(ROSETTA_PEDESTRIAN)}

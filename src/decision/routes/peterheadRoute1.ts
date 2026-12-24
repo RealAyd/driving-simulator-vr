@@ -51,7 +51,7 @@ export const PETERHEAD_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'south-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(SOUTH_RIGHT_CAR)},
     {id:'kinmundy-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(KINMUNDY_ROUNDABOUT_CAR)},
-    {id:'meethill-roundabout-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(MEETHILL_ROUNDABOUT_CAR)},
+    {id:'meethill-roundabout-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(MEETHILL_ROUNDABOUT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'meethill-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(MEETHILL_PEDESTRIAN)},
     {id:'south-right-2-car',name:'red car',colour:'#b91c1c',speed:9,path:pts(SOUTH_RIGHT_2_CAR)},

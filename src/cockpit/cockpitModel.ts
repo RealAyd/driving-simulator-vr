@@ -1,4 +1,5 @@
 import {Color3,CreateBox,CreateCapsule,CreateCylinder,CreatePlane,CreateRibbon,CreateSphere,CreateTorus,DynamicTexture,Mesh,Quaternion,StandardMaterial,TransformNode,Vector3,type Scene} from '../engine/babylon';
+import {LEARNER_PAINT} from '../assets/carSpecs';
 import type {Vec3} from '../contracts';
 import type {SeatConfig} from './seat';
 import type {Grip} from './driverBody';
@@ -64,7 +65,7 @@ export function buildCockpit(scene:Scene,vehicleNode:TransformNode,seat:SeatConf
   const trim=mat('cockpit-trim',new Color3(.11,.12,.14));
   const dashMat=mat('dashboard',new Color3(.17,.18,.2),.08);
   const fascia=mat('dashboard-fascia',new Color3(.24,.25,.27),.06);
-  const paint=mat('car-paint',new Color3(.78,.12,.12),.3);
+  const paint=mat('car-paint',Color3.FromHexString(LEARNER_PAINT),.3);
   const frame=mat('body-frame',new Color3(.2,.21,.23));
   const lining=mat('roof-lining',new Color3(.55,.55,.53));
   const glossBlack=mat('gloss-black',new Color3(.04,.04,.05),.35);

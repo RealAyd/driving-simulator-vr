@@ -74,7 +74,7 @@ export const REDDITCH_ROUTE_1:DecisionRoute={
  ],
  "actors": [
     {"id":"hewell-roundabout-car","name":"grey car","colour":"#555b63","speed":8,"path":pts(HEWELL_ROUNDABOUT_CAR)},
-    {"id":"windsor-roundabout-car","name":"blue car","colour":"#2563eb","speed":8,"path":pts(WINDSOR_ROUNDABOUT_CAR)},
+    {"id":"windsor-roundabout-car","name":"blue car","colour":"#1e3a8a","speed":8,"path":pts(WINDSOR_ROUNDABOUT_CAR)},
     {"id":"cyclist","name":"cyclist","colour":"#15803d","speed":6.5,"kind":"cyclist","path":pts(CYCLIST)},
     {"id":"birmingham-right-car","name":"white car","colour":"#e5e7eb","speed":9,"path":pts(BIRMINGHAM_RIGHT_CAR)},
     {"id":"clive-right-car","name":"grey car","colour":"#555b63","speed":9,"path":pts(CLIVE_RIGHT_CAR)},

@@ -70,7 +70,7 @@ export const BEDFORD_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
     // Along Clapham Road towards the roundabout, past the end of Linden Road.
     {id:'linden-car',name:'grey car',colour:'#9ca3af',speed:10,path:pts(LINDEN_CAR)},
     // Down Shakespeare Road and right into Cowper Road.
-    {id:'shakespeare-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(SHAKESPEARE_CAR)},
+    {id:'shakespeare-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SHAKESPEARE_CAR)},
     // On the signal crossing on Manton Lane, from the pavement on the car's left across to the island.
     {id:'manton-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,
       path:pts([[96.6,84.7],[97.7,85.9],[98.8,87.1],[99.9,88.4],[101,89.7],[102.1,90.9],[103.2,92.1]])}

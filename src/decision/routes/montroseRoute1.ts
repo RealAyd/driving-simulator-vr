@@ -52,7 +52,7 @@ export const MONTROSE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'ferry-right-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(FERRY_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'basin-view-roundabout-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(BASIN_VIEW_ROUNDABOUT_CAR)},
-    {id:'basin-view-roundabout-2-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(BASIN_VIEW_ROUNDABOUT_2_CAR)},
+    {id:'basin-view-roundabout-2-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(BASIN_VIEW_ROUNDABOUT_2_CAR)},
     {id:'hume-mini-car',name:'red car',colour:'#b91c1c',speed:8,path:pts(HUME_MINI_CAR)},
     {id:'george-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(GEORGE_PEDESTRIAN)},
     {id:'driving-test-centre-right-car',name:'black car',colour:'#1f2328',speed:9,path:pts(DRIVING_TEST_CENTRE_RIGHT_CAR)}

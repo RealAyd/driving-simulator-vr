@@ -64,7 +64,7 @@ export const BELVEDERE_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   shifts:[{from:p(-187,395.6),to:p(-172.1,394.4),left:.5},{from:p(119.3,108.6),to:p(109.5,115.3),left:.4}],
   actors:[
     {id:'leave-cyclist',name:'cyclist',colour:'#0e7490',speed:6,kind:'cyclist',path:pts(LEAVE_CYCLIST)},
-    {id:'emerge-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(EMERGE_CAR)},
+    {id:'emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(EMERGE_CAR)},
     // Along Bedonwell Road from behind the car at the kerb, past it.
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'brook-car',name:'grey car',colour:'#555b63',speed:9,path:pts(BROOK_CAR)},

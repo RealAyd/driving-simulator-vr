@@ -53,7 +53,7 @@ export const WREXHAM_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
   actors:[
     {id:'croesnewydd-roundabout-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(CROESNEWYDD_ROUNDABOUT_CAR)},
     {id:'croesnewydd-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CROESNEWYDD_CROSSING_PEDESTRIAN)},
-    {id:'bradley-right-car',name:'blue car',colour:'#1d4ed8',speed:8,path:pts(BRADLEY_RIGHT_CAR)},
+    {id:'bradley-right-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(BRADLEY_RIGHT_CAR)},
     {id:'ruthin-cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(RUTHIN_CYCLIST)},
     {id:'croesnewydd-right-car',name:'black car',colour:'#1f2328',speed:8,path:pts(CROESNEWYDD_RIGHT_CAR)}
   ],

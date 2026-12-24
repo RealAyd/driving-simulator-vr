@@ -54,7 +54,7 @@ export const HINCKLEY_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'rugby-crossing-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(RUGBY_CROSSING_PEDESTRIAN)},
     {id:'sketchley-mini-car',name:'white car',colour:'#e5e7eb',speed:8,path:pts(SKETCHLEY_MINI_CAR)},
     {id:'pyeharps-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(PYEHARPS_RIGHT_CAR)},
-    {id:'pyeharps-emerge-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(PYEHARPS_EMERGE_CAR)},
+    {id:'pyeharps-emerge-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(PYEHARPS_EMERGE_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)}
   ],
   challenges:[

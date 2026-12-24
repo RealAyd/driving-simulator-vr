@@ -52,7 +52,7 @@ export const BIRMINGHAM_KINGS_HEATH_ROUTE_1:DecisionRoute=withTurnButtons(withBe
   actors:[
     {id:'ars-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(ARS_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(STOTFOLD_CYCLIST)},
-    {id:'sladepool-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(SLADEPOOL_CAR)},
+    {id:'sladepool-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(SLADEPOOL_CAR)},
     {id:'ars-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(ARS_PEDESTRIAN)},
     {id:'crossing-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',waits:true,path:pts(CROSSING_PEDESTRIAN)},
     {id:'ring-car',name:'grey car',colour:'#6b7280',speed:8,path:pts(RING_CAR)},

@@ -50,7 +50,7 @@ export const THURSO_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeAfter({
     {id:'pennyland-left-car',name:'white car',colour:'#e5e7eb',speed:9,path:pts(PENNYLAND_LEFT_CAR)},
     {id:'castlegreen-right-car',name:'grey car',colour:'#9ca3af',speed:9,path:pts(CASTLEGREEN_RIGHT_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
-    {id:'castlegreen-into-car',name:'blue car',colour:'#1d4ed8',speed:9,path:pts(CASTLEGREEN_INTO_CAR)},
+    {id:'castlegreen-into-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(CASTLEGREEN_INTO_CAR)},
     {id:'castlegreen-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(CASTLEGREEN_PEDESTRIAN)},
     {id:'pennyland-pedestrian',name:'pedestrian',colour:'#7c3aed',speed:1.3,kind:'pedestrian',path:pts(PENNYLAND_PEDESTRIAN)}
   ],

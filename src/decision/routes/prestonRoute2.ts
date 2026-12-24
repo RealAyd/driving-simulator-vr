@@ -59,7 +59,7 @@ export const PRESTON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
   // Pulled in to the kerb on Mariners Way (no cars parked along it: room for the cyclist to pass).
   shifts:[{from:p(280.7,99.9),to:p(249.7,101.4),left:.35}],
   actors:[
-    {id:'leave-car',name:'blue car',colour:'#2563eb',speed:9,path:pts(LEAVE_CAR)},
+    {id:'leave-car',name:'blue car',colour:'#1e3a8a',speed:9,path:pts(LEAVE_CAR)},
     {id:'ring-car',name:'black car',colour:'#1f2328',speed:8,path:pts(RING_CAR)},
     // On the crossing past the Pedders Way lights, from the left-hand kerb across the car's lane to the central reserve.
     {id:'pedders-pedestrian',name:'pedestrian',colour:'#7c2d12',speed:1.3,kind:'pedestrian',waits:true,path:pts([[24.8,-46.8],[24.8,-39.6],[27.5,-39.6]])},

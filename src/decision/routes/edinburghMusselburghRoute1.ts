@@ -53,7 +53,7 @@ export const EDINBURGH_MUSSELBURGH_ROUTE_1:DecisionRoute=withTurnButtons(withBef
     {id:'newhailes-car',name:'white car',colour:'#e5e7eb',speed:10,path:pts(NEWHAILES_CAR)},
     {id:'cyclist',name:'cyclist',colour:'#15803d',speed:6.5,kind:'cyclist',path:pts(CYCLIST)},
     {id:'oncoming-car',name:'grey car',colour:'#9ca3af',speed:8,path:pts(ONCOMING_CAR)},
-    {id:'whitehill-car',name:'blue car',colour:'#2563eb',speed:8,path:pts(WHITEHILL_CAR)},
+    {id:'whitehill-car',name:'blue car',colour:'#1e3a8a',speed:8,path:pts(WHITEHILL_CAR)},
     {id:'newhailes-pedestrian',name:'pedestrian',colour:'#b45309',speed:1.3,kind:'pedestrian',path:pts(NEWHAILES_PEDESTRIAN)},
     {id:'ring-car',name:'silver car',colour:'#cbd5e1',speed:8,path:pts(RING_CAR)}
   ],

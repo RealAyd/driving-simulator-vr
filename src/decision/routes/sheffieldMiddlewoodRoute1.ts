@@ -64,7 +64,7 @@ export const SHEFFIELD_MIDDLEWOOD_ROUTE_1:DecisionRoute=withTurnButtons(withBefo
     // Along the Winn Gardens footway from the left, across the car park's way out.
     {id:'tc-pedestrian',name:'pedestrian',colour:'#4b5563',speed:1.3,kind:'pedestrian',waits:true,path:pts([[-46.9,-593.5],[-59.1,-584.9]])},
     {id:'tc-car',name:'brown car',colour:'#6b4226',speed:10,path:pts(TC_CAR)},
-    {id:'langsett-car',name:'blue car',colour:'#2563eb',speed:11,path:pts(LANGSETT_CAR)},
+    {id:'langsett-car',name:'blue car',colour:'#1e3a8a',speed:11,path:pts(LANGSETT_CAR)},
     {id:'worrall-car',name:'orange car',colour:'#cc5a14',speed:11,path:pts(WORRALL_CAR)},
     // Behind the car along Wadsley Lane, to its pull-up, and past it.
     {id:'wadsley-car',name:'grey car',colour:'#555b63',speed:10,yields:true,path:pts(WADSLEY_CAR)},
