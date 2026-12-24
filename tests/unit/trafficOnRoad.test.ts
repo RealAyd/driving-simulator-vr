@@ -1,0 +1,35 @@
+import {describe,expect,it} from 'vitest';
+import {parseLocation} from '../../src/contracts';
+import {surfaceAt} from '../../src/world/roadGeometry';
+import {prepareRoundabouts} from '../../src/world/roundabouts';
+import {RoadNetwork} from '../../src/test/route';
+import {driveRoute} from './trafficDrive';
+
+// (Node modules by name: the unit tests are type-checked for the browser.)
+const node=(m:string)=>import(/* @vite-ignore */ m);
+
+describe('Background traffic keeps to the road (one-lane streets, mini-roundabouts, overtaking)',()=>{
+  // Before: cars in these towns had a wheel on the pavement 1.3 to 2.4% of the time (half a lane too far over on roads
+  // one lane wide; round the outside of mini-roundabouts; round a bicycle where there is no room for it).
+  for(const [scene,metres] of [['chorley-route-1',900],['lanark-route-1',900]] as const)it(scene,async()=>{
+    const {gunzipSync}=await node('node:zlib'),{readFileSync}=await node('node:fs');
+    const loc=parseLocation(JSON.parse(gunzipSync(readFileSync(`public/scenes/${scene}.json.gz`)).toString()).location);
+    // As the app sets a scene up: its roundabouts prepared, the learner on the nearest road.
+    prepareRoundabouts(loc);
+    const b=new RoadNetwork(loc).startNear(loc.spawn.position.x,loc.spawn.position.z,loc.spawn.headingDeg*Math.PI/180)!;
+    loc.spawn={...loc.spawn,position:{x:b.x,z:b.z},headingDeg:(b.heading*180/Math.PI+360)%360};
+    const on=(x:number,z:number)=>surfaceAt(loc,x,z)?.kind==='carriageway';
+    let step=0,seen=0,off=0;
+    driveRoute(loc,5,{},metres,9,({traffic})=>{
+      if(step++%6)return;
+      for(const car of traffic.cars){
+        if(!car.visible||car.parked||car.kind==='cycle')continue;
+        const p=car.pose.position,fx=Math.sin(car.pose.heading),fz=-Math.cos(car.pose.heading),w=car.halfWidth-.45;
+        seen++;
+        if([-.6,.6].some(a=>[-1,1].some(s=>!on(p.x+fx*a*car.halfLength-fz*s*w,p.z+fz*a*car.halfLength+fx*s*w))))off++;
+      }
+    });
+    expect(seen).toBeGreaterThan(500);
+    expect(off/seen,`${(off/seen*100).toFixed(2)}% of the time over the edge`).toBeLessThan(.008);
+  },240_000);
+});

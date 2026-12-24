@@ -56,6 +56,40 @@ export function aroundMini(m:MiniRoundabout,a:Vec2,b:Vec2,tightest=0):Vec2[]{
   return out;
 }
 
+/** Least a car's middle keeps from the painted disc on a turn that does not go round it (metres). */
+const PASS_DISC=1.2;
+/**
+ * The way through a mini-roundabout for a car in its lane: from `a` heading `inward` to `b` heading `outward` (its own
+ * places in the lanes in and out, not the roads' middles), a smooth curve all the way. A left turn (or any way that
+ * leaves the disc well to its right) goes straight from lane to lane, round the corner; any other goes clockwise
+ * round the disc, clear of it. (Drawn from the roads' middles and moved over by a lane's width, as it was, a left turn
+ * went round the outside of the junction, over the corner of the pavement.)
+ */
+export function throughMini(m:MiniRoundabout,a:Vec2,inward:Vec2,b:Vec2,outward:Vec2):Vec2[]{
+  const c=m.position,disc=m.discDiameter/2,R=disc+DISC_CLEARANCE;
+  const ease=(p:Vec2,u:Vec2,q:Vec2,v:Vec2,n:number):Vec2[]=>{
+    const h=.42*Math.hypot(q.x-p.x,q.z-p.z),p1={x:p.x+u.x*h,z:p.z+u.z*h},q1={x:q.x-v.x*h,z:q.z-v.z*h};
+    return Array.from({length:n+1},(_,k)=>{const t=k/n,w=1-t,A=w*w*w,B=3*w*w*t,C=3*w*t*t,D=t*t*t;
+      return {x:A*p.x+B*p1.x+C*q1.x+D*q.x,z:A*p.z+B*p1.z+C*q1.z+D*q.z}});
+  };
+  const ta=Math.atan2(a.z-c.z,a.x-c.x),tb=Math.atan2(b.z-c.z,b.x-c.x),da=Math.hypot(a.x-c.x,a.z-c.z),db=Math.hypot(b.x-c.x,b.z-c.z);
+  let sweep=((tb-ta)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+  if(sweep<.35)sweep+=2*Math.PI;
+  const direct=ease(a,inward,b,outward,12);
+  // (The disc on its right all the way, and clear of it.)
+  if(sweep<Math.PI*.95&&direct.every((p,i)=>{
+    const q=direct[Math.min(i+1,direct.length-1)]!,o=direct[Math.max(0,i-1)]!;
+    return Math.hypot(p.x-c.x,p.z-c.z)>disc+PASS_DISC&&(q.x-o.x)*(c.z-p.z)-(q.z-o.z)*(c.x-p.x)>0;
+  }))return direct;
+  // Round the disc: on to the circle a little past where a straight line from `a` touches it, off it the same way.
+  const lead=(d:number)=>Math.acos(Math.min(1,R/Math.max(d,R)))+.2;
+  let on=ta+lead(da),off=ta+sweep-lead(db);
+  if(off<on)on=off=(on+off)/2;
+  const at=(t:number)=>({x:c.x+Math.cos(t)*R,z:c.z+Math.sin(t)*R}),along=(t:number)=>({x:-Math.sin(t),z:Math.cos(t)});
+  const n=Math.max(1,Math.ceil((off-on)/.15)),arc=Array.from({length:n+1},(_,k)=>at(on+(off-on)*k/n));
+  return [...ease(a,inward,at(on),along(on),8),...arc.slice(1,-1),...ease(at(off),along(off),b,outward,8).slice(off>on?0:1)];
+}
+
 /** The mini-roundabout a junction point belongs to, if any. */
 export function miniAt(minis:readonly MiniRoundabout[],p:Vec2):MiniRoundabout|null{
   return minis.find(m=>Math.hypot(p.x-m.position.x,p.z-m.position.z)<m.radius+2.5)??null;

@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {aroundMini,miniAt} from '../../src/world/miniRoundabout';
+import {aroundMini,miniAt,throughMini} from '../../src/world/miniRoundabout';
 
 // x east, z south. A car arriving from the south (heading north) in the left lane enters at the west side of its road.
 const m={position:{x:0,z:0},radius:7,discDiameter:2.6};
@@ -40,5 +40,24 @@ describe('mini-roundabouts: clockwise round the painted disc',()=>{
   it('finds the mini-roundabout a junction point belongs to',()=>{
     expect(miniAt([m],{x:8,z:0})).toBe(m);
     expect(miniAt([m],{x:12,z:0})).toBeNull();
+  });
+
+  it('a car in its lane goes from lane to lane: clockwise, clear of the disc, never outside the junction on a left turn',()=>{
+    const north={x:0,z:-1},ways={left:{b:{x:-7,z:1.8},out:{x:-1,z:0}},ahead:{b:{x:-1.8,z:-7},out:{x:0,z:-1}},right:{b:{x:7,z:-1.8},out:{x:1,z:0}},back:{b:{x:1.8,z:7},out:{x:0,z:1}}};
+    for(const [name,{b,out}] of Object.entries(ways)){
+      const p=throughMini(m,entryFromSouth,north,b,out);
+      expect(Math.hypot(p[0]!.x-entryFromSouth.x,p[0]!.z-entryFromSouth.z),name).toBeLessThan(1e-6);
+      expect(Math.hypot(p.at(-1)!.x-b.x,p.at(-1)!.z-b.z),name).toBeLessThan(1e-6);
+      expect(swept(p),name).toBeGreaterThan(0);
+      // Its right-hand wheels (.95 m from its middle) keep off the disc.
+      expect(Math.min(...p.map(radius)),name).toBeGreaterThan(1.3+.95);
+      // No sharp corner anywhere along it.
+      for(let i=1;i<p.length-1;i++){
+        const u={x:p[i]!.x-p[i-1]!.x,z:p[i]!.z-p[i-1]!.z},v={x:p[i+1]!.x-p[i]!.x,z:p[i+1]!.z-p[i]!.z};
+        expect(Math.abs(Math.atan2(u.x*v.z-u.z*v.x,u.x*v.x+u.z*v.z)),`${name} ${i}`).toBeLessThan(.6);
+      }
+    }
+    // Turning left it stays inside the corner between the two lanes (it used to swing out over the pavement).
+    for(const q of throughMini(m,entryFromSouth,north,ways.left.b,ways.left.out)){expect(q.x).toBeGreaterThanOrEqual(-7-1e-6);expect(q.z).toBeLessThanOrEqual(7+1e-6);expect(Math.min(-q.x,q.z)).toBeGreaterThan(1.7)}
   });
 });
