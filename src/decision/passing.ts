@@ -1,4 +1,4 @@
-import type {Stage} from './assess';
+import {beforeGoing,type Stage} from './assess';
 import type {Vec2} from '../contracts';
 import type {ChallengeDef,DecisionRoute} from './route';
 import {metresToMeet,samples} from './gap';
@@ -57,7 +57,8 @@ export function passingStage(c:ChallengeDef):{wait:Stage;clear:Stage}|null{
  * The route as it is driven this time (where traffic is waited for, it is closer in than depicted, SOONER): at some give ways the road user has already gone by when the car reaches the
  * line (as on a real drive, traffic is not always there), and the right decision is to go, not to wait. The stage
  * that asked to wait is asked with the road user gone by: everything else in it (mirrors, signal, looks) as before,
- * going is now right and waiting is undue hesitation, as the stage after it (the road user gone by) has it.
+ * going is now right and waiting is undue hesitation, as the stage after it (the road user gone by) has it, and going
+ * takes the looks that stage asks for: pulling out without one was marked as nothing wrong.
  */
 export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.random,way?:readonly Vec2[]|null):DecisionRoute{
   let changed=false;
@@ -92,9 +93,15 @@ export function withPassedTraffic(route:DecisionRoute,random:()=>number=Math.ran
     const to=(id:string)=>id===clear.id?wait.id:id;
     const next:Stage['next']={};
     for(const k of ['wait','go','then'] as const){const t=clear.next[k];if(t!==undefined)next[k]=to(t)}
+    const looks=beforeGoing(wait,clear),order=clear.accepted[0]??[];
+    // (The looks going takes that are not in the answer yet, just before going, in the order the stage after has them.)
+    const answer=(seq:readonly string[])=>{
+      const missing=looks.filter(r=>!r.anyOf.some(a=>seq.includes(a))).map(r=>r.anyOf.find(a=>order.includes(a))??r.anyOf[0]!);
+      return seq.flatMap(a=>a===hold?[...new Set([...order.filter(o=>missing.includes(o)),...missing]),go]:[a]);
+    };
     const asked:Stage={...wait,safe:'go',next,explain:clear.explain,
-      rules:[...wait.rules.filter(r=>r.kind!=='unsafe'&&!(r.kind==='before'&&r.action===hold)),...clear.rules.filter(r=>r.kind==='hesitation')],
-      accepted:wait.accepted.map(seq=>seq.map(a=>a===hold?go:a))};
+      rules:[...wait.rules.filter(r=>r.kind!=='unsafe'&&!(r.kind==='before'&&r.action===hold)),...looks,...clear.rules.filter(r=>r.kind==='hesitation')],
+      accepted:wait.accepted.map(answer)};
     const stages=c.stages.filter(s=>s!==clear).map(s=>s===wait?asked:s);
     const place={...c.place,[wait.id]:{...c.place[wait.id]!,when:c.place[clear.id]!.when!}};delete place[clear.id];
     // (At its own speed, not paced to meet the car: gone by before the car is there.)

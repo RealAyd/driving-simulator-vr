@@ -1,5 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {DECISION_ROUTES} from '../../src/decision/routes';
+import {assessStage} from '../../src/decision/assess';
 import {passingStage,STILL_TO_COME,withPassedTraffic} from '../../src/decision/passing';
 import {decisionPath} from '../../src/decision/plan';
 import {metresToMeet,samples} from '../../src/decision/gap';
@@ -55,5 +56,27 @@ describe('give ways whose traffic has sometimes already passed',()=>{
     }
     expect(n).toBeGreaterThan(20);
     console.log('give ways that can be passed:',n);
+  });
+  // (Pulling out with no look at all was marked as nothing wrong where the road user had already gone by.)
+  it('with the road user gone by, going still takes the looks: marked without them, clean with the answer shown',()=>{
+    const wrong:string[]=[];let n=0;
+    for(const r of DECISION_ROUTES)for(const c of withPassedTraffic(r,()=>0).challenges){
+      if(!c.passed)continue;
+      const was=r.challenges.find(x=>x.id===c.id)!,{wait,clear}=passingStage(was)!,s=c.stages.find(x=>x.id===wait.id)!,at=`${r.id}:${c.id}`;n++;
+      const need=clear.rules.flatMap(x=>x.kind==='required'&&x.when!=='wait'?[x.anyOf]:[]);
+      const bare=assessStage(c,s.id,[s.go!]).faults;
+      for(const anyOf of need)if(!s.rules.some(x=>x.kind==='required'&&x.anyOf.every(a=>anyOf.includes(a))&&bare.some(f=>f.ruleId===x.id)))wrong.push(`${at}: going without ${anyOf.join('/')} is not marked`);
+      const earlier=new Map(c.stages.slice(0,c.stages.indexOf(s)).map(x=>[x.id,x.accepted[0]??[]]));
+      for(const seq of s.accepted)for(const f of assessStage(c,s.id,seq,earlier).faults)wrong.push(`${at}: the answer ${seq.join(',')} is marked ${f.title}`);
+      for(const a of s.accepted.flat())if(!s.buttons.includes(a)&&!was.stages.some(x=>x.buttons.includes(a)))wrong.push(`${at}: no button for ${a}`);
+      for(const f of bare)if(/\bagain\b|last look|while you wa|\belse\b/i.test(f.message)||/Out-of-date/.test(f.title))wrong.push(`${at}: ${f.title}: ${f.message}`);
+    }
+    expect(n).toBeGreaterThan(20);
+    expect(wrong.slice(0,40),`${wrong.length} wrong of ${n}`).toEqual([]);
+  });
+  it('and so where it had gone by when the decision came',()=>{
+    const c=route.challenges.find(x=>x.id==='drive-mini')!,s=c.stages[0]!;
+    expect(assessStage(c,s.id,[s.go!],new Map(),true).faults.map(f=>f.title)).toContain('No look right');
+    expect(assessStage(c,s.id,[s.go!],new Map(),true).intervened).toBe(false);
   });
 });
