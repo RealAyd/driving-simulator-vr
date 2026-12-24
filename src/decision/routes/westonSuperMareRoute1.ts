@@ -67,7 +67,7 @@ export const WESTON_SUPER_MARE_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       endAt:p(60.7,145.0),
       quiet:[{x:47,z:102,radius:26}],
       place:{
-        approach:{pause:{kind:'moving',at:p(25.5,46.2)},when:{actor:'sunnyside-pedestrian',at:p(51.8,100.2)},frame:{yaw:0,pitch:28},
+        approach:{pause:{kind:'moving',at:p(25.5,46.2)},when:{actor:'sunnyside-pedestrian',at:p(49.6,101.1)},frame:{yaw:0,pitch:28},
           state:'On Sunnyside Road North.'},
         held:{pause:{kind:'stop',at:p(39.5,83.7)},when:{actor:'sunnyside-pedestrian',at:p(42.5,104.1)},frame:{yaw:0,pitch:26},
           state:'Stopped short of where the pedestrian crossed.'}

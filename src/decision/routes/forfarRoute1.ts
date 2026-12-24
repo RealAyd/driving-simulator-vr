@@ -37,7 +37,7 @@ const BEFORE:Record<string,BeforeMerge>={
   'castle-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(326.7,-427.5)},when:{actor:'castle-mini-car',at:p(348.1,-412.4)},frame:{yaw:-60,pitch:40,shift:-4},
     state:'At the give way line of the mini-roundabout.'}},
   // (Round the bend: the houses hide the crossing until there.)
-  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(379.2,-81.5)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(405.3,-84.8)},panel:'right',frame:{yaw:0,pitch:44,shift:4},
+  'high-crossing':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(379.2,-81.5)},lights:'red',when:{actor:'high-crossing-pedestrian',at:p(405.3,-84.8)},panel:'right',frame:{yaw:40,pitch:28},
     state:'On East High Street, the crossing just ahead.'}},
   'east-port-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(791.3,-231.6)},lights:'red',frame:{yaw:0,pitch:44,shift:4},
     state:'Approaching the lights on East High Street. They are red.'}}
