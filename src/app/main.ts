@@ -23,7 +23,7 @@ import {CyclistModels,CYCLIST_CREDIT} from '../actors/cyclistModel';
 import {busVisual,cyclistVisual,deliveryCyclistVisual,motorbikeVisual,pedestrianFigure,vehicleVisual,walkerFigure} from '../actors/actorVisuals';
 import {ROAD_USER_MODELS,RoadUserModel} from '../assets/roadUserModels';
 import {preloadPhotos} from '../world/photoTextures';
-import {VehicleLights,findLamps,type LampLayout} from '../actors/vehicleLights';
+import {VehicleLights,findLamps,type LampLayout,stillLamps} from '../actors/vehicleLights';
 import {Bus,BUS_SIZE} from '../actors/bus';
 import {appearance,layoutCrowd,personPose,type Person} from '../world/crowd';
 import {drivingView,prepareRoundabouts} from '../world/roundabouts';
@@ -3121,6 +3121,7 @@ export async function boot():Promise<void>{
   const tiltM=new Matrix(),tiltQ=new Quaternion();
   // Behind-the-car view: a camera following the car, for getting a feel for its position on the road. Not a driver's
   // view: the head (and so observations) stays in the driver's seat, and the results say how long it was used.
+  let stillView:{eye:{x:number;y:number;z:number};look:{x:number;y:number;z:number};fov:number}|null=null;
   let behind=false,behindSeconds=0;
   /** Where the behind-the-car camera is on its circle round the car (radians: 0 straight behind; height angle). */
   const orbit={yaw:0,pitch:Math.atan2(BEHIND_EYE.y,BEHIND_EYE.z)};
@@ -3676,7 +3677,11 @@ export async function boot():Promise<void>{
         if(performance.now()>cameraAim.until)cameraAim=null;
       }
       const r=Math.hypot(BEHIND_EYE.y,BEHIND_EYE.z);
-      if(bayDrill()){
+      if(stillView){
+        // (A still picture: the eye and what it looks at, in the car's own frame, and how wide the view is.)
+        const e=localToWorld(pose,stillView.eye),l=localToWorld(pose,stillView.look);
+        camera.fov=degToRad(stillView.fov);camera.position.set(e.x,e.y,e.z);camera.setTarget(new Vector3(l.x,l.y,l.z));
+      }else if(bayDrill()){
         // Parking in a bay: further out, framed on the car and the bay to park in (bayFraming.ts), swung round by a drag.
         const m=runtime?.examiner?.manoeuvre,aspect=engine.getAspectRatio(camera),across=camera.fov/2;
         const f=bayFraming.update(dt,pose,m?.bay&&bayHighlight.enabled?m.bay:null,{halfAcross:across,halfUp:Math.atan(Math.tan(across)/aspect),pitch:orbit.pitch},orbit.yaw,r*1.3,bayRefNow?.marks.flat());
@@ -3868,6 +3873,8 @@ export async function boot():Promise<void>{
     /** Diagnostics (scenario captures): an action as the driver's controls give it, e.g. 'indicator-left'. */
     act:(action:InputAction)=>onAction(action),
     /** Diagnostics (scenario captures): the camera behind the car, turned `yawDeg` round it (0: looking ahead). */
+    /** Diagnostics (still pictures, tools/stills/still.cjs): the camera behind the car placed exactly. */
+    stillView:(v:typeof stillView)=>{stillView=v;stillLamps.on=!!v;setBehind(true)},
     behindView:(on:boolean,yawDeg=0)=>{setBehind(on);if(on)orbit.yaw=degToRad(yawDeg)},
     /** Diagnostics (memory): meshes by name (up to the first digit or dash-digit), with vertices and indices, biggest
      * first; and the instances and textures. */
