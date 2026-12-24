@@ -1,0 +1,170 @@
+{
+ "centre": "Grimsby Coldwater",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.58062,
+  "lon": -0.11358
+ },
+ "address_checked": "2026-12-22",
+ "address": "Grimsby Coldwater Driving Test Centre, Estate Road 1, South Humberside Trading Estate, Pyewipe, Grimsby DN31 2TB",
+ "address_note": "Settled on Estate Road No 1. DVSA's position (content/centres/test-centres.json, DN31 2TB, 5,754 tests) is in the yard on the north side of Estate Road No 1; routepov.com gives Estate Road 1, South Humberside Trading Estate, Pyewipe, DN31 2TB, and all 39 of its recorded traces use Estate Road No 1. gov.uk's centre finder could not be read from this machine (to recheck there).",
+ "searches": [
+  "routepov.com/centres/grimsby-coldwater (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/grimsby-coldwater",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Estate Road No 1",
+    "Moody Lane",
+    "West Coates Road",
+    "Great Coates Road",
+    "Westgate",
+    "Woad Lane",
+    "Bargate",
+    "Estate Road No 2"
+   ],
+   "note": "39 GPS traces of real tests. Roads used most: Estate Road No 1 39 of 39, Moody Lane 29 of 39, West Coates Road 29 of 39, Great Coates Road 28 of 39, Westgate 25 of 39, Woad Lane 23 of 39, Bargate 20 of 39, Estate Road No 2 20 of 39."
+  }
+ ],
+ "places": [
+  {
+   "name": "Estate Road No 1",
+   "kind": "road",
+   "map": {
+    "lat": 53.579606,
+    "lon": -0.11013
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 39 traces."
+  },
+  {
+   "name": "Moody Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.582757,
+    "lon": -0.111946
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "West Coates Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.576735,
+    "lon": -0.098243
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Westgate",
+   "kind": "road",
+   "map": {
+    "lat": 53.57481,
+    "lon": -0.095852
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Woad Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.582301,
+    "lon": -0.119293
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Estate Road No 2",
+   "kind": "road",
+   "map": {
+    "lat": 53.575491,
+    "lon": -0.113442
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Pyewipe roundabout (Estate Road No 1, Estate Road No 2, A180)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.578128,
+    "lon": -0.10902
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Estate Road No 1 at Woad Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.581147,
+    "lon": -0.120046
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Woad Lane at Moody Lane",
+   "kind": "junction",
+   "map": {
+    "lat": 53.583842,
+    "lon": -0.118624
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  },
+  {
+   "name": "Moody Lane roundabout (Moody Lane, Gilbey Road)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.580915,
+    "lon": -0.100152
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Great Coates Road",
+  "Bargate"
+ ],
+ "summary": "Likely: 6 roads in the scene from one source (routepov.com's 39 recorded traces) and 4 junctions on them (our reading). Nothing confirmed."
+}

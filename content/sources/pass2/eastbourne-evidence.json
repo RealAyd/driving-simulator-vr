@@ -1,0 +1,135 @@
+{
+ "centre": "Eastbourne",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.78249,
+  "lon": 0.3097
+ },
+ "address_checked": "2026-12-22",
+ "address": "Eastbourne Driving Test Centre, 1 Coastguard Cottages, 84 Wartling Road, Eastbourne BN22 7PT",
+ "address_note": "gov.uk's Find a driving test centre gives 1 Coastguard Cottages, 84 Wartling Road, Eastbourne BN22 7PT (read 22 December 2026). DVSA's position (content/centres/test-centres.json) is on Wartling Road about 200 m west of the Sovereign Roundabout, and all 41 of routepov.com's traces use Wartling Road.",
+ "searches": [
+  "routepov.com/centres/eastbourne (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/eastbourne",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Wartling Road",
+    "Lottbridge Drove",
+    "Royal Parade",
+    "Highfield Link",
+    "Seaside",
+    "Willingdon Road"
+   ],
+   "note": "41 GPS traces of real tests. Roads used most: Wartling Road 41 of 41, Sovereign Roundabout 39, Lottbridge Drove 38, Royal Parade 27, Lottbridge Roundabout 25, Highfield Link, Seaside and Willingdon Road 22. The page lists only these eight."
+  }
+ ],
+ "places": [
+  {
+   "name": "Wartling Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.78246,
+    "lon": 0.31044
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 41 of 41 traces."
+  },
+  {
+   "name": "Lottbridge Drove",
+   "kind": "road",
+   "map": {
+    "lat": 50.783276,
+    "lon": 0.312306
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 38 of 41 traces."
+  },
+  {
+   "name": "Royal Parade",
+   "kind": "road",
+   "map": {
+    "lat": 50.782514,
+    "lon": 0.312746
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 41 traces."
+  },
+  {
+   "name": "Seaside",
+   "kind": "road",
+   "map": {
+    "lat": 50.784969,
+    "lon": 0.305724
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 22 of 41 traces."
+  },
+  {
+   "name": "Sovereign Roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.782995,
+    "lon": 0.313052
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Named by the source: on 39 of 41 traces."
+  },
+  {
+   "name": "Seaside Roundabout (Lottbridge Drove and Seaside)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.785995,
+    "lon": 0.306786
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a roundabout)."
+  },
+  {
+   "name": "Wartling Road at Seaside",
+   "kind": "junction",
+   "map": {
+    "lat": 50.781252,
+    "lon": 0.301629
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Lottbridge Roundabout",
+  "Highfield Link",
+  "Willingdon Road"
+ ],
+ "summary": "Likely: 6 roads and the Sovereign Roundabout from one source (routepov.com's 41 recorded traces; the page names only the eight places used most), and 2 junctions where traced roads meet. Nothing confirmed. Highfield Link, Willingdon Road and the Lottbridge Roundabout are further out, to the north-west."
+}

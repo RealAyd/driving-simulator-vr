@@ -1,0 +1,201 @@
+{
+ "centre": "Blackpool",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.77715,
+  "lon": -3.03504
+ },
+ "address_checked": "2026-12-22",
+ "address": "Blackpool Driving Test Centre, Unit 8, The Pavilions, Avroe Crescent, Blackpool FY4 2DP",
+ "address_note": "Read on gov.uk's find-driving-test-centre page for FY4 2DP on 22 December 2026: Unit 8, The Pavilions, Avroe Crescent, Blackpool FY4 2DP, with the notice that the centre moved there (all tests from Wednesday 15 April 2026). DVSA's position (content/centres/test-centres.json, 6,271 tests) is on The Pavilions, and routepov.com gives the same address; its 15 traces (last updated 30 October 2026, after the move) all use Avroe Crescent and Amy Johnson Way, so they are for the current site.",
+ "searches": [
+  "gov.uk/find-driving-test-centre, postcode FY4 2DP (2026-12-22)",
+  "routepov.com/centres/blackpool (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/blackpool",
+   "published": "routes last updated 30 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Amy Johnson Way",
+    "Avroe Crescent",
+    "Squires Gate Lane",
+    "The Pavilions",
+    "Midgeland Road",
+    "Progress Way",
+    "Common Edge Road",
+    "School Road"
+   ],
+   "note": "15 GPS traces of real tests, 5.9 to 12 miles long. Roads used most: Amy Johnson Way, Avroe Crescent and Squires Gate Lane 15 of 15, The Pavilions 13, Midgeland Road 10, Progress Way 9, Common Edge Road and School Road 6."
+  }
+ ],
+ "places": [
+  {
+   "name": "Amy Johnson Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.778526,
+    "lon": -3.03279
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 15 traces."
+  },
+  {
+   "name": "Avroe Crescent",
+   "kind": "road",
+   "map": {
+    "lat": 53.77793,
+    "lon": -3.033679
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on all 15 traces."
+  },
+  {
+   "name": "Squires Gate Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.78147,
+    "lon": -3.028497
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 15 traces."
+  },
+  {
+   "name": "The Pavilions",
+   "kind": "road",
+   "map": {
+    "lat": 53.777273,
+    "lon": -3.034743
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's own road; on 13 of 15 traces."
+  },
+  {
+   "name": "Common Edge Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.781642,
+    "lon": -3.020814
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "Progress Way",
+   "kind": "road",
+   "map": {
+    "lat": 53.783112,
+    "lon": -3.019085
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 9 of 15 traces."
+  },
+  {
+   "name": "School Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.778171,
+    "lon": -3.015588
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 6 of 15 traces."
+  },
+  {
+   "name": "Avroe Crescent at Amy Johnson Way",
+   "kind": "junction",
+   "map": {
+    "lat": 53.778144,
+    "lon": -3.032582
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the two roads every trace uses meet here, the way out of the centre."
+  },
+  {
+   "name": "Amy Johnson Way roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.779364,
+    "lon": -3.033185
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Amy Johnson Way between Avroe Crescent and Squires Gate Lane, which every trace drives."
+  },
+  {
+   "name": "Amy Johnson Way at Squires Gate Lane (lights)",
+   "kind": "lights",
+   "map": {
+    "lat": 53.780507,
+    "lon": -3.033786
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: where the two roads on every trace meet."
+  },
+  {
+   "name": "Common Edge Road at Squires Gate Lane and Progress Way (lights)",
+   "kind": "lights",
+   "map": {
+    "lat": 53.782932,
+    "lon": -3.022034
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Common Edge Road at School Road (lights)",
+   "kind": "lights",
+   "map": {
+    "lat": 53.777884,
+    "lon": -3.0172
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  }
+ ],
+ "unmatched": [
+  "Midgeland Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 15 recorded traces, taken after the centre moved to Avroe Crescent in April 2026) and 5 junctions on them. Nothing confirmed. The address is gov.uk's."
+}

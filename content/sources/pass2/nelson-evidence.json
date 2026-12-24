@@ -1,0 +1,163 @@
+{
+ "centre": "Nelson",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.83473,
+  "lon": -2.21029
+ },
+ "address_checked": "2026-12-22",
+ "address": "Nelson Driving Test Centre, Ground Floor Units 103, 104, 105, Pendle Business Centre, Commercial Road, Nelson BB9 9BT",
+ "address_note": "gov.uk's centre finder gives Pendle Business Centre, Commercial Road, BB9 9BT (checked 22 December 2026 by the session that scouted this row); DVSA's position (content/centres/test-centres.json) is on Commercial Road and routepov.com gives the same address. OpenStreetMap still has a 'DSA Driving Test Centre' point about 500 m west, off Hibson Road: an old site, not used.",
+ "searches": [
+  "routepov.com/centres/nelson (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/nelson",
+   "published": "routes last updated 19 October 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Hibson Road",
+    "Netherfield Road",
+    "Burnley Road",
+    "Colne Road",
+    "Manchester Road",
+    "Briercliffe Road",
+    "Holme Street",
+    "Lomeshaye Road"
+   ],
+   "note": "34 GPS traces of real tests, 5.1 to 15 miles long; 19 of the 34 start and finish at the centre. Roads used most: Hibson Road 28 of 34, Netherfield Road 27, Burnley Road and Colne Road 25, Manchester Road 21, Briercliffe Road 20, Holme Street and Lomeshaye Road 19. The page lists only these eight roads."
+  }
+ ],
+ "places": [
+  {
+   "name": "Hibson Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.834876,
+    "lon": -2.214936
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 34 traces."
+  },
+  {
+   "name": "Netherfield Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.835155,
+    "lon": -2.211941
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 27 of 34 traces."
+  },
+  {
+   "name": "Manchester Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.837143,
+    "lon": -2.213208
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 34 traces."
+  },
+  {
+   "name": "Holme Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.836517,
+    "lon": -2.212672
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 34 traces."
+  },
+  {
+   "name": "Lomeshaye Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.833,
+    "lon": -2.218763
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 19 of 34 traces."
+  },
+  {
+   "name": "Netherfield Road at Hibson Road",
+   "kind": "junction",
+   "map": {
+    "lat": 53.833964,
+    "lon": -2.215542
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet."
+  },
+  {
+   "name": "Hibson Road and Lomeshaye Road mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.832356,
+    "lon": -2.217612
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a mini-roundabout)."
+  },
+  {
+   "name": "Lomeshaye Road at Manchester Road (lights)",
+   "kind": "junction",
+   "map": {
+    "lat": 53.833497,
+    "lon": -2.220672
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (lights)."
+  },
+  {
+   "name": "Holme Street mini-roundabout (Broadway and Sagar Street)",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 53.836237,
+    "lon": -2.212437
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the south end of Holme Street, a traced road, is this mini-roundabout."
+  }
+ ],
+ "unmatched": [
+  "Burnley Road",
+  "Colne Road",
+  "Briercliffe Road"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 34 recorded traces; the page names only the eight used most) and 4 junctions where they meet. Nothing confirmed. Burnley Road, Colne Road and Briercliffe Road are further out (Burnley and Brierfield)."
+}

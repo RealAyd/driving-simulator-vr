@@ -1,0 +1,148 @@
+{
+ "centre": "Camborne",
+ "status": "ok",
+ "centre_position": {
+  "lat": 50.22409,
+  "lon": -5.26703
+ },
+ "address_checked": "2026-12-22",
+ "address": "Camborne Driving Test Centre, Carn Brea Hubb, Carn Brea, Station Road, Pool, Redruth, Cornwall TR15 3QS",
+ "address_note": "Settled at Carn Brea Leisure Centre, off Station Road, Pool. DVSA's position (content/centres/test-centres.json, 5,967 tests, TR15 3QS) is on the leisure centre's site: OpenStreetMap's nearest named thing to it is the cafe in the leisure centre, on Station Road, Carn Brea, TR15 3QS (Nominatim reverse lookup). routepov.com gives the same address and postcode. gov.uk's centre finder could not be read from this machine: its search page opens, but the DVSA pages behind it refuse automated requests (to recheck there).",
+ "searches": [
+  "routepov.com/centres/camborne (2026-12-22)",
+  "gov.uk/find-driving-test-centre (2026-12-22: search form only; DVSA's centre pages returned 403)",
+  "nominatim.openstreetmap.org reverse lookup of DVSA's position (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/camborne",
+   "published": "routes last updated 12 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Wilson Way",
+    "Agar Road",
+    "Fore Street",
+    "Barncoose Terrace",
+    "Dudnance Lane",
+    "Church Road",
+    "Pendarves Street",
+    "Kerrier Way"
+   ],
+   "note": "29 GPS traces of real tests, 5.3 to 15 miles long. Roads used most: Wilson Way 29 of 29, Agar Road and Fore Street 25, Barncoose Terrace and Dudnance Lane 20, Church Road and Pendarves Street 18, Kerrier Way 17."
+  }
+ ],
+ "places": [
+  {
+   "name": "Wilson Way",
+   "kind": "road",
+   "map": {
+    "lat": 50.225961,
+    "lon": -5.264647
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On all 29 traces: the road the centre's way out (Carn Brea Lane) joins, and the A3047 east of the roundabout."
+  },
+  {
+   "name": "Agar Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.228368,
+    "lon": -5.263664
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Fore Street",
+   "kind": "road",
+   "map": {
+    "lat": 50.227731,
+    "lon": -5.267315
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Dudnance Lane",
+   "kind": "road",
+   "map": {
+    "lat": 50.223805,
+    "lon": -5.263805
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Road",
+   "kind": "road",
+   "map": {
+    "lat": 50.22809,
+    "lon": -5.269983
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Wilson Way at Agar Road and Fore Street",
+   "kind": "junction",
+   "map": {
+    "lat": 50.228126,
+    "lon": -5.266079
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet here (Wilson Way 29, Agar Road 25, Fore Street 25)."
+  },
+  {
+   "name": "Wilson Way and Dudnance Lane roundabout",
+   "kind": "roundabout",
+   "map": {
+    "lat": 50.225393,
+    "lon": -5.263755
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: traced roads meet (Wilson Way 29, Dudnance Lane 20)."
+  },
+  {
+   "name": "Carn Brea Lane at Wilson Way",
+   "kind": "junction",
+   "map": {
+    "lat": 50.225526,
+    "lon": -5.264109
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on Wilson Way, which every trace uses, where the centre's way out joins it."
+  }
+ ],
+ "unmatched": [
+  "Barncoose Terrace",
+  "Pendarves Street",
+  "Kerrier Way"
+ ],
+ "summary": "Likely: 8 roads from one source (routepov.com's 29 recorded traces) and 3 junctions on them. Nothing confirmed."
+}

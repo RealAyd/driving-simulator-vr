@@ -230,7 +230,7 @@ export const BRISTOL_AVONMOUTH_ROUTE_1:DecisionRoute=withTurnButtons(withBeforeA
       // The entry, the roundabout's west and north sides, where the green car comes round from Long Cross, Long Cross's
       // way in from the south-west, Long Cross north-east, where it goes, and the car's way out along Kings Weston Lane;
       // then the bend into Kings Weston Road.
-      quiet:[{x:222,z:432,radius:12},{x:226,z:452,radius:12},{x:205,z:470,radius:18},{x:243,z:446,radius:12},{x:258,z:430,radius:14},{x:262,z:466,radius:16},
+      quiet:[{x:117,z:347,radius:26},{x:222,z:432,radius:12},{x:226,z:452,radius:12},{x:205,z:470,radius:18},{x:243,z:446,radius:12},{x:258,z:430,radius:14},{x:262,z:466,radius:16},
         {x:780,z:1122,radius:22}],
       place:{
         approach:{pause:{kind:'moving',at:p(205.6,416.5)},frame:{yaw:0,pitch:22},state:'On Kings Weston Lane, the roundabout ahead.'},

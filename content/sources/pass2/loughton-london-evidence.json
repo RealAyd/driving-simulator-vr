@@ -1,0 +1,195 @@
+{
+ "centre": "Loughton (London)",
+ "status": "ok",
+ "centre_position": {
+  "lat": 51.64959,
+  "lon": 0.05668
+ },
+ "address_checked": "2026-12-22",
+ "address": "Loughton (London) Driving Test Centre, Crown Buildings, 284 High Road, Loughton IG10 1RB",
+ "address_note": "Checked on gov.uk's Find a driving test centre (postcode IG10 1RB, read 2026-12-22): Loughton (London), Crown Buildings, 284 High Road, Loughton, IG10 1RB; car, ADI part 2 and part 3 tests. postcodes.io puts IG10 1RB at 51.649588, 0.05668, the position given (content/centres/test-centres.json): same place. routepov.com gives the same address, and all 30 of its recorded traces start and finish there; drivingtesttips.biz's centre page puts the centre by the memorial on the green, where High Road becomes Church Hill (King's Green). No sign of a move.",
+ "searches": [
+  "gov.uk/find-driving-test-centre, postcode IG10 1RB (2026-12-22)",
+  "routepov.com/centres/loughton (2026-12-22)",
+  "drivingtesttips.biz/loughton-driving-test-centre.html (2026-12-22): the address and the areas tests go to (Epping, Chingford, Theydon Bois, Woodford, Buckhurst Hill); no roads named"
+ ],
+ "not_used": [
+  "drivingtesttips.biz's centre page: names areas only, no roads or junctions"
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/loughton",
+   "published": "routes last updated 26 September 2026",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "High Road",
+    "Church Hill",
+    "Rectory Lane",
+    "Golding's Hill",
+    "Chigwell Lane",
+    "King's Green",
+    "Alderton Hill",
+    "Border's Lane"
+   ],
+   "note": "30 GPS traces of real tests. Roads used most: High Road 27 of 30, Church Hill 19, Rectory Lane 17, Golding's Hill 16, Chigwell Lane and King's Green 15, Alderton Hill and Border's Lane 13."
+  }
+ ],
+ "places": [
+  {
+   "name": "High Road",
+   "kind": "road",
+   "map": {
+    "lat": 51.64976,
+    "lon": 0.05722
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "The centre's road; on 27 of 30 traces."
+  },
+  {
+   "name": "Church Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.65303,
+    "lon": 0.06194
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Rectory Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.6535,
+    "lon": 0.07313
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Golding's Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.65653,
+    "lon": 0.06713
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Chigwell Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.64721,
+    "lon": 0.08059
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "King's Green",
+   "kind": "road",
+   "map": {
+    "lat": 51.65035,
+    "lon": 0.05768
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Alderton Hill",
+   "kind": "road",
+   "map": {
+    "lat": 51.64761,
+    "lon": 0.06699
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Border's Lane",
+   "kind": "road",
+   "map": {
+    "lat": 51.64831,
+    "lon": 0.07225
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely"
+  },
+  {
+   "name": "Church Hill, Rectory Lane and Golding's Hill mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.65607,
+    "lon": 0.06689
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Rectory Lane, Chigwell Lane and Border's Lane lights",
+   "kind": "junction",
+   "map": {
+    "lat": 51.64729,
+    "lon": 0.08051
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: three traced roads meet."
+  },
+  {
+   "name": "Border's Lane, Alderton Hill and Traps Hill mini-roundabout",
+   "kind": "mini-roundabout",
+   "map": {
+    "lat": 51.64795,
+    "lon": 0.067
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (Traps Hill is not among the roads named)."
+  },
+  {
+   "name": "Traps Hill at High Road",
+   "kind": "junction",
+   "map": {
+    "lat": 51.64958,
+    "lon": 0.05708
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: on High Road, which 27 of 30 traces use, 20 m from the centre's way in."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 8 roads from one source (routepov.com's 30 recorded traces) and 4 junctions on them. Nothing confirmed."
+}

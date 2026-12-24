@@ -95,37 +95,37 @@ Each build session takes the next block of rows given to it and marks each row b
 | 87 | Glasgow (Shieldhall) | 0 | 0 | 6792 | |
 | 88 | Airdrie | 0 | 0 | 6673 | |
 | 89 | Nuneaton | 0 | 0 | 6634 | |
-| 90 | Cheltenham | 0 | 0 | 6545 | |
-| 91 | Gloucester | 0 | 0 | 6511 | |
+| 90 | Cheltenham | 0 | 0 | 6545 | built: route 1 (`cheltenham-1`), all checks pass, 23 December; in the next release |
+| 91 | Gloucester | 0 | 0 | 6511 | built: route 1 (`gloucester-1`), all checks pass, 23 December; in the next release |
 | 92 | Blyth | 0 | 0 | 6493 | |
 | 93 | Southall (London) | 0 | 0 | 6461 | built: route 1 (`southall-london-1`), all checks pass, 23 December; in the next release |
-| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | |
+| 94 | Stoke-On-Trent (Cobridge) | 0 | 0 | 6450 | built: route 1 (`stoke-on-trent-cobridge-1`), all checks pass, 23 December; in the next release |
 | 95 | Oxford (Cowley) | 0 | 0 | 6449 | built: route 1 (`oxford-cowley-1`), all checks pass, 23 December; in the next release |
 | 96 | Sevenoaks | 0 | 0 | 6386 | |
-| 97 | Nelson | 0 | 0 | 6366 | |
-| 98 | Lincoln | 0 | 0 | 6345 | |
-| 99 | Maidstone | 0 | 0 | 6330 | |
-| 100 | Hornchurch (London) | 0 | 0 | 6310 | |
-| 101 | Yeading (London) | 0 | 0 | 6289 | |
-| 102 | Blackpool | 0 | 0 | 6271 | |
-| 103 | Newton Abbot | 0 | 0 | 6263 | |
-| 104 | Loughton (London) | 0 | 0 | 6009 | |
-| 105 | Camborne | 0 | 0 | 5967 | |
-| 106 | Dundee | 0 | 0 | 5851 | |
-| 107 | Scunthorpe | 0 | 0 | 5837 | |
+| 97 | Nelson | 0 | 0 | 6366 | built: route 1 (`nelson-1`), all checks pass, 23 December; in the next release |
+| 98 | Lincoln | 0 | 0 | 6345 | built: route 1 (`lincoln-1`), all checks pass, 23 December; in the next release |
+| 99 | Maidstone | 0 | 0 | 6330 | built: route 1 (`maidstone-1`), all checks pass, 23 December; in the next release |
+| 100 | Hornchurch (London) | 0 | 0 | 6310 | built: route 1 (`hornchurch-london-1`), all checks pass, 23 December; in the next release |
+| 101 | Yeading (London) | 0 | 0 | 6289 | built: route 1 (`yeading-london-1`), all checks pass, 23 December; in the next release |
+| 102 | Blackpool | 0 | 0 | 6271 | built: route 1 (`blackpool-1`), all checks pass, 23 December; in the next release |
+| 103 | Newton Abbot | 0 | 0 | 6263 | built: route 1 (`newton-abbot-1`), all checks pass, 23 December; in the next release |
+| 104 | Loughton (London) | 0 | 0 | 6009 | built: route 1 (`loughton-london-1`), all checks pass, 23 December; in the next release |
+| 105 | Camborne | 0 | 0 | 5967 | built: route 1 (`camborne-1`), all checks pass, 23 December; in the next release |
+| 106 | Dundee | 0 | 0 | 5851 | built: route 1 (`dundee-1`), all checks pass, 23 December; in the next release |
+| 107 | Scunthorpe | 0 | 0 | 5837 | built: route 1 (`scunthorpe-1`), all checks pass, 23 December; in the next release |
 | 108 | Rotherham | 0 | 0 | 5817 | built: route 1 (`rotherham-1`), all checks pass, 23 December; in the next release |
 | 109 | Weston-super-Mare | 0 | 0 | 5807 | built: route 1 (`weston-super-mare-1`), all checks pass, 23 December; in the next release |
-| 110 | Grimsby Coldwater | 0 | 0 | 5754 | |
-| 111 | Yeovil | 0 | 0 | 5754 | |
-| 112 | Hartlepool | 0 | 0 | 5725 | |
+| 110 | Grimsby Coldwater | 0 | 0 | 5754 | built: route 1 (`grimsby-coldwater-1`), all checks pass, 23 December; in the next release |
+| 111 | Yeovil | 0 | 0 | 5754 | built: route 1 (`yeovil-1`), all checks pass, 23 December; in the next release |
+| 112 | Hartlepool | 0 | 0 | 5725 | built: route 1 (`hartlepool-1`), all checks pass, 23 December; in the next release |
 | 113 | Shrewsbury | 0 | 0 | 5712 | built: route 1 (`shrewsbury-1`), all checks pass, 23 December; in the next release |
 | 114 | Widnes | 0 | 0 | 5673 | built: route 1 (`widnes-1`), all checks pass, 23 December; in the next release |
-| 115 | Telford | 0 | 0 | 5663 | |
+| 115 | Telford | 0 | 0 | 5663 | built: route 1 (`telford-1`), all checks pass, 23 December; in the next release |
 | 116 | Bishopbriggs | 0 | 0 | 5661 | |
-| 117 | Eastbourne | 0 | 0 | 5609 | |
-| 118 | Hamilton | 0 | 0 | 5608 | |
-| 119 | Irvine | 0 | 0 | 5306 | |
-| 120 | Chorley | 0 | 0 | 5257 | |
+| 117 | Eastbourne | 0 | 0 | 5609 | built: route 1 (`eastbourne-1`), all checks pass, 23 December; in the next release |
+| 118 | Hamilton | 0 | 0 | 5608 | built: route 1 (`hamilton-1`), all checks pass, 23 December; in the next release |
+| 119 | Irvine | 0 | 0 | 5306 | built: route 1 (`irvine-1`), all checks pass, 23 December; in the next release |
+| 120 | Chorley | 0 | 0 | 5257 | built: route 1 (`chorley-1`), all checks pass, 23 December; in the next release |
 | 121 | Heckmondwike | 0 | 0 | 5232 | |
 | 122 | Kirkcaldy | 0 | 0 | 5209 | built: route 1 (`kirkcaldy-1`), all checks pass, 23 December; in the next release |
 | 123 | Letchworth | 0 | 0 | 5032 | built: route 1 (`letchworth-1`), all checks pass, 23 December; in the next release |

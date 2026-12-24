@@ -1,0 +1,171 @@
+{
+ "centre": "Chorley",
+ "status": "ok",
+ "centre_position": {
+  "lat": 53.65753,
+  "lon": -2.61856
+ },
+ "address_checked": "2026-12-22",
+ "address": "Chorley Driving Test Centre, Rossall Road, Chorley PR6 0BT",
+ "address_note": "gov.uk's Find a driving test centre gives Rossall Road, Chorley PR6 0BT (read 22 December 2026). DVSA's position (content/centres/test-centres.json) is on Rossall Road, a short cul-de-sac east of Eaves Lane, and all 44 of routepov.com's traces use Eaves Lane.",
+ "searches": [
+  "routepov.com/centres/chorley (2026-12-22)"
+ ],
+ "not_used": [],
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "route-list",
+   "author": "routepov.com (recorded test traces, centre page)",
+   "url": "https://routepov.com/centres/chorley",
+   "published": "undated",
+   "read_on": "2026-12-22",
+   "first_hand": true,
+   "before_centre_moved": false,
+   "names": [
+    "Eaves Lane",
+    "Preston Road",
+    "Preston Street",
+    "Euxton Lane",
+    "Harpers Lane",
+    "Clifford Street",
+    "Lyons Lane South"
+   ],
+   "note": "44 GPS traces of real tests. Roads used most: Eaves Lane 44 of 44, Preston Road 38, Preston Street 30, Euxton Lane and Harpers Lane 28, Clifford Street 25, Lyons Lane South 21 (and one name the page shows only as 'Road', 21: not used). The page lists only these eight."
+  }
+ ],
+ "places": [
+  {
+   "name": "Eaves Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.65812,
+    "lon": -2.619084
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 44 of 44 traces."
+  },
+  {
+   "name": "Preston Road",
+   "kind": "road",
+   "map": {
+    "lat": 53.663004,
+    "lon": -2.631988
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 38 of 44 traces."
+  },
+  {
+   "name": "Preston Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.660847,
+    "lon": -2.628431
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 30 of 44 traces."
+  },
+  {
+   "name": "Euxton Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.66666,
+    "lon": -2.633045
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 44 traces."
+  },
+  {
+   "name": "Harpers Lane",
+   "kind": "road",
+   "map": {
+    "lat": 53.661584,
+    "lon": -2.619202
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 28 of 44 traces."
+  },
+  {
+   "name": "Clifford Street",
+   "kind": "road",
+   "map": {
+    "lat": 53.655142,
+    "lon": -2.628444
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 25 of 44 traces."
+  },
+  {
+   "name": "Lyons Lane South",
+   "kind": "road",
+   "map": {
+    "lat": 53.650006,
+    "lon": -2.626196
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "On 21 of 44 traces."
+  },
+  {
+   "name": "Eaves Lane and Harpers Lane roundabout (Botany Brow)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.66164,
+    "lon": -2.618776
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a roundabout)."
+  },
+  {
+   "name": "Harpers Lane at Preston Street (the A6 roundabout)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.660653,
+    "lon": -2.628256
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: two traced roads meet (a roundabout)."
+  },
+  {
+   "name": "Clifford Street and Lyons Lane South at Lyons Lane (the A6 roundabout)",
+   "kind": "roundabout",
+   "map": {
+    "lat": 53.650547,
+    "lon": -2.626301
+   },
+   "sources": [
+    "s1"
+   ],
+   "confidence": "likely",
+   "note": "Our reading: the A6, traced as Clifford Street and Lyons Lane South, meets Lyons Lane (a roundabout)."
+  }
+ ],
+ "unmatched": [],
+ "summary": "Likely: 7 roads from one source (routepov.com's 44 recorded traces; the page names only the eight used most) and 3 roundabouts where they meet. Nothing confirmed. The A6 through the town is traced under three of its names (Preston Street, Clifford Street, Lyons Lane South); its stretches named Water Street, Bengal Street and Shepherds Way are not named by the page and are not counted. Preston Road and Euxton Lane are further north."
+}
