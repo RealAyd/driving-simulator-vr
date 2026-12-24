@@ -54,7 +54,7 @@ async function open(browser,route,seed=1,shadows=1){
 /** Puts everyone where the picture has them: only those it names are in it. */
 async function pose(p,s){
   await p.evaluate(s=>{
-    const dp=window.__drivingPractice,{vehicle,crowd,cars,stops}=dp.stillScene(),rad=d=>d*Math.PI/180,t=dp.simTime();
+    const dp=window.__drivingPractice,{scene,vehicle,crowd,people,cars,stops}=dp.stillScene(),rad=d=>d*Math.PI/180,t=dp.simTime();
     const l=s.learner;
     vehicle.state={...vehicle.state,position:{x:l.x,y:0,z:l.z},heading:rad(l.heading),speed:0,steerAngle:0};
     vehicle.indicators.state=l.signal;
@@ -71,13 +71,20 @@ async function pose(p,s){
       if(!c)throw new Error('no such car: '+q.id);
       c.pose={position:{x:q.x,y:0,z:q.z},heading:rad(q.heading)};c.visible=true;c.indicating=q.signal;
     }
+    let added=0;for(const id of people.ids())if(id.startsWith('still-'))people.remove(id);
     const free={adult:crowd.filter((q,i)=>!window.__crowd[i].child),child:crowd.filter((q,i)=>window.__crowd[i].child)};
     crowd.forEach((q,i)=>{const o=window.__crowd[i];for(const k of Object.keys(q))if(!(k in o))delete q[k];Object.assign(q,o);q.away=true});
     const PAVEMENT=window.__crowd.find(q=>q.kind==='walker')?.y??.12;
     for(const w of s.people){
-      const child=w.kind.startsWith('child'),q=free[child?'child':'adult'].shift();
-      if(!q)throw new Error('no one left to place');
+      const child=w.kind.startsWith('child');
+      let q=free[child?'child':'adult'].shift();
       const y=dp.surfaceAt(w.x,w.z)==='carriageway'?0:PAVEMENT,h=rad(w.heading),D=10+w.step,speed=1.3,dx=Math.sin(h),dz=-Math.cos(h);
+      if(!q){
+        // (A place with few people of its own, as the car park: someone added.)
+        const walking=!w.kind.endsWith('stand'),n=added++;
+        people.add({id:`still-${n}`,child,look:{top:[.2,.24,.3],legs:[.16,.17,.2],skin:[.8,.6,.48],hair:[.1,.08,.07],height:child?1.35:1.64+n*.07%.2,build:1,coat:0,hair_style:1},pose:()=>({x:w.x,y,z:w.z,heading:h,stride:D,walking})});
+        continue;
+      }
       for(const k of ['a','b','x','z','talking','heading','speed','offset'])delete q[k];
       delete q.away;
       if(w.kind.endsWith('stand'))Object.assign(q,{kind:'stander',x:w.x,z:w.z,y,heading:h,talking:true});
@@ -85,6 +92,8 @@ async function pose(p,s){
       else Object.assign(q,{kind:'walker',a:{x:w.x-dx*D,z:w.z-dz*D},b:{x:w.x+dx*30,z:w.z+dz*30},y,speed,offset:D-t*speed});
     }
     for(const q of crowd)if(q.away){delete q.away;Object.assign(q,q.kind==='walker'?{a:{x:9e4,z:9e4},b:{x:9e4,z:9.1e4}}:{x:9e4,z:9e4})}
+    // (A bay practice marks its bay and where to stop: not in a picture.)
+    for(const m of scene.meshes)if(/^bay-(highlight|pin|ref)/.test(m.name))m.setEnabled(false);
     dp.stillView({eye:{x:s.eye[0],y:s.eye[1],z:s.eye[2]},look:{x:s.look[0],y:s.look[1],z:s.look[2]},fov:s.fov??44});
   },s);
 }

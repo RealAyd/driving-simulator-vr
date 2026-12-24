@@ -218,9 +218,9 @@ Left turn with someone crossing at Penrhyn Road
   car: traffic-5 -111.9 37.11 157.5
   car: traffic-7 -105.58 19.42 272
   car: traffic-4 -107.21 56.81 337.5
-  person: walk -115.88 18.84 161.5 0.45
-  person: walk -114.8 19.36 341.5 0.7
-  person: walk -118.77 13.44 157.5 0.85
+  person: walk -116.39 18.4 161.5 0.45
+  person: walk -115.21 19.42 341.5 0.7
+  person: walk -119.13 11.52 157.5 0.85
   person: walk -113.23 26.83 337.5 0.12
   person: walk -111.7 30.53 157.5 0.47
   person: walk -124.24 22.73 337.5 0.3
@@ -235,7 +235,7 @@ Traffic lights left turn behind a cyclist at Easterhouse Road
   route: glasgow-baillieston-2
   seed: 12
   learner: 490.22 406.65 106.2 left
-  car: traffic-2 495.31 407.04 106.2
+  car: traffic-2 495.51 406.73 106.2
   car: traffic-12 507.24 407.46 171.3
   car: traffic-0 505.49 419.03 353.4
   car: traffic-8 506.67 429.2 353.4
@@ -324,12 +324,12 @@ Mini-roundabout right turn at Leg Street
   seed: 16
   learner: -401.34 -880.34 45.7 right
   car: traffic-12 -390.13 -882.13 329.8
-  car: traffic-8 -398.47 -900.97 332.5
+  car: traffic-8 -395.09 -893.84 337.7 left
   car: traffic-5 -399.35 -909.8 152.5
   car: traffic-0 -374.92 -883.13 231.5
   car: traffic-7 -381.54 -867.01 327.1
-  person: walk -401.93 -884.52 45.7 0.3
-  person: walk -401.13 -885.85 225.7 0.62
+  person: walk -402.37 -882.83 45.7 0.3
+  person: walk -403.29 -882.63 225.7 0.62
   person: walk -384.93 -892.16 135.7 0.85
   person: walk -383.95 -891.72 135.7 0.12
   person: walk -389.84 -895.76 315.7 0.47
@@ -342,20 +342,20 @@ Mini-roundabout right turn at Leg Street
 Roundabout fourth exit at Weir Hall Road
   route: tottenham-1
   seed: 17
-  learner: 73.25 145.62 181.5 right
-  car: traffic-12 67.5 155.56 68
+  learner: 73.32 142.82 181.5 right
+  car: traffic-12 67.84 155.43 70
   car: traffic-9 78.08 173.17 230
-  car: traffic-8 69.75 179.53 359.4
-  car: traffic-0 69.87 191.52 359.4
-  car: traffic-5 72.81 185.67 179.4
-  car: traffic-7 69.82 201.54 1.3
-  person: walk 75.96 145.09 181.5 0.3
-  person: childwalk 76.68 144.71 181.5 0.62
-  person: walk 75.47 177.96 257.3 0.85
-  person: walk 75.38 182.69 359.4 0.12
-  person: walk 67.14 178.55 359.4 0.47
-  person: walk 67.19 183.55 179.4 0.3
-  person: walk 66.5 184.06 179.4 0.62
+  car: traffic-8 69.78 182.73 359.4
+  car: traffic-0 69.91 195.71 359.4
+  car: traffic-5 72.83 187.87 179.4
+  car: traffic-7 69.66 208.74 1.3
+  person: walk 76.02 142.89 181.5 0.3
+  person: childwalk 75.33 142.47 181.5 0.62
+  person: walk 75.41 185.88 179.4 0.85
+  person: walk 75.46 190.88 359.4 0.12
+  person: walk 67.2 184.75 359.4 0.47
+  person: walk 67.24 188.75 179.4 0.3
+  person: walk 66.55 189.25 179.4 0.62
   eye: -1 3.4 8.5
   look: 0.6 0.6 -8
   fov: 44
@@ -495,29 +495,29 @@ Forward bay parking at the supermarket car park
   seed: 24
   learner: 0.63 8.4 55 right
   person: walk 8.9 3.5 0 0.3
-  person: walk 9.2 14 180 0.4
-  person: walk 8.9 11 0 0.5
-  person: walk 1.5 -9 20 0.6
-  person: childwalk 2.2 -9.3 20 0.7
-  person: walk 3.2 -1.5 200 0.8
-  person: walk 8.8 -4 180 0.9
-  eye: -1 4 8.5
-  look: 0.6 0.3 -6
+  person: walk 8.9 11 0 0.4
+  person: walk 8.9 -0.5 180 0.5
+  person: walk 9.4 -1 180 0.6
+  person: walk 8.8 -4.5 0 0.7
+  person: walk 17.6 2 0 0.8
+  person: walk 17.6 4 180 0.9
+  eye: -0.5 5 8.5
+  look: 1 0 -6
   fov: 44
 
 Reverse bay parking at the supermarket car park
   route: practice/reverse-bay
   seed: 25
-  learner: 0.3 6.3 310 reverse
-  person: walk -2.9 -6 200 0.3
+  learner: 1.2 6.95 298 reverse
+  person: walk -2.6 -3 200 0.3
   person: walk -9 3 0 0.4
   person: walk -9 -4 180 0.5
-  person: walk -1 -16 20 0.6
-  person: childwalk -0.4 -16.2 20 0.7
-  person: walk 3 -14 180 0.8
-  person: walk -9 9 180 0.9
-  eye: -1 4 8.5
-  look: 0.6 0.3 -6
+  person: walk -9.2 -10 0 0.6
+  person: walk -9.2 -10.8 0 0.7
+  person: walk -9 1 180 0.8
+  person: walk -2.6 -9 200 0.9
+  eye: 1.8 6.3 11
+  look: 1.4 0 -1.5
   fov: 44
 
 Parallel parking at Park Avenue
@@ -567,8 +567,7 @@ Traffic lights right turn at Ford Road
   car: traffic-8 -352.9 -359.34 191.8
   car: traffic-0 -351.67 -379.45 168.1
   car: traffic-7 -354.66 -376.65 348.1
-  car: traffic-9 -346.25 -345.22 264.7
-  person: walk -357.53 -331.95 89.7 0.3
+  person: walk -359.84 -332.26 89.7 0.3
   person: walk -356.16 -332.81 269.7 0.62
   person: walk -361.52 -328.19 356.5 0.85
   person: walk -361.65 -330.19 176.5 0.12
