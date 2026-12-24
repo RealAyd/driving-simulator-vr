@@ -12,7 +12,8 @@ import {drive,loadScene} from './decisionDrive';
  * (`reach`: over where the car goes through the junction; null: it never does) and is out of it again (`clear`), and how long the car
  * stands after the answer before it can go. `ARRIVALS=<route ids or all> [PART=1/4] OUT=<file> npx vitest run tests/unit/arrivals.test.ts`, then
  * `python3 -I tools/centres/arrivals.py <file>` lists those too early, too late or out of sight. With `TRAFFIC=30` (as
- * many as the app has) it also counts what else is in view: other traffic, people and parked cars.
+ * many as the app has) it also counts what else is in view: other traffic, people and parked cars; and names any other traffic
+ * in the scenario's junction, coming towards the car, when the question comes (`junction`: there should be none).
  */
 const node=(m:string)=>import(/* @vite-ignore */ m);
 const env=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env??{};
@@ -86,7 +87,7 @@ async function arrivals(route:DecisionRoute){
     // After the answer: until the car moves on, and what held it.
     let j=k;while(j<steps.length&&steps[j]!.car.speed<.5&&steps[j]!.t<(run.pauses[n+1]?.t??Infinity))j++;
     const starts=new Map(c.starts.map(s=>[s.actor,s]));
-    return {...(p.subject?{picture:picture(p.car,p.subject,p.at.place.frame)}:{}),route:route.id,challenge:c.id,stage:p.at.stage.id,title:c.title,safe:p.at.stage.safe??null,accepted:p.at.stage.accepted[0],passed:!!c.passed,...others(k),...(across.size?{across:Object.fromEntries(across)}:{}),pause:at.kind,mph:r1(p.car.speed*2.237),waited,late:r1(-late),
+    return {...(p.subject?{picture:picture(p.car,p.subject,p.at.place.frame)}:{}),route:route.id,challenge:c.id,stage:p.at.stage.id,title:c.title,safe:p.at.stage.safe??null,accepted:p.at.stage.accepted[0],passed:!!c.passed,...others(k),...(across.size?{across:Object.fromEntries(across)}:{}),...(p.quiet.length?{junction:p.quiet}:{}),pause:at.kind,mph:r1(p.car.speed*2.237),waited,late:r1(-late),
       after:r1((steps[Math.min(j,steps.length-1)]?.t??p.t)-p.t),t:r1(p.t),when:p.at.place.when?.actor??null,
       users:route.actors.filter(a=>starts.has(a.id)||a.id===p.at.place.when?.actor).map(a=>{
         const seen=p.actors[a.id]!,since=steps.findIndex(s=>s.actors.some(x=>x.id===a.id)),now=steps[k]?.actors.find(x=>x.id===a.id);

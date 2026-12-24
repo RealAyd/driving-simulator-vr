@@ -817,9 +817,16 @@ export class DecisionRunner{
    * where the car would otherwise be at the moment first (Aberdeen North 1: the question came 12 m from someone
    * crossing, the car already braking). Paced, as any other, if that proves too early. So does anyone on foot met on
    * the move: set going only as the car came to its point, they stepped out, and were asked about, 5 to 13 m past it.
+   * (Not while a question at the line before that is still to come that says to wait and names nobody: it is about the one
+   * standing there. Brentwood 2, Brook Street: "no space to turn into", and the car in the space had gone.)
    */
   private setOffNow(c:ChallengeDef,start:ChallengeDef['starts'][number],s:number):boolean{
     const def=this.route.actors.find(a=>a.id===start.actor),moment=this.momentOf(c,start.actor);
+    if(def?.waits&&moment){
+      const q=moment.next?this.route.challenges[this.route.challenges.indexOf(c)+1]!:c,from=q===this.route.challenges[this.challenge]?q.stages.findIndex(x=>x.id===this.stage):0;
+      const to=q.stages.findIndex(x=>q.place[x.id]===moment.place);
+      if(q.stages.slice(Math.max(0,from),to).some(x=>x.safe==='wait'&&q.place[x.id]?.pause.kind==='stop'&&!q.place[x.id]?.when))return false;
+    }
     if(!def||!moment||!(def.waits||def.kind==='pedestrian'&&moment.place.pause.kind==='moving')||s>=this.s(moment.place.pause.at))return false;
     return this.carIn(moment.place,s)<this.actorAt(def.id,moment.place.when!.at)/def.speed+start.delay+START_SLACK;
   }

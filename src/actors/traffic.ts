@@ -58,6 +58,8 @@ interface Leg{points:Vec2[];lengths:number[];road:Road|null;dir:1|-1;cruise:numb
  * the lane out, in place of the last `before` metres of the one leg, the `middle` between them and the first `after` of the
  * other. */
 interface Bend{before:number;middle:number;after:number;points:Vec2[];headings:number[];lengths:number[];signal:'left'|'right'|'off'}
+/** A point of a car's way ahead: how far off, and the most it goes there (m/s). */
+interface WayPoint{x:number;z:number;d:number;v:number}
 interface Driver{car:TrafficCar;leg:Leg;s:number;lat:number;next:Leg|null;
   /** The turn at the end of this road, or the one it is coming out of (null: none there). */
   bend?:{from:Leg;to:Leg;turn:Bend|null}|undefined;
@@ -106,6 +108,8 @@ interface Driver{car:TrafficCar;leg:Leg;s:number;lat:number;next:Leg|null;
   /** Near a circle kept clear: whether its way through ever comes near the learner's or a scenario road user's (never,
    * or past well before them, or it meets them), and how long ago that was worked out (seconds). */
   goes?:'never'|'before'|'meets'|undefined;goesAge?:number;
+  /** Lights ahead of it that it is to stop at. */
+  red?:boolean;
   /** The way through the junction ahead to `to`, as worked out for that: the one it then drives. */
   via?:{to:Leg;leg:Leg}|undefined;
   /** Diagnostics: what it slowed for last. */
@@ -213,6 +217,8 @@ const QUIET_LOOKAHEAD=50;
 const QUIET_NEAR=40;
 /** Tries at placing traffic on a road into a circle kept clear, going by, before any other road. */
 const INTO_TRIES=30;
+/** Up to a junction and round its corner (m/s). */
+const CORNER=3.5;
 /** Traffic going on through a circle kept clear: this much of its way is looked at (metres), kept this far from anyone
  * else's (metres, middle to middle, for a car), or past it this long before them (seconds); looked at again this often
  * (seconds). */
@@ -448,33 +454,40 @@ export class Traffic implements SimModule{
   }
 
   /** Where a car is about to drive, in its lane, every 2 m: the rest of this leg, then through the junction and along the
-   * road it takes there. (`d`: how far off, metres.) */
-  private wayAhead(d:Driver,reach:number):Array<{x:number;z:number;d:number}>{
-    const out:Array<{x:number;z:number;d:number}>=[],legs=[d.leg];
+   * road it takes there. (`d`: how far off, metres; `v`: the most it goes there: slowly up to a junction and round a corner.) */
+  private wayAhead(d:Driver,reach:number):Array<WayPoint>{
+    const out:Array<WayPoint>=[],legs=[d.leg];
     if(d.leg.road&&d.upcoming){
       if(d.via?.to!==d.upcoming)d.via={to:d.upcoming,leg:this.connector(d.leg,d.upcoming)};
       legs.push(d.via.leg,d.upcoming);
     }else if(d.next)legs.push(d.next);
     let base=-d.s;
     for(const [k,leg] of legs.entries()){
-      const end=leg.lengths.at(-1)!;
+      const end=leg.lengths.at(-1)!,corner=!leg.road&&(!!leg.ring||!!leg.inLane||Math.abs(turnBetween(startDir(leg),endDir(leg)))>BEND_TURN);
       for(let s=k?0:d.s;s<=end;s+=2){
         if(base+s>reach)return out;
         const p=this.at(leg,s),lat=leg.ring||leg.inLane?0:laneAt(leg,s);
-        out.push({x:p.x+p.dir.z*lat,z:p.z-p.dir.x*lat,d:base+s});
+        out.push({x:p.x+p.dir.z*lat,z:p.z-p.dir.x*lat,d:base+s,v:leg.road?Math.max(CORNER,end-s<20?(end-s)*.45:Infinity):corner?CORNER:Infinity});
       }
       base+=end;
     }
     return out;
   }
-  /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size at this speed. */
-  private meeting(way:ReadonlyArray<{x:number;z:number;d:number}>,car:{halfWidth:number;halfLength:number},v:number):'never'|'before'|'meets'{
-    const apart=WAY_APART-HALF_WIDTH+car.halfWidth;
-    let near:'never'|'before'='never';
-    for(const q of this.options.ways?.()??[])for(const p of way){
-      if(Math.abs(q.x-p.x)>apart||Math.abs(q.z-p.z)>apart||Math.hypot(q.x-p.x,q.z-p.z)>apart)continue;
-      if((p.d+2*car.halfLength)/v+WELL_BEFORE>q.t)return 'meets';
-      near='before';
+  /** Whether a way ever comes near the learner's or a scenario road user's, for a car this size, now going this fast. */
+  private meeting(way:readonly WayPoint[],car:{halfWidth:number;halfLength:number},now:number,cruise:number):'never'|'before'|'meets'{
+    const apart=WAY_APART-HALF_WIDTH+car.halfWidth,others=this.options.ways?.()??[];
+    let near:'never'|'before'='never',v=now,t=0,d=0;
+    for(const p of way){
+      // (When it is there, as it drives: getting up to speed, and slowly to the junction and round the corner. At its
+      // cruising speed all the way, one let through to be gone in good time was still there, waiting at the lights or
+      // stopped in the middle, when the question came: Sheffield 2, Herries Road.)
+      const far=Math.max(0,p.d-d);d=p.d;v=Math.min(p.v,cruise,Math.sqrt(v*v+2*ACCEL*far));t+=far/Math.max(v,.5);
+      const off=t+2*car.halfLength/Math.max(v,1)+WELL_BEFORE;
+      for(const q of others){
+        if(Math.abs(q.x-p.x)>apart||Math.abs(q.z-p.z)>apart||Math.hypot(q.x-p.x,q.z-p.z)>apart)continue;
+        if(off>q.t)return 'meets';
+        near='before';
+      }
     }
     return near;
   }
@@ -487,7 +500,9 @@ export class Traffic implements SimModule{
         d.upcoming=this.choose(d.leg,d.car.kind,learner,d.car.pose);
         d.signal=this.signalFor(d.leg,d.upcoming);
       }
-      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,Math.max(d.car.speed,d.leg.cruise*.8,1));d.goesAge=0;
+      d.goes=this.meeting(this.wayAhead(d,THROUGH_REACH),d.car,d.car.speed,Math.max(d.leg.cruise*.8,1));d.goesAge=0;
+      // (Its lights red: it will not be through before anyone.)
+      if(d.goes==='before'&&d.red)d.goes='meets';
     }
     return d.goes!=='meets';
   }
@@ -676,7 +691,7 @@ export class Traffic implements SimModule{
     // there is one (it then goes on through, rather than wait at the edge).
     else if(this.options.ways&&this.inQuiet(end)){
       const size=kind==='bus'?BUS:kind==='cycle'?CYCLE:{halfLength:HALF_LENGTH,halfWidth:HALF_WIDTH};
-      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,Math.max(leg.cruise,1))}});
+      const ways=pick.map(o=>{const to=o.make(),d={leg,s:Math.max(0,leg.lengths.at(-1)!-20),upcoming:to} as unknown as Driver;return {to,goes:this.meeting(this.wayAhead(d,THROUGH_REACH),size,leg.cruise,Math.max(leg.cruise,1))}});
       const by=ways.filter(w=>w.goes==='never'),from=by.length?by:ways;
       return from[Math.floor(this.rand()*from.length)]!.to;
     }
@@ -933,7 +948,7 @@ export class Traffic implements SimModule{
       // On a road into a junction kept clear: only where its way through is clear of everyone's.
       if(!to)continue;
       const on=this.choose(leg,kind,learner,{position:{x:p.x,y:0,z:p.z},heading:headingFromDirection({x:p.direction.x*dir,z:p.direction.z*dir})});
-      if(on&&this.meeting(this.wayAhead({leg,s,upcoming:on} as unknown as Driver,THROUGH_REACH+dist),d?.car??this.newCar(i),leg.cruise)==='never')return {leg,s,on};
+      if(on&&this.meeting(this.wayAhead({leg,s,upcoming:on} as unknown as Driver,THROUGH_REACH+dist),d?.car??this.newCar(i),leg.cruise,leg.cruise)==='never')return {leg,s,on};
     }
     return null;
   }
@@ -1374,6 +1389,7 @@ export class Traffic implements SimModule{
         if(front-1.5+GAP<gap){gap=front-1.5+GAP;why='lights';leadSpeed=0;following=false}
         lightStop=Math.min(lightStop,front-1.5);
       }
+      d.red=lightStop<Infinity;
       let target=Math.min(d.leg.cruise,passCap);
       if(byOnLeft&&learnerAlong<car.halfLength+12){target=Math.min(target,1.5);why='learner (creeping past)'}
       // Round a bigger roundabout, about to move out a lane: not across a vehicle already in it, beside or just behind
@@ -1441,7 +1457,7 @@ export class Traffic implements SimModule{
         const node=d.leg.endNode>=0?this.nodes[d.leg.endNode]!:null;
         const point=node?.junction?{x:node.x,z:node.z}:d.leg.points.at(-1)!;
         const reach=node?.junction?node.radius+4:10;
-        target=Math.min(target,Math.max(3.5,remaining*.45));
+        target=Math.min(target,Math.max(CORNER,remaining*.45));
         const mine=Math.hypot(pos.x-point.x,pos.z-point.z);
         // A roundabout bigger than a mini (a mapped ring: roundabouts.ts): give way only to traffic already going round
         // it that comes from the right and would reach this car's way in within a few seconds, or is across it now

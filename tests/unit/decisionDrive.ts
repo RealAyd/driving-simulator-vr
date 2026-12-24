@@ -85,14 +85,15 @@ export async function drive(answers:Record<string,string[]>,only:number|null=nul
   }
   let frozen=false,result:DecisionRunResult|null=null;
   type Seen={x:number;z:number;started:boolean};
-  /** The road user a pause waits for: metres from its point, how far it has still to go to get there, and until its way is
-   * the car's own next 20 m (null: it never is, or no longer). */
+  /** The road user a pause waits for: metres from its point (for one whose own way stops short of it, at a shop's wall, from
+   * the end of that), how far it has still to go to get there, and until its way is the car's own next 20 m (null: it never
+   * is, or no longer). */
   const standing=(p:PausedAt)=>{
     const w=p.place.when,x=w&&actors.get(w.actor);
     if(!w||!x)return null;
     const s=(runner as unknown as {carS():number}).carS(),far=(q:{x:number;z:number})=>Math.hypot(q.x-w.at.x,q.z-w.at.z);
     const at=samples(x.path,0,Infinity).reduce((best,q,i)=>{const d=far(q);return d<best.d?{d,i}:best},{d:Infinity,i:0}).i;
-    return {off:far(x.pose.position),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
+    return {off:Math.min(far(x.pose.position),Math.abs(at-x.travelled)),left:at-x.travelled,meets:metresToMeet(samples(path,s,s+20),x.path,x.travelled),speed:x.def.speed};
   };
   const pauses:Array<{user:ReturnType<typeof standing>;gap:ReturnType<DecisionRunner['judged']>;subject:ReturnType<DecisionRunner['subject']>;t:number;at:PausedAt;car:VehicleState;actors:Record<string,Seen>;quiet:string[]}>=[];
   const said:string[]=[],signals:string[]=[];

@@ -60,6 +60,12 @@ def problems(r):
         out.append(('past its point', r['late']))
     if r['safe'] == 'go' and r['after'] > LIMITS['go']:
         out.append(('slow to go', r['after']))
+    # Other traffic in the junction, coming towards the car (measured with TRAFFIC=).
+    if r.get('junction'):
+        out.append(('other traffic in the junction', len(r['junction'])))
+    # Told to wait at the line, for someone standing in the way, who has gone already.
+    if r['safe'] == 'wait' and r['pause'] == 'stop' and not r['when'] and r['users'] and all(u['started'] and u['reach'] is None for u in r['users']):
+        out.append(('nobody there to wait for', r['waited']))
     if r['safe'] == 'wait' and not r['passed']:
         for u in r['users']:
             if u['id'] != r['when'] or u['reach'] is None:
