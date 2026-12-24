@@ -285,7 +285,7 @@ export const SWINDON_ROUTE_2:DecisionRoute=withTurnButtons(withBeforeAfter({
       title:'Roundabout, left turn',
       where:'Cowleaze at the Sparcells roundabout, first exit, on to Purton Road',
       instruction:'At the roundabout, take the first exit, please.',
-      instructAt:p(91.7,-228.2),
+      instructAt:p(67.9,-246.2),
       // (Set going as the car comes along Cowleaze, so it comes round whatever held the car up on the way.)
       starts:[{actor:'sparcells-car',at:p(91.7,-228.2),delay:0}],
       endAt:p(164.2,-233.2),
