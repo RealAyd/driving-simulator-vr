@@ -34,8 +34,9 @@ const PED_HORN:Fault={level:'serious',heading:'Use of horn',title:'Horn at a ped
 const BEFORE:Record<string,BeforeMerge>={
   'leave-test-centre':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-775.9,159.8)},lights:'red',frame:{yaw:0,pitch:44,shift:-4},
     state:'Approaching the Tudor Drive lights. They are red.'}},
-  'forest-road-mini':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-263.9,497.5)},when:{actor:'ridge-car',at:p(-259.9,531.6)},frame:{yaw:-40,pitch:30},
-    state:'Approaching the mini-roundabout.'}},
+  // (At the line: the house on the corner hides Ridge Road until there.)
+  'forest-road-mini':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-251.6,506.1)},when:{actor:'ridge-car',at:p(-253.3,525.8)},frame:{yaw:-60,pitch:28},
+    state:'At the give way line.'}},
   // (At the line: the houses on the corner hide Reigate Avenue until there.)
   'reigate-emerge':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(311.4,692.6)},when:{actor:'reigate-car',at:p(292.9,714.6)},frame:{yaw:-70,pitch:40,shift:-4},
     state:'At the end of Glastonbury Road.'}},

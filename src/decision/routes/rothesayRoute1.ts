@@ -34,7 +34,8 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Waiting to turn right into Leopold Road.'}},
   'mountstuart-left':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(158.0,-432.4)},when:{actor:'mountstuart-left-car',at:p(177.1,-453.5)},frame:{yaw:-60,pitch:40,shift:4},
     state:'At the end of Fauldtrees Road, at the edge of Mountstuart Road.'}},
-  'castle-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-559.0,320.6)},frame:{yaw:-140,pitch:40,shift:4},
+  // (Asked with the car far enough off, and seen from this side, for both to fit on a phone.)
+  'castle-right':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(-522.9,323.0)},when:{actor:'castle-right-car',at:p(-570.0,317.2)},frame:{yaw:-75,pitch:28},
     state:'At the end of Bishop Street, at the edge of Castle Street.'}}
 };
 

@@ -31,8 +31,9 @@ const BEFORE:Record<string,BeforeMerge>={
     state:'Approaching the end of Kavanaghs Road.'}},
   'brook-street-lights':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(-1051.5,-204.6)},lights:'red',panel:'right',frame:{yaw:10,pitch:44,shift:5},
     state:'Approaching the lights. They are red.'}},
-  'eagle-way-crossroads':{first:'approach',second:'line',place:{pause:{kind:'moving',at:p(53.8,1015.7)},when:{actor:'warley-car',at:p(61.3,1059.7)},frame:{yaw:-70,pitch:44,shift:-4},
-    state:'Approaching the crossroads.'}},
+  // (At the line: the house on the corner hides Warley Road until there.)
+  'eagle-way-crossroads':{first:'approach',second:'line',place:{pause:{kind:'stop',at:p(72.1,1023.9)},when:{actor:'warley-car',at:p(61.3,1059.7)},frame:{yaw:-75,pitch:26},
+    state:'At the give way line.'}},
   'test-centre-entry':{first:'approach',second:'entrance',place:{pause:{kind:'moving',at:p(514.3,43.8)},when:{actor:'tc-pedestrian',at:p(514.6,24)},panel:'right',frame:{yaw:15,pitch:44,shift:5},
     state:'Approaching the test centre\'s way in.'}}
 };
