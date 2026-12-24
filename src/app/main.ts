@@ -383,7 +383,9 @@ export async function boot():Promise<void>{
   let tall:readonly Tall[]=[];
   let conditionsCar:TransformNode|null=null;
   const applyConditions=()=>{
-    if(conditionsCar)weather.apply(conditions,streetLamps);
+    // (While starting up there is no car yet, nor the rest of this: applied once it is there.)
+    if(!conditionsCar)return;
+    weather.apply(conditions,streetLamps);
     // (Changed to dark part-way through a drive: the headlights come on, as they are at the start of one.)
     if(conditions.time!=='day'&&runtime)carControls.switchOn('dipped');
   };
