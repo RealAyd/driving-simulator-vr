@@ -90,9 +90,9 @@ describe('bridges over and under a route',()=>{
     for(const {part,mesh} of bridgeMeshes(scene,l)){
       const p=mesh.getVerticesData('position')!,n=mesh.getVerticesData('normal')!;
       for(let i=0;i<p.length;i+=3){
-        // (A bank has no height left where its ramp comes down: a face of no size.)
-        if(Math.hypot(n[i]!,n[i+1]!,n[i+2]!)<.5)continue;
-        if(part==='road'||part==='grass')expect(n[i+1],`${part} ${i/3}`).toBeGreaterThan(0);
+        if(part==='road')expect(n[i+1],`road ${i/3}`).toBeGreaterThan(0);
+        // (Upright at most, where the bank ends with its ramp.)
+        if(part==='grass')expect(n[i+1],`bank ${i/3}`).toBeGreaterThanOrEqual(0);
         // (The deck's underside: the concrete lying flat at the height cars pass under.)
         if(part==='concrete'&&Math.abs(n[i+1]!)>.99&&Math.abs(p[i+1]!-BRIDGE.clear)<.01)expect(n[i+1],`underside ${i/3}`).toBeLessThan(0);
       }
