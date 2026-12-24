@@ -84,14 +84,39 @@ export interface StageVerdict{
 /** Actions done earlier in this challenge (for rules scoped to the challenge). */
 export type ChallengeHistory=ReadonlyMap<string,readonly string[]>;
 
+const AFTER_A_WAIT=/\b(?:again|else|another|since you|while you|the pedestrian|the person|the cyclist|behind (?:it|the \w+ one))\b/;
+
+/**
+ * What going takes once the road user a wait is for has gone by (the looks, the signal to move off), as the stage after
+ * the wait asks for it, where the stage that asks to wait does not: for going straight away, with nobody waited for. In
+ * words for a first look: "look right again" and "your last look was before the car passed" are for after a wait.
+ */
+export function beforeGoing(wait:Stage,clear:Stage):Extract<StageRule,{kind:'required'}>[]{
+  const asked=(anyOf:readonly string[])=>wait.rules.some(r=>r.kind==='required'&&r.when!=='wait'&&r.anyOf.every(a=>anyOf.includes(a)));
+  return clear.rules.flatMap(r=>{
+    if(r.kind!=='required'||r.when==='wait'||asked(r.anyOf))return [];
+    const title=r.fault.title.replace(/^Out-of-date look/,'No look');
+    const own=r.fault.message.replace(/^Your last look (?:right|left) was before [^.]*\.\s*/,'').replace(/^Look (right|left) again/,'Look $1')
+      .replace('another car may be coming','a car may be coming').replace(' while you waited','');
+    // (Words that only fit after the wait, about the one waited for or a second look, give way to plain ones.)
+    const message=!AFTER_A_WAIT.test(own)?own
+      :/^No check/.test(title)?'Look where you are turning in before you go: someone may be crossing.'
+      :`Look ${r.anyOf.includes('look-left')&&!r.anyOf.includes('look-right')?'left':'right'} just before you go.`;
+    return [{...r,when:'go',fault:{...r.fault,title,message}}];
+  });
+}
+
 /**
  * Judges one stage's sequence (the buttons pressed, in order). `gone`: the road user a wait is for had already gone by
- * when the decision came (the moment came late), so going is safe, as it is on the road: not marked, not held.
+ * when the decision came (the moment came late), so going is safe, as it is on the road: not marked, not held. The looks
+ * it takes are still asked for.
  */
 export function assessStage(challenge:ChallengeLogic,stageId:string,sequence:readonly string[],history:ChallengeHistory=new Map(),gone=false):StageVerdict{
   const found=challenge.stages.find(s=>s.id===stageId);
   if(!found)throw new Error(`No stage ${stageId} in ${challenge.id}`);
-  const stage:Stage=gone&&found.safe==='wait'?{...found,safe:'go',rules:found.rules.filter(r=>!(r.kind==='unsafe'&&r.action===found.go))}:found;
+  const after=gone&&found.safe==='wait'?challenge.stages.find(s=>s.id===(found.next.wait??found.next.go)&&s.safe==='go'):undefined;
+  const stage:Stage=gone&&found.safe==='wait'
+    ?{...found,safe:'go',rules:[...found.rules.filter(r=>!(r.kind==='unsafe'&&r.action===found.go)),...after?beforeGoing(found,after):[]]}:found;
   const faults:RecordedFault[]=[];
   const record=(rule:{id:string;fault:Fault},at:number|null)=>{
     if(faults.some(f=>f.ruleId===rule.id))return;

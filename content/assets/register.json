@@ -1,5 +1,5 @@
 {
-  "note": "Every model shipped in public/assets/models (public repository) and every optional model in src/assets/models.ts PROP_ASSETS must have an entry here. storage 'private' models are built into the git-ignored public/assets/licensed/ and are never committed or deployed to the public staging site. Original packs and ZIPs are not stored in the repository.",
+  "note": "Every model shipped in public/assets/models (public repository) and every optional model in src/assets/models.ts PROP_ASSETS must have an entry here. So must all music shipped in public/assets/music. storage 'private' models are built into the git-ignored public/assets/licensed/ and are never committed or deployed to the public staging site. Original packs and ZIPs are not stored in the repository.",
   "packs": [
     {
       "id": "quaternius-lowpoly-cars",
@@ -441,6 +441,21 @@
       ],
       "storage": "public",
       "notes": "Every tree's leaves and bark: public/assets/textures/trees.webp, made by tools/assets/textures/make_trees.py. Credited on the credits page."
+    },
+    {
+      "id": "incompetech-eternity",
+      "title": "Eternity",
+      "author": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600031 (Eternity.mp3, 198 s), downloaded 2026-12-24; sha256 e9cf0d8fbea2f7f1fc60ecb1c1182cff7506e12f8927001e7b8ebe2e352eacc1",
+      "licence": "CC BY 4.0 (Creative Commons Attribution 4.0 International), shown on the source page",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "redistributionAllowed": true,
+      "attributionRequired": true,
+      "contents": [
+        "Eternity.mp3"
+      ],
+      "storage": "public",
+      "notes": "The menus' music, the owner's choice of three. Credited on the credits page in the words the author asks for, with what was changed."
     }
   ],
   "models": [
@@ -3032,6 +3047,28 @@
         "bytes": 202048
       },
       "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
+    }
+  ],
+  "music": [
+    {
+      "id": "menu",
+      "file": "public/assets/music/menu.mp3",
+      "storage": "public",
+      "pack": "incompetech-eternity",
+      "sourceFile": "Eternity.mp3",
+      "use": "Quiet music in the menus, up to the start of a drive (src/audio/menuMusic.ts)",
+      "modifications": [
+        "32 bars of it (48.1 s to 124.9 s) made to repeat with no gap, the last quarter of a second blended into the beat before the first",
+        "Evened to -20 LUFS",
+        "MP3, with half a second of the loop again at each end"
+      ],
+      "stats": {
+        "bytes": 904461,
+        "seconds": 76.8,
+        "lufs": -20.0,
+        "truePeak": -11.5
+      },
+      "build": "python3 -I tools/music/make_loop.py <Eternity.mp3> public/assets/music/menu.mp3 48.05 76.80017"
     }
   ]
 }

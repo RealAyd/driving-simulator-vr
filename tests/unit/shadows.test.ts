@@ -1,5 +1,10 @@
 import {describe,expect,it} from 'vitest';
-import {sunPosition} from '../../src/world/shadows';
+import {NullEngine} from '@babylonjs/core/Engines/nullEngine';
+import {CreateGround} from '@babylonjs/core/Meshes/Builders/groundBuilder';
+import {CreateBox} from '@babylonjs/core/Meshes/Builders/boxBuilder';
+import {DirectionalLight,FreeCamera,Scene,StandardMaterial,Vector3} from '../../src/engine/babylon';
+import {QUALITY_PROFILES} from '../../src/engine/quality';
+import {SunShadows,sunPosition} from '../../src/world/shadows';
 
 const sun={x:-.4,y:-1,z:-.35};
 const unit=(()=>{const l=Math.hypot(sun.x,sun.y,sun.z);return {x:sun.x/l,y:sun.y/l,z:sun.z/l}})();
@@ -34,5 +39,24 @@ describe('the sun\'s shadow camera follows the car',()=>{
     const p=sunPosition(2,3,{x:0,y:-1,z:0},TEXEL);
     expect(Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.z)).toBe(true);
     expect(p.y).toBeCloseTo(130,5);
+  });
+});
+
+// (For three weeks no shadow of the sun was seen: the map was drawn, but Babylon shades by a map only when its own list of
+// meshes holds something, and it had been left empty.)
+describe('the sun casts shadows',()=>{
+  it('a surface that receives them is drawn with the sun\'s shadow map',()=>{
+    const engine=new NullEngine(),scene=new Scene(engine);
+    new FreeCamera('c',new Vector3(0,3,-8),scene);
+    const light=new DirectionalLight('sun',new Vector3(-.4,-1,-.35),scene);
+    const ground=CreateGround('carriageway-1',{width:20,height:20},scene),box=CreateBox('house',{size:2},scene);
+    const material=new StandardMaterial('road',scene);ground.material=material;box.material=material;
+    const shadows=new SunShadows(scene,light,QUALITY_PROFILES.phone);
+    shadows.follow(0,0,1/30,0);
+    expect(ground.receiveShadows).toBe(true);
+    ground.subMeshes[0]!.materialDefines=null as never;
+    material.isReadyForSubMesh(ground,ground.subMeshes[0]!);
+    expect((ground.subMeshes[0]!.materialDefines as unknown as Record<string,unknown>)['SHADOW0']).toBe(true);
+    shadows.dispose();engine.dispose();
   });
 });

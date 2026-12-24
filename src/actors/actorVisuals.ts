@@ -190,7 +190,7 @@ export function busVisual(scene:Scene,bus:{id:string;pose:import('../contracts')
       }
       if(bus.visible)drive();
     },
-    dispose:()=>root.dispose(false,true)
+    dispose(){lights.dispose();if(copy&&model)model.release(copy);root.dispose(false,!copy)}
   };
 }
 
@@ -388,7 +388,8 @@ export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>impor
   const flash=()=>{if(drive&&visible())drive()};
   if(shape==='car'&&model){
     const copy=model.instantiate(root,id,colour,length);
-    if(lamps)drive=lampDriver(lampsOn(scene,root,id,`${model.spec.id}:${length}`,{vertexColours:true,highBrake:true},model.lens(copy)),lamps);
+    const lights=lamps?lampsOn(scene,root,id,`${model.spec.id}:${length}`,{vertexColours:true,highBrake:true},model.lens(copy)):null;
+    if(lights&&lamps)drive=lampDriver(lights,lamps);
     let travelled=0,last=pose().position;
     return {
       update(){
@@ -401,7 +402,7 @@ export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>impor
         model.roll(copy,travelled);
         flash();
       },
-      dispose:()=>root.dispose(false,true)
+      dispose(){lights?.dispose();model.release(copy);root.dispose(false,false)}
     };
   }
   const paint=mat(scene,`${id}-paint`,Color3.FromHexString(colour));
@@ -428,10 +429,11 @@ export function vehicleVisual(scene:Scene,id:string,colour:string,pose:()=>impor
   cabin.position.set(0,1.18,.25);cabin.material=mat(scene,`${id}-glass`,new Color3(.12,.14,.18));cabin.parent=root;
   const roof=CreateBox(`${id}-roof`,{width:1.62,height:.08,depth:2.0},scene);
   roof.position.set(0,1.44,.3);roof.material=paint;roof.parent=root;
-  if(shape==='car'&&lamps)drive=lampDriver(lampsOn(scene,root,id,`drawn:${length}`,{highBrake:true}),lamps);
+  const lights=lamps?lampsOn(scene,root,id,`drawn:${length}`,{highBrake:true}):null;
+  if(lights&&lamps)drive=lampDriver(lights,lamps);
   return {
     update(){root.setEnabled(visible());applyPose(root,pose());flash()},
-    dispose:()=>root.dispose(false,true)
+    dispose(){lights?.dispose();root.dispose(false,true)}
   };
 }
 
