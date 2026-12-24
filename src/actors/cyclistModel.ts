@@ -5,7 +5,7 @@ import {loadModel} from '../assets/models';
 
 /**
  * Cyclists as people on bicycles: a Rocketbox person in their Ride clip (tools/assets/rocketbox-more.mjs) on the red
- * bicycle, its wheels and cranks turning, in a helmet of the road user's colour (tools/assets/cyclist.mjs). All made
+ * bicycle, its wheels and cranks turning, in a helmet and jacket of the road user's colour (tools/assets/cyclist.mjs). All made
  * in one frame: metres, facing +z, the ground at y = 0. Loaded after the home screen is up; drawn shapes until then.
  */
 const BICYCLE='assets/models/road-users/cyclist-bicycle.glb',HELMET='assets/models/road-users/cyclist-helmet.glb';
@@ -53,15 +53,15 @@ export class CyclistModels{
     };
     const copies=[add(this.bicycle,'bicycle',holder),add(this.riders[hash(id)%this.riders.length]!,'rider',holder)];
     const seat=holder.getDescendants(false).find((n):n is TransformNode=>n.name.endsWith('HelmetSeat'));
-    let paint:StandardMaterial|null=null;
-    if(this.helmet&&seat){
-      const helmet=add(this.helmet,'helmet',seat);
-      copies.push(helmet);
-      for(const m of seat.getChildMeshes())if(m.material instanceof StandardMaterial){
-        paint??=m.material.clone(`${key}-helmet`);
-        paint.diffuseColor=Color3.FromHexString(colour);
-        m.material=paint;
-      }
+    if(this.helmet&&seat)copies.push(add(this.helmet,'helmet',seat));
+    // The helmet and the jacket in the road user's colour: how a cyclist is told apart in the mirrors.
+    const paints:StandardMaterial[]=[];
+    for(const m of holder.getChildMeshes())if(m.material instanceof StandardMaterial&&(m.material.name==='Jacket'||(seat&&m.isDescendantOf(seat)))){
+      const paint=m.material.clone(`${key}-${m.name}`);
+      // (The helmet's own shade is darker than the cloth.)
+      paint.diffuseColor=Color3.FromHexString(colour).scale(m.material.name==='Jacket'?1:1.4);
+      m.material=paint;
+      paints.push(paint);
     }
     for(const m of holder.getChildMeshes()){m.isPickable=false;m.alwaysSelectAsActiveMesh=true}
     return {
@@ -71,7 +71,7 @@ export class CyclistModels{
       },
       dispose:()=>{
         for(const c of copies)c.dispose();
-        paint?.dispose(false,false);
+        for(const p of paints)p.dispose(false,false);
         holder.dispose(false,false);
       }
     };

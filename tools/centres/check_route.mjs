@@ -31,7 +31,7 @@ const allArg=args.includes('--all');if(allArg)args.splice(args.indexOf('--all'),
 if(!args.length&&!allArg){console.error('Usage: node tools/centres/check_route.mjs <route-id> [...] [--all] [--json <file>] [--evidence <slug>] [--origin <lat>,<lon>]');process.exit(2)}
 
 const vite=await createServer({configFile:false,root:process.cwd(),server:{middlewareMode:true},appType:'custom',logLevel:'error'});
-const {DECISION_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts');
+const {DECISION_ROUTES,ALL_ROUTES}=await vite.ssrLoadModule('/src/decision/routes/index.ts');
 const {loadScene}=await vite.ssrLoadModule('/tests/unit/decisionDrive.ts');
 const {decisionPath}=await vite.ssrLoadModule('/src/decision/plan.ts');
 const {roundaboutRings}=await vite.ssrLoadModule('/src/world/roundabouts.ts');
@@ -154,7 +154,7 @@ let failed=false;
 const usedKnown=new Map();
 const out={},belowBar=[];
 for(const id of args){
-  const route=DECISION_ROUTES.find(r=>r.id===id);
+  const route=ALL_ROUTES.find(r=>r.id===id);
   if(!route){console.error(`No route ${id} in src/decision/routes/index.ts`);failed=true;continue}
   const slug=evidenceArg??id.replace(/-\d+$/,'');
   const evFile=`content/sources/pass2/${slug}-evidence.json`;

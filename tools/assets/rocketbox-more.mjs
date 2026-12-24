@@ -1,8 +1,8 @@
 // More Microsoft Rocketbox people (MIT licence), straight from the library, and the cyclists' riding pose.
-//   node rocketbox-more.mjs <raw> <textures> <repo>
+//   node rocketbox-more.mjs <raw> <textures> <repo> [only files whose name has this]
 // <raw>: each avatar's FBX turned into a GLB (FBX2glTF --binary, from the avatar's Export folder); <textures>: its
 // colour maps as body.jpg, head.jpg and opacity.png in a folder of its name (the library's are TGA).
-// Needs @gltf-transform/core, /extensions, /functions 4.5.1 and meshoptimizer 0.22.0 (scratch install; run from there).
+// Needs @gltf-transform/core, /extensions, /functions 4.5.1 and meshoptimizer 0.22.0 and sharp (scratch install; run from there).
 // Each comes out as the first ones did (rocketbox-people.mjs): bones by plain name, clips Walk and Idle (taken from
 // rb-man-1 and rb-woman-1). Riders get a Ride clip too, one turn of the cranks, fitted to the bicycle (cyclist.mjs):
 // the model's own frame (facing +z, metres, the ground at y = 0) is then the bicycle's.
@@ -10,10 +10,11 @@ import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {NodeIO} from '@gltf-transform/core';
 import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
-import {simplify,weld,quantize,prune,dedup,meshopt} from '@gltf-transform/functions';
+import {simplify,weld,quantize,prune,dedup,meshopt,compactPrimitive} from '@gltf-transform/functions';
 import {MeshoptSimplifier,MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';
+import sharp from 'sharp';
 
-const [,,RAW,TEX,REPO]=process.argv,OUT=join(REPO,'public/assets/models/people');
+const [,,RAW,TEX,REPO,ONLY]=process.argv,OUT=join(REPO,'public/assets/models/people');
 /** Library name, file, whose clips, and whether they ride. */
 export const LOOKS=[
   ['Male_Adult_04','rb-man-4','m',false],['Male_Adult_15','rb-man-5','m',false],['Male_Adult_18','rb-man-6','m',false],
@@ -112,6 +113,42 @@ function ride(doc,nodes){
   return {hip:hip.map(v=>+v.toFixed(3)),leg:+leg.toFixed(3),arm:+arm.toFixed(3),more};
 }
 
+/** A rider's jacket or shirt as a part of its own, its cloth in plain light greys (material Jacket): the app gives it the
+ * road user's colour, which is how a cyclist is told apart in the mirrors. The pieces of the body's texture that follow
+ * the back and arms, and are not bare skin, are the garment. */
+async function jacket(doc,body){
+  const node=doc.getRoot().listNodes().find(n=>n.getMesh()&&n.getSkin()),names=node.getSkin().listJoints().map(j=>j.getName());
+  const prim=node.getMesh().listPrimitives().find(p=>/body/.test(p.getMaterial().getName()));
+  const I=prim.getIndices().getArray(),J=prim.getAttribute('JOINTS_0'),W=prim.getAttribute('WEIGHTS_0'),U=prim.getAttribute('TEXCOORD_0'),N=U.getCount();
+  const up=Array.from({length:N},(_,i)=>i),piece=i=>{while(up[i]!==i)i=up[i]=up[up[i]];return i};
+  for(let i=0;i<I.length;i+=3){up[piece(I[i+1])]=piece(I[i]);up[piece(I[i+2])]=piece(I[i])}
+  const image=sharp(body),{width:w,height:h}=await image.metadata(),rgb=await image.clone().removeAlpha().raw().toBuffer();
+  const pieces=new Map();
+  for(let i=0;i<N;i++){
+    const e=pieces.get(piece(i))??{n:0,torso:0,c:[0,0,0]};pieces.set(piece(i),e);
+    const j=J.getElement(i,[]),k=W.getElement(i,[]),top=names[j[k.indexOf(Math.max(...k))]],[u,v]=U.getElement(i,[]);
+    const at=3*(Math.min(h-1,Math.max(0,Math.floor(v*h)))*w+Math.min(w-1,Math.max(0,Math.floor(u*w))));
+    e.n++;if(/^(Pelvis|Spine|Neck|[LR] (Clavicle|UpperArm|Forearm))/.test(top))e.torso++;
+    for(let c=0;c<3;c++)e.c[c]+=rgb[at+c];
+  }
+  const skin=c=>c[0]>c[1]*1.12&&c[1]>c[2]*1.1&&c[0]>110;
+  const garment=new Set([...pieces].filter(([,e])=>e.torso>e.n*.5&&!skin(e.c.map(v=>v/e.n))).map(([k])=>k));
+  const its=[],rest=[];
+  for(let i=0;i<I.length;i+=3)(garment.has(piece(I[i]))?its:rest).push(I[i],I[i+1],I[i+2]);
+  // Its folds and seams only, evened out: whatever the garment's own colours, it takes the road user's.
+  const grey=await image.clone().greyscale().raw().toBuffer(),wide=await image.clone().greyscale().blur(w/60).raw().toBuffer(),ch=grey.length/(w*h);
+  const even=Buffer.alloc(w*h);
+  for(let i=0;i<w*h;i++)even[i]=Math.max(90,Math.min(255,218*(grey[i*ch]+40)/(wide[i*ch]+40)));
+  const cloth=await sharp(even,{raw:{width:w,height:h,channels:1}}).resize(256,256).jpeg({quality:78}).toBuffer();
+  const own=prim.clone();
+  own.setIndices(prim.getIndices().clone().setArray(new Uint32Array(its)));
+  own.setMaterial(doc.createMaterial('Jacket').setMetallicFactor(0).setRoughnessFactor(.82).setBaseColorTexture(doc.createTexture('jacket').setMimeType('image/jpeg').setImage(new Uint8Array(cloth))));
+  prim.setIndices(prim.getIndices().clone().setArray(new Uint32Array(rest)));
+  node.getMesh().addPrimitive(own);
+  compactPrimitive(prim);compactPrimitive(own);
+  return its.length/3;
+}
+
 /** Where the helmet goes (cyclist-helmet.glb): a node on the head, fitted to its size above the eyes (vertices that
  * follow the Head bone) from the front, so hair tied behind does not push it. */
 function helmetSeat(doc,nodes){
@@ -150,7 +187,7 @@ function bare(file){
 await MeshoptSimplifier.ready;await MeshoptEncoder.ready;await MeshoptDecoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
 const clips={m:await io.read(join(OUT,'rb-man-1.glb')),f:await io.read(join(OUT,'rb-woman-1.glb'))};
-for(const [source,file,build,rider] of LOOKS){
+for(const [source,file,build,rider] of LOOKS.filter(l=>!ONLY||l[1].includes(ONLY))){
   const doc=await io.readJSON(bare(join(RAW,`${source}.glb`))),root=doc.getRoot();
   const nodes=new Map(root.listNodes().filter(n=>!n.getMesh()).map(n=>[n.getName(),n]));
   for(const m of root.listMaterials()){
@@ -175,9 +212,10 @@ for(const [source,file,build,rider] of LOOKS){
       copy.addSampler(sampler).addChannel(doc.createAnimationChannel().setTargetNode(n).setTargetPath(c.getTargetPath()).setSampler(sampler));
     }
   }
+  const coat=rider?await jacket(doc,readFileSync(join(TEX,source,'body.jpg'))):0;
   const seat=rider?helmetSeat(doc,nodes):null,on=rider?ride(doc,nodes):null;
   await doc.transform(dedup(),prune({keepLeaves:true}),quantize({quantizeWeight:8}),meshopt({encoder:MeshoptEncoder,level:'medium'}));
   await io.write(join(OUT,`${file}.glb`),doc);
   const tris=root.listMeshes().flatMap(m=>m.listPrimitives()).reduce((n,p)=>n+p.getIndices().getCount()/3,0);
-  console.log(file,source,`${before} to ${Math.round(tris)} faces,`,(readFileSync(join(OUT,`${file}.glb`)).length/1024).toFixed(0),'KB',seat?JSON.stringify({seat,on}):'');
+  console.log(file,source,`${before} to ${Math.round(tris)} faces,`,(readFileSync(join(OUT,`${file}.glb`)).length/1024).toFixed(0),'KB',seat?JSON.stringify({coat,seat,on}):'');
 }

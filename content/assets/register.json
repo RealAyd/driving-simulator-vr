@@ -2901,10 +2901,10 @@
       "sourceFile": "Male_Adult_10.fbx",
       "use": "People on the pavements; riding a bicycle",
       "modifications": [
-        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, meshopt-compressed"
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, the jacket a part of its own in light greys (the app gives it the road user's colour), meshopt-compressed"
       ],
       "stats": {
-        "bytes": 299416
+        "bytes": 315268
       },
       "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
     },
@@ -2916,10 +2916,10 @@
       "sourceFile": "Male_Adult_17.fbx",
       "use": "People on the pavements; riding a bicycle",
       "modifications": [
-        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, meshopt-compressed"
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, the jacket a part of its own in light greys (the app gives it the road user's colour), meshopt-compressed"
       ],
       "stats": {
-        "bytes": 230940
+        "bytes": 248444
       },
       "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
     },
@@ -2931,10 +2931,10 @@
       "sourceFile": "Female_Adult_01.fbx",
       "use": "People on the pavements; riding a bicycle",
       "modifications": [
-        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, meshopt-compressed"
+        "tools/assets/rocketbox-more.mjs: FBX to GLB (FBX2glTF), colour textures at 512 px, simplified to about 6,000 faces, the Walk and Idle clips of rb-man-1 or rb-woman-1, a Ride clip fitted to the bicycle, the jacket a part of its own in light greys (the app gives it the road user's colour), meshopt-compressed"
       ],
       "stats": {
-        "bytes": 327040
+        "bytes": 343960
       },
       "build": "node tools/assets/rocketbox-more.mjs <raw> <textures> <repo>"
     },

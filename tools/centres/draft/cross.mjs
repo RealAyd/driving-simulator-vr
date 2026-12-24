@@ -1,5 +1,5 @@
 // node cross.mjs <route-id>... : where each road user really crosses or joins the car's way, the gap in seconds at the pause, and how far past it is at the clear moment
-import {engine,cumOf,at,project} from './lib.mjs';const E=await engine();const {DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');
+import {engine,cumOf,at,project} from './lib.mjs';const E=await engine();const {ALL_ROUTES:DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');
 const X=(a,b,c,d)=>{const r={x:b.x-a.x,z:b.z-a.z},s={x:d.x-c.x,z:d.z-c.z},k=r.x*s.z-r.z*s.x;if(Math.abs(k)<1e-9)return null;const t=((c.x-a.x)*s.z-(c.z-a.z)*s.x)/k,u=((c.x-a.x)*r.z-(c.z-a.z)*r.x)/k;return t>=0&&t<=1&&u>=0&&u<=1?t:null};
 for(const id of process.argv.slice(2)){const r=DECISION_ROUTES.find(x=>x.id===id);const {place,keepClear}=await E.loadScene(r);const p=E.decisionPath(place,r,keepClear),c=cumOf(p);let s0=0;
  for(const ch of r.challenges){const I=project(p,c,ch.instructAt,Math.max(0,s0-60),s0+1600).s;s0=I;const sw=ch.place[ch.stages[0].id],sc=ch.place.clear;if(!sw?.when||!sc?.when)continue;const a=r.actors.find(x=>x.id===sw.when.actor);if(a.kind)continue;const ac=cumOf(a.path);

@@ -2,7 +2,7 @@
 import {engine} from './lib.mjs';
 const [id,trafficArg='0',seedArg,skipArg]=process.argv.slice(2);
 const E=await engine();
-const {DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');
+const {ALL_ROUTES:DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');
 const {drive,loadScene}=await E.L('/tests/unit/decisionDrive.ts');
 const {withPassedTraffic}=await E.L('/src/decision/passing.ts');
 const {TO_NEXT,BACK_TO_CENTRE,JAM_AFTER}=await E.L('/src/decision/runner.ts');

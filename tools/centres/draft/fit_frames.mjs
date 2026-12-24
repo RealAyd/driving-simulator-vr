@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import {engine,cumOf,at,project} from './lib.mjs';
 import {frameFor,shows} from '../pauseFrame.mjs';
-const E=await engine();const {DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');const {withPassedTraffic}=await E.L('/src/decision/passing.ts');
+const E=await engine();const {ALL_ROUTES:DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');const {withPassedTraffic}=await E.L('/src/decision/passing.ts');
 for(const file of process.argv.slice(2)){
   const spec=JSON.parse(fs.readFileSync(file,'utf8')),r=DECISION_ROUTES.find(x=>x.id===spec.id),{place,keepClear}=await E.loadScene(r),path=E.decisionPath(place,r,keepClear),cum=cumOf(path);
   const driven=withPassedTraffic(r,()=>1,path);let from=0;

@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {decisionPath} from '../../src/decision/plan';
-import {DECISION_ROUTES} from '../../src/decision/routes';
+import {ALL_ROUTES} from '../../src/decision/routes';
 import kept from '../../src/decision/kerbClear.json';
 import type {DecisionRoute} from '../../src/decision/route';
 import type {KerbFootprint} from '../../src/world/townscape';
@@ -9,7 +9,7 @@ import {loadScene,segDistance} from './decisionDrive';
 type P={x:number;z:number};
 const env=(globalThis as {process?:{env:Record<string,string|undefined>}}).process?.env??{};
 const wanted=env['KERB']?.split(',').map(s=>s.trim());
-const routes=DECISION_ROUTES.filter(r=>wanted&&(wanted.includes('all')||wanted.includes(r.id)));
+const routes=ALL_ROUTES.filter(r=>wanted&&(wanted.includes('all')||wanted.includes(r.id)));
 /** Room the learner's car needs either side of its planned way (it cuts a little inside it), and a road user of its path. */
 const LEARNER=1.35,USER=1.1;
 
@@ -43,7 +43,7 @@ async function standing(route:DecisionRoute):Promise<{taken:P[];of:number}>{
 
 describe('parked cars taken out of the way of decision routes',()=>{
   it('names scenes the routes use, each place once',()=>{
-    const scenes=new Set(DECISION_ROUTES.map(r=>r.scene));
+    const scenes=new Set(ALL_ROUTES.map(r=>r.scene));
     for(const [scene,at] of Object.entries(kept as unknown as Record<string,[number,number][]>)){
       expect(scenes.has(scene),scene).toBe(true);
       expect(new Set(at.map(String)).size,scene).toBe(at.length);

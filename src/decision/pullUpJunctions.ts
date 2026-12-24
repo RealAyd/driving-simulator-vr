@@ -4,15 +4,30 @@ export const PLACE_ACTIONS:readonly string[]=['stop-at-junction','stop-past-junc
 /** Pull-ups that pass a side road on the left on the way to the stop (route/challenge): only there is the choice of
  * stopping past it or at it asked. Written by tools/centres/pull_up_junctions.mjs. */
 export const PULL_UP_JUNCTIONS:ReadonlySet<string>=new Set([
+  'alnwick-1/bondgate-without-pull-up',
+  'ayr-1/heathfield-pull-up',
+  'ballachulish-1/laroch-pull-up',
+  'ballater-1/hawthorn-pull-up',
   'belvedere-london-2/bedonwell-pull-up',
+  'blyth-1/plessey-pull-up',
   'brentwood-1/rose-valley-pull-up',
   'brentwood-2/london-road-pull-up',
   'burton-on-trent-2/clays-pull-up',
+  'buxton-1/london-pull-up',
+  'carlisle-1/wigton-pull-up',
   'chelmsford-2/melbourne-pull-up',
+  'chorley-1/lyons-pull-up',
+  'craigavon-1/carn-pull-up',
   'grantham-somerby-2/somerby-pull-up',
   'herne-bay-2/margate-pull-up',
+  'leeds-colton-mill-1/colton-pull-up',
+  'letchworth-1/pixmore-pull-up',
+  'montrose-1/wharf-pull-up',
+  'peterhead-1/meethill-pull-up',
   'preston-1/larches-pull-up',
+  'sale-1/derbyshire-pull-up',
   'sidcup-london-1/ellenborough-pull-up',
   'tolworth-london-3/king-charles-pull-up',
-  'upton-1/leeswood-pull-up'
+  'upton-1/leeswood-pull-up',
+  'warwick-wedgenock-house-1/cape-pull-up'
 ]);

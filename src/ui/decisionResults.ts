@@ -19,7 +19,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,className?
 export function renderDecisionResults(target:HTMLElement,report:DecisionReport,practise:(index:number)=>void):void{
   target.replaceChildren();
   target.hidden=false;
-  target.append(el('p','The app\'s assessment of your decisions, not a DVSA result.','decision-disclaimer'));
+  target.append(el('p','The app\'s assessment of your decisions, not an official test result.','decision-disclaimer'));
   for(const c of report.challenges){
     const card=el('section',undefined,`decision-result worst-${c.worst??'none'}`);
     const head=el('div',undefined,'decision-result-head');

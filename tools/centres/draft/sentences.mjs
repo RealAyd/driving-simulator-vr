@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import {engine} from './lib.mjs';
 const ids=process.argv.slice(2);const E=await engine();
-const {DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');
+const {ALL_ROUTES:DECISION_ROUTES}=await E.L('/src/decision/routes/index.ts');
 const ph=await E.L('/src/audio/phrases.ts');
 const others=new Set(DECISION_ROUTES.filter(r=>!ids.includes(r.id)).flatMap(r=>r.challenges.map(c=>c.instruction)));
 for(const id of ids){const r=DECISION_ROUTES.find(x=>x.id===id);const mine=[...new Set(r.challenges.map(c=>c.instruction))];
