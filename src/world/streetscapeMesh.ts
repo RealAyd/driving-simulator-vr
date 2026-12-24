@@ -360,7 +360,7 @@ function townBuilding(b:Builders,t:TownBuilding):void{
     if(!pitched)b.detail.flat(q(0,len,H-.22,H,.04),COLOURS.stone,o);
     if(t.use==='utility'||len<1.6)continue;
     // Far from the centre ('low'), only walls that face a road are detailed: the fronts a driver sees from it.
-    if(t.detail==='low'&&!w.facesRoad)continue;
+    if(t.detail==='low'&&!w.facesRoad&&!w.front)continue;
     const f=.02;
     if(t.use==='parking'){
       // Open decks: a dark opening along each level, with the deck edge between.

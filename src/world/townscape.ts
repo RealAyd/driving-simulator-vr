@@ -2,6 +2,7 @@ import {headingFromDirection,type Block,type Building,type Location,type Vec2} f
 import type {Palette,StreetLayout,Tree} from './streetscape';
 import {CAR_MODELS,PARKED_CAR_COLOURS,kerbCarModels,parkedSize,type CarModelId} from '../assets/carSpecs';
 import {onOtherCarriageway,pavementWidthAt,pointAtAlong,roadHalfWidth,sampleRoad,surfaceAt} from './roadGeometry';
+import {frontGardens,type HomeFront} from './frontGardens';
 
 /**
  * Town-centre scenery from map data: building outlines become brick or
@@ -66,6 +67,8 @@ const WALL=.3;
 const wallLength=(w:TownWall)=>Math.hypot(w.b.x-w.a.x,w.b.z-w.a.z);
 /** Furthest a wall can be behind the pavement (widened to shop fronts where mapped) and still count as facing the road, metres. */
 const FACING_GAP=6;
+/** The same for a home, which is often set back behind its garden: which wall is its front. */
+const HOME_GAP=26;
 const DOOR_COLOURS=['#f2f1ec','#1d2024','#26412f','#1f2b47','#7d1d17','#5b6168','#3d5f6e'];
 const FASCIAS=['#1f2a37','#14261c','#3b1f24','#22252a','#2b3a55','#4a3b2a','#0f3d3e'];
 
@@ -153,7 +156,7 @@ export function layoutTownscape(location:Location):StreetLayout|null{
   const roadBoxes=location.roads.map(road=>{
     const xs=road.centreline.map(p=>p.x),zs=road.centreline.map(p=>p.z);
     const pave=Math.max(road.pavementWidth,...(road.pavementProfile??[]).flatMap(q=>[q.left,q.right]));
-    const m=roadHalfWidth(road)+pave+FACING_GAP+1;
+    const m=roadHalfWidth(road)+pave+HOME_GAP+1;
     return {road,length:roadLength(road),x0:Math.min(...xs)-m,x1:Math.max(...xs)+m,z0:Math.min(...zs)-m,z1:Math.max(...zs)+m};
   });
   // Nor one whose walls stand on a carriageway (an outline mapped over the road's edge, or a road mapped too wide):
@@ -163,12 +166,13 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     for(let t=.5;t<L;t+=1)if(surfaceAt(location,a.x+(c.x-a.x)*t/L,a.z+(c.z-a.z)*t/L)?.kind==='carriageway')return true;
     return false;
   });
+  const fronts:HomeFront[]=[];
   for(const b of location.buildings){
     if(acrossRoad(b.footprint)||intoRoad(b.footprint))continue;
     const ring=[...b.footprint];
     const first=ring[0]!,last=ring.at(-1)!;
     if(first.x===last.x&&first.z===last.z)ring.pop();
-    const walls:TownWall[]=[],gaps:number[]=[];
+    const walls:TownWall[]=[],gaps:number[]=[],nearest:Array<Location['roads'][number]|undefined>=[],furthest=b.use==='residential'?HOME_GAP:FACING_GAP;
     for(let i=0;i<ring.length;i++){
       const a=ring[i]!,c=ring[(i+1)%ring.length]!;
       const len=Math.hypot(c.x-a.x,c.z-a.z);
@@ -178,21 +182,21 @@ export function layoutTownscape(location:Location):StreetLayout|null{
       if(insidePolygon({x:mid.x+n.x*.05,z:mid.z+n.z*.05},ring))n={x:-n.x,z:-n.z};
       // Faces a road: a carriageway is in front of this wall, with at most a small forecourt between the wall and
       // the back of the pavement (pavements are widened to the shop fronts where map data shows them).
-      let roadGap=Infinity;
+      let roadGap=Infinity,onto:Location['roads'][number]|undefined;
       for(const {road,length,x0,x1,z0,z1} of roadBoxes){
         if(mid.x<x0||mid.x>x1||mid.z<z0||mid.z>z1)continue;
         const s=sampleRoad(road,mid.x,mid.z);
         // Only a road that runs past the wall (not one that ends before it).
         if(s.along<=.01||s.along>=length-.01)continue;
         const gap=s.distance-roadHalfWidth(road)-pavementWidthAt(road,s.along,Math.sign(s.lateral)||1);
-        if(gap>FACING_GAP)continue;
+        if(gap>furthest||gap>=roadGap)continue;
         const p=pointAtAlong(road,s.along);
         const toRoad={x:(p.x-mid.x)/(s.distance||1),z:(p.z-mid.z)/(s.distance||1)};
-        if(toRoad.x*n.x+toRoad.z*n.z>.4)roadGap=Math.min(roadGap,gap);
+        if(toRoad.x*n.x+toRoad.z*n.z>.4){roadGap=gap;onto=road}
       }
-      const facesRoad=roadGap<Infinity;
+      const facesRoad=roadGap<=FACING_GAP;
       walls.push({a,b:c,out:n,facesRoad,shopfront:b.use==='shop'&&facesRoad&&len>=2.5,front:false});
-      gaps.push(roadGap);
+      gaps.push(roadGap);nearest.push(onto);
       out.colliders.push({id:`${b.id}-wall-${i}`,kind:'building',position:{x:mid.x-n.x*WALL/2,z:mid.z-n.z*WALL/2},
         headingDeg:headingFromDirection({x:c.x-a.x,z:c.z-a.z})*180/Math.PI,size:{width:WALL,depth:len,height:b.height},occludes:true,shape:'box'});
     }
@@ -203,8 +207,11 @@ export function layoutTownscape(location:Location):StreetLayout|null{
     }
     town.buildings.push({id:b.id,doorColour:DOOR_COLOURS[hash(`${b.id}-door`)%DOOR_COLOURS.length]!,use:b.use,...(b.name?{name:b.name}:{}),ring,walls,height:b.height,levels:b.levels??Math.max(1,Math.round((b.height-.6)/STOREY)),
       palette:paletteFor(b),fascia:FASCIAS[hash(b.id)%FASCIAS.length]!,roof:b.roof,detail:b.detail,roofColour:hash(b.id)%3===0?'clay':'slate',y:-.02});
+    const k=walls.findIndex(w=>w.front);
+    if(k>=0&&nearest[k])fronts.push({building:town.buildings.at(-1)!,wall:walls[k]!,road:nearest[k]});
   }
   const inBuilding=nearBuildings(location.buildings);
+  frontGardens(location,fronts,out,inBuilding);
 
   // Map trees (OSM), with a trunk collider; none on a carriageway.
   location.trees.forEach((t,i)=>{

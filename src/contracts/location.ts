@@ -145,9 +145,9 @@ export type BusinessKind=typeof BUSINESS_KINDS[number];
 export const BuildingSchema=z.object({
   id:z.string().min(1),
   footprint:z.array(point).min(3),
-  height:z.number().min(2).max(60),
+  height:z.number().min(2).max(200),
   /** Storeys (from map data where given, otherwise estimated: see heightSource). */
-  levels:z.number().int().min(1).max(20).optional(),
+  levels:z.number().int().min(1).max(60).optional(),
   /** Where the height comes from: map data (building:levels) or our estimate from the building's use. */
   heightSource:z.enum(['map-levels','reference-estimated','estimated']).default('estimated'),
   /** What the building is used for (map data): shops get shopfronts; car parks open decks; others windows. */

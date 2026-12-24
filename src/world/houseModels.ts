@@ -84,6 +84,27 @@ export function rectangle(t:TownBuilding,k=t.use==='residential'?t.walls.findInd
   return {a:w.a,b:w.b,out:w.out,length:len(k),depth:(len(k+1)+len(k+3))/2};
 }
 
+/** Whether a mapped home is drawn as house models: a plain rectangle, two or three storeys, of a house's proportions. */
+function modelled(t:TownBuilding):{r:NonNullable<ReturnType<typeof rectangle>>;n:number;width:number}|null{
+  const r=t.use!=='residential'?null:rectangle(t);
+  if(!r||t.levels<2||t.levels>3||!within(r.depth,FIT.depth))return null;
+  const n=Math.max(1,Math.round(r.length/HOUSE_WIDTH)),width=r.length/n;
+  return within(width,FIT.width)?{r,n,width}:null;
+}
+/** Where the models' front door is, across a house (0 to 1 along the model's own +X). */
+const MODEL_DOOR=.856;
+/** The houses along a home's front wall (`length` metres): from, to and the middle of the front door, metres along it. */
+export function homeUnits(t:TownBuilding,length:number):Array<{from:number;to:number;door:number}>{
+  const m=modelled(t);
+  if(!m){
+    // As drawn (streetscapeMesh.ts): about 5.2 m each, pairs mirrored.
+    const n=Math.max(1,Math.round(length/5.2)),w=length/n;
+    return Array.from({length:n},(_,k)=>({from:k*w,to:(k+1)*w,door:w<3?(k+.5)*w:k%2===0?k*w+.95:(k+1)*w-.95}));
+  }
+  const {r,n,width}=m,flip=hash(`${t.id}-m`)%2,same=((r.b.x-r.a.x)*r.out.z-(r.b.z-r.a.z)*r.out.x)>0;
+  return Array.from({length:n},(_,k)=>{const x=((k+flip)%2===1)===same?1-MODEL_DOOR:MODEL_DOOR;return {from:k*width,to:(k+1)*width,door:(k+x)*width}});
+}
+
 /**
  * Which houses the models stand in for, and where each goes. `models` is how many loaded (none: nothing replaced);
  * `skip` are buildings something else already stands in for (streetKit.ts).
@@ -107,10 +128,9 @@ export function planHouseModels(layout:StreetLayout|null,models:number,skip:Read
 
   // Mapped homes (real places): a rectangle's front is one house, or a row of them.
   for(const t of layout.town?.buildings??[]){
-    const r=skip.has(t.id)||t.use!=='residential'?null:rectangle(t);
-    if(!r||t.levels>3||!within(r.depth,FIT.depth))continue;
-    const n=Math.max(1,Math.round(r.length/HOUSE_WIDTH)),width=r.length/n;
-    if(!within(width,FIT.width))continue;
+    const fit=skip.has(t.id)?null:modelled(t);
+    if(!fit)continue;
+    const {r,n,width}=fit;
     const index=hash(t.id)%models,model=HOUSE_MODELS[index]!;
     const flip=hash(`${t.id}-m`)%2;
     for(let i=0;i<n;i++){
